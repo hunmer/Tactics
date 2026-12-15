@@ -2,7 +2,8 @@ extends SceneTree
 
 const Adapter = preload("res://scripts/assets/user_asset_visual_adapter.gd")
 const Renderer = preload("res://scripts/iso/battlefield_renderer.gd")
-const Rig = preload("res://scripts/iso/battle_environment.gd").TreeRig
+const Field = preload("res://scripts/iso/battle_environment.gd")
+const Rig = Field.TreeRig
 
 var failed := false
 
@@ -30,10 +31,28 @@ func _run() -> void:
 	check(not renderer._asset_block_for(cell, maple).has("canopy"), "编辑器保持静态")
 	renderer.enable_environment()
 	renderer.set_cell_asset(cell, "prop", maple)
-	renderer.set_cell_prop(Vector2i(2, 0), "res://tiles/trees/willow_tree.png")
-	renderer.set_cell_prop(Vector2i(3, 0), "res://tiles/trees/palm_tree_small.png")
-	renderer.set_cell_prop(Vector2i(4, 0), "res://tiles/trees/palm_tree_tall.png")
-	renderer.setup(GridSystem.new(5, 1, [[&"plain", &"forest", &"plain", &"plain", &"plain"]]))
+	var expected := {maple.texture: Rig.MAPLE}
+	check(Field.tree_rig("pine_tree") == Rig.PINE and Field.tree_rig("blue_spruce_tree") == Rig.SPRUCE,
+		"松树和蓝云杉使用不同骨架")
+	check(Field.tree_rig("cherry_blossom_tree") == Rig.CHERRY and Field.tree_rig("banyan_tree") == Rig.BANYAN,
+		"樱花与榕树使用不同骨架")
+	var row := [&"plain"]
+	for file in DirAccess.get_files_at("res://tiles/trees"):
+		if not file.ends_with(".png") or file == "autumn_maple_tree.png":
+			continue
+		var path := "res://tiles/trees/" + file
+		var texture := load(path) as Texture2D
+		var rig := Field.tree_rig(file)
+		check(rig != Rig.NONE, file + " 有专属骨架")
+		expected[texture] = rig
+		renderer.set_cell_prop(Vector2i(row.size(), 0), path)
+		row.append(&"plain")
+	check(expected.size() == 25, "覆盖全部官方树木")
+	var unknown := adapter.build_visual({"kind": "plant", "id": "plant_trees_unknown"}, image)
+	expected[unknown.texture] = Rig.NONE
+	renderer.set_cell_asset(Vector2i(row.size(), 0), "prop", unknown)
+	row.append(&"plain")
+	renderer.setup(GridSystem.new(row.size(), 1, [row]))
 	var field := renderer.atmosphere
 	var rigs := []
 	for node in renderer._terrain_3d.find_children("*", "MultiMeshInstance3D", true, false):
@@ -41,15 +60,20 @@ func _run() -> void:
 		if quad == null or not quad.material in field.canopies.values():
 			continue
 		var rig: int = quad.material.get_shader_parameter("rig")
+		var texture: Texture2D = quad.material.get_shader_parameter("leaves")
+		check(expected.get(texture, -1) == rig, "批次骨架与树种一致 " + texture.resource_path)
+		expected.erase(texture)
 		rigs.append(rig)
 		var subdivisions := 0 if rig == Rig.NONE else 15
 		check(quad.subdivide_width == subdivisions and quad.subdivide_depth == subdivisions, "按需细分树冠")
 		if rig != Rig.NONE:
 			check(quad.material.get_shader_parameter("rest_size") == quad.size, "骨骼与网格尺寸一致")
-	rigs.sort()
-	check(rigs == [Rig.NONE, Rig.MAPLE, Rig.WILLOW, Rig.PALM, Rig.PALM], "三种骨架及普通树回退")
+	check(expected.is_empty(), "所有树种生成批次")
+	for rig in Rig.values():
+		check(rig in rigs, "覆盖骨架或回退 %d" % rig)
+	check(rigs.count(Rig.SNOW_PINE) == 5 and rigs.count(Rig.PINE) == 3, "覆雪松与普通松树分组")
 	check(field.layers.MapleLeaves.multimesh.instance_count == 3, "秋枫三片错相落叶")
-	check(field.layers.Leaves.multimesh.instance_count == 4, "普通树不混入秋枫落叶")
+	check(field.layers.Leaves.multimesh.instance_count == 20, "普通落叶排除秋枫和覆雪松")
 	field.set_night(1.0)
 	var material: ShaderMaterial = field.layers.MapleLeaves.material_override
 	check(material.get_shader_parameter("maple") == true and material.get_shader_parameter("night") == 1.0, "枫叶夜间着色")

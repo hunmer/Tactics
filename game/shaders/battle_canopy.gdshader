@@ -27,6 +27,7 @@ vec2 skin(vec2 uv, float aspect, int kind, float t, float power, float drift) {
 	float side = smoothstep(-0.13, 0.13, x);
 	float spread = abs(uv.x - 0.5);
 	float trunk = smoothstep(0.19, 0.68, 1.0 - y);
+	float flex = 0.038;
 	if (kind == 1) {
 		// 秋枫左右侧枝在冠心交叠，枝梢滞后于主干。
 		float branch = smoothstep(0.06, 0.40, spread) * smoothstep(0.28, 0.53, 1.0 - y);
@@ -40,15 +41,66 @@ vec2 skin(vec2 uv, float aspect, int kind, float t, float power, float drift) {
 		float trail = power * sin(1.38 * t - 1.30 + 6.0 * x);
 		p = bend(p, hinge, 0.47, -0.10 * trail, strand * smoothstep(0.43, 0.73, y));
 		p = bend(p, hinge, 0.21, -0.075 * delayed, strand * smoothstep(0.18, 0.49, y));
-	} else {
+	} else if (kind == 3) {
 		// 棕榈扇形羽叶绕冠心旋转，外侧叶尖另有一次弯折。
+		flex = 0.054;
 		float fan = smoothstep(0.32, 0.62, 1.0 - y);
 		float tip = smoothstep(0.17, 0.46, spread);
 		float arc = power * mix(sin(1.7 * t - 0.8), sin(1.7 * t + 0.9), side);
 		p = bend(p, (side - 0.5) * 0.42 * aspect, 0.25, 0.13 * arc, fan * tip);
 		p = bend(p, 0.0, 0.27, 0.085 * delayed, fan);
+	} else if (kind >= 4 && kind <= 6) {
+		// 松树、蓝云杉、覆雪松。三层轮生枝从下往上错相，积雪压低枝尖活动幅度。
+		float load = kind == 6 ? 0.38 : (kind == 5 ? 0.74 : 1.0);
+		flex = 0.030 * load;
+		float reach = smoothstep(0.025, mix(0.26, 0.43, y), spread);
+		float lower = smoothstep(0.43, 0.65, y) * smoothstep(0.14, 0.31, 1.0 - y);
+		float upper = smoothstep(0.56, 0.78, 1.0 - y);
+		float middle = (1.0 - upper) * smoothstep(0.35, 0.57, 1.0 - y);
+		float beat = (kind == 5 ? 1.12 : 1.35) * t + 0.55 * side;
+		float angle = 0.057 * load * power;
+		p = bend(p, 0.0, 0.54, angle * sin(beat), reach * lower);
+		p = bend(p, 0.0, 0.34, angle * sin(beat - 0.52), reach * middle);
+		p = bend(p, 0.0, 0.19, angle * sin(beat - 1.04), reach * upper);
+		p = bend(p, 0.0, 0.48, 0.052 * load * delayed, upper);
+	} else if (kind == 7) {
+		// 樱花的左右花簇沿分叉枝轻颤，外梢延迟响应。
+		float cluster = smoothstep(0.04, 0.33, spread) * smoothstep(0.30, 0.53, 1.0 - y);
+		float bloom = power * sin(1.84 * t + 2.1 * side - 1.35);
+		p = bend(p, (side - 0.5) * 0.39 * aspect, 0.37, 0.080 * bloom, cluster);
+		p = bend(p, 0.0, 0.57, 0.048 * delayed, smoothstep(0.41, 0.79, 1.0 - y));
+	} else if (kind == 8) {
+		// 榕树粗干、低分叉，宽冠两端缓慢起伏，板根不动。
+		flex = 0.014;
+		float fan = smoothstep(0.04, 0.42, spread) * smoothstep(0.26, 0.49, 1.0 - y);
+		float arc = power * sin(0.83 * t + 1.7 * side - 0.9);
+		p = bend(p, (side - 0.5) * 0.20 * aspect, 0.50, 0.072 * arc, fan);
+		p = bend(p, 0.0, 0.63, 0.028 * delayed, smoothstep(0.38, 0.70, 1.0 - y));
+	} else if (kind == 9) {
+		// 白桦主干较柔，细长树形的上段弯曲幅度更大。
+		flex = 0.044;
+		float slender = smoothstep(0.0, 0.50, 1.0 - aspect);
+		float fringe = smoothstep(0.06, 0.36, spread) * smoothstep(0.28, 0.50, 1.0 - y);
+		p = bend(p, 0.0, 0.30, 0.064 * power * sin(1.6 * t + side), fringe);
+		p = bend(p, 0.0, 0.55, (0.048 + 0.026 * slender) * delayed, smoothstep(0.43, 0.81, 1.0 - y));
+	} else if (kind == 10) {
+		// 苹果树的下层结果枝有滞后，冠顶保持紧凑。
+		flex = 0.026;
+		float fruit = smoothstep(0.05, 0.36, spread) * smoothstep(0.18, 0.45, y) * smoothstep(0.28, 0.43, 1.0 - y);
+		p = bend(p, 0.0, 0.36, 0.075 * power * sin(1.13 * t - 1.1 + side), fruit);
+		p = bend(p, 0.0, 0.61, 0.032 * delayed, smoothstep(0.35, 0.70, 1.0 - y));
+	} else if (kind == 11) {
+		// 阔叶树由短主干托起圆冠，侧枝与冠顶分别响应。
+		float rim = smoothstep(0.09, 0.42, spread) * smoothstep(0.32, 0.55, 1.0 - y);
+		p = bend(p, 0.0, 0.39, 0.070 * power * sin(1.4 * t + 1.6 * side), rim);
+		p = bend(p, 0.0, 0.55, 0.045 * delayed, smoothstep(0.47, 0.86, 1.0 - y));
+	} else if (kind == 12) {
+		// 枯木主干近乎刚性，只有上部细枝随阵风轻摆。
+		flex = 0.005;
+		float twig = smoothstep(0.46, 0.84, 1.0 - y);
+		p = bend(p, (side - 0.5) * 0.26 * aspect, 0.43, 0.021 * delayed, twig);
 	}
-	p = bend(p, 0.0, 0.84, (kind == 3 ? 0.054 : 0.038) * gust, trunk);
+	p = bend(p, 0.0, 0.84, flex * gust, trunk);
 	return vec2(p.x / aspect + 0.5, p.y);
 }
 

@@ -37,7 +37,29 @@ func _init() -> void:
 	materials.append(brazier)
 
 
-enum TreeRig { NONE, MAPLE, WILLOW, PALM }
+# 编号对应 battle_canopy.gdshader 的 skin 分支。
+enum TreeRig {
+	NONE, MAPLE, WILLOW, PALM, PINE, SPRUCE, SNOW_PINE,
+	CHERRY, BANYAN, BIRCH, APPLE, BROADLEAF, DEAD,
+}
+
+
+static func tree_rig(tree: String) -> TreeRig:
+	match tree.get_basename():
+		"autumn_maple_tree": return TreeRig.MAPLE
+		"willow_tree": return TreeRig.WILLOW
+		"palm_tree_tall", "palm_tree_small": return TreeRig.PALM
+		"pine_tree", "pine_tree_dense", "pine_tree_tall": return TreeRig.PINE
+		"blue_spruce_tree", "blue_spruce_tree_small": return TreeRig.SPRUCE
+		"snowy_pine_dense", "snowy_pine_large", "snowy_pine_round", "snowy_pine_small", "snowy_pine_tall":
+			return TreeRig.SNOW_PINE
+		"cherry_blossom_tree", "cherry_blossom_tree_small": return TreeRig.CHERRY
+		"banyan_tree": return TreeRig.BANYAN
+		"birch_tree", "birch_tree_slender": return TreeRig.BIRCH
+		"apple_tree": return TreeRig.APPLE
+		"broadleaf_tree": return TreeRig.BROADLEAF
+		"dead_tree", "dead_tree_bent", "dead_tree_tall", "twisted_dead_tree": return TreeRig.DEAD
+	return TreeRig.NONE
 
 
 func canopy(texture: Texture2D, tree := "") -> ShaderMaterial:
@@ -46,11 +68,7 @@ func canopy(texture: Texture2D, tree := "") -> ShaderMaterial:
 		material.shader = preload("res://shaders/battle_canopy.gdshader")
 		material.set_shader_parameter("leaves", texture)
 		material.set_shader_parameter("wind", wind)
-		var rig := TreeRig.NONE
-		match tree.get_basename():
-			"autumn_maple_tree": rig = TreeRig.MAPLE
-			"willow_tree": rig = TreeRig.WILLOW
-			"palm_tree_tall", "palm_tree_small": rig = TreeRig.PALM
+		var rig := tree_rig(tree)
 		material.set_shader_parameter("rig", rig)
 		if rig != TreeRig.NONE:
 			material.set_shader_parameter("rest_size", texture.get_size() / Iso.TILE_PIXELS)
