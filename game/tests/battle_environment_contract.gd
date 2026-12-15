@@ -232,6 +232,40 @@ func _check_weather_audio(renderer: Node) -> void:
 	check(not sound.active and not sound.thunder.playing and not sound.rain.playing and not sound.winter.playing, "放晴后停播")
 
 
+func _check_river_course() -> void:
+	var points: Array[Vector3] = []
+	var banks := PackedByteArray([11, 10, 6, 5, 13, 15])
+	var styles := PackedColorArray()
+	for cell in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(2, 1), Vector2i(2, 2), Vector2i(0, 2)]:
+		points.append(Field.Iso.grid_to_world(cell))
+		styles.append(Color(0, 1, 1, 0.56))
+	var size := Vector2i(3, 3)
+	var bend := Field.RiverCourse.bake(size, points, banks, styles)
+	check(bend.get_pixel(1, 0).r > 0.5 and bend.get_pixel(2, 1).g > 0.5, "平水河道顺弯转向")
+	var corner := bend.get_pixel(2, 0)
+	check(corner.r > 0.3 and corner.g > 0.3, "弯角保留两个方向的流动")
+	var pool := bend.get_pixel(0, 2)
+	check(pool.r == 0 and pool.g == 0 and pool.a == 1 and bend.get_pixel(1, 1).a == 0, "孤立水格不造急流，陆地不参与混色")
+	points.reverse()
+	banks.reverse()
+	check(bend.get_data() == Field.RiverCourse.bake(size, points, banks, styles).get_data(), "单格重建改变实例顺序仍保持流向")
+	points[1].y = Field.Iso.LEVEL_HEIGHT
+	points[2].y = Field.Iso.LEVEL_HEIGHT
+	var drop := Field.RiverCourse.bake(size, points, banks, styles)
+	check(drop.get_pixel(2, 1).g < 0 and drop.get_pixel(1, 0).r < 0, "水位落差优先于平水段默认流向")
+	points.clear()
+	banks.clear()
+	styles.clear()
+	for y in 3:
+		for x in 8:
+			points.append(Field.Iso.grid_to_world(Vector2i(x, y)))
+			banks.append([2, 0, 8][y])
+			styles.append(Color(0, 1, 1, 0.56))
+	var wide := Field.RiverCourse.bake(Vector2i(8, 3), points, banks, styles)
+	var center := wide.get_pixel(4, 1)
+	check(center.r > 0.5 and center.g == 0 and center.b > wide.get_pixel(4, 0).b, "宽河河心顺岸流动，深于两侧")
+
+
 func _check_water_tiles(renderer: Node) -> void:
 	renderer.set_torch_blocks([])
 	var adapter := preload("res://scripts/assets/user_asset_visual_adapter.gd").new()
@@ -249,6 +283,13 @@ func _check_water_tiles(renderer: Node) -> void:
 	renderer.setup(GridSystem.new(6, 1, [[&"plain", &"water", &"water", &"water", &"water", &"plain"]]))
 	var layer: MultiMeshInstance3D = renderer.atmosphere.layers.Glints
 	check(layer.multimesh.instance_count == 4 and layer.multimesh.use_colors, "不同水面共用一批，独立记录岸线")
+	var course: Image = layer.material_override.get_shader_parameter("river_course").get_image()
+	check(course.get_pixel(2, 0).b > course.get_pixel(1, 0).b, "河心比岸边深")
+	check(course.get_pixel(2, 0).a == 2 and course.get_pixel(3, 0).a == 1 and course.get_pixel(4, 0).a == 3,
+		"图集序号区分自定义、默认和陆地")
+	var settings: Image = layer.material_override.get_shader_parameter("water_settings").get_image()
+	check(settings.get_pixel(0, 0).a == 0 and settings.get_pixel(1, 0).r == 0.5 and settings.get_pixel(3, 0).r == 1.0,
+		"流速插值排除岸边陆地")
 	var tiles := Field.WaterTiles.new()
 	var shores := []
 	for x in range(1, 5):
@@ -271,6 +312,8 @@ func _check_water_tiles(renderer: Node) -> void:
 	renderer.rebuild_all()
 	check(renderer.atmosphere.layers.Glints.material_override.get_shader_parameter("water_tiles") == null,
 		"移除覆盖后不再分配水面图集")
+	check(renderer.atmosphere.layers.Glints.material_override.get_shader_parameter("water_settings") == null,
+		"单一水面不分配混合参数图")
 
 
 func _check_reflections(renderer: Node) -> void:
@@ -673,6 +716,7 @@ func _run() -> void:
 	_check_puddle_steps(renderer)
 	_check_storm(renderer)
 	_check_weather_audio(renderer)
+	_check_river_course()
 	_check_water_tiles(renderer)
 	renderer.free()
 	camera.free()

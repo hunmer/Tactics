@@ -9,6 +9,7 @@ var materials: Array[ShaderMaterial] = []
 var air := preload("res://scripts/iso/battle_sky.gd").new()
 var _reflections := preload("res://scripts/iso/river_reflections.gd").new()
 var _water: Array[Vector3] = []
+const RiverCourse = preload("res://scripts/iso/river_course.gd")
 
 
 func advance(delta: float) -> void:
@@ -296,9 +297,14 @@ func populate(renderer: Node) -> void:
 			surface.set_instance_color(i, _shore_flags(banks[i]))
 			surface.set_instance_custom_data(i, water_tiles.styles[i])
 		var glints: ShaderMaterial = layers.Glints.material_override
+		var course := RiverCourse.bake(_grid_size, _water, banks, water_tiles.styles)
+		glints.set_shader_parameter("river_course", ImageTexture.create_from_image(course))
 		if not water_tiles.frames.is_empty():
 			glints.set_shader_parameter("water_tiles", water_tiles.atlas())
 			glints.set_shader_parameter("face_size", WaterTiles.SIZE)
+			if water_tiles.frames.size() > 1 or water_tiles.has_default:
+				glints.set_shader_parameter("mix_tiles", true)
+				glints.set_shader_parameter("water_settings", water_tiles.settings_map(_grid_size, _water))
 		# 透明水面按地形分块绘制，固定叠在它上方，避免转向时各块的波光忽明忽暗。
 		glints.render_priority = 1
 		glints.set_shader_parameter("wave_map", PuddleMap.texture())
@@ -337,10 +343,12 @@ class WaterTiles:
 	const SIZE := preload("res://scripts/iso/terrain_override_faces.gd").FACE_SIZE
 	var frames := {}
 	var styles := PackedColorArray()
+	var has_default := false
 
 	func add(block: Dictionary) -> void:
 		var top: Image = block.get("water_top")
 		if top == null:
+			has_default = true
 			styles.append(Color(0, 1, 1, 0.56))
 			return
 		if not frames.has(top):
@@ -352,6 +360,14 @@ class WaterTiles:
 
 	static func _number(value: Variant, fallback: float, limit: float) -> float:
 		return clampf(value, 0.0, limit) if (value is float or value is int) and is_finite(value) else fallback
+
+	# 只给混合水面分配。A 通道用于在陆地边缘归一化插值权重。
+	func settings_map(size: Vector2i, water: Array[Vector3]) -> ImageTexture:
+		var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBAH)
+		for i in water.size():
+			var style := styles[i]
+			image.set_pixelv(Iso.world_to_grid(water[i]), Color(style.g, style.b, style.a, 1.0))
+		return ImageTexture.create_from_image(image)
 
 	func atlas() -> ImageTexture:
 		var columns := ceili(sqrt(frames.size()))

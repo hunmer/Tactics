@@ -3,6 +3,9 @@ render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never;
 #include "battle_sky.gdshaderinc"
 uniform sampler2D wave_map : filter_linear, repeat_enable;
 uniform sampler2D water_tiles : source_color, filter_nearest, repeat_disable;
+uniform sampler2D river_course : filter_linear, repeat_disable;
+uniform sampler2D water_settings : filter_linear, repeat_disable;
+uniform bool mix_tiles;
 uniform int face_size;
 uniform sampler2D bank_atlas : source_color, filter_linear, repeat_disable;
 uniform sampler2D bank_sources : filter_nearest, repeat_disable;
@@ -20,7 +23,8 @@ varying flat ivec2 bank_cell;
 varying flat vec2 pitch;
 varying vec2 tile_uv;
 varying flat vec4 style;
-varying flat ivec2 tile_origin;
+varying flat ivec2 course_cell;
+varying flat int atlas_columns;
 
 void vertex() {
 	VERTEX = VERTEX.xzy;
@@ -33,12 +37,8 @@ void vertex() {
 	tile_uv = VERTEX.xz / 0.70710678 + 0.5;
 	shore = mix(vec4(1.0), vec4(tile_uv, 1.0 - tile_uv), COLOR);
 	style = INSTANCE_CUSTOM;
-	tile_origin = ivec2(0);
-	if (style.x > 0.5) {
-		int index = int(style.x) - 1;
-		int width = textureSize(water_tiles, 0).x / face_size;
-		tile_origin = ivec2(index % width, index / width) * face_size;
-	}
+	course_cell = ivec2(round(MODEL_MATRIX[3].xz / 0.70710678));
+	atlas_columns = max(1, textureSize(water_tiles, 0).x / max(1, face_size));
 	right = INV_VIEW_MATRIX[0].xz;
 	vec2 toward = vec2(-right.y, right.x);
 	// 正交镜头下视线平行，用横向距离收束反光带。迎着低太阳看时最亮。
@@ -51,6 +51,54 @@ void vertex() {
 
 float ripple(vec2 p) {
 	return textureLod(wave_map, (p + 0.5) / vec2(textureSize(wave_map, 0)), 0.0).r;
+}
+
+// 两次错开半周期的采样轮流回到原点，流向变化处不会随运行时间拉长纹理。
+float carried(vec2 p, vec2 shift, vec2 phase) {
+	return mix(ripple(p - shift * phase.x), ripple(p - shift * phase.y), abs(phase.x) * 2.0);
+}
+
+vec3 surface_color(int frame, ivec2 pixel, float tone, float shallow) {
+	if (frame == 0) {
+		return mix(vec3(0.035, 0.27, 0.39), vec3(0.12, 0.53, 0.62), tone)
+			+ vec3(0.08, 0.19, 0.17) * shallow;
+	}
+	ivec2 origin = ivec2((frame - 1) % atlas_columns, (frame - 1) / atlas_columns) * face_size;
+	vec3 base = texelFetch(water_tiles, origin + pixel, 0).rgb;
+	return base * (1.0 + (tone - 0.5) * 0.52 + 0.22 * shallow);
+}
+
+int nearby_frame(ivec2 offset) {
+	ivec2 limit = textureSize(river_course, 0) - 1;
+	return int(texelFetch(river_course, clamp(course_cell + offset, ivec2(0), limit), 0).a) - 1;
+}
+
+// 以格心为采样点，四格共用同一组权重。陆地不参与混色，两条隔岸的河也不从对角串色。
+vec3 water_color(ivec2 pixel, float tone, float shallow, out float transition) {
+	transition = 0.0;
+	int own = int(style.x);
+	vec3 base = surface_color(own, pixel, tone, shallow);
+	if (!mix_tiles) { return base; }
+	vec2 d = tile_uv - 0.5;
+	ivec2 side = ivec2(sign(d));
+	ivec3 frames = ivec3(nearby_frame(ivec2(side.x, 0)), nearby_frame(ivec2(0, side.y)), nearby_frame(side));
+	if (frames.x < 0 && frames.y < 0) { return base; }
+	vec2 w = smoothstep(vec2(0.04), vec2(0.96), abs(d));
+	vec3 weight = vec3(w.x * (1.0 - w.y), (1.0 - w.x) * w.y, w.x * w.y);
+	float total = (1.0 - w.x) * (1.0 - w.y);
+	vec3 sum = base * total;
+	for (int i = 0; i < 3; i++) {
+		if (frames[i] < 0) { continue; }
+		if (frames[i] == own) {
+			sum += base * weight[i];
+		} else {
+			sum += surface_color(frames[i], pixel, tone, shallow) * weight[i];
+			transition += weight[i];
+		}
+		total += weight[i];
+	}
+	transition = smoothstep(0.0, 0.46, transition / total);
+	return sum / total;
 }
 
 // 沿水面法线镜像直立贴图。只在水格内取样，不要求树冠或屋顶出现在屏幕上。
@@ -102,12 +150,22 @@ void fragment() {
 	// 以世界像素采样两层错速波列。长波搬运颜色，细波打碎天空反光。
 	vec2 grid = floor(vec2(stream.x - stream.z, stream.x + stream.z) * 32.0) / 32.0;
 	vec2 p = vec2(grid.x + grid.y, grid.y - grid.x) * 0.5;
-	vec3 travel = flow * style.y;
-	float amplitude = style.z;
-	vec2 river = (grid - vec2(travel.x - travel.y, travel.x + travel.y) * 0.38) * 0.70710678;
-	float swell = ripple(river * vec2(1.8, 4.6) - vec2(0.22, 0.36) * travel.z);
-	float chop = ripple((p - travel.xy * 0.18).yx * vec2(6.0, 9.0) + vec2(0.83, -0.65) * travel.z);
-	float wave = sin(river.y * 29.0 - travel.z * 2.3 + swell * 6.8 + chop * 2.2);
+	vec2 course_uv = (vec2(course_cell) + tile_uv) / vec2(textureSize(river_course, 0));
+	vec3 course = textureLod(river_course, course_uv, 0.0).rgb;
+	vec3 settings = style.yzw;
+	if (mix_tiles) {
+		vec4 local = textureLod(water_settings, course_uv, 0.0);
+		settings = local.rgb / max(local.a, 0.001);
+	}
+	float amplitude = settings.y;
+	// 流速只缩放周期内的位移。若直接缩放绝对时间，急缓交界的波纹会越来越密。
+	vec2 phase = fract(vec2(0.0, 0.5) + flow.z * 0.43) - 0.5;
+	vec2 current = (course.xy * 1.35 + wind * 0.12) * settings.x;
+	vec2 river = grid * 0.70710678;
+	vec2 drift = vec2(current.x - current.y, current.x + current.y) * 0.70710678;
+	float swell = carried(river * vec2(1.8, 4.6), drift * vec2(1.8, 4.6), phase);
+	float chop = carried(p.yx * vec2(6.0, 9.0), current.yx * vec2(6.0, 9.0), phase);
+	float wave = sin(river.y * 29.0 + swell * 8.4 + chop * 2.4);
 	float crest = smoothstep(0.74, 0.98, wave) * smoothstep(0.40, 0.80, chop) * amplitude;
 	float trough = floor(smoothstep(0.18, 0.86, swell + wave * 0.16) * 5.0) * 0.2;
 	vec2 distortion = vec2(0.074 * wave + 0.10 * (chop - 0.5), 0.095 * (swell - 0.5) + 0.025 * wave) * amplitude;
@@ -116,25 +174,21 @@ void fragment() {
 	float foam = 1.0 - smoothstep(0.012, 0.055, abs(bank - 0.036 - swell * 0.069));
 	foam *= smoothstep(0.18, 0.68, chop + 0.16 * wave) * amplitude;
 	float shallow = 1.0 - smoothstep(0.0, 0.30, bank);
-	vec3 water;
-	if (style.x > 0.5) {
-		// 同一波场扰动顶面与倒影。仅在本帧内平铺，避免采到侧壁或相邻素材。
-		// 缓慢变化的长波错开相邻格的手绘纹理，保留小波峰的高频起伏。
-		vec2 drift = vec2(swell - 0.5, 0.5 - chop) * vec2(0.36, 0.18);
-		vec2 uv = fract(tile_uv + distortion + drift * amplitude);
-		ivec2 pixel = ivec2(uv * float(face_size - 1) + 0.5);
-		vec3 base = texelFetch(water_tiles, tile_origin + pixel, 0).rgb;
-		water = base * (1.0 + (trough - 0.5) * 0.52 * amplitude + 0.22 * shallow);
-	} else {
-		water = mix(vec3(0.035, 0.27, 0.39), vec3(0.12, 0.53, 0.62), trough);
-		water += vec3(0.08, 0.19, 0.17) * shallow;
-	}
+	vec2 offset = vec2(swell - 0.5, 0.5 - chop) * vec2(0.36, 0.18);
+	vec2 uv = fract(tile_uv + distortion + offset * amplitude);
+	ivec2 pixel = ivec2(uv * float(face_size - 1) + 0.5);
+	float transition;
+	vec3 water = water_color(pixel, 0.5 + (trough - 0.5) * amplitude, shallow, transition);
+	// 河心渐深，近岸保留底图亮度。叠加倒影和高光前完成深浅着色。
+	float depth = smoothstep(0.02, 0.92, course.b);
+	water *= mix(vec3(1.08, 1.11, 1.07), vec3(0.64, 0.65, 0.67), depth);
 
 	// 细长波峰接住暖色逆光，镜头转动时波纹留在原地，亮带随视线移动。
 	vec2 spec = vec2(dot(p, right), dot(p, vec2(-right.y, right.x)));
-	float flakes = ripple(spec * vec2(4.8, 15.0) + vec2(0.62 * travel.z, 1.9 * swell - 1.1 * travel.z));
+	float flakes = ripple(spec * vec2(4.8, 15.0) + vec2(0.62 * flow.z, 1.9 * swell - 1.1 * flow.z) + flow.xy * 0.3);
 	float lane = 1.0 - smoothstep(0.12, 2.65, abs(lateral + (swell - 0.5) * 0.85 * amplitude));
 	float sparkle = smoothstep(0.705, 0.845, flakes + 0.08 * wave + 0.21 * (chop - 0.5)) * amplitude;
+	sparkle *= smoothstep(0.0, 0.5, settings.x);
 	vec3 light = sky_shadow(stream);
 	float exposed = smoothstep(0.69, 1.0, light.g);
 	vec3 sun = sunlight * (0.27 + 0.73 * lane) * exposed;
@@ -151,7 +205,9 @@ void fragment() {
 	vec3 tint = mix(vec3(0.78, 0.88, 0.98), vec3(0.10, 0.18, 0.32), night);
 	water = mix(water, image.rgb * tint, mirror);
 	glint *= 1.0 - 0.55 * mirror;
-	float opacity = mix(style.a, max(style.a, 0.91), mirror);
+	float opacity = mix(settings.z, max(settings.z, 0.91), mirror);
+	// 过渡带遮住底层静态地块的硬边，格心仍使用素材原有透明度。
+	opacity = mix(opacity, 1.0, transition);
 	ALBEDO = (opacity * water + glint) * light + firelight(p, distortion, sparkle + 0.65 * crest);
 	ALPHA = 1.0 - (1.0 - opacity) * light.g;
 }
