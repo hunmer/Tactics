@@ -160,7 +160,9 @@ static func choose_landscape(counts: Dictionary, total: int, requested: String) 
 
 func populate(renderer: Node) -> void:
 	_clippings.clear()
-	_last_scatter.clear()
+	_step_distance.clear()
+	_step_surfaces.clear()
+	_terrain = renderer._terrain_3d
 	for patches: Array in _ground_grass.values():
 		for patch in patches:
 			_pressed.erase(patch)
@@ -193,6 +195,8 @@ func populate(renderer: Node) -> void:
 		var kind: StringName = renderer._tile_type(cell.x, cell.y)
 		counts[kind] = int(counts.get(kind, 0)) + 1
 		var top := Iso.grid_to_world(cell, renderer.visual_top_level(cell.x, cell.y))
+		if kind in [&"snow", &"sand", &"water"]:
+			_step_surfaces[cell] = {"kind": kind, "height": top.y}
 		drops.append(top)
 		for block in blocks:
 			if block.has("canopy") and block.get("shed_leaves", true):
@@ -450,6 +454,8 @@ var previous := {}
 var _ground_grass := {}
 var _prop_grass := {}
 var _pressed := {}
+var _step_surfaces := {}
+var _terrain: Node3D
 
 
 func register_grass_prop(cell: Vector2i, mesh: MultiMesh, index: int, anchor: Vector3) -> void:
@@ -483,7 +489,7 @@ func track_movement(delta: float) -> void:
 	for id in units:
 		if not is_instance_valid(units[id]) or not units[id].is_visible_in_tree():
 			previous.erase(id)
-			_last_scatter.erase(id)
+			_step_distance.erase(id)
 			continue
 		var unit: Node3D = units[id]
 		var pos := unit.global_position
@@ -491,12 +497,12 @@ func track_movement(delta: float) -> void:
 		previous[id] = pos
 		var travel := Vector2(pos.x - start.x, pos.z - start.z).length()
 		if travel < 0.001:
-			_last_scatter.erase(id)
+			_step_distance.erase(id)
 			continue
 		# 瞬移只影响落点，不沿整条连线压草。
 		if travel > Iso.GRID_STEP * 1.5:
 			start = pos
-			_last_scatter.erase(id)
+			_step_distance.erase(id)
 		var closest: GrassPatch
 		var strongest := 0.6
 		var first := Iso.world_to_grid(start)
@@ -516,13 +522,14 @@ func track_movement(delta: float) -> void:
 						strongest = weight
 						closest = patch
 		# 普通跑步约 3.93 世界单位/秒，慢走约 1.09；演出位移不按跑步处理。
-		if closest != null and start != pos and delta > 0.0 and travel >= 2.0 * delta:
+		if start != pos and delta > 0.0 and travel >= 2.0 * delta:
 			if unit is UnitSprite3D and (unit.strolling or unit.get_pose() != CharacterSheet.POSE_RUN):
 				continue
-			var last_pos: Vector3 = _last_scatter.get(id, Vector3.INF)
-			if last_pos.distance_to(pos) >= Iso.GRID_STEP * 0.55:
-				_last_scatter[id] = pos
-				_scatter(closest.anchor, Vector3(pos.x - start.x, 0, pos.z - start.z).normalized())
+			# 按路径长度限频，转弯或折返时也能踩出下一步。
+			var distance := float(_step_distance.get(id, STEP_SPACING)) + travel
+			if distance >= STEP_SPACING and _emit_step(unit, last, start, pos, closest):
+				distance = 0.0
+			_step_distance[id] = distance
 	for patch: GrassPatch in _pressed.keys():
 		var value := patch.response()
 		patch.mesh.set_instance_custom_data(patch.index, Color(value.x, value.y, value.z, 0.0))
@@ -531,11 +538,38 @@ func track_movement(delta: float) -> void:
 			_pressed.erase(patch)
 
 
-## 草屑用一个限量批次，沿脚步反方向抛出，受风偏移并在落地前缩小。
+func _emit_step(unit: Node3D, cell: Vector2i, start: Vector3, pos: Vector3, closest: GrassPatch) -> bool:
+	var flying: bool = unit is UnitSprite3D and unit.unit.get("moveType") == &"flying"
+	var forward := Vector3(pos.x - start.x, 0, pos.z - start.z).normalized()
+	if _step_surfaces.has(cell):
+		var surface: Dictionary = _step_surfaces[cell]
+		if absf(pos.y - surface.height) > Iso.LEVEL_HEIGHT * 0.55:
+			return false
+		if surface.kind == &"water":
+			# 水面渲染器负责实际水位与波纹回收。靠岸时限制半径，避免涟漪爬上陆地。
+			var offset := Iso.world_to_grid_position(pos) - Vector2(cell)
+			var margin := 0.5 - maxf(absf(offset.x), absf(offset.y))
+			if margin < 0.16:
+				return false
+			_terrain.spawn_water_ripple(cell, offset, &"step", 0.48 if flying else 0.92, minf(14.0, margin * Iso.TILE_PIXELS))
+			return true
+		if not flying:
+			_scatter(Vector3(pos.x, surface.height, pos.z), forward, surface.kind)
+			return true
+	elif closest != null and not flying:
+		_scatter(closest.anchor, forward)
+		return true
+	return false
+
+
+## 草屑、沙粒和雪粉共用一个限量批次，沿脚步反方向抛出。
 const MAX_CLIPPINGS := 24
 const CLIPPING_COLORS := [Color("a3c94e"), Color("d1de6a"), Color("76ad3d")]
 const CLIPPING_LIFT := [1.55, 2.05, 1.75]
-var _last_scatter := {}
+const SNOW_COLORS := [Color("e4f5ff"), Color("ffffff"), Color("b9daef")]
+const SAND_COLORS := [Color("d6a268"), Color("f3d591"), Color("eab978")]
+const STEP_SPACING := Iso.GRID_STEP * 0.55
+var _step_distance := {}
 var _clippings: Array[Dictionary] = []
 
 
@@ -562,14 +596,24 @@ func _clipping_mesh() -> MultiMesh:
 	return mesh
 
 
-func _scatter(anchor: Vector3, forward: Vector3) -> void:
+func _scatter(anchor: Vector3, forward: Vector3, kind := &"grass") -> void:
 	var side := forward.cross(Vector3.UP)
-	for i in 3:
+	var grains := kind != &"grass"
+	var colors := SNOW_COLORS if kind == &"snow" else (SAND_COLORS if grains else CLIPPING_COLORS)
+	for i in (5 if grains else 3):
 		if _clippings.size() >= MAX_CLIPPINGS:
 			break
-		var velocity := side * (i - 1) * 0.86 - forward * (0.55 + 0.24 * i)
-		velocity.y = CLIPPING_LIFT[i]
-		_clippings.append({"origin": anchor + Vector3.UP * 0.08, "velocity": velocity, "birth": elapsed, "index": i})
+		var velocity: Vector3
+		if grains:
+			velocity = side * (i - 2) * 0.46 - forward * (0.40 + 0.23 * (i % 3))
+			velocity.y = CLIPPING_LIFT[i % 3] * (0.86 if kind == &"snow" else 0.52)
+		else:
+			velocity = side * (i - 1) * 0.86 - forward * (0.55 + 0.24 * i)
+			velocity.y = CLIPPING_LIFT[i]
+		_clippings.append({
+			"origin": anchor + Vector3.UP * (0.035 if grains else 0.08),
+			"velocity": velocity, "birth": elapsed, "index": i, "kind": kind, "color": colors[i % 3],
+		})
 
 
 func _advance_clippings() -> void:
@@ -583,12 +627,15 @@ func _advance_clippings() -> void:
 		var life := velocity.y / 4.5
 		if t >= life:
 			continue
-		var pos: Vector3 = blade.origin + (velocity + Vector3(wind.x, 0, wind.y) * 0.42) * t
+		var drift := 0.76 if blade.kind == &"sand" else 0.42
+		var pos: Vector3 = blade.origin + (velocity + Vector3(wind.x, 0, wind.y) * drift) * t
 		pos.y -= 4.5 * t * t
 		var size := 1.0 - smoothstep(0.62, 1.0, t / life)
 		var basis := Basis.from_euler(Vector3(t * 8.0, blade.index, t * 13.0 + blade.index))
+		if blade.kind != &"grass":
+			basis = basis.scaled_local(Vector3(1.25, 0.47, 2.0))
 		mesh.set_instance_transform(count, Transform3D(basis.scaled(Vector3.ONE * size), pos))
-		mesh.set_instance_color(count, CLIPPING_COLORS[blade.index])
+		mesh.set_instance_color(count, blade.color)
 		_clippings[count] = blade
 		count += 1
 	_clippings.resize(count)

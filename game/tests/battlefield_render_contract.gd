@@ -173,6 +173,7 @@ func _run() -> void:
 		if b.get("occluder_class", &"") == &"prop":
 			palette_has_prop = true
 	_expect(palette_has_prop, "森林预览含装饰物")
+	root.free()
 
 	if failures == 0:
 		print("BATTLEFIELD_RENDER_CONTRACT_OK")

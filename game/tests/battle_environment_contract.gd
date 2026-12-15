@@ -14,6 +14,49 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 
+func _check_surface_steps(renderer: Node) -> void:
+	renderer.setup(GridSystem.new(3, 1, [[&"snow", &"sand", &"water"]]))
+	var field: Field = renderer.atmosphere
+	var terrain: Node = renderer._terrain_3d
+	var runner := UnitSprite3D.new()
+	root.add_child(runner)
+	runner.unit = {"moveType": &"foot"}
+	runner._pose = CharacterSheet.POSE_RUN
+	field.units = {"runner": runner}
+	var snow := Field.Iso.grid_to_world(Vector2i.ZERO, 1)
+	runner.position = snow - Vector3.RIGHT * 0.2
+	field.advance(0.05)
+	check(field._clippings.is_empty(), "雪地站立无颗粒")
+	runner.position = snow
+	field.advance(0.05)
+	check(field._clippings.size() == 5 and field._clippings[0].kind == &"snow", "踏雪扬起白色雪粉")
+	var lift: float = field._clippings[0].velocity.y
+	runner.position.x += Field.Iso.GRID_STEP
+	field.advance(0.18)
+	check(field._clippings.size() == 10 and field._clippings.back().kind == &"sand", "跨地形保留雪粉并扬沙")
+	check(field._clippings[5].velocity.y < lift, "沙尘比雪粉贴地")
+	field.advance(0.5)
+	check(field._clippings.is_empty(), "沙雪颗粒消退")
+	runner.position.x += Field.Iso.GRID_STEP
+	field.advance(0.18)
+	check(terrain.active_water_ripple_count() == 1, "水面只产生一圈脚步涟漪")
+	var ripple: Dictionary = terrain._water_ripples[0]
+	check(is_equal_approx(ripple.position.y, snow.y - Field.Iso.LEVEL_HEIGHT * 0.5 + 0.004), "涟漪贴合水面")
+	runner.unit.moveType = &"flying"
+	runner.position.x -= Field.Iso.GRID_STEP
+	field.advance(0.18)
+	check(field._clippings.is_empty(), "飞过沙地不扬尘")
+	runner.position.x += Field.Iso.GRID_STEP
+	field.advance(0.18)
+	check(terrain.active_water_ripple_count() == 2 and terrain._water_ripples.back().strength < ripple.strength, "掠水产生淡波纹")
+	terrain._advance_water_ripples(1.1)
+	check(terrain.active_water_ripple_count() == 0, "水波消退")
+	runner.position = snow
+	field.advance(0.05)
+	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "瞬移不触发地形脚步")
+	runner.free()
+
+
 func _run() -> void:
 	check(Field.choose_landscape({&"sand": 4}, 12, "") == "desert", "沙海阈值")
 	check(Field.choose_landscape({&"snow": 6, &"sand": 4}, 12, "") == "alpine", "雪地优先")
@@ -152,6 +195,7 @@ func _run() -> void:
 	rig.queue_free()
 	await process_frame
 	check(renderer.atmosphere.layers.Fireflies.multimesh.instance_count == 2, "夜林萤火")
+	_check_surface_steps(renderer)
 	renderer.free()
 	camera.free()
 	field.free()
