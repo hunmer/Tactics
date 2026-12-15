@@ -1323,25 +1323,35 @@ func _input(event: InputEvent) -> void:
 				_space_pan_active = false
 			get_viewport().set_input_as_handled()
 			return
-	# 捏合/滚动手势分支必须与上面的 Key 分支平级——
-	# 曾误写成 elif 挂在 `if event is InputEventKey` 内，手势事件永远不可能是 Key，整段成为死代码。
+	if event is InputEventGesture:
+		_handle_map_zoom(event)
+
+
+## 战场、地图预览和城镇共用倍率与缓动。跟随时保持角色焦点，手动浏览时锚定光标。
+func _handle_map_zoom(event: InputEvent, follow_focus := false) -> void:
+	var factor: float
 	if event is InputEventMagnifyGesture:
-		var g := event as InputEventMagnifyGesture
-		if battle_ui.is_over_ui(g.position):
+		if event.factor <= 0.0 or not is_finite(event.factor):
 			return
-		var factor := clampf(1.0 / g.factor, 0.5, 2.0)
-		board.zoom_by(factor, g.position, get_viewport().get_visible_rect().size)
-		get_viewport().set_input_as_handled()
-		return
-	if event is InputEventPanGesture:
-		var g := event as InputEventPanGesture
-		if battle_ui.is_over_ui(g.position):
+		factor = clampf(1.0 / event.factor, 0.5, 2.0)
+	elif event is InputEventPanGesture:
+		if absf(event.delta.y) <= absf(event.delta.x):
 			return
-		if absf(g.delta.y) > absf(g.delta.x):
-			var factor := clampf(1.0 + g.delta.y * 0.08, 0.75, 1.25)
-			board.zoom_by(factor, g.position, get_viewport().get_visible_rect().size)
-			get_viewport().set_input_as_handled()
+		factor = clampf(1.0 + event.delta.y * 0.08, 0.75, 1.25)
+	elif event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_WHEEL_UP:
+				factor = 0.9
+			MOUSE_BUTTON_WHEEL_DOWN:
+				factor = 1.1
+			_:
+				return
+	else:
 		return
+	if battle_ui != null and battle_ui.is_over_ui(event.position):
+		return
+	board.zoom_by(factor, Vector2.INF if follow_focus else event.position, get_viewport_rect().size)
+	get_viewport().set_input_as_handled()
 
 
 # ============================================================
@@ -1399,14 +1409,14 @@ func _handle_input_while_animating(event: InputEvent) -> void:
 
 
 func _handle_studio_preview_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
+	if event is InputEventGesture:
+		_handle_map_zoom(event)
+	elif event is InputEventMouseButton:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT, MOUSE_BUTTON_MIDDLE:
 				_handle_middle_click(event)
-			MOUSE_BUTTON_WHEEL_UP:
-				_handle_wheel_zoom(event, 0.9)
-			MOUSE_BUTTON_WHEEL_DOWN:
-				_handle_wheel_zoom(event, 1.1)
+			MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
+				_handle_map_zoom(event)
 	elif event is InputEventMouseMotion and _panning:
 		board.pan(event.relative.x, event.relative.y, event.position - event.relative)
 	elif event is InputEventKey and event.pressed and not event.echo:
@@ -1509,21 +1519,14 @@ func _camera_relative_direction(direction: Vector2i) -> Vector2i:
 
 func _handle_mouse_button_input(mb: InputEventMouseButton) -> void:
 	match mb.button_index:
-		MOUSE_BUTTON_WHEEL_UP:
-			_handle_wheel_zoom(mb, 0.9)
-		MOUSE_BUTTON_WHEEL_DOWN:
-			_handle_wheel_zoom(mb, 1.1)
+		MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
+			_handle_map_zoom(mb)
 		MOUSE_BUTTON_LEFT:
 			_handle_left_click(mb)
 		MOUSE_BUTTON_RIGHT:
 			_handle_right_click(mb)
 		MOUSE_BUTTON_MIDDLE:
 			_handle_middle_click(mb)
-
-
-func _handle_wheel_zoom(mb: InputEventMouseButton, factor: float) -> void:
-	if mb.pressed:
-		board.zoom_by(factor, mb.position, get_viewport().get_visible_rect().size)
 
 
 ## 左键：按下（B2）进入平移；释放时非空格平移/非拖拽视为选格点击。

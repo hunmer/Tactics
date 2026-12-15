@@ -125,10 +125,35 @@ func _check_projection(town: Node) -> bool:
 			return false
 	key.echo = false
 	key.keycode = KEY_V
+	var actor: UnitSprite3D = town.actor
+	actor.set_pose(CharacterSheet.POSE_RUN, Vector3.RIGHT)
+	actor._process(0.0)
+	var diagonal := actor.portrait.texture
 	root.push_input(key, true)
 	key.echo = true
 	root.push_input(key, true)
 	var ok: bool = camera.projection == Camera3D.PROJECTION_PERSPECTIVE and "透视" in town._hint.text
+	actor._process(0.0)
+	var animation_ok := _check_run_frame(actor, FreeCharacterSheet.RUN_LEFT_ROW, true)
+	var first_frame := actor.portrait.texture
+	actor._process(0.15)
+	animation_ok = animation_ok and actor.portrait.texture != first_frame
+	var rows := [FreeCharacterSheet.RUN_LEFT_ROW, FreeCharacterSheet.RUN_DOWN_ROW,
+			FreeCharacterSheet.RUN_LEFT_ROW, FreeCharacterSheet.RUN_UP_ROW]
+	var idle := [CharacterSheet.FRAME_SIDE, CharacterSheet.FRAME_FRONT,
+			CharacterSheet.FRAME_SIDE, CharacterSheet.FRAME_BACK]
+	for i in 4:
+		camera.snap_to_angle(i * 90.0)
+		actor._process(0.0)
+		animation_ok = animation_ok and _check_run_frame(actor, rows[i], i == 0)
+		actor.set_pose(CharacterSheet.POSE_IDLE)
+		var standing := CharacterSheet.character_frame(actor._character_id, idle[i])
+		animation_ok = animation_ok and actor.portrait.texture == standing and actor.portrait.flip_h == (i == 0)
+		actor._process(0.15)
+		animation_ok = animation_ok and actor.portrait.texture != standing
+		actor.set_pose(CharacterSheet.POSE_RUN)
+	camera.snap_to_angle(rad_to_deg(yaw))
+	actor._process(0.0)
 	ok = ok and camera.focus_position == focus and not town._follow_actor
 	var start: Vector2 = town.renderer.top_center_for(5, 1)
 	var drag := Vector2(-42, 59)
@@ -142,12 +167,36 @@ func _check_projection(town: Node) -> bool:
 	ok = ok and town._route.size() == 4
 	key.echo = false
 	root.push_input(key, true)
+	actor._process(0.0)
+	animation_ok = animation_ok and actor.portrait.texture == diagonal and actor._diagonal_clip.y > 0
+	actor.set_pose(CharacterSheet.POSE_IDLE)
+	var idle_diagonal := actor.portrait.texture
+	camera.toggle_map_projection()
+	actor._process(0.0)
+	var side := CharacterSheet.character_frame(actor._character_id, CharacterSheet.FRAME_SIDE)
+	animation_ok = animation_ok and actor.portrait.texture == side and actor.portrait.flip_h
+	camera.snap_to_angle(180.0)
+	actor._process(0.0)
+	animation_ok = animation_ok and actor.portrait.texture == side and not actor.portrait.flip_h
+	camera.snap_to_angle(rad_to_deg(yaw))
+	actor._process(0.0)
+	camera.toggle_map_projection()
+	actor._process(0.0)
+	animation_ok = animation_ok and actor.portrait.texture == idle_diagonal
 	ok = ok and camera.projection == Camera3D.PROJECTION_ORTHOGONAL and "正交" in town._hint.text
 	ok = ok and camera.global_transform.is_equal_approx(original) and town._route.size() == 4
 	town.cancel_route()
 	if not ok:
 		push_error("V 切换应保留拖拽焦点、逐层拾取和寻路，忽略重复按键并还原正交视角")
-	return ok
+	if not animation_ok:
+		push_error("移动与待机应保持同一朝向，旋转或切换投影时同步更新透视四向与正交斜向动画")
+	return ok and animation_ok
+
+
+func _check_run_frame(actor: UnitSprite3D, row: int, flip: bool) -> bool:
+	var frame := actor.portrait.texture as AtlasTexture
+	return frame != null and frame.region.position.y == row * FreeCharacterSheet.FRAME_HEIGHT \
+			and actor.portrait.flip_h == flip
 
 
 func _check_pan(town: Node) -> bool:
@@ -173,7 +222,32 @@ func _check_pan(town: Node) -> bool:
 	await process_frame
 	await process_frame
 	var after: Vector2 = town.renderer.top_center_for(2, 1)
-	return after.distance_to(motion.position) < 1.0 and town._route.is_empty() and not town.moving
+	if after.distance_to(motion.position) >= 1.0 or not town._route.is_empty() or town.moving:
+		return false
+	var board: IsoBoard = town.board
+	var initial: float = board.camera.zoom
+	var pinch := InputEventMagnifyGesture.new()
+	pinch.factor = 1.25
+	motion.button_mask = 0
+	motion.position = town.get_node("EnvironmentControls").get_global_rect().get_center()
+	root.push_input(motion, true)
+	pinch.position = motion.position
+	root.push_input(pinch, true)
+	if not is_equal_approx(board._target_zoom, initial):
+		push_error("环境面板上的手势不应缩放地图")
+		return false
+	motion.position = after
+	root.push_input(motion, true)
+	pinch.position = after
+	root.push_input(pinch, true)
+	board._process(2.0)
+	if not is_equal_approx(board.camera.zoom, initial * 1.25) or town.renderer.top_center_for(2, 1).distance_to(after) > 0.1:
+		push_error("平移后缩放应保持光标所在位置")
+		return false
+	pinch.factor = 0.8
+	root.push_input(pinch, true)
+	board._process(2.0)
+	return is_equal_approx(board.camera.zoom, initial)
 
 
 func _check_shortcuts(town: Node, main: Node, bgm: AudioStreamPlayer) -> bool:

@@ -14,8 +14,8 @@ const SHEET_DIR_KEY := "characters/story_cast"
 const FRAME_WIDTH := 64
 const FRAME_HEIGHT := 64
 const RUN_DOWN_ROW := 7
-const RUN_UP_ROW := 8
-const RUN_LEFT_ROW := 9
+const RUN_LEFT_ROW := 8
+const RUN_UP_ROW := 9
 const IDLE_FRONT_ROW := 10
 
 static var _manifest_cache: Dictionary = {}

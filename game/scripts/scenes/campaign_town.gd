@@ -299,6 +299,13 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or _talking or (input_blocked.is_valid() and input_blocked.call()):
 		_reset_pan()
 		return
+	if event is InputEventGesture or (event is InputEventMouseButton and event.ctrl_pressed \
+			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]):
+		# 环境滑条和快捷按钮优先接收各自的滚动输入。
+		var hovered := get_viewport().gui_get_hovered_control()
+		if hovered == null or not is_ancestor_of(hovered):
+			_handle_map_zoom(event, _follow_actor)
+		return
 	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F] and event.pressed and not event.echo \
 			and not event.is_command_or_control_pressed() and not event.alt_pressed:
 		if event.keycode == KEY_F:
@@ -449,7 +456,7 @@ func _update_hint() -> void:
 			break
 	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
 	var view := "透视" if board.camera.map_perspective else "正交"
-	_hint.text = "  %s    ·    点击 / WASD 移动  ·  Shift 奔跑    ·    空格 + 左键拖拽    ·    Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
+	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
 	_hint.text += "  ·  F 队伍跟随（%s）" % ("无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关"))
 
 

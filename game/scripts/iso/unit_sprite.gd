@@ -10,6 +10,7 @@ const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const BattleSky = preload("res://scripts/iso/battle_sky.gd")
 const Sheet = preload("res://scripts/characters/free_character_sheet.gd")
 const Animator = preload("res://scripts/characters/free_character_animator.gd")
+const YAW_EPSILON := 0.001
 const SHORT_ATTACK_TIMELINE := [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5]
 
 var unit: Dictionary
@@ -57,6 +58,7 @@ var _studio_loop_elapsed := 0.0
 var _pose: StringName = CharacterSheet.POSE_IDLE
 var _has_diagonal_atlas := false
 var _diagonal_clip := Vector3i.ZERO
+var _idle_frames: SpriteFrames
 var _pose_elapsed := 0.0
 const STEP_SECONDS := 0.18
 var strolling := false
@@ -65,6 +67,7 @@ var _diagonal_cell := -1
 # 世界空间朝向（水平），由相机投影解析成屏幕朝向。
 var _facing_world := Vector3(0.0, 0.0, 1.0)
 var _last_camera_yaw := 1.0e20
+var _last_map_perspective := false
 # 头顶状态图标行（buff/debuff → StatusIcons 图标 + 剩余回合数字）。
 var _status_badges: UnitStatusBadges = null
 
@@ -352,6 +355,9 @@ func _process(delta: float) -> void:
 	if _diagonal_clip.y > 0:
 		_pose_elapsed += pose_delta
 		_apply_diagonal_frame()
+	elif _idle_frames != null:
+		_pose_elapsed += pose_delta
+		_apply_idle_frame()
 	elif _pose == CharacterSheet.POSE_RUN:
 		if _animator != null:
 			if _animator.advance(pose_delta):
@@ -455,15 +461,19 @@ func hit_test_screen(screen_pos: Vector2) -> bool:
 	return Rect2(Vector2(feet.x - half_width, head.y), Vector2(half_width * 2.0, height + 4.0)).has_point(screen_pos)
 
 
-## 相机旋转后按同一世界朝向重选屏幕方向。
+## 切换投影时即使相机没有旋转，也要重选移动和待机动画。
 func _track_camera_yaw() -> void:
-	if _animator == null or (not _has_diagonal_atlas and _pose != CharacterSheet.POSE_IDLE):
+	if _animator == null:
+		return
+	var locomotion := _pose == CharacterSheet.POSE_RUN or _pose == CharacterSheet.POSE_IDLE
+	if not _has_diagonal_atlas and not locomotion:
 		return
 	var camera := _active_camera()
 	if camera == null:
 		return
 	var yaw: float = camera.rotation.y
-	if absf(yaw - _last_camera_yaw) < 0.001:
+	var projection_changed: bool = locomotion and _last_map_perspective != (camera.get(&"map_perspective") == true)
+	if absf(yaw - _last_camera_yaw) < YAW_EPSILON and not projection_changed:
 		return
 	_last_camera_yaw = yaw
 	_refresh_pose_texture()
@@ -644,7 +654,7 @@ func set_facing_world(facing_dir: Vector3) -> void:
 	_facing_world = flat.normalized()
 	_refresh_pose_texture()
 
-## 站立、跑步、受击和倒地优先使用双斜向动画。
+## 透视地图移动与待机使用同一四向朝向，其余姿态优先使用双斜向动画。
 ## facing_dir 为世界空间水平朝向；省略时保持当前 _facing_world。
 func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 	if facing_dir != Vector3.INF:
@@ -710,6 +720,7 @@ func _apply_attack_frame() -> bool:
 
 
 func _refresh_pose_texture() -> void:
+	_idle_frames = null
 	if _pose == CharacterSheet.POSE_ATTACK and _apply_attack_frame():
 		_diagonal_clip = Vector3i.ZERO
 		_diagonal_cell = -1
@@ -727,7 +738,16 @@ func _refresh_pose_texture() -> void:
 			_apply_studio_pose_frame()
 		return
 	var visual_facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
-	var delta := CharacterSheet.facing_screen_delta(_active_camera(), global_position, visual_facing)
+	var camera := _active_camera()
+	_last_map_perspective = camera != null and camera.get(&"map_perspective") == true
+	var delta: Vector2
+	if _last_map_perspective and (_pose == CharacterSheet.POSE_RUN or _pose == CharacterSheet.POSE_IDLE):
+		# 只按水平视角取四向，避免角色偏离画面中心后透视投影改变朝向。
+		# 45° 分界沿用未旋转的按键方向，留出相机缓动的角度误差。
+		var facing := Vector2(visual_facing.x, visual_facing.z).rotated(camera.rotation.y - YAW_EPSILON)
+		delta = Vector2(facing.x, 0.0) if absf(facing.x) > absf(facing.y) else Vector2(0.0, facing.y)
+	else:
+		delta = CharacterSheet.facing_screen_delta(camera, global_position, visual_facing)
 	if _has_diagonal_atlas:
 		var clip_direction := delta
 		# 横向对峙使用朝镜头的斜向待机，左右仍按原朝向镜像。
@@ -748,7 +768,17 @@ func _refresh_pose_texture() -> void:
 	var resolved := CharacterSheet.resolve_pose(_pose, delta)
 	var frame: int = resolved[&"frame"]
 	portrait.flip_h = resolved[&"flip"]
+	if _last_map_perspective and _pose == CharacterSheet.POSE_IDLE:
+		_idle_frames = Sheet.idle_frames(_character_id, CharacterSheet.POSE_CELLS[frame].y)
+		if _idle_frames != null:
+			_apply_idle_frame()
+			return
 	portrait.texture = CharacterSheet.character_frame(_character_id, frame)
+
+
+func _apply_idle_frame() -> void:
+	var index := int(_pose_elapsed * _idle_frames.get_animation_speed(&"idle")) % _idle_frames.get_frame_count(&"idle")
+	portrait.texture = _idle_frames.get_frame_texture(&"idle", index)
 
 
 func _apply_diagonal_frame() -> void:

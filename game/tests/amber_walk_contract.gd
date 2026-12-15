@@ -83,6 +83,7 @@ func _check_town_side(chapter: Dictionary) -> void:
 	root.add_child(town)
 	var camera: Camera3D = town.board.camera
 	var original: float = camera.yaw_radians
+	_check_town_zoom(town)
 	var key := InputEventKey.new()
 	key.pressed = true
 	for code in [KEY_V, KEY_Z, KEY_X, KEY_V]:
@@ -96,9 +97,49 @@ func _check_town_side(chapter: Dictionary) -> void:
 			check(absf(angle_difference(camera.yaw_radians, expected)) < 0.001, "街景侧视与手动旋转")
 		if code == KEY_V and camera.map_perspective:
 			check(camera.street_view and town._camera_relative_direction(Vector2i.RIGHT) == Vector2i.UP, "主阶在画面中朝右")
+			_check_town_zoom(town)
 			_check_town_stairs(town)
 	check(not camera.map_perspective and is_equal_approx(camera.yaw_radians, original), "返回原正交方向")
 	town.free()
+
+
+func _check_town_zoom(town: Node) -> void:
+	var board: IsoBoard = town.board
+	var camera := board.camera
+	var focus: Vector3 = camera.focus_position
+	var start: float = camera.zoom
+	var anchor := root.get_visible_rect().size * 0.6
+	var wheel := InputEventMouseButton.new()
+	wheel.position = anchor
+	wheel.ctrl_pressed = true
+	wheel.pressed = true
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	root.push_input(wheel, true)
+	board._process(0.05)
+	check(camera.zoom > start and camera.zoom < start / 0.9, "Ctrl + 滚轮向上平滑放大")
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	root.push_input(wheel, true)
+	check(is_equal_approx(board._target_zoom, start / 0.9 / 1.1), "Ctrl + 滚轮向下缩小一次")
+	var scroll := InputEventPanGesture.new()
+	scroll.position = anchor
+	scroll.delta = Vector2.DOWN
+	root.push_input(scroll, true)
+	check(board._target_zoom < start, "触摸板双指向下滚动缩小")
+	var pinch := InputEventMagnifyGesture.new()
+	pinch.position = anchor
+	for scale in [2.0, 0.5]:
+		pinch.factor = scale
+		for i in 4:
+			root.push_input(pinch, true)
+		board._process(2.0)
+		var limit := IsoBoard.ZOOM_MAX if scale > 1.0 else IsoBoard.ZOOM_MIN
+		check(is_equal_approx(camera.zoom, limit), "双指缩放达到倍率边界 %s" % limit)
+		check(camera.focus_position == focus and town._follow_actor, "跟随缩放不拖走角色焦点")
+	pinch.factor = 2.0
+	root.push_input(pinch, true)
+	root.push_input(pinch, true)
+	board._process(2.0)
+	check(is_equal_approx(camera.zoom, start), "恢复城镇默认倍率")
 
 
 func _check_town_stairs(town: Node) -> void:
