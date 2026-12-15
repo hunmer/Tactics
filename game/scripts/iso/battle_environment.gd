@@ -44,7 +44,10 @@ func _advance_sky(delta: float) -> void:
 	air.advance(delta, elapsed, _grid_size, wind, night, _overcast())
 	if sky != null:
 		air.sync(valley)
-	# 全阴或夜晚只更新远景。首次熄灭仍要清掉接收材质的旧影。
+	if layers.has("Glints"):
+		# 波纹随风场的累计位移平移，风速变化或入夜时都不重置相位。
+		layers.Glints.material_override.set_shader_parameter("flow", Vector3(air.travel.x, air.travel.y, elapsed))
+	# 全阴或夜晚不再重复上传阴影。首次熄灭仍要清掉接收材质的旧影。
 	if air.light == 0.0 and previous_light == 0.0:
 		return
 	for texture in grounds:
@@ -225,6 +228,7 @@ func populate(renderer: Node) -> void:
 	var dust: Array[Vector3] = []
 	var clearings := {}
 	var water: Array[Vector3] = []
+	var banks := PackedByteArray()
 	var puddles: Array[Vector3] = []
 	var fireflies: Array[Vector3] = []
 	var grains: Array[Vector3] = []
@@ -249,7 +253,10 @@ func populate(renderer: Node) -> void:
 		if kind in [&"plain", &"grass", &"forest", &"village"]:
 			_puddle_heights[cell] = top.y
 			puddles.append(top + Vector3.UP * 0.003)
+		var shore := 0
 		for block in blocks:
+			if kind == &"water" and block.get("water_part") == &"surface":
+				shore = block.get("shore_edges", 0)
 			if block.has("canopy") and block.get("shed_leaves", true):
 				var height: float = -block.render_offset.y * 1.65 / Iso.TILE_PIXELS
 				var crown := top + Vector3.UP * maxf(0.5, height)
@@ -264,6 +271,7 @@ func populate(renderer: Node) -> void:
 			clearings[cell] = top.y
 		if kind == &"water":
 			water.append(top - Vector3.UP * (Iso.LEVEL_HEIGHT * 0.5 - 0.008))
+			banks.append(shore)
 		if kind in [&"forest", &"grass"] and (cell.x + cell.y) % 2 == 0:
 			fireflies.append(top)
 		elif kind in [&"sand", &"snow"]:
@@ -281,6 +289,15 @@ func populate(renderer: Node) -> void:
 	batch("Dust", dust, Vector2.ONE * 0.028, preload("res://shaders/battle_dust.gdshader"))
 	_build_sunbeams(clearings)
 	batch("Glints", water, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_glints.gdshader"))
+	if layers.has("Glints"):
+		var surface: MultiMesh = layers.Glints.multimesh
+		for i in banks.size():
+			surface.set_instance_custom_data(i, _shore_flags(banks[i]))
+		var glints: ShaderMaterial = layers.Glints.material_override
+		# 透明水面按地形分块绘制，固定叠在它上方，避免转向时各块的波光忽明忽暗。
+		glints.render_priority = 1
+		glints.set_shader_parameter("wave_map", PuddleMap.texture())
+		glints.set_shader_parameter("flash", _flash.y)
 	batch("Puddles", puddles, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_puddles.gdshader"))
 	if layers.has("Puddles"):
 		layers.Puddles.visible = wetness > 0.0
@@ -293,6 +310,11 @@ func populate(renderer: Node) -> void:
 
 	set_weather(weather)
 	_advance_sky(0.0)
+
+
+## 复用水柱的四邻掩码。按世界 -X、-Z、+X、+Z 排列，旋转镜头不换岸。
+static func _shore_flags(mask: int) -> Color:
+	return Color(mask & 1, (mask >> 1) & 1, (mask >> 2) & 1, (mask >> 3) & 1)
 
 
 ## 相邻八格同高才允许光斑跨格。岸边或台阶收进本格的内切圆。
@@ -367,7 +389,7 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 	layer.name = label
 	var mesh := MultiMesh.new()
 	mesh.transform_format = MultiMesh.TRANSFORM_3D
-	mesh.use_custom_data = label in ["Grass", "Weather", "Rays"]
+	mesh.use_custom_data = label in ["Grass", "Weather", "Rays", "Glints"]
 	if label == "Weather":
 		mesh.mesh = _layered_quads([0.0, 0.5, 1.0])
 	elif label == "Rays":
@@ -661,6 +683,8 @@ func _set_flash(value: Vector2) -> void:
 	valley.set_shader_parameter("lightning", value)
 	if layers.has("Puddles"):
 		layers.Puddles.material_override.set_shader_parameter("flash", value.y)
+	if layers.has("Glints"):
+		layers.Glints.material_override.set_shader_parameter("flash", value.y)
 
 
 ## 每两波阵雨只在一处强降雨峰值附近闪一次。按时间跨点触发，重建不重播。

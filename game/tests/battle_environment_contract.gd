@@ -205,10 +205,15 @@ func _check_weather_audio(renderer: Node) -> void:
 	field.advance(4.1)
 	check(sound.rain.playing and sound.rain.stream.loop and sound.rain.volume_linear > quiet, "雨势增强时循环声变响")
 	check(field._flash.y > 0.8 and not sound.thunder.playing, "先闪电、后雷声")
+	var phase: Vector3 = field.layers.Glints.material_override.get_shader_parameter("flow")
 	renderer.rebuild_all()
 	check(is_equal_approx(field.layers.Puddles.material_override.get_shader_parameter("flash"), field._flash.y), "重建保留水中闪光")
+	var surface: ShaderMaterial = field.layers.Glints.material_override
+	check(surface.get_shader_parameter("flow") == phase and is_equal_approx(surface.get_shader_parameter("flash"), field._flash.y),
+		"地形重建保留河面波纹相位和闪电反光")
 	field.set_weather("snow")
 	check(field._flash == Vector2.ZERO and field.weather_material.get_shader_parameter("lightning") == Vector2.ZERO, "切雪立即撤销闪光")
+	check(surface.get_shader_parameter("flash") == 0.0, "切雪撤销河面闪光")
 	field.advance(0.1)
 	check(sound.rain.playing and sound.winter.playing and sound.winter.stream.loop, "雨雪交叉淡化")
 	field.advance(1.5)
@@ -412,7 +417,12 @@ func _check_sky(battle: Node) -> void:
 	battle.set_lighting_cycle_progress(0.0)
 	field.advance(1.2)
 	check(air.light == 0.0 and ground.get_shader_parameter("flock").w == 0.0, "入夜关闭直射投影")
+	var stream: ShaderMaterial = field.layers.Glints.material_override
+	var flow: Vector3 = stream.get_shader_parameter("flow")
 	field.advance(0.5)
+	var after: Vector3 = stream.get_shader_parameter("flow")
+	check(is_equal_approx(after.z - flow.z, 0.5) and Vector2(after.x, after.y).is_equal_approx(air.travel),
+		"夜间停止日光投影后水流和风纹继续推进")
 	for material: ShaderMaterial in receivers:
 		check(material.get_shader_parameter("flock").w == 0.0, "夜间无残留投影")
 	battle.set_lighting_cycle_progress(0.5)
@@ -576,6 +586,13 @@ func _run() -> void:
 	check(field.focus_material.get_shader_parameter("max_blur_lod") > wide, "近景加深移轴虚化")
 	check(renderer.atmosphere.layers.Rays.multimesh.instance_count == 1, "林间斜光")
 	check(renderer.atmosphere.layers.Glints.multimesh.instance_count == 1, "仅水面生成波光")
+	var water_layer: MultiMeshInstance3D = renderer.atmosphere.layers.Glints
+	check(water_layer.multimesh.use_custom_data and water_layer.material_override.render_priority > 0,
+		"岸线随水面批次传入，波光固定绘制在透明水面上方")
+	check(water_layer.material_override.get_shader_parameter("wave_map") == Field.PuddleMap.texture(),
+		"波纹复用水洼高度图")
+	check(Field._shore_flags(0) == Color(0, 0, 0, 0) and Field._shore_flags(5) == Color(1, 0, 1, 0)
+		and Field._shore_flags(10) == Color(0, 1, 0, 1), "只在陆地接壤的方向生成岸浪")
 	camera.presentation_distance = 64.0
 	var rig := preload("res://scripts/battle/immersive_camera.gd").new()
 	root.add_child(rig)
