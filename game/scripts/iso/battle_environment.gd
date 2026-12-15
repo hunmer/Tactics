@@ -18,6 +18,7 @@ func advance(delta: float) -> void:
 	var gust := 0.85 + 0.28 * sin(elapsed * 0.79) + 0.12 * sin(elapsed * 1.93)
 	wind = direction.normalized() * maxf(strength, 0.0) * (gust + pulse.z * 0.65)
 	_advance_clippings()
+	_advance_tracks()
 	for material in materials:
 		material.set_shader_parameter("wind", wind)
 
@@ -160,6 +161,8 @@ static func choose_landscape(counts: Dictionary, total: int, requested: String) 
 
 func populate(renderer: Node) -> void:
 	_clippings.clear()
+	_tracks.clear()
+	_next_foot.clear()
 	_step_distance.clear()
 	_step_surfaces.clear()
 	_terrain = renderer._terrain_3d
@@ -490,6 +493,7 @@ func track_movement(delta: float) -> void:
 		if not is_instance_valid(units[id]) or not units[id].is_visible_in_tree():
 			previous.erase(id)
 			_step_distance.erase(id)
+			_next_foot.erase(id)
 			continue
 		var unit: Node3D = units[id]
 		var pos := unit.global_position
@@ -522,12 +526,13 @@ func track_movement(delta: float) -> void:
 						strongest = weight
 						closest = patch
 		# 普通跑步约 3.93 世界单位/秒，慢走约 1.09；演出位移不按跑步处理。
-		if start != pos and delta > 0.0 and travel >= 2.0 * delta:
-			if unit is UnitSprite3D and (unit.strolling or unit.get_pose() != CharacterSheet.POSE_RUN):
+		if start != pos and delta > 0.0:
+			if unit is UnitSprite3D and unit.get_pose() != CharacterSheet.POSE_RUN:
 				continue
+			var running: bool = travel >= 2.0 * delta and not (unit is UnitSprite3D and unit.strolling)
 			# 按路径长度限频，转弯或折返时也能踩出下一步。
 			var distance := float(_step_distance.get(id, STEP_SPACING)) + travel
-			if distance >= STEP_SPACING and _emit_step(unit, last, start, pos, closest):
+			if distance >= STEP_SPACING and _emit_step(id, last, start, pos, closest, running):
 				distance = 0.0
 			_step_distance[id] = distance
 	for patch: GrassPatch in _pressed.keys():
@@ -538,7 +543,8 @@ func track_movement(delta: float) -> void:
 			_pressed.erase(patch)
 
 
-func _emit_step(unit: Node3D, cell: Vector2i, start: Vector3, pos: Vector3, closest: GrassPatch) -> bool:
+func _emit_step(id: Variant, cell: Vector2i, start: Vector3, pos: Vector3, closest: GrassPatch, running: bool) -> bool:
+	var unit: Node3D = units[id]
 	var flying: bool = unit is UnitSprite3D and unit.unit.get("moveType") == &"flying"
 	var forward := Vector3(pos.x - start.x, 0, pos.z - start.z).normalized()
 	if _step_surfaces.has(cell):
@@ -546,6 +552,8 @@ func _emit_step(unit: Node3D, cell: Vector2i, start: Vector3, pos: Vector3, clos
 		if absf(pos.y - surface.height) > Iso.LEVEL_HEIGHT * 0.55:
 			return false
 		if surface.kind == &"water":
+			if not running:
+				return false
 			# 水面渲染器负责实际水位与波纹回收。靠岸时限制半径，避免涟漪爬上陆地。
 			var offset := Iso.world_to_grid_position(pos) - Vector2(cell)
 			var margin := 0.5 - maxf(absf(offset.x), absf(offset.y))
@@ -554,12 +562,69 @@ func _emit_step(unit: Node3D, cell: Vector2i, start: Vector3, pos: Vector3, clos
 			_terrain.spawn_water_ripple(cell, offset, &"step", 0.48 if flying else 0.92, minf(14.0, margin * Iso.TILE_PIXELS))
 			return true
 		if not flying:
-			_scatter(Vector3(pos.x, surface.height, pos.z), forward, surface.kind)
+			var ground := Vector3(pos.x, surface.height, pos.z)
+			_leave_track(id, cell, ground, forward, surface.kind)
+			if running:
+				_scatter(ground, forward, surface.kind)
 			return true
-	elif closest != null and not flying:
+	elif closest != null and not flying and running:
 		_scatter(closest.anchor, forward)
 		return true
 	return false
+
+
+## 雪地、沙地共用一批鞋印。按角色交替落脚，按各自的寿命淡出。
+const MAX_TRACKS := 64
+const SOLE_SIZE := Vector2(0.115, 0.215)
+var _tracks: Array[Dictionary] = []
+var _next_foot := {}
+
+
+func _leave_track(id: Variant, cell: Vector2i, ground: Vector3, forward: Vector3, kind: StringName) -> void:
+	var foot := float(_next_foot.get(id, 1.0))
+	_next_foot[id] = -foot
+	var right := forward.cross(Vector3.UP)
+	var center := ground + right * foot * 0.072
+	# 根据鞋印旋转后的半宽、半长将四角限制在当前格的顶面。
+	var extent := (right.abs() * SOLE_SIZE.x + forward.abs() * SOLE_SIZE.y) * 0.5
+	var tile := Iso.grid_to_world(cell)
+	var limit := Vector3.ONE * (Iso.GRID_STEP * 0.5) - extent
+	center.x = clampf(center.x, tile.x - limit.x, tile.x + limit.x)
+	center.z = clampf(center.z, tile.z - limit.z, tile.z + limit.z)
+	center.y += 0.005
+	if _tracks.size() >= MAX_TRACKS:
+		_tracks.pop_front()
+	_tracks.append({
+		"transform": Transform3D(Basis(right, forward, Vector3.UP), center),
+		"birth": elapsed, "life": 5.0 if kind == &"snow" else 2.7,
+		"color": Color("466584") if kind == &"snow" else Color("764526"),
+	})
+
+
+func _advance_tracks() -> void:
+	if _tracks.is_empty():
+		return
+	if not layers.has("Tracks"):
+		var quad := QuadMesh.new()
+		quad.size = SOLE_SIZE
+		var material := ShaderMaterial.new()
+		material.shader = preload("res://shaders/battle_footprint.gdshader")
+		quad.material = material
+		_effect_mesh("Tracks", quad, MAX_TRACKS)
+	var mesh: MultiMesh = layers.Tracks.multimesh
+	var count := 0
+	for track in _tracks:
+		var progress: float = (elapsed - track.birth) / track.life
+		if progress >= 1.0:
+			continue
+		var tint: Color = track.color
+		tint.a = 0.55 * (1.0 - smoothstep(0.20, 1.0, progress))
+		mesh.set_instance_transform(count, track.transform)
+		mesh.set_instance_color(count, tint)
+		_tracks[count] = track
+		count += 1
+	_tracks.resize(count)
+	mesh.visible_instance_count = count
 
 
 ## 草屑、沙粒和雪粉共用一个限量批次，沿脚步反方向抛出。
@@ -581,18 +646,22 @@ func _clipping_mesh() -> MultiMesh:
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
 	blade.material = material
+	return _effect_mesh("Clippings", blade, MAX_CLIPPINGS)
+
+
+func _effect_mesh(label: String, shape: Mesh, capacity: int) -> MultiMesh:
 	var mesh := MultiMesh.new()
 	mesh.transform_format = MultiMesh.TRANSFORM_3D
 	mesh.use_colors = true
-	mesh.mesh = blade
-	mesh.instance_count = MAX_CLIPPINGS
+	mesh.mesh = shape
+	mesh.instance_count = capacity
 	mesh.visible_instance_count = 0
 	var layer := MultiMeshInstance3D.new()
-	layer.name = "Clippings"
+	layer.name = label
 	layer.multimesh = mesh
 	layer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(layer)
-	layers.Clippings = layer
+	layers[label] = layer
 	return mesh
 
 

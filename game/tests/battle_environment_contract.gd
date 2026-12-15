@@ -30,11 +30,15 @@ func _check_surface_steps(renderer: Node) -> void:
 	runner.position = snow
 	field.advance(0.05)
 	check(field._clippings.size() == 5 and field._clippings[0].kind == &"snow", "踏雪扬起白色雪粉")
+	check(field._tracks.size() == 1 and field.layers.Tracks.multimesh.visible_instance_count == 1, "雪面落印")
+	var first: Transform3D = field._tracks[0].transform
+	check(first.origin.z > 0 and is_equal_approx(first.origin.y, snow.y + 0.005), "右脚贴合雪面")
 	var lift: float = field._clippings[0].velocity.y
 	runner.position.x += Field.Iso.GRID_STEP
 	field.advance(0.18)
 	check(field._clippings.size() == 10 and field._clippings.back().kind == &"sand", "跨地形保留雪粉并扬沙")
 	check(field._clippings[5].velocity.y < lift, "沙尘比雪粉贴地")
+	check(field._tracks.size() == 2 and field._tracks[1].transform.origin.z < 0, "跨地形左右脚交替")
 	field.advance(0.5)
 	check(field._clippings.is_empty(), "沙雪颗粒消退")
 	runner.position.x += Field.Iso.GRID_STEP
@@ -54,6 +58,28 @@ func _check_surface_steps(renderer: Node) -> void:
 	runner.position = snow
 	field.advance(0.05)
 	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "瞬移不触发地形脚步")
+	check(field._tracks.size() == 2, "水面、飞行和瞬移不留脚印")
+	field.advance(2.0)
+	check(field._tracks.size() == 1 and field._tracks[0].transform == first, "沙地足迹先消退")
+	field.advance(2.0)
+	check(field._tracks.is_empty() and field.layers.Tracks.multimesh.visible_instance_count == 0, "雪地足迹完全回收")
+	runner.unit.moveType = &"foot"
+	runner.strolling = true
+	runner.position.z += 0.32
+	field.advance(0.3)
+	check(field._tracks.size() == 1 and field._clippings.is_empty(), "慢走留痕而不扬雪")
+	var turn: Transform3D = field._tracks[0].transform
+	check(turn.basis.y == Vector3.BACK and turn.origin.z + Field.SOLE_SIZE.y * 0.5 <= Field.Iso.GRID_STEP * 0.5 + 0.0001,
+		"转向后鞋尖顺着行进方向且不越出地块")
+	field._leave_track("second", Vector2i.ZERO, snow, Vector3.RIGHT, &"snow")
+	check(field._tracks.back().transform.origin.z > 0, "不同角色各自交替落脚")
+	for i in Field.MAX_TRACKS:
+		field._leave_track("second", Vector2i.ZERO, snow, Vector3.RIGHT, &"snow")
+	field.advance(0.01)
+	check(field._tracks.size() == Field.MAX_TRACKS and field.layers.Tracks.multimesh.visible_instance_count == Field.MAX_TRACKS,
+		"超出脚印预算时复用批次")
+	renderer.rebuild_all()
+	check(field._tracks.is_empty() and not field.layers.has("Tracks"), "重建清理脚印")
 	runner.free()
 
 
