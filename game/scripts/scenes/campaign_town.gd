@@ -27,10 +27,18 @@ const TRACKS := {
 	"": "地图原曲",
 }
 
+const PARTY_LIMIT := 5
+const FOLLOW_RATE := 40.0
+const FOLLOW_EPSILON := 0.001 # 世界单位，放大后仍小于一个像素。
+var party_roster: Array = []
+var _party_enabled := false
+var _followers: Array[UnitSprite3D] = []
+
 var studio_preview := false
 var dialogue_mount: Callable
 var input_blocked: Callable
 var _follow_actor := true
+var _follow_velocity := Vector3.ZERO
 var _homes := {}
 var _portrait_origins := {}
 var _waits := {}
@@ -67,9 +75,24 @@ func _ready() -> void:
 	set_process_unhandled_input(studio_preview)
 	visibility_changed.connect(_reset_pan)
 	hero = chapter.playerUnits[0]
+	if party_roster.is_empty():
+		var initial := BattlefieldLoaderScript.initial_units(chapter)
+		party_roster = initial.get("units", chapter.playerUnits).slice(1)
+	else:
+		# 存档使用独立的队员 ID，按角色标识排除地图主角。
+		for field in ["characterId", "assetId", "name"]:
+			if str(hero.get(field, "")).is_empty():
+				continue
+			var index := party_roster.find_custom(func(member): return member.get(field) == hero[field])
+			if index >= 0:
+				party_roster.remove_at(index)
+				break
+	party_roster = party_roster.filter(func(member): return not member.get("isDead", false)).slice(0, PARTY_LIMIT - 1)
 	chapter.playerUnits = [hero]
 	_configure_battle_grid()
 	_setup_b2_render()
+	# 漫步时从东侧看主街，向北上楼在屏幕上向右移动。仅启用街景的地图使用此角度。
+	board.camera.street_yaw_radians = PI * 0.5
 	range_overlay.create_cursor_particles()
 	_sprites.spawn(hero)
 	actor = _unit_sprites[hero.id]
@@ -276,10 +299,19 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or _talking or (input_blocked.is_valid() and input_blocked.call()):
 		_reset_pan()
 		return
-	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X] and event.pressed and not event.echo \
+	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F] and event.pressed and not event.echo \
 			and not event.is_command_or_control_pressed() and not event.alt_pressed:
-		if event.keycode == KEY_V:
+		if event.keycode == KEY_F:
+			_party_enabled = not _party_enabled and not party_roster.is_empty()
+			if not _party_enabled:
+				_trim_followers(0)
+			_update_hint()
+			get_viewport().set_input_as_handled()
+		elif event.keycode == KEY_V:
+			# 漫步切换投影只换机位，保留当前跟随或手动平移的焦点。
+			var focus: Vector3 = board.camera.focus_position
 			_toggle_map_projection()
+			board.camera.focus_position = focus
 			_update_hint()
 		else:
 			_rotate_camera(-1 if event.keycode == KEY_Z else 1)
@@ -294,6 +326,7 @@ func _input(event: InputEvent) -> void:
 		_panning = event.pressed
 	elif _panning and event is InputEventMouseMotion:
 		_follow_actor = false
+		_follow_velocity = Vector3.ZERO
 		board.pan(event.relative.x, event.relative.y, event.position - event.relative)
 	else:
 		return
@@ -417,6 +450,7 @@ func _update_hint() -> void:
 	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
 	var view := "透视" if board.camera.map_perspective else "正交"
 	_hint.text = "  %s    ·    点击 / WASD 移动  ·  Shift 奔跑    ·    空格 + 左键拖拽    ·    Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
+	_hint.text += "  ·  F 队伍跟随（%s）" % ("无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关"))
 
 
 func _wander(delta: float) -> void:
@@ -431,7 +465,7 @@ func _wander(delta: float) -> void:
 		var options: Array[Vector2i] = []
 		for direction: Vector2i in ADJACENT:
 			var cell: Vector2i = npc.position + direction
-			if GridSystem.distance(cell, _homes[id]) > 2 or cell in _route:
+			if GridSystem.distance(cell, _homes[id]) > 2 or cell in _route or _followers.any(func(member): return member.unit.position == cell):
 				continue
 			if GridSystem.distance(cell, hero.position) <= 1 or not _free_cell(cell) or not _can_cross(npc.position, cell):
 				continue
@@ -553,6 +587,42 @@ func step(direction: Vector2i, sprint := false) -> bool:
 	return _start_step(_camera_relative_direction(direction), sprint)
 
 
+func _trim_followers(count: int) -> void:
+	while _followers.size() > count:
+		var sprite: UnitSprite3D = _followers.pop_back()
+		_portrait_origins.erase(sprite)
+		_unit_sprites.erase(sprite.unit.id)
+		sprite.hide()
+		sprite.queue_free()
+
+
+# 只移动立绘，不占用战棋格。每人走向前一人的旧位置，折返时收起重叠的队尾。
+func _advance_followers(previous: Vector2i, target: Vector2i, speed: float) -> void:
+	for i in _followers.size():
+		var sprite := _followers[i]
+		var origin: Vector2i = sprite.unit.position
+		sprite.unit.position = previous
+		sprite.move_along_path([previous], func(): pass, Callable(), true, speed)
+		if origin == target:
+			_trim_followers(i + 1)
+			return
+		previous = origin
+	if _followers.size() >= party_roster.size():
+		return
+	var member: Dictionary = party_roster[_followers.size()].duplicate(true)
+	member.id = StringName("town_follower_%d" % _followers.size())
+	member.position = previous
+	_sprites.spawn(member)
+	var follower: UnitSprite3D = _unit_sprites[member.id]
+	_followers.append(follower)
+	follower.show_profession_icon = false
+	follower.update_state()
+	follower.set_persistent_bar_visible(false)
+	if follower.portrait != null:
+		follower.portrait.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_portrait_origins[follower] = follower.portrait.position
+
+
 func _start_step(direction: Vector2i, sprint := false) -> bool:
 	if _talking or moving or direction not in CURSOR_KEY_DIRECTIONS.values():
 		return false
@@ -561,6 +631,9 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 		return false
 	_follow_actor = true
 	moving = true
+	var speed := 2.0 if sprint else 1.0
+	if _party_enabled:
+		_advance_followers(hero.position, target, speed)
 	grid.place_unit(hero, target.x, target.y)
 	actor.move_along_path([target], func() -> void:
 		moving = false
@@ -572,7 +645,7 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 		elif not _route.is_empty():
 			range_overlay.show_path(_route, Color("#78dfff"))
 		_update_hint()
-	, _play_step, true, 2.0 if sprint else 1.0)
+	, _play_step, true, speed)
 	return true
 
 
@@ -590,14 +663,34 @@ func interact() -> void:
 		_use_shortcut(nearby.action)
 
 
-func _process(_delta: float) -> void:
+## 临界阻尼跟随。跨格时保留速度，折返和停步时连续减速，楼梯沿平滑坡线取样。
+func _follow_camera(delta: float) -> void:
+	var target := actor.camera_follow_position()
+	var offset: Vector3 = board.camera.focus_position - target
+	if offset == Vector3.ZERO and _follow_velocity == Vector3.ZERO:
+		return
+	var decay := exp(-FOLLOW_RATE * delta)
+	var change := (_follow_velocity + offset * FOLLOW_RATE) * delta
+	offset = (offset + change) * decay
+	_follow_velocity = (_follow_velocity - change * FOLLOW_RATE) * decay
+	if not moving and offset.length() < FOLLOW_EPSILON and _follow_velocity.length() < FOLLOW_EPSILON * FOLLOW_RATE:
+		offset = Vector3.ZERO
+		_follow_velocity = Vector3.ZERO
+	board.camera.focus_position = target + offset
+
+
+func _process(delta: float) -> void:
 	# 正式场景由冒险主界面轮询，独立测试自行处理长按和寻路。
 	if studio_preview:
-		poll_movement(_delta)
+		poll_movement(delta)
 	if not moving and actor.get_pose() == &"run":
 		actor.set_pose(&"idle")
+	if not moving:
+		for follower in _followers:
+			if follower.get_pose() == &"run":
+				follower.set_pose(&"idle")
 	if _follow_actor:
-		board.camera.focus_position = actor.global_position
+		_follow_camera(delta)
 	renderer.align_town_portraits(_portrait_origins)
 
 

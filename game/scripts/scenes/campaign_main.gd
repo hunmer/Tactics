@@ -122,6 +122,7 @@ func _build_town(sess: Node, scene_id: String) -> bool:
 	_town = load("res://scripts/scenes/campaign_town.gd").new()
 	_town.name = "Town"
 	_town.chapter = loaded.chapter
+	_town.party_roster = sess.get_profile().get("roster", [])
 	_town.facility_requested.connect(_use_facility)
 	_town.dialogue_mount = mount_overlay
 	_town.input_blocked = func(): return _creating_adventure or _loading_town or modal_open()

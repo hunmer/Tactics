@@ -37,6 +37,7 @@ var hold_death_visual := false
 var _persistent_bar_visible := true
 var _level_fn: Callable = Callable()
 var stair_profiles: Dictionary = {}
+var _stair_camera_offset_y := 0.0
 # 沉浸舞台模式：独立 SubViewport 相机（纯演出代理）。
 var _stage_camera: Camera3D = null
 var _stage_visual_facing := Vector3.ZERO
@@ -587,6 +588,7 @@ func face_movement(target: Vector3) -> void:
 
 func move_along_path(path: Array, on_done: Callable, on_step := Callable(),
 		continuous := false, speed_scale := 1.0) -> void:
+	_stair_camera_offset_y = 0.0
 	if path.is_empty():
 		on_done.call()
 		return
@@ -621,8 +623,15 @@ func move_along_path(path: Array, on_done: Callable, on_step := Callable(),
 
 func _walk_stairs(t: float, start: Vector3, end: Vector3) -> void:
 	var point := start.lerp(end, t)
-	point.y = lerpf(start.y, end.y, roundf(t * 3.0) / 3.0)
+	# 脚底逐级落在踏面上，镜头沿同一段路的连续坡线移动，抵达格心时偏移归零。
+	var tread := roundf(t * 3.0) / 3.0
+	_stair_camera_offset_y = (t - tread) * (end.y - start.y)
+	point.y = lerpf(start.y, end.y, tread)
 	global_position = point
+
+
+func camera_follow_position() -> Vector3:
+	return global_position + Vector3.UP * _stair_camera_offset_y
 
 
 func get_facing_world() -> Vector3:

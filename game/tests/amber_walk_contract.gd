@@ -74,6 +74,82 @@ func _check_steps(r: BattlefieldRenderer) -> void:
 	check(samples == 72, "阶梯网格采样数量")
 
 
+## “场景测试”使用自由漫步入口。相机在东侧，向北走上主阶时角色在屏幕上向右移动。
+func _check_town_side(chapter: Dictionary) -> void:
+	var town = load("res://scripts/scenes/campaign_town.gd").new()
+	town.chapter = chapter.duplicate(true)
+	town.chapter.mapType = "scene"
+	town.studio_preview = true
+	root.add_child(town)
+	var camera: Camera3D = town.board.camera
+	var original: float = camera.yaw_radians
+	var key := InputEventKey.new()
+	key.pressed = true
+	for code in [KEY_V, KEY_Z, KEY_X, KEY_V]:
+		key.keycode = code
+		var focus: Vector3 = camera.focus_position
+		town._input(key)
+		camera.advance(1.0)
+		check(camera.focus_position.is_equal_approx(focus), "旋转和切换投影保持漫步焦点")
+		if camera.street_view:
+			var expected := 0.0 if code == KEY_Z else PI * 0.5
+			check(absf(angle_difference(camera.yaw_radians, expected)) < 0.001, "街景侧视与手动旋转")
+		if code == KEY_V and camera.map_perspective:
+			check(camera.street_view and town._camera_relative_direction(Vector2i.RIGHT) == Vector2i.UP, "主阶在画面中朝右")
+			_check_town_stairs(town)
+	check(not camera.map_perspective and is_equal_approx(camera.yaw_radians, original), "返回原正交方向")
+	town.free()
+
+
+func _check_town_stairs(town: Node) -> void:
+	# 从出生点走过平地和两格主阶，立即加速折返，最后停步。
+	var camera: Camera3D = town.board.camera
+	var actor: UnitSprite3D = town.actor
+	for direction in [Vector2i.RIGHT, Vector2i.LEFT]:
+		for step in 3:
+			var start := actor.global_position
+			var before := get_processed_tweens()
+			if not town.step(direction, direction == Vector2i.LEFT):
+				check(false, "主阶往返受阻")
+				return
+			var moves := get_processed_tweens().filter(func(t): return not before.has(t))
+			if moves.size() != 1:
+				check(false, "主阶移动 Tween 数量异常")
+				return
+			var move: Tween = moves[0]
+			move.pause()
+			var goal: Vector2i = town.hero.position
+			var end := Iso.grid_to_world(goal, town.renderer.stand_level(goal.x, goal.y))
+			var duration := actor.STEP_SECONDS / (2.0 if direction == Vector2i.LEFT else 1.0)
+			var dt := duration / 12.0
+			var stride := (end - start) / 12.0
+			for i in range(1, 13):
+				var previous: Vector3 = camera.focus_position
+				move.custom_step(dt)
+				town._process(dt)
+				var anchor := actor.camera_follow_position()
+				var travel: Vector3 = camera.focus_position - previous
+				check(anchor.distance_to(start + stride * i) < 0.0001, "角色跟随点沿坡面连续移动")
+				check(travel.length() <= stride.length() * 1.15, "楼梯镜头无突跳")
+				check(camera.focus_position.distance_to(anchor) < Iso.GRID_STEP * 0.65, "冲刺时镜头紧跟角色")
+				if step == 0 and i == 1:
+					if direction == Vector2i.RIGHT:
+						check(travel.dot(stride) > 0 and travel.length() < stride.length() * 0.5, "镜头起步缓入")
+					else:
+						check(travel.dot(stride) < 0, "折返首帧先减速，不瞬间反向")
+			if town.moving:
+				move.custom_step(0.0001)
+			check(not town.moving, "镜头缓动不延长角色走格时间")
+	var remaining := actor.global_position.distance_to(camera.focus_position)
+	check(remaining > 0.01, "停步后镜头短暂缓出")
+	for i in 15:
+		town._process(1.0 / 60.0)
+		var distance := actor.global_position.distance_to(camera.focus_position)
+		check(distance <= remaining + 0.00001, "停步后镜头不回弹")
+		remaining = distance
+	check(remaining == 0.0, "停步后 250 毫秒内镜头对齐脚点")
+
+
 func _run() -> void:
 	var bgm := root.get_node_or_null("Bgm") as AudioStreamPlayer
 	if bgm:
@@ -110,6 +186,8 @@ func _run() -> void:
 	index.store_string(JSON.stringify(sources))
 	index.close()
 	loaded.chapter.studio_asset_root = root_dir
+	if not capture:
+		_check_town_side(loaded.chapter)
 	var battle = load("res://scenes/Battle.tscn").instantiate()
 	battle.prepare_prebuilt({"chapter": loaded.chapter})
 	root.add_child(battle)
@@ -178,29 +256,64 @@ func _run() -> void:
 		return
 	var move: Tween = moves[0]
 	move.pause()
-	var frames := route.size() * FRAMES_PER_CELL + 48
+	# 在街心停留两秒，同一落点对照战棋全景和 V 键街景。
+	var plaza := 17 + (route.find(Vector2i(7, 6)) + 1) * FRAMES_PER_CELL
+	var frames := route.size() * FRAMES_PER_CELL + 96
 	var switches := 0
 	var faded := {}
 	var levels := {}
 	var previous := actor.global_position.y
+	var previous_focus := previous
+	var overview := Iso.visual_to_world(Vector2(7.5,7.5),3.5)
+	var seen_cutaway := false
+	var original: Array
 	for frame in frames:
-		if frame >= 18 and not finished:
+		var tick := frame - clampi(frame - plaza, 0, 48)
+		if frame == plaza + 1:
+			actor.set_pose(CharacterSheet.POSE_IDLE, Vector3.BACK)
+		elif frame == plaza + 49:
+			actor.set_pose(CharacterSheet.POSE_RUN)
+		if frame >= 18 and not finished and (frame <= plaza or frame > plaza + 48):
 			move.custom_step(1.0 / FPS)
 		var h := actor.global_position.y / Iso.LEVEL_HEIGHT
 		levels[roundi(h * 3.0)] = true
 		check(absf(actor.global_position.y - previous) < Iso.LEVEL_HEIGHT * 0.35, "台阶移动高度突变 " + str(frame))
 		check(absf(h*3.0-roundf(h*3.0)) < 0.01, "脚点未落在踏面 " + str(frame))
 		previous = actor.global_position.y
-		var t := float(frame) / (frames - 1)
-		if frame == 88 or frame == 252 or frame == 366:
+		if frame in [48, 142, plaza + 17, frames - 74]:
+			var old_focus: Vector3 = camera.focus_position
+			var old_yaw: float = camera.target_yaw_radians
 			battle._toggle_map_projection()
 			switches += 1
-		camera.zoom = 1.05 + 1.12 * smoothstep(0.0, 0.09, t) * (1.0 - smoothstep(0.90, 1.0, t))
-		camera.snap_to_angle(45.0 - 360.0 * smoothstep(0.01, 0.99, t))
-		camera.focus_position = Iso.visual_to_world(Vector2(7.5,7.5),3.5).lerp(actor.global_position + Vector3.UP * 0.68, smoothstep(0.0, 0.09, t) * (1.0 - smoothstep(0.90, 1.0, t)))
+			if switches % 2:
+				check(camera.street_view and is_equal_approx(camera.elevation_radians, deg_to_rad(20.0)), "正街俯角")
+				check(is_zero_approx(camera.yaw_radians), "街道正面取景")
+				if frame == plaza + 17:
+					check(camera.focus_position.is_equal_approx(old_focus), "同落点切换，街心不漂移")
+					var feet := camera.unproject_position(actor.global_position)
+					check(r.pick_cell(feet, root.get_visible_rect().size) == Vector2i(7, 6), "街景脚下拾取")
+					for id in ["steps_bakery", "steps_depot"]:
+						var roof: Vector3 = models.instances[id].global_position + Vector3.UP * 1.6
+						var screen := camera.unproject_position(roof) / root.get_visible_rect().size
+						check(screen.y > 0.5 and absf(screen.x - 0.5) > 0.28, id + " 位于前景两侧")
+				original = [old_focus, old_yaw]
+			else:
+				check(not camera.street_view and camera.focus_position == original[0] and is_equal_approx(camera.yaw_radians, original[1]), "恢复战棋机位")
+		var anchor := actor.camera_follow_position()
+		check(absf(anchor.y - previous_focus) <= Iso.LEVEL_HEIGHT / FRAMES_PER_CELL + 0.0001, "楼梯镜头高度突跳 " + str(frame))
+		previous_focus = anchor.y
+		var follow := anchor + Vector3.UP * 0.68
+		if camera.street_view:
+			camera.snap_to_angle(90.0 * (smoothstep(213, 266, tick) - smoothstep(329, 385, tick)))
+			camera.focus_position = follow
+		else:
+			var blend := smoothstep(0, 44, frame) * (1.0 - smoothstep(frames - 49, frames - 1, frame))
+			camera.zoom = lerpf(1.05, 2.0, blend)
+			camera.focus_position = overview.lerp(follow, blend)
 		battle._sync_building_view()
 		if capture:
-			await RenderingServer.frame_post_draw
+			await process_frame
+			RenderingServer.force_draw(true, 1.0 / FPS)
 			var image := root.get_texture().get_image()
 			check(image.get_size() == Vector2i(960, 540), "实拍分辨率")
 			check(image.save_jpg(out.path_join("%04d.jpg" % frame), 0.98) == OK, "写入画面")
@@ -210,10 +323,12 @@ func _run() -> void:
 			check(models.instances.has(id) and models.instances[id].global_transform == initial[id], "模型漂移 " + id)
 			if models._views[id][0].opacity < 0.95:
 				faded[id] = true
+			if camera.street_view and not models._views[id][0]._cutaways.is_empty():
+				seen_cutaway = true
 		if failed:
 			break
 	check(finished and steps == route.size() and unit.position == WAYPOINTS[-1], "主角沿完整路径到达")
-	check(switches == 3 and not faded.is_empty() and _sprites(r) == 0, "投影切换、角色遮挡、模型无重影")
+	check(switches == 4 and seen_cutaway and not faded.is_empty() and _sprites(r) == 0, "投影切换、局部遮挡、模型无重影")
 	check(levels.size() == 13 and r._building_ground.is_empty(), "覆盖 0 到 4 层的全部 13 处踏面高度，无双重地基")
 	check(occupied == grid.building_cells, "移动不改变建筑阻挡")
 	print("AMBER frames=%d steps=%d switches=%d faded=%s" % [frames, steps, switches, faded.keys()])

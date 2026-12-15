@@ -15,6 +15,7 @@ var map_perspective := false
 var _previous_fov := 75.0
 ## 暖石阶镇的正街机位。倍率仍由棋盘控制，按视口高度归一取景。
 var street_view := false
+var street_yaw_radians := 0.0
 var _tactical_view := {}
 
 var zoom: float = 2.0:
@@ -119,7 +120,7 @@ func drag_by(relative: Vector2, animate: bool = false) -> void:
 
 
 func reset_rotation(animate: bool = true) -> void:
-	target_yaw_radians = 0.0 if street_view else IsoProjection.CAMERA_YAW
+	target_yaw_radians = street_yaw_radians if street_view else IsoProjection.CAMERA_YAW
 	target_elevation_radians = MIN_ELEVATION if street_view else IsoProjection.CAMERA_ELEVATION
 	if not animate:
 		yaw_radians = target_yaw_radians

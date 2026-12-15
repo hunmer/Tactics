@@ -675,6 +675,9 @@ func _update_foreground(camera: Camera3D, closeup: float) -> void:
 		var width := pixels
 		if perspective:
 			width = camera.unproject_position(pos + camera.global_basis.x).x - feet.x
+		# 机位拉低后画面下方的单位可能已完全离屏，不应把它上方的屋檐拉回焦内。
+		if street and feet.y - width * 1.25 > viewport.y:
+			continue
 		_protect_foreground(feet, maxf(12.0, width * 0.58), viewport, start)
 	if cursor.is_finite():
 		_protect_foreground(cursor, pixels * 0.68, viewport, start)

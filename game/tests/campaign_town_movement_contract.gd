@@ -16,6 +16,10 @@ func _run() -> void:
 		]},
 		"playerUnits": [{"class": "swordsman", "x": 0, "y": 1}],
 	})
+	for i in 5:
+		var member: Dictionary = loaded.chapter.playerUnits[0].duplicate(true)
+		member.id = StringName("ally_%d" % i)
+		loaded.chapter.playerUnits.append(member)
 	var town = load("res://scripts/scenes/campaign_town.gd").new()
 	town.chapter = loaded.chapter
 	for action in ["units", "deploy", "skilltree", "shop", "inventory", "exit", "exit"]:
@@ -40,6 +44,12 @@ func _run() -> void:
 	var shortcuts_ok := _check_shortcuts(town, main, bgm)
 	var pan_ok := await _check_pan(town)
 	var projection_ok := _check_projection(town)
+	var follow := InputEventKey.new()
+	follow.keycode = KEY_F
+	follow.pressed = true
+	root.push_input(follow, true)
+	follow.echo = true
+	root.push_input(follow, true)
 	var sfx := root.get_node("Sfx")
 	var frames := {}
 	var steps := 0
@@ -75,6 +85,18 @@ func _run() -> void:
 	print("走格=%d 动作帧=%d 脚步=%d 水格阻挡=%s 待机=%s" % [steps, frames.size(), sounds, blocked, idle])
 	var ok: bool = not failed and steps == 5 and frames.size() >= 4 and sounds == 5 and blocked and idle and silent \
 			and sfx._last_play_at.has(&"step_plain") and sfx._last_play_at.has(&"step_forest")
+	if town._followers.size() != 4:
+		push_error("F 应开启跟随，含主角最多五人")
+		ok = false
+	for i in town._followers.size():
+		var cell := Vector2i(4 - i, 1)
+		var sprite: UnitSprite3D = town._followers[i]
+		if sprite.unit.position != cell or not town.grid.unit_at(cell.x, cell.y).is_empty() or sprite.get_pose() != &"idle":
+			push_error("队员应间隔一格停下，不占用寻路格")
+			ok = false
+	follow.echo = false
+	root.push_input(follow, true)
+	ok = ok and town._followers.is_empty() and town._unit_sprites.size() == 1
 	if ok:
 		ok = await _check_clicks(town)
 	main.queue_free()
@@ -215,6 +237,10 @@ func _check_clicks(town: Node) -> bool:
 		await process_frame
 	await process_frame
 	var arrived: bool = town.hero.position == Vector2i(2, 1) and town.actor.get_pose() == &"idle"
+	# 角色已到达，允许跟随镜头完成短暂减速。
+	var settle_until := Time.get_ticks_msec() + 300
+	while not town.board.camera.focus_position.is_equal_approx(town.actor.global_position) and Time.get_ticks_msec() < settle_until:
+		await process_frame
 	arrived = arrived and town.board.camera.focus_position.is_equal_approx(town.actor.global_position)
 	_click(town, Vector2i(0, 1))
 	await process_frame
