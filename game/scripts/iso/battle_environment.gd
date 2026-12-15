@@ -10,10 +10,10 @@ var materials: Array[ShaderMaterial] = []
 
 func advance(delta: float) -> void:
 	elapsed += delta
-	if layers.has("Puddles"):
-		var target := 1.0 if weather == "rain" else 0.0
-		if wetness != target:
-			wetness = move_toward(wetness, target, delta / (2.0 if target > 0.0 else 6.0))
+	var target := 1.0 if weather == "rain" else 0.0
+	if wetness != target:
+		wetness = move_toward(wetness, target, delta / (2.0 if target > 0.0 else 6.0))
+		if layers.has("Puddles"):
 			layers.Puddles.visible = wetness > 0.0
 			layers.Puddles.material_override.set_shader_parameter("wetness", wetness)
 	track_movement(delta)
@@ -171,6 +171,7 @@ func populate(renderer: Node) -> void:
 	_next_foot.clear()
 	_step_distance.clear()
 	_step_surfaces.clear()
+	_puddle_heights.clear()
 	_terrain = renderer._terrain_3d
 	for patches: Array in _ground_grass.values():
 		for patch in patches:
@@ -209,6 +210,7 @@ func populate(renderer: Node) -> void:
 			_step_surfaces[cell] = {"kind": kind, "height": top.y}
 		drops.append(top)
 		if kind in [&"plain", &"grass", &"forest", &"village"]:
+			_puddle_heights[cell] = top.y
 			puddles.append(top + Vector3.UP * 0.003)
 		for block in blocks:
 			if block.has("canopy") and block.get("shed_leaves", true):
@@ -430,11 +432,51 @@ func set_night(value: float) -> void:
 var weather := "clear"
 var wetness := 0.0
 var drops: Array[Vector3] = []
+var _puddle_heights := {}
+
+
+## 共用 4 KiB 高度格点，着色器双线性采样，脚步只查 CPU 副本，不回读显存。
+class PuddleMap:
+	const SIZE := 64
+	static var _image: Image
+	static var _texture: ImageTexture
+
+	static func texture() -> ImageTexture:
+		if _texture == null:
+			_image = Image.create(SIZE, SIZE, false, Image.FORMAT_R8)
+			for y in SIZE:
+				for x in SIZE:
+					# 延续原着色器 hash_cell 的分布。
+					var v := Vector3(x, y, x) * Vector3(0.1031, 0.1030, 0.0973)
+					v -= v.floor()
+					v += Vector3.ONE * v.dot(Vector3(v.y, v.z, v.x) + Vector3.ONE * 33.33)
+					var h := (v.x + v.y) * v.z
+					_image.set_pixel(x, y, Color(h - floorf(h), 0, 0))
+			_texture = ImageTexture.create_from_image(_image)
+		return _texture
+
+	static func _sample(p: Vector2) -> float:
+		var cell := Vector2i(p.floor().posmod(SIZE))
+		var next := (cell + Vector2i.ONE) % SIZE
+		var f := p - p.floor()
+		f = f * f * (Vector2.ONE * 3.0 - 2.0 * f)
+		var a := lerpf(_image.get_pixel(cell.x, cell.y).r, _image.get_pixel(next.x, cell.y).r, f.x)
+		var b := lerpf(_image.get_pixel(cell.x, next.y).r, _image.get_pixel(next.x, next.y).r, f.x)
+		return lerpf(a, b, f.y)
+
+	# 与 battle_puddles.gdshader 的岸线及世界像素对齐。
+	static func depth(pos: Vector3, wet: float) -> float:
+		var p := (Vector2(pos.x, pos.z) * 48.0).floor() / 48.0
+		var basin := 0.84 * _sample(p * 1.35 + Vector2.ONE * 7.2) + 0.16 * _sample(p * 5.0)
+		var shore := lerpf(0.9, 0.555, wet)
+		return wet * smoothstep(shore, shore + 0.075, basin)
 
 
 func set_weather(mode: String) -> void:
 	weather = mode if mode in ["snow", "rain"] else "clear"
 	if layers.has("Puddles"):
+		if weather == "rain" or wetness > 0.0:
+			layers.Puddles.material_override.set_shader_parameter("basins", PuddleMap.texture())
 		layers.Puddles.material_override.set_shader_parameter("raining", weather == "rain")
 	strength = 1.7 if weather == "rain" else (1.2 if weather == "snow" else 1.0)
 	if sky != null:
@@ -586,7 +628,21 @@ func _emit_step(id: Variant, cell: Vector2i, start: Vector3, pos: Vector3, close
 			if running:
 				_scatter(ground, forward, surface.kind)
 			return true
-	elif closest != null and not flying and running:
+	elif not flying and wetness > 0.0 and _puddle_heights.has(cell):
+		var height: float = _puddle_heights[cell]
+		if absf(pos.y - height) > Iso.LEVEL_HEIGHT * 0.55:
+			return false
+		var depth := PuddleMap.depth(pos, wetness)
+		if depth > 0.18:
+			var offset := Iso.world_to_grid_position(pos) - Vector2(cell)
+			var margin := 0.5 - maxf(absf(offset.x), absf(offset.y))
+			if margin > 0.08:
+				_terrain.spawn_water_ripple(cell, offset, &"puddle", depth * (0.95 if running else 0.55),
+					minf(10.0 * depth, margin * Iso.TILE_PIXELS))
+			if running:
+				_scatter(Vector3(pos.x, height, pos.z), forward, &"puddle")
+			return true
+	if closest != null and not flying and running:
 		_scatter(closest.anchor, forward)
 		return true
 	return false
@@ -646,12 +702,13 @@ func _advance_tracks() -> void:
 	mesh.visible_instance_count = count
 
 
-## 草屑、沙粒和雪粉共用一个限量批次，沿脚步反方向抛出。
+## 草屑、沙粒、雪粉和水珠共用一个限量批次，沿脚步反方向抛出。
 const MAX_CLIPPINGS := 24
 const CLIPPING_COLORS := [Color("a3c94e"), Color("d1de6a"), Color("76ad3d")]
 const CLIPPING_LIFT := [1.55, 2.05, 1.75]
 const SNOW_COLORS := [Color("e4f5ff"), Color("ffffff"), Color("b9daef")]
 const SAND_COLORS := [Color("d6a268"), Color("f3d591"), Color("eab978")]
+const SPLASH_COLORS := [Color("9edafa"), Color("f4ffff"), Color("c2ecff")]
 const STEP_SPACING := Iso.GRID_STEP * 0.55
 var _step_distance := {}
 var _clippings: Array[Dictionary] = []
@@ -687,12 +744,19 @@ func _effect_mesh(label: String, shape: Mesh, capacity: int) -> MultiMesh:
 func _scatter(anchor: Vector3, forward: Vector3, kind := &"grass") -> void:
 	var side := forward.cross(Vector3.UP)
 	var grains := kind != &"grass"
-	var colors := SNOW_COLORS if kind == &"snow" else (SAND_COLORS if grains else CLIPPING_COLORS)
+	var colors := CLIPPING_COLORS
+	match kind:
+		&"snow": colors = SNOW_COLORS
+		&"sand": colors = SAND_COLORS
+		&"puddle": colors = SPLASH_COLORS
 	for i in (5 if grains else 3):
 		if _clippings.size() >= MAX_CLIPPINGS:
 			break
 		var velocity: Vector3
-		if grains:
+		if kind == &"puddle":
+			velocity = side * (i - 2) * 0.56 - forward * (0.29 + 0.15 * (i % 3))
+			velocity.y = CLIPPING_LIFT[i % 3] * 0.91
+		elif grains:
 			velocity = side * (i - 2) * 0.46 - forward * (0.40 + 0.23 * (i % 3))
 			velocity.y = CLIPPING_LIFT[i % 3] * (0.86 if kind == &"snow" else 0.52)
 		else:
@@ -716,6 +780,8 @@ func _advance_clippings() -> void:
 		if t >= life:
 			continue
 		var drift := 0.76 if blade.kind == &"sand" else 0.42
+		if blade.kind == &"puddle":
+			drift = 0.10
 		var pos: Vector3 = blade.origin + (velocity + Vector3(wind.x, 0, wind.y) * drift) * t
 		pos.y -= 4.5 * t * t
 		var size := 1.0 - smoothstep(0.62, 1.0, t / life)

@@ -83,6 +83,61 @@ func _check_surface_steps(renderer: Node) -> void:
 	runner.free()
 
 
+func _check_puddle_steps(renderer: Node) -> void:
+	renderer.setup(GridSystem.new(5, 1, [[&"plain", &"plain", &"village", &"plain", &"village"]]))
+	var field: Field = renderer.atmosphere
+	var terrain: Node = renderer._terrain_3d
+	var runner := UnitSprite3D.new()
+	root.add_child(runner)
+	runner.unit = {"moveType": &"foot"}
+	runner._pose = CharacterSheet.POSE_RUN
+	field.units = {"splasher": runner}
+	field.set_weather("rain")
+	var dry := Field.Iso.grid_to_world(Vector2i(2, 0), 1)
+	var wet := Field.Iso.grid_to_world(Vector2i(3, 0), 1)
+	var next := Field.Iso.grid_to_world(Vector2i(4, 0), 1)
+	runner.position = dry - Vector3.RIGHT * 0.2
+	field.advance(2.0)
+	var material: ShaderMaterial = field.layers.Puddles.material_override
+	check(material.get_shader_parameter("basins") == Field.PuddleMap.texture(), "水面和脚步共用高度图")
+	check(Field.PuddleMap.depth(dry, 1.0) == 0.0 and Field.PuddleMap.depth(wet, 1.0) == 1.0, "晴雨地表采样")
+	runner.position = dry
+	field.advance(0.05)
+	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "雨中干地不溅水")
+	runner.position = wet
+	field.advance(0.18)
+	check(terrain.active_water_ripple_count() == 1 and terrain._water_ripples[0].kind == &"puddle", "跑入积水出现一圈涟漪")
+	check(field._clippings.size() == 5 and field._clippings[0].kind == &"puddle", "水珠替代草屑")
+	runner.position.x += 0.05
+	field.advance(0.01)
+	check(terrain.active_water_ripple_count() == 1 and field._clippings.size() == 5, "按步距触发，短距离不叠加")
+	field.advance(0.75)
+	terrain._advance_water_ripples(0.75)
+	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "短涟漪和水珠回收")
+	runner.strolling = true
+	runner.position = next
+	field.advance(0.65)
+	check(terrain.active_water_ripple_count() == 1 and field._clippings.is_empty(), "慢走只产生涟漪")
+	terrain._advance_water_ripples(0.75)
+	runner.strolling = false
+	runner.unit.moveType = &"flying"
+	runner.position = wet
+	field.advance(0.18)
+	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "飞过积水不溅水")
+	runner.unit.moveType = &"foot"
+	runner.position = next + Vector3.UP * Field.Iso.LEVEL_HEIGHT
+	field.advance(0.18)
+	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "上层不触发下层积水")
+	field.set_weather("clear")
+	field.advance(6.0)
+	runner.position = next
+	field.advance(0.05)
+	runner.position.x -= 0.2
+	field.advance(0.05)
+	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "退水后不再触发")
+	runner.free()
+
+
 func _run() -> void:
 	check(Field.choose_landscape({&"sand": 4}, 12, "") == "desert", "沙海阈值")
 	check(Field.choose_landscape({&"snow": 6, &"sand": 4}, 12, "") == "alpine", "雪地优先")
@@ -238,6 +293,7 @@ func _run() -> void:
 	await process_frame
 	check(renderer.atmosphere.layers.Fireflies.multimesh.instance_count == 2, "夜林萤火")
 	_check_surface_steps(renderer)
+	_check_puddle_steps(renderer)
 	renderer.free()
 	camera.free()
 	field.free()

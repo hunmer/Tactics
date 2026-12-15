@@ -327,7 +327,7 @@ func spawn_water_ripple(
 	_water_ripples.append({
 		"cell": cell,
 		"age": 0.0,
-		"lifetime": 0.72 if kind == &"rain" else 1.05,
+		"lifetime": 0.72 if kind in [&"rain", &"puddle"] else 1.05,
 		"kind": kind,
 		"position": center,
 		"strength": clampf(strength, 0.0, 1.0),
