@@ -208,7 +208,8 @@ func populate(renderer: Node) -> void:
 		var top := Iso.grid_to_world(cell, renderer.visual_top_level(cell.x, cell.y))
 		if kind in [&"snow", &"sand", &"water"]:
 			_step_surfaces[cell] = {"kind": kind, "height": top.y}
-		drops.append(top)
+		# 雨滴命中时贴合实际水位，水面比同层陆地低半层。
+		drops.append(top - Vector3.UP * Iso.LEVEL_HEIGHT * 0.5 if kind == &"water" else top)
 		if kind in [&"plain", &"grass", &"forest", &"village"]:
 			_puddle_heights[cell] = top.y
 			puddles.append(top + Vector3.UP * 0.003)
@@ -285,12 +286,15 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 		return
 	var layer := MultiMeshInstance3D.new()
 	layer.name = label
-	var quad := QuadMesh.new()
-	quad.size = size
 	var mesh := MultiMesh.new()
 	mesh.transform_format = MultiMesh.TRANSFORM_3D
 	mesh.use_custom_data = label == "Grass"
-	mesh.mesh = quad
+	if label == "Weather":
+		mesh.mesh = _weather_mesh()
+	else:
+		var quad := QuadMesh.new()
+		quad.size = size
+		mesh.mesh = quad
 	mesh.instance_count = points.size()
 	for index in points.size():
 		mesh.set_instance_transform(index, Transform3D(Basis.IDENTITY if faces.is_empty() else faces[index], points[index]))
@@ -301,7 +305,7 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 			_ground_grass[cell].append(GrassPatch.new(mesh, index, points[index]))
 	layer.multimesh = mesh
 	layer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	layer.extra_cull_margin = 2.0
+	layer.extra_cull_margin = 4.5 if label == "Weather" else 2.0
 	var material := ShaderMaterial.new()
 	material.shader = shader
 	if faces.is_empty():
@@ -412,6 +416,8 @@ var night := 0.0
 
 func set_night(value: float) -> void:
 	night = clampf(value, 0.0, 1.0)
+	if layers.has("Weather"):
+		layers.Weather.material_override.set_shader_parameter("night", night)
 	if layers.has("Puddles"):
 		layers.Puddles.material_override.set_shader_parameter("night", night)
 	brazier.set_shader_parameter("night", night)
@@ -433,6 +439,31 @@ var weather := "clear"
 var wetness := 0.0
 var drops: Array[Vector3] = []
 var _puddle_heights := {}
+
+
+## 每格仍只有一个实例。三张小面片合为一个表面，UV2.x 区分远、中、近层。
+static func _weather_mesh() -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var bands := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for band in [0.0, 0.5, 1.0]:
+		var start := vertices.size()
+		for uv: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]:
+			vertices.append(Vector3(uv.x - 0.5, 0.5 - uv.y, 0.0))
+			uvs.append(uv)
+			bands.append(Vector2(band, 0.0))
+		for index in [0, 1, 2, 0, 2, 3]:
+			indices.append(start + index)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_TEX_UV2] = bands
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 ## 共用 4 KiB 高度格点，着色器双线性采样，脚步只查 CPU 副本，不回读显存。
@@ -484,12 +515,13 @@ func set_weather(mode: String) -> void:
 		weather_material.set_shader_parameter("rain_amount", 1.0 if weather == "rain" else 0.0)
 		weather_material.set_shader_parameter("snow_amount", 1.0 if weather == "snow" else 0.0)
 		sky.fog_density = 0.22 if weather == "clear" else 0.45
-	if layers.has("Weather"):
+	if weather == "clear" and layers.has("Weather"):
 		materials.erase(layers.Weather.material_override)
 		layers.Weather.free()
 		layers.erase("Weather")
 	if weather != "clear" and not drops.is_empty():
-		batch("Weather", drops, Vector2(0.048, 0.16), preload("res://shaders/battle_weather.gdshader"))
+		if not layers.has("Weather"):
+			batch("Weather", drops, Vector2.ONE, preload("res://shaders/battle_weather.gdshader"))
 		layers.Weather.material_override.set_shader_parameter("snow", weather == "snow")
 	set_night(night)
 

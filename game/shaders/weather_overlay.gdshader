@@ -1,9 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded, blend_premul_alpha;
 
-// The shader only handles atmosphere. Rain and snow are world-space
-// GPUParticles2D, so precipitation has no procedural cell boundaries and keeps
-// a physically stable velocity relative to the terrain while the camera moves.
+// 这里只处理全屏色调。雨雪由 battle_weather.gdshader 在世界空间绘制。
 uniform float rain_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float snow_amount : hint_range(0.0, 1.0) = 0.0;
 

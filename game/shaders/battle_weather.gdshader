@@ -1,25 +1,91 @@
 shader_type spatial;
 render_mode cull_disabled, unshaded, depth_draw_never;
+
 uniform bool snow;
 uniform vec2 wind;
+uniform float night;
+varying flat float opacity;
+varying flat float impact;
+
+vec3 random3(vec3 p) {
+	vec3 v = fract(p * vec3(0.1031, 0.1030, 0.0973));
+	v += dot(v, v.yxz + 33.33);
+	return fract((v.xxy + v.yxx) * v.zyx);
+}
 
 void vertex() {
 	vec3 pos = MODEL_MATRIX[3].xyz;
-	float seed = fract(sin(dot(pos.xz,vec2(83.6,23.7))) * 323.73);
-	float t = fract(seed + TIME * (snow ? 0.23 : 1.72));
-	pos.y += 2.7 * (1.0 - t);
-	pos.xz += wind * (t - 0.5) * 0.55 + vec2(seed,fract(seed*12.)) * 0.48 - 0.24;
+	float band = UV2.x;
+	vec3 seed = random3(vec3(pos.xz, 7.0 + band * 13.0));
+	float speed = snow ? 0.16 + 0.10 * seed.y : 1.55 + 0.48 * seed.y;
+	float cycle = TIME * speed + seed.x;
+	float age = fract(cycle);
+	// 每次落点都变，始终限制在当前格顶面内。
+	vec3 drop = random3(vec3(pos.xz, floor(cycle) + band * 31.0 + 1.0));
+	pos.xz += (drop.xy - 0.5) * 0.61;
+	float size = 0.8 + 0.40 * drop.z;
+	float height = 2.0 + 1.8 * band;
+	// 远景缩放时给细线保留约一个屏幕像素。
+	float w = PROJECTION_MATRIX[3].w + PROJECTION_MATRIX[2].w * (VIEW_MATRIX * vec4(pos, 1.0)).z;
+	float pixel = 2.0 * w / (abs(PROJECTION_MATRIX[1].y) * VIEWPORT_SIZE.y);
+	vec2 breeze = wind * (2.1 / (0.85 + length(wind)));
+	impact = 0.0;
 	if (snow) {
-		pos.x += 0.18 * sin(t*8. + seed*6.);
-		VERTEX.y *= 0.3;
+		float angle = age * (7.0 + 4.0 * seed.z) + drop.z * 6.28;
+		vec2 sway = vec2(sin(angle), cos(1.35 * angle)) * (0.11 + 0.15 * band);
+		pos.xz += sway * sin(age * PI) - breeze * (0.85 + 0.8 * band) * (1.0 - age);
+		pos.y += (height + 0.06 * sin(angle * 1.5)) * (1.0 - age);
+		float spin = angle * (seed.x - 0.5);
+		vec2 axis = vec2(cos(spin), sin(spin));
+		VERTEX.x *= 0.63 + 0.37 * abs(cos(angle));
+		VERTEX.xy = mat2(axis, vec2(-axis.y, axis.x)) * VERTEX.xy;
+		VERTEX.xy *= max((0.037 + 0.065 * band) * size, pixel * (1.6 + band));
+		opacity = (0.63 + 0.33 * band) * smoothstep(0.0, 0.08, age) * (1.0 - smoothstep(0.93, 1.0, age));
+	} else if (age < 0.83) {
+		float fall = age / 0.83;
+		vec3 travel = vec3(breeze.x, 0.0, breeze.y) * (0.95 + seed.z * 0.24);
+		travel.y = -height;
+		pos -= travel * (1.0 - fall);
+		// 雨线尖端沿真实下降方向移动，投影随镜头转向和俯角变化。
+		vec2 delta = (VIEW_MATRIX * vec4(travel, 0.0)).xy;
+		vec2 dir = delta / max(length(delta), 0.001);
+		float width = max((0.014 + 0.012 * band) * size, pixel * 1.2);
+		float streak = (0.16 + 0.20 * band) * size;
+		VERTEX.xy = vec2(-dir.y, dir.x) * VERTEX.x * width - dir * (1.0 - UV.y) * streak;
+		opacity = (0.49 + 0.34 * band) * smoothstep(0.0, 0.055, fall);
 	} else {
-		VERTEX.x = VERTEX.x * 0.24 - VERTEX.y * dot(wind,INV_VIEW_MATRIX[0].xz) * 0.2;
+		// 用雨线余下的生命周期画一对弹起的水珠，落地无需逐滴创建节点。
+		impact = max(0.001, (age - 0.83) / 0.17);
+		pos.y += 0.014 + 0.20 * impact * (1.0 - impact) * size;
+		VERTEX.xy *= vec2(0.075 + impact * 0.14, 0.064) * size;
+		VERTEX.y += VERTEX.x * (seed.z - 0.5) * 0.58;
+		opacity = (0.55 + 0.3 * band) * (1.0 - impact * impact);
 	}
-	VERTEX.xy *= smoothstep(0.,0.07,t) * (1. - smoothstep(0.89,1.,t));
-	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], vec4(pos,1.));
+	MODELVIEW_MATRIX = mat4(1.0);
+	MODELVIEW_MATRIX[3] = VIEW_MATRIX * vec4(pos, 1.0);
 }
 
 void fragment() {
-	ALBEDO = snow ? vec3(1.) : vec3(0.62,0.77,1.);
-	ALPHA = snow ? 0.76 : 0.43;
+	vec2 p = abs(UV * 2.0 - 1.0);
+	float alpha = opacity;
+	vec3 tint;
+	if (snow) {
+		// 细雪柔边，近处的晶片保留六个亮角和冷色轮廓。
+		float r2 = dot(p, p);
+		float arm = min(p.x, abs(0.5 * p.x - 0.866 * p.y));
+		float crystal = 1.0 - smoothstep(0.08, 0.26, arm);
+		float core = 1.0 - smoothstep(0.13, 0.57, r2);
+		float shape = mix(1.0 - 0.36 * r2, max(core, crystal), UV2.x);
+		alpha *= (1.0 - smoothstep(0.68, 1.0, r2)) * (0.32 + 0.68 * shape);
+		tint = mix(vec3(0.40, 0.61, 0.81), vec3(1.0), max(core, crystal * 0.93));
+	} else if (impact > 0.0) {
+		vec2 d = vec2((p.x - 0.56) * (1.25 + 2.0 * impact), p.y);
+		alpha *= 1.0 - smoothstep(0.18, 0.95, dot(d, d));
+		tint = vec3(0.83, 0.95, 1.0);
+	} else {
+		alpha *= (1.0 - smoothstep(0.28, 1.0, p.x)) * UV.y;
+		tint = mix(vec3(0.42, 0.64, 0.86), vec3(0.86, 0.95, 1.0), UV.y);
+	}
+	ALBEDO = tint * mix(vec3(1.0), vec3(0.56, 0.72, 0.93), night);
+	ALPHA = alpha;
 }

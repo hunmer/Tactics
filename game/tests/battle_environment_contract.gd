@@ -223,10 +223,24 @@ func _run() -> void:
 	check(puddles.material_override.get_shader_parameter("raining") == true, "雨滴波纹")
 	field_rain.advance(2.0)
 	check(field_rain.wetness == 1.0, "积水上限")
+	var precipitation: MultiMeshInstance3D = field_rain.layers.Weather
+	var weather_mesh := precipitation.multimesh.mesh as ArrayMesh
+	check(weather_mesh.get_surface_count() == 1 and weather_mesh.surface_get_array_len(0) == 12
+		and weather_mesh.surface_get_array_index_len(0) == 18, "每格三张降水面片共用一个表面")
+	var water := Vector2i(2, 0)
+	var water_top := Field.Iso.grid_to_world(water, renderer.visual_top_level(water.x, water.y) - 0.5)
+	check(field_rain.drops.has(water_top), "雨滴落点贴合河面")
 	for weather in ["rain", "snow"]:
 		renderer.atmosphere.set_weather(weather)
 		check(renderer.atmosphere.strength > 1.0 and renderer.atmosphere.layers.Weather.multimesh.instance_count == 6, weather)
+		check(field_rain.layers.Weather == precipitation and precipitation.multimesh.mesh == weather_mesh, "雨雪切换复用批次")
+		check(precipitation.material_override.get_shader_parameter("snow") == (weather == "snow"), "切换降水形态")
+	field_rain.set_night(1.0)
+	check(precipitation.material_override.get_shader_parameter("night") == 1.0, "降水亮度跟随昼夜")
+	field_rain.set_night(0.0)
+	var weather_material := precipitation.material_override
 	renderer.atmosphere.set_weather("clear")
+	check(not field_rain.materials.has(weather_material), "放晴后不再更新降水风场")
 	field_rain.advance(3.0)
 	check(puddles.visible and puddles.material_override.get_shader_parameter("raining") == false, "雨停后保留静水")
 	field_rain.advance(3.0)
