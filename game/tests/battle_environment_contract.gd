@@ -266,6 +266,45 @@ func _check_river_course() -> void:
 	check(center.r > 0.5 and center.g == 0 and center.b > wide.get_pixel(4, 0).b, "宽河河心顺岸流动，深于两侧")
 
 
+func _check_falls(renderer: Node) -> void:
+	var field: Field = renderer.atmosphere
+	check(not field.layers.has("Falls"), "平水不创建瀑布批次")
+	var layout := preload("res://scripts/core/block_layout.gd").create(3, 3)
+	var rows := []
+	for y in 3:
+		rows.append([&"water", &"water", &"plain"])
+		for x in 3:
+			layout.cells[y * 3 + x].z = [4, 1, 0][y]
+	renderer.set_block_layout(layout)
+	renderer.setup(GridSystem.new(3, 3, rows))
+	var layer: MultiMeshInstance3D = field.layers.Falls
+	check(layer.multimesh.instance_count == 4 and layer.multimesh.mesh.get_surface_count() == 1,
+		"两级两格宽水帘只绘制四条共边，陆地和同高水面不生瀑布")
+	check(layer.material_override.render_priority > field.layers.Glints.material_override.render_priority,
+		"下游白沫绘制在波光上方")
+	var water: Array[Vector3] = []
+	for cell in [Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(1, 1)]:
+		water.append(Field.Iso.grid_to_world(cell, 4 if cell.y == 0 else 1))
+	var edges: Array[Vector2i] = [Vector2i(0, 1), Vector2i(2, 3)]
+	check(Field.RiverFalls.joins(water, edges) == [Vector2(0, 1), Vector2(1, 0)], "并排瀑布只在外沿收口")
+	water[3].y -= Field.Iso.LEVEL_HEIGHT
+	check(Field.RiverFalls.joins(water, edges) == [Vector2.ZERO, Vector2.ZERO], "不同落点各自接入低处水面")
+	for side: Vector2i in Field.RiverCourse.SIDES:
+		var high := Field.Iso.grid_to_world(Vector2i.ONE, 3.5)
+		var low := Field.Iso.grid_to_world(Vector2i.ONE + side, -0.5)
+		var edge := Field.RiverFalls.transform_for(high, low)
+		var half := Vector3(side.x, 0, side.y) * Field.Iso.GRID_STEP * 0.5
+		check(edge.origin.is_equal_approx(high + half) and (edge * Vector3.DOWN).is_equal_approx(low - half),
+			"四向水帘精确对齐上下水位")
+	field.set_night(1.0)
+	field._set_flash(Vector2(0.1, 0.6))
+	check(layer.visible and layer.material_override.get_shader_parameter("night") == 1.0
+		and is_equal_approx(layer.material_override.get_shader_parameter("flash"), 0.6), "夜间瀑布保留并响应闪电")
+	renderer.set_block_layout({})
+	renderer.rebuild_all()
+	check(not field.layers.has("Falls"), "抹平地形后回收瀑布")
+
+
 func _check_water_tiles(renderer: Node) -> void:
 	renderer.set_torch_blocks([])
 	var adapter := preload("res://scripts/assets/user_asset_visual_adapter.gd").new()
@@ -718,6 +757,7 @@ func _run() -> void:
 	_check_weather_audio(renderer)
 	_check_river_course()
 	_check_water_tiles(renderer)
+	_check_falls(renderer)
 	renderer.free()
 	camera.free()
 	field.free()

@@ -10,6 +10,7 @@ var air := preload("res://scripts/iso/battle_sky.gd").new()
 var _reflections := preload("res://scripts/iso/river_reflections.gd").new()
 var _water: Array[Vector3] = []
 const RiverCourse = preload("res://scripts/iso/river_course.gd")
+const RiverFalls = preload("res://scripts/iso/river_falls.gd")
 
 
 func advance(delta: float) -> void:
@@ -50,6 +51,8 @@ func _advance_sky(delta: float) -> void:
 	if layers.has("Glints"):
 		# 波纹随风场的累计位移平移，风速变化或入夜时都不重置相位。
 		layers.Glints.material_override.set_shader_parameter("flow", Vector3(air.travel.x, air.travel.y, elapsed))
+	if layers.has("Falls"):
+		layers.Falls.material_override.set_shader_parameter("fall_time", elapsed)
 	# 全阴或夜晚不再重复上传阴影。首次熄灭仍要清掉接收材质的旧影。
 	if air.light == 0.0 and previous_light == 0.0:
 		return
@@ -181,7 +184,7 @@ func _wind_material(texture: Texture2D, rig: TreeRig, binding := Vector3.ZERO) -
 
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 var layers := {}
-const SKY_LAYERS := ["Grass", "Glints", "Rays", "Dust"]
+const SKY_LAYERS := ["Grass", "Glints", "Falls", "Rays", "Dust"]
 const LANDSCAPES := ["forest", "desert", "alpine", "town"]
 var landscape_override := ""
 var landscape := "forest"
@@ -297,7 +300,8 @@ func populate(renderer: Node) -> void:
 			surface.set_instance_color(i, _shore_flags(banks[i]))
 			surface.set_instance_custom_data(i, water_tiles.styles[i])
 		var glints: ShaderMaterial = layers.Glints.material_override
-		var course := RiverCourse.bake(_grid_size, _water, banks, water_tiles.styles)
+		var falls: Array[Vector2i] = []
+		var course := RiverCourse.bake(_grid_size, _water, banks, water_tiles.styles, falls)
 		glints.set_shader_parameter("river_course", ImageTexture.create_from_image(course))
 		if not water_tiles.frames.is_empty():
 			glints.set_shader_parameter("water_tiles", water_tiles.atlas())
@@ -310,6 +314,8 @@ func populate(renderer: Node) -> void:
 		glints.set_shader_parameter("wave_map", PuddleMap.texture())
 		glints.set_shader_parameter("flash", _flash.y)
 		refresh_reflections(renderer)
+		if not falls.is_empty():
+			_build_falls(falls, water_tiles)
 	batch("Puddles", puddles, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_puddles.gdshader"))
 	if layers.has("Puddles"):
 		layers.Puddles.visible = wetness > 0.0
@@ -331,6 +337,29 @@ func refresh_reflections(renderer: Node) -> void:
 
 func reflect_torches(torches: Array) -> void:
 	_reflections.update_torches(_water, torches)
+
+
+func _build_falls(edges: Array[Vector2i], tiles: WaterTiles) -> void:
+	var points: Array[Vector3] = []
+	var faces: Array[Basis] = []
+	for pair in edges:
+		var edge := RiverFalls.transform_for(_water[pair.x], _water[pair.y])
+		points.append(edge.origin)
+		faces.append(edge.basis)
+	batch("Falls", points, Vector2.ONE, preload("res://shaders/battle_falls.gdshader"), faces)
+	var surface: MultiMesh = layers.Falls.multimesh
+	var colors := RiverFalls.palette(tiles.frames)
+	var joins := RiverFalls.joins(_water, edges)
+	for i in edges.size():
+		var source := tiles.styles[edges[i].x]
+		var target := tiles.styles[edges[i].y]
+		surface.set_instance_color(i, colors[int(source.r)].lerp(colors[int(target.r)], 0.25))
+		surface.set_instance_custom_data(i, Color(joins[i].x, joins[i].y, source.g, source.b))
+	var material: ShaderMaterial = layers.Falls.material_override
+	material.render_priority = 2
+	material.set_shader_parameter("wave_map", PuddleMap.texture())
+	material.set_shader_parameter("night", night)
+	material.set_shader_parameter("flash", _flash.y)
 
 
 ## 复用水柱的四邻掩码。按世界 -X、-Z、+X、+Z 排列，旋转镜头不换岸。
@@ -450,9 +479,11 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 	layer.name = label
 	var mesh := MultiMesh.new()
 	mesh.transform_format = MultiMesh.TRANSFORM_3D
-	mesh.use_custom_data = label in ["Grass", "Weather", "Rays", "Glints"]
-	mesh.use_colors = label == "Glints"
-	if label == "Weather":
+	mesh.use_custom_data = label in ["Grass", "Weather", "Rays", "Glints", "Falls"]
+	mesh.use_colors = label in ["Glints", "Falls"]
+	if label == "Falls":
+		mesh.mesh = RiverFalls.mesh()
+	elif label == "Weather":
 		mesh.mesh = _layered_quads([0.0, 0.5, 1.0])
 	elif label == "Rays":
 		mesh.mesh = _layered_quads([0.0, 1.0])
@@ -696,10 +727,10 @@ func set_night(value: float) -> void:
 	if layers.has("Fireflies"):
 		layers.Fireflies.visible = night > 0.05 and weather == "clear"
 		layers.Fireflies.material_override.set_shader_parameter("night", night)
-	for label in ["Rays", "Dust", "Glints", "Leaves", "MapleLeaves"]:
+	for label in ["Rays", "Dust", "Glints", "Falls", "Leaves", "MapleLeaves"]:
 		if layers.has(label):
 			layers[label].material_override.set_shader_parameter("night", night)
-			layers[label].visible = (night < 0.999 and weather == "clear") or label in ["Leaves", "MapleLeaves", "Glints"]
+			layers[label].visible = (night < 0.999 and weather == "clear") or label in ["Leaves", "MapleLeaves", "Glints", "Falls"]
 
 
 var weather := "clear"
@@ -747,6 +778,8 @@ func _set_flash(value: Vector2) -> void:
 		layers.Puddles.material_override.set_shader_parameter("flash", value.y)
 	if layers.has("Glints"):
 		layers.Glints.material_override.set_shader_parameter("flash", value.y)
+	if layers.has("Falls"):
+		layers.Falls.material_override.set_shader_parameter("flash", value.y)
 
 
 ## 每两波阵雨只在一处强降雨峰值附近闪一次。按时间跨点触发，重建不重播。

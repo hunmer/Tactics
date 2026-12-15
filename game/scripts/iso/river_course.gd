@@ -5,7 +5,8 @@ const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 const SIDES := [Vector2i.LEFT, Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN]
 
 
-static func bake(size: Vector2i, water: Array[Vector3], banks: PackedByteArray, styles: PackedColorArray) -> Image:
+static func bake(size: Vector2i, water: Array[Vector3], banks: PackedByteArray, styles: PackedColorArray,
+		falls: Array[Vector2i] = []) -> Image:
 	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBAH)
 	var cells: Array[Vector2i] = []
 	var indices := {}
@@ -30,6 +31,8 @@ static func bake(size: Vector2i, water: Array[Vector3], banks: PackedByteArray, 
 			if water[i].y == water[j].y:
 				neighbors.append(j)
 			elif water[i].y > water[j].y:
+				# 仅从高处登记一次。索引和水面实例一致，不跨陆地、空格或对角线。
+				falls.append(Vector2i(i, j))
 				outlets[i] = outlets.get(i, Vector2.ZERO) + Vector2(offset)
 				inlets[j] = inlets.get(j, Vector2.ZERO) + Vector2(offset)
 		edges.append(neighbors)
