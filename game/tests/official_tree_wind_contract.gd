@@ -62,8 +62,28 @@ func _run() -> void:
 	expected[agave] = Rig.AGAVE_SMALL
 	renderer.set_cell_prop(Vector2i(row.size(), 0), "res://tiles/plants/agave_small.png")
 	row.append(&"plain")
-	var other := adapter.build_visual({"kind": "plant", "id": "plant_plants_agave"}, agave.get_image())
-	check(not renderer._asset_block_for(cell, other).has("plant_wind"), "大龙舌兰不套用小型骨架")
+	var plants := {}
+	for file in DirAccess.get_files_at("res://tiles/plants"):
+		if not file.ends_with(".png"):
+			continue
+		var name := file.get_basename()
+		var texture := load("res://tiles/plants/" + file) as Texture2D
+		var visual := adapter.build_visual({
+			"kind": "plant", "source_file": "official/tiles/plants/%s.webp" % name,
+		}, texture.get_image())
+		var binding: Array = Field.PLANT_RIGS.get(name, [])
+		check(not binding.is_empty(), name + " 缺失植物骨架")
+		if binding.is_empty():
+			continue
+		var prop := renderer._asset_block_for(cell, visual)
+		check(prop.has("plant_wind") and not prop.has("canopy") and not prop.has("tree_root"), name + " 独立风动")
+		plants[visual.texture] = binding[1]
+		expected[visual.texture] = binding[0]
+		renderer.set_cell_asset(Vector2i(row.size(), 0), "prop", visual)
+		row.append(&"plain")
+	check(plants.size() == 39 and plants.size() == Field.PLANT_RIGS.size(), "覆盖全部官方植物")
+	var other := adapter.build_visual({"kind": "plant", "id": "plant_plants_unknown"}, agave.get_image())
+	check(not renderer._asset_block_for(cell, other).has("plant_wind"), "未配置植物保持静态")
 	var unknown := adapter.build_visual({"kind": "plant", "id": "plant_trees_unknown"}, image)
 	expected[unknown.texture] = Rig.NONE
 	renderer.set_cell_asset(Vector2i(row.size(), 0), "prop", unknown)
@@ -76,9 +96,11 @@ func _run() -> void:
 		if quad == null or not quad.material in field.canopies.values():
 			continue
 		var rig: int = quad.material.get_shader_parameter("rig")
-		if rig == Rig.AGAVE_SMALL:
+		if rig >= Rig.AGAVE_SMALL:
 			check(node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "小型植物不额外投影")
 		var texture: Texture2D = quad.material.get_shader_parameter("leaves")
+		if plants.has(texture):
+			check(quad.material.get_shader_parameter("plant_binding") == plants[texture], "植物根部与摆角参数")
 		check(expected.get(texture, -1) == rig, "批次骨架与树种一致 " + texture.resource_path)
 		expected.erase(texture)
 		rigs.append(rig)
@@ -86,7 +108,7 @@ func _run() -> void:
 		check(quad.subdivide_width == subdivisions and quad.subdivide_depth == subdivisions, "按需细分树冠")
 		if rig != Rig.NONE:
 			check(quad.material.get_shader_parameter("rest_size") == quad.size, "骨骼与网格尺寸一致")
-	check(expected.is_empty(), "所有树种生成批次")
+	check(expected.is_empty(), "所有树木和植物生成批次")
 	for rig in Rig.values():
 		check(rig in rigs, "覆盖骨架或回退 %d" % rig)
 	check(rigs.count(Rig.SNOW_PINE) == 5 and rigs.count(Rig.PINE) == 3, "覆雪松与普通松树分组")
