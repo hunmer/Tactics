@@ -2,6 +2,15 @@
 
 > 本文件记录 `CLAUDE.md` 索引本身的生成 / 更新，**不是产品 Changelog**。仅保留最近 5 条（倒序）。
 
+## 2026-12-15（第七轮全量：章回剧情/小镇/热重载/内容 SDK/语音，118 契约基线）
+
+- **触发**：`/init-project` 增量扫描。**git 历史已重写**：仅存 3 commits（e2ee995 init / 3fd1e03 skill_icons webp 404 / 83da3cc 素材列表预览，HEAD caff832，全为 12-15）；旧 4300c4a4 基线不复存在，本轮按工作区现状全量重扫。
+- **架构新增**：①**章回剧情幕**（`scripts/story/` 5 .gd + `data/story_bindings.json`：四类钩子 pre_battle/turn_start/boss_engage/battle_won，`story_captions_overlay` 复用 SRPG 对话视图播 captions，幕标记 sidecar `<stem>.story.json` 幂等落盘）；②**小镇 Hub**（`campaign_town` 只装配棋盘不启战斗；NPC 气泡 = `chapter.user_assets[assetId].profile.dialogues` 按 level/map 条件过滤；居民按素材身份播日语 sample）；③**战斗语音双轨**（`battle_sfx.gd` 218 行：VOICE_REGISTRY + FreeCharacterSheet 选曲，action/reaction 两轨；`assets/audio/voice/voice_registry.json` 已入库但 .ogg 未落盘——未提交改动）；④**参数化舞台** `BattleStage.tscn`（+`battle_environment` 一战一场风场，替换旧 5 群系 *BattleStage.tscn）；⑤**武器视觉层** `iso/weapon_visual`（pixel-space overlay 不动结算）；⑥**battle.gd 流拆分**（history/settlement/sprite/story_flow/test_cheats，2806 行）；⑦**studio live 热重载**（watcher→diff→campaign 热重载三段式，`user://studio_projects.cfg`）；⑧**game_content_sdk 自研 addon**（14 .gd：manifest v2 + RSA 签名 + blob store + 回滚，与 studio 管线双通道）；⑨**技能扩容**（A20 前端 20 技能 + B32 平衡扩展 32 技能，后端 skills.json 仍 8 个、iconId 用 11..53 子集）；⑩campaign.json 退役（配置改由 studio 安装注入 `campaign_config.gd set_context`）。
+- **测试口径**：manifest **118 契约 + 5 探针**（83→118）；**Windows 全量基线 pass 105 / fail 10 / env-skip 3**（`--godot` 指向 D:/Godot console exe；日志 %TEMP%\contract_run_mn6p8w3d）。10 fail 与未提交语音/舞台改动相关度待查（battle_3d/battle_action_chain/battle_automation/battle_ui_components/immersive_stage/battle_levelup_flow/pixel_fx_orientation/studio_live_restart/studio_content_baseline/content_sdk_demo）；旧 3 fail（asset_entity_migration/dialogue_demo/ui_components）已转 pass。
+- **feature_map**：**14 大类 / 77 功能节点 / 719 文件 + 176 测试 = 879/879 100%**（check 全过，HTML 633582 字节）。新增 11 节点（battle.fx/battle.weapon/dialogue.story/campaign.town/studio.live/studio.sdk/editor.content-publish + 4 agent_skills 子节点）；build 移除 18 个消失文件（含 6 旧群系 BattleStage、building_demo.json、campaign.json）；shared 1、vendored 5（9+98+0+14+23）、unmapped 5。
+- **文档更新 13 件**：claude/ 全量——overview/module-responsibilities/entrypoints/public-interfaces/data-model/dependencies-and-config/file-map/testing-and-quality/faq（27 问，+Q26/Q27）/report/conventions 定点 6 处/changelog 本条；CLAUDE.md 全量重写。
+- **环境事实**：Windows；scenes 19 .tscn（+BattleStage/StoryFlowPreview/LuminaGlade 演示，删旧群系）；shaders 22（9 通用 + 13 battle_*）；handoff/ 15 篇（+7）；.agents/skills 18（+5）；根 tools +6 驱动 + weapon_equip 15 件。
+
 ## 2026-12-12（第六轮全量：世界生态删除 + game-archive/studio 架构大迁移，83 契约基线）
 
 - **触发**：`/init-project` 增量扫描。自 11-19 基线（e3df43b）以来 163 commits（HEAD `4300c4a4`+未提交 torchBrush 改动），仓库形态巨变。
@@ -42,11 +51,3 @@
 - **验收**：全量 **pass 75 / fail 0 / env-skip 5**（80 契约），manifest 五条 `known_status` 摘除、evidence 记录依据；runner 27 单测绿（known-fail 夹具测试改为无夹具 skip）。
 - **Lead 集成修复**：并行成员改同一 manifest 后写互踩（只剩 battle 两条幸存）——Lead 补齐另三条并验证；教训：共享 JSON 文件的并行编辑必须串行或由 Lead 统一收口。
 - 同步：CLAUDE.md、docs/test_automation.md §4、claude/testing-and-quality.md（台账+风险节）、docs/roadmap.md（P0-3 ✅）。
-
-## 2026-11-16（深夜收尾轮：report.md 违例清零）
-
-- `main.gd` `_unhandled_input` 键位路由表化：主体 24 行守卫链嵌套=1 + `_key_route`/`_entry_key_route` 双路由表（physical 优先、keycode 兜底），2174→2280 行；terrain SHA 不变，6 契约验证。
-- `game_hud.gd` 拆面板：359→178 行装配层，战场/设置面板拆至 `scripts/hud/`（battlefield_panel 134 + settings_panel 94），对外信号/方法名不变（main.gd 零改动）；game_hud/ui/hint_bar 契约全绿。
-- feature_map：+2 文件、3 处行数/角色刷新，321/321=100%。
-- 同步：module-responsibilities（main.gd 函数行号）、file-map（scripts 166、hud/ 段）、CLAUDE.md、ui_contract 头注释勘误。
-- report.md 清理：已处理项移除（保留开放观察项与可复用资产清单），UIFactory 引用数刷新为实测 23 文件。

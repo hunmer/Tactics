@@ -22,17 +22,17 @@ python3 tools/run_contracts.py --test terrain_generation --no-warmup
 python3 tools/run_contracts.py --changed --dry-run      # 只跑受影响（git 变更 → 影响闭包）
 
 # 从命令行带参运行场景（CmdArgs 解析 --key / --key=value / --no-key）
-godot -d --path game res://main.tscn --seed=42
+godot -d --path game res://scenes/Battle.tscn --seed=42
 
 # 无头跑一场战斗（自动化 CLI，退出码 0–4）
 godot --headless --path game --script res://tools/battle_cli.gd -- \
   --scenario res://tests/fixtures/battle_scenarios/quick_duel.json --out user://tmp/battle_out
 
-# 显式进某个战场 / 重置战旗档案（Game.tscn 会话路由消费）
-godot --path game -- --battlefield=building_demo --reset-battle
+# 显式进某个战场 / 重置战旗档案（Game.tscn 会话路由消费；<id> 为战场文件名或安装内容路由）
+godot --path game -- --battlefield=<id> --reset-battle
 ```
 
-- **主场景**：`res://scenes/Campaign.tscn`（**冒险模式**：存档选择 → 营地 → 关卡）。旧入口 `res://scenes/Game.tscn` 保留为**开发用途**（战旗会话路由：自动续玩最近战旗）；世界场景 `res://main.tscn` 由 Game 列表进入，或被 `config/startup.cfg`（`auto_open_last_scene`）直跳。`docs/campaign_loop.md` 是冒险模式权威文档。
+- **主场景**：`res://scenes/Campaign.tscn`（**冒险模式**：存档选择 → 营地/小镇 → 关卡）。旧入口 `res://scenes/Game.tscn` 保留为**开发用途**（战旗会话路由：自动续玩最近战旗）；`config/startup.cfg`（`auto_open_last_scene`）可直跳。`docs/campaign_loop.md` 是冒险模式权威文档。
 - **F5 直跳最近场景**：`config/startup.cfg` 记录 `last_scene`（`SkillTest` / `UIComponentGallery` 默认排除；**当前 = Campaign.tscn**（2026-11-19 实测；该值随最近运行场景漂移。移动测试台键位/隔离见 `docs/character_movement_test.md`））；`--battlefield` / `--reset-battle` 优先。手册 `docs/startup_config.md`。
 - **console 版 exe 的 stdout 是全缓冲的**（Windows 历史坑）：管道下无输出 ≠ 没输出；脚本化验证用 `timeout` 包裹或看退出码。
 
@@ -50,13 +50,13 @@ godot --path game -- --battlefield=building_demo --reset-battle
   状态 `pass/fail/timeout/environment-skip/executor-error`，手册见 `docs/test_automation.md` §3）；
   legacy 单契约命令 `godot --headless --path game --script res://tests/x_contract.gd` 仍保留。
   测试形态：
-  1. `tests/*_contract.gd`（**83 契约默认跑 + 5 探针不默认**，manifest 见 `game/tests/contract_manifest.json`）：`extends SceneTree`，在 `_initialize` → `call_deferred("_run")` 中跑断言，失败用 `push_error` + `quit(1)`。**地形生成测试用固化的 SHA-256 快照检测回归**（改了确定性会挂）。
+  1. `tests/*_contract.gd`（**118 契约默认跑 + 5 探针不默认**，manifest 见 `game/tests/contract_manifest.json`）：`extends SceneTree`，在 `_initialize` → `call_deferred("_run")` 中跑断言，失败用 `push_error` + `quit(1)`。**地形生成测试用固化的 SHA-256 快照检测回归**（改了确定性会挂）。
   2. `scripts/tests/*.gd`：`extends Node`，`_ready` 里自跑 `_ok/_pass/_fail/_print_summary`（仿 `debug_test.gd` 框架）。
   3. 探针（`flat_rotation_probe` / `mesh_draw_probe` 等，manifest 收录但不默认跑）。
   4. Node `--test`（素材清单生成器 7 项 `tools/build_blocks_manifest.test.mjs` + 职业切片工具 6 项 `tools/slice_profession_sheets.test.py`）。
   5. UI 组件库 headless 契约 `tests/ui_contract.gd` + `ui_components_contract.gd`（1400+ checks；`ui_contract` 还静态扫描业务脚本禁直建控件）。
   6. gdtest 持久 worker 试点（`tests/gdtest/` 3 文件 8 test，`--backend gdtest` 可选后端）与批量模拟（`tools/run_simulations.gd`）。
-- 已知状态（台账，历史不改写，全表见 `testing-and-quality.md`）：**2026-12-12 Windows 全量基线 pass 76 / fail 3 / env-skip 4**（HEAD `4300c4a4`+未提交 torchBrush 改动，`.tmp/init_baseline_2026-12-12/`，Godot 4.7.2；fail 项与摘要见 `testing-and-quality.md`）；2026-11-19 macOS pass 105 / fail 0 / env-skip 5（HEAD `e3df43b`，`.tmp/init_baseline_2026-11-19/`，口径为旧 manifest 110 契约）；更早状态见台账表。manifest 现收录 83 契约 + 5 探针（大量旧世界/编辑器契约已随子系统移除清理）。
+- 已知状态（台账，历史不改写，全表见 `testing-and-quality.md`）：**2026-12-15 Windows 全量基线 pass 105 / fail 10 / env-skip 3**（HEAD `caff832`+未提交角色语音改动，Godot 4.7.2；fail 项与摘要见 `testing-and-quality.md`；Windows 跑 runner 需显式 `--godot`）；2026-12-12 Windows pass 76 / fail 3 / env-skip 4（HEAD `4300c4a4`）；2026-11-19 macOS pass 105 / fail 0 / env-skip 5（HEAD `e3df43b`，口径为旧 manifest 110 契约）。manifest 现收录 118 契约 + 5 探针（SDK/live/剧情/小镇/pixelfx/技能扩容新契约大量入册）。
 - **只跑改动相关测试，不盲目跑全量**（AGENTS.md）：先 `python3 tools/run_contracts.py --changed --dry-run` 预览；映射不到回退全选时检查原因，改用明确的 `--test` / `--group` 缩小范围。首跑 headless 含资源导入，耗时偏长属正常（runner 默认先 `--import` 预热）。
 - **验证优先级（代码优先）**：能由单元 / 契约 / headless / CLI / 自动模拟测试覆盖时，先跑相关代码测试；其次通过函数或 API 驱动流程并自动断言；只有真实输入、焦点、命中区域或视觉表现无法由前两者覆盖时，才进行必要的游戏内交互验证。运行态诊断才走 Godot MCP；截图是可选且需用户明确要求或同意的视觉手段。测试范围限于改动相关项，勿盲目全量运行。
 
@@ -72,7 +72,7 @@ godot --path game -- --battlefield=building_demo --reset-battle
 
 摘自 `config/README.md` 与历史规范（世界引擎相关条目已随子系统移除）：
 
-- **`story/` 是目标态设计 bible**（22 篇：13 职业/27 技能/25 道具/15 章/UI/立绘 prompt 等）；运行时事实是 `data/` 的 8/8/8 + 1 JSON 战场（building_demo.json）+ campaign 6 关 + 难度 presets。实现 story 内容 = 改 `data/*.json`，勿混用两套数字。
+- **`story/` 是目标态设计 bible**（22 篇：13 职业/27 技能/25 道具/15 章/UI/立绘 prompt 等）；运行时事实是 `data/` 的 8/8/8 JSON + studio 安装的战役内容（内置 `campaign.json` 已退役，`campaign_config.gd` 由安装链路 set_context 注入）+ 难度 presets。实现 story 内容 = 改 `data/*.json` 或工作台内容，勿混用两套数字。技能池扩容走 game-archive battle-skill-expansion（A/B 批）。注意 `scripts/story/`（章回剧情幕代码）与 `story/`（设计文档）是两回事。
 - **稳定 ID 契约（精神沿用）**：图标 iconId、素材 ID、`stream_key` 类标识是存档/内容契约——文件路径与显示名绝不能当随机种子或被重排（素材迁移先例见 `docs/asset_entity_migration.md`：只变字节来源，不改 ID 与关联）。
 - **game-archive 素材**：音频/媒体已迁 `game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/`，Godot 端经 seed/release 链路消费；勿在 `game/assets/` 重复放置权威副本。
 
@@ -80,9 +80,9 @@ godot --path game -- --battlefield=building_demo --reset-battle
 
 - **磁盘永远是安全态**：出征 = `prepare_battle` 先落盘"出征前快照 + attempt 标记"再进战斗；重载即恢复出征前。`settle_battle(token)` 一个令牌只结算一次（幂等）。
 - **购买先落盘后内存**（原子性）；限购周期 = `completed_levels.size()`，勿另造计数器。
-- **掉落用独立 RNG**（种子 = 战场 id + 出征令牌），不触战斗全局随机流；掉落表只在 `data/campaign.json` 的 `loot_table`。
+- **掉落用独立 RNG**（种子 = 战场 id + 出征令牌），不触战斗全局随机流；掉落表在战役配置（studio 安装注入，campaign_config）的 `loot_table`。
 - **campaign 存档在 `user://campaign_saves/`**，与旧 `user://battle_saves/` 完全隔离；campaign 出征的 `save_identity` 留空（不写旧档、不续玩旧战旗）。
-- 关卡/商店数据只从 `data/campaign.json` + `data/shop.json` 读（`campaign_config.gd` / `shop_catalog.gd`），勿在 session 里写死。
+- 关卡/商店数据只从战役配置（campaign_config.gd，studio 安装注入）+ `data/shop.json` 读（`shop_catalog.gd`），勿在 session 里写死。
 - **装备（2026-11-19）**：目录只从 `data/equipment.json` 读（`core/equipment.gd` EquipmentDataScript **单一权威**）；`equip/unequip` 先落盘后内存（`CampaignSession.equip_item@512/unequip_item@540`）；**双口径勿混**：战斗 buff 加成 = base+stat_bonus（buff_system），HP/MP 容量 = base+装备不含 buff（capacity_hp/mp，campaign_roster 消费）；实际武器解析走 `WeaponData.unit_weapon`（装备槽优先，空装回退 `unit.weapon`）。
 
 ## 建筑与图标约定（2026-11-18 新增）

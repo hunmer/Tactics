@@ -18,13 +18,13 @@ Godot 4.7 单体战棋游戏：**冒险模式**（营地/小镇/关卡/商店/�
 Godot 编辑器脚本缓存坑：`dbg_restart` 不会重新编译脚本。改代码后删 `game/.godot/editor` 并重启编辑器（纯 headless/文档改动无需）。详见 `conventions.md`。
 
 ### Q6：统一测试入口与当前基线？
-`python tools/run_contracts.py`（manifest **83 契约 + 5 探针**；`--test/--group/--changed/--all/--jobs/--godot/--backend`）。**2026-12-12 Windows 基线 pass 76 / fail 3 / env-skip 4**（3 个 fail 与摘要见 `testing-and-quality.md`）。单契约：`godot --headless --path game --script res://tests/<name>_contract.gd`（Windows godot 在 `D:/Godot/`，console 版 stdout 全缓冲，看退出码）。战棋自测 `scenes/SkillTest.tscn`。
+`python tools/run_contracts.py`（manifest **118 契约 + 5 探针**；`--test/--group/--changed/--all/--jobs/--godot/--backend`；Windows 需 `--godot` 显式传路径）。**2026-12-15 Windows 基线 pass 105 / fail 10 / env-skip 3**（fail 清单与摘要见 `testing-and-quality.md`）。单契约：`godot --headless --path game --script res://tests/<name>_contract.gd`（Windows godot 在 `D:/Godot/`，console 版 stdout 全缓冲，看退出码）。战棋自测 `scenes/SkillTest.tscn`。
 
 ### Q7：确定性 / 快照测试挂了，先查什么？
 是否动了确定性 RNG/哈希/量化逻辑，或重排了内容 manifest / 改了稳定 ID / 用文件路径当种子——这些是"存档/世界契约"。地形/素材类契约用固化 SHA-256 快照检测回归，改确定性必挂。详见 `conventions.md` + `data-model.md`。
 
 ### Q8：`story/` 目录的内容能直接用吗？
-**不能**。`story/`（22 篇）是目标态设计 bible，运行时事实是 `game/data/` 的 professions/skills/items/equipment JSON + campaign 6 关 + building_demo 战场。实现 story 内容时按规划改 `data/`，勿混用。差距矩阵见 `docs/gameplay_gap.md`，推进顺序见 `docs/roadmap.md`。
+**不能**。`story/`（22 篇）是目标态设计 bible，运行时事实是 `game/data/` 的 professions/skills/items/equipment JSON + studio 安装的战役内容（内置 `campaign.json` 已退役，见 `docs/chapter_registry.md`）。实现 story 内容时按规划改 `data/` 或工作台内容，勿混用。差距矩阵见 `docs/gameplay_gap.md`，推进顺序见 `docs/roadmap.md`。注意区分：`scripts/story/`（章回剧情幕代码）与 `story/`（设计文档）是两回事。
 
 ### Q9：项目有数据库 / 后端 / 网络吗？
 游戏本体无后端。磁盘持久化：`user://settings.cfg`、`campaign_saves/`（冒险档案）、`battle_saves/`（战旗存档）、`battlefields/`（game-archive 导入）、`custom_assets/`（素材 blob）。**game-archive 是本仓库自带的本地网页服务**（Node，端口 4318，数据根在用户数据目录）；Godot 通过 `scripts/studio/studio_client.gd` REST 拉取内容（离线有 local_sync 缓存）。进程间：breakpoint_mcp loopback 调试桥（9080/9081）。
@@ -33,7 +33,7 @@ Godot 编辑器脚本缓存坑：`dbg_restart` 不会重新编译脚本。改代
 战棋脚本顶部注释普遍标注对应 TS 源（迁移自 phaserjs），但 TS 源不在本仓库。本仓库游戏本体是纯 GDScript；game-archive 是 TypeScript/Node。
 
 ### Q11：UI 组件库有几套？新界面用哪套？
-三层：① `ui/components/` **28 个 Pixel\* 组件** + 6 薄容器 + `component_theme.gd`（token 唯一实现，规范 `DESIGN.md`）；② `ui/srpg/` 14 件 SRPG 子库（全幅 HUD/预测/头像/魔法阵，`SrpgUi` 工厂装配）；③ 老式 battle_ui 仍在迁移中。新界面一律走 ①②，禁裸数字样式/自建 StyleBox/绝对定位/横向滚动。画廊 F6（`scenes/UIComponentGallery.tscn`）。
+三层：① `ui/components/` **27 个 Pixel\* 组件** + 6 薄容器 + `component_theme.gd`（token 唯一实现，规范 `DESIGN.md`）；② `ui/srpg/` 26 .gd SRPG 子库（全幅 HUD/预测/头像/魔法阵，`SrpgUi` 工厂装配，views 已并入；story_captions_overlay 复用其对话视图）；③ 老式 battle_ui 仍在迁移中。新界面一律走 ①②，禁裸数字样式/自建 StyleBox/绝对定位/横向滚动。画廊 F6（`scenes/UIComponentGallery.tscn`）。
 
 ### Q12：为什么 F5 直接进了上次的场景？
 `game/config/startup.cfg`：`auto_open_last_scene=true` 时从 Game.tscn 直跳 `last_scene`（当前 `Campaign.tscn`，随最近运行漂移；SkillTest/UIComponentGallery 默认排除）。`--battlefield`/`--reset-battle` 命令行优先。详见 `docs/startup_config.md`。
@@ -51,7 +51,7 @@ Godot 编辑器脚本缓存坑：`dbg_restart` 不会重新编译脚本。改代
 权威文档 `docs/campaign_loop.md`：出征 `prepare_battle` 先落盘快照+attempt 再进战斗；`settle_battle(token)` 幂等；掉落独立 RNG（种子=战场 id+令牌）；商店先落盘后内存；限购周期=通关数。验证 `tests/campaign_contract.gd` 等。
 
 ### Q17：建筑素材（四方向精灵图）的契约？
-`docs/building_assets.md`：4:1 横排 sheet（four_directions），帧选择 `posmod(camera_quadrant - rotation, 4)`；占用格由 `BuildingLayout.footprint_cells()` 派生，占用/重叠校验只走 BuildingLayout。内置 `medieval_watchtower`/`spacious_house`（`assets/buildings/*/recipe.json`）；示例 `data/battlefields/building_demo.json`。
+`docs/building_assets.md`：4:1 横排 sheet（four_directions），帧选择 `posmod(camera_quadrant - rotation, 4)`；占用格由 `BuildingLayout.footprint_cells()` 派生，占用/重叠校验只走 BuildingLayout。内置 `medieval_watchtower`/`spacious_house`（`assets/buildings/*/recipe.json`）；示例场景走 tests 夹具与 `building_layout` 契约。
 
 ### Q18：技能图鉴 / 物品装备图标怎么配？
 均走稳定 iconId + DEFAULT 兜底模式：skill `'01'..'53'`→`skill_icons.gd`；items `'01'..'08'`→`item_icons.gd`→`assets/ui/items/`；equipment `'01'..'11'`→`equipment_icons.gd`→`assets/ui/equipment/`。**ID 永不重排**，未知 ID 回退默认+warning。契约 skill_icons/item_icons/equipment_icons。
@@ -66,13 +66,19 @@ Godot 编辑器脚本缓存坑：`dbg_restart` 不会重新编译脚本。改代
 `ui/srpg/` 14 件 + `battle/srpg_battle_adapter.gd`：SRPG 风全幅战场 HUD（小地图/头像/预测面板/魔法阵/环形头像），仍用 component_theme token（素材源 `game/srpg-ui-prototype/assets/`）。adapter 只做**只读翻译**（预测一律走 CombatSystem/SkillSystem.preview，不伪造行动序）。契约 srpg_ui / srpg_ui_integration。
 
 ### Q22：网页编辑器做的地图怎么进游戏？
-game-archive 编辑保存 → 导出/同步 → 战场 JSON → `user://battlefields/` 或 `data/battlefields/` → 游戏内 O 键选图或 campaign 关卡引用。详细流程与插件协议见 `game-archive/README.md`；REST 契约出处 `plans/game-archive-execution-plan.md` §4。
+game-archive 编辑保存 → **发布 release**（StudioProjects 屏下载/安装）或本地同步 → `load_installed_chapter` 进战斗；开发期可用 live 热重载直连（见 Q26）。战场 JSON 也可放 `user://battlefields/` 由 `--battlefield` 参数 / Game.tscn 列表进入。REST 契约出处 `plans/game-archive-execution-plan.md` §4。
 
 ### Q23：角色立绘从哪来？
 LibTV CLI 生成流水线（`docs/character_portraits.md`）：立绘 PNG 走 game-archive 媒体库 → studio release → `scripts/studio/unit_visual.gd` 在战斗单位上呈现；对话系统（`data/dialogue/` + `battle/studio_dialogue_overlay.gd` + DialogueDemo 场景）消费同一来源。
 
 ### Q24：runner 告警"盘上存在但 manifest 缺少"是怎么回事？
-`tools/run_contracts.py` diff `tests/*_contract.gd` 与 manifest `contracts[]` 名字集合。当前 manifest 83 契约 + 5 探针；大量旧契约已随子系统删除清理。若出现缺录项 = 不进默认跑也不进 `--changed` 闭包，建议补录 manifest（init-project 只写文档不动 manifest）。
+`tools/run_contracts.py` diff `tests/*_contract.gd` 与 manifest `contracts[]` 名字集合。当前 manifest 118 契约 + 5 探针；旧契约已随子系统删除清理，新契约随 SDK/live/剧情/小镇大量新增。若出现缺录项 = 不进默认跑也不进 `--changed` 闭包，建议补录 manifest（init-project 只写文档不动 manifest）。
 
 ### Q25：godot MCP 工具怎么用不了（tool not found）？
 工具默认不在工具表里（连接已配置、注入模式「按会话启用」）。用前 `mcp_connector_session_tools` preview-activate → activate（connectionKey `json-godot`）。`tool not found` ≠ 没装 MCP。自检 `find_symbol` + `runtime_get_monitors`。295 工具地图与激活配方见 `rules/godot-tools-map.md`，流程见 `rules/mcp-debugging.md`。**未激活不允许改用 bash 跑 godot 替代。**
+
+### Q26：内容 SDK 与 legacy 双通道是什么关系？热重载怎么开？
+`addons/game_content_sdk`（自研通用 SDK：manifest v2 + RSA 验签 + blob 缓存）与 `scripts/studio/studio_local_sync`（legacy 原位读取）**同一数字版结果一致、坏哈希均拒**；`studio_legacy_gate` 按项目切换（`docs/studio_legacy_gate.md`，验收 `docs/content_sdk_acceptance.md`）。热重载三段式：live_diff 识别有效变化 → live_watcher 清单代次 → 空闲确认后 prepare/commit_live_reload 原子换出征态；开关 `user://studio_projects.cfg [development] battle_hot_reload`。
+
+### Q27：章回剧情幕 / 小镇对话 / 角色语音的现状？
+章回剧情：`scripts/story/` + `data/story_bindings.json` 显式绑定（captions 不进 release），幕标记落 `<存档stem>.story.json` sidecar；预览 `scenes/StoryFlowPreview.tscn`。小镇：campaign_town 自由漫步棋盘 + 居民条件气泡（数据=素材档案【对话】组 level/map 条件）。角色语音：battle_sfx 双轨 + `assets/audio/voice/voice_registry.json`（seed-audio 日语 16 槽位）接入中，`.ogg` 尚未全部落盘。pixelfx 命中特效：game-archive 烘焙图集 → pixel_effect_library → pixel_fx_player（`docs/lumina_effects.md`，演示 `scenes/LuminaGlade.tscn`）。
