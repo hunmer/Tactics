@@ -29,6 +29,15 @@ func _run() -> void:
 	field.strength = 0
 	field.advance(0.5)
 	check(field.wind.is_zero_approx(), "静风")
+	for i in 10:
+		field._scatter(Vector3.ZERO, Vector3.RIGHT)
+	field.advance(0.0)
+	var debris: MultiMesh = field.layers.Clippings.multimesh
+	check(debris.visible_instance_count == Field.MAX_CLIPPINGS, "多人同时经过时草屑不超过批次上限")
+	field.advance(0.4)
+	check(debris.visible_instance_count == 8, "短抛物线先落地，保留各簇飞得最高的一片")
+	field.advance(0.1)
+	check(debris.visible_instance_count == 0 and field._clippings.is_empty(), "飞散结束后批次清空")
 	var renderer := preload("res://scripts/iso/battlefield_renderer.gd").new()
 	var camera := preload("res://scripts/iso/isometric_camera_3d.gd").new()
 	root.add_child(camera)
@@ -93,6 +102,8 @@ func _run() -> void:
 	walker.position = patch.anchor + Vector3.RIGHT * 0.45
 	renderer.atmosphere.advance(0.1)
 	check(patch.response().z > 0.99, "快速经过也拨开路径中间的草")
+	check(renderer.atmosphere._clippings.size() == 3, "地表草跑动只触发一簇草屑")
+	check(renderer.atmosphere._clippings[1].velocity.x < 0.0, "向后扬起草屑")
 	walker.position = Vector3(1,0,2)
 	renderer.atmosphere.advance(0.1)
 	check(patch.response().z > 0.0 and patch.response().z < 1.0, "身后草丛逐渐复位")
@@ -106,6 +117,7 @@ func _run() -> void:
 	check(renderer.atmosphere.pulse == Vector3(1,2,1), "命中产生冲击")
 	renderer.atmosphere.advance(0.8)
 	check(renderer.atmosphere.pulse.z == 0.0, "冲击消散")
+	check(renderer.atmosphere.layers.Clippings.multimesh.visible_instance_count == 0, "落地后隐藏草屑")
 	walker.free()
 	var sky := Environment.new()
 	field.use_sky(sky)

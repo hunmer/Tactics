@@ -17,6 +17,7 @@ func advance(delta: float) -> void:
 			layers.Grass.material_override.set_shader_parameter("pulse", pulse)
 	var gust := 0.85 + 0.28 * sin(elapsed * 0.79) + 0.12 * sin(elapsed * 1.93)
 	wind = direction.normalized() * maxf(strength, 0.0) * (gust + pulse.z * 0.65)
+	_advance_clippings()
 	for material in materials:
 		material.set_shader_parameter("wind", wind)
 
@@ -158,6 +159,8 @@ static func choose_landscape(counts: Dictionary, total: int, requested: String) 
 
 
 func populate(renderer: Node) -> void:
+	_clippings.clear()
+	_last_scatter.clear()
 	for patches: Array in _ground_grass.values():
 		for patch in patches:
 			_pressed.erase(patch)
@@ -459,18 +462,19 @@ func remove_grass_prop(cell: Vector2i) -> void:
 	_prop_grass.erase(cell)
 
 
-func _press(patch: GrassPatch, start: Vector3, end: Vector3) -> void:
+func _press(patch: GrassPatch, start: Vector3, end: Vector3) -> float:
 	var nearest := end if start == end else Geometry3D.get_closest_point_to_segment(patch.anchor, start, end)
 	var offset := patch.anchor - nearest
 	var away := Vector2(offset.x, offset.z)
 	var distance := away.length()
 	var weight := (1.0 - smoothstep(0.08, 0.52, distance)) * (1.0 - smoothstep(0.09, 0.30, absf(offset.y)))
 	if weight <= 0.0 or weight < patch.response().z:
-		return
+		return 0.0
 	away /= maxf(distance, 0.20)
 	patch.push = Vector3(away.x, away.y, 1.0) * weight
 	patch.age = 0.0
 	_pressed[patch] = true
+	return weight
 
 
 func track_movement(delta: float) -> void:
@@ -479,6 +483,7 @@ func track_movement(delta: float) -> void:
 	for id in units:
 		if not is_instance_valid(units[id]) or not units[id].is_visible_in_tree():
 			previous.erase(id)
+			_last_scatter.erase(id)
 			continue
 		var unit: Node3D = units[id]
 		var pos := unit.global_position
@@ -486,25 +491,108 @@ func track_movement(delta: float) -> void:
 		previous[id] = pos
 		var travel := Vector2(pos.x - start.x, pos.z - start.z).length()
 		if travel < 0.001:
+			_last_scatter.erase(id)
 			continue
 		# 瞬移只影响落点，不沿整条连线压草。
 		if travel > Iso.GRID_STEP * 1.5:
 			start = pos
+			_last_scatter.erase(id)
+		var closest: GrassPatch
+		var strongest := 0.6
 		var first := Iso.world_to_grid(start)
 		var last := Iso.world_to_grid(pos)
 		for x in range(mini(first.x, last.x) - 1, maxi(first.x, last.x) + 2):
 			for z in range(mini(first.y, last.y) - 1, maxi(first.y, last.y) + 2):
 				var cell := Vector2i(x, z)
 				for patch in _ground_grass.get(cell, []):
-					_press(patch, start, pos)
+					var weight := _press(patch, start, pos)
+					if weight > strongest:
+						strongest = weight
+						closest = patch
 				if _prop_grass.has(cell):
-					_press(_prop_grass[cell], start, pos)
+					var patch: GrassPatch = _prop_grass[cell]
+					var weight := _press(patch, start, pos)
+					if weight > strongest:
+						strongest = weight
+						closest = patch
+		# 普通跑步约 3.93 世界单位/秒，慢走约 1.09；演出位移不按跑步处理。
+		if closest != null and start != pos and delta > 0.0 and travel >= 2.0 * delta:
+			if unit is UnitSprite3D and (unit.strolling or unit.get_pose() != CharacterSheet.POSE_RUN):
+				continue
+			var last_pos: Vector3 = _last_scatter.get(id, Vector3.INF)
+			if last_pos.distance_to(pos) >= Iso.GRID_STEP * 0.55:
+				_last_scatter[id] = pos
+				_scatter(closest.anchor, Vector3(pos.x - start.x, 0, pos.z - start.z).normalized())
 	for patch: GrassPatch in _pressed.keys():
 		var value := patch.response()
 		patch.mesh.set_instance_custom_data(patch.index, Color(value.x, value.y, value.z, 0.0))
 		if patch.age >= GrassPatch.RECOVERY_SECONDS:
 			patch.push = Vector3.ZERO
 			_pressed.erase(patch)
+
+
+## 草屑用一个限量批次，沿脚步反方向抛出，受风偏移并在落地前缩小。
+const MAX_CLIPPINGS := 24
+const CLIPPING_COLORS := [Color("a3c94e"), Color("d1de6a"), Color("76ad3d")]
+const CLIPPING_LIFT := [1.55, 2.05, 1.75]
+var _last_scatter := {}
+var _clippings: Array[Dictionary] = []
+
+
+func _clipping_mesh() -> MultiMesh:
+	if layers.has("Clippings"):
+		return layers.Clippings.multimesh
+	var blade := BoxMesh.new()
+	blade.size = Vector3(0.032, 0.085, 0.018)
+	var material := StandardMaterial3D.new()
+	material.vertex_color_use_as_albedo = true
+	blade.material = material
+	var mesh := MultiMesh.new()
+	mesh.transform_format = MultiMesh.TRANSFORM_3D
+	mesh.use_colors = true
+	mesh.mesh = blade
+	mesh.instance_count = MAX_CLIPPINGS
+	mesh.visible_instance_count = 0
+	var layer := MultiMeshInstance3D.new()
+	layer.name = "Clippings"
+	layer.multimesh = mesh
+	layer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(layer)
+	layers.Clippings = layer
+	return mesh
+
+
+func _scatter(anchor: Vector3, forward: Vector3) -> void:
+	var side := forward.cross(Vector3.UP)
+	for i in 3:
+		if _clippings.size() >= MAX_CLIPPINGS:
+			break
+		var velocity := side * (i - 1) * 0.86 - forward * (0.55 + 0.24 * i)
+		velocity.y = CLIPPING_LIFT[i]
+		_clippings.append({"origin": anchor + Vector3.UP * 0.08, "velocity": velocity, "birth": elapsed, "index": i})
+
+
+func _advance_clippings() -> void:
+	if _clippings.is_empty():
+		return
+	var mesh := _clipping_mesh()
+	var count := 0
+	for blade in _clippings:
+		var t: float = elapsed - blade.birth
+		var velocity: Vector3 = blade.velocity
+		var life := velocity.y / 4.5
+		if t >= life:
+			continue
+		var pos: Vector3 = blade.origin + (velocity + Vector3(wind.x, 0, wind.y) * 0.42) * t
+		pos.y -= 4.5 * t * t
+		var size := 1.0 - smoothstep(0.62, 1.0, t / life)
+		var basis := Basis.from_euler(Vector3(t * 8.0, blade.index, t * 13.0 + blade.index))
+		mesh.set_instance_transform(count, Transform3D(basis.scaled(Vector3.ONE * size), pos))
+		mesh.set_instance_color(count, CLIPPING_COLORS[blade.index])
+		_clippings[count] = blade
+		count += 1
+	_clippings.resize(count)
+	mesh.visible_instance_count = count
 
 
 var pulse := Vector3.ZERO
