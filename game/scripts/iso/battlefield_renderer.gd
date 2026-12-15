@@ -352,6 +352,8 @@ func set_torch_blocks(torch_entries: Array) -> void:
 				_build_column(cell)
 		if _terrain_3d != null:
 			_terrain_3d.flush()
+			if atmosphere != null:
+				atmosphere.reflect_torches(_torch_blocks)
 
 
 ## 仅缩放火把的局部光，不改贴图或已配置的亮度上限。
@@ -447,6 +449,8 @@ func set_camera_quadrant(quadrant: int) -> void:
 	for cell in affected:
 		if _columns.has(cell):
 			refresh_cell(cell.x, cell.y, false)
+	if not affected.is_empty() and atmosphere != null:
+		atmosphere.refresh_reflections(self)
 
 
 func building_visuals_snapshot() -> Array:

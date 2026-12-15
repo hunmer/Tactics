@@ -232,6 +232,22 @@ func _check_weather_audio(renderer: Node) -> void:
 	check(not sound.active and not sound.thunder.playing and not sound.rain.playing and not sound.winter.playing, "放晴后停播")
 
 
+func _check_reflections(renderer: Node) -> void:
+	var field: Field = renderer.atmosphere
+	var water: ShaderMaterial = field.layers.Glints.material_override
+	var atlas: Texture2D = water.get_shader_parameter("bank_atlas")
+	var lookup: Texture2D = water.get_shader_parameter("bank_sources")
+	var data: Image = field._reflections._sources
+	check(lookup.get_width() == field._reflections.STRIDE and lookup.get_height() == 1, "只为水格分配倒影数据")
+	check(data.get_pixel(2, 0).a > 0.0 and data.get_pixel(3, 0).r > 0.0, "近岸树木记录图集序号和显示尺寸")
+	renderer.set_torch_blocks([{"x": 1, "y": 0, "light_color": Color(0.9, 0.4, 0.15), "light_energy": 1.2}])
+	check(data.get_pixel(1, 0).is_equal_approx(Color(0.9, 0.4, 0.15, 1.2)), "火光倒影取自场景灯色和能量")
+	renderer.set_torch_blocks([])
+	check(data.get_pixel(0, 0).a == 0.0 and data.get_pixel(2, 0).a > 0.0, "移除火把清空火光并保留树影")
+	check(water.get_shader_parameter("bank_atlas") == atlas and water.get_shader_parameter("bank_sources") == lookup,
+		"火把增删不重建岸边图集和查找纹理")
+
+
 func _check_roof(renderer: Node) -> void:
 	var field: Field = renderer.atmosphere
 	var terrain: Node = renderer._terrain_3d
@@ -489,6 +505,7 @@ func _run() -> void:
 	for surface in [&"grass", &"sparse_grass", &"rock"]:
 		var mat: ShaderMaterial = renderer.atmosphere.ground(renderer._surface_texture(surface, &"top"))
 		check((mat.get_shader_parameter("meadow") == true) == (surface != &"rock"), "草地材质隔离 " + String(surface))
+	_check_reflections(renderer)
 	renderer.set_torch_blocks([{"x": 1, "y": 0}])
 	renderer.set_torch_night_amount(1.0)
 	var torch: OmniLight3D = renderer._torch_lights[0]
@@ -632,11 +649,15 @@ func _run() -> void:
 	_check_roof(terrain)
 	_check_sky(demo.battle)
 	var original_grass: Node = terrain.atmosphere.layers.Grass
+	var river: ShaderMaterial = terrain.atmosphere.layers.Glints.material_override
+	var original_atlas: Texture2D = river.get_shader_parameter("bank_atlas")
 	board_camera.rotate_step(1, false)
 	demo.battle._sync_building_view()
 	terrain._terrain_3d.flush()
 	var rotated: Dictionary = terrain._terrain_3d.get_prop_block_occlusion_data(Vector2i(3, 3))[0]
 	check(rotated.multimesh.mesh.material.get_shader_parameter("normal_rect").x != 0.0, "转向后屋顶法线切至对应帧")
+	check(terrain.atmosphere.layers.Glints.material_override == river and river.get_shader_parameter("bank_atlas") != original_atlas,
+		"转向时更新建筑倒影，保留水面批次")
 	check(terrain.atmosphere.layers.Grass == original_grass, "转向只更新建筑，不重建草丛")
 	check(terrain.pick_cell(board_camera.unproject_position(pos), root.get_visible_rect().size) == cell, "转向后选格")
 	for theme in ["desert", "alpine", "town"]:

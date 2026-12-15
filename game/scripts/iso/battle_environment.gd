@@ -7,6 +7,8 @@ var elapsed := 0.0
 var wind := direction
 var materials: Array[ShaderMaterial] = []
 var air := preload("res://scripts/iso/battle_sky.gd").new()
+var _reflections := preload("res://scripts/iso/river_reflections.gd").new()
+var _water: Array[Vector3] = []
 
 
 func advance(delta: float) -> void:
@@ -227,7 +229,7 @@ func populate(renderer: Node) -> void:
 	var maple_leaves: Array[Vector3] = []
 	var dust: Array[Vector3] = []
 	var clearings := {}
-	var water: Array[Vector3] = []
+	_water.clear()
 	var banks := PackedByteArray()
 	var puddles: Array[Vector3] = []
 	var fireflies: Array[Vector3] = []
@@ -270,7 +272,7 @@ func populate(renderer: Node) -> void:
 		if kind in [&"plain", &"grass", &"sand", &"snow"] and not _drips.has(cell):
 			clearings[cell] = top.y
 		if kind == &"water":
-			water.append(top - Vector3.UP * (Iso.LEVEL_HEIGHT * 0.5 - 0.008))
+			_water.append(top - Vector3.UP * (Iso.LEVEL_HEIGHT * 0.5 - 0.008))
 			banks.append(shore)
 		if kind in [&"forest", &"grass"] and (cell.x + cell.y) % 2 == 0:
 			fireflies.append(top)
@@ -288,7 +290,7 @@ func populate(renderer: Node) -> void:
 		layers.MapleLeaves.material_override.set_shader_parameter("maple", true)
 	batch("Dust", dust, Vector2.ONE * 0.028, preload("res://shaders/battle_dust.gdshader"))
 	_build_sunbeams(clearings)
-	batch("Glints", water, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_glints.gdshader"))
+	batch("Glints", _water, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_glints.gdshader"))
 	if layers.has("Glints"):
 		var surface: MultiMesh = layers.Glints.multimesh
 		for i in banks.size():
@@ -298,6 +300,7 @@ func populate(renderer: Node) -> void:
 		glints.render_priority = 1
 		glints.set_shader_parameter("wave_map", PuddleMap.texture())
 		glints.set_shader_parameter("flash", _flash.y)
+		refresh_reflections(renderer)
 	batch("Puddles", puddles, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_puddles.gdshader"))
 	if layers.has("Puddles"):
 		layers.Puddles.visible = wetness > 0.0
@@ -310,6 +313,15 @@ func populate(renderer: Node) -> void:
 
 	set_weather(weather)
 	_advance_sky(0.0)
+
+
+func refresh_reflections(renderer: Node) -> void:
+	if layers.has("Glints"):
+		_reflections.bind(renderer, _water, layers.Glints.material_override)
+
+
+func reflect_torches(torches: Array) -> void:
+	_reflections.update_torches(_water, torches)
 
 
 ## 复用水柱的四邻掩码。按世界 -X、-Z、+X、+Z 排列，旋转镜头不换岸。
