@@ -1,0 +1,3480 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "audio/ambience/amb_ashen_pillars.mp3",
+      "sha256": "1201c2ea919f8ad232d894259f62433b12f0398f1a072a3ad1133c8eafaf4c8c",
+      "bytes": 961005
+    },
+    {
+      "path": "audio/ambience/amb_blackiron_hold.mp3",
+      "sha256": "b7c7c13b5e6282e445136dfd1409723944f39272f4c73137a16e21887f5c7624",
+      "bytes": 241005
+    },
+    {
+      "path": "audio/ambience/amb_echoing_deep.ogg",
+      "sha256": "26e0cd4b2aa101c23e1d930a1b7e53594fda9c8ea14626af797648c4a5f50848",
+      "bytes": 936874
+    },
+    {
+      "path": "audio/ambience/amb_freeport.ogg",
+      "sha256": "6f08905e25cdbeb900c0368e7c6ba0f8692cb202d54a7d904727d2396c7643c6",
+      "bytes": 392091
+    },
+    {
+      "path": "audio/ambience/amb_frostfall_altar.mp3",
+      "sha256": "7b960a783adc3057d85cb91991f965100bd5ad06a3e4439869b02ca1b39cea85",
+      "bytes": 493101
+    },
+    {
+      "path": "audio/ambience/amb_graytide_front.mp3",
+      "sha256": "9fd3adc1f81aad9a7129d149ad3cf6a0f75e5a5d1c2fe7ebed60ffd70926fe8e",
+      "bytes": 481005
+    },
+    {
+      "path": "audio/ambience/amb_holy_city.mp3",
+      "sha256": "0bc8f0d5ce0f64126db5d8986b744e74bdc12e2463251122b4db5dc3450e7013",
+      "bytes": 129069
+    },
+    {
+      "path": "audio/ambience/amb_silver_tear_ford.mp3",
+      "sha256": "a91dd4a364b49d64e65a838a720aa7e14d61c7be2986fe55e1b7649801423922",
+      "bytes": 253101
+    },
+    {
+      "path": "audio/bgm/bgm_battle_boss.mp3",
+      "sha256": "3779448732894affcb2c9910ab6efc2eec3c990d8601a1c29441f1a6d2f477f9",
+      "bytes": 3635244
+    },
+    {
+      "path": "audio/bgm/bgm_battle_ch01_tutorial.mp3",
+      "sha256": "9ff7d0bd3fdac489fc48b4ddc44eadacfd2b9b3f0cfa24d8cc109456946253ca",
+      "bytes": 4129480
+    },
+    {
+      "path": "audio/bgm/bgm_battle_ch06_siege.mp3",
+      "sha256": "ebe1636f60912e366f9102ac670850354d1bcac4a913abc19966686afe115c99",
+      "bytes": 3969088
+    },
+    {
+      "path": "audio/bgm/bgm_battle_ch11_blood.mp3",
+      "sha256": "c16e4e4f351c44927696a7c0d236feb2d75a05b245032e31e13eeee908ef5fa0",
+      "bytes": 4255391
+    },
+    {
+      "path": "audio/bgm/bgm_battle_enemy.mp3",
+      "sha256": "68316a71e2f49c1a211d6a11265d9011b70602c4f638082ebf9b5898d857ccc1",
+      "bytes": 4076191
+    },
+    {
+      "path": "audio/bgm/bgm_battle_finale_push.mp3",
+      "sha256": "4ff338adbe62c3cb89dd74a5130d43df22df095ee8e5cc910a1df36b04220485",
+      "bytes": 3710999
+    },
+    {
+      "path": "audio/bgm/bgm_battle_player_adv.mp3",
+      "sha256": "8cc790f139b87cb05550f53155d449aedfb41503bbbf578839765adc897536cc",
+      "bytes": 3912664
+    },
+    {
+      "path": "audio/bgm/bgm_battle_player_dis.mp3",
+      "sha256": "cbd01b6a7915ddd1ae1400153c6da31c2e13aa2eccd312a8c63cd5edf2804b16",
+      "bytes": 3993644
+    },
+    {
+      "path": "audio/bgm/bgm_end_ashen_king.mp3",
+      "sha256": "495d0253701a0d580513df2a7e62d4402954ef4da0139d5ba7272e898740105a",
+      "bytes": 4207848
+    },
+    {
+      "path": "audio/bgm/bgm_end_broken_pact.mp3",
+      "sha256": "abee86da3605110582788113129a764c42e4f4dac136c04d1ccb5cbadcfcd613",
+      "bytes": 3658231
+    },
+    {
+      "path": "audio/bgm/bgm_end_lone_witness.mp3",
+      "sha256": "b4d05850c69d8300e4e7a2c88db739fa3d09d32618af171c26e6e9e9c74ae24c",
+      "bytes": 4238672
+    },
+    {
+      "path": "audio/bgm/bgm_end_severed_ley.mp3",
+      "sha256": "edc7511ce735a60914dd8b0d0a3564d41d36382c5db2486524b910ee9a933f52",
+      "bytes": 4163962
+    },
+    {
+      "path": "audio/bgm/bgm_menu_chapter_select.mp3",
+      "sha256": "2d0bec14f8b0b74473c5fd5b398526247880f0d5aeb9db36b24111da5f1c15be",
+      "bytes": 3895423
+    },
+    {
+      "path": "audio/bgm/bgm_menu_main.mp3",
+      "sha256": "08bec235ed302f91524554cb4b6bf69770199855ddda399fdf389b182c0a790d",
+      "bytes": 3584044
+    },
+    {
+      "path": "audio/bgm/bgm_menu_title.mp3",
+      "sha256": "af8b03e39501813b0a11dd413fe65f1b4ccf82bea43409f09e2ddb8f0a7c663a",
+      "bytes": 3870346
+    },
+    {
+      "path": "audio/bgm/bgm_prep_camp.mp3",
+      "sha256": "08a3cb5c93f17fbceafda14ee32954b7fa799e4f358e95111f2cc846b92b0ad7",
+      "bytes": 4001480
+    },
+    {
+      "path": "audio/bgm/bgm_result_defeat.mp3",
+      "sha256": "6d6fe468d9fab06d716fcc922ac20e77feb89707f2e44cd3f440923545842b68",
+      "bytes": 4695815
+    },
+    {
+      "path": "audio/bgm/bgm_result_victory.mp3",
+      "sha256": "e08f441b2f551151b437cfdf10408a9436197e67fd1f8291c395c33a62ca93a0",
+      "bytes": 3564191
+    },
+    {
+      "path": "audio/bgm/bgm_story_bloodrite.mp3",
+      "sha256": "ac1a48b72c47673ff301e96e20ab127747051c7df528685bac1aba3350d619a4",
+      "bytes": 3653007
+    },
+    {
+      "path": "audio/bgm/bgm_story_bond.mp3",
+      "sha256": "2729030b2cdd84ad1f1b79c03bb4fae17d3252fb664785af95b2e16a8a153197",
+      "bytes": 4719848
+    },
+    {
+      "path": "audio/bgm/bgm_story_choice.mp3",
+      "sha256": "5e6453a9fe84875bca5e81d0c29a8cd987a7140923f6b6dbf4989858bf40a8e5",
+      "bytes": 3561578
+    },
+    {
+      "path": "audio/bgm/bgm_story_kyle_solo.mp3",
+      "sha256": "b6c9b72c717e7ad9524599ed2363daa46d5f81671ce0bd43425c4a2930859b95",
+      "bytes": 3856762
+    },
+    {
+      "path": "audio/bgm/bgm_story_reveal.mp3",
+      "sha256": "0da7a0b7eb2c9845c9363bf4acf92a3feaef7e81d02b31de27dccfd73681a316",
+      "bytes": 3550607
+    },
+    {
+      "path": "audio/bgm/bgm_story_sad.mp3",
+      "sha256": "69637ad190e7075c5fe8203696937f67dba3e7acb6ad255ef92a141ed24be59a",
+      "bytes": 4077758
+    },
+    {
+      "path": "audio/sfx/combat/sfx_axe_swing.mp3",
+      "sha256": "89fc2e92d5b28576af4acd95005cfebd74ca12fcea15f193e27527155581539b",
+      "bytes": 21165
+    },
+    {
+      "path": "audio/sfx/combat/sfx_bow_draw.mp3",
+      "sha256": "d838e2078b5da1aa0ad62f6b12bf56fc508677f6676cdc98d65d490154ce1cb5",
+      "bytes": 29037
+    },
+    {
+      "path": "audio/sfx/combat/sfx_bow_release.mp3",
+      "sha256": "c43f627203cdc4e93df6eaef9706194768f88bd37b2efab79d05167e0d7f1cae",
+      "bytes": 21165
+    },
+    {
+      "path": "audio/sfx/combat/sfx_counter.mp3",
+      "sha256": "336f487e31a8462daaae088e1dcd3322e6753db5b00e56e98ce999ba31d5221c",
+      "bytes": 21165
+    },
+    {
+      "path": "audio/sfx/combat/sfx_crit.ogg",
+      "sha256": "7938fcf7b40b00f8143ce29e878e769e7c99ecc80d2f731d98b4d088b5b77175",
+      "bytes": 22203
+    },
+    {
+      "path": "audio/sfx/combat/sfx_heal.mp3",
+      "sha256": "4a8c9d2d0bad4a432f69c24359e536aa4a6681217745bf4d56b74625862a62d5",
+      "bytes": 21165
+    },
+    {
+      "path": "audio/sfx/combat/sfx_hit_blade.mp3",
+      "sha256": "030172ff4af45d0ea2858e4c92686056d75f2249b2f2555015e1f4b4f1d55509",
+      "bytes": 21165
+    },
+    {
+      "path": "audio/sfx/combat/sfx_hit_blunt.mp3",
+      "sha256": "9d34f835d7419036bb0d83f96b744123d8c6817b4a23947464eb43452f5d940c",
+      "bytes": 29037
+    },
+    {
+      "path": "audio/sfx/combat/sfx_hit_pierce.mp3",
+      "sha256": "165d94e5f1913d0628170ae00f75e516bc27a5e09befab2d798657e2eaefa0dc",
+      "bytes": 6573
+    },
+    {
+      "path": "audio/sfx/combat/sfx_lance_swing.mp3",
+      "sha256": "534a6e4ad83512e6e148cfd54b4a304fff6fe958449b834d7ff5daf50e4d7514",
+      "bytes": 19245
+    },
+    {
+      "path": "audio/sfx/combat/sfx_miss.mp3",
+      "sha256": "a11f5993a028e031d197e3e90fc308376b2b41ce16ed86211d3d3061ffe3f531",
+      "bytes": 15405
+    },
+    {
+      "path": "audio/sfx/combat/sfx_skill_dark.mp3",
+      "sha256": "9437b7d337ebfb82647efade26044941fde175307182d8d033a66e297a515783",
+      "bytes": 21165
+    },
+    {
+      "path": "audio/sfx/combat/sfx_skill_earth.mp3",
+      "sha256": "a33c105db512777df99433d64358ca1ea9d76dd3635ce1067e865e61ec9f3ce6",
+      "bytes": 21165
+    },
+    {
+      "path": "audio/sfx/combat/sfx_skill_fire.mp3",
+      "sha256": "ace625113d4875d862e405f83c3c452bd88828b32c77ab03331b2ba561735f30",
+      "bytes": 9069
+    },
+    {
+      "path": "audio/sfx/combat/sfx_skill_light.ogg",
+      "sha256": "5f0b0d8ecd0909c6af8816fe1d6a86c5122fafba3a98237566a362d0909bf190",
+      "bytes": 21286
+    },
+    {
+      "path": "audio/sfx/combat/sfx_skill_water.mp3",
+      "sha256": "483824e06c1e20a55511982eee83e5d0a57c7741078d114b7915a67a761a6e51",
+      "bytes": 21165
+    },
+    {
+      "path": "audio/sfx/combat/sfx_skill_wind.ogg",
+      "sha256": "282fd4301e2357ea5bc4474a80a1f79c46cdb1eed7c4024d69cf4445acc7eeab",
+      "bytes": 21185
+    },
+    {
+      "path": "audio/sfx/combat/sfx_sword_swing.ogg",
+      "sha256": "67ebcb1a6a647791b1bed92c0b608f5d37b4444e3769d888e31e8b0fe70ec001",
+      "bytes": 20963
+    },
+    {
+      "path": "audio/sfx/combat/sfx_unit_damaged.mp3",
+      "sha256": "a7b57f4e4264917653f37dfc499b3cf882ae0d78f02b3ec2b75b945c779fcf05",
+      "bytes": 22701
+    },
+    {
+      "path": "audio/sfx/combat/sfx_unit_death.mp3",
+      "sha256": "655a5102510eb0b268a047cc2cbf220d13021506407d0151a54a1ced71436a14",
+      "bytes": 9069
+    },
+    {
+      "path": "audio/sfx/ley/sfx_graytide_crack.ogg",
+      "sha256": "ce75cff3198bd77815beeaab173d86fccda2cdc161d7e1edeb5cecd448225c51",
+      "bytes": 28912
+    },
+    {
+      "path": "audio/sfx/ley/sfx_ley_resonance.mp3",
+      "sha256": "60162a02e437df8dba0a6677feaba8141905ee50b1f5f33d198925e65f403f42",
+      "bytes": 21165
+    },
+    {
+      "path": "audio/sfx/ley/sfx_ley_well_pulse.mp3",
+      "sha256": "ec5a4562c64275676223a335e9ac0cf4594fbc67d344e487fb5c4dbb0dcdedd6",
+      "bytes": 253101
+    },
+    {
+      "path": "audio/sfx/ley/sfx_seal_weaken.ogg",
+      "sha256": "476136235d578b176a3c97d7c51da1528afff4f76f48e47c1d1cdd41ab449893",
+      "bytes": 22201
+    },
+    {
+      "path": "audio/sfx/ley/sfx_source_scar_drain.mp3",
+      "sha256": "23626cca97d315afa9d68a3e8a71779ee38b2f08ec12c4b5d23629be8eb8da15",
+      "bytes": 9069
+    },
+    {
+      "path": "audio/sfx/system/sfx_defeat.mp3",
+      "sha256": "801c5e162b7ab3d1ba70471ff7021cd074f53276cbb9685dddb0388e8b2ae43a",
+      "bytes": 45165
+    },
+    {
+      "path": "audio/sfx/system/sfx_low_hp_alarm.mp3",
+      "sha256": "79e7fe56a170ed1c36c5ffb857a131d6607a91cef100c31b7705fb7b7d7d08b2",
+      "bytes": 29037
+    },
+    {
+      "path": "audio/sfx/system/sfx_promote.ogg",
+      "sha256": "481cec3340bd1dabde3df3cf1e48ca296410402610e0127da853b829eceac478",
+      "bytes": 13129
+    },
+    {
+      "path": "audio/sfx/system/sfx_save.mp3",
+      "sha256": "43a7b39a14b571cf2325fec2ae640e6350bc466aaf62de29d6f56690989ac80a",
+      "bytes": 9069
+    },
+    {
+      "path": "audio/sfx/system/sfx_turn_start_enemy.mp3",
+      "sha256": "4f52d5d250bca2c7ddd4f3440cf07bdac542f92b340c013900e932700b0f7e38",
+      "bytes": 29037
+    },
+    {
+      "path": "audio/sfx/system/sfx_turn_start_player.mp3",
+      "sha256": "b132061b335d33b28e6bfec382c031734695a8313100b2a17509849460cc1b76",
+      "bytes": 5037
+    },
+    {
+      "path": "audio/sfx/system/sfx_victory.ogg",
+      "sha256": "01ea23e54c5839833b5af831faa51ff00e626d271775b0af7eedd3bb82f68174",
+      "bytes": 10673
+    },
+    {
+      "path": "audio/sfx/terrain/sfx_river_loop.mp3",
+      "sha256": "bb7cb9261fc12b61b1a6df0c382935675186e511625d589510ca21d3a3b5704c",
+      "bytes": 253101
+    },
+    {
+      "path": "audio/sfx/terrain/sfx_step_forest.mp3",
+      "sha256": "04c287e1149a0922a9c191e62eaba891b8e31aeb3b3170a7c95d26c51054dd1a",
+      "bytes": 3188
+    },
+    {
+      "path": "audio/sfx/terrain/sfx_step_fort.mp3",
+      "sha256": "473a391c5c08a79d4c3f3b1b8ec269e72eeb8bdb20440334ce08bdb8f2f6da33",
+      "bytes": 3860
+    },
+    {
+      "path": "audio/sfx/terrain/sfx_step_mountain.mp3",
+      "sha256": "f166ea5b63dc0eef795966f854568cc0300eed029e60584711370f46f69cb7ef",
+      "bytes": 3092
+    },
+    {
+      "path": "audio/sfx/terrain/sfx_step_plain.mp3",
+      "sha256": "2bdc892dc7533bc140ee6f1137bd6ec2889589a785d4caee5ef4403503e74711",
+      "bytes": 2948
+    },
+    {
+      "path": "audio/sfx/terrain/sfx_step_snow.mp3",
+      "sha256": "0f22b82502545af2ffd63d602599f55b7797fefa1533d339713039cdf8606e21",
+      "bytes": 2948
+    },
+    {
+      "path": "audio/sfx/terrain/sfx_step_water.mp3",
+      "sha256": "ab82b85db8e56ccad91f3aa685a0edf23b0eacd3f022f11e9852d5830800f982",
+      "bytes": 3668
+    },
+    {
+      "path": "audio/sfx/terrain/sfx_wind_loop.mp3",
+      "sha256": "b5d0d96766514040d30dab17de7cf5041a1ffde31f1158be2151576bbe849aa5",
+      "bytes": 253101
+    },
+    {
+      "path": "audio/voice/cut/voice_demon_attack.ogg",
+      "sha256": "9ce0d8aa54edd82df483736791925724b6c0588f67311310f6abbcffcb6762e8",
+      "bytes": 8328
+    },
+    {
+      "path": "audio/voice/cut/voice_demon_confused.ogg",
+      "sha256": "7abea603dbeca8023cff428a959645273ffec17a60adf630dda8ef8341d68e87",
+      "bytes": 19442
+    },
+    {
+      "path": "audio/voice/cut/voice_demon_cry.ogg",
+      "sha256": "f4c091cb19ab84464e0f4a0b56aff921e1eaa01fdeaaae6a7f9481a9a6a3bed9",
+      "bytes": 26903
+    },
+    {
+      "path": "audio/voice/cut/voice_demon_hurt.ogg",
+      "sha256": "e5dbbe8c0e3d40a4a81c9fcec1ecce0caf4a72eb793b924df6e99f31c31863e0",
+      "bytes": 8796
+    },
+    {
+      "path": "audio/voice/cut/voice_demon_laugh.ogg",
+      "sha256": "143241f4fbf2adaf4e88e9f9819feb940ffa415e18b2876ab7c814c8da390c39",
+      "bytes": 15443
+    },
+    {
+      "path": "audio/voice/cut/voice_demon_panic.ogg",
+      "sha256": "be62a5b8902ce1e73c6e435afb5aee9bc74bb05674ef5934c57c64a3ddd8754b",
+      "bytes": 9272
+    },
+    {
+      "path": "audio/voice/cut/voice_demon_shy.ogg",
+      "sha256": "75ecc26c3ba7a3a68a01b5968bce0648b169d95569e1665587dac3c6e1c9c6ab",
+      "bytes": 11217
+    },
+    {
+      "path": "audio/voice/cut/voice_elf_companion_attack.ogg",
+      "sha256": "7c6b81ecb68378a21abed19229b79648a002bd88991fbacc3ce69537e59460ac",
+      "bytes": 4664
+    },
+    {
+      "path": "audio/voice/cut/voice_elf_companion_confused.ogg",
+      "sha256": "28a7ecc5842babc4f55f06d26aab0d70fc56c7d3fb488d03799af1771cd22ff3",
+      "bytes": 12815
+    },
+    {
+      "path": "audio/voice/cut/voice_elf_companion_cry.ogg",
+      "sha256": "28ac2063c2006682b751a6e89dcb2ca47f5c77e6d5c6498062ba27d6f7d8d0a5",
+      "bytes": 8960
+    },
+    {
+      "path": "audio/voice/cut/voice_elf_companion_hurt.ogg",
+      "sha256": "b52daf8218176973bd91515388fc5abff4f4c9e91aeac1cfe25afd2aaf1fdc0f",
+      "bytes": 9186
+    },
+    {
+      "path": "audio/voice/cut/voice_elf_companion_laugh.ogg",
+      "sha256": "107dea714160362124752286d2051d34b1654f261437a0674222b4cbd18201b3",
+      "bytes": 17524
+    },
+    {
+      "path": "audio/voice/cut/voice_elf_companion_panic.ogg",
+      "sha256": "bbc17e1552ce75398f73895a1c8877b012db3501b5d3dbe0584efeea3f71b697",
+      "bytes": 12785
+    },
+    {
+      "path": "audio/voice/cut/voice_elf_companion_shy.ogg",
+      "sha256": "cb8db367a1351aff93b91cbc2461d15a356c92d5748f97b4cccf3ca6b7b7e631",
+      "bytes": 12619
+    },
+    {
+      "path": "audio/voice/cut/voice_hero_attack.ogg",
+      "sha256": "4fa4788b1b5c1df2b82ca2131ab59035e802b9f761c73c74c67f3d63a39fc8aa",
+      "bytes": 9572
+    },
+    {
+      "path": "audio/voice/cut/voice_hero_confused.ogg",
+      "sha256": "b205e21353f1c8cd00198b13cc6799520f39c82af805ca329cdd5eeb24398d26",
+      "bytes": 17495
+    },
+    {
+      "path": "audio/voice/cut/voice_hero_cry.ogg",
+      "sha256": "436349d2c5040ea484fed1d8ac46214187ba73cda3aa7512974351c72cfb4703",
+      "bytes": 12740
+    },
+    {
+      "path": "audio/voice/cut/voice_hero_hurt.ogg",
+      "sha256": "a945e09c70fbc8a11d65b26e40234cb4444291cf4b8c31b7b4533afacd46ffdf",
+      "bytes": 11658
+    },
+    {
+      "path": "audio/voice/cut/voice_hero_laugh.ogg",
+      "sha256": "dbdbefb87473aefe71dbd0d199dcc2a458a158653aba693e1a69e4bbd0c09bfc",
+      "bytes": 13319
+    },
+    {
+      "path": "audio/voice/cut/voice_hero_panic.ogg",
+      "sha256": "5be603eb280ae1095175ace06c5eefe59178795ef4a66a77cbd09f8983a1de04",
+      "bytes": 16675
+    },
+    {
+      "path": "audio/voice/cut/voice_hero_shy.ogg",
+      "sha256": "1d59a85cf07ad000db76b3104ecbef38e08e29744745229e8ea57893fb685a40",
+      "bytes": 10003
+    },
+    {
+      "path": "audio/voice/cut/voice_hierarch_attack.ogg",
+      "sha256": "a0ea2402834ddfd4e75a0674ee652d007ad2941e3546e604e983b730ca51bab2",
+      "bytes": 4661
+    },
+    {
+      "path": "audio/voice/cut/voice_hierarch_confused.ogg",
+      "sha256": "a78f08518061beac31db14fb7f093de0f6b89e253afa0284c7197f8b2bed5d4f",
+      "bytes": 14488
+    },
+    {
+      "path": "audio/voice/cut/voice_hierarch_cry.ogg",
+      "sha256": "0d337da9b38d2b70cfbd40c78e1810be082103bd8c894b4ac95e81493891ca7b",
+      "bytes": 10945
+    },
+    {
+      "path": "audio/voice/cut/voice_hierarch_hurt.ogg",
+      "sha256": "20a9330cc6c90d5a41c4a0de6ff33629f138a5a4e7e754529dfa95276c0dd86e",
+      "bytes": 11750
+    },
+    {
+      "path": "audio/voice/cut/voice_hierarch_laugh.ogg",
+      "sha256": "45d7756a2e4e1b6423034d0f0bd9e2e944b14c3fd120e9a6c777b4fe1b9c970d",
+      "bytes": 17968
+    },
+    {
+      "path": "audio/voice/cut/voice_hierarch_panic.ogg",
+      "sha256": "15617c7e6e2295c881ff3bf49643b4921b7edc2a5945c655c614cdbfc93f25cd",
+      "bytes": 12681
+    },
+    {
+      "path": "audio/voice/cut/voice_hierarch_shy.ogg",
+      "sha256": "701209a7fa9fcb17a9fd8ca8482537741aad27553fba94393052f6a96a39f88f",
+      "bytes": 12660
+    },
+    {
+      "path": "audio/voice/cut/voice_mercenary_attack.ogg",
+      "sha256": "8aaff9c15d506e62f2831b15af279f97857dec5146a015788d3d1baef2f20274",
+      "bytes": 4686
+    },
+    {
+      "path": "audio/voice/cut/voice_mercenary_confused.ogg",
+      "sha256": "ce544b1337cf0964a7946df534c7393c42b3abce5ddb6b2de88f67bf1fba844e",
+      "bytes": 10261
+    },
+    {
+      "path": "audio/voice/cut/voice_mercenary_cry.ogg",
+      "sha256": "40d9238eb7cf103f38109580cb3f8e45a1c81a3dc95c0bf12c457b8e9ef06d8a",
+      "bytes": 12155
+    },
+    {
+      "path": "audio/voice/cut/voice_mercenary_hurt.ogg",
+      "sha256": "4d268e2a137f3a871f41e107702c150c74144ce593fbced98decf2c3f3e13012",
+      "bytes": 10344
+    },
+    {
+      "path": "audio/voice/cut/voice_mercenary_laugh.ogg",
+      "sha256": "9f2eacdcd8d83bba460a3db88eba4c0dffbbb1ce3bc28f68478b01e7356535e3",
+      "bytes": 7990
+    },
+    {
+      "path": "audio/voice/cut/voice_mercenary_panic.ogg",
+      "sha256": "197deba4e5cf7bb64b9776decb573258ae0aa942542f739b00c1879ee741f22d",
+      "bytes": 8975
+    },
+    {
+      "path": "audio/voice/cut/voice_mercenary_shy.ogg",
+      "sha256": "931e8f5350c42d18fc04d6cb0c67163ab7f41dfc11581a31704720078f39658b",
+      "bytes": 12528
+    },
+    {
+      "path": "audio/voice/cut/voice_pegasus_attack.ogg",
+      "sha256": "2d923392dde1c954eedfbab2a331ad908b78e905987c025ce445b6a239291e9b",
+      "bytes": 8724
+    },
+    {
+      "path": "audio/voice/cut/voice_pegasus_confused.ogg",
+      "sha256": "f4783d137985194fbc70b42dda9fc6c2bb69be65111efa8d04b10df9f534ff03",
+      "bytes": 10334
+    },
+    {
+      "path": "audio/voice/cut/voice_pegasus_cry.ogg",
+      "sha256": "7d5da01040f2d38e67fa37f7260ccf9b2f9d6970109367920584cdf9a08db9de",
+      "bytes": 9896
+    },
+    {
+      "path": "audio/voice/cut/voice_pegasus_hurt.ogg",
+      "sha256": "da149b5336f439ea9339e68304df6d01ff3392d5f7445125a4def533c3418b47",
+      "bytes": 11800
+    },
+    {
+      "path": "audio/voice/cut/voice_pegasus_laugh.ogg",
+      "sha256": "e3c6bf3f798d7bb4958749a55439c1a2d84867c4a74742b6275199c6e50e353e",
+      "bytes": 14369
+    },
+    {
+      "path": "audio/voice/cut/voice_pegasus_panic.ogg",
+      "sha256": "e8da2e83859712f8695a0da4a63eeedcedf99e515d041c9d1371a31fcb9a1613",
+      "bytes": 12786
+    },
+    {
+      "path": "audio/voice/cut/voice_pegasus_shy.ogg",
+      "sha256": "0da755d6031ad3e1ff667292671ccd804d64861b00c8f5a22a35fbc7fac3d3b1",
+      "bytes": 11459
+    },
+    {
+      "path": "audio/voice/cut/voice_priest_attack.ogg",
+      "sha256": "4494ed89759b41cf94e5a2e3ab010fdf9b764ea6718d4407e945b2de36e96d8e",
+      "bytes": 5153
+    },
+    {
+      "path": "audio/voice/cut/voice_priest_confused.ogg",
+      "sha256": "a9febc4cd2a181ab17b16faed4ffadb981b18da66b6feedfb9a6c9bbcb421e79",
+      "bytes": 15901
+    },
+    {
+      "path": "audio/voice/cut/voice_priest_cry.ogg",
+      "sha256": "60358a034d2b870f422fbdb90515cb91863ed31d469f91a2e5c7fa040dab05ba",
+      "bytes": 9779
+    },
+    {
+      "path": "audio/voice/cut/voice_priest_hurt.ogg",
+      "sha256": "48448d1e03edee245113e24c177294094df70d1862ece543706a0b0a5118aedd",
+      "bytes": 14368
+    },
+    {
+      "path": "audio/voice/cut/voice_priest_laugh.ogg",
+      "sha256": "510923ae948cdf8bf119a55c9089d813658c3c2fda141962d301f54f2cf3a57e",
+      "bytes": 19286
+    },
+    {
+      "path": "audio/voice/cut/voice_priest_panic.ogg",
+      "sha256": "cc5fe6b2cba3308324426a310aa49a633977f498fed3625d2b3dcf3fceda208a",
+      "bytes": 12849
+    },
+    {
+      "path": "audio/voice/cut/voice_priest_shy.ogg",
+      "sha256": "f3c153e1171aeded7779c5aa5626fd28e0457472b0b6a7e9c521077f8ef8ae59",
+      "bytes": 14942
+    },
+    {
+      "path": "audio/voice/cut/voice_veteran_attack.ogg",
+      "sha256": "0ba93b471fdda9025d1735d6b1bf1c9f42dc23aade827d36154bbd448ec97e78",
+      "bytes": 8904
+    },
+    {
+      "path": "audio/voice/cut/voice_veteran_confused.ogg",
+      "sha256": "39a16becbeb982c8cb5b5df62d391d84623685a7b737ccf043f706997d2ac475",
+      "bytes": 17776
+    },
+    {
+      "path": "audio/voice/cut/voice_veteran_cry.ogg",
+      "sha256": "4a22c0642d815b4698f5ee53e4b438f231ad6fac955992d6458d800f2962ba53",
+      "bytes": 7293
+    },
+    {
+      "path": "audio/voice/cut/voice_veteran_hurt.ogg",
+      "sha256": "57cbf630feac3bb1a28c807be6c927529a93ccb1fdd59ef1cd652b3352ada296",
+      "bytes": 14403
+    },
+    {
+      "path": "audio/voice/cut/voice_veteran_laugh.ogg",
+      "sha256": "64b7f9a17bc55064958128b4aa342a02ad1659f080d9025fa4a795c71d33c001",
+      "bytes": 13290
+    },
+    {
+      "path": "audio/voice/cut/voice_veteran_panic.ogg",
+      "sha256": "b909080b225548ce0147fad30838b9863f5a47ca6df57c3331a722d44dcf8a83",
+      "bytes": 17000
+    },
+    {
+      "path": "audio/voice/cut/voice_veteran_shy.ogg",
+      "sha256": "b7314e2fcbc9004d876aa1e8d4226fae9909d2c2e91a6448ae8057e3702ddbf4",
+      "bytes": 8305
+    },
+    {
+      "path": "audio/voice/voice_demon_battle_voices_ja.ogg",
+      "sha256": "f13f1766294ab6d0e2b3d3c1f2873ac94e183c2f2b4a9145aac138e95c1cf4a1",
+      "bytes": 88983
+    },
+    {
+      "path": "audio/voice/voice_demon_sample_ja.ogg",
+      "sha256": "c8056605454c07f875c3c76b4622fded19d6bb4df45b1718a7d46608467a99c8",
+      "bytes": 80345
+    },
+    {
+      "path": "audio/voice/voice_elf_companion_battle_voices_ja.ogg",
+      "sha256": "42f3680f6874271df3f7836c984d89dd853dbe896502b4b52c2f7eb08a7074b2",
+      "bytes": 97858
+    },
+    {
+      "path": "audio/voice/voice_elf_companion_sample_ja.ogg",
+      "sha256": "fbe12c4eb98a905bae7646dcd06a79eb7613a23ccf197a15091a6ac41c3b2ec2",
+      "bytes": 59195
+    },
+    {
+      "path": "audio/voice/voice_hero_battle_voices_ja.ogg",
+      "sha256": "3efcf8aadee4167f26a48cdc9f7503c06fa33d4f842fdfc79e499541444ac0aa",
+      "bytes": 86616
+    },
+    {
+      "path": "audio/voice/voice_hero_sample_ja.ogg",
+      "sha256": "692e4cda91e637792c45c57f342f7744255b76bb919d46130b6cb6a4f0eb41c9",
+      "bytes": 55349
+    },
+    {
+      "path": "audio/voice/voice_hierarch_battle_voices_ja.ogg",
+      "sha256": "8dc69680cfcccfde5677cbb699aa43ddf8cbb00aea412f7c31bb89a46dcc327c",
+      "bytes": 100313
+    },
+    {
+      "path": "audio/voice/voice_hierarch_sample_ja.ogg",
+      "sha256": "339af8725e93b7a4aad727c262a5e44dbd17594c9c48f5887c3f848ea9992711",
+      "bytes": 51495
+    },
+    {
+      "path": "audio/voice/voice_mercenary_battle_voices_ja.ogg",
+      "sha256": "cedc191c198e9261521469751046e271618bbf753763626de9104c05f293b587",
+      "bytes": 78094
+    },
+    {
+      "path": "audio/voice/voice_mercenary_sample_ja.ogg",
+      "sha256": "6803d845259426cf1f0fb0863773066307490e785646039fd33aca6c13a7e9bd",
+      "bytes": 35953
+    },
+    {
+      "path": "audio/voice/voice_pegasus_battle_voices_ja.ogg",
+      "sha256": "5ff13b2cff97e62b57f0f939b1c0945d724b9aff090947a0d56cb8a434abece8",
+      "bytes": 93338
+    },
+    {
+      "path": "audio/voice/voice_pegasus_sample_ja.ogg",
+      "sha256": "a1648a21fa1c00d63d5c7ed920124cec57ac4875dd619364d64c59e35a482804",
+      "bytes": 41595
+    },
+    {
+      "path": "audio/voice/voice_priest_battle_voices_ja.ogg",
+      "sha256": "93dd6edb48232f630f154a4950a45bc179966f0bf21438c6f92d56a60bd9be8f",
+      "bytes": 102746
+    },
+    {
+      "path": "audio/voice/voice_priest_sample_ja.ogg",
+      "sha256": "762a03f8290fba1263607a86ae0b74d9b130c1bf35fc4f14f943f460f7a72e5a",
+      "bytes": 51387
+    },
+    {
+      "path": "audio/voice/voice_veteran_battle_voices_ja.ogg",
+      "sha256": "faf357a0e78faca41b9a09e4ffd26a0708b39b2736a57b72c58b11587ed3d181",
+      "bytes": 81867
+    },
+    {
+      "path": "audio/voice/voice_veteran_sample_ja.ogg",
+      "sha256": "f0bba1d0cb0e054cdececcc24ed0a7f01d22db62edb94e52a724c011a10ed27d",
+      "bytes": 47835
+    },
+    {
+      "path": "bg/battle_ancient_grove.webp",
+      "sha256": "e018ccbec8eb74f97b1f1486bd0bad2fda65f704fa5be1b337e9ccfddf25f607",
+      "bytes": 335928
+    },
+    {
+      "path": "bg/battle_ancient_grove_grass_mask.webp",
+      "sha256": "fcc02604a49cef1d59fddfd5ad2b55bae8af989a6b203ec6d19efad3e694e620",
+      "bytes": 5006
+    },
+    {
+      "path": "bg/battle_broadleaf_path.webp",
+      "sha256": "52e98ed17332a062a1fe1ffdeab4f830e0bd1b2accff3e5767487a287f726fe2",
+      "bytes": 374730
+    },
+    {
+      "path": "bg/battle_broadleaf_path_grass_mask.webp",
+      "sha256": "662523a1ed486d6bd93b59b039eee590d46d9d02e3c74b84f25316491ffb6f51",
+      "bytes": 4914
+    },
+    {
+      "path": "bg/battle_flower_meadow.webp",
+      "sha256": "5281f601cd8f9eb2dcb197f2b049c82f207c8d8bdbb1dff521f403298b3d8fee",
+      "bytes": 4394924
+    },
+    {
+      "path": "bg/battle_pine_clearing.webp",
+      "sha256": "96112c6423ccd61bb48e2400559cd64f92d92b35c5acb984f9c341fa9735d09a",
+      "bytes": 342474
+    },
+    {
+      "path": "bg/battle_pine_clearing_canopy_mask.webp",
+      "sha256": "563f54d6491d5806776ffcdb14a41a7c58db3bf78a9076a34b594fb6cdebb1e2",
+      "bytes": 13164
+    },
+    {
+      "path": "bg/battle_pine_clearing_grass_mask.webp",
+      "sha256": "0efc62386611335ef4e5247b0a22b7e4cf5f6f85579ebe64df3a1d0497d9406a",
+      "bytes": 4614
+    },
+    {
+      "path": "bg/home-background.webp",
+      "sha256": "9de7fff2a3566fa3a9995643939b6cb278bd550b16cecd51204bbcd16e676d8f",
+      "bytes": 2045086
+    },
+    {
+      "path": "buildings/medieval_watchtower/sheet.webp",
+      "sha256": "b98bc46c377871d856f052c34c3234a0716a01680bcac3197948562efc83435e",
+      "bytes": 503628
+    },
+    {
+      "path": "buildings/spacious_house/sheet.webp",
+      "sha256": "32ae0d2fd9182cc3e22e75e3e4825f7395a0e115ec89eb27eb400d1f7ac967b6",
+      "bytes": 413826
+    },
+    {
+      "path": "buildings/spacious_house/variants/raw/brick.webp",
+      "sha256": "f5c73c55cf290ad43f4c5d70e231f818457a97465edc070f48e862f833516d4d",
+      "bytes": 1273746
+    },
+    {
+      "path": "buildings/spacious_house/variants/raw/desert.webp",
+      "sha256": "e6aacdd50898d1754c516a8a942e6150f6e43965b426b9413bc4fb54131519eb",
+      "bytes": 1216564
+    },
+    {
+      "path": "buildings/spacious_house/variants/raw/logcabin.webp",
+      "sha256": "1ecdb65ea812668d63870e62183f2805f6ce02b5a50b269e2329160bb19b0de2",
+      "bytes": 1117800
+    },
+    {
+      "path": "buildings/spacious_house/variants/raw/mossy.webp",
+      "sha256": "f41eb8911162fd65f29a40c92867dbdf7f93cdc3a4a5973379a9446e97fa5125",
+      "bytes": 1262850
+    },
+    {
+      "path": "buildings/spacious_house/variants/raw/thatch.webp",
+      "sha256": "a535f8e1db8a380bf6a567f9601cdafdf3c212423a2178ee98818348c540857d",
+      "bytes": 1175138
+    },
+    {
+      "path": "buildings/spacious_house/variants/raw/tudor.webp",
+      "sha256": "ba4ffaf1c6fdcc6b2cac8c1bc1827785112042da4501722a20b33b7f2f2318ff",
+      "bytes": 1129344
+    },
+    {
+      "path": "buildings/spacious_house/variants/sheet_brick.webp",
+      "sha256": "e72fe1dfa3211d5868cb9376eeb543d79622089966634f1b2397ba79401f1c02",
+      "bytes": 685320
+    },
+    {
+      "path": "buildings/spacious_house/variants/sheet_desert.webp",
+      "sha256": "107de4e2d44a396aa84e68cb05e7f71de83d8c8b6149f06baa64f47c4ee533f4",
+      "bytes": 649866
+    },
+    {
+      "path": "buildings/spacious_house/variants/sheet_logcabin.webp",
+      "sha256": "25bfd3305ee11f1d8b21089f3124a853ff41b53bc0cec43ec3ad3c4b6fd3db44",
+      "bytes": 562040
+    },
+    {
+      "path": "buildings/spacious_house/variants/sheet_mossy.webp",
+      "sha256": "035ba9fe55fe1074b3d1eeef5d63766902b7dde68253e4aca699333ed4da5bb7",
+      "bytes": 641000
+    },
+    {
+      "path": "buildings/spacious_house/variants/sheet_thatch.webp",
+      "sha256": "afdc6c213b3d50d1d935376bfa347dfa7b7b708dbcf2bb98fdd49d18fb18d340",
+      "bytes": 604634
+    },
+    {
+      "path": "buildings/spacious_house/variants/sheet_tudor.webp",
+      "sha256": "c2270c3cdf9948524dc78aa95377f05697cffc5024b79d0393a26487635caeed",
+      "bytes": 574922
+    },
+    {
+      "path": "characters/busts/ash_berserker.webp",
+      "sha256": "e0ce55ffd11fd846d9c47f0fc5d7f38d46c943e86dddbd4577509b99c297c8c6",
+      "bytes": 791762
+    },
+    {
+      "path": "characters/busts/best_friend.webp",
+      "sha256": "32761d033db0fc4a60a994ceb0fbe8cbcdb96e7441ece0c383d98dd539b94819",
+      "bytes": 920918
+    },
+    {
+      "path": "characters/busts/elf_companion.webp",
+      "sha256": "08d9a9baf45c13ad6689c79fc4e7176c52f495fcfbf8d937b2dd8e36367ea64a",
+      "bytes": 999902
+    },
+    {
+      "path": "characters/busts/emperor.webp",
+      "sha256": "61c53ac1d610cdc48d4698685619ccd1a7c8c0a232693db626cb344a0b1f0b53",
+      "bytes": 918428
+    },
+    {
+      "path": "characters/busts/hero.webp",
+      "sha256": "fea16e9791bb46009044b004ca8de48a6b8680f28d560d0605110760986b0e25",
+      "bytes": 1038718
+    },
+    {
+      "path": "characters/busts/hero_brother.webp",
+      "sha256": "229c88790bc4d658c605104536e20f435b2ab74328d18fe206234411b25d2c05",
+      "bytes": 1084572
+    },
+    {
+      "path": "characters/busts/hierarch.webp",
+      "sha256": "0579b3559e3ce253e4fab92b3d05b66960466acce750ebbd023bb65fec0a0d38",
+      "bytes": 765074
+    },
+    {
+      "path": "characters/busts/imperial_friend.webp",
+      "sha256": "ccdf17a1297d6032c291e8d117812ba4e96a9ddf83f90d0c521fca539270dc27",
+      "bytes": 832542
+    },
+    {
+      "path": "characters/busts/knight_officer.webp",
+      "sha256": "04e5a4f56a2a35b23f023e30a8835886b9864f0d2d50d3884027e848d8473eb1",
+      "bytes": 1063380
+    },
+    {
+      "path": "characters/busts/mercenary.webp",
+      "sha256": "b6677176c10faf0a86e2254a72dc27b7ecbd564b6f57001b8000fcbdf39f9dac",
+      "bytes": 1027384
+    },
+    {
+      "path": "characters/busts/mystery_merchant.webp",
+      "sha256": "551a89ce0a18e0b5d196a36e9be096b805996cf4ee05fbe75c68e624ec233fab",
+      "bytes": 258598
+    },
+    {
+      "path": "characters/busts/pegasus.webp",
+      "sha256": "2621dc3abfe803ce9b9624340f086f8b15d711e12c9f7e8be8aff3d2a34698e1",
+      "bytes": 1055114
+    },
+    {
+      "path": "characters/busts/priest.webp",
+      "sha256": "1ff44883924a4fef02a5cb51c00766cf546b3ad7cb46f61937f6e9854ed7fab2",
+      "bytes": 863446
+    },
+    {
+      "path": "characters/busts/thief.webp",
+      "sha256": "c217e8efea6140ef59036163421eab369dc20db694852ac480d03c43b33a33ad",
+      "bytes": 1018800
+    },
+    {
+      "path": "characters/busts/veteran_shieldbearer.webp",
+      "sha256": "3fc548e17aa8e09e338114fb2377ee0d99a2b5deafdbf628e15be41491b6c614",
+      "bytes": 1027306
+    },
+    {
+      "path": "characters/busts/young_crusader.webp",
+      "sha256": "c9ce2144a5cf9776ad56302a581fee4558a6ddd0f828c8d118383cbd8535d6e3",
+      "bytes": 910078
+    },
+    {
+      "path": "characters/expressions/ash_berserker.webp",
+      "sha256": "65462d8ce7fbd389bc099b246f4ee6746b1e077fa3b6646ac536de55d1cb1c7c",
+      "bytes": 604118
+    },
+    {
+      "path": "characters/expressions/best_friend.webp",
+      "sha256": "5273645b01c2d82d28762f782a968f1b1c752e0ffc8d243b72d46539475aef4d",
+      "bytes": 694232
+    },
+    {
+      "path": "characters/expressions/elf_companion.webp",
+      "sha256": "9246d4d5c0ca4e161ea7d524963f23136e6b5a11839d3544d3302cb1308367b8",
+      "bytes": 625434
+    },
+    {
+      "path": "characters/expressions/emperor.webp",
+      "sha256": "63bf0eb0aa6d8f5db5724aca6b7c7391b20dea8dfb4d5b48134f5bf33f988459",
+      "bytes": 711374
+    },
+    {
+      "path": "characters/expressions/hero.webp",
+      "sha256": "6dbc1f22f4aa6bb82a315af01c033106f331cd954ba5c749ab3113d3e903af06",
+      "bytes": 671114
+    },
+    {
+      "path": "characters/expressions/hero_brother.webp",
+      "sha256": "d9c467176a3ac3edfe6a62ca8a39ffd2f9ad764d89719cf8f780d598c1bc950e",
+      "bytes": 606258
+    },
+    {
+      "path": "characters/expressions/hierarch.webp",
+      "sha256": "ca2e92510f1a82f26aeab97098efa427fc27d9ede510f71600b15ec9eb9d13e3",
+      "bytes": 653454
+    },
+    {
+      "path": "characters/expressions/imperial_friend.webp",
+      "sha256": "8dcb560b8b50f0d2531ff3083d9e3b2481318d5665221b32f34daa256a7f4898",
+      "bytes": 534234
+    },
+    {
+      "path": "characters/expressions/knight_officer.webp",
+      "sha256": "73cb6fe6f26c3efa8d3c600154ba00f0654c8e19525cde9a501612a007f6b318",
+      "bytes": 640324
+    },
+    {
+      "path": "characters/expressions/mercenary.webp",
+      "sha256": "52ee605a4ca709649cd531b126520aed7b9f7ec195cfc9db005b6b62f8fdd37d",
+      "bytes": 606728
+    },
+    {
+      "path": "characters/expressions/mystery_merchant.webp",
+      "sha256": "dd9405610cc527e4ecbab235bda9a14b36a9b9d9707bf4f2e69b1d0c4da7d868",
+      "bytes": 861708
+    },
+    {
+      "path": "characters/expressions/pegasus.webp",
+      "sha256": "b996f1d9b4d900a9207cbf257cdcc89d3815cce32011f901e431fab244cb2b7d",
+      "bytes": 739980
+    },
+    {
+      "path": "characters/expressions/priest.webp",
+      "sha256": "2aa062c109ce0106f6198383ddb53188d4b81fd44f938864f2248da58d8ad1e6",
+      "bytes": 598300
+    },
+    {
+      "path": "characters/expressions/thief.webp",
+      "sha256": "611be87513c31e860df7aea465fe0d05ae86481dbf11a1bea9fdfe3233593ef8",
+      "bytes": 641366
+    },
+    {
+      "path": "characters/expressions/veteran_shieldbearer.webp",
+      "sha256": "2cfd41a8f7f12ba97d3771f277fa15d9f4f101e80aed31b4c4292f728bac1f7e",
+      "bytes": 725610
+    },
+    {
+      "path": "characters/expressions/young_crusader.webp",
+      "sha256": "3ae37cbb8d83665798fa9de52281f7528ae21ffdd07b4cde20935178b118fcd1",
+      "bytes": 589472
+    },
+    {
+      "path": "characters/story_cast/ash_berserker.webp",
+      "sha256": "d83e345ff5c9be13822b7a8c13d20bb86eac6a7ee620b8ea742a0868b0dc4edd",
+      "bytes": 80694
+    },
+    {
+      "path": "characters/story_cast/best_friend.webp",
+      "sha256": "672bab79271fd5b50c6255f6d2adb6d205d420caf4a7bcb1ab9070dd44cb0fa7",
+      "bytes": 80734
+    },
+    {
+      "path": "characters/story_cast/elf_companion.webp",
+      "sha256": "77deabbea70eec84ba980baa2e63fafb61ff33f928d36cb0dced88616b448e28",
+      "bytes": 84776
+    },
+    {
+      "path": "characters/story_cast/emperor.webp",
+      "sha256": "eb5083045b01fad390f3cb2707ea30389c6d994baff4c31c5ba8302e88f9f5fc",
+      "bytes": 96616
+    },
+    {
+      "path": "characters/story_cast/hero.webp",
+      "sha256": "4cdf1ddf191775c0a7bdc0fe041b403e363f85b4b37fd4a606ee9f1fcac1a748",
+      "bytes": 51464
+    },
+    {
+      "path": "characters/story_cast/hero_brother.webp",
+      "sha256": "3d9ea00c9b8f3c2fa2385f4a291d00557805f6167416bd18dc17a93a3e5be493",
+      "bytes": 84874
+    },
+    {
+      "path": "characters/story_cast/hierarch.webp",
+      "sha256": "f1351dd6ae01fcb494ffd14d3493edc74497478a5ff79afaff28e7cac111fcef",
+      "bytes": 78454
+    },
+    {
+      "path": "characters/story_cast/imperial_friend.webp",
+      "sha256": "a18712223716a87004dc685cb5ef25c927618132cc3164eae075cd507d2a5a38",
+      "bytes": 81452
+    },
+    {
+      "path": "characters/story_cast/knight_officer.webp",
+      "sha256": "62f8721a47f4d48a629a71ab0c4dc3791353effc12ce514a38e58a21739ed8f5",
+      "bytes": 70374
+    },
+    {
+      "path": "characters/story_cast/mercenary.webp",
+      "sha256": "ba6f271a221913e55aaeba252ec33b0ae62de116cded62fa0697607962f42820",
+      "bytes": 83434
+    },
+    {
+      "path": "characters/story_cast/mystery_merchant.webp",
+      "sha256": "27bdff86a55ee991e9d679a5c210de1d41353c93c6ca43dd36bfb156ba9f999f",
+      "bytes": 24074
+    },
+    {
+      "path": "characters/story_cast/pegasus.webp",
+      "sha256": "76bb0f8daffbca0504a3932373f45663132b24973d767a88f5bdb0e2d6df2135",
+      "bytes": 103740
+    },
+    {
+      "path": "characters/story_cast/priest.webp",
+      "sha256": "ccf34ab4b571aae215ba39fc5cfd5359f353e8cfc011ff9c6a3f9a90b41d3c15",
+      "bytes": 77806
+    },
+    {
+      "path": "characters/story_cast/thief.webp",
+      "sha256": "4d447e127a1f06bd1e235eb32c5add7128b6ef0168ff9fb442bcc944e5398f84",
+      "bytes": 70484
+    },
+    {
+      "path": "characters/story_cast/veteran_shieldbearer.webp",
+      "sha256": "31e13ac077b0480f55fa7140220b6febd0dd9a52d996b12989879678e1a6e237",
+      "bytes": 83082
+    },
+    {
+      "path": "characters/story_cast/young_crusader.webp",
+      "sha256": "8ef860f004c2454482b640c7a7a43f319335e35ffcb8496c0a672be901a4b201",
+      "bytes": 89094
+    },
+    {
+      "path": "characters/turnarounds/ash_berserker.webp",
+      "sha256": "0dae22ee95ee7666400090a56954be200ac6f3942d941d5c20a56524b85322a7",
+      "bytes": 544646
+    },
+    {
+      "path": "characters/turnarounds/best_friend.webp",
+      "sha256": "6324503f051551abd0212572ac234d5474afd4a5e225992e91699d51f474a4ce",
+      "bytes": 596748
+    },
+    {
+      "path": "characters/turnarounds/elf_companion.webp",
+      "sha256": "1cb00f70856351a06e7eba09ac15e20c22b21777dab3a5661f1ea9613ce87c6d",
+      "bytes": 632992
+    },
+    {
+      "path": "characters/turnarounds/emperor.webp",
+      "sha256": "78854222d6c34d3b6fa83aff51ff9c533aa947421716a2dd2af7b69bcd79dafe",
+      "bytes": 602106
+    },
+    {
+      "path": "characters/turnarounds/hero.webp",
+      "sha256": "3eb9b8b00080fd58d879a61ef66bdba048773f60845399d3c12e1bfa9dea2795",
+      "bytes": 633760
+    },
+    {
+      "path": "characters/turnarounds/hero_brother.webp",
+      "sha256": "03f3ada341a0eb0650dd2ff1d131dbde095abe19b347d2cb688557811b5741a0",
+      "bytes": 678392
+    },
+    {
+      "path": "characters/turnarounds/hierarch.webp",
+      "sha256": "e68035dfd728a5862da0066aa201b8b5d9b224c09751d24c28433e52fd32d6be",
+      "bytes": 537342
+    },
+    {
+      "path": "characters/turnarounds/imperial_friend.webp",
+      "sha256": "462f852e8b9d8104093c4bbf177292b5fe0f7c53a1acaa278361fcc4890f1924",
+      "bytes": 494144
+    },
+    {
+      "path": "characters/turnarounds/knight_officer.webp",
+      "sha256": "eab90d8405fb32d1a879918ca38c637568041e9a7fcd64aceaab36b2cacd5ccb",
+      "bytes": 682348
+    },
+    {
+      "path": "characters/turnarounds/mercenary.webp",
+      "sha256": "2bd5ee3130c4932e402fd3d9cb41f2b0e5748239fa4cb826d585806260cc3dca",
+      "bytes": 643558
+    },
+    {
+      "path": "characters/turnarounds/mystery_merchant.webp",
+      "sha256": "153a35eb790827662e46251a4e314108901d46cfa692037d0ead012b0690fd40",
+      "bytes": 376300
+    },
+    {
+      "path": "characters/turnarounds/pegasus.webp",
+      "sha256": "6d3f21ea8c62c731a7916968c4e994fab9b20e00190610e06119152e6b83b9d6",
+      "bytes": 652924
+    },
+    {
+      "path": "characters/turnarounds/priest.webp",
+      "sha256": "342f1738f4376dac2c9a5fe621db5be176d98fe9e7b8569d671b9ee5c0065eb4",
+      "bytes": 508894
+    },
+    {
+      "path": "characters/turnarounds/thief.webp",
+      "sha256": "6b1a8906e0de87dc9dce1198a3d6dc57209a8d9e829aca485d402c0206aba92d",
+      "bytes": 627542
+    },
+    {
+      "path": "characters/turnarounds/veteran_shieldbearer.webp",
+      "sha256": "7806d40596bbbb56d0f83e8aa071da256eb89da7d74d074c73c346a015232c36",
+      "bytes": 753972
+    },
+    {
+      "path": "characters/turnarounds/young_crusader.webp",
+      "sha256": "adbe6c7d75e67376d0552ed6a0be777a188373f0dae3d1d95d6d76d6a6eab672",
+      "bytes": 627850
+    },
+    {
+      "path": "ui/equipment/01.webp",
+      "sha256": "93d1251574cb5c0f33da45bf36ecfab4950568cff07d8a565fdcca98a88538a4",
+      "bytes": 6630
+    },
+    {
+      "path": "ui/equipment/02.webp",
+      "sha256": "2fe6a5185013a1d755c6a076a935addc3bdac4a30aa53f576daa5471aaf3f852",
+      "bytes": 6580
+    },
+    {
+      "path": "ui/equipment/03.webp",
+      "sha256": "6cde0bed74fd0a6cfc03a6e8841a40289824216128f8ad6a57cd38731523931d",
+      "bytes": 6226
+    },
+    {
+      "path": "ui/equipment/04.webp",
+      "sha256": "c572ae317fec61b40a7cd20d2446c50f6822c2faddd14e9b45d996994174a0c9",
+      "bytes": 6392
+    },
+    {
+      "path": "ui/equipment/05.webp",
+      "sha256": "776d777e42a170e24303523b680c69bb74cc546ef64fce277d0611e6d9426259",
+      "bytes": 5936
+    },
+    {
+      "path": "ui/equipment/06.webp",
+      "sha256": "1a06b507d4d618b785e163a565ba4e9149c48cd7f95655a5d2447443febdc8bf",
+      "bytes": 8028
+    },
+    {
+      "path": "ui/equipment/07.webp",
+      "sha256": "8c0e8892db1fb977378f10e37ad9cba25faccc350ffa5f6c80b41d7906e0ae3b",
+      "bytes": 7154
+    },
+    {
+      "path": "ui/equipment/08.webp",
+      "sha256": "a31998e3e8279b7c7e82fafa5a44f581757434d006ab3cddb31b342132f3e58f",
+      "bytes": 7042
+    },
+    {
+      "path": "ui/equipment/09.webp",
+      "sha256": "505ba30b2493568561b27d750c62e6c0e8fe1ac25b1c84061972ad0834450721",
+      "bytes": 6602
+    },
+    {
+      "path": "ui/equipment/10.webp",
+      "sha256": "04d05e770b125adf43206074f19ecb8a34b73c9d71dcec189edc43ed07b76c59",
+      "bytes": 6210
+    },
+    {
+      "path": "ui/equipment/11.webp",
+      "sha256": "29ae66b4c560ef29546bfb3f8fb09307723fb3f79dcf06bd08b57f06adf4c9c8",
+      "bytes": 6972
+    },
+    {
+      "path": "ui/items/01.webp",
+      "sha256": "2edd960aa70dce7efd338671e2063308b08792e271b5e65df19a2f29737e9594",
+      "bytes": 6908
+    },
+    {
+      "path": "ui/items/02.webp",
+      "sha256": "4f188765fb39061db1d5f8ac8ddcc9ff61319a68facf5cad57f87fb4cefa4e7b",
+      "bytes": 7402
+    },
+    {
+      "path": "ui/items/03.webp",
+      "sha256": "6ae4b0f0f09afb00a0526435366bda09fb4a90a7b53c442c39ba0607577f6e5b",
+      "bytes": 7156
+    },
+    {
+      "path": "ui/items/04.webp",
+      "sha256": "2d1a60a3897f0e33e315b5c08c8a87e40ba560548794c09196aa63454a4c3085",
+      "bytes": 5974
+    },
+    {
+      "path": "ui/items/05.webp",
+      "sha256": "886f95f465a51d4ff00dd9e1c855f8c20f08ed7021c944896b1a26f5bc965e66",
+      "bytes": 6242
+    },
+    {
+      "path": "ui/items/06.webp",
+      "sha256": "78ec9d70215ed835b881f3082748333f46e49283d83afcda0d9121be2406745b",
+      "bytes": 6550
+    },
+    {
+      "path": "ui/items/07.webp",
+      "sha256": "a75b606c5280eed5149ebc59853a84f93487a0d6a60af79ffaf873acbdfc7108",
+      "bytes": 6908
+    },
+    {
+      "path": "ui/items/08.webp",
+      "sha256": "f8ff2cce858ea5e7d9cd67c43ae87dccc4ea323ba5707332025e5a3aac25d821",
+      "bytes": 7508
+    },
+    {
+      "path": "ui/skills/01.webp",
+      "sha256": "7e306efc3ee18f52e3cb2488f7ecfbbf7d777a1b5d5b22e3f50f1a134a570b7c",
+      "bytes": 7932
+    },
+    {
+      "path": "ui/skills/02.webp",
+      "sha256": "54557d295067dc7010a92ad0d70a8cf047424b276da0e67ea1aa34e2a6788426",
+      "bytes": 6736
+    },
+    {
+      "path": "ui/skills/03.webp",
+      "sha256": "8de4223470a8b336973d7035fd3140aa6ad4510ba3094fd00bb75edacdc7c24a",
+      "bytes": 7290
+    },
+    {
+      "path": "ui/skills/04.webp",
+      "sha256": "9879b49e5878a73b508c05f732854d2f1400a4fab12ba58f169f2244a9b69826",
+      "bytes": 4874
+    },
+    {
+      "path": "ui/skills/05.webp",
+      "sha256": "ac4273bec0e3f3543695c4017a484946c7a349472e3893d925117a261da99340",
+      "bytes": 5836
+    },
+    {
+      "path": "ui/skills/06.webp",
+      "sha256": "8a667c4fcca444fee8a767105085f7337cae31dbba937a2d4da0993d847a9b41",
+      "bytes": 6080
+    },
+    {
+      "path": "ui/skills/07.webp",
+      "sha256": "08ba76b4a67926205dd375dde14f005a7884b2bdd02b8769516518c6d7896545",
+      "bytes": 6184
+    },
+    {
+      "path": "ui/skills/08.webp",
+      "sha256": "7f2f3eaf43e9b6723eb6170c3ee5a570c04108b28039409b388128d946a2daa3",
+      "bytes": 8034
+    },
+    {
+      "path": "ui/skills/09.webp",
+      "sha256": "77b169b331329533b138bfa603d7d347ae6eb55fec365e0b38d6dca75d3ef70a",
+      "bytes": 7608
+    },
+    {
+      "path": "ui/skills/10.webp",
+      "sha256": "77cf5e19f25312adddd444e88b61941adaf42094a851393136127333d3a667cf",
+      "bytes": 8822
+    },
+    {
+      "path": "ui/skills/11.webp",
+      "sha256": "70aebda598466833e43444eddba0e69bebd1f712f58ffd5271817613f3110a87",
+      "bytes": 7062
+    },
+    {
+      "path": "ui/skills/12.webp",
+      "sha256": "a25386aaa672924b825117e0e2fa86fcb1ef19f9b87b54f3d88cd95cbc3c618a",
+      "bytes": 6048
+    },
+    {
+      "path": "ui/skills/13.webp",
+      "sha256": "27973b09ed9ce6c2513e442e3f7b9c41d4f9eeeb500b58bdca15d666dfec4ced",
+      "bytes": 6104
+    },
+    {
+      "path": "ui/skills/14.webp",
+      "sha256": "5453d9e19e237813868bbfa2637af09d503de2f55187148693a987e20333d895",
+      "bytes": 6234
+    },
+    {
+      "path": "ui/skills/15.webp",
+      "sha256": "6f208312b6755c69bf7137ddcb7966ffd725e9fa1baf3332e8b9d98eb2abd88c",
+      "bytes": 7746
+    },
+    {
+      "path": "ui/skills/16.webp",
+      "sha256": "a64a10bd74e5a90d0a393085e55268e4fa9992c2fa3244ae9b032ca398934cfd",
+      "bytes": 6342
+    },
+    {
+      "path": "ui/skills/17.webp",
+      "sha256": "c80ba8bd30956c5d00566ad0e0bfe778361d9acecac1ecb94fa6d29e965ae381",
+      "bytes": 7038
+    },
+    {
+      "path": "ui/skills/18.webp",
+      "sha256": "d7cef163158c4618f6574f82abe3c8ac94da120114c58232ce1c7305735887d8",
+      "bytes": 6660
+    },
+    {
+      "path": "ui/skills/19.webp",
+      "sha256": "655ac6f27fe490c04b2401b7601e499a6725059c5bd4792d7fda10373b5b0b44",
+      "bytes": 6696
+    },
+    {
+      "path": "ui/skills/20.webp",
+      "sha256": "70ecce09c0cb0c2a7eb05fd6d38397c25ffb546d6e9470557372a33400bc134f",
+      "bytes": 5596
+    },
+    {
+      "path": "ui/skills/21.webp",
+      "sha256": "4a7c171d9f240455f31cf559d64d6e9aa7248ecb3d0e3af31deaad467e3a8b40",
+      "bytes": 6708
+    },
+    {
+      "path": "ui/skills/22.webp",
+      "sha256": "3fb04985715afff25d6bd70104bc55e4c7f1e24f447859ac8d26df88130d01b2",
+      "bytes": 5456
+    },
+    {
+      "path": "ui/skills/23.webp",
+      "sha256": "b99d4c2746f39dbae8efc0d421bdedf82acdb35827de8e01ea156d33405412cf",
+      "bytes": 7744
+    },
+    {
+      "path": "ui/skills/24.webp",
+      "sha256": "8d814d1b0c51d2750e2deb5e9a4f0b7995c1cbc4ff9ddf0082c56ef7febcc3fd",
+      "bytes": 6028
+    },
+    {
+      "path": "ui/skills/25.webp",
+      "sha256": "c1b0d05c9cd85fec3e73c1bcc401ba5fecede2c42ce4e3196ce49105c0330236",
+      "bytes": 7806
+    },
+    {
+      "path": "ui/skills/26.webp",
+      "sha256": "fa52571be99d18412bf06253aaff6c96825fee648fa174c30766daea47bf99df",
+      "bytes": 8466
+    },
+    {
+      "path": "ui/skills/27.webp",
+      "sha256": "8fc849551ab5212ddedd60d313c03fae0822f5d543138264f4f1ceaa5923772d",
+      "bytes": 7742
+    },
+    {
+      "path": "ui/skills/28.webp",
+      "sha256": "cc3ec3a28b1aa50ea8c0539f4fbc60cc8830483c42cd2b5d48111e4080f9687a",
+      "bytes": 7384
+    },
+    {
+      "path": "ui/skills/29.webp",
+      "sha256": "8c977dc303c86cb6b26ee655665556ae67e212b1a5cb918a45f7acf60e5f21d8",
+      "bytes": 5960
+    },
+    {
+      "path": "ui/skills/30.webp",
+      "sha256": "46ad6038d467415f69ea51ca4178b955b7d9d88ab38a7e679357e6080291adea",
+      "bytes": 5120
+    },
+    {
+      "path": "ui/skills/31.webp",
+      "sha256": "825db0191d973adbfba1e1255e710df4eaef9fcffe5451a73c0897fc3f021ff9",
+      "bytes": 7566
+    },
+    {
+      "path": "ui/skills/32.webp",
+      "sha256": "3870397581ba7d63986474a65f365eeed7f1e19441241d5f4ffc4e8239809e6b",
+      "bytes": 6400
+    },
+    {
+      "path": "ui/skills/33.webp",
+      "sha256": "07f090135e18f2db07e18b150adda73795b28238208277aabd3226364cb6b4a6",
+      "bytes": 6662
+    },
+    {
+      "path": "ui/skills/34.webp",
+      "sha256": "51e2a329e35ccec06bd30883d2844483536a9d8d3d9f26b8187e04ff11bb1880",
+      "bytes": 5862
+    },
+    {
+      "path": "ui/skills/35.webp",
+      "sha256": "af072466c8315dc64e3cef385d34aea973050faf4e3480bfb2312e49870c310c",
+      "bytes": 6626
+    },
+    {
+      "path": "ui/skills/36.webp",
+      "sha256": "225035344fe2ccf012f39fdc605c46659975f81b91ce493fdee0bd5ad01a73c2",
+      "bytes": 5558
+    },
+    {
+      "path": "ui/skills/37.webp",
+      "sha256": "611cbb741a6b9bed32ca314ef151fb89b563b868cd0ea4e37def75e46ee94fcc",
+      "bytes": 6576
+    },
+    {
+      "path": "ui/skills/38.webp",
+      "sha256": "dcab82d6e843c118fb1f79c86c4512303b3d24eb2cd9e5c6b84d5171e57f62da",
+      "bytes": 5352
+    },
+    {
+      "path": "ui/skills/39.webp",
+      "sha256": "f686ede53f84e7407788ec5024bf14497302b086a9ccca038a98a7cfa9086552",
+      "bytes": 7932
+    },
+    {
+      "path": "ui/skills/40.webp",
+      "sha256": "b820831779c939233ef32d8b9506b098ba22790c3b53a3ede16ba71dcf202f2f",
+      "bytes": 7654
+    },
+    {
+      "path": "ui/skills/41.webp",
+      "sha256": "d1ad3340e8b74af88452fd2d9e747c3af71d752b99215bba705e8ff09c4673c0",
+      "bytes": 7170
+    },
+    {
+      "path": "ui/skills/42.webp",
+      "sha256": "94e665bb0c64e8f69446722ca4cbd9523484839c55aa32fd16df4200bd60b6cd",
+      "bytes": 8202
+    },
+    {
+      "path": "ui/skills/43.webp",
+      "sha256": "629306f080e6b63bf828c777724b746d34965a8d3e543b1f2bd03a51f67f4ed9",
+      "bytes": 8994
+    },
+    {
+      "path": "ui/skills/44.webp",
+      "sha256": "1a5622440cf33888f6678c8b53fb800049aabcc044198f17ee284f5dd321e6e9",
+      "bytes": 8852
+    },
+    {
+      "path": "ui/skills/45.webp",
+      "sha256": "dc4a84910aeb015d4111d0a268c611fc280d639d1485e82d9dc780039b40a892",
+      "bytes": 8006
+    },
+    {
+      "path": "ui/skills/46.webp",
+      "sha256": "470030f6f6c28f8dfd1f9fed6e08d71cd83b6861d28039f666479d113ca9182e",
+      "bytes": 7874
+    },
+    {
+      "path": "ui/skills/47.webp",
+      "sha256": "9cc41b794ed5f5226e65338c556ea8c483e89c79a0d651617add8c83fdf8f298",
+      "bytes": 7130
+    },
+    {
+      "path": "ui/skills/48.webp",
+      "sha256": "1b5e3ee827f3f44bfd3a2ab6214155fd9824526d446d6beb1a019ae2b5af8470",
+      "bytes": 7724
+    },
+    {
+      "path": "ui/skills/49.webp",
+      "sha256": "39202c4109581275bf30ccf04a8d5b8601c1b1aabb18af08f6055c50d8cb6dc9",
+      "bytes": 5066
+    },
+    {
+      "path": "ui/skills/50.webp",
+      "sha256": "5dcb893742c674aa87585c1b44973b10ca99532b196609ff4affb2df9126ed90",
+      "bytes": 5540
+    },
+    {
+      "path": "ui/skills/guard.webp",
+      "sha256": "2c0752cc9a8572be4e52188912a3a0bba4080f99ea7bcffa1c87e04cfe981a1d",
+      "bytes": 5736
+    },
+    {
+      "path": "ui/skills/haste.webp",
+      "sha256": "5c2259bc16ea30c4e6b639a078f9f36ecb6c0fedde6dd694f612e310b06e0353",
+      "bytes": 5464
+    },
+    {
+      "path": "ui/skills/power_surge.webp",
+      "sha256": "bb24e6bf079a6370825aa31c966b3f7eed9a0f90da3c7a62bac027fd61cef146",
+      "bytes": 5788
+    },
+    {
+      "path": "ui/status/buff.webp",
+      "sha256": "06bb4739e8080fdcd26b60775cfd0aed094b03b719a42ddea62d8e29dabaa1c2",
+      "bytes": 5130
+    },
+    {
+      "path": "ui/status/debuff.webp",
+      "sha256": "d3a8b58b771f63de9ef5349add201fd88190b1861804516fc22fd2ec4e3c53fb",
+      "bytes": 3418
+    },
+    {
+      "path": "ui/status/defense_down.webp",
+      "sha256": "e446da9a2ec5e46db178d56bfeb6bc867bac77d83771b9dbba1163e56a140189",
+      "bytes": 3680
+    },
+    {
+      "path": "ui/status/defense_up.webp",
+      "sha256": "13c652cb8c47f567e1a48f4c592d2b9390ae732d437ea561ca99d027c50f5b5b",
+      "bytes": 5122
+    },
+    {
+      "path": "ui/status/power_up.webp",
+      "sha256": "40d291b4d7d62a7c243b6fc2b0d290abbafe92743f083693c51295a721bd25fd",
+      "bytes": 3940
+    },
+    {
+      "path": "ui/status/speed_up.webp",
+      "sha256": "d25e6857f5d7966423e04202e9463c9d7b7325c48e3eacdebb519c90faab5ef8",
+      "bytes": 3766
+    },
+    {
+      "path": "weapons/iron_sword.webp",
+      "sha256": "eb1c46e4a38685519c50ff7d0ee9e6b883d7e930d5746a30c31e1653908a27d8",
+      "bytes": 512
+    },
+    {
+      "path": "weapons/greatsword.webp",
+      "sha256": "8b62f8a9d581edd19bf69cdc85cb37e93be24b8e83cab8f78971f20b9cfbd813",
+      "bytes": 822
+    },
+    {
+      "path": "weapons/iron_lance.webp",
+      "sha256": "4554c5bfee03eb4d6e2db14a109fa4b847eedd0fac026af4291a8b0aee0d04c2",
+      "bytes": 708
+    },
+    {
+      "path": "weapons/battle_axe.webp",
+      "sha256": "a613927f0c95ef0c5a6a2fc34dafb10bd14859357c2d08b36395c7836f9031b1",
+      "bytes": 920
+    },
+    {
+      "path": "weapons/dagger.webp",
+      "sha256": "d97e394ebef6c848e896e604fe1adf4d47623e2c7f46ce01290ee8f662cb65e3",
+      "bytes": 242
+    },
+    {
+      "path": "weapons/longbow.webp",
+      "sha256": "29d66b845f6801fe9872fe8f3434defb9689e4267d8c91b65b1c1df9d4d9236a",
+      "bytes": 524
+    },
+    {
+      "path": "weapons/magic_staff.webp",
+      "sha256": "25de1bd39eef60398e9d742ab0600182c4f7a89f4b44c391d6f00dfc5b7562f6",
+      "bytes": 854
+    },
+    {
+      "path": "weapons/war_hammer.webp",
+      "sha256": "0c7f168845ed3b3ceddb9b4c205460af4484edaddb01defbea1355f6e8247512",
+      "bytes": 1004
+    },
+    {
+      "path": "weapons/knight_shield.webp",
+      "sha256": "c98593c6e342f86585b182c7a84eef7bdae356b1571fcff0e247a1655617afc1",
+      "bytes": 984
+    },
+    {
+      "path": "audio/voice/char_best_friend/attack.ogg",
+      "sha256": "b8022a12d67ac5f1ca8ed06b85bf3c22bc45a6961425661487ca6ed269e427fb",
+      "bytes": 7524
+    },
+    {
+      "path": "audio/voice/char_best_friend/battle_all.ogg",
+      "sha256": "de8fd51f762e780c0c8243282b351bd43bc3570f5f0d80acea8df277e6355d99",
+      "bytes": 83987
+    },
+    {
+      "path": "audio/voice/char_best_friend/confused.ogg",
+      "sha256": "999286a9b781211f6a8eef30bb6e74d80fbd40c02540a6ce9112eba6b591b77b",
+      "bytes": 9653
+    },
+    {
+      "path": "audio/voice/char_best_friend/cry.ogg",
+      "sha256": "025a9645759838d19cb9acd8a0605dda685a3f17c9b3661b0ab97e1e3677f937",
+      "bytes": 18380
+    },
+    {
+      "path": "audio/voice/char_best_friend/death.ogg",
+      "sha256": "9f234113da0dd05ac4ea315902a1975a0c12f8f8c63a6da36e6ac3de80a706fd",
+      "bytes": 13316
+    },
+    {
+      "path": "audio/voice/char_best_friend/hurt.ogg",
+      "sha256": "d1cc6807129139a822a820d729253521209310744875a9ca466f83496bc7a36a",
+      "bytes": 9727
+    },
+    {
+      "path": "audio/voice/char_best_friend/laugh.ogg",
+      "sha256": "379bbcabe0c56a5bc7bd5a387c60af33307be6073e99f4975d87bba3305e1e26",
+      "bytes": 10023
+    },
+    {
+      "path": "audio/voice/char_best_friend/panic.ogg",
+      "sha256": "3765d619590bde870d7a7745af016d72dff8efd2d7d2834746184b4e56a473ca",
+      "bytes": 7651
+    },
+    {
+      "path": "audio/voice/char_best_friend/sample.ogg",
+      "sha256": "e50ec1db37429db85a2c45170ee9c0095aa87ef2ec321a0e642bef4e31304e74",
+      "bytes": 83697
+    },
+    {
+      "path": "audio/voice/char_best_friend/shy.ogg",
+      "sha256": "42bf3c2dffe52f0792eda8c7fb1b937c51e85be2dea28c787058e421165eab2a",
+      "bytes": 20280
+    },
+    {
+      "path": "audio/voice/char_best_friend/victory.ogg",
+      "sha256": "80cf9ebcc40086b0c9eff22355b54d6f23a4b8197d077d498aa17facf62e8f06",
+      "bytes": 18100
+    },
+    {
+      "path": "audio/voice/char_hero/attack.ogg",
+      "sha256": "0d481b5c4e9e7e66d87b2331be63d98cb48385fdd91aca26e3062a3a103b2c86",
+      "bytes": 8638
+    },
+    {
+      "path": "audio/voice/char_hero/battle_all.ogg",
+      "sha256": "df257721ed61db0eb2e760ca807d5fdff79dd1eb3c200dfe7257f68f6844d9d4",
+      "bytes": 91169
+    },
+    {
+      "path": "audio/voice/char_hero/confused.ogg",
+      "sha256": "5984f39f53ee227c3dfd6ef5718e87465da3e3c277d36c8cdf63017d5becd24d",
+      "bytes": 11952
+    },
+    {
+      "path": "audio/voice/char_hero/cry.ogg",
+      "sha256": "c95464e509f1aaca5b28eb4c9e82e38f2850ed4dcbdaf923ab1ee4504c8920ab",
+      "bytes": 16814
+    },
+    {
+      "path": "audio/voice/char_hero/death.ogg",
+      "sha256": "c5b4c3241abb772f7f6400300315edcee9800b2b2224a129b7ef04f9127af9c9",
+      "bytes": 17012
+    },
+    {
+      "path": "audio/voice/char_hero/hurt.ogg",
+      "sha256": "3ea8f76b736c9e22d7a65ebe2adb17c115291a134baefd2ab16a2035de42e8e8",
+      "bytes": 7317
+    },
+    {
+      "path": "audio/voice/char_hero/laugh.ogg",
+      "sha256": "c40014fe84081701ba9bbd368ee0f0d42d6d496ac96d5c302e45d891e9a41ee1",
+      "bytes": 13744
+    },
+    {
+      "path": "audio/voice/char_hero/legacy/attack.ogg",
+      "sha256": "4d12a5a9a797a489272c49bf63658a01c1e5a052965176ffcdc9c4f82ed75044",
+      "bytes": 9572
+    },
+    {
+      "path": "audio/voice/char_hero/legacy/confused.ogg",
+      "sha256": "0a234cb30df20eed14f9b91454135e3c61636e38c70ac2ca2f421677fb497612",
+      "bytes": 17495
+    },
+    {
+      "path": "audio/voice/char_hero/legacy/cry.ogg",
+      "sha256": "cec8df595f74abc0d6b7f351ede1271979acd86703b9c085ed71efb105f39573",
+      "bytes": 12740
+    },
+    {
+      "path": "audio/voice/char_hero/legacy/hurt.ogg",
+      "sha256": "9302c63c91e04e0f0376464a8c698952076d4cbb57b1bc0b76218a8dde7cd8ed",
+      "bytes": 11658
+    },
+    {
+      "path": "audio/voice/char_hero/legacy/laugh.ogg",
+      "sha256": "1076b6143b39e2072711b5a809b80d281ad278113931d76b57b2cf26817e6ba3",
+      "bytes": 13319
+    },
+    {
+      "path": "audio/voice/char_hero/legacy/panic.ogg",
+      "sha256": "e0484d33514ac1bed034a77667862e6f387af2b2c19aad348bf2649e78194759",
+      "bytes": 16675
+    },
+    {
+      "path": "audio/voice/char_hero/legacy/shy.ogg",
+      "sha256": "16f314c59d10bde01cfe3e156d16b265128dbde1011d3a290c0bb2c02384591e",
+      "bytes": 10003
+    },
+    {
+      "path": "audio/voice/char_hero/panic.ogg",
+      "sha256": "b95d77bceba9e13d461af619ae3b60a0d8ce9ab211761efdf79aa8c227bdb16f",
+      "bytes": 8614
+    },
+    {
+      "path": "audio/voice/char_hero/sample.ogg",
+      "sha256": "b3540bae0337fac38f60eec2b67cde2c6352742cc17807392f2b13a8659e8d1e",
+      "bytes": 48561
+    },
+    {
+      "path": "audio/voice/char_hero/shy.ogg",
+      "sha256": "1333bdab291c1a7f8adc58262d8c2ce187c7f3482a224a82103d6d3c24bf55f6",
+      "bytes": 12090
+    },
+    {
+      "path": "audio/voice/char_hero/victory.ogg",
+      "sha256": "ee00581ec7db37e810d1b60894054b5a729de99743560f01c987f05bc40f353b",
+      "bytes": 19946
+    },
+    {
+      "path": "audio/voice/char_elf_companion/attack.ogg",
+      "sha256": "d41fc854c8e9f43a9b4478f2297ec8494f7a3e81e604bead90156ccb06d5829f",
+      "bytes": 12815
+    },
+    {
+      "path": "audio/voice/char_elf_companion/battle_all.ogg",
+      "sha256": "32346b839073385e26329d0e98968cbc7af79fed90391e7dcfc331344e6e6cea",
+      "bytes": 78981
+    },
+    {
+      "path": "audio/voice/char_elf_companion/confused.ogg",
+      "sha256": "3ba2987ccc5ac1806a439688415492c24294462e15eba91e390d6487e5e85a4d",
+      "bytes": 10802
+    },
+    {
+      "path": "audio/voice/char_elf_companion/cry.ogg",
+      "sha256": "6ea34f4dbf5d8bc61e071ac56aa207b31f4e50920de194f944fd8a1a32675c6c",
+      "bytes": 15400
+    },
+    {
+      "path": "audio/voice/char_elf_companion/death.ogg",
+      "sha256": "b0ceac6413fc4d7b228dfb0c34fb5040360e1d2dc49965c7f9b1e52f0ec17242",
+      "bytes": 17217
+    },
+    {
+      "path": "audio/voice/char_elf_companion/hurt.ogg",
+      "sha256": "1ab95a733cf6c1e8e7a384d22afe188da25cba2a0acef55dd3177dbade601d39",
+      "bytes": 7029
+    },
+    {
+      "path": "audio/voice/char_elf_companion/laugh.ogg",
+      "sha256": "49b98c3e55e5cbe266fc120a6524e16f860d6d64256ac145126b42d8f277220a",
+      "bytes": 10212
+    },
+    {
+      "path": "audio/voice/char_elf_companion/legacy/attack.ogg",
+      "sha256": "b06584c4f6e12ace058223406c368931d7e29de18d9b2fb56b5e25e9813a49d7",
+      "bytes": 4664
+    },
+    {
+      "path": "audio/voice/char_elf_companion/legacy/confused.ogg",
+      "sha256": "29a74c9a085c13a6242073a453b5022a65af8e076e57e919050b185d44ce6418",
+      "bytes": 12815
+    },
+    {
+      "path": "audio/voice/char_elf_companion/legacy/cry.ogg",
+      "sha256": "a07254d30c570d961231b79628b99d8be9396e0b3eb869971109362df5c255b0",
+      "bytes": 8960
+    },
+    {
+      "path": "audio/voice/char_elf_companion/legacy/hurt.ogg",
+      "sha256": "7249577b6240dd24dac7e3a0f23ccbbf377388830827c704b4c39366df8f8a7b",
+      "bytes": 9186
+    },
+    {
+      "path": "audio/voice/char_elf_companion/legacy/laugh.ogg",
+      "sha256": "107975512fca239cecf20ff96455e3b07e2088beff4c49dfc1510700f78ca8d7",
+      "bytes": 17524
+    },
+    {
+      "path": "audio/voice/char_elf_companion/legacy/panic.ogg",
+      "sha256": "571136a0fe06b17b6c34b7dbdf3c5c3f791c9b09c9f0d0c7e5c5e28d1029b947",
+      "bytes": 12785
+    },
+    {
+      "path": "audio/voice/char_elf_companion/legacy/shy.ogg",
+      "sha256": "77bc527ef0c46eb13612d4975e2af120f9688c91ce537a87020c731a1848b0cf",
+      "bytes": 12619
+    },
+    {
+      "path": "audio/voice/char_elf_companion/panic.ogg",
+      "sha256": "de326fe3de7de5e7c854f70dd1d569bd6dc24f159169a3ab227a60c9ac72bcce",
+      "bytes": 8374
+    },
+    {
+      "path": "audio/voice/char_elf_companion/sample.ogg",
+      "sha256": "c1d85395c640603cca91ac57eafdc6ee20d55befeb80ccf6e265d57d09e84068",
+      "bytes": 74793
+    },
+    {
+      "path": "audio/voice/char_elf_companion/shy.ogg",
+      "sha256": "58ee1243278fca4a4de0085e596189f42cb87aa92b6bf76ca8ec6de59243eba1",
+      "bytes": 13230
+    },
+    {
+      "path": "audio/voice/char_elf_companion/victory.ogg",
+      "sha256": "a40d5ec23e48b421eb2ef0cb9e79e8ecd75fb3a1741b3f5d6113761314b5e21c",
+      "bytes": 18930
+    },
+    {
+      "path": "audio/voice/char_knight_officer/attack.ogg",
+      "sha256": "e3edb25c20a7000be6434d148c4af6c3ec30b08b706f25bf2b7579585826e223",
+      "bytes": 8575
+    },
+    {
+      "path": "audio/voice/char_knight_officer/battle_all.ogg",
+      "sha256": "4015263e129c475cc3f548dbadd6068d25c2716791e3dce0c27e3e3489730f07",
+      "bytes": 84933
+    },
+    {
+      "path": "audio/voice/char_knight_officer/confused.ogg",
+      "sha256": "93d6db1bba3a5caa2c506cbcf1b003ab8909aa65ac43ab3bb32a86f530493a35",
+      "bytes": 10549
+    },
+    {
+      "path": "audio/voice/char_knight_officer/cry.ogg",
+      "sha256": "9f4c299f177d4a2c561b231fa85246f7e701fb6e8289f10a1520f39d4d163885",
+      "bytes": 19279
+    },
+    {
+      "path": "audio/voice/char_knight_officer/death.ogg",
+      "sha256": "ce6c8b929caccc85bd6d078829cab399b6ac00ac34025036ce67d1a839622e18",
+      "bytes": 16744
+    },
+    {
+      "path": "audio/voice/char_knight_officer/hurt.ogg",
+      "sha256": "99f67d3f330c9506afd7110ffaaebbaa73721eb82f204eb5691e0b3173ed359d",
+      "bytes": 6708
+    },
+    {
+      "path": "audio/voice/char_knight_officer/laugh.ogg",
+      "sha256": "13a7633ff18e219a3c6faa18304605c13a06e2e1589fd42be17e16bd4341d1e9",
+      "bytes": 14434
+    },
+    {
+      "path": "audio/voice/char_knight_officer/legacy/attack.ogg",
+      "sha256": "2b34615343b1e52964edbb7a79e5a4515014824415d334f9ded771df46490a73",
+      "bytes": 8904
+    },
+    {
+      "path": "audio/voice/char_knight_officer/legacy/confused.ogg",
+      "sha256": "281b8cceb463a46bc6fe81cdd437e46414da6a58f8da8992bce5ba23528c5d70",
+      "bytes": 17776
+    },
+    {
+      "path": "audio/voice/char_knight_officer/legacy/cry.ogg",
+      "sha256": "c67f75a713c0ca62fa7e0c193dc0cf2271a4eb4f37ae1a975417dfb9d0390070",
+      "bytes": 7293
+    },
+    {
+      "path": "audio/voice/char_knight_officer/legacy/hurt.ogg",
+      "sha256": "c29609203999b31cab6259c935429a0d5baa197f4399db98ec72cf8682377639",
+      "bytes": 14403
+    },
+    {
+      "path": "audio/voice/char_knight_officer/legacy/laugh.ogg",
+      "sha256": "f316156c5b37a1a1761a289c41b58fd5706d87e373ca1b7856152b68941cdc0f",
+      "bytes": 13290
+    },
+    {
+      "path": "audio/voice/char_knight_officer/legacy/panic.ogg",
+      "sha256": "36e7b3dce05cffddd16506f1c40d7bafaece8a3dafd1839527167c339fda563d",
+      "bytes": 17000
+    },
+    {
+      "path": "audio/voice/char_knight_officer/legacy/shy.ogg",
+      "sha256": "a9655f5424c7d2ddaa23f91a21f6123b32e431776bb5943aab72224019a48b9b",
+      "bytes": 8305
+    },
+    {
+      "path": "audio/voice/char_knight_officer/panic.ogg",
+      "sha256": "1529dda6099ca75998cbc153de26e7b156195bdade594f2e712e52585eb0ed8d",
+      "bytes": 10562
+    },
+    {
+      "path": "audio/voice/char_knight_officer/sample.ogg",
+      "sha256": "6d16c96bd4f68cabc93cd243815e1da435bf7dc5524abb6ccbf98ef601e1ceff",
+      "bytes": 51076
+    },
+    {
+      "path": "audio/voice/char_knight_officer/shy.ogg",
+      "sha256": "b82052a110b2b6a4c426e48f3d4cfe5a1a24bf57193a6b4c00fb9d0f25f1dcf2",
+      "bytes": 10507
+    },
+    {
+      "path": "audio/voice/char_knight_officer/victory.ogg",
+      "sha256": "c95022c6f25a8437e26979069c3bd278668dfddd36b9a4233801acdfc7b062bf",
+      "bytes": 16434
+    },
+    {
+      "path": "audio/voice/char_mercenary/attack.ogg",
+      "sha256": "980f103932688fc9aa86cc22360bfa32da0050a27178cd3f132e0a58d3f6d510",
+      "bytes": 14874
+    },
+    {
+      "path": "audio/voice/char_mercenary/battle_all.ogg",
+      "sha256": "000d807064c3cc47e1f2ce3d0bf05d40516ddf1c9ed1f672a810fd8110ca0b26",
+      "bytes": 135268
+    },
+    {
+      "path": "audio/voice/char_mercenary/confused.ogg",
+      "sha256": "e589c6a921b17978988a9333af1251e846a0e533ec3c52891fba2a86d20f20b0",
+      "bytes": 19282
+    },
+    {
+      "path": "audio/voice/char_mercenary/cry.ogg",
+      "sha256": "959a1480e5e4ffe1f153b14cea91c33cfce2cea826819ab485fa9c8128cc3472",
+      "bytes": 32814
+    },
+    {
+      "path": "audio/voice/char_mercenary/death.ogg",
+      "sha256": "6f7d57a04b1a51d12f31bf432ec5718bffedd6dd81b28cb1fe6667ffe116c915",
+      "bytes": 23403
+    },
+    {
+      "path": "audio/voice/char_mercenary/hurt.ogg",
+      "sha256": "d1383b2d6b52c199e6b252bf4aadf00f42c09f3e2894d9581f79a3b9cc55408b",
+      "bytes": 10993
+    },
+    {
+      "path": "audio/voice/char_mercenary/laugh.ogg",
+      "sha256": "9c2522e88cf5841785df9aa296dd9c3c7608f5f508cb7b183d7ece2d494d9dcc",
+      "bytes": 16389
+    },
+    {
+      "path": "audio/voice/char_mercenary/legacy/attack.ogg",
+      "sha256": "08c2367092d557c37f2f90f27126654390e80a72da45cb1433dcba0fd1b1ef09",
+      "bytes": 4686
+    },
+    {
+      "path": "audio/voice/char_mercenary/legacy/confused.ogg",
+      "sha256": "47668168e0a9b8eea64c4a5562025a46b625464120858c962a48d76cdf00e792",
+      "bytes": 10261
+    },
+    {
+      "path": "audio/voice/char_mercenary/legacy/cry.ogg",
+      "sha256": "c45065d090a2b4dc8298b9b0ac2442fbcc89f79106ca4581aacacad5c3b301b9",
+      "bytes": 12155
+    },
+    {
+      "path": "audio/voice/char_mercenary/legacy/hurt.ogg",
+      "sha256": "eeec9a3ad543efd75029e0af8f9846de018a415c5fad808935822cdcc4ea38a9",
+      "bytes": 10344
+    },
+    {
+      "path": "audio/voice/char_mercenary/legacy/laugh.ogg",
+      "sha256": "9e89085219e58dc35b99d6e873d6c976eddcc20b633ac4405e927da2a1aaab45",
+      "bytes": 7990
+    },
+    {
+      "path": "audio/voice/char_mercenary/legacy/panic.ogg",
+      "sha256": "6e7ff8d2413a9e5b4376feade9623a81ff3ec6d4369d1a4316447f10a4c42001",
+      "bytes": 8975
+    },
+    {
+      "path": "audio/voice/char_mercenary/legacy/shy.ogg",
+      "sha256": "43b4447dd6ce01e3faddd95860c7f17ecd75a7a3e7b07976c2290368c23776f6",
+      "bytes": 12528
+    },
+    {
+      "path": "audio/voice/char_mercenary/panic.ogg",
+      "sha256": "bba6a7b20d1fa943f3d0fddf4c212ff08f73612d0053e24dfb7b0891032320d7",
+      "bytes": 19171
+    },
+    {
+      "path": "audio/voice/char_mercenary/sample.ogg",
+      "sha256": "d4c27a0ae312bfdaf8dfb8e37ccbde6179992cbccde4d1c051cf0f94e08929a1",
+      "bytes": 60089
+    },
+    {
+      "path": "audio/voice/char_mercenary/shy.ogg",
+      "sha256": "e9287642ffe285fd992362f84e087ea34875516cb433759224a1ba6522c97581",
+      "bytes": 23150
+    },
+    {
+      "path": "audio/voice/char_mercenary/victory.ogg",
+      "sha256": "7826a7cb91450255ecb1fbcf8c17c5ec849308d1313cb771dbd43c27f46bf135",
+      "bytes": 19265
+    },
+    {
+      "path": "audio/voice/char_pegasus/attack.ogg",
+      "sha256": "ae63171314fce5a418932c2e84f1a5c429150bd85573294878c5c45a1b3aae45",
+      "bytes": 12860
+    },
+    {
+      "path": "audio/voice/char_pegasus/battle_all.ogg",
+      "sha256": "f34560256624104f73817ee400c9cfe8cf5146f4f6e89997b4c9fb721a4ebd5f",
+      "bytes": 127503
+    },
+    {
+      "path": "audio/voice/char_pegasus/confused.ogg",
+      "sha256": "6c7e344f250b153158970e005621d957362b16011ea8bf3c1fc78bdf56dce8d6",
+      "bytes": 17074
+    },
+    {
+      "path": "audio/voice/char_pegasus/cry.ogg",
+      "sha256": "9c702293636dba55ccd73aabcd44ba06b81dae802f77e2928bb5a568d04b1f1b",
+      "bytes": 30944
+    },
+    {
+      "path": "audio/voice/char_pegasus/death.ogg",
+      "sha256": "16daa3c0375f4ab41475657318f900949c843f4bf424b1b5b739410431834f33",
+      "bytes": 22457
+    },
+    {
+      "path": "audio/voice/char_pegasus/hurt.ogg",
+      "sha256": "d748b3a975674dc14541a194f0a4d41250be393f8424ea9704a037abb134506c",
+      "bytes": 12230
+    },
+    {
+      "path": "audio/voice/char_pegasus/laugh.ogg",
+      "sha256": "50b33708b4abb7e39303ec043b5217c3328652dd56611b04166c7c42da561800",
+      "bytes": 14385
+    },
+    {
+      "path": "audio/voice/char_pegasus/legacy/attack.ogg",
+      "sha256": "9af77bfa3999a2a44baf573fdb16c837919e6d1d1c2fdf28ddb2c042e6d4636a",
+      "bytes": 8724
+    },
+    {
+      "path": "audio/voice/char_pegasus/legacy/confused.ogg",
+      "sha256": "cbf0a77b3ec8a75051b18191638f9e45332640fea82d766ca4d2856aa6e400f5",
+      "bytes": 10334
+    },
+    {
+      "path": "audio/voice/char_pegasus/legacy/cry.ogg",
+      "sha256": "6519aa8f0b0e509066b6139e21524c94dc3ef33bf2469e505c264a99e78ef308",
+      "bytes": 9896
+    },
+    {
+      "path": "audio/voice/char_pegasus/legacy/hurt.ogg",
+      "sha256": "ed09b36b733fba38598f10f8a2b026eb70a71334d4096f3eb1f09b18cfa6dbf0",
+      "bytes": 11800
+    },
+    {
+      "path": "audio/voice/char_pegasus/legacy/laugh.ogg",
+      "sha256": "2635590142deeb321ff06b2200e4a7d7cab49011245f2fa9b39bec4307c67b64",
+      "bytes": 14369
+    },
+    {
+      "path": "audio/voice/char_pegasus/legacy/panic.ogg",
+      "sha256": "141ab106eceed5474290fa91d82e440748eaaa9f1d13f4c96db432c55580bd2f",
+      "bytes": 12786
+    },
+    {
+      "path": "audio/voice/char_pegasus/legacy/shy.ogg",
+      "sha256": "dd21aa55f7792a26ba0cd36ab9060d2b0d010b28640cf2a4e0e96413e8bf1f82",
+      "bytes": 11459
+    },
+    {
+      "path": "audio/voice/char_pegasus/panic.ogg",
+      "sha256": "848b7c19c0a1e49097b9aa2e8acae1cc3dcefa8e76929e0b1cd956ff884d6952",
+      "bytes": 16891
+    },
+    {
+      "path": "audio/voice/char_pegasus/sample.ogg",
+      "sha256": "7c92e696387cb3239693ab80840502e217dc5a2329dd0edcf0cb501eddc68eec",
+      "bytes": 48393
+    },
+    {
+      "path": "audio/voice/char_pegasus/shy.ogg",
+      "sha256": "1fd8be6183e4c82e7f3da39d294e82a5f037f7a4de87970d35636d6702452b07",
+      "bytes": 26596
+    },
+    {
+      "path": "audio/voice/char_pegasus/victory.ogg",
+      "sha256": "ac859cae536724e6e28621ae79ae8480fdf0d1719edfa13c9b78aaea64d40f2c",
+      "bytes": 25991
+    },
+    {
+      "path": "audio/voice/char_priest/attack.ogg",
+      "sha256": "e57cedb0caff9be13be8c09434f04ef5ef97a3813cb34cc50251cefad85bcffa",
+      "bytes": 13659
+    },
+    {
+      "path": "audio/voice/char_priest/battle_all.ogg",
+      "sha256": "1c798c0ac11c1f2db648f7e7a4b359d02c3db69150c05a50a49437ccc5e5c671",
+      "bytes": 88684
+    },
+    {
+      "path": "audio/voice/char_priest/confused.ogg",
+      "sha256": "203576ce7fca6074647a87888ccbe0a107339048303982dcb80fe607894e92cb",
+      "bytes": 15641
+    },
+    {
+      "path": "audio/voice/char_priest/cry.ogg",
+      "sha256": "b6526002c43ee14d131122f9e2b1385d896a0c4e3daa961b094c3cc9e32106b9",
+      "bytes": 16875
+    },
+    {
+      "path": "audio/voice/char_priest/death.ogg",
+      "sha256": "03b44679c3c564cd5e90ee7cbaa517dffc3d85c20d783cdb216952811d588d2f",
+      "bytes": 15768
+    },
+    {
+      "path": "audio/voice/char_priest/hurt.ogg",
+      "sha256": "bc0027ddc4ead880deeec70424b3c56c53b1bbfa8910a97b0c0bcfde97c482a6",
+      "bytes": 6927
+    },
+    {
+      "path": "audio/voice/char_priest/laugh.ogg",
+      "sha256": "debede188094dbdb83f86cc748eaf2efba59e798120dcfe860f05f6eb4150b9c",
+      "bytes": 14142
+    },
+    {
+      "path": "audio/voice/char_priest/legacy/attack.ogg",
+      "sha256": "52b6d65474106e5edc0d1576ef0b36422b7619290f82814f8be3e875e25b8410",
+      "bytes": 5153
+    },
+    {
+      "path": "audio/voice/char_priest/legacy/confused.ogg",
+      "sha256": "d1ffc8dfdf6c6da23ab0c2ef905ab8045c4254c183d774dfac75bc9a94276904",
+      "bytes": 15901
+    },
+    {
+      "path": "audio/voice/char_priest/legacy/cry.ogg",
+      "sha256": "4271da7450a053d2b214a493edc26afdd94883f6e98c3f6970940cd94efeed09",
+      "bytes": 9779
+    },
+    {
+      "path": "audio/voice/char_priest/legacy/hurt.ogg",
+      "sha256": "fccc13fdb97cf8c926acdf0e2b0e79e653555f692f9b449b95e07b0c1aac899d",
+      "bytes": 14368
+    },
+    {
+      "path": "audio/voice/char_priest/legacy/laugh.ogg",
+      "sha256": "5ca8f2b1e12c586bddcd12d35917dbe1e2070cdd0f3841be4653113e6f329250",
+      "bytes": 19286
+    },
+    {
+      "path": "audio/voice/char_priest/legacy/panic.ogg",
+      "sha256": "997148052ff1c855607de6f4995c4afa6bcb859ff8b663bd2149ec3669476b63",
+      "bytes": 12849
+    },
+    {
+      "path": "audio/voice/char_priest/legacy/shy.ogg",
+      "sha256": "7e30e51ea71d4960bcd6d5394f21c321d0286885ae1601480a6b72d2c43fd4f4",
+      "bytes": 14942
+    },
+    {
+      "path": "audio/voice/char_priest/panic.ogg",
+      "sha256": "acd7b6f37a38c1326aa1a8ebe54c600d1cc5e3666db578f59add2e678ac2162e",
+      "bytes": 11446
+    },
+    {
+      "path": "audio/voice/char_priest/sample.ogg",
+      "sha256": "8acedf5dab29d6a00eba29a5ed2539e938a06072d2fe98c249c5f2f99afd25d0",
+      "bytes": 48763
+    },
+    {
+      "path": "audio/voice/char_priest/shy.ogg",
+      "sha256": "771eedc8d7370fa09b28627e9dd970539772e0740dc8d61a7853621c0825bdf7",
+      "bytes": 12632
+    },
+    {
+      "path": "audio/voice/char_priest/victory.ogg",
+      "sha256": "260d4d43772bd31e25cd9a6a007643c1ec82bf277398c730af4284a6fc3643b4",
+      "bytes": 17748
+    },
+    {
+      "path": "audio/voice/char_hierarch/attack.ogg",
+      "sha256": "8d589783ee26b5cdd564e6375bda1287d30c0453c6b78785babe38b32e9ae1a1",
+      "bytes": 11130
+    },
+    {
+      "path": "audio/voice/char_hierarch/battle_all.ogg",
+      "sha256": "09e950d3d5dbff3b77750226cb00523fd9647608f25d3187631c7d625c9df83a",
+      "bytes": 130443
+    },
+    {
+      "path": "audio/voice/char_hierarch/confused.ogg",
+      "sha256": "c7e7872f3600c14c64dd44c39db2ee4996da0eb4454a7e77686b8de51e54d50c",
+      "bytes": 17889
+    },
+    {
+      "path": "audio/voice/char_hierarch/cry.ogg",
+      "sha256": "7b89324354ace7fa39f39216b23fcabf3083c792a579cec6c03a6c33ae58faa1",
+      "bytes": 27184
+    },
+    {
+      "path": "audio/voice/char_hierarch/death.ogg",
+      "sha256": "14cf0c652cfe0dc1cd8122f502e835f8d768ab44a3fbbf55ae93e7563bd2c77b",
+      "bytes": 30003
+    },
+    {
+      "path": "audio/voice/char_hierarch/hurt.ogg",
+      "sha256": "adc3be739469e4b5ec91f2be2cf5491ff9e191396e84db71f582d82f5e45c8dd",
+      "bytes": 12513
+    },
+    {
+      "path": "audio/voice/char_hierarch/laugh.ogg",
+      "sha256": "dfee210c2bb0c2ad4e2297fa873481a954e9a7ff2c028f1e9677b4a96f6caffd",
+      "bytes": 13947
+    },
+    {
+      "path": "audio/voice/char_hierarch/legacy/attack.ogg",
+      "sha256": "353915e45bb30a6944167669d77a176ffc8d9739befc157bedc8b70a7c5a8592",
+      "bytes": 4661
+    },
+    {
+      "path": "audio/voice/char_hierarch/legacy/confused.ogg",
+      "sha256": "30b46b6c13a26449adfa70baf18c376d5d047755d106595d5dbbcb664c669789",
+      "bytes": 14488
+    },
+    {
+      "path": "audio/voice/char_hierarch/legacy/cry.ogg",
+      "sha256": "88cdac91e6cacbcafd9edb33baa4dfb9e944ace6fac53f147df97b6b5a214fd0",
+      "bytes": 10945
+    },
+    {
+      "path": "audio/voice/char_hierarch/legacy/hurt.ogg",
+      "sha256": "c52e445a5d8a7d8fa97590a1c26320e8c147c74628650cde5151d724d8892115",
+      "bytes": 11750
+    },
+    {
+      "path": "audio/voice/char_hierarch/legacy/laugh.ogg",
+      "sha256": "537d711c7309de908fc38cb92c8649547ed9720426544bc6195498b6fd448fd2",
+      "bytes": 17968
+    },
+    {
+      "path": "audio/voice/char_hierarch/legacy/panic.ogg",
+      "sha256": "0845f250024f5ae3423c6b89a7b4aca7d46c79ac1df30bb540fdf14cbe574b2c",
+      "bytes": 12681
+    },
+    {
+      "path": "audio/voice/char_hierarch/legacy/shy.ogg",
+      "sha256": "3ce71ccca00cd4b635aa8e37d44f6c16d251ce16df997d048dc4b20653b54681",
+      "bytes": 12660
+    },
+    {
+      "path": "audio/voice/char_hierarch/panic.ogg",
+      "sha256": "823de7e575ae5004a2d6c63c59f2f308a67b3ce42e135a5cc17670c90fe43f2d",
+      "bytes": 16050
+    },
+    {
+      "path": "audio/voice/char_hierarch/sample.ogg",
+      "sha256": "f59c1c01ddc77ea03f3d64a43176113e43e9c0d32ccdd313c3eb4f6da7b96445",
+      "bytes": 75124
+    },
+    {
+      "path": "audio/voice/char_hierarch/shy.ogg",
+      "sha256": "9bb5c3e1e386d1c970e2d128a7eefb2e39bd3a88fb2535bb6739d972e10be228",
+      "bytes": 18532
+    },
+    {
+      "path": "audio/voice/char_hierarch/victory.ogg",
+      "sha256": "01d0bd35fd73ff97a8d94e367d31c50478fa7eb6ff9158313268e2c476387c4c",
+      "bytes": 20142
+    },
+    {
+      "path": "audio/voice/char_emperor/attack.ogg",
+      "sha256": "dba3450ecff1c58c7878ce5cd3516efc13ed4a430a29b963381710edb560788a",
+      "bytes": 12960
+    },
+    {
+      "path": "audio/voice/char_emperor/battle_all.ogg",
+      "sha256": "863321b08f73b24094d9c3cdbb8ac3887dbc5082449a1cc8c62c16990b9f7c7b",
+      "bytes": 96750
+    },
+    {
+      "path": "audio/voice/char_emperor/confused.ogg",
+      "sha256": "ceb768dc503c0ff63ffe3a663ca8a0d035aabca5848cb43bbcff3046f068362b",
+      "bytes": 11843
+    },
+    {
+      "path": "audio/voice/char_emperor/cry.ogg",
+      "sha256": "5e0e337ceef2aa9920991eb5815dc64121efab39b839153f558331b4b8bc4188",
+      "bytes": 17809
+    },
+    {
+      "path": "audio/voice/char_emperor/death.ogg",
+      "sha256": "a1ebb8a3c363b9535fd9ecfab8cda33bf15c80eb9d890c9020524b1676da1220",
+      "bytes": 23941
+    },
+    {
+      "path": "audio/voice/char_emperor/hurt.ogg",
+      "sha256": "8ad683148d0555410d261d89f40514b07751488788c50f84c9e0acda2639c7c7",
+      "bytes": 7768
+    },
+    {
+      "path": "audio/voice/char_emperor/laugh.ogg",
+      "sha256": "7bbd51c98d476ef06c723bf672ece0be7dc3753b58fd1ef5febed67607886636",
+      "bytes": 13221
+    },
+    {
+      "path": "audio/voice/char_emperor/panic.ogg",
+      "sha256": "4759244a1dfc79306a2654ea013d419b039dc2c3c53d93470b611666f05b1e4c",
+      "bytes": 11041
+    },
+    {
+      "path": "audio/voice/char_emperor/sample.ogg",
+      "sha256": "f1ae03052317cda8f6c6a88d7240ef4462a8ae76e2a0d0b4000a1d4b1e2f4810",
+      "bytes": 49760
+    },
+    {
+      "path": "audio/voice/char_emperor/shy.ogg",
+      "sha256": "22675dd76e45f3808473a40575a9a3052ecd60f2a4d46a77b688186bd8028b66",
+      "bytes": 12401
+    },
+    {
+      "path": "audio/voice/char_emperor/victory.ogg",
+      "sha256": "df961c166c111bbf314ff2b0d9ba56a58d6e4e570bbaae3819ce7b3282db99c6",
+      "bytes": 18239
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/attack.ogg",
+      "sha256": "997a8675448b6d95aa836775a48100b899a39eb209759f857244ec153e1df062",
+      "bytes": 14431
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/battle_all.ogg",
+      "sha256": "634528bb359b749ef84d380b7516e11593268df856ff3e5ae574e7c9fa429604",
+      "bytes": 128317
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/confused.ogg",
+      "sha256": "6bc1dc71d2f6652747a17f9fa3f944e7c8c503e057bfaf04d2a392bd00c3e27b",
+      "bytes": 20637
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/cry.ogg",
+      "sha256": "04a6e01b25ab73c2cb885c0a45cd05c1131d097f011053c81432322f28f72dea",
+      "bytes": 22080
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/death.ogg",
+      "sha256": "16ccb3ed3ceba263666d527e889812f1a90b9d7fdbc4bd59cab1c8044db25f29",
+      "bytes": 24788
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/hurt.ogg",
+      "sha256": "610ef9288988d621e5e5f7500ecfdec89b4cd8a02c2420462c75ecf1a2c15397",
+      "bytes": 11923
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/laugh.ogg",
+      "sha256": "754ce801ff48bb78cdb0e43af0c0c89268fc2a4e4c9bccceb05c88e9039bb7e0",
+      "bytes": 20563
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/panic.ogg",
+      "sha256": "d6e0da274473806bee6e23577238a47c1a020d160fcd2e6bdf5ecc0be72c35b2",
+      "bytes": 14454
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/sample.ogg",
+      "sha256": "ef5504cb560cef8a870f545e22dd2f6599de2f2d1d90b04a2bd865866209d375",
+      "bytes": 65552
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/shy.ogg",
+      "sha256": "30790add9f83ce8491a70c26d853acb6a13d642bf7c2d0e6bcdedcaff84601bd",
+      "bytes": 24250
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/victory.ogg",
+      "sha256": "4a5298222677fbb28967c583648a8767fb5d4922eb44b4eb9093aa6a4d973090",
+      "bytes": 19523
+    },
+    {
+      "path": "audio/voice/char_young_crusader/attack.ogg",
+      "sha256": "79bd0750acfbe3f92e93611923c8a6c1bbdb40df757f273166a382329d8608d1",
+      "bytes": 18403
+    },
+    {
+      "path": "audio/voice/char_young_crusader/battle_all.ogg",
+      "sha256": "02a723830f92c9598494a58258058e46b434814d6f410c0bade9d43c61587355",
+      "bytes": 113525
+    },
+    {
+      "path": "audio/voice/char_young_crusader/confused.ogg",
+      "sha256": "65cd4aad07dcd674703f23444368d9ab6f88ebcd4f10f1d3e694055d6c9c0f4f",
+      "bytes": 19725
+    },
+    {
+      "path": "audio/voice/char_young_crusader/cry.ogg",
+      "sha256": "7346562d5acc3baeecc4985282c5a2657f29dac533d9b14cbeadf8edbeed57c5",
+      "bytes": 20257
+    },
+    {
+      "path": "audio/voice/char_young_crusader/death.ogg",
+      "sha256": "cf51868290f01a502f286245b412c7b84e17668b3a87a06419399a540c180368",
+      "bytes": 22781
+    },
+    {
+      "path": "audio/voice/char_young_crusader/hurt.ogg",
+      "sha256": "2601f7a54e86f998e70f72c995381c9537e6ae9a36c9e0f240ceb9c37caff400",
+      "bytes": 7302
+    },
+    {
+      "path": "audio/voice/char_young_crusader/laugh.ogg",
+      "sha256": "0105b36b2917c0ff60dfad626502fec304e3a2b51d595d34103f8d7656ca84cf",
+      "bytes": 13761
+    },
+    {
+      "path": "audio/voice/char_young_crusader/panic.ogg",
+      "sha256": "a21cdd0676902552af121105b0af61cbe4f964b1c7742e70043f70e5912e9ae1",
+      "bytes": 15094
+    },
+    {
+      "path": "audio/voice/char_young_crusader/sample.ogg",
+      "sha256": "643c0eae6ab8add0e74f45091fea787653848cdf80c8b75be2f929056ea1845f",
+      "bytes": 73028
+    },
+    {
+      "path": "audio/voice/char_young_crusader/shy.ogg",
+      "sha256": "54c957b0bfcf30df127c4e81b34767013cb344f9af252dd50bd029ff27565b72",
+      "bytes": 24071
+    },
+    {
+      "path": "audio/voice/char_young_crusader/victory.ogg",
+      "sha256": "5c1274b6da1ae081f420e45c1ec5b1a572436e7e59f8d7736917c4debe1fe5a9",
+      "bytes": 16339
+    },
+    {
+      "path": "audio/voice/char_thief/attack.ogg",
+      "sha256": "05db4e96136906aa081bb67eaac4b941e3e1444eb620281b6b61ebf2de26da97",
+      "bytes": 12167
+    },
+    {
+      "path": "audio/voice/char_thief/battle_all.ogg",
+      "sha256": "65fcab1f3cca0fb8e05c6cbca5a3ef6ae7979c96f9882353665e4de01d176682",
+      "bytes": 103863
+    },
+    {
+      "path": "audio/voice/char_thief/confused.ogg",
+      "sha256": "5ed35369a7a9372104847709b520001aba3056abc873f0094da3a9a3b471b10f",
+      "bytes": 18349
+    },
+    {
+      "path": "audio/voice/char_thief/cry.ogg",
+      "sha256": "917fabfbd94cbd9ba446fc9ea0df103a2852fa75ea903a865d7221a6c20d2e21",
+      "bytes": 22261
+    },
+    {
+      "path": "audio/voice/char_thief/death.ogg",
+      "sha256": "2c31a55b3059fa862b2c9fc37a161e8238d99880f8c03a1c5592911367e79838",
+      "bytes": 17632
+    },
+    {
+      "path": "audio/voice/char_thief/hurt.ogg",
+      "sha256": "540afc126d311a7a1a846e584fe518156049da5a887cde0d2fc068983572af64",
+      "bytes": 10372
+    },
+    {
+      "path": "audio/voice/char_thief/laugh.ogg",
+      "sha256": "d2da5db84258db923b68adc4bfcfa0dd364d3ceaa6d89b1856f8c4a210321da6",
+      "bytes": 9844
+    },
+    {
+      "path": "audio/voice/char_thief/panic.ogg",
+      "sha256": "5dbf6f1b378562457f440bf1b787870566b1d899b6989aa169bca45835e270c4",
+      "bytes": 11134
+    },
+    {
+      "path": "audio/voice/char_thief/sample.ogg",
+      "sha256": "1f89f588c59153ae5300ee007923b28f2920b09b4272f9d23ab81be02fd3b3df",
+      "bytes": 52743
+    },
+    {
+      "path": "audio/voice/char_thief/shy.ogg",
+      "sha256": "20f05ded39d3d01a806686cd364ece02d2a17a1b3e751d3fce81df3fa7e58aa9",
+      "bytes": 13400
+    },
+    {
+      "path": "audio/voice/char_thief/victory.ogg",
+      "sha256": "1fd6da7c7a04a942ad2a2a032cefb96951b96b118c915f7ca02e4cfd2fc82b55",
+      "bytes": 21619
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/attack.ogg",
+      "sha256": "382cc814a3231d5834104623d04a4e6108b342c7cfb79223fc6d17ccec4212a2",
+      "bytes": 12331
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/battle_all.ogg",
+      "sha256": "b13628d60139bc90848b315e32d2ea80b90a219a1a6a5d837538e84009d4bf5a",
+      "bytes": 129511
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/confused.ogg",
+      "sha256": "a7b30471dd78acb85398e7269716555e31cb0dc59727af541879979e7e634af5",
+      "bytes": 18160
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/cry.ogg",
+      "sha256": "8254ee99f84ba1c5d208a2bcece0f23d34549895118cfa4b14dda87c42768e85",
+      "bytes": 33852
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/death.ogg",
+      "sha256": "ade1328d085c9e1ad2320768419a76befa7572e9611571d824169d52adc32506",
+      "bytes": 28335
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/hurt.ogg",
+      "sha256": "531f4226ba6b562167b541d5ffd19df8621f8498101df31a44adf9fb6d3e946b",
+      "bytes": 10531
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/laugh.ogg",
+      "sha256": "7f05dc7949b44e005ccbd4ff460df046848dba8e79fe870e5bf53eab95036bbf",
+      "bytes": 13260
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/panic.ogg",
+      "sha256": "3a8cc0a35b47ac2a44bd73e98fa9855b1730982d01c47532194e5ac6ec6e9933",
+      "bytes": 11255
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/sample.ogg",
+      "sha256": "c1ebfaa6c8f31991d8ca3a2516416a03860ae87be59f3aa6c034f54c082838bf",
+      "bytes": 69718
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/shy.ogg",
+      "sha256": "e0ac57c115495271d67b07d8c83a49b64a60965ceda4cc044e99c3242d44855a",
+      "bytes": 21071
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/victory.ogg",
+      "sha256": "29b630fca46a5609752b4de0d6dacde513f40ac337b25d7b0315f5b8203d8fe1",
+      "bytes": 17019
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/attack.ogg",
+      "sha256": "1d01c7ec4863d58b364ba9ae470dd8a87f1e5990ba33d7167c73d5063b62f9ad",
+      "bytes": 8752
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/battle_all.ogg",
+      "sha256": "d07a4b6d2a14f0d6afb7d300128215c97fe15de02fbae093c962649879a069df",
+      "bytes": 88523
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/confused.ogg",
+      "sha256": "36dd01f5dc961008c91eef3b9b8c3f83b088debf5f77f0bb499b438225639040",
+      "bytes": 8923
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/cry.ogg",
+      "sha256": "4bd36dca330ce97c7107340c794dde9f529fdcd8aad08fe2cdc16f17881eb88a",
+      "bytes": 25641
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/death.ogg",
+      "sha256": "2177958b72e2b1f09bebaf0eafa826675c088cd36b2d746ae4a82f872b62d396",
+      "bytes": 17124
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/hurt.ogg",
+      "sha256": "7d4db28cba1168f2c0d883050f6da92f3b393c7288d98103acbed9bc6aef8b11",
+      "bytes": 8063
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/laugh.ogg",
+      "sha256": "1b855efcff3fd97ef179ba97829266b5d637dde6ca5d1101925925e27b0f9681",
+      "bytes": 13793
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/panic.ogg",
+      "sha256": "8ca398f7d446edc0317e789c8bf8cbe4797a030d1250055c33a9605f0effcb1f",
+      "bytes": 8097
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/sample.ogg",
+      "sha256": "7721c3b28bae16fbf1af430122fdf80a1aa9c139757804ab1b711efc267da1e0",
+      "bytes": 45443
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/shy.ogg",
+      "sha256": "8f09559d4fe294072a936ee997be9db6e51b99d947e90eb10a983a1c906b6ca6",
+      "bytes": 15329
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/victory.ogg",
+      "sha256": "c91b2732718a5eccb8553251ad1fb4bdda12d6a11f34e63cf5133cd4709f5288",
+      "bytes": 17026
+    },
+    {
+      "path": "audio/voice/char_hero_brother/attack.ogg",
+      "sha256": "ae12eaccbf9c001da1080a005ebdd13c8bb019bfe162ea16ba0042477e360f9a",
+      "bytes": 11530
+    },
+    {
+      "path": "audio/voice/char_hero_brother/battle_all.ogg",
+      "sha256": "a5ed261d40733748047b08a8f84fab84c68c8af9cea6af9c45bbac6be9399326",
+      "bytes": 85937
+    },
+    {
+      "path": "audio/voice/char_hero_brother/confused.ogg",
+      "sha256": "0e214275287335228d6e49ec7aba97918f4b2765ad2c207ad8f3ea623147aa51",
+      "bytes": 11983
+    },
+    {
+      "path": "audio/voice/char_hero_brother/cry.ogg",
+      "sha256": "b918262826cd526020f26e15a924a043e88e116e6386aa0818bff3d176507a55",
+      "bytes": 17079
+    },
+    {
+      "path": "audio/voice/char_hero_brother/death.ogg",
+      "sha256": "1e40590386ce7d22faf580f560f17f62d053f196b63e95253043b979d5fcb184",
+      "bytes": 18316
+    },
+    {
+      "path": "audio/voice/char_hero_brother/hurt.ogg",
+      "sha256": "be6fe83719ef5838a460318e7ba9430768babfbe0601514cdcca957cad1ae0fa",
+      "bytes": 6326
+    },
+    {
+      "path": "audio/voice/char_hero_brother/laugh.ogg",
+      "sha256": "fb0a021883de27050c2e205a6779b21b5d82d71e11f6483f0372d77a239e62d5",
+      "bytes": 10014
+    },
+    {
+      "path": "audio/voice/char_hero_brother/panic.ogg",
+      "sha256": "e50c42eac02e55e74d0330c013f6d7425ec65ca7605b5d487364766f11a42161",
+      "bytes": 11335
+    },
+    {
+      "path": "audio/voice/char_hero_brother/sample.ogg",
+      "sha256": "602db947598e8a014f8cc9ebd2b200c537441324fc449f9e72daa9ec1e09bc2b",
+      "bytes": 65625
+    },
+    {
+      "path": "audio/voice/char_hero_brother/shy.ogg",
+      "sha256": "1d6000c1b1a18f696800e1b430b1a3a0f8eaef231f47763f9a3c9c73494b2eef",
+      "bytes": 19267
+    },
+    {
+      "path": "audio/voice/char_hero_brother/victory.ogg",
+      "sha256": "234d31cbd93e4d27cfb099d74a0e0afc46edf1c066cb19ed39b5bc782ad33eb8",
+      "bytes": 14466
+    },
+    {
+      "path": "audio/voice/legacy/demon/attack.ogg",
+      "sha256": "fa1f3ffa381de72f5c5dd3cfdd7d6f0d3b33dc4af22902e465ce4bc23a993033",
+      "bytes": 8328
+    },
+    {
+      "path": "audio/voice/legacy/demon/confused.ogg",
+      "sha256": "9c173242b2e4b592185115f01abc349fe5b58144ae4b3caa7044f675e8fb8be1",
+      "bytes": 19442
+    },
+    {
+      "path": "audio/voice/legacy/demon/cry.ogg",
+      "sha256": "30426a85ece9e2f083252333d73028cd924381728cb924cda06f21d3f9f8c258",
+      "bytes": 26903
+    },
+    {
+      "path": "audio/voice/legacy/demon/hurt.ogg",
+      "sha256": "d5c4a42bd4b0e790f84b60221c8c06c27e79e28403786e3dc2464c92c4845942",
+      "bytes": 8796
+    },
+    {
+      "path": "audio/voice/legacy/demon/laugh.ogg",
+      "sha256": "4071ca2adb3dda9380911464c05ee7a8fbb32299dff67e9e94b93cf96e272406",
+      "bytes": 15443
+    },
+    {
+      "path": "audio/voice/legacy/demon/panic.ogg",
+      "sha256": "c408b264885f3a7b4a01b765d437561bc9d8a082835d15bfea47d11e347c1e50",
+      "bytes": 9272
+    },
+    {
+      "path": "audio/voice/legacy/demon/shy.ogg",
+      "sha256": "905e8e823147f9e2c8432ae7c7752d364ae41c47b6c2ac2af29efd5c50695c9b",
+      "bytes": 11217
+    },
+    {
+      "path": "audio/voice/char_best_friend/critical.ogg",
+      "sha256": "53205f39266d66ce02aa9100852a8d8d2494a55e2ffae35599d80450c69ae91f",
+      "bytes": 9424
+    },
+    {
+      "path": "audio/voice/char_best_friend/dodge.ogg",
+      "sha256": "6f975ac10c658483d4b214a91670754f95f5b7bf3e442c9d7e5a7d39dbb03026",
+      "bytes": 10337
+    },
+    {
+      "path": "audio/voice/char_best_friend/question.ogg",
+      "sha256": "cd9df9151f19c8bf55c33f70df3785ebe56f1f0f0ecaa9ca5e463305d2ece2b7",
+      "bytes": 12580
+    },
+    {
+      "path": "audio/voice/char_best_friend/reactions_all.ogg",
+      "sha256": "ab7c02c421d45080b77256de9936990767b493e6db98f0080e919ae389cb3910",
+      "bytes": 55658
+    },
+    {
+      "path": "audio/voice/char_best_friend/sorry.ogg",
+      "sha256": "f9686b0095bb09dea2087a2f770c71a65ab5f732da41a85aa874c03c41386e8b",
+      "bytes": 9242
+    },
+    {
+      "path": "audio/voice/char_best_friend/surprise.ogg",
+      "sha256": "2f2893fae9acd2a06c9b11dbeb2a0146069ed1132b9f5011dcee5820a5efeb73",
+      "bytes": 10465
+    },
+    {
+      "path": "audio/voice/char_best_friend/thinking.ogg",
+      "sha256": "b919dac56c7045be22f49f77270fde97b62f3b595784a7347dc3e6854cbfe3dc",
+      "bytes": 9330
+    },
+    {
+      "path": "audio/voice/char_best_friend/understand.ogg",
+      "sha256": "3f64bea3b149c1e42671af41c0726c2523fcac3d660f719f4da11a2519d054d8",
+      "bytes": 10697
+    },
+    {
+      "path": "audio/voice/char_hero/critical.ogg",
+      "sha256": "acf6ef50bd85a48c5113d341e3997b9eecc83b7fa5d3ec9a014b65ca506f9543",
+      "bytes": 10813
+    },
+    {
+      "path": "audio/voice/char_hero/dodge.ogg",
+      "sha256": "0fc4994fa9f612477331a99b22031142957c7b8a744d72b5697e67ed04c1a2c7",
+      "bytes": 8019
+    },
+    {
+      "path": "audio/voice/char_hero/question.ogg",
+      "sha256": "07920df2729f9fd17ea96d9bb96c180a43847ae9fec18d7e06627dda065698e2",
+      "bytes": 10489
+    },
+    {
+      "path": "audio/voice/char_hero/reactions_all.ogg",
+      "sha256": "b59765d8e74610e252d0f34c5dfca61bf4c5b11b40a4034171c9327750590757",
+      "bytes": 63863
+    },
+    {
+      "path": "audio/voice/char_hero/sorry.ogg",
+      "sha256": "80212df94e1eba2cb3ebc5271a73bb65696cc1f27237bc1f3c9e3854a2f10bd8",
+      "bytes": 9528
+    },
+    {
+      "path": "audio/voice/char_hero/surprise.ogg",
+      "sha256": "00a2c5646b9c08e6d15e051112fbcd77b25bce35c7996e53024d4116e7a58aee",
+      "bytes": 8330
+    },
+    {
+      "path": "audio/voice/char_hero/thinking.ogg",
+      "sha256": "a60cc548cc2154d213a5c51f3004e2d6531258f2f77f1eab1276eff2df5d218e",
+      "bytes": 9116
+    },
+    {
+      "path": "audio/voice/char_hero/understand.ogg",
+      "sha256": "adb69ff8fe7b36534bf06f56ec68b886d933798558dc4ba6f1010268ca45b2fa",
+      "bytes": 9673
+    },
+    {
+      "path": "audio/voice/char_elf_companion/critical.ogg",
+      "sha256": "5135a8ad0569531e85ea67ac649cb42ea61e31909789eafc32831a8f303783ad",
+      "bytes": 9104
+    },
+    {
+      "path": "audio/voice/char_elf_companion/dodge.ogg",
+      "sha256": "1bf7d74ffaf5a0863e47ddbf68a233a83433d4197017def728c897c200b2af8e",
+      "bytes": 10489
+    },
+    {
+      "path": "audio/voice/char_elf_companion/question.ogg",
+      "sha256": "c7a95d6c5d47f6a3931f43306264e08521b53712ed2d9fd7a8b3470966e12710",
+      "bytes": 10470
+    },
+    {
+      "path": "audio/voice/char_elf_companion/reactions_all.ogg",
+      "sha256": "c29fd0522d65a0ef75dd0721f1df1da90f12e122b34b90672055b96e5cff7927",
+      "bytes": 50592
+    },
+    {
+      "path": "audio/voice/char_elf_companion/sorry.ogg",
+      "sha256": "b55059c817b6fa8bcc10e2adf9c0f5f5503c620bc20c17a62de0ac6fd3ebd9c2",
+      "bytes": 10304
+    },
+    {
+      "path": "audio/voice/char_elf_companion/surprise.ogg",
+      "sha256": "a726848469b900fcb63b1ef5d53959c189b8ea97298c3bf0705a95c018990813",
+      "bytes": 8714
+    },
+    {
+      "path": "audio/voice/char_elf_companion/thinking.ogg",
+      "sha256": "abc1f4fee61253ee5c82e317c22254fe22a67c4e4741eb7feb260a6522a5aec3",
+      "bytes": 8022
+    },
+    {
+      "path": "audio/voice/char_elf_companion/understand.ogg",
+      "sha256": "f0c6e82eccbd6aaa75e7b551ec3926914c0eb34f1fae51fd91f87f7c704f6415",
+      "bytes": 10489
+    },
+    {
+      "path": "audio/voice/char_knight_officer/critical.ogg",
+      "sha256": "c1f158144fe2bd6846450660bbc63b3ea781858ec635ff931c1afd84ca4283d4",
+      "bytes": 9449
+    },
+    {
+      "path": "audio/voice/char_knight_officer/dodge.ogg",
+      "sha256": "0285a7239f2f652b9166d15812428d9dfd305ca7ea3351c110fc0c3faaef4661",
+      "bytes": 7918
+    },
+    {
+      "path": "audio/voice/char_knight_officer/question.ogg",
+      "sha256": "0167420ac85e4aeaeacc6bce0c597b9261dd91d8a8119bf1100b44577e371f9b",
+      "bytes": 9681
+    },
+    {
+      "path": "audio/voice/char_knight_officer/reactions_all.ogg",
+      "sha256": "65e4c91ca7428c7290f07cbd979a96ddd6ae808ad9b640ac296389fa759eeda8",
+      "bytes": 61959
+    },
+    {
+      "path": "audio/voice/char_knight_officer/sorry.ogg",
+      "sha256": "b5f2597c5400fbcbe2c0e5e2d02de89414cfd1889c1482fa27083c43792dad15",
+      "bytes": 9519
+    },
+    {
+      "path": "audio/voice/char_knight_officer/surprise.ogg",
+      "sha256": "ce48450737cf0fe3f7d1bd6fbfbfb3bffcde1f48b19f86297f661bd68686ce6d",
+      "bytes": 9840
+    },
+    {
+      "path": "audio/voice/char_knight_officer/thinking.ogg",
+      "sha256": "6553b2c7e7782c7e5ace97bacb7f44f93937630a856291e981a87eb6e6d2c2fa",
+      "bytes": 9458
+    },
+    {
+      "path": "audio/voice/char_knight_officer/understand.ogg",
+      "sha256": "36c3081d96c9737374640de9a6024c190ab501640e4da9175931a1b5282dea4a",
+      "bytes": 10083
+    },
+    {
+      "path": "audio/voice/char_mercenary/critical.ogg",
+      "sha256": "ca8b81b59ad0860a9a410193a4db71698b027b0f2c8474da0212550fe418fbd8",
+      "bytes": 12286
+    },
+    {
+      "path": "audio/voice/char_mercenary/dodge.ogg",
+      "sha256": "dd5cb2ebcf77e5421852cbc5cb7325be4f20707fd4c8c2f054f13efa5d6644f7",
+      "bytes": 9627
+    },
+    {
+      "path": "audio/voice/char_mercenary/question.ogg",
+      "sha256": "8a2cbc60eae1d59ee3aeef5a5a3df37eaa23fa497e278917a8aff0cc1cfa2d7c",
+      "bytes": 10909
+    },
+    {
+      "path": "audio/voice/char_mercenary/reactions_all.ogg",
+      "sha256": "21da55c98d98b90ae0f7d47eae6f0d511d8e46dbf68a4effc03fe54dd73ba6ce",
+      "bytes": 61389
+    },
+    {
+      "path": "audio/voice/char_mercenary/sorry.ogg",
+      "sha256": "2041e687354b25791caba8745b0288ef9b7a8e7a1572a42579129654ac471312",
+      "bytes": 11509
+    },
+    {
+      "path": "audio/voice/char_mercenary/surprise.ogg",
+      "sha256": "6fd0e00a6e0022c5e466cf243906a7a09c4eb1d7693dd7118d95b9e0f64331e9",
+      "bytes": 15863
+    },
+    {
+      "path": "audio/voice/char_mercenary/thinking.ogg",
+      "sha256": "5f090ccfa3759755b6d31822b9cd347e52ee7ee95a4302e58c7262e851fa36ad",
+      "bytes": 14470
+    },
+    {
+      "path": "audio/voice/char_mercenary/understand.ogg",
+      "sha256": "ceb763838449f565f4aa215fa0d6660b7081fb1ffed8dd09f71f976ca5178ae7",
+      "bytes": 12081
+    },
+    {
+      "path": "audio/voice/char_pegasus/critical.ogg",
+      "sha256": "43a7272f38081d3903e4005b9a13418d52c24ea7cc124068c930e0ac8ac7dbe1",
+      "bytes": 10871
+    },
+    {
+      "path": "audio/voice/char_pegasus/dodge.ogg",
+      "sha256": "a2f5ef3300c0ee227c54a9ae4a5aca009d98bf194a2a998db6e7aa82af63dd3c",
+      "bytes": 9958
+    },
+    {
+      "path": "audio/voice/char_pegasus/question.ogg",
+      "sha256": "9d6df45644917b8288ab6f22624b02890edc15b28b15f494690cef63c607b5c7",
+      "bytes": 10050
+    },
+    {
+      "path": "audio/voice/char_pegasus/reactions_all.ogg",
+      "sha256": "80a13c2b7112679a2b37891b58906a0b8c3440f78704de07852f73b47f3b6a87",
+      "bytes": 56742
+    },
+    {
+      "path": "audio/voice/char_pegasus/sorry.ogg",
+      "sha256": "12c00a55c38673cac818e498d1d67aacda28c5631cb6476f2963f57cb369cac4",
+      "bytes": 9271
+    },
+    {
+      "path": "audio/voice/char_pegasus/surprise.ogg",
+      "sha256": "29101f15ca4410a6f60f80894124a61faa804dfda769328d7edfc410467c886b",
+      "bytes": 8501
+    },
+    {
+      "path": "audio/voice/char_pegasus/thinking.ogg",
+      "sha256": "5ebb15e6d5632209da5dc1c1817f32f7619fc65cbf20c42fbe4b2498e8a93a2a",
+      "bytes": 9869
+    },
+    {
+      "path": "audio/voice/char_pegasus/understand.ogg",
+      "sha256": "d731e25ced17e831513304652943ffe0bbf3301eac8b0a0dc5802b22034699dd",
+      "bytes": 9838
+    },
+    {
+      "path": "audio/voice/char_priest/critical.ogg",
+      "sha256": "dc42ba2fc67ee52db158cb56d0118eef4c207b8b3cbd1a63b93302ce1f0bb52d",
+      "bytes": 14545
+    },
+    {
+      "path": "audio/voice/char_priest/dodge.ogg",
+      "sha256": "65415243f0d7b11421f3f51af736cb64db816ca9fe263ff80e6dc8bf3e3cc29a",
+      "bytes": 10915
+    },
+    {
+      "path": "audio/voice/char_priest/question.ogg",
+      "sha256": "95b7e45968bd0f5f58befe7a7edbcefae9873c07c499f2bbdec9a8452f59d2c1",
+      "bytes": 9996
+    },
+    {
+      "path": "audio/voice/char_priest/reactions_all.ogg",
+      "sha256": "6d042d0a9a66f4169a85dc6bce1f3187cda0b36861b50c8e6b45515da9096fe1",
+      "bytes": 59585
+    },
+    {
+      "path": "audio/voice/char_priest/sorry.ogg",
+      "sha256": "0120a2174e9ca720436e43b6d8c92e3900fc4106d9ca83ce63e028d1d05a1457",
+      "bytes": 10308
+    },
+    {
+      "path": "audio/voice/char_priest/surprise.ogg",
+      "sha256": "74520099cdfc86d1d640fd59b26013ba7a7c51a19a08082aa9925ebf04093e2b",
+      "bytes": 12953
+    },
+    {
+      "path": "audio/voice/char_priest/thinking.ogg",
+      "sha256": "2cac3084c80743fcc04988a9319b76fd73727edaa5beb3197d36363195535ab3",
+      "bytes": 9775
+    },
+    {
+      "path": "audio/voice/char_priest/understand.ogg",
+      "sha256": "538b792803fddb2a4cdf4ef806a7be7ae3f968235a429e2748c3c849f6b78228",
+      "bytes": 9575
+    },
+    {
+      "path": "audio/voice/char_hierarch/critical.ogg",
+      "sha256": "bc30f278ccb6476489eb1027a749ec615a106435b2fc17c68ba4576fcbce2742",
+      "bytes": 13186
+    },
+    {
+      "path": "audio/voice/char_hierarch/dodge.ogg",
+      "sha256": "d7c44dd1ef8b30cf50e69ac2e8077cd2708fb7cc4b2c3ff0e66882098500e45e",
+      "bytes": 12105
+    },
+    {
+      "path": "audio/voice/char_hierarch/question.ogg",
+      "sha256": "c8a8fa1a2448b372ed929731ab3ec9d84cd031d2a850633c499cfee2dc78a276",
+      "bytes": 12241
+    },
+    {
+      "path": "audio/voice/char_hierarch/reactions_all.ogg",
+      "sha256": "06b671101fc02e85a732366e0841bb13bcd49b01037226027c4bc5f52ff01db6",
+      "bytes": 64997
+    },
+    {
+      "path": "audio/voice/char_hierarch/sorry.ogg",
+      "sha256": "ace6a98344fa9dbdc1b0f41284140c5ffabce2bccde7ee1193845a392db78cb5",
+      "bytes": 11258
+    },
+    {
+      "path": "audio/voice/char_hierarch/surprise.ogg",
+      "sha256": "128c023b3372140bd1ae13200fc2f174046b6dccb9f3785875a329b1329b5f41",
+      "bytes": 11924
+    },
+    {
+      "path": "audio/voice/char_hierarch/thinking.ogg",
+      "sha256": "11db989370504c61c00b08799d747b27fc8e9863a6640800c9cd39628076cb0b",
+      "bytes": 10677
+    },
+    {
+      "path": "audio/voice/char_hierarch/understand.ogg",
+      "sha256": "7796a9a766402c73c9b7fb714013b485216fe61da0330d764568860a6b6e9810",
+      "bytes": 11982
+    },
+    {
+      "path": "audio/voice/char_emperor/critical.ogg",
+      "sha256": "bda2990f215f8403a1ca115cead732db7a54351df44d98f6656ad0491bfc1c35",
+      "bytes": 9605
+    },
+    {
+      "path": "audio/voice/char_emperor/dodge.ogg",
+      "sha256": "863952c0a4f43ad32f9c60045c55efae6a8d27eeeb6a76833832193b7a94dc4f",
+      "bytes": 8629
+    },
+    {
+      "path": "audio/voice/char_emperor/question.ogg",
+      "sha256": "32c6638875f38f7d3936d4b19757d3dac62b8e5a992ac58bad30ca2615cf20a1",
+      "bytes": 11069
+    },
+    {
+      "path": "audio/voice/char_emperor/reactions_all.ogg",
+      "sha256": "1d08b878ac56a03acab5075db087e7046883407b33682329e5624ec294a56693",
+      "bytes": 58159
+    },
+    {
+      "path": "audio/voice/char_emperor/sorry.ogg",
+      "sha256": "2b896c657772c40a4f7e640392539dbd3284806e8bdae70500b7121617f75794",
+      "bytes": 10196
+    },
+    {
+      "path": "audio/voice/char_emperor/surprise.ogg",
+      "sha256": "f70e6fd88d70e20cefb8754e75f45fd9de00a6b2ea8ee0718b792c0f076ac859",
+      "bytes": 9401
+    },
+    {
+      "path": "audio/voice/char_emperor/thinking.ogg",
+      "sha256": "deeb7de51f92e63e8ebbc55b0c2dc63b77261c942bb050d23b19376c97f57fa2",
+      "bytes": 10589
+    },
+    {
+      "path": "audio/voice/char_emperor/understand.ogg",
+      "sha256": "aac5b7ed1332bdcd90ce6ebaeb8bb72cf9fa9a9de9d930479d34d5d0f4644ec0",
+      "bytes": 11944
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/critical.ogg",
+      "sha256": "2141fd1426af4c008b92b36c322d2ab4bd560360243a1245236e5f980bd0878f",
+      "bytes": 11486
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/dodge.ogg",
+      "sha256": "fb0788e95ab515b8915865827fd24186cefff6c24bb69c9a480a3a07af7b2589",
+      "bytes": 9461
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/question.ogg",
+      "sha256": "2babef9d0846a435f0b0fa9a1cbb6e3aa2b69a5c881f0cd03b4103d5093a9d79",
+      "bytes": 11393
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/reactions_all.ogg",
+      "sha256": "dab091ccd411abba85d22d3e1024cc32d522973898331357105d9b9b9164f73d",
+      "bytes": 64311
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/sorry.ogg",
+      "sha256": "c7945790ede94d6c8846134d076ca31c9f92cbbd29269c878459c037cbd78a6d",
+      "bytes": 11178
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/surprise.ogg",
+      "sha256": "e7131590691ebb56a0f7a03c2f4f7a797d13bc60d6e42c147de1c5a2ceda0d6f",
+      "bytes": 11300
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/thinking.ogg",
+      "sha256": "4b064ed6a0d06ae01c5f6448be83d336954668f7c93899fc3c525e8dbca0fc80",
+      "bytes": 11582
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/understand.ogg",
+      "sha256": "810d0eabad8fdae876894d9ac1fbb1e626a46859cbf1a73d2fc4303fa8cca092",
+      "bytes": 15073
+    },
+    {
+      "path": "audio/voice/char_young_crusader/critical.ogg",
+      "sha256": "07c6d99389ee776150d5862799e93ec59708f69272a36ffd03af4944bba8fe08",
+      "bytes": 11699
+    },
+    {
+      "path": "audio/voice/char_young_crusader/dodge.ogg",
+      "sha256": "5093c16b4d718ad4ff77e6acfe6d562784f76ebe1ba1600c31d51c3832b0cb37",
+      "bytes": 8951
+    },
+    {
+      "path": "audio/voice/char_young_crusader/question.ogg",
+      "sha256": "08e1f2b0e1f9714d0898935d54ff45a094b8d152585542af3f303c93043f5d94",
+      "bytes": 13741
+    },
+    {
+      "path": "audio/voice/char_young_crusader/reactions_all.ogg",
+      "sha256": "6841415aca30ccb55182427434c1cd74d68984ccf84bfe6f6736ee9160d003fb",
+      "bytes": 70818
+    },
+    {
+      "path": "audio/voice/char_young_crusader/sorry.ogg",
+      "sha256": "830a2dbdef7f5591266ee5f18bd298628bf5421ca0790a871630e44b87b78db9",
+      "bytes": 11430
+    },
+    {
+      "path": "audio/voice/char_young_crusader/surprise.ogg",
+      "sha256": "ebfb630d508799e388e6cf58a7ee5a41f11c392a901a3cecf965db58c733eec0",
+      "bytes": 10497
+    },
+    {
+      "path": "audio/voice/char_young_crusader/thinking.ogg",
+      "sha256": "434ef10e46b5c048422e8098d41ef0f3176411467728efcd459758eaa04bfc45",
+      "bytes": 9264
+    },
+    {
+      "path": "audio/voice/char_young_crusader/understand.ogg",
+      "sha256": "359b28a4c34b37b69feb6d0ab052fbcafe5144a8b36ab6b733dafe8a025ff7dc",
+      "bytes": 10179
+    },
+    {
+      "path": "audio/voice/char_thief/critical.ogg",
+      "sha256": "f0db254fa4f0337ca5f421e02f88561b9f935e1bf8a2bb39806adc85c5c80b56",
+      "bytes": 11577
+    },
+    {
+      "path": "audio/voice/char_thief/dodge.ogg",
+      "sha256": "9148c89a3cbfc50c9551b978d4cfc77ec3dceaea732dbc5bafede29ce25c24d7",
+      "bytes": 13405
+    },
+    {
+      "path": "audio/voice/char_thief/question.ogg",
+      "sha256": "2d96e9f1f573260d67c171f6d8d6500702a30dc2de1b5e6db4a220cd507221e4",
+      "bytes": 10085
+    },
+    {
+      "path": "audio/voice/char_thief/reactions_all.ogg",
+      "sha256": "2a6e38b73dc6ab7fff443f59f9e01ed8cdc2d915321832f92156a64cf27b2eef",
+      "bytes": 65433
+    },
+    {
+      "path": "audio/voice/char_thief/sorry.ogg",
+      "sha256": "b50e7caa45281491851f771254baf56634ed38c1bf6040c208d7e2eb9848acd9",
+      "bytes": 9952
+    },
+    {
+      "path": "audio/voice/char_thief/surprise.ogg",
+      "sha256": "db0ad4caa5a8377fc39e3ca67358de78e8c191883ccc9388eee62cad2ab40f25",
+      "bytes": 14405
+    },
+    {
+      "path": "audio/voice/char_thief/thinking.ogg",
+      "sha256": "26b551e86372ce8141a190c0b1d45fca701ec7f8a5e7ae7ab239dc2b537efd31",
+      "bytes": 10471
+    },
+    {
+      "path": "audio/voice/char_thief/understand.ogg",
+      "sha256": "75d836aa8f100ce06b2f4c79cb6167c082f76edfcff362b4e7a9137bcaf35058",
+      "bytes": 10864
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/critical.ogg",
+      "sha256": "443ed46738bbe1c6c978c113a7c9a143d07d3c94a4dafe88da0141b1faf80d75",
+      "bytes": 11302
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/dodge.ogg",
+      "sha256": "da6c5354133795ef47ea9f0a87e7c5c72dc355b3c9807f346617ddedcc30a779",
+      "bytes": 10018
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/question.ogg",
+      "sha256": "4900dab67adf76f3b1045954f9e1e02ed029de9d3306e6098f257bf9ba411da2",
+      "bytes": 10671
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/reactions_all.ogg",
+      "sha256": "d51aacdab2458e43882d7b34ec9fa3788d221b8656727144879a7133ecd64688",
+      "bytes": 67430
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/sorry.ogg",
+      "sha256": "a24a5d005567b9a2241041c6d92f61441022f21fbd1a395cecc50c995b505372",
+      "bytes": 11773
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/surprise.ogg",
+      "sha256": "05ede52daf134b297d514805bd8f714c1af4d97d6dca4982bb743eba734ac2a0",
+      "bytes": 10771
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/thinking.ogg",
+      "sha256": "7775ff56d0dbff8781a9663d48a188bfd92f7e3ad3d90f4d192c45de326bdf10",
+      "bytes": 8982
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/understand.ogg",
+      "sha256": "d333858670fd0ecca6281ec14740290fd104c9de242f522a3fe033d9c286f786",
+      "bytes": 9444
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/critical.ogg",
+      "sha256": "9a373ea66024bace92cd7d3583d64b3aee1ac0f643d800af94aeaea247bd48ea",
+      "bytes": 11454
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/dodge.ogg",
+      "sha256": "652e2ca0c811563d97220a1ce3ac879fee0328d1536ccde430b0c359977e1d4b",
+      "bytes": 11960
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/question.ogg",
+      "sha256": "825e4798769d96cabc65a2bff29e4c0e9cac45327bf4657aee53bed189c497c2",
+      "bytes": 10588
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/reactions_all.ogg",
+      "sha256": "4fc00d4c2031b24c5ccd791a95ee2460d985b511a7c3e6e8be5eaf9db1077f59",
+      "bytes": 65801
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/sorry.ogg",
+      "sha256": "7e616b69d660f3e78022715235afac7ba691f502e6f36116a19b5b87134d1674",
+      "bytes": 11533
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/surprise.ogg",
+      "sha256": "9af9d5b699ea47b55b81977263cb941e9995b4518d06631b5b52c6098fdc3944",
+      "bytes": 9408
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/thinking.ogg",
+      "sha256": "ccbb2ab8b4fe4d5a8267366918d8bf913181db4229179a29cf5ceda2d3a71a0c",
+      "bytes": 10415
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/understand.ogg",
+      "sha256": "adb60c7815d1f9198e8f320308d1051e8e00ea29996990ce89d9f3db2aeeb78c",
+      "bytes": 11839
+    },
+    {
+      "path": "audio/voice/char_hero_brother/critical.ogg",
+      "sha256": "38add4b522ccc1be587a6b71afe36eea5eb4894877b82f6fcaba3dff5e6c757f",
+      "bytes": 10316
+    },
+    {
+      "path": "audio/voice/char_hero_brother/dodge.ogg",
+      "sha256": "7a07326d08fa694f22b442f2ad7964c13c146067584ee66d870f65d5211c0ae3",
+      "bytes": 9725
+    },
+    {
+      "path": "audio/voice/char_hero_brother/question.ogg",
+      "sha256": "a46cd5ab450ce2eaf5703a1682c9be2d869a7428b92044d6b4a0bd88b5049885",
+      "bytes": 9840
+    },
+    {
+      "path": "audio/voice/char_hero_brother/reactions_all.ogg",
+      "sha256": "c115c85aba1999792549a5beaa0d8ceded12bed317b91e40396654505e5b849d",
+      "bytes": 62313
+    },
+    {
+      "path": "audio/voice/char_hero_brother/sorry.ogg",
+      "sha256": "8dd685f8fb82c946610e5d8159122703877234f16db7276c6976c7ae55012d7b",
+      "bytes": 9239
+    },
+    {
+      "path": "audio/voice/char_hero_brother/surprise.ogg",
+      "sha256": "d9998455c57592b61a74aae9d18aa079652ef2b67c64ade7179c10b66d4a8433",
+      "bytes": 11995
+    },
+    {
+      "path": "audio/voice/char_hero_brother/thinking.ogg",
+      "sha256": "0a2b8fe6fde165a1c0b1f8816c6ecc07b207eb2edf23e4a4122a7181db5c6e89",
+      "bytes": 7343
+    },
+    {
+      "path": "audio/voice/char_hero_brother/understand.ogg",
+      "sha256": "a0b75744859f0628cfff773ab75079e914913462a87421becdbaffe005261d94",
+      "bytes": 9983
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch00_ash_ruins.webp",
+      "sha256": "9291b58c21721decd8f9af7aaf192ac0671540581781beeba40858c43808ee56",
+      "bytes": 600944
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch00_white_altar.webp",
+      "sha256": "b1a457bb3e498d59e7943f2893ba925d5a550b2e5799f29b156b968c56940364",
+      "bytes": 686746
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch01_border_watchtower.webp",
+      "sha256": "67254d1617fe105380e37bdb14f0ac5256bd6b08dca3c9dcb81959f085de2612",
+      "bytes": 495346
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch01_silver_tear_ford.webp",
+      "sha256": "f67cbedcdbf511535e26534ecf899f0abbe59ef7c9287733dcc78d6dc0ef61d2",
+      "bytes": 640392
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch02_council_hall.webp",
+      "sha256": "c1128c265dea561f1d0987c08f93634f7a0da329d74418f2a131030a51deb82f",
+      "bytes": 651192
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch02_refugee_stables.webp",
+      "sha256": "e9ac005e98d2b7899f2a62397785111658d4dc03d0111868f48d470ec8b5c884",
+      "bytes": 771678
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch02_trade_pass.webp",
+      "sha256": "7013288320724c6c621fef8aa6388344425798f491071066ef9e4b5307340a03",
+      "bytes": 625076
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch03_pinewind_village.webp",
+      "sha256": "50b6dc71d7295a495bfde9a201f3ca6e46678d9f4436972f5a7f74fc38b656ca",
+      "bytes": 803910
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch04_forest_stream.webp",
+      "sha256": "414e1f5ad5b2beb6a6b5a6d1744b4e5e5ef0da18aed54793a8587c683612032d",
+      "bytes": 690466
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch04_slave_camp_altar.webp",
+      "sha256": "4443c7a015b75565f55368ce389aaf9ccfa62f0bdcf60567f5c07ee7fac8fde8",
+      "bytes": 618998
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch05_blue_lantern_post.webp",
+      "sha256": "59118c1a81ff8bac94d4eaa2ae66b471cbed9bedb71126a9bcc743e3f3dbcc4e",
+      "bytes": 530234
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch05_riverbank_night.webp",
+      "sha256": "31e550705b80adf42a263a7c243d37932680b154148a590e92ccaa54722a5c79",
+      "bytes": 511368
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch05_windswept_valley.webp",
+      "sha256": "580892c112119c7b6364b88b60543b4e8ff9fdcd9fc5f7410dd9b74216b323d4",
+      "bytes": 636162
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch06_fortress_vault.webp",
+      "sha256": "f4e91552c24ff5f832330da296aeea71036a2345e024bcb15480ed64760d265e",
+      "bytes": 536604
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch06_valley_fortress_ext.webp",
+      "sha256": "33c0e518d66698d7097220f1b6c1fc2a5052d7fbbd6a6c1342356f5f3cf21da5",
+      "bytes": 618980
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch07_fortress_courtyard.webp",
+      "sha256": "b1dc411156dfe72fe6c71e29bb038a170b11b2bd823fa52d5d4344f8f1f5c74f",
+      "bytes": 594642
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch08_campfire_hill.webp",
+      "sha256": "72bdffa48f9d82e55f0bd3b35391fbd60f0765a5f3792bb12dfa10ee18ad4ed1",
+      "bytes": 422438
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch09_altar_stele_ruins.webp",
+      "sha256": "3cf2fe1ff5e9600fd824bf2501d09d923193be37e99297815f01656d96d11636",
+      "bytes": 750680
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch09_petrified_village.webp",
+      "sha256": "02c39a479f313e8e0d4e383885d84cb5a455eba73fea9eaf8178590808570c11",
+      "bytes": 863604
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch10_blackpine_camp.webp",
+      "sha256": "cbe75273871e3a8544f5b94eea7631021b7cb08aab2bc324bbc70dd275a04e68",
+      "bytes": 563912
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch10_canyon_ambush.webp",
+      "sha256": "24db9658f726fe637f80725cee9f0ee8eda7269425d415e5772073e3eca53915",
+      "bytes": 559864
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch11_cangji_rift.webp",
+      "sha256": "72ffee9a643ac3f427dc135657bb3e75cae21d5a5ae7025844e139fcf50a0efd",
+      "bytes": 619032
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch12_farewell_cliff.webp",
+      "sha256": "9fc5bd3257e58bb844715c4500ecef73af4d8ec5704d4ef1a1a9ca421818cfe3",
+      "bytes": 342816
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch12a_highland_camp.webp",
+      "sha256": "db558441cef4205ad74a9e6f2bdcbac250f6291138d5c3fe9e8fffe6f1327c6a",
+      "bytes": 700294
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch12b_outpost_camp.webp",
+      "sha256": "547e704c285cd510198d8ded0d6faf77d408a93488267d525c5323a8df2d591e",
+      "bytes": 645346
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch13_first_era_ruins.webp",
+      "sha256": "6b92bc4bff180dac24a0fc44f3605418485ec64cf4e37bf9d60eb29541b520ab",
+      "bytes": 864794
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch13a_snow_camp.webp",
+      "sha256": "8d467c38120544597bac40e2bd6907a17ad8f6c52ecccd6451eb00a41f5a39fa",
+      "bytes": 520630
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch14a_sacred_grove.webp",
+      "sha256": "631855bcf2bd5ed94dd4018b3e332a6e03905cb931de1c297f552b56dd9760f1",
+      "bytes": 999538
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch14b_iron_bastion_ext.webp",
+      "sha256": "8529ff62010175929226f5d14c35cecadbd17a8339e825ce85f8b21be9ce9393",
+      "bytes": 652228
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch14b_iron_gate_wall.webp",
+      "sha256": "f58c7701f25f2ae67b3a92ad2223cf6da429280641c66a5ead4203bb6288c838",
+      "bytes": 718472
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch15a_elsa_ruins_steps.webp",
+      "sha256": "afa28b83bb498489377b68d46830dc3250062fe1a78369941fbd79f1d93dc6c2",
+      "bytes": 899780
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch15a_white_cathedral.webp",
+      "sha256": "7b57431706def040d0bd45df59297e7385eaae17ce3258cb88593c7e5bdf0de2",
+      "bytes": 649210
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch15b_ash_snow_road.webp",
+      "sha256": "5d787c0200ba2857916cf32f10dc4ec523078d513bf3d3bd8962ce44c987aa91",
+      "bytes": 681076
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch15b_world_tree_roots.webp",
+      "sha256": "bc1553eac375364a27a7ca24fe52bcdc9254be56dd3f451c9cd95d225bad822b",
+      "bytes": 623802
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch16_nameless_stele.webp",
+      "sha256": "1a0c5c2d9b1da9f1519dd81e9b01d568f333092039463650d0fb16bace95e794",
+      "bytes": 414472
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch16_new_throne_hall.webp",
+      "sha256": "fbdd9cdda125be13e0e3f60b677f38ef29369b175f2e12d21f2795f5d4fb7ff3",
+      "bytes": 578138
+    }
+  ]
+}

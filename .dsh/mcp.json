@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "godot": {
+      "command": "npx",
+      "args": ["-y", "breakpoint-mcp"],
+      "env": {
+        "GODOT_BIN": "/Applications/Godot.app/Contents/MacOS/Godot",
+        "GODOT_PROJECT": "/Users/Zhuanz/Documents/Tactics/game",
+        "BREAKPOINT_PRIVILEGED_GROUPS": "code-execution"
+      }
+    }
+  }
+}

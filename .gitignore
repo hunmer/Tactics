@@ -1,0 +1,60 @@
+# Godot generated data and exports
+.godot/
+/android/
+/builds/
+/build/
+/exports/
+/game/android/
+/game/builds/
+/game/build/
+/game/exports/
+
+# Local editor settings
+.idea/
+.vscode/
+
+# Local scratch files
+/tmp/
+
+# Tactical map generation and review workspace
+/tactical_maps/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+nul
+
+# python
+__pycache__/
+*.pyc
+.tmp/
+
+# Studio 自动生成的实时同步快照
+/game-archive/game_data/releases/*/live/
+
+
+.libtv/
+
+# Local indexes, recovery reports and build logs
+/.codegraph/
+/.dsh/acl-recovery/
+*.tsbuildinfo
+*.log
+
+# Studio caches rebuilt from drafts, assets and published releases
+/game-archive/game_data/assets/thumbs/
+/game-archive/game_data/assets/waveforms/
+# Local release history, manifests, blobs and live previews
+/game-archive/game_data/releases/
+/game-archive/releases/
+
+# Intermediate map renders
+/game-archive/game_data/projects/*/terrain/maps/*/*_preview.png
+/game-archive/game_data/projects/*/terrain/maps/*/*_crop100.png
+/game-archive/game_data/projects/*/terrain/maps/*/grid_base.png
+/game-archive/game_data/projects/*/terrain/maps/*/grid_labeled_*.png
+
+/tiles/
+/game-archive/server_data/
+/game-archive/game_data/assets/blobs/
+/tools/weapon_equip/review*/

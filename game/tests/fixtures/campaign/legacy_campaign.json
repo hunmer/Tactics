@@ -1,0 +1,105 @@
+{
+	"version": 1,
+	"levels": [
+		{
+			"id": "plains_skirmish",
+			"name": "平原前哨战",
+			"source": "res://tests/fixtures/battlefields/building_demo.json",
+			"rewards": {
+				"first_clear": {
+					"gold": 200,
+					"items": [{ "id": "hpPotion", "count": 1 }],
+					"loot_table": [
+						{ "id": "shuriken", "count": 1, "weight": 60 },
+						{ "id": "bomb", "count": 1, "weight": 40 }
+					],
+					"loot_rolls": 1
+				},
+				"repeat": {
+					"gold": 50,
+					"items": [],
+					"loot_table": [
+						{ "id": "hpPotion", "count": 1, "weight": 100 }
+					],
+					"loot_rolls": 1
+				}
+			}
+		},
+		{
+			"id": "river_crossing",
+			"name": "渡河攻坚战",
+			"source": "res://tests/fixtures/battlefields/building_demo.json",
+			"rewards": {
+				"first_clear": {
+					"gold": 220,
+					"items": [{ "id": "mpPotion", "count": 1 }],
+					"loot_table": [
+						{ "id": "antidote", "count": 1, "weight": 50 },
+						{ "id": "hpPotion", "count": 1, "weight": 30 },
+						{ "id": "powerRing", "count": 1, "weight": 20 }
+					],
+					"loot_rolls": 2
+				},
+				"repeat": {
+					"gold": 60,
+					"items": [],
+					"loot_table": [
+						{ "id": "antidote", "count": 1, "weight": 60 },
+						{ "id": "hpPotion", "count": 1, "weight": 40 }
+					],
+					"loot_rolls": 1
+				}
+			}
+		},
+		{
+			"id": "ambush_reinforce",
+			"name": "峡谷伏击·增援",
+			"source": "res://tests/fixtures/battlefields/building_demo.json",
+			"rewards": {
+				"first_clear": {
+					"gold": 240,
+					"items": [{ "id": "mpPotion", "count": 1 }],
+					"loot_table": [
+						{ "id": "bomb", "count": 1, "weight": 35 },
+						{ "id": "shuriken", "count": 1, "weight": 35 },
+						{ "id": "armorRing", "count": 1, "weight": 30 }
+					]
+				},
+				"repeat": {
+					"gold": 60,
+					"items": [],
+					"loot_table": [
+						{ "id": "shuriken", "count": 1, "weight": 100 }
+					]
+				}
+			}
+		},
+		{
+			"id": "mountain_pass",
+			"name": "山口要塞",
+			"source": "res://tests/fixtures/battlefields/building_demo.json"
+		},
+		{
+			"id": "last_stand",
+			"name": "桥头守卫战",
+			"source": "res://tests/fixtures/battlefields/building_demo.json"
+		},
+		{
+			"id": "arena_1v1",
+			"name": "竞技场单挑",
+			"source": "res://tests/fixtures/battlefields/building_demo.json"
+		}
+	],
+	"rewards": {
+		"first_clear": {
+			"gold": 200,
+			"items": [
+				{ "id": "hpPotion", "count": 1 }
+			]
+		},
+		"repeat": {
+			"gold": 50,
+			"items": []
+		}
+	}
+}

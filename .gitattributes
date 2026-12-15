@@ -1,0 +1,12 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+*.webp binary
+*.ogg binary
+*.mp3 binary
+*.png binary
+*.wav binary
+*.mp4 binary
+*.ogv binary
+*.jpg binary
+*.ttf binary
