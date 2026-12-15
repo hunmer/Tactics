@@ -4,6 +4,8 @@ render_mode cull_disabled, unshaded, depth_draw_never;
 uniform bool snow;
 uniform vec2 wind;
 uniform float night;
+uniform float intensity = 1.0;
+uniform float fall_time;
 varying flat float opacity;
 varying flat float impact;
 
@@ -18,7 +20,7 @@ void vertex() {
 	float band = UV2.x;
 	vec3 seed = random3(vec3(pos.xz, 7.0 + band * 13.0));
 	float speed = snow ? 0.16 + 0.10 * seed.y : 1.55 + 0.48 * seed.y;
-	float cycle = TIME * speed + seed.x;
+	float cycle = fall_time * speed + seed.x;
 	float age = fract(cycle);
 	// 每次落点都变，始终限制在当前格顶面内。
 	vec3 drop = random3(vec3(pos.xz, floor(cycle) + band * 31.0 + 1.0));
@@ -29,28 +31,30 @@ void vertex() {
 	float w = PROJECTION_MATRIX[3].w + PROJECTION_MATRIX[2].w * (VIEW_MATRIX * vec4(pos, 1.0)).z;
 	float pixel = 2.0 * w / (abs(PROJECTION_MATRIX[1].y) * VIEWPORT_SIZE.y);
 	vec2 breeze = wind * (2.1 / (0.85 + length(wind)));
+	float surge = smoothstep(0.5, 1.0, intensity);
 	impact = 0.0;
 	if (snow) {
 		float angle = age * (7.0 + 4.0 * seed.z) + drop.z * 6.28;
 		vec2 sway = vec2(sin(angle), cos(1.35 * angle)) * (0.11 + 0.15 * band);
-		pos.xz += sway * sin(age * PI) - breeze * (0.85 + 0.8 * band) * (1.0 - age);
+		pos.xz += sway * sin(age * PI) - breeze * (0.85 + 0.8 * band + 1.1 * surge) * (1.0 - age);
 		pos.y += (height + 0.06 * sin(angle * 1.5)) * (1.0 - age);
 		float spin = angle * (seed.x - 0.5);
 		vec2 axis = vec2(cos(spin), sin(spin));
 		VERTEX.x *= 0.63 + 0.37 * abs(cos(angle));
 		VERTEX.xy = mat2(axis, vec2(-axis.y, axis.x)) * VERTEX.xy;
+		VERTEX.x += VERTEX.y * dot(breeze, INV_VIEW_MATRIX[0].xz) * surge * 0.55;
 		VERTEX.xy *= max((0.037 + 0.065 * band) * size, pixel * (1.6 + band));
 		opacity = (0.63 + 0.33 * band) * smoothstep(0.0, 0.08, age) * (1.0 - smoothstep(0.93, 1.0, age));
 	} else if (age < 0.83) {
 		float fall = age / 0.83;
-		vec3 travel = vec3(breeze.x, 0.0, breeze.y) * (0.95 + seed.z * 0.24);
+		vec3 travel = vec3(breeze.x, 0.0, breeze.y) * (0.74 + seed.z * 0.24 + 0.68 * surge);
 		travel.y = -height;
 		pos -= travel * (1.0 - fall);
 		// 雨线尖端沿真实下降方向移动，投影随镜头转向和俯角变化。
 		vec2 delta = (VIEW_MATRIX * vec4(travel, 0.0)).xy;
 		vec2 dir = delta / max(length(delta), 0.001);
 		float width = max((0.014 + 0.012 * band) * size, pixel * 1.2);
-		float streak = (0.16 + 0.20 * band) * size;
+		float streak = (0.16 + 0.20 * band) * size * (0.78 + 0.46 * surge);
 		VERTEX.xy = vec2(-dir.y, dir.x) * VERTEX.x * width - dir * (1.0 - UV.y) * streak;
 		opacity = (0.49 + 0.34 * band) * smoothstep(0.0, 0.055, fall);
 	} else {
@@ -61,6 +65,8 @@ void vertex() {
 		VERTEX.y += VERTEX.x * (seed.z - 0.5) * 0.58;
 		opacity = (0.55 + 0.3 * band) * (1.0 - impact * impact);
 	}
+	// 让每一组粒子错开淡入，阵雨和暴雪仍用同一个绘制批次。
+	opacity *= smoothstep(seed.z - 0.24, seed.z, intensity);
 	MODELVIEW_MATRIX = mat4(1.0);
 	MODELVIEW_MATRIX[3] = VIEW_MATRIX * vec4(pos, 1.0);
 }

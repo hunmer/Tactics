@@ -3,6 +3,7 @@ render_mode cull_disabled, specular_disabled;
 
 uniform sampler2D leaves : source_color, filter_nearest, repeat_disable;
 uniform vec2 wind;
+uniform float snow_cover;
 // 与 BattleEnvironment.TreeRig 同序，0 保留原有像素风动。
 uniform int rig = 0;
 uniform vec2 rest_size = vec2(1.0);
@@ -230,6 +231,13 @@ void fragment() {
 	}
 	if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) { discard; }
 	vec4 pixel = texture(leaves, uv) * COLOR;
+	// 仅在树冠原有的受光叶簇挂雪，保留树干、深色轮廓和原生雪松。
+	if (snow_cover > 0.0 && rig <= 12 && rig != 6) {
+		float light = dot(pixel.rgb, vec3(0.28, 0.60, 0.12));
+		float crown = 1.0 - smoothstep(0.35, 0.82, uv.y);
+		float frost = smoothstep(0.95, 1.20, light + 0.72 * snow_cover) * crown;
+		pixel.rgb = mix(pixel.rgb, vec3(0.76, 0.88, 1.0) * (0.60 + 0.42 * light), frost * snow_cover);
+	}
 	ALBEDO = pixel.rgb;
 	ALPHA = pixel.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.1;

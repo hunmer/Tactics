@@ -15,11 +15,10 @@ void fragment() {
 	float cloud_triangle = 1.0 - abs(cloud_phase * 2.0 - 1.0);
 	float slow_cloud = cloud_triangle * cloud_triangle * (3.0 - 2.0 * cloud_triangle);
 	float rain_atmosphere = rain_amount * (
-		0.105 + vignette * 0.055 + slow_cloud * 0.018
+		0.135 + vignette * 0.085 + slow_cloud * 0.035
 	);
-	float snow_atmosphere = snow_amount * (
-		0.035 + vignette * 0.018
-	);
+	float squall = smoothstep(0.55, 1.0, snow_amount);
+	float snow_atmosphere = snow_amount * 0.045 + squall * (0.035 + vignette * 0.12 + slow_cloud * 0.065);
 
 	vec3 premultiplied_rgb = vec3(0.075, 0.13, 0.19) * rain_atmosphere;
 	float alpha = rain_atmosphere;

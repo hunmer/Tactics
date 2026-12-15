@@ -10,7 +10,9 @@ var materials: Array[ShaderMaterial] = []
 
 func advance(delta: float) -> void:
 	elapsed += delta
-	var target := 1.0 if weather == "rain" else 0.0
+	if weather != "clear" or snow_cover > 0.0:
+		_advance_weather(delta)
+	var target := 1.0 - smoothstep(0.0, 0.6, snow_cover) if weather == "rain" else 0.0
 	if wetness != target:
 		wetness = move_toward(wetness, target, delta / (2.0 if target > 0.0 else 6.0))
 		if layers.has("Puddles"):
@@ -22,7 +24,8 @@ func advance(delta: float) -> void:
 		if layers.has("Grass"):
 			layers.Grass.material_override.set_shader_parameter("pulse", pulse)
 	var gust := 0.85 + 0.28 * sin(elapsed * 0.79) + 0.12 * sin(elapsed * 1.93)
-	wind = direction.normalized() * maxf(strength, 0.0) * (gust + pulse.z * 0.65)
+	var gale := 1.0 if weather == "clear" else 0.65 + intensity * (1.15 if weather == "snow" else 0.7)
+	wind = direction.normalized() * maxf(strength, 0.0) * (gust * gale + pulse.z * 0.65)
 	_advance_clippings()
 	_advance_tracks()
 	for material in materials:
@@ -132,6 +135,7 @@ func _wind_material(texture: Texture2D, rig: TreeRig, binding := Vector3.ZERO) -
 		material.shader = preload("res://shaders/battle_canopy.gdshader")
 		material.set_shader_parameter("leaves", texture)
 		material.set_shader_parameter("wind", wind)
+		material.set_shader_parameter("snow_cover", snow_cover)
 		material.set_shader_parameter("rig", rig)
 		if binding != Vector3.ZERO:
 			material.set_shader_parameter("plant_binding", binding)
@@ -172,6 +176,8 @@ func populate(renderer: Node) -> void:
 	_step_distance.clear()
 	_step_surfaces.clear()
 	_puddle_heights.clear()
+	_snow_mask = null
+	_grid_size = Vector2i(renderer.grid.width, renderer.grid.height)
 	_terrain = renderer._terrain_3d
 	for patches: Array in _ground_grass.values():
 		for patch in patches:
@@ -324,6 +330,7 @@ func ground(texture: Texture2D) -> ShaderMaterial:
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://shaders/battle_ground.gdshader")
 		material.set_shader_parameter("tiles", texture)
+		_bind_snow(material)
 		grounds[texture] = material
 		materials.append(material)
 	return grounds[texture]
@@ -437,6 +444,12 @@ func set_night(value: float) -> void:
 
 var weather := "clear"
 var wetness := 0.0
+var intensity := 0.0
+var snow_cover := 0.0
+var _weather_age := 0.0
+var _fall_time := 0.0
+var _grid_size := Vector2i.ZERO
+var _snow_mask: ImageTexture
 var drops: Array[Vector3] = []
 var _puddle_heights := {}
 
@@ -502,19 +515,92 @@ class PuddleMap:
 		var shore := lerpf(0.9, 0.555, wet)
 		return wet * smoothstep(shore, shore + 0.075, basin)
 
+	# 与 battle_ground.gdshader 同一雪线，积雪区才会留下脚印。
+	static func snow_line(pos: Vector3) -> float:
+		var p := (Vector2(pos.x, pos.z) * 32.0).floor() / 32.0
+		var bank := 0.72 * _sample(p * 1.3) + 0.28 * _sample(p * 5.8)
+		return 1.0 - bank
+
+
+func _bind_snow(material: ShaderMaterial) -> void:
+	material.set_shader_parameter("snow_cover", snow_cover if _snow_mask != null else 0.0)
+	if _snow_mask != null:
+		material.set_shader_parameter("snow_cells", _snow_mask)
+		material.set_shader_parameter("basins", PuddleMap.texture())
+
+
+func _sync_snow() -> void:
+	# 只在首次下雪或地形重建时生成每格一字节的露天地表掩码。
+	var bind := _snow_mask == null and snow_cover > 0.0 and not _puddle_heights.is_empty()
+	if bind:
+		var mask := Image.create(_grid_size.x, _grid_size.y, false, Image.FORMAT_R8)
+		for cell: Vector2i in _puddle_heights:
+			mask.set_pixelv(cell, Color.WHITE)
+		_snow_mask = ImageTexture.create_from_image(mask)
+	for texture in grounds:
+		if bind:
+			_bind_snow(grounds[texture])
+		else:
+			grounds[texture].set_shader_parameter("snow_cover", snow_cover if _snow_mask != null else 0.0)
+	for texture in canopies:
+		canopies[texture].set_shader_parameter("snow_cover", snow_cover)
+	if layers.has("Grass"):
+		layers.Grass.material_override.set_shader_parameter("snow_cover", snow_cover)
+
+
+func _sync_storm(update_sky := true) -> void:
+	if layers.has("Weather"):
+		var material: ShaderMaterial = layers.Weather.material_override
+		material.set_shader_parameter("intensity", intensity)
+		material.set_shader_parameter("fall_time", _fall_time)
+	if not update_sky:
+		return
+	if layers.has("Puddles"):
+		layers.Puddles.material_override.set_shader_parameter("intensity", intensity)
+	if sky != null:
+		valley.set_shader_parameter("overcast", 0.0 if weather == "clear" else 0.58 + intensity * 0.42)
+		weather_material.set_shader_parameter("rain_amount", intensity if weather == "rain" else 0.0)
+		weather_material.set_shader_parameter("snow_amount", intensity if weather == "snow" else 0.0)
+		sky.fog_density = 0.22 if weather == "clear" else 0.33 + intensity * 0.22
+
+
+func _advance_weather(delta: float) -> void:
+	var previous_cover := snow_cover
+	if weather != "clear":
+		# 对强度曲线积分，变速不跳帧，积雪量不依赖渲染帧率。
+		var previous_intensity := intensity
+		var start := _weather_age * 0.62
+		_weather_age += delta
+		var phase := _weather_age * 0.62
+		intensity = 0.66 - 0.34 * cos(phase)
+		var amount := 0.66 * delta - (0.34 / 0.62) * (sin(phase) - sin(start))
+		if weather == "snow":
+			_fall_time += 0.42 * delta + 1.45 * amount
+			snow_cover = minf(1.0, snow_cover + amount / 8.0)
+		else:
+			_fall_time += 0.72 * delta + 0.6 * amount
+		_sync_storm(roundi(previous_intensity * 100) != roundi(intensity * 100))
+	if weather != "snow":
+		snow_cover = maxf(0.0, snow_cover - delta / (4.0 if weather == "rain" else 12.0))
+	# 慢变材质按 1/255 更新，首帧和消融结束强制同步。
+	if snow_cover == previous_cover:
+		return
+	if previous_cover == 0.0 or snow_cover in [0.0, 1.0] or roundi(snow_cover * 255) != roundi(previous_cover * 255):
+		_sync_snow()
+
 
 func set_weather(mode: String) -> void:
-	weather = mode if mode in ["snow", "rain"] else "clear"
+	var next := mode if mode in ["snow", "rain"] else "clear"
+	if next != weather:
+		weather = next
+		_weather_age = 0.0
+		_fall_time = 0.0
+		intensity = 0.0 if weather == "clear" else 0.32
 	if layers.has("Puddles"):
 		if weather == "rain" or wetness > 0.0:
 			layers.Puddles.material_override.set_shader_parameter("basins", PuddleMap.texture())
 		layers.Puddles.material_override.set_shader_parameter("raining", weather == "rain")
 	strength = 1.7 if weather == "rain" else (1.2 if weather == "snow" else 1.0)
-	if sky != null:
-		valley.set_shader_parameter("overcast", 0.0 if weather == "clear" else 0.84)
-		weather_material.set_shader_parameter("rain_amount", 1.0 if weather == "rain" else 0.0)
-		weather_material.set_shader_parameter("snow_amount", 1.0 if weather == "snow" else 0.0)
-		sky.fog_density = 0.22 if weather == "clear" else 0.45
 	if weather == "clear" and layers.has("Weather"):
 		materials.erase(layers.Weather.material_override)
 		layers.Weather.free()
@@ -523,6 +609,8 @@ func set_weather(mode: String) -> void:
 		if not layers.has("Weather"):
 			batch("Weather", drops, Vector2.ONE, preload("res://shaders/battle_weather.gdshader"))
 		layers.Weather.material_override.set_shader_parameter("snow", weather == "snow")
+	_sync_storm()
+	_sync_snow()
 	set_night(night)
 
 
@@ -660,11 +748,18 @@ func _emit_step(id: Variant, cell: Vector2i, start: Vector3, pos: Vector3, close
 			if running:
 				_scatter(ground, forward, surface.kind)
 			return true
-	elif not flying and wetness > 0.0 and _puddle_heights.has(cell):
+	elif not flying and (wetness > 0.0 or snow_cover > 0.0) and _puddle_heights.has(cell):
 		var height: float = _puddle_heights[cell]
 		if absf(pos.y - height) > Iso.LEVEL_HEIGHT * 0.55:
 			return false
-		var depth := PuddleMap.depth(pos, wetness)
+		var snow_line := PuddleMap.snow_line(pos) if snow_cover > 0.0 else 1.0
+		if snow_cover > snow_line + 0.07:
+			var ground := Vector3(pos.x, height, pos.z)
+			_leave_track(id, cell, ground, forward, &"snow", snow_line)
+			if running:
+				_scatter(ground, forward, &"snow")
+			return true
+		var depth := PuddleMap.depth(pos, wetness) if wetness > 0.0 else 0.0
 		if depth > 0.18:
 			var offset := Iso.world_to_grid_position(pos) - Vector2(cell)
 			var margin := 0.5 - maxf(absf(offset.x), absf(offset.y))
@@ -687,7 +782,7 @@ var _tracks: Array[Dictionary] = []
 var _next_foot := {}
 
 
-func _leave_track(id: Variant, cell: Vector2i, ground: Vector3, forward: Vector3, kind: StringName) -> void:
+func _leave_track(id: Variant, cell: Vector2i, ground: Vector3, forward: Vector3, kind: StringName, snow_line := -1.0) -> void:
 	var foot := float(_next_foot.get(id, 1.0))
 	_next_foot[id] = -foot
 	var right := forward.cross(Vector3.UP)
@@ -704,6 +799,7 @@ func _leave_track(id: Variant, cell: Vector2i, ground: Vector3, forward: Vector3
 	_tracks.append({
 		"transform": Transform3D(Basis(right, forward, Vector3.UP), center),
 		"birth": elapsed, "life": 5.0 if kind == &"snow" else 2.7,
+		"snow_line": snow_line,
 		"color": Color("466584") if kind == &"snow" else Color("764526"),
 	})
 
@@ -726,6 +822,10 @@ func _advance_tracks() -> void:
 			continue
 		var tint: Color = track.color
 		tint.a = 0.55 * (1.0 - smoothstep(0.20, 1.0, progress))
+		if track.snow_line >= 0.0:
+			if snow_cover <= track.snow_line:
+				continue
+			tint.a *= smoothstep(0.0, 0.14, snow_cover - track.snow_line)
 		mesh.set_instance_transform(count, track.transform)
 		mesh.set_instance_color(count, tint)
 		_tracks[count] = track

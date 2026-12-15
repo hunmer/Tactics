@@ -6,6 +6,7 @@ uniform sampler2D scene_depth : hint_depth_texture, repeat_disable, filter_neare
 uniform sampler2D basins : repeat_enable, filter_linear;
 uniform float wetness;
 uniform bool raining;
+uniform float intensity = 1.0;
 uniform float night;
 uniform vec2 wind;
 varying vec2 ground;
@@ -55,7 +56,7 @@ void fragment() {
 		vec2 offset = fract(cell) - center;
 		float radius = length(offset);
 		float d = radius - age * 0.34;
-		float decay = 1.0 - smoothstep(0.1, 1.0, age);
+		float decay = (1.0 - smoothstep(0.1, 1.0, age)) * smoothstep(seed - 0.22, seed, intensity);
 		float crest = 1.0 - smoothstep(0.009, 0.048, abs(d));
 		float wake = 1.0 - smoothstep(0.0, 0.06, abs(d + 0.082));
 		ring = (crest + 0.36 * wake) * decay * pool;

@@ -4,6 +4,9 @@ uniform sampler2D tiles : source_color, filter_nearest;
 uniform vec2 wind;
 uniform bool meadow = false;
 uniform int drift = 0;
+uniform float snow_cover;
+uniform sampler2D snow_cells : filter_linear, repeat_enable;
+uniform sampler2D basins : filter_linear, repeat_enable;
 varying vec2 ground_xz;
 varying float face_up;
 
@@ -18,6 +21,11 @@ float patches(vec2 p) {
 	vec2 f = smoothstep(vec2(0.), vec2(1.), fract(p));
 	return mix(mix(hash_cell(c), hash_cell(c+vec2(1,0)), f.x),
 		mix(hash_cell(c+vec2(0,1)), hash_cell(c+vec2(1,1)), f.x), f.y);
+}
+
+float snow_field(vec2 p) {
+	vec2 f = smoothstep(vec2(0.0), vec2(1.0), fract(p));
+	return textureLod(basins, (floor(p) + f + 0.5) / vec2(textureSize(basins, 0)), 0.0).r;
 }
 
 // 世界像素采样。大块明暗、破碎的泥土边缘和成簇野花共用同一坐标。
@@ -66,6 +74,18 @@ void fragment() {
 		} else {
 			pixel.rgb *= mix(vec3(0.63,0.76,0.90),vec3(0.99,1.,1.),t);
 		}
+	}
+	if (snow_cover > 0.0 && face_up > 0.9) {
+		// 以世界坐标对齐格心，雪线不随镜头或天气重建漂移。
+		ivec2 cell = ivec2(floor(ground_xz / 0.70710678 + 0.5));
+		float exposed = texelFetch(snow_cells, clamp(cell, ivec2(0), textureSize(snow_cells, 0) - 1), 0).r;
+		vec2 pos = floor(ground_xz * 32.0) / 32.0;
+		float detail = snow_field(pos * 5.8);
+		float bank = 0.72 * snow_field(pos * 1.3) + 0.28 * detail;
+		float cover = exposed * smoothstep(0.0, 0.14, bank + snow_cover - 1.0);
+		float tone = floor((0.65 * bank + 0.35 * detail) * 7.0) / 7.0;
+		vec3 frost = mix(vec3(0.47, 0.60, 0.74), vec3(0.90, 0.96, 1.0), tone);
+		pixel.rgb = mix(pixel.rgb, frost * COLOR.rgb, cover);
 	}
 	ALBEDO = pixel.rgb * mix(vec3(1.), vec3(0.79,0.83,0.89), smoothstep(0.1, 1.8, cloud));
 	ALPHA = pixel.a;

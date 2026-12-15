@@ -138,6 +138,61 @@ func _check_puddle_steps(renderer: Node) -> void:
 	runner.free()
 
 
+func _check_storm(renderer: Node) -> void:
+	renderer.setup(GridSystem.new(3, 1, [[&"plain", &"grass", &"water"]]))
+	var field: Field = renderer.atmosphere
+	field.set_weather("rain")
+	var drizzle := field.intensity
+	field.advance(5.0)
+	var peak := field.intensity
+	check(peak > 0.99 and peak > drizzle, "小雨渐强")
+	check(field.layers.Puddles.material_override.get_shader_parameter("intensity") == peak, "雨势同步水洼")
+	field.advance(5.0)
+	check(field.intensity < 0.35 and field.wetness == 1.0, "阵雨减弱仍保留水洼")
+	field.set_weather("snow")
+	field.advance(5.0)
+	var cover := field.snow_cover
+	var time := field._fall_time
+	var split := Field.new()
+	split.set_weather("snow")
+	for i in 100:
+		split.advance(0.05)
+	check(is_equal_approx(split.snow_cover, cover) and is_equal_approx(split._fall_time, time), "分帧不改变雪量和飘落进度")
+	split.free()
+	check(cover > 0.0 and cover < 1.0 and field.intensity > 0.99, "暴雪逐步堆积")
+	renderer.rebuild_all()
+	check(field.snow_cover == cover and field.layers.Weather.material_override.get_shader_parameter("fall_time") == time,
+		"重建不重置雪量与风雪进度")
+	var grass: ShaderMaterial = field.ground(renderer._surface_texture(&"grass", &"top"))
+	check(grass.get_shader_parameter("snow_cells") == field._snow_mask and field._snow_mask.get_size() == Vector2(3, 1),
+		"重建后重新绑定地图掩码")
+	check(not field._puddle_heights.has(Vector2i(2, 0)), "河面不参与积雪")
+	field.advance(10.0)
+	check(field.snow_cover == 1.0 and grass.get_shader_parameter("snow_cover") == 1.0, "积雪上限")
+	var runner := Node3D.new()
+	root.add_child(runner)
+	field.units = {"snow_runner": runner}
+	var step := Field.Iso.grid_to_world(Vector2i(1, 0), 1)
+	runner.position = step - Vector3.RIGHT * 0.2
+	field.advance(0.05)
+	runner.position = step
+	field.advance(0.05)
+	check(field._tracks.size() == 1 and field._clippings[0].kind == &"snow", "积雪草地踩出脚印和雪粉")
+	runner.free()
+	field.set_weather("rain")
+	field.advance(1.0)
+	check(field.snow_cover == 0.75 and field.wetness == 0.0, "厚雪先融化再积水")
+	field.advance(3.0)
+	check(field.snow_cover == 0.0 and field.wetness > 0.0 and field._tracks.is_empty(), "雨中雪融足迹消退")
+	field.set_weather("snow")
+	field.advance(15.0)
+	field.set_weather("clear")
+	field.advance(6.0)
+	check(field.snow_cover == 0.5 and field.intensity == 0.0 and not field.layers.has("Weather"), "放晴后积雪逐步消融")
+	field.advance(6.0)
+	check(field.snow_cover == 0.0 and grass.get_shader_parameter("snow_cover") == 0.0, "消融完成恢复原地表")
+
+
 func _run() -> void:
 	check(Field.choose_landscape({&"sand": 4}, 12, "") == "desert", "沙海阈值")
 	check(Field.choose_landscape({&"snow": 6, &"sand": 4}, 12, "") == "alpine", "雪地优先")
@@ -308,6 +363,7 @@ func _run() -> void:
 	check(renderer.atmosphere.layers.Fireflies.multimesh.instance_count == 2, "夜林萤火")
 	_check_surface_steps(renderer)
 	_check_puddle_steps(renderer)
+	_check_storm(renderer)
 	renderer.free()
 	camera.free()
 	field.free()
