@@ -250,6 +250,12 @@ func _check_roof(renderer: Node) -> void:
 	var proxy: Sprite3D = terrain._prop_fades[tower].sprites[0]
 	check(roof.get_shader_parameter("snow_cover") == 1.0 and proxy.material_override.get_shader_parameter("snow_cover") == 1.0,
 		"瞭望塔遮挡淡化时保留积雪")
+	var depth: Vector3 = roof.get_shader_parameter("depth_offset")
+	# 贴图允许横向偏心，沿视线的水平分量才是应扣除的深度偏移。
+	var offset: Vector3 = entry.center - depth - entry.anchor
+	check(depth.length() > 0.0 and absf(offset.x * depth.x + offset.z * depth.z) < 0.00001
+		and proxy.material_override.get_shader_parameter("depth_offset") == depth,
+		"塔楼与淡化代理扣除相同的避穿插偏移，投影立面经过地基中心")
 	terrain.clear_prop_fade_hold(tower)
 	terrain.advance_prop_fades(1.0)
 	field.set_weather("clear")
@@ -296,6 +302,40 @@ func _check_foreground(field: Field, camera: Camera3D) -> void:
 	field.update_haze(camera)
 
 
+func _check_portrait_cloud(battle: Node) -> void:
+	var field: Field = battle.renderer.atmosphere
+	var air := field.air
+	var actor: UnitSprite3D = battle._unit_sprites.values()[0]
+	var pos := actor.portrait.global_position
+	var start := air.travel
+	var hp_color := actor._hp_bar.modulate
+	var shade := 0.0
+	var sunlit := 1.0
+	var dark := Color.WHITE
+	var bright := Color.BLACK
+	for i in 32:
+		air.travel = start + air.ACROSS * (i * 0.5)
+		field.advance(0.0)
+		var sample := air.portrait_shade(pos)
+		if sample > shade:
+			shade = sample
+			dark = actor._portrait_tint(0.5)
+		if sample < sunlit:
+			sunlit = sample
+			bright = actor._portrait_tint(0.5)
+		var repeat := pos - Vector3(air.ACROSS.x, 0.0, air.ACROSS.y) * 16.0
+		check(absf(air.portrait_shade(repeat) - sample) < 0.0001, "立绘跨云图边界连续")
+	check(shade > 0.8 and sunlit < 0.1 and dark.r < bright.r and dark.r >= bright.r * 0.83
+		and dark.b > dark.r and dark.a == 0.5, "云影保留立绘透明度和亮度下限")
+	actor.set_attack_preview(true)
+	actor._process(0.0)
+	check(actor.portrait.modulate.r > actor.portrait.modulate.g and actor._hp_bar.modulate == hp_color,
+		"云下攻击预览仍为红色，血条不受云影影响")
+	actor.set_attack_preview(false)
+	air.travel = start
+	field.advance(0.0)
+
+
 func _check_sky(battle: Node) -> void:
 	var field: Field = battle.renderer.atmosphere
 	var air := field.air
@@ -305,6 +345,7 @@ func _check_sky(battle: Node) -> void:
 	var cloud_map: Texture2D = field.valley.get_shader_parameter("cloud_map")
 	check(cloud_map.get_size() == Vector2(256, 160) and cloud_map.get_image().has_mipmaps(), "云层和柔影复用多级厚度图")
 	check(air.light == 1.0 and air.birds.size() == 6 and is_zero_approx(air.motion.z), "正午直射，六只鸟共用航线")
+	_check_portrait_cloud(battle)
 	var previous := air.travel
 	var pose := air.birds.duplicate()
 	field.advance(0.16)
@@ -320,11 +361,14 @@ func _check_sky(battle: Node) -> void:
 	field.advance(0.1)
 	check(air.motion.z > 0.0 and air.motion.w > 0.0, "斜射时太阳高度驱动投影偏移")
 	var ground: ShaderMaterial = field.grounds.values()[0]
-	for material: ShaderMaterial in [field.valley, ground, field.layers.Grass.material_override, field.layers.Glints.material_override]:
+	var receivers := [field.valley, ground, field.layers.Grass.material_override, field.layers.Glints.material_override]
+	receivers.append_array(field.canopies.values())
+	receivers.append_array(field.roofs.values())
+	for material: ShaderMaterial in receivers:
 		check(material.get_shader_parameter("cloud_map") == cloud_map
 			and material.get_shader_parameter("sky_motion") == air.motion
 			and material.get_shader_parameter("flock") == air.flock
-			and material.get_shader_parameter("birds") == air.birds, "天空、草地、水面和地形使用同一时刻的投影")
+			and material.get_shader_parameter("birds") == air.birds, "天空、草地、水面、树冠、建筑和地形共用投影")
 	field.update_haze(camera)
 	var view: Vector4 = field.valley.get_shader_parameter("sky_view")
 	var flock := air.flock
@@ -342,9 +386,15 @@ func _check_sky(battle: Node) -> void:
 	battle.set_lighting_cycle_progress(0.0)
 	field.advance(1.2)
 	check(air.light == 0.0 and ground.get_shader_parameter("flock").w == 0.0, "入夜关闭直射投影")
+	field.advance(0.5)
+	for material: ShaderMaterial in receivers:
+		check(material.get_shader_parameter("flock").w == 0.0, "夜间无残留投影")
 	battle.set_lighting_cycle_progress(0.5)
 	field.advance(6.0)
 	check(air.light == 1.0 and field.valley.get_shader_parameter("cloud_map") == cloud_map, "放晴后复用云场")
+	for material: ShaderMaterial in receivers:
+		check(material.get_shader_parameter("sky_motion") == air.motion and material.get_shader_parameter("flock") == air.flock,
+			"日出后所有投影跟上当前云层")
 
 
 func _run() -> void:

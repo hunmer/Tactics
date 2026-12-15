@@ -31,7 +31,7 @@ func advance(delta: float) -> void:
 	var gust := 0.85 + 0.28 * sin(elapsed * 0.79) + 0.12 * sin(elapsed * 1.93)
 	var gale := 1.0 if weather == "clear" else 0.65 + intensity * (1.15 if weather == "snow" else 0.7)
 	wind = direction.normalized() * maxf(strength, 0.0) * (gust * gale + pulse.z * 0.65)
-	if sky != null or not grounds.is_empty():
+	if sky != null or not grounds.is_empty() or not canopies.is_empty() or not roofs.is_empty():
 		_advance_sky(delta)
 	_advance_clippings()
 	_advance_tracks()
@@ -40,11 +40,19 @@ func advance(delta: float) -> void:
 
 
 func _advance_sky(delta: float) -> void:
+	var previous_light := air.light
 	air.advance(delta, elapsed, _grid_size, wind, night, _overcast())
 	if sky != null:
 		air.sync(valley)
+	# 全阴或夜晚只更新远景。首次熄灭仍要清掉接收材质的旧影。
+	if air.light == 0.0 and previous_light == 0.0:
+		return
 	for texture in grounds:
 		air.sync(grounds[texture])
+	for texture in canopies:
+		air.sync(canopies[texture])
+	for key in roofs:
+		air.sync(roofs[key])
 	if layers.has("Grass"):
 		air.sync(layers.Grass.material_override)
 	if layers.has("Glints"):
@@ -152,6 +160,7 @@ func _wind_material(texture: Texture2D, rig: TreeRig, binding := Vector3.ZERO) -
 	if not canopies.has(texture):
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://shaders/battle_canopy.gdshader")
+		air.bind(material)
 		material.set_shader_parameter("leaves", texture)
 		material.set_shader_parameter("wind", wind)
 		material.set_shader_parameter("snow_cover", snow_cover)
@@ -355,11 +364,13 @@ var roofs := {}
 
 
 ## 四向建筑每帧共用一份材质。法线可能是整张图集中的一个方向。
-func roof(frame: Texture2D, normal: Texture2D, fading := false) -> ShaderMaterial:
-	var key := [frame, normal, fading]
+func roof(frame: Texture2D, normal: Texture2D, fading := false, depth := Vector3.ZERO) -> ShaderMaterial:
+	var key := [frame, normal, fading, depth]
 	if not roofs.has(key):
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://shaders/battle_roof_fade.gdshader") if fading else preload("res://shaders/battle_roof.gdshader")
+		air.bind(material)
+		material.set_shader_parameter("depth_offset", depth)
 		material.set_shader_parameter("facade", frame)
 		material.set_shader_parameter("snow_cover", snow_cover)
 		if normal is AtlasTexture:

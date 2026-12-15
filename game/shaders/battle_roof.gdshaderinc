@@ -1,3 +1,6 @@
+#include "battle_sky.gdshaderinc"
+uniform vec3 depth_offset;
+varying vec3 roof_world;
 uniform sampler2D facade : source_color, filter_nearest, repeat_disable;
 uniform sampler2D normals : hint_normal, filter_nearest, repeat_disable;
 uniform vec4 normal_rect = vec4(0.0, 0.0, 1.0, 1.0);
@@ -5,6 +8,7 @@ uniform bool lit;
 uniform float snow_cover;
 
 void vertex() {
+	roof_world = billboard_world(MODEL_MATRIX[3].xyz - depth_offset, VERTEX.xy, INV_VIEW_MATRIX[0].xyz);
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
 	MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
 }
@@ -29,6 +33,7 @@ void fragment() {
 		vec3 frost = vec3(0.77, 0.89, 1.0) * (0.64 + 0.36 * light + 0.07 * fleck);
 		pixel.rgb = mix(pixel.rgb, frost, cover);
 	}
+	pixel.rgb *= sky_shadow(roof_world);
 	ALBEDO = lit ? pixel.rgb : vec3(0.0);
 	EMISSION = lit ? vec3(0.0) : pixel.rgb;
 	NORMAL_MAP = n;

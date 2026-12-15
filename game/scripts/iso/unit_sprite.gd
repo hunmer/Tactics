@@ -7,6 +7,7 @@ class_name UnitSprite3D
 extends Node3D
 
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
+const BattleSky = preload("res://scripts/iso/battle_sky.gd")
 const Sheet = preload("res://scripts/characters/free_character_sheet.gd")
 const Animator = preload("res://scripts/characters/free_character_animator.gd")
 const SHORT_ATTACK_TIMELINE := [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5]
@@ -17,6 +18,7 @@ var show_profession_icon := false
 ## 战场本体受光，演出代理和血条仍保持原有亮度。
 var portrait_receives_battle_light := false
 var battle_sun: DirectionalLight3D
+var battle_sky: BattleSky
 var _board: IsoBoard
 var _battle_foot_shadow: Sprite3D
 var _hp_bar: Sprite3D
@@ -354,14 +356,14 @@ func _process(delta: float) -> void:
 			_advance_studio_loop(pose_delta)
 	elif strolling and _pose == CharacterSheet.POSE_IDLE and not _studio_frame.is_empty():
 		_advance_studio_loop(delta)
-	if portrait != null and _attack_preview_active and not bool(unit.get(&"isDead", false)):
-		_attack_preview_phase += delta * TAU * 4.0
-		var pulse := 0.5 + 0.5 * sin(_attack_preview_phase)
-		var base := _portrait_brightness()
-		portrait.modulate = Color(base, base * (0.28 + pulse * 0.48), base * (0.28 + pulse * 0.48), portrait.modulate.a)
-	elif portrait != null:
-		var base := _portrait_brightness()
-		portrait.modulate = Color(base, base, base, portrait.modulate.a)
+	if portrait != null:
+		var tint := _portrait_tint(portrait.modulate.a)
+		if _attack_preview_active and not bool(unit.get(&"isDead", false)):
+			_attack_preview_phase += delta * TAU * 4.0
+			var pulse := 0.52 + 0.24 * sin(_attack_preview_phase)
+			tint.g *= pulse
+			tint.b *= pulse
+		portrait.modulate = tint
 	if _held != null:
 		_held.sync(portrait, _pose, _attack_frame)
 	if _hover_marker != null and _hover_marker.visible:
@@ -375,12 +377,17 @@ func _process(delta: float) -> void:
 			_hover_marker.visible = false
 
 
-func _portrait_brightness() -> float:
+func _portrait_tint(alpha: float) -> Color:
 	var base := 0.58 if bool(unit.get(&"hasActed", false)) else 1.0
 	if portrait.shaded and is_instance_valid(battle_sun):
 		# 为白天的直射光预留高光空间，夜间直射归零时恢复原亮度。
 		base *= 1.0 - clampf(battle_sun.light_energy * 0.24, 0.0, 0.15)
-	return base
+	var tint := Color(base, base, base, alpha)
+	if battle_sky != null and portrait.shaded and portrait.is_visible_in_tree():
+		# 颜色变化弱于地面，避免同已行动的灰度混淆，血条和指针保持原色。
+		var shade := battle_sky.portrait_shade(portrait.global_position)
+		tint *= Color(1.0 - 0.16 * shade, 1.0 - 0.13 * shade, 1.0 - 0.09 * shade)
+	return tint
 
 
 ## 攻击预览目标的轻量红色闪烁，与行动灰度叠加。
@@ -392,8 +399,7 @@ func set_attack_preview(value: bool) -> void:
 	if _attack_preview_active:
 		_attack_preview_phase = 0.0
 	elif portrait != null:
-		var base := _portrait_brightness()
-		portrait.modulate = Color(base, base, base, portrait.modulate.a)
+		portrait.modulate = _portrait_tint(portrait.modulate.a)
 
 
 func is_attack_preview_active() -> bool:
@@ -548,8 +554,7 @@ func update_state() -> void:
 	_set_children_alpha(1.0)
 	# 无立绘单位（classId 无素材的 fallback 路径）没有可灰度对象，跳过而非崩溃。
 	if portrait != null:
-		var base := _portrait_brightness()
-		portrait.modulate = Color(base, base, base, 1.0)
+		portrait.modulate = _portrait_tint(1.0)
 	visible = not bool(unit[&"isDead"])
 	# 头顶状态行：死亡清理不残留；存活按 buffs 顺序刷新（签名未变不重建节点）。
 	if _status_badges != null:

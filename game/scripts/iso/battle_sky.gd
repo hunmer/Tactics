@@ -3,6 +3,7 @@ extends RefCounted
 
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 const TILE := Vector2i(256, 160)
+const SOFT_TILE := TILE / 8
 const ACROSS := Vector2(0.70710678, -0.70710678)
 const ALONG := Vector2(0.70710678, 0.70710678)
 const FORMATION := [
@@ -10,6 +11,7 @@ const FORMATION := [
 	Vector2(-0.28, -1.37), Vector2(-0.65, 1.25), Vector2(-1.02, -0.53),
 ]
 static var _clouds: ImageTexture
+static var _soft_clouds: PackedByteArray
 var sun := Vector3.UP
 var travel := Vector2.ZERO
 var light := 1.0
@@ -42,8 +44,27 @@ static func clouds() -> ImageTexture:
 			_puff(data, center + offset * width, Vector2(width * rng.randf_range(0.11, 0.26), 2.9))
 	var image := Image.create_from_data(TILE.x, TILE.y, false, Image.FORMAT_R8, data)
 	image.generate_mipmaps()
+	# 立绘共用第三级 32×20 的软影，纹理上传后无需从 GPU 回读。
+	_soft_clouds = image.get_data().slice(image.get_mipmap_offset(3), image.get_mipmap_offset(4))
 	_clouds = ImageTexture.create_from_image(image)
 	return _clouds
+
+
+## 同 battle_sky.gdshaderinc 的云高、朝向和循环采样。每名角色取一个柔和的整体受光值。
+func portrait_shade(world: Vector3) -> float:
+	if light <= 0.001 or _soft_clouds.is_empty():
+		return 0.0
+	var p := Vector2(world.x, world.z) + Vector2(motion.z, motion.w) * maxf(5.2 - world.y, 0.0) - travel
+	var uv := Vector2(p.dot(ACROSS), p.dot(ALONG)) * 2.0 - Vector2(0.5, 0.5)
+	var cell := uv.floor()
+	var t := uv - cell
+	var x := posmod(int(cell.x), SOFT_TILE.x)
+	var next := (x + 1) % SOFT_TILE.x
+	var row := posmod(int(cell.y), SOFT_TILE.y) * SOFT_TILE.x
+	var below := (row + SOFT_TILE.x) % (SOFT_TILE.x * SOFT_TILE.y)
+	var a := lerpf(_soft_clouds[row + x], _soft_clouds[row + next], t.x)
+	var b := lerpf(_soft_clouds[below + x], _soft_clouds[below + next], t.x)
+	return light * smoothstep(0.025, 0.60, lerpf(a, b, t.y) / 255.0)
 
 
 static func _puff(data: PackedByteArray, center: Vector2, size: Vector2) -> void:

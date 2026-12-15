@@ -841,7 +841,11 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 		block.get("render_offset", Vector2.ZERO), block.get("camera_right", Vector3.ZERO))
 	if bool(block.get("building", false)):
 		var bounds := _building_bounds(texture)
-		center += _building_depth_offset(texture, center, anchor, block.get("camera_right", Vector3.ZERO), display_scale, bounds)
+		var depth := _building_depth_offset(texture, center, anchor, block.get("camera_right", Vector3.ZERO), display_scale, bounds)
+		center += depth
+		# 同朝向、尺寸与贴图的建筑共用避穿插偏移，投影时退回原来的立面。
+		if roof:
+			props[key]["depth_offset"] = depth
 		if roof and bounds.has_area():
 			var scale := display_scale / IsoProjection.TILE_PIXELS
 			var eave := (region.size.y * 0.5 - bounds.position.y - bounds.size.y * 0.22) * scale
@@ -891,7 +895,7 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 	var quad := QuadMesh.new()
 	quad.size = (group["region"] as Rect2).size * float(group.get("display_scale", 1.0)) / IsoProjection.TILE_PIXELS
 	if group.roof:
-		quad.material = atmosphere.roof(group.metas[0].texture, group.normal_texture)
+		quad.material = atmosphere.roof(group.metas[0].texture, group.normal_texture, false, group.depth_offset)
 	elif group.get("canopy") != null:
 		quad.material = group.canopy
 	else:
@@ -934,6 +938,7 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 		var cell: Vector2i = cells[index]
 		if group.roof:
 			entry["roof_normal"] = group.normal_texture
+			entry["depth_offset"] = group.depth_offset
 		if multimesh.use_custom_data:
 			atmosphere.register_grass_prop(cell, multimesh, index, meta.anchor)
 		if not _prop_instances.has(cell):
@@ -968,7 +973,7 @@ func _make_prop_proxy(entry: Dictionary) -> Sprite3D:
 	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sprite.modulate = entry["tint"]
 	if entry.has("roof_normal"):
-		sprite.material_override = atmosphere.roof(entry.texture, entry.roof_normal, true)
+		sprite.material_override = atmosphere.roof(entry.texture, entry.roof_normal, true, entry.depth_offset)
 	return sprite
 
 

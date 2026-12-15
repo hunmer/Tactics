@@ -54,6 +54,11 @@ float flying_birds(vec2 world, vec2 right, vec2 down) {
 	return 0.0;
 }
 #else
+// 立绘按等距相机的 30° 仰角排版。把屏幕高度还原为竖直高度，避免树梢向远处倾倒。
+vec3 billboard_world(vec3 center, vec2 local, vec3 right) {
+	return center + right * local.x + vec3(0.0, local.y * 1.15470054, 0.0);
+}
+
 float bird_shadow(vec2 world) {
 	vec2 local = world - flock.xy;
 	float alpha = bird_visibility();

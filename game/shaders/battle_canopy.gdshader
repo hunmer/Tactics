@@ -1,5 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, specular_disabled;
+#include "battle_sky.gdshaderinc"
+varying vec3 leaf_world;
 
 uniform sampler2D leaves : source_color, filter_nearest, repeat_disable;
 uniform vec2 wind;
@@ -206,6 +208,7 @@ void vertex() {
 		}
 		VERTEX.xy += (moved - UV) * rest_size * vec2(1.0, -1.0);
 	}
+	leaf_world = billboard_world(origin, VERTEX.xy, INV_VIEW_MATRIX[0].xyz);
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], vec4(origin, 1.0));
 	MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
 }
@@ -238,7 +241,7 @@ void fragment() {
 		float frost = smoothstep(0.95, 1.20, light + 0.72 * snow_cover) * crown;
 		pixel.rgb = mix(pixel.rgb, vec3(0.76, 0.88, 1.0) * (0.60 + 0.42 * light), frost * snow_cover);
 	}
-	ALBEDO = pixel.rgb;
+	ALBEDO = pixel.rgb * sky_shadow(leaf_world);
 	ALPHA = pixel.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.1;
 }
