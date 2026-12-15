@@ -378,6 +378,7 @@ func align_town_portraits(origins: Dictionary) -> void:
 	if camera == null or _terrain_3d == null:
 		return
 	var axes := camera.global_basis
+	var perspective := camera.projection == Camera3D.PROJECTION_PERSPECTIVE
 	var buildings: Array[Dictionary] = []
 	for raw: Dictionary in _building_visuals:
 		for entry: Dictionary in _terrain_3d.get_prop_block_occlusion_data(_building_cell(raw)):
@@ -387,7 +388,10 @@ func align_town_portraits(origins: Dictionary) -> void:
 		var portrait := sprite.portrait
 		var origin: Vector3 = origins[sprite]
 		# 立绘始终面向镜头，世界竖轴却有俯角缩短。让帧的脚点投影落在地面原点。
-		origin.y /= maxf(axes.y.y, 0.001)
+		if perspective:
+			origin = axes.x * origin.x + axes.y * origin.y
+		else:
+			origin.y /= maxf(axes.y.y, 0.001)
 		var center := sprite.to_global(origin)
 		var half := portrait.texture.get_size() * portrait.pixel_size * 0.5
 		var push := 0.0
@@ -399,7 +403,15 @@ func align_town_portraits(origins: Dictionary) -> void:
 			var bounds: Vector2 = half + entry.size_px * entry.display_scale * 0.5 / IsoProjection.TILE_PIXELS
 			if absf(axes.x.dot(delta)) <= bounds.x and absf(axes.y.dot(delta)) <= bounds.y:
 				push = maxf(push, depth + 0.01)
-		portrait.position = origin if push == 0.0 else sprite.to_local(center + axes.z * push)
+		if perspective and push > 0.0:
+			# 沿脚点的观察射线前移，避免屏幕两侧的单位在靠近建筑时横跳。
+			var ray := camera.global_position - sprite.global_position
+			var distance := axes.z.dot(ray)
+			if distance > push + camera.near:
+				origin += ray * (push / distance)
+			portrait.position = origin
+		else:
+			portrait.position = origin if push == 0.0 else sprite.to_local(center + axes.z * push)
 
 
 func set_building_visuals(entries: Array, refresh_existing := true) -> void:
@@ -1029,6 +1041,7 @@ func _building_block_for(
 	block["asset_id"] = String(visual.get("asset_id", ""))
 	block["building"] = true
 	block["normal_texture"] = visual.get("normal_texture", null)
+	block["relief_frame"] = visual.get("relief_frame", -1)
 	block["display_scale"] = float(visual.get("display_scale", 1.0)) * visual_scale
 	if visual.has("tree_root"):
 		block["tree_root"] = visual.tree_root

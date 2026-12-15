@@ -39,6 +39,7 @@ func _run() -> void:
 	var original := bgm.stream
 	var shortcuts_ok := _check_shortcuts(town, main, bgm)
 	var pan_ok := await _check_pan(town)
+	var projection_ok := _check_projection(town)
 	var sfx := root.get_node("Sfx")
 	var frames := {}
 	var steps := 0
@@ -78,7 +79,39 @@ func _run() -> void:
 		ok = await _check_clicks(town)
 	main.queue_free()
 	await process_frame
-	quit(0 if ok and shortcuts_ok and pan_ok and bgm.stream == original else 1)
+	quit(0 if ok and shortcuts_ok and pan_ok and projection_ok and bgm.stream == original else 1)
+
+
+func _check_projection(town: Node) -> bool:
+	var camera: Camera3D = town.board.camera
+	var original := camera.global_transform
+	var focus: Vector3 = camera.focus_position
+	var key := InputEventKey.new()
+	key.keycode = KEY_V
+	key.pressed = true
+	root.push_input(key, true)
+	key.echo = true
+	root.push_input(key, true)
+	var ok: bool = camera.projection == Camera3D.PROJECTION_PERSPECTIVE and "透视" in town._hint.text
+	ok = ok and camera.focus_position == focus and not town._follow_actor
+	var start: Vector2 = town.renderer.top_center_for(5, 1)
+	var drag := Vector2(-42, 59)
+	town.board.pan(drag.x, drag.y, start)
+	ok = ok and town.renderer.top_center_for(5, 1).distance_to(start + drag) < 0.1
+	town.board.pan(-drag.x, -drag.y, start + drag)
+	for cell in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(3, 1)]:
+		var point: Vector2 = town.renderer.top_center_for(cell.x, cell.y)
+		ok = ok and town._pick_battle_cell(point) == cell
+	town.walk_to_screen(town.renderer.top_center_for(3, 1))
+	ok = ok and town._route.size() == 4
+	key.echo = false
+	root.push_input(key, true)
+	ok = ok and camera.projection == Camera3D.PROJECTION_ORTHOGONAL and "正交" in town._hint.text
+	ok = ok and camera.global_transform.is_equal_approx(original) and town._route.size() == 4
+	town.cancel_route()
+	if not ok:
+		push_error("V 切换应保留拖拽焦点、逐层拾取和寻路，忽略重复按键并还原正交视角")
+	return ok
 
 
 func _check_pan(town: Node) -> bool:

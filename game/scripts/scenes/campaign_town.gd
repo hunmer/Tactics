@@ -276,6 +276,11 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or _talking or (input_blocked.is_valid() and input_blocked.call()):
 		_reset_pan()
 		return
+	if event is InputEventKey and event.keycode == KEY_V and event.pressed and not event.echo \
+			and not event.is_command_or_control_pressed() and not event.alt_pressed:
+		_toggle_map_projection()
+		_update_hint()
+		return
 	# 在 GUI 前截获，避免空格触发有焦点的快捷按钮，左键触发寻路。
 	if event is InputEventKey and event.keycode == KEY_SPACE:
 		_space_pan_active = event.pressed
@@ -285,7 +290,7 @@ func _input(event: InputEvent) -> void:
 		_panning = event.pressed
 	elif _panning and event is InputEventMouseMotion:
 		_follow_actor = false
-		board.pan(event.relative.x, event.relative.y)
+		board.pan(event.relative.x, event.relative.y, event.position - event.relative)
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -406,7 +411,8 @@ func _update_hint() -> void:
 			nearby = {"npc": npc, "label": "交谈 · %s%s" % [npc.name, trade]}
 			break
 	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
-	_hint.text = "  %s    ·    点击 / WASD 移动  ·  Shift 奔跑    ·    空格 + 左键拖拽    ·    Esc %s  \n  %s  " % [chapter.name, "退出" if studio_preview else "菜单", prompt]
+	var view := "透视" if board.camera.map_perspective else "正交"
+	_hint.text = "  %s    ·    点击 / WASD 移动  ·  Shift 奔跑    ·    空格 + 左键拖拽    ·    Esc %s  \n  %s    ·    V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
 
 
 func _wander(delta: float) -> void:

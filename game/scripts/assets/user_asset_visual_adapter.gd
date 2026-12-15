@@ -21,6 +21,18 @@ const Catalog := preload("res://scripts/assets/user_asset_catalog.gd")
 const ServiceScript := preload("res://scripts/assets/user_asset_service.gd")
 const SeedPack := preload("res://scripts/studio/seed_content_pack.gd")
 
+## tools/bake_building_relief.mjs 输出的图集行。按源图指纹匹配，避免同名换图后继承旧窗户。
+const RELIEF_ROWS := {
+	"03cb5ffc02bc797c": 0, "8a81e83bab300559": 0, # 杉木屋 WebP / PNG
+	"548fb7c587d24123": 1, "39253f8ef434a5d1": 1, # 石板屋
+	"b61f4446c35b1219": 2, "a898c763ffba063a": 3, # 大帐、帐篷
+	"c295f345a24e5935": 4, "2f184a1538692de7": 5, # 医务帐、营门
+	"d18b8de8c0306071": 6, "96abf2b9ecd7a5ce": 7, # 商店、铁匠铺
+	"170f4449500b0b7b": 8, "e86016c24cf56bda": 9, # 营火、仓库
+	"0b67ab39016d14ba": 10, "06bf19945b88e994": 11, # 手推车、木箱
+	"6365a7c2bd4be0b1": 12, "a9350e9cd668e0a2": 13, # 训练场、栅栏
+}
+
 ## blob 目录名（与 user_asset_service.gd 的内容寻址布局保持一致：<root>/blobs/<sha前2>/<sha>）
 const BLOB_DIRNAME := "blobs"
 
@@ -249,6 +261,7 @@ func _visual_from_image(descriptor: Dictionary, img: Image) -> Dictionary:
 		if not Catalog.is_four_direction_building(descriptor) or img.get_width() != img.get_height() * 4:
 			return placeholder_visual(String(descriptor.get("id", "")))
 		var frames: Array[Dictionary] = []
+		var relief_row: int = RELIEF_ROWS.get(str(descriptor.get("sha256", "")).left(16), -1)
 		var normal: Image
 		var normal_map: Variant = descriptor.get("normal_map")
 		if normal_map is Dictionary:
@@ -278,8 +291,16 @@ func _visual_from_image(descriptor: Dictionary, img: Image) -> Dictionary:
 			frame_visual["canvas_size"] *= display_scale
 			frame_visual["kind"] = "building"
 			frame_visual["direction"] = direction
+			if relief_row >= 0:
+				frame_visual["relief_frame"] = relief_row * 4 + direction
 			if normal != null:
 				frame_visual["normal_texture"] = ImageTexture.create_from_image(normal.get_region(region))
+				frame_visual["normal_map"] = true
+			elif relief_row in [0, 1]:
+				var atlas := AtlasTexture.new()
+				atlas.atlas = preload("res://assets/buildings/cottage_normals.png")
+				atlas.region = Rect2(direction * 512, relief_row * 512, 512, 512)
+				frame_visual["normal_texture"] = atlas
 				frame_visual["normal_map"] = true
 			if not frame_visual.has("tree_root") and building_render.get("shadow_mode", "footprint") == "alpha":
 				_alpha_shadow(frame, frame_visual)

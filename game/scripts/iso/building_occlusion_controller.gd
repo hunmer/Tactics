@@ -42,6 +42,16 @@ func covers_unit(entry: Dictionary, target: Sprite3D, camera: Camera3D, pixels_p
 	var back: Vector3 = camera.global_transform.basis.z
 	if back.dot(entry["center"] - target.global_position) <= DEPTH_MARGIN:
 		return false
+	var center: Vector3 = entry["center"]
+	var building_pixels := pixels_per_world
+	if camera.projection == Camera3D.PROJECTION_PERSPECTIVE:
+		# 对齐 battle_roof 的立面投影。角色和建筑处在不同深度，各自计算像素比例。
+		center -= entry.get("depth_offset", Vector3.ZERO)
+		if camera.is_position_behind(center) or camera.is_position_behind(target.global_position):
+			return false
+		var right := camera.global_basis.x
+		building_pixels = camera.unproject_position(center + right).x - camera.unproject_position(center).x
+		pixels_per_world = camera.unproject_position(target.global_position + right).x - camera.unproject_position(target.global_position).x
 	var target_image: Image = _image(target.texture)
 	if target_image == null:
 		return false
@@ -59,8 +69,8 @@ func covers_unit(entry: Dictionary, target: Sprite3D, camera: Camera3D, pixels_p
 		camera.unproject_position(target.global_position) + (local_rect.position - source_origin + Vector2(target.offset.x, -target.offset.y)) * target.pixel_size * pixels_per_world,
 		local_rect.size * target.pixel_size * pixels_per_world)
 	var display_scale: float = float(entry.get("display_scale", 1.0))
-	var size: Vector2 = entry["size_px"] * display_scale / IsoProjection.TILE_PIXELS * pixels_per_world
-	var rect := Rect2(camera.unproject_position(entry["center"]) - size * 0.5, size)
+	var size: Vector2 = entry["size_px"] * display_scale / IsoProjection.TILE_PIXELS * building_pixels
+	var rect := Rect2(camera.unproject_position(center) - size * 0.5, size)
 	var overlap: Rect2 = rect.intersection(unit_rect)
 	if not overlap.has_area():
 		return false

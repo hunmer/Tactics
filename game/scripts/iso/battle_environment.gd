@@ -523,8 +523,8 @@ var roofs := {}
 
 
 ## 四向建筑每帧共用一份材质。法线可能是整张图集中的一个方向。
-func roof(frame: Texture2D, normal: Texture2D, fading := false, depth := Vector3.ZERO) -> ShaderMaterial:
-	var key := [frame, normal, fading, depth]
+func roof(frame: Texture2D, normal: Texture2D, fading := false, depth := Vector3.ZERO, relief_frame := -1) -> ShaderMaterial:
+	var key := [frame, normal, fading, depth, relief_frame]
 	if not roofs.has(key):
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://shaders/battle_roof_fade.gdshader") if fading else preload("res://shaders/battle_roof.gdshader")
@@ -532,6 +532,13 @@ func roof(frame: Texture2D, normal: Texture2D, fading := false, depth := Vector3
 		material.set_shader_parameter("depth_offset", depth)
 		material.set_shader_parameter("facade", frame)
 		material.set_shader_parameter("snow_cover", snow_cover)
+		material.set_shader_parameter("night", night)
+		if relief_frame >= 0:
+			var relief := preload("res://assets/buildings/building_relief.png")
+			var row_height := 0.25 * relief.get_width() / relief.get_height()
+			var rect := Vector4((relief_frame % 4) * 0.25, floorf(relief_frame * 0.25) * row_height, 0.25, row_height)
+			material.set_shader_parameter("relief_map", relief)
+			material.set_shader_parameter("relief_rect", rect)
 		if normal is AtlasTexture:
 			var size: Vector2 = normal.atlas.get_size()
 			var rect: Rect2 = normal.region
@@ -585,6 +592,9 @@ func use_sky(environment: Environment) -> void:
 func update_haze(camera: Camera3D) -> void:
 	var focus := float(camera.get("presentation_distance"))
 	var closeup := 1.0 - smoothstep(8.0, 35.0, focus)
+	# 同一缩放下大窗口的相机距离更远，按地图倍率保留透视模式的前后景层次。
+	if camera.get("map_perspective") == true:
+		closeup = maxf(closeup, 0.78 * smoothstep(0.5, 2.0, float(camera.get("zoom"))))
 	var axis := camera.global_basis.x
 	var target: Vector3 = camera.get("focus_position")
 	var pan := axis.dot(target) * 0.007 + axis.z * 0.19 + axis.x * 0.08
@@ -714,6 +724,8 @@ var night := 0.0
 
 func set_night(value: float) -> void:
 	night = clampf(value, 0.0, 1.0)
+	for key in roofs:
+		roofs[key].set_shader_parameter("night", night)
 	if layers.has("Weather"):
 		layers.Weather.material_override.set_shader_parameter("night", night)
 	if layers.has("Puddles"):

@@ -1,5 +1,5 @@
 extends Camera3D
-## isometric_camera_3d.gd — 正交 dimetric 相机；旋转只改变相机，不重建地形。
+## isometric_camera_3d.gd — 正交 / 透视地图相机，切换投影不重建地形。
 
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const MIN_ZOOM := 0.5
@@ -7,6 +7,12 @@ const MAX_ZOOM := 4.0
 const MIN_ELEVATION := deg_to_rad(20.0)
 const MAX_ELEVATION := deg_to_rad(70.0)
 const CAMERA_DISTANCE := 64.0
+const MAP_FOV := 32.0
+const MAX_MAP_DISTANCE := 160.0 # 远裁剪面 256，给远端地形留出 96 个世界单位。
+
+## 独立于交战演出临时使用的透视投影。保持当前方位、焦点和焦平面上的格子宽度。
+var map_perspective := false
+var _previous_fov := 75.0
 
 var zoom: float = 2.0:
 	set(value):
@@ -21,10 +27,10 @@ var presentation_offset := Vector3.ZERO:
 	set(value):
 		presentation_offset = value
 		_apply_view()
-## 演出相机到有效焦点的距离；默认与原战术相机完全一致，仅沉浸式交战时临时缩短。
+## 到有效焦点的距离。透视地图拉远时留出足够距离，交战演出另行接管并恢复。
 var presentation_distance: float = CAMERA_DISTANCE:
 	set(value):
-		presentation_distance = clampf(value, 2.0, CAMERA_DISTANCE)
+		presentation_distance = clampf(value, 2.0, MAX_MAP_DISTANCE if map_perspective else CAMERA_DISTANCE)
 		_apply_view()
 var yaw_radians: float = IsoProjection.CAMERA_YAW
 var target_yaw_radians: float = IsoProjection.CAMERA_YAW
@@ -152,10 +158,24 @@ func screen_to_grid(screen_position: Vector2, level: float = 0.0) -> Variant:
 
 func _update_projection_size() -> void:
 	size = _viewport_size.y / (IsoProjection.TILE_PIXELS * zoom)
+	if map_perspective:
+		presentation_distance = maxf(12.0, size * 0.5 / tan(deg_to_rad(MAP_FOV * 0.5)))
+		frame_perspective()
 	# 正交下 size 覆盖整个视口高度；预留列换算见 _reserved_lateral_world。
 	# 注意：frustum_offset 只在 PROJECTION_FRUSTUM 下生效（渲染端忽略正交投影的该值，
 	# 实测 ±符号截图无差异），因此预留列改由 _apply_view 的相机整体平移实现。
 	_apply_view()
+
+
+func toggle_map_projection() -> void:
+	map_perspective = not map_perspective
+	if map_perspective:
+		_previous_fov = fov
+	else:
+		projection = PROJECTION_ORTHOGONAL
+		fov = _previous_fov
+		presentation_distance = CAMERA_DISTANCE
+	_update_projection_size()
 
 
 ## 预留列宽度换算成的世界位移：沿屏幕右方向平移正交相机 = 滑动取景窗。

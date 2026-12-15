@@ -224,6 +224,7 @@ func _run() -> void:
 	_expect(terrain.find_children("BuildingAlphaShadow*", "MeshInstance3D", true, false).is_empty(), "移除建筑清除透明投影")
 	_expect(terrain._building_ground.is_empty(), "移除建筑清除地基阴影")
 	_expect(terrain.find_children("BuildingSunCaster*", "", true, false).is_empty(), "移除建筑清除太阳投影")
+	_check_relief(renderer, camera, unit, adapter)
 	unit.queue_free()
 	npc.queue_free()
 	other.queue_free()
@@ -232,3 +233,57 @@ func _run() -> void:
 	await process_frame
 	print("BUILDING_OCCLUSION_CONTRACT %s checks=%d" % ["PASS" if failures == 0 else "FAIL", checks])
 	quit(0 if failures == 0 else 1)
+
+
+func _check_relief(renderer: Node, camera: Camera3D, unit: UnitSprite3D, adapter: RefCounted) -> void:
+	const PATH := "res://assets/buildings/ch03_cedar_cottage/sheet.png"
+	var source: Image = load(PATH).get_image()
+	var descriptor := {
+		"id": "ch03_cedar_cottage", "kind": "building", "sha256": FileAccess.get_sha256(PATH),
+		"width": source.get_width(), "height": source.get_height(),
+		"render": {"mode": "full", "direction_mode": "four_directions", "footprint": {"w": 3, "h": 3}},
+	}
+	var visual: Dictionary = adapter.build_visual(descriptor, source)
+	descriptor.sha256 = "0".repeat(64)
+	var replaced: Dictionary = adapter.build_visual(descriptor, source)
+	_expect(not replaced.directions[0].has("relief_frame") and not replaced.directions[0].has("normal_texture"),
+		"同名新素材不能继承旧材质")
+	var terrain: Node = renderer._terrain_3d
+	var cell := Vector2i(1, 1)
+	renderer.set_building_visuals([{"cell": cell, "asset_id": descriptor.id, "visual": visual}])
+	camera.toggle_map_projection()
+	camera.focus_position = Vector3(4, 0, -2)
+	for direction in 4:
+		camera.snap_to_angle(45 + 90 * direction)
+		renderer.set_camera_quadrant(direction)
+		terrain.flush()
+		var entry: Dictionary = terrain.get_prop_block_occlusion_data(cell)[0]
+		var roof: ShaderMaterial = entry.multimesh.mesh.material
+		_expect(roof.shader.get_shader_uniform_list().any(func(u): return u.name == "relief_map"),
+			"建筑着色器可解析视差贴图参数")
+		_expect(roof.get_shader_parameter("lit") and entry.relief_frame == direction, "四向法线和深度选择一致")
+		var rect: Vector4 = roof.get_shader_parameter("relief_rect")
+		_expect(rect.x == 0.25 * direction and rect.z == 0.25, "视差不跨图集边界")
+		if direction == 0:
+			var relief: Image = roof.get_shader_parameter("relief_map").get_image()
+			_expect(relief.get_pixel(191, 132).b > 0.5 and relief.get_pixel(80, 50).b == 0,
+				"杉木屋窗洞发光，屋顶不发光")
+			_expect(relief.get_pixel(94, 172).r > relief.get_pixel(145, 58).r, "正面墙比远处屋顶更近")
+		var back := camera.global_basis.z
+		var base: Vector3 = entry.center - entry.depth_offset
+		unit.position = base - back * 0.5
+		renderer._process(1.0)
+		_expect(terrain.get_prop_fade_alpha(cell) < 0.3, "透视下遮住角色时淡化")
+		if terrain._prop_fades.has(cell):
+			var proxy: ShaderMaterial = terrain._prop_fades[cell].sprites[0].material_override
+			renderer.atmosphere.set_night(1.0)
+			_expect(proxy.get_shader_parameter("relief_rect") == rect and proxy.get_shader_parameter("night") == 1.0,
+				"淡化时同步遮蔽、窗灯和深度图")
+			renderer.atmosphere.set_night(0.0)
+		unit.position = entry.anchor + back * 0.1
+		renderer.align_town_portraits({unit: Vector3.ZERO})
+		_expect(camera.unproject_position(unit.position).distance_to(camera.unproject_position(unit.portrait.global_position)) < 0.01,
+			"透视下避开建筑不移动脚点")
+		renderer._process(1.0)
+		_expect(is_equal_approx(terrain.get_prop_fade_alpha(cell), 1.0), "透视下前排角色不使建筑变透明")
+		unit.portrait.position = Vector3.ZERO

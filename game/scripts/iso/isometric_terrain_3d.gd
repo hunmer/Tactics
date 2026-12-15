@@ -806,9 +806,11 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 	var key := "%d:%s:%s:%d:%s" % [atlas.get_instance_id(), str(region), str(display_scale), normal_texture.get_instance_id() if normal_texture != null else 0, str(lit)]
 	if atmosphere != null and block.get("building", false):
 		key += ":building"
-	var roof := atmosphere != null and bool(block.get("building", false)) and not block.has("tree_root") and not block.has("alpha_shadow")
+	var relief_frame := int(block.get("relief_frame", -1))
+	var roof := atmosphere != null and bool(block.get("building", false)) and not block.has("tree_root") \
+		and (relief_frame >= 0 or not block.has("alpha_shadow"))
 	if roof:
-		key += ":roof"
+		key += ":roof:%d" % relief_frame
 	if atmosphere != null and block.get("torch", false):
 		key += ":brazier"
 	if block.has("canopy"):
@@ -821,6 +823,7 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 			"casts_tree_shadow": block.has("canopy") and not block.has("tree_root"),
 			"torch": block.get("torch", false),
 			"roof": roof,
+			"relief_frame": relief_frame,
 			"atlas": atlas,
 			"normal_texture": normal_texture,
 			"lit": lit,
@@ -846,7 +849,7 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 		# 同朝向、尺寸与贴图的建筑共用避穿插偏移，投影时退回原来的立面。
 		if roof:
 			props[key]["depth_offset"] = depth
-		if roof and bounds.has_area():
+		if roof and not block.has("alpha_shadow") and bounds.has_area():
 			var scale := display_scale / IsoProjection.TILE_PIXELS
 			var eave := (region.size.y * 0.5 - bounds.position.y - bounds.size.y * 0.22) * scale
 			atmosphere.set_drip(cell, center + Vector3.UP * eave / cos(IsoProjection.CAMERA_ELEVATION), bounds.size.x * scale * 0.48)
@@ -895,7 +898,7 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 	var quad := QuadMesh.new()
 	quad.size = (group["region"] as Rect2).size * float(group.get("display_scale", 1.0)) / IsoProjection.TILE_PIXELS
 	if group.roof:
-		quad.material = atmosphere.roof(group.metas[0].texture, group.normal_texture, false, group.depth_offset)
+		quad.material = atmosphere.roof(group.metas[0].texture, group.normal_texture, false, group.depth_offset, group.relief_frame)
 	elif group.get("canopy") != null:
 		quad.material = group.canopy
 	else:
@@ -939,6 +942,7 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 		if group.roof:
 			entry["roof_normal"] = group.normal_texture
 			entry["depth_offset"] = group.depth_offset
+			entry["relief_frame"] = group.relief_frame
 		if multimesh.use_custom_data:
 			atmosphere.register_grass_prop(cell, multimesh, index, meta.anchor)
 		if not _prop_instances.has(cell):
@@ -973,7 +977,7 @@ func _make_prop_proxy(entry: Dictionary) -> Sprite3D:
 	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sprite.modulate = entry["tint"]
 	if entry.has("roof_normal"):
-		sprite.material_override = atmosphere.roof(entry.texture, entry.roof_normal, true, entry.depth_offset)
+		sprite.material_override = atmosphere.roof(entry.texture, entry.roof_normal, true, entry.depth_offset, entry.relief_frame)
 	return sprite
 
 

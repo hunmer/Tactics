@@ -1358,6 +1358,8 @@ var _key_handlers: Dictionary = {}
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_V and (event.is_command_or_control_pressed() or event.alt_pressed):
+		return
 	if _studio_map_preview:
 		_handle_studio_preview_input(event)
 		return
@@ -1399,9 +1401,11 @@ func _handle_studio_preview_input(event: InputEvent) -> void:
 			MOUSE_BUTTON_WHEEL_DOWN:
 				_handle_wheel_zoom(event, 1.1)
 	elif event is InputEventMouseMotion and _panning:
-		board.pan(event.relative.x, event.relative.y)
+		board.pan(event.relative.x, event.relative.y, event.position - event.relative)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_V:
+				_toggle_map_projection()
 			KEY_X:
 				_rotate_camera(1)
 			KEY_R:
@@ -1434,6 +1438,7 @@ func _key_route() -> Dictionary:
 			KEY_Q: Callable(self, "_cycle_movable_unit").bind(-1),
 			KEY_E: Callable(self, "_cycle_movable_unit").bind(1),
 			KEY_X: Callable(self, "_rotate_camera").bind(1),
+			KEY_V: Callable(self, "_toggle_map_projection"),
 			KEY_R: Callable(self, "_reset_camera_rotation"),
 			KEY_T: Callable(self, "_toggle_enemy_danger"),
 			KEY_G: Callable(self, "_toggle_all_enemy_danger"),
@@ -1443,6 +1448,11 @@ func _key_route() -> Dictionary:
 			var direction: Vector2i = CURSOR_KEY_DIRECTIONS[key]
 			_key_handlers[key] = Callable(self, "_move_cursor").bind(direction.x, direction.y)
 	return _key_handlers
+
+
+func _toggle_map_projection() -> void:
+	board.camera.toggle_map_projection()
+	get_viewport().set_input_as_handled()
 
 
 func _rotate_camera(step: int) -> void:
@@ -1723,7 +1733,7 @@ func _handle_pan_motion(mm: InputEventMouseMotion) -> void:
 	if mm.ctrl_pressed:
 		board.camera.drag_by(Vector2(mm.position.x - _pan_last.x, 0.0))
 	else:
-		board.pan(mm.position.x - _pan_last.x, mm.position.y - _pan_last.y)
+		board.pan(mm.position.x - _pan_last.x, mm.position.y - _pan_last.y, _pan_last)
 	_pan_last = mm.position
 	if mm.relative.length() > 3:
 		_dragged = true

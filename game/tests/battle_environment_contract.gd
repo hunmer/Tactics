@@ -746,6 +746,14 @@ func _run() -> void:
 	check(camera.projection == Camera3D.PROJECTION_PERSPECTIVE and is_equal_approx(camera.fov, 28.0), "透视取景")
 	await rig.end()
 	check(camera.projection == Camera3D.PROJECTION_ORTHOGONAL and camera.fov == original_fov, "恢复战术相机")
+	camera.toggle_map_projection()
+	var original_view := camera.global_transform
+	var map_fov := camera.fov
+	await rig.begin({&"attacker_id": &"a", &"primary_target_id": &"b", &"impacts": []}, sprites, 4.0)
+	await rig.end()
+	check(camera.projection == Camera3D.PROJECTION_PERSPECTIVE and camera.fov == map_fov
+		and camera.global_transform.is_equal_approx(original_view), "交战后恢复玩家选择的透视视角")
+	camera.toggle_map_projection()
 	for sprite in sprites.values():
 		sprite.free()
 	rig.queue_free()
@@ -771,6 +779,15 @@ func _run() -> void:
 	var pos := Field.Iso.grid_to_world(cell, terrain.visual_top_level(cell.x, cell.y))
 	var screen := board_camera.unproject_position(pos)
 	check(terrain.pick_cell(screen, root.get_visible_rect().size) == cell, "测试图投影拾取")
+	var switch_view := InputEventKey.new()
+	switch_view.pressed = true
+	switch_view.keycode = KEY_V
+	demo.battle._handle_key_input(switch_view)
+	check(board_camera.projection == Camera3D.PROJECTION_PERSPECTIVE
+		and terrain.pick_cell(board_camera.unproject_position(pos), root.get_visible_rect().size) == cell, "战场 V 切换后选格")
+	demo.battle._handle_studio_preview_input(switch_view)
+	check(board_camera.projection == Camera3D.PROJECTION_ORTHOGONAL
+		and board_camera.unproject_position(pos).distance_to(screen) < 0.01, "地图预览 V 还原正交投影")
 	check(terrain.atmosphere.layers.Cliffs.multimesh.instance_count == 56, "林间渡口完整外缘")
 	_check_roof(terrain)
 	_check_sky(demo.battle)

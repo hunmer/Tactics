@@ -60,10 +60,15 @@ func center_on_map(width: int, height: int) -> void:
 	var cy := int(height / 2.0)
 	camera.focus_position = IsoProjection.grid_to_world(Vector2i(cx, cy), 0.0)
 
-func pan(dx_screen: float, dy_screen: float) -> void:
+func pan(dx_screen: float, dy_screen: float, start := Vector2.INF) -> void:
 	var level: float = camera.focus_position.y / IsoProjection.LEVEL_HEIGHT
-	var from: Vector3 = IsoProjection.screen_to_world(camera, Vector2.ZERO, level) as Vector3
-	var to: Vector3 = IsoProjection.screen_to_world(camera, Vector2(dx_screen, dy_screen), level) as Vector3
+	# 透视下远近处的拖拽比例不同，按鼠标起止位置在焦点高度反投影。
+	if not start.is_finite():
+		start = camera.get_viewport().get_visible_rect().size * 0.5
+	var from: Variant = IsoProjection.screen_to_world(camera, start, level)
+	var to: Variant = IsoProjection.screen_to_world(camera, start + Vector2(dx_screen, dy_screen), level)
+	if from == null or to == null:
+		return
 	camera.focus_position -= to - from
 
 func zoom_by(factor: float, anchor_screen: Vector2, _viewport_size: Vector2) -> void:

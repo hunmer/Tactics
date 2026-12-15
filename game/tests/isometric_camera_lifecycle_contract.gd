@@ -34,6 +34,17 @@ func _run() -> void:
 		})
 		_expect(bool(result.get("ok", false)) and bool(result.get("result", {}).get("ok", false)),
 			"runtime_assert_node_state 验证相机正交投影")
+		var original_fov := camera.fov
+		camera.toggle_map_projection()
+		camera.set_viewport_size(Vector2(1920, 1080))
+		for zoom in [0.5, 2.0, 4.0]:
+			camera.zoom = zoom
+			var height := 2.0 * float(camera.presentation_distance) * tan(deg_to_rad(camera.fov * 0.5))
+			_expect(camera.projection == Camera3D.PROJECTION_PERSPECTIVE and is_equal_approx(height, camera.size),
+				"透视缩放与窗口变化后保持焦平面比例")
+		camera.toggle_map_projection()
+		_expect(camera.projection == Camera3D.PROJECTION_ORTHOGONAL and camera.fov == original_fov,
+			"视角往返恢复原始镜头参数")
 		root.remove_child(camera)
 		_expect(not root.size_changed.is_connected(camera._on_viewport_size_changed),
 			"退树必须立即断开 resize，不能等对象释放")
