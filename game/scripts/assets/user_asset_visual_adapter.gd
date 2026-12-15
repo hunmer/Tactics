@@ -322,12 +322,26 @@ func _visual_from_image(descriptor: Dictionary, img: Image) -> Dictionary:
 	}
 	# 旧四向树木以建筑登记，拆帧时与普通植物共用树根定位。pine 也是营地群系标签，不能单独据此判定。
 	var id := String(descriptor.get("id", ""))
-	if visual.kind == Catalog.KIND_PLANT and bounds.has("max_y") and (
-		"tree" in descriptor.get("tags", []) or String(descriptor.get("name", "")).ends_with("树")
-		or id.ends_with("_pine") or id.ends_with("_tree")
-	):
-		visual["tree_root"] = float(bounds.max_y + 1) - h * 0.5
+	if visual.kind == Catalog.KIND_PLANT and bounds.has("max_y"):
+		var tree := _official_tree_name(descriptor, id)
+		if not tree.is_empty() and not "stump" in tree:
+			visual["canopy_tree"] = tree
+		if visual.has("canopy_tree") or "tree" in descriptor.get("tags", []) or (
+			String(descriptor.get("name", "")).ends_with("树") or id.ends_with("_pine") or id.ends_with("_tree")
+		):
+			visual["tree_root"] = float(bounds.max_y + 1) - h * 0.5
 	return visual
+
+
+# 官方库的雪松、细桦等 ID 不一定以 _tree 结尾。
+static func _official_tree_name(descriptor: Dictionary, id: String) -> String:
+	if id.begins_with("plant_trees_"):
+		return id.trim_prefix("plant_trees_")
+	for field in ["source_file", "image", "id"]:
+		var path := String(descriptor.get(field, ""))
+		if path.get_base_dir() in ["official/tiles/trees", "res://tiles/trees", "content/tiles/trees"]:
+			return path.get_file().get_basename()
+	return ""
 
 
 ## 解析 asset_id → visual（离线：只读 root/library.json 与 blob 文件）。

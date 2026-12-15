@@ -1085,6 +1085,16 @@
    "evidence": "素材更新与缓存、战场 JSON 素材快照、渲染覆盖格（user:// 测试目录与 headless 帧等待）"
   },
   {
+   "name": "official_tree_wind",
+   "path": "tests/official_tree_wind_contract.gd",
+   "group": "user-assets",
+   "tags": ["render"],
+   "known_status": "pass",
+   "parallel_safe": true,
+   "fast_flag_safe": true,
+   "evidence": "官方树木风场材质、树影标记、落叶和静态装饰，仅使用内存数据"
+  },
+  {
    "name": "user_asset_runtime",
    "path": "tests/user_asset_runtime_contract.gd",
    "group": "user-assets",

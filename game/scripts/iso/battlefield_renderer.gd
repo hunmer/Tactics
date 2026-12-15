@@ -832,9 +832,13 @@ func _prop_for(cell: Vector2i, tile_type: StringName) -> Dictionary:
 	var block := _block(visual.texture, visual_top_level(cell.x, cell.y), Color.WHITE, 1, offset)
 	block["occluder_class"] = &"prop"
 	if atmosphere != null and path.begins_with("res://tiles/trees/") and not "stump" in path:
-		block["canopy"] = atmosphere.canopy(visual.texture)
-		block["shed_leaves"] = not path.get_file().begins_with("snowy_pine")
+		_apply_canopy(block, path.get_file())
 	return block
+
+
+func _apply_canopy(block: Dictionary, tree: String) -> void:
+	block["canopy"] = atmosphere.canopy(block.texture)
+	block["shed_leaves"] = not tree.begins_with("snowy_pine")
 
 
 ## 内置树木/装饰在地图上使用同一纹理和可见像素底缘锚点。
@@ -891,6 +895,8 @@ func _asset_block_for(cell: Vector2i, visual: Dictionary, top_aligned := false) 
 	block["occluder_class"] = &"prop"
 	if not top_aligned and visual.has("tree_root"):
 		block["tree_root"] = visual.tree_root
+		if atmosphere != null and visual.has("canopy_tree"):
+			_apply_canopy(block, visual.canopy_tree)
 	block["asset_id"] = String(visual.get("asset_id", ""))  # cell_blocks_snapshot 测试可断言
 	if bool(visual.get("missing", false)):
 		block["modulate"] = Color(1.0, 0.55, 0.55, 0.92)
