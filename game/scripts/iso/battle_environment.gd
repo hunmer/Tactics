@@ -79,6 +79,7 @@ func populate(renderer: Node) -> void:
 	var footprint := {}
 	var counts := {}
 	var leaves: Array[Vector3] = []
+	var maple_leaves: Array[Vector3] = []
 	var dust: Array[Vector3] = []
 	var rays: Array[Vector3] = []
 	var water: Array[Vector3] = []
@@ -102,7 +103,12 @@ func populate(renderer: Node) -> void:
 		for block in blocks:
 			if block.has("canopy") and block.get("shed_leaves", true):
 				var height: float = -block.render_offset.y * 1.65 / Iso.TILE_PIXELS
-				leaves.append(top + Vector3.UP * maxf(0.5, height))
+				var crown := top + Vector3.UP * maxf(0.5, height)
+				if block.get("maple_leaves", false):
+					for i in 3:
+						maple_leaves.append(crown)
+				else:
+					leaves.append(crown)
 		if (cell.x * 7 + cell.y * 11) % 4 == 0:
 			dust.append(top)
 		if kind == &"forest" and (cell.x + cell.y * 3) % 5 == 0:
@@ -120,6 +126,9 @@ func populate(renderer: Node) -> void:
 	valley.set_shader_parameter("landscape", LANDSCAPES.find(landscape))
 	build_cliffs(footprint)
 	batch("Leaves", leaves, Vector2(0.085, 0.06), preload("res://shaders/battle_leaves.gdshader"))
+	if not maple_leaves.is_empty():
+		batch("MapleLeaves", maple_leaves, Vector2.ONE * 0.16, preload("res://shaders/battle_leaves.gdshader"))
+		layers.MapleLeaves.material_override.set_shader_parameter("maple", true)
 	batch("Dust", dust, Vector2.ONE * 0.028, preload("res://shaders/battle_dust.gdshader"))
 	batch("Rays", rays, Vector2(1.3, 2.6), preload("res://shaders/battle_rays.gdshader"))
 	batch("Glints", water, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_glints.gdshader"))
@@ -289,10 +298,10 @@ func set_night(value: float) -> void:
 	if layers.has("Fireflies"):
 		layers.Fireflies.visible = night > 0.05 and weather == "clear"
 		layers.Fireflies.material_override.set_shader_parameter("night", night)
-	for label in ["Rays", "Dust", "Glints", "Leaves"]:
+	for label in ["Rays", "Dust", "Glints", "Leaves", "MapleLeaves"]:
 		if layers.has(label):
 			layers[label].material_override.set_shader_parameter("night", night)
-			layers[label].visible = (night < 0.999 and weather == "clear") or label in ["Leaves", "Glints"]
+			layers[label].visible = (night < 0.999 and weather == "clear") or label in ["Leaves", "MapleLeaves", "Glints"]
 
 
 var weather := "clear"

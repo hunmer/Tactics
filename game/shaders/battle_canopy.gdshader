@@ -16,8 +16,16 @@ void fragment() {
 	float tip = smoothstep(0.22, 0.9, 1.0 - UV.y);
 	float drift = dot(wind, INV_VIEW_MATRIX[0].xz);
 	vec2 uv = UV;
-	uv.x -= tip * (drift + length(wind) * sway) * 1.45 / float(textureSize(leaves, 0).x);
-	if (uv.x < 0.0 || uv.x > 1.0) { discard; }
+	vec2 size = vec2(textureSize(leaves, 0));
+	vec2 offset = vec2(tip * (drift + length(wind) * sway) * 1.45, 0.0);
+	// 相邻叶簇错相颤动，树冠下缘衰减到零，静风时停止。
+	vec2 p = UV * size;
+	float flutter = min(length(wind), 1.25) * smoothstep(0.30, 0.68, 1.0 - UV.y);
+	offset += flutter * vec2(
+		0.65 * sin(TIME * 6.2 + phase + p.x * 0.38 + p.y * 0.21),
+		0.58 * sin(TIME * 5.1 - phase - p.x * 0.25 + p.y * 0.43));
+	uv -= offset / size;
+	if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) { discard; }
 	vec4 pixel = texture(leaves, uv) * COLOR;
 	ALBEDO = pixel.rgb;
 	ALPHA = pixel.a;
