@@ -1637,6 +1637,16 @@
       "bytes": 83697
     },
     {
+      "path": "audio/voice/char_best_friend/select.ogg",
+      "sha256": "71a95fdee39871b313ebb4aa8b7cbeb9aa4cba2f3c8fd1d0d61bd80b5a3a7f0b",
+      "bytes": 13695
+    },
+    {
+      "path": "audio/voice/char_best_friend/select_2.ogg",
+      "sha256": "a342f18b927e609db6f7ab01b62946dcc0e4517809a3197c2eb9bdc265717495",
+      "bytes": 13026
+    },
+    {
       "path": "audio/voice/char_best_friend/shy.ogg",
       "sha256": "42bf3c2dffe52f0792eda8c7fb1b937c51e85be2dea28c787058e421165eab2a",
       "bytes": 20280
@@ -1725,6 +1735,16 @@
       "path": "audio/voice/char_hero/sample.ogg",
       "sha256": "b3540bae0337fac38f60eec2b67cde2c6352742cc17807392f2b13a8659e8d1e",
       "bytes": 48561
+    },
+    {
+      "path": "audio/voice/char_hero/select.ogg",
+      "sha256": "f16a742e1eeb7b497ab3ee81521f9c2f78f0bc7a6603b84eeae37e9004d114f5",
+      "bytes": 11546
+    },
+    {
+      "path": "audio/voice/char_hero/select_2.ogg",
+      "sha256": "02e9b02955900e1435cfd1f984c1ed3250003f60701abe1f89caf852b4048b3d",
+      "bytes": 13002
     },
     {
       "path": "audio/voice/char_hero/shy.ogg",
@@ -1817,6 +1837,16 @@
       "bytes": 74793
     },
     {
+      "path": "audio/voice/char_elf_companion/select.ogg",
+      "sha256": "6d45ef7b8311ce9dbfb609f2b0f3c7c07fa460473571b3bef2fdabac2182e9bf",
+      "bytes": 12197
+    },
+    {
+      "path": "audio/voice/char_elf_companion/select_2.ogg",
+      "sha256": "a4f9828cc266d2912d8a62ce4b475aadeddd3adf5f4e7d97414c88e8e5cba351",
+      "bytes": 13328
+    },
+    {
       "path": "audio/voice/char_elf_companion/shy.ogg",
       "sha256": "58ee1243278fca4a4de0085e596189f42cb87aa92b6bf76ca8ec6de59243eba1",
       "bytes": 13230
@@ -1905,6 +1935,16 @@
       "path": "audio/voice/char_knight_officer/sample.ogg",
       "sha256": "6d16c96bd4f68cabc93cd243815e1da435bf7dc5524abb6ccbf98ef601e1ceff",
       "bytes": 51076
+    },
+    {
+      "path": "audio/voice/char_knight_officer/select.ogg",
+      "sha256": "cb599064128533cf5e80ac462a34959da0ea16845e851cc8f2d009ee18c50072",
+      "bytes": 9116
+    },
+    {
+      "path": "audio/voice/char_knight_officer/select_2.ogg",
+      "sha256": "3c98f3d3f32b2082e9d5af71524d3de196701eeb322b67cbe9e09fcc994b0b60",
+      "bytes": 9329
     },
     {
       "path": "audio/voice/char_knight_officer/shy.ogg",
@@ -1997,6 +2037,16 @@
       "bytes": 60089
     },
     {
+      "path": "audio/voice/char_mercenary/select.ogg",
+      "sha256": "23de77ee725f5c77945c49958c63e1de016bcd5a286098662421e917ce2efa77",
+      "bytes": 13010
+    },
+    {
+      "path": "audio/voice/char_mercenary/select_2.ogg",
+      "sha256": "64aba9b83ce22a86589d396e4d04b2667b6e529df71d7aa718ef957152e58389",
+      "bytes": 14274
+    },
+    {
       "path": "audio/voice/char_mercenary/shy.ogg",
       "sha256": "e9287642ffe285fd992362f84e087ea34875516cb433759224a1ba6522c97581",
       "bytes": 23150
@@ -2085,6 +2135,16 @@
       "path": "audio/voice/char_pegasus/sample.ogg",
       "sha256": "7c92e696387cb3239693ab80840502e217dc5a2329dd0edcf0cb501eddc68eec",
       "bytes": 48393
+    },
+    {
+      "path": "audio/voice/char_pegasus/select.ogg",
+      "sha256": "236c15cb345dc6d3f204d8b97c681f86b10eac3079f788f78a5768c7c6d2bbac",
+      "bytes": 11259
+    },
+    {
+      "path": "audio/voice/char_pegasus/select_2.ogg",
+      "sha256": "19515d1bdb6f9d3a986f51978453e7d0608952672988005b6f72023ca656363c",
+      "bytes": 14700
     },
     {
       "path": "audio/voice/char_pegasus/shy.ogg",
@@ -2177,6 +2237,16 @@
       "bytes": 48763
     },
     {
+      "path": "audio/voice/char_priest/select.ogg",
+      "sha256": "15fa22f047b368d7c32adf888f6410273ff160de6e9c0cc2f172d4a990d5ceab",
+      "bytes": 12542
+    },
+    {
+      "path": "audio/voice/char_priest/select_2.ogg",
+      "sha256": "69dfe42d86a89d99fa568b86f31e6e9da8958c049327037ba8f8094f2766176b",
+      "bytes": 13782
+    },
+    {
       "path": "audio/voice/char_priest/shy.ogg",
       "sha256": "771eedc8d7370fa09b28627e9dd970539772e0740dc8d61a7853621c0825bdf7",
       "bytes": 12632
@@ -2267,6 +2337,16 @@
       "bytes": 75124
     },
     {
+      "path": "audio/voice/char_hierarch/select.ogg",
+      "sha256": "85fff871c993274f65045bc137492c46a366221857f6703ef197cd7f545650c0",
+      "bytes": 13710
+    },
+    {
+      "path": "audio/voice/char_hierarch/select_2.ogg",
+      "sha256": "899b7205fbb68628c7dfbfddd28a1d8c82b31a9d85392a361890d2c20e63ca18",
+      "bytes": 19402
+    },
+    {
       "path": "audio/voice/char_hierarch/shy.ogg",
       "sha256": "9bb5c3e1e386d1c970e2d128a7eefb2e39bd3a88fb2535bb6739d972e10be228",
       "bytes": 18532
@@ -2320,6 +2400,16 @@
       "path": "audio/voice/char_emperor/sample.ogg",
       "sha256": "f1ae03052317cda8f6c6a88d7240ef4462a8ae76e2a0d0b4000a1d4b1e2f4810",
       "bytes": 49760
+    },
+    {
+      "path": "audio/voice/char_emperor/select.ogg",
+      "sha256": "360eae83d1abd4184fedb77d5b84dbdf0b14c496c8f3f3deffdd122ebad7094b",
+      "bytes": 11097
+    },
+    {
+      "path": "audio/voice/char_emperor/select_2.ogg",
+      "sha256": "e85c73b272519da63e67ee16ebd15cc143b269bfa7747ea0b73f2d2697290b3b",
+      "bytes": 12892
     },
     {
       "path": "audio/voice/char_emperor/shy.ogg",
@@ -2377,6 +2467,16 @@
       "bytes": 65552
     },
     {
+      "path": "audio/voice/char_ash_berserker/select.ogg",
+      "sha256": "ebab10cf79fd4b10215814ceba326e87b6c633259d57b8cab0f0fef09aa7ec25",
+      "bytes": 15109
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/select_2.ogg",
+      "sha256": "d1075ce8fef8e0acc4d23d779921f14bb5a06c9629532f515913d1146feb8eb8",
+      "bytes": 15828
+    },
+    {
       "path": "audio/voice/char_ash_berserker/shy.ogg",
       "sha256": "30790add9f83ce8491a70c26d853acb6a13d642bf7c2d0e6bcdedcaff84601bd",
       "bytes": 24250
@@ -2430,6 +2530,16 @@
       "path": "audio/voice/char_young_crusader/sample.ogg",
       "sha256": "643c0eae6ab8add0e74f45091fea787653848cdf80c8b75be2f929056ea1845f",
       "bytes": 73028
+    },
+    {
+      "path": "audio/voice/char_young_crusader/select.ogg",
+      "sha256": "552558edd3fb34adc55512413ccfbb64beda72a0266c76b408e1371f03032ae8",
+      "bytes": 10765
+    },
+    {
+      "path": "audio/voice/char_young_crusader/select_2.ogg",
+      "sha256": "ebe254f0defdd914127ba58dbbaa5c15003469cb5110a8c8da593f06f5ae12e1",
+      "bytes": 14652
     },
     {
       "path": "audio/voice/char_young_crusader/shy.ogg",
@@ -2487,6 +2597,16 @@
       "bytes": 52743
     },
     {
+      "path": "audio/voice/char_thief/select.ogg",
+      "sha256": "8f3ad0470918a071eaecf7472012556e4db8ce19ef5387a52917cffe3004503b",
+      "bytes": 14503
+    },
+    {
+      "path": "audio/voice/char_thief/select_2.ogg",
+      "sha256": "02e226efbc93ecbbe453a900bf402124c249ba2f72426b9f6219b92c156285ff",
+      "bytes": 16088
+    },
+    {
       "path": "audio/voice/char_thief/shy.ogg",
       "sha256": "20f05ded39d3d01a806686cd364ece02d2a17a1b3e751d3fce81df3fa7e58aa9",
       "bytes": 13400
@@ -2540,6 +2660,16 @@
       "path": "audio/voice/char_imperial_friend/sample.ogg",
       "sha256": "c1ebfaa6c8f31991d8ca3a2516416a03860ae87be59f3aa6c034f54c082838bf",
       "bytes": 69718
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/select.ogg",
+      "sha256": "7011588fdcae57b14f09d92a0526cfb034c696ce32258da55de207ec55424977",
+      "bytes": 11133
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/select_2.ogg",
+      "sha256": "e2f4462f8214f9e0f0abc066254d085ea6369af38d95313e1f582ecef559a1bb",
+      "bytes": 13817
     },
     {
       "path": "audio/voice/char_imperial_friend/shy.ogg",
@@ -2597,6 +2727,16 @@
       "bytes": 45443
     },
     {
+      "path": "audio/voice/char_veteran_shieldbearer/select.ogg",
+      "sha256": "1143593a6f178a4d17939bc91f61ba6e505fa6ff71266ef95eedb395c4128a54",
+      "bytes": 13769
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/select_2.ogg",
+      "sha256": "9af9820e8a5809df1174df07d74d2b775a18a6c8cbbdac7bb35ade4a11ada055",
+      "bytes": 13072
+    },
+    {
       "path": "audio/voice/char_veteran_shieldbearer/shy.ogg",
       "sha256": "8f09559d4fe294072a936ee997be9db6e51b99d947e90eb10a983a1c906b6ca6",
       "bytes": 15329
@@ -2650,6 +2790,16 @@
       "path": "audio/voice/char_hero_brother/sample.ogg",
       "sha256": "602db947598e8a014f8cc9ebd2b200c537441324fc449f9e72daa9ec1e09bc2b",
       "bytes": 65625
+    },
+    {
+      "path": "audio/voice/char_hero_brother/select.ogg",
+      "sha256": "df707d2779ba621e4d0e04bf46f12c66e6dd5eaa630ae35b71acd0a1dd898dfd",
+      "bytes": 14953
+    },
+    {
+      "path": "audio/voice/char_hero_brother/select_2.ogg",
+      "sha256": "d0fd061afcead9db076a58d0f834c99a4e9529f81f4974b80d740a44ee7e573a",
+      "bytes": 14185
     },
     {
       "path": "audio/voice/char_hero_brother/shy.ogg",

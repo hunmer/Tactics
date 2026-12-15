@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"updated_ms": 1797291861604,
+	"updated_ms": 1797313935807,
 	"settings": {},
 	"assets": [
 		{
@@ -285,6 +285,18 @@
 						"bytes": 10697,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_best_friend/understand.ogg"
+					},
+					"select": {
+						"sha256": "71a95fdee39871b313ebb4aa8b7cbeb9aa4cba2f3c8fd1d0d61bd80b5a3a7f0b",
+						"bytes": 13695,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_best_friend/select.ogg"
+					},
+					"select_2": {
+						"sha256": "a342f18b927e609db6f7ab01b62946dcc0e4517809a3197c2eb9bdc265717495",
+						"bytes": 13026,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_best_friend/select_2.ogg"
 					}
 				}
 			},
@@ -510,6 +522,18 @@
 						"bytes": 10489,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_elf_companion/understand.ogg"
+					},
+					"select": {
+						"sha256": "6d45ef7b8311ce9dbfb609f2b0f3c7c07fa460473571b3bef2fdabac2182e9bf",
+						"bytes": 12197,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_elf_companion/select.ogg"
+					},
+					"select_2": {
+						"sha256": "a4f9828cc266d2912d8a62ce4b475aadeddd3adf5f4e7d97414c88e8e5cba351",
+						"bytes": 13328,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_elf_companion/select_2.ogg"
 					}
 				}
 			},
@@ -729,6 +753,18 @@
 						"bytes": 11944,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_emperor/understand.ogg"
+					},
+					"select": {
+						"sha256": "360eae83d1abd4184fedb77d5b84dbdf0b14c496c8f3f3deffdd122ebad7094b",
+						"bytes": 11097,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_emperor/select.ogg"
+					},
+					"select_2": {
+						"sha256": "e85c73b272519da63e67ee16ebd15cc143b269bfa7747ea0b73f2d2697290b3b",
+						"bytes": 12892,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_emperor/select_2.ogg"
 					}
 				}
 			},
@@ -954,6 +990,18 @@
 						"bytes": 9673,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_hero/understand.ogg"
+					},
+					"select": {
+						"sha256": "f16a742e1eeb7b497ab3ee81521f9c2f78f0bc7a6603b84eeae37e9004d114f5",
+						"bytes": 11546,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_hero/select.ogg"
+					},
+					"select_2": {
+						"sha256": "02e9b02955900e1435cfd1f984c1ed3250003f60701abe1f89caf852b4048b3d",
+						"bytes": 13002,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_hero/select_2.ogg"
 					}
 				}
 			},
@@ -1179,6 +1227,18 @@
 						"bytes": 11982,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_hierarch/understand.ogg"
+					},
+					"select": {
+						"sha256": "85fff871c993274f65045bc137492c46a366221857f6703ef197cd7f545650c0",
+						"bytes": 13710,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_hierarch/select.ogg"
+					},
+					"select_2": {
+						"sha256": "899b7205fbb68628c7dfbfddd28a1d8c82b31a9d85392a361890d2c20e63ca18",
+						"bytes": 19402,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_hierarch/select_2.ogg"
 					}
 				}
 			},
@@ -1398,6 +1458,18 @@
 						"bytes": 9444,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_imperial_friend/understand.ogg"
+					},
+					"select": {
+						"sha256": "7011588fdcae57b14f09d92a0526cfb034c696ce32258da55de207ec55424977",
+						"bytes": 11133,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_imperial_friend/select.ogg"
+					},
+					"select_2": {
+						"sha256": "e2f4462f8214f9e0f0abc066254d085ea6369af38d95313e1f582ecef559a1bb",
+						"bytes": 13817,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_imperial_friend/select_2.ogg"
 					}
 				}
 			},
@@ -1617,6 +1689,18 @@
 						"bytes": 10083,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_knight_officer/understand.ogg"
+					},
+					"select": {
+						"sha256": "cb599064128533cf5e80ac462a34959da0ea16845e851cc8f2d009ee18c50072",
+						"bytes": 9116,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/select.ogg"
+					},
+					"select_2": {
+						"sha256": "3c98f3d3f32b2082e9d5af71524d3de196701eeb322b67cbe9e09fcc994b0b60",
+						"bytes": 9329,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/select_2.ogg"
 					}
 				}
 			},
@@ -1842,6 +1926,18 @@
 						"bytes": 12081,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_mercenary/understand.ogg"
+					},
+					"select": {
+						"sha256": "23de77ee725f5c77945c49958c63e1de016bcd5a286098662421e917ce2efa77",
+						"bytes": 13010,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/select.ogg"
+					},
+					"select_2": {
+						"sha256": "64aba9b83ce22a86589d396e4d04b2667b6e529df71d7aa718ef957152e58389",
+						"bytes": 14274,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/select_2.ogg"
 					}
 				}
 			},
@@ -2067,6 +2163,18 @@
 						"bytes": 9838,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_pegasus/understand.ogg"
+					},
+					"select": {
+						"sha256": "236c15cb345dc6d3f204d8b97c681f86b10eac3079f788f78a5768c7c6d2bbac",
+						"bytes": 11259,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/select.ogg"
+					},
+					"select_2": {
+						"sha256": "19515d1bdb6f9d3a986f51978453e7d0608952672988005b6f72023ca656363c",
+						"bytes": 14700,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/select_2.ogg"
 					}
 				}
 			},
@@ -2292,6 +2400,18 @@
 						"bytes": 9575,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_priest/understand.ogg"
+					},
+					"select": {
+						"sha256": "15fa22f047b368d7c32adf888f6410273ff160de6e9c0cc2f172d4a990d5ceab",
+						"bytes": 12542,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/select.ogg"
+					},
+					"select_2": {
+						"sha256": "69dfe42d86a89d99fa568b86f31e6e9da8958c049327037ba8f8094f2766176b",
+						"bytes": 13782,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/select_2.ogg"
 					}
 				}
 			},
@@ -2511,6 +2631,18 @@
 						"bytes": 10179,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_young_crusader/understand.ogg"
+					},
+					"select": {
+						"sha256": "552558edd3fb34adc55512413ccfbb64beda72a0266c76b408e1371f03032ae8",
+						"bytes": 10765,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_young_crusader/select.ogg"
+					},
+					"select_2": {
+						"sha256": "ebe254f0defdd914127ba58dbbaa5c15003469cb5110a8c8da593f06f5ae12e1",
+						"bytes": 14652,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_young_crusader/select_2.ogg"
 					}
 				}
 			},
@@ -2730,6 +2862,18 @@
 						"bytes": 15073,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_ash_berserker/understand.ogg"
+					},
+					"select": {
+						"sha256": "ebab10cf79fd4b10215814ceba326e87b6c633259d57b8cab0f0fef09aa7ec25",
+						"bytes": 15109,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_ash_berserker/select.ogg"
+					},
+					"select_2": {
+						"sha256": "d1075ce8fef8e0acc4d23d779921f14bb5a06c9629532f515913d1146feb8eb8",
+						"bytes": 15828,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_ash_berserker/select_2.ogg"
 					}
 				}
 			},
@@ -2949,6 +3093,18 @@
 						"bytes": 9983,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_hero_brother/understand.ogg"
+					},
+					"select": {
+						"sha256": "df707d2779ba621e4d0e04bf46f12c66e6dd5eaa630ae35b71acd0a1dd898dfd",
+						"bytes": 14953,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_hero_brother/select.ogg"
+					},
+					"select_2": {
+						"sha256": "d0fd061afcead9db076a58d0f834c99a4e9529f81f4974b80d740a44ee7e573a",
+						"bytes": 14185,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_hero_brother/select_2.ogg"
 					}
 				}
 			},
@@ -3275,6 +3431,18 @@
 						"bytes": 10864,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_thief/understand.ogg"
+					},
+					"select": {
+						"sha256": "8f3ad0470918a071eaecf7472012556e4db8ce19ef5387a52917cffe3004503b",
+						"bytes": 14503,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_thief/select.ogg"
+					},
+					"select_2": {
+						"sha256": "02e226efbc93ecbbe453a900bf402124c249ba2f72426b9f6219b92c156285ff",
+						"bytes": 16088,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_thief/select_2.ogg"
 					}
 				}
 			},
@@ -3494,6 +3662,18 @@
 						"bytes": 11839,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_veteran_shieldbearer/understand.ogg"
+					},
+					"select": {
+						"sha256": "1143593a6f178a4d17939bc91f61ba6e505fa6ff71266ef95eedb395c4128a54",
+						"bytes": 13769,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_veteran_shieldbearer/select.ogg"
+					},
+					"select_2": {
+						"sha256": "9af9820e8a5809df1174df07d74d2b775a18a6c8cbbdac7bb35ade4a11ada055",
+						"bytes": 13072,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_veteran_shieldbearer/select_2.ogg"
 					}
 				}
 			},

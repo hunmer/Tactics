@@ -18,7 +18,9 @@
       "surprise",
       "sorry",
       "thinking",
-      "understand"
+      "understand",
+      "select",
+      "select_2"
     ]
   },
   "characters": {
@@ -108,6 +110,16 @@
           "path": "res://assets/audio/voice/char_hero/understand.ogg",
           "line_ja": "なるほど。",
           "duration_s": 0.87
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_hero/select.ogg",
+          "line_ja": "僕が行く！",
+          "duration_s": 0.98
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_hero/select_2.ogg",
+          "line_ja": "みんなを守る！",
+          "duration_s": 1.098
         }
       }
     },
@@ -197,6 +209,16 @@
           "path": "res://assets/audio/voice/char_best_friend/understand.ogg",
           "line_ja": "なるほどな！",
           "duration_s": 1.11
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_best_friend/select.ogg",
+          "line_ja": "任せとけ！",
+          "duration_s": 1.14
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_best_friend/select_2.ogg",
+          "line_ja": "俺の番だな！",
+          "duration_s": 1.093
         }
       }
     },
@@ -286,6 +308,16 @@
           "path": "res://assets/audio/voice/char_elf_companion/understand.ogg",
           "line_ja": "なるほどね。",
           "duration_s": 1.09
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_elf_companion/select.ogg",
+          "line_ja": "私が行くわ。",
+          "duration_s": 1.04
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_elf_companion/select_2.ogg",
+          "line_ja": "どこへ向かうの？",
+          "duration_s": 1.178
         }
       }
     },
@@ -375,6 +407,16 @@
           "path": "res://assets/audio/voice/char_knight_officer/understand.ogg",
           "line_ja": "了解した。",
           "duration_s": 0.98
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_knight_officer/select.ogg",
+          "line_ja": "了解！",
+          "duration_s": 0.63
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_knight_officer/select_2.ogg",
+          "line_ja": "ご指示を！",
+          "duration_s": 0.705
         }
       }
     },
@@ -464,6 +506,16 @@
           "path": "res://assets/audio/voice/char_mercenary/understand.ogg",
           "line_ja": "なるほどな。",
           "duration_s": 1.37
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_mercenary/select.ogg",
+          "line_ja": "出番かい？",
+          "duration_s": 1.16
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_mercenary/select_2.ogg",
+          "line_ja": "どいつを狙う？",
+          "duration_s": 1.3
         }
       }
     },
@@ -553,6 +605,16 @@
           "path": "res://assets/audio/voice/char_pegasus/understand.ogg",
           "line_ja": "なるほど！",
           "duration_s": 0.98
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_pegasus/select.ogg",
+          "line_ja": "行きます！",
+          "duration_s": 0.87
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_pegasus/select_2.ogg",
+          "line_ja": "次はどこ？",
+          "duration_s": 1.284
         }
       }
     },
@@ -642,6 +704,16 @@
           "path": "res://assets/audio/voice/char_priest/understand.ogg",
           "line_ja": "なるほど。",
           "duration_s": 0.93
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_priest/select.ogg",
+          "line_ja": "お任せください。",
+          "duration_s": 1.06
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_priest/select_2.ogg",
+          "line_ja": "誰を助けましょう？",
+          "duration_s": 1.213
         }
       }
     },
@@ -731,6 +803,16 @@
           "path": "res://assets/audio/voice/char_hierarch/understand.ogg",
           "line_ja": "なるほど。",
           "duration_s": 1.33
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_hierarch/select.ogg",
+          "line_ja": "導きましょう。",
+          "duration_s": 1.25
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_hierarch/select_2.ogg",
+          "line_ja": "神の御心のままに。",
+          "duration_s": 1.845
         }
       }
     },
@@ -820,6 +902,16 @@
           "path": "res://assets/audio/voice/char_emperor/understand.ogg",
           "line_ja": "なるほどな。",
           "duration_s": 1.27
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_emperor/select.ogg",
+          "line_ja": "余が出る。",
+          "duration_s": 0.89
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_emperor/select_2.ogg",
+          "line_ja": "進軍せよ！",
+          "duration_s": 1.177
         }
       }
     },
@@ -909,6 +1001,16 @@
           "path": "res://assets/audio/voice/char_ash_berserker/understand.ogg",
           "line_ja": "そういうことか！",
           "duration_s": 1.82
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_ash_berserker/select.ogg",
+          "line_ja": "俺に任せろ！",
+          "duration_s": 1.33
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_ash_berserker/select_2.ogg",
+          "line_ja": "道を開けるぞ！",
+          "duration_s": 1.488
         }
       }
     },
@@ -998,6 +1100,16 @@
           "path": "res://assets/audio/voice/char_young_crusader/understand.ogg",
           "line_ja": "なるほど！",
           "duration_s": 1.07
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_young_crusader/select.ogg",
+          "line_ja": "参ります！",
+          "duration_s": 0.87
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_young_crusader/select_2.ogg",
+          "line_ja": "誓いにかけて！",
+          "duration_s": 1.259
         }
       }
     },
@@ -1087,6 +1199,16 @@
           "path": "res://assets/audio/voice/char_thief/understand.ogg",
           "line_ja": "なるほどね！",
           "duration_s": 1.14
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_thief/select.ogg",
+          "line_ja": "お安い御用！",
+          "duration_s": 1.37
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_thief/select_2.ogg",
+          "line_ja": "次はどこかな？",
+          "duration_s": 1.482
         }
       }
     },
@@ -1176,6 +1298,16 @@
           "path": "res://assets/audio/voice/char_imperial_friend/understand.ogg",
           "line_ja": "なるほど。",
           "duration_s": 0.9
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_imperial_friend/select.ogg",
+          "line_ja": "承知した。",
+          "duration_s": 0.9
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_imperial_friend/select_2.ogg",
+          "line_ja": "先陣を切る！",
+          "duration_s": 1.203
         }
       }
     },
@@ -1265,6 +1397,16 @@
           "path": "res://assets/audio/voice/char_veteran_shieldbearer/understand.ogg",
           "line_ja": "なるほどな。",
           "duration_s": 1.3
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_veteran_shieldbearer/select.ogg",
+          "line_ja": "ここは通さん！",
+          "duration_s": 1.21
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_veteran_shieldbearer/select_2.ogg",
+          "line_ja": "わしが守る！",
+          "duration_s": 1.109
         }
       }
     },
@@ -1354,6 +1496,16 @@
           "path": "res://assets/audio/voice/char_hero_brother/understand.ogg",
           "line_ja": "なるほど。",
           "duration_s": 0.89
+        },
+        "select": {
+          "path": "res://assets/audio/voice/char_hero_brother/select.ogg",
+          "line_ja": "私に任せろ。",
+          "duration_s": 1.23
+        },
+        "select_2": {
+          "path": "res://assets/audio/voice/char_hero_brother/select_2.ogg",
+          "line_ja": "さあ、行こうか。",
+          "duration_s": 1.24
         }
       }
     }

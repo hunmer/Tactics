@@ -1,0 +1,96 @@
+{
+  "project": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+  "canvas": "f42a4fbae0464d8fb741b9631dcdbb2d",
+  "voices": [
+    {
+      "id": "char_hero",
+      "node": "a-7fBNLfUDmN",
+      "slot": "sample_2",
+      "sha256": "b3540bae0337fac38f60eec2b67cde2c6352742cc17807392f2b13a8659e8d1e"
+    },
+    {
+      "id": "char_best_friend",
+      "node": "a-k4xZ2tNafY",
+      "slot": "sample",
+      "sha256": "e50ec1db37429db85a2c45170ee9c0095aa87ef2ec321a0e642bef4e31304e74"
+    },
+    {
+      "id": "char_elf_companion",
+      "node": "a-E4YmZocDJk",
+      "slot": "sample_2",
+      "sha256": "c1d85395c640603cca91ac57eafdc6ee20d55befeb80ccf6e265d57d09e84068"
+    },
+    {
+      "id": "char_knight_officer",
+      "node": "a-PDFEmL9KBk",
+      "slot": "sample",
+      "sha256": "6d16c96bd4f68cabc93cd243815e1da435bf7dc5524abb6ccbf98ef601e1ceff"
+    },
+    {
+      "id": "char_mercenary",
+      "node": "a-RCjjaFW3T7",
+      "slot": "sample_2",
+      "sha256": "d4c27a0ae312bfdaf8dfb8e37ccbde6179992cbccde4d1c051cf0f94e08929a1"
+    },
+    {
+      "id": "char_pegasus",
+      "node": "a-Sg8JJonDkQ",
+      "slot": "sample_2",
+      "sha256": "7c92e696387cb3239693ab80840502e217dc5a2329dd0edcf0cb501eddc68eec"
+    },
+    {
+      "id": "char_priest",
+      "node": "a-wzAWbvPQ3N",
+      "slot": "sample_2",
+      "sha256": "8acedf5dab29d6a00eba29a5ed2539e938a06072d2fe98c249c5f2f99afd25d0"
+    },
+    {
+      "id": "char_hierarch",
+      "node": "a-nVgJXd25dn",
+      "slot": "sample_2",
+      "sha256": "f59c1c01ddc77ea03f3d64a43176113e43e9c0d32ccdd313c3eb4f6da7b96445"
+    },
+    {
+      "id": "char_emperor",
+      "node": "a-FnRFuZz83s",
+      "slot": "sample",
+      "sha256": "f1ae03052317cda8f6c6a88d7240ef4462a8ae76e2a0d0b4000a1d4b1e2f4810"
+    },
+    {
+      "id": "char_ash_berserker",
+      "node": "a-JGi2yv7Crt",
+      "slot": "sample",
+      "sha256": "ef5504cb560cef8a870f545e22dd2f6599de2f2d1d90b04a2bd865866209d375"
+    },
+    {
+      "id": "char_young_crusader",
+      "node": "a-9d9T6JNoLb",
+      "slot": "sample",
+      "sha256": "643c0eae6ab8add0e74f45091fea787653848cdf80c8b75be2f929056ea1845f"
+    },
+    {
+      "id": "char_thief",
+      "node": "a-VOv3p0PFTB",
+      "slot": "sample",
+      "sha256": "1f89f588c59153ae5300ee007923b28f2920b09b4272f9d23ab81be02fd3b3df"
+    },
+    {
+      "id": "char_imperial_friend",
+      "node": "a-sYRQhDbWg6",
+      "slot": "sample",
+      "sha256": "c1ebfaa6c8f31991d8ca3a2516416a03860ae87be59f3aa6c034f54c082838bf"
+    },
+    {
+      "id": "char_veteran_shieldbearer",
+      "node": "a-Zg1Dqvm4ep",
+      "slot": "sample",
+      "sha256": "7721c3b28bae16fbf1af430122fdf80a1aa9c139757804ab1b711efc267da1e0"
+    },
+    {
+      "id": "char_hero_brother",
+      "node": "a-ogEC7MqzoK",
+      "slot": "sample",
+      "sha256": "602db947598e8a014f8cc9ebd2b200c537441324fc449f9e72daa9ec1e09bc2b"
+    }
+  ]
+}

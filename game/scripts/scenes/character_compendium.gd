@@ -27,6 +27,7 @@ const GALLERY_COLUMNS := 3
 const GALLERY_CELL_MIN := 64
 const GALLERY_CELL_TARGET := 120.0
 const VOICE_LABELS := {
+	"select": "出阵应答 1", "select_2": "出阵应答 2",
 	"attack": "攻击", "hurt": "受击", "death": "阵亡", "victory": "胜利",
 	"confused": "疑惑",
 	"laugh": "笑声", "shy": "害羞", "cry": "哭泣", "panic": "惊慌",

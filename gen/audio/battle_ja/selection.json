@@ -1,0 +1,323 @@
+{
+  "project": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+  "canvas": "f42a4fbae0464d8fb741b9631dcdbb2d",
+  "model": "seed-audio-1.5",
+  "language": "ja",
+  "characters": {
+    "char_hero": {
+      "reference": "a-7fBNLfUDmN",
+      "sample_slot": "sample_2",
+      "sample_sha256": "b3540bae0337fac38f60eec2b67cde2c6352742cc17807392f2b13a8659e8d1e",
+      "style": "年轻骑士，真挚沉稳，决心守护同伴",
+      "node": "a-9rJo29kP7V",
+      "task_id": "20261215134003451072737",
+      "sha256": "e631bb266e78963c96062e687a60b3c965c176db967bbdcd5c7b8d793c95228b",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 0.98,
+          "sha256": "f16a742e1eeb7b497ab3ee81521f9c2f78f0bc7a6603b84eeae37e9004d114f5"
+        },
+        "select_2": {
+          "start": 2.15,
+          "end": 3.248,
+          "sha256": "02e9b02955900e1435cfd1f984c1ed3250003f60701abe1f89caf852b4048b3d"
+        }
+      }
+    },
+    "char_best_friend": {
+      "reference": "a-k4xZ2tNafY",
+      "sample_slot": "sample",
+      "sample_sha256": "e50ec1db37429db85a2c45170ee9c0095aa87ef2ec321a0e642bef4e31304e74",
+      "style": "爽朗的年轻剑士，直率可靠，像对挚友说话",
+      "node": "a-ty8FYFoHPZ",
+      "task_id": "20261215134103553402737",
+      "sha256": "ed6313177ecbb72df82dca95135d576034f231be92a4adfd6d6bcb7f68075f1c",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 1.14,
+          "sha256": "71a95fdee39871b313ebb4aa8b7cbeb9aa4cba2f3c8fd1d0d61bd80b5a3a7f0b"
+        },
+        "select_2": {
+          "start": 2.14,
+          "end": 3.233,
+          "sha256": "a342f18b927e609db6f7ab01b62946dcc0e4517809a3197c2eb9bdc265717495"
+        }
+      }
+    },
+    "char_elf_companion": {
+      "reference": "a-E4YmZocDJk",
+      "sample_slot": "sample_2",
+      "sample_sha256": "c1d85395c640603cca91ac57eafdc6ee20d55befeb80ccf6e265d57d09e84068",
+      "style": "警觉冷静的精灵少女，清冷又温柔",
+      "node": "a-izIjzg5Flo",
+      "task_id": "20261215134203470442737",
+      "sha256": "4c54111b296ff4badf45cfdd9424fb247453a7ed00c07e428e3fefa3ce8f564f",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 1.04,
+          "sha256": "6d45ef7b8311ce9dbfb609f2b0f3c7c07fa460473571b3bef2fdabac2182e9bf"
+        },
+        "select_2": {
+          "start": 2.36,
+          "end": 3.538,
+          "sha256": "a4f9828cc266d2912d8a62ce4b475aadeddd3adf5f4e7d97414c88e8e5cba351"
+        }
+      }
+    },
+    "char_knight_officer": {
+      "reference": "a-PDFEmL9KBk",
+      "sample_slot": "sample",
+      "sample_sha256": "6d16c96bd4f68cabc93cd243815e1da435bf7dc5524abb6ccbf98ef601e1ceff",
+      "style": "严谨干练的骑士团副官，清晰利落",
+      "node": "a-dPscT9uA5E",
+      "task_id": "20261215134303161942737",
+      "sha256": "f5edda97c000617c59f990b698a4bf386b08f26affadc3574f933b9e829bda97",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 0.63,
+          "sha256": "cb599064128533cf5e80ac462a34959da0ea16845e851cc8f2d009ee18c50072"
+        },
+        "select_2": {
+          "start": 2.24,
+          "end": 2.945,
+          "sha256": "3c98f3d3f32b2082e9d5af71524d3de196701eeb322b67cbe9e09fcc994b0b60"
+        }
+      }
+    },
+    "char_mercenary": {
+      "reference": "a-RCjjaFW3T7",
+      "sample_slot": "sample_2",
+      "sample_sha256": "d4c27a0ae312bfdaf8dfb8e37ccbde6179992cbccde4d1c051cf0f94e08929a1",
+      "style": "老练佣兵弓手，懒散自信，略带笑意",
+      "node": "a-swfFqj1wuZ",
+      "task_id": "20261215134403827362737",
+      "sha256": "3764b4f4d776684fe6df449ae3253878c7786295e8e75304b149102e4d14ead3",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 1.16,
+          "sha256": "23de77ee725f5c77945c49958c63e1de016bcd5a286098662421e917ce2efa77"
+        },
+        "select_2": {
+          "start": 1.92,
+          "end": 3.22,
+          "sha256": "64aba9b83ce22a86589d396e4d04b2667b6e529df71d7aa718ef957152e58389"
+        }
+      }
+    },
+    "char_pegasus": {
+      "reference": "a-Sg8JJonDkQ",
+      "sample_slot": "sample_2",
+      "sample_sha256": "7c92e696387cb3239693ab80840502e217dc5a2329dd0edcf0cb501eddc68eec",
+      "style": "年轻天马斥候，轻快清亮，跃跃欲试",
+      "node": "a-4t0C4hfweV",
+      "task_id": "20261215133903557852737",
+      "sha256": "1fb32e8f99b07f8a5f6f4fa757d163278a8468a23b1d4625690e1a33ad671f64",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 0.87,
+          "sha256": "236c15cb345dc6d3f204d8b97c681f86b10eac3079f788f78a5768c7c6d2bbac"
+        },
+        "select_2": {
+          "start": 1.95,
+          "end": 3.234,
+          "sha256": "19515d1bdb6f9d3a986f51978453e7d0608952672988005b6f72023ca656363c"
+        }
+      }
+    },
+    "char_priest": {
+      "reference": "a-wzAWbvPQ3N",
+      "sample_slot": "sample_2",
+      "sample_sha256": "8acedf5dab29d6a00eba29a5ed2539e938a06072d2fe98c249c5f2f99afd25d0",
+      "style": "温和沉稳的随军司祭，安抚同伴",
+      "node": "a-cQK6lbsLdh",
+      "task_id": "20261215134403384332737",
+      "sha256": "676716882819dd98fac79db7785f4004e8feb37eb4eb1247c94e1e286933f88a",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 1.06,
+          "sha256": "15fa22f047b368d7c32adf888f6410273ff160de6e9c0cc2f172d4a990d5ceab"
+        },
+        "select_2": {
+          "start": 2.34,
+          "end": 3.553,
+          "sha256": "69dfe42d86a89d99fa568b86f31e6e9da8958c049327037ba8f8094f2766176b"
+        }
+      }
+    },
+    "char_hierarch": {
+      "reference": "a-nVgJXd25dn",
+      "sample_slot": "sample_2",
+      "sample_sha256": "f59c1c01ddc77ea03f3d64a43176113e43e9c0d32ccdd313c3eb4f6da7b96445",
+      "style": "慈祥庄重的圣座，平静中暗含威严",
+      "node": "a-XsfwtGhED1",
+      "task_id": "20261215134503230452737",
+      "sha256": "6532957d9ca698b22624a0cab66b17c89efb992c6af61e8c3fdb70f9538f4774",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 1.25,
+          "sha256": "85fff871c993274f65045bc137492c46a366221857f6703ef197cd7f545650c0"
+        },
+        "select_2": {
+          "start": 2.22,
+          "end": 4.065,
+          "sha256": "899b7205fbb68628c7dfbfddd28a1d8c82b31a9d85392a361890d2c20e63ca18"
+        }
+      }
+    },
+    "char_emperor": {
+      "reference": "a-FnRFuZz83s",
+      "sample_slot": "sample",
+      "sample_sha256": "f1ae03052317cda8f6c6a88d7240ef4462a8ae76e2a0d0b4000a1d4b1e2f4810",
+      "style": "冷静果断的帝国君主，低沉威严",
+      "node": "a-rBM6Ct0VVk",
+      "task_id": "20261215134603747782737",
+      "sha256": "189f7452dd1761e6d57afdb579bfcc3be1c0a4b8c6f90e585be6c381746a05fd",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 0.89,
+          "sha256": "360eae83d1abd4184fedb77d5b84dbdf0b14c496c8f3f3deffdd122ebad7094b"
+        },
+        "select_2": {
+          "start": 1.89,
+          "end": 3.067,
+          "sha256": "e85c73b272519da63e67ee16ebd15cc143b269bfa7747ea0b73f2d2697290b3b"
+        }
+      }
+    },
+    "char_ash_berserker": {
+      "reference": "a-JGi2yv7Crt",
+      "sample_slot": "sample",
+      "sample_sha256": "ef5504cb560cef8a870f545e22dd2f6599de2f2d1d90b04a2bd865866209d375",
+      "style": "粗犷豪迈的烬民战士，浑厚有力",
+      "node": "a-Zbuzc5qPxo",
+      "task_id": "20261215134703038862737",
+      "sha256": "6a25a51cb8eb19302845c74ab6a0df70f80411c1a4d79c2b9b15fd00189adec7",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 1.33,
+          "sha256": "ebab10cf79fd4b10215814ceba326e87b6c633259d57b8cab0f0fef09aa7ec25"
+        },
+        "select_2": {
+          "start": 2.44,
+          "end": 3.928,
+          "sha256": "d1075ce8fef8e0acc4d23d779921f14bb5a06c9629532f515913d1146feb8eb8"
+        }
+      }
+    },
+    "char_young_crusader": {
+      "reference": "a-9d9T6JNoLb",
+      "sample_slot": "sample",
+      "sample_sha256": "643c0eae6ab8add0e74f45091fea787653848cdf80c8b75be2f929056ea1845f",
+      "style": "年轻虔诚的圣裁骑士，热诚坚定",
+      "node": "a-UzZ40hswwl",
+      "task_id": "20261215134803608932737",
+      "sha256": "9b02a623a9af9137e9a0d9b65012342117bf1e4d2772a3a0faa4c4f16d1a6e4a",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 0.87,
+          "sha256": "552558edd3fb34adc55512413ccfbb64beda72a0266c76b408e1371f03032ae8"
+        },
+        "select_2": {
+          "start": 2.02,
+          "end": 3.279,
+          "sha256": "ebe254f0defdd914127ba58dbbaa5c15003469cb5110a8c8da593f06f5ae12e1"
+        }
+      }
+    },
+    "char_thief": {
+      "reference": "a-VOv3p0PFTB",
+      "sample_slot": "sample",
+      "sample_sha256": "1f89f588c59153ae5300ee007923b28f2920b09b4272f9d23ab81be02fd3b3df",
+      "style": "身手敏捷的黑市窃贼，轻声俏皮，带笑意",
+      "node": "a-OKqOM5emYC",
+      "task_id": "20261215134803136492737",
+      "sha256": "750551575041eb21da07377832c1706558a5b4d967d79f7de9b6ae1a35a46958",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 1.37,
+          "sha256": "8f3ad0470918a071eaecf7472012556e4db8ce19ef5387a52917cffe3004503b"
+        },
+        "select_2": {
+          "start": 2.18,
+          "end": 3.662,
+          "sha256": "02e226efbc93ecbbe453a900bf402124c249ba2f72426b9f6219b92c156285ff"
+        }
+      }
+    },
+    "char_imperial_friend": {
+      "reference": "a-sYRQhDbWg6",
+      "sample_slot": "sample",
+      "sample_sha256": "c1ebfaa6c8f31991d8ca3a2516416a03860ae87be59f3aa6c034f54c082838bf",
+      "style": "正直克制的帝国骑士，干脆坚定",
+      "node": "a-LAvSmD4eFi",
+      "task_id": "20261215134903944382737",
+      "sha256": "bf254a8c7ea1d8db6b918579cb6ff8acd4cb75e30aa818b884e731bea99ac87b",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 0.9,
+          "sha256": "7011588fdcae57b14f09d92a0526cfb034c696ce32258da55de207ec55424977"
+        },
+        "select_2": {
+          "start": 2.06,
+          "end": 3.263,
+          "sha256": "e2f4462f8214f9e0f0abc066254d085ea6369af38d95313e1f582ecef559a1bb"
+        }
+      }
+    },
+    "char_veteran_shieldbearer": {
+      "reference": "a-Zg1Dqvm4ep",
+      "sample_slot": "sample",
+      "sample_sha256": "7721c3b28bae16fbf1af430122fdf80a1aa9c139757804ab1b711efc267da1e0",
+      "style": "久经沙场的老兵，沉着厚重，令人安心",
+      "node": "a-cObH1oNDg1",
+      "task_id": "20261215135003625372737",
+      "sha256": "796bdfb7353e1a7ee4316b8376cd58125dc5b0061ac2edf8c53a2d40b6f58099",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 1.21,
+          "sha256": "1143593a6f178a4d17939bc91f61ba6e505fa6ff71266ef95eedb395c4128a54"
+        },
+        "select_2": {
+          "start": 2.14,
+          "end": 3.249,
+          "sha256": "9af9820e8a5809df1174df07d74d2b775a18a6c8cbbdac7bb35ade4a11ada055"
+        }
+      }
+    },
+    "char_hero_brother": {
+      "reference": "a-ogEC7MqzoK",
+      "sample_slot": "sample",
+      "sample_sha256": "602db947598e8a014f8cc9ebd2b200c537441324fc449f9e72daa9ec1e09bc2b",
+      "style": "冷峻骄傲的贵族骑士，语气从容自信",
+      "node": "a-aT6OSTKbtB",
+      "task_id": "20261215135103986992737",
+      "sha256": "d6bea276fe9dc1aa3f51faabb1196462fa8885383326551589b7273e4c32d72b",
+      "cuts": {
+        "select": {
+          "start": 0.0,
+          "end": 1.23,
+          "sha256": "df707d2779ba621e4d0e04bf46f12c66e6dd5eaa630ae35b71acd0a1dd898dfd"
+        },
+        "select_2": {
+          "start": 2.34,
+          "end": 3.58,
+          "sha256": "d0fd061afcead9db076a58d0f834c99a4e9529f81f4974b80d740a44ee7e573a"
+        }
+      }
+    }
+  }
+}

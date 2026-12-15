@@ -80,10 +80,14 @@ func _run() -> void:
 	var caster: Dictionary = battle.chapter.playerUnits[0]
 	battle._select_unit(caster)
 	var voice: AudioStreamPlayer = battle._sfx._action_voice
-	_check(voice.playing and voice.stream.resource_path.ends_with("/char_hero/understand.ogg"), "选中播放本人应答")
+	_check(voice.playing and voice.stream.resource_path.ends_with("/char_hero/select.ogg"), "选中播放本人应答")
 	voice.stop()
 	battle._select_unit(caster)
 	_check(not voice.playing, "重复选中不重播")
+	battle._select_unit(battle.chapter.playerUnits[1])
+	_check(voice.playing and voice.stream.resource_path.ends_with("/char_knight_officer/select.ogg"), "切换角色独立应答")
+	battle._select_unit(caster)
+	_check(voice.playing and voice.stream.resource_path.ends_with("/char_hero/select_2.ogg"), "再次选中轮换本人应答")
 	battle._on_cancel()
 	battle.turn_director.set_pref(caster.id, "anim_speed", 8.0)
 	_check(stage != null and not stage.is_enabled(), "真实战斗默认关闭沉浸舞台")

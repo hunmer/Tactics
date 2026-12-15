@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>战棋 · 日语出阵应答</title>
+<style>
+body{margin:3rem auto;padding:0 1rem;max-width:54rem;background:#151e25;color:#f5efdb;font:16px/1.6 system-ui}
+h1{font: bold 1.75rem serif;color:#ead09c}p{color:#afc1c3}
+section{border-top:1px solid #384749;display:grid;grid-template-columns:1fr 2fr 2fr;gap:.6rem;padding:.8rem 0;align-items:center}
+button{font:inherit;color:inherit;background:#23313d;border:1px solid #475960;border-radius:.35rem;padding:.55rem;cursor:pointer;text-align:left}
+button::before{content:'▶ ';color:#dbb975;font-size:.8rem}button:hover,button.active{background:#38505c;border-color:#dbb975}
+@media(max-width:620px){section{grid-template-columns:1fr}section b{margin-top:.4rem}}
+</style>
+<h1>战棋 · 日语出阵应答</h1>
+<p>点击台词试听。每次重新选中角色时，两句应答轮换播放。</p>
+<section><b>主角</b><button lang="ja" data-src="char_hero/select.ogg">僕が行く！</button><button lang="ja" data-src="char_hero/select_2.ogg">みんなを守る！</button></section>
+<section><b>主角挚友</b><button lang="ja" data-src="char_best_friend/select.ogg">任せとけ！</button><button lang="ja" data-src="char_best_friend/select_2.ogg">俺の番だな！</button></section>
+<section><b>精灵同伴</b><button lang="ja" data-src="char_elf_companion/select.ogg">私が行くわ。</button><button lang="ja" data-src="char_elf_companion/select_2.ogg">どこへ向かうの？</button></section>
+<section><b>骑士团副官</b><button lang="ja" data-src="char_knight_officer/select.ogg">了解！</button><button lang="ja" data-src="char_knight_officer/select_2.ogg">ご指示を！</button></section>
+<section><b>佣兵弓手</b><button lang="ja" data-src="char_mercenary/select.ogg">出番かい？</button><button lang="ja" data-src="char_mercenary/select_2.ogg">どいつを狙う？</button></section>
+<section><b>天马斥候</b><button lang="ja" data-src="char_pegasus/select.ogg">行きます！</button><button lang="ja" data-src="char_pegasus/select_2.ogg">次はどこ？</button></section>
+<section><b>随军司祭</b><button lang="ja" data-src="char_priest/select.ogg">お任せください。</button><button lang="ja" data-src="char_priest/select_2.ogg">誰を助けましょう？</button></section>
+<section><b>神权国圣座</b><button lang="ja" data-src="char_hierarch/select.ogg">導きましょう。</button><button lang="ja" data-src="char_hierarch/select_2.ogg">神の御心のままに。</button></section>
+<section><b>帝国君主</b><button lang="ja" data-src="char_emperor/select.ogg">余が出る。</button><button lang="ja" data-src="char_emperor/select_2.ogg">進軍せよ！</button></section>
+<section><b>烬民狂战士</b><button lang="ja" data-src="char_ash_berserker/select.ogg">俺に任せろ！</button><button lang="ja" data-src="char_ash_berserker/select_2.ogg">道を開けるぞ！</button></section>
+<section><b>年轻圣裁骑士</b><button lang="ja" data-src="char_young_crusader/select.ogg">参ります！</button><button lang="ja" data-src="char_young_crusader/select_2.ogg">誓いにかけて！</button></section>
+<section><b>黑市窃贼</b><button lang="ja" data-src="char_thief/select.ogg">お安い御用！</button><button lang="ja" data-src="char_thief/select_2.ogg">次はどこかな？</button></section>
+<section><b>帝国旧友</b><button lang="ja" data-src="char_imperial_friend/select.ogg">承知した。</button><button lang="ja" data-src="char_imperial_friend/select_2.ogg">先陣を切る！</button></section>
+<section><b>老将盾卫</b><button lang="ja" data-src="char_veteran_shieldbearer/select.ogg">ここは通さん！</button><button lang="ja" data-src="char_veteran_shieldbearer/select_2.ogg">わしが守る！</button></section>
+<section><b>主角兄长</b><button lang="ja" data-src="char_hero_brother/select.ogg">私に任せろ。</button><button lang="ja" data-src="char_hero_brother/select_2.ogg">さあ、行こうか。</button></section>
+<script>
+const voice = new Audio()
+const reset = () => document.querySelector('.active')?.classList.remove('active')
+voice.onended = reset
+voice.onerror = reset
+document.addEventListener('click', event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  reset()
+  button.classList.add('active')
+  voice.src = "../../../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/audio/voice/" + button.dataset.src
+  voice.play()
+})
+</script>
+</html>

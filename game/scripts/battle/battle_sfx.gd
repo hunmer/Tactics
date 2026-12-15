@@ -12,6 +12,7 @@
 ##
 ## 公开 API（battle.gd 调用）：
 ##   setup(grid)
+##   play_selection(unit)        # 角色选中时轮换两句出阵应答
 ##   play_strike(event)          # ActionAnim strike 相位出手音（BattleCameraKick 经回调触发）
 ##   play_impact(impact)         # impact 受击音（battle.gd _on_impact_presented 委托）
 ##   on_presentation_sound(cue)  # 结算演出 cue（battle.gd _on_presentation_sound 委托）
@@ -24,6 +25,7 @@ const VOICE_REGISTRY := "res://assets/audio/voice/voice_registry.json"
 
 var _voices: Dictionary = {}
 var _voice_cache: Dictionary = {}
+var _next_selection: Dictionary = {}
 var _action_voice: AudioStreamPlayer
 var _reaction_voice: AudioStreamPlayer
 var grid: GridSystem
@@ -54,10 +56,13 @@ func _voice_player(player_name: String) -> AudioStreamPlayer:
 	return player
 
 
-func _play_voice(player: AudioStreamPlayer, unit: Dictionary, slot: String) -> void:
+func _voice_id(unit: Dictionary) -> String:
 	var character := FreeCharacterSheet.character_for_unit(unit)
 	var entry := FreeCharacterSheet.character_entry(character)
-	var voice_id := str(entry.get("voice_id", character))
+	return str(entry.get("voice_id", character))
+
+
+func _play_voice(player: AudioStreamPlayer, voice_id: String, slot: String) -> void:
 	var path := str(_voices.get(voice_id, {}).get("voices", {}).get(slot, {}).get("path", ""))
 	if path.is_empty():
 		return
@@ -69,7 +74,10 @@ func _play_voice(player: AudioStreamPlayer, unit: Dictionary, slot: String) -> v
 
 
 func play_selection(unit: Dictionary) -> void:
-	_play_voice(_action_voice, unit, "understand")
+	var voice_id := _voice_id(unit)
+	var slot: String = _next_selection.get(voice_id, "select")
+	_play_voice(_action_voice, voice_id, slot)
+	_next_selection[voice_id] = "select_2" if slot == "select" else "select"
 
 
 ## 出手音：按事件动画/武器类型选拨剑/挥斧/突刺/放箭；法系由受击音覆盖。
@@ -87,7 +95,7 @@ func play_strike(event: Dictionary) -> void:
 		if not impact.get(&"hit", false) or impact.get(&"damage", 0) > 0 or event.get(&"kind") == &"normal":
 			slot = "attack"
 	if not slot.is_empty():
-		_play_voice(_action_voice, attacker, slot)
+		_play_voice(_action_voice, _voice_id(attacker), slot)
 	var anim := String(event.get(&"anim", &"slash"))
 	var cue := StringName()
 	if anim == "projectile:arrow":
@@ -110,11 +118,11 @@ func play_impact(impact: Dictionary) -> void:
 	# 图集只接管音效，角色语音仍按结算结果播放。
 	var target: Dictionary = grid.units.get(StringName(impact.get(&"target_id", &"")), {})
 	if impact.get(&"died", false):
-		_play_voice(_reaction_voice, target, "death")
+		_play_voice(_reaction_voice, _voice_id(target), "death")
 	elif not impact.get(&"hit", false) and impact.get(&"healing", 0) == 0:
-		_play_voice(_reaction_voice, target, "dodge")
+		_play_voice(_reaction_voice, _voice_id(target), "dodge")
 	elif impact.get(&"damage", 0) > 0:
-		_play_voice(_reaction_voice, target, "hurt")
+		_play_voice(_reaction_voice, _voice_id(target), "hurt")
 	if impact.get(&"has_pixel_audio", false):
 		return
 	if int(impact.get(&"healing", 0)) > 0:

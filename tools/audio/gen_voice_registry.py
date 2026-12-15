@@ -20,14 +20,15 @@ def main():
         reader = csv.DictReader(source, delimiter="\t")
         order = reader.fieldnames[1:]
         lines = {row["id"]: row for row in reader}
-    with LINES.with_name("reactions.tsv").open(encoding="utf-8") as source:
-        reader = csv.DictReader(source, delimiter="\t")
-        extra = reader.fieldnames[1:]
-        if set(order).intersection(extra):
-            raise ValueError("新增语音槽与已有语音重复")
-        order.extend(extra)
-        for row in reader:
-            lines[row["id"]].update(row)
+    for table in ("reactions.tsv", "selection.tsv"):
+        with LINES.with_name(table).open(encoding="utf-8") as source:
+            reader = csv.DictReader(source, delimiter="\t")
+            extra = reader.fieldnames[1:]
+            if set(order).intersection(extra):
+                raise ValueError("新增语音槽与已有语音重复")
+            order.extend(extra)
+            for row in reader:
+                lines[row["id"]].update(row)
     entries = {}
     for character_id, character in cast.items():
         if not character.get("class_id"):
