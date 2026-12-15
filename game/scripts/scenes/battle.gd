@@ -1914,6 +1914,7 @@ func _select_unit(u: Dictionary) -> void:
 	mode = Mode.UNIT_SELECTED
 	if selection_changed:
 		Sfx.play(&"ui_select")
+		_sfx.play_selection(u)
 	var res: Dictionary = BattleThreatDataScript.unit_ranges(grid, u)
 	current_move_range = res.moveRange
 	current_attack_tiles = res.attackTiles

@@ -78,6 +78,13 @@ func _run() -> void:
 	var stage = battle._immersive_stage
 	var camera: Camera3D = battle.board.camera
 	var caster: Dictionary = battle.chapter.playerUnits[0]
+	battle._select_unit(caster)
+	var voice: AudioStreamPlayer = battle._sfx._action_voice
+	_check(voice.playing and voice.stream.resource_path.ends_with("/char_hero/understand.ogg"), "选中播放本人应答")
+	voice.stop()
+	battle._select_unit(caster)
+	_check(not voice.playing, "重复选中不重播")
+	battle._on_cancel()
 	battle.turn_director.set_pref(caster.id, "anim_speed", 8.0)
 	_check(stage != null and not stage.is_enabled(), "真实战斗默认关闭沉浸舞台")
 	_check(not battle.battle_ui.immersive_toggle.button_pressed, "默认开关未按下")
@@ -171,6 +178,8 @@ func _run() -> void:
 	_reset_unit(bd_caster, 999)
 	_reset_unit(bd_defender, 999)
 	await backdrop_battle._resolve_combat_async(bd_caster, bd_defender)
+	_check(backdrop_battle._sfx._action_voice.stream != null, "沉浸对战播放出手语音")
+	_check(backdrop_battle._sfx._reaction_voice.stream != null, "沉浸对战播放目标反应")
 	_check(bd_finished.size() == 1, "背景舞台演出恰完成一次")
 	var bd_backdrop = backdrop_stage._backdrop
 	_check(bd_backdrop != null and bd_backdrop._selected_index == 2, "演出后背景已实例化且选中松林空地")
@@ -261,6 +270,17 @@ func _check_board_fx(battle, caster: Dictionary, defender: Dictionary) -> void:
 			battle.call_deferred("_skip_action_presentation")
 	anim.pixel_player.cue_reached.connect(on_cue)
 	await anim.play(event, 8.0)
+	var action: AudioStreamPlayer = battle._sfx._action_voice
+	var reaction: AudioStreamPlayer = battle._sfx._reaction_voice
+	_check(action.stream != null and action.stream.resource_path.ends_with("/char_hero/attack.ogg"), "地图攻击播放出手者语音")
+	_check(reaction.stream != null and reaction.stream.resource_path.ends_with("/char_ash_berserker/hurt.ogg"), "地图技能按目标职业播放受伤语音")
+	hits[0].critical = true
+	battle._sfx.play_strike(event)
+	_check(action.playing and action.stream.resource_path.ends_with("/char_hero/critical.ogg"), "暴击替代普通出手")
+	battle._sfx.play_impact({target_id = caster.id, hit = false, has_pixel_audio = true})
+	_check(reaction.playing and reaction.stream.resource_path.ends_with("/char_hero/dodge.ogg"), "图集音效不屏蔽闪避")
+	battle._sfx.play_impact({target_id = caster.id, hit = true, died = true, damage = 9, has_pixel_audio = true})
+	_check(reaction.playing and reaction.stream.resource_path.ends_with("/char_hero/death.ogg"), "阵亡优先于受伤")
 	anim.pixel_player.cue_reached.disconnect(on_cue)
 	anim.pixel_player.fx_spawned.disconnect(check_scale)
 	_check(seen == [true, false], "范围命中每目标一份图集，只播放一次音轨")

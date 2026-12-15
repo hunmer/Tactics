@@ -19,6 +19,13 @@
 class_name BattleSfx
 extends Node
 
+const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
+const VOICE_REGISTRY := "res://assets/audio/voice/voice_registry.json"
+
+var _voices: Dictionary = {}
+var _voice_cache: Dictionary = {}
+var _action_voice: AudioStreamPlayer
+var _reaction_voice: AudioStreamPlayer
 var grid: GridSystem
 var audio_player: AudioStreamPlayer = null
 var sound_cache: Dictionary = {}
@@ -30,16 +37,62 @@ func setup(p_grid: GridSystem) -> void:
 	audio_player.bus = &"Effects"
 	audio_player.name = "PresentationAudio"
 	add_child(audio_player)
+	# 受击帧可能早于出手台词结束，双方分轨播放。
+	_action_voice = _voice_player("ActionVoice")
+	_reaction_voice = _voice_player("ReactionVoice")
+	if FileAccess.file_exists(VOICE_REGISTRY):
+		var registry: Variant = JSON.parse_string(FileAccess.get_file_as_string(VOICE_REGISTRY))
+		if registry is Dictionary and registry.get("characters") is Dictionary:
+			_voices = registry["characters"]
+
+
+func _voice_player(player_name: String) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.name = player_name
+	player.bus = &"Effects"
+	add_child(player)
+	return player
+
+
+func _play_voice(player: AudioStreamPlayer, unit: Dictionary, slot: String) -> void:
+	var character := FreeCharacterSheet.character_for_unit(unit)
+	var entry := FreeCharacterSheet.character_entry(character)
+	var voice_id := str(entry.get("voice_id", character))
+	var path := str(_voices.get(voice_id, {}).get("voices", {}).get(slot, {}).get("path", ""))
+	if path.is_empty():
+		return
+	if not _voice_cache.has(path):
+		_voice_cache[path] = Resolver.load_audio(path)
+	if _voice_cache[path] != null:
+		player.stream = _voice_cache[path]
+		player.play()
+
+
+func play_selection(unit: Dictionary) -> void:
+	_play_voice(_action_voice, unit, "understand")
 
 
 ## 出手音：按事件动画/武器类型选拨剑/挥斧/突刺/放箭；法系由受击音覆盖。
 func play_strike(event: Dictionary) -> void:
+	var attacker_id := StringName(event.get(&"attacker_id", &""))
+	var attacker: Dictionary = grid.units.get(attacker_id, {})
+	# 地图模式一次出手包含反击；只按当前出手者判定暴击，跳过治疗和增益。
+	var slot := ""
+	for impact in event.get(&"impacts", []):
+		if impact.get(&"source_id") != attacker_id:
+			continue
+		if impact.get(&"critical", false):
+			slot = "critical"
+			break
+		if not impact.get(&"hit", false) or impact.get(&"damage", 0) > 0 or event.get(&"kind") == &"normal":
+			slot = "attack"
+	if not slot.is_empty():
+		_play_voice(_action_voice, attacker, slot)
 	var anim := String(event.get(&"anim", &"slash"))
 	var cue := StringName()
 	if anim == "projectile:arrow":
 		cue = &"bow_release"
 	elif anim == "slash":
-		var attacker: Dictionary = grid.units.get(StringName(event.get(&"attacker_id", &"")), {})
 		var weapon_type := StringName(WeaponData.unit_weapon(attacker).get(&"type", &"sword"))
 		match weapon_type:
 			&"axe":
@@ -54,6 +107,14 @@ func play_strike(event: Dictionary) -> void:
 
 ## 受击/闪避/治疗/死亡/暴击/低血量警报音；素材缺失时 Sfx 内部静默。
 func play_impact(impact: Dictionary) -> void:
+	# 图集只接管音效，角色语音仍按结算结果播放。
+	var target: Dictionary = grid.units.get(StringName(impact.get(&"target_id", &"")), {})
+	if impact.get(&"died", false):
+		_play_voice(_reaction_voice, target, "death")
+	elif not impact.get(&"hit", false) and impact.get(&"healing", 0) == 0:
+		_play_voice(_reaction_voice, target, "dodge")
+	elif impact.get(&"damage", 0) > 0:
+		_play_voice(_reaction_voice, target, "hurt")
 	if impact.get(&"has_pixel_audio", false):
 		return
 	if int(impact.get(&"healing", 0)) > 0:
