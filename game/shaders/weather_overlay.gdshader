@@ -4,6 +4,7 @@ render_mode unshaded, blend_premul_alpha;
 // 这里只处理全屏色调。雨雪由 battle_weather.gdshader 在世界空间绘制。
 uniform float rain_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float snow_amount : hint_range(0.0, 1.0) = 0.0;
+uniform vec2 lightning; // 落雷横坐标、闪光强度
 
 void fragment() {
 	float vignette = smoothstep(0.24, 0.82, length(UV - vec2(0.5)));
@@ -26,5 +27,10 @@ void fragment() {
 		+ premultiplied_rgb * (1.0 - snow_atmosphere);
 	alpha = snow_atmosphere + alpha * (1.0 - snow_atmosphere);
 
+	if (lightning.y > 0.0) {
+		vec2 offset = UV - vec2(lightning.x, 0.0);
+		float spill = lightning.y * (0.055 + 0.25 * max(0.0, 1.0 - dot(offset, offset) * 1.45));
+		premultiplied_rgb += vec3(0.71, 0.85, 1.0) * spill;
+	}
 	COLOR = vec4(premultiplied_rgb, alpha);
 }

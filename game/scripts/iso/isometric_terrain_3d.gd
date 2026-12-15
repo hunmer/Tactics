@@ -806,6 +806,9 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 	var key := "%d:%s:%s:%d:%s" % [atlas.get_instance_id(), str(region), str(display_scale), normal_texture.get_instance_id() if normal_texture != null else 0, str(lit)]
 	if atmosphere != null and block.get("building", false):
 		key += ":building"
+	var roof := atmosphere != null and bool(block.get("building", false)) and not block.has("tree_root") and not block.has("alpha_shadow")
+	if roof:
+		key += ":roof"
 	if atmosphere != null and block.get("torch", false):
 		key += ":brazier"
 	if block.has("canopy"):
@@ -817,6 +820,7 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 			"canopy": block.get("canopy", block.get("plant_wind")),
 			"casts_tree_shadow": block.has("canopy") and not block.has("tree_root"),
 			"torch": block.get("torch", false),
+			"roof": roof,
 			"atlas": atlas,
 			"normal_texture": normal_texture,
 			"lit": lit,
@@ -878,8 +882,12 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 		return
 	var quad := QuadMesh.new()
 	quad.size = (group["region"] as Rect2).size * float(group.get("display_scale", 1.0)) / IsoProjection.TILE_PIXELS
-	var material := _prop_material(group["atlas"], group["region"], group["lit"], group.get("normal_texture", null))
-	quad.material = group.get("canopy") if group.get("canopy") != null else material
+	if group.roof:
+		quad.material = atmosphere.roof(group.metas[0].texture, group.normal_texture)
+	elif group.get("canopy") != null:
+		quad.material = group.canopy
+	else:
+		quad.material = _prop_material(group["atlas"], group["region"], group["lit"], group.get("normal_texture", null))
 	# 仅加权树冠需要内部顶点；同批次的树木共享一张 16×16 网格。
 	if group.get("canopy") != null and group.canopy.get_shader_parameter("rig") != 0:
 		quad.subdivide_width = 15
@@ -916,6 +924,8 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 			"hidden": false,
 		}
 		var cell: Vector2i = cells[index]
+		if group.roof:
+			entry["roof_normal"] = group.normal_texture
 		if multimesh.use_custom_data:
 			atmosphere.register_grass_prop(cell, multimesh, index, meta.anchor)
 		if not _prop_instances.has(cell):
@@ -949,6 +959,8 @@ func _make_prop_proxy(entry: Dictionary) -> Sprite3D:
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sprite.modulate = entry["tint"]
+	if entry.has("roof_normal"):
+		sprite.material_override = atmosphere.roof(entry.texture, entry.roof_normal, true)
 	return sprite
 
 

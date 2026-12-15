@@ -42,6 +42,21 @@
       "bytes": 253101
     },
     {
+      "path": "audio/ambience/amb_weather_rain.ogg",
+      "sha256": "f2a3c5a07b0c3d264dd5cb654843ec53cac3d8757d954c98a89336263bcb6c0d",
+      "bytes": 85808
+    },
+    {
+      "path": "audio/ambience/amb_weather_thunder.ogg",
+      "sha256": "9a6e57a370704ca0b5b6f70d7f1990833883f3b5c02cf2a20027d166d72cd832",
+      "bytes": 36167
+    },
+    {
+      "path": "audio/ambience/amb_weather_winter.ogg",
+      "sha256": "6982fd81d1f5cbbb96eb28f1ca7ce42c27ea603f332797bdaecdbaef70bc3f14",
+      "bytes": 83770
+    },
+    {
       "path": "audio/bgm/bgm_battle_boss.mp3",
       "sha256": "3779448732894affcb2c9910ab6efc2eec3c990d8601a1c29441f1a6d2f477f9",
       "bytes": 3635244

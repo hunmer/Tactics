@@ -3,6 +3,8 @@ render_mode unshaded;
 uniform int landscape = 0;
 uniform float night;
 uniform float overcast;
+uniform float snow_cover;
+uniform vec2 lightning;
 uniform vec2 view_offset;
 
 float hash1(float n) {
@@ -43,7 +45,9 @@ vec3 rooftops(vec3 behind, float x, float y, float k) {
 	vec3 wall = mix(vec3(0.58,0.43,0.35), vec3(0.055,0.08,0.15), night);
 	wall *= (0.78 + 0.24*seed) * (1.-0.22*k);
 	if (y < eave) {
-		return wall * (fract(u) < 0.5 ? vec3(1.07,0.78,0.76) : vec3(0.57,0.53,0.68));
+		vec3 tile = wall * (fract(u) < 0.5 ? vec3(1.07,0.78,0.76) : vec3(0.57,0.53,0.68));
+		vec3 frost = mix(vec3(0.79,0.88,0.96), vec3(0.18,0.24,0.38), night);
+		return mix(tile, frost * (1.0 - 0.17 * k), smoothstep(0.05, 1.0, snow_cover));
 	}
 	vec2 window = vec2(fract(u*4.),fract((y-eave)*32.));
 	if (y < sill+0.09 && abs(window.x-0.5)<0.18 && abs(window.y-0.5)<0.22) {
@@ -68,16 +72,21 @@ void fragment() {
 		haze = mix(vec3(0.91,0.96,1.),vec3(0.31,0.49,0.67),night);
 		sky = mix(vec3(0.29,0.52,0.75),vec3(0.03,0.09,0.23),night);
 	}
+	haze = mix(haze, mix(vec3(0.69,0.79,0.89),vec3(0.18,0.25,0.40),night), overcast);
+	sky *= 1.0 - 0.38 * overcast;
 	vec3 c = mix(sky, haze, smoothstep(-0.09,0.31,y));
 	float stars = step(0.998, hash1(floor(uv.x*320.) + floor(y*320.)*719.));
-	c += vec3(0.63,0.78,1.) * stars * night * (1.-smoothstep(0.07,0.28,y));
+	float clear = 1.0 - overcast;
+	c += vec3(0.63,0.78,1.) * stars * night * (1.-smoothstep(0.07,0.28,y)) * clear;
 	vec2 sun = uv - vec2(ratio*0.19 - view_offset.x*0.09,0.155+view_offset.y);
 	float d = length(sun);
 	vec3 glow = mix(vec3(1.,0.69,0.30),vec3(0.29,0.52,0.9),night);
-	c += glow * (0.55 - 0.34*night) * exp(-d*10.);
-	c = mix(c,mix(vec3(1.,0.99,0.81),vec3(0.82,0.96,1.),night),1.0-step(0.037,d));
+	c += glow * (0.55 - 0.34*night) * exp(-d*10.) * clear;
+	c = mix(c,mix(vec3(1.,0.99,0.81),vec3(0.82,0.96,1.),night),(1.0-step(0.037,d))*clear*clear);
 	float cloud_x = x * 4. - TIME * 0.024;
 	float cloud = noise1(cloud_x) + 0.3 * noise1(cloud_x*5.) + 0.12 * noise1(cloud_x*19.);
+	float bank = floor(smoothstep(0.0, 0.11, cloud * 0.085 + 0.11 - y) * 5.0) * 0.2;
+	c *= 1.0 - 0.32 * bank * overcast;
 	float streaks = abs(y - 0.155 + 0.022 * sin(x*9.) + 0.035 * noise1(y*140.));
 	float wisps = step(streaks, (cloud-0.4)*0.08);
 	c = mix(c, haze, wisps * 0.43 * smoothstep(0.025,0.10,d));
@@ -141,5 +150,19 @@ void fragment() {
 	float shade = smoothstep(0.24,1.,uv.y);
 	c = mix(c, vec3(0.035,0.075,0.12), shade * 0.54);
 	c = mix(c, mix(c,vec3(dot(c,vec3(0.28,0.57,0.15))),0.60)*0.77,overcast);
+	// 远山截住闪电，分叉固定在同一组像素上，衰减过程中不跳动。
+	if (lightning.y > 0.0 && y < far_line) {
+		float seed = lightning.x * 113.0;
+		float dx = uv.x - lightning.x * ratio;
+		float arc = (noise1(uv.y * 22.0 + seed) - 0.5) * 0.054
+			+ (noise1(uv.y * 84.0 + seed) - 0.5) * 0.018 - 0.13 * uv.y;
+		float gap = abs(dx - arc);
+		float fork = uv.y - 0.09;
+		if (fork > 0.0 && fork < 0.11) {
+			gap = min(gap, abs(dx - arc - fork * 0.68) + fork * 0.015);
+		}
+		float bolt = 1.0 - smoothstep(0.001, 0.0045, gap);
+		c += vec3(0.76, 0.86, 1.0) * lightning.y * (bolt + 0.39 / (1.0 + 65.0 * gap));
+	}
 	COLOR = vec4(c,1.);
 }

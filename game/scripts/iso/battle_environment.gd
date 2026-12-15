@@ -12,6 +12,10 @@ func advance(delta: float) -> void:
 	elapsed += delta
 	if weather != "clear" or snow_cover > 0.0:
 		_advance_weather(delta)
+	if weather_audio != null and (weather != "clear" or weather_audio.active):
+		weather_audio.advance(weather, intensity, delta)
+	if weather == "rain":
+		_advance_lightning(delta)
 	var target := 1.0 - smoothstep(0.0, 0.6, snow_cover) if weather == "rain" else 0.0
 	if wetness != target:
 		wetness = move_toward(wetness, target, delta / (2.0 if target > 0.0 else 6.0))
@@ -323,6 +327,26 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 
 
 var grounds := {}
+var roofs := {}
+
+
+## 四向建筑每帧共用一份材质。法线可能是整张图集中的一个方向。
+func roof(frame: Texture2D, normal: Texture2D, fading := false) -> ShaderMaterial:
+	var key := [frame, normal, fading]
+	if not roofs.has(key):
+		var material := ShaderMaterial.new()
+		material.shader = preload("res://shaders/battle_roof_fade.gdshader") if fading else preload("res://shaders/battle_roof.gdshader")
+		material.set_shader_parameter("facade", frame)
+		material.set_shader_parameter("snow_cover", snow_cover)
+		if normal is AtlasTexture:
+			var size: Vector2 = normal.atlas.get_size()
+			var rect: Rect2 = normal.region
+			material.set_shader_parameter("normal_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y) / Vector4(size.x, size.y, size.x, size.y))
+			normal = normal.atlas
+		material.set_shader_parameter("lit", normal != null)
+		material.set_shader_parameter("normals", normal)
+		roofs[key] = material
+	return roofs[key]
 
 
 func ground(texture: Texture2D) -> ShaderMaterial:
@@ -452,6 +476,40 @@ var _grid_size := Vector2i.ZERO
 var _snow_mask: ImageTexture
 var drops: Array[Vector3] = []
 var _puddle_heights := {}
+const WeatherAudio = preload("res://scripts/iso/battle_weather_audio.gd")
+var weather_audio: WeatherAudio
+var _flash := Vector2.ZERO
+
+
+## 只有已接管的战场发声，预建候选与独立演出视口保持静音。
+func enable_weather_audio() -> void:
+	if weather_audio == null:
+		weather_audio = WeatherAudio.new()
+		add_child(weather_audio)
+
+
+func _set_flash(value: Vector2) -> void:
+	_flash = value
+	weather_material.set_shader_parameter("lightning", value)
+	valley.set_shader_parameter("lightning", value)
+	if layers.has("Puddles"):
+		layers.Puddles.material_override.set_shader_parameter("flash", value.y)
+
+
+## 每两波阵雨只在一处强降雨峰值附近闪一次。按时间跨点触发，重建不重播。
+func _advance_lightning(delta: float) -> void:
+	const PERIOD := 2.0 * TAU / 0.62
+	var cycle := floorf(_weather_age / PERIOD)
+	var distance := fposmod(0.27 + cycle * 0.618, 1.0)
+	var age := _weather_age - cycle * PERIOD - (3.9 + distance * 2.0)
+	if age >= 0.0 and age < 0.54:
+		var fade := 1.0 - smoothstep(0.02, 0.54, age)
+		_set_flash(Vector2(0.14 + 0.72 * fposmod(0.83 + cycle * 0.39, 1.0), fade * fade))
+	elif _flash.y > 0.0:
+		_set_flash(Vector2.ZERO)
+	var delay := 0.8 + 1.25 * distance
+	if weather_audio != null and age >= delay and age - delta < delay:
+		weather_audio.roll(distance)
 
 
 ## 每格仍只有一个实例。三张小面片合为一个表面，UV2.x 区分远、中、近层。
@@ -544,6 +602,9 @@ func _sync_snow() -> void:
 			grounds[texture].set_shader_parameter("snow_cover", snow_cover if _snow_mask != null else 0.0)
 	for texture in canopies:
 		canopies[texture].set_shader_parameter("snow_cover", snow_cover)
+	for key in roofs:
+		roofs[key].set_shader_parameter("snow_cover", snow_cover)
+	valley.set_shader_parameter("snow_cover", snow_cover)
 	if layers.has("Grass"):
 		layers.Grass.material_override.set_shader_parameter("snow_cover", snow_cover)
 
@@ -592,11 +653,14 @@ func _advance_weather(delta: float) -> void:
 func set_weather(mode: String) -> void:
 	var next := mode if mode in ["snow", "rain"] else "clear"
 	if next != weather:
+		if _flash.y > 0.0:
+			_set_flash(Vector2.ZERO)
 		weather = next
 		_weather_age = 0.0
 		_fall_time = 0.0
 		intensity = 0.0 if weather == "clear" else 0.32
 	if layers.has("Puddles"):
+		layers.Puddles.material_override.set_shader_parameter("flash", _flash.y)
 		if weather == "rain" or wetness > 0.0:
 			layers.Puddles.material_override.set_shader_parameter("basins", PuddleMap.texture())
 		layers.Puddles.material_override.set_shader_parameter("raining", weather == "rain")

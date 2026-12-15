@@ -322,6 +322,7 @@ func start_prebuilt() -> void:
 	battle_ui.visible = true
 	if not _save_notice.is_empty():
 		battle_ui.show_toast(_save_notice)
+	renderer.atmosphere.enable_weather_audio()
 	_apply_battle_bgm(String(chapter.get("bgm", "")))
 	# 候选成为现役战场：挂自己的热重载控制器（新监听基线 = 本次提交后的指纹）。
 	_setup_hot_reload()
@@ -737,6 +738,7 @@ func _setup_b2_render() -> void:
 	# 预建候选不接管全局音频（旧战场 BGM 仍在放；此刻换歌还会打架），
 	# start_prebuilt（旧局已释放）时才应用。
 	if not _prebuilt_mode:
+		renderer.atmosphere.enable_weather_audio()
 		_apply_battle_bgm(String(chapter.get("bgm", "")))
 	_sync_building_view()
 	# 单位 sprite 流水线模块（本函数为预览/完整两条路径共用段，模块在此就位；

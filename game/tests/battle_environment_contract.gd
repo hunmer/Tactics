@@ -193,6 +193,63 @@ func _check_storm(renderer: Node) -> void:
 	check(field.snow_cover == 0.0 and grass.get_shader_parameter("snow_cover") == 0.0, "消融完成恢复原地表")
 
 
+func _check_weather_audio(renderer: Node) -> void:
+	var field: Field = renderer.atmosphere
+	check(field.weather_audio == null, "独立地图不播放环境声")
+	field.enable_weather_audio()
+	var sound := field.weather_audio
+	check(sound.get_child_count() == 0, "晴天不加载天气音效")
+	field.set_weather("rain")
+	field.advance(0.4)
+	var quiet := sound.rain.volume_linear
+	field.advance(4.1)
+	check(sound.rain.playing and sound.rain.stream.loop and sound.rain.volume_linear > quiet, "雨势增强时循环声变响")
+	check(field._flash.y > 0.8 and not sound.thunder.playing, "先闪电、后雷声")
+	renderer.rebuild_all()
+	check(is_equal_approx(field.layers.Puddles.material_override.get_shader_parameter("flash"), field._flash.y), "重建保留水中闪光")
+	field.set_weather("snow")
+	check(field._flash == Vector2.ZERO and field.weather_material.get_shader_parameter("lightning") == Vector2.ZERO, "切雪立即撤销闪光")
+	field.advance(0.1)
+	check(sound.rain.playing and sound.winter.playing and sound.winter.stream.loop, "雨雪交叉淡化")
+	field.advance(1.5)
+	check(not sound.rain.playing and not sound.thunder.playing, "转雪取消待播雷声")
+	field.set_weather("rain")
+	field.advance(4.5)
+	field.set_weather("rain")
+	field.advance(0.7)
+	check(field._flash == Vector2.ZERO and not sound.thunder.playing, "闪光已退，雷声尚在传播")
+	field.advance(0.5)
+	check(sound.thunder.playing and not sound.thunder.stream.loop, "同天气重设不打断延迟雷声")
+	check(sound.get_child_count() == 3 and sound.rain.bus == &"Effects" and sound.winter.bus == &"Effects"
+		and sound.thunder.bus == &"Effects", "三路声音复用播放器且遵循音效设置")
+	field.set_weather("clear")
+	field.advance(2.0)
+	check(not sound.active and not sound.thunder.playing and not sound.rain.playing and not sound.winter.playing, "放晴后停播")
+
+
+func _check_roof(renderer: Node) -> void:
+	var field: Field = renderer.atmosphere
+	var terrain: Node = renderer._terrain_3d
+	var tower := Vector2i(3, 3)
+	var entry: Dictionary = terrain.get_prop_block_occlusion_data(tower)[0]
+	var roof: ShaderMaterial = entry.multimesh.mesh.material
+	var normal: Vector4 = roof.get_shader_parameter("normal_rect")
+	check(field.weather_audio != null and field.roofs.size() == 1, "主战场接入天气声音和建筑材质")
+	check(roof.get_shader_parameter("lit") and normal.z == 0.25, "单独采样瞭望塔当前朝向法线")
+	field.set_weather("snow")
+	field.advance(15.0)
+	terrain.set_prop_fade_hold(tower, 0.45)
+	var proxy: Sprite3D = terrain._prop_fades[tower].sprites[0]
+	check(roof.get_shader_parameter("snow_cover") == 1.0 and proxy.material_override.get_shader_parameter("snow_cover") == 1.0,
+		"瞭望塔遮挡淡化时保留积雪")
+	terrain.clear_prop_fade_hold(tower)
+	terrain.advance_prop_fades(1.0)
+	field.set_weather("clear")
+	field.advance(12.0)
+	check(roof.get_shader_parameter("snow_cover") == 0.0 and field.valley.get_shader_parameter("snow_cover") == 0.0,
+		"远景和屋顶同步融雪")
+
+
 func _run() -> void:
 	check(Field.choose_landscape({&"sand": 4}, 12, "") == "desert", "沙海阈值")
 	check(Field.choose_landscape({&"snow": 6, &"sand": 4}, 12, "") == "alpine", "雪地优先")
@@ -364,6 +421,7 @@ func _run() -> void:
 	_check_surface_steps(renderer)
 	_check_puddle_steps(renderer)
 	_check_storm(renderer)
+	_check_weather_audio(renderer)
 	renderer.free()
 	camera.free()
 	field.free()
@@ -378,9 +436,13 @@ func _run() -> void:
 	var screen := board_camera.unproject_position(pos)
 	check(terrain.pick_cell(screen, root.get_visible_rect().size) == cell, "测试图投影拾取")
 	check(terrain.atmosphere.layers.Cliffs.multimesh.instance_count == 56, "林间渡口完整外缘")
+	_check_roof(terrain)
 	var original_grass: Node = terrain.atmosphere.layers.Grass
 	board_camera.rotate_step(1, false)
 	demo.battle._sync_building_view()
+	terrain._terrain_3d.flush()
+	var rotated: Dictionary = terrain._terrain_3d.get_prop_block_occlusion_data(Vector2i(3, 3))[0]
+	check(rotated.multimesh.mesh.material.get_shader_parameter("normal_rect").x != 0.0, "转向后屋顶法线切至对应帧")
 	check(terrain.atmosphere.layers.Grass == original_grass, "转向只更新建筑，不重建草丛")
 	check(terrain.pick_cell(board_camera.unproject_position(pos), root.get_visible_rect().size) == cell, "转向后选格")
 	for theme in ["desert", "alpine", "town"]:

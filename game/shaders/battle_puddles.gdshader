@@ -8,6 +8,7 @@ uniform float wetness;
 uniform bool raining;
 uniform float intensity = 1.0;
 uniform float night;
+uniform float flash;
 uniform vec2 wind;
 varying vec2 ground;
 
@@ -91,6 +92,7 @@ void fragment() {
 	probe.xy += (vec2(wave * length(wind) * 0.45, 0.0) + ripple * 4.5) / VIEWPORT_SIZE;
 	vec3 sky = mix(vec3(0.65, 0.77, 0.84), vec3(0.16, 0.26, 0.42), night);
 	sky *= 0.81 + 0.27 * detail;
+	sky += vec3(0.32, 0.39, 0.49) * flash;
 	vec3 reflected = sky;
 	for (int i = 1; i <= STEPS; i++) {
 		probe += stride;
