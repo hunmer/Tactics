@@ -837,7 +837,7 @@ func _prop_for(cell: Vector2i, tile_type: StringName) -> Dictionary:
 
 
 func _apply_canopy(block: Dictionary, tree: String) -> void:
-	block["canopy"] = atmosphere.canopy(block.texture)
+	block["canopy"] = atmosphere.canopy(block.texture, tree)
 	block["shed_leaves"] = not tree.begins_with("snowy_pine")
 	if tree.get_basename() == "autumn_maple_tree":
 		block["maple_leaves"] = true

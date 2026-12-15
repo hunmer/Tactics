@@ -3,28 +3,88 @@ render_mode cull_disabled, specular_disabled;
 
 uniform sampler2D leaves : source_color, filter_nearest, repeat_disable;
 uniform vec2 wind;
+// 与 BattleEnvironment.TreeRig 同序，0 保留原有像素风动。
+uniform int rig = 0;
+uniform vec2 rest_size = vec2(1.0);
+
+// 在等比例坐标内混合关节旋转前后的位置，权重为零时完全跟随父骨。
+vec2 bend(vec2 p, float x, float y, float angle, float weight) {
+	float dx = p.x - x;
+	float dy = p.y - y;
+	float ca = cos(angle);
+	float sa = sin(angle);
+	return vec2(p.x + weight * ((ca - 1.0) * dx - sa * dy),
+	            p.y + weight * (sa * dx + (ca - 1.0) * dy));
+}
+
+// 从末端向根部复合局部变换。权重取自静止姿态，避免弯曲时绑定点漂移。
+vec2 skin(vec2 uv, float aspect, int kind, float t, float power, float drift) {
+	float x = (uv.x - 0.5) * aspect;
+	float y = uv.y;
+	vec2 p = vec2(x, y);
+	float gust = power * (0.78 * sin(t) + 0.22 * sin(1.86 * t)) + 0.42 * drift;
+	float delayed = power * sin(t - 0.55) + 0.35 * drift;
+	float side = smoothstep(-0.13, 0.13, x);
+	float spread = abs(uv.x - 0.5);
+	float trunk = smoothstep(0.19, 0.68, 1.0 - y);
+	if (kind == 1) {
+		// 秋枫左右侧枝在冠心交叠，枝梢滞后于主干。
+		float branch = smoothstep(0.06, 0.40, spread) * smoothstep(0.28, 0.53, 1.0 - y);
+		float arc = mix(sin(1.53 * t - 0.9), sin(1.53 * t + 0.5), side);
+		p = bend(p, 0.0, 0.46, 0.065 * power * arc, branch);
+		p = bend(p, 0.0, 0.60, 0.040 * delayed, smoothstep(0.40, 0.83, 1.0 - y));
+	} else if (kind == 2) {
+		// 柳条上、下两段依次摆动，避开中央树干与根部。
+		float strand = smoothstep(0.025, 0.29, spread) * smoothstep(0.12, 0.27, 1.0 - y);
+		float hinge = x * 0.82;
+		float trail = power * sin(1.38 * t - 1.30 + 6.0 * x);
+		p = bend(p, hinge, 0.47, -0.10 * trail, strand * smoothstep(0.43, 0.73, y));
+		p = bend(p, hinge, 0.21, -0.075 * delayed, strand * smoothstep(0.18, 0.49, y));
+	} else {
+		// 棕榈扇形羽叶绕冠心旋转，外侧叶尖另有一次弯折。
+		float fan = smoothstep(0.32, 0.62, 1.0 - y);
+		float tip = smoothstep(0.17, 0.46, spread);
+		float arc = power * mix(sin(1.7 * t - 0.8), sin(1.7 * t + 0.9), side);
+		p = bend(p, (side - 0.5) * 0.42 * aspect, 0.25, 0.13 * arc, fan * tip);
+		p = bend(p, 0.0, 0.27, 0.085 * delayed, fan);
+	}
+	p = bend(p, 0.0, 0.84, (kind == 3 ? 0.054 : 0.038) * gust, trunk);
+	return vec2(p.x / aspect + 0.5, p.y);
+}
 
 void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
+	if (rig != 0) {
+		float phase = dot(origin.xz, vec2(1.2, 0.72));
+		// 移动脉冲可叠加阵风，限制关节极角以免网格翻折。
+		vec2 breeze = wind * (1.25 / max(1.25, length(wind)));
+		float drift = dot(breeze, INV_VIEW_MATRIX[0].xz);
+		vec2 moved = skin(UV, rest_size.x / rest_size.y, rig, TIME * 1.7 - phase, length(breeze), drift);
+		VERTEX.xy += (moved - UV) * rest_size * vec2(1.0, -1.0);
+	}
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], vec4(origin, 1.0));
 	MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
 }
 
-void fragment() {
-	float phase = dot(NODE_POSITION_WORLD.xz, vec2(1.2, 0.72));
-	float sway = sin(TIME * 1.7 - phase) + 0.32 * sin(TIME * 3.9 + phase + UV.y * 17.0);
-	float tip = smoothstep(0.22, 0.9, 1.0 - UV.y);
-	float drift = dot(wind, INV_VIEW_MATRIX[0].xz);
-	vec2 uv = UV;
+vec2 pixel_wind(vec2 uv, float phase, float drift) {
+	float sway = sin(TIME * 1.7 - phase) + 0.32 * sin(TIME * 3.9 + phase + uv.y * 17.0);
+	float tip = smoothstep(0.22, 0.9, 1.0 - uv.y);
 	vec2 size = vec2(textureSize(leaves, 0));
 	vec2 offset = vec2(tip * (drift + length(wind) * sway) * 1.45, 0.0);
 	// 相邻叶簇错相颤动，树冠下缘衰减到零，静风时停止。
-	vec2 p = UV * size;
-	float flutter = min(length(wind), 1.25) * smoothstep(0.30, 0.68, 1.0 - UV.y);
+	vec2 p = uv * size;
+	float flutter = min(length(wind), 1.25) * smoothstep(0.30, 0.68, 1.0 - uv.y);
 	offset += flutter * vec2(
 		0.65 * sin(TIME * 6.2 + phase + p.x * 0.38 + p.y * 0.21),
 		0.58 * sin(TIME * 5.1 - phase - p.x * 0.25 + p.y * 0.43));
-	uv -= offset / size;
+	return uv - offset / size;
+}
+
+void fragment() {
+	vec2 uv = UV;
+	if (rig == 0) {
+		uv = pixel_wind(uv, dot(NODE_POSITION_WORLD.xz, vec2(1.2, 0.72)), dot(wind, INV_VIEW_MATRIX[0].xz));
+	}
 	if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) { discard; }
 	vec4 pixel = texture(leaves, uv) * COLOR;
 	ALBEDO = pixel.rgb;

@@ -2,6 +2,7 @@ extends SceneTree
 
 const Adapter = preload("res://scripts/assets/user_asset_visual_adapter.gd")
 const Renderer = preload("res://scripts/iso/battlefield_renderer.gd")
+const Rig = preload("res://scripts/iso/battle_environment.gd").TreeRig
 
 var failed := false
 
@@ -29,10 +30,26 @@ func _run() -> void:
 	check(not renderer._asset_block_for(cell, maple).has("canopy"), "编辑器保持静态")
 	renderer.enable_environment()
 	renderer.set_cell_asset(cell, "prop", maple)
-	renderer.setup(GridSystem.new(2, 1, [[&"plain", &"forest"]]))
+	renderer.set_cell_prop(Vector2i(2, 0), "res://tiles/trees/willow_tree.png")
+	renderer.set_cell_prop(Vector2i(3, 0), "res://tiles/trees/palm_tree_small.png")
+	renderer.set_cell_prop(Vector2i(4, 0), "res://tiles/trees/palm_tree_tall.png")
+	renderer.setup(GridSystem.new(5, 1, [[&"plain", &"forest", &"plain", &"plain", &"plain"]]))
 	var field := renderer.atmosphere
+	var rigs := []
+	for node in renderer._terrain_3d.find_children("*", "MultiMeshInstance3D", true, false):
+		var quad := node.multimesh.mesh as QuadMesh
+		if quad == null or not quad.material in field.canopies.values():
+			continue
+		var rig: int = quad.material.get_shader_parameter("rig")
+		rigs.append(rig)
+		var subdivisions := 0 if rig == Rig.NONE else 15
+		check(quad.subdivide_width == subdivisions and quad.subdivide_depth == subdivisions, "按需细分树冠")
+		if rig != Rig.NONE:
+			check(quad.material.get_shader_parameter("rest_size") == quad.size, "骨骼与网格尺寸一致")
+	rigs.sort()
+	check(rigs == [Rig.NONE, Rig.MAPLE, Rig.WILLOW, Rig.PALM, Rig.PALM], "三种骨架及普通树回退")
 	check(field.layers.MapleLeaves.multimesh.instance_count == 3, "秋枫三片错相落叶")
-	check(field.layers.Leaves.multimesh.instance_count == 1, "普通树不混入秋枫落叶")
+	check(field.layers.Leaves.multimesh.instance_count == 4, "普通树不混入秋枫落叶")
 	field.set_night(1.0)
 	var material: ShaderMaterial = field.layers.MapleLeaves.material_override
 	check(material.get_shader_parameter("maple") == true and material.get_shader_parameter("night") == 1.0, "枫叶夜间着色")

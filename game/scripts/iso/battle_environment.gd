@@ -37,11 +37,23 @@ func _init() -> void:
 	materials.append(brazier)
 
 
-func canopy(texture: Texture2D) -> ShaderMaterial:
+enum TreeRig { NONE, MAPLE, WILLOW, PALM }
+
+
+func canopy(texture: Texture2D, tree := "") -> ShaderMaterial:
 	if not canopies.has(texture):
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://shaders/battle_canopy.gdshader")
 		material.set_shader_parameter("leaves", texture)
+		material.set_shader_parameter("wind", wind)
+		var rig := TreeRig.NONE
+		match tree.get_basename():
+			"autumn_maple_tree": rig = TreeRig.MAPLE
+			"willow_tree": rig = TreeRig.WILLOW
+			"palm_tree_tall", "palm_tree_small": rig = TreeRig.PALM
+		material.set_shader_parameter("rig", rig)
+		if rig != TreeRig.NONE:
+			material.set_shader_parameter("rest_size", texture.get_size() / Iso.TILE_PIXELS)
 		canopies[texture] = material
 		materials.append(material)
 	return canopies[texture]

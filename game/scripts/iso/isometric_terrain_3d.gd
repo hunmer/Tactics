@@ -878,6 +878,10 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 	quad.size = (group["region"] as Rect2).size * float(group.get("display_scale", 1.0)) / IsoProjection.TILE_PIXELS
 	var material := _prop_material(group["atlas"], group["region"], group["lit"], group.get("normal_texture", null))
 	quad.material = group.get("canopy") if group.get("canopy") != null else material
+	# 仅加权树冠需要内部顶点；同批次的树木共享一张 16×16 网格。
+	if group.get("canopy") != null and group.canopy.get_shader_parameter("rig") != 0:
+		quad.subdivide_width = 15
+		quad.subdivide_depth = 15
 	if group.torch and atmosphere != null:
 		quad.material = atmosphere.brazier
 	var multimesh := MultiMesh.new()
