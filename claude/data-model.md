@@ -8,8 +8,14 @@
 - **chapter / 战场 JSON**（battlefield_loader.gd 唯一权威校验）：地形网格 + 双方布阵 + 声明式 `victory`（rout/defend_turns/seize）+ `reinforcements`（按回合波次）+ 可选 `block_layout`（带显式布局的图地形类型由布局生成）。schema 网页侧对偶实现 `game-archive/shared/battlefield.mjs`（改字段两边同步）。
 - **建筑**（building_layout.gd / building_interior.gd / block_layout.gd）：4:1 四方向 sheet（direction_mode=four_directions）、footprint 1..8、占用格由素材派生（奇数旋转交换 w/h）；`BuildingLayout` 是占用/重叠唯一校验实现；recipe.json 契约固化 `docs/building_assets.md`。
 - **装备**（equipment.gd，EquipmentDataScript 全静态单一权威）：catalog/can_equip/stat_bonus/capacity/equip/unequip/normalize；**双口径**：战斗 buff 加成 = base+stat_bonus；HP/MP 容量 = base+装备（不含 buff）。
-- **图标**（skill_icons '01'..'53' / item_icons '01'..'08' / equipment_icons '01'..'11' / status_icons 由 buff 属性推导）：稳定 ID→显式路径映射 + 缓存 + DEFAULT 兜底，**永不重排**。
+- **技能池**：内置 `data/skills.json`（8 技能：fireball/smite/heal/guard/weaken/haste 等，`defaultSkill` 回退）；技能池扩容（A 批 20 + B 批 32）经 game-archive `tools/battle-skill-expansion` 在档案侧扩展（`docs/battle_skill_expansion.md`，shared/battle_skill + skill_area schema）。图标（skill_icons '01'..'53' / item_icons '01'..'08' / equipment_icons '01'..'11' / status_icons 由 buff 属性推导）：稳定 ID→显式路径映射 + 缓存 + DEFAULT 兜底，**永不重排**；skill_icons 图标文件已迁 `.webp`（shared/skill_icons.mjs）。
 - **增援**（reinforcement_spawner.gd）：battle.gd 与无头自动化/契约测试共用；未到点增援并入敌存活集合防提前判胜。
+
+## 章回剧情（scripts/story/）
+
+- **captions 幕/lines 格式**（与 studio_dialogue 的 graph nodes 格式并行）：story_captions 解析，story_captions_overlay 复用 SRPG 对话视图播幕；四类钩子 pre_battle/turn_start/boss_engage/battle_won。
+- **绑定表 `data/story_bindings.json`**：campaign_level_id > chapter.id 匹配；captions **不进 release 清单**，游戏侧显式绑定。
+- **幕标记 sidecar**：`<存档stem>.story.json`（story_progress 幂等落盘，不改 campaign_profile_codec）；播幕期间 battle 状态机 mode=ANIMATING 锁输入。
 
 ## 冒险档案（scripts/campaign/）
 
@@ -26,13 +32,16 @@
 - **本地同步**：studio_local_sync 直挂本机数据根（默认根有数据即免手动「本地同步」）。
 - **seed 内容**：seed_content_resolver(+pack) 解析 `game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/`（内置「战旗内容」档案，UUID `2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a`；素材 ID/存档关联/地图版本不因迁移改变——docs/asset_entity_migration.md）。
 - **对话**：studio_dialogue + `data/dialogue/*.json`（demo_intro.json 起步）；schema 见 `game-archive/shared/dialogue.mjs`；战斗内表现 studio_dialogue_overlay。
+- **内容 SDK（manifest v2）**：addons/game_content_sdk——v2 清单（纯逻辑校验+路径安全）+ RSA PKCS#1 v1.5 SHA-256 签名（纯 GDScript Montgomery 模幂）+ 盘上布局 `blobs/<sha256>` + `projects/.../registry.json`（登记表为唯一权威）；`studio_legacy_gate` 按项目在 SDK 与 legacy 间切换，两通道数字结果一致（`docs/studio_legacy_gate.md`、验收 `docs/content_sdk_acceptance.md`）。
+- **live 热重载状态**：`user://studio_projects.cfg [development] battle_hot_reload` 开关；live_watcher 清单代次（SDK manifest_watcher：SHA-256 字节指纹轮询）→ prepare/commit_live_reload 原子换出征态（旧战场标 superseded 不写回存档）。
 
 ## game-archive 服务端模型
 
 - **档案（project）**：UUID 隔离，同名可并存；数据库 = 单个 `projects.json`（STUDIO_DATABASE 可覆盖路径）。
 - **地图草稿/关卡**：`projects/<projectId>/maps|levels/`（STUDIO_MAPS_ROOT 可覆盖共同根）；URL 即路由（project/map/view 参数，浏览器前进后退导航）；版本冲突可重载服务器版或另存新草稿。
 - **媒体库/资源树/发布**：releases.mjs 不可变 manifest + blob；media-library / resource-tree / trash（回收站）/ generations。
-- **共享 schema**（shared/*.mjs）：battlefield / block_layout / dialogue / stages / storyGraph / terrainColors / aiBatch / paging，全部带 .d.mts 与 .test.mjs。
+- **共享 schema**（shared/*.mjs，14 模块）：battlefield / block_layout / dialogue / stages / storyGraph / terrainColors / aiBatch / paging / battle_skill / skill_area / weapon / pixel_effect / footprint / skill_icons，全部带 .d.mts 与 .test.mjs。
+- **内容发布协议**：content_publish（content_keys + content_routes + `cli/content-publish`）——release 之外的内容分发通道。
 - **插件**：`plugin.json`（apiVersion:1/id/label/entry）+ iframe 隔离 + projectId 参数；公共目录 `plugins/<id>/`；`srpg-map` 为内置战旗地图编辑器。
 
 ## 表现层数据
@@ -40,4 +49,8 @@
 - **SRPG HUD 模型**：srpg_battle_adapter 把 TurnManager/GridSystem/chapter/权威 preview 翻译成 ui/srpg 消费的 Dictionary（只读，行动序保持 turn.units 原顺序）。
 - **渲染**：等距方块柱（water h1 / plain・forest・village h2 / fort h3 / wall h4 / mountain h5）；地形材质表 config/battlefield_materials.json；4 正交视角（SUPPORTED_ANGLES）。
 - **用户素材**：HTTP 源清单 → blob 导入 `user://custom_assets/`，sha 去重幂等（user_asset_service / user_asset_visual_adapter）。
+- **pixelfx 命中特效**（2026-12-15）：game-archive `tools/pixelfx-*` 烘焙图集（shared/pixel_effect schema）→ Godot pixel_effect_library 读取 → battle/pixel_fx_player 播放（skill/effect 两类）；cues 与技能时间轴对齐（`docs/lumina_effects.md`）。
+- **角色语音**（接入中）：`assets/audio/voice/voice_registry.json`（seed-audio-1.5 日语，16 情绪槽位）+ battle_sfx 双轨 `_action_voice`/`_reaction_voice`（selection/understand、strike/critical、impact/death/dodge/hurt）；`.ogg` 音频文件尚未全部落盘。
+- **武器贴装**：iso/weapon_visual 像素空间装备覆盖层（不动战斗数值/源图集/法线贴图）。
+- **风场**：iso/battle_environment 一战一场（BattleStage 参数化舞台 + 14 个 battle_*.gdshader 环境特效）。
 - **旧世界引擎模型（CellContext/群落/确定性生态 RNG）已随世界子系统删除**——历史契约见 git 历史与 docs/testing_baseline 存档；现存 `scripts/world/terrain_material_parser(_registry).gd` 仅供 studio 地形导出链路使用。

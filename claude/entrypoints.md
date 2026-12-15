@@ -12,7 +12,7 @@
 
 F5 直跳最近场景；`scripts/scenes/startup_config.gd` 消费。带参运行：`scripts/core/cmd_args.gd` 解析 `--key / --key=value / --no-key`（如 `--battlefield <file>` 显式进某战场、重置战旗档案）。
 
-## 场景表（scenes/ 23 个 .tscn）
+## 场景表（scenes/ 19 个 .tscn）
 
 | 场景 | 脚本 | 用途 |
 | --- | --- | --- |
@@ -21,16 +21,19 @@ F5 直跳最近场景；`scripts/scenes/startup_config.gd` 消费。带参运行
 | HomeEntry.tscn | home_entry.gd | 游戏入场页：home-background.png 全屏等比 + 纵向菜单（不叠标题文字） |
 | Title.tscn | title.gd | 标题界面（背景/音乐经 seed_content_resolver） |
 | Battle.tscn | battle.gd | 战棋 B2（无参单挑示例 + 沉浸演出，可切演出背景） |
+| BattleStage.tscn | battle/battle_stage_scene.gd | **群系参数化演出舞台**（2026-12-14 起单一场景，替代旧 5 个分群系场景） |
 | StudioProjects.tscn | studio_projects.gd(+_view) | 工作室项目：下载 / 本地同步 / 离线安装记录 / 战斗转场 |
 | CharacterCompendium.tscn | character_compendium.gd | 角色图鉴：立绘/职业路线/精灵图动作/语音（extends SrpgView） |
 | ImmersiveStage.tscn / ImmersiveStagePreview.tscn | battle/immersive_stage.gd 等 | 沉浸舞台与预览 |
-| 5×BattleStage（AncientGrove/BroadleafPath/FlowerMeadow/Forest/PineClearing） | battle/battle_stage_scene.gd | 群系战斗舞台背景 |
 | FlowerMeadowBattleTest.tscn | — | 群系舞台战斗测试 |
-| SkillTest.tscn / SkillList.tscn | — | 技能自测（44/44）/ 技能列表 |
+| SkillTest.tscn / SkillList.tscn | — | 技能自测（64/64）/ 技能列表（技能池经 battle-skill-expansion 扩容） |
 | DialogueDemo.tscn | dialogue_demo.gd | 对话演示（台词顺序/逐字推进/重播） |
+| StoryFlowPreview.tscn | story_flow_preview.gd | 章回剧情幕流程预览（四类钩子触发） |
 | LightingTest.tscn / Isometric3DTest.tscn | lighting_test.gd 等 | 光照/等距 3D 测试台 |
 | LoadingScreen.tscn | — | autoload 加载屏 |
 | UIComponentGallery.tscn | ui_component_gallery.gd | UI 组件画廊 |
+
+> 已删除：旧 5 群系 `*BattleStage.tscn`（AncientGrove/BroadleafPath/FlowerMeadow/Forest/PineClearing，2026-12-14 并入 BattleStage.tscn）。另有演示场景 `scenes/LuminaGlade.tscn`（pixelfx 命中特效演示，非场景表主链）。
 
 ## 冒险模式启动链（默认主链）
 

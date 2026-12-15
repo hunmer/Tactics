@@ -6,31 +6,45 @@
 
 | 层 | 命令 | 说明 |
 | --- | --- | --- |
-| 契约统一 runner（默认） | `python tools/run_contracts.py [--test NAME…|--group G|--changed|--all] [--jobs 1-4] [--godot 路径]` | manifest `game/tests/contract_manifest.json`：**83 契约 + 5 探针**；五状态 pass/fail/timeout/environment-skip/executor-error；`--run-env-skip` 强制跑 env-skip 项 |
+| 契约统一 runner（默认） | `python tools/run_contracts.py [--test NAME…|--group G|--changed|--all] [--jobs 1-4] [--godot 路径]` | manifest `game/tests/contract_manifest.json`：**118 契约 + 5 探针**；五状态 pass/fail/timeout/environment-skip/executor-error；`--run-env-skip` 强制跑 env-skip 项。Windows 需显式 `--godot "D:/Godot/Godot_v4.7.2-stable_win64_console.exe"`（runner 默认走 macOS 路径） |
 | 单契约（legacy 直跑） | `godot --headless --path game --script res://tests/<name>_contract.gd` | SceneTree 型，跑完即退 |
 | 战斗 CLI | `godot --headless --path game --script res://tools/battle_cli.gd -- --scenario-json '<inline>'` | 退出码 0–4 |
 | 批量模拟 | `godot --headless --path game --script res://tools/run_simulations.gd` | addons/godot_autosim 框架（`docs/battle_automation.md`） |
 | gdtest 后端 | `python tools/run_contracts.py --backend gdtest` | Rust CLI 持久 worker 试点（tests/gdtest/） |
 | Node 单测 | `node --test`（game-archive/server、shared、cli 的 *.test.mjs；根 tools/*.test.mjs） | 服务端/共享 schema/工具链 |
 | Python 单测 | `python -m unittest`/`node --test`（tools/slice_*.test.*） | 切片/清单工具 |
-| 战棋自测场景 | `scenes/SkillTest.tscn` | 44/44（历史口径）；自动验收限制见 `rules/skill-item-system.md` |
+| 战棋自测场景 | `scenes/SkillTest.tscn` | 64/64（技能池扩容后口径）；自动验收限制见 `rules/skill-item-system.md` |
 
 ## 基线台账（历史不改写）
 
 | 日期 | 环境 | HEAD | 口径 | 结果 | 日志 |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-12 | Windows 4.7.2 | `4300c4a4` + 未提交 torchBrush 改动 | 83 契约 | **pass 76 / fail 3 / env-skip 4** | `.tmp/init_baseline_2026-12-12/` |
+| 2026-12-15 | Windows 4.7.2 | `caff832` + 未提交角色语音改动（battle_sfx/battle.gd/immersive 契约） | 118 契约 | **pass 105 / fail 10 / env-skip 3** | `%TEMP%/contract_run_mn6p8w3d` |
+| 2026-12-12 | Windows 4.7.2 | `4300c4a4` + 未提交 torchBrush 改动 | 83 契约 | pass 76 / fail 3 / env-skip 4 | `.tmp/init_baseline_2026-12-12/` |
 | 2026-11-19 | macOS 4.7.1 | `e3df43b` | 旧 110 契约 | pass 105 / fail 0 / env-skip 5 | `.tmp/init_baseline_2026-11-19/` |
 
-### 2026-12-12 失败项（3，均疑与素材迁移中间态/未提交改动相关，待查）
+### 2026-12-15 失败项（10；多数为表现层断言或 node 驱动环境问题，待查）
+
+| 契约 | 错误摘要（日志抽查） |
+| --- | --- |
+| `battle_action_chain` | `B2 技能飘字节点数与 impact 呈现不一致: floats=2 expect=1`——演出重复/漏播断言 |
+| `battle_automation` | runner assertion `script_exhausted=fail`（模拟脚本耗尽） |
+| `battle_3d` / `immersive_stage` / `battle_levelup_flow` | 长耗时表现层契约 fail（45–52s，未逐一定性） |
+| `battle_ui_components` | `行动指令应使用角色专属半身像`——单位菜单头像断言（疑与新视觉改动相关） |
+| `pixel_fx_orientation` | `brave_heart 首事件与声音同步`/`不提前发声`——pixelfx cue 同步断言 |
+| `studio_live_restart` | node 驱动进程退出码 1（3 项断言全挂，驱动内部失败） |
+| `studio_content_baseline` | 驱动异常 `ENOENT ... releases\1\manifest.json`（P0 基线驱动找不到临时 release 清单） |
+| `content_sdk_demo` | SDK 演示契约 fail（99s，疑依赖服务/夹具环境） |
+
+env-skip 3 项：`immersive_battle_camera` / `sunlight_3d_gl` / `user_asset_source_live`（依赖显示/本机 HTTP 源）。多数契约日志含 `breakpoint_runtime could not listen 9081`（桥被占用噪音，非失败原因）。
+
+### 2026-12-12 失败项（3，均疑与素材迁移中间态/未提交改动相关，旧记录）
 
 | 契约 | 错误摘要 |
 | --- | --- |
-| `asset_entity_migration` | `ASSET_ENTITY_MIGRATION_FAIL: no duplicate in assets: buildings/medieval_watchtower/sheet.png`；`legacy watchtower path no longer holds the sheet`——素材迁移断言与盘上状态不一致 |
-| `dialogue_demo` | `ERROR: 原立绘已载入且首位角色高亮`——立绘/seed 内容未就位或回归 |
-| `ui_components` | `Parse Error: Could not resolve external class member "NAMEPLATE_TEXTURES"/"AVATAR_TEXTURES"/"FRAME_TEXTURES"`——外部类常量解析失败 |
-
-env-skip 4 项含 `user_asset_source_live` 等（依赖本机 HTTP 素材源）。
+| `asset_entity_migration` | `ASSET_ENTITY_MIGRATION_FAIL: no duplicate in assets: buildings/medieval_watchtower/sheet.png`——素材迁移断言与盘上状态不一致（2026-12-15 已转 pass） |
+| `dialogue_demo` | `ERROR: 原立绘已载入且首位角色高亮`（2026-12-15 已转 pass） |
+| `ui_components` | 外部类常量解析失败（2026-12-15 已转 pass） |
 
 ## Lint / 静态检查
 
@@ -40,8 +54,8 @@ env-skip 4 项含 `user_asset_source_live` 等（依赖本机 HTTP 素材源）�
 
 ## 质量风险与观察项
 
-- **battle.gd 2590 行/134 函数**、campaign_session.gd 1248/52：连续增长，拆分建议见 `claude/report.md`。
-- **跨端 schema 一致性**：game-archive/shared/*.mjs 与 Godot battlefield_loader 是同一契约的两端实现，改字段必须两边同步改。
-- 契约从 110→83：大量旧世界/编辑器契约随子系统删除而清理；manifest 与盘上 97 个 .gd 的对应关系以 `contract_manifest.json` 为准。
-- 3 个 fail（上表）在下次提交前应复核——若确由未提交的 torchBrush/迁移改动引入，属预期中间态；否则为回归。
+- **battle.gd 2806 行**、campaign_session.gd 1678 行：连续增长（battle.gd 已拆出 `battle/*_flow.gd` 四流），拆分建议见 `claude/report.md`。
+- **跨端 schema 一致性**：game-archive/shared/*.mjs（14 模块）与 Godot battlefield_loader 是同一契约的两端实现，改字段必须两边同步改。
+- 契约 110→83→118：旧世界/编辑器契约随子系统删除清理，2026-12 后随 SDK/live/剧情/小镇/pixelfx/技能扩容大量新增；manifest 与盘上 118 个 *_contract.gd 的对应关系以 `contract_manifest.json` 为准。
+- 10 个 fail（上表）多疑与未提交角色语音改动、node 驱动环境（studio 服务/夹具未起）相关；提交语音系统前应复核 battle_* / pixel_fx_orientation 组。
 - 拆分护栏沿用：terrain_generation SHA-256 零漂移类快照测试（存档在 docs/plans/split_report_*.md）。

@@ -1,15 +1,15 @@
 # 常见问题（FAQ）
 
-> 按主题排列；定位路径相对仓库根。2026-12-12 全量重写（世界生态子系统已删除，编辑器已迁 game-archive 网页端）。
+> 按主题排列；定位路径相对仓库根。2026-12-15 增量更新（SDK/live 热重载/章回剧情/小镇/pixelfx/技能扩容入册）。
 
 ### Q1：这项目现在是什么形态？
-Godot 4.7 单体战棋游戏：**冒险模式**（营地/关卡/商店/装备/出征结算，主入口 `Campaign.tscn`）消费**战棋战斗**；战场 JSON 由 **game-archive 网页端**（地图/关卡/战役编辑器）产出，经 `battlefield_loader.gd` 加载。世界生态子系统（main.gd/无限地形/ecology/animals）已于近期整体删除；旧 Godot 内地图编辑器（map_editor/E 键）同步移除。详见 `overview.md`。
+Godot 4.7 单体战棋游戏：**冒险模式**（营地/小镇/关卡/商店/装备/出征结算，主入口 `Campaign.tscn`）消费**战棋战斗**；战场 JSON 由 **game-archive 网页端**（地图/关卡/战役编辑器）产出，经 `battlefield_loader.gd` 加载。世界生态子系统（main.gd/无限地形/ecology/animals）已整体删除；旧 Godot 内地图编辑器同步移除。详见 `overview.md`。
 
 ### Q2：battle.gd / campaign_session.gd 还能继续拆吗？
-两者是"装配层 + 能力模块"形态（battle.gd 2590 行/134 函数；campaign_session.gd 1248/52）：演出/存档/设置面板已拆入 `scripts/battle/`，难度已拆 `campaign_difficulty`。仍可按同法继续抽（记录 Tab 接线簇、_settle_win 结算簇，见 roadmap 与 `report.md`）。约定不变：新能力先进模块再挂装配层。
+两者是"装配层 + 能力模块"形态（battle.gd 2806 行；campaign_session.gd 1678 行）：battle.gd 已拆出功能四流（`battle/sprite_flow・history_flow・settlement_flow・story_flow`），难度已拆 `campaign_difficulty`。仍可按同法继续抽（见 roadmap 与 `report.md`）。约定不变：新能力先进模块再挂装配层。
 
 ### Q3：怎么加 / 打开一个 JSON 战场？
-两条路：① 手写 JSON（抄 `game/data/battlefields/building_demo.json`，schema 见 `public-interfaces.md`——`rows` 是顶层字段，可选 `victory`/`reinforcements`；`BattlefieldLoader` 唯一权威校验）；② **game-archive 网页编辑器**画图导出（启动与数据根见 `claude/dependencies-and-config.md`；流程 `game-archive/README.md`）。用户目录战场放 `user://battlefields/`。
+两条路：① 手写 JSON（schema 见 `public-interfaces.md`——`rows` 是顶层字段，可选 `victory`/`reinforcements`；样例参考 `tests/victory_conditions_contract.gd` 等内联夹具；`BattlefieldLoader` 唯一权威校验）；② **game-archive 网页编辑器**画图导出/发布安装（启动与数据根见 `claude/dependencies-and-config.md`；流程 `game-archive/README.md`）。用户目录战场放 `user://battlefields/`（内置 `data/battlefields/` 已清空，仅 README）。
 
 ### Q4：视角怎么旋转？为什么只有 4 个角度？
 `Z`/`Q`/`←` 逆时针、`X`/`→`（战斗中 `E`）顺时针、`R` 复位视角、`F` 复位缩放。3D 正交下旋转只动 Camera3D。只有 4 个正交角度（0/90/180/270，`isometric_view.gd SUPPORTED_ANGLES`）——素材逐角度验收仅过四视角，其余角度有地形拼缝，勿放开连续角度。
