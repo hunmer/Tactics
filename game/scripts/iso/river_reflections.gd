@@ -17,6 +17,8 @@ func _thumbnail(texture: Texture2D) -> Image:
 	var frame := texture.get_image()
 	if frame == null or frame.is_empty():
 		return null
+	# ImageTexture 可能返回与建筑遮挡共用的原图，缩略图不能改变原图尺寸。
+	frame = frame.duplicate()
 	if frame.is_compressed() and frame.decompress() != OK:
 		return null
 	frame.convert(Image.FORMAT_RGBA8)

@@ -193,7 +193,7 @@ func build(end_turn_cb: Callable, toggle_hosting_cb: Callable, open_pref_cb: Cal
 	history_tab.add_child(history_list)
 	history_list.add_child(_label("暂无已结算行动。", true, TEXT_DIM))
 	var cancel_hint := "Esc / I 关闭" if _ui.srpg_ui else "Esc 撤回"
-	sv.add_child(_label("X 旋转 · R 复位 · V 切换视角 · 中键平移 · " + cancel_hint, true, TEXT_DIM))
+	sv.add_child(_label("Z/X 左右旋转 · R 复位 · V 切换视角 · 中键平移 · " + cancel_hint, true, TEXT_DIM))
 	sv.add_child(_label("T 固定当前敌人范围 · G 全体危险范围", true, TEXT_DIM))
 	sv.add_child(_label("蓝 移动 · 红 攻击 · 绿 辅助 · 紫 危险\n连线：红 普通 · 黄 高必杀/克制", true, TEXT_DIM))
 

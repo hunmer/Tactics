@@ -21,7 +21,7 @@ import { createProjectChanges } from "./project-changes.mjs"
 import { createStateStore, createUser, findUserById } from "./state.mjs"
 import { createAccessGuard } from "./access.mjs"
 import { movePathsToTrash } from "./trash.mjs"
-import { createGodotStagePreview, createGodotEffectPreview, createGodotPreview, createGodotStoryPreview, resolveGodotProject } from "./godot-preview.mjs"
+import { createGodotStagePreview, createGodotEffectPreview, createGodotPreview, createGodotStoryPreview, createGodotWorldMapPreview, resolveGodotProject } from "./godot-preview.mjs"
 
 function isPlainObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -53,6 +53,7 @@ export function createApp({
 	godotBin,
 	launchMapPreview,
 	launchStoryPreview,
+	launchWorldMapPreview,
 	launchEffectPreview,
 	launchStagePreview,
 	seedContentRoot,
@@ -163,6 +164,7 @@ export function createApp({
     assetsRoot: assetsDirectory,
     mapsRoot: mapsDirectory,
     resourcesRoot: resourcesDirectory,
+    launchWorldMapPreview: launchWorldMapPreview ?? createGodotWorldMapPreview({ gameRoot, godotBin, assetsRoot: assetsDirectory }),
     launchStoryPreview: launchStoryPreview ?? createGodotStoryPreview({ gameRoot, godotBin }),
     projectExists,
     authorize,
@@ -193,6 +195,7 @@ export function createApp({
   // <数据目录>/resources/<projectId>/。文件端点收原始字节/超大 JSON，必须先于
   // 全局 16KB JSON 解析器注册（与 assets 原始上传端点同款约束）。
   registerResourceTreeRoutes(app, {
+    live,
     resourcesRoot: resourcesDirectory,
     officialRoot: builtinContentRoot,
     assetsRoot: assetsDirectory,

@@ -126,7 +126,26 @@ export function useMap3DTerrain(
       bundle.terrain.dispose()
       bundle.terrain = null
     }
-    const count = rows * cols
+    // 每条相差一层的石阶边跨两个半格。渲染分段，拾取与覆盖层仍按原格索引。
+    const stairs = new Map<number, { dx: number; dy: number; up: boolean; down: boolean }>()
+    if (blockLayout) for (const [key, id] of tileOverrides) {
+      if (id !== "amber_stone_stair_x" && id !== "amber_stone_stair_y") continue
+      const [x, y] = key.split(",").map(Number)
+      const dx = id.endsWith("_x") ? 1 : 0
+      const dy = 1 - dx
+      if (x + dx >= cols || y + dy >= rows || isBlockCellEmpty(blockLayout, x, y) ||
+          isBlockCellEmpty(blockLayout, x + dx, y + dy) ||
+          Math.abs(surfaceTop(x, y) - surfaceTop(x + dx, y + dy) - LEVEL) > 1e-6) continue
+      for (const half of [0, 1]) {
+        const index = (y + dy * half) * cols + x + dx * half
+        const profile = stairs.get(index) ?? { dx, dy, up: false, down: false }
+        if (profile.dx !== dx) continue
+        if (half) profile.up = true
+        else profile.down = true
+        stairs.set(index, profile)
+      }
+    }
+    const count = rows * cols + 2 * stairs.size
     const terrainGeometry = createBakedBoxGeometry()
     addTerrainAtlasFaces(terrainGeometry)
     const terrain = new THREE.InstancedMesh(terrainGeometry, bundle.terrainMaterial, count)
@@ -139,18 +158,22 @@ export function useMap3DTerrain(
     const bottom = blockLayout ? -LEVEL : 0
     for (let y = 0; y < rows; y += 1) {
       for (let x = 0; x < cols; x += 1) {
-        const index = cellList.length
         const top = surfaceTop(x, y)
         const empty = isBlockCellEmpty(blockLayout, x, y)
-        // 空格保留薄拾取面，材质不绘制它，方便重新填入方块。
-        const height = empty ? LEVEL * 0.02 : Math.max(LEVEL * 0.5, top - bottom)
-        materialData.setZ(index, empty ? 0 : height / LEVEL)
-        dummy.position.set(x + 0.5 - cols / 2, empty ? top - height : bottom, y + 0.5 - rows / 2)
-        dummy.scale.set(1, height, 1)
-        dummy.rotation.set(0, 0, 0)
-        dummy.updateMatrix()
-        terrain.setMatrixAt(index, dummy.matrix)
-        cellList.push({ x, y })
+        const stair = stairs.get(y * cols + x)
+        const dx = stair?.dx ?? 0, dy = stair?.dy ?? 0
+        for (let i = stair ? -1 : 0; i <= (stair ? 1 : 0); i++) {
+          const index = cellList.length
+          const rise = i < 0 && stair?.up ? 1 : i > 0 && stair?.down ? -1 : 0
+          // 空格保留薄拾取面，材质不绘制它，方便重新填入方块。
+          const height = empty ? LEVEL * 0.02 : Math.max(LEVEL * 0.5, top + rise * LEVEL / 3 - bottom)
+          materialData.setZ(index, empty ? 0 : height / LEVEL)
+          dummy.position.set(x + 0.5 - cols / 2 + dx * i / 3, empty ? top - height : bottom, y + 0.5 - rows / 2 + dy * i / 3)
+          dummy.scale.set(dx ? 1 / 3 : 1, height, dy ? 1 / 3 : 1)
+          dummy.updateMatrix()
+          terrain.setMatrixAt(index, dummy.matrix)
+          cellList.push({ x, y })
+        }
         topList.push(top)
       }
     }
@@ -177,7 +200,7 @@ export function useMap3DTerrain(
       bundle.world.add(overlay)
     }
     applyMovementColors()
-  }, [grid, blockLayout, hasGrid, rows, cols, surfaceTop, applyMovementColors])
+  }, [grid, blockLayout, tileOverrides, hasGrid, rows, cols, surfaceTop, applyMovementColors])
 
   // —— 移动着色与地块画笔；保留原实例几何及拾取 ——
   useEffect(() => {
@@ -226,7 +249,16 @@ export function useMap3DTerrain(
         const context = canvas.getContext("2d")
         if (context) {
           tiles.forEach(({ id, faces }, slot) => {
-            context.putImageData(faces, (slot % slotsPerRow) * stripWidth, Math.floor(slot / slotsPerRow) * size)
+            const left = (slot % slotsPerRow) * stripWidth, top = Math.floor(slot / slotsPerRow) * size
+            context.putImageData(faces, left, top)
+            if (id === "amber_stone_stair_x" || id === "amber_stone_stair_y") {
+              // 取顶面石材的明面，避免每一级重复绘制原图的两道假台阶。
+              context.imageSmoothingEnabled = false
+              for (let face = columns - 1; face >= 0; face--) {
+                context.drawImage(canvas, left + size * 0.34, top + size * 0.34, size * 0.22, size * 0.22,
+                  left + face * size, top, size, size)
+              }
+            }
             bundle.terrainOverrideSlots.set(id, slot)
           })
           const texture = new THREE.CanvasTexture(canvas)

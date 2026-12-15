@@ -27,6 +27,13 @@ export function createGodotPreview({ gameRoot, godotBin, assetsRoot }) {
   })
 }
 
+export function createGodotWorldMapPreview({ gameRoot, godotBin, assetsRoot }) {
+  return createPreviewLauncher({
+    gameRoot, godotBin: resolveGodotBinary(godotBin), assetsRoot, scene: "res://scenes/WorldMap.tscn",
+    snapshotName: "world.json", argument: "studio-world-map-preview",
+  })
+}
+
 export function createGodotStoryPreview({ gameRoot, godotBin }) {
   return createPreviewLauncher({
     gameRoot, godotBin, scene: STORY_SCENE, snapshotName: "story.json", argument: "story-flow-preview",
@@ -80,6 +87,15 @@ function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argume
         }
         await writeFile(join(directory, "sources.json"), JSON.stringify(files), { mode: 0o600 })
         extraArgs.push("--studio-assets-root=" + directory)
+      }
+      if (argument === "studio-world-map-preview") {
+        const chapters = []
+        for (const { battlefield, ...chapter } of document.chapters) {
+          const path = join(directory, `level-${chapters.length}.json`)
+          await writeFile(path, JSON.stringify(battlefield), { mode: 0o600 })
+          chapters.push({ ...chapter, path })
+        }
+        document = { ...document, chapters }
       }
       await writeFile(snapshot, JSON.stringify(document), { mode: 0o600 })
       const child = spawn(godotBin || "godot", [

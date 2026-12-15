@@ -1,0 +1,6 @@
+{
+  "apiVersion": 1,
+  "id": "parametric-topdown-pixel-architecture",
+  "label": "参数化建筑编辑器",
+  "entry": "index.html"
+}

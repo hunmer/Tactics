@@ -276,10 +276,14 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or _talking or (input_blocked.is_valid() and input_blocked.call()):
 		_reset_pan()
 		return
-	if event is InputEventKey and event.keycode == KEY_V and event.pressed and not event.echo \
+	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X] and event.pressed and not event.echo \
 			and not event.is_command_or_control_pressed() and not event.alt_pressed:
-		_toggle_map_projection()
-		_update_hint()
+		if event.keycode == KEY_V:
+			_toggle_map_projection()
+			_update_hint()
+		else:
+			_rotate_camera(-1 if event.keycode == KEY_Z else 1)
+			get_viewport().set_input_as_handled()
 		return
 	# 在 GUI 前截获，避免空格触发有焦点的快捷按钮，左键触发寻路。
 	if event is InputEventKey and event.keycode == KEY_SPACE:
@@ -412,7 +416,7 @@ func _update_hint() -> void:
 			break
 	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
 	var view := "透视" if board.camera.map_perspective else "正交"
-	_hint.text = "  %s    ·    点击 / WASD 移动  ·  Shift 奔跑    ·    空格 + 左键拖拽    ·    Esc %s  \n  %s    ·    V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
+	_hint.text = "  %s    ·    点击 / WASD 移动  ·  Shift 奔跑    ·    空格 + 左键拖拽    ·    Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
 
 
 func _wander(delta: float) -> void:
@@ -546,7 +550,7 @@ func walk_to_screen(screen_pos: Vector2) -> void:
 func step(direction: Vector2i, sprint := false) -> bool:
 	if not _route.is_empty():
 		cancel_route()
-	return _start_step(direction, sprint)
+	return _start_step(_camera_relative_direction(direction), sprint)
 
 
 func _start_step(direction: Vector2i, sprint := false) -> bool:

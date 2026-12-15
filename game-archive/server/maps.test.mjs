@@ -516,6 +516,10 @@ test("Godot 预览按关卡类型区分场景 NPC 和战斗敌军", async () => 
     assert.equal(enabled.status, 200)
     assert.equal((await request(studio.base, "POST", path, { document })).status, 204)
     assert.deepEqual(previews[2], { ...document, testMap: true })
+    assert.equal((await request(studio.base, "POST", path, { document, mapType: "scene" })).status, 204)
+    assert.deepEqual(previews[3], previews[0])
+    assert.equal((await request(studio.base, "POST", path, { document })).status, 204)
+    assert.deepEqual(previews[4], { ...document, testMap: true })
   } finally {
     await studio.cleanup()
   }

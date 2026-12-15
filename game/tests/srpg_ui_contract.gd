@@ -27,6 +27,7 @@ func _run() -> void:
 	var sfx := root.get_node_or_null("Sfx")
 	if sfx != null and node_added.is_connected(Callable(sfx, "_on_node_added")):
 		node_added.disconnect(Callable(sfx, "_on_node_added"))
+	_assert_world_map()
 	var assets: Array = Assets.list_ui_assets()
 	_check(assets.size() == 137, "SRPG UI asset count = %d, expected 137" % assets.size())
 	for file_name: String in assets:
@@ -91,6 +92,92 @@ func _run() -> void:
 	if sfx != null and not node_added.is_connected(Callable(sfx, "_on_node_added")):
 		node_added.connect(Callable(sfx, "_on_node_added"))
 	call_deferred("_finish")
+
+
+func _assert_world_map() -> void:
+	var dir := "user://world_map_contract"
+	DirAccess.make_dir_recursive_absolute(dir.path_join("campaign"))
+	var path := dir.path_join("campaign/world_map.png")
+	Image.create(160, 90, false, Image.FORMAT_RGB8).save_png(path)
+	var points := [
+		{"text": "渡口", "x": 0.3, "y": 0.62, "mapId": "river"},
+		{"text": "守城", "x": 0.3, "y": 0.62, "mapId": "fort"},
+		{"text": "营地", "x": 0.9, "y": 0.5, "mapId": ""},
+	]
+	var world := preload("res://scripts/campaign/campaign_world_map.gd").read({
+		"version_dir": dir, "campaign_document": {"worldMap": {"sha256": "test", "points": points}},
+		"manifest": {"files": [{"path": "campaign/world_map.png", "sha256": "test"}],
+			"levels": [{"id": "b1", "mapId": "river"}, {"id": "b2", "mapId": "fort"}]}})
+	var data := _model("worldmap")
+	data.world_map = world
+	data.chapters.append({"id": "b2", "name": "锁定", "unlocked": false})
+	var view := preload("res://ui/srpg/views/srpg_worldmap_view.gd").new()
+	root.add_child(view)
+	var events := []
+	view.action_requested.connect(func(action, payload): events.append([action, payload.chapter_id]))
+	view.set_model(data)
+	var board := view._topology
+	board.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	board.size = Vector2(800, 600)
+	board._layout_nodes()
+	_check(board._map_rect == Rect2(0, 75, 800, 450), "底图应等比居中")
+	_check(board._markers.size() == 3, "世界地图应显示全部标注")
+	if board._markers.size() == 3:
+		var first: Button = board._markers[0].button
+		var locked: Button = board._markers[1].button
+		_check(first.text.is_empty() and not board._place_name.visible and not first.disabled and locked.disabled and board._markers[2].button.disabled, "按关联和解锁状态启用标注")
+		_check(not first.get_rect().intersects(locked.get_rect()), "同一位置的标牌应错开")
+		first.mouse_entered.emit()
+		_check(board._place_name.visible and board._place_name.text == "渡口", "悬停显示地名")
+		first.mouse_exited.emit()
+		_check(not board._place_name.visible, "移开隐藏地名")
+		first.mouse_entered.emit()
+		_check(first.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND and not board._travel.target.is_empty(), "悬停应显示路线与手形光标")
+		var start: Vector2 = board._travel.actor
+		first.pressed.emit()
+		board._travel._process(0.18)
+		_check(board._travel.moving and board._travel.actor != start and board._travel._sprite.texture != null and events.is_empty(), "角色应沿路线行走且不直接出击")
+		board._travel._process(2.0)
+		_check(board._travel.actor == Vector2(0.3, 0.62) and is_instance_valid(board._brief) and events.is_empty(), "抵达后应先展示简报")
+		if is_instance_valid(board._brief):
+			_check(board._brief.find_child("ModalMessage", true, false).text.contains("区域简报"), "弹窗展示关卡简介")
+			board._brief.close("cancel")
+			_check(events.is_empty(), "取消应留在地图")
+			first.pressed.emit()
+			board._brief.find_child("Action_enter", true, false).pressed.emit()
+			_check(events == [["map.enter", "b1"]], "确认后才进入关卡")
+	view.free()
+	var preview := preload("res://scenes/WorldMap.tscn").instantiate()
+	preview.start_preview({"path": path, "points": points, "chapters": [
+		{"id": "b1", "mapId": "river", "name": "渡口", "path": "level-0.json"}]})
+	_check(preview._markers.size() == 3 and not preview._markers[0].button.disabled
+		and preview._markers[1].button.disabled, "独立场景无需战役存档即可预览有效关卡")
+	preview.free()
+	var travel := preload("res://scripts/scenes/world_map_travel.gd").new()
+	root.add_child(travel)
+	var start := {"position": Vector2(0.1, 0.2), "key": "a", "routes": [
+		{"to": "b", "via": [{"x": 0.2, "y": 0.3}, {"x": 0.3, "y": 0.4}]}]}
+	var end := {"position": Vector2(0.4, 0.5), "key": "b"}
+	travel.setup(start, [{"point": start}, {"point": end}], false)
+	travel.resize_map(Rect2(0, 0, 1000, 500))
+	travel.travel({"point": end})
+	_check(travel._curve.point_count == 4 and travel._curve.get_point_position(1) == Vector2(200, 150), "行走应经过自定义途经点")
+	travel._process(1.7)
+	_check(travel.moving, "长路线应降低行走速度")
+	_check(travel._sprite.texture.region.position.y == 8 * 64 and travel._sprite.flip_h, "向右移动使用镜像侧面帧")
+	travel.resize_map(Rect2(0, 0, 800, 400))
+	travel._process(2.0)
+	travel.hover({"point": start})
+	_check(travel.actor == end.position and travel._curve.get_point_position(1).is_equal_approx(Vector2(240, 160)), "反向行走应倒序通过控制点")
+	travel.travel({"point": start})
+	travel._process(0.2)
+	_check(travel._sprite.texture.region.position.y == 8 * 64 and not travel._sprite.flip_h, "向左移动使用原始侧面帧")
+	travel._process(4.0)
+	travel.travel({"point": {"position": Vector2(0.1, 0.8), "key": "c"}})
+	travel._process(0.1)
+	_check(travel._sprite.texture.region.position.y == 8 * 64, "纵向路线也只能使用侧面行走帧")
+	travel.free()
+	DirAccess.remove_absolute(path)
 
 
 func _assert_character_compendium(bounds: Rect2) -> void:

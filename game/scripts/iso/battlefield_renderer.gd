@@ -88,11 +88,15 @@ var _block_layout: Dictionary = {}
 ## layer="tile"：3D 使用素材柱体，2D 使用整图地块。
 ##               逻辑地形/高度/拾取不变；layer="prop"：素材植物块替代该格装饰物选取。
 var _asset_overrides: Dictionary = {}
+const STAIR_AXES := {"amber_stone_stair_x": Vector2i.RIGHT, "amber_stone_stair_y": Vector2i.DOWN}
+var stair_profiles := {}
 var _terrain_faces: Dictionary = {}
 ## 单实例建筑：每项 {cell,instance_id,asset_id,rotation,visual}。
 ## 只挂在占地包围矩形 origin 格，grid_anchor 指向整片占地中心，绝不逐格复制。
 var _building_visuals: Array = []
 var _building_ground := {}
+var _model_origins := {}
+var _building_models := preload("res://scripts/iso/building_models.gd").new()
 var _camera_quadrant := 0
 var building_fade_enabled := true
 var _building_occlusion := preload("res://scripts/iso/building_occlusion_controller.gd").new()
@@ -141,7 +145,10 @@ func _process(delta: float) -> void:
 				continue
 			if node.get_viewport() == get_viewport() and is_instance_valid(node.portrait):
 				targets.append(node.portrait)
-	_building_occlusion.update(delta, _terrain_3d, _active_camera(), targets)
+	var camera := _active_camera()
+	_building_occlusion.update(delta, _terrain_3d, camera, targets)
+	if not _building_models.instances.is_empty():
+		_building_models.advance(delta, camera, targets, atmosphere)
 
 
 ## 缩放带滞回：放大至 reveal_zoom 展开，缩小至 hide_zoom 合上。
@@ -166,7 +173,7 @@ func _sync_interiors() -> void:
 		var entry: Dictionary = raw
 		var interior: Dictionary = entry.get("visual", {}).get("interior", {})
 		var id := String(entry.get("instance_id", ""))
-		if not bool(interior.get("enabled", false)):
+		if not bool(interior.get("enabled", false)) or _building_models.instances.has(id):
 			if bool(_interior_revealed.get(id, false)):
 				affected[_building_cell(entry)] = true
 			continue
@@ -244,6 +251,11 @@ func rebuild_all() -> void:
 ## 重建单格并刷新渲染批次。
 func refresh_cell(x: int, y: int, refresh_environment := true) -> void:
 	var cell := Vector2i(x, y)
+	# 台基非原点格发生高度变化时也要重新检查整栋的支撑面。
+	if _model_origins.has(cell):
+		var origin: Vector2i = _model_origins[cell]
+		if cell != origin:
+			refresh_cell(origin.x, origin.y, false)
 	if _columns.has(cell):
 		var old: Variant = _columns[cell]
 		_columns.erase(cell)
@@ -295,6 +307,7 @@ func set_cell_prop(cell: Vector2i, texture: String) -> void:
 ## 同格允许 tile+prop 两层并存（地块整图 + 素材植物叠加）。
 func set_custom_assets(entries: Array) -> void:
 	_asset_overrides.clear()
+	stair_profiles.clear()
 	_terrain_faces.clear()
 	for e in entries:
 		if not (e is Dictionary):
@@ -414,7 +427,39 @@ func align_town_portraits(origins: Dictionary) -> void:
 			portrait.position = origin if push == 0.0 else sprite.to_local(center + axes.z * push)
 
 
+## 实验场景或试投地图指定 instance_id → {asset_id, sha256, path, footprint}，空映射恢复四向图。
+func set_building_models(mapping: Dictionary) -> void:
+	var affected := _model_origins.values()
+	_building_models.mapping = mapping.duplicate(true)
+	set_building_visuals(_building_visuals, false)
+	if grid == null:
+		return
+	# 同机位切换时仅重绘模型所在的原点柱，其他建筑留作对照。
+	var origins := {}
+	for cell in affected + _model_origins.values():
+		origins[cell] = true
+	for cell: Vector2i in origins:
+		if _columns.has(cell):
+			refresh_cell(cell.x, cell.y, false)
+	if not origins.is_empty() and atmosphere != null:
+		atmosphere.refresh_reflections(self)
+
+
+func toggle_building_models(mapping: Dictionary) -> void:
+	set_building_models(mapping if _building_models.mapping.is_empty() else {})
+
+
+func _model_surface(cell: Vector2i, allow_water: bool) -> float:
+	if not _in_bounds(cell) or (not allow_water and _tile_type(cell.x, cell.y) == &"water"):
+		return INF
+	if has_explicit_block_layout() and BlockLayoutScript.is_empty_cell(_block_layout, cell, grid.width):
+		return INF
+	return visual_top_level(cell.x, cell.y)
+
+
 func set_building_visuals(entries: Array, refresh_existing := true) -> void:
+	_building_models.clear()
+	_model_origins.clear()
 	var affected := {}
 	for old_entry in _building_visuals:
 		if old_entry is Dictionary:
@@ -426,7 +471,7 @@ func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 		if new_entry is Dictionary:
 			_mark_building_cells(affected, new_entry)
 			var visual: Dictionary = new_entry.get("visual", {})
-			if visual.get("directions", []).size() != 4 or visual.has("alpha_shadow") or visual.has("tree_root"):
+			if visual.get("directions", []).size() != 4:
 				continue
 			var origin := _building_cell(new_entry)
 			var id := String(new_entry.get("asset_id", ""))
@@ -435,7 +480,10 @@ func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 				"rotation": new_entry.get("rotation", 0), "scale": new_entry.get("scale", 1.0),
 			}
 			for cell in BuildingLayout.occupied_cells(placement, {id: {"render": visual}}):
-				_building_ground[cell] = true
+				if not visual.has("alpha_shadow") and not visual.has("tree_root"):
+					_building_ground[cell] = true
+				if _building_models.mapping.has(new_entry.get("instance_id", "")):
+					_model_origins[cell] = origin
 	if _terrain_3d != null:
 		_terrain_3d.set_building_ground(_building_ground)
 	if not refresh_existing or grid == null:
@@ -455,7 +503,7 @@ func set_camera_quadrant(quadrant: int) -> void:
 		return
 	var affected := {}
 	for entry in _building_visuals:
-		if entry is Dictionary:
+		if entry is Dictionary and not _building_models.instances.has(entry.get("instance_id", "")):
 			var cell := _building_cell(entry)
 			affected[cell] = true
 	for cell in affected:
@@ -646,7 +694,28 @@ func map_center() -> Vector2:
 # 柱构建
 # ============================================================
 
+## 每段从高格中心走到低格中心，跨边界的两半分别烘入各自地形柱。
+## 只认带石阶素材、朝向匹配且相差一层的边，平台上的格心高度保持不变。
+func _stair_profile(cell: Vector2i) -> Dictionary:
+	for axis: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
+		var higher := cell - axis
+		var lower := cell + axis
+		var up := _stair_edge(higher, cell, axis)
+		var down := _stair_edge(cell, lower, axis)
+		if up or down:
+			return {"axis": axis, "up": up, "down": down}
+	return {}
+
+
+func _stair_edge(high: Vector2i, low: Vector2i, axis: Vector2i) -> bool:
+	var tile: Dictionary = _asset_overrides.get(high, {}).get("tile", {})
+	return STAIR_AXES.get(tile.get("asset_id", "")) == axis and not tile.get("missing", false) \
+		and _in_bounds(high) and _in_bounds(low) and cell_z(high) == cell_z(low) + 1 \
+		and not BlockLayoutScript.is_empty_cell(_block_layout, low, grid.width)
+
+
 func _build_column(cell: Vector2i) -> void:
+	stair_profiles.erase(cell)
 	var blocks: Array[Dictionary] = []
 	var tile_type := _tile_type(cell.x, cell.y)
 	var style: Dictionary = TERRAIN_STYLES.get(tile_type, TERRAIN_STYLES[&"plain"])
@@ -663,6 +732,11 @@ func _build_column(cell: Vector2i) -> void:
 				block["asset_id"] = String(tile_visual.get("asset_id", ""))
 				block["terrain_override_faces"] = true
 				blocks.append(block)
+			if has_explicit_block_layout() and tile_type != &"water" and not blocks.is_empty():
+				var profile := _stair_profile(cell)
+				if not profile.is_empty():
+					stair_profiles[cell] = profile
+					blocks.back()["stair"] = profile
 			if tile_type == &"water":
 				var surface: Dictionary = blocks.back()
 				_mark_shore(surface, cell)
@@ -991,8 +1065,6 @@ func _append_building_blocks(cell: Vector2i, blocks: Array[Dictionary]) -> void:
 		var entry: Dictionary = raw
 		if _building_cell(entry) != cell:
 			continue
-		if bool(_interior_revealed.get(String(entry.get("instance_id", "")), false)):
-			continue
 		var front: Dictionary = entry.get("visual", {})
 		if front.is_empty():
 			continue
@@ -1000,6 +1072,23 @@ func _append_building_blocks(cell: Vector2i, blocks: Array[Dictionary]) -> void:
 		var relative: int = posmod(_camera_quadrant - rotation, 4)
 		var directions: Array = front.get("directions", [])
 		if directions.size() != 4:
+			continue
+		if _building_models.mapping.has(entry.get("instance_id", "")):
+			var placed := _building_models.update(_terrain_3d, entry, cell, _model_surface)
+			# 模型与原图只保留一套投影，地形变动触发回退时也同步恢复。
+			if atmosphere != null and _terrain_3d != null and not front.has("alpha_shadow") \
+					and not front.has("tree_root") and _building_ground.has(cell) == placed:
+				_building_ground = _building_ground.duplicate()
+				for ground: Vector2i in _model_origins:
+					if _model_origins[ground] == cell:
+						if placed:
+							_building_ground.erase(ground)
+						else:
+							_building_ground[ground] = true
+				_terrain_3d.set_building_ground(_building_ground)
+			if placed:
+				continue
+		if bool(_interior_revealed.get(String(entry.get("instance_id", "")), false)):
 			continue
 		var visual: Dictionary = directions[relative]
 		var block := _building_block_for(cell, visual, front, entry, rotation)
@@ -1086,6 +1175,7 @@ func _water_block(texture: Texture2D, level: int, alpha: float, part: StringName
 
 
 func _clear_columns() -> void:
+	_building_models.clear()
 	if _terrain_3d != null:
 		_terrain_3d.clear()
 	for cell in _columns.keys():

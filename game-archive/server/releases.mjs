@@ -627,7 +627,7 @@ export function registerReleaseRoutes(app, { releasesRoot, mapsRoot, resourcesRo
     })
 
     // 产物字节：campaign.json + 每关固化快照 + 内容快照（user_assets 从项目库重新固化）。
-    const campaignBytes = documentBytes({ ...buildCampaignDocument(entries), opening: story.opening })
+    const campaignBytes = documentBytes({ ...buildCampaignDocument(entries), opening: story.opening, worldMap: story.worldMap })
     const contentFiles = [
       {
         path: "campaign/campaign.json",

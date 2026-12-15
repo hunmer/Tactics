@@ -103,11 +103,11 @@ export async function revealMap(projectId: string, mapId: string): Promise<void>
   await requestJson<void>(`${mapsPath(projectId, mapId)}/reveal`, { method: "POST" })
 }
 
-export async function previewMapInGodot(projectId: string, mapId: string, document: BattlefieldDocument): Promise<void> {
+export async function previewMapInGodot(projectId: string, mapId: string, document: BattlefieldDocument, mapType?: "scene"): Promise<void> {
   await requestJson<void>(`${mapsPath(projectId, mapId)}/godot-preview`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ document }),
+    body: JSON.stringify({ document, mapType }),
   })
 }
 

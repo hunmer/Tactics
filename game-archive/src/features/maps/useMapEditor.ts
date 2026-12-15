@@ -360,11 +360,11 @@ export function useMapEditor(projectId: string, initialMapId: string | null, onM
     }
   }
 
-  async function openGodotPreview(): Promise<void> {
+  async function openGodotPreview(mapType?: "scene"): Promise<void> {
     if (!record || !document || previewing) return
     setPreviewing(true)
     try {
-      await previewMapInGodot(projectId, record.id, difficultyView(document, difficulty))
+      await previewMapInGodot(projectId, record.id, difficultyView(document, difficulty), mapType)
       feedback.notify("success", "已启动 Godot 地图测试。")
     } catch (error) {
       notifyApiError("Godot 预览失败：", error)

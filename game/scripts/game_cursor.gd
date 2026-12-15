@@ -114,6 +114,13 @@ func _ready() -> void:
 		_register_shape(shape, definition["texture"], definition["hotspot"])
 
 
+func _exit_tree() -> void:
+	# 窗口系统仍持有自定义指针，在渲染服务关闭前解除注册。
+	for shape: int in _registered_cursors:
+		Input.set_custom_mouse_cursor(null, shape)
+	_registered_cursors.clear()
+
+
 ## 按最长边等比缩放素材并以 NEAREST 注册到系统形状，热点同步缩放。
 func _register_shape(shape: int, source_texture: Texture2D, source_hotspot: Vector2) -> void:
 	var image: Image = source_texture.get_image()

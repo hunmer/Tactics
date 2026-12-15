@@ -278,38 +278,49 @@ export function registerMapRoutes(app, { mapsRoot, assetsRoot, launchMapPreview,
     // 当前难度阵容已由编辑器展开。未布阵完成时仍可浏览地形。
     const level = listLevelEnvelopes(mapsRoot, projectId)
       .find(({ document }) => document?.mapId === request.params.mapId)
-    const { difficultyUnits, ...document } = compileLevel(draft, level?.document ?? { mapType: draft.mapType })
-    if (document.mapType === "scene" && !document.playerUnits?.length) {
-      return response.status(400).json({ error: "场景测试需要在地图上放置一个我方角色作为出生点。", path: "playerUnits" })
-    }
-    const hasPlayers = document.playerUnits?.length || (document.deploymentLimit && document.initialRoster?.length)
-    if (!hasPlayers || !document.enemyUnits?.length) {
-      for (const key of ["victory", "defeat", "reinforcements", "dialogues"]) delete document[key]
-    }
-    const references = collectReferencedAssetIds(document)
-    if (references.size > 0 || document.backdrop) {
-      const { assets } = readLibrary(assetsRoot, projectId)
-      const stage = assets.find(asset => asset.kind === "stage" && asset.id === document.backdrop)
-      if (document.backdrop && !stage) return response.status(400).json({ error: "关卡场景不存在，请重新选择。", path: "backdrop" })
-      if (stage) references.set(stage.id, "backdrop")
-      const music = assets.find(({ id, kind }) => kind === "bgm" && references.has(id))
-      if (music) return response.status(400).json({ error: "BGM 请通过 bgm 字段引用音轨 ID。", path: references.get(music.id) })
-      document.user_assets = {
-        ...document.user_assets,
-        ...Object.fromEntries(assets.filter(({ id }) => references.has(id)).map((asset) => [asset.id, asset])),
-      }
-    }
-    const failure = inspectDocument(document, { allowEmptySides: true })
-    if (failure) return response.status(400).json(failure)
-
+    const result = prepareMapPreview(draft, level, request.body.mapType, assetsRoot, projectId)
+    if (result.error) return response.status(400).json(result)
+    const { document } = result
     try {
-      // 仅将已保存的关卡开关注入本次预览，不进入发布产物。
-      delete document.testMap
-      if (level?.document.testMap === true && document.mapType !== "scene") document.testMap = true
       await launchMapPreview(document, projectId)
       response.status(204).end()
     } catch (error) {
       response.status(503).json({ error: error.message })
     }
   })
+}
+
+
+export function prepareMapPreview(draft, level, mapType, assetsRoot, projectId) {
+  const previewLevel = level?.document ?? { mapType: draft.mapType }
+  const { difficultyUnits, ...document } = compileLevel(draft,
+    mapType === "scene" ? { ...previewLevel, mapType: "scene" } : previewLevel,
+  )
+  if (document.mapType === "scene" && !document.playerUnits?.length) {
+    return { error: "场景测试需要在地图上放置一个我方角色作为出生点。", path: "playerUnits" }
+  }
+  const hasPlayers = document.playerUnits?.length || (document.deploymentLimit && document.initialRoster?.length)
+  if (!hasPlayers || !document.enemyUnits?.length) {
+    for (const key of ["victory", "defeat", "reinforcements", "dialogues"]) delete document[key]
+  }
+  const references = collectReferencedAssetIds(document)
+  if (references.size > 0 || document.backdrop) {
+    const { assets } = readLibrary(assetsRoot, projectId)
+    const stage = assets.find(asset => asset.kind === "stage" && asset.id === document.backdrop)
+    if (document.backdrop && !stage) return { error: "关卡场景不存在，请重新选择。", path: "backdrop" }
+    if (stage) references.set(stage.id, "backdrop")
+    const music = assets.find(({ id, kind }) => kind === "bgm" && references.has(id))
+    if (music) return { error: "BGM 请通过 bgm 字段引用音轨 ID。", path: references.get(music.id) }
+    document.user_assets = {
+      ...document.user_assets,
+      ...Object.fromEntries(assets.filter(({ id }) => references.has(id)).map((asset) => [asset.id, asset])),
+    }
+  }
+  const failure = inspectDocument(document, { allowEmptySides: true })
+  if (failure) return failure
+
+  // 仅将已保存的关卡开关注入本次预览，不进入发布产物。
+  delete document.testMap
+  if (level?.document.testMap === true && document.mapType !== "scene") document.testMap = true
+  return { document }
 }

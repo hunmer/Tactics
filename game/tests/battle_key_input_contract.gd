@@ -31,7 +31,11 @@ func _run() -> void:
 	var route: Dictionary = battle._key_route()
 	_expect((route.get(KEY_T, Callable()) as Callable).is_valid()
 		and (route.get(KEY_G, Callable()) as Callable).is_valid(), "T/G 应绑定敌人危险范围切换")
-	_expect((route[KEY_J] as Callable) == route[KEY_Z], "J 应复用 Z 的确认操作")
+	_expect((route[KEY_J] as Callable) == route[KEY_ENTER], "J 应复用 Enter 的确认操作")
+	for key in [KEY_Z, KEY_X]:
+		var rotate: Callable = route[key]
+		_expect(rotate.get_method() == &"_rotate_camera" and rotate.get_bound_arguments() == [-1 if key == KEY_Z else 1],
+			"Z/X 应分别向左、向右旋转镜头")
 	_expect((route[KEY_K] as Callable) == route[KEY_ESCAPE], "K 应复用 Esc 的取消操作")
 	var directions := {
 		KEY_W: Vector2i.UP, KEY_UP: Vector2i.UP,

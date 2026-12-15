@@ -476,6 +476,7 @@ export function registerResourceTreeRoutes(
 	app,
 	{
 		resourcesRoot,
+		live,
 		officialRoot = BUILTIN_CONTENT_ROOT,
 		assetsRoot,
 		projectExists,
@@ -892,6 +893,7 @@ export function registerResourceTreeRoutes(
 			}
 			atomicWriteFile(physical, bytes)
 			recordFile(physicalRoot, relPath, sha256, meta)
+			if (virtualPath === "world_map/map.png") live?.rebuild(request.params.projectId)
 			response.status(existed ? 200 : 201).json({ entry: describePath(virtualPath, request.params.projectId) })
 		},
 	)
@@ -1116,6 +1118,7 @@ export function registerResourceTreeRoutes(
 			const existed = existsSync(physical)
 			atomicWriteFile(physical, bytes)
 			recordFile(physicalRoot, relPath, createHash("sha256").update(bytes).digest("hex"))
+			if (virtualPath === "world_map/points.json") live?.rebuild(request.params.projectId)
 			response.status(existed ? 200 : 201).json({ entry: describePath(virtualPath, request.params.projectId) })
 		},
 	)

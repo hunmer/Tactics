@@ -87,8 +87,22 @@ func _check_projection(town: Node) -> bool:
 	var original := camera.global_transform
 	var focus: Vector3 = camera.focus_position
 	var key := InputEventKey.new()
-	key.keycode = KEY_V
 	key.pressed = true
+	var yaw: float = camera.target_yaw_radians
+	for code in [KEY_Z, KEY_X]:
+		key.keycode = code
+		key.echo = false
+		root.push_input(key, true)
+		key.echo = true
+		root.push_input(key, true)
+		camera.advance(1.0)
+		var expected := yaw - PI * 0.5 if code == KEY_Z else yaw
+		if absf(angle_difference(camera.yaw_radians, expected)) > 0.001 or camera.focus_position != focus \
+				or town._camera_relative_direction(Vector2i.RIGHT) != (Vector2i.DOWN if code == KEY_Z else Vector2i.RIGHT):
+			push_error("Z/X 应绕焦点各旋转 90°，忽略重复按键，移动方向跟随视角")
+			return false
+	key.echo = false
+	key.keycode = KEY_V
 	root.push_input(key, true)
 	key.echo = true
 	root.push_input(key, true)

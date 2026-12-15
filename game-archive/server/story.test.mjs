@@ -51,12 +51,12 @@ const chaptersFixture = [
   },
 ]
 
-async function startStudio(t, launchStoryPreview) {
+async function startStudio(t, launchStoryPreview, launchWorldMapPreview) {
   const directory = await mkdtemp(join(tmpdir(), "game-archive-story-"))
   t.after(() => rm(directory, { force: true, recursive: true }))
   const mapsRoot = join(directory, "maps")
   const resourcesRoot = join(directory, "resources")
-  const server = createApp({ database: join(directory, "projects.json"), mapsRoot, resourcesRoot, launchStoryPreview }).listen(0, "127.0.0.1")
+  const server = createApp({ database: join(directory, "projects.json"), mapsRoot, resourcesRoot, launchStoryPreview, launchWorldMapPreview }).listen(0, "127.0.0.1")
   await once(server, "listening")
   const base = `http://127.0.0.1:${server.address().port}`
   const stop = () => new Promise((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())))
@@ -504,4 +504,31 @@ test("逐句换景保存到项目章节，保留其他行，防止过期写入�
   assert.equal((await patch("hill", cut, transition)).status, 204)
   assert.equal((await patch(null, changed)).status, 204)
   assert.deepEqual(await lines(), [first, second])
+})
+
+test("世界地图预览使用未保存标注，底图和地图引用仅从当前项目读取", async t => {
+  const launches = []
+  const { base, mapsRoot, resourcesRoot } = await startStudio(t, undefined, payload => launches.push(payload))
+  const id = await createProject(base)
+  const url = `/api/v1/projects/${id}/world-map/godot-preview`
+  const point = { text: "渡口", x: 0.3, y: 0.62, flowId: "ch01" }
+  assert.equal((await request(base, "POST", url, { points: [point] })).status, 404)
+  const dir = join(resourcesRoot, id, "world_map")
+  await mkdir(dir, { recursive: true })
+  await writeFile(join(dir, "map.png"), "fixture")
+  await mkdir(join(mapsRoot, id), { recursive: true })
+  const flows = [{ id: "ch01", nodes: [{ kind: "map", refId: "unavailable" }] }]
+  await writeFile(join(mapsRoot, id, "story.json"), JSON.stringify({ document: { flows } }))
+  assert.equal((await request(base, "POST", url, { points: [{ ...point, x: 2 }] })).status, 400)
+  assert.equal((await request(base, "POST", url, { points: [{ ...point, mapId: "ignored" }], path: "ignored" })).status, 204)
+  assert.deepEqual(launches, [{ path: join(dir, "map.png"), points: [{ ...point, mapId: "unavailable" }], chapters: [] }])
+  const route = { to: "b", via: [{ x: 0.34, y: 0.62 }] }
+  const points = [{ ...point, key: "a", routes: [route] }, { ...point, key: "b", x: 0.4 }]
+  assert.equal((await request(base, "POST", url, { points: points.slice(0, 1) })).status, 400)
+  assert.equal((await request(base, "POST", url, { points, startKey: "b" })).status, 204)
+  assert.equal(launches[1].startKey, "b")
+  assert.deepEqual(launches[1].points[0].routes, [route])
+  await assert.rejects(readFile(join(dir, "points.json")), { code: "ENOENT" })
+  await writeFile(join(dir, "points.json"), JSON.stringify(points))
+  assert.deepEqual(campaignOpening(mapsRoot, resourcesRoot, id).worldMap.points, launches[1].points)
 })

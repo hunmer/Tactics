@@ -28,6 +28,7 @@
 extends Node2D
 
 const BattlefieldRendererScript = preload("res://scripts/iso/battlefield_renderer.gd")
+const BuildingModels = preload("res://scripts/iso/building_models.gd")
 const BattlefieldLoaderScript = preload("res://scripts/core/battlefield_loader.gd")
 const BattleBackdropScript = preload("res://scripts/battle/battle_backdrop.gd")
 const DEBUG_BATTLEFIELD := "res://tests/fixtures/battlefields/building_demo.json"
@@ -116,6 +117,7 @@ var _battle_presentation: Node = null
 var board: IsoBoard
 ## B2 等距方块地形层（复用世界渲染管线：ColumnBatch + TerrainMaterialRegistry）
 var renderer: Node2D = null
+var _building_pilot := {}
 
 ## 纯表现时钟：不写战斗回合、地图、存档或随机种子。
 const LIGHTING_CYCLE_SECONDS := 180.0
@@ -373,7 +375,7 @@ func _load_studio_map(path: String) -> Dictionary:
 func _configure_scene_args() -> bool:
 	# 预建候选：参数由控制器注入（SceneArgs 此时仍描述旧战场，不能读）。
 	var args: Dictionary = _prebuilt_args if _prebuilt_mode else SceneArgs.battle_args
-	var preview_path := CmdArgs.get_string("studio-map-preview", "")
+	var preview_path := CmdArgs.get_string("studio-map-preview", str(args.get("studio_preview_path", "")))
 	if not preview_path.is_empty():
 		# 预建路径不支持地图预览分支（那是编辑器独立窗口用法）。
 		if _prebuilt_mode:
@@ -722,6 +724,9 @@ func _setup_b2_render() -> void:
 	renderer.set_custom_assets(visual_adapter.visual_for_entries(
 		chapter.get("props", []), chapter.get("tile_overrides", {}),
 		{} if asset_root.is_empty() else snapshot))
+	_building_pilot = BuildingModels.PILOTS.get(String(chapter.get("id", "")), {})
+	if not _building_pilot.is_empty():
+		renderer.set_building_models(_building_pilot)
 	renderer.set_building_visuals(visual_adapter.visual_for_buildings(
 		chapter.get("buildings", []), snapshot, not asset_root.is_empty()), false)
 	renderer.set_block_layout(chapter.get("block_layout", {}))
@@ -824,7 +829,7 @@ func _mode_now() -> int:
 
 
 func _on_viewport_resized() -> void:
-	if is_instance_valid(board) and not chapter.is_empty():
+	if is_instance_valid(board) and not chapter.is_empty() and not board.camera.street_view:
 		board.center_on_map(chapter.width, chapter.height)
 
 
@@ -1298,7 +1303,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey:
 		var cancel_key: InputEventKey = event as InputEventKey
-		if mode == Mode.MENU and cancel_key.pressed and not battle_ui.is_intel_modal_open() and cancel_key.keycode in [KEY_UP, KEY_DOWN, KEY_W, KEY_S, KEY_ENTER, KEY_KP_ENTER, KEY_J, KEY_Z]:
+		if mode == Mode.MENU and cancel_key.pressed and not battle_ui.is_intel_modal_open() and cancel_key.keycode in [KEY_UP, KEY_DOWN, KEY_W, KEY_S, KEY_ENTER, KEY_KP_ENTER, KEY_J]:
 			if cancel_key.echo and not CURSOR_KEY_DIRECTIONS.has(cancel_key.keycode) or battle_ui.handle_action_menu_shortcut(cancel_key.keycode):
 				get_viewport().set_input_as_handled()
 				return
@@ -1360,6 +1365,8 @@ var _key_handlers: Dictionary = {}
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_V and (event.is_command_or_control_pressed() or event.alt_pressed):
 		return
+	if event is InputEventKey and event.keycode == KEY_B and event.get_modifiers_mask() != 0:
+		return
 	if _studio_map_preview:
 		_handle_studio_preview_input(event)
 		return
@@ -1404,10 +1411,12 @@ func _handle_studio_preview_input(event: InputEvent) -> void:
 		board.pan(event.relative.x, event.relative.y, event.position - event.relative)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_B:
+				_toggle_building_pilot()
 			KEY_V:
 				_toggle_map_projection()
-			KEY_X:
-				_rotate_camera(1)
+			KEY_Z, KEY_X:
+				_rotate_camera(-1 if event.keycode == KEY_Z else 1)
 			KEY_R:
 				_reset_camera_rotation()
 			KEY_ESCAPE:
@@ -1423,7 +1432,7 @@ func _handle_key_input(k: InputEventKey) -> void:
 	var handler: Callable = _key_route().get(k.keycode, Callable())
 	if handler.is_valid():
 		handler.call()
-		if k.keycode in [KEY_Q, KEY_E]:
+		if k.keycode in [KEY_Q, KEY_E, KEY_Z, KEY_X]:
 			get_viewport().set_input_as_handled()
 
 
@@ -1433,7 +1442,7 @@ func _key_route() -> Dictionary:
 			KEY_ESCAPE: Callable(self, "_on_cancel"),
 			KEY_K: Callable(self, "_on_cancel"),
 			KEY_ENTER: Callable(self, "_on_confirm"),
-			KEY_Z: Callable(self, "_on_confirm"),
+			KEY_Z: Callable(self, "_rotate_camera").bind(-1),
 			KEY_J: Callable(self, "_on_confirm"),
 			KEY_Q: Callable(self, "_cycle_movable_unit").bind(-1),
 			KEY_E: Callable(self, "_cycle_movable_unit").bind(1),
@@ -1444,14 +1453,28 @@ func _key_route() -> Dictionary:
 			KEY_G: Callable(self, "_toggle_all_enemy_danger"),
 			KEY_I: Callable(self, "_toggle_battle_panel"),
 		}
+		if not _building_pilot.is_empty():
+			_key_handlers[KEY_B] = _toggle_building_pilot
 		for key: Key in CURSOR_KEY_DIRECTIONS:
 			var direction: Vector2i = CURSOR_KEY_DIRECTIONS[key]
 			_key_handlers[key] = Callable(self, "_move_cursor").bind(direction.x, direction.y)
 	return _key_handlers
 
 
+func _toggle_building_pilot() -> void:
+	if not _building_pilot.is_empty():
+		renderer.toggle_building_models(_building_pilot)
+		get_viewport().set_input_as_handled()
+
+
 func _toggle_map_projection() -> void:
-	board.camera.toggle_map_projection()
+	var focus := Vector3.INF
+	if chapter.get("id", "") == "amber_steps_town" and not board.camera.map_perspective:
+		# 选中单位时看向该单位；地图预览从两排建筑之间的街心取景。
+		var cell: Vector2i = selected_unit.get("position", Vector2i(7, 6))
+		focus = IsoProjection.grid_to_world(cell, renderer.stand_level(cell.x, cell.y)) + Vector3.UP * 0.68
+	board.camera.toggle_map_projection(focus)
+	_sync_building_view()
 	get_viewport().set_input_as_handled()
 
 
@@ -1469,8 +1492,19 @@ func _reset_camera_rotation() -> void:
 func _sync_building_view() -> void:
 	if renderer == null or board == null or board.camera == null:
 		return
-	var quadrant := roundi((float(board.camera.target_yaw_radians) - PI * 0.25) / (PI * 0.5))
-	renderer.set_camera_quadrant(posmod(quadrant, 4))
+	renderer.set_camera_quadrant(_camera_quadrant())
+
+
+func _camera_quadrant() -> int:
+	if board.camera.street_view:
+		return posmod(roundi(board.camera.target_yaw_radians / (PI * 0.5)), 4)
+	return posmod(roundi((float(board.camera.target_yaw_radians) - PI * 0.25) / (PI * 0.5)), 4)
+
+
+func _camera_relative_direction(direction: Vector2i) -> Vector2i:
+	for i in _camera_quadrant():
+		direction = Vector2i(direction.y, -direction.x)
+	return direction
 
 
 func _handle_mouse_button_input(mb: InputEventMouseButton) -> void:
@@ -1797,12 +1831,14 @@ func _move_cursor(dx: int, dy: int) -> void:
 		return
 	if mode == Mode.ENEMY_TURN or mode == Mode.ANIMATING:
 		return
+	var target := cursor_pos + _camera_relative_direction(Vector2i(dx, dy))
+	target = target.clamp(Vector2i.ZERO, Vector2i(grid.width - 1, grid.height - 1))
 	if battle_ui.is_picking_area():
-		battle_ui.aim_area(Vector2i(clampi(cursor_pos.x + dx, 0, grid.width - 1), clampi(cursor_pos.y + dy, 0, grid.height - 1)))
+		battle_ui.aim_area(target)
 		return
 	if battle_ui.has_open_menu():
 		return
-	cursor_pos = Vector2i(clampi(cursor_pos.x + dx, 0, grid.width - 1), clampi(cursor_pos.y + dy, 0, grid.height - 1))
+	cursor_pos = target
 	cursor_visible = true
 	range_overlay.update_cursor_particles(cursor_pos.x, cursor_pos.y, true)
 	battle_ui.show_info_at(cursor_pos.x, cursor_pos.y)

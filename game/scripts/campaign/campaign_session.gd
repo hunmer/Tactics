@@ -149,6 +149,10 @@ static func _migrate_saves(root: String, identity: Array) -> Dictionary:
 	return {"ok": true}
 
 
+func campaign_world_map() -> Dictionary:
+	return preload("res://scripts/campaign/campaign_world_map.gd").read(_studio_source)
+
+
 func campaign_opening() -> Dictionary:
 	var source := _studio_source
 	if source.is_empty():

@@ -1,4 +1,5 @@
 import * as THREE from "three"
+import { disposeModel } from "./amberTown"
 import type { LoadedSpriteSheet, SceneAssetRenderMeta, SpriteSheetLayoutInput } from "../sceneBillboard.mjs"
 import { configureTerrainAtlasTexture } from "../terrainMaterial"
 import type { UnitView } from "../types"
@@ -47,6 +48,7 @@ export function createSpriteVisual(
 }
 
 export function disposeSpriteVisual(visual: SpriteVisual): void {
+  if (visual.model) disposeModel(visual.model)
   visual.material.dispose()
   visual.texture.dispose()
   for (const geometry of visual.geometries) geometry.dispose()

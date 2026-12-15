@@ -933,6 +933,9 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
             <MenubarItem disabled={editor.previewing} onClick={() => void editor.openGodotPreview()}>
               在 Godot 测试
             </MenubarItem>
+            <MenubarItem disabled={editor.previewing} onClick={() => void editor.openGodotPreview("scene")}>
+              自由移动测试
+            </MenubarItem>
             <MenubarItem
               disabled={!mapId}
               onClick={() => {

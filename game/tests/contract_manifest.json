@@ -153,6 +153,46 @@
    "evidence": "2026-11-18 headless PASS 37项：真实四方向瞭望塔与UnitSprite目标组，常规renderer帧驱动淡化/恢复、多角色、透明角、重建及特写锁优先"
   },
   {
+   "name": "building_models",
+   "path": "tests/building_models_contract.gd",
+   "group": "user-assets",
+   "tags": ["scene", "render"],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "单栋住宅 GLB、双投影台基对齐、选格与回退"
+  },
+  {
+   "name": "cedar_pilot",
+   "path": "tests/cedar_pilot_contract.gd",
+   "group": "user-assets",
+   "tags": ["scene", "render"],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "松风村真实地图加载、北屋单实例、南屋四向图、双投影和原位切换"
+  },
+  {
+   "name": "amber_walk",
+   "path": "tests/amber_walk_contract.gd",
+   "group": "user-assets",
+   "tags": ["scene", "render"],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "暖石阶镇导入草稿、七个模型、三段楼梯上下行和双投影巡检"
+  },
+  {
+   "name": "village_walk",
+   "path": "tests/village_walk_contract.gd",
+   "group": "user-assets",
+   "tags": ["scene", "render"],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "第三章实图 12 个模型，双通道过桥、角色走动、旋转与投影切换"
+  },
+  {
    "name": "building_visual",
    "path": "tests/building_visual_contract.gd",
    "group": "user-assets",

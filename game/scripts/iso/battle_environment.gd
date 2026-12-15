@@ -653,9 +653,17 @@ func _update_foreground(camera: Camera3D, closeup: float) -> void:
 	_focus_lens = lens
 	_cursor_screen = cursor
 	var start := lerpf(0.79, 0.65, zoom)
+	var street: bool = camera.get("street_view") == true
+	if street:
+		start = 0.54
 	if _focus_edge.is_empty():
 		_focus_edge.resize(FOCUS_COLUMNS)
 	_focus_edge.fill(start)
+	if street:
+		# 街道中央保留清晰带，两侧屋檐提前进入近景虚化。
+		for column in FOCUS_COLUMNS:
+			var side := absf(float(column) / (FOCUS_COLUMNS - 1) - 0.5)
+			_focus_edge[column] += 0.14 * (1.0 - smoothstep(0.15, 0.38, side))
 	for id in units:
 		if not is_instance_valid(units[id]) or not units[id].is_visible_in_tree():
 			continue
@@ -673,7 +681,7 @@ func _update_foreground(camera: Camera3D, closeup: float) -> void:
 	if _focus_edge != _last_edge:
 		_last_edge = _focus_edge.duplicate()
 		focus_material.set_shader_parameter("near_edge", _last_edge)
-	focus_material.set_shader_parameter("near_lod", lerpf(1.7, 3.25, zoom))
+	focus_material.set_shader_parameter("near_lod", 3.45 if street else lerpf(1.7, 3.25, zoom))
 
 
 var weather_material := ShaderMaterial.new()

@@ -115,6 +115,8 @@ export interface SceneBundle {
 
 /** 已装配的素材 sprite：纹理 + 材质 + 逐帧 UV 几何 + 摆放元数据。 */
 export interface SpriteVisual {
+  model?: import("./amberTown").AmberModel
+  sourceUrl?: string
   assetId: string
   frames: number
   widthPx: number

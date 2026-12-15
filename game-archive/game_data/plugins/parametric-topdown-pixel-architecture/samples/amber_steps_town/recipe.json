@@ -1,0 +1,13 @@
+{
+  "id": "amber_steps_town",
+  "unit": "grid",
+  "buildings": {
+    "inn":    {"size":[3,4], "width":2.38, "depth":3.36, "wall":2.90, "rise":1.15, "roof":"slate", "entrance":"+X", "balcony":0.48, "dormers":2},
+    "chapel": {"size":[3,3], "width":1.86, "depth":2.58, "wall":1.80, "rise":0.93, "roof":"copper", "entrance":"+Z", "tower":1.12, "belfry":3.54, "spire":1.32},
+    "bakery": {"size":[3,3], "width":2.28, "depth":2.38, "wall":1.57, "rise":0.84, "roof":"terracotta", "entrance":"+X", "oven":0.48},
+    "shop":   {"size":[3,3], "width":2.00, "depth":2.40, "wall":2.78, "rise":1.00, "roof":"wine", "entrance":"+Z", "awning":0.78, "stripes":9},
+    "depot":  {"size":[3,3], "width":2.56, "depth":2.35, "wall":1.52, "rise":0.72, "roof":"shakes", "entrance":"+Z", "crates":4},
+    "stall":  {"size":[2,1], "width":1.42, "depth":0.92, "wall":1.14, "rise":0.27, "roof":"indigo", "entrance":"+Z", "barrels":2},
+    "trough": {"size":[1,2], "width":0.84, "depth":1.95, "wall":0.38, "rim":0.10, "entrance":"+Z"}
+  }
+}

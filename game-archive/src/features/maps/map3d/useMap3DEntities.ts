@@ -4,7 +4,8 @@ import { studioFetch } from "../../../studioFetch.mjs"
 import { canvasCells } from "../workspaceTools"
 import { scaledBuildingFootprint } from "../../../../shared/battlefield.mjs"
 import { CAMERA_PITCH_3D as PITCH } from "../isoProjection.mjs"
-import { billboardPlacement, depthLift, disposeSpriteSheet, frameForDirection, loadSpriteSheet } from "../sceneBillboard.mjs"
+import { billboardPlacement, depthLift, frameForDirection, loadSpriteSheet } from "../sceneBillboard.mjs"
+import { loadAmberModel } from "./amberTown"
 import { unitKey } from "../unitPortraits"
 import {
   clearBuildingHighlights,
@@ -62,7 +63,7 @@ export function useMap3DSpriteAssets(
     const wanted = new Set(neededSpriteIds === "" ? [] : neededSpriteIds.split("|"))
     let changed = false
     for (const [assetId, visual] of [...bundle.sprites]) {
-      if (wanted.has(assetId)) continue
+      if (wanted.has(assetId) && visual.sourceUrl === assetSources?.get(assetId)?.url) continue
       bundle.sprites.delete(assetId)
       disposeSpriteVisual(visual)
       changed = true
@@ -75,12 +76,20 @@ export function useMap3DSpriteAssets(
       // 四朝向素材按 1×4 横排切片；单帧素材整图一帧。
       const frames = source.render?.directionMode === "four_directions" ? 4 : 1
       loadSpriteSheet(source.url, studioFetch, frames)
-        .then((sheet) => {
+        .then(async (sheet) => {
+          const visual = createSpriteVisual(assetId, sheet, source.render ?? null)
+          visual.sourceUrl = source.url
+          if (frames === 4 && assetId.startsWith("amber_")) {
+            visual.model = await loadAmberModel(assetId, source.sha256).catch((error) => {
+              console.warn("[Map3DView] 模型加载失败，回退四向图", assetId, error)
+              return undefined
+            })
+          }
           if (cancelled || bundleRef.current !== bundle || bundle.sprites.has(assetId)) {
-            disposeSpriteSheet(sheet)
+            disposeSpriteVisual(visual)
             return
           }
-          bundle.sprites.set(assetId, createSpriteVisual(assetId, sheet, source.render ?? null))
+          bundle.sprites.set(assetId, visual)
           setSpriteTick((tick) => tick + 1)
         })
         .catch((error) => {
@@ -200,6 +209,21 @@ export function useMap3DEntities(
       return
     }
     const visual = building.assetId ? bundle.sprites.get(building.assetId) : undefined
+    if (visual?.model && building.instanceId === visual.assetId.replace(/^amber_/, "steps_") &&
+        canvasCells(building).every(([x, y]) => columnTop(x, y) === base)) {
+      const rotation = building.rotation ?? 0
+      const [w, d] = visual.model.size
+      const scale = rotation % 2 ? Math.min(width / d, depth / w) : Math.min(width / w, depth / d)
+      for (const part of visual.model.parts) {
+        const mesh = new THREE.Mesh(part.geometry, materialFor(part.material))
+        mesh.userData = { cell: building, modelPart: true }
+        mesh.rotation.y = -rotation * Math.PI / 2
+        mesh.scale.setScalar(scale)
+        mesh.position.set(building.x + width / 2 - cols / 2, base, building.y + depth / 2 - rows / 2)
+        group.add(mesh)
+      }
+      return
+    }
     if (visual && visual.frames === 4) {
       // 四朝向帧：quadrant 补偿旋转（对齐 Godot frame_for_direction）。
       const frame = frameForDirection(quadrant, building.rotation ?? 0)

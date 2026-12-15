@@ -48,6 +48,7 @@ export function useSceneLayers({ projectId, assetLibrary, docProps, docBuildings
       if (!entry.sha256) continue
       map.set(entry.id, {
         url: assetUrl ? assetUrl(entry) : assetBlobUrl(projectId, entry.id, entry.sha256),
+        sha256: entry.sha256,
         render: entry.render ?? null,
       })
     }

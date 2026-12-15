@@ -96,12 +96,15 @@ def upload_cached(label: str, path: str, group_id: str, cache_path: str, x: int,
     return nid
 
 
-def build_prompt(grid_node: str, tile_node: str, grid_size: str, scene: str, resolution: str, allow_plants: bool, hard_grid: bool) -> str:
+def build_prompt(grid_node: str, tile_node: str, grid_size: str, scene: str, resolution: str, allow_plants: bool, hard_grid: bool, layout_node: str | None = None) -> str:
+    layout_rule = (
+        f"以 {{{{Node {layout_node}}}}} 为主要构图参考，保留原有镜头、地形高差、道路及建筑布局，按下述要求重绘。"
+        if layout_node else ""
+    )
     grid_rule = (
-        f"【严格格数与硬边缘单格线】必须充分利用{resolution}分辨率，每个地形方块尺寸严格与参考网格中单个菱形格子一一对应"
-        f"（整体严格保持约 {grid_size} 格比例），每一格草坪、泥沙、圆石、水格与石砖均保留清晰可辨的等距菱形网格边界与方块立体侧边。"
+        "在连续材质之上叠加细而清晰的等距菱形战棋格线，格线下的纹理仍须连通。"
         if hard_grid
-        else f"【严格格数与微观体素比例】每个地形方块尺寸严格与参考网格中单个微小菱形格子一一对应（整体严格保持约 {grid_size} 格比例，绝不放大合并成粗大块）。"
+        else "网格仅用于定位和控制比例，平地不画格线、棋盘明暗或单格菱形边框。"
     )
     purity_rule = (
         "完全不要任何人物、动物、旗帜、文字、UI、HUD或小地图。"
@@ -110,8 +113,12 @@ def build_prompt(grid_node: str, tile_node: str, grid_size: str, scene: str, res
         "也不要任何人物、动物、旗帜、文字、UI、HUD或小地图。"
     )
     return (
+        f"{layout_rule}"
         f"严格按照 {{{{Node {grid_node}}}}} 的精确 {grid_size} 格菱形等距棋盘尺度、网格密度、外框位置和四周深色安全留白，"
-        f"并使用 {{{{Node {tile_node}}}}} 中的等距像素方块材质，将这块 {grid_size} 格棋盘完整建造成一张回合制战棋（SRPG）战斗地图。"
+        f"参考 {{{{Node {tile_node}}}}} 中的像素材质与配色，生成完整的 {resolution} 等距战棋地图。"
+        "【地表无缝平铺】每个逻辑格对应一个方块。顶面使用沿地面两个轴均可无缝重复的材质，左右及上下边缘纹理相接。"
+        "同材质同高度的相邻 2×2 四块拼成一片完整地面，四角交点无十字缝。纹理尺度、方向与亮度连续，砖缝错列跨格延伸。"
+        "禁止每格独立描边、倒角、收边、暗角、中心斑点或单格投影。仅在真实高差、台阶和外轮廓表现方块侧壁与立体边缘。"
         f"{grid_rule}"
         f"【战场布局】{scene}"
         "【强制完整构图】四个尖角与底部剖面底座100%完整显示在画面内，四周保持深藏青黑色背景留白，绝不裁切任何边缘。"
@@ -133,7 +140,8 @@ def main() -> None:
     ap.add_argument("--group", default="战棋地图-General3无植物完整版", help="LibTV group name")
     ap.add_argument("--out-dir", default="tactical_maps", help="Local output directory")
     ap.add_argument("--allow-plants", action="store_true", help="Allow trees/bushes/flowers (default: plant-free)")
-    ap.add_argument("--no-hard-grid", action="store_true", help="Relax per-tile hard grid lines (for >=224 micro-voxel terrain)")
+    ap.add_argument("--hard-grid", action=argparse.BooleanOptionalAction, default=False, help="Overlay visible tactical lines on continuous terrain")
+    ap.add_argument("--layout-node", help="Existing LibTV image node key in the same group to preserve the map layout")
     ap.add_argument("--preview", action="store_true", help="Also save a 1920x1080 preview PNG (helpful for 8K outputs)")
     args = ap.parse_args()
 
@@ -142,7 +150,7 @@ def main() -> None:
     tile_node = upload_cached(f"方块表-{os.path.basename(args.tiles)}", args.tiles, group_id, cache_path, 40, 40)
     grid_node = upload_cached(f"网格-{args.grid_size}", args.grid, group_id, cache_path, 40, 420)
 
-    prompt = build_prompt(grid_node, tile_node, args.grid_size, args.scene, args.resolution, args.allow_plants, not args.no_hard_grid)
+    prompt = build_prompt(grid_node, tile_node, args.grid_size, args.scene, args.resolution, args.allow_plants, args.hard_grid, args.layout_node)
 
     sets = [f"model={args.model}", "modeType=image2image", "ratio=16:9"]
     if args.model == "General Image 3":
@@ -154,7 +162,10 @@ def main() -> None:
         q = "3K" if args.resolution in ("4K", "8K") else "2K"
         sets += [f"quality={q}"]
 
-    cmd = ["libtv", "node", "create", args.name, "-g", group_id, "-t", "image", "--left", tile_node, "--left", grid_node, "--prompt", prompt]
+    cmd = ["libtv", "node", "create", args.name, "-g", group_id, "-t", "image"]
+    if args.layout_node:
+        cmd.extend(["--left", args.layout_node])
+    cmd.extend(["--left", tile_node, "--left", grid_node, "--prompt", prompt])
     for s in sets:
         cmd.extend(["-s", s])
 

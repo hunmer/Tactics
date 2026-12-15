@@ -13,6 +13,9 @@ const MAX_MAP_DISTANCE := 160.0 # 远裁剪面 256，给远端地形留出 96 �
 ## 独立于交战演出临时使用的透视投影。保持当前方位、焦点和焦平面上的格子宽度。
 var map_perspective := false
 var _previous_fov := 75.0
+## 暖石阶镇的正街机位。倍率仍由棋盘控制，按视口高度归一取景。
+var street_view := false
+var _tactical_view := {}
 
 var zoom: float = 2.0:
 	set(value):
@@ -116,8 +119,8 @@ func drag_by(relative: Vector2, animate: bool = false) -> void:
 
 
 func reset_rotation(animate: bool = true) -> void:
-	target_yaw_radians = IsoProjection.CAMERA_YAW
-	target_elevation_radians = IsoProjection.CAMERA_ELEVATION
+	target_yaw_radians = 0.0 if street_view else IsoProjection.CAMERA_YAW
+	target_elevation_radians = MIN_ELEVATION if street_view else IsoProjection.CAMERA_ELEVATION
 	if not animate:
 		yaw_radians = target_yaw_radians
 		elevation_radians = target_elevation_radians
@@ -157,7 +160,7 @@ func screen_to_grid(screen_position: Vector2, level: float = 0.0) -> Variant:
 
 
 func _update_projection_size() -> void:
-	size = _viewport_size.y / (IsoProjection.TILE_PIXELS * zoom)
+	size = 12.8 / zoom if street_view else _viewport_size.y / (IsoProjection.TILE_PIXELS * zoom)
 	if map_perspective:
 		presentation_distance = maxf(12.0, size * 0.5 / tan(deg_to_rad(MAP_FOV * 0.5)))
 		frame_perspective()
@@ -167,11 +170,23 @@ func _update_projection_size() -> void:
 	_apply_view()
 
 
-func toggle_map_projection() -> void:
+func toggle_map_projection(street_focus := Vector3.INF) -> void:
 	map_perspective = not map_perspective
 	if map_perspective:
 		_previous_fov = fov
+		if street_focus.is_finite():
+			_tactical_view = {"focus": focus_position, "yaw": target_yaw_radians, "pitch": target_elevation_radians}
+			street_view = true
+			reset_rotation(false)
+			focus_position = street_focus
 	else:
+		if street_view:
+			street_view = false
+			target_elevation_radians = _tactical_view.pitch
+			elevation_radians = target_elevation_radians
+			snap_to_angle(rad_to_deg(_tactical_view.yaw))
+			focus_position = _tactical_view.focus
+			_tactical_view.clear()
 		projection = PROJECTION_ORTHOGONAL
 		fov = _previous_fov
 		presentation_distance = CAMERA_DISTANCE
@@ -195,7 +210,7 @@ func _reserved_lateral_world() -> Vector3:
 	# ActionAnim 推近直接改写 camera.size：若按实际 size 换算，预留列的世界位移会随推近
 	# 漂移，违反「strike 相位相机位置只允许 presentation_offset 写入」的演出契约
 	# （tests/battle_presentation_hooks_contract）。名义换算让预留列的屏幕宽度恒定。
-	var world_per_px := 1.0 / (IsoProjection.TILE_PIXELS * zoom)
+	var world_per_px := size / _viewport_size.y if street_view else 1.0 / (IsoProjection.TILE_PIXELS * zoom)
 	return right * (net_px * world_per_px)
 
 

@@ -262,7 +262,7 @@ export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRo
     const blobs = []
     const story = campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot)
     if (story.error) throw new Error(story.error)
-    const campaignBytes = documentBytes({ ...buildCampaignDocument(entries), opening: story.opening })
+    const campaignBytes = documentBytes({ ...buildCampaignDocument(entries), opening: story.opening, worldMap: story.worldMap })
     files.push({
       path: "campaign/campaign.json",
       sha256: sha256Of(campaignBytes),

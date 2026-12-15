@@ -1,0 +1,674 @@
+{
+	"id": "86e0e023-6cde-4f50-81d9-b1de90179a4a",
+	"name": "暖石阶镇",
+	"revision": 1,
+	"updatedAt": "2026-12-15T17:16:48.597Z",
+	"document": {
+		"id": "amber_steps_town",
+		"name": "暖石阶镇",
+		"description": "从南街穿过市集，经石阶抵达钟堂前的上街。东侧有另一条通往高台的小径。",
+		"hosting": false,
+		"victory": {
+			"type": "seize",
+			"cell": [
+				4,
+				2
+			]
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "steps_inn",
+				"asset_id": "amber_inn",
+				"x": 0,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "steps_chapel",
+				"asset_id": "amber_chapel",
+				"x": 5,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "steps_bakery",
+				"asset_id": "amber_bakery",
+				"x": 1,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "steps_shop",
+				"asset_id": "amber_shop",
+				"x": 11,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "steps_depot",
+				"asset_id": "amber_depot",
+				"x": 12,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "steps_stall",
+				"asset_id": "amber_stall",
+				"x": 8,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "steps_trough",
+				"asset_id": "amber_trough",
+				"x": 9,
+				"y": 7,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "旅人",
+				"level": 3,
+				"x": 9,
+				"y": 14
+			},
+			{
+				"class": "archer",
+				"name": "弓手",
+				"level": 3,
+				"x": 11,
+				"y": 14
+			},
+			{
+				"class": "priest",
+				"name": "医师",
+				"level": 3,
+				"x": 10,
+				"y": 15
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "soldier",
+				"name": "街卫",
+				"level": 3,
+				"x": 6,
+				"y": 9
+			},
+			{
+				"class": "lancer",
+				"name": "市集守卫",
+				"level": 3,
+				"x": 11,
+				"y": 7
+			},
+			{
+				"class": "archer",
+				"name": "钟堂弓手",
+				"level": 3,
+				"x": 8,
+				"y": 3
+			},
+			{
+				"class": "knight",
+				"name": "巡卫长",
+				"level": 3,
+				"x": 3,
+				"y": 3
+			}
+		],
+		"user_assets": {
+			"amber_inn": {
+				"id": "amber_inn",
+				"name": "石阶旅店",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/amber_inn_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1091078,
+				"sha256": "e68712b070ace09b1906b7ed9e7fe131c12cdc5624734c7160afefea1114050e",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						]
+					},
+					"ground_width_px": 406.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"amber_chapel": {
+				"id": "amber_chapel",
+				"name": "青铜钟堂",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/amber_chapel_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 693528,
+				"sha256": "90a25c741dbc3f3a855da7109b4824ee5413b2c87ec8e502e35d8cb8b82afa86",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 297,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.793
+					},
+					"pivot_space": "frame",
+					"scale": 0.81
+				}
+			},
+			"amber_bakery": {
+				"id": "amber_bakery",
+				"name": "陶瓦面包坊",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/amber_bakery_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1058420,
+				"sha256": "d3548b0535242c3df432b03ac2aa4c309e98485cf32af8e67c0eb9405e589c65",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 454.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7188
+					},
+					"pivot_space": "frame",
+					"scale": 0.99
+				}
+			},
+			"amber_shop": {
+				"id": "amber_shop",
+				"name": "陶器杂货铺",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/amber_shop_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 964121,
+				"sha256": "51874c72a86b6911e7e3525ffd764681494c7ebbd7658b27476b83af0ba8c582",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 350.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7754
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				}
+			},
+			"amber_depot": {
+				"id": "amber_depot",
+				"name": "街口仓库",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/amber_depot_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 865510,
+				"sha256": "5ff4ce0545e26868ce57a18089e9d0ea0ee288701f1abb5bcc3cc54909ec7d60",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 436.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 0.93
+				}
+			},
+			"amber_stall": {
+				"id": "amber_stall",
+				"name": "蓝篷货摊",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/amber_stall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 660753,
+				"sha256": "8f3253d6cdd159abdf940eb2dce94065b83b3a979542b7f34fa7e6e48b1093fe",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 429.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1.12
+				}
+			},
+			"amber_trough": {
+				"id": "amber_trough",
+				"name": "石砌饮水槽",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/amber_trough_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 493992,
+				"sha256": "e93bbac4e74981f922cdf4e7ff27d60d65127262e03dcefa201a08678df6f4fa",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							]
+						]
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 441,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6719
+					},
+					"pivot_space": "frame",
+					"scale": 0.98
+				}
+			},
+			"amber_cobble_paving": {
+				"id": "amber_cobble_paving",
+				"name": "暖灰石路",
+				"kind": "terrain",
+				"image": "tiles/amber_cobble_paving.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9326,
+				"sha256": "b6ba7403f7cf1343d7a85df0fcf82765176b56222df28e829a8fa74f31d49b7c",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"amber_stone_stair_x": {
+				"id": "amber_stone_stair_x",
+				"name": "石阶 · 东向",
+				"kind": "terrain",
+				"image": "tiles/amber_stone_stair_x.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 5489,
+				"sha256": "5f74a87ccd52a7696bbff5e206edc0b9c110f9e35ec14e0b4417c8d0b7d77b6f",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"amber_stone_stair_y": {
+				"id": "amber_stone_stair_y",
+				"name": "石阶 · 南向",
+				"kind": "terrain",
+				"image": "tiles/amber_stone_stair_y.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 5368,
+				"sha256": "0bd25e97cd3e4f846a42b18f8e05d872dcc509f9ecb65d0249f2e1acf3393dac",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"amber_gravel": {
+				"id": "amber_gravel",
+				"name": "碎石路肩",
+				"kind": "terrain",
+				"image": "tiles/amber_gravel.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9347,
+				"sha256": "0fa02e2c95684c1a078970c745c94d5e96152ab6ff35a0d507ec3d26ee495ae9",
+				"saved": true,
+				"tags": [
+					"amber"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		}
+	}
+}

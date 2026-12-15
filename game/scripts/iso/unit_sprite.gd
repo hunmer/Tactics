@@ -36,6 +36,7 @@ var _hp_bar_y_key := ""
 var hold_death_visual := false
 var _persistent_bar_visible := true
 var _level_fn: Callable = Callable()
+var stair_profiles: Dictionary = {}
 # 沉浸舞台模式：独立 SubViewport 相机（纯演出代理）。
 var _stage_camera: Camera3D = null
 var _stage_visual_facing := Vector3.ZERO
@@ -152,6 +153,8 @@ func _sync_battle_foot_shadow() -> void:
 	# 跨高低格移动时，角色高度会插值，阴影仍落在脚下地块顶面。
 	var cell := IsoProjection.world_to_grid(global_position)
 	var surface_y := _b2_cell_world(cell).y + _FOOT_SHADOW_LIFT
+	if stair_profiles.has(cell):
+		surface_y = global_position.y + _FOOT_SHADOW_LIFT
 	if not is_equal_approx(_battle_foot_shadow.global_position.y, surface_y):
 		_battle_foot_shadow.global_position.y = surface_y
 
@@ -595,10 +598,18 @@ func move_along_path(path: Array, on_done: Callable, on_step := Callable(),
 		if not continuous or _pose != CharacterSheet.POSE_RUN:
 			set_pose(CharacterSheet.POSE_RUN)
 	var tween := create_tween().set_speed_scale(speed_scale)
+	var previous := IsoProjection.world_to_grid(global_position)
 	for cell in path:
 		var target := _b2_cell_world(cell)
 		tween.tween_callback(func(): face_movement(target))
-		tween.tween_property(self, "global_position", target, 0.65 if strolling else STEP_SECONDS)
+		var duration := 0.65 if strolling else STEP_SECONDS
+		var profile: Dictionary = stair_profiles.get(previous, {})
+		if (profile.get("down", false) and cell - previous == profile.axis) \
+				or (profile.get("up", false) and previous - cell == profile.axis):
+			tween.tween_method(_walk_stairs.bind(_b2_cell_world(previous), target), 0.0, 1.0, duration)
+		else:
+			tween.tween_property(self, "global_position", target, duration)
+		previous = cell
 		if on_step.is_valid():
 			tween.tween_callback(on_step.bind(cell))
 	tween.tween_callback(func():
@@ -607,6 +618,12 @@ func move_along_path(path: Array, on_done: Callable, on_step := Callable(),
 		update_state()
 		on_done.call()
 	)
+
+func _walk_stairs(t: float, start: Vector3, end: Vector3) -> void:
+	var point := start.lerp(end, t)
+	point.y = lerpf(start.y, end.y, roundf(t * 3.0) / 3.0)
+	global_position = point
+
 
 func get_facing_world() -> Vector3:
 	return _facing_world

@@ -2,7 +2,7 @@
 extends SrpgView
 
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
-const TopologyScript = preload("res://ui/srpg/views/srpg_map_topology.gd")
+const WorldMapScene = preload("res://scenes/WorldMap.tscn")
 const Palette = preload("res://scripts/ui/ui_theme.gd")
 
 var _topology: SrpgMapTopology
@@ -42,10 +42,11 @@ func _init() -> void:
 	back.pressed.connect(func() -> void: emit_action("map.back"))
 	header.add_child(back)
 	map_frame.get_content_slot().add_child(Ui.divider("divider_03.png"))
-	_topology = TopologyScript.new()
+	_topology = WorldMapScene.instantiate()
 	_topology.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_topology.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_topology.chapter_selected.connect(_on_chapter_selected)
+	_topology.chapter_entered.connect(func(id: String) -> void: emit_action("map.enter", {"chapter_id": id}))
 	map_frame.get_content_slot().add_child(_topology)
 	var side_frame := Ui.frame(ComponentThemeScript.SRPG_PANEL, ComponentThemeScript.SRPG_PANEL_BG, 24)
 	side_frame.name = "ChapterDetail"
@@ -87,6 +88,16 @@ func _on_chapter_selected(chapter_id: String) -> void:
 
 func _rebuild_briefing() -> void:
 	Ui.clear_children(_briefing)
+	# 未标注的关卡也可从简报切换，避免影响原战役推进。
+	if not model.get("world_map", {}).is_empty():
+		var picker := OptionButton.new()
+		for item: Dictionary in model.get("chapters", []):
+			picker.add_item(item.name)
+			if item.id == model.get("current_chapter_id"):
+				picker.select(picker.item_count - 1)
+		picker.fit_to_longest_item = false
+		picker.item_selected.connect(func(i: int) -> void: _on_chapter_selected(model.chapters[i].id))
+		_briefing.add_child(picker)
 	var chapter := _selected_chapter()
 	if chapter.is_empty():
 		_briefing.add_child(Ui.placeholder("选择章节查看简报"))

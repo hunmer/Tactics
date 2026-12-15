@@ -582,6 +582,7 @@ func _building_visual(aid: String, descriptor: Dictionary) -> Dictionary:
 	var visual: Dictionary = resolve_snapshot(source).duplicate()
 	visual["kind"] = "building"
 	visual["asset_id"] = aid
+	visual["source_sha256"] = String(source.get("sha256", ""))
 	visual["footprint"] = source.get("render", {}).get("footprint", {"w": 1, "h": 1})
 	visual["direction_mode"] = "four_directions"
 	if aid.begins_with("medieval_watchtower") and not visual.has("normal_texture"):

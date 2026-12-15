@@ -161,6 +161,7 @@ static func worldmap_model(session: Node, current_chapter_id := "") -> Dictionar
 		current_chapter_id = next_id if next_id != "" else _first_available_id(chapters)
 	return {
 		"chapters": chapters,
+		"world_map": CampaignFormatScript.call_raw_dict(session, "campaign_world_map"),
 		"current_chapter_id": current_chapter_id,
 		"current_chapter": _find_chapter(chapters, current_chapter_id),
 		"funds": CampaignFormatScript.as_int(profile.get("gold", 0), 0),

@@ -1,0 +1,4 @@
+interface:
+  display_name: "四向建筑图转参数化 3D 模型"
+  short_description: "以松风村杉木屋为例，反推建筑参数、导出模型并在 Godot 实图验收"
+  default_prompt: "使用 $building-image-to-3d 从这张四向图反推可编辑配方，生成 GLB，并在指定地图验收走动和视角切换。"

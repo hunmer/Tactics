@@ -591,6 +591,9 @@ func _append_block(
 		return
 	# 实心柱四个侧面都是真实几何；旋转相机不会触发任何顶点重建。
 	var override_faces: bool = block.get("terrain_override_faces", false)
+	if block.has("stair"):
+		_add_stairs(group, center, block.stair, texture, tint)
+		return
 	var top_uv: Array = _override_top_uv if override_faces else TOP_UV
 	var edge_tint := tint.darkened(0.64)
 	_add_surface(group, cell, level, top, top_uv, texture, tint)
@@ -615,6 +618,36 @@ func _append_block(
 			_add_vertical_edge(group, side, uvs, texture, edge_tint, offset, true, start_convex)
 		if end_convex or corner_levels[edge] >= level:
 			_add_vertical_edge(group, side, uvs, texture, edge_tint, offset, false, end_convex)
+
+
+## 一层三级。踏面、立面、两边侧壁仍与本地形分块共用材质及光照。
+func _add_stairs(group: Dictionary, center: Vector3, profile: Dictionary, texture: Texture2D, tint: Color) -> void:
+	var step := IsoProjection.GRID_STEP
+	var level := IsoProjection.LEVEL_HEIGHT
+	var axis := Vector3(profile.axis.x, 0, profile.axis.y)
+	var across := Vector3(-axis.z, 0, axis.x) * step * 0.5
+	var bottom := center.y - level
+	var heights: Array[int] = [1 if profile.up else 0, 0, -1 if profile.down else 0]
+	# 只取石材明面，避免把原图模拟的踏步阴影重复烘到实体踏面。
+	var uv := _override_top_uv.duplicate()
+	for j in 4:
+		uv[j] = uv[j] * 0.22 + Vector2.ONE * FACE_SIZE * 0.34
+	for i in 3:
+		var a := center + axis * ((i - 1.5) * step / 3.0) + Vector3.UP * (heights[i] * level / 3.0)
+		var b := a + axis * (step / 3.0)
+		var top := [a - across, b - across, b + across, a + across]
+		_add_quad(group, top, uv, texture, tint)
+		for edge in [0, 1, 2, 3]:
+			if edge == 3 and i > 0:
+				continue
+			var low := bottom
+			if edge == 1 and i < 2:
+				if heights[i] == heights[i + 1]:
+					continue
+				low = center.y + heights[i + 1] * level / 3.0
+			var p: Vector3 = top[edge]
+			var q: Vector3 = top[(edge + 1) % 4]
+			_add_quad(group, [p, q, Vector3(q.x, low, q.z), Vector3(p.x, low, p.z)], uv, texture, tint.darkened(0.26))
 
 
 ## 只给柱顶着色，沿地基外缘向内渐变。保留原纹理、透明度和光照，不叠加悬空面片。

@@ -1,7 +1,8 @@
+import { validWorldPoints } from "../shared/worldMap.mjs"
 import { isDeepStrictEqual } from "node:util"
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, readdirSync, statSync } from "node:fs"
-import { basename, dirname, join } from "node:path"
+import { basename, dirname, join, resolve } from "node:path"
 import { sourcePath } from "./asset-files.mjs"
 import { readLibrary } from "./assets.mjs"
 import express from "express"
@@ -13,7 +14,9 @@ import {
   storySourceFingerprint,
   validateStoryDocument,
 } from "../shared/storyGraph.mjs"
-import { mapPath } from "./map-storage.mjs"
+import { prepareMapPreview } from "./maps.mjs"
+import { listLevelEnvelopes } from "./levels.mjs"
+import { mapPath, readMapEnvelope } from "./map-storage.mjs"
 import { resolveProjectVideo } from "./resource-tree.mjs"
 
 // story.mjs — 故事分支工作区 API：每个档案一份「故事连线档案」。
@@ -131,6 +134,38 @@ function resolveStorySteps(mapsRoot, resourcesRoot, projectId, steps, assetsRoot
 // 从开场沿跨章连线收集剧情，遇到地图交还战役。分支共享后续分组，环路只收集一次。
 export function campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot = join(mapsRoot, "..", "assets")) {
   const flows = readStoryEnvelope(storyPath(mapsRoot, projectId))?.document?.flows ?? []
+  const story = packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flows)
+  if (story.error || !resourcesRoot) return story
+  const dir = join(resourcesRoot, projectId, "world_map")
+  if (!existsSync(join(dir, "map.png"))) return story
+  const path = join(dir, "points.json")
+  let points
+  try {
+    points = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : []
+  } catch {
+    return { error: "世界地图标注 JSON 无效" }
+  }
+  const markers = worldMarkers(points, flows)
+  if (!markers) return { error: "世界地图标注格式错误" }
+  const bytes = readFileSync(join(dir, "map.png"))
+  const sha256 = createHash("sha256").update(bytes).digest("hex")
+  story.files.push({ path: "campaign/world_map.png", sha256, size: bytes.length, mediaType: "image/png" })
+  story.blobs.push({ sha256, bytes })
+  story.worldMap = { sha256, points: markers }
+  story.fingerprint = createHash("sha256").update(story.fingerprint).update(JSON.stringify(story.worldMap)).digest("hex")
+  return story
+}
+
+function worldMarkers(points, flows) {
+  if (!validWorldPoints(points)) return null
+  const maps = new Map(flows.map(f => [f.id, f.nodes.find(n => n.kind === "map")?.refId]))
+  return points.map(({ x, y, text, flowId, key, routes }) => ({
+    x, y, text, flowId, mapId: maps.get(flowId) ?? "",
+    ...(key && { key }), ...(routes && { routes }),
+  }))
+}
+
+function packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flows) {
   const playable = node => node.kind === "scene" || node.kind === "video"
   const flow = flows.find(group => group.nodes.some(playable))
   const files = []
@@ -176,7 +211,7 @@ export function campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot =
   return { opening, files, blobs, fingerprint }
 }
 
-export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, live, launchStoryPreview, projectExists, authorize = PERMIT_ALL }) {
+export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, live, launchStoryPreview, launchWorldMapPreview, projectExists, authorize = PERMIT_ALL }) {
   const parseStoryBody = express.json({ limit: STORY_BODY_LIMIT })
 
   // 源目录只认项目内导入目录（POST import 建立）：不读仓库、不支持外部目录注入。
@@ -279,6 +314,38 @@ export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, 
       document: next.document,
       source,
     })
+  })
+
+  app.post("/api/v1/projects/:projectId/world-map/godot-preview", parseStoryBody, async (request, response) => {
+    const { projectId } = request.params
+    if (!requireProject(request, response) || !authorize.preview(request, response, projectId)) return
+    const image = resolve(resourcesRoot, projectId, "world_map/map.png")
+    if (!existsSync(image)) return response.status(404).json({ error: "请先上传世界地图底图。" })
+    const flows = readStoryEnvelope(storyPath(mapsRoot, projectId))?.document?.flows ?? []
+    const points = worldMarkers(request.body?.points, flows)
+    if (!points) return response.status(400).json({ error: "世界地图标注格式错误" })
+    const levels = listLevelEnvelopes(mapsRoot, projectId)
+    const chapters = []
+    for (const mapId of new Set(points.map(p => p.mapId).filter(isUUID))) {
+      const level = levels.find(l => l.document.mapId === mapId)
+      if (!level || level.document.mapType === "scene") continue
+      const map = readMapEnvelope(mapPath(mapsRoot, projectId, mapId))
+      if (!map) continue
+      const result = prepareMapPreview(map.document, level, "battle", assetsRoot, projectId)
+      if (result.error) continue
+      const battlefield = result.document
+      chapters.push({
+        id: level.id, mapId, name: map.name || level.name, battlefield,
+        summary: battlefield.description || "", victory: battlefield.victory ?? {}, defeat: battlefield.defeat ?? {},
+      })
+    }
+    try {
+      const startKey = points.find(p => p.key && p.key === request.body.startKey)?.key
+      await launchWorldMapPreview({ path: image, points, chapters, ...(startKey && { startKey }) }, projectId)
+      response.status(204).end()
+    } catch (error) {
+      response.status(503).json({ error: error.message })
+    }
   })
 
   app.post("/api/v1/projects/:projectId/story/play", parseStoryBody, async (request, response) => {

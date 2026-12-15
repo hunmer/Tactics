@@ -158,7 +158,7 @@ func _add_action(list: VBoxContainer, id: String, caption: String, icon: String,
 func handle_action_shortcut(key: Key) -> bool:
 	if _ui.menu_container == null:
 		return false
-	if submenu_open and is_instance_valid(_active_list) and key in [KEY_UP, KEY_DOWN, KEY_W, KEY_S, KEY_ENTER, KEY_KP_ENTER, KEY_J, KEY_Z]:
+	if submenu_open and is_instance_valid(_active_list) and key in [KEY_UP, KEY_DOWN, KEY_W, KEY_S, KEY_ENTER, KEY_KP_ENTER, KEY_J]:
 		var buttons := _active_list.get_children().filter(func(b): return b is Button and not b.disabled)
 		if buttons.is_empty():
 			return true

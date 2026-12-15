@@ -2,6 +2,14 @@
 
 在浏览器中管理多个游戏档案和素材。平台内置精灵图和地块编辑器，并通过插件接入面向不同游戏的资源编辑器。随项目提供的「战旗地图编辑器」沿用现有的战场草稿和发布流程，发布后的战役可在 Godot 客户端下载和游玩。
 
+## 参数化建筑编辑器
+
+打开档案，在「插件」中选择「参数化建筑编辑器」。默认公共插件目录已包含[工坊](game_data/plugins/parametric-topdown-pixel-architecture/plugin.json)。如果已覆盖插件根目录，可通过「加载插件文件夹」选择这个清单所在的目录。
+
+用「导入配方 · JSON / PNG」打开[旧住宅配方](../game/assets/buildings/spacious_house/recipe.json)，调整宽度或屋顶坡度，再点「导出 3D 模型 · GLB」。四向图、配方和 Godot 2D 预制体仍可单独导出。插件在沙箱中运行，离开前请下载配方和自定义风格包。素材不会自动写入档案或地图。[样板校准与验证](../handoff/2026-12-15-parametric-buildings.md#首轮实施记录)
+
+点击「杉木屋反推」加载自带的纹理和四向标记。可叠加[原图](../game/assets/buildings/ch03_cedar_cottage/sheet.png)，调整门窗位置、石基高度和屋顶坡度，导出 JSON 后能再次编辑。[校准方法与误差](../handoff/2026-12-15-parametric-buildings.md#杉木屋反推记录)
+
 ## 启动
 
 使用 Node.js 22.12 及以上版本，在仓库根目录运行。

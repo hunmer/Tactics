@@ -32,6 +32,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { useStudioRouter } from "@/router/studioRouter"
+import { WorldMapEditor } from "./WorldMapEditor"
 import { AssetEditor } from "./AssetEditor"
 import { assetThumbnailUrl, profileBlobUrl } from "./api"
 import { useAssetImage } from "./useAssetImage"
@@ -351,7 +352,8 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
     loadingMore,
     loadMore,
   } = controller
-  const [showVideos, setShowVideos] = useState(false)
+  const [panel, setPanel] = useState<"assets" | "videos" | "world">("assets")
+  const showVideos = panel === "videos"
   const [videoPath, setVideoPath] = useState("")
   const { videos, videosLoading, videosError, refreshVideos } = useProjectVideos(projectId, "preview", showVideos)
   const video = videos?.find(file => file.path === videoPath) ?? videos?.[0]
@@ -418,7 +420,7 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
   const listEndRef = useRef<HTMLDivElement | null>(null)
   useEffect(() => {
     const node = listEndRef.current
-    if (showVideos || !node || !hasMore) return
+    if (panel !== "assets" || !node || !hasMore) return
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) void loadMore()
@@ -427,7 +429,7 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
     )
     observer.observe(node)
     return () => observer.disconnect()
-  }, [showVideos, hasMore, loadMore, assets])
+  }, [panel, hasMore, loadMore, assets])
 
   // URL → 选中状态同步：selectedId 落后 assetId 时才 select（初次进入 / 深链 / 库内切换）。
   // 保存或上传引起的 assets 更新不触发重选（selectedId 未变），未保存编辑不会被服务端基线覆盖；
@@ -441,7 +443,7 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
   async function createAsset(input: NewAssetInput): Promise<boolean> {
     const created = await controller.createAsset(input)
     if (created) {
-      setShowVideos(false)
+      setPanel("assets")
       navigate({ assetId: input.id })
     }
     return created
@@ -464,8 +466,8 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
         <div className="grid gap-5 md:h-full md:grid-cols-[300px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
           <aside className="flex flex-col rounded-xl border bg-card p-3">
           <h2 className="px-2 pb-2 pt-1 text-xs font-medium text-muted-foreground">
-            素材 · {(showVideos ? videos : assets)?.length ?? "…"}
-            {!showVideos && total !== null && total > (assets?.length ?? 0) ? ` / ${total}` : ""}
+            素材 · {panel === "world" ? "世界地图" : (showVideos ? videos : assets)?.length ?? "…"}
+            {panel === "assets" && total !== null && total > (assets?.length ?? 0) ? ` / ${total}` : ""}
           </h2>
 
           <div className="flex flex-wrap gap-1.5 px-1 pb-3">
@@ -474,19 +476,22 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
                 key={candidate}
                 type="button"
                 size="sm"
-                variant={!showVideos && kindFilter === candidate ? "default" : "outline"}
-                onClick={() => { setShowVideos(false); setKindFilter(candidate) }}
-                aria-pressed={!showVideos && kindFilter === candidate}
+                variant={panel === "assets" && kindFilter === candidate ? "default" : "outline"}
+                onClick={() => { setPanel("assets"); setKindFilter(candidate) }}
+                aria-pressed={panel === "assets" && kindFilter === candidate}
               >
                 {candidate === "all" ? "全部" : KIND_LABELS[candidate]}
               </Button>
             ))}
-            <Button size="sm" variant={showVideos ? "default" : "outline"} aria-pressed={showVideos} onClick={() => setShowVideos(true)}>
+            <Button size="sm" variant={showVideos ? "default" : "outline"} aria-pressed={showVideos} onClick={() => setPanel("videos")}>
               视频
+            </Button>
+            <Button size="sm" variant={panel === "world" ? "default" : "outline"} aria-pressed={panel === "world"} onClick={() => setPanel("world")}>
+              世界地图
             </Button>
           </div>
 
-          {showVideos ? (
+          {panel === "world" ? <p className="px-2 text-sm text-muted-foreground">项目共用一张底图。请在故事分支中配置关卡地图节点。</p> : showVideos ? (
             <div className="scroll-area min-h-0 flex-1 space-y-1">
               {videosLoading && <p role="status">正在读取视频…</p>}
               {videosError && <p role="alert" className="text-destructive">{videosError}</p>}
@@ -589,7 +594,7 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
         </aside>
 
         <section className="min-w-0 md:min-h-0 md:scroll-area md:pr-1">
-          {showVideos ? video && (
+          {panel === "world" ? <WorldMapEditor key={projectId} projectId={projectId} /> : showVideos ? video && (
             <div className="space-y-3 rounded-xl border bg-card p-4">
               <h2 className="font-semibold">{video.description || video.name}</h2>
               <video key={video.path} className="max-h-[60vh] w-full rounded-lg bg-black" controls preload="metadata"

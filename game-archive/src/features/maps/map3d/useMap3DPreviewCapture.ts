@@ -56,8 +56,8 @@ export function useMap3DPreviewCapture(
         // 等场景实体 effect 用已加载的贴图替换回退网格，再读取 WebGL 帧。
         const buildingsReady = flatColor
           ? bundle.buildingsGroup.children.length === buildings.length
-          : bundle.buildingsGroup.children.length === buildings.length &&
-            bundle.buildingsGroup.children.every((child) => child.userData.visual)
+          : new Set(bundle.buildingsGroup.children.map((child) => child.userData.cell)).size === buildings.length &&
+            bundle.buildingsGroup.children.every((child) => child.userData.visual || child.userData.modelPart)
         const propsReady = flatColor
           ? true
           : bundle.trees.children.length === propsList.length &&

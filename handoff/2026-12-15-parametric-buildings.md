@@ -105,3 +105,91 @@ python3 tools/run_contracts.py --test isometric_camera_lifecycle isometric_colum
 ## 四、可直接复制给新会话的任务
 
 > 请先读 Tactics/AGENTS.md 和 handoff/2026-12-15-parametric-buildings.md，检查 Tactics 与 game-asset-canvas 当前版本、工作区和旧住宅配方。保留 882454f 的 V 切换和四向贴图回退。先完成第 1 步，用 spacious_house 的 recipe.json 复用 TB.buildBuilding 导出 GLB，并校验地基中心、朝向、UV、法线和材质。再做第 2 步的单栋独立场景和双相机验证。记录缺失的自定义材质及替代办法。不要直接改正式地图、批量替换建筑或先做生成模型调用。先交付三维样板、同机位对照和测试记录。
+
+## 首轮实施记录
+
+- [网页端插件](../game-archive/game_data/plugins/parametric-topdown-pixel-architecture/plugin.json) 来自本机 game-asset-canvas 的 `6c1cf53` 工作目录，保留原许可证和内嵌图集。适配代码在 Tactics 内。默认公共插件按目录发现，操作见[工作室说明](../game-archive/README.md#参数化建筑编辑器)。
+- [旧住宅模型](../game/assets/buildings/spacious_house/sample.glb) 使用原始 `recipe.profile`。缺少 `castle_medieval` 自定义图集，样板用内置 `gothic` 图集。网页导入同 ID 的原始风格包可替换临时材质。离线脚本固定使用替代图集。GLB 的 `meshes[0].extras` 记录配方、源图、几何生成器和替代图集的 SHA-256。每个 primitive 对应同名角色材质和独立 PNG，最近邻重复采样，双面无光照，保留顶点色。导出时反转三角形绕序，UV 沿用左上原点。
+- [独立样板](../game/scenes/BuildingSample.tscn) 仅在本场景的住宅快照关闭室内揭露。入口朝 +Z，Y 向上，台基底面中心为原点。6×6 格从 (5,5) 开始，中心 (7.5,7.5)，地表层 1，等比缩放为 `6 × GRID_STEP / 8.24`。保留原有地基阴影代理，模型不重复投影。未映射、图像指纹不符、模型不可用、跨高度、可进入建筑都沿用旧图。首轮未启用正式地图映射，后续北屋试投见末节。
+- 在 Godot 中运行样板，空格自动环绕，左拖旋转、右拖平移、滚轮缩放，B 原位切换模型与旧图，V 切换投影。同机位视频使用网页 WebGL 加载原 WebP 与实际 GLB，展示两种投影下的台基对齐，不包含 Godot 光照、视差和角色遮挡。尚未录制 Godot 图形运行态。
+- 2026-12-15 在 Node 22.14、Godot 4.7.1 验证。网页生产构建通过，19 项 Node 测试、10 项 Godot 契约通过。Chrome 沙箱内导入配方、修改宽度后重导出、PNG 回读、四向 ZIP、2D 预制体、风格增删通过。旧住宅 768 面、9 组材质，瞭望塔 1850 面、8 组材质。1280×800 下 48 个相机状态，实际网格四角相对地面参考点的最大投影误差为 0.000000 px。结果仅覆盖几何投影。退出时有两项 MP3 对象残留警告，原建筑契约也有相同数量的警告。
+
+在仓库根目录复现。重建 GLB 需要 FFmpeg，网页插件自身无需 FFmpeg。
+
+```bash
+node "game-archive/scripts/export-house.mjs"
+node --test "game-archive/test/parametric-buildings.test.mjs" "game-archive/server/editor-plugins.test.mjs" "game-archive/src/plugins/plugins.test.mjs"
+python3 "tools/run_contracts.py" --test building_models isometric_camera_lifecycle isometric_column_projection campaign_town_movement battle_environment battle_presentation_hooks building_occlusion building_layout building_visual building_interior_visual
+```
+
+## 杉木屋反推记录
+
+[四向原图](../game/assets/buildings/ch03_cedar_cottage/sheet.png) · [带纹理配方](../game-archive/game_data/plugins/parametric-topdown-pixel-architecture/samples/ch03_cedar_cottage/recipe.json) · [三维模型](../game/assets/buildings/ch03_cedar_cottage/cedar.glb) · [LibTV 拆图画布](https://www.liblib.tv/canvas?projectId=317a84da26544f4388ba0569444e0fb0)
+
+在参数化建筑编辑器点「杉木屋反推」，加载单层双坡模板。点「叠加四向原图」选择上面的 PNG，会核对 SHA-256。切换方向查看原图和渲染重叠，选择标记后单击修正。选择方向 0 或 3 为门窗定位主视图，点击「按标记重新拟合尺寸与视角」覆盖尺寸和相机，再手调参数。支持撤销。导出配方 JSON 可保留纹理、标记、主视图及手动值。重开时叠图仍需选择原 PNG。这个版本只校准这栋杉木屋。
+
+- 四向图按 512×512 横排读取，未镜像。按门窗可见性确定方位次序为 45°、−45°、−135°、135°，入口朝 +X。原图没有真实长度，以长墙 6 米定标，短墙约 4.063 米。正交俯角 29.416°，59.515 px/m，四帧共用构图，未单帧缩放。墙面、立柱、门窗、山墙、檐梁和屋脊来自 General Image 3 拆图。屋面从方向 0、石基从方向 1 反投影，保留部分原画明暗。材质没有逐像素还原。
+- 用方向 0 的门窗中心约束同一栋房屋。方向 3 按原图标注的门中心 (142,324)、窗中心 (231,330)，投影约为 (134,330)、(218,317)，相差约 10 和 18 px。只放一扇门和一扇窗。模型有 398 个三角面、9 组内嵌材质。Godot 4.7.1 headless 已验证导入。反推阶段仅生成模型，4×4 阻挡和存档保持不变。
+- 按透明度 ≥ 128 比较整栋轮廓，含台基、瓦口和门窗。地基误差为各帧三个可见基角的投影与人工标注之间的平均欧氏距离。标注同时参与拟合，误差只表示对已有画稿的拟合程度。另检查 22.5°、67.5°、112.5°、157.5°。
+
+| 原帧 | 轮廓 IoU | 地基均差 (px) |
+| --- | ---: | ---: |
+| 0 | 0.978 | 0.414 |
+| 1 | 0.981 | 0.253 |
+| 2 | 0.982 | 0.414 |
+| 3 | 0.978 | 0.253 |
+
+用 `node "game-archive/scripts/fit-cedar.mjs"` 从内嵌纹理配方重建 GLB，输出对照至 `.tmp/cedar/`，需要 FFmpeg。追加原始 2048×2048 拆图文件路径会重新裁材质并覆盖样板配方。重建无需再次调用模型。原始拆图保存在上述 LibTV 画布的节点 `i-SJJZBkP4wY`。验证使用 `node --test "game-archive/test/parametric-buildings.test.mjs"` 与 `python3 "tools/run_contracts.py" --test building_models`。
+
+## 松风村北屋单实例试投
+
+- [试投映射](../game/scripts/iso/building_models.gd) 只对 `ch03_pine_wind_village` 的 `ch03_cedar_north`（6,3）生效，按资产 ID 和地图快照中 WebP 的 SHA-256 匹配。地基中心为 (7.5,4.5)，高度 0，入口朝 +X。首轮台基等比缩放后约 2.71×4 格（后续校准见末节），逻辑占地仍为 4×4。南屋（15,14）和其余 10 栋保留四向图。未写入地图或存档。
+- 地图编辑器打开松风村，选择「调试 → 在 Godot 测试」。进入可操作阶段后，B 在原机位切换北屋模型和原图，X 旋转，V 切换投影，滚轮缩放。切换仅影响当前战场。移除 `PILOTS` 中的松风村条目即可停止试投。
+- [模型材质](../game/shaders/battle_building_model.gdshader) 跟随战场光照、云影、窗灯和屋面积雪。首轮沿角色立绘中心至相机的视线检测网格三角面，命中时以屏幕像素网点淡化。仍用地基投影代理。首轮只挡住立绘边缘时不会触发淡化，现已改为多点检测。
+- [北屋契约](../game/tests/cedar_pilot_contract.gd) 使用仓库地图的 info.json 和 blocks.json 预建 Battle.tscn。Godot 4.7.1 headless 加载 28×20 格、8 个单位、1 个模型和 11 个四向图实例。检查双投影各 8 个角度、远近缩放、昼夜积雪参数、遮挡淡化、原图切换和绕行。连同 8 项基线、building_models 和 building_interior_visual 共 11 项通过。退出仍有基线中的两个 ObjectDB 残留警告。未做 Godot 图形窗口录制、画面比对或 GPU 性能采样。
+
+```bash
+python3 "tools/run_contracts.py" --test cedar_pilot building_models building_visual building_occlusion battle_environment battle_presentation_hooks isometric_camera_lifecycle isometric_column_projection campaign_town_movement building_layout building_interior_visual
+```
+
+### 北屋实机 GIF 验证
+
+本次经用户单次授权，在 Apple M1 Max、Godot 4.7.1 GL Compatibility 中预建松风村 Battle.tscn，固定晴天日光与环境动画，读取游戏视口。原图和模型分别录制 200 帧，按相同相机轨迹同步并排。左侧为原四向图，右侧为三维模型，前半正交、后半透视并拉远再推近，最后切回正交。本机文件保存在 [GIF](../.tmp/cedar/songfeng-cedar-godot.gif) 和 [MP4](../.tmp/cedar/songfeng-cedar-godot.mp4)，未纳入版本控制。
+
+400 帧均通过实例与绘制路径断言。北屋模型的世界变换保持不变，南屋始终使用四向图。首帧模型屋脊比原图低约 40 像素（单侧原始视口 640×512）。约 6.45 秒处原图因单位遮挡淡化，模型仍可见。贴近北屋的矮墙在两组画面里都与山墙有明显重叠。录制完成后退出时记录了 12 个纹理 RID 和 2 个 ObjectDB 实例残留，来源尚未定位。本次固定步长录制不用于评估实时帧率。
+
+### 北屋尺寸、材质和遮挡优化
+
+[三图对照](../.tmp/cedar/songfeng-cedar-v2-still.png) · [实机 GIF](../.tmp/cedar/songfeng-cedar-v2.gif) · [实机 MP4](../.tmp/cedar/songfeng-cedar-v2.mp4)
+
+- 北屋用反推标尺 59.515 px/m 乘四向图实际显示倍率。等比放大约 14%，地基中心不变，视觉台基约 3.09×4.56 格，逻辑占地和寻路仍为 4×4。单侧 640×512、正交 45°、缩放 3.4 时，最高顶点投影 y=14.29，原图屋脊约 y=15。此误差仅衡量该机位的屋脊高度。
+- 保持 398 个三角面、9 组材质。屋面按 100×42 像素格采样，原画六排瓦的亮面重新分布到七排几何瓦。补强木板、门窗、石基与檐口的边线。
+- 河岸倒影先复制图像再缩至 64×64，避免影响原图遮挡采样。模型先按包围盒筛选，每张立绘最多检测 25 个可见像素到镜头的线段，按动画帧缓存。第 120 帧两侧均不透明，第 129 帧两侧都因遮住角色脚部淡化。此时原图透明度参数为 0.203，模型为 0.397，轮廓和触发时机仍有差别。
+- 本轮经用户授权复录，400 帧实例检查和上列 11 项契约通过。退出时解除自定义鼠标指针注册，12 项纹理 RID 残留不再出现。复录日志有一次 UTF-8 解码提示和两项既有 ObjectDB 残留警告，未发生丢帧或着色器报错。视频按固定步长输出，不能用来判断实时性能。
+
+## 2026-12-16 · 第三章松风村整图验收
+
+[实机视频](../.tmp/ch03/songfeng-walk.mp4) · [GIF](../.tmp/ch03/songfeng-walk.gif) · [六个机位](../.tmp/ch03/songfeng-views.png)（本机临时文件）
+
+本节取代前面的北屋单实例开关范围。第三章松风村默认启用 6 类共 12 个模型，合计 8840 个三角面。B 同机位切换整图模型与四向图，X 旋转，V 切换正交与透视。仍按地图 ID、实例 ID、资产 ID 与原图指纹逐个校验。只修改显示逻辑，未改地图和战棋规则。
+
+| 类型 | 数量 | 形体与通行 |
+|---|---:|---|
+| 杉木屋 | 2 | 沿用北屋模型，门窗在长墙 |
+| 石板屋 | 2 | 复用双坡结构，门移到山墙，窗在长墙 |
+| 石桥 | 1 | 中间两排是原有通道，护栏下允许有水，过桥不隐藏桥面，放大不生成室内家具 |
+| 铁笼车 | 2 | 四轮、车辕、独立铁栏和顶板 |
+| 粮堆 | 2 | 木箱错层堆放并配粮袋 |
+| 矮墙 | 3 | 带拐角的错缝石墙，东北段按地图旋转 90° |
+
+新增模型用简单配色或复用旧贴图，未精修材质。战场模型使用自身投影，不叠加原图的矩形地基阴影。普通建筑遮住角色时淡化，桥面保持可见。切回原图后恢复旧地基和室内揭露。北屋契约保留单栋隔离测试。
+
+[巡检契约](../game/tests/village_walk_contract.gd) 读松风村 info.json 和 blocks.json，预建 Battle.tscn，保留 8 个单位。主角从 (5,15) 出发，经西桥、南屋、北屋、矮墙到囚车附近 (22,6)。用 GridSystem.find_path 分段寻路，调用 UnitSprite3D.move_along_path，逐格校验落点与阻挡。为连续观察不推进回合、不写存档。实拍固定 24 fps，共 512 帧、58 步、环绕 360°，在第 88、252、366 帧切换投影。该片用于画面验收，不是实时性能测量。退出时仍有两项既有 ObjectDB 警告。
+
+重建新增五种模型和运行巡检可用下列命令。图形实拍使用同一契约的 `--record-village` 用户参数，须按当轮图形运行授权执行，输出至 `.tmp/ch03/frames`。
+
+```bash
+node "game-archive/scripts/export-village.mjs"
+node --test "game-archive/test/parametric-buildings.test.mjs"
+python3 "tools/run_contracts.py" --test village_walk cedar_pilot building_models building_interior_visual building_occlusion
+```

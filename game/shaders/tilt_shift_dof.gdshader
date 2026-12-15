@@ -18,12 +18,12 @@ void fragment() {
 	vec2 screen_uv = SCREEN_UV;
 	float amount = 0.0;
 	float lod = max_blur_lod;
-	if (screen_uv.y > 0.64) {
+	if (screen_uv.y > 0.53) {
 		float x = screen_uv.x * 63.0;
 		int col = min(int(x), 62);
 		float edge = mix(near_edge[col], near_edge[col + 1], fract(x));
 		float feather = clamp(1.0 - edge, 0.13, 0.31);
-		amount = smoothstep(max(0.65, edge), max(0.65, edge) + feather, screen_uv.y);
+		amount = smoothstep(edge, edge + feather, screen_uv.y);
 		lod = near_lod;
 	} else {
 		amount = smoothstep(focus_half_height, focus_half_height + focus_feather, focus_y - screen_uv.y) * far_strength;
