@@ -336,10 +336,35 @@ func _check_portrait_cloud(battle: Node) -> void:
 	field.advance(0.0)
 
 
+func _check_sunbeams(field: Field) -> void:
+	var land := {}
+	for x in 12:
+		for y in 6:
+			land[Vector2i(x, y)] = 0.0
+	var sites := Field._sun_sites(land)
+	check(sites.size() == 2 and sites == Field._sun_sites(land), "每个区块一束斜光，重建保持落点")
+	for spot in sites.values():
+		check(spot.radius == 1.0, "优先将光斑落在内部平地")
+	var cell := Vector2i(2, 2)
+	land[cell + Vector2i.ONE] = 1.0
+	check(Field._sun_radius(land, cell) < Field.Iso.GRID_STEP * 0.5, "斜坡处收窄光斑")
+	land.erase(cell + Vector2i.ONE)
+	check(Field._sun_radius(land, cell) < Field.Iso.GRID_STEP * 0.5, "岸边光斑不越界")
+	var rays: MultiMesh = field.layers.Rays.multimesh
+	check(rays.use_custom_data and rays.mesh.get_surface_count() == 1 and rays.mesh.surface_get_array_len(0) == 8,
+		"林间斜光与地面光斑共用一个网格表面")
+	var layer := field.layers.Rays as MultiMeshInstance3D
+	field.set_weather("snow")
+	check(not layer.visible, "飘雪关闭日光束")
+	field.set_weather("clear")
+	check(layer.visible and field.layers.Rays.multimesh == rays, "放晴复用斜光落点")
+
+
 func _check_sky(battle: Node) -> void:
 	var field: Field = battle.renderer.atmosphere
 	var air := field.air
 	var camera: Camera3D = battle.board.camera
+	_check_sunbeams(field)
 	battle.set_lighting_cycle_progress(0.5)
 	field.advance(1.2)
 	var cloud_map: Texture2D = field.valley.get_shader_parameter("cloud_map")
@@ -361,7 +386,8 @@ func _check_sky(battle: Node) -> void:
 	field.advance(0.1)
 	check(air.motion.z > 0.0 and air.motion.w > 0.0, "斜射时太阳高度驱动投影偏移")
 	var ground: ShaderMaterial = field.grounds.values()[0]
-	var receivers := [field.valley, ground, field.layers.Grass.material_override, field.layers.Glints.material_override]
+	var receivers := [field.valley, ground, field.layers.Grass.material_override, field.layers.Glints.material_override,
+		field.layers.Rays.material_override, field.layers.Dust.material_override]
 	receivers.append_array(field.canopies.values())
 	receivers.append_array(field.roofs.values())
 	for material: ShaderMaterial in receivers:
@@ -381,7 +407,7 @@ func _check_sky(battle: Node) -> void:
 	field.update_haze(camera)
 	field.set_weather("rain")
 	field.advance(4.8)
-	check(air.light < 0.3, "暴雨时鸟群和鸟影一同退场")
+	check(air.light < 0.3 and not field.layers.Rays.visible, "暴雨时鸟群、鸟影、斜光一同退场")
 	field.set_weather("clear")
 	battle.set_lighting_cycle_progress(0.0)
 	field.advance(1.2)

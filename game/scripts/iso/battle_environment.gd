@@ -53,10 +53,9 @@ func _advance_sky(delta: float) -> void:
 		air.sync(canopies[texture])
 	for key in roofs:
 		air.sync(roofs[key])
-	if layers.has("Grass"):
-		air.sync(layers.Grass.material_override)
-	if layers.has("Glints"):
-		air.sync(layers.Glints.material_override)
+	for label in SKY_LAYERS:
+		if layers.has(label):
+			air.sync(layers[label].material_override)
 
 
 func _process(delta: float) -> void:
@@ -176,6 +175,7 @@ func _wind_material(texture: Texture2D, rig: TreeRig, binding := Vector3.ZERO) -
 
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 var layers := {}
+const SKY_LAYERS := ["Grass", "Glints", "Rays", "Dust"]
 const LANDSCAPES := ["forest", "desert", "alpine", "town"]
 var landscape_override := ""
 var landscape := "forest"
@@ -223,7 +223,7 @@ func populate(renderer: Node) -> void:
 	var leaves: Array[Vector3] = []
 	var maple_leaves: Array[Vector3] = []
 	var dust: Array[Vector3] = []
-	var rays: Array[Vector3] = []
+	var clearings := {}
 	var water: Array[Vector3] = []
 	var puddles: Array[Vector3] = []
 	var fireflies: Array[Vector3] = []
@@ -260,8 +260,8 @@ func populate(renderer: Node) -> void:
 					leaves.append(crown)
 		if (cell.x * 7 + cell.y * 11) % 4 == 0:
 			dust.append(top)
-		if kind == &"forest" and (cell.x + cell.y * 3) % 5 == 0:
-			rays.append(top)
+		if kind in [&"plain", &"grass", &"sand", &"snow"] and not _drips.has(cell):
+			clearings[cell] = top.y
 		if kind == &"water":
 			water.append(top - Vector3.UP * (Iso.LEVEL_HEIGHT * 0.5 - 0.008))
 		if kind in [&"forest", &"grass"] and (cell.x + cell.y) % 2 == 0:
@@ -279,7 +279,7 @@ func populate(renderer: Node) -> void:
 		batch("MapleLeaves", maple_leaves, Vector2.ONE * 0.16, preload("res://shaders/battle_leaves.gdshader"))
 		layers.MapleLeaves.material_override.set_shader_parameter("maple", true)
 	batch("Dust", dust, Vector2.ONE * 0.028, preload("res://shaders/battle_dust.gdshader"))
-	batch("Rays", rays, Vector2(1.3, 2.6), preload("res://shaders/battle_rays.gdshader"))
+	_build_sunbeams(clearings)
 	batch("Glints", water, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_glints.gdshader"))
 	batch("Puddles", puddles, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_puddles.gdshader"))
 	if layers.has("Puddles"):
@@ -293,6 +293,48 @@ func populate(renderer: Node) -> void:
 
 	set_weather(weather)
 	_advance_sky(0.0)
+
+
+## 相邻八格同高才允许光斑跨格。岸边或台阶收进本格的内切圆。
+static func _sun_radius(clearings: Dictionary, cell: Vector2i) -> float:
+	var height: float = clearings[cell]
+	for y in range(cell.y - 1, cell.y + 2):
+		for x in range(cell.x - 1, cell.x + 2):
+			if clearings.get(Vector2i(x, y)) != height:
+				return 0.34
+	return 1.0
+
+
+## 每 6×6 格保留一处受光空地。优先平地，略偏向区块中心以免多束叠在边界上。
+static func _sun_sites(clearings: Dictionary) -> Dictionary:
+	var chosen := {}
+	for cell: Vector2i in clearings:
+		var region := cell / 6
+		var center := Vector2(region * 6) + Vector2(2.5, 2.5)
+		var score := float(hash(cell) % 997) / 997.0 - 0.15 * center.distance_squared_to(Vector2(cell))
+		if chosen.has(region) and score + 3.0 <= chosen[region].score:
+			continue
+		var radius := _sun_radius(clearings, cell)
+		if radius == 1.0:
+			score += 3.0
+		if not chosen.has(region) or score > chosen[region].score:
+			chosen[region] = {cell = cell, radius = radius, score = score}
+	return chosen
+
+
+func _build_sunbeams(clearings: Dictionary) -> void:
+	var sites := _sun_sites(clearings).values()
+	var spots: Array[Vector3] = []
+	for site in sites:
+		var pos := Iso.grid_to_world(site.cell)
+		pos.y = clearings[site.cell]
+		spots.append(pos)
+	if spots.is_empty():
+		return
+	batch("Rays", spots, Vector2.ONE, preload("res://shaders/battle_rays.gdshader"))
+	var mesh: MultiMesh = layers.Rays.multimesh
+	for i in spots.size():
+		mesh.set_instance_custom_data(i, Color(sites[i].radius, 0.0, 0.0))
 
 
 ## 仅对四邻没有地基的外露边绘制，空格和悬空水面保持原状。
@@ -325,9 +367,11 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 	layer.name = label
 	var mesh := MultiMesh.new()
 	mesh.transform_format = MultiMesh.TRANSFORM_3D
-	mesh.use_custom_data = label == "Grass" or label == "Weather"
+	mesh.use_custom_data = label in ["Grass", "Weather", "Rays"]
 	if label == "Weather":
-		mesh.mesh = _weather_mesh()
+		mesh.mesh = _layered_quads([0.0, 0.5, 1.0])
+	elif label == "Rays":
+		mesh.mesh = _layered_quads([0.0, 1.0])
 	else:
 		var quad := QuadMesh.new()
 		quad.size = size
@@ -346,10 +390,10 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 			mesh.set_instance_custom_data(index, _drips.get(cell, Color.TRANSPARENT))
 	layer.multimesh = mesh
 	layer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	layer.extra_cull_margin = 4.5 if label == "Weather" else 2.0
+	layer.extra_cull_margin = 4.5 if label in ["Weather", "Rays"] else 2.0
 	var material := ShaderMaterial.new()
 	material.shader = shader
-	if label in ["Grass", "Glints"]:
+	if label in SKY_LAYERS:
 		air.bind(material)
 	if faces.is_empty():
 		material.set_shader_parameter("wind", wind)
@@ -635,13 +679,13 @@ func _advance_lightning(delta: float) -> void:
 		weather_audio.roll(distance)
 
 
-## 每格仍只有一个实例。三张小面片合为一个表面，UV2.x 区分远、中、近层。
-static func _weather_mesh() -> ArrayMesh:
+## 一个表面合并多张面片。UV2.x 区分雨雪的远中近层，或斜光的空气与地面两层。
+static func _layered_quads(layers_uv: Array[float]) -> ArrayMesh:
 	var vertices := PackedVector3Array()
 	var uvs := PackedVector2Array()
 	var bands := PackedVector2Array()
 	var indices := PackedInt32Array()
-	for band in [0.0, 0.5, 1.0]:
+	for band in layers_uv:
 		var start := vertices.size()
 		for uv: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]:
 			vertices.append(Vector3(uv.x - 0.5, 0.5 - uv.y, 0.0))

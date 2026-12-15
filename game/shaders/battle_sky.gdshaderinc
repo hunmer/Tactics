@@ -9,6 +9,20 @@ vec2 cloud_uv(vec2 world) {
 	return vec2(p.x - p.y, p.x + p.y) * 0.70710678 / vec2(16.0, 10.0);
 }
 
+float cloud_shade(vec2 cloud) {
+	return smoothstep(0.025, 0.60, textureLod(cloud_map, cloud_uv(cloud), 2.6).r);
+}
+
+// 暮色先收光束，再熄直射光。雨雪的透光量最高约为 0.29。
+float shaft_strength(float dusk) {
+	return smoothstep(0.30, 0.98, flock.w) * (1.0 - smoothstep(0.06, 0.50, dusk));
+}
+
+vec3 shaft_tint() {
+	float low = smoothstep(0.04, 1.24, dot(sky_motion.zw, sky_motion.zw));
+	return mix(vec3(1.0, 0.94, 0.72), vec3(1.0, 0.72, 0.35), low);
+}
+
 float bird_visibility() {
 	return abs(flock.z) * smoothstep(0.30, 0.72, flock.w);
 }
@@ -80,7 +94,7 @@ float bird_shadow(vec2 world) {
 vec3 sky_shadow(vec3 world) {
 	if (flock.w <= 0.001) { return vec3(1.0); }
 	vec2 cloud = world.xz + sky_motion.zw * max(5.2 - world.y, 0.0);
-	float shade = smoothstep(0.025, 0.60, textureLod(cloud_map, cloud_uv(cloud), 2.6).r);
+	float shade = cloud_shade(cloud);
 	vec2 flight = world.xz + sky_motion.zw * max(3.8 - world.y, 0.0);
 	float bird = bird_shadow(flight);
 	return (1.0 - flock.w * shade * vec3(0.30, 0.25, 0.17))
