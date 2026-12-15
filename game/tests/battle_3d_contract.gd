@@ -77,9 +77,12 @@ func _run() -> void:
 	_expect(b2_sun.shadow_enabled, "B2 地形太阳未启用真实阴影")
 	var b2_environment: Environment = b2._sunlight.world_environment.environment
 	_expect(b2_environment != null and b2_environment.ambient_light_energy > 0.0, "B2 缺少有效环境光")
-	_expect(b2_environment.background_mode == Environment.BG_CLEAR_COLOR
+	var focus := b2.renderer.atmosphere.get_node_or_null("LandscapeFocus") as CanvasLayer
+	_expect(b2_environment.background_mode == Environment.BG_CANVAS
+		and b2_environment.background_canvas_max_layer == -2
+		and focus != null and focus.layer == -1
 		and b2.find_child("FlowerMeadowBattleStage", true, false) == null,
-		"独立战场的战术地图应保持原背景")
+		"战术地图应在山谷远景之上、景深画布之下，不挂载演出舞台")
 	_expect(b2.find_child("BattleSceneSelector", true, false) == null, "常规 B2 不应显示调试场景选择")
 	_expect(b2._sunlight._clock == null, "B2 静态白昼不应绑定主世界时钟")
 	_expect(not b2._unit_sprites.is_empty(), "B2 没有战棋单位")
@@ -179,6 +182,8 @@ func _test_standalone_debug() -> void:
 	root.add_child(battle)
 	await battle.battle_ready
 
+	var map_environment: Environment = battle._sunlight.world_environment.environment
+	var map_focus: CanvasLayer = battle.renderer.atmosphere.get_node("LandscapeFocus")
 	var selector := battle.find_child("BattleSceneSelector", true, false) as OptionButton
 	_expect(selector != null and selector.item_count >= 2 and selector.selected == 0,
 		"单独运行战场应显示调试场景选择并默认选中花海")
@@ -216,8 +221,10 @@ func _test_standalone_debug() -> void:
 		[Vector2i(0, 5), Vector2i(0, -5)],
 		[Vector2i(-4, 0), Vector2i(4, 0)],
 	], "角色应实际站到两份场景各自定义的格位")
-	_expect(battle._sunlight.world_environment.environment.background_mode == Environment.BG_CLEAR_COLOR,
-		"切换演出背景应保留战术地图的背景")
+	_expect(battle._sunlight.world_environment.environment == map_environment and map_environment != stage_environment
+		and map_environment.background_mode == Environment.BG_CANVAS and map_environment.background_canvas_max_layer == -2
+		and battle.renderer.atmosphere.get_node_or_null("LandscapeFocus") == map_focus and map_focus.layer == -1,
+		"切换演出背景应保留战术地图独立的山谷背景和景深层")
 	battle.queue_free()
 	await process_frame
 

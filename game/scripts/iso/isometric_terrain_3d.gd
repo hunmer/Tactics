@@ -840,7 +840,15 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 	var center := anchor + _screen_offset_world(
 		block.get("render_offset", Vector2.ZERO), block.get("camera_right", Vector3.ZERO))
 	if bool(block.get("building", false)):
-		center += _building_depth_offset(texture, center, anchor, block.get("camera_right", Vector3.ZERO), display_scale)
+		var bounds := _building_bounds(texture)
+		center += _building_depth_offset(texture, center, anchor, block.get("camera_right", Vector3.ZERO), display_scale, bounds)
+		if roof and bounds.has_area():
+			var scale := display_scale / IsoProjection.TILE_PIXELS
+			var eave := (region.size.y * 0.5 - bounds.position.y - bounds.size.y * 0.22) * scale
+			atmosphere.set_drip(cell, center + Vector3.UP * eave / cos(IsoProjection.CAMERA_ELEVATION), bounds.size.x * scale * 0.48)
+	elif atmosphere != null and block.has("canopy"):
+		var radius := minf(region.size.x * display_scale / IsoProjection.TILE_PIXELS * 0.29, 0.55)
+		atmosphere.set_drip(cell, center, -radius)
 	(props[key]["transforms"] as Array).append(Transform3D(Basis.IDENTITY, center))
 	(props[key]["colors"] as Array).append(tint)
 	(props[key]["cells"] as Array).append(cell)
@@ -991,6 +999,7 @@ func _restore_prop_cell(cell: Vector2i) -> void:
 func _clear_prop_cell(cell: Vector2i) -> void:
 	if atmosphere != null:
 		atmosphere.remove_grass_prop(cell)
+		atmosphere.set_drip(cell)
 	if _prop_fades.has(cell):
 		var state: Dictionary = _prop_fades[cell]
 		for sprite_value in state["sprites"]:
@@ -1005,6 +1014,7 @@ func _clear_all_prop_cells() -> void:
 	if atmosphere != null:
 		for cell in _prop_instances:
 			atmosphere.remove_grass_prop(cell)
+			atmosphere.set_drip(cell)
 	for cell_value in _prop_fades.keys():
 		var state: Dictionary = _prop_fades[cell_value]
 		for sprite_value in state["sprites"]:
@@ -1116,16 +1126,20 @@ func _prop_material(atlas: Texture2D, region: Rect2, lit: bool, normal_texture: 
 	return material
 
 
+func _building_bounds(texture: Texture2D) -> Rect2i:
+	var image := texture.get_image()
+	return image.get_used_rect() if image != null else Rect2i()
+
+
 ## 底座中心以下的 billboard 像素原本穿入地面。沿正交视线移到地面前方，
 ## 屏幕投影与锚点不动，保留深度测试（高地与其他物体仍能遮挡）。
-func _building_depth_offset(texture: Texture2D, center: Vector3, anchor: Vector3, camera_right: Vector3, display_scale: float = 1.0) -> Vector3:
-	var image := texture.get_image()
-	if image == null or camera_right.is_zero_approx():
+func _building_depth_offset(texture: Texture2D, center: Vector3, anchor: Vector3, camera_right: Vector3, display_scale: float = 1.0, bounds := Rect2i()) -> Vector3:
+	if camera_right.is_zero_approx():
 		return Vector3.ZERO
-	var opaque := image.get_used_rect()
+	var opaque := bounds if bounds.has_area() else _building_bounds(texture)
 	if opaque.size == Vector2i.ZERO:
 		return Vector3.ZERO
-	var bottom_px := float(opaque.end.y) - float(image.get_height()) * 0.5
+	var bottom_px := float(opaque.end.y) - float(texture.get_height()) * 0.5
 	var elevation := IsoProjection.CAMERA_ELEVATION
 	var lowest_y := center.y - bottom_px * display_scale / IsoProjection.TILE_PIXELS * cos(elevation)
 	var lift := maxf(0.0, anchor.y - lowest_y) + 0.001

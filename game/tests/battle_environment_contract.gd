@@ -234,10 +234,18 @@ func _check_roof(renderer: Node) -> void:
 	var entry: Dictionary = terrain.get_prop_block_occlusion_data(tower)[0]
 	var roof: ShaderMaterial = entry.multimesh.mesh.material
 	var normal: Vector4 = roof.get_shader_parameter("normal_rect")
+	check(field._drips.has(tower) and field._drips[tower].a > 0.0, "瞭望塔两侧屋檐提供滴水源")
+	check(field._drips.values().any(func(source: Color) -> bool: return source.a < 0.0), "树冠提供独立叶尖滴水源")
 	check(field.weather_audio != null and field.roofs.size() == 1, "主战场接入天气声音和建筑材质")
 	check(roof.get_shader_parameter("lit") and normal.z == 0.25, "单独采样瞭望塔当前朝向法线")
 	field.set_weather("snow")
 	field.advance(15.0)
+	check(field._shelter.has(tower + Vector2i.RIGHT), "常风向下塔后形成背风积雪区")
+	var lee := Field.Iso.grid_to_world(tower + Vector2i.RIGHT)
+	var edge := lee + Vector3.RIGHT * Field.Iso.GRID_STEP * 0.5
+	check(Field.PuddleMap.snow_line(lee, true) < Field.PuddleMap.snow_line(lee)
+		and is_equal_approx(Field.PuddleMap.snow_line(edge, true), Field.PuddleMap.snow_line(edge)),
+		"背风格更早积雪，格边雪线连续")
 	terrain.set_prop_fade_hold(tower, 0.45)
 	var proxy: Sprite3D = terrain._prop_fades[tower].sprites[0]
 	check(roof.get_shader_parameter("snow_cover") == 1.0 and proxy.material_override.get_shader_parameter("snow_cover") == 1.0,
@@ -248,6 +256,44 @@ func _check_roof(renderer: Node) -> void:
 	field.advance(12.0)
 	check(roof.get_shader_parameter("snow_cover") == 0.0 and field.valley.get_shader_parameter("snow_cover") == 0.0,
 		"远景和屋顶同步融雪")
+
+
+func _check_foreground(field: Field, camera: Camera3D) -> void:
+	var original: float = camera.get("zoom")
+	camera.set("zoom", 0.5)
+	field.update_haze(camera)
+	var wide: float = field.focus_material.get_shader_parameter("near_lod")
+	var start := field._focus_edge[0]
+	camera.set("zoom", 4.0)
+	field.update_haze(camera)
+	var edge := field._focus_edge[0]
+	check(field._focus_edge.size() == 64 and edge < start and edge >= 0.64
+		and field.focus_material.get_shader_parameter("near_lod") > wide, "放大时前景加深，画面中心仍清晰")
+	var unit := Node3D.new()
+	root.add_child(unit)
+	unit.position = camera.get("focus_position") - camera.global_basis.y * camera.size * 0.36
+	field.units = {"near": unit}
+	field.advance(0.0)
+	field.update_haze(camera)
+	check(field._focus_edge[32] > 0.86 and field._focus_edge[0] == edge, "前景角色脚下保持清晰，两侧继续虚化")
+	unit.position = camera.get("focus_position")
+	field.advance(0.0)
+	field.update_haze(camera)
+	check(field._focus_edge[32] == edge, "角色离开后恢复虚化")
+	unit.free()
+	field.units.clear()
+	var cursor := Node2D.new()
+	root.add_child(cursor)
+	field.focus_cursor = cursor
+	cursor.position = camera.get_viewport().get_visible_rect().size * Vector2(0.5, 0.88)
+	field.update_haze(camera)
+	check(field._focus_edge[32] > 0.88, "光标选中的前景格保持清晰")
+	cursor.visible = false
+	field.update_haze(camera)
+	check(field._focus_edge[32] == edge, "隐藏光标后不残留清晰带")
+	cursor.free()
+	camera.set("zoom", original)
+	field.update_haze(camera)
 
 
 func _run() -> void:
@@ -337,6 +383,7 @@ func _run() -> void:
 	check(field_rain.wetness == 1.0, "积水上限")
 	var precipitation: MultiMeshInstance3D = field_rain.layers.Weather
 	var weather_mesh := precipitation.multimesh.mesh as ArrayMesh
+	check(precipitation.multimesh.use_custom_data and field_rain._drop_indices.size() == 6, "滴水复用降水实例")
 	check(weather_mesh.get_surface_count() == 1 and weather_mesh.surface_get_array_len(0) == 12
 		and weather_mesh.surface_get_array_index_len(0) == 18, "每格三张降水面片共用一个表面")
 	var water := Vector2i(2, 0)
@@ -352,6 +399,7 @@ func _run() -> void:
 	field_rain.set_night(0.0)
 	var weather_material := precipitation.material_override
 	renderer.atmosphere.set_weather("clear")
+	check(field_rain._drop_indices.is_empty(), "放晴后回收降水格索引")
 	check(not field_rain.materials.has(weather_material), "放晴后不再更新降水风场")
 	field_rain.advance(3.0)
 	check(puddles.visible and puddles.material_override.get_shader_parameter("raining") == false, "雨停后保留静水")
@@ -387,6 +435,7 @@ func _run() -> void:
 	walker.free()
 	var sky := Environment.new()
 	field.use_sky(sky)
+	_check_foreground(field, camera)
 	field.update_haze(camera)
 	check(sky.fog_enabled and sky.fog_depth_begin > camera.presentation_distance, "远景雾在焦点后开始")
 	check(sky.background_mode == Environment.BG_CANVAS and sky.background_canvas_max_layer == -2, "远景仅位于三维战场之后")

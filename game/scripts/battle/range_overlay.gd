@@ -436,7 +436,7 @@ func _exit_tree() -> void:
 # ============================================================
 # 光标框（金色浮动）
 # ============================================================
-func create_cursor_particles() -> void:
+func create_cursor_particles() -> Node2D:
 	var root := Node2D.new()
 	root.name = "CursorMarker"
 	root.visible = false
@@ -452,6 +452,7 @@ func create_cursor_particles() -> void:
 
 	_start_cursor_float(_cursor_float_root)
 	_cursor_marker = root
+	return root
 
 
 func update_cursor_particles(x: int, y: int, can_show: bool) -> void:

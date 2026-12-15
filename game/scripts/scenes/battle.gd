@@ -273,7 +273,7 @@ func _ready() -> void:
 	await _play_encounter_opening()
 	if not is_inside_tree() or _battle_ended:
 		return
-	range_overlay.create_cursor_particles()
+	renderer.atmosphere.focus_cursor = range_overlay.create_cursor_particles()
 	set_process_input(true)
 	set_process_unhandled_input(true)
 	if _studio_battle and chapter.get("testMap") == true:
@@ -350,7 +350,7 @@ func _start_prebuilt_openings() -> void:
 	await _play_encounter_opening()
 	if not is_inside_tree() or _battle_ended:
 		return
-	range_overlay.create_cursor_particles()
+	renderer.atmosphere.focus_cursor = range_overlay.create_cursor_particles()
 	set_process_input(true)
 	set_process_unhandled_input(true)
 	print("[Battle] BattleReady units=%d" % _unit_sprites.size())

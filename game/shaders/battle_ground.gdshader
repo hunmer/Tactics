@@ -77,12 +77,16 @@ void fragment() {
 	}
 	if (snow_cover > 0.0 && face_up > 0.9) {
 		// 以世界坐标对齐格心，雪线不随镜头或天气重建漂移。
-		ivec2 cell = ivec2(floor(ground_xz / 0.70710678 + 0.5));
-		float exposed = texelFetch(snow_cells, clamp(cell, ivec2(0), textureSize(snow_cells, 0) - 1), 0).r;
+		vec2 grid = ground_xz / 0.70710678;
+		ivec2 cell = ivec2(floor(grid + 0.5));
+		vec2 surface = texelFetch(snow_cells, clamp(cell, ivec2(0), textureSize(snow_cells, 0) - 1), 0).rg;
 		vec2 pos = floor(ground_xz * 32.0) / 32.0;
 		float detail = snow_field(pos * 5.8);
 		float bank = 0.72 * snow_field(pos * 1.3) + 0.28 * detail;
-		float cover = exposed * smoothstep(0.0, 0.14, bank + snow_cover - 1.0);
+		vec2 local = grid - vec2(cell);
+		float lee = surface.g * (1.0 - smoothstep(0.04, 0.25, dot(local, local)));
+		float snow_line = (1.0 - bank) * (1.0 - 0.24 * lee);
+		float cover = surface.r * smoothstep(0.0, 0.14, snow_cover - snow_line);
 		float tone = floor((0.65 * bank + 0.35 * detail) * 7.0) / 7.0;
 		vec3 frost = mix(vec3(0.47, 0.60, 0.74), vec3(0.90, 0.96, 1.0), tone);
 		pixel.rgb = mix(pixel.rgb, frost * COLOR.rgb, cover);

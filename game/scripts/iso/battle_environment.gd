@@ -192,6 +192,8 @@ func populate(renderer: Node) -> void:
 		layer.free()
 	layers.clear()
 	drops.clear()
+	_drop_indices.clear()
+	_shelter.clear()
 	var footprint := {}
 	var counts := {}
 	var leaves: Array[Vector3] = []
@@ -298,7 +300,7 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 	layer.name = label
 	var mesh := MultiMesh.new()
 	mesh.transform_format = MultiMesh.TRANSFORM_3D
-	mesh.use_custom_data = label == "Grass"
+	mesh.use_custom_data = label == "Grass" or label == "Weather"
 	if label == "Weather":
 		mesh.mesh = _weather_mesh()
 	else:
@@ -313,6 +315,10 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 			if not _ground_grass.has(cell):
 				_ground_grass[cell] = []
 			_ground_grass[cell].append(GrassPatch.new(mesh, index, points[index]))
+		elif label == "Weather":
+			var cell := Iso.world_to_grid(points[index])
+			_drop_indices[cell] = index
+			mesh.set_instance_custom_data(index, _drips.get(cell, Color.TRANSPARENT))
 	layer.multimesh = mesh
 	layer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	layer.extra_cull_margin = 4.5 if label == "Weather" else 2.0
@@ -395,8 +401,78 @@ func update_haze(camera: Camera3D) -> void:
 	valley.set_shader_parameter("view_offset", Vector2(pan, closeup * 0.09))
 	focus_material.set_shader_parameter("max_blur_lod", lerpf(0.85, 2.1, closeup))
 	focus_material.set_shader_parameter("focus_half_height", lerpf(0.33, 0.22, closeup))
+	_update_foreground(camera, closeup)
 	sky.fog_depth_begin = focus + 1.5
 	sky.fog_depth_end = focus + 15.0
+
+
+## 仅上传一排焦界高度。角色脚下及光标所在列向下延伸清晰区，侧边柔和过渡。
+const FOCUS_COLUMNS := 64
+var focus_cursor: Node2D
+var _focus_edge := PackedFloat32Array()
+var _last_edge := PackedFloat32Array()
+var _focus_view := Transform3D()
+var _focus_lens := Vector4.ZERO
+var _cursor_screen := Vector2.INF
+var _focus_dirty := true
+var _visible_units := 0
+
+
+func _protect_foreground(point: Vector2, radius: float, viewport: Vector2, start: float) -> void:
+	var bottom := (point.y + radius * 0.62) / viewport.y
+	if bottom <= start or point.y - radius * 2.5 >= viewport.y:
+		return
+	var scale := (FOCUS_COLUMNS - 1) / viewport.x
+	var center := point.x * scale
+	var extent := radius * scale + 1.0
+	var fringe := maxf(2.5, extent * 0.85)
+	var first := maxi(0, floori(center - extent - fringe))
+	var last := mini(FOCUS_COLUMNS - 1, ceili(center + extent + fringe))
+	for column in range(first, last + 1):
+		var fade := smoothstep(extent, extent + fringe, absf(column - center))
+		_focus_edge[column] = maxf(_focus_edge[column], lerpf(minf(bottom, 1.0), start, fade))
+
+
+func _update_foreground(camera: Camera3D, closeup: float) -> void:
+	var viewport := camera.get_viewport().get_visible_rect().size
+	if viewport.x < 1.0 or viewport.y < 1.0:
+		return
+	var perspective := camera.projection == Camera3D.PROJECTION_PERSPECTIVE
+	var pixels := viewport.y / camera.size
+	var zoom := maxf(closeup, smoothstep(0.5, 4.0, pixels / Iso.TILE_PIXELS))
+	var cursor := Vector2.INF
+	if is_instance_valid(focus_cursor) and focus_cursor.is_visible_in_tree():
+		cursor = focus_cursor.get_global_transform_with_canvas().origin
+	var lens := Vector4(viewport.x, viewport.y, camera.fov if perspective else -camera.size, zoom)
+	var view := camera.get_camera_transform()
+	if not _focus_dirty and view == _focus_view and lens == _focus_lens and cursor == _cursor_screen:
+		return
+	_focus_dirty = false
+	_focus_view = view
+	_focus_lens = lens
+	_cursor_screen = cursor
+	var start := lerpf(0.79, 0.65, zoom)
+	if _focus_edge.is_empty():
+		_focus_edge.resize(FOCUS_COLUMNS)
+	_focus_edge.fill(start)
+	for id in units:
+		if not is_instance_valid(units[id]) or not units[id].is_visible_in_tree():
+			continue
+		var unit: Node3D = units[id]
+		var pos := unit.global_position
+		if perspective and camera.is_position_behind(pos):
+			continue
+		var feet := camera.unproject_position(pos)
+		var width := pixels
+		if perspective:
+			width = camera.unproject_position(pos + camera.global_basis.x).x - feet.x
+		_protect_foreground(feet, maxf(12.0, width * 0.58), viewport, start)
+	if cursor.is_finite():
+		_protect_foreground(cursor, pixels * 0.68, viewport, start)
+	if _focus_edge != _last_edge:
+		_last_edge = _focus_edge.duplicate()
+		focus_material.set_shader_parameter("near_edge", _last_edge)
+	focus_material.set_shader_parameter("near_lod", lerpf(1.7, 3.25, zoom))
 
 
 var weather_material := ShaderMaterial.new()
@@ -475,10 +551,25 @@ var _fall_time := 0.0
 var _grid_size := Vector2i.ZERO
 var _snow_mask: ImageTexture
 var drops: Array[Vector3] = []
+var _drop_indices := {}
+var _drips := {}
+var _shelter := {}
 var _puddle_heights := {}
 const WeatherAudio = preload("res://scripts/iso/battle_weather_audio.gd")
 var weather_audio: WeatherAudio
 var _flash := Vector2.ZERO
+
+
+## 自定义数据 xyz 为滴水源，w 为带符号半宽（正值屋檐，负值树冠）。
+## 转向或进入建筑只刷新对应格，沿用原降水批次。
+func set_drip(cell: Vector2i, source := Vector3.ZERO, width := 0.0) -> void:
+	if width == 0.0:
+		if not _drips.erase(cell):
+			return
+	else:
+		_drips[cell] = Color(source.x, source.y, source.z, width)
+	if layers.has("Weather") and _drop_indices.has(cell):
+		layers.Weather.multimesh.set_instance_custom_data(_drop_indices[cell], _drips.get(cell, Color.TRANSPARENT))
 
 
 ## 只有已接管的战场发声，预建候选与独立演出视口保持静音。
@@ -574,10 +665,14 @@ class PuddleMap:
 		return wet * smoothstep(shore, shore + 0.075, basin)
 
 	# 与 battle_ground.gdshader 同一雪线，积雪区才会留下脚印。
-	static func snow_line(pos: Vector3) -> float:
+	static func snow_line(pos: Vector3, sheltered := false) -> float:
 		var p := (Vector2(pos.x, pos.z) * 32.0).floor() / 32.0
 		var bank := 0.72 * _sample(p * 1.3) + 0.28 * _sample(p * 5.8)
-		return 1.0 - bank
+		if not sheltered:
+			return 1.0 - bank
+		var grid := Iso.world_to_grid_position(pos)
+		var lee := 1.0 - smoothstep(0.04, 0.25, (grid - grid.round()).length_squared())
+		return (1.0 - bank) * (1.0 - 0.24 * lee)
 
 
 func _bind_snow(material: ShaderMaterial) -> void:
@@ -588,12 +683,17 @@ func _bind_snow(material: ShaderMaterial) -> void:
 
 
 func _sync_snow() -> void:
-	# 只在首次下雪或地形重建时生成每格一字节的露天地表掩码。
+	# 只在首次下雪或重建时生成。R 标识露天地表，G 标识常风向下的背风格。
 	var bind := _snow_mask == null and snow_cover > 0.0 and not _puddle_heights.is_empty()
 	if bind:
-		var mask := Image.create(_grid_size.x, _grid_size.y, false, Image.FORMAT_R8)
+		var mask := Image.create(_grid_size.x, _grid_size.y, false, Image.FORMAT_RG8)
+		var upwind := Vector2i(direction.normalized().round())
 		for cell: Vector2i in _puddle_heights:
-			mask.set_pixelv(cell, Color.WHITE)
+			var neighbor := cell - upwind
+			var lee: bool = neighbor != cell and (_drips.has(neighbor) or _puddle_heights.get(neighbor, -INF) > _puddle_heights[cell])
+			if lee:
+				_shelter[cell] = true
+			mask.set_pixelv(cell, Color(1.0, 1.0 if lee else 0.0, 0.0))
 		_snow_mask = ImageTexture.create_from_image(mask)
 	for texture in grounds:
 		if bind:
@@ -666,6 +766,7 @@ func set_weather(mode: String) -> void:
 		layers.Puddles.material_override.set_shader_parameter("raining", weather == "rain")
 	strength = 1.7 if weather == "rain" else (1.2 if weather == "snow" else 1.0)
 	if weather == "clear" and layers.has("Weather"):
+		_drop_indices.clear()
 		materials.erase(layers.Weather.material_override)
 		layers.Weather.free()
 		layers.erase("Weather")
@@ -734,6 +835,7 @@ func _press(patch: GrassPatch, start: Vector3, end: Vector3) -> float:
 func track_movement(delta: float) -> void:
 	for patch: GrassPatch in _pressed:
 		patch.age += delta
+	var visible_count := 0
 	for id in units:
 		if not is_instance_valid(units[id]) or not units[id].is_visible_in_tree():
 			previous.erase(id)
@@ -743,6 +845,9 @@ func track_movement(delta: float) -> void:
 		var unit: Node3D = units[id]
 		var pos := unit.global_position
 		var start: Vector3 = previous.get(id, pos)
+		visible_count += 1
+		if pos != start or not previous.has(id):
+			_focus_dirty = true
 		previous[id] = pos
 		var travel := Vector2(pos.x - start.x, pos.z - start.z).length()
 		if travel < 0.001:
@@ -780,6 +885,9 @@ func track_movement(delta: float) -> void:
 			if distance >= STEP_SPACING and _emit_step(id, last, start, pos, closest, running):
 				distance = 0.0
 			_step_distance[id] = distance
+	if _visible_units != visible_count:
+		_visible_units = visible_count
+		_focus_dirty = true
 	for patch: GrassPatch in _pressed.keys():
 		var value := patch.response()
 		patch.mesh.set_instance_custom_data(patch.index, Color(value.x, value.y, value.z, 0.0))
@@ -816,7 +924,7 @@ func _emit_step(id: Variant, cell: Vector2i, start: Vector3, pos: Vector3, close
 		var height: float = _puddle_heights[cell]
 		if absf(pos.y - height) > Iso.LEVEL_HEIGHT * 0.55:
 			return false
-		var snow_line := PuddleMap.snow_line(pos) if snow_cover > 0.0 else 1.0
+		var snow_line := PuddleMap.snow_line(pos, _shelter.has(cell)) if snow_cover > 0.0 else 1.0
 		if snow_cover > snow_line + 0.07:
 			var ground := Vector3(pos.x, height, pos.z)
 			_leave_track(id, cell, ground, forward, &"snow", snow_line)
