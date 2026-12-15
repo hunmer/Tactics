@@ -158,6 +158,10 @@ static func choose_landscape(counts: Dictionary, total: int, requested: String) 
 
 
 func populate(renderer: Node) -> void:
+	for patches: Array in _ground_grass.values():
+		for patch in patches:
+			_pressed.erase(patch)
+	_ground_grass.clear()
 	for layer in layers.values():
 		materials.erase(layer.material_override)
 		layer.free()
@@ -259,10 +263,16 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 	quad.size = size
 	var mesh := MultiMesh.new()
 	mesh.transform_format = MultiMesh.TRANSFORM_3D
+	mesh.use_custom_data = label == "Grass"
 	mesh.mesh = quad
 	mesh.instance_count = points.size()
 	for index in points.size():
 		mesh.set_instance_transform(index, Transform3D(Basis.IDENTITY if faces.is_empty() else faces[index], points[index]))
+		if label == "Grass":
+			var cell := Iso.world_to_grid(points[index])
+			if not _ground_grass.has(cell):
+				_ground_grass[cell] = []
+			_ground_grass[cell].append(GrassPatch.new(mesh, index, points[index]))
 	layer.multimesh = mesh
 	layer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	layer.extra_cull_margin = 2.0
@@ -413,30 +423,88 @@ func set_weather(mode: String) -> void:
 	set_night(night)
 
 
-## 回合制下跟随当前移动者，草丛只接收一个世界坐标和回弹权重。
+## 每个实例独立回弹，只有移动路径附近的草会写入 MultiMesh。
+class GrassPatch:
+	const RECOVERY_SECONDS := 0.4
+	var mesh: MultiMesh
+	var index: int
+	var anchor: Vector3
+	var push := Vector3.ZERO
+	var age := 0.0
+
+	func _init(batch_mesh: MultiMesh, instance: int, pos: Vector3) -> void:
+		mesh = batch_mesh
+		index = instance
+		anchor = pos
+
+	func response() -> Vector3:
+		var t := clampf(age / RECOVERY_SECONDS, 0.0, 1.0)
+		return push * cos(t * PI) * (1.0 - smoothstep(0.0, 1.0, t))
+
+
 var units: Dictionary = {}
 var previous := {}
-var foot := Vector3.ZERO
+var _ground_grass := {}
+var _prop_grass := {}
+var _pressed := {}
+
+
+func register_grass_prop(cell: Vector2i, mesh: MultiMesh, index: int, anchor: Vector3) -> void:
+	_prop_grass[cell] = GrassPatch.new(mesh, index, anchor)
+
+
+func remove_grass_prop(cell: Vector2i) -> void:
+	if _prop_grass.has(cell):
+		_pressed.erase(_prop_grass[cell])
+	_prop_grass.erase(cell)
+
+
+func _press(patch: GrassPatch, start: Vector3, end: Vector3) -> void:
+	var nearest := end if start == end else Geometry3D.get_closest_point_to_segment(patch.anchor, start, end)
+	var offset := patch.anchor - nearest
+	var away := Vector2(offset.x, offset.z)
+	var distance := away.length()
+	var weight := (1.0 - smoothstep(0.08, 0.52, distance)) * (1.0 - smoothstep(0.09, 0.30, absf(offset.y)))
+	if weight <= 0.0 or weight < patch.response().z:
+		return
+	away /= maxf(distance, 0.20)
+	patch.push = Vector3(away.x, away.y, 1.0) * weight
+	patch.age = 0.0
+	_pressed[patch] = true
 
 
 func track_movement(delta: float) -> void:
-	if not layers.has("Grass"):
-		return
-	var next := Vector3(foot.x, foot.y, maxf(0.0, foot.z - delta * 3.5))
+	for patch: GrassPatch in _pressed:
+		patch.age += delta
 	for id in units:
-		if not is_instance_valid(units[id]):
+		if not is_instance_valid(units[id]) or not units[id].is_visible_in_tree():
 			previous.erase(id)
 			continue
 		var unit: Node3D = units[id]
-		if not unit.is_visible_in_tree():
-			continue
 		var pos := unit.global_position
-		if previous.has(id) and previous[id].distance_squared_to(pos) > 0.000001:
-			next = Vector3(pos.x, pos.z, 1.0)
+		var start: Vector3 = previous.get(id, pos)
 		previous[id] = pos
-	if next != foot:
-		foot = next
-		layers.Grass.material_override.set_shader_parameter("foot", foot)
+		var travel := Vector2(pos.x - start.x, pos.z - start.z).length()
+		if travel < 0.001:
+			continue
+		# 瞬移只影响落点，不沿整条连线压草。
+		if travel > Iso.GRID_STEP * 1.5:
+			start = pos
+		var first := Iso.world_to_grid(start)
+		var last := Iso.world_to_grid(pos)
+		for x in range(mini(first.x, last.x) - 1, maxi(first.x, last.x) + 2):
+			for z in range(mini(first.y, last.y) - 1, maxi(first.y, last.y) + 2):
+				var cell := Vector2i(x, z)
+				for patch in _ground_grass.get(cell, []):
+					_press(patch, start, pos)
+				if _prop_grass.has(cell):
+					_press(_prop_grass[cell], start, pos)
+	for patch: GrassPatch in _pressed.keys():
+		var value := patch.response()
+		patch.mesh.set_instance_custom_data(patch.index, Color(value.x, value.y, value.z, 0.0))
+		if patch.age >= GrassPatch.RECOVERY_SECONDS:
+			patch.push = Vector3.ZERO
+			_pressed.erase(patch)
 
 
 var pulse := Vector3.ZERO

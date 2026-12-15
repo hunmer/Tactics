@@ -889,6 +889,9 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_colors = true
+	if group.get("canopy") != null:
+		var rig: int = group.canopy.get_shader_parameter("rig")
+		multimesh.use_custom_data = rig in [atmosphere.TreeRig.GRASS, atmosphere.TreeRig.CLUMP]
 	multimesh.mesh = quad
 	multimesh.instance_count = transforms.size()
 	var cells: Array = group["cells"]
@@ -913,6 +916,8 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 			"hidden": false,
 		}
 		var cell: Vector2i = cells[index]
+		if multimesh.use_custom_data:
+			atmosphere.register_grass_prop(cell, multimesh, index, meta.anchor)
 		if not _prop_instances.has(cell):
 			_prop_instances[cell] = []
 		(_prop_instances[cell] as Array).append(entry)
@@ -972,6 +977,8 @@ func _restore_prop_cell(cell: Vector2i) -> void:
 
 
 func _clear_prop_cell(cell: Vector2i) -> void:
+	if atmosphere != null:
+		atmosphere.remove_grass_prop(cell)
 	if _prop_fades.has(cell):
 		var state: Dictionary = _prop_fades[cell]
 		for sprite_value in state["sprites"]:
@@ -983,6 +990,9 @@ func _clear_prop_cell(cell: Vector2i) -> void:
 
 
 func _clear_all_prop_cells() -> void:
+	if atmosphere != null:
+		for cell in _prop_instances:
+			atmosphere.remove_grass_prop(cell)
 	for cell_value in _prop_fades.keys():
 		var state: Dictionary = _prop_fades[cell_value]
 		for sprite_value in state["sprites"]:

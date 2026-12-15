@@ -195,6 +195,14 @@ void vertex() {
 		vec2 breeze = wind * (1.25 / max(1.25, length(wind)));
 		float drift = dot(breeze, INV_VIEW_MATRIX[0].xz);
 		vec2 moved = skin(UV, rest_size.x / rest_size.y, rig, TIME * 1.7 - phase, length(breeze), drift);
+		if (rig == 19 || rig == 20) {
+			// 脚下叶片向两侧分开，偏离脚心的草顺着远离角色的方向倾倒。
+			float blade = smoothstep(0.0, 0.72, plant_binding.y - UV.y);
+			float bend = INSTANCE_CUSTOM.z * (rig == 19 ? 1.0 : 0.65);
+			float away = dot(INSTANCE_CUSTOM.xy, INV_VIEW_MATRIX[0].xz);
+			moved.x += blade * (0.21 * away + 0.44 * bend * (UV.x - plant_binding.x));
+			moved.y += blade * 0.23 * bend;
+		}
 		VERTEX.xy += (moved - UV) * rest_size * vec2(1.0, -1.0);
 	}
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], vec4(origin, 1.0));

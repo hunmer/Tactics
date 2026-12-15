@@ -114,6 +114,38 @@ func _run() -> void:
 	check(rigs.count(Rig.SNOW_PINE) == 5 and rigs.count(Rig.PINE) == 3, "覆雪松与普通松树分组")
 	check(field.layers.MapleLeaves.multimesh.instance_count == 3, "秋枫三片错相落叶")
 	check(field.layers.Leaves.multimesh.instance_count == 20, "普通落叶排除秋枫和覆雪松")
+	check(field._prop_grass.size() == 10, "仅草束、圆草丛和覆雪草参与拨草")
+	var grass: Field.GrassPatch = field._prop_grass.values()[0]
+	var distant: Field.GrassPatch = field._prop_grass.values().back()
+	var walker := Node3D.new()
+	root.add_child(walker)
+	field.units = {"walker": walker}
+	walker.position = grass.anchor + Vector3.UP * Field.Iso.LEVEL_HEIGHT
+	field.advance(0.05)
+	walker.position.x += 0.15
+	field.advance(0.05)
+	check(grass.response().is_zero_approx(), "上层角色不触碰下层草丛")
+	walker.position.y = grass.anchor.y
+	walker.position.z -= 0.4
+	field.advance(0.05)
+	walker.position.z += 0.8
+	field.advance(0.05)
+	check(grass.mesh.use_custom_data and grass.response().x < 0.0, "官方草丛向远离脚步方向倾斜")
+	check(distant.response().is_zero_approx(), "同类远处草丛保持自然风动")
+	walker.free()
+	field.advance(0.45)
+	check(grass.response().is_zero_approx(), "角色移除仍能回弹")
+	var jumper := Node3D.new()
+	root.add_child(jumper)
+	field.units = {"jumper": jumper}
+	jumper.position = grass.anchor - Vector3.RIGHT * 1.5
+	field.advance(0.05)
+	jumper.position = distant.anchor
+	field.advance(0.05)
+	check(grass.response().is_zero_approx() and distant.response().z == 1.0, "瞬移仅压落点草丛")
+	renderer.rebuild_all()
+	check(field._prop_grass.size() == 10 and field._pressed.is_empty(), "重建清除旧实例并恢复草丛注册")
+	jumper.free()
 	field.set_night(1.0)
 	var material: ShaderMaterial = field.layers.MapleLeaves.material_override
 	check(material.get_shader_parameter("maple") == true and material.get_shader_parameter("night") == 1.0, "枫叶夜间着色")

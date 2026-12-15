@@ -85,13 +85,21 @@ func _run() -> void:
 	check(not renderer.atmosphere.layers.has("Weather") and renderer.atmosphere.layers.Rays.visible, "放晴")
 	var walker := Node3D.new()
 	root.add_child(walker)
+	var patch: Field.GrassPatch = renderer.atmosphere._ground_grass[Vector2i(1, 1)][0]
+	walker.position = patch.anchor - Vector3.RIGHT * 0.45
 	renderer.atmosphere.units = {"walker": walker}
 	renderer.atmosphere.advance(0.1)
+	check(patch.response().is_zero_approx(), "出现时不压草")
+	walker.position = patch.anchor + Vector3.RIGHT * 0.45
+	renderer.atmosphere.advance(0.1)
+	check(patch.response().z > 0.99, "快速经过也拨开路径中间的草")
 	walker.position = Vector3(1,0,2)
 	renderer.atmosphere.advance(0.1)
-	check(renderer.atmosphere.foot == Vector3(1,2,1), "脚下拨草")
-	renderer.atmosphere.advance(0.4)
-	check(renderer.atmosphere.foot.z == 0.0, "离开后草丛回弹")
+	check(patch.response().z > 0.0 and patch.response().z < 1.0, "身后草丛逐渐复位")
+	renderer.atmosphere.advance(0.17)
+	check(patch.response().z < 0.0, "离开后草叶反向回弹")
+	renderer.atmosphere.advance(0.14)
+	check(patch.response().is_zero_approx() and renderer.atmosphere._pressed.is_empty(), "回弹后归零")
 	renderer.atmosphere.impact({"target_id":"walker", "damage":5, "hit":false})
 	check(renderer.atmosphere.pulse.is_zero_approx(), "闪避不影响风场")
 	renderer.atmosphere.impact({"target_id":"walker", "damage":5})
