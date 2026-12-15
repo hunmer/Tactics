@@ -232,6 +232,47 @@ func _check_weather_audio(renderer: Node) -> void:
 	check(not sound.active and not sound.thunder.playing and not sound.rain.playing and not sound.winter.playing, "放晴后停播")
 
 
+func _check_water_tiles(renderer: Node) -> void:
+	renderer.set_torch_blocks([])
+	var adapter := preload("res://scripts/assets/user_asset_visual_adapter.gd").new()
+	var source := Image.create(16, 16, false, Image.FORMAT_RGB8)
+	source.fill(Color.GREEN)
+	var params := {"speed": 0.5, "amplitude": 1.25, "opacity": 0.7}
+	var green := adapter.build_visual({"id": "pond", "kind": "terrain", "render": {"water": params}}, source)
+	source.fill(Color.ORANGE)
+	var amber := adapter.build_visual({"id": "ford", "kind": "terrain"}, source)
+	renderer.set_custom_assets([
+		{"x": 1, "y": 0, "layer": "tile", "visual": green},
+		{"x": 2, "y": 0, "layer": "tile", "visual": green},
+		{"x": 4, "y": 0, "layer": "tile", "visual": amber},
+	])
+	renderer.setup(GridSystem.new(6, 1, [[&"plain", &"water", &"water", &"water", &"water", &"plain"]]))
+	var layer: MultiMeshInstance3D = renderer.atmosphere.layers.Glints
+	check(layer.multimesh.instance_count == 4 and layer.multimesh.use_colors, "不同水面共用一批，独立记录岸线")
+	var tiles := Field.WaterTiles.new()
+	var shores := []
+	for x in range(1, 5):
+		var surface: Dictionary = renderer.cell_blocks_snapshot(Vector2i(x, 0)).back()
+		shores.append(surface.shore_edges)
+		tiles.add(surface)
+	check(shores == [1, 0, 0, 4], "默认和自定义水格只在临陆方向生成岸浪")
+	check(tiles.styles[0].is_equal_approx(Color(1, 0.5, 1.25, 0.7)) and tiles.styles[0] == tiles.styles[1],
+		"同素材复用顶面和水面参数")
+	check(tiles.styles[2].is_equal_approx(Color(0, 1, 1, 0.56)) and tiles.styles[3].is_equal_approx(Color(2, 1, 1, 0.78)),
+		"无配置素材与内建水格分别回退")
+	var atlas: Image = layer.material_override.get_shader_parameter("water_tiles").get_image()
+	var size := Field.WaterTiles.SIZE
+	check(atlas.get_size() == Vector2i.ONE * size * 2 and atlas.get_pixel(0, 0).g > 0.95
+		and atlas.get_pixel(size, 0).r > 0.95, "相邻顶面颜色独立")
+	tiles.add({"water_top": source,
+		"water": {"speed": -3, "amplitude": "bad", "opacity": 2}})
+	check(tiles.styles[4] == Color(3, 0, 1, 1), "非法参数限幅或回退")
+	renderer.set_custom_assets([])
+	renderer.rebuild_all()
+	check(renderer.atmosphere.layers.Glints.material_override.get_shader_parameter("water_tiles") == null,
+		"移除覆盖后不再分配水面图集")
+
+
 func _check_reflections(renderer: Node) -> void:
 	var field: Field = renderer.atmosphere
 	var water: ShaderMaterial = field.layers.Glints.material_override
@@ -632,6 +673,7 @@ func _run() -> void:
 	_check_puddle_steps(renderer)
 	_check_storm(renderer)
 	_check_weather_audio(renderer)
+	_check_water_tiles(renderer)
 	renderer.free()
 	camera.free()
 	field.free()

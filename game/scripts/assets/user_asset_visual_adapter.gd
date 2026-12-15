@@ -320,6 +320,9 @@ func _visual_from_image(descriptor: Dictionary, img: Image) -> Dictionary:
 		"kind": String(descriptor.get("kind", Catalog.KIND_TERRAIN)),
 		"missing": false,
 	}
+	# 水格可选 render.water = {speed, amplitude, opacity}，不改变烘焙图或陆地贴图。
+	if visual.kind == Catalog.KIND_TERRAIN and render.get("water") is Dictionary:
+		visual["water"] = render.water.duplicate()
 	# 旧四向树木以建筑登记，拆帧时与普通植物共用树根定位。pine 也是营地群系标签，不能单独据此判定。
 	var id := String(descriptor.get("id", ""))
 	if visual.kind == Catalog.KIND_PLANT and bounds.has("max_y"):

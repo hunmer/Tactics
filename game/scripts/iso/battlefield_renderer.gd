@@ -88,7 +88,7 @@ var _block_layout: Dictionary = {}
 ## layer="tile"：3D 使用素材柱体，2D 使用整图地块。
 ##               逻辑地形/高度/拾取不变；layer="prop"：素材植物块替代该格装饰物选取。
 var _asset_overrides: Dictionary = {}
-var _terrain_override_textures: Dictionary = {}
+var _terrain_faces: Dictionary = {}
 ## 单实例建筑：每项 {cell,instance_id,asset_id,rotation,visual}。
 ## 只挂在占地包围矩形 origin 格，grid_anchor 指向整片占地中心，绝不逐格复制。
 var _building_visuals: Array = []
@@ -295,7 +295,7 @@ func set_cell_prop(cell: Vector2i, texture: String) -> void:
 ## 同格允许 tile+prop 两层并存（地块整图 + 素材植物叠加）。
 func set_custom_assets(entries: Array) -> void:
 	_asset_overrides.clear()
-	_terrain_override_textures.clear()
+	_terrain_faces.clear()
 	for e in entries:
 		if not (e is Dictionary):
 			continue
@@ -644,13 +644,18 @@ func _build_column(cell: Vector2i) -> void:
 	var tile_visual: Dictionary = asset_rec.get("tile", {})
 	var empty := has_explicit_block_layout() and BlockLayoutScript.is_empty_cell(_block_layout, cell, grid.width)
 	if not tile_visual.is_empty() and _terrain_3d != null and not empty:
-		var texture := _terrain_override_texture(tile_visual)
-		if texture != null:
+		var faces := _terrain_override_faces(tile_visual)
+		if faces != null and faces.texture != null:
 			for level in range(visual_top_level(cell.x, cell.y) + 1):
-				var block := _block(texture, level)
+				var block := _block(faces.texture, level)
 				block["asset_id"] = String(tile_visual.get("asset_id", ""))
 				block["terrain_override_faces"] = true
 				blocks.append(block)
+			if tile_type == &"water":
+				var surface: Dictionary = blocks.back()
+				_mark_shore(surface, cell)
+				surface["water_top"] = faces.top_image
+				surface["water"] = tile_visual.get("water", {})
 			var prop := _explicit_prop_for(cell, asset_rec, tile_type)
 			if not prop.is_empty():
 				blocks.append(prop)
@@ -691,14 +696,14 @@ func _build_column(cell: Vector2i) -> void:
 	_commit_column(cell, blocks, height)
 
 
-func _terrain_override_texture(visual: Dictionary) -> Texture2D:
+func _terrain_override_faces(visual: Dictionary) -> TerrainOverrideFaces:
 	var source: Texture2D = visual.get("texture")
 	if source == null or visual.get("missing", false):
 		return null
 	var key := source.get_instance_id()
-	if not _terrain_override_textures.has(key):
-		_terrain_override_textures[key] = TerrainOverrideFaces.bake(source)
-	return _terrain_override_textures[key]
+	if not _terrain_faces.has(key):
+		_terrain_faces[key] = TerrainOverrideFaces.new(source)
+	return _terrain_faces[key]
 
 
 func _commit_column(cell: Vector2i, blocks: Array[Dictionary], height: int) -> void:
@@ -745,17 +750,7 @@ func _append_explicit_block(
 	var z := cell_z(cell)
 	if tile_type == &"water":
 		var surface := _water_block(_water_tex(&"surface"), z, WATER_SURFACE_ALPHA, &"surface")
-		var shore := 0
-		if _neighbor_is_land(cell.x - 1, cell.y, false):
-			shore |= 1
-		if _neighbor_is_land(cell.x, cell.y - 1, false):
-			shore |= 2
-		if _neighbor_is_land(cell.x + 1, cell.y, false):
-			shore |= 4
-		if _neighbor_is_land(cell.x, cell.y + 1, false):
-			shore |= 8
-		surface["shore_edges"] = shore
-		surface["shore_seed"] = (cell.x * 73856093) ^ (cell.y * 19349663)
+		_mark_shore(surface, cell)
 		blocks.append(surface)
 		return
 	var top_tex := _surface_texture(style["top"], &"top")
@@ -783,6 +778,11 @@ func _append_water_column(cell: Vector2i, blocks: Array[Dictionary]) -> void:
 		if expose_right:
 			blocks.append(_water_block(_water_tex(&"right"), lvl, WATER_SIDE_ALPHA, &"right_side"))
 	var surface := _water_block(_water_tex(&"surface"), surface_level, WATER_SURFACE_ALPHA, &"surface")
+	_mark_shore(surface, cell)
+	blocks.append(surface)
+
+
+func _mark_shore(surface: Dictionary, cell: Vector2i) -> void:
 	var shore := 0
 	if _neighbor_is_land(cell.x - 1, cell.y, false):
 		shore |= 1
@@ -794,7 +794,6 @@ func _append_water_column(cell: Vector2i, blocks: Array[Dictionary]) -> void:
 		shore |= 8
 	surface["shore_edges"] = shore
 	surface["shore_seed"] = (cell.x * 73856093) ^ (cell.y * 19349663)
-	blocks.append(surface)
 
 
 ## 邻格是否为陆地。oob_as_land=true 时把地图外当陆地（水柱在地图边缘露出剖面）。

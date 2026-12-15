@@ -2,12 +2,14 @@ extends RefCounted
 ## 将等距地块图采样为柱体顶面、右壁和左壁，保持与网页地形贴图一致。
 
 const FACE_SIZE := 16
+var texture: ImageTexture
+var top_image: Image
 
 
-static func bake(texture: Texture2D) -> Texture2D:
-	var source := texture.get_image()
+func _init(source_texture: Texture2D) -> void:
+	var source := source_texture.get_image()
 	if source == null or source.is_empty():
-		return null
+		return
 	var size := source.get_size()
 	if maxi(size.x, size.y) > 256:
 		var scale := 256.0 / maxi(size.x, size.y)
@@ -27,7 +29,7 @@ static func bake(texture: Texture2D) -> Texture2D:
 			first = first.min(Vector2i(x, y))
 			last = last.max(Vector2i(x, y))
 	if opaque == 0:
-		return null
+		return
 
 	var faces := _source_faces(source, first, last, opaque)
 	var result := Image.create(FACE_SIZE * 3, FACE_SIZE, false, Image.FORMAT_RGB8)
@@ -37,7 +39,9 @@ static func bake(texture: Texture2D) -> Texture2D:
 			for x in FACE_SIZE:
 				var uv := (Vector2(x, y) + Vector2(0.5, 0.5)) / FACE_SIZE
 				result.set_pixel(face_index * FACE_SIZE + x, y, _sample_face(source, face, uv, fallback))
-	return ImageTexture.create_from_image(result)
+	# 保留 16×16 顶面，水格批量打包时不再从显存读回整张柱体贴图。
+	top_image = result.get_region(Rect2i(0, 0, FACE_SIZE, FACE_SIZE))
+	texture = ImageTexture.create_from_image(result)
 
 
 static func _source_faces(source: Image, first: Vector2i, last: Vector2i, opaque: int) -> Array:

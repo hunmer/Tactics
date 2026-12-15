@@ -231,6 +231,7 @@ func populate(renderer: Node) -> void:
 	var clearings := {}
 	_water.clear()
 	var banks := PackedByteArray()
+	var water_tiles := WaterTiles.new()
 	var puddles: Array[Vector3] = []
 	var fireflies: Array[Vector3] = []
 	var grains: Array[Vector3] = []
@@ -255,10 +256,11 @@ func populate(renderer: Node) -> void:
 		if kind in [&"plain", &"grass", &"forest", &"village"]:
 			_puddle_heights[cell] = top.y
 			puddles.append(top + Vector3.UP * 0.003)
-		var shore := 0
 		for block in blocks:
-			if kind == &"water" and block.get("water_part") == &"surface":
-				shore = block.get("shore_edges", 0)
+			if kind == &"water" and block.has("shore_edges"):
+				_water.append(top - Vector3.UP * (Iso.LEVEL_HEIGHT * 0.5 - 0.008))
+				banks.append(block.shore_edges)
+				water_tiles.add(block)
 			if block.has("canopy") and block.get("shed_leaves", true):
 				var height: float = -block.render_offset.y * 1.65 / Iso.TILE_PIXELS
 				var crown := top + Vector3.UP * maxf(0.5, height)
@@ -271,9 +273,6 @@ func populate(renderer: Node) -> void:
 			dust.append(top)
 		if kind in [&"plain", &"grass", &"sand", &"snow"] and not _drips.has(cell):
 			clearings[cell] = top.y
-		if kind == &"water":
-			_water.append(top - Vector3.UP * (Iso.LEVEL_HEIGHT * 0.5 - 0.008))
-			banks.append(shore)
 		if kind in [&"forest", &"grass"] and (cell.x + cell.y) % 2 == 0:
 			fireflies.append(top)
 		elif kind in [&"sand", &"snow"]:
@@ -294,8 +293,12 @@ func populate(renderer: Node) -> void:
 	if layers.has("Glints"):
 		var surface: MultiMesh = layers.Glints.multimesh
 		for i in banks.size():
-			surface.set_instance_custom_data(i, _shore_flags(banks[i]))
+			surface.set_instance_color(i, _shore_flags(banks[i]))
+			surface.set_instance_custom_data(i, water_tiles.styles[i])
 		var glints: ShaderMaterial = layers.Glints.material_override
+		if not water_tiles.frames.is_empty():
+			glints.set_shader_parameter("water_tiles", water_tiles.atlas())
+			glints.set_shader_parameter("face_size", WaterTiles.SIZE)
 		# 透明水面按地形分块绘制，固定叠在它上方，避免转向时各块的波光忽明忽暗。
 		glints.render_priority = 1
 		glints.set_shader_parameter("wave_map", PuddleMap.texture())
@@ -327,6 +330,36 @@ func reflect_torches(torches: Array) -> void:
 ## 复用水柱的四邻掩码。按世界 -X、-Z、+X、+Z 排列，旋转镜头不换岸。
 static func _shore_flags(mask: int) -> Color:
 	return Color(mask & 1, (mask >> 1) & 1, (mask >> 2) & 1, (mask >> 3) & 1)
+
+
+## 一个水面批次共享所有自定义顶面。实例数据依次为图集序号、流速、波幅、动态层不透明度。
+class WaterTiles:
+	const SIZE := preload("res://scripts/iso/terrain_override_faces.gd").FACE_SIZE
+	var frames := {}
+	var styles := PackedColorArray()
+
+	func add(block: Dictionary) -> void:
+		var top: Image = block.get("water_top")
+		if top == null:
+			styles.append(Color(0, 1, 1, 0.56))
+			return
+		if not frames.has(top):
+			frames[top] = frames.size() + 1
+		var params: Variant = block.get("water")
+		var settings: Dictionary = params if params is Dictionary else {}
+		styles.append(Color(frames[top], _number(settings.get("speed"), 1.0, 4.0),
+			_number(settings.get("amplitude"), 1.0, 2.0), _number(settings.get("opacity"), 0.78, 1.0)))
+
+	static func _number(value: Variant, fallback: float, limit: float) -> float:
+		return clampf(value, 0.0, limit) if (value is float or value is int) and is_finite(value) else fallback
+
+	func atlas() -> ImageTexture:
+		var columns := ceili(sqrt(frames.size()))
+		var image := Image.create(columns * SIZE, columns * SIZE, false, Image.FORMAT_RGB8)
+		for top: Image in frames:
+			var index: int = frames[top] - 1
+			image.blit_rect(top, Rect2i(0, 0, SIZE, SIZE), Vector2i(index % columns, index / columns) * SIZE)
+		return ImageTexture.create_from_image(image)
 
 
 ## 相邻八格同高才允许光斑跨格。岸边或台阶收进本格的内切圆。
@@ -402,6 +435,7 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 	var mesh := MultiMesh.new()
 	mesh.transform_format = MultiMesh.TRANSFORM_3D
 	mesh.use_custom_data = label in ["Grass", "Weather", "Rays", "Glints"]
+	mesh.use_colors = label == "Glints"
 	if label == "Weather":
 		mesh.mesh = _layered_quads([0.0, 0.5, 1.0])
 	elif label == "Rays":
