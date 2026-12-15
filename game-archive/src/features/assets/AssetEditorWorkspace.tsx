@@ -33,6 +33,8 @@ import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { useStudioRouter } from "@/router/studioRouter"
 import { AssetEditor } from "./AssetEditor"
+import { assetThumbnailUrl, profileBlobUrl } from "./api"
+import { useAssetImage } from "./useAssetImage"
 import { GenerationPanel } from "./GenerationPanel"
 import {
   ASSET_KINDS,
@@ -41,6 +43,7 @@ import {
   PURE_DESCRIPTOR_KINDS,
   TEXT_CATEGORIES,
   TEXT_CATEGORY_LABELS,
+  frameGrid,
   slugifyAssetId,
   validateAssetId,
   type AssetDescriptor,
@@ -80,8 +83,33 @@ export const KIND_ICONS: Record<AssetKind, typeof Castle> = {
 
 type KindFilter = AssetKind | "all"
 
-function hasBytes(asset: { sha256?: unknown }): boolean {
-  return typeof asset.sha256 === "string" && asset.sha256 !== ""
+export function AssetListPreview({ projectId, asset }: { projectId: string; asset: AssetDescriptor }) {
+  const avatar = asset.kind === "character" && asset.profile?.avatar?.sha256
+  const path = avatar ? profileBlobUrl(projectId, asset.id, "avatar", avatar)
+    : asset.sha256 && ["character", "weapon", "terrain", "plant", "building"].includes(asset.kind)
+      ? assetThumbnailUrl(projectId, asset.id, asset.sha256) : null
+  const src = useAssetImage(path)
+  const [failed, setFailed] = useState<string>()
+  const Icon = KIND_ICONS[asset.kind] ?? Grid2X2
+  if (!src || src === failed) return <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+
+  const grid = asset.kind === "character" && !avatar ? frameGrid(asset) : null
+  // 建筑固定为 4:1 横排，正方形窗口左对齐即第一帧。
+  const fit = avatar ? "object-cover object-top"
+    : asset.kind === "building" ? "object-cover object-left"
+    : grid ? "max-w-none" : "object-contain"
+  return (
+    <span className="size-8 shrink-0 overflow-hidden rounded">
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        onError={() => setFailed(src)}
+        className={cn("size-full", fit, !avatar && "[image-rendering:pixelated]")}
+        style={grid ? { width: `${grid.cols * 100}%`, height: `${grid.rows * 100}%` } : undefined}
+      />
+    </span>
+  )
 }
 
 /** 素材 → 关联资源文件匹配（与资源管理器详情面板"关联素材"反查同一套规则）：
@@ -496,7 +524,6 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
 
           <ul className="scroll-area min-h-0 flex-1 space-y-1">
             {(assets ?? []).map((asset) => {
-              const Icon = KIND_ICONS[asset.kind as AssetKind] ?? Grid2X2
               const active = selectedId === asset.id
               return (
                 <li key={asset.id} className="group/item">
@@ -520,7 +547,7 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
                           className="size-4 shrink-0 object-contain [image-rendering:pixelated]"
                         />
                       ) : (
-                        <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                        <AssetListPreview projectId={projectId} asset={asset} />
                       )}
                       <span className="min-w-0 flex-1">
                         <span className="block truncate">{asset.name}</span>

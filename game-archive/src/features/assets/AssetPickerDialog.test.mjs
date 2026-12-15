@@ -17,6 +17,7 @@ const vite = await createServer({
 const { BattleSkillFields, switchTargetForSkill } = await vite.ssrLoadModule("/src/features/assets/editor/BattleSkillFields.tsx")
 const { reconcileAreaRange } = await vite.ssrLoadModule("/src/features/assets/editor/SkillAreaField.tsx")
 const { SkillAvatarField } = await vite.ssrLoadModule("/src/features/assets/editor/SkillAvatar.tsx")
+const { AssetListPreview } = await vite.ssrLoadModule("/src/features/assets/AssetEditorWorkspace.tsx")
 const { filterPickerAssets, togglePickerId, pickerSelection, PickerPreview } = await vite
   .ssrLoadModule("/src/features/assets/AssetPickerDialog.tsx")
   .finally(() => vite.close())
@@ -25,6 +26,22 @@ const battle = { id: "fight_01", name: "出战", kind: "bgm", tags: ["Battle"] }
 const camp = { id: "camp", name: "营地", kind: "bgm" }
 const portrait = { id: "hero", name: "出战立绘", kind: "character" }
 const library = [battle, camp, portrait]
+
+test("编辑列表优先角色头像，无头像时显示首帧，建筑仅取最左帧", () => {
+  const render = asset => renderToStaticMarkup(createElement(AssetListPreview, {
+    projectId: "demo", asset: { id: "sample", sha256: "main", ...asset },
+  }))
+  const npc = { kind: "character", width: 384, height: 576, animation: { frame_width: 64, frame_height: 64 } }
+  const avatar = render({ ...npc, profile: { avatar: { sha256: "face" } } })
+  assert.match(avatar, /sample\/profile\/avatar\/blob\?v=face/)
+  assert.doesNotMatch(avatar, /600%/)
+  assert.match(render(npc), /width:600%;height:900%/)
+  assert.match(render({ kind: "building" }), /object-cover object-left/)
+  for (const kind of ["weapon", "terrain", "plant", "building"]) {
+    assert.match(render({ kind }), /sample\/thumbnail\?v=main/)
+    assert.doesNotMatch(render({ kind, sha256: undefined }), /<img/)
+  }
+})
 
 test("试听使用内置媒体相对路径，图片使用项目素材缩略图", () => {
   const render = (asset) => renderToStaticMarkup(createElement(PickerPreview, {
