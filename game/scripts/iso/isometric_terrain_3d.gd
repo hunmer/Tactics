@@ -810,10 +810,12 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 		key += ":brazier"
 	if block.has("canopy"):
 		key += ":rooted_tree" if block.has("tree_root") else ":tree"
+	elif block.has("plant_wind"):
+		key += ":plant_wind"
 	if not props.has(key):
 		props[key] = {
-			"canopy": block.get("canopy"),
-			"tree_shadow": block.has("tree_root"),
+			"canopy": block.get("canopy", block.get("plant_wind")),
+			"casts_tree_shadow": block.has("canopy") and not block.has("tree_root"),
 			"torch": block.get("torch", false),
 			"atlas": atlas,
 			"normal_texture": normal_texture,
@@ -918,7 +920,7 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 	instance.multimesh = multimesh
 	# 建筑 billboard 已沿视线前移，从该平面投射的太阳阴影会落在地基之外。
 	# 有树根定位的素材已经由 _add_tree_shadow 单独投影。
-	var casts: bool = atmosphere != null and group.get("canopy") != null and not group.tree_shadow and not metas[0].building
+	var casts: bool = atmosphere != null and group.casts_tree_shadow and not metas[0].building
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if casts else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	chunk.add_child(instance)
 

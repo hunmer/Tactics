@@ -40,7 +40,7 @@ func _init() -> void:
 # 编号对应 battle_canopy.gdshader 的 skin 分支。
 enum TreeRig {
 	NONE, MAPLE, WILLOW, PALM, PINE, SPRUCE, SNOW_PINE,
-	CHERRY, BANYAN, BIRCH, APPLE, BROADLEAF, DEAD,
+	CHERRY, BANYAN, BIRCH, APPLE, BROADLEAF, DEAD, AGAVE_SMALL,
 }
 
 
@@ -62,13 +62,22 @@ static func tree_rig(tree: String) -> TreeRig:
 	return TreeRig.NONE
 
 
+func plant_wind(texture: Texture2D, plant: String) -> ShaderMaterial:
+	match plant:
+		"agave_small": return _wind_material(texture, TreeRig.AGAVE_SMALL)
+	return null
+
+
 func canopy(texture: Texture2D, tree := "") -> ShaderMaterial:
+	return _wind_material(texture, tree_rig(tree))
+
+
+func _wind_material(texture: Texture2D, rig: TreeRig) -> ShaderMaterial:
 	if not canopies.has(texture):
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://shaders/battle_canopy.gdshader")
 		material.set_shader_parameter("leaves", texture)
 		material.set_shader_parameter("wind", wind)
-		var rig := tree_rig(tree)
 		material.set_shader_parameter("rig", rig)
 		if rig != TreeRig.NONE:
 			material.set_shader_parameter("rest_size", texture.get_size() / Iso.TILE_PIXELS)

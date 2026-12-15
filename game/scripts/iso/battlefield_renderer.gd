@@ -833,7 +833,15 @@ func _prop_for(cell: Vector2i, tile_type: StringName) -> Dictionary:
 	block["occluder_class"] = &"prop"
 	if atmosphere != null and path.begins_with("res://tiles/trees/") and not "stump" in path:
 		_apply_canopy(block, path.get_file())
+	elif atmosphere != null and path.begins_with("res://tiles/plants/"):
+		_apply_plant_wind(block, path.get_file().get_basename())
 	return block
+
+
+func _apply_plant_wind(block: Dictionary, plant: String) -> void:
+	var material: ShaderMaterial = atmosphere.plant_wind(block.texture, plant)
+	if material != null:
+		block["plant_wind"] = material
 
 
 func _apply_canopy(block: Dictionary, tree: String) -> void:
@@ -899,6 +907,8 @@ func _asset_block_for(cell: Vector2i, visual: Dictionary, top_aligned := false) 
 		block["tree_root"] = visual.tree_root
 		if atmosphere != null and visual.has("canopy_tree"):
 			_apply_canopy(block, visual.canopy_tree)
+	elif not top_aligned and atmosphere != null and visual.has("plant_name"):
+		_apply_plant_wind(block, visual.plant_name)
 	block["asset_id"] = String(visual.get("asset_id", ""))  # cell_blocks_snapshot 测试可断言
 	if bool(visual.get("missing", false)):
 		block["modulate"] = Color(1.0, 0.55, 0.55, 0.92)

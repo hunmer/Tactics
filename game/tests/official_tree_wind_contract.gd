@@ -48,6 +48,22 @@ func _run() -> void:
 		renderer.set_cell_prop(Vector2i(row.size(), 0), path)
 		row.append(&"plain")
 	check(expected.size() == 25, "覆盖全部官方树木")
+	var agave := preload("res://tiles/plants/agave_small.png")
+	for descriptor in [
+		{"kind": "plant", "id": "plant_plants_agave_small"},
+		{"kind": "plant", "source_file": "official/tiles/plants/agave_small.webp"},
+	]:
+		var plant := adapter.build_visual(descriptor, agave.get_image())
+		expected[plant.texture] = Rig.AGAVE_SMALL
+		var prop := renderer._asset_block_for(cell, plant)
+		check(prop.has("plant_wind") and not prop.has("tree_root") and not prop.has("canopy"), "龙舌兰无树影与落叶")
+		renderer.set_cell_asset(Vector2i(row.size(), 0), "prop", plant)
+		row.append(&"plain")
+	expected[agave] = Rig.AGAVE_SMALL
+	renderer.set_cell_prop(Vector2i(row.size(), 0), "res://tiles/plants/agave_small.png")
+	row.append(&"plain")
+	var other := adapter.build_visual({"kind": "plant", "id": "plant_plants_agave"}, agave.get_image())
+	check(not renderer._asset_block_for(cell, other).has("plant_wind"), "大龙舌兰不套用小型骨架")
 	var unknown := adapter.build_visual({"kind": "plant", "id": "plant_trees_unknown"}, image)
 	expected[unknown.texture] = Rig.NONE
 	renderer.set_cell_asset(Vector2i(row.size(), 0), "prop", unknown)
@@ -60,6 +76,8 @@ func _run() -> void:
 		if quad == null or not quad.material in field.canopies.values():
 			continue
 		var rig: int = quad.material.get_shader_parameter("rig")
+		if rig == Rig.AGAVE_SMALL:
+			check(node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "小型植物不额外投影")
 		var texture: Texture2D = quad.material.get_shader_parameter("leaves")
 		check(expected.get(texture, -1) == rig, "批次骨架与树种一致 " + texture.resource_path)
 		expected.erase(texture)

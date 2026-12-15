@@ -99,6 +99,16 @@ vec2 skin(vec2 uv, float aspect, int kind, float t, float power, float drift) {
 		flex = 0.005;
 		float twig = smoothstep(0.46, 0.84, 1.0 - y);
 		p = bend(p, (side - 0.5) * 0.26 * aspect, 0.43, 0.021 * delayed, twig);
+	} else if (kind == 13) {
+		// 小龙舌兰的叶丛从同一基座放射展开，中心直叶较硬，外叶末端滞后。
+		flex = 0.0;
+		float base_x = -0.04 * aspect;
+		float reach = abs(x - base_x);
+		float blade = smoothstep(0.25, 0.55, 1.0 - y);
+		float outer = smoothstep(0.06, 0.34, reach);
+		float wave = power * sin(1.68 * t - 0.85 + 5.2 * x);
+		p = bend(p, mix(base_x, x, 0.46), 0.44, 0.072 * wave, blade * outer);
+		p = bend(p, base_x, 0.76, mix(0.036 * gust, 0.060 * delayed, outer), blade);
 	}
 	p = bend(p, 0.0, 0.84, flex * gust, trunk);
 	return vec2(p.x / aspect + 0.5, p.y);
