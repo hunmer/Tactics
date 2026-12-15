@@ -3,7 +3,7 @@ export const skillIcons = Object.freeze(Object.fromEntries(
   Array.from({ length: 53 }, (_, index) => {
     const id = String(index + 1).padStart(2, "0")
     const file = ["power_surge", "guard", "haste"][index - 50] ?? id
-    return [id, `official/ui/skills/${file}.png`]
+    return [id, `official/ui/skills/${file}.webp`]
   }),
 ))
 

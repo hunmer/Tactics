@@ -66,9 +66,9 @@ test("多选按选择顺序跨搜索保留、去重、移除", () => {
 })
 
 test("技能头像在编辑器与素材选择器中共用官方图标，没有主图也可显示", () => {
-  for (const [iconId, name] of [["01", "01"], ["31", "31"], ["51", "power_surge"], ["52", "guard"], ["53", "haste"]]) {
+  for (const [iconId, name] of [["01", "01"], ["39", "39"], ["51", "power_surge"], ["52", "guard"], ["53", "haste"]]) {
     const asset = { kind: "skill", id: "test", name: "测试", iconId }
-    const path = "/resources/file?path=official%2Fui%2Fskills%2F" + name + ".png"
+    const path = "/resources/file?path=official%2Fui%2Fskills%2F" + name + ".webp"
     const editor = renderToStaticMarkup(createElement(SkillAvatarField, { controller: { projectId: "demo", form: asset } }))
     assert.ok(editor.includes(path))
     assert.ok(editor.includes("替换头像"))
