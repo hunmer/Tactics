@@ -10,6 +10,12 @@ var materials: Array[ShaderMaterial] = []
 
 func advance(delta: float) -> void:
 	elapsed += delta
+	if layers.has("Puddles"):
+		var target := 1.0 if weather == "rain" else 0.0
+		if wetness != target:
+			wetness = move_toward(wetness, target, delta / (2.0 if target > 0.0 else 6.0))
+			layers.Puddles.visible = wetness > 0.0
+			layers.Puddles.material_override.set_shader_parameter("wetness", wetness)
 	track_movement(delta)
 	if pulse.z > 0.0:
 		pulse.z = maxf(0.0, pulse.z - delta * 1.5)
@@ -182,6 +188,7 @@ func populate(renderer: Node) -> void:
 	var dust: Array[Vector3] = []
 	var rays: Array[Vector3] = []
 	var water: Array[Vector3] = []
+	var puddles: Array[Vector3] = []
 	var fireflies: Array[Vector3] = []
 	var grains: Array[Vector3] = []
 	var grass: Array[Vector3] = []
@@ -201,6 +208,8 @@ func populate(renderer: Node) -> void:
 		if kind in [&"snow", &"sand", &"water"]:
 			_step_surfaces[cell] = {"kind": kind, "height": top.y}
 		drops.append(top)
+		if kind in [&"plain", &"grass", &"forest", &"village"]:
+			puddles.append(top + Vector3.UP * 0.003)
 		for block in blocks:
 			if block.has("canopy") and block.get("shed_leaves", true):
 				var height: float = -block.render_offset.y * 1.65 / Iso.TILE_PIXELS
@@ -233,6 +242,11 @@ func populate(renderer: Node) -> void:
 	batch("Dust", dust, Vector2.ONE * 0.028, preload("res://shaders/battle_dust.gdshader"))
 	batch("Rays", rays, Vector2(1.3, 2.6), preload("res://shaders/battle_rays.gdshader"))
 	batch("Glints", water, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_glints.gdshader"))
+	batch("Puddles", puddles, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_puddles.gdshader"))
+	if layers.has("Puddles"):
+		layers.Puddles.visible = wetness > 0.0
+		layers.Puddles.material_override.render_priority = -2
+		layers.Puddles.material_override.set_shader_parameter("wetness", wetness)
 	batch("Fireflies", fireflies, Vector2.ONE * 0.075, preload("res://shaders/battle_fireflies.gdshader"))
 	batch("Spindrift", grains, Vector2(0.08,0.027), preload("res://shaders/battle_spindrift.gdshader"))
 	batch("Grass", grass, Vector2(0.25, 0.19), preload("res://shaders/battle_grass.gdshader"))
@@ -396,6 +410,8 @@ var night := 0.0
 
 func set_night(value: float) -> void:
 	night = clampf(value, 0.0, 1.0)
+	if layers.has("Puddles"):
+		layers.Puddles.material_override.set_shader_parameter("night", night)
 	brazier.set_shader_parameter("night", night)
 	if sky != null:
 		valley.set_shader_parameter("night", night)
@@ -412,11 +428,14 @@ func set_night(value: float) -> void:
 
 
 var weather := "clear"
+var wetness := 0.0
 var drops: Array[Vector3] = []
 
 
 func set_weather(mode: String) -> void:
 	weather = mode if mode in ["snow", "rain"] else "clear"
+	if layers.has("Puddles"):
+		layers.Puddles.material_override.set_shader_parameter("raining", weather == "rain")
 	strength = 1.7 if weather == "rain" else (1.2 if weather == "snow" else 1.0)
 	if sky != null:
 		valley.set_shader_parameter("overcast", 0.0 if weather == "clear" else 0.84)
