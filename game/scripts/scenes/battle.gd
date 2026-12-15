@@ -1546,6 +1546,8 @@ func set_lighting_cycle_progress(progress: float) -> void:
 	if is_instance_valid(renderer):
 		renderer.set_torch_night_amount(night)
 		if renderer.atmosphere != null:
+			if is_instance_valid(_sunlight) and is_instance_valid(_sunlight.sun):
+				renderer.atmosphere.air.sun = _sunlight.sun.global_basis.z
 			renderer.atmosphere.set_night(night)
 
 

@@ -1,5 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded;
+#define SKY_BACKDROP
+#include "battle_sky.gdshaderinc"
 uniform int landscape = 0;
 uniform float night;
 uniform float overcast;
@@ -83,13 +85,6 @@ void fragment() {
 	vec3 glow = mix(vec3(1.,0.69,0.30),vec3(0.29,0.52,0.9),night);
 	c += glow * (0.55 - 0.34*night) * exp(-d*10.) * clear;
 	c = mix(c,mix(vec3(1.,0.99,0.81),vec3(0.82,0.96,1.),night),(1.0-step(0.037,d))*clear*clear);
-	float cloud_x = x * 4. - TIME * 0.024;
-	float cloud = noise1(cloud_x) + 0.3 * noise1(cloud_x*5.) + 0.12 * noise1(cloud_x*19.);
-	float bank = floor(smoothstep(0.0, 0.11, cloud * 0.085 + 0.11 - y) * 5.0) * 0.2;
-	c *= 1.0 - 0.32 * bank * overcast;
-	float streaks = abs(y - 0.155 + 0.022 * sin(x*9.) + 0.035 * noise1(y*140.));
-	float wisps = step(streaks, (cloud-0.4)*0.08);
-	c = mix(c, haze, wisps * 0.43 * smoothstep(0.025,0.10,d));
 	float far_line = 0.35 - mountain(x*3.3+6.);
 	float middle = 0.445 - mountain((x+view_offset.x*0.6)*4.6+61.);
 	if (alpine) {
@@ -100,7 +95,16 @@ void fragment() {
 		far_line = 0.30 - floor(noise1(x*5.0)*4.) * 0.026 - noise1(x*65.)*0.009;
 		middle = 0.38 - noise1(x*4.)*0.09;
 	}
-	if (y >= far_line) {
+	if (y < far_line) {
+		vec2 right = sky_view.zw;
+		vec2 down = vec2(-right.y, right.x);
+		vec2 world = sky_view.xy + right * ((uv.x - ratio * 0.5) * 10.0) + down * ((y - 0.068) * 35.0);
+		c = paint_clouds(c, world, down, night, overcast);
+		// 远处翅尖小于背景像素，用更细的网格避免振翅时断线。
+		vec2 subpixel = floor(UV * vec2(ratio, 1.0) * 640.0) / 640.0 - uv;
+		vec2 flight = world + right * (subpixel.x * 10.0) + down * (subpixel.y * 35.0);
+		c = mix(c, vec3(0.10, 0.16, 0.24), flying_birds(flight, right, down));
+	} else {
 		vec3 stone = mix(vec3(0.48,0.58,0.64),vec3(0.12,0.17,0.34),night);
 		if (desert) { stone = mix(vec3(0.78,0.39,0.25),vec3(0.26,0.15,0.26),night); }
 		c = mix(stone,haze,0.17 + 0.58 * smoothstep(0.,0.16,y-far_line));

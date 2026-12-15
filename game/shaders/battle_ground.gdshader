@@ -1,13 +1,14 @@
 shader_type spatial;
 render_mode cull_disabled, specular_disabled;
 uniform sampler2D tiles : source_color, filter_nearest;
-uniform vec2 wind;
+#include "battle_sky.gdshaderinc"
 uniform bool meadow = false;
 uniform int drift = 0;
 uniform float snow_cover;
 uniform sampler2D snow_cells : filter_linear, repeat_enable;
 uniform sampler2D basins : filter_linear, repeat_enable;
 varying vec2 ground_xz;
+varying float ground_y;
 varying float face_up;
 
 float hash_cell(vec2 p) {
@@ -54,12 +55,12 @@ vec3 meadow_color(vec2 world) {
 
 void vertex() {
 	face_up = NORMAL.y;
-	ground_xz = (MODEL_MATRIX * vec4(VERTEX,1.)).xz;
+	vec3 world = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
+	ground_xz = world.xz;
+	ground_y = world.y;
 }
 
 void fragment() {
-	vec2 p = ground_xz * 0.83 - TIME * vec2(0.17, 0.06) + wind * 0.13;
-	float cloud = sin(p.x) + sin(p.y * 1.32 + sin(p.x * 0.8)) + 0.42 * cos(p.x * 2.2 + p.y);
 	vec4 pixel = texture(tiles, UV) * COLOR;
 	if (meadow && face_up > 0.9) {
 		pixel.rgb = meadow_color(ground_xz) * COLOR.rgb;
@@ -91,7 +92,7 @@ void fragment() {
 		vec3 frost = mix(vec3(0.47, 0.60, 0.74), vec3(0.90, 0.96, 1.0), tone);
 		pixel.rgb = mix(pixel.rgb, frost * COLOR.rgb, cover);
 	}
-	ALBEDO = pixel.rgb * mix(vec3(1.), vec3(0.79,0.83,0.89), smoothstep(0.1, 1.8, cloud));
+	ALBEDO = pixel.rgb * sky_shadow(vec3(ground_xz.x, ground_y, ground_xz.y));
 	ALPHA = pixel.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.1;
 }

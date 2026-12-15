@@ -6,6 +6,7 @@ var strength := 1.0
 var elapsed := 0.0
 var wind := direction
 var materials: Array[ShaderMaterial] = []
+var air := preload("res://scripts/iso/battle_sky.gd").new()
 
 
 func advance(delta: float) -> void:
@@ -30,10 +31,24 @@ func advance(delta: float) -> void:
 	var gust := 0.85 + 0.28 * sin(elapsed * 0.79) + 0.12 * sin(elapsed * 1.93)
 	var gale := 1.0 if weather == "clear" else 0.65 + intensity * (1.15 if weather == "snow" else 0.7)
 	wind = direction.normalized() * maxf(strength, 0.0) * (gust * gale + pulse.z * 0.65)
+	if sky != null or not grounds.is_empty():
+		_advance_sky(delta)
 	_advance_clippings()
 	_advance_tracks()
 	for material in materials:
 		material.set_shader_parameter("wind", wind)
+
+
+func _advance_sky(delta: float) -> void:
+	air.advance(delta, elapsed, _grid_size, wind, night, _overcast())
+	if sky != null:
+		air.sync(valley)
+	for texture in grounds:
+		air.sync(grounds[texture])
+	if layers.has("Grass"):
+		air.sync(layers.Grass.material_override)
+	if layers.has("Glints"):
+		air.sync(layers.Glints.material_override)
 
 
 func _process(delta: float) -> void:
@@ -268,6 +283,7 @@ func populate(renderer: Node) -> void:
 
 
 	set_weather(weather)
+	_advance_sky(0.0)
 
 
 ## 仅对四邻没有地基的外露边绘制，空格和悬空水面保持原状。
@@ -324,6 +340,8 @@ func batch(label: String, points: Array[Vector3], size: Vector2, shader: Shader,
 	layer.extra_cull_margin = 4.5 if label == "Weather" else 2.0
 	var material := ShaderMaterial.new()
 	material.shader = shader
+	if label in ["Grass", "Glints"]:
+		air.bind(material)
 	if faces.is_empty():
 		material.set_shader_parameter("wind", wind)
 		materials.append(material)
@@ -361,8 +379,8 @@ func ground(texture: Texture2D) -> ShaderMaterial:
 		material.shader = preload("res://shaders/battle_ground.gdshader")
 		material.set_shader_parameter("tiles", texture)
 		_bind_snow(material)
+		air.bind(material)
 		grounds[texture] = material
-		materials.append(material)
 	return grounds[texture]
 
 
@@ -384,6 +402,7 @@ func use_sky(environment: Environment) -> void:
 		backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		valley.shader = preload("res://shaders/battle_valley.gdshader")
+		air.bind(valley)
 		backdrop.material = valley
 		layer.add_child(backdrop)
 	sky.fog_enabled = true
@@ -397,8 +416,10 @@ func update_haze(camera: Camera3D) -> void:
 	var focus := float(camera.get("presentation_distance"))
 	var closeup := 1.0 - smoothstep(8.0, 35.0, focus)
 	var axis := camera.global_basis.x
-	var pan := axis.dot(camera.get("focus_position")) * 0.007 + axis.z * 0.19 + axis.x * 0.08
+	var target: Vector3 = camera.get("focus_position")
+	var pan := axis.dot(target) * 0.007 + axis.z * 0.19 + axis.x * 0.08
 	valley.set_shader_parameter("view_offset", Vector2(pan, closeup * 0.09))
+	valley.set_shader_parameter("sky_view", Vector4(target.x, target.z, axis.x, axis.z))
 	focus_material.set_shader_parameter("max_blur_lod", lerpf(0.85, 2.1, closeup))
 	focus_material.set_shader_parameter("focus_half_height", lerpf(0.33, 0.22, closeup))
 	_update_foreground(camera, closeup)
@@ -709,6 +730,10 @@ func _sync_snow() -> void:
 		layers.Grass.material_override.set_shader_parameter("snow_cover", snow_cover)
 
 
+func _overcast() -> float:
+	return 0.0 if weather == "clear" else 0.58 + intensity * 0.42
+
+
 func _sync_storm(update_sky := true) -> void:
 	if layers.has("Weather"):
 		var material: ShaderMaterial = layers.Weather.material_override
@@ -719,7 +744,7 @@ func _sync_storm(update_sky := true) -> void:
 	if layers.has("Puddles"):
 		layers.Puddles.material_override.set_shader_parameter("intensity", intensity)
 	if sky != null:
-		valley.set_shader_parameter("overcast", 0.0 if weather == "clear" else 0.58 + intensity * 0.42)
+		valley.set_shader_parameter("overcast", _overcast())
 		weather_material.set_shader_parameter("rain_amount", intensity if weather == "rain" else 0.0)
 		weather_material.set_shader_parameter("snow_amount", intensity if weather == "snow" else 0.0)
 		sky.fog_density = 0.22 if weather == "clear" else 0.33 + intensity * 0.22

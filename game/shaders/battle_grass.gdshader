@@ -1,11 +1,14 @@
 shader_type spatial;
 render_mode cull_disabled, specular_disabled;
+#include "battle_sky.gdshaderinc"
+varying flat vec3 daylight;
 uniform vec2 wind;
 uniform vec3 pulse;
 uniform float snow_cover;
 
 void vertex() {
 	vec3 base = MODEL_MATRIX[3].xyz;
+	daylight = sky_shadow(base);
 	float phase = dot(base.xz, vec2(1.8, 0.85));
 	float gust = 0.6 + 0.42 * sin(TIME * 2.4 - phase) + 0.2 * sin(TIME * 4.0 - phase * 3.1);
 	VERTEX.y = (1.0 - UV.y) * (0.14 + 0.055 * sin(phase * 8.0));
@@ -31,4 +34,5 @@ void fragment() {
 	if (!left && !middle && !right && !(p.y == 5. && p.x == 4.)) { discard; }
 	ALBEDO = mix(vec3(0.55,0.72,0.21), vec3(0.23,0.43,0.09), p.y / 5.0);
 	ALBEDO = mix(ALBEDO, vec3(0.78, 0.87, 0.98), smoothstep(0.28, 1.0, snow_cover) * (1.0 - p.y * 0.08));
+	ALBEDO *= daylight;
 }

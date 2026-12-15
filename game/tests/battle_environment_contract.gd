@@ -296,6 +296,57 @@ func _check_foreground(field: Field, camera: Camera3D) -> void:
 	field.update_haze(camera)
 
 
+func _check_sky(battle: Node) -> void:
+	var field: Field = battle.renderer.atmosphere
+	var air := field.air
+	var camera: Camera3D = battle.board.camera
+	battle.set_lighting_cycle_progress(0.5)
+	field.advance(1.2)
+	var cloud_map: Texture2D = field.valley.get_shader_parameter("cloud_map")
+	check(cloud_map.get_size() == Vector2(256, 160) and cloud_map.get_image().has_mipmaps(), "云层和柔影复用多级厚度图")
+	check(air.light == 1.0 and air.birds.size() == 6 and is_zero_approx(air.motion.z), "正午直射，六只鸟共用航线")
+	var previous := air.travel
+	var pose := air.birds.duplicate()
+	field.advance(0.16)
+	check((air.travel - previous).normalized().is_equal_approx(field.wind.normalized()), "云团顺风平移")
+	var changed := false
+	var staggered := false
+	for i in air.birds.size():
+		# 相邻个体可能同时滑翔，整群不应同相或静止。
+		changed = changed or air.birds[i].z != pose[i].z
+		staggered = staggered or air.birds[i].z != air.birds[0].z
+	check(changed and staggered, "鸟群错相振翅")
+	battle.set_lighting_cycle_progress(0.39)
+	field.advance(0.1)
+	check(air.motion.z > 0.0 and air.motion.w > 0.0, "斜射时太阳高度驱动投影偏移")
+	var ground: ShaderMaterial = field.grounds.values()[0]
+	for material: ShaderMaterial in [field.valley, ground, field.layers.Grass.material_override, field.layers.Glints.material_override]:
+		check(material.get_shader_parameter("cloud_map") == cloud_map
+			and material.get_shader_parameter("sky_motion") == air.motion
+			and material.get_shader_parameter("flock") == air.flock
+			and material.get_shader_parameter("birds") == air.birds, "天空、草地、水面和地形使用同一时刻的投影")
+	field.update_haze(camera)
+	var view: Vector4 = field.valley.get_shader_parameter("sky_view")
+	var flock := air.flock
+	var motion := air.motion
+	camera.rotate_step(1, false)
+	field.update_haze(camera)
+	check(view != field.valley.get_shader_parameter("sky_view") and ground.get_shader_parameter("sky_motion") == motion
+		and ground.get_shader_parameter("flock") == flock, "相机旋转切换天空视角，地面轨迹不漂移")
+	camera.rotate_step(-1, false)
+	field.update_haze(camera)
+	field.set_weather("rain")
+	field.advance(4.8)
+	check(air.light < 0.3, "暴雨时鸟群和鸟影一同退场")
+	field.set_weather("clear")
+	battle.set_lighting_cycle_progress(0.0)
+	field.advance(1.2)
+	check(air.light == 0.0 and ground.get_shader_parameter("flock").w == 0.0, "入夜关闭直射投影")
+	battle.set_lighting_cycle_progress(0.5)
+	field.advance(6.0)
+	check(air.light == 1.0 and field.valley.get_shader_parameter("cloud_map") == cloud_map, "放晴后复用云场")
+
+
 func _run() -> void:
 	check(Field.choose_landscape({&"sand": 4}, 12, "") == "desert", "沙海阈值")
 	check(Field.choose_landscape({&"snow": 6, &"sand": 4}, 12, "") == "alpine", "雪地优先")
@@ -486,6 +537,7 @@ func _run() -> void:
 	check(terrain.pick_cell(screen, root.get_visible_rect().size) == cell, "测试图投影拾取")
 	check(terrain.atmosphere.layers.Cliffs.multimesh.instance_count == 56, "林间渡口完整外缘")
 	_check_roof(terrain)
+	_check_sky(demo.battle)
 	var original_grass: Node = terrain.atmosphere.layers.Grass
 	board_camera.rotate_step(1, false)
 	demo.battle._sync_building_view()
