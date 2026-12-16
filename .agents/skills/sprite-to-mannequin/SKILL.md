@@ -46,6 +46,13 @@ Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64
 
 ## Usage
 
+### Gemini 网页操作（仅本地执行）
+
+上传给 Gemini 的流程文件为 [sprite-outfit-layer-workflow/SKILL.md](sprite-outfit-layer-workflow/SKILL.md)。浏览器操作经验保留在本节。
+
+- 在 Gemini 局部修图时，点击图片右上角「编辑」，在图片编辑工具内提交修改。不要在聊天框发送修图指令。拆层前核对已应用修改的最新版本。
+- 浏览器扩展可能接管下载。点击下载前记录下载目录和 `Downloads/Compressed` 的文件状态。若浏览器未返回下载事件，先监听目录中新建或更新的 ZIP，包括带编号的同名文件。待文件大小稳定并验证压缩包可读后再导入，避免重复点击。长时间没有变化再提醒用户。
+
 ### best_friend 补帧
 
 使用 `pack --actions best_friend_74 --gif --out-dir gen/mannequin/best_friend_74` 取出 21 段、74 帧。该组经 LibTV General Image 3 从 best_friend 原图转换，条目以 `bf_` 开头，保留原动作库。包含 13 段基础动作和两组斜向待机、奔跑、受击、倒地。与 `editor15` 合用可覆盖原图 138 个有效格。紧凑打包会重排帧，不能直接替换原图。原坐标见 [6×25 映射](../../../game-archive/game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/cape/best_friend_6x25.json)。
