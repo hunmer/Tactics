@@ -538,7 +538,7 @@ def build_ai_prompt_guide(
         if lbl not in lst:
             lst.append(lbl)
 
-    header_empty = f"共{used}帧，末尾{empty}格纯白留空严禁画人" if empty > 0 else f"共{used}帧，全满无空位"
+    header_empty = f"共{used}帧，末尾{empty}格完全透明（Alpha=0），严禁画人" if empty > 0 else f"共{used}帧，全满无空位"
     title_tag = "动作与颜色标注" if color_coded else "动作坐标标注"
     lines = [f"【{cols}列×{rows}行 素体精灵表{title_tag}（{header_empty}）】"]
 
@@ -559,8 +559,8 @@ def build_ai_prompt_guide(
 
     if color_coded:
         lines.append("【重要】不同颜色仅用于区分相邻动作边界，成品须全部统一替换为目标角色真实配色，严禁残留素体色或标记色。")
-    else:
-        lines.append("【重要】严格逐格对齐每格姿态、朝向与脚底基线，成品全部替换为目标角色真实配色，纯白背景无网格线。")
+    lines.append("【对齐】严格逐格对齐姿态、朝向与脚底基线，外观和配色以角色参考图为准。")
+    lines.append("【输出】直接生成透明背景 RGBA PNG，背景及空格 Alpha=0。保留角色内部白色和高光，边缘不得混入底色。禁止白底、伪透明棋盘格、网格线、投影和文字。")
     return "\n".join(lines)
 
 

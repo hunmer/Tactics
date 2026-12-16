@@ -7,6 +7,7 @@ const stage = $("canvas")
 
 async function load(file) {
   const image = new Image()
+  image.crossOrigin = "anonymous"
   image.src = file
   try {
     await image.decode()
@@ -16,9 +17,53 @@ async function load(file) {
   return image
 }
 
+// 旧白底包只按整张原图的外轮廓去边，单独处理部件会误删银甲和高光。
+function trimWhiteMatte(images, originalSheet, layers) {
+  const source = images.get(originalSheet)
+  const { width, height } = source
+  const canvas = document.createElement("canvas")
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext("2d")
+  ctx.drawImage(source, 0, 0)
+  const mask = ctx.getImageData(0, 0, width, height)
+  const pixels = mask.data
+  const queue = new Uint32Array(width * height)
+  let end = 0
+  function visit(i) {
+    const j = 4 * i
+    if (!pixels[j + 3] || Math.min(pixels[j], pixels[j + 1], pixels[j + 2]) < 175) return
+    pixels[j + 3] = 0
+    queue[end++] = i
+  }
+  for (let i = 0; i < queue.length; i++) {
+    if (!pixels[i * 4 + 3]) queue[end++] = i
+  }
+  const start = end
+  for (let k = 0; k < end; k++) {
+    const i = queue[k]
+    if (i % width) visit(i - 1)
+    if (i % width !== width - 1) visit(i + 1)
+    if (i >= width) visit(i - width)
+    if (i + width < queue.length) visit(i + width)
+  }
+  pixels.fill(0)
+  for (let k = start; k < end; k++) pixels[queue[k] * 4 + 3] = 255
+  ctx.putImageData(mask, 0, 0)
+  for (const layer of layers) {
+    if (!layer.file) continue
+    const result = canvas.cloneNode()
+    const target = result.getContext("2d")
+    target.drawImage(images.get(layer.file), 0, 0)
+    target.globalCompositeOperation = "destination-out"
+    target.drawImage(canvas, 0, 0)
+    images.set(layer.file, result)
+  }
+}
+
 async function loadSheet(folder) {
   const root = "./" + folder + "/"
-  const { grid, actions, layers, originalSheet } = await fetch(root + "layers.json").then(r => r.json())
+  const { grid, actions, layers, originalSheet, legacyWhiteMatte } = await fetch(root + "layers.json").then(r => r.json())
   const base = actions[0].file
   const images = new Map()
   const parts = layers.sort((a, b) => a.zIndex - b.zIndex).map(layer => {
@@ -44,6 +89,7 @@ async function loadSheet(folder) {
     for (const option of select.options) if (option.value) files.add(option.value)
   }
   await Promise.all([...files].map(async file => images.set(file, await load(root + file))))
+  if (legacyWhiteMatte) trimWhiteMatte(images, originalSheet, layers)
 
   function draw(canvas, frame, files) {
     const ctx = canvas.getContext("2d")

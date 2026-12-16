@@ -2,6 +2,7 @@
   "version": "1.0",
   "aspectRatio": "1:1",
   "fitMode": "contain",
+  "legacyWhiteMatte": true,
   "grid": {
     "columns": 9,
     "rows": 9,
