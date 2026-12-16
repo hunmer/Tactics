@@ -5,12 +5,12 @@
 <title>角色换装预览</title>
 <link rel="stylesheet" href="style.css">
 <header><h1>角色换装预览</h1><span>仅试穿 · 离开后复原</span></header>
-<p id="status" role="status">正在加载角色图层…</p>
+<p id="status" role="status">正在加载职业套装…</p>
 <main hidden>
   <section>
     <div class="bar">
       <select id="action" aria-label="预览动作"></select>
-      <label><input id="original" type="checkbox"> 对照原图</label>
+      <label><input id="original" type="checkbox"> 对照原皮</label>
     </div>
     <div class="stage"><canvas width="384" height="384" aria-label="角色动画"></canvas></div>
     <div class="bar">
@@ -23,9 +23,9 @@
     </div>
   </section>
   <aside>
-    <div class="bar"><h2>试穿部件</h2><button id="reset">还原搭配</button></div>
-    <div id="layers"></div>
-    <p>可单独隐藏部件，查看搭配效果。</p>
+    <h2>职业套装</h2>
+    <div id="outfits" role="group" aria-label="试穿套装"></div>
+    <p>切换套装时保留当前动作和帧。</p>
   </aside>
 </main>
 <script type="module" src="preview.js"></script>

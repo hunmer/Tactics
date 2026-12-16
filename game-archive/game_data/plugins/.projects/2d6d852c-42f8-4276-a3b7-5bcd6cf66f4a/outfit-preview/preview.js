@@ -3,11 +3,10 @@ const action = $("#action")
 const slider = $("#frame")
 const original = $("#original")
 const play = $("#play")
-const stage = $("canvas")
+const stage = $("section canvas")
 
 async function load(file) {
   const image = new Image()
-  image.crossOrigin = "anonymous"
   image.src = file
   try {
     await image.decode()
@@ -17,127 +16,66 @@ async function load(file) {
   return image
 }
 
-// 旧白底包只按整张原图的外轮廓去边，单独处理部件会误删银甲和高光。
-function trimWhiteMatte(images, originalSheet, layers) {
-  const source = images.get(originalSheet)
-  const { width, height } = source
-  const canvas = document.createElement("canvas")
-  canvas.width = width
-  canvas.height = height
-  const ctx = canvas.getContext("2d")
-  ctx.drawImage(source, 0, 0)
-  const mask = ctx.getImageData(0, 0, width, height)
-  const pixels = mask.data
-  const queue = new Uint32Array(width * height)
-  let end = 0
-  function visit(i) {
-    const j = 4 * i
-    if (!pixels[j + 3] || Math.min(pixels[j], pixels[j + 1], pixels[j + 2]) < 175) return
-    pixels[j + 3] = 0
-    queue[end++] = i
-  }
-  for (let i = 0; i < queue.length; i++) {
-    if (!pixels[i * 4 + 3]) queue[end++] = i
-  }
-  const start = end
-  for (let k = 0; k < end; k++) {
-    const i = queue[k]
-    if (i % width) visit(i - 1)
-    if (i % width !== width - 1) visit(i + 1)
-    if (i >= width) visit(i - width)
-    if (i + width < queue.length) visit(i + width)
-  }
-  pixels.fill(0)
-  for (let k = start; k < end; k++) pixels[queue[k] * 4 + 3] = 255
-  ctx.putImageData(mask, 0, 0)
-  for (const layer of layers) {
-    if (!layer.file) continue
-    const result = canvas.cloneNode()
-    const target = result.getContext("2d")
-    target.drawImage(images.get(layer.file), 0, 0)
-    target.globalCompositeOperation = "destination-out"
-    target.drawImage(canvas, 0, 0)
-    images.set(layer.file, result)
-  }
-}
-
-async function loadSheet(folder) {
-  const root = "./" + folder + "/"
-  const { grid, actions, layers, originalSheet, legacyWhiteMatte } = await fetch(root + "layers.json").then(r => r.json())
-  const base = actions[0].file
-  const images = new Map()
-  const parts = layers.sort((a, b) => a.zIndex - b.zIndex).map(layer => {
-    const row = document.createElement("label")
-    const icon = document.createElement("canvas")
-    icon.width = icon.height = 96
-    const select = document.createElement("select")
-    select.add(new Option("不穿戴", ""))
-    if (layer.file) select.add(new Option("默认", layer.file, layer.visible, layer.visible))
-    for (const choice of layer.variants ?? []) select.add(new Option(choice.name, choice.file))
-    if (select.length === 1) {
-      select.disabled = true
-      select.options[0].text = "待添加"
-      row.className = "empty"
-    }
-    row.append(icon, layer.name, select)
-
-    return { name: layer.name, row, icon, select, initial: select.value }
-  })
-
-  const files = new Set([originalSheet, base])
-  for (const { select } of parts) {
-    for (const option of select.options) if (option.value) files.add(option.value)
-  }
-  await Promise.all([...files].map(async file => images.set(file, await load(root + file))))
-  if (legacyWhiteMatte) trimWhiteMatte(images, originalSheet, layers)
-
-  function draw(canvas, frame, files) {
-    const ctx = canvas.getContext("2d")
-    ctx.imageSmoothingEnabled = false
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    for (const file of files) {
-      const image = images.get(file)
-      const w = image.width / grid.columns
-      const h = image.height / grid.rows
-      ctx.drawImage(image, frame % grid.columns * w, Math.floor(frame / grid.columns) * h,
-        w, h, 0, 0, canvas.width, canvas.height)
-    }
-  }
-
-  return { parts, draw, base, originalSheet }
-}
-
 async function start() {
-  const atlas = await fetch("./cape/best_friend_6x25.json").then(r => r.json())
-  const sheets = {
-    editor15: await loadSheet("cape"),
-    best_friend_74: await loadSheet("supplement"),
+  const [atlas, outfits, body] = await Promise.all([
+    fetch("./cape/best_friend_6x25.json").then(r => r.json()),
+    fetch("./outfits.json").then(r => r.json()),
+    load("./cape/best_friend_6x25.png"),
+  ])
+  const choices = [...outfits, { name: "素体" }]
+  let selected = choices[0]
+  await Promise.all(outfits.map(async outfit => {
+    outfit.images = {}
+    await Promise.all(Object.entries(outfit.sheets).map(async ([key, file]) => {
+      outfit.images[key] = await load(file)
+    }))
+  }))
+  for (const choice of choices) {
+    const button = document.createElement("button")
+    choice.icon = document.createElement("canvas")
+    choice.icon.width = choice.icon.height = 128
+    button.append(choice.icon, choice.name)
+    choice.button = button
+    button.onclick = () => {
+      selected = choice
+      original.checked = false
+      render()
+    }
+    $("#outfits").append(button)
   }
   for (const [source, label] of [["editor15", "基础动作"], ["best_friend_74", "补充动作"]]) {
     const group = document.createElement("optgroup")
     group.label = label
     for (const [id, data] of Object.entries(atlas.actions)) {
-      if (data.source !== source) continue
-      group.append(new Option(data.label, id))
+      if (data.source === source) group.append(new Option(data.label, id))
     }
     action.append(group)
   }
-  let clip, timer, sheet
+  let clip, timer
   let playing = true
+
+  function draw(canvas, choice, offset) {
+    const image = choice.images ? choice.images[clip.sheet ?? clip.source] : body
+    const frame = choice.images ? clip.sourceFrames[offset] : clip.frames[offset]
+    const columns = choice.images ? 8 : atlas.columns
+    const size = image.width / columns
+    const ctx = canvas.getContext("2d")
+    ctx.imageSmoothingEnabled = false
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.drawImage(image, frame % columns * size, Math.floor(frame / columns) * size,
+      size, size, 0, 0, canvas.width, canvas.height)
+  }
+
   function render() {
     const offset = slider.valueAsNumber
     $("output").value = (offset + 1) + " / " + clip.sourceFrames.length
-    const { parts, draw, originalSheet, base } = sheet
-    const frame = clip.sourceFrames[offset]
-    const stack = []
-    // 补充包的八层已完整还原原图，只有卸下部件时才需要露出素体。
-    if (clip.source === "editor15" || parts.some(p => !p.select.disabled && !p.select.value)) stack.push(base)
-    for (const { icon, select } of parts) {
-      if (!select.disabled) draw(icon, frame, [select.value || select.options[1].value])
-      if (select.value) stack.push(select.value)
+    for (const choice of choices) {
+      choice.button.setAttribute("aria-pressed", String(choice === selected))
+      draw(choice.icon, choice, offset)
     }
-    draw(stage, frame, original.checked ? [originalSheet] : stack)
+    draw(stage, original.checked ? outfits[0] : selected, offset)
   }
+
 
   function schedule() {
     clearInterval(timer)
@@ -153,10 +91,6 @@ async function start() {
 
   function changeAction() {
     clip = atlas.actions[action.value]
-    if (sheet !== sheets[clip.source]) {
-      sheet = sheets[clip.source]
-      $("#layers").replaceChildren(...sheet.parts.map(p => p.row).reverse())
-    }
     slider.max = clip.sourceFrames.length - 1
     slider.value = 0
     render()
@@ -167,23 +101,6 @@ async function start() {
   $("#speed").onchange = schedule
   play.onclick = () => { playing = !playing; schedule() }
   slider.oninput = () => { playing = false; schedule(); render() }
-  $("#layers").onchange = event => {
-    const part = sheet.parts.find(p => p.select === event.target)
-    for (const other of Object.values(sheets)) {
-      if (other === sheet) continue
-      const match = other.parts.find(p => p.name === part.name && !p.select.disabled)
-      if (match) match.select.value = part.select.value ? match.initial : ""
-    }
-    original.checked = false
-    render()
-  }
-  $("#reset").onclick = () => {
-    for (const { parts } of Object.values(sheets)) {
-      for (const { select, initial } of parts) select.value = initial
-    }
-    original.checked = false
-    render()
-  }
   changeAction()
   $("#status").hidden = true
   $("main").hidden = false

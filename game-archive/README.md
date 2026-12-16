@@ -4,9 +4,9 @@
 
 ## 角色换装预览
 
-默认档案的「插件 → 角色换装预览」只在当前页面试穿。打开「对照原图」查看同帧原装，拖动进度条暂停并逐帧检查。
+默认档案的「插件 → 角色换装预览」只在当前页面试穿。点击原皮或素体可在同一帧切换，勾选「对照原皮」可临时查看原皮。拖动进度条暂停并逐帧检查。
 
-在[图层清单](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/cape/layers.json)同目录放入透明 PNG，按原图 8×8 帧序对齐。给预留槽补上 `"file": "belt.png"` 即可启用。为已有槽添加 `"variants": [{"name": "蓝色", "file": "blue.png"}]` 可切换款式。新增槽位可追加 `layers` 条目，`zIndex` 越大越靠前。刷新后生效。
+[套装清单](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/outfits.json) 的第一项是完整原皮。添加职业时复制一项，填写唯一的 `id`、显示名称 `name` 和三张 8×8 透明 PNG 的相对路径。基础动作使用 `editor15` 全表，补充动作使用 `A` 的第 0–48 格和 `B` 的第 39–63 格，均从零开始按行计数。每个动作使用同一张表，帧序见 [动作映射](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/cape/best_friend_6x25.json)。刷新后生效。
 
 ## 参数化建筑编辑器
 

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "best_friend",
+    "name": "原皮",
+    "sheets": {
+      "editor15": "cape/original_outfit.png",
+      "A": "supplement/A.png",
+      "B": "supplement/B.png"
+    }
+  }
+]

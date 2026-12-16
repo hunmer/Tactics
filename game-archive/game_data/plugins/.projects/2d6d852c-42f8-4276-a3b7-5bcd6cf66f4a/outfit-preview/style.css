@@ -16,11 +16,8 @@ output {font-variant-numeric:tabular-nums}
 .stage {display:grid; place-items:center; margin:16px 0; border-radius:10px; background:radial-gradient(#465063 1px, transparent 1px) center/19px 19px,#111823}
 canvas {image-rendering:pixelated; width:min(100%,55vh,512px)}
 label {white-space:nowrap; cursor:pointer}
-#layers label {border-top:1px solid #303b4c; padding:5px 0}
-#layers .empty {color:#94a3b8; cursor:default}
-#layers .empty canvas {background:none; border:1px dashed #39475b}
-#layers select:disabled {cursor:default; color:#94a3b8; background:none; border-color:transparent; appearance:none}
-#layers {margin-top:14px}
-#layers canvas {width:44px; background:#111823; border-radius:6px}
-#layers select {margin-left:auto; max-width:47%}
+#outfits {display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0}
+#outfits button {display:grid; justify-items:center; gap:6px; padding:8px}
+#outfits button[aria-pressed=true] {border-color:#72dacf; color:#72dacf; background:#163338}
+#outfits canvas {width:100%; max-width:112px; background:#111823; border-radius:6px}
 @media(max-width:760px) {main:not([hidden]) {grid-template-columns:1fr} .bar {gap:6px} button,select {padding:7px} }
