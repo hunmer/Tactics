@@ -132,15 +132,20 @@ def main():
     cell_w, cell_h = int(grid["cellW"]), int(grid["cellH"])
     perfect_pixel = not args.no_perfect_pixel
 
-    im = Image.open(args.raw).convert("RGB")
-    arr = np.array(im)
+    im = Image.open(args.raw).convert("RGBA")
+    arr = np.array(im.convert("RGB"))
     H, W, _ = arr.shape
-    fg_hi = flood_bg_mask(
-        arr,
-        thresh=args.white_thresh,
-        neutral_thresh=208 if perfect_pixel else args.white_thresh,
-        neutral_chroma=18 if perfect_pixel else 0,
-    )
+    alpha = np.asarray(im.getchannel("A"))
+    if (alpha < 128).any():
+        # Sample only visible pixels. Transparent RGB often contains black.
+        fg_hi = alpha >= 128
+    else:
+        fg_hi = flood_bg_mask(
+            arr,
+            thresh=args.white_thresh,
+            neutral_thresh=208 if perfect_pixel else args.white_thresh,
+            neutral_chroma=18 if perfect_pixel else 0,
+        )
 
     target_w, target_h = cols * cell_w, rows * cell_h
     out = np.zeros((target_h, target_w, 4), dtype=np.uint8)
