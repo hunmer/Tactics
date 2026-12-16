@@ -45,9 +45,17 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 SKILL_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+import red_guide  # noqa: E402
+
 PRESETS_DIR = os.path.join(SKILL_DIR, "presets")
 
 STYLE_PROMPTS = {
+    "semantic": (
+        "八方旅人3头身区块化语义色块素体小人（光滑圆头天蓝色 #66B8FF、正/侧面亮黄色 #FFE680 脸部带简洁纯黑 #000000 像素眼睛位置、薄荷绿 #70D888 上躯干与双臂、粉红色 #FF77CC 手掌手腕、薰衣草紫 #C288FF 平角骨盆与分离双腿、钴蓝色 #3D62D6 双脚；正/侧面 1px 纯黑 #000000 描边，背面 1px 亮红 #E60000 描边且整颗后脑勺为天蓝严禁画脸；纯平填色、SFW 中性绝对不漏点）"
+    ),
     "smooth": (
         "中性光滑素体小人（浅暖灰米色光滑人偶素体，穿着极简浅灰色无袖紧身背心与平角短裤作为基础打底，绝对不要漏点、绝对不要任何裸露或解剖学私密细节）"
     ),
@@ -143,17 +151,19 @@ def find_img_url(obj: Any) -> str | None:
     return None
 
 
-def ensure_group(group_name: str) -> str:
-    out = run_cli(["libtv", "group", "list"])
+def ensure_group(group_name: str, project_uuid: str = "") -> str:
+    base = ["libtv", "group"]
+    pflag = ["-p", project_uuid] if project_uuid else []
+    out = run_cli(base + ["list"] + pflag)
     data = parse_last_json(out)
     for g in data.get("groups", []):
         if g.get("name") == group_name or g.get("groupNodeKey") == group_name:
             return g["groupNodeKey"]
-    created = parse_last_json(run_cli(["libtv", "group", "create", group_name]))
+    created = parse_last_json(run_cli(base + ["create", group_name] + pflag))
     return created["groupNodeKey"]
 
 
-def upload_cached(label: str, path: str, group_id: str, cache_path: str, x: int, y: int) -> str:
+def upload_cached(label: str, path: str, group_id: str, cache_path: str, x: int, y: int, project_uuid: str = "") -> str:
     cache: dict[str, str] = {}
     if os.path.exists(cache_path):
         try:
@@ -161,17 +171,19 @@ def upload_cached(label: str, path: str, group_id: str, cache_path: str, x: int,
                 cache = json.load(f)
         except Exception:
             cache = {}
-    key = f"{group_id}:{sha1_file(path)}"
+    pflag = ["-p", project_uuid] if project_uuid else []
+    gflag = ["-g", group_id] if group_id else []
+    key = f"{project_uuid or 'cwd'}:{group_id}:{sha1_file(path)}"
     if key in cache:
         nid = cache[key]
         chk = subprocess.run(
-            ["libtv", "node", nid, "-g", group_id],
+            ["libtv", "node", nid] + pflag + gflag,
             capture_output=True, text=True, encoding="utf-8", errors="replace",
         )
         if chk.returncode == 0:
             return nid
     res = parse_last_json(
-        run_cli(["libtv", "upload", label, "-g", group_id, "--x", str(x), "--y", str(y), "-f", os.path.abspath(path)])
+        run_cli(["libtv", "upload", label] + pflag + gflag + ["--x", str(x), "--y", str(y), "-f", os.path.abspath(path)])
     )
     nid = res["nodeKey"]
     cache[key] = nid
@@ -559,7 +571,10 @@ def build_ai_prompt_guide(
 
     if color_coded:
         lines.append("【重要】不同颜色仅用于区分相邻动作边界，成品须全部统一替换为目标角色真实配色，严禁残留素体色或标记色。")
-    lines.append("【对齐】严格逐格对齐姿态、朝向与脚底基线，外观和配色以角色参考图为准。")
+    lines.append("【语义色块】天蓝=头部、亮黄=脸部(含黑点眼位)、粉红=手、薄荷绿=上身/手臂、薰衣草紫=双腿、钴蓝=双脚；黑边=正/侧面，亮红描边=背面朝上严禁画脸。成品须完全替换为目标角色真实配色，严禁残留模板色块。")
+    if sheet_meta.get("red_border"):
+        lines.append("【红框限制】每格红色矩形边框与行首尾水平参考线严格限定该帧小人的作画范围与头脚高度，绘制角色不得超出红框；输出成品图时彻底移除所有红色边框与参考线。")
+    lines.append("【对齐】严格逐格对齐姿态、朝向、眼位与脚底基线，外观和配色以角色参考图为准。")
     lines.append("【输出】直接生成透明背景 RGBA PNG，背景及空格 Alpha=0。保留角色内部白色和高光，边缘不得混入底色。禁止白底、伪透明棋盘格、网格线、投影和文字。")
     return "\n".join(lines)
 
@@ -642,37 +657,57 @@ def generate_via_libtv(
     raw_out_path: str,
     slot_y: int = 40,
     pose_ref_path: str = "",
+    project_uuid: str = "",
+    model: str = "General Image 3",
 ) -> dict[str, Any]:
-    group_id = ensure_group(group_name)
+    pflag = ["-p", project_uuid] if project_uuid else []
+    group_id = ensure_group(group_name, project_uuid=project_uuid) if group_name else ""
+    gflag = ["-g", group_id] if group_id else []
     cache_path = os.path.join(".libtv", "sprite_to_mannequin_upload_cache.json")
-    ref_node = upload_cached(f"ref-{node_name}", ref_img_path, group_id, cache_path, 40, slot_y)
+    ref_node = upload_cached(f"ref-{node_name}", ref_img_path, group_id, cache_path, 40, slot_y, project_uuid=project_uuid)
     final_prompt = prompt.replace("{{REF_NODE}}", f"{{{{Node {ref_node}}}}}")
 
     cmd = [
-        "libtv", "node", "create", node_name,
-        "-g", group_id, "-t", "image",
+        "libtv", "node", "--x", "520", "--y", str(slot_y),
+        "create", node_name,
+        *pflag, *gflag, "-t", "image",
         "--left", ref_node,
     ]
     pose_node = ""
     if pose_ref_path:
-        pose_node = upload_cached(f"pose-{node_name}", pose_ref_path, group_id, cache_path, 40, slot_y + 260)
+        pose_node = upload_cached(f"pose-{node_name}", pose_ref_path, group_id, cache_path, 40, slot_y + 260, project_uuid=project_uuid)
         final_prompt = final_prompt.replace("{{POSE_NODE}}", f"{{{{Node {pose_node}}}}}")
         cmd.extend(["--left", pose_node])
     cmd.extend([
         "--prompt", final_prompt,
-        "-s", "model=General Image 3",
+        "-s", f"model={model}",
         "-s", "modeType=image2image",
         "-s", f"ratio={ratio}",
-        "-s", f"resolution={resolution}",
-        "-s", f"thinking={thinking}",
-        "-s", "outputType=png",
     ])
+    if model == "Lib Image 2.6 Pro":
+        cmd.extend([
+            "-s", f"resolution={resolution}",
+            "-s", "quality=high",
+            "-s", "output_format=png",
+            "-s", "background=opaque",
+        ])
+    elif model == "Seedream 5.5":
+        cmd.extend([
+            "-s", f"quality={resolution}",
+            "-s", "background=opaque",
+        ])
+    else:
+        cmd.extend([
+            "-s", f"resolution={resolution}",
+            "-s", f"thinking={thinking}",
+            "-s", "outputType=png",
+        ])
     created = parse_last_json(run_cli(cmd))
     nid = created.get("newNodeKey") or created.get("nodeKey")
-    print(f"[libtv] CREATED {node_name} -> {nid} (ratio={ratio}, res={resolution}, thinking={thinking})", flush=True)
+    print(f"[libtv] CREATED {node_name} -> {nid} (model={model}, ratio={ratio}, res={resolution})", flush=True)
 
-    run_cli(["libtv", "node", nid, "-g", group_id, "--run"])
-    node_info = parse_last_json(run_cli(["libtv", "node", nid, "-g", group_id]))
+    run_cli(["libtv", "node", nid, *pflag, *gflag, "--run"])
+    node_info = parse_last_json(run_cli(["libtv", "node", nid, *pflag, *gflag]))
     url = find_img_url(node_info)
     if not url:
         raise RuntimeError(f"No output image URL returned on node {nid}")
@@ -921,6 +956,26 @@ def cmd_pack(args: argparse.Namespace) -> None:
     save_qa_preview(sheet_im, qa_light, (240, 242, 246), scale=3)
     save_qa_preview(sheet_im, qa_dark, (24, 28, 43), scale=3)
 
+    guided_path = ""
+    guided_meta_path = ""
+    if getattr(args, "red_border", True):
+        sheet_meta["red_border"] = True
+        guided_im, guided_meta = red_guide.render_red_bordered_sheet(
+            sheet_rgba=sheet_im,
+            cols=sheet_meta["cols"],
+            rows=sheet_meta["rows"],
+            cell_w=cell_w,
+            cell_h=cell_h,
+            scale=getattr(args, "guide_scale", 4),
+            draw_row_lines=getattr(args, "row_lines", True),
+        )
+        guided_path = os.path.join(args.out_dir, f"{out_name}_sheet_guided.png")
+        guided_im.save(guided_path)
+        guided_meta_path = os.path.join(args.out_dir, f"{out_name}_sheet_guided.meta.json")
+        with open(guided_meta_path, "w", encoding="utf-8") as f:
+            json.dump(guided_meta, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+
     json_spec_path = ""
     prompt_txt_path = ""
     if args.export_json:
@@ -935,6 +990,7 @@ def cmd_pack(args: argparse.Namespace) -> None:
             "name": out_name,
             "preset": args.preset,
             "image": os.path.basename(sheet_path),
+            **({"guided_image": os.path.basename(guided_path)} if guided_path else {}),
             "sheet": sheet_meta,
             "ai_prompt_guide": ai_prompt_guide,
             "rows_layout": rows_layout,
@@ -951,6 +1007,7 @@ def cmd_pack(args: argparse.Namespace) -> None:
     print(
         f"\n[done] Packed {len(action_outputs)} action(s) ({len(unique_strips)} unique strips) offline (0 libtv calls)\n"
         f"[done] Final sprite sheet : {sheet_path} ({sheet_im.size[0]}x{sheet_im.size[1]})\n"
+        + (f"[done] Red-guided sheet   : {guided_path}\n" if guided_path else "")
         + (f"[done] JSON spec          : {json_spec_path}\n" if json_spec_path else "")
         + (f"[done] AI prompt guide    : {prompt_txt_path}\n" if prompt_txt_path else "")
         + f"[done] Action strips dir  : {out_strips_dir}\n"
@@ -1620,6 +1677,195 @@ def cmd_convert_sheet(args: argparse.Namespace) -> None:
 
 
 # ---------------------------------------------------------------------------
+# Subcommand 7: migrate-actions (6-row Anchor-Col0 + Top/Bot Lines + Red Boxes)
+# ---------------------------------------------------------------------------
+
+def build_migration_prompt(meta: dict[str, Any]) -> str:
+    cols = meta["cols"]
+    rows = meta["rows"]
+    row_lines = []
+    for rinfo in meta["row_items"]:
+        r1 = rinfo["row"] + 1
+        nf = rinfo["frame_count"]
+        empty_right = cols - 1 - nf
+        empty_str = f"；第 {nf + 2}–{cols} 列无红框保持纯白留空" if empty_right > 0 else ""
+        if rinfo["is_back"]:
+            face_str = "背面朝向（严格照第1列红边锚点小人：1px 亮红色 #E60000 外描边、暗红 #962323 内部线、整颗后脑勺天蓝色 #66B8FF，严禁画脸和眼睛）"
+        else:
+            face_str = "正面/斜侧面朝向（严格照第1列黑边锚点小人：1px 纯黑色 #000000 外描边、深灰 #414141 内部线、亮黄色 #FFE680 脸部点出清晰纯黑 #000000 像素眼睛位置以明确视线朝向）"
+        row_lines.append(
+            f"- 第{r1}行【{rinfo['label']} / {rinfo['action']}】：第1列为风格锚点小人（保持不变），"
+            f"将第 2–{nf + 1} 列共 {nf} 个红框内的灰色素体姿态逐格 1:1 迁移为同款带眼睛区块化素体，{face_str}{empty_str}。"
+        )
+    rows_block = "\n".join(row_lines)
+    return (
+        f"参考 {{{{REF_NODE}}}} 中的 {cols}列×{rows}行 动作迁移引导表（风格迁移格位填充模式）：\n"
+        "【核心任务：严锁第 1 列纤细体型与红框尺寸，彻底抛弃原灰色粗胖比例】\n"
+        "- 每一行最左侧（第1列）是 100% 实体的目标样式【八方旅人 3 头身纤细区块化素体小人（小圆头 + 窄躯干 + 修长双腿，带清晰像素眼睛位置）】，严格保持每行第1列锚点小人完全不变。\n"
+        "- 每行右侧极淡的半透明浅灰虚影**仅仅指示动作姿势、四肢朝向与重心起伏**，该旧虚影原本是大头短腿粗胖体型，**严禁按浅灰虚影的头大小、头宽或腿长来描边填色**！\n"
+        "- 必须彻底重构为第1列小人的**小圆头 + 纤细躯干 + 修长双腿**比例：头部高度和直径严格等于第1列小人的小圆头（比浅灰虚影的头明显小一圈），躯干宽度与站立宽度严格贴合红色矩形框宽度（红框尺寸 = 第1列实际角色宽×高），双腿比浅灰虚影更修长纤细；\n"
+        "- 严格忠实每个红框内浅灰虚影的逐帧动作姿势与帧数（绝不漏画帧、绝不自由编造无关动作）；大动态姿态中伸出的手臂或腿部可以自然超出红框，但**头直径、身宽、腿粗与像素颗粒大小始终与第1列锚点小人 100% 等大**！\n"
+        "- 6 种平涂语义色块严格与本行第1列锚点小人 100% 统一：\n"
+        "  天蓝色 #66B8FF = 纤细光滑圆头/后脑勺；亮黄色 #FFE680 = 脸部（仅正/侧面，含清晰纯黑 #000000 像素眼位）；"
+        "粉红色 #FF77CC = 手掌与手腕；薄荷绿 #70D888 = 纤细上躯干与双臂；薰衣草紫 #C288FF = 窄骨盆与清晰分离的修长双腿；钴蓝色 #3D62D6 = 双脚。\n"
+        "【红线与红框清除规则】\n"
+        "- **输出成品图时，彻底去除所有红色水平参考线和红色矩形边框，并彻底清除所有半透明浅灰残影**，仅保留干净的 100% 纯白色背景（#FFFFFF）与每个格子内重绘好的实色区块化素体小人；未画红框的空白列保持 100% 纯白留空。\n"
+        "- 注意区分：红色直线框和水平线必须彻底清除，但背面朝向行（红边锚点行）的人物自身紧贴轮廓的 1px 亮红色 #E60000 背面描边必须完整保留！\n"
+        "【逐行动作清单】\n"
+        f"{rows_block}\n"
+        "【硬边复古像素画质】\n"
+        "- 纯平填色无渐变、无真实皮肤或衣物纹理、无抗锯齿模糊、无地面阴影、无文字或数字。"
+    )
+
+
+def cmd_migrate_actions(args: argparse.Namespace) -> None:
+    _, preset = load_preset(args.preset)
+    grid = preset["grid"]
+    cell_w, cell_h = int(grid["cell_width"]), int(grid["cell_height"])
+    actions_catalog = preset["actions"]
+    action_aliases = preset.get("aliases") or {}
+    bundled_dir = resolve_skill_path(preset.get("bundled_cache", f"resources/{args.preset}"))
+    strips_dir = os.path.join(bundled_dir, "strips")
+
+    # Parse action specs: support 'action_name' or 'action_name:start:end'
+    row_specs: list[dict[str, Any]] = []
+    for raw_tok in [t.strip() for t in args.actions.split(",") if t.strip()]:
+        parts = raw_tok.split(":")
+        akey = action_aliases.get(parts[0].strip(), parts[0].strip())
+        if akey not in actions_catalog:
+            raise ValueError(f"Unknown action '{akey}' in --actions")
+        ainfo = actions_catalog[akey]
+        spath = resolve_strip_path(strips_dir, akey, ainfo)
+        if not os.path.exists(spath):
+            raise FileNotFoundError(f"Strip not found for '{akey}': {spath}")
+        fslice = [int(parts[1]), int(parts[2])] if len(parts) == 3 else None
+        anchor_im, anchor_ref = red_guide.pick_anchor_for_action(strips_dir, akey, ainfo)
+        is_back = bool(ainfo.get("back")) or any(t in str(ainfo.get("strip", "")) for t in ("-135", "-180"))
+        row_specs.append({
+            "action": akey,
+            "label": ainfo.get("label", akey),
+            "strip_rel": resolve_strip_rel(akey, ainfo),
+            "strip_path": spath,
+            "frame_slice": fslice,
+            "is_back": is_back,
+            "anchor_rgba": anchor_im,
+            "anchor_ref": anchor_ref,
+        })
+
+    os.makedirs(args.out_dir, exist_ok=True)
+    guided_png = os.path.join(args.out_dir, "migration_input_guided.png")
+    meta = red_guide.build_row_migration_sheet(
+        row_specs=row_specs,
+        strips_dir=strips_dir,
+        out_png_path=guided_png,
+        cell_w=cell_w,
+        cell_h=cell_h,
+        scale=args.scale,
+        min_cols=args.min_cols,
+        ghost_opacity=args.ghost_opacity,
+    )
+    prompt = build_migration_prompt(meta)
+    prompt_path = os.path.join(args.out_dir, "migration_prompt.txt")
+    with open(prompt_path, "w", encoding="utf-8") as f:
+        f.write(prompt + "\n")
+
+    print(
+        f"[migrate] Built {meta['cols']}x{meta['rows']} guided migration sheet (ratio={meta['ratio']}) -> {guided_png}\n"
+        f"[migrate] Meta   : {meta['meta_path']}\n"
+        f"[migrate] Prompt : {prompt_path}",
+        flush=True,
+    )
+    if args.build_only:
+        return
+
+    raw_out = os.path.join(args.out_dir, "migration_output_raw.png")
+    if not args.repostprocess:
+        tag = sha1_file(guided_png)[:6]
+        m_slug = args.model.lower().replace(" ", "_").replace(".", "")[:10]
+        node_name = f"migrate_{m_slug}_{meta['cols']}x{meta['rows']}_{tag}"
+        generate_via_libtv(
+            ref_img_path=guided_png,
+            node_name=node_name,
+            prompt=prompt,
+            ratio=args.ratio or meta["ratio"],
+            resolution=args.resolution,
+            thinking=args.thinking,
+            group_name=args.group,
+            raw_out_path=raw_out,
+            project_uuid=args.project,
+            model=args.model,
+        )
+    elif not os.path.exists(raw_out):
+        raise FileNotFoundError(f"--repostprocess requested but missing {raw_out}")
+
+    if args.calibrated or args.model == "Lib Image 2.6 Pro":
+        summary = red_guide.extract_row_migration_sheet_calibrated(
+            raw_png_path=raw_out,
+            meta_json_path=meta["meta_path"],
+            out_dir=args.out_dir,
+            white_thresh=args.white_thresh,
+        )
+    else:
+        summary = red_guide.extract_row_migration_sheet(
+            raw_png_path=raw_out,
+            meta_json_path=meta["meta_path"],
+            out_dir=args.out_dir,
+            white_thresh=args.white_thresh,
+        )
+
+    # Group rows by action so multi-row slices (e.g. attack:0:8 + attack:8:16) stitch cleanly into one strip!
+    by_action: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    for idx, rinfo in enumerate(summary["rows"]):
+        fslice = meta["row_items"][idx]["frame_slice"]
+        by_action.setdefault(rinfo["action"], []).append((int(fslice[0]), rinfo))
+
+    stitched_out: dict[str, tuple[str, str]] = {}
+    for act, entries in by_action.items():
+        entries.sort(key=lambda kv: kv[0])
+        rel = entries[0][1]["strip_rel"]
+        if len(entries) == 1:
+            final_p = os.path.join(args.out_dir, "strips", rel.replace("/", os.sep))
+            os.makedirs(os.path.dirname(final_p), exist_ok=True)
+            shutil.copy2(entries[0][1]["strip_out"], final_p)
+            stitched_out[act] = (rel, final_p)
+        else:
+            parts_im = [Image.open(e[1]["strip_out"]).convert("RGBA") for e in entries]
+            total_w = sum(im.size[0] for im in parts_im)
+            comb = Image.new("RGBA", (total_w, cell_h), (0, 0, 0, 0))
+            xc = 0
+            for im in parts_im:
+                comb.paste(im, (xc, 0))
+                xc += im.size[0]
+            stitched_path = os.path.join(args.out_dir, "strips", rel.replace("/", os.sep))
+            os.makedirs(os.path.dirname(stitched_path), exist_ok=True)
+            comb.save(stitched_path)
+            stitched_out[act] = (rel, stitched_path)
+
+    if args.gif:
+        gif_dir = os.path.join(args.out_dir, "gifs")
+        os.makedirs(gif_dir, exist_ok=True)
+        for act, (_, spath) in stitched_out.items():
+            st_im = Image.open(spath).convert("RGBA")
+            fps = actions_catalog.get(act, {}).get("fps", 8)
+            save_strip_gif(st_im, cell_w, cell_h, fps=fps, out_gif_path=os.path.join(gif_dir, f"{act}.gif"))
+
+    if args.apply:
+        for act, (rel, spath) in stitched_out.items():
+            if rel:
+                dst = os.path.join(strips_dir, rel.replace("/", os.sep))
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(spath, dst)
+                print(f"[apply] Replaced {dst}", flush=True)
+
+    print(
+        f"\n[done] Extracted {len(summary['rows'])} migrated action strips -> {os.path.join(args.out_dir, 'strips')}\n"
+        f"[done] Full 1x RGBA : {summary['full_1x_rgba']}\n"
+        f"[done] QA Previews  : {summary['qa_light']} | {summary['qa_dark']}",
+        flush=True,
+    )
+
+
+# ---------------------------------------------------------------------------
 # Main Argument Parser
 # ---------------------------------------------------------------------------
 
@@ -1640,6 +1886,9 @@ def main() -> None:
     p_pack.add_argument("--color-code", action="store_true", default=False, help="Tint each action with a distinct color and record color_tag in JSON (default: off)")
     p_pack.add_argument("--gif", action="store_true", help="Also render looping animated preview GIF per selected action")
     p_pack.add_argument("--no-export-json", dest="export_json", action="store_false", default=True, help="Disable exporting <name>_sheet.json metadata file (enabled by default)")
+    p_pack.add_argument("--no-red-border", dest="red_border", action="store_false", default=True, help="Disable generating <name>_sheet_guided.png with code-drawn red bounding boxes (enabled by default)")
+    p_pack.add_argument("--no-row-lines", dest="row_lines", action="store_false", default=True, help="Disable row top/bottom horizontal red guide lines on *_sheet_guided.png")
+    p_pack.add_argument("--guide-scale", type=int, default=4, help="Nearest-neighbor upscale factor for *_sheet_guided.png (default: 4)")
     p_pack.add_argument("--name", default="", help="Output file stem")
     p_pack.add_argument("--out-dir", required=True, help="Output directory")
 
@@ -1656,7 +1905,7 @@ def main() -> None:
     p_new.add_argument("--pose-ref", default="", help="Optional motion/pose reference image path (passed alongside mannequin style ref)")
     p_new.add_argument("--grid", default="", help="Optional explicit grid CxR (e.g. 6x4 for 6-frame row-aligned cycles)")
     p_new.add_argument("--split", default="", help="Auto-split generated frames into multiple staged actions: 'name:frames:fps:label:cat:angle,...'")
-    p_new.add_argument("--style", default="smooth", choices=list(STYLE_PROMPTS.keys()), help="Mannequin style (default: smooth)")
+    p_new.add_argument("--style", default="semantic", choices=list(STYLE_PROMPTS.keys()), help="Mannequin style (default: semantic)")
     p_new.add_argument("--resolution", default="2K", choices=["1K", "2K", "4K"], help="General Image 3 resolution (default: 2K)")
     p_new.add_argument("--thinking", default="HIGH", choices=["MINIMAL", "MEDIUM", "HIGH"], help="General Image 3 thinking level (default: HIGH)")
     p_new.add_argument("--group", default="精灵图转素体小人-General3", help="LibTV canvas group name")
@@ -1694,7 +1943,7 @@ def main() -> None:
     p_conv.add_argument("--src", default="", help="Source character sprite sheet path")
     p_conv.add_argument("--actions", default="all", help="Actions/groups to convert")
     p_conv.add_argument("--max-per-chunk", type=int, default=36, help="Max cells per chunk (default: 36)")
-    p_conv.add_argument("--style", default="smooth", choices=list(STYLE_PROMPTS.keys()))
+    p_conv.add_argument("--style", default="semantic", choices=list(STYLE_PROMPTS.keys()))
     p_conv.add_argument("--resolution", default="2K", choices=["1K", "2K", "4K"])
     p_conv.add_argument("--thinking", default="HIGH", choices=["MINIMAL", "MEDIUM", "HIGH"])
     p_conv.add_argument("--group", default="精灵图转素体小人-General3")
@@ -1703,6 +1952,27 @@ def main() -> None:
     p_conv.add_argument("--no-normalize-scale", action="store_true")
     p_conv.add_argument("--dry-run", action="store_true")
     p_conv.add_argument("--out-dir", required=True)
+
+    # migrate-actions (6-row Anchor-Col0 + Horizontal Lines + Red-Boxed Action Grid)
+    p_mig = sub.add_parser("migrate-actions", help="Migrate up to 6+ rows of legacy actions into the current semantic Octopath mannequin via row-anchored red-boxed sheet")
+    p_mig.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
+    p_mig.add_argument("--actions", required=True, help="Comma-separated action names (supports 'name:start:end' slices), e.g. 6 rows: diag_se_idle,diag_se_run,diag_se_hurt,diag_se_downed,diag_ne_idle,diag_ne_run")
+    p_mig.add_argument("--scale", type=int, default=4, help="Nearest-neighbor upscale factor for guided input sheet (default: 4)")
+    p_mig.add_argument("--ghost-opacity", type=float, default=0.22, help="Opacity (0.0..1.0) of proportion-normalized right-side pose ghost sprites (default: 0.22)")
+    p_mig.add_argument("--min-cols", type=int, default=0, help="Minimum total columns including anchor col (e.g. 9 for 9x6 = 3:2)")
+    p_mig.add_argument("--model", default="Lib Image 2.6 Pro", help="LibTV image model (default: Lib Image 2.6 Pro; also supports General Image 3)")
+    p_mig.add_argument("--calibrated", action="store_true", default=False, help="Force Column-0 optical-ruler calibrated extraction (auto-enabled for Lib Image 2.6 Pro)")
+    p_mig.add_argument("--ratio", default="", help="Override LibTV aspect ratio (default: auto from cols/rows)")
+    p_mig.add_argument("--resolution", default="2K", choices=["1K", "2K", "4K"], help="General Image 3 resolution (default: 2K)")
+    p_mig.add_argument("--thinking", default="HIGH", choices=["MINIMAL", "MEDIUM", "HIGH"], help="General Image 3 thinking level (default: HIGH)")
+    p_mig.add_argument("--project", default="", help="Optional LibTV canvas project UUID (omit to use cwd .libtv/project.json)")
+    p_mig.add_argument("--group", default="", help="Optional LibTV group name")
+    p_mig.add_argument("--white-thresh", type=int, default=232, help="Background flood-fill threshold")
+    p_mig.add_argument("--build-only", action="store_true", help="Only build migration_input_guided.png & prompt without calling libtv")
+    p_mig.add_argument("--repostprocess", action="store_true", help="Re-extract 1x strips from existing migration_output_raw.png")
+    p_mig.add_argument("--gif", action="store_true", help="Also export 4x looping GIF preview per migrated strip")
+    p_mig.add_argument("--apply", action="store_true", help="Copy extracted 1x transparent strips back into resources/<preset>/strips/")
+    p_mig.add_argument("--out-dir", required=True, help="Output directory")
 
     args = ap.parse_args()
     if args.command == "list":
@@ -1717,6 +1987,8 @@ def main() -> None:
         cmd_unpack(args)
     elif args.command == "convert-sheet":
         cmd_convert_sheet(args)
+    elif args.command == "migrate-actions":
+        cmd_migrate_actions(args)
 
 
 if __name__ == "__main__":

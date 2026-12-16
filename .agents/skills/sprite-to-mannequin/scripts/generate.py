@@ -146,7 +146,9 @@ def create_node_only(node_name: str, tmpl_node: str, char_node: str, prompt: str
     cmd = ["libtv", "node", "--x", str(x), "--y", str(y), "create", node_name, "-t", "image",
            "-s", f"model={model}", "-s", "modeType=image2image", "-s", "ratio=1:1",
            "--left", tmpl_node, "--left", char_node, "--prompt", prompt]
-    if model == "Lib Image 2.6 Pro":
+    if model == "General Image 3":
+        cmd.extend(["-s", f"resolution={quality}", "-s", "thinking=HIGH", "-s", "outputType=png"])
+    elif model == "Lib Image 2.6 Pro":
         cmd.extend(["-s", f"resolution={quality}", "-s", "quality=high"])
     else:
         cmd.extend(["-s", f"quality={quality}"])
@@ -179,12 +181,12 @@ def main():
     ap.add_argument("--accessory-rule", default="", help="Optional left/right rule for asymmetric accessories (e.g. side sash, shoulder pauldron)")
     ap.add_argument("--out-dir", required=True, help="Output directory for raw 2K images and final 1x RGBA sprites")
     ap.add_argument("--sheet", choices=["all", "A", "B"], default="all", help="Which 6x6 sheet(s) to generate (default: all)")
-    ap.add_argument("--model", default="General image V2.1", help="LibTV image model (default: General image V2.1)")
+    ap.add_argument("--model", default="General Image 3", help="LibTV image model (default: General Image 3)")
     ap.add_argument("--quality", default="2K", help="Resolution quality (default: 2K)")
     ap.add_argument("--group", default="八方旅人72帧精灵图生成", help="LibTV canvas group name (empty for canvas root)")
     ap.add_argument("--cwd", default=os.getcwd(), help="Working directory containing .libtv/project.json")
-    ap.add_argument("--tmpl-a", default=os.path.join(RES_DIR, "tmpl_seg_sheetA_4x.png"), help="Sheet A template path")
-    ap.add_argument("--tmpl-b", default=os.path.join(RES_DIR, "tmpl_seg_sheetB_4x.png"), help="Sheet B template path")
+    ap.add_argument("--tmpl-a", default=os.path.join(RES_DIR, "tmpl_seg_sheetA_4x_guided.png"), help="Sheet A red-guided semantic template path")
+    ap.add_argument("--tmpl-b", default=os.path.join(RES_DIR, "tmpl_seg_sheetB_4x_guided.png"), help="Sheet B red-guided semantic template path")
     ap.add_argument("--no-cache", action="store_true", help="Disable template upload nodeKey cache")
     ap.add_argument("--sequential", action="store_true", help="Run Sheet A and Sheet B sequentially instead of in parallel")
     ap.add_argument("--max-snap", type=int, default=2, help="Per-cell foot-anchor snap limit in px (default: 2)")

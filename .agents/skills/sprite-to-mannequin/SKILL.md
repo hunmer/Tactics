@@ -1,26 +1,60 @@
 ---
 name: sprite-to-mannequin
 description: >-
-  SFW pixel-art mannequin (素体小人，不漏点) action library, sprite-sheet packer, and new-action
-  generator powered by libtv CLI General Image 3 (nebula-3). Ships with the 64px 3-head-tall
-  (`64px_3h`) preset containing 34 pre-generated, height-normalized 1-row x N-col mannequin action
-  strips (144 frames covering Octopath 72-frame, diagonal SE/NE, 16-frame combat attack, and
-  jump_slash) in resources/64px_3h/strips/. Daily multi-action sprite-sheet packing (`pack`) runs
-  completely offline with zero API calls; `libtv` General Image 3 is invoked ONLY when adding a
-  brand-new action (`new-action`), which generates a staged 1xN strip PNG + looping animated
-  preview GIF for user review before optionally committing (`commit-action`) into the preset library.
+  Unified Octopath-proportioned semantic color-block pixel-art mannequin library, red-border
+  drawing-bound preset packer, 6-row anchor-guided action migrator (Lib Image 2.6 Pro default),
+  and universal sprite-sheet motion transfer toolkit powered by libtv CLI. Replaces legacy gray
+  mannequins with eye-marked semantic body-region color-block Octopath figures (sky blue head,
+  yellow face with pixel eyes, pink hands, mint torso, lavender separated legs, cobalt feet,
+  black front/side outline, bright-red back outline), adds code-drawn actual-character-width red
+  bounding boxes and row head/foot horizontal guide lines via scripts/red_guide.py, and merges all
+  octopath-sprite-sheet-72 universal motion-transfer & 72-frame generation scripts into one skill.
 ---
 
-# Mannequin Sprite Library & New-Action Generator (`sprite-to-mannequin`)
+# Semantic Mannequin Library, Red-Border Packer & Motion Transfer (`sprite-to-mannequin`)
 
-This skill bundles a ready-to-use **`64px_3h`（64px 格、3头身，身高 ~37px / 头高 12px）34-action SFW pixel-art mannequin library** in `resources/64px_3h/strips/` and separates **offline sprite-sheet packing** from **on-demand new-action generation**:
+This unified skill merges `octopath-sprite-sheet-72` into `sprite-to-mannequin`, standardizing all 36 bundled actions on the **clothes-stripped, eye-marked Octopath 3-head-tall (`64px_3h`) semantic body-region color-block mannequin** with **code-drawn red bounding boxes** to constrain AI drawing bounds.
+
+---
+
+## Default Toolchain & Model Routing (`libtv` CLI)
+
+All generation calls run through `libtv` CLI (see `/Users/Zhuanz/.skills-manager/skills/libtv-cli/SKILL.md`). Every stage has a battle-tested default script, model, and post-processor:
+
+| Stage / Task | Default Script & Subcommand | Default Model & Key Settings | Visual Guide & Post-Processing Pipeline |
+| :--- | :--- | :--- | :--- |
+| **1. 动作打包 + 红框预设图** *(离线，0 API)* | `scripts/sprite_to_mannequin.py pack` | Offline (PIL + NumPy) | 输出透明 1× `*_sheet.png` + 代码红框图 `*_sheet_guided.png`（`scripts/red_guide.py`：`#E12D2D` 角色实际宽度红框 + 行头顶/脚底双红水平线）+ `*_sheet.json` + `*_prompt.txt` |
+| **2. 既有/外部动作迁移至区块化素体** *(推荐批量)* | `scripts/sprite_to_mannequin.py migrate-actions` | **`Lib Image 2.6 Pro`** (`modeType=image2image`, `resolution=2K`, `quality=high`, `output_format=png`, `background=opaque`)；追求极致帧数/坐标 0 漂移时可切 `--model "General Image 3"` (`thinking=HIGH`) | **行锚点红框引导**（参考 `sprite-style-transfer`）：每行第 1 列放匹配朝向的当前区块化素体锚点 → 头顶与脚底画双红水平线贯通最右 → 右侧待迁移帧按锚点头宽自动预瘦身并降透明度（`--ghost-opacity 0.22–0.50`，大动态可超红框）→ 每帧独立红框宽=第 1 列实际角色宽、上下不超双水平线。提取走 **`extract_row_migration_sheet_calibrated`**（以每行第 1 列锚点为光学尺消除纵向漂移与缩放，自动拼接分片行并统一回 `footY=62`、1× 透明 RGBA + 语义色板对齐） |
+| **3. 整表去衣/生成新素体动作** | `scripts/sprite_to_mannequin.py new-action` / `convert-sheet` | **`General Image 3`** (`modeType=image2image`, `resolution=2K`, `thinking=HIGH`, `outputType=png`) | 0.00 px 脚底漂移，纯白底生成 → 四连通泛洪抠出真透明 `Alpha=0` → 亚像素网格相位对齐 + 核心中值采样恢复 1× RGBA + 语义色板与 1px 黑/红闭合描边对齐 |
+| **4. 角色换皮 / 动作迁移（任意精灵表或 72 帧预设）** | `scripts/transfer.py` / `scripts/generate.py` | **`General Image 3`** (`2K`, `thinking=HIGH`) 或 `General image V2.1` | 使用红框语义模板（`resources/tmpl_seg_sheet{A,B}_4x_guided.png` 或 `pack_and_segment.py` 自动打包提取）→ `postprocess_grid.py` / `postprocess_sheet.py` 恢复 1× Perfect-Pixel RGBA 与深/浅底 QA 预览 |
+| **5. 成品逆向拆条 & 预览 GIF** *(离线)* | `scripts/sprite_to_mannequin.py unpack` | Offline | 自动读取同目录 `*_sheet.json`，将 1× 或 2K 成品表还原拆条至 `strips/*.png` + `gifs/*.gif` |
+
+### Key Engineering Rules for `Lib Image 2.6 Pro` Migration (`migrate-actions`)
+- **每行动作帧数上限**：使用 `Lib Image 2.6 Pro` 时，单行建议 **≤ 6 帧**（超长动作如 16 帧 `attack` 用分片语法 `attack:0:6,attack:6:12,attack:12:16` 拆行，脚本自动拼接回完整 16 帧长条），避免 8 帧长行被压缩漏帧。
+- **画幅比例匹配**：6 行×9 列用 `--min-cols 9 --ratio 3:2`；4 行×8 列用 `--min-cols 8 --ratio 2:1`；避免非原生比例拉伸。
+- **虚影透明度（`--ghost-opacity`）**：常规动作默认 `0.22–0.28`；复杂连招/伸展动作提高到 `0.45–0.50` 防止模型自由发挥；代码已自动柔化黑边并按第 1 列锚点头宽做水平预瘦身，避免拉胖体型。
+- **第 1 列光学尺校准**：`Lib Image 2.6 Pro` 默认自动启用 `extract_row_migration_sheet_calibrated`，以每行第 1 列锚点实测渲染高度校准该行步长，自动消除行间缩放/纵向漂移并保留跳跃类动作的腾空高度差。
+
+---
+
+### Semantic Color-Block & Red-Border Standard
+- **Sky Blue `#66B8FF`**: smooth round head / back of head (no hanging hair)
+- **Yellow `#FFE680`**: face (front / 45° / side only) with crisp **1×2px `#000000` pixel eye positions** indicating gaze/facing
+- **Pink `#FF77CC`**: hands / wrists (avoids orange fireball hallucinations)
+- **Mint Green `#70D888`**: torso & upper arms (neutral SFW, no clothes folds)
+- **Lavender `#C288FF`**: pelvis & cleanly separated legs (no skirt/robe)
+- **Cobalt Blue `#3D62D6`**: feet / ankles
+- **Outlines**: `1px` Black `#000000` (front/side) vs `1px` Bright Red `#E60000` (back-facing, NO face/eyes)
+- **Code-Drawn Red Bounds (`#E12D2D`)**: Handled by `scripts/red_guide.py` — red boxes strictly match actual character width (Column-0 anchor width on migration sheets; tight sprite width on packed sheets) and never exceed the row's top/bottom horizontal guide lines. All guide lines & red boxes are stripped in output.
+
+### Core Workflows
 
 1. **`list`** *(offline)* — Inspect all bundled actions, groups, aliases, and frame counts.
-2. **`pack`** *(offline, 0 `libtv` calls)* — Pick any multiple actions/groups, export their 1-row × N-col strips, and assemble a complete combined sprite sheet + manifest (+ optional preview GIFs).
-3. **`new-action`** *(calls `libtv` General Image 3)* — When the user wants a **new action** not yet in the preset library, generates it referencing the bundled mannequin style, recovers crisp 1× RGBA pixel art matching the mannequin palette & baseline, and outputs **strip PNG + looping preview GIFs (light & dark)** into a staging folder for user review. **Does not modify the preset yet.**
-4. **`commit-action`** *(offline)* — After the user reviews the strip PNG + preview GIF and confirms satisfaction, copies the strip into `resources/64px_3h/strips/<name>.png` and registers it in `presets/64px_3h.json` so it becomes permanently selectable in `pack`.
-5. **`unpack`** *(offline)* — Reverse-slices a finished character sprite sheet (1× or high-res AI-generated PNG) using its companion `*_sheet.json` (auto-discovered in the same folder) into a crisp 1× RGBA sheet, per-action 1-row × N-col `strips/<action>.png`, and looping `gifs/<action>.gif` previews.
-6. **`convert-sheet`** *(calls `libtv` General Image 3)* — Batch-converts a brand-new character sprite sheet into mannequin strips in exact-ratio chunks (default up to 36 cells = `6×6` `1:1`).
+2. **`pack`** *(offline, 0 `libtv` calls)* — Pack selected actions/groups into 1-row × N-col transparent RGBA strips, combined `*_sheet.png`, **red-bordered `*_sheet_guided.png` + `*_sheet_guided.meta.json`** (enabled by default; disable with `--no-red-border`), `*_sheet.json`, and `*_prompt.txt`.
+3. **`migrate-actions`** *(calls `libtv`, default **`Lib Image 2.6 Pro`**)* — Builds an anchor-guided migration sheet (`9×6` `3:2` / `8×4` `2:1`), runs `Lib Image 2.6 Pro` (or `--model "General Image 3"`), performs Column-0 optical-ruler calibrated 1× transparent RGBA recovery & multi-row slice stitching, and optionally applies (`--apply`) into `resources/64px_3h/strips/`.
+4. **`new-action`** / **`commit-action`** *(calls `libtv` `General Image 3`)* — Generate a brand-new semantic mannequin action into staging (+ looping preview GIFs) and commit once approved.
+5. **`unpack`** *(offline)* — Reverse-slice a finished character sprite sheet using `*_sheet.json` into 1× RGBA strips + preview GIFs.
+6. **Universal Motion Transfer (`scripts/transfer.py`) & Octopath 72-Frame Preset (`scripts/generate.py`)** *(merged from `octopath-sprite-sheet-72`)* — Transfer any pose strip folder (`--pose-dir`), grid sheet (`--pose-sheet`), or the bundled red-bordered 72-frame Octopath semantic mannequin templates (`resources/tmpl_seg_sheet{A,B}_4x_guided.png`) onto any target character reference (`--ref`).
 
 ---
 
@@ -38,8 +72,9 @@ Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64
   - `downed/`: `downed-45.png`, `downed-90.png`, `downed-135.png`
   - `combat/`: `guard-90.png`, `ready-90.png`, `crouch-90.png`, `battle_jump-90.png`, `battle_dash-90.png`
   - `emote/`: `victory-0.png`, `cheer_jump-0.png`, `stretch-0.png`, `pose-45.png`, `sit-45.png`, `fall_sit-90.png`, `shrug-0.png`, `wave-0.png`, `gesture-45.png`
-- `resources/64px_3h/64px_3h_mannequin_sheet.png`: Full 34-row combined action sheet (`1024×2176`).
-- `resources/64px_3h/64px_3h_mannequin_full_6x25.png`: Original `6×25` layout mannequin sheet (`384×1600`).
+- `resources/64px_3h/64px_3h_mannequin_sheet.png`: Full 36-row combined semantic mannequin sheet (`1024×2304`, transparent RGBA).
+- `resources/64px_3h/64px_3h_mannequin_full_6x25.png`: Original `6×25` layout semantic mannequin sheet (`384×1600`, transparent RGBA).
+- `resources/tmpl_seg_sheet{A,B}_{1x,4x,4x_guided}.png` + `resources/gt_mask_reference.npz`: Bundled Octopath 72-frame semantic mannequin templates (clean + red-bordered guided variants).
 - `resources/64px_3h/64px_3h_mannequin_manifest.json`: Full coordinate manifest.
 
 ---
@@ -50,17 +85,13 @@ Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64
 
 上传给 Gemini 的流程文件为 [sprite-outfit-layer-workflow/SKILL.md](sprite-outfit-layer-workflow/SKILL.md)。浏览器操作经验保留在本节。
 
-- 换装批量生成优先固定 8×8。每格 64×64，2K 原图每格 256×256。超出 64 帧时按动作分批，记录每格的来源帧号，重叠帧只用于对照。同一连续动作取自同一批。按 [动作迁移流程](../octopath-sprite-sheet-72/SKILL.md) 检查部位色块和背面标记，逐批从模板直接生成，避免在上一批成图上连续重绘。
+- 换装批量生成优先固定 8×8。每格 64×64，2K 原图每格 256×256。超出 64 帧时按动作分批，记录每格的来源帧号，重叠帧只用于对照。同一连续动作取自同一批。按本 skill 的语义色块与背面红边规则（`scripts/transfer.py` / `scripts/generate.py`）逐批从红框模板直接生成，避免在上一批成图上连续重绘。
 - 职业换装按完整套装处理。每批直接下载透明 PNG，同时保存 Gemini 输出的同名 JSON，不打包。只在明确要求独立部件时拆层。可在同一任务空间为每批新开一个会话并发提交，按表名核对输出，避免同名文件覆盖。
 - 使用 `postprocess_grid.py` 按网格恢复 1× 像素并检查深浅底预览。核对 JSON 的实际格宽、有效帧范围和动作映射。导入时一套职业只在 `outfits.json` 占一项，使用完整原图，素体单独切换。
 - 复现已有角色时，从原精灵表同一组动作中取比例、造型统一的参考帧，优先选正、侧、背同一相位。以最近邻等倍放大后随素体表和动作说明一同上传。角色外观只由参考图提供，提示词仅说明文件用途、姿势和网格要求。
 - 在 Gemini 局部修图时，点击图片右上角「编辑」，在图片编辑工具内提交修改。不要在聊天框发送修图指令。拆层前核对已应用修改的最新版本。
 - 换装原图从第一阶段起就要求透明背景 RGBA PNG。每次生成、编辑、拆层后都检查实际 Alpha、空格和深浅底预览。若上传会转成 JPEG，先核对实际下载的 PNG。发现背景不透明、伪透明或白边时退回重做。
 - 浏览器扩展可能接管下载。先记录下载目录及分类子目录的状态，监听新增或更新的 PNG、JSON（含带编号的同名文件）。待文件大小稳定并验证可读后再导入，长时间没有变化再提醒用户。
-
-### best_friend 补帧
-
-使用 `pack --actions best_friend_74 --gif --out-dir gen/mannequin/best_friend_74` 取出 21 段、74 帧。该组经 LibTV General Image 3 从 best_friend 原图转换，条目以 `bf_` 开头，保留原动作库。包含 13 段基础动作和两组斜向待机、奔跑、受击、倒地。与 `editor15` 合用可覆盖原图 138 个有效格。紧凑打包会重排帧，不能直接替换原图。原坐标见 [6×25 映射](../../../game-archive/game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/cape/best_friend_6x25.json)。
 
 ### 1. List Available Actions & Groups
 
@@ -84,11 +115,11 @@ python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
 ```
 
 Outputs:
-- `strips/<action>.png` (1-row × N-col strip per unique action)
-- `64px_3h_mannequin_sheet.png` (complete combined sprite sheet; `--sheet-layout compact` is default for tightest near-square packing with zero wasted rows; also supports `rows` and `grid` + `--sheet-cols`)
-- `64px_3h_mannequin_sheet.json` (JSON spec exported **by default**, disable via `--no-export-json`; contains sheet geometry, `ai_prompt_guide`, `rows_layout`, and every requested action's `label`, `start_row/start_col`, `end_row/end_col`, `frames`, `frames_csv`, `fps`, `strip_path`, plus `color_tag` when `--color-code` is enabled)
-- `64px_3h_mannequin_prompt.txt` (ready-to-paste 1-based `(row, col)` + color-tag + back-facing prompt guide for downstream image-to-image sprite transfer)
-- Optional `--color-code` *(default: off)*: tints each distinct action's mannequin with a high-contrast color (preserving 1px dark outlines & shading) and records `color_tag` (`name`, `label`, `hex`) in `_sheet.json` so AI models never confuse adjacent actions on compact sheets.
+- `strips/<action>.png` (1-row × N-col transparent 1× RGBA strip per unique action)
+- `64px_3h_mannequin_sheet.png` (complete combined transparent 1× RGBA sprite sheet; `--sheet-layout compact` is default; also supports `rows` and `grid` + `--sheet-cols`)
+- `64px_3h_mannequin_sheet_guided.png` + `64px_3h_mannequin_sheet_guided.meta.json` (**enabled by default**, disable via `--no-red-border`; 4× nearest-neighbor white-bg sheet with code-drawn tight character-width `#E12D2D` red bounding boxes and row head/foot horizontal guide lines via `scripts/red_guide.py`)
+- `64px_3h_mannequin_sheet.json` (JSON spec exported **by default**, disable via `--no-export-json`)
+- `64px_3h_mannequin_prompt.txt` (ready-to-paste 1-based `(row, col)` + semantic color-block + red-border + back-facing prompt guide)
 - `64px_3h_mannequin_qa_light.png` & `64px_3h_mannequin_qa_dark.png`
 - `gifs/<action>.gif` (when `--gif` is passed)
 
@@ -121,6 +152,44 @@ python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py commit-
 ```
 
 Copies `cast_spell.png` into `resources/64px_3h/strips/cast_spell.png` and registers `cast_spell` in `presets/64px_3h.json`.
+
+### 5. Anchor-Guided Action Migration (`migrate-actions`, Default: `Lib Image 2.6 Pro`)
+
+Migrates legacy or external action strips into the current eye-marked semantic Octopath mannequin (`scripts/red_guide.py`):
+- Column 0 of every row holds the facing-matched current semantic Octopath mannequin anchor (`_se_` auto-flips horizontally to match front-right gaze; back actions use the red-outlined `idle-180` anchor);
+- Two red horizontal lines extend from Column 0's head top and foot bottom all the way to the right edge;
+- Each right-side target frame is auto-slimmed to Column 0's head width, softened to low opacity (`--ghost-opacity`, default `0.22`; raise to `0.45–0.50` for complex multi-hit combos), and framed by a red box whose **width equals Column 0's actual character width** and whose top/bottom never exceed the two horizontal lines (dynamic limbs may freely extend past the red box);
+- After generation, `extract_row_migration_sheet_calibrated` uses each row's Column-0 anchor as an optical scale ruler to normalize height (`37–38px`), align foot baseline (`footY=62`, preserving jump arcs), stitch multi-row slices (`action:start:end`), and output crisp 1× transparent RGBA strips.
+
+```bash
+# Standard 6-row migration (9x6, 3:2) via default Lib Image 2.6 Pro
+python3 .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py migrate-actions \
+  --actions diag_se_idle,diag_se_run,diag_se_hurt,diag_se_downed,diag_ne_idle,diag_ne_run \
+  --min-cols 9 --ratio 3:2 --ghost-opacity 0.22 --gif \
+  --out-dir gen/mannequin/migrate_batch1
+
+# Long strip (>6 frames) split across rows (8x4, 2:1) — auto-stitched back into attack-45.png (16f)
+python3 .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py migrate-actions \
+  --actions attack:0:6,attack:6:12,attack:12:16,stretch \
+  --min-cols 8 --ratio 2:1 --ghost-opacity 0.50 --gif --apply \
+  --out-dir gen/mannequin/migrate_attack_stretch
+```
+
+Pass `--build-only` to inspect `migration_input_guided.png` before spending a LibTV call, `--model "General Image 3"` if strict 0-drift pose fidelity is preferred over Lib 2.6 Pro stylization, `--repostprocess` to re-extract without regenerating, or `--apply` to overwrite matched strips directly inside `resources/64px_3h/strips/`.
+
+### 6. Universal Motion Transfer & Octopath 72-Frame Character Generation (Merged)
+
+```bash
+# Universal transfer from any animation strip folder or grid sheet
+python3 .agents/skills/sprite-to-mannequin/scripts/transfer.py \
+  --pose-dir "path/to/strips" --ref "path/to/char.png" \
+  --name my_char --desc "角色外观描述" --out-dir gen/sprites/my_char
+
+# Octopath 72-frame preset using red-guided semantic mannequin templates
+python3 .agents/skills/sprite-to-mannequin/scripts/generate.py \
+  --ref "path/to/char_3view.png" --name my_hero \
+  --desc "角色外观描述" --out-dir gen/sprites/my_hero
+```
 
 ---
 
