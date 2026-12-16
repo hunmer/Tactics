@@ -50,6 +50,7 @@ Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64
 
 上传给 Gemini 的流程文件为 [sprite-outfit-layer-workflow/SKILL.md](sprite-outfit-layer-workflow/SKILL.md)。浏览器操作经验保留在本节。
 
+- 复现已有角色时，从原精灵表同一组动作中取比例、造型统一的参考帧，优先选正、侧、背同一相位。以最近邻等倍放大后随素体表和动作说明一同上传。角色外观只由参考图提供，提示词仅说明文件用途、姿势和网格要求。
 - 在 Gemini 局部修图时，点击图片右上角「编辑」，在图片编辑工具内提交修改。不要在聊天框发送修图指令。拆层前核对已应用修改的最新版本。
 - 浏览器扩展可能接管下载。点击下载前记录下载目录和 `Downloads/Compressed` 的文件状态。若浏览器未返回下载事件，先监听目录中新建或更新的 ZIP，包括带编号的同名文件。待文件大小稳定并验证压缩包可读后再导入，避免重复点击。长时间没有变化再提醒用户。
 
