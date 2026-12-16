@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角色换装预览</title>
+<link rel="stylesheet" href="style.css">
+<header><h1>角色换装预览</h1><span>仅试穿 · 离开后复原</span></header>
+<p id="status" role="status">正在加载角色图层…</p>
+<main hidden>
+  <section>
+    <div class="bar">
+      <select id="action" aria-label="预览动作"></select>
+      <label><input id="original" type="checkbox"> 对照原图</label>
+    </div>
+    <div class="stage"><canvas width="384" height="384" aria-label="角色动画"></canvas></div>
+    <div class="bar">
+      <button id="play">暂停</button>
+      <input id="frame" type="range" min="0" value="0" aria-label="当前帧">
+      <output></output>
+      <select id="speed" aria-label="播放速度">
+        <option value="4">0.5×</option><option value="8" selected>1×</option><option value="16">2×</option>
+      </select>
+    </div>
+  </section>
+  <aside>
+    <div class="bar"><h2>试穿部件</h2><button id="reset">还原搭配</button></div>
+    <div id="layers"></div>
+    <p>可单独隐藏部件，查看搭配效果。</p>
+  </aside>
+</main>
+<script type="module" src="preview.js"></script>
+</html>

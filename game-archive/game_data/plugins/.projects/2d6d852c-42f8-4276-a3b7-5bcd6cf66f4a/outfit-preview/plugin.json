@@ -1,0 +1,6 @@
+{
+  "apiVersion": 1,
+  "id": "outfit-preview",
+  "label": "角色换装预览",
+  "entry": "index.html"
+}

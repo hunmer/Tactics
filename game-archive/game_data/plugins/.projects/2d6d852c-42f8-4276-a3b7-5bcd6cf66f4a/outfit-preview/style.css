@@ -1,0 +1,26 @@
+* {box-sizing:border-box}
+body {margin:auto; max-width:1120px; padding:clamp(12px,3vw,36px); background:#10151e; color:#edf1fc; font:14px/1.5 system-ui,sans-serif; color-scheme:dark; accent-color:#72dacf}
+header,.bar,label {display:flex; align-items:center; justify-content:space-between; gap:12px}
+header {margin-bottom:20px}
+h1,h2 {margin:0; font-size:20px}
+h2 {font-size:16px}
+span,p,output {color:#a6b7ca; font-size:13px}
+main:not([hidden]) {display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:18px}
+section,aside {border:1px solid #303b4c; background:#191f2b; padding:16px; border-radius:16px}
+button,select {font:inherit; min-width:0; padding:8px 12px; border:1px solid #3e5066; background:#242e3d; border-radius:8px; cursor:pointer}
+button:hover,select:hover {border-color:#72dacf}
+button:disabled {opacity:.5}
+#play {background:#72dacf; color:#102a2e; font-weight:bold}
+#frame {flex:1; min-width:32px}
+output {font-variant-numeric:tabular-nums}
+.stage {display:grid; place-items:center; margin:16px 0; border-radius:10px; background:radial-gradient(#465063 1px, transparent 1px) center/19px 19px,#111823}
+canvas {image-rendering:pixelated; width:min(100%,55vh,512px)}
+label {white-space:nowrap; cursor:pointer}
+#layers label {border-top:1px solid #303b4c; padding:5px 0}
+#layers .empty {color:#94a3b8; cursor:default}
+#layers .empty canvas {background:none; border:1px dashed #39475b}
+#layers select:disabled {cursor:default; color:#94a3b8; background:none; border-color:transparent; appearance:none}
+#layers {margin-top:14px}
+#layers canvas {width:44px; background:#111823; border-radius:6px}
+#layers select {margin-left:auto; max-width:47%}
+@media(max-width:760px) {main:not([hidden]) {grid-template-columns:1fr} .bar {gap:6px} button,select {padding:7px} }
