@@ -13,7 +13,7 @@ description: >-
 
 # Semantic Mannequin Library, Red-Border Packer & Motion Transfer (`sprite-to-mannequin`)
 
-This unified skill merges `octopath-sprite-sheet-72` into `sprite-to-mannequin`, standardizing all 36 bundled actions on the **clothes-stripped, eye-marked Octopath 3-head-tall (`64px_3h`) semantic body-region color-block mannequin** with **code-drawn red bounding boxes** to constrain AI drawing bounds.
+This unified skill merges `octopath-sprite-sheet-72` into `sprite-to-mannequin`, standardizing all 43 bundled actions on the **clothes-stripped, eye-marked Octopath 3-head-tall (`64px_3h`) semantic body-region color-block mannequin** with **code-drawn red bounding boxes** to constrain AI drawing bounds.
 
 ---
 
@@ -63,16 +63,16 @@ All generation calls run through `libtv` CLI (see `/Users/Zhuanz/.skills-manager
 Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64×64` cell, 3头身).
 
 - `resources/source/64px_3h_ref.webp`: Original `384×1600` (`6×25`, `64×64`/cell) reference sheet.
-- `resources/64px_3h/strips/<category>/<action>-<angle>.png`: **36 named 1-row × N-col horizontal mannequin strips** organized by action folder and facing angle (`0`=front, `45`=front-diagonal, `90`=side, `135`=back-diagonal, `180`=back):
+- `resources/64px_3h/strips/<category>/<action>-<angle>.png`: **43 named 1-row × N-col horizontal mannequin strips** organized by action folder and facing angle (`0`=front, `45`=front-diagonal, `90`=side, `135`=back-diagonal, `180`=back):
   - `idle/`: `idle-0.png`, `idle-45.png`, `idle-45-breath.png`, `idle-135.png`, `idle-180.png`
   - `walk/`: `walk-0.png`, `walk-90.png`, `walk-180.png`
   - `run/`: `run-0.png`, `run-45.png`, `run-90.png`, `run-135.png`, `run-180.png`
-  - `attack/`: `attack-45.png`, `attack-90.png`, `jump_slash-90.png`
+  - `attack/`: `attack-90.png`, plus 9 × 16-frame weapon-equip attack strips (`sword_slash-45.png`, `greatsword_cleave-45.png`, `lance_thrust-45.png`, `axe_sweep-45.png`, `dagger_stab-45.png`, `bow_shoot-45.png`, `staff_cast-45.png`, `hammer_slam-45.png`, `shield_bash-45.png`)
   - `hurt/`: `hurt-45.png`, `hurt-90.png`, `hurt-135.png`
   - `downed/`: `downed-45.png`, `downed-90.png`, `downed-135.png`
   - `combat/`: `guard-90.png`, `ready-90.png`, `crouch-90.png`, `battle_jump-90.png`, `battle_dash-90.png`
   - `emote/`: `victory-0.png`, `cheer_jump-0.png`, `stretch-0.png`, `pose-45.png`, `sit-45.png`, `fall_sit-90.png`, `shrug-0.png`, `wave-0.png`, `gesture-45.png`
-- `resources/64px_3h/64px_3h_mannequin_sheet.png`: Full 36-row combined semantic mannequin sheet (`1024×2304`, transparent RGBA).
+- `resources/64px_3h/64px_3h_mannequin_sheet.png`: Full 43-row combined semantic mannequin sheet (`1024×2752`, transparent RGBA).
 - `resources/64px_3h/64px_3h_mannequin_full_6x25.png`: Original `6×25` layout semantic mannequin sheet (`384×1600`, transparent RGBA).
 - `resources/tmpl_seg_sheet{A,B}_{1x,4x,4x_guided}.png` + `resources/gt_mask_reference.npz`: Bundled Octopath 72-frame semantic mannequin templates (clean + red-bordered guided variants).
 - `resources/64px_3h/64px_3h_mannequin_manifest.json`: Full coordinate manifest.
@@ -197,11 +197,12 @@ python3 .agents/skills/sprite-to-mannequin/scripts/generate.py \
 
 | Group | Included Actions | Total Frames |
 | --- | --- | ---: |
-| `all` | All 34 actions (144 frames + any future committed actions) | 144+ |
+| `all` | All 43 actions (278 frames + any future committed actions) | 278+ |
 | `octopath72` | Rows 0–12 (`hurt`..`walk_up`, 24 actions, exact Octopath 72-frame layout) | 72 |
+| `weapon_attacks` | 9 × 16-frame weapon-equip attacks (`sword_slash`, `greatsword_cleave`, `lance_thrust`, `axe_sweep`, `dagger_stab`, `bow_shoot`, `staff_cast`, `hammer_slam`, `shield_bash`) | 144 |
 | `movement` | `idle_breath`, `walk_down/left/up`, `run_down/left/up` | 42 |
 | `diagonal` | `diag_se_{idle,run,hurt,downed}` + `diag_ne_{idle,run,hurt,downed}` | 50 |
-| `combat` | `idle_breath`, `attack_left`, `attack`, `jump_slash`, `hurt`, `guard`, `ready`, `crouch`, `downed`, `victory`, `battle_jump`, `battle_dash` | 42 |
-| `core` | `idle` (`walk_down`), `run_down`, `attack`, `hurt`, `downed` | 30 |
+| `combat` | `idle_breath`, `attack_left`, `hurt`, `guard`, `ready`, `crouch`, `downed`, `victory`, `battle_jump`, `battle_dash`, + 9 `weapon_attacks` | 164 |
+| `core` | `idle`, `run_down`, `attack` (`attack_left`), `hurt`, `downed` | 20 |
 
 Aliases: `idle` → `walk_down`, `run` → `run_down`, `idle_down` → `walk_down`, `idle_left` → `idle_breath`, `idle_up` → `stand_back`.

@@ -896,18 +896,46 @@ def resample_crop_to_1x_cell(
     return snap_cell_semantic_palette(cell, is_back=is_back)
 
 
+def measure_crop_head_and_body_hi(
+    rgb_arr: np.ndarray,
+    fg_hi: np.ndarray,
+    x0: int,
+    y0: int,
+    x1: int,
+    y1: int,
+) -> tuple[float, float, float]:
+    """Measure (sqrt_body_area, sqrt_head_area, head_to_body_ratio) in high-res pixels
+    using our semantic sky-blue (#66B8FF) + yellow (#FFE680) color channels.
+    """
+    sub_fg = fg_hi[y0 : y1 + 1, x0 : x1 + 1]
+    body_area = float(sub_fg.sum())
+    if body_area <= 1.0:
+        return 0.0, 0.0, 0.0
+    sub_rgb = rgb_arr[y0 : y1 + 1, x0 : x1 + 1].astype(np.int16)
+    r, g, b = sub_rgb[:, :, 0], sub_rgb[:, :, 1], sub_rgb[:, :, 2]
+    # Sky blue head (~102,184,255): b high, g mid-high, b - r >= 60
+    is_sky = sub_fg & (b >= 180) & (g >= 130) & ((b - r) >= 55)
+    # Yellow face (~255,230,128): r high, g high, r - b >= 60, g - b >= 45
+    is_yel = sub_fg & (r >= 200) & (g >= 180) & ((r - b) >= 60) & ((g - b) >= 45)
+    head_area = float((is_sky | is_yel).sum())
+    return math.sqrt(body_area), math.sqrt(head_area), head_area / body_area
+
+
 def extract_row_migration_sheet_calibrated(
     raw_png_path: str,
     meta_json_path: str,
     out_dir: str,
     white_thresh: int = 232,
     target_foot_y: int = 62,
+    normalize_frame_scale: bool = True,
 ) -> dict[str, Any]:
     """Band-aware, Column-0 optical-ruler calibrated 1x RGBA extractor (ideal for Lib Image 2.6 Pro).
 
     Uses each row's actual Column-0 anchor rendered height divided by its known 1x height (37-38px)
-    to eliminate per-row vertical drift and scale inflation, and snaps every frame to target_foot_y
-    while preserving airborne jump lift relative to Column-0's foot baseline.
+    as the base optical step, and (when normalize_frame_scale=True) further applies an occlusion-proof
+    per-frame scale adjustment comparing each sprite's high-res head+body area against Column-0's
+    anchor head+body area BEFORE core-medoid 1x sampling — ensuring uniform character size across
+    every single frame with unbroken 1px outlines.
     """
     with open(meta_json_path, "r", encoding="utf-8") as f:
         meta = json.load(f)
@@ -940,6 +968,8 @@ def extract_row_migration_sheet_calibrated(
         anchor_1x_h = max(20, int(abb[3] - abb[1] + 1))
 
         by0, by1, cbands = detected[r]
+        anc_body_sq_1x = 0.0
+        anc_head_sq_1x = 0.0
         # Calibrate exact per-row optical step from Column-0 anchor sprite (leftmost detected band)
         if cbands:
             ax0, ax1 = cbands[0]
@@ -950,6 +980,9 @@ def extract_row_migration_sheet_calibrated(
                 anchor_hi_h = max(20, ay1 - ay0 + 1)
                 row_step = anchor_hi_h / float(anchor_1x_h)
                 anchor_foot_hi = ay1
+                ab_hi, ah_hi, _ = measure_crop_head_and_body_hi(cleaned_arr, fg_hi, ax0, ay0, ax1, ay1)
+                anc_body_sq_1x = ab_hi / row_step
+                anc_head_sq_1x = ah_hi / row_step
             else:
                 ay0, ay1 = by0, by1
                 row_step = default_step
@@ -966,9 +999,9 @@ def extract_row_migration_sheet_calibrated(
             action_bands = []
 
         # Preserve genuine airborne jump lift (only for jump/airborne actions); ground actions lock to target_foot_y
-        is_airborne = any(k in action.lower() for k in ("jump", "cheer_jump", "fall"))
+        is_airborne = any(k in action.lower() for k in ("jump", "cheer_jump", "fall", "hammer", "slam"))
         strip_im = Image.new("RGBA", (n_frames * cell_w, cell_h), (0, 0, 0, 0))
-        heights, foots = [], []
+        heights, foots, scales_applied = [], [], []
         last_valid_cell: np.ndarray | None = None
 
         for fi in range(n_frames):
@@ -979,12 +1012,35 @@ def extract_row_migration_sheet_calibrated(
                 if len(sys_) > 0:
                     sy0 = by0 + int(sys_.min())
                     sy1 = by0 + int(sys_.max())
-                    y_off = int(round((sy1 - anchor_foot_hi) / row_step)) if is_airborne else 0
-                    # Clamp subtle jitter to 0 for grounded frames
+
+                    # Global canonical Octopath occlusion-proof per-frame step calibration
+                    # Locks every frame directly to canonical Octopath head/body mass (bodySq=20.8, headSq=11.0)
+                    # directly in high-res space so neither row-level Column-0 drift nor per-frame zoom breaks uniformity.
+                    eff_step = row_step
+                    frame_scale = 1.0
+                    if normalize_frame_scale:
+                        # Calibrated to match 64px_3h Octopath standing height (37-38px) directly in high-res space
+                        TARGET_BODY_SQ = 24.8
+                        TARGET_HEAD_SQ = 13.1
+                        fb_hi, fh_hi, h_ratio = measure_crop_head_and_body_hi(cleaned_arr, fg_hi, sx0, sy0, sx1, sy1)
+                        if fb_hi > 20.0:
+                            step_body = fb_hi / TARGET_BODY_SQ
+                            if h_ratio >= 0.19 and fh_hi > 12.0:
+                                step_head = fh_hi / TARGET_HEAD_SQ
+                                desired_step = 0.65 * step_head + 0.35 * step_body
+                            else:
+                                # Head partially occluded by raised hands/arms -> rely on whole-body mass
+                                desired_step = step_body
+                            # Clamp smoothly around default/row step to avoid extreme distortion
+                            eff_step = float(np.clip(desired_step, row_step * 0.65, row_step * 1.65))
+                            frame_scale = row_step / eff_step
+
+                    scales_applied.append(round(frame_scale, 3))
+                    y_off = int(round((sy1 - anchor_foot_hi) / eff_step)) if is_airborne else 0
                     if is_airborne and abs(y_off) <= 2:
                         y_off = 0
                     cell = resample_crop_to_1x_cell(
-                        cleaned_arr, fg_hi, sx0, sy0, sx1, sy1, row_step,
+                        cleaned_arr, fg_hi, sx0, sy0, sx1, sy1, eff_step,
                         target_foot_y=target_foot_y, y_foot_offset_1x=y_off,
                         cell_w=cell_w, cell_h=cell_h, is_back=is_back,
                     )
@@ -992,7 +1048,6 @@ def extract_row_migration_sheet_calibrated(
                 else:
                     cell = last_valid_cell.copy() if last_valid_cell is not None else np.zeros((cell_h, cell_w, 4), dtype=np.uint8)
             else:
-                # If model generated N-1 frames (e.g. 6 instead of 7 on downed), hold the final resting frame cleanly
                 cell = last_valid_cell.copy() if last_valid_cell is not None else np.zeros((cell_h, cell_w, 4), dtype=np.uint8)
 
             full_1x[r * cell_h : (r + 1) * cell_h, col * cell_w : (col + 1) * cell_w] = cell
@@ -1018,6 +1073,7 @@ def extract_row_migration_sheet_calibrated(
             "frame_count": n_frames,
             "detected_action_sprites": len(action_bands),
             "row_step": round(float(row_step), 3),
+            "frame_scales": scales_applied,
             "strip_rel": rel,
             "strip_out": os.path.abspath(dst),
             "heights": heights,
