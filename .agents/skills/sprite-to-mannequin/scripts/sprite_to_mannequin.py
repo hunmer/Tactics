@@ -1,0 +1,1723 @@
+#!/usr/bin/env python3
+"""Mannequin Sprite Library & New-Action Generator CLI (libtv General Image 3).
+
+Subcommands:
+  list           List all bundled mannequin actions, groups, and aliases (offline).
+  pack           Export selected actions as 1xN strips and assemble a combined sprite sheet (offline, 0 libtv calls).
+  new-action     Generate a NEW mannequin action via libtv General Image 3 -> strip PNG + animated GIF for review (staging only).
+  commit-action  After user approves the staged strip + GIF, add the action into resources/<preset>/strips/ & preset JSON.
+  unpack         Reverse-slice a finished character sprite sheet (using *_sheet.json) into 1x RGBA strips + preview GIFs.
+  convert-sheet  Convert a new character sprite sheet into mannequin strips in chunks via libtv General Image 3.
+
+Examples:
+  # 1. List available actions & groups
+  python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py list
+
+  # 2. Pack multiple actions into strips + complete sprite sheet (offline, instant)
+  python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
+    --actions idle_breath,run_down,run_left,attack,hurt,downed --out-dir gen/mannequin/my_sheet
+
+  # 3. Generate a NEW action via General Image 3 -> strip PNG + preview GIF for user review
+  python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py new-action \
+    --name cast_spell --label "施法咏唱" --frames 6 --fps 8 \
+    --desc "朝左斜45度双手举起聚能施法：1-2帧抬手蓄力，3-4帧双手前推释放，5-6帧收势回位，纯素体动作无光效" \
+    --out-dir gen/mannequin/staging/cast_spell
+
+  # 4. After user confirms the GIF & strip look good, commit into skill resources & preset
+  python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py commit-action \
+    --staging gen/mannequin/staging/cast_spell --group combat
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import urllib.request
+from typing import Any
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+SKILL_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+PRESETS_DIR = os.path.join(SKILL_DIR, "presets")
+
+STYLE_PROMPTS = {
+    "smooth": (
+        "中性光滑素体小人（浅暖灰米色光滑人偶素体，穿着极简浅灰色无袖紧身背心与平角短裤作为基础打底，绝对不要漏点、绝对不要任何裸露或解剖学私密细节）"
+    ),
+    "clay": (
+        "中性浅灰白陶土素体人偶（光滑无五官、无毛发、无服装褶皱、关节处仅有极简明暗转折，完全无解剖学细节、绝对不漏点）"
+    ),
+    "wooden": (
+        "中性木质关节素体小人（浅暖木色人偶，颈/肩/肘/腰/膝/踝带简洁圆球关节结构，无五官无毛发无衣物，完全无私密细节、绝对不漏点）"
+    ),
+}
+
+# Exact LibTV aspect-ratio grid presets (cols/rows == ratio)
+CHUNK_GRID_PRESETS = [
+    (4, 2, 2, "1:1"),
+    (6, 3, 2, "3:2"),
+    (9, 3, 3, "1:1"),
+    (12, 4, 3, "4:3"),
+    (16, 4, 4, "1:1"),
+    (20, 5, 4, "5:4"),
+    (24, 6, 4, "3:2"),
+    (25, 5, 5, "1:1"),
+    (36, 6, 6, "1:1"),
+]
+
+
+# ---------------------------------------------------------------------------
+# Helpers: CLI, LibTV, Preset Loading
+# ---------------------------------------------------------------------------
+
+def sha1_file(path: str) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def parse_last_json(text: str) -> dict[str, Any]:
+    dec = json.JSONDecoder()
+    idx = 0
+    objs = []
+    n = len(text)
+    while idx < n:
+        pos = text.find("{", idx)
+        if pos == -1:
+            break
+        try:
+            obj, end = dec.raw_decode(text, pos)
+            objs.append(obj)
+            idx = end
+        except json.JSONDecodeError:
+            idx = pos + 1
+    if not objs:
+        raise RuntimeError(f"Failed to parse JSON from output:\n{text[:800]}")
+    return objs[-1]
+
+
+def run_cli(cmd: list[str]) -> str:
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"Command failed ({proc.returncode}): {' '.join(cmd)}\n"
+            f"STDERR: {proc.stderr}\nSTDOUT: {proc.stdout}"
+        )
+    return proc.stdout
+
+
+def find_img_url(obj: Any) -> str | None:
+    if isinstance(obj, dict):
+        u = obj.get("url")
+        if isinstance(u, list) and u:
+            first = u[0]
+            if isinstance(first, str) and first.startswith("http"):
+                return first
+            if isinstance(first, dict):
+                for k in ("url", "imageUrl", "cdnUrl"):
+                    if isinstance(first.get(k), str) and first[k].startswith("http"):
+                        return first[k]
+        elif isinstance(u, str) and u.startswith("http"):
+            return u
+        for k in ("cdnUrl", "imageUrl"):
+            if isinstance(obj.get(k), str) and obj[k].startswith("http"):
+                return obj[k]
+        for v in obj.values():
+            r = find_img_url(v)
+            if r:
+                return r
+    elif isinstance(obj, list):
+        for it in obj:
+            r = find_img_url(it)
+            if r:
+                return r
+    return None
+
+
+def ensure_group(group_name: str) -> str:
+    out = run_cli(["libtv", "group", "list"])
+    data = parse_last_json(out)
+    for g in data.get("groups", []):
+        if g.get("name") == group_name or g.get("groupNodeKey") == group_name:
+            return g["groupNodeKey"]
+    created = parse_last_json(run_cli(["libtv", "group", "create", group_name]))
+    return created["groupNodeKey"]
+
+
+def upload_cached(label: str, path: str, group_id: str, cache_path: str, x: int, y: int) -> str:
+    cache: dict[str, str] = {}
+    if os.path.exists(cache_path):
+        try:
+            with open(cache_path, "r", encoding="utf-8") as f:
+                cache = json.load(f)
+        except Exception:
+            cache = {}
+    key = f"{group_id}:{sha1_file(path)}"
+    if key in cache:
+        nid = cache[key]
+        chk = subprocess.run(
+            ["libtv", "node", nid, "-g", group_id],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        if chk.returncode == 0:
+            return nid
+    res = parse_last_json(
+        run_cli(["libtv", "upload", label, "-g", group_id, "--x", str(x), "--y", str(y), "-f", os.path.abspath(path)])
+    )
+    nid = res["nodeKey"]
+    cache[key] = nid
+    os.makedirs(os.path.dirname(os.path.abspath(cache_path)), exist_ok=True)
+    with open(cache_path, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, indent=2)
+    return nid
+
+
+def resolve_strip_rel(action_key: str, ainfo: dict[str, Any]) -> str:
+    """Return relative strip path inside strips/ (supports subfolder paths like 'idle/idle-0.png')."""
+    return str(ainfo.get("strip") or f"{action_key}.png").replace("\\", "/")
+
+
+def resolve_strip_path(strips_dir: str, action_key: str, ainfo: dict[str, Any]) -> str:
+    rel = resolve_strip_rel(action_key, ainfo)
+    p = os.path.join(strips_dir, rel.replace("/", os.sep))
+    if os.path.exists(p):
+        return p
+    return os.path.join(strips_dir, f"{action_key}.png")
+
+
+def load_preset(preset_name: str) -> tuple[str, dict[str, Any]]:
+    preset_path = os.path.join(PRESETS_DIR, f"{preset_name}.json")
+    if not os.path.exists(preset_path):
+        raise FileNotFoundError(f"Preset not found: {preset_path}")
+    with open(preset_path, "r", encoding="utf-8") as f:
+        return preset_path, json.load(f)
+
+
+def resolve_skill_path(rel_or_abs: str) -> str:
+    if os.path.isabs(rel_or_abs):
+        return rel_or_abs
+    skill_rel = os.path.join(SKILL_DIR, rel_or_abs)
+    return skill_rel if os.path.exists(skill_rel) else rel_or_abs
+
+
+def expand_action_requests(
+    actions_arg: str,
+    actions_catalog: dict[str, dict[str, Any]],
+    action_groups: dict[str, list[str]],
+    action_aliases: dict[str, str],
+) -> list[tuple[str, str]]:
+    """Expand --actions into ordered (requested_key, canonical_strip_key) pairs, preserving distinct alias names."""
+    if actions_arg.strip().lower() == "all":
+        return [(k, k) for k in actions_catalog.keys()]
+    raw_tokens = [a.strip() for a in actions_arg.split(",") if a.strip()]
+    pairs: list[tuple[str, str]] = []
+    seen_req: set[str] = set()
+    unknown: list[str] = []
+    for tok in raw_tokens:
+        items = action_groups[tok] if tok in action_groups else [tok]
+        for item in items:
+            canonical = action_aliases.get(item, item)
+            if canonical not in actions_catalog:
+                unknown.append(item)
+            elif item not in seen_req:
+                seen_req.add(item)
+                pairs.append((item, canonical))
+    if unknown:
+        raise ValueError(f"Unknown action/group(s): {unknown}. Run `list` to inspect available names.")
+    return pairs
+
+
+def expand_action_selection(
+    actions_arg: str,
+    actions_catalog: dict[str, dict[str, Any]],
+    action_groups: dict[str, list[str]],
+    action_aliases: dict[str, str],
+) -> list[str]:
+    pairs = expand_action_requests(actions_arg, actions_catalog, action_groups, action_aliases)
+    out: list[str] = []
+    seen: set[str] = set()
+    for _, canonical in pairs:
+        if canonical not in seen:
+            seen.add(canonical)
+            out.append(canonical)
+    return out
+
+
+def choose_chunk_grid(frame_count: int, max_per_chunk: int = 36) -> tuple[int, int, str]:
+    n = min(frame_count, max_per_chunk)
+    for cap, cols, rows, ratio in CHUNK_GRID_PRESETS:
+        if n <= cap:
+            return cols, rows, ratio
+    return 6, 6, "1:1"
+
+
+# ---------------------------------------------------------------------------
+# Helpers: 1x Pixel Recovery, Palette Matching, GIF & QA Previews
+# ---------------------------------------------------------------------------
+
+def flood_bg_mask(arr: np.ndarray, thresh: int = 232, sat_thresh: int = 22) -> np.ndarray:
+    H, W, _ = arr.shape
+    r = arr[:, :, 0].astype(np.int16)
+    g = arr[:, :, 1].astype(np.int16)
+    b = arr[:, :, 2].astype(np.int16)
+    cmax = np.maximum(np.maximum(r, g), b)
+    cmin = np.minimum(np.minimum(r, g), b)
+    sat = cmax - cmin
+    is_bg_cand = (cmin >= thresh) & (sat <= sat_thresh)
+
+    bg = np.zeros((H, W), dtype=bool)
+    q: collections.deque[tuple[int, int]] = collections.deque()
+
+    for x in range(W):
+        if is_bg_cand[0, x] and not bg[0, x]:
+            bg[0, x] = True
+            q.append((0, x))
+        if is_bg_cand[H - 1, x] and not bg[H - 1, x]:
+            bg[H - 1, x] = True
+            q.append((H - 1, x))
+    for y in range(H):
+        if is_bg_cand[y, 0] and not bg[y, 0]:
+            bg[y, 0] = True
+            q.append((y, 0))
+        if is_bg_cand[y, W - 1] and not bg[y, W - 1]:
+            bg[y, W - 1] = True
+            q.append((y, W - 1))
+
+    while q:
+        y, x = q.popleft()
+        if y > 0 and is_bg_cand[y - 1, x] and not bg[y - 1, x]:
+            bg[y - 1, x] = True
+            q.append((y - 1, x))
+        if y + 1 < H and is_bg_cand[y + 1, x] and not bg[y + 1, x]:
+            bg[y + 1, x] = True
+            q.append((y + 1, x))
+        if x > 0 and is_bg_cand[y, x - 1] and not bg[y, x - 1]:
+            bg[y, x - 1] = True
+            q.append((y, x - 1))
+        if x + 1 < W and is_bg_cand[y, x + 1] and not bg[y, x + 1]:
+            bg[y, x + 1] = True
+            q.append((y, x + 1))
+
+    fg = ~bg
+    bright_neutral = (cmin >= thresh - 24) & (sat <= sat_thresh + 10)
+    for _ in range(2):
+        adj_bg = np.zeros_like(bg)
+        adj_bg[1:, :] |= bg[:-1, :]
+        adj_bg[:-1, :] |= bg[1:, :]
+        adj_bg[:, 1:] |= bg[:, :-1]
+        adj_bg[:, :-1] |= bg[:, 1:]
+        strip = fg & bright_neutral & adj_bg
+        if not strip.any():
+            break
+        bg |= strip
+        fg = ~bg
+    return fg
+
+
+def sample_cell_1x(
+    arr: np.ndarray,
+    fg_hi: np.ndarray,
+    r: int,
+    c: int,
+    cell_w: int,
+    cell_h: int,
+    step_y: float,
+    step_x: float,
+) -> np.ndarray:
+    H, W, _ = arr.shape
+    ty_start, tx_start = r * cell_h, c * cell_w
+    hy0 = max(0, int(ty_start * step_y))
+    hy1 = min(H, int(round((ty_start + cell_h) * step_y)))
+    hx0 = max(0, int(tx_start * step_x))
+    hx1 = min(W, int(round((tx_start + cell_w) * step_x)))
+    if not fg_hi[hy0:hy1, hx0:hx1].any():
+        return np.zeros((cell_h, cell_w, 4), dtype=np.uint8)
+
+    cell_rgb_f = arr[hy0:hy1, hx0:hx1].astype(np.float32)
+    cell_fg = fg_hi[hy0:hy1, hx0:hx1]
+    gx = np.abs(np.diff(cell_rgb_f, axis=1, prepend=cell_rgb_f[:, :1, :])).mean(axis=2)
+    gy = np.abs(np.diff(cell_rgb_f, axis=0, prepend=cell_rgb_f[:1, :, :])).mean(axis=2)
+    grad = gx + gy
+
+    offsets = np.linspace(-0.4, 0.4, 9)
+    ty_idx = np.arange(cell_h, dtype=np.float32)
+    tx_idx = np.arange(cell_w, dtype=np.float32)
+    ch, cw = cell_fg.shape
+    best_ox, best_oy = 0.0, 0.0
+    best_score = float("inf")
+    for oy in offsets:
+        ys = np.clip(np.round((ty_idx + 0.5 + oy) * step_y).astype(int) - (hy0 - int(ty_start * step_y)), 0, ch - 1)
+        for ox in offsets:
+            xs = np.clip(np.round((tx_idx + 0.5 + ox) * step_x).astype(int) - (hx0 - int(tx_start * step_x)), 0, cw - 1)
+            sub_fg = cell_fg[np.ix_(ys, xs)]
+            if sub_fg.sum() < 16:
+                continue
+            score = float(grad[np.ix_(ys, xs)][sub_fg].mean())
+            if score < best_score:
+                best_score = score
+                best_ox, best_oy = float(ox), float(oy)
+
+    out = np.zeros((cell_h, cell_w, 4), dtype=np.uint8)
+    for dy in range(cell_h):
+        ty = ty_start + dy
+        y0 = max(0, int(round((ty + 0.25 + best_oy) * step_y)))
+        y1 = min(H, max(y0 + 1, int(round((ty + 0.75 + best_oy) * step_y))))
+        for dx in range(cell_w):
+            tx = tx_start + dx
+            x0 = max(0, int(round((tx + 0.25 + best_ox) * step_x)))
+            x1 = min(W, max(x0 + 1, int(round((tx + 0.75 + best_ox) * step_x))))
+            patch_fg = fg_hi[y0:y1, x0:x1]
+            if patch_fg.mean() >= 0.5:
+                pts = arr[y0:y1, x0:x1][patch_fg]
+                if len(pts) > 2:
+                    med = np.median(pts, axis=0)
+                    dists = np.sum((pts.astype(np.float32) - med) ** 2, axis=1)
+                    out[dy, dx, :3] = pts[int(np.argmin(dists))]
+                else:
+                    out[dy, dx, :3] = np.median(pts, axis=0).astype(np.uint8)
+                out[dy, dx, 3] = 255
+    return out
+
+
+def clean_cell_1x(cell: np.ndarray, min_blob: int = 8) -> np.ndarray:
+    H, W, _ = cell.shape
+    alpha = cell[:, :, 3] > 0
+    if not alpha.any():
+        return cell
+
+    visited = np.zeros((H, W), dtype=bool)
+    keep = np.zeros((H, W), dtype=bool)
+    for y in range(H):
+        for x in range(W):
+            if alpha[y, x] and not visited[y, x]:
+                comp = []
+                q = collections.deque([(y, x)])
+                visited[y, x] = True
+                while q:
+                    cy, cx = q.popleft()
+                    comp.append((cy, cx))
+                    for dy in (-1, 0, 1):
+                        for dx in (-1, 0, 1):
+                            if dy == 0 and dx == 0:
+                                continue
+                            ny, nx = cy + dy, cx + dx
+                            if 0 <= ny < H and 0 <= nx < W and alpha[ny, nx] and not visited[ny, nx]:
+                                visited[ny, nx] = True
+                                q.append((ny, nx))
+                if len(comp) >= min_blob:
+                    for py, px in comp:
+                        keep[py, px] = True
+
+    out = cell.copy()
+    out[~keep] = 0
+
+    a = out[:, :, 3] > 0
+    trans = ~a
+    adj_trans = np.zeros_like(trans)
+    adj_trans[1:, :] |= trans[:-1, :]
+    adj_trans[:-1, :] |= trans[1:, :]
+    adj_trans[:, 1:] |= trans[:, :-1]
+    adj_trans[:, :-1] |= trans[:, 1:]
+    rgb = out[:, :, :3].astype(np.int16)
+    cmin = rgb.min(axis=2)
+    sat = rgb.max(axis=2) - cmin
+    halo = a & adj_trans & (cmin >= 205) & (sat <= 26)
+    out[halo] = 0
+    return out
+
+
+def quantize_to_palette(cells: dict[Any, np.ndarray], palette: np.ndarray) -> dict[Any, np.ndarray]:
+    out_cells: dict[Any, np.ndarray] = {}
+    for idx, arr in cells.items():
+        res = arr.copy()
+        m = res[:, :, 3] > 0
+        if m.any():
+            pts = res[m, :3].astype(np.float32)
+            d2 = ((pts[:, None, :] - palette[None, :, :]) ** 2).sum(axis=2)
+            nearest = np.argmin(d2, axis=1)
+            res[m, :3] = palette[nearest].astype(np.uint8)
+        out_cells[idx] = res
+    return out_cells
+
+
+def extract_palette(cells: list[np.ndarray], n_colors: int) -> np.ndarray | None:
+    fg_pixels = []
+    for arr in cells:
+        m = arr[:, :, 3] > 0
+        if m.any():
+            fg_pixels.append(arr[m, :3])
+    if not fg_pixels:
+        return None
+    all_rgb = np.concatenate(fg_pixels, axis=0)
+    side = int(math.ceil(math.sqrt(len(all_rgb))))
+    pad = np.zeros((side * side, 3), dtype=np.uint8)
+    pad[: len(all_rgb)] = all_rgb
+    pal_im = Image.fromarray(pad.reshape((side, side, 3)), "RGB").quantize(
+        colors=n_colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
+    )
+    pal_raw = pal_im.getpalette()[: n_colors * 3]
+    return np.array(pal_raw, dtype=np.float32).reshape((-1, 3))
+
+
+# Distinct high-contrast color palette for optional --color-code action tagging
+ACTION_COLOR_PALETTE = [
+    ("red", "红色", "#E85D5D"),
+    ("blue", "蓝色", "#4F8EF7"),
+    ("green", "绿色", "#4CC97A"),
+    ("amber", "琥珀黄", "#F2B441"),
+    ("purple", "紫色", "#A66CFF"),
+    ("cyan", "青色", "#38C6D4"),
+    ("pink", "粉色", "#F06EAA"),
+    ("orange", "橙色", "#F28444"),
+    ("lime", "嫩绿", "#8ED14B"),
+    ("indigo", "靛蓝", "#6474E5"),
+    ("coral", "珊瑚红", "#FF7A6B"),
+    ("teal", "蓝绿", "#2EB8A6"),
+    ("gold", "金色", "#E5C138"),
+    ("magenta", "洋红", "#D95BCE"),
+    ("sky", "天蓝", "#5AB9F5"),
+    ("brown", "暖棕", "#C48A5A"),
+]
+
+
+def hex_to_rgb(hex_str: str) -> tuple[int, int, int]:
+    h = hex_str.lstrip("#")
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+def tint_mannequin_strip(strip_rgba: Image.Image, hex_color: str, strength: float = 0.52) -> Image.Image:
+    """Apply luminance-preserving action color tint to a mannequin strip while keeping dark 1px outlines intact."""
+    arr = np.array(strip_rgba.convert("RGBA")).copy()
+    alpha = arr[:, :, 3] > 0
+    if not alpha.any():
+        return strip_rgba
+    rgb = arr[:, :, :3].astype(np.float32)
+    luma = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    # Keep crisp dark outlines (luma < 72) untouched
+    tint_mask = alpha & (luma >= 72.0)
+    if not tint_mask.any():
+        return strip_rgba
+    tr, tg, tb = hex_to_rgb(hex_color)
+    target = np.array([tr, tg, tb], dtype=np.float32)
+    # Normalize luma around midtone (~195) so highlights stay bright and shadows stay shaded
+    shade = np.clip(luma[tint_mask] / 200.0, 0.45, 1.18)[:, None]
+    colored = np.clip(target[None, :] * shade, 0, 255)
+    blended = np.clip(rgb[tint_mask] * (1.0 - strength) + colored * strength, 0, 255)
+    arr[tint_mask, :3] = blended.astype(np.uint8)
+    return Image.fromarray(arr, "RGBA")
+
+
+def build_ai_prompt_guide(
+    sheet_meta: dict[str, Any],
+    rows_layout: list[dict[str, Any]],
+    actions_catalog: dict[str, dict[str, Any]],
+    req_pairs: list[tuple[str, str]],
+    alias_labels: dict[str, str],
+) -> str:
+    """Build a ready-to-paste Chinese prompt guide listing exact 1-based (row, col) ranges, back-facing rules, and color tags."""
+    cols = sheet_meta["cols"]
+    rows = sheet_meta["rows"]
+    used = sheet_meta.get("used_cells", sheet_meta["total_cells"])
+    empty = sheet_meta.get("empty_cells", 0)
+    color_coded = bool(sheet_meta.get("color_coded", False))
+
+    # Map canonical strip -> requested Chinese labels
+    strip_to_labels: dict[str, list[str]] = {}
+    for req_key, canonical in req_pairs:
+        lbl = alias_labels.get(req_key) or actions_catalog[canonical].get("label", req_key)
+        lst = strip_to_labels.setdefault(canonical, [])
+        if lbl not in lst:
+            lst.append(lbl)
+
+    header_empty = f"共{used}帧，末尾{empty}格纯白留空严禁画人" if empty > 0 else f"共{used}帧，全满无空位"
+    title_tag = "动作与颜色标注" if color_coded else "动作坐标标注"
+    lines = [f"【{cols}列×{rows}行 素体精灵表{title_tag}（{header_empty}）】"]
+
+    for item in rows_layout:
+        canonical = item["strip"]
+        n = item["frame_count"]
+        frames = item["frames"]
+        r0, c0 = frames[0] // cols + 1, frames[0] % cols + 1
+        r1, c1 = frames[-1] // cols + 1, frames[-1] % cols + 1
+        coord = f"({r0},{c0})" if n == 1 else f"({r0},{c0})-({r1},{c1})"
+        color_part = ""
+        if "color_tag" in item:
+            ct = item["color_tag"]
+            color_part = f" [{ct['label']} {ct['hex']}]"
+        labels = "/".join(strip_to_labels.get(canonical, [item["label"]]))
+        back_note = "，背面朝上严禁画脸" if actions_catalog.get(canonical, {}).get("back") else ""
+        lines.append(f"- {coord}{color_part}：{labels}（{n}帧{back_note}）")
+
+    if color_coded:
+        lines.append("【重要】不同颜色仅用于区分相邻动作边界，成品须全部统一替换为目标角色真实配色，严禁残留素体色或标记色。")
+    else:
+        lines.append("【重要】严格逐格对齐每格姿态、朝向与脚底基线，成品全部替换为目标角色真实配色，纯白背景无网格线。")
+    return "\n".join(lines)
+
+
+def save_qa_preview(rgba: Image.Image, path: str, bg_rgb: tuple[int, int, int], scale: int = 3) -> None:
+    w, h = rgba.size
+    bg = Image.new("RGBA", (w, h), (*bg_rgb, 255))
+    bg.alpha_composite(rgba)
+    bg.convert("RGB").resize((w * scale, h * scale), Image.NEAREST).save(path)
+
+
+def save_strip_gif(
+    strip_rgba: Image.Image,
+    cell_w: int,
+    cell_h: int,
+    fps: float,
+    out_gif_path: str,
+    scale: int = 4,
+    bg_rgb: tuple[int, int, int] = (240, 242, 246),
+    draw_baseline: bool = True,
+) -> None:
+    """Render a 1-row x N-col RGBA strip as a crisp looping animated GIF for user review."""
+    n_frames = max(1, strip_rgba.size[0] // cell_w)
+    frames_pil: list[Image.Image] = []
+    # Find common foot baseline across frames for visual stability reference
+    foot_ys = []
+    for i in range(n_frames):
+        cell = strip_rgba.crop((i * cell_w, 0, (i + 1) * cell_w, cell_h))
+        bb = cell.getbbox()
+        if bb:
+            foot_ys.append(bb[3])
+    baseline_y = int(np.median(foot_ys)) if foot_ys else cell_h - 8
+
+    for i in range(n_frames):
+        cell = strip_rgba.crop((i * cell_w, 0, (i + 1) * cell_w, cell_h))
+        bg = Image.new("RGBA", (cell_w, cell_h), (*bg_rgb, 255))
+        bg.alpha_composite(cell)
+        up = bg.convert("RGB").resize((cell_w * scale, cell_h * scale), Image.NEAREST)
+        if draw_baseline:
+            dr = ImageDraw.Draw(up)
+            by = min(cell_h * scale - 2, baseline_y * scale)
+            dr.line([(8, by), (cell_w * scale - 9, by)], fill=(190, 198, 212), width=1)
+        frames_pil.append(up)
+
+    duration_ms = max(30, int(round(1000.0 / max(0.5, float(fps)))))
+    frames_pil[0].save(
+        out_gif_path,
+        save_all=True,
+        append_images=frames_pil[1:],
+        duration=duration_ms,
+        loop=0,
+        optimize=False,
+    )
+
+
+def snap_cell_to_anchor(cell: np.ndarray, target_foot_y: int, target_cx: int, max_snap: int = 6) -> np.ndarray:
+    ys, xs = np.where(cell[:, :, 3] > 0)
+    if len(ys) == 0:
+        return cell
+    dy = int(np.clip(target_foot_y - int(ys.max()), -max_snap, max_snap))
+    dx = int(np.clip(target_cx - int(round(float(xs.mean()))), -max_snap, max_snap))
+    if dx == 0 and dy == 0:
+        return cell
+    H, W, _ = cell.shape
+    shifted = np.zeros_like(cell)
+    y_src0, y_src1 = max(0, -dy), min(H, H - dy)
+    x_src0, x_src1 = max(0, -dx), min(W, W - dx)
+    shifted[y_src0 + dy : y_src1 + dy, x_src0 + dx : x_src1 + dx] = cell[y_src0:y_src1, x_src0:x_src1]
+    return shifted
+
+
+def generate_via_libtv(
+    ref_img_path: str,
+    node_name: str,
+    prompt: str,
+    ratio: str,
+    resolution: str,
+    thinking: str,
+    group_name: str,
+    raw_out_path: str,
+    slot_y: int = 40,
+    pose_ref_path: str = "",
+) -> dict[str, Any]:
+    group_id = ensure_group(group_name)
+    cache_path = os.path.join(".libtv", "sprite_to_mannequin_upload_cache.json")
+    ref_node = upload_cached(f"ref-{node_name}", ref_img_path, group_id, cache_path, 40, slot_y)
+    final_prompt = prompt.replace("{{REF_NODE}}", f"{{{{Node {ref_node}}}}}")
+
+    cmd = [
+        "libtv", "node", "create", node_name,
+        "-g", group_id, "-t", "image",
+        "--left", ref_node,
+    ]
+    pose_node = ""
+    if pose_ref_path:
+        pose_node = upload_cached(f"pose-{node_name}", pose_ref_path, group_id, cache_path, 40, slot_y + 260)
+        final_prompt = final_prompt.replace("{{POSE_NODE}}", f"{{{{Node {pose_node}}}}}")
+        cmd.extend(["--left", pose_node])
+    cmd.extend([
+        "--prompt", final_prompt,
+        "-s", "model=General Image 3",
+        "-s", "modeType=image2image",
+        "-s", f"ratio={ratio}",
+        "-s", f"resolution={resolution}",
+        "-s", f"thinking={thinking}",
+        "-s", "outputType=png",
+    ])
+    created = parse_last_json(run_cli(cmd))
+    nid = created.get("newNodeKey") or created.get("nodeKey")
+    print(f"[libtv] CREATED {node_name} -> {nid} (ratio={ratio}, res={resolution}, thinking={thinking})", flush=True)
+
+    run_cli(["libtv", "node", nid, "-g", group_id, "--run"])
+    node_info = parse_last_json(run_cli(["libtv", "node", nid, "-g", group_id]))
+    url = find_img_url(node_info)
+    if not url:
+        raise RuntimeError(f"No output image URL returned on node {nid}")
+
+    os.makedirs(os.path.dirname(os.path.abspath(raw_out_path)), exist_ok=True)
+    urllib.request.urlretrieve(url, raw_out_path)
+    im = Image.open(raw_out_path)
+    print(f"[libtv] SAVED {raw_out_path} ({im.size[0]}x{im.size[1]})", flush=True)
+    return {"nodeKey": nid, "refNodeKey": ref_node, "url": url, "size": list(im.size)}
+
+
+# ---------------------------------------------------------------------------
+# Subcommand 1: list
+# ---------------------------------------------------------------------------
+
+def cmd_list(args: argparse.Namespace) -> None:
+    _, preset = load_preset(args.preset)
+    actions = preset.get("actions", {})
+    aliases = preset.get("aliases", {})
+    groups = preset.get("groups", {})
+    strips_dir = os.path.join(resolve_skill_path(preset.get("bundled_cache", f"resources/{args.preset}")), "strips")
+
+    # Group actions by strip subfolder for clean readability
+    by_cat: dict[str, list[tuple[str, dict[str, Any], str]]] = {}
+    for k, v in actions.items():
+        rel = resolve_strip_rel(k, v)
+        cat = rel.split("/", 1)[0] if "/" in rel else "misc"
+        by_cat.setdefault(cat, []).append((k, v, rel))
+
+    print(f"Preset: {args.preset} | Actions ({len(actions)}):")
+    for cat in sorted(by_cat.keys()):
+        print(f"\n  [{cat}/]")
+        for k, v, rel in by_cat[cat]:
+            n_frames = len(v["frames"]) if v.get("frames") else int(v.get("frame_count", 0))
+            strip_exists = os.path.exists(resolve_strip_path(strips_dir, k, v))
+            mark = "OK" if strip_exists else "MISSING"
+            print(f"    {k:16s} | {rel:26s} | {n_frames:2d}f | {v.get('fps', 8):2d}fps | [{mark}] | {v.get('label', k)}")
+    if aliases:
+        print("\nAliases:")
+        for k, target in aliases.items():
+            print(f"  {k:18s} -> {target}")
+    if groups:
+        print("\nGroups:")
+        for g, members in groups.items():
+            print(f"  {g:18s} -> {', '.join(members)}")
+
+
+# ---------------------------------------------------------------------------
+# Subcommand 2: pack (Offline, 0 libtv calls!)
+# ---------------------------------------------------------------------------
+
+def cmd_pack(args: argparse.Namespace) -> None:
+    _, preset = load_preset(args.preset)
+    grid = preset["grid"]
+    cell_w, cell_h = int(grid["cell_width"]), int(grid["cell_height"])
+    actions_catalog = preset["actions"]
+    action_groups = preset.get("groups") or {}
+    action_aliases = preset.get("aliases") or {}
+    alias_labels = preset.get("alias_labels") or {}
+
+    req_pairs = expand_action_requests(args.actions, actions_catalog, action_groups, action_aliases)
+    if not req_pairs:
+        raise ValueError("No actions selected.")
+
+    # Unique canonical strips placed on the sprite sheet (avoids duplicate pixel rows while keeping all requested action keys in JSON)
+    unique_strips: list[str] = []
+    seen_s: set[str] = set()
+    for _, canonical in req_pairs:
+        if canonical not in seen_s:
+            seen_s.add(canonical)
+            unique_strips.append(canonical)
+
+    bundled_dir = resolve_skill_path(preset.get("bundled_cache", f"resources/{args.preset}"))
+    bundled_strips_dir = os.path.join(bundled_dir, "strips")
+
+    os.makedirs(args.out_dir, exist_ok=True)
+    out_strips_dir = os.path.join(args.out_dir, "strips")
+    os.makedirs(out_strips_dir, exist_ok=True)
+
+    loaded_strips: dict[str, Image.Image] = {}
+    strip_meta: dict[str, dict[str, Any]] = {}
+    strip_colors: dict[str, dict[str, str]] = {}
+
+    for s_idx, canonical in enumerate(unique_strips):
+        ainfo = actions_catalog[canonical]
+        src_strip = resolve_strip_path(bundled_strips_dir, canonical, ainfo)
+        if not os.path.exists(src_strip):
+            raise FileNotFoundError(
+                f"Bundled strip not found for action '{canonical}': {src_strip}\n"
+                f"Tip: use `new-action` + `commit-action` or `convert-sheet` to generate it."
+            )
+        im = Image.open(src_strip).convert("RGBA")
+        if args.color_code:
+            cname, clabel, chex = ACTION_COLOR_PALETTE[s_idx % len(ACTION_COLOR_PALETTE)]
+            im = tint_mannequin_strip(im, chex)
+            strip_colors[canonical] = {"name": cname, "label": clabel, "hex": chex}
+        n_frames = max(1, im.size[0] // cell_w)
+        loaded_strips[canonical] = im
+
+        rel_strip = resolve_strip_rel(canonical, ainfo)
+        dst_strip = os.path.join(out_strips_dir, rel_strip.replace("/", os.sep))
+        os.makedirs(os.path.dirname(dst_strip), exist_ok=True)
+        if args.color_code:
+            im.save(dst_strip)
+        elif os.path.abspath(src_strip) != os.path.abspath(dst_strip):
+            shutil.copy2(src_strip, dst_strip)
+
+        gif_rel = ""
+        if args.gif:
+            gif_dir = os.path.join(args.out_dir, "gifs")
+            os.makedirs(gif_dir, exist_ok=True)
+            gif_path = os.path.join(gif_dir, f"{canonical}.gif")
+            save_strip_gif(im, cell_w, cell_h, fps=ainfo.get("fps", 8), out_gif_path=gif_path)
+            gif_rel = os.path.relpath(gif_path, args.out_dir).replace("\\", "/")
+
+        strip_meta[canonical] = {
+            "fps": ainfo.get("fps", 8),
+            "frame_count": n_frames,
+            "strip_path": os.path.relpath(dst_strip, args.out_dir).replace("\\", "/"),
+            "strip_size": list(im.size),
+            **({"color_tag": strip_colors[canonical]} if canonical in strip_colors else {}),
+            **({"gif_path": gif_rel} if gif_rel else {}),
+        }
+        color_note = f" [{strip_colors[canonical]['label']} {strip_colors[canonical]['hex']}]" if canonical in strip_colors else ""
+        print(f"[pack] {canonical:16s}: {n_frames:2d} frames{color_note} -> {dst_strip}", flush=True)
+
+    out_name = args.name or f"{preset.get('name', args.preset)}_mannequin"
+    sheet_path = os.path.join(args.out_dir, f"{out_name}_sheet.png")
+    rows_layout: list[dict[str, Any]] = []
+
+    if args.sheet_layout in ("compact", "grid"):
+        total_frames = sum(strip_meta[s]["frame_count"] for s in unique_strips)
+        if args.sheet_layout == "compact" and args.sheet_cols <= 0:
+            g_cols = max(1, int(math.ceil(math.sqrt(total_frames))))
+        else:
+            g_cols = max(1, args.sheet_cols if args.sheet_cols > 0 else 6)
+        all_cells: list[Image.Image] = []
+        cursor = 0
+        for canonical in unique_strips:
+            im = loaded_strips[canonical]
+            n_frames = strip_meta[canonical]["frame_count"]
+            indices = []
+            positions = []
+            for i in range(n_frames):
+                all_cells.append(im.crop((i * cell_w, 0, (i + 1) * cell_w, cell_h)))
+                indices.append(cursor)
+                positions.append({"row": cursor // g_cols, "col": cursor % g_cols, "index": cursor})
+                cursor += 1
+            strip_meta[canonical]["sheet_frames"] = indices
+            strip_meta[canonical]["sheet_row"] = indices[0] // g_cols
+            strip_meta[canonical]["sheet_positions"] = positions
+            row_entry: dict[str, Any] = {
+                "strip": canonical,
+                "label": actions_catalog[canonical].get("label", canonical),
+                "frame_count": n_frames,
+                "start_row": indices[0] // g_cols,
+                "start_col": indices[0] % g_cols,
+                "end_row": indices[-1] // g_cols,
+                "end_col": indices[-1] % g_cols,
+                "frames": indices,
+                "frames_csv": ",".join(str(x) for x in indices),
+            }
+            if canonical in strip_colors:
+                row_entry["color_tag"] = strip_colors[canonical]
+            rows_layout.append(row_entry)
+        g_rows = max(1, math.ceil(len(all_cells) / float(g_cols)))
+        sheet_im = Image.new("RGBA", (g_cols * cell_w, g_rows * cell_h), (0, 0, 0, 0))
+        for idx, cell in enumerate(all_cells):
+            r, c = divmod(idx, g_cols)
+            sheet_im.paste(cell, (c * cell_w, r * cell_h))
+        sheet_meta = {
+            "layout": args.sheet_layout,
+            "cols": g_cols,
+            "rows": g_rows,
+            "cell_width": cell_w,
+            "cell_height": cell_h,
+            "width": sheet_im.size[0],
+            "height": sheet_im.size[1],
+            "used_cells": len(all_cells),
+            "empty_cells": g_cols * g_rows - len(all_cells),
+            "total_cells": g_cols * g_rows,
+            "color_coded": bool(args.color_code),
+            "indexing": "row-major, 0-based (col = index % cols, row = floor(index / cols))",
+        }
+    else:
+        max_cols = max(strip_meta[s]["frame_count"] for s in unique_strips)
+        num_rows = len(unique_strips)
+        sheet_im = Image.new("RGBA", (max_cols * cell_w, num_rows * cell_h), (0, 0, 0, 0))
+        for r_idx, canonical in enumerate(unique_strips):
+            im = loaded_strips[canonical]
+            n_frames = strip_meta[canonical]["frame_count"]
+            sheet_im.paste(im, (0, r_idx * cell_h))
+            indices = [r_idx * max_cols + c for c in range(n_frames)]
+            strip_meta[canonical]["sheet_row"] = r_idx
+            strip_meta[canonical]["sheet_frames"] = indices
+            row_entry = {
+                "row": r_idx,
+                "strip": canonical,
+                "label": actions_catalog[canonical].get("label", canonical),
+                "frame_count": n_frames,
+                "frames": indices,
+                "frames_csv": ",".join(str(x) for x in indices),
+            }
+            if canonical in strip_colors:
+                row_entry["color_tag"] = strip_colors[canonical]
+            rows_layout.append(row_entry)
+        sheet_meta = {
+            "layout": "rows",
+            "cols": max_cols,
+            "rows": num_rows,
+            "cell_width": cell_w,
+            "cell_height": cell_h,
+            "width": sheet_im.size[0],
+            "height": sheet_im.size[1],
+            "total_cells": max_cols * num_rows,
+            "color_coded": bool(args.color_code),
+            "indexing": "row-major, 0-based (col = index % cols, row = floor(index / cols))",
+        }
+
+    # Build full action table preserving every requested action name/alias
+    action_outputs: dict[str, dict[str, Any]] = {}
+    for req_key, canonical in req_pairs:
+        sm = strip_meta[canonical]
+        frames = sm["sheet_frames"]
+        label = alias_labels.get(req_key) or actions_catalog[canonical].get("label", req_key)
+        action_outputs[req_key] = {
+            "label": label,
+            "fps": sm["fps"],
+            "frame_count": sm["frame_count"],
+            "start_row": frames[0] // sheet_meta["cols"],
+            "start_col": frames[0] % sheet_meta["cols"],
+            "end_row": frames[-1] // sheet_meta["cols"],
+            "end_col": frames[-1] % sheet_meta["cols"],
+            "frames": frames,
+            "frames_csv": ",".join(str(x) for x in frames),
+            "source_strip": canonical,
+            "strip_path": sm["strip_path"],
+            "strip_size": sm["strip_size"],
+            **({"color_tag": sm["color_tag"]} if "color_tag" in sm else {}),
+            **({"gif_path": sm["gif_path"]} if "gif_path" in sm else {}),
+        }
+
+    sheet_im.save(sheet_path)
+    qa_light = os.path.join(args.out_dir, f"{out_name}_qa_light.png")
+    qa_dark = os.path.join(args.out_dir, f"{out_name}_qa_dark.png")
+    save_qa_preview(sheet_im, qa_light, (240, 242, 246), scale=3)
+    save_qa_preview(sheet_im, qa_dark, (24, 28, 43), scale=3)
+
+    json_spec_path = ""
+    prompt_txt_path = ""
+    if args.export_json:
+        ai_prompt_guide = build_ai_prompt_guide(
+            sheet_meta=sheet_meta,
+            rows_layout=rows_layout,
+            actions_catalog=actions_catalog,
+            req_pairs=req_pairs,
+            alias_labels=alias_labels,
+        )
+        spec = {
+            "name": out_name,
+            "preset": args.preset,
+            "image": os.path.basename(sheet_path),
+            "sheet": sheet_meta,
+            "ai_prompt_guide": ai_prompt_guide,
+            "rows_layout": rows_layout,
+            "actions": action_outputs,
+        }
+        json_spec_path = os.path.join(args.out_dir, f"{out_name}_sheet.json")
+        with open(json_spec_path, "w", encoding="utf-8") as f:
+            json.dump(spec, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        prompt_txt_path = os.path.join(args.out_dir, f"{out_name}_prompt.txt")
+        with open(prompt_txt_path, "w", encoding="utf-8") as f:
+            f.write(ai_prompt_guide + "\n")
+
+    print(
+        f"\n[done] Packed {len(action_outputs)} action(s) ({len(unique_strips)} unique strips) offline (0 libtv calls)\n"
+        f"[done] Final sprite sheet : {sheet_path} ({sheet_im.size[0]}x{sheet_im.size[1]})\n"
+        + (f"[done] JSON spec          : {json_spec_path}\n" if json_spec_path else "")
+        + (f"[done] AI prompt guide    : {prompt_txt_path}\n" if prompt_txt_path else "")
+        + f"[done] Action strips dir  : {out_strips_dir}\n"
+        f"[done] QA previews        : {qa_light} | {qa_dark}",
+        flush=True,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Subcommand 3: new-action (Calls libtv General Image 3 -> Strip + GIF for review)
+# ---------------------------------------------------------------------------
+
+def build_new_action_prompt(
+    action_name: str,
+    label: str,
+    desc: str,
+    n_frames: int,
+    cols: int,
+    rows: int,
+    facing: str,
+    style: str,
+    has_pose_ref: bool = False,
+) -> str:
+    style_text = STYLE_PROMPTS.get(style, STYLE_PROMPTS["smooth"])
+    empty_cnt = cols * rows - n_frames
+    empty_rule = (
+        f"网格末尾最后 {empty_cnt} 个空白格必须保持 100% 纯白留空，严禁画多余人物。"
+        if empty_cnt > 0
+        else f"全部 {n_frames} 个格子均填满连续帧，严禁漏画、重叠或错位。"
+    )
+    facing_rule = {
+        "front": "角色全程正面朝下（面向镜头）",
+        "left": "角色全程朝左侧面或朝左斜45度，严禁任意一帧左右翻转",
+        "right": "角色全程朝右侧面或朝右斜45度，严禁任意一帧左右翻转",
+        "back": "角色全程背面朝上（仅见后脑勺与背部，严禁画脸和眼睛）",
+        "auto": "严格按动作描述保持一致朝向，不随意翻转",
+    }.get(facing, "保持一致朝向")
+    pose_rule = (
+        "严格参考 {{POSE_NODE}} 中角色的动作姿态、身体倾角、四肢位置与逐帧动态变化，"
+        "但彻底丢弃 {{POSE_NODE}} 的色块配色、深色背景与地面投影，全部替换为 {{REF_NODE}} 的素体小人外观。\n"
+        if has_pose_ref
+        else ""
+    )
+
+    return (
+        f"参考 {{{{REF_NODE}}}} 中的【{style_text}】像素画风、头身比、身高、肤色配色、浅灰背心与平角短裤、以及 1px 深炭黑色描边（#1C1C28），"
+        f"全新绘制一组 {cols}列×{rows}行 隐形等距网格的 {n_frames} 帧连续动作序列精灵表（动作名：{action_name} / {label}）。\n"
+        f"{pose_rule}"
+        f"【新动作内容（共 {n_frames} 帧，按从左到右、从上到下顺序连续播放）】\n"
+        f"- {desc}\n"
+        f"- 朝向约束：{facing_rule}。\n"
+        "【与参考素体 100% 统一】\n"
+        "- 人物身高、头部直径、四肢粗细、浅暖灰米色皮肤、浅灰无袖背心与平角短裤必须与 {{REF_NODE}} 完全一致，绝对不漏点、无毛发、无盔甲、无武器、无多余光效或粒子。\n"
+        "- 每一帧人物居中对齐在各自隐形网格内，脚底基线高度前后帧严格一致（除非跳跃/倒地），四周保留充足纯白留白。\n"
+        f"- {empty_rule}\n"
+        "【硬边复古像素与纯净背景】\n"
+        "- 硬边低分辨率像素画，清晰 1px 深炭黑色闭合外轮廓，无抗锯齿模糊、无地面阴影。\n"
+        "- 100% 均匀纯白色背景（#FFFFFF），严禁画网格线、边框、数字编号或文字。"
+    )
+
+
+def cmd_new_action(args: argparse.Namespace) -> None:
+    _, preset = load_preset(args.preset)
+    grid = preset["grid"]
+    cell_w, cell_h = int(grid["cell_width"]), int(grid["cell_height"])
+    bundled_dir = resolve_skill_path(preset.get("bundled_cache", f"resources/{args.preset}"))
+    bundled_strips_dir = os.path.join(bundled_dir, "strips")
+
+    # Build a crisp 4x style-reference plate from bundled mannequin strip(s) (supports comma-separated multi-row refs like 'walk-0,walk-180')
+    aliases = preset.get("aliases") or {}
+    ref_tokens = [t.strip() for t in args.ref_action.split(",") if t.strip()]
+    ref_strips_cells: list[list[np.ndarray]] = []
+    ref_cells: list[np.ndarray] = []
+    for tok in ref_tokens:
+        r_act = aliases.get(tok, tok)
+        r_ainfo = (preset.get("actions") or {}).get(r_act, {})
+        r_path = resolve_strip_path(bundled_strips_dir, r_act, r_ainfo)
+        if not os.path.exists(r_path):
+            raise FileNotFoundError(f"Reference mannequin strip not found: {r_path}")
+        r_im = Image.open(r_path).convert("RGBA")
+        r_n = max(1, r_im.size[0] // cell_w)
+        strip_cells = [np.array(r_im.crop((i * cell_w, 0, (i + 1) * cell_w, cell_h))) for i in range(r_n)]
+        ref_strips_cells.append(strip_cells)
+        ref_cells.extend(strip_cells)
+
+    # Measure reference standing height & foot-Y baseline + extract exact mannequin palette
+    ref_hs, ref_foots, ref_cxs = [], [], []
+    for arr in ref_cells:
+        ys, xs = np.where(arr[:, :, 3] > 0)
+        if len(ys):
+            ref_hs.append(int(ys.max() - ys.min() + 1))
+            ref_foots.append(int(ys.max()))
+            ref_cxs.append(int(round(float(xs.mean()))))
+    target_foot_y = int(np.median(ref_foots)) if ref_foots else cell_h - 14
+    target_cx = int(np.median(ref_cxs)) if ref_cxs else cell_w // 2
+    ref_palette = extract_palette(ref_cells, n_colors=24)
+
+    os.makedirs(args.out_dir, exist_ok=True)
+    if args.grid:
+        cols, rows = [int(x) for x in args.grid.lower().split("x", 1)]
+        ratio_map = {(6, 4): "3:2", (6, 6): "1:1", (4, 3): "4:3", (3, 2): "3:2", (4, 4): "1:1", (3, 3): "1:1", (5, 4): "5:4"}
+        ratio = ratio_map.get((cols, rows), "3:2")
+    else:
+        cols, rows, ratio = choose_chunk_grid(args.frames, max_per_chunk=36)
+
+    # Render a clean 4x reference plate matching cols x rows (multi-row if comma-separated strips given)
+    up = 4
+    ref_plate = Image.new("RGB", (cols * cell_w * up, rows * cell_h * up), (255, 255, 255))
+    if len(ref_strips_cells) > 1:
+        for r_idx, strip_cells in enumerate(ref_strips_cells[:rows]):
+            for c_idx, arr in enumerate(strip_cells[:cols]):
+                c_im = Image.fromarray(arr, "RGBA").resize((cell_w * up, cell_h * up), Image.NEAREST)
+                ref_plate.paste(c_im, (c_idx * cell_w * up, r_idx * cell_h * up), c_im)
+    else:
+        for slot in range(min(len(ref_cells), cols * rows)):
+            r, c = divmod(slot, cols)
+            c_im = Image.fromarray(ref_cells[slot], "RGBA").resize((cell_w * up, cell_h * up), Image.NEAREST)
+            ref_plate.paste(c_im, (c * cell_w * up, r * cell_h * up), c_im)
+    ref_plate_path = os.path.join(args.out_dir, f"{args.name}_ref_plate.png")
+    ref_plate.save(ref_plate_path)
+
+    label = args.label or args.name
+    prompt = build_new_action_prompt(
+        args.name, label, args.desc, args.frames, cols, rows, args.facing, args.style,
+        has_pose_ref=bool(args.pose_ref),
+    )
+
+    if args.dry_run:
+        print(f"[dry-run] new-action '{args.name}' ({args.frames} frames -> {cols}x{rows} grid, ratio={ratio})")
+        print(f"[dry-run] ref plate: {ref_plate_path}")
+        if args.pose_ref:
+            print(f"[dry-run] pose ref : {args.pose_ref}")
+        print(prompt)
+        return
+
+    raw_path = os.path.join(args.out_dir, f"{args.name}_raw.png")
+    libtv_info: dict[str, Any] = {}
+    if not args.repostprocess:
+        tag = hashlib.sha1(f"{args.name}:{args.desc}:{args.frames}:{args.facing}:{args.pose_ref}".encode("utf-8")).hexdigest()[:6]
+        node_name = f"new_act_{args.name}_{cols}x{rows}_{tag}"
+        libtv_info = generate_via_libtv(
+            ref_img_path=ref_plate_path,
+            node_name=node_name,
+            prompt=prompt,
+            ratio=ratio,
+            resolution=args.resolution,
+            thinking=args.thinking,
+            group_name=args.group,
+            raw_out_path=raw_path,
+            pose_ref_path=args.pose_ref,
+        )
+    elif not os.path.exists(raw_path):
+        raise FileNotFoundError(f"--repostprocess requested but missing {raw_path}")
+
+    # Recover 1x RGBA cells
+    raw_arr = np.array(Image.open(raw_path).convert("RGB"))
+    H, W, _ = raw_arr.shape
+    fg_hi = flood_bg_mask(raw_arr, thresh=args.white_thresh)
+    step_y = H / float(rows * cell_h)
+    step_x = W / float(cols * cell_w)
+
+    cells: dict[int, np.ndarray] = {}
+    for slot in range(args.frames):
+        r, c = divmod(slot, cols)
+        c1x = sample_cell_1x(raw_arr, fg_hi, r, c, cell_w, cell_h, step_y, step_x)
+        c1x = clean_cell_1x(c1x, min_blob=8)
+        if args.max_snap > 0:
+            c1x = snap_cell_to_anchor(c1x, target_foot_y, target_cx, max_snap=args.max_snap)
+        cells[slot] = c1x
+
+    if ref_palette is not None and not args.no_match_palette:
+        cells = quantize_to_palette(cells, ref_palette)
+
+    # Assemble 1-row x N-col horizontal strip PNG (or split into multiple staged actions if --split is provided)
+    if args.split:
+        # Format: "name:frames:fps:label:category:angle,name2:frames:fps:label:category:angle"
+        cursor = 0
+        sub_outputs = []
+        for spec_tok in [t.strip() for t in args.split.split(",") if t.strip()]:
+            parts = spec_tok.split(":")
+            sname = parts[0].strip()
+            sframes = int(parts[1])
+            sfps = int(parts[2]) if len(parts) > 2 and parts[2] else args.fps
+            slabel = parts[3].strip() if len(parts) > 3 and parts[3] else sname
+            scat = parts[4].strip() if len(parts) > 4 and parts[4] else ""
+            sangle = parts[5].strip() if len(parts) > 5 and parts[5] else ""
+
+            sub_dir = os.path.join(args.out_dir, sname)
+            os.makedirs(sub_dir, exist_ok=True)
+            s_strip = Image.new("RGBA", (sframes * cell_w, cell_h), (0, 0, 0, 0))
+            for i in range(sframes):
+                s_strip.paste(Image.fromarray(cells[cursor + i], "RGBA"), (i * cell_w, 0))
+            cursor += sframes
+
+            s_strip_path = os.path.join(sub_dir, f"{sname}.png")
+            s_strip.save(s_strip_path)
+            s_gif_l = os.path.join(sub_dir, f"{sname}_preview.gif")
+            s_gif_d = os.path.join(sub_dir, f"{sname}_preview_dark.gif")
+            save_strip_gif(s_strip, cell_w, cell_h, fps=sfps, out_gif_path=s_gif_l, scale=4, bg_rgb=(240, 242, 246))
+            save_strip_gif(s_strip, cell_w, cell_h, fps=sfps, out_gif_path=s_gif_d, scale=4, bg_rgb=(24, 28, 43))
+            s_qa_l = os.path.join(sub_dir, f"{sname}_qa_light.png")
+            s_qa_d = os.path.join(sub_dir, f"{sname}_qa_dark.png")
+            save_qa_preview(s_strip, s_qa_l, (240, 242, 246), scale=4)
+            save_qa_preview(s_strip, s_qa_d, (24, 28, 43), scale=4)
+
+            s_meta = {
+                "name": sname,
+                "label": slabel,
+                "preset": args.preset,
+                "frame_count": sframes,
+                "fps": sfps,
+                "facing": "back" if sangle in ("135", "180") else args.facing,
+                "back": sangle in ("135", "180"),
+                "category": scat,
+                "angle": sangle,
+                "cell_size": [cell_w, cell_h],
+                "strip_file": os.path.basename(s_strip_path),
+                "gif_light": os.path.basename(s_gif_l),
+                "gif_dark": os.path.basename(s_gif_d),
+                "qa_light": os.path.basename(s_qa_l),
+                "qa_dark": os.path.basename(s_qa_d),
+                "libtv": libtv_info,
+            }
+            with open(os.path.join(sub_dir, "staging_action.json"), "w", encoding="utf-8") as f:
+                json.dump(s_meta, f, ensure_ascii=False, indent=2)
+            sub_outputs.append((sname, sub_dir, s_strip_path, s_gif_l, s_qa_l))
+            print(f"[split] {sname:14s}: {sframes}f @ {sfps}fps -> {s_strip_path} | {s_gif_l}", flush=True)
+        return
+
+    strip_im = Image.new("RGBA", (args.frames * cell_w, cell_h), (0, 0, 0, 0))
+    for i in range(args.frames):
+        strip_im.paste(Image.fromarray(cells[i], "RGBA"), (i * cell_w, 0))
+    strip_path = os.path.join(args.out_dir, f"{args.name}.png")
+    strip_im.save(strip_path)
+
+    # Save animated preview GIFs (light + dark) and QA strip previews for user review
+    gif_light = os.path.join(args.out_dir, f"{args.name}_preview.gif")
+    gif_dark = os.path.join(args.out_dir, f"{args.name}_preview_dark.gif")
+    save_strip_gif(strip_im, cell_w, cell_h, fps=args.fps, out_gif_path=gif_light, scale=4, bg_rgb=(240, 242, 246))
+    save_strip_gif(strip_im, cell_w, cell_h, fps=args.fps, out_gif_path=gif_dark, scale=4, bg_rgb=(24, 28, 43))
+
+    qa_light = os.path.join(args.out_dir, f"{args.name}_qa_light.png")
+    qa_dark = os.path.join(args.out_dir, f"{args.name}_qa_dark.png")
+    save_qa_preview(strip_im, qa_light, (240, 242, 246), scale=4)
+    save_qa_preview(strip_im, qa_dark, (24, 28, 43), scale=4)
+
+    staging_meta = {
+        "name": args.name,
+        "label": label,
+        "preset": args.preset,
+        "frame_count": args.frames,
+        "fps": args.fps,
+        "facing": args.facing,
+        "back": args.facing == "back",
+        "desc": args.desc,
+        "cell_size": [cell_w, cell_h],
+        "strip_file": os.path.basename(strip_path),
+        "gif_light": os.path.basename(gif_light),
+        "gif_dark": os.path.basename(gif_dark),
+        "qa_light": os.path.basename(qa_light),
+        "qa_dark": os.path.basename(qa_dark),
+        "libtv": libtv_info,
+    }
+    meta_path = os.path.join(args.out_dir, "staging_action.json")
+    with open(meta_path, "w", encoding="utf-8") as f:
+        json.dump(staging_meta, f, ensure_ascii=False, indent=2)
+
+    print(
+        f"\n[review] New action '{args.name}' generated in STAGING (preset NOT modified yet):\n"
+        f"  Strip PNG : {strip_path} ({strip_im.size[0]}x{strip_im.size[1]})\n"
+        f"  GIF Light : {gif_light} ({args.fps} fps)\n"
+        f"  GIF Dark  : {gif_dark} ({args.fps} fps)\n"
+        f"  QA Strip  : {qa_light} | {qa_dark}\n"
+        f"\nIf satisfied, commit it into the preset library with:\n"
+        f"  python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py commit-action --staging {args.out_dir}",
+        flush=True,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Subcommand 4: commit-action (Promote approved staged action into resources & preset)
+# ---------------------------------------------------------------------------
+
+def cmd_commit_action(args: argparse.Namespace) -> None:
+    meta_path = os.path.join(args.staging, "staging_action.json")
+    if not os.path.exists(meta_path):
+        raise FileNotFoundError(f"Staging metadata not found: {meta_path}")
+    with open(meta_path, "r", encoding="utf-8") as f:
+        meta = json.load(f)
+
+    action_name = args.name or meta["name"]
+    preset_name = args.preset or meta.get("preset", "64px_3h")
+    preset_path, preset = load_preset(preset_name)
+
+    src_strip = os.path.join(args.staging, meta["strip_file"])
+    if not os.path.exists(src_strip):
+        raise FileNotFoundError(f"Staged strip PNG not found: {src_strip}")
+
+    bundled_dir = resolve_skill_path(preset.get("bundled_cache", f"resources/{preset_name}"))
+    dst_strips_dir = os.path.join(bundled_dir, "strips")
+    category = args.category or meta.get("category") or (action_name.split("_", 1)[0] if action_name.split("_", 1)[0] in ("idle", "walk", "run", "attack", "hurt", "downed") else "emote")
+    angle = args.angle or meta.get("angle")
+    if not angle:
+        facing = meta.get("facing", "left")
+        angle = {"front": "0", "back": "180", "left": "90", "right": "90"}.get(facing, "0")
+    base_stem = category if action_name in (f"{category}_{angle}", f"{category}-{angle}") else action_name
+    rel_strip = f"{category}/{base_stem}-{angle}.png"
+    dst_strip = os.path.join(dst_strips_dir, rel_strip.replace("/", os.sep))
+    os.makedirs(os.path.dirname(dst_strip), exist_ok=True)
+    shutil.copy2(src_strip, dst_strip)
+
+    entry: dict[str, Any] = {
+        "label": args.label or meta.get("label", action_name),
+        "frame_count": int(meta["frame_count"]),
+        "fps": int(args.fps or meta.get("fps", 8)),
+        "strip": rel_strip,
+        "custom": True,
+    }
+    if meta.get("back"):
+        entry["back"] = True
+    preset["actions"][action_name] = entry
+
+    if args.group:
+        groups = preset.setdefault("groups", {})
+        grp_list = groups.setdefault(args.group, [])
+        if action_name not in grp_list:
+            grp_list.append(action_name)
+
+    with open(preset_path, "w", encoding="utf-8") as f:
+        json.dump(preset, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    print(
+        f"[commit] Added '{action_name}' ({entry['frame_count']} frames, {entry['fps']} fps) to preset '{preset_name}'!\n"
+        f"  Bundled strip : {dst_strip}\n"
+        f"  Updated preset: {preset_path}"
+        + (f"\n  Added to group: {args.group}" if args.group else ""),
+        flush=True,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Subcommand 5: unpack (Reverse-slice finished sprite sheet -> 1x strips + GIFs)
+# ---------------------------------------------------------------------------
+
+def discover_sheet_spec(image_path: str) -> str:
+    """Auto-find *_sheet.json in the same directory as the input image."""
+    d = os.path.dirname(os.path.abspath(image_path))
+    cands = sorted(f for f in os.listdir(d) if f.endswith("_sheet.json"))
+    if len(cands) == 1:
+        return os.path.join(d, cands[0])
+    if len(cands) > 1:
+        # Prefer one matching directory name if multiple exist
+        dname = os.path.basename(d)
+        for c in cands:
+            if dname in c:
+                return os.path.join(d, c)
+        return os.path.join(d, cands[0])
+    raise FileNotFoundError(f"No *_sheet.json found in {d}; pass --spec explicitly.")
+
+
+def cmd_unpack(args: argparse.Namespace) -> None:
+    img_path = os.path.abspath(args.image)
+    if not os.path.exists(img_path):
+        raise FileNotFoundError(f"Input sprite sheet not found: {img_path}")
+
+    spec_path = os.path.abspath(args.spec) if args.spec else discover_sheet_spec(img_path)
+    with open(spec_path, "r", encoding="utf-8") as f:
+        spec = json.load(f)
+
+    sheet = spec["sheet"]
+    cols = int(sheet["cols"])
+    rows = int(sheet["rows"])
+    cell_w = int(sheet["cell_width"])
+    cell_h = int(sheet["cell_height"])
+    actions_spec: dict[str, dict[str, Any]] = spec.get("actions") or {}
+    if not actions_spec:
+        raise ValueError(f"No 'actions' found in spec: {spec_path}")
+
+    stem = os.path.splitext(os.path.basename(img_path))[0]
+    out_dir = args.out_dir or os.path.join(os.path.dirname(img_path), f"{stem}_unpacked")
+    strips_dir = os.path.join(out_dir, "strips")
+    gifs_dir = os.path.join(out_dir, "gifs")
+    os.makedirs(strips_dir, exist_ok=True)
+    os.makedirs(gifs_dir, exist_ok=True)
+
+    im_rgba = Image.open(img_path).convert("RGBA")
+    W, H = im_rgba.size
+    arr_rgba = np.array(im_rgba)
+    has_native_alpha = bool((arr_rgba[:, :, 3] < 128).any())
+    native_w, native_h = cols * cell_w, rows * cell_h
+
+    print(
+        f"[unpack] image={img_path} ({W}x{H}, native_alpha={has_native_alpha})\n"
+        f"[unpack] spec ={spec_path} ({cols}x{rows}, cell={cell_w}x{cell_h}, actions={len(actions_spec)})",
+        flush=True,
+    )
+
+    # Recover 1x RGBA cells for every slot in the grid
+    cells_1x: dict[int, np.ndarray] = {}
+    sheet_1x = np.zeros((native_h, native_w, 4), dtype=np.uint8)
+
+    if W == native_w and H == native_h and has_native_alpha:
+        for idx in range(cols * rows):
+            r, c = divmod(idx, cols)
+            cell = arr_rgba[r * cell_h : (r + 1) * cell_h, c * cell_w : (c + 1) * cell_w].copy()
+            cells_1x[idx] = cell
+            sheet_1x[r * cell_h : (r + 1) * cell_h, c * cell_w : (c + 1) * cell_w] = cell
+    else:
+        rgb_arr = arr_rgba[:, :, :3]
+        fg_hi = (arr_rgba[:, :, 3] >= 128) if has_native_alpha else flood_bg_mask(rgb_arr, thresh=args.white_thresh)
+        step_y = H / float(native_h)
+        step_x = W / float(native_w)
+        for idx in range(cols * rows):
+            r, c = divmod(idx, cols)
+            c1x = sample_cell_1x(rgb_arr, fg_hi, r, c, cell_w, cell_h, step_y, step_x)
+            c1x = clean_cell_1x(c1x, min_blob=args.min_blob)
+            cells_1x[idx] = c1x
+            sheet_1x[r * cell_h : (r + 1) * cell_h, c * cell_w : (c + 1) * cell_w] = c1x
+
+    sheet_1x_im = Image.fromarray(sheet_1x, "RGBA")
+    sheet_1x_path = os.path.join(out_dir, f"{stem}_1x_sheet.png")
+    sheet_1x_im.save(sheet_1x_path)
+
+    qa_light = os.path.join(out_dir, f"{stem}_qa_light.png")
+    qa_dark = os.path.join(out_dir, f"{stem}_qa_dark.png")
+    save_qa_preview(sheet_1x_im, qa_light, (240, 242, 246), scale=3)
+    save_qa_preview(sheet_1x_im, qa_dark, (24, 28, 43), scale=3)
+
+    bg_rgb = (24, 28, 43) if args.gif_bg == "dark" else (240, 242, 246)
+    exported: dict[str, dict[str, Any]] = {}
+
+    for aname, ainfo in actions_spec.items():
+        frames = [int(x) for x in ainfo["frames"]]
+        fps = float(ainfo.get("fps", 8))
+        strip_im = Image.new("RGBA", (len(frames) * cell_w, cell_h), (0, 0, 0, 0))
+        for i, fidx in enumerate(frames):
+            cell_arr = cells_1x.get(fidx, np.zeros((cell_h, cell_w, 4), dtype=np.uint8))
+            strip_im.paste(Image.fromarray(cell_arr, "RGBA"), (i * cell_w, 0))
+        strip_path = os.path.join(strips_dir, f"{aname}.png")
+        strip_im.save(strip_path)
+
+        gif_path = os.path.join(gifs_dir, f"{aname}.gif")
+        save_strip_gif(strip_im, cell_w, cell_h, fps=fps, out_gif_path=gif_path, scale=args.gif_scale, bg_rgb=bg_rgb)
+        exported[aname] = {
+            "label": ainfo.get("label", aname),
+            "frames": frames,
+            "fps": fps,
+            "strip": os.path.relpath(strip_path, out_dir).replace("\\", "/"),
+            "gif": os.path.relpath(gif_path, out_dir).replace("\\", "/"),
+        }
+        print(f"[unpack] {aname:12s} ({ainfo.get('label', aname)}): {len(frames):2d}f @ {fps:g}fps -> strip + gif", flush=True)
+
+    print(
+        f"\n[done] Unpacked {len(exported)} actions into {out_dir}\n"
+        f"[done] 1x Sheet   : {sheet_1x_path} ({native_w}x{native_h})\n"
+        f"[done] Strips dir : {strips_dir}\n"
+        f"[done] GIFs dir   : {gifs_dir}\n"
+        f"[done] QA previews: {qa_light} | {qa_dark}",
+        flush=True,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Subcommand 6: convert-sheet (Batch-convert a full source character sheet -> mannequin)
+# ---------------------------------------------------------------------------
+
+def compute_action_scale_factors(
+    src_cells: dict[int, np.ndarray],
+    actions_catalog: dict[str, dict[str, Any]],
+    selected_action_names: list[str],
+    tol: float = 0.06,
+) -> dict[int, float]:
+    """Scale down oversized actions using both height & sqrt(foreground area),
+    and inherit standing scale factors across sibling actions (e.g. diag_ne_idle -> diag_ne_hurt/downed).
+    """
+    action_med_h: dict[str, float] = {}
+    action_med_sqa: dict[str, float] = {}
+    for aname in selected_action_names:
+        frames = actions_catalog[aname].get("frames") or []
+        hs, sqas = [], []
+        for idx in frames:
+            m = src_cells[idx][:, :, 3] > 0
+            if m.any():
+                ys = np.where(m)[0]
+                hs.append(int(ys.max() - ys.min() + 1))
+                sqas.append(math.sqrt(float(m.sum())))
+        if hs:
+            action_med_h[aname] = float(np.median(hs))
+            action_med_sqa[aname] = float(np.median(sqas))
+
+    if not action_med_h:
+        return {}
+    ref_key = next((k for k in ("walk_down", "idle_breath", "idle", "run_down") if k in action_med_h), None)
+    ref_h = action_med_h[ref_key] if ref_key else float(np.median(list(action_med_h.values())))
+    ref_sqa = action_med_sqa[ref_key] if ref_key else float(np.median(list(action_med_sqa.values())))
+
+    # First pass: direct scale-down for oversized actions (either height or sqrt(area) > ref * (1 + tol))
+    action_scale: dict[str, float] = {}
+    for aname in action_med_h:
+        r_h = ref_h / action_med_h[aname] if action_med_h[aname] > 0 else 1.0
+        r_a = ref_sqa / action_med_sqa[aname] if action_med_sqa[aname] > 0 else 1.0
+        ratio = min(r_h, r_a)
+        if ratio < (1.0 - tol):
+            action_scale[aname] = max(0.78, ratio)
+
+    # Second pass: propagate standing scale to sibling hurt/downed actions sharing prefix (e.g. diag_se_*, diag_ne_*)
+    for prefix in ("diag_se_", "diag_ne_"):
+        siblings = [a for a in selected_action_names if a.startswith(prefix)]
+        scaled = [action_scale[a] for a in siblings if a in action_scale]
+        if scaled:
+            grp_ratio = min(scaled)
+            for a in siblings:
+                if a not in action_scale or action_scale[a] > grp_ratio:
+                    action_scale[a] = grp_ratio
+
+    frame_scale: dict[int, float] = {}
+    for aname, ratio in action_scale.items():
+        print(
+            f"[scale] normalizing oversized action '{aname}': h={action_med_h[aname]:.1f}px, "
+            f"area={action_med_sqa[aname]**2:.0f}px -> scale={ratio:.3f}",
+            flush=True,
+        )
+        for idx in actions_catalog[aname].get("frames", []):
+            frame_scale[idx] = ratio
+    return frame_scale
+
+
+def render_scaled_cell_up(cell_rgba: np.ndarray, up: int, scale: float) -> Image.Image:
+    ch, cw, _ = cell_rgba.shape
+    cw_up, ch_up = cw * up, ch * up
+    if abs(scale - 1.0) < 1e-3:
+        return Image.fromarray(cell_rgba, "RGBA").resize((cw_up, ch_up), Image.NEAREST)
+    ys, xs = np.where(cell_rgba[:, :, 3] > 0)
+    if len(ys) == 0:
+        return Image.new("RGBA", (cw_up, ch_up), (0, 0, 0, 0))
+    x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    foot_y_up = y1 * up
+    cx_up = 0.5 * (x0 + x1) * up
+    crop = Image.fromarray(cell_rgba[y0:y1, x0:x1], "RGBA")
+    new_w = max(1, int(round((x1 - x0) * up * scale)))
+    new_h = max(1, int(round((y1 - y0) * up * scale)))
+    resized = crop.resize((new_w, new_h), Image.NEAREST)
+    canvas = Image.new("RGBA", (cw_up, ch_up), (0, 0, 0, 0))
+    canvas.paste(resized, (int(round(cx_up - new_w * 0.5)), int(round(foot_y_up - new_h))), resized)
+    return canvas
+
+
+def build_convert_prompt(cols: int, rows: int, non_empty_count: int, style: str) -> str:
+    style_text = STYLE_PROMPTS.get(style, STYLE_PROMPTS["smooth"])
+    empty_cnt = cols * rows - non_empty_count
+    empty_rule = (
+        f"网格末尾共有 {empty_cnt} 个纯白空白格，必须保持100%纯白留空，严禁凭空添加人物或杂物。"
+        if empty_cnt > 0
+        else "网格中所有格子均有人物，严禁漏画、合并或错位。"
+    )
+    return (
+        f"将 {{{{REF_NODE}}}} 中的 {cols}列×{rows}行 复古像素角色精灵表，"
+        f"严格逐格 1:1 重绘为【{style_text}】像素精灵表。\n"
+        "【严格构图与网格锁死】\n"
+        f"- 保持完全相同的 {cols}列×{rows}行 隐形等距网格布局、每个小人在格子内的精确中心位置、脚底基线高度、头身比与像素大小，绝不漂移或缩放。\n"
+        f"- {empty_rule}\n"
+        "- 逐帧100%保留原图中每个动作的姿态、朝向（正面/侧面/背面）、四肢角度、受击后仰、倒地姿势与攻击动态。\n"
+        "【去装束转为素体小人（绝对安全不漏点）】\n"
+        "- 彻底移除原角色的所有头发、盔甲、披风、腰带、靴子、手套、武器与五官表情。\n"
+        "- 统一替换为光滑圆头、浅暖灰米色光滑素体、极简浅灰色无袖打底背心与平角短裤，完全中性化、绝对不漏点。\n"
+        "- 所有帧都属于同一个素体小人：头部直径、肩宽、身高、四肢粗细与配色在全图严格统一。\n"
+        "【硬边复古像素与纯净背景】\n"
+        "- 1px 深炭黑色闭合描边（#1C1C28），无抗锯齿模糊、无地面阴影，纯白色背景（#FFFFFF），无网格线或文字。"
+    )
+
+
+def cmd_convert_sheet(args: argparse.Namespace) -> None:
+    _, preset = load_preset(args.preset)
+    grid = dict(preset["grid"])
+    actions_catalog = dict(preset["actions"])
+    action_groups = dict(preset.get("groups") or {})
+    action_aliases = dict(preset.get("aliases") or {})
+
+    src_path = args.src or resolve_skill_path(preset["default_src"])
+    if not os.path.exists(src_path):
+        raise FileNotFoundError(f"Source sprite sheet not found: {src_path}")
+
+    src_im = Image.open(src_path).convert("RGBA")
+    cell_w, cell_h = int(grid["cell_width"]), int(grid["cell_height"])
+    src_cols, src_rows = src_im.size[0] // cell_w, src_im.size[1] // cell_h
+
+    selected = expand_action_selection(args.actions, actions_catalog, action_groups, action_aliases)
+    # Keep only actions that reference source frame indices
+    indexed_actions = [a for a in selected if actions_catalog[a].get("frames")]
+    src_cells: dict[int, np.ndarray] = {}
+    for idx in range(src_cols * src_rows):
+        r, c = divmod(idx, src_cols)
+        src_cells[idx] = np.array(src_im.crop((c * cell_w, r * cell_h, (c + 1) * cell_w, (r + 1) * cell_h)))
+
+    seen: set[int] = set()
+    target_indices: list[int] = []
+    for aname in indexed_actions:
+        for idx in actions_catalog[aname]["frames"]:
+            if idx not in seen:
+                seen.add(idx)
+                target_indices.append(idx)
+
+    os.makedirs(args.out_dir, exist_ok=True)
+    chunks_dir = os.path.join(args.out_dir, "chunks")
+    strips_dir = os.path.join(args.out_dir, "strips")
+    os.makedirs(chunks_dir, exist_ok=True)
+    os.makedirs(strips_dir, exist_ok=True)
+
+    frame_scale = {} if args.no_normalize_scale else compute_action_scale_factors(src_cells, actions_catalog, indexed_actions)
+    max_chunk = max(1, min(36, args.max_per_chunk))
+    chunks = [target_indices[i : i + max_chunk] for i in range(0, len(target_indices), max_chunk)]
+    print(f"[convert-sheet] {len(target_indices)} frames -> {len(chunks)} chunk(s)", flush=True)
+
+    recovered: dict[int, np.ndarray] = {}
+    for ci, frame_list in enumerate(chunks):
+        c_cols, c_rows, ratio = choose_chunk_grid(len(frame_list), max_chunk)
+        up = 4
+        canvas = Image.new("RGB", (c_cols * cell_w * up, c_rows * cell_h * up), (255, 255, 255))
+        for slot, idx in enumerate(frame_list):
+            sr, sc = divmod(slot, c_cols)
+            c_im = render_scaled_cell_up(src_cells[idx], up=up, scale=frame_scale.get(idx, 1.0))
+            canvas.paste(c_im, (sc * cell_w * up, sr * cell_h * up), c_im)
+        chunk_in = os.path.join(chunks_dir, f"chunk_{ci:02d}_in.png")
+        chunk_raw = os.path.join(chunks_dir, f"chunk_{ci:02d}_raw.png")
+        canvas.save(chunk_in)
+        prompt = build_convert_prompt(c_cols, c_rows, len(frame_list), args.style)
+        if args.dry_run:
+            print(f"[dry-run] chunk {ci}: {chunk_in} ({c_cols}x{c_rows}, ratio={ratio})")
+            continue
+        tag = sha1_file(chunk_in)[:6]
+        generate_via_libtv(
+            ref_img_path=chunk_in,
+            node_name=f"conv_{args.preset}_c{ci:02d}_{c_cols}x{c_rows}_{tag}",
+            prompt=prompt,
+            ratio=ratio,
+            resolution=args.resolution,
+            thinking=args.thinking,
+            group_name=args.group,
+            raw_out_path=chunk_raw,
+            slot_y=40 + ci * 520,
+        )
+        raw_arr = np.array(Image.open(chunk_raw).convert("RGB"))
+        H, W, _ = raw_arr.shape
+        fg_hi = flood_bg_mask(raw_arr, thresh=args.white_thresh)
+        step_y, step_x = H / float(c_rows * cell_h), W / float(c_cols * cell_w)
+        for slot, idx in enumerate(frame_list):
+            sr, sc = divmod(slot, c_cols)
+            c1x = sample_cell_1x(raw_arr, fg_hi, sr, sc, cell_w, cell_h, step_y, step_x)
+            recovered[idx] = clean_cell_1x(c1x, min_blob=8)
+
+    if args.dry_run:
+        return
+
+    pal = extract_palette(list(recovered.values()), n_colors=args.colors)
+    if pal is not None and args.colors > 0:
+        recovered = quantize_to_palette(recovered, pal)
+
+    for aname in indexed_actions:
+        frames = actions_catalog[aname]["frames"]
+        strip = Image.new("RGBA", (len(frames) * cell_w, cell_h), (0, 0, 0, 0))
+        for i, idx in enumerate(frames):
+            strip.paste(Image.fromarray(recovered[idx], "RGBA"), (i * cell_w, 0))
+        strip.save(os.path.join(strips_dir, f"{aname}.png"))
+
+    print(f"[done] Converted {len(indexed_actions)} actions into {strips_dir}", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# Main Argument Parser
+# ---------------------------------------------------------------------------
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Mannequin Sprite Library & New-Action Generator CLI.")
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    # list
+    p_list = sub.add_parser("list", help="List bundled mannequin actions, groups, and aliases (offline)")
+    p_list.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
+
+    # pack (offline!)
+    p_pack = sub.add_parser("pack", help="Export selected actions as 1xN strips and assemble a complete sprite sheet (offline, 0 libtv calls)")
+    p_pack.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
+    p_pack.add_argument("--actions", default="all", help="Comma-separated action/group names or 'all'")
+    p_pack.add_argument("--sheet-layout", default="compact", choices=["compact", "rows", "grid"], help="Combined sheet layout: compact (default, tightest near-square), rows (1 row per action), grid (fixed --sheet-cols)")
+    p_pack.add_argument("--sheet-cols", type=int, default=0, help="Override column count for compact/grid layout (0 = auto near-square for compact, 6 for grid)")
+    p_pack.add_argument("--color-code", action="store_true", default=False, help="Tint each action with a distinct color and record color_tag in JSON (default: off)")
+    p_pack.add_argument("--gif", action="store_true", help="Also render looping animated preview GIF per selected action")
+    p_pack.add_argument("--no-export-json", dest="export_json", action="store_false", default=True, help="Disable exporting <name>_sheet.json metadata file (enabled by default)")
+    p_pack.add_argument("--name", default="", help="Output file stem")
+    p_pack.add_argument("--out-dir", required=True, help="Output directory")
+
+    # new-action (calls libtv General Image 3 -> staging strip + GIF!)
+    p_new = sub.add_parser("new-action", help="Generate a NEW mannequin action via libtv General Image 3 -> strip PNG + preview GIF for review")
+    p_new.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
+    p_new.add_argument("--name", required=True, help="New action key (snake_case, e.g. cast_spell)")
+    p_new.add_argument("--label", default="", help="Chinese/display label (e.g. 施法咏唱)")
+    p_new.add_argument("--frames", type=int, default=6, help="Number of frames for the new action (default: 6)")
+    p_new.add_argument("--fps", type=int, default=8, help="Preview GIF & playback FPS (default: 8)")
+    p_new.add_argument("--desc", required=True, help="Detailed frame-by-frame motion description")
+    p_new.add_argument("--facing", default="left", choices=["front", "left", "right", "back", "auto"], help="Character facing direction (default: left)")
+    p_new.add_argument("--ref-action", default="idle_breath", help="Bundled action strip used as mannequin style reference (default: idle_breath)")
+    p_new.add_argument("--pose-ref", default="", help="Optional motion/pose reference image path (passed alongside mannequin style ref)")
+    p_new.add_argument("--grid", default="", help="Optional explicit grid CxR (e.g. 6x4 for 6-frame row-aligned cycles)")
+    p_new.add_argument("--split", default="", help="Auto-split generated frames into multiple staged actions: 'name:frames:fps:label:cat:angle,...'")
+    p_new.add_argument("--style", default="smooth", choices=list(STYLE_PROMPTS.keys()), help="Mannequin style (default: smooth)")
+    p_new.add_argument("--resolution", default="2K", choices=["1K", "2K", "4K"], help="General Image 3 resolution (default: 2K)")
+    p_new.add_argument("--thinking", default="HIGH", choices=["MINIMAL", "MEDIUM", "HIGH"], help="General Image 3 thinking level (default: HIGH)")
+    p_new.add_argument("--group", default="精灵图转素体小人-General3", help="LibTV canvas group name")
+    p_new.add_argument("--white-thresh", type=int, default=232, help="Background flood-fill threshold")
+    p_new.add_argument("--max-snap", type=int, default=4, help="Foot-Y / center-X anchor snap clamp in px (0 disables)")
+    p_new.add_argument("--no-match-palette", action="store_true", help="Do not quantize new action to bundled mannequin palette")
+    p_new.add_argument("--repostprocess", action="store_true", help="Re-run 1x recovery & GIF export from existing <name>_raw.png")
+    p_new.add_argument("--dry-run", action="store_true", help="Build ref plate & print prompt without calling libtv")
+    p_new.add_argument("--out-dir", required=True, help="Staging output directory for user review")
+
+    # commit-action
+    p_commit = sub.add_parser("commit-action", help="Promote an approved staged action into resources/<preset>/strips/ & preset JSON")
+    p_commit.add_argument("--staging", required=True, help="Staging directory produced by new-action")
+    p_commit.add_argument("--preset", default="", help="Override preset name")
+    p_commit.add_argument("--name", default="", help="Override action key name")
+    p_commit.add_argument("--label", default="", help="Override display label")
+    p_commit.add_argument("--fps", type=int, default=0, help="Override FPS")
+    p_commit.add_argument("--category", default="", help="Strip subfolder category (e.g. idle, walk, run, attack, hurt, downed, combat, emote)")
+    p_commit.add_argument("--angle", default="", help="Direction angle tag (0=front, 45=front-diag, 90=side, 135=back-diag, 180=back)")
+    p_commit.add_argument("--group", default="", help="Optional preset group to add this action to (e.g. combat)")
+
+    # unpack (reverse-slice finished sheet -> 1x strips + preview GIFs)
+    p_unpack = sub.add_parser("unpack", help="Reverse-slice a finished character sprite sheet using *_sheet.json into 1x RGBA strips + preview GIFs")
+    p_unpack.add_argument("image", help="Path to finished character sprite sheet PNG (1x or high-res AI output)")
+    p_unpack.add_argument("--spec", default="", help="Path to *_sheet.json (auto-discovered in image folder if omitted)")
+    p_unpack.add_argument("--out-dir", default="", help="Output directory (default: <image_dir>/<image_stem>_unpacked)")
+    p_unpack.add_argument("--gif-scale", type=int, default=4, help="Nearest-neighbor GIF preview scale (default: 4)")
+    p_unpack.add_argument("--gif-bg", default="light", choices=["light", "dark"], help="GIF preview background (default: light)")
+    p_unpack.add_argument("--white-thresh", type=int, default=232, help="Background flood-fill threshold when image has no native alpha")
+    p_unpack.add_argument("--min-blob", type=int, default=6, help="Minimum connected pixel count to keep during 1x cleanup (default: 6)")
+
+    # convert-sheet (admin/batch)
+    p_conv = sub.add_parser("convert-sheet", help="Batch-convert a character sprite sheet to mannequin strips via libtv General Image 3")
+    p_conv.add_argument("--preset", default="64px_3h", help="Preset name")
+    p_conv.add_argument("--src", default="", help="Source character sprite sheet path")
+    p_conv.add_argument("--actions", default="all", help="Actions/groups to convert")
+    p_conv.add_argument("--max-per-chunk", type=int, default=36, help="Max cells per chunk (default: 36)")
+    p_conv.add_argument("--style", default="smooth", choices=list(STYLE_PROMPTS.keys()))
+    p_conv.add_argument("--resolution", default="2K", choices=["1K", "2K", "4K"])
+    p_conv.add_argument("--thinking", default="HIGH", choices=["MINIMAL", "MEDIUM", "HIGH"])
+    p_conv.add_argument("--group", default="精灵图转素体小人-General3")
+    p_conv.add_argument("--white-thresh", type=int, default=232)
+    p_conv.add_argument("--colors", type=int, default=24)
+    p_conv.add_argument("--no-normalize-scale", action="store_true")
+    p_conv.add_argument("--dry-run", action="store_true")
+    p_conv.add_argument("--out-dir", required=True)
+
+    args = ap.parse_args()
+    if args.command == "list":
+        cmd_list(args)
+    elif args.command == "pack":
+        cmd_pack(args)
+    elif args.command == "new-action":
+        cmd_new_action(args)
+    elif args.command == "commit-action":
+        cmd_commit_action(args)
+    elif args.command == "unpack":
+        cmd_unpack(args)
+    elif args.command == "convert-sheet":
+        cmd_convert_sheet(args)
+
+
+if __name__ == "__main__":
+    main()

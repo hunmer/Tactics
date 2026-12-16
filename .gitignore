@@ -58,3 +58,4 @@ __pycache__/
 /game-archive/server_data/
 /game-archive/game_data/assets/blobs/
 /tools/weapon_equip/review*/
+gen/

@@ -1,0 +1,122 @@
+---
+name: sprite-to-mannequin
+description: >-
+  SFW pixel-art mannequin (素体小人，不漏点) action library, sprite-sheet packer, and new-action
+  generator powered by libtv CLI General Image 3 (nebula-3). Ships with the 64px 3-head-tall
+  (`64px_3h`) preset containing 34 pre-generated, height-normalized 1-row x N-col mannequin action
+  strips (144 frames covering Octopath 72-frame, diagonal SE/NE, 16-frame combat attack, and
+  jump_slash) in resources/64px_3h/strips/. Daily multi-action sprite-sheet packing (`pack`) runs
+  completely offline with zero API calls; `libtv` General Image 3 is invoked ONLY when adding a
+  brand-new action (`new-action`), which generates a staged 1xN strip PNG + looping animated
+  preview GIF for user review before optionally committing (`commit-action`) into the preset library.
+---
+
+# Mannequin Sprite Library & New-Action Generator (`sprite-to-mannequin`)
+
+This skill bundles a ready-to-use **`64px_3h`（64px 格、3头身，身高 ~37px / 头高 12px）34-action SFW pixel-art mannequin library** in `resources/64px_3h/strips/` and separates **offline sprite-sheet packing** from **on-demand new-action generation**:
+
+1. **`list`** *(offline)* — Inspect all bundled actions, groups, aliases, and frame counts.
+2. **`pack`** *(offline, 0 `libtv` calls)* — Pick any multiple actions/groups, export their 1-row × N-col strips, and assemble a complete combined sprite sheet + manifest (+ optional preview GIFs).
+3. **`new-action`** *(calls `libtv` General Image 3)* — When the user wants a **new action** not yet in the preset library, generates it referencing the bundled mannequin style, recovers crisp 1× RGBA pixel art matching the mannequin palette & baseline, and outputs **strip PNG + looping preview GIFs (light & dark)** into a staging folder for user review. **Does not modify the preset yet.**
+4. **`commit-action`** *(offline)* — After the user reviews the strip PNG + preview GIF and confirms satisfaction, copies the strip into `resources/64px_3h/strips/<name>.png` and registers it in `presets/64px_3h.json` so it becomes permanently selectable in `pack`.
+5. **`unpack`** *(offline)* — Reverse-slices a finished character sprite sheet (1× or high-res AI-generated PNG) using its companion `*_sheet.json` (auto-discovered in the same folder) into a crisp 1× RGBA sheet, per-action 1-row × N-col `strips/<action>.png`, and looping `gifs/<action>.gif` previews.
+6. **`convert-sheet`** *(calls `libtv` General Image 3)* — Batch-converts a brand-new character sprite sheet into mannequin strips in exact-ratio chunks (default up to 36 cells = `6×6` `1:1`).
+
+---
+
+## Bundled Resources (`resources/64px_3h/`)
+
+Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64×64` cell, 3头身).
+
+- `resources/source/64px_3h_ref.webp`: Original `384×1600` (`6×25`, `64×64`/cell) reference sheet.
+- `resources/64px_3h/strips/<category>/<action>-<angle>.png`: **36 named 1-row × N-col horizontal mannequin strips** organized by action folder and facing angle (`0`=front, `45`=front-diagonal, `90`=side, `135`=back-diagonal, `180`=back):
+  - `idle/`: `idle-0.png`, `idle-45.png`, `idle-45-breath.png`, `idle-135.png`, `idle-180.png`
+  - `walk/`: `walk-0.png`, `walk-90.png`, `walk-180.png`
+  - `run/`: `run-0.png`, `run-45.png`, `run-90.png`, `run-135.png`, `run-180.png`
+  - `attack/`: `attack-45.png`, `attack-90.png`, `jump_slash-90.png`
+  - `hurt/`: `hurt-45.png`, `hurt-90.png`, `hurt-135.png`
+  - `downed/`: `downed-45.png`, `downed-90.png`, `downed-135.png`
+  - `combat/`: `guard-90.png`, `ready-90.png`, `crouch-90.png`, `battle_jump-90.png`, `battle_dash-90.png`
+  - `emote/`: `victory-0.png`, `cheer_jump-0.png`, `stretch-0.png`, `pose-45.png`, `sit-45.png`, `fall_sit-90.png`, `shrug-0.png`, `wave-0.png`, `gesture-45.png`
+- `resources/64px_3h/64px_3h_mannequin_sheet.png`: Full 34-row combined action sheet (`1024×2176`).
+- `resources/64px_3h/64px_3h_mannequin_full_6x25.png`: Original `6×25` layout mannequin sheet (`384×1600`).
+- `resources/64px_3h/64px_3h_mannequin_manifest.json`: Full coordinate manifest.
+
+---
+
+## Usage
+
+### 1. List Available Actions & Groups
+
+```bash
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py list
+```
+
+### 2. Pack Multiple Actions into Strips + Complete Sprite Sheet (Offline, 0 `libtv` Calls)
+
+```bash
+# Pick specific actions or groups (e.g. movement + attack + jump_slash + hurt + downed):
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
+  --actions movement,attack,jump_slash,hurt,downed \
+  --gif \
+  --out-dir gen/mannequin/my_pack
+
+# Or pack the full Octopath 72-frame set (24 actions):
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
+  --actions octopath72 \
+  --out-dir gen/mannequin/octopath72_pack
+```
+
+Outputs:
+- `strips/<action>.png` (1-row × N-col strip per unique action)
+- `64px_3h_mannequin_sheet.png` (complete combined sprite sheet; `--sheet-layout compact` is default for tightest near-square packing with zero wasted rows; also supports `rows` and `grid` + `--sheet-cols`)
+- `64px_3h_mannequin_sheet.json` (JSON spec exported **by default**, disable via `--no-export-json`; contains sheet geometry, `ai_prompt_guide`, `rows_layout`, and every requested action's `label`, `start_row/start_col`, `end_row/end_col`, `frames`, `frames_csv`, `fps`, `strip_path`, plus `color_tag` when `--color-code` is enabled)
+- `64px_3h_mannequin_prompt.txt` (ready-to-paste 1-based `(row, col)` + color-tag + back-facing prompt guide for downstream image-to-image sprite transfer)
+- Optional `--color-code` *(default: off)*: tints each distinct action's mannequin with a high-contrast color (preserving 1px dark outlines & shading) and records `color_tag` (`name`, `label`, `hex`) in `_sheet.json` so AI models never confuse adjacent actions on compact sheets.
+- `64px_3h_mannequin_qa_light.png` & `64px_3h_mannequin_qa_dark.png`
+- `gifs/<action>.gif` (when `--gif` is passed)
+
+### 3. Add a New Action via `libtv` General Image 3 (Stage + Preview GIF for User Review)
+
+Only invoke `libtv` when the user needs an action that does not exist yet (use `--max-snap 0` for jumping/airborne actions so jump arcs are preserved):
+
+```bash
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py new-action \
+  --name cast_spell \
+  --label "施法咏唱" \
+  --frames 6 \
+  --fps 8 \
+  --facing left \
+  --desc "朝左斜45度双手施法：第1-2帧双手抬起蓄力，第3-4帧双手向前推出释放，第5-6帧手臂收回站稳，纯素体动作无任何光效" \
+  --out-dir gen/mannequin/staging/cast_spell
+```
+
+Outputs in staging (preset is **NOT** modified yet):
+- `cast_spell.png` (1-row × 6-col native `384×64` RGBA strip)
+- `cast_spell_preview.gif` & `cast_spell_preview_dark.gif` (4× nearest-neighbor looping animation GIF at target FPS)
+- `cast_spell_qa_light.png` & `cast_spell_qa_dark.png`
+
+### 4. Commit Approved Action into Skill Preset Library
+
+```bash
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py commit-action \
+  --staging gen/mannequin/staging/cast_spell \
+  --group combat
+```
+
+Copies `cast_spell.png` into `resources/64px_3h/strips/cast_spell.png` and registers `cast_spell` in `presets/64px_3h.json`.
+
+---
+
+## Built-In Action Groups & Presets (`64px_3h`)
+
+| Group | Included Actions | Total Frames |
+| --- | --- | ---: |
+| `all` | All 34 actions (144 frames + any future committed actions) | 144+ |
+| `octopath72` | Rows 0–12 (`hurt`..`walk_up`, 24 actions, exact Octopath 72-frame layout) | 72 |
+| `movement` | `idle_breath`, `walk_down/left/up`, `run_down/left/up` | 42 |
+| `diagonal` | `diag_se_{idle,run,hurt,downed}` + `diag_ne_{idle,run,hurt,downed}` | 50 |
+| `combat` | `idle_breath`, `attack_left`, `attack`, `jump_slash`, `hurt`, `guard`, `ready`, `crouch`, `downed`, `victory`, `battle_jump`, `battle_dash` | 42 |
+| `core` | `idle` (`walk_down`), `run_down`, `attack`, `hurt`, `downed` | 30 |
+
+Aliases: `idle` → `walk_down`, `run` → `run_down`, `idle_down` → `walk_down`, `idle_left` → `idle_breath`, `idle_up` → `stand_back`.

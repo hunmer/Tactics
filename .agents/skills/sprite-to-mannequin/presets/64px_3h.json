@@ -1,0 +1,549 @@
+{
+  "preset_id": "64px_3h",
+  "name": "64px_3h",
+  "label": "64px 3头身素体",
+  "default_src": "resources/source/64px_3h_ref.webp",
+  "bundled_cache": "resources/64px_3h",
+  "grid": {
+    "cell_width": 64,
+    "cell_height": 64,
+    "cols": 6,
+    "rows": 25
+  },
+  "groups": {
+    "core": [
+      "idle",
+      "run_down",
+      "attack",
+      "hurt",
+      "downed"
+    ],
+    "octopath72": [
+      "hurt",
+      "guard",
+      "ready",
+      "crouch",
+      "downed",
+      "victory",
+      "attack_left",
+      "stand_front",
+      "stand_back",
+      "battle_jump",
+      "battle_dash",
+      "pose_left",
+      "sit",
+      "fall_sit",
+      "shrug",
+      "wave",
+      "idle_breath",
+      "gesture",
+      "run_down",
+      "run_left",
+      "run_up",
+      "walk_down",
+      "walk_left",
+      "walk_up"
+    ],
+    "movement": [
+      "idle_breath",
+      "walk_down",
+      "walk_left",
+      "walk_up",
+      "run_down",
+      "run_left",
+      "run_up"
+    ],
+    "diagonal": [
+      "diag_se_idle",
+      "diag_se_run",
+      "diag_se_hurt",
+      "diag_se_downed",
+      "diag_ne_idle",
+      "diag_ne_run",
+      "diag_ne_hurt",
+      "diag_ne_downed"
+    ],
+    "combat": [
+      "idle_breath",
+      "attack_left",
+      "attack",
+      "hurt",
+      "guard",
+      "ready",
+      "crouch",
+      "downed",
+      "victory",
+      "battle_jump",
+      "battle_dash",
+      "jump_slash"
+    ],
+    "editor15": [
+      "idle",
+      "run",
+      "attack",
+      "hurt",
+      "downed",
+      "idle_down",
+      "idle_left",
+      "idle_up",
+      "walk",
+      "walk_down",
+      "walk_left",
+      "walk_up",
+      "run_down",
+      "run_left",
+      "run_up"
+    ]
+  },
+  "actions": {
+    "hurt": {
+      "label": "受击",
+      "frames": [
+        0
+      ],
+      "fps": 8,
+      "strip": "hurt/hurt-90.png"
+    },
+    "guard": {
+      "label": "防御格挡",
+      "frames": [
+        1
+      ],
+      "fps": 8,
+      "strip": "combat/guard-90.png"
+    },
+    "ready": {
+      "label": "蓄力戒备",
+      "frames": [
+        2
+      ],
+      "fps": 8,
+      "strip": "combat/ready-90.png"
+    },
+    "crouch": {
+      "label": "低姿跪蹲",
+      "frames": [
+        3
+      ],
+      "fps": 8,
+      "strip": "combat/crouch-90.png"
+    },
+    "downed": {
+      "label": "倒地/侧立抱胸",
+      "frames": [
+        4
+      ],
+      "fps": 8,
+      "strip": "downed/downed-90.png"
+    },
+    "victory": {
+      "label": "欢呼胜利",
+      "frames": [
+        5
+      ],
+      "fps": 8,
+      "strip": "emote/victory-0.png"
+    },
+    "attack_left": {
+      "label": "朝左徒手攻击连招",
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 12,
+      "strip": "attack/attack-90.png"
+    },
+    "stand_front": {
+      "label": "正面站立表情",
+      "frames": [
+        12,
+        13,
+        14
+      ],
+      "fps": 6,
+      "strip": "idle/idle-0.png"
+    },
+    "stand_back": {
+      "label": "背面站立",
+      "frames": [
+        15
+      ],
+      "fps": 6,
+      "back": true,
+      "strip": "idle/idle-180.png"
+    },
+    "battle_jump": {
+      "label": "跳跃格斗起势",
+      "frames": [
+        16
+      ],
+      "fps": 8,
+      "strip": "combat/battle_jump-90.png"
+    },
+    "battle_dash": {
+      "label": "战斗奔跑冲刺",
+      "frames": [
+        17
+      ],
+      "fps": 10,
+      "strip": "combat/battle_dash-90.png"
+    },
+    "pose_left": {
+      "label": "朝左斜45度站姿",
+      "frames": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "fps": 6,
+      "strip": "emote/pose-45.png"
+    },
+    "sit": {
+      "label": "端坐",
+      "frames": [
+        23
+      ],
+      "fps": 6,
+      "strip": "emote/sit-45.png"
+    },
+    "fall_sit": {
+      "label": "跌坐地上",
+      "frames": [
+        24
+      ],
+      "fps": 8,
+      "strip": "emote/fall_sit-90.png"
+    },
+    "shrug": {
+      "label": "耸肩疑惑",
+      "frames": [
+        25
+      ],
+      "fps": 8,
+      "strip": "emote/shrug-0.png"
+    },
+    "wave": {
+      "label": "挥手打招呼",
+      "frames": [
+        26
+      ],
+      "fps": 8,
+      "strip": "emote/wave-0.png"
+    },
+    "idle_breath": {
+      "label": "呼吸待机循环",
+      "frames": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "fps": 8,
+      "strip": "idle/idle-45-breath.png"
+    },
+    "gesture": {
+      "label": "思考与敬礼手势",
+      "frames": [
+        36,
+        37,
+        38
+      ],
+      "fps": 6,
+      "strip": "emote/gesture-45.png"
+    },
+    "run_down": {
+      "label": "奔跑·正面",
+      "frames": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "fps": 10,
+      "strip": "run/run-0.png"
+    },
+    "run_left": {
+      "label": "奔跑·侧面",
+      "frames": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "fps": 10,
+      "strip": "run/run-90.png"
+    },
+    "run_up": {
+      "label": "奔跑·背面",
+      "frames": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "fps": 10,
+      "back": true,
+      "strip": "run/run-180.png"
+    },
+    "walk_down": {
+      "label": "步行·正面(编辑器待机)",
+      "frames": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "fps": 8,
+      "strip": "walk/walk-0.png"
+    },
+    "walk_left": {
+      "label": "步行·侧面",
+      "frames": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "fps": 8,
+      "strip": "walk/walk-90.png"
+    },
+    "walk_up": {
+      "label": "步行·背面",
+      "frames": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "fps": 8,
+      "back": true,
+      "strip": "walk/walk-180.png"
+    },
+    "diag_se_idle": {
+      "label": "斜右下待机",
+      "frames": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "fps": 6,
+      "strip": "idle/idle-45.png"
+    },
+    "diag_se_run": {
+      "label": "斜右下奔跑",
+      "frames": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "fps": 10,
+      "strip": "run/run-45.png"
+    },
+    "diag_se_hurt": {
+      "label": "斜右下受击",
+      "frames": [
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "fps": 30,
+      "strip": "hurt/hurt-45.png"
+    },
+    "diag_se_downed": {
+      "label": "斜右下倒地",
+      "frames": [
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102
+      ],
+      "fps": 24,
+      "strip": "downed/downed-45.png"
+    },
+    "diag_ne_idle": {
+      "label": "斜右上待机(背面)",
+      "frames": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "fps": 6,
+      "back": true,
+      "strip": "idle/idle-135.png"
+    },
+    "diag_ne_run": {
+      "label": "斜右上奔跑(背面)",
+      "frames": [
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "fps": 10,
+      "back": true,
+      "strip": "run/run-135.png"
+    },
+    "diag_ne_hurt": {
+      "label": "斜右上受击(背面)",
+      "frames": [
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "fps": 30,
+      "back": true,
+      "strip": "hurt/hurt-135.png"
+    },
+    "diag_ne_downed": {
+      "label": "斜右上倒地(背面)",
+      "frames": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "fps": 24,
+      "back": true,
+      "strip": "downed/downed-135.png"
+    },
+    "attack": {
+      "label": "战斗攻击",
+      "frames": [
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147
+      ],
+      "fps": 24,
+      "strip": "attack/attack-45.png"
+    },
+    "jump_slash": {
+      "label": "跳跃斩击",
+      "frame_count": 6,
+      "fps": 10,
+      "custom": true,
+      "strip": "attack/jump_slash-90.png"
+    },
+    "cheer_jump": {
+      "label": "欢呼跳跃",
+      "frame_count": 6,
+      "fps": 10,
+      "custom": true,
+      "strip": "emote/cheer_jump-0.png"
+    },
+    "stretch": {
+      "label": "伸懒腰",
+      "frame_count": 6,
+      "fps": 6,
+      "custom": true,
+      "strip": "emote/stretch-0.png"
+    }
+  },
+  "aliases": {
+    "idle": "idle_breath",
+    "run": "run_down",
+    "walk": "walk_down",
+    "idle_down": "stand_front",
+    "idle_left": "idle_breath",
+    "idle_up": "stand_back",
+    "idle-0": "stand_front",
+    "idle-45": "diag_se_idle",
+    "idle-45-breath": "idle_breath",
+    "idle-135": "diag_ne_idle",
+    "idle-180": "stand_back",
+    "walk-0": "walk_down",
+    "walk-90": "walk_left",
+    "walk-180": "walk_up",
+    "run-0": "run_down",
+    "run-45": "diag_se_run",
+    "run-90": "run_left",
+    "run-135": "diag_ne_run",
+    "run-180": "run_up",
+    "attack-45": "attack",
+    "attack-90": "attack_left",
+    "jump_slash-90": "jump_slash",
+    "hurt-45": "diag_se_hurt",
+    "hurt-90": "hurt",
+    "hurt-135": "diag_ne_hurt",
+    "downed-45": "diag_se_downed",
+    "downed-90": "downed",
+    "downed-135": "diag_ne_downed",
+    "guard-90": "guard",
+    "ready-90": "ready",
+    "crouch-90": "crouch",
+    "battle_jump-90": "battle_jump",
+    "battle_dash-90": "battle_dash",
+    "victory-0": "victory",
+    "cheer_jump-0": "cheer_jump",
+    "stretch-0": "stretch",
+    "pose-45": "pose_left",
+    "sit-45": "sit",
+    "fall_sit-90": "fall_sit",
+    "shrug-0": "shrug",
+    "wave-0": "wave",
+    "gesture-45": "gesture"
+  },
+  "alias_labels": {
+    "idle": "待机",
+    "run": "奔跑",
+    "walk": "步行",
+    "idle_down": "待机·正面",
+    "idle_left": "待机·侧面",
+    "idle_up": "待机·背面"
+  }
+}
