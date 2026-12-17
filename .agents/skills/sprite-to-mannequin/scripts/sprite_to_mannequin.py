@@ -206,10 +206,46 @@ def resolve_strip_path(strips_dir: str, action_key: str, ainfo: dict[str, Any]) 
     return os.path.join(strips_dir, f"{action_key}.png")
 
 
+def list_available_skeletons() -> list[dict[str, Any]]:
+    """Scan presets/*.json and return sorted metadata for all registered mannequin skeletons."""
+    items: list[dict[str, Any]] = []
+    if not os.path.isdir(PRESETS_DIR):
+        return items
+    for fn in sorted(os.listdir(PRESETS_DIR)):
+        if not fn.endswith(".json"):
+            continue
+        pid = fn[:-5]
+        ppath = os.path.join(PRESETS_DIR, fn)
+        try:
+            with open(ppath, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception:
+            continue
+        grid = data.get("grid") or {}
+        actions = data.get("actions") or {}
+        bundled_cache = data.get("bundled_cache", f"resources/{pid}")
+        strips_dir = os.path.join(resolve_skill_path(bundled_cache), "strips")
+        ok_count = sum(1 for k, v in actions.items() if os.path.exists(resolve_strip_path(strips_dir, k, v)))
+        items.append({
+            "id": data.get("preset_id") or pid,
+            "file": fn,
+            "label": data.get("label", pid),
+            "cell": f"{grid.get('cell_width', 64)}x{grid.get('cell_height', 64)}",
+            "actions_total": len(actions),
+            "actions_ok": ok_count,
+            "bundled_cache": bundled_cache,
+            "style_desc": data.get("style_desc", ""),
+        })
+    return items
+
+
 def load_preset(preset_name: str) -> tuple[str, dict[str, Any]]:
     preset_path = os.path.join(PRESETS_DIR, f"{preset_name}.json")
     if not os.path.exists(preset_path):
-        raise FileNotFoundError(f"Preset not found: {preset_path}")
+        avail = [s["id"] for s in list_available_skeletons()]
+        raise FileNotFoundError(
+            f"Skeleton/preset not found: '{preset_name}' ({preset_path}). Available skeletons: {avail}"
+        )
     with open(preset_path, "r", encoding="utf-8") as f:
         return preset_path, json.load(f)
 
@@ -793,12 +829,27 @@ def generate_via_libtv(
 # Subcommand 1: list
 # ---------------------------------------------------------------------------
 
+def cmd_skeletons(_args: argparse.Namespace) -> None:
+    skels = list_available_skeletons()
+    print(f"Available Skeletons / Presets ({len(skels)}):")
+    for s in skels:
+        print(
+            f"  {s['id']:16s} | {s['cell']:7s} | {s['actions_ok']:2d}/{s['actions_total']:2d} actions | "
+            f"{s['bundled_cache']:26s} | {s['label']}"
+        )
+
+
 def cmd_list(args: argparse.Namespace) -> None:
+    skels = list_available_skeletons()
+    if getattr(args, "all_skeletons", False):
+        cmd_skeletons(args)
+        return
     _, preset = load_preset(args.preset)
     actions = preset.get("actions", {})
     aliases = preset.get("aliases", {})
     groups = preset.get("groups", {})
-    strips_dir = os.path.join(resolve_skill_path(preset.get("bundled_cache", f"resources/{args.preset}")), "strips")
+    bundled_cache = preset.get("bundled_cache", f"resources/{args.preset}")
+    strips_dir = os.path.join(resolve_skill_path(bundled_cache), "strips")
 
     # Group actions by strip subfolder for clean readability
     by_cat: dict[str, list[tuple[str, dict[str, Any], str]]] = {}
@@ -807,7 +858,9 @@ def cmd_list(args: argparse.Namespace) -> None:
         cat = rel.split("/", 1)[0] if "/" in rel else "misc"
         by_cat.setdefault(cat, []).append((k, v, rel))
 
-    print(f"Preset: {args.preset} | Actions ({len(actions)}):")
+    skel_ids = ", ".join(s["id"] for s in skels)
+    print(f"Available Skeletons: [{skel_ids}]  (switch via --skeleton <id>)")
+    print(f"Skeleton: {args.preset} ({preset.get('label', args.preset)}) | Storage: {bundled_cache}/strips | Actions ({len(actions)}):")
     for cat in sorted(by_cat.keys()):
         print(f"\n  [{cat}/]")
         for k, v, rel in by_cat[cat]:
@@ -1081,6 +1134,7 @@ def cmd_pack(args: argparse.Namespace) -> None:
         )
         spec = {
             "name": out_name,
+            "skeleton": args.preset,
             "preset": args.preset,
             "image": os.path.basename(sheet_path),
             **({"guided_image": os.path.basename(guided_path)} if guided_path else {}),
@@ -1123,8 +1177,9 @@ def build_new_action_prompt(
     facing: str,
     style: str,
     has_pose_ref: bool = False,
+    skeleton_style_desc: str = "",
 ) -> str:
-    style_text = STYLE_PROMPTS.get(style, STYLE_PROMPTS["smooth"])
+    style_text = skeleton_style_desc if (style == "semantic" and skeleton_style_desc) else STYLE_PROMPTS.get(style, STYLE_PROMPTS["semantic"])
     empty_cnt = cols * rows - n_frames
     empty_rule = (
         f"网格末尾最后 {empty_cnt} 个空白格必须保持 100% 纯白留空，严禁画多余人物。"
@@ -1144,20 +1199,37 @@ def build_new_action_prompt(
         if has_pose_ref
         else ""
     )
+    if style == "semantic":
+        outline_rule = (
+            "1px 亮红色 #E60000 闭合外描边 + 暗红色 #962323 内部线，整颗光滑圆头全为天蓝色 #66B8FF，严禁画亮黄色脸部和眼睛"
+            if facing == "back"
+            else "1px 纯黑色 #000000 闭合外描边 + 深灰 #414141 内部线，亮黄色 #FFE680 脸部带清晰纯黑像素双眼（严禁红边）"
+        )
+        body_rule = (
+            f"- 严格沿用 {{{{REF_NODE}}}} 的骨架比例、人物身高、头部直径、四肢粗细与 6 色语义平涂色块"
+            f"（天蓝头 #66B8FF、亮黄脸 #FFE680、薄荷绿上躯干与双臂 #70D888、粉红双手 #FF77CC、薰衣草紫骨盆双腿 #C288FF、钴蓝双脚 #3D62D6），"
+            f"绝对不漏点、无毛发、无衣服、无盔甲、无武器、无多余光效或粒子。\n"
+            f"- 描边规范：{outline_rule}。"
+        )
+    else:
+        body_rule = (
+            "- 人物身高、头部直径、四肢粗细、浅暖灰米色皮肤、浅灰无袖背心与平角短裤必须与 {{REF_NODE}} 完全一致，绝对不漏点、无毛发、无盔甲、无武器、无多余光效或粒子。\n"
+            "- 硬边低分辨率像素画，清晰 1px 深炭黑色闭合外轮廓（#1C1C28）。"
+        )
 
     return (
-        f"参考 {{{{REF_NODE}}}} 中的【{style_text}】像素画风、头身比、身高、肤色配色、浅灰背心与平角短裤、以及 1px 深炭黑色描边（#1C1C28），"
+        f"参考 {{{{REF_NODE}}}} 中的【{style_text}】像素画风、骨架头身比、身高与像素颗粒大小，"
         f"全新绘制一组 {cols}列×{rows}行 隐形等距网格的 {n_frames} 帧连续动作序列精灵表（动作名：{action_name} / {label}）。\n"
         f"{pose_rule}"
         f"【新动作内容（共 {n_frames} 帧，按从左到右、从上到下顺序连续播放）】\n"
         f"- {desc}\n"
         f"- 朝向约束：{facing_rule}。\n"
-        "【与参考素体 100% 统一】\n"
-        "- 人物身高、头部直径、四肢粗细、浅暖灰米色皮肤、浅灰无袖背心与平角短裤必须与 {{REF_NODE}} 完全一致，绝对不漏点、无毛发、无盔甲、无武器、无多余光效或粒子。\n"
+        "【与参考素体骨架 100% 统一】\n"
+        f"{body_rule}\n"
         "- 每一帧人物居中对齐在各自隐形网格内，脚底基线高度前后帧严格一致（除非跳跃/倒地），四周保留充足纯白留白。\n"
         f"- {empty_rule}\n"
         "【硬边复古像素与纯净背景】\n"
-        "- 硬边低分辨率像素画，清晰 1px 深炭黑色闭合外轮廓，无抗锯齿模糊、无地面阴影。\n"
+        "- 纯平填色无渐变、无抗锯齿模糊、无地面阴影。\n"
         "- 100% 均匀纯白色背景（#FFFFFF），严禁画网格线、边框、数字编号或文字。"
     )
 
@@ -1171,7 +1243,8 @@ def cmd_new_action(args: argparse.Namespace) -> None:
 
     # Build a crisp 4x style-reference plate from bundled mannequin strip(s) (supports comma-separated multi-row refs like 'walk-0,walk-180')
     aliases = preset.get("aliases") or {}
-    ref_tokens = [t.strip() for t in args.ref_action.split(",") if t.strip()]
+    ref_action_arg = args.ref_action or preset.get("default_ref_action") or next(iter((preset.get("actions") or {}).keys()), "idle_breath")
+    ref_tokens = [t.strip() for t in ref_action_arg.split(",") if t.strip()]
     ref_strips_cells: list[list[np.ndarray]] = []
     ref_cells: list[np.ndarray] = []
     for tok in ref_tokens:
@@ -1226,6 +1299,7 @@ def cmd_new_action(args: argparse.Namespace) -> None:
     prompt = build_new_action_prompt(
         args.name, label, args.desc, args.frames, cols, rows, args.facing, args.style,
         has_pose_ref=bool(args.pose_ref),
+        skeleton_style_desc=str(preset.get("style_desc") or ""),
     )
 
     if args.dry_run:
@@ -1309,6 +1383,7 @@ def cmd_new_action(args: argparse.Namespace) -> None:
             s_meta = {
                 "name": sname,
                 "label": slabel,
+                "skeleton": args.preset,
                 "preset": args.preset,
                 "frame_count": sframes,
                 "fps": sfps,
@@ -1350,6 +1425,7 @@ def cmd_new_action(args: argparse.Namespace) -> None:
     staging_meta = {
         "name": args.name,
         "label": label,
+        "skeleton": args.preset,
         "preset": args.preset,
         "frame_count": args.frames,
         "fps": args.fps,
@@ -1392,7 +1468,7 @@ def cmd_commit_action(args: argparse.Namespace) -> None:
         meta = json.load(f)
 
     action_name = args.name or meta["name"]
-    preset_name = args.preset or meta.get("preset", "64px_3h")
+    preset_name = args.preset or meta.get("skeleton") or meta.get("preset", "64px_3h")
     preset_path, preset = load_preset(preset_name)
 
     src_strip = os.path.join(args.staging, meta["strip_file"])
@@ -1812,23 +1888,33 @@ def build_migration_prompt(meta: dict[str, Any]) -> str:
 
 
 def cmd_migrate_actions(args: argparse.Namespace) -> None:
-    _, preset = load_preset(args.preset)
+    preset_path, preset = load_preset(args.preset)
     grid = preset["grid"]
     cell_w, cell_h = int(grid["cell_width"]), int(grid["cell_height"])
-    actions_catalog = preset["actions"]
-    action_aliases = preset.get("aliases") or {}
     bundled_dir = resolve_skill_path(preset.get("bundled_cache", f"resources/{args.preset}"))
     strips_dir = os.path.join(bundled_dir, "strips")
+
+    # Optional cross-skeleton migration: read source poses from --source-skeleton, anchor & save to --skeleton
+    src_preset_name = getattr(args, "source_preset", "") or args.preset
+    if src_preset_name != args.preset:
+        _, src_preset = load_preset(src_preset_name)
+        src_actions_catalog = src_preset["actions"]
+        src_action_aliases = src_preset.get("aliases") or {}
+        src_strips_dir = os.path.join(resolve_skill_path(src_preset.get("bundled_cache", f"resources/{src_preset_name}")), "strips")
+    else:
+        src_actions_catalog = preset["actions"]
+        src_action_aliases = preset.get("aliases") or {}
+        src_strips_dir = strips_dir
 
     # Parse action specs: support 'action_name' or 'action_name:start:end'
     row_specs: list[dict[str, Any]] = []
     for raw_tok in [t.strip() for t in args.actions.split(",") if t.strip()]:
         parts = raw_tok.split(":")
-        akey = action_aliases.get(parts[0].strip(), parts[0].strip())
-        if akey not in actions_catalog:
-            raise ValueError(f"Unknown action '{akey}' in --actions")
-        ainfo = actions_catalog[akey]
-        spath = resolve_strip_path(strips_dir, akey, ainfo)
+        akey = src_action_aliases.get(parts[0].strip(), parts[0].strip())
+        if akey not in src_actions_catalog:
+            raise ValueError(f"Unknown action '{akey}' in --actions (source skeleton: {src_preset_name})")
+        ainfo = src_actions_catalog[akey]
+        spath = resolve_strip_path(src_strips_dir, akey, ainfo)
         if not os.path.exists(spath):
             raise FileNotFoundError(f"Strip not found for '{akey}': {spath}")
         fslice = [int(parts[1]), int(parts[2])] if len(parts) == 3 else None
@@ -1939,16 +2025,35 @@ def cmd_migrate_actions(args: argparse.Namespace) -> None:
         os.makedirs(gif_dir, exist_ok=True)
         for act, (_, spath) in stitched_out.items():
             st_im = Image.open(spath).convert("RGBA")
-            fps = actions_catalog.get(act, {}).get("fps", 8)
+            fps = src_actions_catalog.get(act, {}).get("fps", 8)
             save_strip_gif(st_im, cell_w, cell_h, fps=fps, out_gif_path=os.path.join(gif_dir, f"{act}.gif"))
 
     if args.apply:
+        preset_dirty = False
         for act, (rel, spath) in stitched_out.items():
             if rel:
                 dst = os.path.join(strips_dir, rel.replace("/", os.sep))
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 shutil.copy2(spath, dst)
-                print(f"[apply] Replaced {dst}", flush=True)
+                print(f"[apply] Saved {dst}", flush=True)
+                if act not in preset["actions"] and act in src_actions_catalog:
+                    st_im = Image.open(spath)
+                    sinfo = src_actions_catalog[act]
+                    entry = {
+                        "label": sinfo.get("label", act),
+                        "frame_count": max(1, st_im.size[0] // cell_w),
+                        "fps": int(sinfo.get("fps", 8)),
+                        "strip": rel,
+                    }
+                    if sinfo.get("back"):
+                        entry["back"] = True
+                    preset["actions"][act] = entry
+                    preset_dirty = True
+        if preset_dirty:
+            with open(preset_path, "w", encoding="utf-8") as f:
+                json.dump(preset, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            print(f"[apply] Registered migrated action(s) in {preset_path}", flush=True)
 
     print(
         f"\n[done] Extracted {len(summary['rows'])} migrated action strips -> {os.path.join(args.out_dir, 'strips')}\n"
@@ -1966,13 +2071,17 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Mannequin Sprite Library & New-Action Generator CLI.")
     sub = ap.add_subparsers(dest="command", required=True)
 
+    # skeletons
+    sub.add_parser("skeletons", help="List all available mannequin skeletons / presets (offline)")
+
     # list
-    p_list = sub.add_parser("list", help="List bundled mannequin actions, groups, and aliases (offline)")
-    p_list.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
+    p_list = sub.add_parser("list", help="List bundled mannequin actions, groups, and aliases for a skeleton (offline)")
+    p_list.add_argument("--skeleton", "--preset", dest="preset", default="64px_3h", metavar="SKELETON", help="Skeleton/preset ID (default: 64px_3h)")
+    p_list.add_argument("--all-skeletons", action="store_true", help="List all available skeletons instead of a single skeleton's actions")
 
     # pack (offline!)
     p_pack = sub.add_parser("pack", help="Export selected actions as 1xN strips and assemble a complete sprite sheet (offline, 0 libtv calls)")
-    p_pack.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
+    p_pack.add_argument("--skeleton", "--preset", dest="preset", default="64px_3h", metavar="SKELETON", help="Skeleton/preset ID (default: 64px_3h)")
     p_pack.add_argument("--actions", default="all", help="Comma-separated action/group names or 'all' (supports inline ':flip' suffix, e.g. idle_breath,idle_breath:flip)")
     p_pack.add_argument("--flip", default="", help="Comma-separated action/group names (or 'all') to horizontally mirror per-frame while keeping frame order 0..N-1")
     p_pack.add_argument("--sheet-layout", default="compact", choices=["compact", "rows", "grid"], help="Combined sheet layout: compact (default, tightest near-square), rows (1 row per action), grid (fixed --sheet-cols)")
@@ -1988,14 +2097,14 @@ def main() -> None:
 
     # new-action (calls libtv General Image 3 -> staging strip + GIF!)
     p_new = sub.add_parser("new-action", help="Generate a NEW mannequin action via libtv General Image 3 -> strip PNG + preview GIF for review")
-    p_new.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
+    p_new.add_argument("--skeleton", "--preset", dest="preset", default="64px_3h", metavar="SKELETON", help="Skeleton/preset ID (default: 64px_3h)")
     p_new.add_argument("--name", required=True, help="New action key (snake_case, e.g. cast_spell)")
     p_new.add_argument("--label", default="", help="Chinese/display label (e.g. 施法咏唱)")
     p_new.add_argument("--frames", type=int, default=6, help="Number of frames for the new action (default: 6)")
     p_new.add_argument("--fps", type=int, default=8, help="Preview GIF & playback FPS (default: 8)")
     p_new.add_argument("--desc", required=True, help="Detailed frame-by-frame motion description")
     p_new.add_argument("--facing", default="left", choices=["front", "left", "right", "back", "auto"], help="Character facing direction (default: left)")
-    p_new.add_argument("--ref-action", default="idle_breath", help="Bundled action strip used as mannequin style reference (default: idle_breath)")
+    p_new.add_argument("--ref-action", default="", help="Bundled action strip used as mannequin style reference (default: skeleton's default_ref_action)")
     p_new.add_argument("--pose-ref", default="", help="Optional motion/pose reference image path (passed alongside mannequin style ref)")
     p_new.add_argument("--grid", default="", help="Optional explicit grid CxR (e.g. 6x4 for 6-frame row-aligned cycles)")
     p_new.add_argument("--split", default="", help="Auto-split generated frames into multiple staged actions: 'name:frames:fps:label:cat:angle,...'")
@@ -2011,9 +2120,9 @@ def main() -> None:
     p_new.add_argument("--out-dir", required=True, help="Staging output directory for user review")
 
     # commit-action
-    p_commit = sub.add_parser("commit-action", help="Promote an approved staged action into resources/<preset>/strips/ & preset JSON")
+    p_commit = sub.add_parser("commit-action", help="Promote an approved staged action into resources/<skeleton>/strips/ & preset JSON")
     p_commit.add_argument("--staging", required=True, help="Staging directory produced by new-action")
-    p_commit.add_argument("--preset", default="", help="Override preset name")
+    p_commit.add_argument("--skeleton", "--preset", dest="preset", default="", metavar="SKELETON", help="Override target skeleton/preset ID")
     p_commit.add_argument("--name", default="", help="Override action key name")
     p_commit.add_argument("--label", default="", help="Override display label")
     p_commit.add_argument("--fps", type=int, default=0, help="Override FPS")
@@ -2033,7 +2142,7 @@ def main() -> None:
 
     # convert-sheet (admin/batch)
     p_conv = sub.add_parser("convert-sheet", help="Batch-convert a character sprite sheet to mannequin strips via libtv General Image 3")
-    p_conv.add_argument("--preset", default="64px_3h", help="Preset name")
+    p_conv.add_argument("--skeleton", "--preset", dest="preset", default="64px_3h", metavar="SKELETON", help="Skeleton/preset ID")
     p_conv.add_argument("--src", default="", help="Source character sprite sheet path")
     p_conv.add_argument("--actions", default="all", help="Actions/groups to convert")
     p_conv.add_argument("--max-per-chunk", type=int, default=36, help="Max cells per chunk (default: 36)")
@@ -2048,8 +2157,9 @@ def main() -> None:
     p_conv.add_argument("--out-dir", required=True)
 
     # migrate-actions (6-row Anchor-Col0 + Horizontal Lines + Red-Boxed Action Grid)
-    p_mig = sub.add_parser("migrate-actions", help="Migrate up to 6+ rows of legacy actions into the current semantic Octopath mannequin via row-anchored red-boxed sheet")
-    p_mig.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
+    p_mig = sub.add_parser("migrate-actions", help="Migrate up to 6+ rows of legacy or cross-skeleton actions into a target skeleton via row-anchored red-boxed sheet")
+    p_mig.add_argument("--skeleton", "--preset", dest="preset", default="64px_3h", metavar="SKELETON", help="Target skeleton/preset ID (default: 64px_3h)")
+    p_mig.add_argument("--source-skeleton", "--source-preset", dest="source_preset", default="", metavar="SRC_SKELETON", help="Optional source skeleton to read pose strips from (defaults to --skeleton)")
     p_mig.add_argument("--actions", required=True, help="Comma-separated action names (supports 'name:start:end' slices), e.g. 6 rows: diag_se_idle,diag_se_run,diag_se_hurt,diag_se_downed,diag_ne_idle,diag_ne_run")
     p_mig.add_argument("--scale", type=int, default=4, help="Nearest-neighbor upscale factor for guided input sheet (default: 4)")
     p_mig.add_argument("--ghost-opacity", type=float, default=0.22, help="Opacity (0.0..1.0) of proportion-normalized right-side pose ghost sprites (default: 0.22)")
@@ -2065,11 +2175,13 @@ def main() -> None:
     p_mig.add_argument("--build-only", action="store_true", help="Only build migration_input_guided.png & prompt without calling libtv")
     p_mig.add_argument("--repostprocess", action="store_true", help="Re-extract 1x strips from existing migration_output_raw.png")
     p_mig.add_argument("--gif", action="store_true", help="Also export 4x looping GIF preview per migrated strip")
-    p_mig.add_argument("--apply", action="store_true", help="Copy extracted 1x transparent strips back into resources/<preset>/strips/")
+    p_mig.add_argument("--apply", action="store_true", help="Copy extracted 1x transparent strips back into resources/<skeleton>/strips/")
     p_mig.add_argument("--out-dir", required=True, help="Output directory")
 
     args = ap.parse_args()
-    if args.command == "list":
+    if args.command == "skeletons":
+        cmd_skeletons(args)
+    elif args.command == "list":
         cmd_list(args)
     elif args.command == "pack":
         cmd_pack(args)

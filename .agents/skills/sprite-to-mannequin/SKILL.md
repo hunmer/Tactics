@@ -13,7 +13,17 @@ description: >-
 
 # Semantic Mannequin Library, Red-Border Packer & Motion Transfer (`sprite-to-mannequin`)
 
-This unified skill merges `octopath-sprite-sheet-72` into `sprite-to-mannequin`, standardizing all 43 bundled actions on the **clothes-stripped, eye-marked Octopath 3-head-tall (`64px_3h`) semantic body-region color-block mannequin** with **code-drawn red bounding boxes** to constrain AI drawing bounds.
+This unified skill merges `octopath-sprite-sheet-72` into `sprite-to-mannequin`, supporting **multiple mannequin skeletons** stored separately under `presets/<skeleton>.json` and `resources/<skeleton>/strips/`, all sharing the **semantic body-region color-block standard** and **code-drawn red bounding boxes** to constrain AI drawing bounds.
+
+### Bundled Skeletons (`--skeleton <id>`, alias `--preset`)
+
+| Skeleton ID | Label & Proportions | Cell & Standing Height | Bundled Actions | Storage Directory |
+| :--- | :--- | :--- | ---: | :--- |
+| **`64px_3h`** *(default)* | 八方旅人 3 头身纤细素体（小圆头、窄躯干、修长双腿） | `64×64` (`~38px`, `footY=62`) | 51 组 | `resources/64px_3h/strips/` |
+| **`64px_chibi_f`** | Q 版女性素体（大圆头+双耳、窄肩细腰、圆润宽胯、微喇叭腿） | `64×64` (`54px`, `footY=62`) | 10 组基础动作 | `resources/64px_chibi_f/strips/` |
+
+- All CLI subcommands (`list`, `pack`, `new-action`, `commit-action`, `convert-sheet`, `migrate-actions`, `build_preview_html.py`) accept **`--skeleton <id>`** (alias `--preset`, default `64px_3h`), isolating every skeleton's strips and preset registry under its own `resources/<skeleton>/` and `presets/<skeleton>.json`.
+- `migrate-actions` additionally supports `--source-skeleton <src_id>` to migrate pose strips from one skeleton (e.g. `64px_3h`) onto another skeleton (e.g. `64px_chibi_f`).
 
 ---
 
@@ -96,18 +106,30 @@ Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64
 - 换装原图从第一阶段起就要求透明背景 RGBA PNG。每次生成、编辑、拆层后都检查实际 Alpha、空格和深浅底预览。若上传会转成 JPEG，先核对实际下载的 PNG。发现背景不透明、伪透明或白边时退回重做。
 - 浏览器扩展可能接管下载。先记录下载目录及分类子目录的状态，监听新增或更新的 PNG、JSON（含带编号的同名文件）。待文件大小稳定并验证可读后再导入，长时间没有变化再提醒用户。
 
-### 1. List Available Actions & Groups
+### 1. List Available Skeletons, Actions & Groups
 
 ```bash
-python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py list
+# List all registered skeletons
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py skeletons
+
+# List actions for a specific skeleton (default: 64px_3h)
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py list --skeleton 64px_chibi_f
 ```
 
 ### 2. Pack Multiple Actions into Strips + Complete Sprite Sheet (Offline, 0 `libtv` Calls)
 
 ```bash
-# Pick specific actions or groups (e.g. movement + attack + jump_slash + hurt + downed):
+# Pack actions from a specific skeleton (e.g. 64px_chibi_f base set or core):
 python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
-  --actions movement,attack,jump_slash,hurt,downed \
+  --skeleton 64px_chibi_f \
+  --actions movement,combat \
+  --gif \
+  --out-dir gen/mannequin/chibi_f_pack
+
+# Pick specific actions or groups on default 64px_3h skeleton:
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
+  --skeleton 64px_3h \
+  --actions movement,attack,hurt,downed \
   --gif \
   --out-dir gen/mannequin/my_pack
 

@@ -13,19 +13,14 @@ from PIL import Image
 SKILL_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description="Build standalone HTML table viewer for sprite-to-mannequin actions.")
-    ap.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
-    ap.add_argument("--out", default=os.path.join(SKILL_DIR, "preview.html"), help="Output HTML path")
-    args = ap.parse_args()
-
-    preset_path = os.path.join(SKILL_DIR, "presets", f"{args.preset}.json")
+def load_skeleton_payload(preset_id: str) -> dict:
+    preset_path = os.path.join(SKILL_DIR, "presets", f"{preset_id}.json")
     with open(preset_path, "r", encoding="utf-8") as f:
         preset = json.load(f)
 
     cell_w = int(preset["grid"]["cell_width"])
     cell_h = int(preset["grid"]["cell_height"])
-    strips_dir = os.path.join(SKILL_DIR, preset.get("bundled_cache", f"resources/{args.preset}"), "strips")
+    strips_dir = os.path.join(SKILL_DIR, preset.get("bundled_cache", f"resources/{preset_id}"), "strips")
 
     rows_data = []
     for key, info in preset["actions"].items():
@@ -48,14 +43,37 @@ def main() -> None:
             "back": bool(info.get("back", False)),
             "dataUrl": f"data:image/png;base64,{b64}",
         })
+    return {
+        "id": preset.get("preset_id") or preset_id,
+        "label": preset.get("label", preset_id),
+        "bundledCache": preset.get("bundled_cache", f"resources/{preset_id}"),
+        "cellW": cell_w,
+        "cellH": cell_h,
+        "actions": rows_data,
+    }
 
-    data_json = json.dumps(rows_data, ensure_ascii=False)
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Build standalone HTML table viewer for sprite-to-mannequin actions.")
+    ap.add_argument("--skeleton", "--preset", dest="preset", default="", help="Single skeleton/preset ID (omit to bundle ALL presets in presets/*.json with switcher)")
+    ap.add_argument("--out", default=os.path.join(SKILL_DIR, "preview.html"), help="Output HTML path")
+    args = ap.parse_args()
+
+    presets_dir = os.path.join(SKILL_DIR, "presets")
+    if args.preset:
+        preset_ids = [args.preset]
+    else:
+        preset_ids = sorted(fn[:-5] for fn in os.listdir(presets_dir) if fn.endswith(".json"))
+
+    skeletons = [load_skeleton_payload(pid) for pid in preset_ids]
+    title_suffix = skeletons[0]["id"] if len(skeletons) == 1 else f"{len(skeletons)} 套骨架"
+    data_json = json.dumps(skeletons, ensure_ascii=False)
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sprite-to-Mannequin 动作帧预览表 ({args.preset})</title>
+<title>Sprite-to-Mannequin 动作帧预览表 ({title_suffix})</title>
 <style>
   :root {{
     --bg: #11141d;
@@ -217,7 +235,7 @@ def main() -> None:
 </style>
 </head>
 <body>
-  <h1>Sprite-to-Mannequin 区块化素体动作帧预览表（{args.preset}）</h1>
+  <h1>Sprite-to-Mannequin 区块化素体动作帧预览表（<span id="skelTitle">{title_suffix}</span>）</h1>
   <div class="sub" id="summaryText"></div>
   <div class="legend">
     <span class="swatch"><span class="dot" style="background:#66B8FF"></span>头顶 #66B8FF</span>
@@ -230,6 +248,10 @@ def main() -> None:
   </div>
 
   <div class="toolbar">
+    <div class="ctrl" id="skelCtrl">
+      <label>骨架</label>
+      <div class="cats" id="skelButtons"></div>
+    </div>
     <div class="ctrl">
       <button id="btnPlay" class="active">暂停播放</button>
     </div>
@@ -275,9 +297,11 @@ def main() -> None:
   </table>
 
 <script>
-const CELL_W = {cell_w};
-const CELL_H = {cell_h};
-const ACTIONS = {data_json};
+const SKELETONS = {data_json};
+let activeSkelId = SKELETONS[0].id;
+let CELL_W = SKELETONS[0].cellW;
+let CELL_H = SKELETONS[0].cellH;
+let ACTIONS = SKELETONS[0].actions;
 
 let playing = true;
 let scale = 2;
@@ -287,6 +311,42 @@ let showBaseline = true;
 let activeCat = "all";
 
 const stateList = [];
+
+function currentSkeleton() {{
+  return SKELETONS.find(s => s.id === activeSkelId) || SKELETONS[0];
+}}
+
+function selectSkeleton(id) {{
+  activeSkelId = id;
+  const sk = currentSkeleton();
+  CELL_W = sk.cellW;
+  CELL_H = sk.cellH;
+  ACTIONS = sk.actions;
+  activeCat = "all";
+  document.getElementById("skelTitle").textContent = `${{sk.id}} · ${{sk.label}}`;
+  buildSkeletonButtons();
+  buildCategories();
+  renderTable();
+}}
+
+function buildSkeletonButtons() {{
+  const ctrl = document.getElementById("skelCtrl");
+  const wrap = document.getElementById("skelButtons");
+  if (SKELETONS.length <= 1) {{
+    ctrl.style.display = "none";
+    return;
+  }}
+  ctrl.style.display = "flex";
+  wrap.innerHTML = "";
+  SKELETONS.forEach(sk => {{
+    const btn = document.createElement("button");
+    btn.textContent = `${{sk.id}} (${{sk.actions.length}})`;
+    btn.title = `${{sk.label}} | ${{sk.bundledCache}}/strips`;
+    if (sk.id === activeSkelId) btn.classList.add("active");
+    btn.onclick = () => selectSkeleton(sk.id);
+    wrap.appendChild(btn);
+  }});
+}}
 
 function applyBgClass(el) {{
   el.classList.remove("bg-checker");
@@ -335,8 +395,9 @@ function renderTable() {{
 
   const list = ACTIONS.filter(a => activeCat === "all" || a.category === activeCat);
   const totalFrames = list.reduce((acc, x) => acc + x.frames, 0);
+  const sk = currentSkeleton();
   document.getElementById("summaryText").textContent =
-    `当前展示 ${{list.length}} 组动作，共 ${{totalFrames}} 帧（每格 ${{CELL_W}}×${{CELL_H}} px 透明 RGBA）`;
+    `骨架：${{sk.id}}（${{sk.label}} · ${{sk.bundledCache}}/strips）| 当前展示 ${{list.length}} 组动作，共 ${{totalFrames}} 帧（每格 ${{CELL_W}}×${{CELL_H}} px 透明 RGBA）`;
 
   list.forEach(act => {{
     const tr = document.createElement("tr");
@@ -473,8 +534,7 @@ document.getElementById("selBg").onchange = (e) => {{ bgMode = e.target.value; r
 document.getElementById("selSpeed").onchange = (e) => {{ speed = Number(e.target.value); }};
 document.getElementById("chkBaseline").onchange = (e) => {{ showBaseline = e.target.checked; renderTable(); }};
 
-buildCategories();
-renderTable();
+selectSkeleton(SKELETONS[0].id);
 requestAnimationFrame(loop);
 </script>
 </body>
@@ -483,7 +543,8 @@ requestAnimationFrame(loop);
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"[done] Built standalone HTML table preview -> {args.out} ({len(rows_data)} actions, {os.path.getsize(args.out)//1024} KB)")
+    total_actions = sum(len(s["actions"]) for s in skeletons)
+    print(f"[done] Built standalone HTML table preview -> {args.out} ({len(skeletons)} skeleton(s), {total_actions} actions, {os.path.getsize(args.out)//1024} KB)")
 
 
 if __name__ == "__main__":

@@ -171,28 +171,44 @@ def pick_anchor_for_action(
     action_key: str,
     ainfo: dict[str, Any],
 ) -> tuple[Image.Image, str]:
-    """Pick the matching current semantic Octopath mannequin anchor frame (64x64 RGBA) for a row."""
+    """Pick the matching current semantic mannequin anchor frame (64x64 RGBA) for a row."""
     rel = str(ainfo.get("strip") or f"{action_key}.png").replace("\\", "/")
     is_back = bool(ainfo.get("back")) or any(t in rel for t in ("-135", "-180")) or ("_ne_" in action_key) or action_key.endswith("_up")
     if is_back:
-        cand = ("idle/idle-180.png", 0)
+        cands = [("idle/idle-180.png", 0), ("walk/walk-180.png", 0)]
     elif "-0" in rel or action_key.endswith("_down") or action_key in ("cheer_jump", "stretch", "victory", "shrug", "wave"):
-        cand = ("idle/idle-0.png", 1)
+        cands = [("idle/idle-0.png", 0), ("idle/idle-0.png", 1), ("walk/walk-0.png", 0)]
     elif "-90" in rel or action_key.endswith("_left") or action_key in ("jump_slash", "hurt", "guard", "ready", "crouch", "downed"):
-        cand = ("walk/walk-90.png", 0)
+        cands = [("idle/idle-90.png", 0), ("walk/walk-90.png", 0), ("idle/idle-45-breath.png", 0)]
     else:
-        # Default 45° front-diagonal anchor (our crisp 3/4 standing breathing idle frame 0)
-        cand = ("idle/idle-45-breath.png", 0)
+        cands = [("idle/idle-45-breath.png", 0), ("idle/idle-90.png", 0), ("walk/walk-90.png", 0), ("idle/idle-0.png", 0)]
 
-    path = os.path.join(strips_dir, cand[0].replace("/", os.sep))
+    chosen: tuple[str, int] | None = None
+    for c_rel, c_idx in cands:
+        if os.path.exists(os.path.join(strips_dir, c_rel.replace("/", os.sep))):
+            chosen = (c_rel, c_idx)
+            break
+    if chosen is None:
+        # Final fallback: any existing png inside strips_dir
+        for root, _, files in os.walk(strips_dir):
+            for fn in sorted(files):
+                if fn.endswith(".png"):
+                    chosen = (os.path.relpath(os.path.join(root, fn), strips_dir).replace("\\", "/"), 0)
+                    break
+            if chosen is not None:
+                break
+    if chosen is None:
+        raise FileNotFoundError(f"No anchor strip found inside {strips_dir}")
+
+    path = os.path.join(strips_dir, chosen[0].replace("/", os.sep))
     im = Image.open(path).convert("RGBA")
-    fidx = min(cand[1], max(0, im.size[0] // 64 - 1))
+    fidx = min(chosen[1], max(0, im.size[0] // 64 - 1))
     cell = im.crop((fidx * 64, 0, (fidx + 1) * 64, 64))
     # Flip left-facing 45° anchor horizontally for SE (front-right diagonal) rows so gaze direction matches
-    if "_se_" in action_key and cand[0] == "idle/idle-45-breath.png":
+    if "_se_" in action_key and chosen[0] in ("idle/idle-45-breath.png", "idle/idle-90.png"):
         cell = cell.transpose(Image.FLIP_LEFT_RIGHT)
-        return cell, f"{cand[0]}#{fidx}:flipX"
-    return cell, f"{cand[0]}#{fidx}"
+        return cell, f"{chosen[0]}#{fidx}:flipX"
+    return cell, f"{chosen[0]}#{fidx}"
 
 
 def fit_source_frame_between_lines(
@@ -1019,9 +1035,10 @@ def extract_row_migration_sheet_calibrated(
                     eff_step = row_step
                     frame_scale = 1.0
                     if normalize_frame_scale:
-                        # Calibrated to match 64px_3h Octopath standing height (37-38px) directly in high-res space
-                        TARGET_BODY_SQ = 24.8
-                        TARGET_HEAD_SQ = 13.1
+                        # Use Column-0 anchor's measured head/body mass when available (works for any skeleton size),
+                        # falling back to canonical 64px_3h values (24.8 / 13.1).
+                        TARGET_BODY_SQ = anc_body_sq_1x if anc_body_sq_1x > 10.0 else 24.8
+                        TARGET_HEAD_SQ = anc_head_sq_1x if anc_head_sq_1x > 5.0 else 13.1
                         fb_hi, fh_hi, h_ratio = measure_crop_head_and_body_hi(cleaned_arr, fg_hi, sx0, sy0, sx1, sy1)
                         if fb_hi > 20.0:
                             step_body = fb_hi / TARGET_BODY_SQ
