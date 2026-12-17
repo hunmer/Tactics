@@ -55,7 +55,7 @@ python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py init-sk
 | **C. 单张正面像素模板** | 只有正面（或静态）像素小人图 | 正面直接按像素重着色 + 同轮廓去眼生成背面红边 → 放入三视图左右槽，让 `General Image 3` 仅补全中间 90° 侧面 → 生成基础动作 | `64px_chibi_mini`（25px 高） |
 | **D. 高保真非像素 2D 插画/人偶** | 矢量/手绘线稿立绘、棉花娃娃、Q版非像素模板（`.png/.jpg`） | 传 `--render-style hd`（默认 `256×256`、`footY=246`）：保留流畅抗锯齿细线稿与纯平语义色块，不量化像素，采用白底抗锯齿去边 + `LANCZOS` 缩放 + Live2D 式平滑待机呼吸 | `256px_hd_chibi`（204px 高） |
 
-> **素材要求**：无衣服/武器遮挡最佳；若原图带服饰，需在提示词中声明「彻底去衣去发转为中性 SFW 素体」。
+> **素材要求**：无衣服/武器遮挡最佳；若原图带完整服饰、长发、道具或兽耳/尾巴等非人特征，优先按 [skeleton-extraction-guide.md](skeleton-extraction-guide.md) 的「四栏水平三线比例尺标法」先提取并验收三视图骨架，再进入后续动作生成。
 
 ---
 

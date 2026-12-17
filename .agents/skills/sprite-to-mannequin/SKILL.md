@@ -24,7 +24,9 @@ This unified skill merges `octopath-sprite-sheet-72` into `sprite-to-mannequin`,
 | **`64px_chibi_2h`** | 2 头身 Q 版素体（大圆头短身、5 向待机/步行/奔跑 + 战斗） | `64×64` (`42px`, `footY=62`) | 18 组基础动作 | `resources/64px_chibi_2h/strips/` |
 | **`64px_chibi_f`** | Q 版女性素体（大圆头+双耳、窄肩细腰、圆润宽胯、微喇叭腿） | `64×64` (`54px`, `footY=62`) | 10 组基础动作 | `resources/64px_chibi_f/strips/` |
 | **`64px_chibi_mini`** | 超迷你 1.6 头身豆丁素体（15×25 大头短身 Q 弹比例） | `64×64` (`25px`, `footY=62`) | 10 组基础动作 | `resources/64px_chibi_mini/strips/` |
-| **`256px_hd_chibi`** | 高保真 2D 非像素软萌棉花娃娃素体（光滑矢量细线稿、2.2 头身） | `256×256` (`204px`, `footY=246`, HD) | 10 组基础动作 | `resources/256px_hd_chibi/strips/` |
+| **`256px_hd_chibi`** | 高保真 2D 非像素软萌棉花娃娃素体（光滑矢量细线稿、2.2 头身） | `256×256` (`204px`, `footY=246`, HD) | 11 组基础动作 | `resources/256px_hd_chibi/strips/` |
+| **`256px_hd_chibi_f`** | 高保真 2D 非像素 2.5 头身日系 Q 版素体（圆润大头、窄肩平腹、分离短腿） | `256×256` (`204px`, `footY=246`, HD) | 10 组基础动作 | `resources/256px_hd_chibi_f/strips/` |
+| **`256px_hd_7h_f`** | 高保真 2D 非像素 7.5 头身高挑女性素体（小头长颈、细腰圆胯、修长双腿） | `256×256` (`204px`, `footY=246`, HD) | 10 组基础动作 | `resources/256px_hd_7h_f/strips/` |
 
 - All CLI subcommands (`list`, `pack`, `new-action`, `commit-action`, `convert-sheet`, `migrate-actions`, `build_preview_html.py`) accept **`--skeleton <id>`** (alias `--preset`, default `64px_3h`), isolating every skeleton's strips and preset registry under its own `resources/<skeleton>/` and `presets/<skeleton>.json`.
 - `migrate-actions` additionally supports `--source-skeleton <src_id>` to migrate pose strips from one skeleton (e.g. `64px_3h`) onto another skeleton (e.g. `64px_chibi_f`).
@@ -76,6 +78,7 @@ All generation calls run through `libtv` CLI (see `/Users/Zhuanz/.skills-manager
 ## Bundled Resources (`resources/<skeleton>/`) & Reference Guides
 
 - **Custom Skeleton Upload & Onboarding Guide**: [references/custom-skeleton-guide.md](references/custom-skeleton-guide.md) — 【上传与接入自定义骨架指南】：覆盖 3 类素材（三视图原画/3D灰模、`.aseprite` 动作包、单张像素模板）从锚点制作、语义重着色、10 组基础动作生成、QA 门禁、`presets/<id>.json` 注册到多骨架预览与跨骨架迁移的完整步骤。
+- **Clothed Illustration Skeleton Extraction Guide**: [references/skeleton-extraction-guide.md](references/skeleton-extraction-guide.md) — 【带服饰角色立绘提取三视图骨架实战指南】：针对含完整衣物、长发、道具、兽耳/尾巴的 2D 角色原画，采用「四栏水平三线比例尺标法（颅顶/下巴/脚底锁定）+ 投影间隙切分 + HD 抗锯齿抠底」精准提取中性语义三视图，汇总跨体型模板干扰、头身比拉长、等分硬切指尖等核心避坑经验。
 - **Prompt Engineering & Battle-Tested Action Templates**: [references/general-image-3-action-prompt-guide.md](references/general-image-3-action-prompt-guide.md) — 8 core visual-anchor & prompt rules + ready-to-copy `General Image 3` templates for roll, dance, 16f weapon attacks, dodge, use_item, back-red climb, diagonal hurt/downed/idle, and neutral-gray vehicles (`ride_moto`, `ride_bike`).
 
 Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64×64` cell, 3头身).

@@ -91,7 +91,8 @@
       "throw",
       "roll",
       "dodge_back",
-      "use_item"
+      "use_item",
+      "pistol_shoot"
     ],
     "editor15": [
       "idle",
@@ -120,7 +121,8 @@
       "staff_cast",
       "hammer_slam",
       "shield_bash",
-      "throw"
+      "throw",
+      "pistol_shoot"
     ]
   },
   "actions": {
@@ -607,6 +609,13 @@
       "frame_count": 6,
       "fps": 8,
       "strip": "movement/ride_bike-90.png",
+      "custom": true
+    },
+    "pistol_shoot": {
+      "label": "双手持手枪射击",
+      "frame_count": 12,
+      "fps": 12,
+      "strip": "attack/pistol_shoot-90.png",
       "custom": true
     }
   },
