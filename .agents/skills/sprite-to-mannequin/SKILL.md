@@ -59,7 +59,9 @@ All generation calls run through `libtv` CLI (see `/Users/Zhuanz/.skills-manager
 
 ---
 
-## Bundled Resources (`resources/64px_3h/`)
+## Bundled Resources (`resources/64px_3h/`) & Reference Guides
+
+- **Prompt Engineering & Battle-Tested Action Templates**: [references/general-image-3-action-prompt-guide.md](references/general-image-3-action-prompt-guide.md) — 8 core visual-anchor & prompt rules + ready-to-copy `General Image 3` templates for roll, dance, 16f weapon attacks, dodge, use_item, back-red climb, diagonal hurt/downed/idle, and neutral-gray vehicles (`ride_moto`, `ride_bike`).
 
 Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64×64` cell, 3头身).
 
