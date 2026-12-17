@@ -1,0 +1,79 @@
+{
+  "columns": 6,
+  "original": "best_friend_idle_5dir.png",
+  "body": "body.png",
+  "face": "face.png",
+  "actions": [
+    {
+      "id": "stand_front",
+      "label": "正面站立表情",
+      "fps": 6,
+      "frames": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "stand_back",
+      "label": "背面站立待机",
+      "fps": 6,
+      "frames": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "idle_breath",
+      "label": "呼吸待机循环",
+      "fps": 8,
+      "frames": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "diag_se_idle",
+      "label": "斜右下待机",
+      "fps": 6,
+      "frames": [
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": "diag_ne_idle",
+      "label": "斜右上待机(背面)",
+      "fps": 6,
+      "frames": [
+        24,
+        25,
+        26,
+        27
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "outfit",
+      "name": "整套服装",
+      "zIndex": 1,
+      "visible": true,
+      "file": "outfit.png"
+    },
+    {
+      "id": "hair",
+      "name": "金发",
+      "zIndex": 2,
+      "visible": true,
+      "file": "hair.png"
+    }
+  ]
+}

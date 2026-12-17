@@ -16,7 +16,10 @@ output {font-variant-numeric:tabular-nums}
 .stage {display:grid; place-items:center; margin:16px 0; border-radius:10px; background:radial-gradient(#465063 1px, transparent 1px) center/19px 19px,#111823}
 canvas {image-rendering:pixelated; width:min(100%,55vh,512px)}
 label {white-space:nowrap; cursor:pointer}
-#outfits {display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0}
+#outfits,#parts {display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0}
+#parts label {display:grid; grid-template-columns:auto 1fr; gap:6px; padding:8px; border:1px solid #3e5066; border-radius:8px}
+#parts label:has(:checked) {border-color:#72dacf; background:#163338}
+#parts canvas {grid-column:1/-1; width:100%; background:#111823; border-radius:6px}
 #outfits button {display:grid; justify-items:center; gap:6px; padding:8px}
 #outfits button[aria-pressed=true] {border-color:#72dacf; color:#72dacf; background:#163338}
 #outfits canvas {width:100%; max-width:112px; background:#111823; border-radius:6px}
