@@ -71,8 +71,9 @@ All generation calls run through `libtv` CLI (see `/Users/Zhuanz/.skills-manager
 
 ---
 
-## Bundled Resources (`resources/64px_3h/`) & Reference Guides
+## Bundled Resources (`resources/<skeleton>/`) & Reference Guides
 
+- **Custom Skeleton Upload & Onboarding Guide**: [references/custom-skeleton-guide.md](references/custom-skeleton-guide.md) — 【上传与接入自定义骨架指南】：覆盖 3 类素材（三视图原画/3D灰模、`.aseprite` 动作包、单张像素模板）从锚点制作、语义重着色、10 组基础动作生成、QA 门禁、`presets/<id>.json` 注册到多骨架预览与跨骨架迁移的完整步骤。
 - **Prompt Engineering & Battle-Tested Action Templates**: [references/general-image-3-action-prompt-guide.md](references/general-image-3-action-prompt-guide.md) — 8 core visual-anchor & prompt rules + ready-to-copy `General Image 3` templates for roll, dance, 16f weapon attacks, dodge, use_item, back-red climb, diagonal hurt/downed/idle, and neutral-gray vehicles (`ride_moto`, `ride_bike`).
 
 Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64×64` cell, 3头身).
