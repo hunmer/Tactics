@@ -20,6 +20,7 @@ This unified skill merges `octopath-sprite-sheet-72` into `sprite-to-mannequin`,
 | Skeleton ID | Label & Proportions | Cell & Standing Height | Bundled Actions | Storage Directory |
 | :--- | :--- | :--- | ---: | :--- |
 | **`64px_3h`** *(default)* | 八方旅人 3 头身纤细素体（小圆头、窄躯干、修长双腿） | `64×64` (`~38px`, `footY=62`) | 51 组 | `resources/64px_3h/strips/` |
+| **`64px_6h_f`** | 6 头身风格化修长女性素体（小头+大耳、细腰、超修长双腿） | `64×64` (`55px`, `footY=62`) | 10 组基础动作 | `resources/64px_6h_f/strips/` |
 | **`64px_chibi_2h`** | 2 头身 Q 版素体（大圆头短身、5 向待机/步行/奔跑 + 战斗） | `64×64` (`42px`, `footY=62`) | 18 组基础动作 | `resources/64px_chibi_2h/strips/` |
 | **`64px_chibi_f`** | Q 版女性素体（大圆头+双耳、窄肩细腰、圆润宽胯、微喇叭腿） | `64×64` (`54px`, `footY=62`) | 10 组基础动作 | `resources/64px_chibi_f/strips/` |
 | **`64px_chibi_mini`** | 超迷你 1.6 头身豆丁素体（15×25 大头短身 Q 弹比例） | `64×64` (`25px`, `footY=62`) | 10 组基础动作 | `resources/64px_chibi_mini/strips/` |

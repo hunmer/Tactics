@@ -727,12 +727,13 @@ def build_3view_anchor(
     prompt = (
         "请将 {{SHAPE}} 中的角色素体三视图（正面、朝左侧面、背面）"
         "严格转换为与 {{STYLE}} 同一套画风与语义色板规范的【64×64 硬边像素艺术区块化语义色块素体三视图】。\n"
-        "- 忠实还原 {{SHAPE}} 的头身比与体型特征；站姿统一为自然垂手站立（便于作为游戏待机/走路标准锚点），三视角身高严格 100% 等高，脚底精准踩在同一水平基准线。\n"
+        "- 忠实还原 {{SHAPE}} 的头身比、头部相对大小、颈长、腰臀比与修长腿部比例（严禁擅自压缩成 Q 版大头短腿！）；彻底丢弃 {{SHAPE}} 原图的拓扑网格线与原始分组配色；\n"
+        "- 站姿统一为自然垂手站立（双臂自然下垂微离体侧，不张开大字 A-pose，便于作为游戏待机/走路标准锚点），三视角身高严格 100% 等高，脚底精准踩在同一水平基准线。\n"
         "- 纯白色背景（#FFFFFF），从左到右等距并排 3 个独立视图（互不重叠）：\n"
         "  1. 左图（正面 0°）：天蓝头 #66B8FF、亮黄脸 #FFE680 + 纯黑像素双眼、1px 纯黑 #000000 闭合外描边。\n"
         "  2. 中图（朝左侧面 90°）：完整朝左正侧面、亮黄脸带纯黑像素单眼、1px 纯黑 #000000 闭合外描边。\n"
         "  3. 右图（背面 180° 红边）：纯背面朝上，整颗后脑勺全为天蓝 #66B8FF（严禁画黄脸与眼睛），1px 亮红 #E60000 外描边 + 暗红 #962323 内线。\n"
-        "- 6 色纯平语义色块（无渐变/衣物/头发/武器/阴影，中性 SFW 不漏点）：天蓝头 #66B8FF、亮黄脸 #FFE680、薄荷绿上身双臂 #70D888、粉红双手 #FF77CC、薰衣草紫骨盆双腿 #C288FF、钴蓝双脚 #3D62D6。\n"
+        "- 6 色纯平语义色块（无渐变/网格/衣物/头发/武器/阴影，中性 SFW 不漏点，双臂统一薄荷绿、双腿统一薰衣草紫，严禁左右肢体不同色）：天蓝头 #66B8FF、亮黄脸 #FFE680、薄荷绿上身双臂 #70D888、粉红双手 #FF77CC、薰衣草紫骨盆双腿 #C288FF、钴蓝双脚 #3D62D6。\n"
         "- 严格 Perfect-Pixel 硬边缘低分辨率像素画，100% 纯白背景 #FFFFFF，无网格线无文字。"
     )
     if dry_run:
@@ -801,9 +802,15 @@ def _sample_crop_to_64(
             c1 = max(c0 + 1, min(W_img, int(round(x0 + (px + 1) * step))))
             xa, xb = c0 + (c1 - c0) // 4, max(c0 + (c1 - c0) // 4 + 1, c1 - (c1 - c0) // 4)
             sub_fg = fg[ya:yb, xa:xb]
-            if sub_fg.mean() < 0.45:
+            if sub_fg.mean() < 0.40:
                 continue
-            med = np.median(rgb[ya:yb, xa:xb][sub_fg], axis=0)
+            sub_rgb = rgb[ya:yb, xa:xb][sub_fg]
+            if not is_back:
+                is_dark = (sub_rgb[:, 0] < 75) & (sub_rgb[:, 1] < 75) & (sub_rgb[:, 2] < 75)
+                med = np.median(sub_rgb[is_dark], axis=0) if is_dark.mean() >= 0.30 else np.median(sub_rgb, axis=0)
+            else:
+                is_red = (sub_rgb[:, 0] > 145) & (sub_rgb[:, 1] < 85) & (sub_rgb[:, 2] < 85)
+                med = np.median(sub_rgb[is_red], axis=0) if is_red.mean() >= 0.30 else np.median(sub_rgb, axis=0)
             dy, dx = dst_y0 + py, dst_x0 + px
             if 0 <= dy < 64 and 0 <= dx < 64:
                 cell[dy, dx, :3] = np.clip(np.round(med), 0, 255).astype(np.uint8)
@@ -1225,6 +1232,8 @@ def run_qa_gate(strips_dir: str, actions_meta: dict[str, dict[str, Any]]) -> tup
             cmd.extend(["--mode", "no-flip", "--max-foot-drift", "2"])
         elif akey.startswith("stand_") or akey.startswith("idle") or akey.endswith("_idle"):
             cmd.extend(["--max-height-delta", "3", "--max-foot-drift", "1"])
+        elif akey == "hurt":
+            cmd.extend(["--max-height-delta", "8", "--max-foot-drift", "2"])
         elif "run" in akey:
             cmd.extend(["--max-height-delta", "6", "--max-foot-drift", "4"])
         else:
