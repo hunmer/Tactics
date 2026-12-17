@@ -2,6 +2,7 @@ const $ = selector => document.querySelector(selector)
 const action = $("#action")
 const slider = $("#frame")
 const original = $("#original")
+const showAnchor = $("#anchor")
 const play = $("#play")
 const stage = $("section canvas")
 const batches = [
@@ -105,10 +106,15 @@ async function start() {
     if (original.checked) return paint(stage, images.original, frame, columns)
     // 倒地和手臂越过头部时，按逐帧轮廓替换素体，避免水平裁切。
     if (images.head) {
+      const source = styled ? images.hairAnchors?.[headFrame]?.head : images.bodyAnchors?.[headFrame]?.body
+      const target = dressed ? images.outfitAnchors?.[frame]?.outfit : images.bodyAnchors?.[frame]?.body
+      // 旧图集的偏移量相对素体；新图集直接对齐帧内的绝对接点，不再叠加姿势偏移。
       const [hx, hy] = images.hairOffsets?.[headFrame] ?? [0, 0]
       const [ox, oy] = dressed ? images.outfitOffsets?.[frame] ?? [0, 0] : [0, 0]
       const [x, y] = headFrame === frame ? [0, 0] : pose ? pose.shift : alternate.uprightShift
-      const dx = ox - hx + x, dy = oy - hy + y
+      const [dx, dy] = source && target
+        ? [target[0] - source[0], target[1] - source[1]]
+        : styled ? [ox - hx + x, oy - hy + y] : pose ? [ox + x, oy + y] : [0, 0]
       const fill = dressed && images.underlap && (!styled || images.mixed)
       if (fill) paint(stage, images.underlap, frame, columns)
       // 补齐的披风和衣领应在长发后面。举臂经过面部的帧仍让手套盖住头部。
@@ -119,8 +125,20 @@ async function start() {
         if (hairInFront) paint(stage, images.outfit, frame, columns, !!fill)
         paint(stage, images.face, headFrame, columns, !!fill || hairInFront, 0, 1, dx, dy)
         paint(stage, images.hair, headFrame, columns, true, 0, 1, dx, dy)
-      } else paint(stage, images.head, headFrame, columns, !!fill, 0, 1, pose ? ox + x : 0, pose ? oy + y : 0)
+      } else paint(stage, images.head, headFrame, columns, !!fill, 0, 1, dx, dy)
       if (!hairInFront) paint(stage, dressed ? images.outfit : images.torso, frame, columns, true)
+      if (showAnchor.checked && target && source) {
+        const ctx = stage.getContext("2d")
+        const px = Math.round(target[0] * stage.width / 256)
+        const py = Math.round(target[1] * stage.height / 256)
+        ctx.save()
+        for (const [color, width] of [["#101622", 5], ["#76ffde", 2]]) {
+          ctx.fillStyle = color
+          ctx.fillRect(px - 10, py - Math.floor(width / 2), 21, width)
+          ctx.fillRect(px - Math.floor(width / 2), py - 10, width, 21)
+        }
+        ctx.restore()
+      }
       return
     }
     // 待机和步跑使用原来的 64px 素体颈线。
@@ -188,7 +206,7 @@ async function start() {
         outfit: suit.image(suit.meta.layers.find(layer => layer.id === "outfit").file),
       }
       if (outfit !== defaultId) files.underlap = suit.image("underlap.png")
-      if (batch.body && hair === defaultId && outfit === defaultId) files.body = mannequin.image(batch.body)
+      if (!batch.anchors && batch.body && hair === defaultId && outfit === defaultId) files.body = mannequin.image(batch.body)
       else {
         files.head = mannequin.image(batch.head ?? "head.png")
         files.torso = mannequin.image(batch.torso ?? "torso.png")
@@ -197,6 +215,7 @@ async function start() {
       if (request !== token) return
       images = {
         ...Object.fromEntries(loaded), mixed: hair !== outfit,
+        hairAnchors: style.meta.anchors, outfitAnchors: suit.meta.anchors, bodyAnchors: batch.anchors,
         hairOffsets: style.meta.offsets, outfitOffsets: suit.meta.offsets,
         hairPoses: style.meta.poses, outfitPoses: suit.meta.poses,
       }
@@ -218,6 +237,7 @@ async function start() {
   }
   action.onchange = () => refresh(true)
   original.onchange = render
+  showAnchor.onchange = render
   $("#speed").onchange = schedule
   play.onclick = () => { playing = !playing; schedule() }
   slider.oninput = () => { playing = false; schedule(); render() }

@@ -53,3 +53,13 @@ node $cli install $id $batch $run
 ```
 
 安装会先校验全部选中批次，再复制到 cast/<id>/<批次目录>，最后追加新角色到 cast.json。检查每组原图、hair.png、face.png、outfit.png、underlap.png、layers.json 六件齐全，idle 和 01 分别映射 idle 和 walk_run。检查插件原皮、隐藏单层、跨角色换发和换装，重点检查背面无脸、衣领不穿帮和攻击动作。按项目规则仅提交目标变更。汇报角色、批次、有效帧数、输出路径和需复核帧。
+
+### 服装头部锚点
+
+安装新服装后，对目标角色和批次执行标定。脚本依赖 pngjs，只读 PNG，不重新拆层。省略批次将重算该角色全部批次，省略角色将重算全部角色。重算会覆盖该批手调锚点，先备份并对照恢复。
+
+```powershell
+node .agents/skills/cast-outfit-pipeline/scripts/anchors.cjs $plugin hero idle
+```
+
+`$plugin` 是 outfit-preview 目录。每个 layers.json 的 anchors 按图集帧号索引，单帧左上角为原点，坐标范围 0–255。head 是脸和头发的共同接点，outfit 是整套衣服的颈根，best_friend 另有素体接点 body。固定同一头部，切换服装，勾选「显示头部锚点」检查正背面、举臂和横卧。某套衣服需要压低头部时增加该帧 outfit 的 y 值。若同一头部穿所有衣服都偏低，增加 head 的 y 值。核对倒地姿势映射和长发底边。

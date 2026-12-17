@@ -356,4 +356,4 @@ function split(n, a, g, torso, actions, color, fix = {}) {
     }
   return { stats, offsets, images: { hair, face, outfit: suit, underlap: out } }
 }
-module.exports = { normalize, split, at }
+module.exports = { normalize, split, at, guide }
