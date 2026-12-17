@@ -542,7 +542,7 @@
       "strip": "attack/hammer_slam-45.png"
     },
     "shield_bash": {
-      "label": "盾击格挡反击",
+      "label": "举盾格挡前推",
       "frame_count": 16,
       "fps": 10,
       "custom": true,
