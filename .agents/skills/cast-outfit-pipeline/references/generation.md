@@ -5,7 +5,7 @@
 gen 通常不入库。先检查对应目录里的 *_sheet.png、*_sheet_guided.png、*_prompt.txt。仅恢复缺失批次，避免覆盖在制资产。待机在仓库根执行：
 
 ```powershell
-python3 .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack --preset 64px_3h --actions "stand_front,stand_back,idle_breath,diag_se_idle,diag_ne_idle" --sheet-layout rows --out gen/mannequin/idle_5dir --name 64px_3h_mannequin
+python3 .agents/skills/sprite-action-studio/scripts/sprite_to_mannequin.py pack --preset 64px_3h --actions "stand_front,stand_back,idle_breath,diag_se_idle,diag_ne_idle" --sheet-layout rows --out gen/mannequin/idle_5dir --name 64px_3h_mannequin
 ```
 
 01–07 按仓库 `handoff/2026-12-17-mannequin-export-batches-01-07.md` 对应 pack 命令恢复到 gen/mannequin/export_batches。用插件共享 layers.json 核对动作 ID、槽位和顺序。动作有改动时先对齐模板与插件，尤其注意映射横向镜像。引导图用于生成，无辅助线的语义色图用于定位。
