@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """One-shot custom skeleton onboarding pipeline for `sprite-to-mannequin`.
 
-Supports three source input modes (auto-detected via --mode auto):
-  - 3view    : 3-view character turnaround / 3D clay mannequin image -> LibTV General Image 3 3-view
-               -> native pitch detection -> 3 programmatic breathing+blink idles + 7 dynamic actions
-  - aseprite : Folder containing layered .aseprite files (Idle/Walk/Run with Head/Arm/Body layers)
-               -> lossless semantic recoloring of all directions + LibTV General Image 3 combat actions
-  - single   : Single front-view pixel sprite (or tiled sheet) -> lossless Front/Back anchors
-               -> LibTV General Image 3 middle Side 90 view -> 3 idles + 7 dynamic actions
+Supports two rendering styles (`--render-style pixel|hd`) and three source input modes (`--mode auto`):
+  - pixel (default, 64x64):
+    - 3view    : 3-view character turnaround / 3D clay mannequin image -> LibTV General Image 3 3-view
+                 -> native pitch detection -> 3 programmatic breathing+blink idles + 7 dynamic actions
+    - aseprite : Folder containing layered .aseprite files (Idle/Walk/Run with Head/Arm/Body layers)
+                 -> lossless semantic recoloring of all directions + LibTV General Image 3 combat actions
+    - single   : Single front-view pixel sprite (or tiled sheet) -> lossless Front/Back anchors
+                 -> LibTV General Image 3 middle Side 90 view -> 3 idles + 7 dynamic actions
+  - hd (non-pixel smooth 2D lineart, default 256x256, footY=246):
+    - Any character illustration / turnaround -> LibTV General Image 3 smooth 2D 3-view
+      -> anti-aliased white-bg matte un-premultiplication + LANCZOS optical-ruler scaling
+      -> 3 Live2D-style smooth squash/blink idles + 7 HD dynamic actions (0 color quantization)
 
-All generated strips pass through Slot-0 optical-ruler calibration, semantic artifact cleanup,
-automatic stutter-frame deduplication, and `check_sequence_order.py` QA gating before optional
-installation into `resources/<skeleton>/`, `presets/<skeleton>.json`, and `preview.html`.
+All generated strips pass through Slot-0 optical-ruler calibration, cleanup, and `check_sequence_order.py`
+QA gating before optional installation into `resources/<skeleton>/`, `presets/<skeleton>.json`, and `preview.html`.
 """
 from __future__ import annotations
 
@@ -1215,29 +1219,678 @@ def generate_dynamic_actions(
 
 
 # ---------------------------------------------------------------------------
+# HD Non-Pixel 2D Smooth-Lineart Pipeline (default 256x256, footY=246)
+# ---------------------------------------------------------------------------
+
+def remove_white_bg_smooth(rgb: np.ndarray, is_back: bool = False, bg_thresh: int = 244) -> np.ndarray:
+    """Anti-aliased white background removal (border flood-fill + interior pure-white holes + edge matte un-premultiplication).
+    Eliminates white halos on both light and dark backgrounds while preserving crisp smooth ink edges."""
+    H, W, _ = rgb.shape
+    f = rgb.astype(np.float32)
+    near_white = (rgb[:, :, 0] >= bg_thresh) & (rgb[:, :, 1] >= bg_thresh) & (rgb[:, :, 2] >= bg_thresh)
+
+    bg = np.zeros((H, W), dtype=bool)
+    q: collections.deque[tuple[int, int]] = collections.deque()
+    for x in range(W):
+        if near_white[0, x] and not bg[0, x]:
+            bg[0, x] = True
+            q.append((0, x))
+        if near_white[H - 1, x] and not bg[H - 1, x]:
+            bg[H - 1, x] = True
+            q.append((H - 1, x))
+    for y in range(H):
+        if near_white[y, 0] and not bg[y, 0]:
+            bg[y, 0] = True
+            q.append((y, 0))
+        if near_white[y, W - 1] and not bg[y, W - 1]:
+            bg[y, W - 1] = True
+            q.append((y, W - 1))
+    while q:
+        y, x = q.popleft()
+        if y > 0 and near_white[y - 1, x] and not bg[y - 1, x]:
+            bg[y - 1, x] = True
+            q.append((y - 1, x))
+        if y + 1 < H and near_white[y + 1, x] and not bg[y + 1, x]:
+            bg[y + 1, x] = True
+            q.append((y + 1, x))
+        if x > 0 and near_white[y, x - 1] and not bg[y, x - 1]:
+            bg[y, x - 1] = True
+            q.append((y, x - 1))
+        if x + 1 < W and near_white[y, x + 1] and not bg[y, x + 1]:
+            bg[y, x + 1] = True
+            q.append((y, x + 1))
+
+    # Semantic 6-color palette has no white -> mark enclosed armpit/leg gaps as background
+    bg |= (rgb[:, :, 0] >= 248) & (rgb[:, :, 1] >= 248) & (rgb[:, :, 2] >= 248)
+
+    # 2px anti-aliased fringe band touching background
+    pad = np.pad(bg, 1, mode="constant", constant_values=True)
+    adj1 = (~bg) & (pad[:-2, 1:-1] | pad[2:, 1:-1] | pad[1:-1, :-2] | pad[1:-1, 2:])
+    pad2 = np.pad(bg | adj1, 1, mode="constant", constant_values=True)
+    adj2 = (~bg) & (~adj1) & (pad2[:-2, 1:-1] | pad2[2:, 1:-1] | pad2[1:-1, :-2] | pad2[1:-1, 2:])
+    edge_band = adj1 | adj2
+
+    rgba = np.zeros((H, W, 4), dtype=np.uint8)
+    rgba[:, :, :3] = rgb
+    rgba[~bg, 3] = 255
+
+    if edge_band.any():
+        ef = f[edge_band]
+        if not is_back:
+            luma = 0.299 * ef[:, 0] + 0.587 * ef[:, 1] + 0.114 * ef[:, 2]
+            sat = ef.max(axis=1) - ef.min(axis=1)
+            is_aa = (luma > 105.0) & (sat < 55.0)
+            a_vals = np.ones(len(ef), dtype=np.float32)
+            a_vals[is_aa] = np.clip((255.0 - luma[is_aa]) / (255.0 - 45.0), 0.0, 1.0)
+        else:
+            gb = 0.5 * (ef[:, 1] + ef[:, 2])
+            is_aa = (ef[:, 0] > 180.0) & (gb > 95.0)
+            a_vals = np.ones(len(ef), dtype=np.float32)
+            a_vals[is_aa] = np.clip((255.0 - gb[is_aa]) / (255.0 - 25.0), 0.0, 1.0)
+        new_rgb = ef.copy()
+        if is_aa.any():
+            safe_a = np.maximum(a_vals[is_aa], 0.08)[:, None]
+            unpre = (ef[is_aa] - (1.0 - a_vals[is_aa])[:, None] * 255.0) / safe_a
+            new_rgb[is_aa] = np.clip(unpre, 0.0, 255.0)
+        out_slice = np.zeros((len(ef), 4), dtype=np.uint8)
+        out_slice[:, :3] = np.round(new_rgb).astype(np.uint8)
+        out_slice[:, 3] = np.round(a_vals * 255.0).astype(np.uint8)
+        rgba[edge_band] = out_slice
+
+    return rgba
+
+
+def _fit_hd_panel(rgba: np.ndarray, cell_size: int, target_h: int, foot_y: int) -> Image.Image:
+    """Smoothly LANCZOS-resize an HD RGBA character crop into cell_size x cell_size, feet locked to foot_y."""
+    m = rgba[:, :, 3] > 24
+    min_run = max(3, int(round(6 * cell_size / 256.0)))
+    vy = np.where(m.sum(axis=1) >= min_run)[0]
+    vx = np.where(m.sum(axis=0) >= min_run)[0]
+    if len(vy) == 0 or len(vx) == 0:
+        return Image.new("RGBA", (cell_size, cell_size), (0, 0, 0, 0))
+    y0, y1 = int(vy.min()), int(vy.max())
+    x0, x1 = int(vx.min()), int(vx.max())
+    crop = Image.fromarray(rgba[y0 : y1 + 1, x0 : x1 + 1], "RGBA")
+    cw, ch = crop.size
+    scale = target_h / float(ch)
+    nw = max(1, int(round(cw * scale)))
+    nh = target_h
+    pad_margin = max(4, int(round(8 * cell_size / 256.0)))
+    if nw > cell_size - pad_margin:
+        scale = (cell_size - pad_margin) / float(cw)
+        nw = cell_size - pad_margin
+        nh = max(1, int(round(ch * scale)))
+    resized = crop.resize((nw, nh), Image.LANCZOS)
+    canvas = Image.new("RGBA", (cell_size, cell_size), (0, 0, 0, 0))
+    dx = (cell_size - nw) // 2
+    dy = max(4, foot_y - nh + 1)
+    canvas.alpha_composite(resized, (dx, dy))
+    return canvas
+
+
+def save_hd_qa_strip(strip_rgba: Image.Image, out_qa: str, cell_size: int, foot_y: int) -> None:
+    """Save 1x HD QA sheet (light + dark stacked) with foot baseline & cell borders."""
+    w, h = strip_rgba.size
+    qa = Image.new("RGB", (w, h * 2 + 6), (110, 115, 130))
+    for idx, bgc in enumerate([(244, 246, 250), (24, 28, 43)]):
+        bg = Image.new("RGBA", (w, h), (*bgc, 255))
+        bg.alpha_composite(strip_rgba)
+        im_rgb = bg.convert("RGB")
+        dr = ImageDraw.Draw(im_rgb)
+        dr.line([(0, foot_y), (w - 1, foot_y)], fill=(90, 160, 255), width=1)
+        for c in range(1, max(1, w // cell_size)):
+            dr.line([(c * cell_size, 0), (c * cell_size, h - 1)], fill=(120, 130, 150), width=1)
+        qa.paste(im_rgb, (0, idx * (h + 6)))
+    qa.save(out_qa)
+
+
+def build_hd_3view_anchor(
+    skeleton_id: str,
+    src_path: str,
+    out_dir: str,
+    cell_size: int = 256,
+    target_height: int = 0,
+    foot_y: int = 246,
+    group_name: str = "",
+    project_uuid: str = "",
+    dry_run: bool = False,
+    repostprocess: bool = False,
+) -> tuple[Image.Image, int]:
+    """Generate and extract a smooth high-fidelity 2D non-pixel 3-view anchor (3*cell_size x cell_size)."""
+    stand_h = target_height if target_height > 0 else int(round(cell_size * 0.796875))  # 204 for 256
+    v3_dir = os.path.join(out_dir, "3view")
+    os.makedirs(v3_dir, exist_ok=True)
+    raw_path = os.path.join(v3_dir, f"{skeleton_id}_3view_raw.png")
+
+    if dry_run:
+        print(
+            f"[dry-run] HD 3-view plan: skeleton={skeleton_id}, cell={cell_size}x{cell_size}, "
+            f"stand_h={stand_h}px, footY={foot_y}, src={src_path}",
+            flush=True,
+        )
+        return Image.new("RGBA", (cell_size * 3, cell_size), (0, 0, 0, 0)), stand_h
+
+    if not repostprocess:
+        pflag = ["-p", project_uuid] if project_uuid else []
+        gid = _ensure_group(group_name or f"素体骨架-{skeleton_id}", project_uuid=project_uuid)
+        up = _parse_last_json(
+            _run_cli(["libtv", "upload", f"ref_hd_{skeleton_id}", "-f", src_path, *pflag, "-g", gid, "-t", "image", "--x", "40", "--y", "40"])
+        )
+        nid_ref = up["nodeKey"]
+        prompt = (
+            f"严格按照 {{{{Node {nid_ref}}}}} 的角色体态比例、轮廓线条质感与造型特征，"
+            "绘制一组【高保真高清 2D 平涂插画风·区块化语义色块素体三视图】（**严禁画成像素画、严禁马赛克锯齿、必须保持与原图一致的光滑清晰高清 2D 矢量级流畅细线稿**！）。\n"
+            "【水平三等分干净排版（纯白背景 #FFFFFF，彻底去除原图水印、文字、衣物、头发与腮红渐变）】\n"
+            "- 三视图从左到右等距并排、身高 100% 严格等高、脚底精准踩在同一水平地面基准线上、四周留足纯白安全留白：\n"
+            "  1. 左图（正面 0°）：完全沿用原图的正面自然站姿轮廓（双臂自然略向下垂、双腿清晰分离），清晰流畅深棕黑细线稿（#231F20），天蓝色光滑头部 #66B8FF，亮黄色脸部 #FFE680 上点缀一对简洁清晰的纯黑圆豆眼（无嘴无鼻），无任何衣物头发。\n"
+            "  2. 中图（朝左侧面 90°）：完整朝左正侧面，与左图完全一致的头身比与线条粗细，流畅深棕黑细线稿（#231F20），左侧亮黄色脸部 #FFE680 带一颗简洁纯黑圆豆眼。\n"
+            "  3. 右图（背面 180° 红边）：纯背面朝上，与左图完全一致的对称轮廓，**整颗后脑勺与双耳全部为天蓝色 #66B8FF（严禁画亮黄色脸部或眼睛！）**，全部线条轮廓改用**光滑清晰亮红色细线稿 #E60000**（严禁黑边！）。\n"
+            "【6 色纯平语义体块填充规范（高保真 2D 矢量平涂，绝对中性 SFW 不漏点）】\n"
+            "- 天蓝 #66B8FF = 头与双耳；亮黄 #FFE680 = 脸部（仅正面与侧面）；"
+            "薄荷绿 #70D888 = 上躯干与双臂；粉红 #FF77CC = 双手；"
+            "薰衣草紫 #C288FF = 骨盆与双腿；钴蓝 #3D62D6 = 双脚。\n"
+            "- 100% 纯平鲜明色块无渐变阴影、无腮红、无地面投影、无网格线、无文字水印、100% 纯白背景 #FFFFFF。"
+        )
+        created = _parse_last_json(
+            _run_cli([
+                "libtv", "node", "--x", "520", "--y", "40",
+                "create", f"{skeleton_id}_3view_hd_v1", *pflag, "-g", gid, "-t", "image",
+                "--left", nid_ref,
+                "--prompt", prompt,
+                "-s", "model=General Image 3",
+                "-s", "modeType=image2image",
+                "-s", "ratio=16:9",
+                "-s", "resolution=2K",
+                "-s", "thinking=HIGH",
+                "-s", "outputType=png",
+                "--run",
+            ])
+        )
+        nid = created.get("newNodeKey") or created.get("nodeKey")
+        info = _parse_last_json(_run_cli(["libtv", "node", nid, *pflag, "-g", gid]))
+        urllib.request.urlretrieve(_extract_output_url(info), raw_path)
+        print(f"[libtv] Downloaded HD 3view raw -> {raw_path}", flush=True)
+
+    if not os.path.exists(raw_path):
+        raise FileNotFoundError(f"Expected HD 3view raw image at {raw_path} (run without --repostprocess first)")
+
+    rgb = np.array(Image.open(raw_path).convert("RGB"))
+    _, W, _ = rgb.shape
+    panels = [(0, W // 3, False, "front"), (W // 3, 2 * W // 3, False, "side"), (2 * W // 3, W, True, "back")]
+    v3 = Image.new("RGBA", (cell_size * 3, cell_size), (0, 0, 0, 0))
+    for idx, (x0, x1, is_back, name) in enumerate(panels):
+        sub_rgba = remove_white_bg_smooth(rgb[:, x0:x1], is_back=is_back)
+        c_cell = _fit_hd_panel(sub_rgba, cell_size=cell_size, target_h=stand_h, foot_y=foot_y)
+        v3.paste(c_cell, (idx * cell_size, 0))
+        print(f"[3view:hd] Extracted {name} -> {cell_size}x{cell_size} (stand_h={stand_h}, footY={foot_y})", flush=True)
+
+    v3.save(os.path.join(v3_dir, f"{skeleton_id}_3view_1x.png"))
+    wbg = Image.new("RGBA", v3.size, (255, 255, 255, 255))
+    wbg.alpha_composite(v3)
+    wbg.convert("RGB").resize((cell_size * 3 * 2, cell_size * 2), Image.LANCZOS).save(
+        os.path.join(v3_dir, f"{skeleton_id}_3view_white.png")
+    )
+    save_hd_qa_strip(v3, os.path.join(v3_dir, f"{skeleton_id}_3view_qa.png"), cell_size=cell_size, foot_y=foot_y)
+    return v3, stand_h
+
+
+def _make_hd_breathe(cell_rgba: Image.Image, cell_size: int, scale_y: float, scale_x: float = 1.0) -> Image.Image:
+    """Smooth LANCZOS vertical squash-and-stretch breathing anchored strictly at feet."""
+    arr = np.array(cell_rgba)
+    ys, xs = np.where(arr[:, :, 3] > 24)
+    if len(ys) == 0:
+        return cell_rgba.copy()
+    x0, x1, y0, y1 = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
+    crop = cell_rgba.crop((x0, y0, x1 + 1, y1 + 1))
+    cw, ch = crop.size
+    nw = max(1, int(round(cw * scale_x)))
+    nh = max(1, int(round(ch * scale_y)))
+    resized = crop.resize((nw, nh), Image.LANCZOS)
+    out = Image.new("RGBA", (cell_size, cell_size), (0, 0, 0, 0))
+    cx = 0.5 * (x0 + x1 + 1)
+    dx = int(round(cx - nw * 0.5))
+    dy = int(round((y1 + 1) - nh))
+    out.alpha_composite(resized, (dx, dy))
+    return out
+
+
+def _make_hd_blink(cell_rgba: Image.Image, cell_size: int) -> Image.Image:
+    """Replace dark round eyes inside yellow face region with crisp curved closed-eye dashes."""
+    arr = np.array(cell_rgba).copy()
+    a = arr[:, :, 3] > 200
+    rgb = arr[:, :, :3].astype(np.float32)
+    luma = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    is_yel = a & (rgb[:, :, 0] > 220) & (rgb[:, :, 1] > 200) & (rgb[:, :, 2] < 165)
+    fys, fxs = np.where(is_yel)
+    if len(fys) == 0:
+        return cell_rgba.copy()
+    pad_y = max(3, int(round(6 * cell_size / 256.0)))
+    pad_x = max(2, int(round(4 * cell_size / 256.0)))
+    fy0, fy1 = int(fys.min()) + pad_y, int(fys.max()) - pad_y
+    fx0, fx1 = int(fxs.min()) + pad_x, int(fxs.max()) - pad_x
+    if fy1 <= fy0 or fx1 <= fx0:
+        return cell_rgba.copy()
+
+    dark_in_face = np.zeros((cell_size, cell_size), dtype=bool)
+    dark_in_face[fy0:fy1, fx0:fx1] = a[fy0:fy1, fx0:fx1] & (luma[fy0:fy1, fx0:fx1] < 110.0)
+    ys, xs = np.where(dark_in_face)
+    if len(ys) == 0:
+        return cell_rgba.copy()
+
+    min_pts = max(4, int(round(12 * (cell_size / 256.0) ** 2)))
+    vis = np.zeros_like(dark_in_face)
+    blobs = []
+    for y0_, x0_ in zip(ys.tolist(), xs.tolist()):
+        if vis[y0_, x0_]:
+            continue
+        q = [(y0_, x0_)]
+        vis[y0_, x0_] = True
+        pts = []
+        while q:
+            cy, cx = q.pop()
+            pts.append((cy, cx))
+            for dy in (-2, -1, 0, 1, 2):
+                for dx in (-2, -1, 0, 1, 2):
+                    ny, nx = cy + dy, cx + dx
+                    if 0 <= ny < cell_size and 0 <= nx < cell_size and dark_in_face[ny, nx] and not vis[ny, nx]:
+                        vis[ny, nx] = True
+                        q.append((ny, nx))
+        if len(pts) >= min_pts:
+            blobs.append(pts)
+
+    if not blobs:
+        return cell_rgba.copy()
+    face_rgb = np.median(arr[is_yel, :3], axis=0).astype(np.uint8)
+    out_im = Image.fromarray(arr, "RGBA")
+    dr = ImageDraw.Draw(out_im)
+    dash_half = max(1, int(round(1 * cell_size / 256.0)))
+    for pts in blobs:
+        bys = [p[0] for p in pts]
+        bxs = [p[1] for p in pts]
+        ex0, ex1 = min(bxs) - 2, max(bxs) + 2
+        ey0, ey1 = min(bys) - 2, max(bys) + 2
+        dr.rectangle([ex0, ey0, ex1, ey1], fill=(int(face_rgb[0]), int(face_rgb[1]), int(face_rgb[2]), 255))
+        mid_y = (ey0 + ey1) // 2 + 1
+        dr.rounded_rectangle([ex0 + 1, mid_y - dash_half, ex1 - 1, mid_y + dash_half], radius=dash_half, fill=(35, 31, 32, 255))
+    return out_im
+
+
+def build_hd_programmatic_idles(v3_1x: Image.Image, out_dir: str, cell_size: int, foot_y: int) -> dict[str, dict[str, Any]]:
+    front = v3_1x.crop((0, 0, cell_size, cell_size))
+    side = v3_1x.crop((cell_size, 0, cell_size * 2, cell_size))
+    back = v3_1x.crop((cell_size * 2, 0, cell_size * 3, cell_size))
+
+    defs = [
+        ("stand_front", "正面待机呼吸", "idle/idle-0.png", False, [
+            front,
+            _make_hd_breathe(front, cell_size, scale_y=1.018, scale_x=0.992),
+            _make_hd_blink(front, cell_size),
+            _make_hd_breathe(front, cell_size, scale_y=0.982, scale_x=1.008),
+        ]),
+        ("idle_left", "侧面待机呼吸", "idle/idle-90.png", False, [
+            side,
+            _make_hd_breathe(side, cell_size, scale_y=1.018, scale_x=0.992),
+            _make_hd_blink(side, cell_size),
+            _make_hd_breathe(side, cell_size, scale_y=0.982, scale_x=1.008),
+        ]),
+        ("stand_back", "背面待机呼吸", "idle/idle-180.png", True, [
+            back,
+            _make_hd_breathe(back, cell_size, scale_y=1.018, scale_x=0.992),
+            _make_hd_breathe(back, cell_size, scale_y=1.008, scale_x=1.008),
+            _make_hd_breathe(back, cell_size, scale_y=0.982, scale_x=1.008),
+        ]),
+    ]
+    meta: dict[str, dict[str, Any]] = {}
+    for akey, alabel, rel, is_back, frames in defs:
+        strip = Image.new("RGBA", (len(frames) * cell_size, cell_size), (0, 0, 0, 0))
+        for i, fr in enumerate(frames):
+            strip.paste(fr, (i * cell_size, 0))
+        dst = os.path.join(out_dir, "strips", rel.replace("/", os.sep))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        strip.save(dst)
+        adir = os.path.join(out_dir, akey)
+        os.makedirs(adir, exist_ok=True)
+        save_hd_qa_strip(strip, os.path.join(adir, f"{akey}_qa.png"), cell_size=cell_size, foot_y=foot_y)
+        entry: dict[str, Any] = {"label": alabel, "frame_count": len(frames), "fps": 6, "strip": rel}
+        if is_back:
+            entry["back"] = True
+        meta[akey] = entry
+        print(f"[idle:hd] Built {akey:12s} (4f) -> {dst}", flush=True)
+    return meta
+
+
+def _hd_dynamic_action_specs() -> dict[str, dict[str, Any]]:
+    common_hd_front = (
+        "【高保真高清 2D 平涂矢量细线稿规范（严禁像素画、严禁锯齿马赛克！）】\n"
+        "- 必须 100% 保持 {ANCHOR} 的骨架头身比、造型比例与光滑清晰深棕黑细线稿（#231F20）；\n"
+        "- 6 色纯平语义色块（无渐变/腮红/衣服/头发/武器/光效/地面阴影，中性 SFW）：天蓝头与双耳 #66B8FF、亮黄脸 #FFE680 + 纯黑圆豆眼、"
+        "薄荷绿上身与双臂 #70D888、粉红双手 #FF77CC、薰衣草紫骨盆双腿 #C288FF、钴蓝脚掌末端 #3D62D6；\n"
+        "- 100% 纯白背景 #FFFFFF，无网格线、无编号、无文字、无投影。"
+    )
+    common_hd_back = (
+        "【背面 180° 光滑亮红细线稿铁律（严禁像素画、严禁黑边、严禁画脸！）】\n"
+        "- 全部格均为纯背面朝上：**整颗后脑勺与双耳全部为天蓝色 #66B8FF（严禁画亮黄色脸部或眼睛！）**；\n"
+        "- 全部轮廓与内部线必须使用**光滑清晰亮红色细线稿 #E60000**（严禁画成黑色线稿！）；\n"
+        "- 100% 保持 {ANCHOR} 的骨架体型与 6 色纯平语义色块（天蓝头/薄荷绿背臂/粉红手/薰衣草紫腿/钴蓝脚）；\n"
+        "- 100% 纯白背景 #FFFFFF，无网格线、无编号、无文字、无投影。"
+    )
+    return {
+        "walk_down": {
+            "label": "步行·正面", "rel": "walk/walk-0.png", "view": "front", "is_back": False, "fps": 8,
+            "cols": 3, "rows": 3, "ratio": "1:1", "dual_anchor": False, "slots": [1, 2, 3, 4, 5, 6],
+            "prompt": (
+                "严格按照 {ANCHOR} 的 3列×3行 隐形等距正方形网格布局、骨架比例与脚底水平基准线，"
+                "并以 {V3} 最左侧的【正面 0° 高清 2D 语义素体】为唯一外观，绘制 6 帧【正面 0°·原地步行循环】高清 2D 动画序列图。\n"
+                "- 格1 (r1c1)：100% 保持 {ANCHOR} 站立锚点不变（身高与线宽尺标）。\n"
+                "- 格2–7 (r1c2..r3c1 共 6 帧)：流畅对称的 6 帧正面步行循环（左右双腿交替抬步迈出、双手前后轻摆、格5–7 为格2–4 精确左右镜像，格7无缝衔接格2）。\n"
+                "- **格8 (r3c2) 与 格9 (r3c3) 必须保持 100% 纯白完全留空！**\n"
+                + common_hd_front
+            ),
+        },
+        "walk_left": {
+            "label": "步行·侧面", "rel": "walk/walk-90.png", "view": "side", "is_back": False, "fps": 8,
+            "cols": 3, "rows": 3, "ratio": "1:1", "dual_anchor": False, "slots": [1, 2, 3, 4, 5, 6],
+            "prompt": (
+                "严格按照 {ANCHOR} 的 3列×3行 隐形等距正方形网格布局、骨架比例与脚底水平基准线，"
+                "并以 {V3} 中间的【朝左侧面 90° 高清 2D 语义素体】为唯一外观，绘制 6 帧【朝左侧面 90°·原地步行循环】高清 2D 动画序列图。\n"
+                "- 格1 (r1c1)：100% 保持 {ANCHOR} 站立锚点不变（尺标）。\n"
+                "- 格2–7 (r1c2..r3c1 共 6 帧)：流畅的朝左侧面 6 帧步行循环（近远双腿清晰前后交替跨步、粉红双手交替前后摆动，全程朝左不翻转，格7无缝衔接格2）。\n"
+                "- **格8 (r3c2) 与 格9 (r3c3) 必须保持 100% 纯白完全留空！**\n"
+                + common_hd_front
+            ),
+        },
+        "walk_up": {
+            "label": "步行·背面", "rel": "walk/walk-180.png", "view": "back", "is_back": True, "fps": 8,
+            "cols": 3, "rows": 3, "ratio": "1:1", "dual_anchor": False, "slots": [1, 2, 3, 4, 5, 6],
+            "prompt": (
+                "严格按照 {ANCHOR} 的 3列×3行 隐形等距正方形网格布局、骨架比例与脚底水平基准线，"
+                "并以 {V3} 最右侧的【背面 180° 红线高清 2D 语义素体】为唯一外观，绘制 6 帧【纯背面 180°·原地步行循环】高清 2D 动画序列图。\n"
+                "- 格1 (r1c1)：100% 保持 {ANCHOR} 背面红线锚点不变（尺标）。\n"
+                "- 格2–7 (r1c2..r3c1 共 6 帧)：左右对称交替的 6 帧背面步行循环（左右双腿交替微抬迈步、双臂轻摆、格5–7 为格2–4 精确左右镜像，格7无缝衔接格2）。\n"
+                "- **格8 (r3c2) 与 格9 (r3c3) 必须保持 100% 纯白完全留空！**\n"
+                + common_hd_back
+            ),
+        },
+        "run_left": {
+            "label": "奔跑·侧面", "rel": "run/run-90.png", "view": "side", "is_back": False, "fps": 10,
+            "cols": 3, "rows": 3, "ratio": "1:1", "dual_anchor": False, "slots": [1, 2, 3, 4, 5, 6],
+            "prompt": (
+                "严格按照 {ANCHOR} 的 3列×3行 隐形等距正方形网格布局、骨架比例与脚底水平基准线，"
+                "并以 {V3} 中间的【朝左侧面 90° 高清 2D 语义素体】为唯一外观，绘制 6 帧【朝左侧面 90°·原地轻快奔跑循环】高清 2D 动画序列图。\n"
+                "- 格1 (r1c1)：100% 保持 {ANCHOR} 站立锚点不变（尺标）。\n"
+                "- 格2–7 (r1c2..r3c1 共 6 帧)：朝左轻快奔跑循环（身体微前倾、双腿大步交替迈开含轻盈腾空帧、粉红双手前后有力摆动，全程朝左不翻转，格7无缝衔接格2）。\n"
+                "- **格8 (r3c2) 与 格9 (r3c3) 必须保持 100% 纯白完全留空！**\n"
+                + common_hd_front
+            ),
+        },
+        "attack_left": {
+            "label": "徒手攻击·侧面", "rel": "attack/attack-90.png", "view": "side", "is_back": False, "fps": 10,
+            "cols": 3, "rows": 2, "ratio": "3:2", "dual_anchor": True, "slots": [0, 1, 2, 3, 4, 5],
+            "prompt": (
+                "严格按照 {ANCHOR} 的 3列×2行 隐形等距正方形网格布局、骨架比例与脚底水平基准线，"
+                "并以 {V3} 中间的【朝左侧面 90° 高清 2D 语义素体】为唯一外观，绘制 6 帧【朝左侧面 90°·原地徒手直拳攻击】高清 2D 动画序列图（纯空手素体严禁武器/特效！）。\n"
+                "- 格1 (r1c1) 与 格6 (r2c3)：100% 保持 {ANCHOR} 站立锚点不变。\n"
+                "- 格2 (r1c2·蓄力拉手) → 格3 (r1c3·爆发前击峰值，粉红手向正左前方全力挥拳) → 格4 (r2c1·出拳顿挫定格) → 格5 (r2c2·收手回正衔接格6)。\n"
+                + common_hd_front
+            ),
+        },
+        "hurt": {
+            "label": "受击·侧面", "rel": "hurt/hurt-90.png", "view": "side", "is_back": False, "fps": 10,
+            "cols": 3, "rows": 2, "ratio": "3:2", "dual_anchor": True, "slots": [0, 1, 2, 3, 4, 5],
+            "prompt": (
+                "严格按照 {ANCHOR} 的 3列×2行 隐形等距正方形网格布局、骨架比例与脚底水平基准线，"
+                "并以 {V3} 中间的【朝左侧面 90° 高清 2D 语义素体】为唯一外观，绘制 6 帧【朝左侧面 90°·原地受击后仰震退并回正】高清 2D 动画序列图（严禁血迹/火花/阴影！）。\n"
+                "- 格1 (r1c1) 与 格6 (r2c3)：100% 保持 {ANCHOR} 站立锚点不变。\n"
+                "- 格2 (r1c2·受击冲击向右后仰) → 格3 (r1c3·后仰约 22° 峰值) → 格4 (r2c1·落地缓冲稳住重心) → 格5 (r2c2·起身回正衔接格6)。\n"
+                + common_hd_front
+            ),
+        },
+        "downed": {
+            "label": "倒地·侧面", "rel": "downed/downed-90.png", "view": "side", "is_back": False, "fps": 10,
+            "cols": 3, "rows": 2, "ratio": "3:2", "dual_anchor": False, "slots": [0, 1, 2, 3, 4, 5],
+            "prompt": (
+                "严格按照 {ANCHOR} 的 3列×2行 隐形等距正方形网格布局、骨架比例与脚底水平基准线，"
+                "并以 {V3} 中间的【朝左侧面 90° 高清 2D 语义素体】为唯一外观，绘制 6 帧【朝左侧面 90°·受重创向右后方仰倒平躺倒地】高清 2D 动画序列图（严禁血迹/晕眩星星/阴影！）。\n"
+                "【物理方向铁律（严禁头脚翻转！）】\n"
+                "- 格1 (r1c1)：100% 保持 {ANCHOR} 站立锚点不变。\n"
+                "- 角色面向左方受重击 → 向右后方仰倒 → 平躺后**天蓝头部与亮黄脸恒在格子右侧，薄荷绿躯干居中，薰衣草紫双腿与钴蓝脚掌恒在格子左侧**！\n"
+                "- 格2 (r1c2·失衡后仰) → 格3 (r1c3·向后坐塌 45°) → 格4 (r2c1·臀背着地倒下) → 格5 (r2c2·仰躺落地弹震，头右脚左) → 格6 (r2c3·贴平地面基准线闭眼昏迷静止，头右脚左)。\n"
+                + common_hd_front
+            ),
+        },
+    }
+
+
+def _extract_hd_calibrated_strip(
+    act: str,
+    cfg: dict[str, Any],
+    raw_path: str,
+    v3_1x: Image.Image,
+    cell_size: int,
+    stand_h: int,
+    foot_y: int,
+    out_dir: str,
+) -> dict[str, Any]:
+    rgb = np.array(Image.open(raw_path).convert("RGB"))
+    H, W, _ = rgb.shape
+    cols, rows = cfg["cols"], cfg["rows"]
+    is_back = bool(cfg["is_back"])
+    vidx = {"front": 0, "side": 1, "back": 2}[cfg["view"]]
+    anc_cell = v3_1x.crop((vidx * cell_size, 0, (vidx + 1) * cell_size, cell_size))
+
+    cell_hi_w, cell_hi_h = W / float(cols), H / float(rows)
+    rgba0 = remove_white_bg_smooth(rgb[: int(round(cell_hi_h)), : int(round(cell_hi_w))], is_back=is_back)
+    m0 = rgba0[:, :, 3] > 24
+    vy0 = np.where(m0.sum(axis=1) >= 8)[0]
+    if len(vy0):
+        slot0_y0, slot0_y1 = int(vy0.min()), int(vy0.max())
+        slot0_hi_h = slot0_y1 - slot0_y0 + 1
+        scale = stand_h / float(slot0_hi_h)
+        slot0_foot_rel = slot0_y1
+        print(f"[extract:hd:{act}] raw={W}x{H}, slot0 hi_h={slot0_hi_h} -> scale={scale:.4f}", flush=True)
+    else:
+        scale = cell_size / cell_hi_h
+        slot0_foot_rel = int(round(cell_hi_h * 0.87))
+
+    pad_margin = max(4, int(round(8 * cell_size / 256.0)))
+    min_run = max(3, int(round(6 * cell_size / 256.0)))
+    max_jump = max(4, int(round(14 * cell_size / 256.0)))
+    downed_bounce = max(1, int(round(4 * cell_size / 256.0)))
+
+    frames: list[Image.Image] = []
+    slots = cfg["slots"]
+    for idx_in_strip, slot in enumerate(slots):
+        if slot == 0 or (cfg["dual_anchor"] and idx_in_strip == len(slots) - 1):
+            frames.append(anc_cell.copy())
+            continue
+        sr, sc = divmod(slot, cols)
+        y_c0, y_c1 = int(round(sr * cell_hi_h)), int(round((sr + 1) * cell_hi_h))
+        x_c0, x_c1 = int(round(sc * cell_hi_w)), int(round((sc + 1) * cell_hi_w))
+        cell_rgba = remove_white_bg_smooth(rgb[y_c0:y_c1, x_c0:x_c1], is_back=is_back)
+        m = cell_rgba[:, :, 3] > 24
+        vy = np.where(m.sum(axis=1) >= min_run)[0]
+        vx = np.where(m.sum(axis=0) >= min_run)[0]
+        if len(vy) == 0 or len(vx) == 0:
+            frames.append(Image.new("RGBA", (cell_size, cell_size), (0, 0, 0, 0)))
+            continue
+        sy0, sy1 = int(vy.min()), int(vy.max())
+        sx0, sx1 = int(vx.min()), int(vx.max())
+        crop = Image.fromarray(cell_rgba[sy0 : sy1 + 1, sx0 : sx1 + 1], "RGBA")
+        nw = max(1, int(round(crop.size[0] * scale)))
+        nh = max(1, int(round(crop.size[1] * scale)))
+        max_dim = cell_size - pad_margin
+        if nw > max_dim:
+            fit_r = max_dim / float(nw)
+            nw = max_dim
+            nh = max(1, int(round(nh * fit_r)))
+        if nh > max_dim:
+            fit_r = max_dim / float(nh)
+            nh = max_dim
+            nw = max(1, int(round(nw * fit_r)))
+        resized = crop.resize((nw, nh), Image.LANCZOS)
+
+        cur_foot_y = foot_y
+        if act == "run_left":
+            y_off = int(round((sy1 - slot0_foot_rel) * scale))
+            if y_off < -max(2, int(round(4 * cell_size / 256.0))):
+                cur_foot_y = max(foot_y - max_jump, foot_y + y_off)
+        elif act == "downed" and idx_in_strip in (3, 4):
+            cur_foot_y = foot_y - downed_bounce
+
+        out_c = Image.new("RGBA", (cell_size, cell_size), (0, 0, 0, 0))
+        dx = max(4, min(cell_size - nw - 4, (cell_size - nw) // 2))
+        dy = max(4, min(cell_size - nh - 2, cur_foot_y - nh + 1))
+        out_c.alpha_composite(resized, (dx, dy))
+        frames.append(out_c)
+
+    strip = Image.new("RGBA", (len(frames) * cell_size, cell_size), (0, 0, 0, 0))
+    for i, fr in enumerate(frames):
+        strip.paste(fr, (i * cell_size, 0))
+    dst = os.path.join(out_dir, "strips", cfg["rel"].replace("/", os.sep))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    strip.save(dst)
+    adir = os.path.join(out_dir, act)
+    os.makedirs(adir, exist_ok=True)
+    save_hd_qa_strip(strip, os.path.join(adir, f"{act}_qa.png"), cell_size=cell_size, foot_y=foot_y)
+    entry: dict[str, Any] = {"label": cfg["label"], "frame_count": len(frames), "fps": cfg["fps"], "strip": cfg["rel"]}
+    if is_back:
+        entry["back"] = True
+    print(f"[extract:hd:{act}] {len(frames)}f -> {dst}", flush=True)
+    return entry
+
+
+def generate_hd_dynamic_actions(
+    skeleton_id: str,
+    v3_1x: Image.Image,
+    cell_size: int,
+    stand_h: int,
+    foot_y: int,
+    action_names: list[str],
+    out_dir: str,
+    group_name: str = "",
+    project_uuid: str = "",
+    max_workers: int = 4,
+    dry_run: bool = False,
+    repostprocess: bool = False,
+) -> dict[str, dict[str, Any]]:
+    specs = _hd_dynamic_action_specs()
+    selected = [a for a in action_names if a in specs]
+    if not selected:
+        return {}
+
+    cw = int(round(cell_size * 1.25))  # 320px safe-margin cell for 256px
+    if dry_run:
+        print(
+            f"[dry-run] Would generate {len(selected)} HD dynamic action(s) {selected} "
+            f"(cell={cell_size}x{cell_size}, anchor_cell={cw}px, stand_h={stand_h}px, footY={foot_y})",
+            flush=True,
+        )
+        return {}
+
+    v3_dir = os.path.join(out_dir, "3view")
+    v3_white = os.path.join(v3_dir, f"{skeleton_id}_3view_white.png")
+    if not os.path.exists(v3_white):
+        os.makedirs(v3_dir, exist_ok=True)
+        wbg = Image.new("RGBA", v3_1x.size, (255, 255, 255, 255))
+        wbg.alpha_composite(v3_1x)
+        wbg.convert("RGB").resize((cell_size * 3 * 2, cell_size * 2), Image.LANCZOS).save(v3_white)
+
+    pflag = ["-p", project_uuid] if project_uuid else []
+    if not repostprocess:
+        gid = _ensure_group(group_name or f"素体骨架-{skeleton_id}", project_uuid=project_uuid)
+        up_v3 = _parse_last_json(
+            _run_cli(["libtv", "upload", f"{skeleton_id}_3view_white", "-f", v3_white, *pflag, "-g", gid, "-t", "image", "--x", "40", "--y", "400"])
+        )
+        v3_nid = up_v3["nodeKey"]
+
+        jobs = []
+        pad = (cw - cell_size) // 2
+        for idx, act in enumerate(selected):
+            cfg = specs[act]
+            adir = os.path.join(out_dir, act)
+            os.makedirs(adir, exist_ok=True)
+            vidx = {"front": 0, "side": 1, "back": 2}[cfg["view"]]
+            anc = v3_1x.crop((vidx * cell_size, 0, (vidx + 1) * cell_size, cell_size))
+            plate = Image.new("RGBA", (cfg["cols"] * cw, cfg["rows"] * cw), (255, 255, 255, 255))
+            plate.alpha_composite(anc, (pad, pad))
+            if cfg["dual_anchor"]:
+                plate.alpha_composite(anc, ((cfg["cols"] - 1) * cw + pad, (cfg["rows"] - 1) * cw + pad))
+            anc_path = os.path.join(adir, f"{act}_anchor.png")
+            plate.convert("RGB").save(anc_path)
+
+            y_pos = 760 + idx * 420
+            up_anc = _parse_last_json(
+                _run_cli(["libtv", "upload", f"anc_hd_{skeleton_id}_{act}", "-f", anc_path, *pflag, "-g", gid, "-t", "image", "--x", "40", "--y", str(y_pos)])
+            )
+            anc_nid = up_anc["nodeKey"]
+            prompt = cfg["prompt"].replace("{ANCHOR}", f"{{{{Node {anc_nid}}}}}").replace("{V3}", f"{{{{Node {v3_nid}}}}}")
+            created = _parse_last_json(
+                _run_cli([
+                    "libtv", "node", "--x", "520", "--y", str(y_pos), "create", f"{skeleton_id}_{act}_hd_v1", *pflag, "-g", gid, "-t", "image",
+                    "--left", v3_nid, "--left", anc_nid, "--prompt", prompt,
+                    "-s", "model=General Image 3", "-s", "modeType=image2image", "-s", f"ratio={cfg['ratio']}",
+                    "-s", "resolution=2K", "-s", "thinking=HIGH", "-s", "outputType=png",
+                ])
+            )
+            nid = created.get("newNodeKey") or created.get("nodeKey")
+            jobs.append((act, nid, gid, os.path.join(adir, f"{act}_raw.png")))
+            print(f"[queue:hd] {act:12s} -> {nid}", flush=True)
+
+        def _run_one(j: tuple[str, str, str, str]) -> None:
+            act_, nid_, g_, rpath_ = j
+            _run_cli(["libtv", "node", nid_, *pflag, "-g", g_, "--run"])
+            info = _parse_last_json(_run_cli(["libtv", "node", nid_, *pflag, "-g", g_]))
+            urllib.request.urlretrieve(_extract_output_url(info), rpath_)
+            print(f"[done-gen:hd] {act_:12s} -> {rpath_}", flush=True)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, max_workers)) as ex:
+            for f in concurrent.futures.as_completed([ex.submit(_run_one, j) for j in jobs]):
+                f.result()
+
+    out_meta: dict[str, dict[str, Any]] = {}
+    for act in selected:
+        raw_path = os.path.join(out_dir, act, f"{act}_raw.png")
+        out_meta[act] = _extract_hd_calibrated_strip(act, specs[act], raw_path, v3_1x, cell_size, stand_h, foot_y, out_dir)
+    return out_meta
+
+
+# ---------------------------------------------------------------------------
 # QA Gate + Auto-Install + Preview Rebuild
 # ---------------------------------------------------------------------------
 
-def run_qa_gate(strips_dir: str, actions_meta: dict[str, dict[str, Any]]) -> tuple[int, int]:
+def run_qa_gate(
+    strips_dir: str,
+    actions_meta: dict[str, dict[str, Any]],
+    cell_size: int = 64,
+    render_style: str = "pixel",
+) -> tuple[int, int]:
     chk = os.path.join(SCRIPTS_DIR, "check_sequence_order.py")
+    scale_f = cell_size / 64.0
+    is_hd = render_style == "hd" or cell_size >= 128
+
+    def _sc(v: int) -> str:
+        return str(max(1, int(round(v * scale_f)))) if is_hd else str(v)
+
     passed, failed = 0, 0
     for akey, info in actions_meta.items():
         spath = os.path.join(strips_dir, info["strip"].replace("/", os.sep))
-        cmd = [sys.executable, chk, spath]
+        cmd = [sys.executable, chk, spath, "--cell-w", str(cell_size), "--cell-h", str(cell_size)]
+        if is_hd:
+            cmd.extend(["--dup-thresh", str(max(6, int(round(6 * scale_f))))])
         if info.get("back"):
             cmd.append("--back")
         if akey in ("attack_left", "hurt", "downed"):
             cmd.append("--no-loop")
         if akey == "downed":
-            cmd.extend(["--mode", "no-flip", "--max-foot-drift", "2"])
+            cmd.extend(["--mode", "no-flip", "--max-foot-drift", _sc(2)])
         elif akey.startswith("stand_") or akey.startswith("idle") or akey.endswith("_idle"):
-            cmd.extend(["--max-height-delta", "3", "--max-foot-drift", "1"])
+            cmd.extend(["--max-height-delta", _sc(3), "--max-foot-drift", _sc(1)])
         elif akey == "hurt":
-            cmd.extend(["--max-height-delta", "8", "--max-foot-drift", "2"])
+            cmd.extend(["--max-height-delta", _sc(8), "--max-foot-drift", _sc(2)])
         elif "run" in akey:
-            cmd.extend(["--max-height-delta", "6", "--max-foot-drift", "4"])
+            cmd.extend(["--max-height-delta", _sc(6), "--max-foot-drift", _sc(4)])
         else:
-            cmd.extend(["--max-height-delta", "6", "--max-foot-drift", "2"])
+            cmd.extend(["--max-height-delta", _sc(6), "--max-foot-drift", _sc(2)])
         proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if proc.returncode == 0:
             passed += 1
@@ -1257,8 +1910,12 @@ def install_skeleton_library(
     stand_h: int,
     actions_meta: dict[str, dict[str, Any]],
     style_desc: str = "",
+    cell_size: int = 64,
+    foot_y: int = 62,
+    render_style: str = "pixel",
 ) -> str:
     """Install strips, 3-view, combined sheet, source archive, preset JSON, and rebuild preview.html."""
+    is_hd = render_style == "hd" or cell_size >= 128
     dst_res = os.path.join(SKILL_DIR, "resources", skeleton_id)
     dst_strips = os.path.join(dst_res, "strips")
     dst_3view = os.path.join(dst_res, "3view")
@@ -1279,16 +1936,27 @@ def install_skeleton_library(
             shutil.copy2(src_path, dst_src)
     else:
         default_src_rel = f"resources/source/{skeleton_id}_ref.png"
-        v3_1x.resize((192 * 4, 64 * 4), Image.NEAREST).save(os.path.join(SKILL_DIR, default_src_rel.replace("/", os.sep)))
+        resample = Image.LANCZOS if is_hd else Image.NEAREST
+        scale_src = 1 if is_hd else 4
+        v3_1x.resize((v3_1x.size[0] * scale_src, v3_1x.size[1] * scale_src), resample).save(
+            os.path.join(SKILL_DIR, default_src_rel.replace("/", os.sep))
+        )
 
     # Save 3-view anchors
     v3_rel = f"resources/{skeleton_id}/3view/{skeleton_id}_3view_1x.png"
     v3_1x.save(os.path.join(SKILL_DIR, v3_rel.replace("/", os.sep)))
-    v3_8x = v3_1x.resize((192 * 8, 64 * 8), Image.NEAREST)
-    v3_8x.save(os.path.join(dst_3view, f"{skeleton_id}_3view_8x_rgba.png"))
-    wbg = Image.new("RGBA", v3_8x.size, (255, 255, 255, 255))
-    wbg.alpha_composite(v3_8x)
-    wbg.convert("RGB").save(os.path.join(dst_3view, f"{skeleton_id}_3view_8x_white.png"))
+    if is_hd:
+        wbg = Image.new("RGBA", v3_1x.size, (255, 255, 255, 255))
+        wbg.alpha_composite(v3_1x)
+        wbg.convert("RGB").resize((v3_1x.size[0] * 2, v3_1x.size[1] * 2), Image.LANCZOS).save(
+            os.path.join(dst_3view, f"{skeleton_id}_3view_white.png")
+        )
+    else:
+        v3_8x = v3_1x.resize((v3_1x.size[0] * 8, v3_1x.size[1] * 8), Image.NEAREST)
+        v3_8x.save(os.path.join(dst_3view, f"{skeleton_id}_3view_8x_rgba.png"))
+        wbg = Image.new("RGBA", v3_8x.size, (255, 255, 255, 255))
+        wbg.alpha_composite(v3_8x)
+        wbg.convert("RGB").save(os.path.join(dst_3view, f"{skeleton_id}_3view_8x_white.png"))
 
     # Copy all strips & build combined sheet + QA previews
     rows_im = []
@@ -1302,16 +1970,18 @@ def install_skeleton_library(
 
     if rows_im:
         max_w = max(im.size[0] for im in rows_im)
-        sheet = Image.new("RGBA", (max_w, len(rows_im) * 64), (0, 0, 0, 0))
+        sheet = Image.new("RGBA", (max_w, len(rows_im) * cell_size), (0, 0, 0, 0))
         for r, im in enumerate(rows_im):
-            sheet.paste(im, (0, r * 64))
+            sheet.paste(im, (0, r * cell_size))
         sheet.save(os.path.join(dst_res, f"{skeleton_id}_mannequin_sheet.png"))
         for tag, bgc in (("qa_light", (240, 242, 246)), ("qa_dark", (24, 28, 43))):
             bg = Image.new("RGBA", sheet.size, (*bgc, 255))
             bg.alpha_composite(sheet)
-            bg.convert("RGB").resize((sheet.size[0] * 3, sheet.size[1] * 3), Image.NEAREST).save(
-                os.path.join(dst_res, f"{skeleton_id}_mannequin_{tag}.png")
-            )
+            if is_hd:
+                qa_im = bg.convert("RGB").resize((max(1, sheet.size[0] // 2), max(1, sheet.size[1] // 2)), Image.LANCZOS)
+            else:
+                qa_im = bg.convert("RGB").resize((sheet.size[0] * 3, sheet.size[1] * 3), Image.NEAREST)
+            qa_im.save(os.path.join(dst_res, f"{skeleton_id}_mannequin_{tag}.png"))
 
     # Build groups & aliases automatically from installed action keys
     akeys = list(actions_meta.keys())
@@ -1335,25 +2005,41 @@ def install_skeleton_library(
             aliases[stem] = k
 
     default_ref = "idle_left" if "idle_left" in actions_meta else akeys[0]
-    auto_style = style_desc or (
-        f"自定义区块化语义色块素体小人（{label}，站立身高 {stand_h}px，天蓝头 #66B8FF、正/侧面亮黄脸 #FFE680 + 纯黑像素眼、"
-        f"薄荷绿上身双臂 #70D888、粉红双手 #FF77CC、薰衣草紫骨盆双腿 #C288FF、钴蓝双脚 #3D62D6；"
-        f"正/侧面 1px 纯黑 #000000 描边，背面 1px 亮红 #E60000 描边且整颗后脑勺全为天蓝严禁画脸；纯平填色、SFW 中性绝对不漏点）"
-    )
-    preset_obj = {
+    if style_desc:
+        auto_style = style_desc
+    elif is_hd:
+        auto_style = (
+            f"高保真高清 2D 矢量级流畅细线稿区块化语义色块素体（{label}，严禁像素画、严禁锯齿！"
+            f"{cell_size}×{cell_size} 单格、站立身高 {stand_h}px、footY={foot_y}；"
+            f"天蓝头 #66B8FF、正/侧面亮黄脸 #FFE680 + 纯黑圆豆眼、薄荷绿上身双臂 #70D888、粉红双手 #FF77CC、"
+            f"薰衣草紫骨盆双腿 #C288FF、钴蓝双脚 #3D62D6；正/侧面光滑深棕黑细线稿 #231F20，"
+            f"背面光滑亮红细线稿 #E60000 且整颗后脑勺全为天蓝严禁画脸；纯平填色、SFW 中性绝对不漏点）"
+        )
+    else:
+        auto_style = (
+            f"自定义区块化语义色块素体小人（{label}，站立身高 {stand_h}px，天蓝头 #66B8FF、正/侧面亮黄脸 #FFE680 + 纯黑像素眼、"
+            f"薄荷绿上身双臂 #70D888、粉红双手 #FF77CC、薰衣草紫骨盆双腿 #C288FF、钴蓝双脚 #3D62D6；"
+            f"正/侧面 1px 纯黑 #000000 描边，背面 1px 亮红 #E60000 描边且整颗后脑勺全为天蓝严禁画脸；纯平填色、SFW 中性绝对不漏点）"
+        )
+    preset_obj: dict[str, Any] = {
         "preset_id": skeleton_id,
         "name": skeleton_id,
         "label": label,
+    }
+    if is_hd:
+        preset_obj["render_style"] = "hd"
+        preset_obj["foot_y"] = foot_y
+    preset_obj.update({
         "default_src": default_src_rel,
         "bundled_cache": f"resources/{skeleton_id}",
         "three_view": v3_rel,
         "default_ref_action": default_ref,
         "style_desc": auto_style,
-        "grid": {"cell_width": 64, "cell_height": 64, "cols": 6, "rows": len(akeys)},
+        "grid": {"cell_width": cell_size, "cell_height": cell_size, "cols": 6, "rows": len(akeys)},
         "groups": {gk: gv for gk, gv in groups.items() if gv},
         "actions": actions_meta,
         "aliases": aliases,
-    }
+    })
     preset_path = os.path.join(SKILL_DIR, "presets", f"{skeleton_id}.json")
     with open(preset_path, "w", encoding="utf-8") as f:
         json.dump(preset_obj, f, ensure_ascii=False, indent=2)
@@ -1361,7 +2047,7 @@ def install_skeleton_library(
 
     # Rebuild unified multi-skeleton preview.html
     subprocess.run([sys.executable, os.path.join(SCRIPTS_DIR, "build_preview_html.py")], check=True)
-    print(f"[install] Registered skeleton '{skeleton_id}' ({len(akeys)} actions) -> {preset_path}", flush=True)
+    print(f"[install] Registered skeleton '{skeleton_id}' ({len(akeys)} actions, style={render_style}, {cell_size}px) -> {preset_path}", flush=True)
     return preset_path
 
 
@@ -1375,15 +2061,49 @@ def run_init_skeleton(args: Any) -> None:
     if not os.path.exists(src_path):
         raise FileNotFoundError(f"Source path not found: {src_path}")
 
+    render_style = (getattr(args, "render_style", "pixel") or "pixel").strip().lower()
+    req_cell = int(getattr(args, "cell_size", 0) or 0)
+    cell_size = req_cell if req_cell > 0 else (256 if render_style == "hd" else 64)
+    foot_y = (cell_size - max(2, int(round(cell_size * 0.04)))) if render_style == "hd" else 62
+
     mode = detect_source_mode(src_path) if args.mode == "auto" else args.mode
     out_dir = os.path.abspath(args.out_dir or os.path.join("gen", "mannequin", f"init_{skeleton_id}"))
     os.makedirs(out_dir, exist_ok=True)
-    label = args.label or f"64px 自定义素体 ({skeleton_id})"
+    default_label = (
+        f"{cell_size}px 高保真2D自定义素体 ({skeleton_id})"
+        if render_style == "hd"
+        else f"64px 自定义素体 ({skeleton_id})"
+    )
+    label = args.label or default_label
 
-    print(f"[init-skeleton] id={skeleton_id} | mode={mode} | src={src_path} | out={out_dir}", flush=True)
+    print(
+        f"[init-skeleton] id={skeleton_id} | style={render_style} | cell={cell_size}px | footY={foot_y} "
+        f"| mode={mode} | src={src_path} | out={out_dir}",
+        flush=True,
+    )
 
     actions_meta: dict[str, dict[str, Any]] = {}
-    if mode == "aseprite":
+    if render_style == "hd":
+        if mode == "aseprite":
+            raise ValueError("--render-style hd expects an illustration/turnaround image, not a pixel .aseprite folder.")
+        v3_1x, stand_h = build_hd_3view_anchor(
+            skeleton_id=skeleton_id, src_path=src_path, out_dir=out_dir,
+            cell_size=cell_size, target_height=args.target_height, foot_y=foot_y,
+            group_name=args.group, project_uuid=args.project,
+            dry_run=args.dry_run, repostprocess=args.repostprocess,
+        )
+        if not args.dry_run:
+            actions_meta.update(build_hd_programmatic_idles(v3_1x, out_dir, cell_size=cell_size, foot_y=foot_y))
+        dyn_list = ["walk_down", "walk_left", "walk_up", "run_left"]
+        if not args.skip_combat:
+            dyn_list.extend(["attack_left", "hurt", "downed"])
+        dyn_meta = generate_hd_dynamic_actions(
+            skeleton_id=skeleton_id, v3_1x=v3_1x, cell_size=cell_size, stand_h=stand_h, foot_y=foot_y,
+            action_names=dyn_list, out_dir=out_dir, group_name=args.group, project_uuid=args.project,
+            max_workers=args.max_workers, dry_run=args.dry_run, repostprocess=args.repostprocess,
+        )
+        actions_meta.update(dyn_meta)
+    elif mode == "aseprite":
         ase_actions, v3_1x = convert_aseprite_folder(src_path, out_dir)
         actions_meta.update(ase_actions)
         # Measure standing height from front/side anchor
@@ -1420,10 +2140,15 @@ def run_init_skeleton(args: Any) -> None:
         actions_meta.update(dyn_meta)
 
     if args.dry_run:
-        print(f"[dry-run] Plan complete for skeleton '{skeleton_id}' (mode={mode}, stand_h={stand_h}px).")
+        print(
+            f"[dry-run] Plan complete for skeleton '{skeleton_id}' "
+            f"(style={render_style}, cell={cell_size}px, mode={mode}, stand_h={stand_h}px)."
+        )
         return
 
-    passed, failed = run_qa_gate(os.path.join(out_dir, "strips"), actions_meta)
+    passed, failed = run_qa_gate(
+        os.path.join(out_dir, "strips"), actions_meta, cell_size=cell_size, render_style=render_style
+    )
     print(f"[QA Summary] {passed} PASS / {failed} FAIL (total {len(actions_meta)} actions)", flush=True)
 
     if args.no_install:
@@ -1438,4 +2163,5 @@ def run_init_skeleton(args: Any) -> None:
     install_skeleton_library(
         skeleton_id=skeleton_id, label=label, src_path=src_path, out_dir=out_dir,
         v3_1x=v3_1x, stand_h=stand_h, actions_meta=actions_meta, style_desc=args.style_desc,
+        cell_size=cell_size, foot_y=foot_y, render_style=render_style,
     )

@@ -117,9 +117,12 @@ Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64
 # List all registered skeletons
 python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py skeletons
 
-# One-shot custom skeleton onboarding (auto-detects 3view / aseprite / single):
+# One-shot custom skeleton onboarding (pixel 64x64 default, or --render-style hd for 256x256 smooth 2D lineart):
 python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py init-skeleton \
   --skeleton 64px_my_hero --src "path/to/ref_or_aseprite_dir" --label "64px 我的自定义素体"
+
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py init-skeleton \
+  --skeleton 256px_hd_doll --src "path/to/hd_ref.jpg" --render-style hd --label "256px 高保真2D素体"
 
 # List actions for a specific skeleton (default: 64px_3h)
 python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py list --skeleton 64px_chibi_f

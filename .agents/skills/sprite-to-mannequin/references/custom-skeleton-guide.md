@@ -11,17 +11,26 @@
 已内置 `sprite_to_mannequin.py init-skeleton`，自动识别 3 类上传素材（`3view` / `aseprite` / `single`），串行/并行完成「三视图锚点 → 基础动作生成 → Slot-0 光学尺校准与去重 → `check_sequence_order.py` 门禁 → 注册 `presets/<id>.json` + `resources/<id>/` → 重建 `preview.html`」：
 
 ```powershell
-# 自动识别模式（支持 3D/2D 三视图、分层 .aseprite 目录、单张正面像素模板）
+# 像素风（默认 64×64，自动识别 3D/2D 三视图、分层 .aseprite 目录、单张正面像素模板）
 python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py init-skeleton `
   --skeleton 64px_my_hero `
   --src "C:\path\to\ref_or_aseprite_dir" `
   --label "64px 我的自定义素体"
 
+# 高保真非像素 2D 线稿风（默认 256×256、抗锯齿白底去边、平滑 LANCZOS 缩放、0 色板量化）
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py init-skeleton `
+  --skeleton 256px_hd_my_doll `
+  --src "C:\path\to\hd_illustration.png" `
+  --render-style hd `
+  --label "256px 高保真2D自定义素体"
+
 # 常用调试开关：
-#   --dry-run        仅检测模式、生成锚点板并打印计划（0 API 消耗）
-#   --no-install     只输出到暂存目录 gen/mannequin/init_<id>，暂不写入 presets/resources
-#   --repostprocess  复用已下载的 *_raw.png 重新做 Slot-0 光学尺校准与提取（0 API）
-#   --skip-combat    跳过攻击/受击/倒地生成（适合纯离线转换 .aseprite 目录）
+#   --render-style pixel|hd  渲染管线：pixel（默认 64px 像素风）或 hd（默认 256px 非像素光滑 2D 线稿）
+#   --cell-size <px>         自定义格宽/格高（0 = pixel 默认 64 / hd 默认 256）
+#   --dry-run                仅检测模式、生成锚点板并打印计划（0 API 消耗）
+#   --no-install             只输出到暂存目录 gen/mannequin/init_<id>，暂不写入 presets/resources
+#   --repostprocess          复用已下载的 *_raw.png 重新做 Slot-0 光学尺校准与提取（0 API）
+#   --skip-combat            跳过攻击/受击/倒地生成（适合纯离线转换 .aseprite 目录）
 #   --mode 3view|aseprite|single  手动指定模式（默认 auto）
 ```
 
@@ -44,6 +53,7 @@ python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py init-sk
 | **A. 三视图原画 / 3D 灰模** | 正面 + 侧面 + 背面立绘或 3D 素体图（`.png/.jpg/.jfif`） | 用 `General Image 3`（`16:9` 2K）将三视图转为语义像素三视图 → 检测原生像素步长无损采样 → 补齐待机与动态动作 | `64px_chibi_f`（54px 高） |
 | **B. 已有像素动作包 / `.aseprite`** | 含分层（`Head`/`Arm`/`Body`）或单色像素精灵表 | 直接按图层或区域脚本无损重着色为 6 色语义色块（0 AI 漂移）→ 统一对齐 `footY=62` → 仅用 `General Image 3` 补齐缺失的战斗动作（攻击/受击/倒地） | `64px_chibi_2h`（42px 高，18 组） |
 | **C. 单张正面像素模板** | 只有正面（或静态）像素小人图 | 正面直接按像素重着色 + 同轮廓去眼生成背面红边 → 放入三视图左右槽，让 `General Image 3` 仅补全中间 90° 侧面 → 生成基础动作 | `64px_chibi_mini`（25px 高） |
+| **D. 高保真非像素 2D 插画/人偶** | 矢量/手绘线稿立绘、棉花娃娃、Q版非像素模板（`.png/.jpg`） | 传 `--render-style hd`（默认 `256×256`、`footY=246`）：保留流畅抗锯齿细线稿与纯平语义色块，不量化像素，采用白底抗锯齿去边 + `LANCZOS` 缩放 + Live2D 式平滑待机呼吸 | `256px_hd_chibi`（204px 高） |
 
 > **素材要求**：无衣服/武器遮挡最佳；若原图带服饰，需在提示词中声明「彻底去衣去发转为中性 SFW 素体」。
 
@@ -78,7 +88,9 @@ python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py init-sk
 ```
 
 - **骨架 ID 命名**：推荐 `<格宽>px_<体型特征>`（小写字母、数字、下划线），例如 `64px_chibi_f`、`64px_chibi_2h`、`64px_chibi_mini`、`64px_tall_m`。
-- **单格与基线规范**：统一使用 `64×64` 透明 RGBA 单格，接地帧脚底严格落在 **`footY = 62`**（`y=62` 为最底不透明像素行，底部留 1px 边距），人物水平居中于 `cx ≈ 31–32`。
+- **单格与基线规范**：
+  - 像素风（`pixel`）：统一 `64×64` 透明 RGBA 单格，接地帧脚底落在 **`footY = 62`**，人物水平居中于 `cx ≈ 31–32`。
+  - 高保真非像素 2D（`hd`）：默认 `256×256` 透明 RGBA 单格（支持 `--cell-size`），接地帧脚底落在 **`footY = 246`**（`cell_size - 10`），预设 JSON 需声明 `"render_style": "hd"` 与 `"foot_y": 246`，`pack` 与 `preview.html` 会自动切换平滑高保真渲染（不放大 4× 锯齿）。
 - **朝向角度约定**：`0` = 正面、`45` = 斜右下（朝右前）、`90` = 纯侧面（默认**朝左**）、`135` = 斜右上（背面红边）、`180` = 纯背面（红边）。
 
 ### 2. 语义体块颜色标准（全骨架统一）
