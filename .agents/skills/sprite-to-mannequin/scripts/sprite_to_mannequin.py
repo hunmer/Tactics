@@ -49,6 +49,7 @@ SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 import red_guide  # noqa: E402
+import init_skeleton  # noqa: E402
 
 PRESETS_DIR = os.path.join(SKILL_DIR, "presets")
 
@@ -2178,9 +2179,29 @@ def main() -> None:
     p_mig.add_argument("--apply", action="store_true", help="Copy extracted 1x transparent strips back into resources/<skeleton>/strips/")
     p_mig.add_argument("--out-dir", required=True, help="Output directory")
 
+    # init-skeleton (one-shot custom skeleton onboarding: 3view / aseprite / single)
+    p_init = sub.add_parser("init-skeleton", help="One-shot custom skeleton onboarding: 3-view anchor + base actions + QA gate + preset/preview install")
+    p_init.add_argument("--skeleton", "--preset", dest="skeleton", required=True, metavar="SKELETON", help="New skeleton ID (e.g. 64px_tall_m)")
+    p_init.add_argument("--src", required=True, help="Source reference image (3-view / single sprite) OR directory of layered .aseprite files")
+    p_init.add_argument("--label", default="", help="Chinese/display label for the skeleton")
+    p_init.add_argument("--mode", default="auto", choices=["auto", "3view", "aseprite", "single"], help="Input pipeline mode (default: auto)")
+    p_init.add_argument("--target-height", type=int, default=0, help="Override 1x standing height in px for 3view mode (0 = auto-detect native grid)")
+    p_init.add_argument("--style-desc", default="", help="Optional custom style description written into preset JSON for future new-action prompts")
+    p_init.add_argument("--skip-combat", action="store_true", help="Skip generating attack_left/hurt/downed combat actions (useful for offline aseprite conversion)")
+    p_init.add_argument("--max-workers", type=int, default=4, help="Parallel LibTV generation workers (default: 4)")
+    p_init.add_argument("--project", default="", help="Optional LibTV project UUID")
+    p_init.add_argument("--group", default="", help="Optional LibTV canvas group name (default: 素体骨架-<skeleton>)")
+    p_init.add_argument("--dry-run", action="store_true", help="Detect mode, build anchor plates & print plan without calling LibTV")
+    p_init.add_argument("--repostprocess", action="store_true", help="Re-extract calibrated 1x strips from existing *_raw.png files without calling LibTV")
+    p_init.add_argument("--no-install", action="store_true", help="Stage outputs in --out-dir only without installing into presets/ & resources/")
+    p_init.add_argument("--force-install", action="store_true", help="Install into presets/ & resources/ even if QA gate reports failures")
+    p_init.add_argument("--out-dir", default="", help="Working/staging directory (default: gen/mannequin/init_<skeleton>)")
+
     args = ap.parse_args()
     if args.command == "skeletons":
         cmd_skeletons(args)
+    elif args.command == "init-skeleton":
+        init_skeleton.run_init_skeleton(args)
     elif args.command == "list":
         cmd_list(args)
     elif args.command == "pack":

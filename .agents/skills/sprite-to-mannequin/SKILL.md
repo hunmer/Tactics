@@ -109,11 +109,15 @@ Preset naming convention: `<cell_px>px_<head_ratio>h` (currently `64px_3h` = `64
 - 换装原图从第一阶段起就要求透明背景 RGBA PNG。每次生成、编辑、拆层后都检查实际 Alpha、空格和深浅底预览。若上传会转成 JPEG，先核对实际下载的 PNG。发现背景不透明、伪透明或白边时退回重做。
 - 浏览器扩展可能接管下载。先记录下载目录及分类子目录的状态，监听新增或更新的 PNG、JSON（含带编号的同名文件）。待文件大小稳定并验证可读后再导入，长时间没有变化再提醒用户。
 
-### 1. List Available Skeletons, Actions & Groups
+### 1. List Available Skeletons, Actions & Groups / Onboard Custom Skeleton
 
 ```bash
 # List all registered skeletons
 python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py skeletons
+
+# One-shot custom skeleton onboarding (auto-detects 3view / aseprite / single):
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py init-skeleton \
+  --skeleton 64px_my_hero --src "path/to/ref_or_aseprite_dir" --label "64px 我的自定义素体"
 
 # List actions for a specific skeleton (default: 64px_3h)
 python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py list --skeleton 64px_chibi_f

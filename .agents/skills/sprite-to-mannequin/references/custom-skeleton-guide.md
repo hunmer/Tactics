@@ -4,12 +4,33 @@
 
 ---
 
-## 一、快速上手：发给 AI 的一句话模板
+## 一、快速上手：一键命令行 / 一句话指令
 
-把你的骨架参考图或素材目录路径直接发给 AI，参考以下模板即可一键完成入库：
+### 方式 1：全自动一键接入命令（`init-skeleton`）
+
+已内置 `sprite_to_mannequin.py init-skeleton`，自动识别 3 类上传素材（`3view` / `aseprite` / `single`），串行/并行完成「三视图锚点 → 基础动作生成 → Slot-0 光学尺校准与去重 → `check_sequence_order.py` 门禁 → 注册 `presets/<id>.json` + `resources/<id>/` → 重建 `preview.html`」：
+
+```powershell
+# 自动识别模式（支持 3D/2D 三视图、分层 .aseprite 目录、单张正面像素模板）
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py init-skeleton `
+  --skeleton 64px_my_hero `
+  --src "C:\path\to\ref_or_aseprite_dir" `
+  --label "64px 我的自定义素体"
+
+# 常用调试开关：
+#   --dry-run        仅检测模式、生成锚点板并打印计划（0 API 消耗）
+#   --no-install     只输出到暂存目录 gen/mannequin/init_<id>，暂不写入 presets/resources
+#   --repostprocess  复用已下载的 *_raw.png 重新做 Slot-0 光学尺校准与提取（0 API）
+#   --skip-combat    跳过攻击/受击/倒地生成（适合纯离线转换 .aseprite 目录）
+#   --mode 3view|aseprite|single  手动指定模式（默认 auto）
+```
+
+### 方式 2：直接发给 AI 的一句话模板
+
+把你的骨架参考图或素材目录路径直接发给 AI：
 
 ```text
-请按 sprite-to-mannequin 的 custom-skeleton-guide，把 <参考图或目录路径> 接入为新骨架 <skeleton_id>（例如 64px_tall_m），沿用 6 色语义色块与背面红边规范，生成基础 10 组动作并入库更新 preview.html。
+请用 sprite-to-mannequin 的 init-skeleton，把 <参考图或目录路径> 接入为新骨架 <skeleton_id>（例如 64px_tall_m），沿用 6 色语义色块与背面红边规范，生成基础动作并入库更新 preview.html。
 ```
 
 ---
