@@ -4,6 +4,16 @@ const slider = $("#frame")
 const original = $("#original")
 const play = $("#play")
 const stage = $("section canvas")
+const batches = [
+  ["idle", "五向待机"],
+  ["walk_run", "步行与奔跑"],
+  ["batch_02_diag_combat", "斜向战斗与连招"],
+  ["batch_03_downed_pose", "倒地与防御"],
+  ["batch_04_combat_story", "战斗姿态与剧情"],
+  ["batch_05_story_rest", "日常动作"],
+  ["batch_06_attack_melee", "近战攻击"],
+  ["batch_07_attack_ranged_spec", "远程与特殊攻击"],
+]
 
 async function load(file) {
   const image = new Image()
@@ -16,27 +26,28 @@ async function load(file) {
   return image
 }
 
-async function loadBatch(folder) {
+async function loadBatch([folder, label]) {
   const batch = await fetch("./" + folder + "/layers.json").then(r => r.json())
-  const files = { body: batch.body, face: batch.face, original: batch.original }
+  const files = { face: batch.face, original: batch.original }
+  if (batch.body) files.body = batch.body
+  else Object.assign(files, { head: batch.head, torso: batch.torso })
   for (const layer of batch.layers) files[layer.id] = layer.file
   batch.images = {}
   await Promise.all(Object.entries(files).map(async ([id, file]) => {
     batch.images[id] = await load("./" + folder + "/" + file)
   }))
-  return batch
+  return { ...batch, label, folder }
 }
 
 async function start() {
-  const [atlas, outfits, body, idle, movement] = await Promise.all([
+  const [atlas, outfits, body, sheets] = await Promise.all([
     fetch("./cape/best_friend_6x25.json").then(r => r.json()),
     fetch("./outfits.json").then(r => r.json()),
     load("./cape/best_friend_6x25.png"),
-    loadBatch("idle"),
-    loadBatch("walk_run"),
+    Promise.all(batches.map(loadBatch)),
   ])
   const parts = {}
-  for (const layer of idle.layers) {
+  for (const layer of sheets[0].layers) {
     const label = document.createElement("label")
     const input = document.createElement("input")
     input.type = "checkbox"
@@ -48,15 +59,15 @@ async function start() {
     $("#parts").append(label)
     parts[layer.id] = { input, icon }
   }
-  for (const [batch, label, prefix] of [[idle, "五向待机", "idle/"], [movement, "步行与奔跑", ""]]) {
+  for (const batch of sheets) {
     const group = document.createElement("optgroup")
-    group.label = label + " · 分层试穿"
+    group.label = batch.label + " · 分层试穿"
     for (const data of batch.actions) {
-      const id = prefix + data.id
+      const id = batch.folder === "idle" ? "idle/" + data.id : data.id
       atlas.actions[id] = { ...data, batch, sourceFrames: data.frames }
       group.append(new Option(data.label, id))
     }
-    action.append(group)
+    if (group.childElementCount) action.append(group)
   }
   const choices = [...outfits, { name: "素体" }]
   let selected = choices[0]
@@ -85,7 +96,7 @@ async function start() {
     for (const [id, data] of Object.entries(atlas.actions)) {
       if (data.source === source) group.append(new Option(data.label, id))
     }
-    action.append(group)
+    if (group.childElementCount) action.append(group)
   }
   let clip, timer
   let playing = true
@@ -113,7 +124,14 @@ async function start() {
     if (original.checked) return paint(stage, images.original, frame, columns)
     const dressed = parts.outfit.input.checked
     const styled = parts.hair.input.checked
-    // 64px 素体的颈线随步态上下移动，头身交界保留一行重叠。
+    // 倒地和手臂越过头部时，按逐帧轮廓替换素体，避免水平裁切。
+    if (images.head) {
+      paint(stage, styled ? images.face : images.head, frame, columns)
+      if (styled) paint(stage, images.hair, frame, columns, true)
+      paint(stage, dressed ? images.outfit : images.torso, frame, columns, true)
+      return
+    }
+    // 待机和步跑使用原来的 64px 素体颈线。
     const neck = clip.neck?.[offset] ?? 39
     if (styled) paint(stage, images.face, frame, columns)
     else paint(stage, images.body, frame, columns, false, 0, dressed ? neck / 64 : 1)

@@ -1,0 +1,85 @@
+{
+  "columns": 7,
+  "original": "best_friend_batch_03_downed_pose.png",
+  "head": "head.png",
+  "torso": "torso.png",
+  "face": "face.png",
+  "actions": [
+    {
+      "id": "diag_se_downed",
+      "label": "斜右下倒地",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fps": 10
+    },
+    {
+      "id": "diag_ne_downed",
+      "label": "斜右上倒地(背面)",
+      "frames": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "fps": 10
+    },
+    {
+      "id": "hurt",
+      "label": "受击",
+      "frames": [
+        14
+      ],
+      "fps": 8
+    },
+    {
+      "id": "downed",
+      "label": "倒地/侧立抱胸",
+      "frames": [
+        21
+      ],
+      "fps": 8
+    },
+    {
+      "id": "guard",
+      "label": "防御格挡",
+      "frames": [
+        28
+      ],
+      "fps": 8
+    },
+    {
+      "id": "ready",
+      "label": "蓄力戒备",
+      "frames": [
+        35
+      ],
+      "fps": 8
+    }
+  ],
+  "layers": [
+    {
+      "id": "outfit",
+      "name": "整套服装",
+      "zIndex": 1,
+      "visible": true,
+      "file": "outfit.png"
+    },
+    {
+      "id": "hair",
+      "name": "金发",
+      "zIndex": 2,
+      "visible": true,
+      "file": "hair.png"
+    }
+  ]
+}

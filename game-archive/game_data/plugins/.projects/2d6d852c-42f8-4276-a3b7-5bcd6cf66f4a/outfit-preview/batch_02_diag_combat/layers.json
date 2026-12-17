@@ -1,0 +1,106 @@
+{
+  "columns": 8,
+  "original": "best_friend_batch_02_diag_combat.png",
+  "head": "head.png",
+  "torso": "torso.png",
+  "face": "face.png",
+  "actions": [
+    {
+      "id": "diag_se_run",
+      "label": "斜右下奔跑",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fps": 10
+    },
+    {
+      "id": "diag_ne_run",
+      "label": "斜右上奔跑(背面)",
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "fps": 10
+    },
+    {
+      "id": "attack_left",
+      "label": "朝左徒手攻击连招",
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "fps": 12
+    },
+    {
+      "id": "diag_se_hurt",
+      "label": "斜右下受击",
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "fps": 10
+    },
+    {
+      "id": "diag_ne_hurt",
+      "label": "斜右上受击(背面)",
+      "frames": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "fps": 10
+    },
+    {
+      "id": "pose_left",
+      "label": "朝左斜45度站姿",
+      "frames": [
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "fps": 6
+    }
+  ],
+  "layers": [
+    {
+      "id": "outfit",
+      "name": "整套服装",
+      "zIndex": 1,
+      "visible": true,
+      "file": "outfit.png"
+    },
+    {
+      "id": "hair",
+      "name": "金发",
+      "zIndex": 2,
+      "visible": true,
+      "file": "hair.png"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "columns": 16,
+  "original": "best_friend_batch_07_attack_ranged_spec.png",
+  "head": "head.png",
+  "torso": "torso.png",
+  "face": "face.png",
+  "actions": [
+    {
+      "id": "bow_shoot",
+      "label": "弓箭拉弦射击",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "fps": 10
+    },
+    {
+      "id": "staff_cast",
+      "label": "法杖举起施法",
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "fps": 10
+    },
+    {
+      "id": "hammer_slam",
+      "label": "战锤砸地重击",
+      "frames": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "fps": 10
+    },
+    {
+      "id": "shield_bash",
+      "label": "举盾格挡前推",
+      "frames": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "fps": 10
+    },
+    {
+      "id": "throw",
+      "label": "投掷攻击",
+      "frames": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "fps": 10
+    }
+  ],
+  "layers": [
+    {
+      "id": "outfit",
+      "name": "整套服装",
+      "zIndex": 1,
+      "visible": true,
+      "file": "outfit.png"
+    },
+    {
+      "id": "hair",
+      "name": "金发",
+      "zIndex": 2,
+      "visible": true,
+      "file": "hair.png"
+    }
+  ]
+}
