@@ -16,16 +16,25 @@ async function load(file) {
   return image
 }
 
+async function loadBatch(folder) {
+  const batch = await fetch("./" + folder + "/layers.json").then(r => r.json())
+  const files = { body: batch.body, face: batch.face, original: batch.original }
+  for (const layer of batch.layers) files[layer.id] = layer.file
+  batch.images = {}
+  await Promise.all(Object.entries(files).map(async ([id, file]) => {
+    batch.images[id] = await load("./" + folder + "/" + file)
+  }))
+  return batch
+}
+
 async function start() {
-  const [atlas, outfits, body, idle] = await Promise.all([
+  const [atlas, outfits, body, idle, movement] = await Promise.all([
     fetch("./cape/best_friend_6x25.json").then(r => r.json()),
     fetch("./outfits.json").then(r => r.json()),
     load("./cape/best_friend_6x25.png"),
-    fetch("./idle/layers.json").then(r => r.json()),
+    loadBatch("idle"),
+    loadBatch("walk_run"),
   ])
-  const [base, face, reference] = await Promise.all(
-    [idle.body, idle.face, idle.original].map(file => load("./idle/" + file))
-  )
   const parts = {}
   for (const layer of idle.layers) {
     const label = document.createElement("label")
@@ -37,16 +46,18 @@ async function start() {
     icon.width = icon.height = 128
     label.append(icon, input, layer.name)
     $("#parts").append(label)
-    parts[layer.id] = { input, icon, image: await load("./idle/" + layer.file) }
+    parts[layer.id] = { input, icon }
   }
-  const idleGroup = document.createElement("optgroup")
-  idleGroup.label = "五向待机 · 分层试穿"
-  for (const data of idle.actions) {
-    const id = "idle/" + data.id
-    atlas.actions[id] = { ...data, source: "idle", sourceFrames: data.frames }
-    idleGroup.append(new Option(data.label, id))
+  for (const [batch, label, prefix] of [[idle, "五向待机", "idle/"], [movement, "步行与奔跑", ""]]) {
+    const group = document.createElement("optgroup")
+    group.label = label + " · 分层试穿"
+    for (const data of batch.actions) {
+      const id = prefix + data.id
+      atlas.actions[id] = { ...data, batch, sourceFrames: data.frames }
+      group.append(new Option(data.label, id))
+    }
+    action.append(group)
   }
-  action.append(idleGroup)
   const choices = [...outfits, { name: "素体" }]
   let selected = choices[0]
   await Promise.all(outfits.map(async outfit => {
@@ -95,24 +106,26 @@ async function start() {
       size, size * (bottom - top), 0, top * canvas.height, canvas.width, canvas.height * (bottom - top))
   }
 
-  function drawIdle(frame) {
-    const { hair, outfit } = parts
-    for (const part of Object.values(parts)) paint(part.icon, part.image, frame, idle.columns)
-    if (original.checked) return paint(stage, reference, frame, idle.columns)
-    const dressed = outfit.input.checked
-    const styled = hair.input.checked
-    // 64px 素体的头部到第 38 行，穿甲时隐藏下方的引导色块。
-    if (styled) paint(stage, face, frame, idle.columns)
-    else paint(stage, base, frame, idle.columns, false, 0, dressed ? 39 / 64 : 1)
-    if (dressed) paint(stage, outfit.image, frame, idle.columns, true)
-    else if (styled) paint(stage, base, frame, idle.columns, true, 38 / 64)
-    if (styled) paint(stage, hair.image, frame, idle.columns, true)
+  function drawLayers(offset) {
+    const { images, columns } = clip.batch
+    const frame = clip.frames[offset]
+    for (const [id, part] of Object.entries(parts)) paint(part.icon, images[id], frame, columns)
+    if (original.checked) return paint(stage, images.original, frame, columns)
+    const dressed = parts.outfit.input.checked
+    const styled = parts.hair.input.checked
+    // 64px 素体的颈线随步态上下移动，头身交界保留一行重叠。
+    const neck = clip.neck?.[offset] ?? 39
+    if (styled) paint(stage, images.face, frame, columns)
+    else paint(stage, images.body, frame, columns, false, 0, dressed ? neck / 64 : 1)
+    if (dressed) paint(stage, images.outfit, frame, columns, true)
+    else if (styled) paint(stage, images.body, frame, columns, true, (neck - 1) / 64)
+    if (styled) paint(stage, images.hair, frame, columns, true)
   }
 
   function render() {
     const offset = slider.valueAsNumber
     $("output").value = (offset + 1) + " / " + clip.sourceFrames.length
-    if (clip.source === "idle") return drawIdle(clip.frames[offset])
+    if (clip.batch) return drawLayers(offset)
     for (const choice of choices) {
       choice.button.setAttribute("aria-pressed", String(choice === selected))
       draw(choice.icon, choice, offset)
@@ -135,8 +148,8 @@ async function start() {
 
   function changeAction() {
     clip = atlas.actions[action.value]
-    $("#layers").hidden = clip.source !== "idle"
-    $("#suits").hidden = clip.source === "idle"
+    $("#layers").hidden = !clip.batch
+    $("#suits").hidden = !!clip.batch
     slider.max = clip.sourceFrames.length - 1
     slider.value = 0
     render()

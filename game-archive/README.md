@@ -6,6 +6,8 @@
 
 默认档案的「插件 → 角色换装预览」只在当前页面试穿。默认打开「五向待机 · 分层试穿」，可分别勾选金发和整套服装。关闭金发时显示素体头部，关闭服装时显示素体躯干和四肢。五组动作共 20 帧，共用[分层配置](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/idle/layers.json)。
 
+「步行与奔跑 · 分层试穿」替换原基础动作里的正面、侧面和背面步行及奔跑，共 36 帧。与待机共用穿脱开关，脸部随金发显示。每帧的素体颈线由[步行与奔跑配置](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/walk_run/layers.json)中的 `neck` 指定，单位为 64 像素素体上的行数。
+
 切换至基础动作或补充动作可试穿职业套装，点击原皮或素体可在同一帧切换。所有动作均可勾选「对照原皮」临时查看原皮，拖动进度条暂停并逐帧检查。
 
 [套装清单](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/outfits.json) 的第一项是完整原皮。添加职业时复制一项，填写唯一的 `id`、显示名称 `name` 和三张 8×8 透明 PNG 的相对路径。基础动作使用 `editor15` 全表，补充动作使用 `A` 的第 0–48 格和 `B` 的第 39–63 格，均从零开始按行计数。每个动作使用同一张表，帧序见 [动作映射](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/cape/best_friend_6x25.json)。刷新后生效。
