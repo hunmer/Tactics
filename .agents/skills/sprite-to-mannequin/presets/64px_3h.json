@@ -53,7 +53,8 @@
       "run_left",
       "run_up",
       "climb",
-      "ride_moto"
+      "ride_moto",
+      "ride_bike"
     ],
     "diagonal": [
       "diag_se_idle",
@@ -591,6 +592,13 @@
       "fps": 10,
       "strip": "movement/ride_moto-90.png",
       "custom": true
+    },
+    "ride_bike": {
+      "label": "骑自行车",
+      "frame_count": 6,
+      "fps": 8,
+      "strip": "movement/ride_bike-90.png",
+      "custom": true
     }
   },
   "aliases": {
@@ -649,7 +657,8 @@
     "dodge_back-45": "dodge_back",
     "use_item-45": "use_item",
     "climb-180": "climb",
-    "ride_moto-90": "ride_moto"
+    "ride_moto-90": "ride_moto",
+    "ride_bike-90": "ride_bike"
   },
   "alias_labels": {
     "idle": "待机",

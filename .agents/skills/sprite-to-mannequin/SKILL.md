@@ -27,7 +27,8 @@ All generation calls run through `libtv` CLI (see `/Users/Zhuanz/.skills-manager
 | **2. 既有/外部动作迁移至区块化素体** *(推荐批量)* | `scripts/sprite_to_mannequin.py migrate-actions` | **`Lib Image 2.6 Pro`** (`modeType=image2image`, `resolution=2K`, `quality=high`, `output_format=png`, `background=opaque`)；追求极致帧数/坐标 0 漂移时可切 `--model "General Image 3"` (`thinking=HIGH`) | **行锚点红框引导**（参考 `sprite-style-transfer`）：每行第 1 列放匹配朝向的当前区块化素体锚点 → 头顶与脚底画双红水平线贯通最右 → 右侧待迁移帧按锚点头宽自动预瘦身并降透明度（`--ghost-opacity 0.22–0.50`，大动态可超红框）→ 每帧独立红框宽=第 1 列实际角色宽、上下不超双水平线。提取走 **`extract_row_migration_sheet_calibrated`**（以每行第 1 列锚点为光学尺消除纵向漂移与缩放，自动拼接分片行并统一回 `footY=62`、1× 透明 RGBA + 语义色板对齐） |
 | **3. 整表去衣/生成新素体动作** | `scripts/sprite_to_mannequin.py new-action` / `convert-sheet` | **`General Image 3`** (`modeType=image2image`, `resolution=2K`, `thinking=HIGH`, `outputType=png`) | 0.00 px 脚底漂移，纯白底生成 → 四连通泛洪抠出真透明 `Alpha=0` → 亚像素网格相位对齐 + 核心中值采样恢复 1× RGBA + 语义色板与 1px 黑/红闭合描边对齐 |
 | **4. 角色换皮 / 动作迁移（任意精灵表或 72 帧预设）** | `scripts/transfer.py` / `scripts/generate.py` | **`General Image 3`** (`2K`, `thinking=HIGH`) 或 `General image V2.1` | 使用红框语义模板（`resources/tmpl_seg_sheet{A,B}_4x_guided.png` 或 `pack_and_segment.py` 自动打包提取）→ `postprocess_grid.py` / `postprocess_sheet.py` 恢复 1× Perfect-Pixel RGBA 与深/浅底 QA 预览 |
-| **5. 成品逆向拆条 & 预览 GIF** *(离线)* | `scripts/sprite_to_mannequin.py unpack` | Offline | 自动读取同目录 `*_sheet.json`，将 1× 或 2K 成品表还原拆条至 `strips/*.png` + `gifs/*.gif` |
+| **5. 序列帧顺序与像素质检门禁** *(离线，入库前必跑)* | `scripts/check_sequence_order.py` | Offline (PIL + NumPy) | 自动检测连续/首尾重复卡顿帧、循环旋转方向反转（`--track-part feet\|head --mode ccw\|cw`，并给出单调重排建议）、倒地/受击头脚左右翻转（`--mode no-flip`）、身高橡皮拉伸（`--max-height-delta`）、`footY`/中心漂移及正背面红黑描边串色；退出码 `0=PASS / 1=FAIL` |
+| **6. 成品逆向拆条 & 预览 GIF** *(离线)* | `scripts/sprite_to_mannequin.py unpack` | Offline | 自动读取同目录 `*_sheet.json`，将 1× 或 2K 成品表还原拆条至 `strips/*.png` + `gifs/*.gif`（GIF 须用共享全局调色板 + `disposal=1`，严禁 `RGBA.convert("P", ADAPTIVE)` + `disposal=2` 导致闪烁/截断） |
 
 ### Key Engineering Rules for `Lib Image 2.6 Pro` Migration (`migrate-actions`)
 - **每行动作帧数上限**：使用 `Lib Image 2.6 Pro` 时，单行建议 **≤ 6 帧**（超长动作如 16 帧 `attack` 用分片语法 `attack:0:6,attack:6:12,attack:12:16` 拆行，脚本自动拼接回完整 16 帧长条），避免 8 帧长行被压缩漏帧。
@@ -143,15 +144,42 @@ Outputs in staging (preset is **NOT** modified yet):
 - `cast_spell_preview.gif` & `cast_spell_preview_dark.gif` (4× nearest-neighbor looping animation GIF at target FPS)
 - `cast_spell_qa_light.png` & `cast_spell_qa_dark.png`
 
-### 4. Commit Approved Action into Skill Preset Library
+### 4. Pre-Commit Sequence Order & QA Check (`scripts/check_sequence_order.py`) + Commit
+
+Before committing any newly generated or regenerated strip into `resources/64px_3h/strips/`, run `scripts/check_sequence_order.py` to gate against duplicate stutter frames, cyclic pedaling/rolling direction reversals, head-feet flip-flops, height stretch, and outline leaks (exit code `0` = PASS, `1` = FAIL):
+
+```bash
+# Cyclic rotation order check (e.g., bicycle pedaling CCW, roll somersault CCW)
+python .agents/skills/sprite-to-mannequin/scripts/check_sequence_order.py \
+  gen/mannequin/ride_bike_new/ride_bike-90.png \
+  --track-part feet --mode ccw --y-min 30
+
+# Check raw 3x3 grid BEFORE slicing (auto-prints suggested monotonic slot order if scrambled)
+python .agents/skills/sprite-to-mannequin/scripts/check_sequence_order.py \
+  gen/mannequin/ride_bike_new/ride_bike_fix1_raw.png \
+  --grid 3x3 --slots 1,2,3,4,5,6,7,8 --track-part feet --mode ccw --y-min 250
+
+# Directional fall/collapse check (catches head-feet horizontal flip-flop)
+python .agents/skills/sprite-to-mannequin/scripts/check_sequence_order.py \
+  gen/mannequin/diag_se_downed_regen/downed-45.png \
+  --no-loop --mode no-flip --max-foot-drift 0
+
+# Back-facing red-outline + idle breathing height stability check
+python .agents/skills/sprite-to-mannequin/scripts/check_sequence_order.py \
+  gen/mannequin/diag_ne_idle_regen/idle-135.png \
+  --back --max-height-delta 2 --max-foot-drift 0
+```
+
+Once QA passes and the user approves the GIF preview (always encode GIFs with a **single shared global palette** on RGB + `disposal=1` + roundtrip decode check; never call `RGBA.convert("P", palette=ADAPTIVE)` with `disposal=2`), commit into the skill library and rebuild `preview.html`:
 
 ```bash
 python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py commit-action \
   --staging gen/mannequin/staging/cast_spell \
   --group combat
+python .agents/skills/sprite-to-mannequin/scripts/build_preview_html.py
 ```
 
-Copies `cast_spell.png` into `resources/64px_3h/strips/cast_spell.png` and registers `cast_spell` in `presets/64px_3h.json`.
+Copies the approved strip into `resources/64px_3h/strips/<category>/<name>-<angle>.png`, registers it in `presets/64px_3h.json`, and updates `preview.html`.
 
 ### 5. Anchor-Guided Action Migration (`migrate-actions`, Default: `Lib Image 2.6 Pro`)
 
