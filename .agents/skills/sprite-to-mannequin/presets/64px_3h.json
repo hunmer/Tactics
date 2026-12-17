@@ -82,7 +82,8 @@
       "bow_shoot",
       "staff_cast",
       "hammer_slam",
-      "shield_bash"
+      "shield_bash",
+      "roll"
     ],
     "editor15": [
       "idle",
@@ -543,6 +544,13 @@
       "fps": 10,
       "custom": true,
       "strip": "attack/shield_bash-45.png"
+    },
+    "roll": {
+      "label": "前滚翻循环",
+      "frame_count": 8,
+      "fps": 10,
+      "strip": "combat/roll-90.png",
+      "custom": true
     }
   },
   "aliases": {
@@ -595,7 +603,8 @@
     "bow_shoot-45": "bow_shoot",
     "staff_cast-45": "staff_cast",
     "hammer_slam-45": "hammer_slam",
-    "shield_bash-45": "shield_bash"
+    "shield_bash-45": "shield_bash",
+    "roll-90": "roll"
   },
   "alias_labels": {
     "idle": "待机",
