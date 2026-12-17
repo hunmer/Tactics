@@ -86,6 +86,7 @@
       "staff_cast",
       "hammer_slam",
       "shield_bash",
+      "throw",
       "roll",
       "dodge_back",
       "use_item"
@@ -116,7 +117,8 @@
       "bow_shoot",
       "staff_cast",
       "hammer_slam",
-      "shield_bash"
+      "shield_bash",
+      "throw"
     ]
   },
   "actions": {
@@ -548,6 +550,13 @@
       "custom": true,
       "strip": "attack/shield_bash-45.png"
     },
+    "throw": {
+      "label": "投掷攻击",
+      "frame_count": 16,
+      "fps": 10,
+      "custom": true,
+      "strip": "attack/throw-45.png"
+    },
     "roll": {
       "label": "前滚翻循环",
       "frame_count": 8,
@@ -650,6 +659,7 @@
     "staff_cast-45": "staff_cast",
     "hammer_slam-45": "hammer_slam",
     "shield_bash-45": "shield_bash",
+    "throw-45": "throw",
     "roll-90": "roll",
     "dance-0": "dance",
     "dodge_back-45": "dodge_back",
