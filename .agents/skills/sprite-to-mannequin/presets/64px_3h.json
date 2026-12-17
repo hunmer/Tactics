@@ -51,7 +51,8 @@
       "walk_up",
       "run_down",
       "run_left",
-      "run_up"
+      "run_up",
+      "climb"
     ],
     "diagonal": [
       "diag_se_idle",
@@ -83,7 +84,9 @@
       "staff_cast",
       "hammer_slam",
       "shield_bash",
-      "roll"
+      "roll",
+      "dodge_back",
+      "use_item"
     ],
     "editor15": [
       "idle",
@@ -558,6 +561,28 @@
       "fps": 8,
       "strip": "emote/dance-0.png",
       "custom": true
+    },
+    "dodge_back": {
+      "label": "后跃闪避",
+      "frame_count": 8,
+      "fps": 10,
+      "strip": "combat/dodge_back-45.png",
+      "custom": true
+    },
+    "use_item": {
+      "label": "喝药/使用道具",
+      "frame_count": 7,
+      "fps": 8,
+      "strip": "combat/use_item-45.png",
+      "custom": true
+    },
+    "climb": {
+      "label": "背面攀爬梯子",
+      "frame_count": 6,
+      "fps": 8,
+      "strip": "movement/climb-180.png",
+      "custom": true,
+      "back": true
     }
   },
   "aliases": {
@@ -612,7 +637,10 @@
     "hammer_slam-45": "hammer_slam",
     "shield_bash-45": "shield_bash",
     "roll-90": "roll",
-    "dance-0": "dance"
+    "dance-0": "dance",
+    "dodge_back-45": "dodge_back",
+    "use_item-45": "use_item",
+    "climb-180": "climb"
   },
   "alias_labels": {
     "idle": "待机",
