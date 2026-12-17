@@ -21,3 +21,8 @@ label {white-space:nowrap; cursor:pointer}
 #parts label:has(:checked) {border-color:#72dacf; background:#163338}
 #parts canvas {grid-column:1/-1; width:100%; background:#111823; border-radius:6px}
 @media(max-width:760px) {main:not([hidden]) {grid-template-columns:1fr} .bar {gap:6px} button,select {padding:7px} }
+.actor {margin-top:12px}
+.actor select {flex:1}
+#parts {grid-template-columns:repeat(2,minmax(0,1fr))}
+#parts select {width:100%; margin-top:6px; padding-inline:6px}
+#parts label {min-height:140px}

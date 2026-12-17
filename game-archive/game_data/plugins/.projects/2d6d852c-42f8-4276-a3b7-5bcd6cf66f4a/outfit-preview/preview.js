@@ -26,21 +26,22 @@ async function load(file) {
   return image
 }
 
-async function loadBatch([folder, label]) {
-  const batch = await fetch("./" + folder + "/layers.json").then(r => r.json())
-  const files = { face: batch.face, original: batch.original }
-  if (batch.body) files.body = batch.body
-  else Object.assign(files, { head: batch.head, torso: batch.torso })
-  for (const layer of batch.layers) files[layer.id] = layer.file
-  batch.images = {}
-  await Promise.all(Object.entries(files).map(async ([id, file]) => {
-    batch.images[id] = await load("./" + folder + "/" + file)
-  }))
-  return { ...batch, label, folder }
-}
+const character = $("#character")
+const defaultId = "best_friend"
+const config = file => fetch(file).then(response => {
+  if (!response.ok) throw new Error("无法加载 " + file)
+  return response.json()
+})
 
 async function start() {
-  const sheets = await Promise.all(batches.map(loadBatch))
+  const [cast, ...sheets] = await Promise.all([
+    config("./cast.json"),
+    ...batches.map(async ([folder, label]) => ({
+      ...await config("./" + folder + "/layers.json"), folder, label,
+    })),
+  ])
+  const actors = [{ id: defaultId, name: "主角挚友" }, ...cast]
+  for (const actor of actors) character.append(new Option(actor.name, actor.id))
   const clips = new Map()
   const parts = {}
   for (const layer of sheets[0].layers) {
@@ -51,9 +52,21 @@ async function start() {
     input.onchange = () => { original.checked = false; render() }
     const icon = document.createElement("canvas")
     icon.width = icon.height = 128
-    label.append(icon, input, layer.name)
-    $("#parts").append(label)
-    parts[layer.id] = { input, icon }
+    const name = layer.id === "hair" ? "头发" : "整套服装"
+    label.append(icon, input, name)
+    const source = document.createElement("select")
+    source.setAttribute("aria-label", name + "来源")
+    source.append(new Option("跟随角色", ""))
+    for (const actor of actors) source.append(new Option(actor.name, actor.id))
+    source.onchange = () => {
+      input.checked = true
+      original.checked = false
+      return refresh()
+    }
+    const card = document.createElement("div")
+    card.append(label, source)
+    $("#parts").append(card)
+    parts[layer.id] = { input, icon, source }
   }
   for (const batch of sheets) {
     const group = document.createElement("optgroup")
@@ -65,29 +78,43 @@ async function start() {
     }
     if (group.childElementCount) action.append(group)
   }
-  let clip, timer
+  let clip, timer, images, request = 0
+  let cache = new Map()
   let playing = true
 
-  function paint(canvas, image, frame, columns, overlay = false, top = 0, bottom = 1) {
+  function paint(canvas, image, frame, columns, overlay = false, top = 0, bottom = 1, dx = 0, dy = 0) {
     const size = image.width / columns
     const ctx = canvas.getContext("2d")
     ctx.imageSmoothingEnabled = false
     if (!overlay) ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(image, frame % columns * size, (Math.floor(frame / columns) + top) * size,
-      size, size * (bottom - top), 0, top * canvas.height, canvas.width, canvas.height * (bottom - top))
+      size, size * (bottom - top), dx * canvas.width / 256, (top + dy / 256) * canvas.height, canvas.width, canvas.height * (bottom - top))
   }
 
   function drawLayers(offset) {
-    const { images, columns } = clip.batch
+    const { columns } = clip.batch
     const frame = clip.frames[offset]
-    for (const [id, part] of Object.entries(parts)) paint(part.icon, images[id], frame, columns)
-    if (original.checked) return paint(stage, images.original, frame, columns)
     const dressed = parts.outfit.input.checked
     const styled = parts.hair.input.checked
+    // 同一动作存在不同姿势时，让头部跟随实际穿戴的躯干。
+    const pose = dressed && images.outfitPoses?.[frame]
+    const alternate = styled && images.hairPoses?.[frame]
+    const headFrame = pose && !alternate ? pose.reference : !pose && alternate ? alternate.upright : frame
+    paint(parts.outfit.icon, images.outfit, frame, columns)
+    paint(parts.hair.icon, images.hair, headFrame, columns)
+    if (original.checked) return paint(stage, images.original, frame, columns)
     // 倒地和手臂越过头部时，按逐帧轮廓替换素体，避免水平裁切。
     if (images.head) {
-      paint(stage, styled ? images.face : images.head, frame, columns)
-      if (styled) paint(stage, images.hair, frame, columns, true)
+      const [hx, hy] = images.hairOffsets?.[headFrame] ?? [0, 0]
+      const [ox, oy] = dressed ? images.outfitOffsets?.[frame] ?? [0, 0] : [0, 0]
+      const [x, y] = headFrame === frame ? [0, 0] : pose ? pose.shift : alternate.uprightShift
+      const dx = ox - hx + x, dy = oy - hy + y
+      const fill = dressed && images.underlap && (!styled || images.mixed)
+      if (fill) paint(stage, images.underlap, frame, columns)
+      if (styled) {
+        paint(stage, images.face, headFrame, columns, !!fill, 0, 1, dx, dy)
+        paint(stage, images.hair, headFrame, columns, true, 0, 1, dx, dy)
+      } else paint(stage, images.head, headFrame, columns, !!fill, 0, 1, pose ? ox + x : 0, pose ? oy + y : 0)
       paint(stage, dressed ? images.outfit : images.torso, frame, columns, true)
       return
     }
@@ -101,6 +128,7 @@ async function start() {
   }
 
   function render() {
+    if (!images) return
     const offset = slider.valueAsNumber
     $("output").value = (offset + 1) + " / " + clip.frames.length
     drawLayers(offset)
@@ -108,6 +136,7 @@ async function start() {
 
   function schedule() {
     clearInterval(timer)
+    if (!images) return
     play.disabled = clip.frames.length === 1
     play.textContent = play.disabled ? "静帧" : playing ? "暂停" : "播放"
     if (playing && !play.disabled) {
@@ -118,20 +147,82 @@ async function start() {
     }
   }
 
-  function changeAction() {
+  async function refresh(reset = false) {
+    const token = ++request
+    const id = character.value
+    const hair = parts.hair.source.value || id
+    const outfit = parts.outfit.source.value || id
+    const idle = [id, hair, outfit].every(value => value === defaultId)
+    action.firstElementChild.disabled = !idle
+    if (!idle && action.value.startsWith("idle/")) {
+      action.value = "walk_down"
+      reset = true
+    }
     clip = clips.get(action.value)
     slider.max = clip.frames.length - 1
-    slider.value = 0
-    render()
-    schedule()
+    if (reset) slider.value = 0
+    clearInterval(timer)
+    images = null
+    play.disabled = slider.disabled = true
+    $("#status").hidden = false
+    $("#status").textContent = "正在加载分层动作…"
+    const batch = clip.batch
+    const { folder } = batch
+    // 只保留当前动作涉及的资源。快速切换时丢弃较早的异步结果。
+    const prev = cache
+    const current = cache = new Map()
+    function resource(path, loader) {
+      if (!current.has(path)) current.set(path, prev.get(path) ?? loader(path))
+      return current.get(path)
+    }
+    async function sheet(actor) {
+      const path = "./" + (actor === defaultId ? "" : "cast/" + actor + "/") + folder + "/"
+      const meta = actor === defaultId ? batch : await resource(path + "layers.json", config)
+      return { meta, image: file => resource(path + file, load) }
+    }
+    try {
+      const [base, style, suit, mannequin] = await Promise.all([id, hair, outfit, defaultId].map(sheet))
+      const files = {
+        original: base.image(base.meta.original),
+        face: style.image(style.meta.face),
+        hair: style.image(style.meta.layers.find(layer => layer.id === "hair").file),
+        outfit: suit.image(suit.meta.layers.find(layer => layer.id === "outfit").file),
+      }
+      if (outfit !== defaultId) files.underlap = suit.image("underlap.png")
+      if (batch.body && idle) files.body = mannequin.image(batch.body)
+      else {
+        files.head = mannequin.image(batch.head ?? "head.png")
+        files.torso = mannequin.image(batch.torso ?? "torso.png")
+      }
+      const loaded = await Promise.all(Object.entries(files).map(async ([key, image]) => [key, await image]))
+      if (request !== token) return
+      images = {
+        ...Object.fromEntries(loaded), mixed: hair !== outfit,
+        hairOffsets: style.meta.offsets, outfitOffsets: suit.meta.offsets,
+        hairPoses: style.meta.poses, outfitPoses: suit.meta.poses,
+      }
+      slider.disabled = false
+      render()
+      schedule()
+      $("#status").hidden = true
+    } catch (error) {
+      if (request !== token) return
+      cache.clear()
+      stage.getContext("2d").clearRect(0, 0, stage.width, stage.height)
+      $("#status").textContent = "预览加载失败 · " + error.message
+    }
   }
-  action.onchange = changeAction
+  character.onchange = () => {
+    for (const { source } of Object.values(parts)) source.value = ""
+    original.checked = false
+    return refresh()
+  }
+  action.onchange = () => refresh(true)
   original.onchange = render
   $("#speed").onchange = schedule
   play.onclick = () => { playing = !playing; schedule() }
   slider.oninput = () => { playing = false; schedule(); render() }
-  changeAction()
-  $("#status").hidden = true
+  await refresh(true)
   $("main").hidden = false
 }
 

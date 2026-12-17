@@ -1,0 +1,107 @@
+{
+  "offsets": {
+    "0": [
+      -9,
+      -5
+    ],
+    "3": [
+      -9,
+      -5
+    ],
+    "6": [
+      -12,
+      -6
+    ],
+    "9": [
+      0,
+      -6
+    ],
+    "12": [
+      -16,
+      -4
+    ],
+    "15": [
+      -2,
+      -4
+    ],
+    "16": [
+      -2,
+      -4
+    ],
+    "17": [
+      -5,
+      0
+    ]
+  },
+  "columns": 3,
+  "original": "imperial_friend_batch_04_combat_story.png",
+  "face": "face.png",
+  "actions": [
+    {
+      "id": "crouch",
+      "label": "低姿跪蹲",
+      "frames": [
+        0
+      ],
+      "fps": 8
+    },
+    {
+      "id": "battle_jump",
+      "label": "跳跃格斗起势",
+      "frames": [
+        3
+      ],
+      "fps": 8
+    },
+    {
+      "id": "battle_dash",
+      "label": "战斗奔跑冲刺",
+      "frames": [
+        6
+      ],
+      "fps": 10
+    },
+    {
+      "id": "victory",
+      "label": "欢呼胜利",
+      "frames": [
+        9
+      ],
+      "fps": 8
+    },
+    {
+      "id": "sit",
+      "label": "端坐",
+      "frames": [
+        12
+      ],
+      "fps": 6
+    },
+    {
+      "id": "gesture",
+      "label": "思考与敬礼手势",
+      "frames": [
+        15,
+        16,
+        17
+      ],
+      "fps": 6
+    }
+  ],
+  "layers": [
+    {
+      "id": "outfit",
+      "name": "整套服装",
+      "file": "outfit.png",
+      "zIndex": 1,
+      "visible": true
+    },
+    {
+      "id": "hair",
+      "name": "头发",
+      "file": "hair.png",
+      "zIndex": 2,
+      "visible": true
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hero",
+    "name": "主角"
+  },
+  {
+    "id": "elf_companion",
+    "name": "精灵同伴"
+  },
+  {
+    "id": "knight_officer",
+    "name": "骑士团副官"
+  },
+  {
+    "id": "mercenary",
+    "name": "佣兵弓手"
+  },
+  {
+    "id": "pegasus",
+    "name": "天马斥候"
+  },
+  {
+    "id": "priest",
+    "name": "随军司祭"
+  },
+  {
+    "id": "hierarch",
+    "name": "神权国圣座"
+  },
+  {
+    "id": "emperor",
+    "name": "帝国君主"
+  },
+  {
+    "id": "ash_berserker",
+    "name": "烬民狂战士"
+  },
+  {
+    "id": "young_crusader",
+    "name": "年轻圣裁骑士"
+  },
+  {
+    "id": "thief",
+    "name": "黑市窃贼"
+  },
+  {
+    "id": "imperial_friend",
+    "name": "帝国旧友"
+  },
+  {
+    "id": "mystery_merchant",
+    "name": "神秘商店店主"
+  },
+  {
+    "id": "veteran_shieldbearer",
+    "name": "老将盾卫"
+  },
+  {
+    "id": "hero_brother",
+    "name": "主角兄长"
+  }
+]

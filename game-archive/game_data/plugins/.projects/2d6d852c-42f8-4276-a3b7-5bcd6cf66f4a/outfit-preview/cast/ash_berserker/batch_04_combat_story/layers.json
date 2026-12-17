@@ -1,0 +1,107 @@
+{
+  "offsets": {
+    "0": [
+      -2,
+      -1
+    ],
+    "3": [
+      -3,
+      -1
+    ],
+    "6": [
+      -1,
+      -1
+    ],
+    "9": [
+      0,
+      1
+    ],
+    "12": [
+      -1,
+      -1
+    ],
+    "15": [
+      -1,
+      -2
+    ],
+    "16": [
+      -3,
+      0
+    ],
+    "17": [
+      -4,
+      0
+    ]
+  },
+  "columns": 3,
+  "original": "ash_berserker_batch_04_combat_story.png",
+  "face": "face.png",
+  "actions": [
+    {
+      "id": "crouch",
+      "label": "低姿跪蹲",
+      "frames": [
+        0
+      ],
+      "fps": 8
+    },
+    {
+      "id": "battle_jump",
+      "label": "跳跃格斗起势",
+      "frames": [
+        3
+      ],
+      "fps": 8
+    },
+    {
+      "id": "battle_dash",
+      "label": "战斗奔跑冲刺",
+      "frames": [
+        6
+      ],
+      "fps": 10
+    },
+    {
+      "id": "victory",
+      "label": "欢呼胜利",
+      "frames": [
+        9
+      ],
+      "fps": 8
+    },
+    {
+      "id": "sit",
+      "label": "端坐",
+      "frames": [
+        12
+      ],
+      "fps": 6
+    },
+    {
+      "id": "gesture",
+      "label": "思考与敬礼手势",
+      "frames": [
+        15,
+        16,
+        17
+      ],
+      "fps": 6
+    }
+  ],
+  "layers": [
+    {
+      "id": "outfit",
+      "name": "整套服装",
+      "file": "outfit.png",
+      "zIndex": 1,
+      "visible": true
+    },
+    {
+      "id": "hair",
+      "name": "头发",
+      "file": "hair.png",
+      "zIndex": 2,
+      "visible": true
+    }
+  ]
+}

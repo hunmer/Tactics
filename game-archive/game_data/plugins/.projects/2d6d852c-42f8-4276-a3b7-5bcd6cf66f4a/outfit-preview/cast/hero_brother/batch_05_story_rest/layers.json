@@ -1,0 +1,61 @@
+{
+  "offsets": {
+    "0": [
+      -11,
+      -4
+    ],
+    "1": [
+      -1,
+      -3
+    ],
+    "2": [
+      -5,
+      -4
+    ]
+  },
+  "columns": 1,
+  "original": "hero_brother_batch_05_story_rest.png",
+  "face": "face.png",
+  "actions": [
+    {
+      "id": "fall_sit",
+      "label": "跌坐地上",
+      "frames": [
+        0
+      ],
+      "fps": 8
+    },
+    {
+      "id": "shrug",
+      "label": "耸肩疑惑",
+      "frames": [
+        1
+      ],
+      "fps": 8
+    },
+    {
+      "id": "wave",
+      "label": "挥手打招呼",
+      "frames": [
+        2
+      ],
+      "fps": 8
+    }
+  ],
+  "layers": [
+    {
+      "id": "outfit",
+      "name": "整套服装",
+      "file": "outfit.png",
+      "zIndex": 1,
+      "visible": true
+    },
+    {
+      "id": "hair",
+      "name": "头发",
+      "file": "hair.png",
+      "zIndex": 2,
+      "visible": true
+    }
+  ]
+}
