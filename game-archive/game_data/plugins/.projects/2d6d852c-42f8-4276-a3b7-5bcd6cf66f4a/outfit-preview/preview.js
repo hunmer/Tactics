@@ -111,11 +111,16 @@ async function start() {
       const dx = ox - hx + x, dy = oy - hy + y
       const fill = dressed && images.underlap && (!styled || images.mixed)
       if (fill) paint(stage, images.underlap, frame, columns)
+      // 补齐的披风和衣领应在长发后面。举臂经过面部的帧仍让手套盖住头部。
+      const raised = (clip.batch.folder === "batch_06_attack_melee" && frame >= 19 && frame <= 22)
+        || (clip.batch.folder === "batch_07_attack_ranged_spec" && frame >= 36 && frame <= 38)
+      const hairInFront = dressed && styled && !raised
       if (styled) {
-        paint(stage, images.face, headFrame, columns, !!fill, 0, 1, dx, dy)
+        if (hairInFront) paint(stage, images.outfit, frame, columns, !!fill)
+        paint(stage, images.face, headFrame, columns, !!fill || hairInFront, 0, 1, dx, dy)
         paint(stage, images.hair, headFrame, columns, true, 0, 1, dx, dy)
       } else paint(stage, images.head, headFrame, columns, !!fill, 0, 1, pose ? ox + x : 0, pose ? oy + y : 0)
-      paint(stage, dressed ? images.outfit : images.torso, frame, columns, true)
+      if (!hairInFront) paint(stage, dressed ? images.outfit : images.torso, frame, columns, true)
       return
     }
     // 待机和步跑使用原来的 64px 素体颈线。
