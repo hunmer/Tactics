@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>装备试穿</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #111822;
+      color: #edf4fe;
+      font: 16px system-ui;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+    }
+    main {
+      width: min(95vw, 600px);
+      padding: 16px;
+    }
+    h1 {
+      font-size: 21px;
+    }
+    canvas {
+      display: block;
+      width: min(100%, 60vh);
+      margin: auto;
+      image-rendering: pixelated;
+    }
+    section {
+      background: #37475e;
+      border-radius: 14px;
+      margin: 16px 0;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    button,
+    select {
+      background: #263549;
+      border: 1px solid #526886;
+      color: white;
+      font: inherit;
+      border-radius: 8px;
+      padding: 8px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    select,
+    input {
+      flex: 1;
+      min-width: 0;
+      accent-color: #7ed6c6;
+    }
+    output {
+      min-width: 68px;
+      text-align: center;
+    }
+    #play {
+      background: #86dec8;
+      color: #142231;
+    }
+    p {
+      font-size: 13px;
+      color: #aec4df;
+    }
+  </style>
+  <main>
+    <h1>试穿　·　装备预览 · 16 色</h1>
+    <nav>
+      <button id="prev">上一帧</button
+      ><select id="acts" aria-label="动作"></select
+      ><button id="next">下一帧</button>
+    </nav>
+    <p>
+      <label><input type="checkbox" id="before" /> 对照原版领口</label>
+    </p>
+    <section><canvas width="@@SIZE@@" height="@@SIZE@@"></canvas></section>
+    <nav>
+      <button id="play">暂停</button
+      ><input type="range" id="frame" min="0" value="0" aria-label="帧" /><output></output
+      ><select id="speed" aria-label="播放速度" style="flex: 0 1 82px">
+        <option value=".5">0.5×</option>
+        <option selected value="1">1×</option>
+        <option value="2">2×</option>
+      </select>
+    </nav>
+    <p id="info"></p>
+  </main>
+  <script>
+    const clips = @@CLIPS@@,
+      images = @@AFTER@@.map((s) => {
+        let a = new Image()
+        a.src = s
+        return a
+      }),
+      $ = (s) => document.querySelector(s),
+      acts = $("#acts"),
+      slider = $("#frame"),
+      play = $("#play"),
+      speed = $("#speed"),
+      g = $("canvas").getContext("2d")
+    clips.forEach((c, i) => acts.add(new Option(i + 1 + " · " + c.name, i)))
+    let timer,
+      frame = 0,
+      running = true,
+      clip
+    const prev = @@BEFORE@@.map((s) => {
+      let a = new Image()
+      a.src = s
+      return a
+    })
+    function draw() {
+      let [j, i] = clip.frames[frame]
+      g.clearRect(0, 0, @@SIZE@@, @@SIZE@@)
+      g.drawImage(
+        ($("#before").checked ? prev : images)[j],
+        (i % 16) * @@SIZE@@,
+        Math.floor(i / 16) * @@SIZE@@,
+        @@SIZE@@,
+        @@SIZE@@,
+        0,
+        0,
+        @@SIZE@@,
+        @@SIZE@@,
+      )
+      slider.value = frame
+      $("output").value = frame + 1 + " / " + clip.frames.length
+      $("#info").textContent =
+        "图集 " +
+        (j + 1) +
+        "　·　" +
+        (clip.frames.length === 1 ? "静帧" : clip.fps + " 帧/秒") +
+        "　·　共 @@TOTAL@@"
+    }
+    function step(d) {
+      frame = (frame + d + clip.frames.length) % clip.frames.length
+      draw()
+    }
+    function schedule() {
+      clearInterval(timer)
+      play.disabled =
+        slider.disabled =
+        $("#prev").disabled =
+        $("#next").disabled =
+          clip.frames.length === 1
+      play.textContent = play.disabled ? "静帧" : running ? "暂停" : "播放"
+      if (running && !play.disabled)
+        timer = setInterval(() => step(1), 1000 / (clip.fps * Number(speed.value)))
+    }
+    function choose() {
+      clip = clips[+acts.value]
+      frame = 0
+      slider.max = clip.frames.length - 1
+      draw()
+      schedule()
+    }
+    Promise.all(images.concat(prev).map((a) => a.decode())).then(() => {
+      choose()
+      $("#before").onchange = draw
+      acts.onchange = choose
+      speed.onchange = schedule
+      play.onclick = () => {
+        running = !running
+        schedule()
+      }
+      slider.oninput = () => {
+        running = false
+        frame = +slider.value
+        draw()
+        schedule()
+      }
+      for (let [id, d] of [
+        ["#prev", -1],
+        ["#next", 1],
+      ])
+        $(id).onclick = () => {
+          running = false
+          step(d)
+          schedule()
+        }
+    })
+  </script>
+</html>

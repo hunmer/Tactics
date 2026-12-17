@@ -1,0 +1,4 @@
+interface:
+  display_name: "像素换装 · 双图方案 A"
+  short_description: "从装备三视图生成双图动作集，统一十六色并验证头部锚点与领口过渡"
+  default_prompt: "用 $outfit-atlas-transfer 处理一套装备，按方案 A 生成双图，统一减色并试穿。"
