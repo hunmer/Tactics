@@ -192,10 +192,8 @@
       "strip": "idle/idle-0.png"
     },
     "stand_back": {
-      "label": "背面站立",
-      "frames": [
-        15
-      ],
+      "label": "背面站立待机",
+      "frame_count": 3,
       "fps": 6,
       "back": true,
       "strip": "idle/idle-180.png"
