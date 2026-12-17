@@ -10,9 +10,7 @@
 
 第 02–07 批共 31 个动作、228 帧。斜向战斗、倒地、防御和剧情等 21 个动作沿用原动作 ID，近战、远程与特殊攻击新增 10 个动作。攻击保留空手姿势，蓝色金边披风随整套服装穿脱。各批的 `layers.json` 记录帧序和帧率，`head.png` 与 `torso.png` 是按姿态切分的素体。动作分组见 [preview.js](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/preview.js)。
 
-切换至基础动作或补充动作可试穿保留的旧版职业套装，点击原皮或素体可在同一帧切换。所有动作均可勾选「对照原皮」临时查看原皮，拖动进度条暂停并逐帧检查。
-
-[套装清单](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/outfits.json) 的第一项是完整原皮。添加职业时复制一项，填写唯一的 `id`、显示名称 `name` 和三张 8×8 透明 PNG 的相对路径。基础动作使用 `editor15` 全表，补充动作使用 `A` 的第 0–48 格和 `B` 的第 39–63 格，均从零开始按行计数。每个动作使用同一张表，帧序见 [动作映射](game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/cape/best_friend_6x25.json)。刷新后生效。
+勾选「对照原皮」可临时查看同帧原皮，拖动进度条可暂停并逐帧检查。
 
 ## 参数化建筑编辑器
 

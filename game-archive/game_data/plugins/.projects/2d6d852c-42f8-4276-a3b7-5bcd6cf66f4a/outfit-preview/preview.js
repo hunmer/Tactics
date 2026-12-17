@@ -40,12 +40,8 @@ async function loadBatch([folder, label]) {
 }
 
 async function start() {
-  const [atlas, outfits, body, sheets] = await Promise.all([
-    fetch("./cape/best_friend_6x25.json").then(r => r.json()),
-    fetch("./outfits.json").then(r => r.json()),
-    load("./cape/best_friend_6x25.png"),
-    Promise.all(batches.map(loadBatch)),
-  ])
+  const sheets = await Promise.all(batches.map(loadBatch))
+  const clips = new Map()
   const parts = {}
   for (const layer of sheets[0].layers) {
     const label = document.createElement("label")
@@ -64,49 +60,13 @@ async function start() {
     group.label = batch.label + " · 分层试穿"
     for (const data of batch.actions) {
       const id = batch.folder === "idle" ? "idle/" + data.id : data.id
-      atlas.actions[id] = { ...data, batch, sourceFrames: data.frames }
+      clips.set(id, { ...data, batch })
       group.append(new Option(data.label, id))
-    }
-    if (group.childElementCount) action.append(group)
-  }
-  const choices = [...outfits, { name: "素体" }]
-  let selected = choices[0]
-  await Promise.all(outfits.map(async outfit => {
-    outfit.images = {}
-    await Promise.all(Object.entries(outfit.sheets).map(async ([key, file]) => {
-      outfit.images[key] = await load(file)
-    }))
-  }))
-  for (const choice of choices) {
-    const button = document.createElement("button")
-    choice.icon = document.createElement("canvas")
-    choice.icon.width = choice.icon.height = 128
-    button.append(choice.icon, choice.name)
-    choice.button = button
-    button.onclick = () => {
-      selected = choice
-      original.checked = false
-      render()
-    }
-    $("#outfits").append(button)
-  }
-  for (const [source, label] of [["editor15", "基础动作"], ["best_friend_74", "补充动作"]]) {
-    const group = document.createElement("optgroup")
-    group.label = label
-    for (const [id, data] of Object.entries(atlas.actions)) {
-      if (data.source === source) group.append(new Option(data.label, id))
     }
     if (group.childElementCount) action.append(group)
   }
   let clip, timer
   let playing = true
-
-  function draw(canvas, choice, offset) {
-    const image = choice.images ? choice.images[clip.sheet ?? clip.source] : body
-    const frame = choice.images ? clip.sourceFrames[offset] : clip.frames[offset]
-    const columns = choice.images ? 8 : atlas.columns
-    paint(canvas, image, frame, columns)
-  }
 
   function paint(canvas, image, frame, columns, overlay = false, top = 0, bottom = 1) {
     const size = image.width / columns
@@ -142,33 +102,25 @@ async function start() {
 
   function render() {
     const offset = slider.valueAsNumber
-    $("output").value = (offset + 1) + " / " + clip.sourceFrames.length
-    if (clip.batch) return drawLayers(offset)
-    for (const choice of choices) {
-      choice.button.setAttribute("aria-pressed", String(choice === selected))
-      draw(choice.icon, choice, offset)
-    }
-    draw(stage, original.checked ? outfits[0] : selected, offset)
+    $("output").value = (offset + 1) + " / " + clip.frames.length
+    drawLayers(offset)
   }
-
 
   function schedule() {
     clearInterval(timer)
-    play.disabled = clip.sourceFrames.length === 1
+    play.disabled = clip.frames.length === 1
     play.textContent = play.disabled ? "静帧" : playing ? "暂停" : "播放"
     if (playing && !play.disabled) {
       timer = setInterval(() => {
-        slider.value = (slider.valueAsNumber + 1) % clip.sourceFrames.length
+        slider.value = (slider.valueAsNumber + 1) % clip.frames.length
         render()
       }, 1000 / (clip.fps * Number($("#speed").value) / 8))
     }
   }
 
   function changeAction() {
-    clip = atlas.actions[action.value]
-    $("#layers").hidden = !clip.batch
-    $("#suits").hidden = !!clip.batch
-    slider.max = clip.sourceFrames.length - 1
+    clip = clips.get(action.value)
+    slider.max = clip.frames.length - 1
     slider.value = 0
     render()
     schedule()
