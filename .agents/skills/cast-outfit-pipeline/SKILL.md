@@ -63,3 +63,9 @@ node .agents/skills/cast-outfit-pipeline/scripts/anchors.cjs $plugin hero idle
 ```
 
 `$plugin` 是 outfit-preview 目录。每个 layers.json 的 anchors 按图集帧号索引，单帧左上角为原点，坐标范围 0–255。head 是脸和头发的共同接点，outfit 是整套衣服的颈根，best_friend 另有素体接点 body。固定同一头部，切换服装，勾选「显示头部锚点」检查正背面、举臂和横卧。某套衣服需要压低头部时增加该帧 outfit 的 y 值。若同一头部穿所有衣服都偏低，增加 head 的 y 值。核对倒地姿势映射和长发底边。
+
+### 手臂遮罩
+
+在插件的「手臂遮罩」展开面板，勾选标色检查近侧手臂。按服装逐帧画前景或后景，撤销或还原后再播放确认。离开前导出 masks.json，备份并替换插件同名文件。不要把遮罩烘焙到服装图。
+
+masks.json 的 frames 按批次目录和图集帧号保存预设。front 是多个多边形，每个多边形按 x、y 交替排列，坐标相对服装锚点，shape 引用 shapes 复用轮廓。可选 head 从同批次借用完整头部帧。overrides 用「服装 ID/批次目录/图集帧号」替换整条预设，edits 按相同键叠加画笔，后画的笔迹优先。回归测试依赖 @napi-rs/canvas，运行 node .agents/skills/cast-outfit-pipeline/scripts/test_masks.cjs $plugin。

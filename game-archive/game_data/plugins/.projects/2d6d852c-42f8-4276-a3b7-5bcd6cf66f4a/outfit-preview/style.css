@@ -26,3 +26,11 @@ label {white-space:nowrap; cursor:pointer}
 #parts {grid-template-columns:repeat(2,minmax(0,1fr))}
 #parts select {width:100%; margin-top:6px; padding-inline:6px}
 #parts label {min-height:140px}
+#masks {border-top:1px solid #303b4c; padding-top:10px}
+#masks summary {color:#72dacf; cursor:pointer}
+#masks label {justify-content:flex-start; gap:5px}
+#masks > * + * {margin-top:10px}
+#masks button,#depth {padding:6px 9px}
+#radius {width:74px}
+.stage canvas.editing {cursor:crosshair; touch-action:none}
+section .bar:first-child {flex-wrap:wrap}

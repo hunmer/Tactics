@@ -27,6 +27,18 @@
     <h2>分层试穿</h2>
     <label class="actor">角色<select id="character"></select></label>
     <div id="parts" role="group" aria-label="独立穿脱"></div>
+    <details id="masks">
+      <summary>手臂遮罩 · 逐帧调整</summary>
+      <label><input type="checkbox" id="edit"> 在预览上绘制</label>
+      <label><input type="checkbox" id="highlight"> 标出头部前方的服装</label>
+      <div class="bar">
+        <select id="depth" aria-label="遮挡位置"><option value="front">置于头前</option><option value="back">退到头后</option></select>
+        <label>笔宽 <input id="radius" type="range" min="2" max="48" value="14"></label>
+      </div>
+      <div class="bar"><button id="undo">撤销</button><button id="reset">还原此帧</button><button id="export">导出</button></div>
+      <p id="mask-info"></p>
+      <p>仅修改当前服装与帧。离开前导出 masks.json，替换插件同名文件后永久生效。</p>
+    </details>
     <p>可分别选择头发和整套服装，脸随头发切换。取消勾选可查看素体。切换角色会重置搭配，切换动作保留搭配。</p>
   </aside>
 </main>
