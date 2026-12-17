@@ -152,12 +152,6 @@ async function start() {
     const id = character.value
     const hair = parts.hair.source.value || id
     const outfit = parts.outfit.source.value || id
-    const idle = [id, hair, outfit].every(value => value === defaultId)
-    action.firstElementChild.disabled = !idle
-    if (!idle && action.value.startsWith("idle/")) {
-      action.value = "walk_down"
-      reset = true
-    }
     clip = clips.get(action.value)
     slider.max = clip.frames.length - 1
     if (reset) slider.value = 0
@@ -189,7 +183,7 @@ async function start() {
         outfit: suit.image(suit.meta.layers.find(layer => layer.id === "outfit").file),
       }
       if (outfit !== defaultId) files.underlap = suit.image("underlap.png")
-      if (batch.body && idle) files.body = mannequin.image(batch.body)
+      if (batch.body && hair === defaultId && outfit === defaultId) files.body = mannequin.image(batch.body)
       else {
         files.head = mannequin.image(batch.head ?? "head.png")
         files.torso = mannequin.image(batch.torso ?? "torso.png")
