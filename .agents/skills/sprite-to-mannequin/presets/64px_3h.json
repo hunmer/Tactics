@@ -551,6 +551,13 @@
       "fps": 10,
       "strip": "combat/roll-90.png",
       "custom": true
+    },
+    "dance": {
+      "label": "原地循环跳舞",
+      "frame_count": 8,
+      "fps": 8,
+      "strip": "emote/dance-0.png",
+      "custom": true
     }
   },
   "aliases": {
@@ -604,7 +611,8 @@
     "staff_cast-45": "staff_cast",
     "hammer_slam-45": "hammer_slam",
     "shield_bash-45": "shield_bash",
-    "roll-90": "roll"
+    "roll-90": "roll",
+    "dance-0": "dance"
   },
   "alias_labels": {
     "idle": "待机",
