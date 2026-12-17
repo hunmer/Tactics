@@ -49,6 +49,8 @@ def load_skeleton_payload(preset_id: str) -> dict:
         "bundledCache": preset.get("bundled_cache", f"resources/{preset_id}"),
         "cellW": cell_w,
         "cellH": cell_h,
+        "renderStyle": preset.get("render_style") or ("hd" if cell_w >= 128 else "pixel"),
+        "footY": int(preset.get("foot_y") or (cell_h - 2 if cell_h <= 64 else cell_h - 10)),
         "actions": rows_data,
     }
 
@@ -301,6 +303,8 @@ const SKELETONS = {data_json};
 let activeSkelId = SKELETONS[0].id;
 let CELL_W = SKELETONS[0].cellW;
 let CELL_H = SKELETONS[0].cellH;
+let RENDER_STYLE = SKELETONS[0].renderStyle || "pixel";
+let FOOT_Y = SKELETONS[0].footY || (CELL_H - 2);
 let ACTIONS = SKELETONS[0].actions;
 
 let playing = true;
@@ -316,11 +320,21 @@ function currentSkeleton() {{
   return SKELETONS.find(s => s.id === activeSkelId) || SKELETONS[0];
 }}
 
+function effectiveScale(rawScale) {{
+  // Normalize display size so 256px HD cells render comfortably at 128/192px instead of huge 512/768px
+  if (CELL_W >= 128) {{
+    return rawScale * (64 / CELL_W);
+  }}
+  return rawScale;
+}}
+
 function selectSkeleton(id) {{
   activeSkelId = id;
   const sk = currentSkeleton();
   CELL_W = sk.cellW;
   CELL_H = sk.cellH;
+  RENDER_STYLE = sk.renderStyle || "pixel";
+  FOOT_Y = sk.footY || (CELL_H - 2);
   ACTIONS = sk.actions;
   activeCat = "all";
   document.getElementById("skelTitle").textContent = `${{sk.id}} · ${{sk.label}}`;
@@ -360,18 +374,21 @@ function applyBgClass(el) {{
 }}
 
 function drawFrame(ctx, img, frameIdx, sc) {{
-  ctx.clearRect(0, 0, CELL_W * sc, CELL_H * sc);
-  ctx.imageSmoothingEnabled = false;
+  const dw = Math.round(CELL_W * sc);
+  const dh = Math.round(CELL_H * sc);
+  ctx.clearRect(0, 0, dw, dh);
+  ctx.imageSmoothingEnabled = (RENDER_STYLE === "hd");
+  if (RENDER_STYLE === "hd") ctx.imageSmoothingQuality = "high";
   if (showBaseline) {{
     ctx.strokeStyle = bgMode === "light" ? "rgba(60, 80, 120, 0.28)" : "rgba(180, 205, 255, 0.25)";
     ctx.lineWidth = 1;
-    const by = Math.floor(62.5 * sc) + 0.5;
+    const by = Math.floor((FOOT_Y + 0.5) * sc) + 0.5;
     ctx.beginPath();
     ctx.moveTo(4, by);
-    ctx.lineTo(CELL_W * sc - 4, by);
+    ctx.lineTo(dw - 4, by);
     ctx.stroke();
   }}
-  ctx.drawImage(img, frameIdx * CELL_W, 0, CELL_W, CELL_H, 0, 0, CELL_W * sc, CELL_H * sc);
+  ctx.drawImage(img, frameIdx * CELL_W, 0, CELL_W, CELL_H, 0, 0, dw, dh);
 }}
 
 function buildCategories() {{
@@ -425,8 +442,10 @@ function renderTable() {{
     animBox.className = "anim-box";
     const animCanvas = document.createElement("canvas");
     animCanvas.className = "sprite-canvas";
-    animCanvas.width = CELL_W * scale;
-    animCanvas.height = CELL_H * scale;
+    const effScale = effectiveScale(scale);
+    animCanvas.style.imageRendering = (RENDER_STYLE === "hd") ? "auto" : "pixelated";
+    animCanvas.width = Math.round(CELL_W * effScale);
+    animCanvas.height = Math.round(CELL_H * effScale);
     applyBgClass(animCanvas);
     const animLabel = document.createElement("div");
     animLabel.className = "frame-idx";
@@ -442,14 +461,15 @@ function renderTable() {{
     framesWrap.className = "frames-wrap";
     const frameCards = [];
     const frameCanvases = [];
-    const frameScale = Math.max(1, scale === 3 ? 2 : scale);
+    const frameScale = effectiveScale(Math.max(1, scale === 3 ? 2 : scale));
 
     for (let i = 0; i < act.frames; i++) {{
       const card = document.createElement("div");
       card.className = "frame-card" + (i === 0 ? " active" : "");
       const fc = document.createElement("canvas");
-      fc.width = CELL_W * frameScale;
-      fc.height = CELL_H * frameScale;
+      fc.style.imageRendering = (RENDER_STYLE === "hd") ? "auto" : "pixelated";
+      fc.width = Math.round(CELL_W * frameScale);
+      fc.height = Math.round(CELL_H * frameScale);
       applyBgClass(fc);
       const lbl = document.createElement("div");
       lbl.className = "frame-idx";
@@ -492,7 +512,7 @@ function renderTable() {{
       for (let i = 0; i < act.frames; i++) {{
         drawFrame(frameCanvases[i].getContext("2d"), img, i, frameScale);
       }}
-      drawFrame(st.animCtx, img, 0, scale);
+      drawFrame(st.animCtx, img, 0, effScale);
     }};
     img.src = act.dataUrl;
     stateList.push(st);
@@ -502,7 +522,7 @@ function renderTable() {{
 function setRowFrame(st, idx) {{
   st.curFrame = idx;
   if (st.loaded) {{
-    drawFrame(st.animCtx, st.img, idx, scale);
+    drawFrame(st.animCtx, st.img, idx, effectiveScale(scale));
   }}
   st.animLabel.textContent = `${{idx + 1}} / ${{st.act.frames}}`;
   st.frameCards.forEach((c, i) => c.classList.toggle("active", i === idx));

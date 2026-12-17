@@ -24,6 +24,7 @@ This unified skill merges `octopath-sprite-sheet-72` into `sprite-to-mannequin`,
 | **`64px_chibi_2h`** | 2 头身 Q 版素体（大圆头短身、5 向待机/步行/奔跑 + 战斗） | `64×64` (`42px`, `footY=62`) | 18 组基础动作 | `resources/64px_chibi_2h/strips/` |
 | **`64px_chibi_f`** | Q 版女性素体（大圆头+双耳、窄肩细腰、圆润宽胯、微喇叭腿） | `64×64` (`54px`, `footY=62`) | 10 组基础动作 | `resources/64px_chibi_f/strips/` |
 | **`64px_chibi_mini`** | 超迷你 1.6 头身豆丁素体（15×25 大头短身 Q 弹比例） | `64×64` (`25px`, `footY=62`) | 10 组基础动作 | `resources/64px_chibi_mini/strips/` |
+| **`256px_hd_chibi`** | 高保真 2D 非像素软萌棉花娃娃素体（光滑矢量细线稿、2.2 头身） | `256×256` (`204px`, `footY=246`, HD) | 10 组基础动作 | `resources/256px_hd_chibi/strips/` |
 
 - All CLI subcommands (`list`, `pack`, `new-action`, `commit-action`, `convert-sheet`, `migrate-actions`, `build_preview_html.py`) accept **`--skeleton <id>`** (alias `--preset`, default `64px_3h`), isolating every skeleton's strips and preset registry under its own `resources/<skeleton>/` and `presets/<skeleton>.json`.
 - `migrate-actions` additionally supports `--source-skeleton <src_id>` to migrate pose strips from one skeleton (e.g. `64px_3h`) onto another skeleton (e.g. `64px_chibi_f`).

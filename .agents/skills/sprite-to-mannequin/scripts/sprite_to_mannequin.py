@@ -956,7 +956,8 @@ def cmd_pack(args: argparse.Namespace) -> None:
             os.makedirs(gif_dir, exist_ok=True)
             gif_name = f"{canonical}_flip.gif" if flip_x else f"{canonical}.gif"
             gif_path = os.path.join(gif_dir, gif_name)
-            save_strip_gif(im, cell_w, cell_h, fps=ainfo.get("fps", 8), out_gif_path=gif_path)
+            gif_scale = 1 if cell_w >= 128 else 4
+            save_strip_gif(im, cell_w, cell_h, fps=ainfo.get("fps", 8), out_gif_path=gif_path, scale=gif_scale)
             gif_rel = os.path.relpath(gif_path, args.out_dir).replace("\\", "/")
 
         strip_meta[slot_key] = {
@@ -1098,22 +1099,25 @@ def cmd_pack(args: argparse.Namespace) -> None:
         }
 
     sheet_im.save(sheet_path)
+    is_hd = (preset.get("render_style") == "hd") or (cell_w >= 128)
+    qa_scale = 1 if is_hd else 3
     qa_light = os.path.join(args.out_dir, f"{out_name}_qa_light.png")
     qa_dark = os.path.join(args.out_dir, f"{out_name}_qa_dark.png")
-    save_qa_preview(sheet_im, qa_light, (240, 242, 246), scale=3)
-    save_qa_preview(sheet_im, qa_dark, (24, 28, 43), scale=3)
+    save_qa_preview(sheet_im, qa_light, (240, 242, 246), scale=qa_scale)
+    save_qa_preview(sheet_im, qa_dark, (24, 28, 43), scale=qa_scale)
 
     guided_path = ""
     guided_meta_path = ""
     if getattr(args, "red_border", True):
         sheet_meta["red_border"] = True
+        eff_guide_scale = 1 if is_hd else getattr(args, "guide_scale", 4)
         guided_im, guided_meta = red_guide.render_red_bordered_sheet(
             sheet_rgba=sheet_im,
             cols=sheet_meta["cols"],
             rows=sheet_meta["rows"],
             cell_w=cell_w,
             cell_h=cell_h,
-            scale=getattr(args, "guide_scale", 4),
+            scale=eff_guide_scale,
             draw_row_lines=getattr(args, "row_lines", True),
         )
         guided_path = os.path.join(args.out_dir, f"{out_name}_sheet_guided.png")
