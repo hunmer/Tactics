@@ -397,7 +397,7 @@
         94,
         95
       ],
-      "fps": 30,
+      "fps": 10,
       "strip": "hurt/hurt-45.png"
     },
     "diag_se_downed": {
@@ -411,7 +411,7 @@
         101,
         102
       ],
-      "fps": 24,
+      "fps": 10,
       "strip": "downed/downed-45.png"
     },
     "diag_ne_idle": {
@@ -452,7 +452,7 @@
         119,
         120
       ],
-      "fps": 30,
+      "fps": 10,
       "back": true,
       "strip": "hurt/hurt-135.png"
     },
@@ -467,7 +467,7 @@
         126,
         127
       ],
-      "fps": 24,
+      "fps": 10,
       "back": true,
       "strip": "downed/downed-135.png"
     },
