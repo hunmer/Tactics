@@ -115,6 +115,18 @@ python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
 python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
   --actions octopath72 \
   --out-dir gen/mannequin/octopath72_pack
+
+# Horizontally mirror specific actions per-frame (preserves frame order 0..N-1):
+# Option A: --flip <actions|all> flips selected actions in place
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
+  --actions stand_front,stand_back,idle_breath,diag_se_idle,diag_ne_idle \
+  --flip diag_se_idle,diag_ne_idle --sheet-layout rows \
+  --out-dir gen/mannequin/idle_5dir_flipped
+
+# Option B: inline ':flip' suffix includes BOTH original and mirrored rows in one sheet
+python .agents/skills/sprite-to-mannequin/scripts/sprite_to_mannequin.py pack \
+  --actions idle_breath,idle_breath:flip,walk_left,walk_left:flip \
+  --sheet-layout rows --gif --out-dir gen/mannequin/lr_pack
 ```
 
 Outputs:

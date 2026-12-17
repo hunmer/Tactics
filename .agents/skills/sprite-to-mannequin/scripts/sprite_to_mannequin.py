@@ -221,6 +221,73 @@ def resolve_skill_path(rel_or_abs: str) -> str:
     return skill_rel if os.path.exists(skill_rel) else rel_or_abs
 
 
+def flip_strip_cells_x(im: Image.Image, cell_w: int, cell_h: int) -> Image.Image:
+    """Horizontally mirror each cell_w x cell_h frame in-place while preserving frame order 0..N-1."""
+    n_frames = max(1, im.size[0] // cell_w)
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    for i in range(n_frames):
+        cell = im.crop((i * cell_w, 0, (i + 1) * cell_w, cell_h))
+        out.paste(cell.transpose(Image.FLIP_LEFT_RIGHT), (i * cell_w, 0))
+    return out
+
+
+def expand_pack_requests(
+    actions_arg: str,
+    flip_arg: str,
+    actions_catalog: dict[str, dict[str, Any]],
+    action_groups: dict[str, list[str]],
+    action_aliases: dict[str, str],
+) -> list[tuple[str, str, bool]]:
+    """Expand pack --actions (supporting inline ':flip' / ':flipx' suffix) and --flip into
+    ordered (req_key, canonical_key, flip_x) tuples.
+    - Inline ':flip' allows including both original and mirrored variants in the same sheet
+      (e.g. '--actions idle_breath,idle_breath:flip').
+    - '--flip a,b' or '--flip all' mirrors matching requested actions in place.
+    """
+    flip_all = flip_arg.strip().lower() == "all"
+    flip_raw_set: set[str] = set()
+    flip_canon_set: set[str] = set()
+    if flip_arg.strip() and not flip_all:
+        for ftok in [t.strip() for t in flip_arg.split(",") if t.strip()]:
+            fitems = action_groups[ftok] if ftok in action_groups else [ftok]
+            for fi in fitems:
+                fcanon = action_aliases.get(fi, fi)
+                if fcanon not in actions_catalog:
+                    raise ValueError(f"Unknown action/group in --flip: '{fi}'. Run `list` to inspect available names.")
+                flip_raw_set.add(fi)
+                flip_canon_set.add(fcanon)
+
+    if actions_arg.strip().lower() == "all":
+        return [(k, k, flip_all or (k in flip_raw_set) or (k in flip_canon_set)) for k in actions_catalog.keys()]
+
+    raw_tokens = [a.strip() for a in actions_arg.split(",") if a.strip()]
+    triples: list[tuple[str, str, bool]] = []
+    seen_req: set[str] = set()
+    unknown: list[str] = []
+    for tok in raw_tokens:
+        inline_flip = False
+        base_tok = tok
+        for suf in (":flipx", ":flip"):
+            if base_tok.lower().endswith(suf):
+                inline_flip = True
+                base_tok = base_tok[: -len(suf)].strip()
+                break
+        items = action_groups[base_tok] if base_tok in action_groups else [base_tok]
+        for item in items:
+            canonical = action_aliases.get(item, item)
+            if canonical not in actions_catalog:
+                unknown.append(item)
+                continue
+            do_flip = inline_flip or flip_all or (item in flip_raw_set) or (canonical in flip_canon_set)
+            req_key = f"{item}_flip" if inline_flip else item
+            if req_key not in seen_req:
+                seen_req.add(req_key)
+                triples.append((req_key, canonical, do_flip))
+    if unknown:
+        raise ValueError(f"Unknown action/group(s): {unknown}. Run `list` to inspect available names.")
+    return triples
+
+
 def expand_action_requests(
     actions_arg: str,
     actions_catalog: dict[str, dict[str, Any]],
@@ -542,10 +609,11 @@ def build_ai_prompt_guide(
     empty = sheet_meta.get("empty_cells", 0)
     color_coded = bool(sheet_meta.get("color_coded", False))
 
-    # Map canonical strip -> requested Chinese labels
+    # Map slot key (canonical or canonical:flip) -> requested Chinese labels
     strip_to_labels: dict[str, list[str]] = {}
     for req_key, canonical in req_pairs:
-        lbl = alias_labels.get(req_key) or actions_catalog[canonical].get("label", req_key)
+        base_canon = canonical[:-5] if canonical.endswith(":flip") else canonical
+        lbl = alias_labels.get(req_key) or actions_catalog[base_canon].get("label", req_key)
         lst = strip_to_labels.setdefault(canonical, [])
         if lbl not in lst:
             lst.append(lbl)
@@ -555,6 +623,7 @@ def build_ai_prompt_guide(
     lines = [f"【{cols}列×{rows}行 素体精灵表{title_tag}（{header_empty}）】"]
 
     for item in rows_layout:
+        slot_key = item.get("slot_key") or item["strip"]
         canonical = item["strip"]
         n = item["frame_count"]
         frames = item["frames"]
@@ -565,9 +634,10 @@ def build_ai_prompt_guide(
         if "color_tag" in item:
             ct = item["color_tag"]
             color_part = f" [{ct['label']} {ct['hex']}]"
-        labels = "/".join(strip_to_labels.get(canonical, [item["label"]]))
+        labels = "/".join(strip_to_labels.get(slot_key, [item["label"]]))
+        flip_note = "，水平镜像反方向" if item.get("flip_x") else ""
         back_note = "，背面朝上严禁画脸" if actions_catalog.get(canonical, {}).get("back") else ""
-        lines.append(f"- {coord}{color_part}：{labels}（{n}帧{back_note}）")
+        lines.append(f"- {coord}{color_part}：{labels}（{n}帧{flip_note}{back_note}）")
 
     if color_coded:
         lines.append("【重要】不同颜色仅用于区分相邻动作边界，成品须全部统一替换为目标角色真实配色，严禁残留素体色或标记色。")
@@ -768,17 +838,23 @@ def cmd_pack(args: argparse.Namespace) -> None:
     action_aliases = preset.get("aliases") or {}
     alias_labels = preset.get("alias_labels") or {}
 
-    req_pairs = expand_action_requests(args.actions, actions_catalog, action_groups, action_aliases)
-    if not req_pairs:
+    req_triples = expand_pack_requests(
+        args.actions, getattr(args, "flip", ""), actions_catalog, action_groups, action_aliases
+    )
+    if not req_triples:
         raise ValueError("No actions selected.")
 
-    # Unique canonical strips placed on the sprite sheet (avoids duplicate pixel rows while keeping all requested action keys in JSON)
-    unique_strips: list[str] = []
+    # Unique (canonical, flip_x) strips placed on the sprite sheet
+    # slot_key = "<canonical>:flip" when flip_x else "<canonical>"
+    req_pairs: list[tuple[str, str]] = []
+    unique_slots: list[tuple[str, str, bool]] = []
     seen_s: set[str] = set()
-    for _, canonical in req_pairs:
-        if canonical not in seen_s:
-            seen_s.add(canonical)
-            unique_strips.append(canonical)
+    for req_key, canonical, flip_x in req_triples:
+        slot_key = f"{canonical}:flip" if flip_x else canonical
+        req_pairs.append((req_key, slot_key))
+        if slot_key not in seen_s:
+            seen_s.add(slot_key)
+            unique_slots.append((slot_key, canonical, flip_x))
 
     bundled_dir = resolve_skill_path(preset.get("bundled_cache", f"resources/{args.preset}"))
     bundled_strips_dir = os.path.join(bundled_dir, "strips")
@@ -791,7 +867,7 @@ def cmd_pack(args: argparse.Namespace) -> None:
     strip_meta: dict[str, dict[str, Any]] = {}
     strip_colors: dict[str, dict[str, str]] = {}
 
-    for s_idx, canonical in enumerate(unique_strips):
+    for s_idx, (slot_key, canonical, flip_x) in enumerate(unique_slots):
         ainfo = actions_catalog[canonical]
         src_strip = resolve_strip_path(bundled_strips_dir, canonical, ainfo)
         if not os.path.exists(src_strip):
@@ -800,17 +876,22 @@ def cmd_pack(args: argparse.Namespace) -> None:
                 f"Tip: use `new-action` + `commit-action` or `convert-sheet` to generate it."
             )
         im = Image.open(src_strip).convert("RGBA")
+        if flip_x:
+            im = flip_strip_cells_x(im, cell_w, cell_h)
         if args.color_code:
             cname, clabel, chex = ACTION_COLOR_PALETTE[s_idx % len(ACTION_COLOR_PALETTE)]
             im = tint_mannequin_strip(im, chex)
-            strip_colors[canonical] = {"name": cname, "label": clabel, "hex": chex}
+            strip_colors[slot_key] = {"name": cname, "label": clabel, "hex": chex}
         n_frames = max(1, im.size[0] // cell_w)
-        loaded_strips[canonical] = im
+        loaded_strips[slot_key] = im
 
         rel_strip = resolve_strip_rel(canonical, ainfo)
+        if flip_x:
+            stem, ext = os.path.splitext(rel_strip)
+            rel_strip = f"{stem}_flip{ext}"
         dst_strip = os.path.join(out_strips_dir, rel_strip.replace("/", os.sep))
         os.makedirs(os.path.dirname(dst_strip), exist_ok=True)
-        if args.color_code:
+        if args.color_code or flip_x:
             im.save(dst_strip)
         elif os.path.abspath(src_strip) != os.path.abspath(dst_strip):
             shutil.copy2(src_strip, dst_strip)
@@ -819,36 +900,40 @@ def cmd_pack(args: argparse.Namespace) -> None:
         if args.gif:
             gif_dir = os.path.join(args.out_dir, "gifs")
             os.makedirs(gif_dir, exist_ok=True)
-            gif_path = os.path.join(gif_dir, f"{canonical}.gif")
+            gif_name = f"{canonical}_flip.gif" if flip_x else f"{canonical}.gif"
+            gif_path = os.path.join(gif_dir, gif_name)
             save_strip_gif(im, cell_w, cell_h, fps=ainfo.get("fps", 8), out_gif_path=gif_path)
             gif_rel = os.path.relpath(gif_path, args.out_dir).replace("\\", "/")
 
-        strip_meta[canonical] = {
+        strip_meta[slot_key] = {
+            "canonical": canonical,
+            "flip_x": flip_x,
             "fps": ainfo.get("fps", 8),
             "frame_count": n_frames,
             "strip_path": os.path.relpath(dst_strip, args.out_dir).replace("\\", "/"),
             "strip_size": list(im.size),
-            **({"color_tag": strip_colors[canonical]} if canonical in strip_colors else {}),
+            **({"color_tag": strip_colors[slot_key]} if slot_key in strip_colors else {}),
             **({"gif_path": gif_rel} if gif_rel else {}),
         }
-        color_note = f" [{strip_colors[canonical]['label']} {strip_colors[canonical]['hex']}]" if canonical in strip_colors else ""
-        print(f"[pack] {canonical:16s}: {n_frames:2d} frames{color_note} -> {dst_strip}", flush=True)
+        color_note = f" [{strip_colors[slot_key]['label']} {strip_colors[slot_key]['hex']}]" if slot_key in strip_colors else ""
+        flip_note = " [FLIP-X]" if flip_x else ""
+        print(f"[pack] {canonical:16s}: {n_frames:2d} frames{flip_note}{color_note} -> {dst_strip}", flush=True)
 
     out_name = args.name or f"{preset.get('name', args.preset)}_mannequin"
     sheet_path = os.path.join(args.out_dir, f"{out_name}_sheet.png")
     rows_layout: list[dict[str, Any]] = []
 
     if args.sheet_layout in ("compact", "grid"):
-        total_frames = sum(strip_meta[s]["frame_count"] for s in unique_strips)
+        total_frames = sum(strip_meta[sk]["frame_count"] for sk, _, _ in unique_slots)
         if args.sheet_layout == "compact" and args.sheet_cols <= 0:
             g_cols = max(1, int(math.ceil(math.sqrt(total_frames))))
         else:
             g_cols = max(1, args.sheet_cols if args.sheet_cols > 0 else 6)
         all_cells: list[Image.Image] = []
         cursor = 0
-        for canonical in unique_strips:
-            im = loaded_strips[canonical]
-            n_frames = strip_meta[canonical]["frame_count"]
+        for slot_key, canonical, flip_x in unique_slots:
+            im = loaded_strips[slot_key]
+            n_frames = strip_meta[slot_key]["frame_count"]
             indices = []
             positions = []
             for i in range(n_frames):
@@ -856,12 +941,14 @@ def cmd_pack(args: argparse.Namespace) -> None:
                 indices.append(cursor)
                 positions.append({"row": cursor // g_cols, "col": cursor % g_cols, "index": cursor})
                 cursor += 1
-            strip_meta[canonical]["sheet_frames"] = indices
-            strip_meta[canonical]["sheet_row"] = indices[0] // g_cols
-            strip_meta[canonical]["sheet_positions"] = positions
+            strip_meta[slot_key]["sheet_frames"] = indices
+            strip_meta[slot_key]["sheet_row"] = indices[0] // g_cols
+            strip_meta[slot_key]["sheet_positions"] = positions
             row_entry: dict[str, Any] = {
+                "slot_key": slot_key,
                 "strip": canonical,
-                "label": actions_catalog[canonical].get("label", canonical),
+                "flip_x": flip_x,
+                "label": actions_catalog[canonical].get("label", canonical) + ("（镜像）" if flip_x else ""),
                 "frame_count": n_frames,
                 "start_row": indices[0] // g_cols,
                 "start_col": indices[0] % g_cols,
@@ -870,8 +957,8 @@ def cmd_pack(args: argparse.Namespace) -> None:
                 "frames": indices,
                 "frames_csv": ",".join(str(x) for x in indices),
             }
-            if canonical in strip_colors:
-                row_entry["color_tag"] = strip_colors[canonical]
+            if slot_key in strip_colors:
+                row_entry["color_tag"] = strip_colors[slot_key]
             rows_layout.append(row_entry)
         g_rows = max(1, math.ceil(len(all_cells) / float(g_cols)))
         sheet_im = Image.new("RGBA", (g_cols * cell_w, g_rows * cell_h), (0, 0, 0, 0))
@@ -893,26 +980,28 @@ def cmd_pack(args: argparse.Namespace) -> None:
             "indexing": "row-major, 0-based (col = index % cols, row = floor(index / cols))",
         }
     else:
-        max_cols = max(strip_meta[s]["frame_count"] for s in unique_strips)
-        num_rows = len(unique_strips)
+        max_cols = max(strip_meta[sk]["frame_count"] for sk, _, _ in unique_slots)
+        num_rows = len(unique_slots)
         sheet_im = Image.new("RGBA", (max_cols * cell_w, num_rows * cell_h), (0, 0, 0, 0))
-        for r_idx, canonical in enumerate(unique_strips):
-            im = loaded_strips[canonical]
-            n_frames = strip_meta[canonical]["frame_count"]
+        for r_idx, (slot_key, canonical, flip_x) in enumerate(unique_slots):
+            im = loaded_strips[slot_key]
+            n_frames = strip_meta[slot_key]["frame_count"]
             sheet_im.paste(im, (0, r_idx * cell_h))
             indices = [r_idx * max_cols + c for c in range(n_frames)]
-            strip_meta[canonical]["sheet_row"] = r_idx
-            strip_meta[canonical]["sheet_frames"] = indices
+            strip_meta[slot_key]["sheet_row"] = r_idx
+            strip_meta[slot_key]["sheet_frames"] = indices
             row_entry = {
                 "row": r_idx,
+                "slot_key": slot_key,
                 "strip": canonical,
-                "label": actions_catalog[canonical].get("label", canonical),
+                "flip_x": flip_x,
+                "label": actions_catalog[canonical].get("label", canonical) + ("（镜像）" if flip_x else ""),
                 "frame_count": n_frames,
                 "frames": indices,
                 "frames_csv": ",".join(str(x) for x in indices),
             }
-            if canonical in strip_colors:
-                row_entry["color_tag"] = strip_colors[canonical]
+            if slot_key in strip_colors:
+                row_entry["color_tag"] = strip_colors[slot_key]
             rows_layout.append(row_entry)
         sheet_meta = {
             "layout": "rows",
@@ -929,14 +1018,18 @@ def cmd_pack(args: argparse.Namespace) -> None:
 
     # Build full action table preserving every requested action name/alias
     action_outputs: dict[str, dict[str, Any]] = {}
-    for req_key, canonical in req_pairs:
-        sm = strip_meta[canonical]
+    for req_key, slot_key in req_pairs:
+        sm = strip_meta[slot_key]
+        canonical = sm["canonical"]
+        flip_x = bool(sm.get("flip_x", False))
         frames = sm["sheet_frames"]
-        label = alias_labels.get(req_key) or actions_catalog[canonical].get("label", req_key)
+        base_req = req_key[:-5] if req_key.endswith("_flip") else req_key
+        label = (alias_labels.get(base_req) or actions_catalog[canonical].get("label", base_req)) + ("（镜像）" if flip_x else "")
         action_outputs[req_key] = {
             "label": label,
             "fps": sm["fps"],
             "frame_count": sm["frame_count"],
+            "flip_x": flip_x,
             "start_row": frames[0] // sheet_meta["cols"],
             "start_col": frames[0] % sheet_meta["cols"],
             "end_row": frames[-1] // sheet_meta["cols"],
@@ -1005,7 +1098,7 @@ def cmd_pack(args: argparse.Namespace) -> None:
             f.write(ai_prompt_guide + "\n")
 
     print(
-        f"\n[done] Packed {len(action_outputs)} action(s) ({len(unique_strips)} unique strips) offline (0 libtv calls)\n"
+        f"\n[done] Packed {len(action_outputs)} action(s) ({len(unique_slots)} unique strips) offline (0 libtv calls)\n"
         f"[done] Final sprite sheet : {sheet_path} ({sheet_im.size[0]}x{sheet_im.size[1]})\n"
         + (f"[done] Red-guided sheet   : {guided_path}\n" if guided_path else "")
         + (f"[done] JSON spec          : {json_spec_path}\n" if json_spec_path else "")
@@ -1880,7 +1973,8 @@ def main() -> None:
     # pack (offline!)
     p_pack = sub.add_parser("pack", help="Export selected actions as 1xN strips and assemble a complete sprite sheet (offline, 0 libtv calls)")
     p_pack.add_argument("--preset", default="64px_3h", help="Preset name (default: 64px_3h)")
-    p_pack.add_argument("--actions", default="all", help="Comma-separated action/group names or 'all'")
+    p_pack.add_argument("--actions", default="all", help="Comma-separated action/group names or 'all' (supports inline ':flip' suffix, e.g. idle_breath,idle_breath:flip)")
+    p_pack.add_argument("--flip", default="", help="Comma-separated action/group names (or 'all') to horizontally mirror per-frame while keeping frame order 0..N-1")
     p_pack.add_argument("--sheet-layout", default="compact", choices=["compact", "rows", "grid"], help="Combined sheet layout: compact (default, tightest near-square), rows (1 row per action), grid (fixed --sheet-cols)")
     p_pack.add_argument("--sheet-cols", type=int, default=0, help="Override column count for compact/grid layout (0 = auto near-square for compact, 6 for grid)")
     p_pack.add_argument("--color-code", action="store_true", default=False, help="Tint each action with a distinct color and record color_tag in JSON (default: off)")
