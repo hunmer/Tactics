@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓝巾见习锁甲 · 双流程对比</title>
+<style>
+body{max-width:1060px;margin:30px auto;padding:0 16px;background:#101923;color:#eef3f7;font:16px/1.6 system-ui,sans-serif}
+a{color:#7edde0}button,input{cursor:pointer;vertical-align:middle}button{background:#233549;color:white;border:1px solid #536475;padding:7px 14px;border-radius:6px;font-size:15px}button[aria-pressed=true]{background:#226865}
+nav,label{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}
+canvas{width:100%;image-rendering:pixelated;border-radius:8px}input[type=range]{width:min(50vw,420px)}
+small{color:#bfcddd}img{width:100%}h1{font-size:26px}details{margin:15px 0}summary{cursor:pointer}
+</style>
+<h1>蓝巾见习锁甲　/　原位试穿</h1>
+<p>从左到右为正面、左侧、背面、右前斜向。拖动滑块比较两套衣服的落点。头部取自主角原图，未补领、未使用插件的遮挡补层。</p>
+<nav><button data-mode="mix">A / B 渐变</button><button data-mode="base">原服装</button><button data-mode="diff">轮廓差异</button><button data-mode="raw">B 自动拆层</button><button data-mode="full">B 穿衣原图</button></nav>
+<label>A 直接编辑 <input type="range" min="0" max="100" value="0"> B 拆层修正版 <output>0%</output></label>
+<nav><label><input id="head" type="checkbox" checked>叠加原头部</label><label><input id="light" type="checkbox" checked>浅色底</label></nav>
+<canvas width="992" height="344"></canvas>
+<small>轮廓模式中，橙色只属于 A，青色只属于 B，灰色为重合区域。B 修正版将两处下巴移出衣服层。浅底可检查下巴与围巾间的透明缺口。</small>
+<p><a href="A-outfit.png">A 衣服层</a>　<a href="B-outfit.png">B 自动拆层</a>　<a href="B-clean.png">B 修正版</a>　<a href="reference.png">同款参考</a>　<a href="metrics.json">测量数据</a></p>
+<details open><summary>四帧轮廓对比</summary><img src="comparison.png" alt="同坐标对比"></details>
+<details><summary>输入与测量方法</summary>
+<p>选取主角 idle 的零基帧 0、12、6、18，顺次排成 2×2。A 使用 <a href="outfit.png">已有衣服层</a>，B 使用 <a href="hero_idle_5dir.png">完整精灵</a>。共同参考战士 warrior 轻甲第 3 行第 2 列，去掉斧子。分别使用 LibTV General Image 3 图生图，单张 1K 方图。两张结果均按最近邻整体缩至 512×512，未校准单帧位置。B 用 cast-outfit-pipeline 的 split 按对应帧素体拆层。</p>
+<p>每格 256×256，以 Alpha ≥ 128 为可见区域。交并比为交集面积除以并集面积。metrics.json 中 raw 为 A 与未修 B，ab 为 A 与修后 B，aOriginal 和 bOriginal 对照原衣服。bounds 依次为原图、A、修后 B 的左、右、上、下边界，delta 为修后 B 减 A。轮廓差异也包含设计变化，不能直接推断整个人物的位移。</p>
+</details>
+<script>
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),slider=document.querySelector('[type=range]'),buttons=document.querySelectorAll('button')
+const headBox=document.querySelector('#head'),light=document.querySelector('#light')
+let mode='mix'
+const files={a:'A-outfit',b:'B-clean',base:'outfit',diff:'diff',raw:'B-outfit',full:'B-full',head:'head'}
+const imgs={}
+Promise.all(Object.entries(files).map(async ([key,file])=>{
+  const im=new Image()
+  im.src=file+'.png'
+  await im.decode()
+  imgs[key]=im
+})).then(()=>{
+  buttons.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw()})
+  slider.oninput=()=>{mode='mix';draw()}
+  headBox.onchange=light.onchange=draw
+  draw()
+})
+function draw(){
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
+  document.querySelector('output').value=slider.value+'%'
+  g.imageSmoothingEnabled=false
+  g.fillStyle=light.checked?'#eee9da':'#213045'
+  g.fillRect(0,0,992,344)
+  function layer(key,alpha=1){
+    g.globalAlpha=alpha
+    for(let i=0;i<4;i++)g.drawImage(imgs[key],i%2*256+66,Math.floor(i/2)*256+84,124,172,i*248,0,248,344)
+    g.globalAlpha=1
+  }
+  if(mode==='mix'){
+    const ratio=Number(slider.value)/100
+    g.clearRect(0,0,992,344)
+    layer('a',1-ratio)
+    g.globalCompositeOperation='lighter'
+    layer('b',ratio)
+    g.globalCompositeOperation='destination-over'
+    g.fillRect(0,0,992,344)
+    g.globalCompositeOperation='source-over'
+  }else layer(mode)
+  if(headBox.checked&&mode!=='full'&&mode!=='diff')layer('head')
+}
+</script>
+</html>
