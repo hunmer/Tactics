@@ -12,8 +12,8 @@
   "grid": {
     "cell_width": 256,
     "cell_height": 256,
-    "cols": 6,
-    "rows": 10
+    "cols": 8,
+    "rows": 11
   },
   "groups": {
     "core": [
@@ -41,7 +41,8 @@
       "idle_left",
       "attack_left",
       "hurt",
-      "downed"
+      "downed",
+      "gun_sweep"
     ],
     "base": [
       "stand_front",
@@ -53,7 +54,8 @@
       "run_left",
       "attack_left",
       "hurt",
-      "downed"
+      "downed",
+      "gun_sweep"
     ]
   },
   "actions": {
@@ -118,6 +120,12 @@
       "frame_count": 6,
       "fps": 10,
       "strip": "downed/downed-90.png"
+    },
+    "gun_sweep": {
+      "label": "掏枪左右扫射·正面",
+      "frame_count": 8,
+      "fps": 8,
+      "strip": "attack/gun_sweep-0.png"
     }
   },
   "aliases": {
@@ -137,7 +145,8 @@
     "run-90": "run_left",
     "attack-90": "attack_left",
     "hurt-90": "hurt",
-    "downed-90": "downed"
+    "downed-90": "downed",
+    "gun_sweep-0": "gun_sweep"
   },
   "alias_labels": {
     "idle": "待机",
