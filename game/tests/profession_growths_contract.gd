@@ -39,6 +39,7 @@ func _run() -> void:
 	_run_create_chain()
 	_run_build_initial()
 	_run_fallback_and_isolation()
+	_run_balance()
 	if failures == 0:
 		print("PROFESSION_GROWTHS_CONTRACT_OK")
 	else:
@@ -174,3 +175,20 @@ func _run_fallback_and_isolation() -> void:
 	ga[&"hp"] = 0
 	_expect(int((ub[&"growths"] as Dictionary)[&"hp"]) == origin_hp, "两单位 growths 应互不污染")
 	_expect(int(ProfessionData.growths_for(prof)[&"hp"]) == origin_hp, "改单位 growths 不应影响 growths_for")
+
+
+func _run_balance() -> void:
+	var config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/professions.json"))
+	config.experience = {first = 35, step = 12, maxLevel = 3}
+	config.professions[0].mp = 17
+	config.professions[0].hp = 41
+	_expect(ProfessionData.set_context(config).ok, "可注入档案数值体系")
+	var prof := ProfessionData.get_profession(&"swordsman")
+	var u := UnitFactory.create_random_unit(&"balance", "测试", &"player", 1, Vector2i.ZERO, prof)
+	_expect(u.stats.mp == 17 and u.stats.hp == 41, "建角读取档案基础值")
+	_expect(WeaponData.exp_to_next(2) == 47, "档案经验增量")
+	BattleActionResolver.gain_exp(u, 200)
+	_expect(u.level == 3 and u.exp == 118, "按档案阈值扣经验并在上限停止")
+	config.experience.first = 0
+	_expect(not ProfessionData.set_context(config).ok, "拒绝零经验阈值")
+	ProfessionData.clear_context()

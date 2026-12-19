@@ -831,3 +831,38 @@ test("特效/技能纯描述符发布：免 sha、技能闭包携带特效、无
     await studio.cleanup()
   }
 })
+
+test("数值体系按档案保存，发布只固化启用的职业和经验表", async (t) => {
+  const studio = await startStudio()
+  t.after(studio.cleanup)
+  const { base } = studio
+  const id = await createProject(base)
+  const path = `/api/v1/projects/${id}/balance`
+  const doc = await (await request(base, "GET", path)).json()
+  assert.equal(doc.revision, 0)
+  const table = structuredClone(doc.systems[0].table)
+  table.professions[0].hp = 41
+  table.professions[0].mp = 17
+  table.experience = { first: 0, step: 12, maxLevel: 7 }
+  const catalog = await (await request(base, "GET", path + "/catalog")).json()
+  assert.ok(catalog.equipment.some(item => item.id === "ironSword"))
+  assert.ok(catalog.skills.some(skill => skill.id === "fireball"))
+  const columns = [{ name: "韧性", values: { swordsman: { base: 4, growth: 101 } } }]
+  doc.systems.push({ name: "快速成长", table, columns })
+  doc.active = 1
+  assert.equal((await request(base, "PUT", path, doc)).status, 400)
+  table.experience.first = 35
+  assert.equal((await request(base, "PUT", path, doc)).status, 400)
+  columns[0].values.swordsman.growth = 30
+  assert.equal((await request(base, "PUT", path, doc)).status, 200)
+  assert.equal((await request(base, "PUT", path, doc)).status, 409)
+  assert.deepEqual(await (await request(base, "GET", path)).json(), { ...doc, revision: 1 })
+  const map = await createMap(base, id, rowsDocument)
+  const level = await createLevel(base, id, map.id, 1)
+  const response = await publish(base, id, level.id)
+  assert.equal(response.status, 201)
+  const { manifest } = await response.json()
+  const file = fileAt(manifest, "campaign/content.json")
+  const snapshot = await (await request(base, "GET", blobPath(file.sha256))).json()
+  assert.deepEqual(snapshot.professions, table)
+})

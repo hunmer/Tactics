@@ -229,7 +229,7 @@ test("switchesWorkspace：视图或档案变化才需守卫；仅地图/素材/�
 })
 
 test("ROUTE_VIEWS 与 DEFAULT_VIEW 契约", () => {
-  assert.deepEqual(ROUTE_VIEWS, ["overview", "maps", "assets", "story", "asset-editor", "plugin"])
+  assert.deepEqual(ROUTE_VIEWS, ["overview", "maps", "assets", "story", "balance", "asset-editor", "plugin"])
   assert.equal(DEFAULT_VIEW, "overview")
 })
 

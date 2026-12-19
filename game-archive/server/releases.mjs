@@ -1,4 +1,5 @@
 import { readSource } from "./asset-files.mjs"
+import { activeBalance } from "./balance.mjs"
 import { archiveSkillTable } from "../shared/battle_skill.mjs"
 import { campaignOpening } from "./story.mjs"
 import { createHash } from "node:crypto"
@@ -581,6 +582,10 @@ export function registerReleaseRoutes(app, { releasesRoot, mapsRoot, resourcesRo
       return response.status(400).json({ error: "content 必须是项目内容快照对象。", path: "content" })
     }
     const contentSource = { ...body.content }
+    if (contentSource.professions === undefined) {
+      const table = activeBalance(mapsRoot, projectId)
+      if (table) contentSource.professions = table
+    }
     if (contentSource.skills === undefined) {
       const table = archiveSkillTable(readLibrary(assetsRoot, projectId))
       if (table) contentSource.skills = table

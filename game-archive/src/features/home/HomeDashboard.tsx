@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Grid2X2,
+  Table2,
   GitBranch,
   Image as ImageIcon,
   Images,
@@ -796,6 +797,7 @@ const WORKSPACES: Array<{
   iconClass: string
 }> = [
   { key: "maps", label: MAPS_VIEW_PLUGIN_LABEL, description: "地形、高度与单位落点；一个地图就是一个关卡（发布战役在地图列表页）", icon: MapIcon, iconClass: "bg-indigo-50 text-indigo-500 dark:bg-indigo-500/15 dark:text-indigo-300" },
+  { key: "balance", label: "数值表", icon: Table2, description: "职业成长、等级与经验", iconClass: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300", },
   { key: "story", label: "故事分支", description: "章节幕次与分支连线", icon: GitBranch, iconClass: "bg-violet-50 text-violet-500 dark:bg-violet-500/15 dark:text-violet-300" },
   { key: "assets", label: "素材", description: "本地内置媒体只读浏览", icon: Layers3, iconClass: "bg-amber-50 text-amber-500 dark:bg-amber-500/15 dark:text-amber-300" },
   { key: "asset-editor", label: "素材编辑", description: "素材建档、生成与描述符编辑", icon: Paintbrush, iconClass: "bg-orange-50 text-orange-500 dark:bg-orange-500/15 dark:text-orange-300" },

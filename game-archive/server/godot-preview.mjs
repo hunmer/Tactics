@@ -20,15 +20,17 @@ export function resolveGodotProject(directory = "..") {
   return !existsSync(join(root, "project.godot")) && existsSync(join(nested, "project.godot")) ? nested : root
 }
 
-export function createGodotPreview({ gameRoot, godotBin, assetsRoot }) {
+export function createGodotPreview({ gameRoot, godotBin, assetsRoot, mapsRoot }) {
   return createPreviewLauncher({
+    mapsRoot,
     gameRoot, godotBin, scene: BATTLE_SCENE, snapshotName: "map.json", argument: "studio-map-preview",
     assetsRoot,
   })
 }
 
-export function createGodotWorldMapPreview({ gameRoot, godotBin, assetsRoot }) {
+export function createGodotWorldMapPreview({ gameRoot, godotBin, assetsRoot, mapsRoot }) {
   return createPreviewLauncher({
+    mapsRoot,
     gameRoot, godotBin: resolveGodotBinary(godotBin), assetsRoot, scene: "res://scenes/WorldMap.tscn",
     snapshotName: "world.json", argument: "studio-world-map-preview",
   })
@@ -67,7 +69,7 @@ export function resolveGodotBinary(godotBin) {
   return "godot"
 }
 
-function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argument, assetsRoot }) {
+function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argument, assetsRoot, mapsRoot }) {
   return async function launchPreview(document, projectId) {
     if (!existsSync(join(gameRoot, "project.godot")) || !existsSync(join(gameRoot, scene.slice("res://".length)))) {
       throw new Error("找不到 Godot 工程或预览场景，请检查 STUDIO_GAME_ROOT。")
@@ -77,6 +79,7 @@ function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argume
     const cleanup = () => rm(directory, { recursive: true, force: true })
     try {
       const extraArgs = []
+      if (mapsRoot && projectId) extraArgs.push("--studio-balance=" + resolve(mapsRoot, projectId, "balance.json"))
       if (assetsRoot && projectId) {
         const files = {}
         for (const asset of readLibrary(assetsRoot, projectId).assets) {

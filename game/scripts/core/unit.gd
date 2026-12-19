@@ -85,6 +85,8 @@ static func _apply_default_skills_and_items(unit: Dictionary, prof: Dictionary) 
 ## 推导职业的默认 MP 上限：魔法系（anima/dark/staff）给较高上限。
 ## 公开（default_max_mp_for），供 level_to_chapter 兜底用。
 static func default_max_mp_for(prof: Dictionary) -> int:
+	if int(prof.get("mp", -1)) >= 0:
+		return int(prof.mp)
 	var wt: StringName = prof.get(&"weaponType", &"")
 	match wt:
 		&"anima", &"dark":

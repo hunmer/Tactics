@@ -336,7 +336,7 @@ static func gain_exp(u: Dictionary, amount: int) -> Dictionary:
 		return { amount = 0, gained = false, levels = [] }
 	u[&"exp"] = int(u[&"exp"]) + amount
 	var levels: Array = []
-	while int(u[&"exp"]) >= WeaponData.exp_to_next(int(u[&"level"])) and int(u[&"level"]) < 20:
+	while int(u[&"exp"]) >= WeaponData.exp_to_next(int(u[&"level"])) and int(u[&"level"]) < int(ProfessionData.experience().maxLevel):
 		u[&"exp"] = int(u[&"exp"]) - WeaponData.exp_to_next(int(u[&"level"]))
 		u[&"level"] = int(u[&"level"]) + 1
 		var g: Dictionary = u[&"growths"]

@@ -129,6 +129,12 @@ export function loadBuiltinTables(gameRoot = GAME_ROOT, provided = {}) {
 export function validateProfessions(config) {
 	const errors = []
 	if (!isPlainObject(config)) return { ok: false, errors: [err("professions", "必须是对象")] }
+	if (config.experience !== undefined) {
+		for (const [key, min, max] of [["first", 1, 1000000], ["step", 0, 1000000], ["maxLevel", 2, 999]]) {
+			const n = config.experience?.[key]
+			if (!isJsonInt(n) || n < min || n > max) errors.push(err(`experience.${key}`, `必须是 ${min} 到 ${max} 的整数`))
+		}
+	}
 	const profs = config.professions
 	if (!Array.isArray(profs) || profs.length === 0) {
 		return { ok: false, errors: [err("professions.professions", "缺少非空 professions 数组")] }
@@ -158,6 +164,7 @@ export function validateProfessions(config) {
 		if (!MOVE_TYPES.includes(str(raw.moveType))) {
 			errors.push(err(`professions[${pid}].moveType`, `未知值 ${str(raw.moveType) || "(空)"}（合法: ${MOVE_TYPES.join(", ")}）`))
 		}
+		if (raw.mp !== undefined && (!isJsonInt(raw.mp) || raw.mp < 0)) errors.push(err(`professions[${pid}].mp`, "必须是非负整数"))
 		for (const key of ["hp", "power", "agility", "skl", "luk", "def", "res", "mov"]) {
 			if (!isJsonInt(raw[key]) || raw[key] < 0) {
 				errors.push(err(`professions[${pid}].${key}`, "必须是 >= 0 的整数"))

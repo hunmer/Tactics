@@ -54,7 +54,7 @@ export function App() {
   // navigate/popstate 触发的跳转都会先经过这里。
   useEffect(() => {
     return registerGuard((next, current) => {
-      if ((current.view !== "maps" && current.view !== "story") || !workspaceExitGuard.current) return true
+      if ((current.view !== "maps" && current.view !== "story" && current.view !== "balance") || !workspaceExitGuard.current) return true
       pendingRoute.current = next
       // 守卫协议：目标为视图名；切档案用 __project__ 哨兵。
       workspaceExitGuard.current(current.projectId === next.projectId ? next.view : "__project__")

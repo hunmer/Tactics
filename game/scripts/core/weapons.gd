@@ -331,7 +331,8 @@ static func exp_for_hit(enemy_level: int, attacker_level: int) -> int:
 	return max(1, 10 + (enemy_level - attacker_level))
 
 static func exp_to_next(level: int) -> int:
-	return 50 + level * 30
+	var xp := ProfessionData.experience()
+	return int(xp.first) + (level - 1) * int(xp.step)
 
 
 ## 按职业 weaponType 选默认武器 id（chapter1/UnitFactory 共用）

@@ -7,6 +7,7 @@ import { BUILTIN_CONTENT_ROOT, BUILTIN_PROJECT_ROOT, BUILTIN_TERRAIN_ROOT } from
 import { defaultMapsRoot, registerMapRoutes } from "./maps.mjs"
 import { registerMapBundleSeedRoute } from "./map-bundle-seed.mjs"
 import { registerLevelRoutes } from "./levels.mjs"
+import { registerBalanceRoutes } from "./balance.mjs"
 import { registerStoryRoutes } from "./story.mjs"
 import { defaultReleasesRoot, registerReleaseRoutes } from "./releases.mjs"
 import { registerContentRoutes } from "./content_routes.mjs"
@@ -117,10 +118,11 @@ export function createApp({
   registerEditorPluginRoutes(app, { pluginsRoot: pluginsDirectory, projectExists, authorize })
 
   // 地图草稿路由必须先于 /api/v1 的 16KB 解析器注册：地图负载走独立上限（见 maps.mjs）。
+  registerBalanceRoutes(app, { mapsRoot: mapsDirectory, assetsRoot: assetsDirectory, projectExists, authorize })
   registerMapRoutes(app, {
     mapsRoot: mapsDirectory,
     assetsRoot: assetsDirectory,
-    launchMapPreview: launchMapPreview ?? createGodotPreview({ gameRoot, godotBin, assetsRoot: assetsDirectory }),
+    launchMapPreview: launchMapPreview ?? createGodotPreview({ gameRoot, godotBin, mapsRoot: mapsDirectory, assetsRoot: assetsDirectory }),
     projectExists,
     authorize,
     live,
@@ -164,7 +166,7 @@ export function createApp({
     assetsRoot: assetsDirectory,
     mapsRoot: mapsDirectory,
     resourcesRoot: resourcesDirectory,
-    launchWorldMapPreview: launchWorldMapPreview ?? createGodotWorldMapPreview({ gameRoot, godotBin, assetsRoot: assetsDirectory }),
+    launchWorldMapPreview: launchWorldMapPreview ?? createGodotWorldMapPreview({ gameRoot, godotBin, mapsRoot: mapsDirectory, assetsRoot: assetsDirectory }),
     launchStoryPreview: launchStoryPreview ?? createGodotStoryPreview({ gameRoot, godotBin }),
     projectExists,
     authorize,

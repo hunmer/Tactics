@@ -1,5 +1,5 @@
 ## core/professions.gd — 职业系统（对应 src/data/professions.ts）
-## 从 res://data/professions.json 加载。ProfessionData 用 Dictionary 表达。
+## 战役快照优先，其次读工作室启用的数值体系，旧档案回退内置表。ProfessionData 用 Dictionary 表达。
 ##
 ## 约定（与 TS 版一致）：
 ##   power 统一表示主攻击属性，apply_profession 按武器类型写入 str（物理）或 mag（魔法）。
@@ -30,10 +30,41 @@ const _GROWTH_FALLBACK := {
 }
 
 
+const ArchivePaths := preload("res://scripts/studio/archive_paths.gd")
+
+
+static func _archive_table() -> Dictionary:
+	var root := ArchivePaths.data_root()
+	var path := root.path_join("projects").path_join(ArchivePaths.BUILTIN_PROJECT_ID).path_join("balance.json") if not root.is_empty() else ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--studio-balance="):
+			path = arg.trim_prefix("--studio-balance=")
+	if path.is_empty() or not FileAccess.file_exists(path):
+		return {}
+	var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if doc is Dictionary and doc.get("systems") is Array and _is_int(doc.get("active")):
+		var index := int(doc.active)
+		if index >= 0 and index < doc.systems.size() and doc.systems[index] is Dictionary:
+			var table: Variant = doc.systems[index].get("table")
+			if table is Dictionary and validate_context(table).ok:
+				return table
+	push_warning("数值表无效，回退内置职业表 %s" % path)
+	return {}
+
+
+static func experience() -> Dictionary:
+	_ensure_loaded()
+	return _config.experience
+
+
 static func _ensure_loaded() -> void:
 	if _loaded or _context_active:
 		return
 	_loaded = true
+	var table := _archive_table()
+	if not table.is_empty():
+		_apply_config(table)
+		return
 	var path := "res://data/professions.json"
 	var text := ""
 	if FileAccess.file_exists(path):
@@ -55,6 +86,10 @@ static func _ensure_loaded() -> void:
 ## 内置装载与 set_context 注入共用此路径；config 归调用方所有（注入路径已深拷贝）。
 static func _apply_config(config: Dictionary) -> void:
 	_config = config
+	# 旧战役快照没有经验规则。
+	if not _config.has("experience"):
+		var defaults: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/professions.json"))
+		_config.experience = defaults.experience
 	_default_id = StringName(_config.get("defaultProfession", "swordsman"))
 	_list = _config.get("professions", [])
 	_professions.clear()
@@ -94,6 +129,7 @@ static func _normalize(p: Dictionary) -> Dictionary:
 		name = String(g.call("name")),
 		title = String(g.call("title")),
 		hp = int(g.call("hp")),
+		mp = int(p.get("mp", -1)),
 		power = int(g.call("power")),
 		agility = int(g.call("agility")),
 		attackRange = [int(ar[0]), int(ar[1])],
@@ -289,6 +325,15 @@ static func _is_int(v: Variant) -> bool:
 ## 返回 {ok: bool, errors: Array[String]}。
 static func validate_context(config: Dictionary) -> Dictionary:
 	var errors: Array = []
+	if config.has("experience"):
+		var xp: Variant = config.experience
+		if xp is not Dictionary:
+			errors.append("experience 必须是对象")
+		else:
+			for key in ["first", "step", "maxLevel"]:
+				var minimum := 0 if key == "step" else (2 if key == "maxLevel" else 1)
+				if not _is_int(xp.get(key)) or xp[key] < minimum or xp[key] > (999 if key == "maxLevel" else 1000000):
+					errors.append("experience.%s 范围错误" % key)
 	var profs: Variant = config.get("professions", null)
 	if profs is not Array or (profs as Array).is_empty():
 		return { ok = false, errors = ["professions: 缺少非空 professions 数组"] }
@@ -327,6 +372,8 @@ static func validate_context(config: Dictionary) -> Dictionary:
 				pid, String(mt),
 				", ".join(KNOWN_MOVE_TYPES.map(func(t): return String(t))),
 			])
+		if p.has("mp") and (not _is_int(p.mp) or p.mp < 0):
+			errors.append("professions %s: mp 必须是非负整数" % pid)
 		for num_key in ["hp", "power", "agility", "skl", "luk", "def", "res", "mov"]:
 			if not _is_int(p.get(num_key, null)) or int(p[num_key]) < 0:
 				errors.append("professions %s: %s 必须是 >= 0 的整数" % [pid, num_key])
