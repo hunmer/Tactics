@@ -54,11 +54,16 @@ func _run() -> void:
 	presentation.show_phase(false, 2)
 	await _flush_frames()
 	_expect(presentation._phase_label.text.contains("敌方回合开始"), "敌方横幅")
+	var reward_sounds: Array[StringName] = []
+	var record_sound := func(cue: StringName): reward_sounds.append(cue)
+	presentation.sound_requested.connect(record_sound)
 	presentation.show_rewards({"name":"罗兰", "level":2, "exp":5}, {"amount":10, "levels":[{}]}, 18, [Vector2(80, 90)], {&"armorRing":1, &"hpPotion":2})
 	await create_timer(0.15).timeout
 	var coin := presentation.find_child("FlyingCoin", true, false) as Panel
 	_expect(coin != null and coin.global_position.distance_to(Vector2(80, 90)) > 12, "金币从目标位置飞出")
 	await create_timer(0.5).timeout
+	presentation.sound_requested.disconnect(record_sound)
+	_expect(reward_sounds == [&"ui_exp_gain", &"ui_exp_gain"], "跨级前后两段经验条分别播放增长音效")
 	_expect(not is_instance_valid(coin), "飞入完成清理金币")
 	var items := _label(presentation, "ItemRewards")
 	_expect(items.text.contains("装备 · 守护之戒") and items.text.contains("道具 · 生命药剂 ×2"), "掉落显示类型与数量")

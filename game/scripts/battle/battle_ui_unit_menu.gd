@@ -326,6 +326,10 @@ func _open_weapons(u: Dictionary, skill: StringName) -> void:
 	var options := weapon_options(u, skill)
 	if options.is_empty() or (skill != &"" and not SkillSystem.can_use(_with_weapon(u, options[0]), skill)):
 		return
+	if skill != &"" and SkillData.get_skill(skill).targetType == &"self":
+		_plan = {unit = u, target = u, skill = skill, gear = options[0]}
+		submit_plan()
+		return
 	_open_skill_picker(u, skill)
 	var title := "普通攻击" if skill == &"" else SkillData.skill_name(skill)
 	var chosen := _active_list.get_viewport().gui_get_focus_owner() as Button
@@ -368,9 +372,6 @@ func _open_targets(u: Dictionary, skill: StringName, gear: int) -> void:
 	if targets.is_empty():
 		return
 	_ui.close_menu()
-	if skill != &"" and SkillData.get_skill(skill).targetType == &"self":
-		open_plan(u, u, skill, gear)
-		return
 	var title := "普通攻击" if skill == &"" else SkillData.skill_name(skill)
 	var list := _picker_list(title + " · " + String(WeaponData.unit_weapon(actor).name), "选择目标", targets.size(),
 		"icon_swords.png", _open_weapons.bind(u, skill))
@@ -701,8 +702,13 @@ func submit_plan() -> void:
 	elif skill == &"":
 		if not _ui.attack_targets_for(actor, actor.position).has(target):
 			return
-	elif not u.skills.has(skill) or not SkillSystem.can_use(actor, skill) or not SkillSystem.targets_for(actor, skill, _ui.grid).has(target):
-		return
+	else:
+		if not u.skills.has(skill) or not SkillSystem.can_use(actor, skill):
+			return
+		# 自身技能校验临时换装副本，实际结算仍传入棋盘上的原单位。
+		var legal := SkillSystem.targets_for(actor, skill, _ui.grid)
+		if not legal.any(func(candidate): return candidate.id == target.id):
+			return
 	_ui.close_menu()
 	_ui.cancel_action_preview()
 	var previous: Variant = u.get(&"equipment")

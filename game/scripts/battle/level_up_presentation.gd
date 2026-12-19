@@ -386,6 +386,8 @@ func show_rewards(unit: Dictionary, info: Dictionary, gold: int,
 				unit.name, lv, amount, target, cap]
 			tween.tween_property(strip, "text", line.strip_edges(), 0.0)
 			tween.tween_property(bar, "max_value", float(cap), 0.0)
+			if target > start_exp:
+				tween.tween_callback(func(): sound_requested.emit(&"ui_exp_gain"))
 			tween.tween_property(bar, "value", float(target), 0.38).from(float(start_exp))
 			start_exp = 0
 	tween.tween_interval(1.1 if not items.is_empty() else (0.48 if amount > 0 else 0.8))

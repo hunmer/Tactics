@@ -26,6 +26,20 @@ var focus_position := Vector3.ZERO:
 	set(value):
 		focus_position = value
 		_apply_view()
+## 小地图只覆盖取景。切换目标时从当前画面起步，回程跟随实时战场焦点。
+const PREVIEW_DURATION := 0.24
+const PREVIEW_DRAG_DURATION := 0.10
+var _preview_from := Vector3.ZERO
+var _preview_time := 0.0
+var _preview_duration := 0.0
+var preview_focus := Vector3.INF:
+	set(value):
+		if preview_focus == value:
+			return
+		_preview_from = _view_focus()
+		_preview_duration = PREVIEW_DRAG_DURATION if preview_focus.is_finite() and value.is_finite() else PREVIEW_DURATION
+		_preview_time = 0.0
+		preview_focus = value
 ## 战斗演出的附加平移；不写焦点、角度或像素缩放。
 var presentation_offset := Vector3.ZERO:
 	set(value):
@@ -128,12 +142,25 @@ func reset_rotation(animate: bool = true) -> void:
 		_apply_view()
 
 
+func _view_focus() -> Vector3:
+	var target := preview_focus if preview_focus.is_finite() else focus_position
+	if _preview_time >= _preview_duration:
+		return target
+	var t := _preview_time / _preview_duration
+	var weight := 1.0 - (1.0 - t) * (1.0 - t) if _preview_duration == PREVIEW_DRAG_DURATION else smoothstep(0.0, 1.0, t)
+	return _preview_from.lerp(target, weight)
+
+
 func advance(delta: float) -> bool:
+	var preview_moving := _preview_time < _preview_duration
+	if preview_moving:
+		_preview_time = minf(_preview_time + delta, _preview_duration)
 	var blend := 1.0 - exp(-rotation_smoothing * maxf(delta, 0.0))
 	var next_yaw := lerp_angle(yaw_radians, target_yaw_radians, blend)
 	var next_elevation := lerpf(elevation_radians, target_elevation_radians, blend)
 	var changed := (
-		absf(angle_difference(yaw_radians, next_yaw)) > 0.000001
+		preview_moving
+		or absf(angle_difference(yaw_radians, next_yaw)) > 0.000001
 		or absf(next_elevation - elevation_radians) > 0.000001
 	)
 	yaw_radians = wrapf(next_yaw, 0.0, TAU)
@@ -231,8 +258,9 @@ func _apply_view() -> void:
 		cos(yaw_radians) * horizontal
 	) * presentation_distance
 	var lateral := _reserved_lateral_world()
-	position = focus_position + offset + lateral + presentation_offset
+	var focus := _view_focus()
+	position = focus + offset + lateral + presentation_offset
 	# 演出位移同时移动视点，保持四个正交 yaw/elevation；推近缩放由 ActionAnim 的 size 负责。
-	var aim := focus_position + lateral + presentation_offset
+	var aim := focus + lateral + presentation_offset
 	if position.distance_squared_to(aim) > 0.000001:
 		look_at(aim, Vector3.UP)

@@ -88,6 +88,14 @@ func _run() -> void:
 		battle.free()
 		quit(1)
 		return
+	var overlay: RangeOverlay = battle.range_overlay
+	for cell in [Vector2i(9, 12), Vector2i(-1, -1)]:
+		var corners := overlay._cell_corners(cell.x, cell.y)
+		var expected := r.top_polygon_for(cell.x, cell.y)
+		for i in 4:
+			check(corners[i].distance_to(expected[i]) < 0.01, "水面和越界光标应贴合投影 %s" % cell)
+	var deck_y: float = models.instances[BRIDGE].to_global(Vector3(0, 0.012, 0)).y
+	check(overlay._range_ground_corners(Vector2i(8, 15))[0].y > deck_y, "移动色块与描边应高于桥面铺砖")
 	var actor: UnitSprite3D = battle._unit_sprites[unit.id]
 	var route := _route(grid, unit)
 	var occupied: Dictionary = grid.building_cells.duplicate()

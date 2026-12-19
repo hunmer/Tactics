@@ -1,0 +1,74 @@
+extends SceneTree
+
+var failures := 0
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _expect(value: bool, message: String) -> void:
+	if not value:
+		failures += 1
+		push_error(message)
+
+
+func _settle() -> void:
+	for i in range(5):
+		await process_frame
+
+
+func _run() -> void:
+	root.size = Vector2i(1280, 800)
+	root.content_scale_size = root.size
+	var ui: Node = load("res://scripts/battle/battle_ui.gd").new()
+	var hud := SrpgBattleHud.new()
+	ui.srpg_hud = hud
+	ui.add_child(hud)
+	hud.action_requested.connect(ui._on_srpg_hud_action)
+	root.add_child(ui)
+	hud.set_model({"minimap": {"columns": 21, "rows": 21}})
+	await _settle()
+	var board := IsoBoard.new()
+	root.add_child(board)
+	ui.board = board
+	var map := ui.srpg_hud.get_node("BattleMinimap").get_child(0) as SrpgMinimap
+	var original := board.camera.position
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = map.get_global_rect().get_center()
+	Input.parse_input_event(press)
+	await process_frame
+	var release := press.duplicate() as InputEventMouseButton
+	release.pressed = false
+	Input.parse_input_event(release)
+	await _settle()
+	_expect(board.camera.position == original, "短按小地图不移动镜头")
+	Input.parse_input_event(press)
+	await create_timer(0.32).timeout
+	_expect(board.camera.preview_focus == IsoBoard.IsoProjection.grid_to_world(Vector2i(10, 10)), "长按小地图预览对应格")
+	var travel := IsoBoard.IsoProjection.grid_to_world(Vector2i(10, 10))
+	var distance := original.distance_to(board.camera.position)
+	_expect(distance > 0.0 and distance < travel.length(), "预览平滑移入")
+	var drag := InputEventMouseMotion.new()
+	drag.button_mask = MOUSE_BUTTON_MASK_LEFT
+	drag.position = map.global_position + map.size * 0.25
+	Input.parse_input_event(drag)
+	await _settle()
+	await create_timer(0.12).timeout
+	var destination := original + IsoBoard.IsoProjection.grid_to_world(Vector2i(5, 5))
+	_expect(board.camera.position.is_equal_approx(destination), "拖动更新预览")
+	release.position = Vector2.ZERO
+	Input.parse_input_event(release)
+	await create_timer(0.10).timeout
+	distance = original.distance_to(board.camera.position)
+	_expect(distance > 0.0 and distance < original.distance_to(destination), "松开平滑回位")
+	await create_timer(0.20).timeout
+	_expect(board.camera.preview_focus == Vector3.INF and board.camera.position == original, "图外松开恢复镜头")
+	ui.board = null
+	board.queue_free()
+	ui.queue_free()
+	await process_frame
+	print("minimap_preview failures=", failures)
+	quit(1 if failures else 0)

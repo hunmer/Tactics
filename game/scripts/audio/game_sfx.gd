@@ -21,6 +21,7 @@ const CUES := {
 	&"ui_menu_open": ["ui/sfx_ui_menu_open.mp3", -10.0, 0.3],
 	&"ui_menu_close": ["ui/sfx_ui_menu_close.mp3", -10.0, 0.3],
 	&"ui_equip": ["ui/sfx_ui_equip.wav", -8.0, 0.3],
+	&"ui_exp_gain": ["ui/sfx_ui_exp_gain.wav", -4.0, 0.0],
 	&"ui_levelup": ["ui/sfx_ui_levelup.wav", -6.0, 0.0],
 	&"ui_turn_end": ["ui/sfx_ui_turn_end.mp3", -8.0, 0.0],
 	&"turn_player": ["system/sfx_turn_start_player.mp3", -8.0, 0.0],

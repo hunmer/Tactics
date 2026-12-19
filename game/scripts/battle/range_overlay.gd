@@ -37,7 +37,8 @@ var _cursor_cell := Vector2i.ZERO
 const _RANGE_COLOR_MOVABLE: Color = Color(0.25, 0.55, 1.0, 0.4)
 const _MOVE_BORDER_COLOR := Color(0.35, 0.65, 1.0)
 const _MOVE_BORDER_WIDTH := IsoProjection.GRID_STEP * 0.14
-const _RANGE_SURFACE_OFFSET := 0.002  # 略抬离柱顶，避免深度冲突
+## 石桥铺砖高出地面 0.012 格，再留 0.002 格避免深度冲突。
+const _RANGE_SURFACE_OFFSET := 0.014 * IsoProjection.GRID_STEP
 # 顺序与 _cell_corners 的四条边一致。
 const _EDGE_NEIGHBORS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 const _RANGE_COLOR_ATTACK: Color = Color(1.0, 0.25, 0.25, 0.4)
@@ -142,10 +143,10 @@ func _cell_level(x: int, y: int) -> int:
 ## 从当前投影的两条基向量构造格菱形，B1 旋转后仍贴合格子。
 func _cell_corners(x: int, y: int, corner_scale := 1.0) -> PackedVector2Array:
 	var center := _cell_to_screen(x, y)
-	# 本格四角与中心共享同一可视顶面；邻格高度不能参与本格基向量，否则高低差会拉斜光标。
-	var level := float(_cell_level(x, y))
-	var basis_x := (_cell_to_screen(x + 1, y, level) - center) * 0.5 * corner_scale
-	var basis_y := (_cell_to_screen(x, y + 1, level) - center) * 0.5 * corner_scale
+	# 正交投影的格子尺寸与高度无关。统一在零层求基向量，中心仍贴实际水面或越界平面。
+	var origin := _cell_to_screen(x, y, 0.0)
+	var basis_x := (_cell_to_screen(x + 1, y, 0.0) - origin) * 0.5 * corner_scale
+	var basis_y := (_cell_to_screen(x, y + 1, 0.0) - origin) * 0.5 * corner_scale
 	return PackedVector2Array([
 		center - basis_x - basis_y,
 		center + basis_x - basis_y,

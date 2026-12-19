@@ -358,10 +358,17 @@ func _enemy_act(enemy: Dictionary) -> void:
 # ============================================================
 ## UnitSprite3D 继承 Node3D；B1/B2 都返回真实地形表面的 Vector3。
 func _tween_move(us: UnitSprite3D, path: Array) -> void:
+	var camera := us._active_camera() if us.unit.faction == &"enemy" else null
+	if camera != null:
+		var focus := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		focus.tween_property(camera, "focus_position", us.global_position, 0.32)
+		await focus.finished
 	for cell in path:
 		var target := us._b2_cell_world(cell)
 		us.face_movement(target)
 		var tw := create_tween()
 		tw.tween_property(us, "global_position", target, 0.15)
+		if camera != null:
+			tw.parallel().tween_property(camera, "focus_position", target, 0.15)
 		await tw.finished
 		Sfx.play_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")))

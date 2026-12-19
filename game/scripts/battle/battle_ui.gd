@@ -409,6 +409,15 @@ func get_srpg_forecast() -> Dictionary:
 
 func _on_srpg_hud_action(action: String, payload: Dictionary) -> void:
 	match action:
+		"battle.minimap_preview":
+			if not is_instance_valid(board) or not is_instance_valid(board.camera):
+				return
+			var cell: Vector2i = payload.cell
+			if cell == SrpgMinimap.NO_CELL:
+				board.camera.preview_focus = Vector3.INF
+			else:
+				var level := float(level_fn.call(cell.x, cell.y)) if level_fn.is_valid() else 0.0
+				board.camera.preview_focus = IsoBoard.IsoProjection.grid_to_world(cell, level)
 		"battle.end_turn":
 			if _end_turn_cb.is_valid():
 				_end_turn_cb.call()

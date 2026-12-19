@@ -141,7 +141,7 @@ var _level_up: LevelUpPresentationScript = null
 # 状态机
 enum Mode { IDLE, UNIT_SELECTED, MOVING, MENU, ENEMY_TURN, ANIMATING }
 const NEXT_UNIT_DELAY := 0.35
-const NEXT_UNIT_FOCUS_DURATION := 0.30
+const NEXT_UNIT_FOCUS_DURATION := 0.38
 var mode: int = Mode.IDLE
 var selected_unit: Dictionary = {}
 var _next_unit_handoff: Tween
@@ -958,6 +958,7 @@ func _hud_select_unit(unit_id: String) -> void:
 		_select_unit(unit)
 	else:
 		battle_ui.open_unit_detail(unit)
+	_focus_next_unit(unit)
 
 
 ## HUD 指令：仅在我方选中态分发；全部复用现有菜单 / 状态机路径。
@@ -1769,6 +1770,7 @@ func _handle_mouse_motion_input(mm: InputEventMouseMotion) -> void:
 
 ## 平移拖拽：Ctrl 只水平转视角，否则平移棋盘；位移超阈值记为拖拽（抑制释放点击）。
 func _handle_pan_motion(mm: InputEventMouseMotion) -> void:
+	_stop_unit_focus()
 	if mm.ctrl_pressed:
 		board.camera.drag_by(Vector2(mm.position.x - _pan_last.x, 0.0))
 	else:
@@ -2550,6 +2552,10 @@ func _cancel_next_unit_handoff() -> void:
 	if _next_unit_handoff != null:
 		_next_unit_handoff.kill()
 		_next_unit_handoff = null
+	_stop_unit_focus()
+
+
+func _stop_unit_focus() -> void:
 	if _next_unit_focus != null:
 		_next_unit_focus.kill()
 		_next_unit_focus = null
@@ -2606,6 +2612,7 @@ func _focus_next_unit(unit: Dictionary) -> void:
 	var sprite := _unit_sprites.get(unit.id) as UnitSprite3D
 	if not is_instance_valid(sprite):
 		return
+	_stop_unit_focus()
 	_next_unit_focus = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_next_unit_focus.tween_property(board.camera, "focus_position", sprite.global_position, NEXT_UNIT_FOCUS_DURATION)
 

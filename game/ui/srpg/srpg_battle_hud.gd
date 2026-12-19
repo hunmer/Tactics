@@ -68,6 +68,9 @@ func _init() -> void:
 	_side_frame.minimum_size_changed.connect(_layout_corners)
 
 	_minimap = MinimapScript.new()
+	_minimap.preview_changed.connect(func(cell: Vector2i) -> void:
+		action_requested.emit("battle.minimap_preview", {"cell": cell})
+	)
 	_minimap_frame = Ui.info_card(Palette.SRPG_DARK_GOLD, 1, ComponentThemeScript.SPACE_SM)
 	_minimap_frame.name = "BattleMinimap"
 	_minimap_frame.mouse_filter = Control.MOUSE_FILTER_STOP

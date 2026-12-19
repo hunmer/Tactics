@@ -68,6 +68,15 @@ func _run() -> void:
 	await battle.battle_ready
 	await process_frame
 	await process_frame
+	var enemy_sprite: UnitSprite3D = battle._unit_sprites[enemy.id]
+	var camera: Camera3D = battle.board.camera
+	var initial_focus: Vector3 = camera.focus_position
+	battle.turn_director._tween_move(enemy_sprite, [Vector2i(2, 3), enemy.position])
+	await create_timer(0.40).timeout
+	_expect(camera.focus_position.is_equal_approx(enemy_sprite.global_position), "敌军逐格移动时镜头跟随")
+	await create_timer(0.35).timeout
+	_expect(camera.focus_position.is_equal_approx(enemy_sprite.global_position), "敌军到达后镜头停在落点")
+	camera.focus_position = initial_focus
 	_expect_living_visible(battle, "初始")
 	_expect(battle.battle_ui.phase_label.text == "第 1 轮 · 我方行动", "初始轮数文案错误")
 	var player_status: Label = battle.battle_ui._turn_status_labels[&"player"]

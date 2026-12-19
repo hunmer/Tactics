@@ -191,11 +191,30 @@ func _run() -> void:
 	await _test_mage_area_and_reachability()
 	await _test_priest_weapon_limit()
 	SkillData.clear_context()
+	await _test_self_skill()
 	if failures == 0:
 		print("BATTLE_UNIT_MENU_CONTRACT_OK")
 	else:
 		printerr("BATTLE_UNIT_MENU_CONTRACT_FAILED: %d 处失败" % failures)
 	quit(0 if failures == 0 else 1)
+
+
+func _test_self_skill() -> void:
+	var grid := GridSystem.new(3, 3, _plain_rows(3))
+	var actor := _make_unit("hero", "剑士", &"player", Vector2i.ONE, &"swordsman")
+	actor.skills = [&"powerSurge"]
+	grid.place_unit(actor, 1, 1)
+	var ctx := await _build_ui(grid, [actor])
+	var ui: Node = ctx.ui
+	var casts := []
+	ui.can_submit_plan = func(): return true
+	ui.on_resolve_skill = func(caster, targets, skill):
+		_expect(is_same(caster, actor) and targets.size() == 1 and is_same(targets[0], actor), "自身技能作用于原单位")
+		casts.append(skill)
+	await _open_skill_picker(ui, actor)
+	_press(ui, "PlanSkill_powerSurge")
+	_expect(casts == [&"powerSurge"] and not ui.has_attack_plan(), "力量觉醒点击一次直接施放")
+	await _free_ui(ctx)
 
 
 ## 法师场景：六项技能全部可用，范围逐人预测（抗性/免疫/叠层/击退/治疗封顶）。
