@@ -164,18 +164,18 @@ func _assert_world_map() -> void:
 	_check(travel._curve.point_count == 4 and travel._curve.get_point_position(1) == Vector2(200, 150), "行走应经过自定义途经点")
 	travel._process(1.7)
 	_check(travel.moving, "长路线应降低行走速度")
-	_check(travel._sprite.texture.region.position.y == 8 * 64 and travel._sprite.flip_h, "向右移动使用镜像侧面帧")
+	_check(travel._sprite.texture == FreeCharacterSheet.atlas_cell(&"hero", 8, int(travel._time * 10) % 6) and travel._sprite.flip_h, "向右移动使用镜像侧面帧")
 	travel.resize_map(Rect2(0, 0, 800, 400))
 	travel._process(2.0)
 	travel.hover({"point": start})
 	_check(travel.actor == end.position and travel._curve.get_point_position(1).is_equal_approx(Vector2(240, 160)), "反向行走应倒序通过控制点")
 	travel.travel({"point": start})
 	travel._process(0.2)
-	_check(travel._sprite.texture.region.position.y == 8 * 64 and not travel._sprite.flip_h, "向左移动使用原始侧面帧")
+	_check(travel._sprite.texture == FreeCharacterSheet.atlas_cell(&"hero", 8, int(travel._time * 10) % 6) and not travel._sprite.flip_h, "向左移动使用原始侧面帧")
 	travel._process(4.0)
 	travel.travel({"point": {"position": Vector2(0.1, 0.8), "key": "c"}})
 	travel._process(0.1)
-	_check(travel._sprite.texture.region.position.y == 8 * 64, "纵向路线也只能使用侧面行走帧")
+	_check(travel._sprite.texture == FreeCharacterSheet.atlas_cell(&"hero", 8, int(travel._time * 10) % 6), "纵向路线也只能使用侧面行走帧")
 	travel.free()
 	DirAccess.remove_absolute(path)
 
@@ -212,8 +212,8 @@ func _assert_character_compendium(bounds: Rect2) -> void:
 	var toggle := scene.find_child("CharacterArtworkMode", true, false) as Button
 	var turnaround := scene.find_child("CharacterTurnaroundMode", true, false) as Button
 	scene.select_character("mystery_merchant")
-	_check(not actions.disabled and actions.item_count == 17,
-		"Merchant must offer sprite sheet actions without the diagonal atlas")
+	_check(not actions.disabled and actions.item_count == 20,
+		"Merchant must offer layered diagonal and cardinal actions")
 	var merchant_sheet := _find_sheet_item(actions, 0)
 	_check(merchant_sheet > 0, "Merchant sprite sheet action row missing")
 	if merchant_sheet > 0:

@@ -50,7 +50,7 @@ func spawn(u: Dictionary) -> void:
 ## 布局）。任何失败返回空字典（调用方不注入 → 内置立绘）。
 func studio_frame_for(u: Dictionary) -> Dictionary:
 	var asset_id := String(u.get(&"assetId", ""))
-	if asset_id.is_empty():
+	if asset_id.is_empty() or FreeCharacterSheet.can_dress(u):
 		return {}
 	var snapshot: Dictionary = _chapter.get("user_assets", {}) if _chapter.get("user_assets", {}) is Dictionary else {}
 	if not snapshot.has(asset_id):

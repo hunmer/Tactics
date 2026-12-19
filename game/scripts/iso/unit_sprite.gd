@@ -174,6 +174,7 @@ func setup_placed(placed: Dictionary, board: IsoBoard) -> void:
 		id = placed.get(&"id"),
 		classId = placed.get(&"classId"),
 		characterId = placed.get(&"characterId", &""),
+		jobOutfit = placed.get(&"jobOutfit", false),
 		faction = placed.get(&"faction"),
 		stats = stats,
 		hp = placed.get(&"currentHp", stats.get(&"hp", 1)),
@@ -230,8 +231,22 @@ func copy_battle_visual(original: UnitSprite3D) -> void:
 		set_studio_frame(visual)
 
 
+func refresh_outfit() -> void:
+	if _animator == null:
+		return
+	var look := Sheet.look_for_unit(unit)
+	if look == _character_id:
+		return
+	# 换装沿用当前动作、朝向和步频。set_character 会清空移动计时。
+	_character_id = look
+	_animator.character_id = look
+	_diagonal_cell = -1
+	_has_diagonal_atlas = CharacterSheet.has_diagonal_atlas(_character_id)
+	_refresh_pose_texture()
+
+
 func _build_visual() -> void:
-	_character_id = Sheet.character_for_unit(unit)
+	_character_id = Sheet.look_for_unit(unit)
 	if not _studio_frame.is_empty():
 		# 自定义角色按当前姿态初始化，未声明动作时使用帧 0。显示高度对齐内置
 		# 64px 帧语义（frame_height 归一到内置 FRAME_HEIGHT 的世界高度）。
@@ -706,7 +721,12 @@ func _apply_attack_frame() -> bool:
 		else:
 			return false
 	else:
-		var tex := Sheet.atlas_cell(_character_id, CharacterSheet.ATTACK_START_ROW + _attack_frame / 6, _attack_frame % 6)
+		var tex: AtlasTexture
+		if Sheet.layered(_character_id):
+			var action := String(_held.equipment.action) if _held != null else "sword_slash"
+			tex = Sheet.Outfits.frame(_character_id, action, _attack_frame)
+		else:
+			tex = Sheet.atlas_cell(_character_id, CharacterSheet.ATTACK_START_ROW + _attack_frame / 6, _attack_frame % 6)
 		if tex == null:
 			return false
 		portrait.texture = tex

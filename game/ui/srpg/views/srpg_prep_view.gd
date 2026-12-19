@@ -226,7 +226,7 @@ func _deployed_ids() -> Array[String]:
 
 ## 64px 帧的原生脚点一致。将约 44px 高的有效区域放在预览中心。
 func _unit_preview(unit: Dictionary, preview_size := Vector2.ZERO) -> Control:
-	var character_id := StringName(unit.get("character_id", ""))
+	var character_id := StringName(unit.get("look", unit.get("character_id", "")))
 	var frames := FreeCharacterSheet.front_idle_frames(character_id)
 	if frames == null:
 		return Ui.portrait(str(unit.get("portrait", unit.get("id", ""))), false, "left", true, preview_size)
@@ -548,6 +548,8 @@ func _rebuild_inspector(unit: Dictionary) -> void:
 	var profession := Ui.label("%s · Lv.%s" % [str(unit.get("class_name", "—")), str(unit.get("level", "—"))], ComponentThemeScript.SRPG_GOLD, true)
 	profession.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_inspector.add_child(profession)
+	if unit.has("class_id"):
+		_add_wardrobe(unit)
 	_inspector.add_child(Ui.divider("divider_08.png"))
 	_add_meter("HP 生命", unit.get("hp", 0), unit.get("max_hp", 0), ComponentThemeScript.SRPG_HP_BAR)
 	_add_meter("MP 法力", unit.get("mp", 0), unit.get("max_mp", 0), ComponentThemeScript.SRPG_MP_BAR)
@@ -558,6 +560,42 @@ func _rebuild_inspector(unit: Dictionary) -> void:
 	_add_equipment_section(unit)
 	_inspector.add_child(Ui.divider("divider_08.png"))
 	_add_skill_section(unit)
+
+
+func _add_wardrobe(unit: Dictionary) -> void:
+	var row := Ui.hbox(6)
+	_inspector.add_child(row)
+	var jobs := OptionButton.new()
+	jobs.name = "JobList"
+	jobs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	jobs.fit_to_longest_item = false
+	row.add_child(jobs)
+	var current := String(unit.class_id)
+	var dressed := bool(unit.get("job_outfit", false))
+	for job in ProfessionData.player_pool():
+		jobs.add_item(job.name)
+		jobs.set_item_metadata(jobs.item_count - 1, String(job.id))
+		if String(job.id) == current:
+			jobs.select(jobs.item_count - 1)
+	var change := Ui.button("转职", "", ComponentThemeScript.SRPG_TAB)
+	change.name = "ChangeJob"
+	change.disabled = true
+	change.tooltip_text = "保留等级和成长，更新职业技能与武器，卸下不兼容装备"
+	row.add_child(change)
+	jobs.item_selected.connect(func(index: int) -> void:
+		change.disabled = jobs.get_item_metadata(index) == current)
+	change.pressed.connect(func() -> void:
+		emit_action("prep.appearance", {"unit_id": unit.id, "job": jobs.get_item_metadata(jobs.selected), "job_outfit": dressed}))
+	if unit.get("can_dress", false):
+		var clothes := Ui.hbox(6)
+		_inspector.add_child(clothes)
+		clothes.add_child(_unit_preview(unit, Vector2(64, 64)))
+		var outfit := Ui.button("换回原皮" if dressed else "换职业皮", "", ComponentThemeScript.SRPG_TAB)
+		outfit.name = "ToggleOutfit"
+		outfit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		clothes.add_child(outfit)
+		outfit.pressed.connect(func() -> void:
+			emit_action("prep.appearance", {"unit_id": unit.id, "job": current, "job_outfit": not dressed}))
 
 
 ## 右栏装备区：四槽一行横向图标，点击打开替换弹层。

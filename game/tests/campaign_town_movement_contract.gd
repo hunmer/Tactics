@@ -20,7 +20,15 @@ func _run() -> void:
 		var member: Dictionary = loaded.chapter.playerUnits[0].duplicate(true)
 		member.id = StringName("ally_%d" % i)
 		loaded.chapter.playerUnits.append(member)
+	var session := root.get_node("CampaignSession")
+	session.configure_store_dir("user://town_outfit_contract")
+	if not preload("res://tests/fixtures/campaign_fixture.gd").setup().ok or not session.create_profile("行营换装").ok:
+		quit(1)
+		return
+	var profile: Dictionary = session.get_profile()
+	loaded.chapter.playerUnits[0].name = "队长"
 	var town = load("res://scripts/scenes/campaign_town.gd").new()
+	town.party_roster = profile.roster
 	town.chapter = loaded.chapter
 	for action in ["units", "deploy", "skilltree", "shop", "inventory", "exit", "exit"]:
 		town._facilities.append({"action": action, "label": action, "cells": [Vector2i(0, 1)]})
@@ -42,8 +50,17 @@ func _run() -> void:
 	var bgm := root.get_node("Bgm") as AudioStreamPlayer
 	var original := bgm.stream
 	var shortcuts_ok := _check_shortcuts(town, main, bgm)
+	town.facility_requested.connect(main._use_facility)
+	shortcuts_ok = shortcuts_ok and _check_outfit(town, session)
+	var outfit := InputEventKey.new()
+	outfit.keycode = KEY_C
+	outfit.pressed = true
+	root.push_input(outfit, true)
 	var pan_ok := await _check_pan(town)
 	var projection_ok := _check_projection(town)
+	town.facility_requested.disconnect(main._use_facility)
+	session.leave_profile()
+	session.delete_profile(profile.id)
 	var follow := InputEventKey.new()
 	follow.keycode = KEY_F
 	follow.pressed = true
@@ -75,7 +92,7 @@ func _run() -> void:
 			failed = true
 		if town.actor.get_pose() != &"run":
 			failed = true
-		frames[town.actor.portrait.texture.region] = true
+		frames[hash(town.actor.portrait.texture.get_image().get_data())] = true
 	var sounds: int = posmod(sfx._pool_cursor - cursor, sfx._pool.size())
 	var blocked: bool = not town.step(Vector2i.RIGHT)
 	await process_frame
@@ -138,6 +155,16 @@ func _check_projection(town: Node) -> bool:
 	var first_frame := actor.portrait.texture
 	actor._process(0.15)
 	animation_ok = animation_ok and actor.portrait.texture != first_frame
+	var column := actor._animator.current_column()
+	var change := InputEventKey.new()
+	change.keycode = KEY_C
+	change.pressed = true
+	for dressed in [false, true]:
+		root.push_input(change, true)
+		if town.hero.jobOutfit != dressed or column == 0 or actor._animator.current_column() != column:
+			push_error("移动中换装必须保留步态，实际帧 %d，预期 %d" % [actor._animator.current_column(), column])
+			animation_ok = false
+		animation_ok = animation_ok and _check_run_frame(actor, FreeCharacterSheet.RUN_LEFT_ROW, true)
 	var rows := [FreeCharacterSheet.RUN_LEFT_ROW, FreeCharacterSheet.RUN_DOWN_ROW,
 			FreeCharacterSheet.RUN_LEFT_ROW, FreeCharacterSheet.RUN_UP_ROW]
 	var idle := [CharacterSheet.FRAME_SIDE, CharacterSheet.FRAME_FRONT,
@@ -195,7 +222,7 @@ func _check_projection(town: Node) -> bool:
 
 func _check_run_frame(actor: UnitSprite3D, row: int, flip: bool) -> bool:
 	var frame := actor.portrait.texture as AtlasTexture
-	return frame != null and frame.region.position.y == row * FreeCharacterSheet.FRAME_HEIGHT \
+	return frame != null and frame == FreeCharacterSheet.atlas_cell(actor._character_id, row, actor._animator.current_column()) \
 			and actor.portrait.flip_h == flip
 
 
@@ -248,6 +275,33 @@ func _check_pan(town: Node) -> bool:
 	root.push_input(pinch, true)
 	board._process(2.0)
 	return is_equal_approx(board.camera.zoom, initial)
+
+
+func _check_outfit(town: Node, session: Node) -> bool:
+	var key := InputEventKey.new()
+	key.keycode = KEY_C
+	key.pressed = true
+	var original: Texture2D = town.actor.portrait.texture
+	root.push_input(key, true)
+	var dressed: Texture2D = town.actor.portrait.texture
+	var profile: Dictionary = session.get_profile()
+	if not session.load_profile(profile.id).ok or not session.get_profile().roster[0].get("jobOutfit", false):
+		push_error("队长换装应保存到首位队员，读档后仍有效")
+		return false
+	key.echo = true
+	root.push_input(key, true)
+	key.echo = false
+	town._talking = true
+	root.push_input(key, true)
+	town._talking = false
+	key.ctrl_pressed = true
+	root.push_input(key, true)
+	key.ctrl_pressed = false
+	if original == dressed or town.actor.portrait.texture != dressed or "C 换回原皮" not in town._hint.text:
+		push_error("C 应立即换装，长按、对话和组合键不得重复触发")
+		return false
+	root.push_input(key, true)
+	return town.actor.portrait.texture == original and "C 换职业皮" in town._hint.text and not session.get_profile().roster[0].jobOutfit
 
 
 func _check_shortcuts(town: Node, main: Node, bgm: AudioStreamPlayer) -> bool:

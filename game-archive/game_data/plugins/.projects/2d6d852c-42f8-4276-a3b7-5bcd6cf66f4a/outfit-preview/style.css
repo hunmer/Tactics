@@ -1,16 +1,16 @@
 * {box-sizing:border-box}
-body {margin:auto; max-width:1120px; padding:clamp(12px,3vw,36px); background:#10151e; color:#edf1fc; font:14px/1.5 system-ui,sans-serif; color-scheme:dark; accent-color:#72dacf}
+body {margin:auto; max-width:1380px; padding:clamp(12px,3vw,36px); background:#10151e; color:#edf1fc; font:14px/1.5 system-ui,sans-serif; color-scheme:dark; accent-color:#72dacf}
 header,.bar,label {display:flex; align-items:center; justify-content:space-between; gap:12px}
 header {margin-bottom:20px}
 h1,h2 {margin:0; font-size:20px}
 h2 {font-size:16px}
 span,p,output {color:#a6b7ca; font-size:13px}
-main:not([hidden]) {display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:18px}
+main:not([hidden]) {display:grid; grid-template-columns:264px minmax(0,1fr) 300px; gap:16px; align-items:start}
 section,aside {border:1px solid #303b4c; background:#191f2b; padding:16px; border-radius:16px}
 button,select {font:inherit; min-width:0; padding:8px 12px; border:1px solid #3e5066; background:#242e3d; border-radius:8px; cursor:pointer}
 button:hover,select:hover {border-color:#72dacf}
 button:disabled {opacity:.5}
-#play {background:#72dacf; color:#102a2e; font-weight:bold}
+#play,#download {background:#72dacf; color:#102a2e; font-weight:bold}
 #frame {flex:1; min-width:32px}
 output {font-variant-numeric:tabular-nums}
 .stage {display:grid; place-items:center; margin:16px 0; border-radius:10px; background:radial-gradient(#465063 1px, transparent 1px) center/19px 19px,#111823}
@@ -20,7 +20,7 @@ label {white-space:nowrap; cursor:pointer}
 #parts label {display:grid; grid-template-columns:auto 1fr; gap:6px; padding:8px; border:1px solid #3e5066; border-radius:8px}
 #parts label:has(:checked) {border-color:#72dacf; background:#163338}
 #parts canvas {grid-column:1/-1; width:100%; background:#111823; border-radius:6px}
-@media(max-width:760px) {main:not([hidden]) {grid-template-columns:1fr} .bar {gap:6px} button,select {padding:7px} }
+
 .actor {margin-top:12px}
 .actor select {flex:1}
 #parts {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -34,3 +34,59 @@ label {white-space:nowrap; cursor:pointer}
 #radius {width:74px}
 .stage canvas.editing {cursor:crosshair; touch-action:none}
 section .bar:first-child {flex-wrap:wrap}
+
+.actions {display:flex; flex-direction:column; padding:0; overflow:hidden; max-height:calc(100dvh - 108px)}
+.actions h2 {display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid #303b4c}
+#action {overflow-y:auto; scrollbar-width:thin; scrollbar-color:#46566e transparent; padding:0 8px 8px}
+#action h3 {margin:0; padding:12px 8px 6px; color:#a6b7ca; font-size:12px; font-weight:500}
+#action button {display:flex; align-items:center; gap:9px; width:100%; text-align:left; padding:4px 7px; margin-bottom:3px; background:transparent; border-color:transparent; line-height:1.35}
+#action button:hover {background:#242e3d}
+#action button[aria-pressed=true] {background:#163338; border-color:#72dacf; color:#8af3e6}
+#action button:focus-visible {outline:2px solid #edf1fc; outline-offset:-2px}
+#action canvas {flex:none; width:54px; height:54px; background:#111823; border-radius:6px}
+#action span {margin-left:auto; white-space:nowrap; font-size:12px; font-variant-numeric:tabular-nums}
+#current-action {margin-right:auto}
+@media(max-width:1020px) {
+  main:not([hidden]) {grid-template-columns:236px minmax(0,1fr)}
+  .actions {grid-row:1 / 3; position:sticky; top:12px; max-height:calc(100dvh - 24px)}
+  #layers {grid-column:2}
+  #current-action {width:100%}
+}
+@media(max-width:680px) {
+  main:not([hidden]) {grid-template-columns:1fr; gap:10px}
+  .actions {position:static; grid-row:auto; max-height:clamp(175px,30dvh,260px)}
+  .actions h2 {padding:8px 14px}
+  #action canvas {width:42px; height:42px}
+  #layers {grid-column:1}
+  .bar {gap:6px}
+  button,select {padding:7px}
+  .stage canvas {width:min(100%,38vh)}
+}
+
+header {flex-wrap:wrap}
+#selection:not([hidden]) {display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto}
+#selection button {white-space:nowrap}
+button:disabled {cursor:not-allowed}
+#all,#download-current {font-size:13px; padding:4px 10px}
+#action.selecting button {gap:6px}
+#action.selecting button::before {content:""; flex:none; display:grid; place-items:center; width:15px; height:15px; border:1px solid #798ba2; border-radius:4px; font-size:12px}
+#action.selecting button[aria-pressed=true]::before {content:"✓"; background:#72dacf; border-color:#72dacf; color:#102a2e; font-weight:bold}
+#action.selecting button[aria-current=true] {box-shadow:inset 3px 0 #72dacf}
+.sequence {margin-top:16px; border-top:1px solid #303b4c; padding-top:12px}
+.sequence h2 {display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; margin-bottom:10px}
+.sequence h2 span {font-weight:400}
+#frames {display:grid; grid-template-columns:repeat(auto-fill,minmax(62px,1fr)); gap:6px}
+#frames button {display:grid; justify-items:center; background:#111823; padding:2px 0 4px; font:12px/1.4 system-ui; font-variant-numeric:tabular-nums; color:#a6b7ca}
+#frames canvas {width:min(100%,80px)}
+#frames [aria-current=true] {color:#8af3e6; background:#163338; border-color:#72dacf; box-shadow:inset 0 0 0 1px #72dacf}
+dialog {background:#191f2b; color:inherit; border:1px solid #46566e; border-radius:16px; padding:20px; width:min(400px,92vw)}
+dialog::backdrop {background:#080c15bf}
+dialog > button {display:block; width:100%; text-align:left; font-weight:600; padding:14px; margin-bottom:12px}
+dialog button span {display:block; margin-top:4px; font-weight:400}
+#progress {color:#8af3e6}
+@media(max-width:680px) {
+  #selection:not([hidden]) {gap:6px}
+  #selection button {padding:6px 9px}
+  #summary {font-size:12px}
+  #frames {grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+}

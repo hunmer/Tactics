@@ -50,6 +50,7 @@ func _run() -> void:
 	_test_config_validation()
 	_test_config_loot()
 	_test_create_and_profile()
+	_test_wardrobe()
 	_test_list_profiles()
 	_test_prepare()
 	_test_deploy_full_roster_error()
@@ -277,6 +278,43 @@ func _test_config_loot() -> void:
 # ============================================================
 # 档案创建与查询
 # ============================================================
+
+func _test_wardrobe() -> void:
+	var session := _begin("wardrobe")
+	_expect(session.create_profile("换装").ok, "建档失败")
+	var initial: Dictionary = session.get_profile().roster[0]
+	var original := FreeCharacterSheet.look_for_unit(initial)
+	_expect(not session.change_appearance("r_0", &"invalid", true).ok, "拒绝未知职业")
+	var grown: Dictionary = initial.duplicate(true)
+	grown.stats.str += 3
+	var stats: Dictionary = grown.stats.duplicate()
+	for job in ProfessionData.player_pool():
+		RosterScript.reclass_unit(grown, job.id)
+		grown.jobOutfit = true
+		var look := FreeCharacterSheet.look_for_unit(grown)
+		_expect(look != original and FreeCharacterSheet.character_for_unit(grown) == original, "职业皮保留角色身份")
+		var frame := FreeCharacterSheet.frame_texture(look, 10, 0)
+		_expect(frame != null and frame.get_image().get_used_rect().has_area(), "未加载职业皮 " + str(job.id))
+		var rig := StringName(FreeCharacterSheet.Outfits.JOBS[job.id])
+		var skin := FreeCharacterSheet.frame_texture(StringName("%s@%s" % [rig, job.id]), 10, 0)
+		var plain := FreeCharacterSheet.frame_texture(rig, 10, 0)
+		_expect(skin.get_image().get_data() != plain.get_image().get_data(), "职业皮必须区别于原皮 " + str(job.id))
+	RosterScript.reclass_unit(grown, initial.classId)
+	_expect(grown.stats == stats, "循环转职不应改变累计成长")
+	_expect(session.change_appearance("r_0", &"archer", true).ok, "转职猎手失败")
+	var fresh := _mk_session()
+	_expect(fresh.load_profile(session.get_profile().id).ok, "转职读档失败")
+	var unit: Dictionary = fresh.get_profile().roster[0]
+	_expect(unit.classId == &"archer" and unit.weapon.type == &"bow" and unit.attackRange == ProfessionData.get_profession(&"archer").attackRange, "职业战斗数据未保存")
+	_expect(FreeCharacterSheet.look_for_unit(unit) == &"hero@archer", "换装未保存")
+	_expect(fresh.change_appearance("r_0", &"archer", false).ok, "换回原皮失败")
+	var restored: Dictionary = fresh.get_profile().roster[0]
+	_expect(FreeCharacterSheet.look_for_unit(restored) == original and restored.stats == unit.stats, "原皮不得改变职业能力")
+	_expect(fresh.change_appearance("r_0", &"archer", true).ok, "再次换装失败")
+	var battle := fresh.prepare_battle(L0)
+	_expect(battle.ok and FreeCharacterSheet.look_for_unit(battle.chapter.playerUnits[0]) == &"hero@archer", "未带入战场")
+	_expect(not fresh.change_appearance("r_0", &"mage", false).ok, "战斗中不能转职")
+
 
 func _test_create_and_profile() -> void:
 	var session := _begin("create")

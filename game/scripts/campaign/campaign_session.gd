@@ -957,6 +957,27 @@ func unequip_item(roster_id: String, slot: String) -> Dictionary:
 	}
 
 
+## 整备时转职或换装。转职保留当前外观模式，职业皮自动跟随新职业。
+func change_appearance(roster_id: String, job: StringName, job_outfit: bool) -> Dictionary:
+	if _state.is_empty() or not _attempt.is_empty():
+		return {ok = false, error = "仅可在战前整备时转职或换装"}
+	var staged := _state.duplicate(true)
+	var unit := _find_roster_unit(staged, roster_id)
+	if unit.is_empty() or unit.get("isDead", false) or not ProfessionData.has_profession(job):
+		return {ok = false, error = "角色或职业不可用"}
+	if job_outfit and (not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(job)):
+		return {ok = false, error = "暂无该职业服装"}
+	if job != unit.classId:
+		Roster.reclass_unit(unit, job)
+	unit.jobOutfit = job_outfit
+	var result := _persist(staged)
+	if not result.ok:
+		return result
+	_state = staged
+	_emit_changed("appearance")
+	return {ok = true, error = ""}
+
+
 ## 在 state 副本里按稳定 id 找档内单位（找不到返回空字典；不修改 state）。
 func _find_roster_unit(state: Dictionary, roster_id: String) -> Dictionary:
 	var roster: Variant = state.get("roster", [])

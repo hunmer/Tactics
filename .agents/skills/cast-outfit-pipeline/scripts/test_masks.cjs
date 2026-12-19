@@ -9,6 +9,10 @@ class E {
     return this.children.length
   }
   children = []
+  classList = { toggle() {} }
+  replaceChildren(...xs) {
+    this.children = xs
+  }
   append(...xs) {
     this.children.push(...xs)
   }
@@ -29,15 +33,19 @@ let action = $('#action'),
   ch = $('#character'),
   slider = $('#frame'),
   status = $('#status')
-action.value = 'idle/stand_front'
+const selectAction = id => action.children.flatMap(group => group.children).find(button => button.value === id).onclick()
 ch.value = 'best_friend'
 const document = {
   querySelector: $,
-  createElement: (t) => (t === 'canvas' ? createCanvas(128, 128) : new E()),
+  createElement(t) {
+    if (t !== 'canvas') return new E()
+    return Object.assign(createCanvas(128, 128), { setAttribute() {} })
+  },
 }
 ;(async () => {
   await vm.runInNewContext(fs.readFileSync('preview.js', 'utf8'), {
     document,
+    IntersectionObserver: class { observe() {} },
     Image,
     fetch: async (f) => ({ ok: true, json: () => json(f) }),
     Option: class {
@@ -59,8 +67,7 @@ const document = {
   stage.getBoundingClientRect = () => ({ left: 0, top: 0, width: 256, height: 256 })
   ch.value = 'hero'
   await ch.onchange()
-  action.value = 'greatsword_cleave'
-  await action.onchange()
+  await selectAction('greatsword_cleave')
   const frame = (n) => {
     slider.value = n
     slider.oninput()
@@ -111,8 +118,7 @@ const document = {
       const clip = meta.actions.find((a) => a.frames.includes(Number(id)))
       assert(clip && (rule.head == null || clip.frames.includes(rule.head)))
       assert((rule.front ?? masks.shapes[rule.shape]).length)
-      action.value = clip.id
-      await action.onchange()
+      await selectAction(clip.id)
       assert(status.hidden, status.textContent)
       const base = frame(clip.frames.indexOf(Number(id)))
       $('#highlight').checked = true

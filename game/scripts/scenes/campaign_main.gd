@@ -156,6 +156,12 @@ func _use_facility(action: String) -> void:
 	if _srpg_screen_id != "town" or modal_open():
 		return
 	match action:
+		"outfit":
+			var leader: Dictionary = _town.hero
+			_on_srpg_action("prep.appearance", {
+				"unit_id": leader.rosterId, "job": leader.classId,
+				"job_outfit": not leader.get("jobOutfit", false),
+			})
 		"exit":
 			go_levels()
 		"shop":
@@ -595,6 +601,13 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			_srpg_state.selected_entry_id = String(payload.get("entry_id", payload.get("item_id", "")))
 			_srpg_state.selected_unit_id = String(payload.get("unit_id", _srpg_state.selected_unit_id))
 			_refresh_srpg()
+		"prep.appearance":
+			var result := CampaignFormatScript.call_dict(sess, "change_appearance", [
+				payload.unit_id, StringName(payload.job), payload.job_outfit])
+			if not result.get("ok", false):
+				open_error("转职或换装失败", result.get("error", "未知错误"))
+			elif _town != null:
+				_town.refresh_party(sess.get_profile().roster)
 		"prep.equip":
 			_equip(sess, payload)
 		"prep.unequip":

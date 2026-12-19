@@ -34,6 +34,7 @@ func set_model(value: Dictionary) -> void:
 			start = marker.point
 			break
 	_travel = Travel.new()
+	_travel.look = value.get("travel_look", &"hero")
 	_travel.setup(start, _markers, value.get("reduce_motion", false))
 	_travel.resize_map(_map_rect)
 	_travel.arrived.connect(_show_brief)

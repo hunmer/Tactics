@@ -40,6 +40,8 @@ const DIAGONAL_CLIPS := {
 }
 
 static func has_diagonal_atlas(character_id: StringName) -> bool:
+	if Sheet.layered(character_id):
+		return true
 	var texture := Sheet.sheet_texture(character_id)
 	return texture != null and texture.get_width() == DIAGONAL_COLUMNS * Sheet.FRAME_WIDTH \
 		and texture.get_height() >= ATTACK_START_ROW * Sheet.FRAME_HEIGHT

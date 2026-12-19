@@ -18,6 +18,7 @@ const batches = [
 
 async function load(file) {
   const image = new Image()
+  image.crossOrigin = "anonymous"
   image.src = file
   try {
     await image.decode()
@@ -44,14 +45,17 @@ async function start() {
   ])
   const actors = [{ id: defaultId, name: "主角挚友" }, ...cast]
   for (const actor of actors) character.append(new Option(actor.name, actor.id))
-  const clips = new Map()
+  const clips = []
+  const selected = new Set()
+  let selecting = false, hoverTimer
+  let frameButtons = []
   const parts = {}
   for (const layer of sheets[0].layers) {
     const label = document.createElement("label")
     const input = document.createElement("input")
     input.type = "checkbox"
     input.checked = layer.visible
-    input.onchange = () => { original.checked = false; render() }
+    input.onchange = () => { original.checked = false; render(); updateThumbnails() }
     const icon = document.createElement("canvas")
     icon.width = icon.height = 128
     const name = layer.id === "hair" ? "头发" : "整套服装"
@@ -70,19 +74,133 @@ async function start() {
     $("#parts").append(card)
     parts[layer.id] = { input, icon, source }
   }
-  for (const batch of sheets) {
-    const group = document.createElement("optgroup")
-    group.label = batch.label + " · 分层试穿"
-    for (const data of batch.actions) {
-      const id = batch.folder === "idle" ? "idle/" + data.id : data.id
-      clips.set(id, { ...data, batch })
-      group.append(new Option(data.label, id))
+  const visible = new Set()
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const batch = entry.target.batch
+      if (entry.isIntersecting) visible.add(batch)
+      else visible.delete(batch)
     }
-    if (group.childElementCount) action.append(group)
+    drawVisible()
+  }, { root: action, rootMargin: "120px 0px" })
+  for (const batch of sheets) {
+    const group = document.createElement("div")
+    group.batch = batch
+    const title = document.createElement("h3")
+    title.textContent = batch.label
+    group.append(title)
+    batch.clips = batch.actions.map(data => {
+      const button = document.createElement("button")
+      const thumb = document.createElement("canvas")
+      thumb.width = thumb.height = 64
+      thumb.setAttribute("aria-hidden", "true")
+      const count = document.createElement("span")
+      count.textContent = data.frames.length + " 帧"
+      button.append(thumb, data.label, count)
+      const item = { ...data, batch, button, thumb }
+      button.value = data.id
+      button.onmouseenter = () => {
+        if (item.frames.length === 1) return
+        let offset = 0
+        const next = () => {
+          if (!item.previews) return
+          showThumb(item, offset)
+          offset = (offset + 1) % item.frames.length
+        }
+        next()
+        hoverTimer = setInterval(next, 1000 / item.fps)
+      }
+      button.onmouseleave = () => {
+        clearInterval(hoverTimer)
+        if (item.previews) showThumb(item)
+      }
+      button.onclick = () => {
+        if (selecting) {
+          if (selected.has(item)) selected.delete(item)
+          else selected.add(item)
+          syncSelection()
+          return
+        }
+        if (clip === item && images) return
+        clip = item
+        return refresh(true)
+      }
+      group.append(button)
+      clips.push(item)
+      return item
+    })
+    action.append(group)
+    observer.observe(group)
   }
-  let clip, timer, images, request = 0
+  $("#count").textContent = clips.length + " 个动作"
+  let clip = clips[0], timer, images, request = 0
   let cache = new Map()
   let playing = true
+
+  const formats = $("#formats")
+  function frameCount(items) {
+    return items.reduce((sum, item) => sum + item.frames.length, 0)
+  }
+  function syncSelection() {
+    action.classList.toggle("selecting", selecting)
+    $("#select").hidden = selecting
+    $("#exit").hidden = $("#download").hidden = $("#all").hidden = !selecting
+    $("#all").textContent = selected.size === clips.length ? "取消全选" : "全选"
+    $("#download").disabled = !selected.size
+    $("#summary").textContent = selecting
+      ? "已选 " + selected.size + " 个动作 · " + frameCount([...selected]) + " 帧" : "仅试穿 · 离开后复原"
+    for (const item of clips) {
+      item.button.setAttribute("aria-current", String(item === clip))
+      item.button.setAttribute("aria-pressed", String(selecting ? selected.has(item) : item === clip))
+    }
+  }
+  $("#select").onclick = () => {
+    selecting = true
+    syncSelection()
+  }
+  $("#exit").onclick = () => {
+    selecting = false
+    selected.clear()
+    syncSelection()
+  }
+  $("#all").onclick = () => {
+    if (selected.size === clips.length) selected.clear()
+    else for (const item of clips) selected.add(item)
+    syncSelection()
+  }
+  $("#cancel").onclick = () => formats.close()
+  formats.oncancel = event => {
+    if ($("#cancel").disabled) event.preventDefault()
+  }
+  $("#download").onclick = () => chooseFormat(clips.filter(item => selected.has(item)))
+  $("#download-current").onclick = () => chooseFormat([clip])
+  function chooseFormat(items) {
+    const total = frameCount(items)
+    const label = items.length === 1 ? items[0].label : items.length + " 个动作"
+    const columns = Math.ceil(Math.sqrt(total))
+    $("#details").textContent = label + " · " + total + " 帧 · 每帧 256 × 256 透明 PNG"
+    $("#layout").textContent = columns + " 列 × " + Math.ceil(total / columns) + " 行，按动作列表顺序从左到右逐行排列"
+    $("#progress").textContent = ""
+    formats.showModal()
+    $("#separate").onclick = () => save(false)
+    $("#merged").onclick = () => save(true)
+    async function save(merged) {
+      $("#separate").disabled = $("#merged").disabled = $("#cancel").disabled = true
+      $("#progress").textContent = "正在加载图层…"
+      try {
+        const { download } = await import("./download.js")
+        await download({
+          items, columns, total, merged, character: character.value,
+          load: previewLayers, draw: drawLayers, progress: $("#progress"),
+        })
+        formats.close()
+      } catch (error) {
+        $("#progress").textContent = "下载失败 · " + error.message
+      } finally {
+        $("#separate").disabled = $("#merged").disabled = $("#cancel").disabled = false
+      }
+    }
+  }
 
   function paint(canvas, image, frame, columns, overlay = false, top = 0, bottom = 1, dx = 0, dy = 0) {
     const size = image.width / columns
@@ -101,7 +219,7 @@ async function start() {
     return canvas
   })
   let currentKey, stroke
-  function splitOutfit(frame, columns, target, polygons, strokes) {
+  function splitOutfit(images, frame, columns, target, polygons, strokes, mark) {
     const ctx = mask.getContext("2d")
     ctx.clearRect(0, 0, mask.width, mask.height)
     ctx.save()
@@ -135,7 +253,7 @@ async function start() {
       part.save()
       part.globalCompositeOperation = layer === back ? "destination-out" : "destination-in"
       part.drawImage(mask, 0, 0)
-      if (layer === front && highlight.checked) {
+      if (layer === front && mark) {
         part.globalCompositeOperation = "source-atop"
         part.fillStyle = "rgba(255,90,105,.75)"
         part.fillRect(0, 0, layer.width, layer.height)
@@ -144,7 +262,8 @@ async function start() {
     }
   }
 
-  function drawLayers(offset) {
+  function drawLayers(offset, canvas, clip, images) {
+    const preview = canvas === stage
     const { columns } = clip.batch
     const frame = clip.frames[offset]
     const dressed = parts.outfit.input.checked
@@ -154,18 +273,22 @@ async function start() {
     const alternate = styled && images.hairPoses?.[frame]
     const key = [images.outfitId, clip.batch.folder, frame].join("/")
     const rule = masks.overrides[key] ?? masks.frames[clip.batch.folder]?.[frame]
-    currentKey = dressed && !original.checked && images.outfitAnchors?.[frame] ? key : null
     const strokes = masks.edits[key] ?? []
-    $("#undo").disabled = $("#reset").disabled = !currentKey || !strokes.length
-    $("#mask-info").textContent = currentKey
-      ? "图集帧 " + frame + " · " + (rule ? "预设遮罩" : "无预设") + " · " + strokes.length + " 笔"
-      : "请穿上服装并关闭原皮对照"
+    if (preview) {
+      currentKey = dressed && !original.checked && images.outfitAnchors?.[frame] ? key : null
+      $("#undo").disabled = $("#reset").disabled = !currentKey || !strokes.length
+      $("#mask-info").textContent = currentKey
+        ? "图集帧 " + frame + " · " + (rule ? "预设遮罩" : "无预设") + " · " + strokes.length + " 笔"
+        : "请穿上服装并关闭原皮对照"
+    }
     // 原图可能已为手臂挖空头部，借用同方向完整帧，再按当前衣领定位。
     const headFrame = styled && dressed && rule?.head != null ? rule.head
       : pose && !alternate ? pose.reference : !pose && alternate ? alternate.upright : frame
-    paint(parts.outfit.icon, images.outfit, frame, columns)
-    paint(parts.hair.icon, images.hair, headFrame, columns)
-    if (original.checked) return paint(stage, images.original, frame, columns)
+    if (preview) {
+      paint(parts.outfit.icon, images.outfit, frame, columns)
+      paint(parts.hair.icon, images.hair, headFrame, columns)
+    }
+    if (original.checked) return paint(canvas, images.original, frame, columns)
     // 倒地和手臂越过头部时，按逐帧轮廓替换素体，避免水平裁切。
     if (images.head) {
       const source = styled ? images.hairAnchors?.[headFrame]?.head : images.bodyAnchors?.[headFrame]?.body
@@ -178,24 +301,24 @@ async function start() {
         ? [target[0] - source[0], target[1] - source[1]]
         : styled ? [ox - hx + x, oy - hy + y] : pose ? [ox + x, oy + y] : [0, 0]
       const fill = dressed && images.underlap && (!styled || images.mixed)
-      if (fill) paint(stage, images.underlap, frame, columns)
+      if (fill) paint(canvas, images.underlap, frame, columns)
       const masked = dressed && target && (rule || strokes.length)
-      const context = stage.getContext("2d")
+      const context = canvas.getContext("2d")
       if (masked) {
-        splitOutfit(frame, columns, target, rule?.front ?? masks.shapes[rule?.shape] ?? [], strokes)
-        if (!fill) context.clearRect(0, 0, stage.width, stage.height)
-        context.drawImage(back, 0, 0)
-      } else if (dressed && styled) paint(stage, images.outfit, frame, columns, !!fill)
+        splitOutfit(images, frame, columns, target, rule?.front ?? masks.shapes[rule?.shape] ?? [], strokes, preview && highlight.checked)
+        if (!fill) context.clearRect(0, 0, canvas.width, canvas.height)
+        context.drawImage(back, 0, 0, canvas.width, canvas.height)
+      } else if (dressed && styled) paint(canvas, images.outfit, frame, columns, !!fill)
       if (styled) {
-        paint(stage, images.face, headFrame, columns, dressed, 0, 1, dx, dy)
-        paint(stage, images.hair, headFrame, columns, true, 0, 1, dx, dy)
-      } else paint(stage, images.head, headFrame, columns, !!fill || !!masked, 0, 1, dx, dy)
-      if (masked) context.drawImage(front, 0, 0)
-      else if (!styled || !dressed) paint(stage, dressed ? images.outfit : images.torso, frame, columns, true)
-      if (showAnchor.checked && target && source) {
-        const ctx = stage.getContext("2d")
-        const px = Math.round(target[0] * stage.width / 256)
-        const py = Math.round(target[1] * stage.height / 256)
+        paint(canvas, images.face, headFrame, columns, dressed, 0, 1, dx, dy)
+        paint(canvas, images.hair, headFrame, columns, true, 0, 1, dx, dy)
+      } else paint(canvas, images.head, headFrame, columns, !!fill || !!masked, 0, 1, dx, dy)
+      if (masked) context.drawImage(front, 0, 0, canvas.width, canvas.height)
+      else if (!styled || !dressed) paint(canvas, dressed ? images.outfit : images.torso, frame, columns, true)
+      if (preview && showAnchor.checked && target && source) {
+        const ctx = canvas.getContext("2d")
+        const px = Math.round(target[0] * canvas.width / 256)
+        const py = Math.round(target[1] * canvas.height / 256)
         ctx.save()
         for (const [color, width] of [["#101622", 5], ["#76ffde", 2]]) {
           ctx.fillStyle = color
@@ -208,18 +331,19 @@ async function start() {
     }
     // 待机和步跑使用原来的 64px 素体颈线。
     const neck = clip.neck?.[offset] ?? 39
-    if (styled) paint(stage, images.face, frame, columns)
-    else paint(stage, images.body, frame, columns, false, 0, dressed ? neck / 64 : 1)
-    if (dressed) paint(stage, images.outfit, frame, columns, true)
-    else if (styled) paint(stage, images.body, frame, columns, true, (neck - 1) / 64)
-    if (styled) paint(stage, images.hair, frame, columns, true)
+    if (styled) paint(canvas, images.face, frame, columns)
+    else paint(canvas, images.body, frame, columns, false, 0, dressed ? neck / 64 : 1)
+    if (dressed) paint(canvas, images.outfit, frame, columns, true)
+    else if (styled) paint(canvas, images.body, frame, columns, true, (neck - 1) / 64)
+    if (styled) paint(canvas, images.hair, frame, columns, true)
   }
 
   function render() {
     if (!images) return
     const offset = slider.valueAsNumber
     $("output").value = (offset + 1) + " / " + clip.frames.length
-    drawLayers(offset)
+    frameButtons.forEach((button, i) => button.setAttribute("aria-current", String(i === offset)))
+    drawLayers(offset, stage, clip, images)
   }
 
   function schedule() {
@@ -235,57 +359,139 @@ async function start() {
     }
   }
 
-  async function refresh(reset = false) {
-    currentKey = stroke = null
-    const token = ++request
+  async function loadBatch(batch, resource) {
+    const { folder } = batch
     const id = character.value
     const hair = parts.hair.source.value || id
     const outfit = parts.outfit.source.value || id
-    clip = clips.get(action.value)
+    async function sheet(actor) {
+      const path = "./" + (actor === defaultId ? "" : "cast/" + actor + "/") + folder + "/"
+      const meta = actor === defaultId ? batch : await resource(path + "layers.json", config)
+      return { meta, image: file => resource(path + file, load) }
+    }
+    const [base, style, suit, mannequin] = await Promise.all([id, hair, outfit, defaultId].map(sheet))
+    const files = {
+      original: base.image(base.meta.original),
+      face: style.image(style.meta.face),
+      hair: style.image(style.meta.layers.find(layer => layer.id === "hair").file),
+      outfit: suit.image(suit.meta.layers.find(layer => layer.id === "outfit").file),
+    }
+    if (outfit !== defaultId) files.underlap = suit.image("underlap.png")
+    if (!batch.anchors && batch.body && hair === defaultId && outfit === defaultId) files.body = mannequin.image(batch.body)
+    else {
+      files.head = mannequin.image(batch.head ?? "head.png")
+      files.torso = mannequin.image(batch.torso ?? "torso.png")
+    }
+    const loaded = await Promise.all(Object.entries(files).map(async ([key, image]) => [key, await image]))
+    return {
+      ...Object.fromEntries(loaded), mixed: hair !== outfit, outfitId: outfit,
+      hairAnchors: style.meta.anchors, outfitAnchors: suit.meta.anchors, bodyAnchors: batch.anchors,
+      hairOffsets: style.meta.offsets, outfitOffsets: suit.meta.offsets,
+      hairPoses: style.meta.poses, outfitPoses: suit.meta.poses,
+    }
+  }
+
+  // 同屏各组依次解码，画完只保留小画布，避免长期持有整套高分辨率图层。
+  let revision = 0, drawing = false
+  function updateThumbnails() {
+    revision++
+    for (const item of clips) {
+      item.previews = null
+      item.thumb.getContext("2d").clearRect(0, 0, 64, 64)
+    }
+    if (images) {
+      drawBatch(clip.batch, images)
+      drawVisible()
+    }
+  }
+
+  function showThumb(item, offset = item.id === "stand_front" ? 0 : Math.floor(item.frames.length / 2)) {
+    const ctx = item.thumb.getContext("2d")
+    ctx.clearRect(0, 0, 64, 64)
+    ctx.drawImage(item.previews[offset], 0, 0)
+  }
+
+  function drawBatch(batch, layers) {
+    for (const item of batch.clips) {
+      item.previews = item.frames.map((_, offset) => {
+        const tile = document.createElement("canvas")
+        tile.width = tile.height = 64
+        drawLayers(offset, tile, item, layers)
+        return tile
+      })
+      showThumb(item)
+    }
+    if (batch === clip.batch && images) {
+      frameButtons = clip.previews.map((tile, i) => {
+        const button = document.createElement("button")
+        button.setAttribute("aria-label", "第 " + (i + 1) + " 帧")
+        button.setAttribute("aria-current", String(i === slider.valueAsNumber))
+        button.append(tile, String(i + 1).padStart(2, "0"))
+        button.onclick = () => {
+          slider.value = i
+          slider.oninput()
+        }
+        return button
+      })
+      $("#frames").replaceChildren(...frameButtons)
+    }
+    batch.revision = revision
+  }
+
+  function previewLayers(batch) {
+    return batch === clip.batch && images ? images : loadBatch(batch, (path, loader) => loader(path))
+  }
+
+  async function drawVisible() {
+    if (drawing || !images) return
+    drawing = true
+    try {
+      for (const batch of visible) {
+        if (batch.revision === revision) continue
+        const version = revision
+        try {
+          const layers = await previewLayers(batch)
+          if (version !== revision) break
+          drawBatch(batch, layers)
+        } catch (error) {
+          console.warn(batch.label + "缩略图加载失败", error)
+          batch.revision = version
+        }
+      }
+    } finally {
+      drawing = false
+      if ([...visible].some(batch => batch.revision !== revision)) drawVisible()
+    }
+  }
+
+  async function refresh(reset = false) {
+    currentKey = stroke = null
+    const token = ++request
+    syncSelection()
+    frameButtons = []
+    $("#frames").replaceChildren()
+    $("#current-action").textContent = clip.label
     slider.max = clip.frames.length - 1
     if (reset) slider.value = 0
     clearInterval(timer)
     images = null
-    play.disabled = slider.disabled = true
-    $("#status").hidden = false
+    play.disabled = slider.disabled = $("#download-current").disabled = true
+    $("#status").hidden = !$("main").hidden
     $("#status").textContent = "正在加载分层动作…"
-    const batch = clip.batch
-    const { folder } = batch
-    // 只保留当前动作涉及的资源。快速切换时丢弃较早的异步结果。
     const prev = cache
     const current = cache = new Map()
     function resource(path, loader) {
       if (!current.has(path)) current.set(path, prev.get(path) ?? loader(path))
       return current.get(path)
     }
-    async function sheet(actor) {
-      const path = "./" + (actor === defaultId ? "" : "cast/" + actor + "/") + folder + "/"
-      const meta = actor === defaultId ? batch : await resource(path + "layers.json", config)
-      return { meta, image: file => resource(path + file, load) }
-    }
+    if (!reset) updateThumbnails()
     try {
-      const [base, style, suit, mannequin] = await Promise.all([id, hair, outfit, defaultId].map(sheet))
-      const files = {
-        original: base.image(base.meta.original),
-        face: style.image(style.meta.face),
-        hair: style.image(style.meta.layers.find(layer => layer.id === "hair").file),
-        outfit: suit.image(suit.meta.layers.find(layer => layer.id === "outfit").file),
-      }
-      if (outfit !== defaultId) files.underlap = suit.image("underlap.png")
-      if (!batch.anchors && batch.body && hair === defaultId && outfit === defaultId) files.body = mannequin.image(batch.body)
-      else {
-        files.head = mannequin.image(batch.head ?? "head.png")
-        files.torso = mannequin.image(batch.torso ?? "torso.png")
-      }
-      const loaded = await Promise.all(Object.entries(files).map(async ([key, image]) => [key, await image]))
+      const layers = await loadBatch(clip.batch, resource)
       if (request !== token) return
-      images = {
-        ...Object.fromEntries(loaded), mixed: hair !== outfit, outfitId: outfit,
-        hairAnchors: style.meta.anchors, outfitAnchors: suit.meta.anchors, bodyAnchors: batch.anchors,
-        hairOffsets: style.meta.offsets, outfitOffsets: suit.meta.offsets,
-        hairPoses: style.meta.poses, outfitPoses: suit.meta.poses,
-      }
-      slider.disabled = false
+      images = layers
+      drawBatch(clip.batch, images)
+      drawVisible()
+      slider.disabled = $("#download-current").disabled = false
       render()
       schedule()
       $("#status").hidden = true
@@ -293,6 +499,7 @@ async function start() {
       if (request !== token) return
       cache.clear()
       stage.getContext("2d").clearRect(0, 0, stage.width, stage.height)
+      $("#status").hidden = false
       $("#status").textContent = "预览加载失败 · " + error.message
     }
   }
@@ -301,8 +508,7 @@ async function start() {
     original.checked = false
     return refresh()
   }
-  action.onchange = () => refresh(true)
-  original.onchange = render
+  original.onchange = () => { render(); updateThumbnails() }
   showAnchor.onchange = render
   highlight.onchange = render
   edit.onchange = () => {
@@ -345,15 +551,17 @@ async function start() {
   }
   stage.onpointermove = extend
   stage.onpointerup = stage.onpointercancel = stage.onlostpointercapture = event => {
-    if (event.pointerId === stroke?.id) stroke = null
+    if (event.pointerId === stroke?.id) { stroke = null; drawBatch(clip.batch, images) }
   }
   $("#undo").onclick = () => {
     if (currentKey) masks.edits[currentKey]?.pop()
     render()
+    if (images) drawBatch(clip.batch, images)
   }
   $("#reset").onclick = () => {
     if (currentKey) delete masks.edits[currentKey]
     render()
+    if (images) drawBatch(clip.batch, images)
   }
   $("#export").onclick = () => {
     const link = document.createElement("a")
@@ -373,6 +581,7 @@ async function start() {
   }
   slider.oninput = () => { playing = false; schedule(); render() }
   await refresh(true)
+  $("#selection").hidden = false
   $("main").hidden = false
 }
 

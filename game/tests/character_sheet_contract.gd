@@ -75,16 +75,12 @@ func _run() -> void:
 
 func _check_diagonal_atlases() -> void:
 	for id: StringName in FreeCharacterSheet.character_ids():
-		var has_class := FreeCharacterSheet.character_entry(id).has("class_id")
-		_expect(CharacterSheet.has_diagonal_atlas(id) == has_class, "%s 新图集覆盖错误" % id)
-		if not has_class:
-			continue
-		var image := FreeCharacterSheet.sheet_texture(id).get_image()
+		_expect(CharacterSheet.has_diagonal_atlas(id), "%s 分层动作覆盖错误" % id)
 		for cell in range(50):
 			var frame := CharacterSheet.diagonal_frame(id, cell)
 			_expect(frame != null and frame.filter_clip, "%s 新图集第 %d 帧读取失败" % [id, cell])
 			if frame != null:
-				var pixels := image.get_region(Rect2i(frame.region))
+				var pixels := frame.get_image()
 				_expect(pixels.get_used_rect().has_area(), "%s 新图集第 %d 帧为空" % [id, cell])
 
 

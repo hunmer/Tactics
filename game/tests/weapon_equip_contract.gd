@@ -36,6 +36,8 @@ func _run() -> void:
 	root.add_child(board)
 	for prof: Dictionary in ProfessionData.PROFESSION_LIST:
 		var unit := UnitFactory.create_random_unit(&"test", "Test", &"player", 1, Vector2i.ZERO, prof)
+		unit.characterId = &"hero"
+		unit.jobOutfit = true
 		var map_sprite := UnitSprite3D.new()
 		board.add_child(map_sprite)
 		map_sprite.setup(unit, board)
@@ -61,8 +63,8 @@ func _run() -> void:
 		sprite.set_pose(&"attack")
 		for i in 16:
 			sprite.set_attack_frame(i)
-			var region := (actor.texture as AtlasTexture).region
-			_check(region == Rect2(Sheet.frame_region(22 + i / 6, i % 6)), "%s frame %d" % [prof.id, i])
+			var expected := Sheet.Outfits.frame(Sheet.look_for_unit(unit), spec.action, i)
+			_check(actor.texture == expected and expected.get_image().get_used_rect().has_area(), "%s frame %d" % [prof.id, i])
 			_check(not actor.flip_h and not layer.flip_h, "right-facing attack")
 			_check(layer.visible and layer.texture.get_image().get_used_rect().has_area(), "%s weapon %d" % [prof.id, i])
 		sprite._stage_visual_facing = Vector3.LEFT

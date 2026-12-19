@@ -79,14 +79,19 @@ func _ready() -> void:
 		var initial := BattlefieldLoaderScript.initial_units(chapter)
 		party_roster = initial.get("units", chapter.playerUnits).slice(1)
 	else:
-		# 存档使用独立的队员 ID，按角色标识排除地图主角。
+		# 存档使用独立的队员 ID。只有“队长”占位的场景由首位存活队员带队。
+		var index := -1
 		for field in ["characterId", "assetId", "name"]:
 			if str(hero.get(field, "")).is_empty():
 				continue
-			var index := party_roster.find_custom(func(member): return member.get(field) == hero[field])
+			index = party_roster.find_custom(func(member): return member.get(field) == hero[field] and not member.get("isDead", false))
 			if index >= 0:
-				party_roster.remove_at(index)
 				break
+		if index < 0 and hero.get("name") == "队长":
+			index = party_roster.find_custom(func(member): return not member.get("isDead", false))
+		if index >= 0:
+			_apply_look(hero, party_roster[index])
+			party_roster.remove_at(index)
 	party_roster = party_roster.filter(func(member): return not member.get("isDead", false)).slice(0, PARTY_LIMIT - 1)
 	chapter.playerUnits = [hero]
 	_configure_battle_grid()
@@ -306,9 +311,19 @@ func _input(event: InputEvent) -> void:
 		if hovered == null or not is_ancestor_of(hovered):
 			_handle_map_zoom(event, _follow_actor)
 		return
-	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F] and event.pressed and not event.echo \
+	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F, KEY_C] and event.pressed and not event.echo \
 			and not event.is_command_or_control_pressed() and not event.alt_pressed:
-		if event.keycode == KEY_F:
+		if event.keycode == KEY_C:
+			if event.shift_pressed or event.meta_pressed or event.ctrl_pressed or not _can_toggle_outfit():
+				return
+			get_viewport().set_input_as_handled()
+			if hero.has("rosterId"):
+				facility_requested.emit("outfit")
+			else:
+				hero.jobOutfit = not hero.get("jobOutfit", false)
+				actor.refresh_outfit()
+				_update_hint()
+		elif event.keycode == KEY_F:
 			_party_enabled = not _party_enabled and not party_roster.is_empty()
 			if not _party_enabled:
 				_trim_followers(0)
@@ -437,6 +452,10 @@ func _cycle_music(button: Button) -> void:
 	button.tooltip_text = "正在播放：%s · 点击切换下一首" % button.text
 
 
+func _can_toggle_outfit() -> bool:
+	return FreeCharacterSheet.can_dress(hero) and FreeCharacterSheet.Outfits.JOBS.has(hero.classId)
+
+
 func _update_hint() -> void:
 	nearby = {}
 	var best := 4
@@ -458,6 +477,8 @@ func _update_hint() -> void:
 	var view := "透视" if board.camera.map_perspective else "正交"
 	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
 	_hint.text += "  ·  F 队伍跟随（%s）" % ("无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关"))
+	if _can_toggle_outfit():
+		_hint.text += "  ·  C " + ("换回原皮" if hero.get("jobOutfit", false) else "换职业皮")
 
 
 func _wander(delta: float) -> void:
@@ -592,6 +613,27 @@ func step(direction: Vector2i, sprint := false) -> bool:
 	if not _route.is_empty():
 		cancel_route()
 	return _start_step(_camera_relative_direction(direction), sprint)
+
+
+func _apply_look(target: Dictionary, member: Dictionary) -> void:
+	target.characterId = FreeCharacterSheet.character_for_unit(member)
+	target.classId = member.classId
+	target.jobOutfit = member.get("jobOutfit", false)
+	target.rosterId = member.id
+
+
+func refresh_party(roster: Array) -> void:
+	for member in roster:
+		if hero.get("rosterId") == member.id:
+			_apply_look(hero, member)
+			actor.refresh_outfit()
+			_update_hint()
+		for i in party_roster.size():
+			if party_roster[i].id == member.id:
+				party_roster[i] = member
+				if i < _followers.size():
+					_apply_look(_followers[i].unit, member)
+					_followers[i].refresh_outfit()
 
 
 func _trim_followers(count: int) -> void:

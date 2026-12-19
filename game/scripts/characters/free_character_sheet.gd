@@ -5,6 +5,7 @@ extends RefCounted
 ## 内置 registry 与图集几何 manifest（客户端静态能力）随游戏分发；图集 PNG 实体
 ## 由战棋工作室内置档案的 content/ 持有，此处
 ## 仅经 FileAccess 原位读取，不在 Godot 素材目录持有副本（见 docs/asset_entity_migration.md）。
+const Outfits = preload("res://scripts/characters/outfit_frames.gd")
 const PACK_PATH := "res://assets/characters/story_cast/"
 const SeedPack := preload("res://scripts/studio/seed_content_pack.gd")
 const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
@@ -185,6 +186,14 @@ static func character_for_unit(unit: Dictionary) -> StringName:
 	var id := StringName(unit.get(&"characterId", &""))
 	if not character_entry(id).is_empty():
 		return id
+	var asset := String(unit.get("assetId", ""))
+	if asset.begins_with("char_") and not character_entry(asset.trim_prefix("char_")).is_empty():
+		return StringName(asset.trim_prefix("char_"))
+	var actor_name := String(unit.get("name", ""))
+	if not actor_name.is_empty():
+		for actor in _registry_cache.get("characters", {}):
+			if _registry_cache.characters[actor].get("name_cn", "") == actor_name:
+				return StringName(actor)
 	return character_for_class(StringName(unit.get(&"classId", unit.get(&"class_id", &""))))
 
 
@@ -223,7 +232,30 @@ static func sheet_path(character_id: StringName) -> String:
 	return _pack_dir.path_join(file)
 
 
+static func layered(look: StringName) -> bool:
+	var actor := String(look).get_slice("@", 0)
+	if _context_active and not String(character_entry(actor).get("file", "")).begins_with(PACK_PATH):
+		return false
+	return Outfits.supports(actor)
+
+
+static func can_dress(unit: Dictionary) -> bool:
+	var actor := character_for_unit(unit)
+	var asset := String(unit.get("assetId", ""))
+	return layered(actor) and (asset.is_empty() or asset == "char_" + String(actor))
+
+
+static func look_for_unit(unit: Dictionary) -> StringName:
+	var actor := character_for_unit(unit)
+	var job := String(unit.get("classId", ""))
+	if unit.get("jobOutfit", false) == true and can_dress(unit) and Outfits.JOBS.has(job):
+		return StringName("%s@%s" % [actor, job])
+	return actor
+
+
 static func sheet_exists(character_id: StringName) -> bool:
+	if layered(character_id):
+		return true
 	var path := sheet_path(character_id)
 	if path.is_empty():
 		return false
@@ -335,6 +367,8 @@ static func frame_texture(
 
 
 static func atlas_cell(character_id: StringName, row: int, column: int) -> AtlasTexture:
+	if layered(character_id):
+		return Outfits.cell(character_id, row, column)
 	var key := "%d:%s:%d:%d" % [_generation, character_id, row, column]
 	if _frame_cache.has(key):
 		return _frame_cache[key] as AtlasTexture

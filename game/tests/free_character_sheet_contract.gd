@@ -73,8 +73,21 @@ func _run() -> void:
 	var other := Sheet.frame_texture(&"best_friend", 7, 0)
 	_expect(first != null and first == same, "same character/frame reuses AtlasTexture cache")
 	_expect(first != other and first.atlas != other.atlas, "character switches retain independent sheet/cache entries")
-	_expect(first.region == Rect2(0, 448, 64, 64), "run down frame zero region")
+	_expect(first.region == Rect2(0, 0, 64, 64) and first.atlas.get_size() == Vector2(384, 64), "run down frame zero region")
 	_expect(first.filter_clip, "atlas filtering cannot bleed into adjacent frame")
+
+	for job in Sheet.Outfits.JOBS:
+		var look := "hero@" + str(job)
+		for action in ["run_down", "run_up", "run_left", "diag_se_run", "diag_ne_run"]:
+			var start := Sheet.Outfits.frame(look, action, 0)
+			var count := 8 if action.begins_with("diag_") else 6
+			var pixels := {}
+			for index in count:
+				var part := Sheet.Outfits.frame(look, action, index)
+				_expect(part.atlas == start.atlas and part.region == Rect2(index * 64, 0, 64, 64),
+					"%s %s 第 %d 帧裁剪错误" % [job, action, index])
+				pixels[hash(part.get_image().get_data())] = true
+			_expect(pixels.size() == count, "%s %s 跑步帧重复" % [job, action])
 
 	var down := Sheet.resolve_direction(Vector2(10, 4))
 	var up := Sheet.resolve_direction(Vector2(-10, -4))

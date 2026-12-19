@@ -4,12 +4,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>角色换装预览</title>
 <link rel="stylesheet" href="style.css">
-<header><h1>角色换装预览</h1><span>仅试穿 · 离开后复原</span></header>
+<header>
+  <h1>角色换装预览</h1>
+  <div id="selection" hidden>
+    <span id="summary" aria-live="polite">仅试穿 · 离开后复原</span>
+    <button id="select">选择</button>
+    <button id="exit" hidden>退出选择</button>
+    <button id="download" hidden disabled>下载选中</button>
+  </div>
+</header>
+<dialog id="formats" aria-labelledby="format-title">
+  <h2 id="format-title">选择序列帧下载方式</h2>
+  <p id="details"></p>
+  <button id="separate">每帧一张图片 <span>独立 PNG，按动作分文件夹打包为 ZIP</span></button>
+  <button id="merged">合并成一张序列帧图（PNG） <span id="layout"></span></button>
+  <div class="bar"><span id="progress" role="status"></span><button id="cancel">取消</button></div>
+</dialog>
 <p id="status" role="status">正在加载分层动作…</p>
 <main hidden>
+  <aside class="actions">
+    <h2>动作列表 <span id="count"></span><button id="all" hidden>全选</button></h2>
+    <div id="action" role="group" aria-label="预览动作"></div>
+  </aside>
   <section>
     <div class="bar">
-      <select id="action" aria-label="预览动作"></select>
+      <h2 id="current-action"></h2>
       <label><input id="anchor" type="checkbox"> 显示头部锚点</label>
       <label><input id="original" type="checkbox"> 对照原皮</label>
     </div>
@@ -21,6 +40,10 @@
       <select id="speed" aria-label="播放速度">
         <option value="4">0.5×</option><option value="8" selected>1×</option><option value="16">2×</option>
       </select>
+    </div>
+    <div class="sequence">
+      <h2>序列帧 <span>点击暂停并定位</span><button id="download-current" disabled>下载序列帧</button></h2>
+      <div id="frames" role="group" aria-label="当前动作序列帧"></div>
     </div>
   </section>
   <aside id="layers">

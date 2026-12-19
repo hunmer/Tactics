@@ -1,6 +1,6 @@
 ## campaign_roster.gd — 冒险队伍纯逻辑（初始构建 / 出征部署 / 胜利导入）
 ##
-## 全部为静态纯函数：输入输出显式传递，不读全局状态；deploy 会消费 inventory
+## reclass_unit 修改传入的单位副本，deploy 会消费 inventory
 ## （就地扣减出征物品），其余函数不修改入参（import_victory 对终局 chapter 只读）。
 ##
 ## Hub 归一化约定（_normalize_hub_unit）：满 HP/MP、清除 isDead/hasMoved/hasActed、
@@ -91,6 +91,37 @@ static func build_initial_from_chapter(chapter: Dictionary) -> Dictionary:
 		"templates": templates,
 		"inventory": inventory,
 	}
+
+
+static func reclass_unit(unit: Dictionary, job: StringName) -> void:
+	var previous := ProfessionDataScript.get_profession(unit.classId)
+	var target := ProfessionDataScript.get_profession(job)
+	# 固定旧档中仅靠职业推导的角色身份。按职业基值差换算，保留升级所得。
+	unit.characterId = FreeCharacterSheet.character_for_unit(unit)
+	var base := {stats = UnitFactory.empty_stats()}
+	ProfessionDataScript.apply_profession(base, previous)
+	base.stats.mp = UnitFactory.default_max_mp_for(previous)
+	var stats: Dictionary = unit.stats.duplicate()
+	ProfessionDataScript.apply_profession(unit, target)
+	unit.stats.mp = UnitFactory.default_max_mp_for(target)
+	for key in base.stats:
+		unit.stats[key] = maxi(0, int(unit.stats[key]) + int(stats[key]) - int(base.stats[key]))
+	var old_skills := SkillData.default_skills_for(previous)
+	var skills: Array = unit.skills.filter(func(id): return not old_skills.has(id))
+	for id in SkillData.default_skills_for(target):
+		if not skills.has(id):
+			skills.append(StringName(id))
+	unit.skills = skills
+	var equipment := EquipmentDataScript.equipment_of(unit)
+	for slot in equipment:
+		if not EquipmentDataScript.can_equip(unit, equipment[slot]).ok:
+			EquipmentDataScript.unequip(unit, slot)
+	unit.erase("weaponSlot")
+	var weapon := ProfessionDataScript.default_weapon_for_class(job)
+	unit.weapon = WeaponData.WEAPONS[weapon].duplicate(true)
+	if WeaponData.stock(unit, weapon).copies.is_empty():
+		WeaponData.add_weapon(unit, weapon)
+	_normalize_hub_unit(unit)
 
 
 ## 有上限的地图先按角色身份匹配剧情单位。缺席的剧情角色作为临时友军，

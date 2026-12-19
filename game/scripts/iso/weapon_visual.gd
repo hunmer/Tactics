@@ -79,7 +79,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int) -> void:
 	modulate = actor.modulate
 	var attacking := pose == &"attack"
 	var region := (actor.texture as AtlasTexture).region if actor.texture is AtlasTexture else Rect2()
-	var key := "%s:%d:%s" % [pose, frame if attacking else 0, region.position]
+	var key := "%s:%d:%s:%d" % [pose, frame if attacking else 0, region.position, actor.texture.get_instance_id()]
 	if key == _last_key:
 		return
 	_last_key = key

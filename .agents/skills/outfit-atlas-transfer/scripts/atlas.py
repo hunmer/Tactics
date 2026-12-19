@@ -69,7 +69,8 @@ def prepare(d, base, ref, palette, desc):
         raise ValueError("动作无法按完整片段装进两个 16×9 网格")
     cut = min(cuts, key=lambda i: abs(2 * i - len(records)))
     d.mkdir(parents=True, exist_ok=False)
-    shutil.copyfile(ref, d / "equipment_ref.png")
+    if ref:
+        shutil.copyfile(ref, d / "equipment_ref.png")
     shutil.copyfile(palette, d / "palette.hex")
     for j, part in enumerate([records[:cut], records[cut:]], 1):
         guide = Image.new("RGBA", (3072, 1728))
@@ -86,7 +87,9 @@ def prepare(d, base, ref, palette, desc):
                 pen.rectangle((x - w, y - h, x + w - 1, y + h - 1), "#ff00e8")
         guide.save(d / f"guide{j}.png")
         write(d / f"guide{j}.json", dict(cols=16, unit=192, list=[r for r, _ in part]))
-        prompt = f"""原位编辑第一张游戏装备图集，生成一张最高分辨率16:9横版原生透明RGBA PNG。16列9行，行优先，前{len(part)}格有装备，末尾{144-len(part)}格留空。重复帧也必须保留。第二张是唯一装备款式和颜色标准，所有视角严格共用三视图的配色、剪影和结构。{desc}
+        style = ("第二张是唯一装备款式和颜色标准，所有视角严格共用三视图的配色、剪影和结构。"
+                 if ref else "只采用以下文字指定的新款式，所有方向保持配色、剪影和结构一致。")
+        prompt = f"""原位编辑第一张游戏装备图集，生成一张最高分辨率16:9横版原生透明RGBA PNG。16列9行，行优先，前{len(part)}格有装备，末尾{144-len(part)}格留空。重复帧也必须保留。{style}{desc}
 第一张只提供动作、留白和定位。保留每帧位置、朝向、手脚、举臂、倒地姿态。领口对准粉色十字，成图完全擦除标记。从空领口到靴子保留整套装备，不画头、脖子、人物、武器和鞘。64px低分辨率像素画，一像素深色轮廓，大块平涂，简化细节。无碎光纹理、渐变、文字、网格线、棋盘背景或投影。"""
         (d / f"prompt{j}.txt").write_text(prompt, encoding="utf-8")
         print(j, len(part))
@@ -338,8 +341,8 @@ def main():
         root = paths[0]
     d = args.work
     if args.stage == "prepare":
-        if not args.reference or not args.palette:
-            cli.error("需要 --reference 和 --palette")
+        if not args.palette or not (args.reference or args.description):
+            cli.error("需要 --palette 及 --description 或 --reference")
         return prepare(
             d, actor(root, args.base), args.reference, args.palette, args.description
         )

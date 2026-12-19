@@ -351,6 +351,35 @@ func _test_campaign_to_battle(session: Node) -> void:
 			await create_timer(0.25).timeout
 			_expect(roster_sprite.frame != initial_frame and deploy_sprite.frame == roster_sprite.frame,
 				"名册和出击位的待机帧应持续推进")
+		var toggle := prep_view.find_child("ToggleOutfit", true, false) as Button
+		var jobs := prep_view.find_child("JobList", true, false) as OptionButton
+		_expect(toggle != null and jobs != null and jobs.item_count == ProfessionData.player_pool().size(), "整备必须提供全职业转职和换装")
+		if toggle != null:
+			toggle.pressed.emit()
+			await process_frame
+			await process_frame
+			var changed: Dictionary = session.get_profile().roster[0]
+			_expect(changed.get("jobOutfit", false) and changed.classId == roster[0].classId, "职业皮不改变职业")
+			var updated := prep_view.find_child("PrepRosterPreview_" + first_id, true, false)
+			var idle := updated.get_node("IdleSprite") as AnimatedSprite2D
+			_expect(idle.sprite_frames == FreeCharacterSheet.front_idle_frames(FreeCharacterSheet.look_for_unit(changed)) and idle.sprite_frames != expected, "换装后立即刷新名册")
+			for target in [&"archer", roster[0].classId]:
+				jobs = prep_view.find_child("JobList", true, false) as OptionButton
+				for i in jobs.item_count:
+					if jobs.get_item_metadata(i) == target:
+						jobs.select(i)
+						jobs.item_selected.emit(i)
+						break
+				var confirm := prep_view.find_child("ChangeJob", true, false) as Button
+				_expect(not confirm.disabled, "选中其他职业后应可转职")
+				confirm.pressed.emit()
+				await process_frame
+				await process_frame
+				changed = session.get_profile().roster[0]
+				_expect(changed.classId == target and changed.jobOutfit, "转职后职业皮应跟随新职业")
+			(prep_view.find_child("ToggleOutfit", true, false) as Button).pressed.emit()
+			await process_frame
+			await process_frame
 	var tab_inventory: Button = _button_by_text(prep_view, "背包") if prep_view != null else null
 	_expect(tab_inventory != null, "整备应有「背包」页签")
 	if tab_inventory == null or units.is_empty():
@@ -871,13 +900,15 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 	state = session.get("_state")
 	state.gold = 300
 	state.roster[0].weaponBag[0].uses = 23
+	var bag_before: Array = state.roster[0].weaponBag.duplicate(true)
 	campaign.call("_refresh_srpg")
 	weapon_tab.pressed.emit()
 	buy.pressed.emit()
 	(campaign.find_child("CampaignModal", true, false).find_child("Action_confirm", true, false) as Button).pressed.emit()
 	await process_frame
 	var armed: Dictionary = session.get_profile()
-	_expect(armed.gold == 180 and armed.roster[0].weaponBag.size() == 2 and armed.roster[0].weaponBag[1].uses == 46, "武器页购买满耐久铁剑，直接放入指定单位背包")
+	_expect(armed.gold == 180 and armed.roster[0].weaponBag.slice(0, -1) == bag_before
+		and armed.roster[0].weaponBag.back().id == &"ironSword" and armed.roster[0].weaponBag.back().uses == 46, "武器页购买满耐久铁剑，直接放入指定单位背包")
 	var repair_tab := shop.find_child("ShopTab_repairs", true, false) as Button
 	repair_tab.pressed.emit()
 	_expect(not buy.disabled and buy.text.contains("维修") and not sell.visible, "维修页显示维修按钮")

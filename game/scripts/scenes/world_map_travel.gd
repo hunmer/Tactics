@@ -6,7 +6,7 @@ signal arrived(marker: Dictionary)
 const Sheet = preload("res://scripts/characters/free_character_sheet.gd")
 const GOLD := Color("ffdf82")
 const INK := Color("452717")
-const ATLAS_ID := &"hero"
+var look := &"hero"
 
 var map_rect := Rect2()
 var actor := Vector2.ZERO
@@ -137,7 +137,7 @@ func _finish() -> void:
 func _update_pose() -> void:
 	var row := _side_row if moving else Sheet.IDLE_FRONT_ROW
 	var frame := int(_time * (10 if moving else 5)) % 6
-	_sprite.texture = Sheet.atlas_cell(ATLAS_ID, row, frame)
+	_sprite.texture = Sheet.atlas_cell(look, row, frame)
 	_sprite.flip_h = moving and _facing_right
 	_sprite.position = map_rect.position + actor * map_rect.size
 	_sprite.scale = Vector2.ONE * clampf(map_rect.size.x / 1100.0, 0.65, 1.1)

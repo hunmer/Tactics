@@ -160,6 +160,7 @@ static func worldmap_model(session: Node, current_chapter_id := "") -> Dictionar
 	if current_chapter_id == "" or not _has_chapter(chapters, current_chapter_id):
 		current_chapter_id = next_id if next_id != "" else _first_available_id(chapters)
 	return {
+		"travel_look": FreeCharacterSheet.look_for_unit(profile.roster[0]) if not profile.get("roster", []).is_empty() else &"hero",
 		"chapters": chapters,
 		"world_map": CampaignFormatScript.call_raw_dict(session, "campaign_world_map"),
 		"current_chapter_id": current_chapter_id,
@@ -584,6 +585,9 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		"name": CampaignFormatScript.as_text(unit.get("name", uid), uid),
 		"class_id": String(class_id),
 		"character_id": String(FreeCharacterSheet.character_for_unit(unit)),
+		"look": FreeCharacterSheet.look_for_unit(unit),
+		"job_outfit": unit.get("jobOutfit", false),
+		"can_dress": FreeCharacterSheet.can_dress(unit) and FreeCharacterSheet.Outfits.JOBS.has(class_id),
 		"class_name": ProfessionDataScript.profession_name(class_id),
 		"level": level,
 		"exp": CampaignFormatScript.as_int(unit.get("exp", 0), 0),
