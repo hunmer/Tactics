@@ -169,6 +169,7 @@ func _run() -> void:
 	var fx_miss := _pincer_fixture()
 	var miss_outcome: Dictionary = Resolver.resolve_attack(
 		_make_hitter_zero(fx_miss[1]), fx_miss[2], fx_miss[0])
+	_expect(miss_outcome.exp.amount == 1, "落空也获得经验")
 	_expect(not bool(miss_outcome[&"combat"][&"pincer"][&"active"]), "主攻 MISS 不追击")
 	_expect(int((fx_miss[2] as Dictionary)[&"hp"]) == 100, "MISS 场景 T.hp 不变")
 	# 7b. 主攻击杀（T.hp=25 恰被主攻 25 击杀；staff 无反击无双击）
@@ -232,6 +233,7 @@ func _run() -> void:
 	dbl_a[&"stats"][&"spd"] = 14  # aspd 差 4 → 双击
 	seed(734)
 	var dbl_outcome: Dictionary = Resolver.resolve_attack(dbl_a, fx_dbl[2], fx_dbl[0])
+	_expect(dbl_outcome.exp.amount == 20 and fx_dbl[3].exp == 0, "双击逐次计经验，夹击者不加")
 	_expect(bool(dbl_outcome[&"combat"][&"isDoubleAttack"]), "确认双击发生")
 	_expect(int((fx_dbl[2] as Dictionary)[&"hp"]) == 37, "双击 50 + 追击 13 → T.hp 37")
 	_expect(int(dbl_outcome[&"combat"][&"pincer"][&"damage"]) == 13, "双击场景追击仍一次 13")
@@ -341,6 +343,16 @@ func _run() -> void:
 		thrower, [it_t], { &"id": &"shuriken", &"uses": 4 })
 	_expect(int(it_t[&"hp"]) == 92, "手里剑 8 正常落地")
 	_expect(not (it_outcome[&"item"] as Dictionary).has(&"pincer"), "物品路径无追击（设计边界）")
+
+	var counter := _pincer_fixture()
+	var counter_out := Resolver.resolve_attack(counter[2], counter[1], counter[0])
+	_expect(counter_out.exp_unit.id == &"A" and counter[1].exp > 0 and counter[2].exp == 0, "反击经验归我方")
+	var wave := _pincer_fixture()
+	wave[2].reinforcement = true
+	wave[2].hp = 1
+	wave[1].stats.skl = 100
+	Resolver.resolve_attack(wave[1], wave[2], wave[0])
+	_expect(wave[2].isDead and wave[1].exp == 0, "击杀援军不加经验")
 
 	print("failures=%d" % failures)
 	quit(1 if failures > 0 else 0)

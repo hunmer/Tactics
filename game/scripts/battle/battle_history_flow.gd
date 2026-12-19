@@ -131,6 +131,11 @@ func _apply_snapshot(snap: Dictionary) -> void:
 			continue
 		var pos: Vector2i = u[&"position"]
 		_grid.place_unit(u, pos.x, pos.y)
+	var rolled: Dictionary = _drop_ctx.get("rolled", {})
+	rolled.clear()
+	for unit in _turn.units:
+		if unit.get(&"isDead", false):
+			rolled[unit.id] = true
 	# 3) 掉落列表就地回写（_drop_ctx.loot 与 chapter.pending_loot 同引用）
 	var loot_arr: Array = _drop_ctx.get(&"loot", []) as Array
 	loot_arr.clear()

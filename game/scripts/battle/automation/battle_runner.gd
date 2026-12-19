@@ -426,7 +426,7 @@ func _resolve_and_emit_attack(attacker: Dictionary, defender: Dictionary, source
 			"died": bool(pincer.get(&"died", false)),
 		},
 	})
-	_emit_deaths_and_exp(attacker, outcome)
+	_emit_deaths_and_exp(outcome.exp_unit, outcome)
 
 
 func _emit_skill_event(caster: Dictionary, skill_id: StringName, outcome: Dictionary, source: StringName) -> void:

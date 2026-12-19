@@ -49,6 +49,23 @@ func _run() -> void:
 	await _flush_frames()
 	_expect(not presentation.is_playing(), "初始无活动演出")
 
+	presentation.show_phase(true, 1)
+	_expect(_label(presentation, "PhaseBanner").text.contains("我方回合开始"), "我方横幅")
+	presentation.show_phase(false, 2)
+	await _flush_frames()
+	_expect(presentation._phase_label.text.contains("敌方回合开始"), "敌方横幅")
+	presentation.show_rewards({"name":"罗兰", "level":2, "exp":5}, {"amount":10, "levels":[{}]}, 18, [Vector2(80, 90)], {&"armorRing":1, &"hpPotion":2})
+	await create_timer(0.15).timeout
+	var coin := presentation.find_child("FlyingCoin", true, false) as Panel
+	_expect(coin != null and coin.global_position.distance_to(Vector2(80, 90)) > 12, "金币从目标位置飞出")
+	await create_timer(0.5).timeout
+	_expect(not is_instance_valid(coin), "飞入完成清理金币")
+	var items := _label(presentation, "ItemRewards")
+	_expect(items.text.contains("装备 · 守护之戒") and items.text.contains("道具 · 生命药剂 ×2"), "掉落显示类型与数量")
+	var strip := _label(presentation, "CombatRewards")
+	_expect(strip != null and strip.text.contains("经验 +10") and _label(strip, "GoldReward").text == "金币 +18" and strip.text.contains("5 / 110"), "跨级经验和金币合并展示")
+	await create_timer(1.6).timeout
+	_expect(not is_instance_valid(strip), "奖励条自动收起")
 	_test_statics()
 	await _test_natural(presentation)
 	await _test_key_skip(presentation)

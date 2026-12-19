@@ -30,6 +30,7 @@
 ##                                        #   | {"type":"seize","cell":[x,y]}
 ##     "reinforcements": [                # 可选增援波次（FE 式按回合刷敌军）：
 ##       { "turn": 2,                     #   第 N 轮敌方回合开始时刷入（≥1）
+##         "chance": 0.5,                 #   整波出场概率 0～1，默认 1
 ##         "units": [ { "class": "berserker", "level": 2 } ],   # 格式同 enemyUnits（无 x/y）
 ##         "positions": [ { "x": 0, "y": 2 } ] }                # 与 units 等长的落点数组
 ##     ],
@@ -698,7 +699,7 @@ static func _parse_unit_entries(
 ## 击杀掉落表解析（严格校验）：[{id,count,weight}] → [{id:StringName,count:int,weight:float}]。
 ## - 仅敌方单位可声明（playerUnits/增援均按 faction 判定，增援天然是敌方）。
 ## - id 必须存在于物品表；count 为 ≥1 整数；weight 为 >0 的整数或整浮点；表内 id 不重复。
-## - 表必须非空：不需要掉落就整段删除 drop_table（无表敌人零随机消费）。
+## - 表必须非空。省略 drop_table 时使用默认戒指和药剂掉落概率。
 static func _parse_drop_table(raw, label: String, faction: StringName) -> Dictionary:
 	if faction != &"enemy":
 		return { "ok": false, "error": "%s 的 drop_table 仅支持敌方单位" % label }
@@ -782,7 +783,10 @@ static func _parse_reinforcements(
 			entries, "reinforcements[%d]" % i, &"enemy", map, width, height, occupied, "u_r%d" % i)
 		if not bool(parsed.get("ok", false)):
 			return { "ok": false, "error": parsed.get("error", "") }
-		waves.append({ &"turn": rturn, &"units": parsed["units"] })
+		var chance: Variant = w.get("chance", 1.0)
+		if typeof(chance) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(chance)) or chance < 0 or chance > 1:
+			return { "ok": false, "error": "reinforcements[%d].chance 必须在 0～1 之间" % i }
+		waves.append({ &"turn": rturn, &"units": parsed["units"], &"chance": float(chance) })
 	return { "ok": true, "waves": waves }
 
 

@@ -432,7 +432,7 @@ func _configure_scene_args() -> bool:
 			_save_state = {}
 	# 击杀掉落上下文（W4）：种子 = 战场 id + campaign token 的哈希 —— 独立随机流，
 	# 不消耗全局 randf（结算/经验契约不变），同一场战斗重放/保存重试掷出相同掉落；
-	# 无 drop_table 的敌人零随机消费。pending_loot 每次 进 战 斗 重 置（chapter 每次新建，
+	# 无 drop_table 的敌人使用独立随机流。pending_loot 每次 进 战 斗 重 置（chapter 每次新建，
 	# 此处显式赋空防实例复用污染）。
 	_drop_rng = RandomNumberGenerator.new()
 	_drop_rng.seed = hash("%s|%s" % [String(chapter.get("id", "")), _campaign_token])
@@ -1040,6 +1040,7 @@ func _on_player_phase(turn_num: int) -> void:
 	# 两条件先到先播，播过一个即不再播）。播完再刷新单位、记 baseline、提交快照，
 	# 幕期间 mode=ANIMATING 锁输入，玩家无法在对话下行动。
 	await _play_story_turn_act(turn_num)
+	_level_up.show_phase(true, turn_num)
 	_sprites.refresh_all()
 	# 行动记录：首个玩家回合开始记 baseline，整场战斗累积（跨回合可回退）
 	if _history_flow != null:
@@ -1066,6 +1067,7 @@ func _on_enemy_phase(turn_num: int) -> void:
 	# L1 埋点：回合切换
 	print("[turn] === 敌方回合 #%d 开始 ===" % turn_num)
 	Sfx.play(&"turn_enemy")
+	_level_up.show_phase(false, turn_num)
 	battle_ui.set_phase_text("第 %d 轮 · 敌方行动" % turn_num, Color(0.97, 0.44, 0.44))
 	mode = Mode.ENEMY_TURN
 	_clear_range_highlight()
@@ -2293,7 +2295,7 @@ func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
 		_on_unit_death(victim)
 	atk_us.update_state()
 	# 升级薄演出：结算/死亡收尾后、on_done 返还控制与终局判定前，按 exp.levels 播放。
-	await _present_level_up(attacker, outcome.get(&"exp", {}))
+	await _present_rewards(outcome.exp_unit, outcome, options)
 	# 章回剧情幕：boss 接战（attacker 或 defender 是 boss——被攻击/成为目标/出手
 	# 都算接战）触发 boss_engage_or_turn_<N> 幕；纯表现钩子，结算已由共享
 	# resolver 完成，未装配/已播过为空跳过。
@@ -2403,7 +2405,7 @@ func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, ce
 	for victim in outcome[&"deaths"]:
 		_on_unit_death(victim)
 	# 升级薄演出：死亡收尾后、返还控制与终局判定前，按 exp.levels 播放。
-	await _present_level_up(caster, outcome.get(&"exp", {}))
+	await _present_rewards(caster, outcome, options)
 	mode = Mode.IDLE
 	_check_battle_end()
 	return true
@@ -2456,6 +2458,7 @@ func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> 
 	# 结算（execute+死亡标志+hasActed）走共享 resolver；投掷致死在演出后收尾。
 	for victim in outcome[&"deaths"]:
 		_on_unit_death(victim)
+	await _present_rewards(user, outcome, turn_director.get_action_anim_options(user.id))
 	mode = Mode.IDLE
 	_check_battle_end()
 	return true
@@ -2484,16 +2487,31 @@ func _gain_exp(u: Dictionary, amount: int) -> Dictionary:
 	return info
 
 
+func _present_rewards(unit: Dictionary, outcome: Dictionary, options: Dictionary) -> void:
+	var info: Dictionary = outcome.get(&"exp", {})
+	var gold := BattleActionResolver.dropped_gold(outcome.deaths)
+	if not options.skip:
+		var origins: Array[Vector2] = []
+		var items := {}
+		for victim: Dictionary in outcome.deaths:
+			if victim.get(&"gold_drop", 0) > 0:
+				origins.append(_float_cell_to_screen(victim.position.x, victim.position.y))
+			var drop: Dictionary = victim.get(&"item_drop", {})
+			if not drop.is_empty():
+				items[drop.id] = int(items.get(drop.id, 0)) + int(drop.count)
+		await _level_up.show_rewards(unit, info, gold, origins, items)
+	await _present_level_up(unit, info, options)
+
+
 ## 升级薄演出入口（普攻/技能结算后统一走这里）：exp_info 为 resolver 返回的
 ## 顶层 exp 字典 {amount,gained,levels}；空 levels 不展示，options.skip（敌方/
 ## 托管跳过演出）只发音效不弹窗。await 到弹窗收尾，保证回合状态机不被卡死。
-func _present_level_up(u: Dictionary, exp_info: Dictionary) -> void:
+func _present_level_up(u: Dictionary, exp_info: Dictionary, options: Dictionary) -> void:
 	if exp_info.is_empty():
 		return
 	var levels: Array = exp_info.get(&"levels", [])
 	if levels.is_empty() or _level_up == null or not is_inside_tree():
 		return
-	var options := turn_director.get_action_anim_options(u.id)
 	print("[levelup] unit=%s levels=%d skip=%s" % [
 		String(u.get(&"name", u.id)), levels.size(), str(bool(options.get(&"skip", false)))])
 	await _level_up.play(u, levels, options)

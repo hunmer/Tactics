@@ -12,7 +12,7 @@
 ##     本模块保证「结算 randf → 经验 randf」与 battle.gd 原实现逐次对齐，
 ##     因此同 seed + 同动作序列在游戏内与 CLI 中产生完全相同的结果。
 ##   - 击杀掉落（可选 drop_ctx）只用调用方注入的 RandomNumberGenerator，绝不触碰
-##     全局 randf/randf_range：掉落掷骰与上方契约流完全隔离，无表敌人零随机消费。
+##     全局 randf/randf_range：掉落掷骰与上方契约流完全隔离，无表敌人只消耗自身独立随机流。
 ##
 ## 夹击追击（_apply_pincer，resolve_attack / resolve_skill 共用）：
 ##   - 触发：攻击方武器为物理口径（非 anima/dark/staff）+ 至少一击命中 +
@@ -42,7 +42,7 @@
 ##   - loot：调用方持有的普通数组（battle.gd 挂 chapter.pending_loot），
 ##     形如 [{ id: StringName, count: int }]，同 id 条目 count 累加合并。
 ##   - rolled：单位 id → true 的幂等表；同一敌人重复致死只掷一次，重试不重掷。
-##   - 仅敌方单位参与：单位带非空 drop_table（由 battlefield_loader 严格校验后挂上）
+##   - 敌人掉落金币，无表时另有 5% 掉戒指、15% 掉药剂。单位带非空 drop_table
 ##     且是新死亡时，按表加权掷 1 件（有放回权重归一，恰消耗 1 次 rng.randf()）。
 ##
 ## 注意：不负责战斗结束判定（check_victory 由调用方做）、不负责经验/伤害演出。
@@ -92,14 +92,25 @@ static func resolve_attack(
 	attacker[&"hasActed"] = true
 	if attacker.faction == &"enemy":
 		attacker[&"hasMoved"] = true
-	var exp: Dictionary = { amount = 0, gained = false, levels = [] }
-	if attacker.faction == &"player":
-		if bool(result.defenderDied):
-			exp = gain_exp(attacker, WeaponData.exp_for_kill(int(defender.level)))
-		elif bool(result.attackerHits):
-			exp = gain_exp(attacker, WeaponData.exp_for_hit(int(defender.level), int(attacker.level)))
+	var player := attacker if attacker.faction == &"player" else defender
+	var foe := defender if attacker.faction == &"player" else attacker
+	var amount := 0
+	if player.faction == &"player" and not foe.get(&"reinforcement", false):
+		for impact: Dictionary in result.attack_event.impacts:
+			if impact.source_id != player.id or impact.get(&"pincer", false):
+				continue
+			amount += _strike_exp(player, foe, impact.hit, impact.died)
+		if pincer.died and attacker.faction == &"player":
+			amount += WeaponData.exp_for_kill(foe.level) - WeaponData.exp_for_hit(foe.level, player.level)
+	var exp := gain_exp(player, amount)
 	_settle_drop_loot(deaths, drop_ctx)
-	return { combat = result, deaths = deaths, exp = exp }
+	return { combat = result, deaths = deaths, exp = exp, exp_unit = player }
+
+
+static func _strike_exp(player: Dictionary, foe: Dictionary, hit: bool, killed: bool) -> int:
+	if killed:
+		return WeaponData.exp_for_kill(foe.level)
+	return WeaponData.exp_for_hit(foe.level, player.level) if hit else 1
 
 
 ## 技能结算。与 battle.gd._resolve_skill 的结算部分逐行等价。
@@ -151,12 +162,16 @@ static func resolve_skill(
 	caster[&"hasActed"] = true
 	if caster.faction == &"enemy":
 		caster[&"hasMoved"] = true
-	var exp: Dictionary = { amount = 0, gained = false, levels = [] }
-	var killed: int = deaths.size()
-	if caster.faction == &"player" and killed > 0:
-		exp = gain_exp(caster, WeaponData.exp_for_kill(int(targets[0][&"level"])) * killed)
-	elif caster.faction == &"player" and not (result[&"hits"] as Array).is_empty():
-		exp = gain_exp(caster, WeaponData.exp_for_hit(int(targets[0][&"level"]), int(caster[&"level"])))
+	var amount := 0
+	if caster.faction == &"player":
+		for hit: Dictionary in result.hits:
+			var foe: Dictionary = hit.unit
+			if foe.faction == &"enemy" and not foe.get(&"reinforcement", false):
+				amount += _strike_exp(caster, foe, true, foe.isDead)
+		for miss: Dictionary in result.missed:
+			if miss.unit.faction == &"enemy" and not miss.unit.get(&"reinforcement", false):
+				amount += 1
+	var exp := gain_exp(caster, amount)
 	_settle_drop_loot(deaths, drop_ctx)
 	return { skill = result, deaths = deaths, exp = exp }
 
@@ -237,6 +252,15 @@ static func _apply_pincer(
 	return info
 
 
+## 金币随阵亡单位一起存档和回溯，无需维护第二份余额。
+static func dropped_gold(units: Array) -> int:
+	var total := 0
+	for unit: Dictionary in units:
+		if unit.get(&"faction") == &"enemy" and unit.get(&"isDead", false):
+			total += int(unit.get(&"gold_drop", 0))
+	return total
+
+
 ## 击杀掉落结算（仅 drop_ctx 非空时生效；详见文件头契约）。
 ## 每名「新死亡的带表敌人」恰消耗 1 次 ctx.rng.randf()；无表/重复致死零消耗。
 static func _settle_drop_loot(deaths: Array, drop_ctx: Dictionary) -> void:
@@ -255,8 +279,21 @@ static func _settle_drop_loot(deaths: Array, drop_ctx: Dictionary) -> void:
 		if rolled.has(uid):
 			continue
 		rolled[uid] = true
+		# 按战斗种子和敌人独立掷骰，不改变装备掉落或战斗随机序列。
+		var coins := RandomNumberGenerator.new()
+		coins.seed = hash([rng.seed, String(uid)])
+		victim[&"gold_drop"] = coins.randi_range(10, 30)
 		var table: Array = victim.get(&"drop_table", [])
+		victim.erase(&"item_drop")
 		if table.is_empty():
+			# 无指定表时复用该敌人的独立随机流。自定义项目缺少内置物品时不替换成默认物品。
+			var roll := coins.randi_range(0, 99)
+			if roll >= 20:
+				continue
+			var pool := [&"armorRing", &"powerRing"] if roll < 5 else [&"hpPotion", &"mpPotion"]
+			var id: StringName = pool[coins.randi_range(0, 1)]
+			if ItemData.get_item(id).get(&"id") == id:
+				_record_drop(victim, loot, id, 1)
 			continue
 		# 单次加权掷骰：权重和归一后 randf()×total 落点；表已由 loader 严格校验。
 		var total := 0.0
@@ -272,11 +309,12 @@ static func _settle_drop_loot(deaths: Array, drop_ctx: Dictionary) -> void:
 			if r <= acc:
 				picked = e
 				break
-		_merge_pending_entry(
-			loot,
-			StringName(String((picked as Dictionary).get("id", ""))),
-			int((picked as Dictionary).get("count", 1))
-		)
+		_record_drop(victim, loot, StringName(picked.id), int(picked.get("count", 1)))
+
+
+static func _record_drop(victim: Dictionary, loot: Array, id: StringName, count: int) -> void:
+	victim[&"item_drop"] = {id = id, count = count}
+	_merge_pending_entry(loot, id, count)
 
 
 ## 掉落条目并入 pending 数组：同 id count 累加，保持首现顺序（纯数组/字典，可编码）。
@@ -294,7 +332,7 @@ static func _merge_pending_entry(loot: Array, item_id: StringName, count: int) -
 ## 经验/升级结算（battle.gd._gain_exp 逐行等价，去掉演出）。
 ## 返回 { amount, gained, levels: [{ level:int, gains: { statKey: {from,to} } }] }。
 static func gain_exp(u: Dictionary, amount: int) -> Dictionary:
-	if bool(u.get(&"isDead", false)):
+	if amount <= 0 or bool(u.get(&"isDead", false)) or u.get(&"reinforcement", false):
 		return { amount = 0, gained = false, levels = [] }
 	u[&"exp"] = int(u[&"exp"]) + amount
 	var levels: Array = []

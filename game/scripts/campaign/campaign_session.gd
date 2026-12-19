@@ -1339,6 +1339,8 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 	var level_ups: Array = _diff_level_ups(_attempt.snapshot.roster, imported.roster_new)
 	var first_clear: bool = not _state.completed_levels.has(level_id)
 	var rewards := _difficulty_rewards(level_id, first_clear)
+	var kill_gold := BattleActionResolver.dropped_gold(chapter.get("enemyUnits", []))
+	rewards.gold = int(rewards.gold) + kill_gold
 	var gold_before := int(_state.gold)
 	var inventory_new: Array = _state.inventory.duplicate(true)
 	for inst: Variant in imported.recovered:
@@ -1398,6 +1400,7 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 		"first_clear": first_clear,
 		"gold": gold_awarded,
 		"gold_awarded": gold_awarded,
+		"kill_gold": kill_gold,
 		"items": items_awarded,
 		"items_awarded": items_awarded,
 		"loot": loot_award,

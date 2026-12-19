@@ -47,6 +47,7 @@ func _run() -> void:
 	_test_repeat_death_no_redrop()
 	_test_same_id_merge()
 	_test_independent_rng()
+	_test_default_drops()
 	_test_death_categories()
 	_test_runner_inline_drop()
 	_test_campaign_win_drops()
@@ -313,6 +314,21 @@ func _probe_run(chapter: Dictionary, victim: Dictionary, use_ctx: bool) -> float
 	return randf()
 
 
+func _test_default_drops() -> void:
+	var seen := {}
+	for n in 256:
+		var victim := {id = &"foe", faction = &"enemy", isDead = true}
+		var ctx := _mk_ctx(n, [])
+		Resolver._settle_drop_loot([victim], ctx)
+		Resolver._settle_drop_loot([victim], ctx)
+		if not victim.has("item_drop"):
+			seen[&"none"] = true
+			continue
+		seen[victim.item_drop.id] = true
+		_expect(ctx.loot.size() == 1 and ctx.loot[0].count == 1, "重复结算不重复入库")
+	_expect(seen.has_all([&"none", &"armorRing", &"powerRing", &"hpPotion", &"mpPotion"]), "默认掉落覆盖戒指、药水和空结果")
+
+
 func _test_independent_rng() -> void:
 	var pu := _plains_units()
 	if pu.is_empty():
@@ -487,10 +503,16 @@ func _test_campaign_win_drops() -> void:
 	if (outcome[&"deaths"] as Array).is_empty():
 		failures.append("seed 606 campaign 击杀未致死（前提破坏）")
 		return
+	var ring := {id = &"test_ring", faction = &"enemy", isDead = true,
+		drop_table = [{id = &"armorRing", count = 1, weight = 1}]}
+	Resolver._settle_drop_loot([ring], ctx)
 	var receipt := session.settle_battle(token, &"win", chapter)
 	if not bool(receipt.get("ok", false)):
 		failures.append("结算失败：%s" % str(receipt.get("error", "")))
 		return
+	var coins := int(victim.get("gold_drop", 0))
+	_expect(coins >= 10 and coins <= 30 and receipt.kill_gold == coins, "击杀金币汇入收据")
+	_expect(session.get_profile().gold == receipt.gold_before + session._difficulty_rewards("plains_skirmish", true).gold + coins, "金币与首通奖励一同入账")
 	# 期望 = 关卡表掷出（roll_loot 同 seed 对拍）+ 击杀掉落，按 W2 合并语义（同 id 累加、首现序）
 	var expect_rng := RandomNumberGenerator.new()
 	expect_rng.seed = 42
@@ -530,6 +552,7 @@ func _test_campaign_win_drops() -> void:
 		failures.append("重载失败：%s" % str(loaded.get("error", "")))
 		return
 	var inv_reload: Array = reload.get_profile().get("inventory", [])
+	_expect(inv_reload.any(func(entry): return entry.id == &"armorRing" and entry.uses == 1), "装备掉落胜利入库并可重载")
 	var want_hp := 0
 	for e in merged:
 		if String(e["id"]) == "hpPotion":

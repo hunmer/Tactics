@@ -189,6 +189,18 @@ func _run_head_badges() -> void:
 	root.add_child(board)
 	await process_frame
 	await process_frame
+	var reinforcement := _make_unit(&"reinforcement")
+	reinforcement.faction = &"enemy"
+	reinforcement.reinforcement = true
+	var enemy := UnitSprite3D.new()
+	root.add_child(enemy)
+	enemy.setup(reinforcement, board)
+	enemy.update_state()
+	var mark := enemy._hp_bar.get_node_or_null("ReinforcementMark") as Label3D
+	_expect(mark != null and mark.text == "援" and mark.is_visible_in_tree(), "援军血条附带标识")
+	enemy.set_persistent_bar_visible(false)
+	_expect(not mark.is_visible_in_tree(), "援军标识随血条隐藏")
+	enemy.queue_free()
 	var u := _make_unit(&"badge_unit")
 	var sprite := UnitSprite3D.new()
 	root.add_child(sprite)

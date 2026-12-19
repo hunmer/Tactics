@@ -151,11 +151,18 @@ func _test_spawner_timing() -> void:
 	for u in (ch["enemyUnits"] as Array):
 		grid.place_unit(u, (u[&"position"] as Vector2i).x, (u[&"position"] as Vector2i).y)
 	var tm := TurnManager.new((ch["playerUnits"] as Array) + (ch["enemyUnits"] as Array))
+	var optional: Dictionary = d.duplicate(true)
+	optional.reinforcements[0].chance = 0
+	var skipped: Dictionary = Loader.load_battlefield_inline(optional).chapter
+	_expect(Spawner.spawn_due(skipped, grid, tm, 2).is_empty() and skipped.reinforcements.size() == 1, "概率 0 波次不出场且消费")
+	optional.reinforcements[0].chance = 1.5
+	_expect(not Loader.load_battlefield_inline(optional).ok, "拒绝越界出场概率")
 	# 第 1 轮：无到点波次
 	var s1: Array = Spawner.spawn_due(ch, grid, tm, 1)
 	_expect(s1.is_empty() and (ch["reinforcements"] as Array).size() == 2, "第 1 轮无刷入（两波仍在）")
 	# 第 2 轮：波次 0 刷入
 	var s2: Array = Spawner.spawn_due(ch, grid, tm, 2)
+	_expect(s2.size() == 1 and s2[0].reinforcement, "刷入敌军带援军标记")
 	_expect(s2.size() == 1 and String((s2[0] as Dictionary)[&"id"]) == "u_r0_0", "第 2 轮刷入 u_r0_0")
 	_expect((ch["enemyUnits"] as Array).size() == 2, "刷入后 enemyUnits=2")
 	_expect((tm.units as Array).size() == 3, "刷入后 turn.units=3")

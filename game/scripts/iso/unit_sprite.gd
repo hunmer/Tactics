@@ -292,6 +292,20 @@ func _build_visual() -> void:
 	_hp_bar.no_depth_test = true
 	_hp_bar.render_priority = 2
 	add_child(_hp_bar)
+	if unit.get(&"reinforcement", false):
+		var mark := Label3D.new()
+		mark.name = "ReinforcementMark"
+		mark.text = "援"
+		mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		mark.no_depth_test = true
+		mark.render_priority = 3
+		mark.pixel_size = _hp_bar.pixel_size
+		mark.offset = _hp_bar.offset + Vector2(-16, 0)
+		mark.font_size = 11
+		mark.outline_size = 4
+		mark.outline_modulate = Color("501e10")
+		mark.modulate = Color("ffda76")
+		_hp_bar.add_child(mark)
 	_name_label = Label3D.new()
 	_name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_name_label.no_depth_test = false

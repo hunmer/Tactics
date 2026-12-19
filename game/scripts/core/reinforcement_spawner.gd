@@ -35,6 +35,9 @@ static func spawn_due(chapter: Dictionary, grid: GridSystem, turn: TurnManager, 
 		if wave_turn > turn_number:
 			remaining.append(w)
 			continue
+		var chance := float(w.get(&"chance", 1.0))
+		if chance <= 0.0 or (chance < 1.0 and randf() >= chance):
+			continue
 		for u in ((w as Dictionary).get(&"units", []) as Array):
 			var unit: Dictionary = u
 			var pos: Vector2i = unit[&"position"]
@@ -45,6 +48,7 @@ static func spawn_due(chapter: Dictionary, grid: GridSystem, turn: TurnManager, 
 				continue
 			if spot != pos:
 				unit[&"position"] = spot
+			unit[&"reinforcement"] = true
 			grid.place_unit(unit, spot.x, spot.y)
 			# 入场朝向：面向最近敌方（place_unit 的 face_move 对「出生即落位」零位移不设朝向）。
 			FacingRules.orient_toward_nearest_enemy(unit, grid.units.values())
@@ -60,6 +64,8 @@ static func spawn_due(chapter: Dictionary, grid: GridSystem, turn: TurnManager, 
 static func pending_units(chapter: Dictionary) -> Array:
 	var out: Array = []
 	for w in (chapter.get("reinforcements", []) as Array):
+		if float(w.get(&"chance", 1.0)) <= 0.0:
+			continue
 		for u in ((w as Dictionary).get(&"units", []) as Array):
 			out.append(u)
 	return out

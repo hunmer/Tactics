@@ -54,6 +54,7 @@ const _TITLE_FONT_SIZE: int = ComponentThemeScript.FONT_BODY + ComponentThemeScr
 ## 正文字号 14 = FONT_CAPTION(12) + SPACE_XS/2（辅助上沿，中间档 token 换算）。
 const _BODY_FONT_SIZE: int = ComponentThemeScript.FONT_CAPTION + ComponentThemeScript.SPACE_XS / 2
 
+var _phase_label: Label
 var _generation := 0
 var _active := false
 var _center: CenterContainer = null
@@ -255,3 +256,139 @@ static func gain_lines(levels: Array) -> Array[String]:
 		else:
 			lines.append_array(stat_lines)
 	return lines
+
+
+## 非阻塞回合提示。快速切换相位时立即撤下上一条。
+func show_phase(player: bool, turn_number: int) -> void:
+	if is_instance_valid(_phase_label):
+		_phase_label.hide()
+		_phase_label.queue_free()
+	var tint := Color("164f73") if player else Color("8a3039")
+	_phase_label = _strip("PhaseBanner", tint, 0.34, 72)
+	_phase_label.text = "第 %d 轮    ·    %s回合开始" % [turn_number, "我方" if player else "敌方"]
+	_phase_label.add_theme_font_size_override("font_size", 26)
+	var tween := _phase_label.create_tween()
+	tween.tween_property(_phase_label, "modulate:a", 1.0, 0.14).from(0.0)
+	tween.tween_interval(0.72)
+	tween.tween_property(_phase_label, "modulate:a", 0.0, 0.24)
+	tween.tween_callback(_phase_label.queue_free)
+
+
+func _strip(node_name: String, tint: Color, center_y: float, height: float) -> Label:
+	var strip := Label.new()
+	strip.name = node_name
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	strip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	strip.add_theme_color_override("font_color", Color.WHITE)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(tint, 0.92)
+	style.border_color = tint.lightened(0.48)
+	style.border_width_top = 2
+	style.border_width_bottom = 2
+	strip.add_theme_stylebox_override("normal", style)
+	add_child(strip)
+	strip.anchor_right = 1.0
+	strip.anchor_top = center_y
+	strip.anchor_bottom = center_y
+	strip.offset_left = 0
+	strip.offset_right = 0
+	strip.offset_top = -height / 2
+	strip.offset_bottom = height / 2
+	return strip
+
+
+## 从倒下单位的投影点飞向奖励栏。所有轨迹只用局部坐标，不消耗战斗随机数。
+func _fly_coins(strip: Label, origins: Array[Vector2], target: Vector2) -> void:
+	var face := StyleBoxFlat.new()
+	face.bg_color = Color("f3a522")
+	face.border_color = Color("fff195")
+	face.set_border_width_all(2)
+	face.set_corner_radius_all(9)
+	face.shadow_color = Color("6b3718")
+	face.shadow_size = 2
+	for origin in origins:
+		for i in 3:
+			var coin := Panel.new()
+			coin.name = "FlyingCoin"
+			coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			coin.size = Vector2(16, 16)
+			coin.pivot_offset = coin.size / 2
+			coin.add_theme_stylebox_override("panel", face)
+			strip.add_child(coin)
+			var start := origin - strip.position - coin.pivot_offset
+			var finish := target - coin.pivot_offset
+			var peak := start.lerp(finish, 0.4) + Vector2((i - 1) * 45, -100)
+			coin.position = start
+			var flight := coin.create_tween()
+			flight.tween_interval(0.06 * i)
+			flight.tween_method(func(t: float) -> void:
+				coin.position = start.lerp(peak, t).lerp(peak.lerp(finish, t), t)
+				coin.scale = Vector2(0.25 + 0.75 * absf(cos(t * TAU)), 1.0)
+			, 0.0, 1.0, 0.48)
+			flight.tween_callback(coin.queue_free)
+
+
+## 单次交战合并展示，跨级时先填满旧等级再从零推进。
+func show_rewards(unit: Dictionary, info: Dictionary, gold: int,
+		origins: Array[Vector2] = [], items: Dictionary = {}) -> void:
+	var amount := int(info.get("amount", 0))
+	if amount <= 0 and gold <= 0:
+		return
+	var height := 76 if items.is_empty() else 122
+	var strip := _strip("CombatRewards", Color("14273c"), 0.72, height)
+	strip.add_theme_font_size_override("font_size", _TITLE_FONT_SIZE)
+	if gold > 0:
+		var coins := Label.new()
+		coins.name = "GoldReward"
+		coins.text = "金币 +%d" % gold
+		coins.add_theme_color_override("font_color", Color("ffda76"))
+		coins.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		strip.add_child(coins)
+		coins.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+		coins.position.y = 5 if amount > 0 else height * 0.5 - 14
+		_fly_coins(strip, origins, coins.position + coins.size * 0.5)
+	if not items.is_empty():
+		var lines := PackedStringArray()
+		for id in items:
+			var item := ItemData.get_item(id)
+			lines.append("%s · %s ×%d" % ["装备" if item.type == &"equip" else "道具", item.name, items[id]])
+		var loot := Label.new()
+		loot.name = "ItemRewards"
+		loot.text = "    ".join(lines)
+		loot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		loot.add_theme_color_override("font_color", Color("a2e4ff"))
+		strip.add_child(loot)
+		loot.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		loot.position.y -= 6
+	var tween := strip.create_tween()
+	tween.tween_property(strip, "modulate:a", 1.0, 0.1).from(0.0)
+	if amount > 0:
+		var bar := ProgressBar.new()
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.show_percentage = false
+		bar.anchor_left = 0.32
+		bar.anchor_right = 0.68
+		bar.offset_top = height * 0.5 + 17
+		bar.offset_bottom = bar.offset_top + 8
+		var fill := StyleBoxFlat.new()
+		fill.bg_color = Color("74e9ca")
+		bar.add_theme_stylebox_override("fill", fill)
+		strip.add_child(bar)
+		var start_level := int(unit.level) - (info.levels as Array).size()
+		var start_exp := int(unit.exp) - amount
+		for lv in range(start_level, int(unit.level)):
+			start_exp += WeaponData.exp_to_next(lv)
+		for lv in range(start_level, int(unit.level) + 1):
+			var cap := WeaponData.exp_to_next(lv)
+			var target := int(unit.exp) if lv == int(unit.level) else cap
+			var line := "%s   Lv.%d     经验 +%d     %d / %d" % [
+				unit.name, lv, amount, target, cap]
+			tween.tween_property(strip, "text", line.strip_edges(), 0.0)
+			tween.tween_property(bar, "max_value", float(cap), 0.0)
+			tween.tween_property(bar, "value", float(target), 0.38).from(float(start_exp))
+			start_exp = 0
+	tween.tween_interval(1.1 if not items.is_empty() else (0.48 if amount > 0 else 0.8))
+	tween.tween_property(strip, "modulate:a", 0.0, 0.15)
+	await tween.finished
+	strip.queue_free()

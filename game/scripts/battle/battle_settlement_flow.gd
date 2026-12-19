@@ -106,18 +106,19 @@ func present_result(result: StringName) -> void:
 	_campaign_result = result
 	if not _campaign_token.is_empty():
 		settle(result)
+	var loot: Array = _campaign_receipt.get("loot", []) if not _campaign_token.is_empty() else _chapter.get("loot", []).duplicate()
+	var gold := int(_chapter.get("gold", 0))
+	if result == &"win" and _campaign_token.is_empty():
+		gold += BattleActionResolver.dropped_gold(_chapter.get("enemyUnits", []))
+		for entry: Dictionary in _chapter.get("pending_loot", []):
+			loot.append({name = ItemData.get_item(entry.id).name, count = entry.count})
 	var data := {
 		# campaign 模式严格只信 receipt（战场掉落字段名固定为 loot，固定通关
 		# 奖励 items/items_awarded 由 Hub 收据展示，两处分行不合并）；W2 落地
 		# 前 receipt 无 loot 键 → 空数组 → 演出省略掉落行，不虚构奖励。
-		# 非 campaign（世界战斗）保持 chapter 顶层 loot 原数据来源不变。
-		"loot": (
-			_campaign_receipt.get("loot", [])
-			if not _campaign_token.is_empty()
-			else _chapter.get("loot", [])
-		),
+		"loot": loot,
 		"exp": int(_chapter.get("exp", 0)),
-		"gold": int(_campaign_receipt.get("gold", _chapter.get("gold", 0))),
+		"gold": int(_campaign_receipt.get("gold", gold)),
 		"chapter_end": bool(_chapter.get("chapterEnd", false)),
 		"chapter_title": String(_chapter.get("title", "")),
 		"return_hint": "重新开始" if _standalone_debug else (
