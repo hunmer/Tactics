@@ -22,6 +22,7 @@ export interface BuildingView extends CanvasBuildingFootprint {
 export interface Map3DViewProps {
   grid: string[][]
   blockLayout: { default_z?: number; cells?: Array<{ x: number; y: number; z: number }> } | undefined
+  animals?: readonly import("../animals").MapAnimal[]
   torches?: readonly MapTorch[]
   tileOverrides: ReadonlyMap<string, string>
   quadrant: 0 | 1 | 2 | 3

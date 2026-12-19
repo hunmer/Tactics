@@ -104,18 +104,13 @@ func _test_standoff() -> void:
 		var finishes := [0]
 		presentation.standoff_started.connect(func(): starts[0] += 1)
 		presentation.standoff_finished.connect(func(): finishes[0] += 1)
-		# quarter=0 验证 B2 取景；其余角度关闭取景，等价 B1 只借屏幕方向。
+		# quarter=0 验证 B2 取景；其余角度仅执行原地淡入。
 		presentation.play_standoff(sprites, camera, quarter == 0)
 		_expect(starts == [1], "角度 %d 对峙开始信号一次" % (quarter * 90))
-		var right := camera.global_basis.x.normalized()
-		var up := camera.global_basis.y.normalized()
-		var player_expected := (-right * 4.8 - up * 2.4).normalized()
-		var enemy_expected := (right * 4.8 + up * 2.4).normalized()
-		var player_offset := (player.global_position - player_position).normalized()
-		var enemy_offset := (enemy.global_position - enemy_position).normalized()
-		_expect(player_offset.dot(player_expected) > 0.999, "角度 %d 我方未沿屏幕左下入场" % (quarter * 90))
-		_expect(enemy_offset.dot(enemy_expected) > 0.999, "角度 %d 敌方未沿屏幕右上入场" % (quarter * 90))
-		await presentation.standoff_finished
+		while presentation.is_playing():
+			_expect(player.global_position.is_equal_approx(player_position), "我方开场始终位于登场格")
+			_expect(enemy.global_position.is_equal_approx(enemy_position), "敌方开场始终位于登场格")
+			await process_frame
 		_expect(finishes == [1], "角度 %d 对峙完成信号一次" % (quarter * 90))
 		_expect(player.global_position.is_equal_approx(player_position), "我方显示位置精确恢复")
 		_expect(enemy.global_position.is_equal_approx(enemy_position), "敌方显示位置精确恢复")

@@ -20,6 +20,7 @@ import { PresetPanel, type PresetPanelProps } from "./PresetPanel"
 import { RegionPanel } from "./RegionPanel"
 import type { RegionResize } from "./regionResize"
 import { ReplacePanel, type ReplaceSlot } from "./ReplacePanel"
+import { readAnimals, setAnimal, type Species } from "./animals"
 import { UnitsPanel } from "./UnitsPanel"
 import { SelectedPanel, type SelectedMapItem } from "./SelectedPanel"
 import type { ApplyEdit } from "./useMapEditor"
@@ -41,6 +42,8 @@ export interface MapEditorPanelsProps {
   selectedMapItem: SelectedMapItem | null
   grid: string[][]
   onSelectUnit: (unit: UnitView) => void
+  animalBrush: Species | null
+  onAnimalBrush: (id: Species | null) => void
   onAddCharacter: () => void
   placeSide: UnitSide
   onPlaceSideChange: (side: UnitSide) => void
@@ -224,7 +227,11 @@ export function MapEditorPanels(props: MapEditorPanelsProps) {
         portraits={portraits}
         assets={assets}
         selection={selection}
-        onSelectUnit={onSelectUnit}
+        onSelectUnit={unit => { if (props.animalBrush) props.onAnimalBrush(null); onSelectUnit(unit) }}
+        animals={readAnimals(document)}
+        animalBrush={props.animalBrush}
+        onAnimalBrush={props.onAnimalBrush}
+        onRemoveAnimal={({ x, y }) => applyEdit("删除动物", doc => setAnimal(doc, x, y, null))}
         onAddCharacter={onAddCharacter}
         onEditUnitMeta={(side, index, meta) =>
           applyEdit("编辑单位属性", (doc) => setUnitMeta(doc, side, index, meta))

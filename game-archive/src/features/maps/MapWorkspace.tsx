@@ -41,7 +41,10 @@ import { defaultProfessionId } from "./professions"
 import { useMapEditor, type ApplyEdit } from "./useMapEditor"
 import { useStudioRouter } from "@/router/studioRouter"
 import { buildingOccupiedCells } from "../../../shared/battlefield.mjs"
-import { TOOLS, canvasCells, isTypingTarget } from "./workspaceTools"
+import { isBlockCellEmpty } from "../../../shared/battlefield.mjs"
+import { terrainMeta } from "./terrain"
+import { isFish, readAnimals, setAnimal, type Species } from "./animals"
+import { TOOLS, buildingAtCell, canvasCells, isTypingTarget } from "./workspaceTools"
 import { useAssetLibrary } from "./useAssetLibrary"
 import { useAssetPlacement } from "./useAssetPlacement"
 import { useTerrainPalette } from "./useTerrainPalette"
@@ -94,6 +97,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
   const mapId = editor.record?.id
 
   // —— 工具与吸管模式 ——
+  const [animal, setAnimalBrush] = useState<Species>("dog")
   const [selectedTool, setSelectedTool] = useState<Exclude<EditorTool, "pick">>("select")
   const [picking, setPicking] = useState<"brush" | ReplaceSlot | null>(null)
   const tool = picking ? "pick" : selectedTool
@@ -304,6 +308,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
   const previewProjections = useDocumentProjections(rotatedView?.document ?? null)
   const canvasProjections = rotatedView ? previewProjections : projections
   const canvasDocument = rotatedView?.document ?? document
+  const canvasAnimals = useMemo(() => readAnimals(canvasDocument), [canvasDocument])
   const canvasTorches = useMemo(() => readMapTorches(canvasDocument), [canvasDocument])
   const { sceneBuildings, sceneProps, sceneAssetSources } = useSceneLayers({
     projectId: project.id,
@@ -483,12 +488,24 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
       return
     }
     if (rotationActive) return
+    if (tool === "animal" && !seizePicking && !pasteArmed) {
+      const terrain = inspectGrid[y]?.[x]
+      if (isBlockCellEmpty(blockLayout, x, y) || buildingAtCell(sceneBuildings, x, y)
+        || units.some(u => u.x === x && u.y === y)) {
+        notify("info", "请选择没有建筑和单位的地格。")
+      } else if (isFish(animal) ? terrain !== "water" : !terrainMeta(terrain)?.standable) {
+        notify("info", isFish(animal) ? "鱼只能摆放在水域。" : "请选择可通行的陆地。")
+      } else {
+        applyEdit("摆放动物", doc => setAnimal(doc, x, y, animal))
+      }
+      return
+    }
     if (tool === "select" && !movementActive && !seizePicking && !pasteArmed) {
       const unitAtCell = units.some((unit) => unit.x === x && unit.y === y)
       setSelectedMapItem(selection || unitAtCell ? null : { kind: "cell", x, y })
     }
     activateCell(x, y, fromKeyboard)
-  }, [pendingShape, inspectGrid, blockLayout, notify, cancelShapePlacement, applyShapePresetAt, activateCell, rotationActive, movementActive, pasteArmed, seizePicking, selection, tool, units])
+  }, [pendingShape, inspectGrid, blockLayout, notify, cancelShapePlacement, applyShapePresetAt, activateCell, rotationActive, movementActive, pasteArmed, seizePicking, selection, tool, units, animal, applyEdit, sceneBuildings])
 
   const applyBatchCommands = useCallback(
     (commands: BatchCommand[], label: string) => {
@@ -774,9 +791,10 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
 
   // Esc 优先退出吸管，保留当前选区以便继续替换。
   useEffect(() => {
-    if (!pendingShape && !picking && !seizePicking && !selection && !pasteArmed && !regionRect && !selectedScenery && !selectedBuildingIds) return
+    if (tool !== "animal" && !pendingShape && !picking && !seizePicking && !selection && !pasteArmed && !regionRect && !selectedScenery && !selectedBuildingIds) return
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape" && !event.defaultPrevented && !isTypingTarget(event.target)) {
+        if (tool === "animal") setTool("select")
         if (pendingShape) {
           cancelShapePlacement()
           return
@@ -798,7 +816,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [pendingShape, cancelShapePlacement, picking, seizePicking, selection, pasteArmed, regionRect, rotationActive, selectedScenery, selectedBuildingIds, clearRotation])
+  }, [pendingShape, cancelShapePlacement, picking, seizePicking, selection, pasteArmed, regionRect, rotationActive, selectedScenery, selectedBuildingIds, clearRotation, tool, setTool])
 
   const clearRegionSelection = useCallback(() => {
     setRegionRect(null)
@@ -1013,6 +1031,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
                       ((current + (direction === "clockwise" ? 1 : 3)) % 4) as 0 | 1 | 2 | 3,
                     )
                   }}
+                  animals={canvasAnimals}
                   units={canvasProjections.units}
                   portraits={portraits}
                   pickPortraits={!pendingShape && tool === "select" && !seizePicking && !pasteArmed}
@@ -1062,6 +1081,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
                 <MapGridView
                   grid={rotatedView?.grid ?? inspect.grid}
                   blockLayout={canvasProjections.blockLayout}
+                  animals={canvasAnimals}
                   units={canvasProjections.units}
                   portraits={portraits}
                   selection={selection}
@@ -1140,6 +1160,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
             </>
           }
           onTabChange={(tab) => {
+            if (tool === "animal" && tab !== "units") setTool("select")
             setEditorTab(tab)
             if (tab !== "region") {
               clearRotation()
@@ -1150,6 +1171,18 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
           units={units}
           portraits={portraits}
           selection={selection}
+          animalBrush={tool === "animal" ? animal : null}
+          onAnimalBrush={id => {
+            if (id) {
+              setAnimalBrush(id)
+              setSelection(null)
+              setPasteArmed(false)
+              setSeizePicking(false)
+              cancelShapePlacement()
+              clearRotation()
+            }
+            setTool(id ? "animal" : "select")
+          }}
           onAddCharacter={() => {
             setEditorTab("asset")
             placement.setAssetKind("character")

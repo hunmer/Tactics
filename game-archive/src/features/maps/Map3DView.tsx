@@ -10,7 +10,8 @@
 
 import { useEffect, useMemo, useRef } from "react"
 import { canvasCells } from "./workspaceTools"
-import { Box3, Matrix4, Mesh, Vector3 } from "three"
+import { animalFrame } from "./animals"
+import { Sprite, SpriteMaterial, TextureLoader, NearestFilter, SRGBColorSpace, Box3, Matrix4, Mesh, Vector3 } from "three"
 import { Map3DCoordinateLayer } from "./map3d/Map3DCoordinateLayer"
 import { Map3DRegionHandles } from "./map3d/Map3DRegionHandles"
 import { Map3DStatusBar } from "./map3d/Map3DStatusBar"
@@ -26,7 +27,7 @@ import { useMap3DTerrain, useMap3DTerrainState } from "./map3d/useMap3DTerrain"
 export function Map3DView({
   grid,
   blockLayout,
-  torches,
+  animals, torches,
   tileOverrides,
   quadrant,
   showCoordinates = false,
@@ -117,6 +118,41 @@ export function Map3DView({
     world.add(markers.group)
     return markers.dispose
   }, [torches, hasGrid, cols, rows, grid, blockLayout, surfaceTop, topListRef])
+  useEffect(() => {
+    const world = bundleRef.current?.world
+    if (!world || !hasGrid || !animals?.length) return
+    const loader = new TextureLoader()
+    const materials = new Map<string, SpriteMaterial>()
+    const sprites: Sprite[] = []
+    for (const { x, y, species } of animals) {
+      if (x < 0 || x >= cols || y < 0 || y >= rows) continue
+      const top = topListRef.current[y * cols + x]
+      if (!Number.isFinite(top)) continue
+      let material = materials.get(species)
+      if (!material) {
+        const frame = animalFrame(species)
+        const map = loader.load(frame.src)
+        map.colorSpace = SRGBColorSpace
+        map.magFilter = NearestFilter
+        map.repeat.set(1 / frame.cols, 1 / frame.rows)
+        map.offset.y = 1 - 1 / frame.rows
+        material = new SpriteMaterial({ map, alphaTest: 0.1 })
+        materials.set(species, material)
+      }
+      const sprite = new Sprite(material)
+      sprite.position.set(x + 0.5 - cols / 2, top + 0.32, y + 0.5 - rows / 2)
+      sprite.scale.setScalar(0.85)
+      world.add(sprite)
+      sprites.push(sprite)
+    }
+    return () => {
+      for (const sprite of sprites) sprite.removeFromParent()
+      for (const material of materials.values()) {
+        material.map?.dispose()
+        material.dispose()
+      }
+    }
+  }, [animals, hasGrid, cols, rows, grid, blockLayout, surfaceTop, topListRef])
   useMap3DShapePresetPreview(bundleRef, topListRef, {
     ...dimensions, grid, blockLayout, hovered, shapePresetPreview,
   })

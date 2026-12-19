@@ -278,6 +278,16 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 					or (codepoint >= 97 and codepoint <= 122) or character in ["-", "_"]):
 				return { "ok": false, "error": "bgm 只能包含字母、数字、下划线或短横线" }
 		chapter["bgm"] = d.bgm
+	if d.get("animals") is Array:
+		var animals: Array = []
+		for animal in d.animals:
+			if not animal is Dictionary or not animal.get("species") is String:
+				continue
+			if not _is_json_int(animal.get("x")) or not _is_json_int(animal.get("y")):
+				continue
+			if animal.x >= 0 and animal.x < width and animal.y >= 0 and animal.y < height:
+				animals.append({"species": animal.species, "x": int(animal.x), "y": int(animal.y)})
+		chapter["animals"] = animals
 	var torches := _parse_torches(d.get("torches", []), width, height)
 	if not torches.is_empty():
 		chapter["torches"] = torches

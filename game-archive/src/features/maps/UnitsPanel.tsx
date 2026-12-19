@@ -1,6 +1,7 @@
 import { conditionLabels, elementLabels } from "../../../shared/battle_skill.mjs"
 import { difficulties, type Difficulty } from "./unitDifficulty"
 import { useEffect, useState } from "react"
+import { animalIcon, animalNames, isFish, type MapAnimal, type Species } from "./animals"
 import { cn } from "@/lib/utils"
 import { sideLabel, unitLabel } from "./documentView"
 import type { UnitSide, UnitView } from "./types"
@@ -36,6 +37,10 @@ interface UnitsPanelProps {
   assets: AssetLibraryEntry[]
   selection: { side: UnitSide; index: number } | null
   onSelectUnit: (unit: UnitView) => void
+  animals: MapAnimal[]
+  animalBrush: Species | null
+  onAnimalBrush: (id: Species | null) => void
+  onRemoveAnimal: (animal: MapAnimal) => void
   onAddCharacter: () => void
   onEditUnitMeta: (side: UnitSide, index: number, meta: UnitMetaInput) => void
   onRemoveUnit: (side: UnitSide, index: number) => void
@@ -51,6 +56,7 @@ export function UnitsPanel({
   assets,
   selection,
   onSelectUnit,
+  animals, animalBrush, onAnimalBrush, onRemoveAnimal,
   onAddCharacter,
   onEditUnitMeta,
   onRemoveUnit,
@@ -92,6 +98,31 @@ export function UnitsPanel({
       >
         添加角色
       </button>
+
+      <details className="mt-3 rounded-md border p-2 text-xs" onToggle={e => {
+        if (!e.currentTarget.open && animalBrush) onAnimalBrush(null)
+      }}>
+        <summary className="cursor-pointer font-medium">摆放动物（{animals.length}）</summary>
+        <div className="my-2 grid grid-cols-4 gap-1">
+          {(Object.keys(animalNames) as Species[]).map(id => (
+            <button type="button" key={id} aria-pressed={animalBrush === id}
+              className="rounded border py-1 hover:bg-accent aria-pressed:border-primary aria-pressed:bg-accent"
+              onClick={() => onAnimalBrush(animalBrush === id ? null : id)}>
+              <span className="mx-auto block size-8" style={animalIcon(id)} />
+              {animalNames[id]}
+            </button>
+          ))}
+        </div>
+        <p className="text-muted-foreground">{animalBrush
+          ? `点击${isFish(animalBrush) ? "水域" : "陆地"}摆放${animalNames[animalBrush]}，同格替换，Esc 退出。`
+          : "选择动物后点击地图摆放。动物会随机移动，不参与战斗。"}</p>
+        <ul className="mt-1 max-h-36 overflow-y-auto">
+          {animals.map(a => <li key={a.x + "," + a.y} className="flex justify-between py-1">
+            {animalNames[a.species]}（{a.x}, {a.y}）
+            <button type="button" className="text-destructive" onClick={() => onRemoveAnimal(a)}>删除</button>
+          </li>)}
+        </ul>
+      </details>
 
       {selectedUnit && (
         <div className="mt-3 grid gap-2 rounded-md border bg-accent/40 px-3 py-2.5 text-xs text-accent-foreground">

@@ -737,6 +737,13 @@ func _setup_b2_render() -> void:
 	renderer.setup(grid)
 	renderer.atmosphere.set_weather(chapter.get("weather", "clear"))
 	renderer.set_torch_blocks(chapter.get("torches", []))
+	var animal_cells := {}
+	for entry: Dictionary in chapter.get("animals", []):
+		var animal := preload("res://scripts/iso/map_animal.gd").new()
+		if animal.setup(entry.species, Vector2i(entry.x, entry.y), renderer, animal_cells):
+			board.add_child(animal)
+		else:
+			animal.free()
 	if chapter.has("time_of_day"):
 		_lighting_progress = float(chapter["time_of_day"]) / 24.0
 	set_lighting_cycle_progress(_lighting_progress)

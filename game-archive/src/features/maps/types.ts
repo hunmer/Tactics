@@ -92,6 +92,7 @@ export type EditorTool =
   | "pick"
   | "height-raise"
   | "height-lower"
+  | "animal"
   | "asset"
   | "erase"
   | "move"

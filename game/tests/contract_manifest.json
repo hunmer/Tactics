@@ -24,7 +24,7 @@
    "battle-anim": 1,
    "battle-logic": 22,
   "presentation": 2,
-  "battle-3d-editor": 8,
+  "battle-3d-editor": 9,
   "battle-automation": 2,
   "battle-presentation": 11,
    "battle-persistence": 3,
@@ -665,6 +665,16 @@
    "parallel_safe": true,
    "fast_flag_safe": false,
    "evidence": "战场风场、植被批次、光照和沉浸镜头异步恢复"
+  },
+  {
+   "name": "map_animal",
+   "path": "tests/map_animal_contract.gd",
+   "group": "battle-3d-editor",
+   "tags": ["render"],
+   "known_status": "pass",
+   "parallel_safe": true,
+   "fast_flag_safe": true,
+   "evidence": "地图动物加载、动画帧和水陆移动，手动推进时间。"
   },
   {
    "name": "battlefield_render",

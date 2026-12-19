@@ -198,6 +198,9 @@ export function resizeCanvas(document, plan, options = {}) {
 	for (const side of SIDES) {
 		if (Array.isArray(shifted[side])) shifted[side] = shiftPointList(shifted[side], dx, dy)
 	}
+	if (Array.isArray(shifted.animals)) {
+		shifted.animals = shiftPointList(shifted.animals, dx, dy).filter(a => a?.x < width && a?.y < height)
+	}
 	if (Array.isArray(shifted.props)) shifted.props = shiftPointList(shifted.props, dx, dy)
 	if (Array.isArray(shifted.buildings)) shifted.buildings = shiftPointList(shifted.buildings, dx, dy)
 	if (isLayoutObject(shifted.tile_overrides)) shifted.tile_overrides = shiftOverrides(shifted.tile_overrides, dx, dy)

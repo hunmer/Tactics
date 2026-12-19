@@ -100,9 +100,7 @@ func _focus_first_enabled(list: Variant) -> void:
 	var focused: Control = list.get_viewport().gui_get_focus_owner()
 	if focused != null and list.is_ancestor_of(focused):
 		return
-	for child in list.get_children():
-		if not child is Button:
-			continue
+	for child in list.find_children("*", "Button", true, false):
 		var button: Button = child
 		if not button.disabled and button.is_visible_in_tree():
 			button.grab_focus()
@@ -159,7 +157,7 @@ func handle_action_shortcut(key: Key) -> bool:
 	if _ui.menu_container == null:
 		return false
 	if submenu_open and is_instance_valid(_active_list) and key in [KEY_UP, KEY_DOWN, KEY_W, KEY_S, KEY_ENTER, KEY_KP_ENTER, KEY_J]:
-		var buttons := _active_list.get_children().filter(func(b): return b is Button and not b.disabled)
+		var buttons := _active_list.find_children("*", "Button", true, false).filter(func(b): return not b.disabled)
 		if buttons.is_empty():
 			return true
 		var index := buttons.find(_active_list.get_viewport().gui_get_focus_owner())
@@ -589,55 +587,101 @@ func _open_trade_picker(u: Dictionary, targets: Array) -> void:
 		vbox.add_child(b)
 
 
-## 交换物品选择菜单：列出双方背包条目，点选即单向转移（自由动作，不置 hasActed）。
-## 转移完成后重开行动菜单，来回点两次即为交换。
+## 点击一件即转给对方，保留弹窗以便连续交换。
 func _open_trade_item_picker(u: Dictionary, ally: Dictionary, back := Callable()) -> void:
-	# 双方背包条目合并列出：owner 标记物品当前归属，转移方向 = 归属方 → 另一方
-	var entries: Array = []
-	for ie in u.get(&"items", []):
-		entries.append({ entry = ie, owner = u })
-	for ie in ally.get(&"items", []):
-		entries.append({ entry = ie, owner = ally })
-	for owner in [u, ally]:
-		for weapon in owner.get(&"weaponBag", []):
-			entries.append({entry = weapon, owner = owner, weapon = true})
-	if entries.is_empty():
-		_reopen_unit_menu(u)
-		return
-	var vbox := _picker_list("背包交换", "%s ⇄ %s · 选择一件转移" % [String(u.name), String(ally.name)], entries.size() + 1, "icon_crystal.png", back)
-	for rec in entries:
-		var entry: Dictionary = rec[&"entry"]
-		var owner: Dictionary = rec[&"owner"]
-		var receiver: Dictionary = ally if owner == u else u
-		var b := _picker_button()
-		var weapon := bool(rec.get("weapon", false))
-		var caption := WeaponData.display_name(entry) if weapon else ItemData.item_name(entry.id)
-		var detail := WeaponData.durability_text(entry) if weapon else "×%d" % entry.uses
-		if weapon and (not WeaponData.owner_matches(receiver, entry) or not WeaponData.can_wield(receiver, entry.id)):
-			detail += " · 仅携带"
-		b.text = "%s → %s\n%s %s" % [owner.name, receiver.name, caption, detail]
-		b.pressed.connect(func():
-			var result := TradeSystemScript.transfer_weapon(owner, receiver, entry) if weapon else TradeSystemScript.execute_trade(owner, receiver, entry)
-			if not result.ok:
-				return
-			_ui.close_menu()
-			_ui.update_unit_sprite(u)
-			_ui.update_unit_sprite(ally)
-			if _ui.on_record_action.is_valid():
-				_ui.on_record_action.call("交换 %s → %s（%s）" % [
-					String(owner.name), String(receiver.name),
-					caption])
-			_reopen_unit_menu(u)
-		)
-		vbox.add_child(b)
-	var bclose := _picker_button()
-	bclose.text = "返回"
-	bclose.pressed.connect(func():
-		if not go_back():
-			_ui.close_menu()
-			_reopen_unit_menu(u)
+	_ui.on_set_mode.call(MODE_MENU)
+	submenu_open = true
+	_submenu_back = back if back.is_valid() else _reopen_unit_menu.bind(u)
+	var shade := ColorRect.new()
+	shade.name = "TradeDialog"
+	shade.color = Color(0, 0, 0, 0.55)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_ui.menu_container.add_child(shade)
+	var panel := SrpgUiScript.frame(ComponentThemeScript.SRPG_PICKER_PANEL)
+	shade.add_child(panel)
+	var fit := func() -> void:
+		panel.size = Vector2(840, 500).min(shade.size * 0.9)
+		panel.position = (shade.size - panel.size) * 0.5
+	shade.resized.connect(fit)
+	fit.call()
+
+	var content := panel.get_content_slot()
+	var header := SrpgUiScript.hbox()
+	content.add_child(header)
+	header.add_child(SrpgUiScript.icon("icon_crystal.png"))
+	header.add_child(SrpgUiScript.label("背包交换", ComponentThemeScript.SRPG_GOLD))
+	header.add_child(SrpgUiScript.label("点击物品转给对方 · 不消耗行动", ComponentThemeScript.SRPG_CAPTION))
+	var columns := SrpgUiScript.hbox(ComponentThemeScript.SPACE_MD)
+	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(columns)
+	_fill_trade_columns(columns, u, ally)
+	var close := _picker_button()
+	close.text = "返回"
+	close.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	close.pressed.connect(go_back)
+	content.add_child(close)
+	_active_list = content
+	_focus_first_enabled.call_deferred(content)
+
+
+func _fill_trade_columns(columns: HBoxContainer, u: Dictionary, ally: Dictionary) -> void:
+	for child in columns.get_children():
+		columns.remove_child(child)
+		child.queue_free()
+	var refresh := _fill_trade_columns.bind(columns, u, ally)
+	for owner: Dictionary in [u, ally]:
+		var receiver := ally if is_same(owner, u) else u
+		var card := SrpgUiScript.info_card(UIThemeScript.SRPG_DARK_GOLD)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		columns.add_child(card)
+		var column := SrpgUiScript.vbox()
+		card.add_child(column)
+		var items: Array = owner.get(&"items", [])
+		var weapons: Array = owner.get(&"weaponBag", [])
+		var count := items.size() + weapons.size()
+		column.add_child(SrpgUiScript.label("%s · %d 件" % [owner.name, count], ComponentThemeScript.SRPG_GOLD))
+		column.add_child(SrpgUiScript.divider())
+		if count == 0:
+			column.add_child(SrpgUiScript.label("背包为空", ComponentThemeScript.SRPG_CAPTION))
+			continue
+		var scroll := SrpgUiScript.scroll()
+		column.add_child(scroll)
+		var list := SrpgUiScript.vbox()
+		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.add_child(list)
+		for entry in items:
+			_add_trade_row(list, owner, receiver, entry, false, refresh)
+		for entry in weapons:
+			_add_trade_row(list, owner, receiver, entry, true, refresh)
+
+
+func _add_trade_row(list: VBoxContainer, owner: Dictionary, receiver: Dictionary, entry: Dictionary,
+		weapon: bool, refresh: Callable) -> void:
+	var b := _picker_button()
+	b.icon = SrpgUiScript.Assets.ui_texture("icon_swords.png") if weapon else ItemData.item_icon(entry.id)
+	b.expand_icon = true
+	b.set("icon_size", 36)
+	b.custom_minimum_size.y = 56
+	var caption := WeaponData.display_name(entry) if weapon else ItemData.item_name(entry.id)
+	var detail := WeaponData.durability_text(entry) if weapon else "×%d" % entry.uses
+	if weapon and (not WeaponData.owner_matches(receiver, entry) or not WeaponData.can_wield(receiver, entry.id)):
+		detail += " · 仅携带"
+	b.text = "%s  %s" % [caption, detail]
+	b.tooltip_text = "转给 %s" % receiver.name
+	b.pressed.connect(func():
+		var result := TradeSystemScript.transfer_weapon(owner, receiver, entry) if weapon else TradeSystemScript.execute_trade(owner, receiver, entry)
+		if not result.ok:
+			return
+		_ui.update_unit_sprite(owner)
+		_ui.update_unit_sprite(receiver)
+		if _ui.on_record_action.is_valid():
+			_ui.on_record_action.call("交换 %s → %s（%s）" % [
+				String(owner.name), String(receiver.name),
+				caption])
+		refresh.call()
+		_focus_first_enabled.call_deferred(_active_list)
 	)
-	vbox.add_child(bclose)
+	list.add_child(b)
 
 
 ## 自由动作收尾：不置 hasActed，回到行动菜单继续选择（攻击/技能/物品/等待）。

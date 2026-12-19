@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react"
 import { cn } from "@/lib/utils"
 import { isBlockCellEmpty, type BlockLayoutLike } from "../../../shared/battlefield.mjs"
+import { animalIcon, animalNames, type MapAnimal } from "./animals"
 import { sideLabel, unitLabel } from "./documentView"
 import { brushRect, rectContains } from "./regionOps.mjs"
 import type { Rect } from "./regionOps.mjs"
@@ -16,6 +17,7 @@ import { buildingAtCell, canvasCells, buildingContainsCell } from "./workspaceTo
 interface MapGridViewProps {
   grid: string[][]
   blockLayout?: BlockLayoutLike
+  animals?: MapAnimal[]
   units: UnitView[]
   portraits: UnitPortraits
   selection: { side: UnitSide; index: number } | null
@@ -60,7 +62,7 @@ interface CellPosition {
 export function MapGridView({
   grid,
   blockLayout,
-  units,
+  animals, units,
   portraits,
   selection,
   targetCell,
@@ -314,6 +316,7 @@ export function MapGridView({
     return <p className="rounded-lg border bg-card p-4 text-sm text-muted-foreground">该地图没有可显示的网格。</p>
   }
 
+  const animalByCell = new Map(animals?.map(a => [a.x + "," + a.y, a.species]))
   const unitByCell = new Map<string, UnitView>()
   for (const unit of units) {
     if (unit.x >= 0 && unit.y >= 0) unitByCell.set(`${unit.x},${unit.y}`, unit)
@@ -375,6 +378,7 @@ export function MapGridView({
             )}
             {row.map((cell, x) => {
               const key = `${x},${y}`
+              const animal = animalByCell.get(key)
               const unit = unitByCell.get(key)
               const meta = terrainMeta(cell)
               const empty = isBlockCellEmpty(blockLayout, x, y)
@@ -464,6 +468,8 @@ export function MapGridView({
                       <span className="absolute bottom-0.5 right-0.5 text-white">{scenery.startsWith("建筑") ? "建" : "植"}</span>
                     </span>
                   )}
+                  {animal && <span role="img" aria-label={animalNames[animal]} style={animalIcon(animal)}
+                    className="pointer-events-none absolute inset-0 z-10" />}
                   {unit && (
                     <UnitPortrait
                       unit={unit}
