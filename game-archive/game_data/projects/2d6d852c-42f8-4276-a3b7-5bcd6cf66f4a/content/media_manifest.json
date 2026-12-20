@@ -4190,6 +4190,16 @@
       "path": "characters/riding/ash_berserker_outfit.webp",
       "sha256": "fcdf59b1061e7268014ad9048aff7947c513a1234c53788e3ff5fdebab68d296",
       "bytes": 213956
+    },
+    {
+      "path": "characters/riding/young_crusader_head.webp",
+      "sha256": "bc941c244cee57c93e081142225b3a86d34403fb16998272146c01f8ed0daf1d",
+      "bytes": 128834
+    },
+    {
+      "path": "characters/riding/young_crusader_outfit.webp",
+      "sha256": "edec24743aac982d38d6e787ec9519edfdd4f704dff1462206aecfb0049c3158",
+      "bytes": 297670
     }
   ]
 }
