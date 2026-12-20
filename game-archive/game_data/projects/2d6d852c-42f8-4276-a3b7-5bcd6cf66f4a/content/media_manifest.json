@@ -4180,6 +4180,16 @@
       "path": "characters/riding/emperor_outfit.webp",
       "sha256": "10fbc847863f44bd88f7e743b776d304e41991db5f0d07aff9e8014e882f66f4",
       "bytes": 280070
+    },
+    {
+      "path": "characters/riding/ash_berserker_head.webp",
+      "sha256": "aeb448216f75111a64d3cbb34607a6ebf01755e7377a85f63ddeed095f066be4",
+      "bytes": 106452
+    },
+    {
+      "path": "characters/riding/ash_berserker_outfit.webp",
+      "sha256": "fcdf59b1061e7268014ad9048aff7947c513a1234c53788e3ff5fdebab68d296",
+      "bytes": 213956
     }
   ]
 }
