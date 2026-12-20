@@ -4140,6 +4140,16 @@
       "path": "characters/riding/mercenary_outfit.webp",
       "sha256": "b62da4dff0b291eb97aa9cd7d5b03fd787487341b919e23fd8a564a7d16e0124",
       "bytes": 213738
+    },
+    {
+      "path": "characters/riding/pegasus_head.webp",
+      "sha256": "757e6584cdf12d26a942cefad57db5067460b1ac82d2e8a6818cf7ceb549ec07",
+      "bytes": 172882
+    },
+    {
+      "path": "characters/riding/pegasus_outfit.webp",
+      "sha256": "a658aeeca99347bade1f2b3f7abb1d96dc8ce9dfde8c1caf25c2dcdc0b801c50",
+      "bytes": 254066
     }
   ]
 }
