@@ -4220,6 +4220,16 @@
       "path": "characters/riding/imperial_friend_outfit.webp",
       "sha256": "c5467ab088318a7b2fbf61facc60d9e79d50d171530d78885d10103cd95963f0",
       "bytes": 244604
+    },
+    {
+      "path": "characters/riding/mystery_merchant_head.webp",
+      "sha256": "8edcc94ad37dc768dc062df28d8f99fa4fda86d2242c1bac5745983b6d9a6255",
+      "bytes": 144582
+    },
+    {
+      "path": "characters/riding/mystery_merchant_outfit.webp",
+      "sha256": "3bdeb3f59b87d1ee01f51ffd8cbcfb21c61848ece8370f57d2793b4d85d8c111",
+      "bytes": 223508
     }
   ]
 }
