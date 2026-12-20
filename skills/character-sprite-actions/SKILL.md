@@ -41,3 +41,16 @@ python3 "$S/scripts/sprite_to_mannequin.py" search "站姿" --skeleton 64px_3h
 ## Gemini 两层拆分
 
 读取 [分层与游戏发布](references/publish.md) 和同项目 `cast-outfit-pipeline` 的遮挡检查方法。生成时的三行是同一动作的三个候选，拆层时的一张图装最多三个已选定的动作。两者不要混用。保留用户指定的生成方式，交付时说明实际用了哪些方法。
+
+## 动作选稿与八方向 HTML 模板
+
+使用 [选稿模板](templates/page.html) 和 [八方向模板](templates/compass.html)。从本技能目录执行以下命令，默认在该批素材的 `review_site/` 生成预览，不覆盖现有选稿页。页面直接引用原文件，移动时需保留相对路径。
+
+```sh
+python3 "scripts/render_review.py" "/该批素材的根目录"
+```
+
+- 输入 `candidates.json` 数组，每项含唯一数字 `id`、角色目录 `unit`、动作相对路径 `key`（如 `idle/se`）。保留原编号和像素哈希。可用 `units.json` 映射角色 ID 到显示名。
+- 每组在 `<unit>/<key>/` 放 `guide.gif`、`guide_strip.png`、`raw.png`、`comparison.gif`（参考、A、B、C 横排同步）、A/B/C 各自的 PNG 帧条和 GIF。补稿增加 `second.png`、`second.gif` 和 D/E/F 同名资源。
+- 可选 `selected/manifest.json` 数组用 `id` 和 `choice` 标记定稿。打开 `index.html#pending` 只看未选稿，支持筛选、镜像、撤销、复制和逐帧查看。浏览器选择不会写回清单。
+- 可选 `directions.json` 按角色 ID 存 `name` 与 `actions`。每个动作下提供 front、back、left、right、se、ne、sw、nw，各含相对目录 `source`、原编号 `group`、镜像 `flip` 和补稿标记 `second`。编号 0 读 `source.gif`，未选稿默认预览 A。只对可信工坊产物运行。

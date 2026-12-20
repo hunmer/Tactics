@@ -55,6 +55,7 @@ var _held: WeaponVisual
 var _attack_frame := 0
 var _native_pixel_size := 0.0
 var _studio_loop_elapsed := 0.0
+var _studio_eight_way := false
 var _pose: StringName = CharacterSheet.POSE_IDLE
 var _has_diagonal_atlas := false
 var _diagonal_clip := Vector3i.ZERO
@@ -221,6 +222,8 @@ func _configure_studio_normal_material() -> void:
 ## 有动作声明时使用其 run/attack 帧序，其他姿态沿用代表帧。
 func set_studio_frame(frame: Dictionary) -> void:
 	_studio_frame = frame if frame.get("texture", null) is Texture2D else {}
+	var actions: Dictionary = _studio_frame.get("actions", {})
+	_studio_eight_way = actions.has_all(["idle_se", "idle_ne"])
 
 func copy_battle_visual(original: UnitSprite3D) -> void:
 	if not original._studio_frame.is_empty():
@@ -255,7 +258,10 @@ func _build_visual() -> void:
 		var anchor: Vector2 = _studio_frame.get("anchor", Vector2(float(fw) * 0.5, float(fh) - 1.0))
 		portrait = Sprite3D.new()
 		portrait.texture = _studio_frame["texture"]
-		_apply_studio_pose_frame()
+		if _studio_eight_way:
+			_refresh_pose_texture()
+		else:
+			_apply_studio_pose_frame()
 		portrait.pixel_size = Sheet.pixel_size() * float(Sheet.FRAME_HEIGHT) / float(fh) \
 				* float(_studio_frame.get("scale", 1.0))
 		# 锚点像素（render.pivot/pivot_space 解析）落在单位原点：
@@ -393,7 +399,7 @@ func _process(delta: float) -> void:
 				portrait.texture = _animator.current_texture()
 		else:
 			_advance_studio_loop(pose_delta)
-	elif (strolling or _last_map_perspective) and _pose == CharacterSheet.POSE_IDLE and not _studio_frame.is_empty():
+	elif (_studio_eight_way or strolling or _last_map_perspective) and _pose == CharacterSheet.POSE_IDLE and not _studio_frame.is_empty():
 		_advance_studio_loop(delta)
 	if portrait != null:
 		var tint := _portrait_tint(portrait.modulate.a)
@@ -775,7 +781,7 @@ func _refresh_pose_texture() -> void:
 	if _animator == null:
 		if _studio_frame.is_empty():
 			return
-		var directional := strolling or _last_map_perspective
+		var directional := _studio_eight_way or strolling or _last_map_perspective
 		if (directional and _pose == CharacterSheet.POSE_IDLE) or (_pose == CharacterSheet.POSE_RUN and (directional or _studio_loop_elapsed > 0.0)):
 			_advance_studio_loop(0.0)
 		else:
@@ -875,14 +881,32 @@ func _apply_studio_frame_index(idx: int) -> void:
 			atlas_tex.region = Rect2(region)
 
 
-## 透视地图角色与漫游居民的步行和待机共用朝向，右侧镜像左侧。旧图集回退通用姿态。
+## 八向战斗单位按相机水平朝向分区，侧身源朝左，斜向源朝右。
+func _studio_directional_action() -> String:
+	var camera := _active_camera()
+	var world := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
+	var facing := Vector2(world.x, world.z).rotated(camera.rotation.y if camera != null else 0.0)
+	var gait := "idle" if _pose == CharacterSheet.POSE_IDLE else ("walk" if strolling or _last_map_perspective else "run")
+	var sector := roundi(absf(facing.angle()) / (PI / 4.0))
+	if sector == 0 or sector == 4:
+		portrait.flip_h = facing.x > 0.0
+		return gait + "_left"
+	if sector == 2:
+		return gait + ("_up" if facing.y < 0.0 else "_down")
+	portrait.flip_h = facing.x < 0.0
+	return gait + ("_ne" if facing.y < 0.0 else "_se")
+
+
+## 旧版居民图集仍按四向选择，未声明动作时沿用通用姿态。
 func _advance_studio_loop(delta: float) -> void:
 	if portrait == null or _studio_frame.is_empty():
 		return
 	var actions: Dictionary = _studio_frame.get("actions", {})
 	var decl: Variant = actions.get(String(_pose), {})
 	portrait.flip_h = false
-	if strolling or _last_map_perspective:
+	if _studio_eight_way:
+		decl = actions.get(_studio_directional_action(), decl)
+	elif strolling or _last_map_perspective:
 		var camera := _active_camera()
 		var facing := _map_direction(camera, _facing_world) if _last_map_perspective else CharacterSheet.facing_screen_delta(camera, global_position, _facing_world)
 		var side := absf(facing.x) > absf(facing.y)

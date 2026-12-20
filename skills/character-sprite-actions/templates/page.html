@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>角色 · 动作选稿</title>
+<style>*{box-sizing:border-box}body{background:#101a26;color:#eff4f9;margin:auto;max-width:1260px;font:15px system-ui;padding:0 20px 48px}header{position:sticky;top:0;background:#101a26f8;padding:14px 0;z-index:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}strong{font-size:19px;margin-right:auto}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}section{background:#19283a;border-radius:14px;overflow:hidden}h3,footer{margin:14px 16px;display:flex;align-items:center;gap:10px}a,small,summary{font-size:13px;color:#89cccb;text-decoration:none;margin-left:auto}button,select,input{background:#23374e;color:inherit;padding:8px 12px;border-radius:8px;border:1px solid #3b526c;cursor:pointer}button.on{background:#7ce2ce;color:#142334}img{width:100%;display:block;image-rendering:pixelated}nav{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;color:#b1c5dc;font-size:13px}details{padding:0 16px 14px}summary{cursor:pointer}details img{background:#243448;margin:5px 0}p{font-size:14px;color:#adbed0;line-height:1.6}input{min-width:200px;flex:1}aside{display:flex;gap:8px;margin:12px 0}em{color:#ffbc88;font-size:12px}header button{white-space:nowrap}#pending.on{background:#ffcf86}#undo{margin-left:6px}#stats{font-size:13px;color:#99d6ce}main:empty:after{content:"当前筛选下没有待显示的动作";padding:32px;text-align:center;color:#adbed0}</style>
+<header><strong>角色　/　动作选稿</strong><a href="directions.html" __HIDE_COMPASS__>八方向预览 ↗</a><span id="stats"></span><select id="who"><option value="">全部单位</option></select><select id="what"><option value="">全部动作</option></select><button id="pending" aria-pressed="false">只看未选稿</button><button id="mirror">查看镜像</button><button onclick="location.reload()">刷新</button></header>
+<p>左栏为参考动作，右侧是同一动作的候选版本。按编号选稿，支持镜像、补稿和逐帧查看。页面选择保存在当前浏览器，复制选稿后再应用。</p>
+<aside><input readonly id="result" placeholder="选稿后在这里汇总，如 1B 2C"><button onclick="result.select();document.execCommand('copy')">复制选稿</button><button hidden id="undo">撤销上次选择</button></aside><main id="cards"></main>
+<script>
+const data=__DATA__, initial=__SELECTED__, key=__STORAGE_KEY__
+const choices=JSON.parse(localStorage.getItem(key) || 'null') || {...initial}
+const pendingButton=document.getElementById('pending')
+let flip=false,onlyPending=location.hash==='#pending',lastChange=null
+pendingButton.onclick=()=>{
+ onlyPending=!onlyPending
+ history.replaceState(null,'',onlyPending?'#pending':location.href.split('#')[0])
+ draw()
+}
+for(let [sel,k] of [[who,'unit'],[what,'a']]){for(let name of new Set(data.map(d=>d[k])))sel.add(new Option(name,name));sel.onchange=draw}
+function applyHash(){
+ onlyPending=location.hash==='#pending'
+ who.value=''
+ what.value=''
+ draw()
+}
+window.addEventListener('hashchange',applyHash)
+
+function save(){
+ localStorage.setItem(key,JSON.stringify(choices))
+ undo.hidden=!lastChange
+ if(onlyPending)draw()
+ else refresh()
+}
+function selectOne(id,x){
+ lastChange={id,previous:choices[id]}
+ if(choices[id]===x)delete choices[id]
+ else choices[id]=x
+ undo.textContent='撤销 #'+id
+ save()
+}
+undo.onclick=()=>{
+ const {id,previous}=lastChange
+ if(previous)choices[id]=previous
+ else delete choices[id]
+ lastChange=null
+ save()
+}
+function refresh(){result.value=Object.entries(choices).map(([n,v])=>n+v).join(' ');document.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',choices[b.dataset.n]===b.innerText));const remaining=data.filter(d=>d.done&&!choices[d.id]).length
+ stats.innerText='已选 '+Object.keys(choices).length+' / '+data.length
+ pendingButton.textContent='只看未选稿 ('+remaining+')'
+ pendingButton.classList.toggle('on',onlyPending)
+ pendingButton.setAttribute('aria-pressed',String(onlyPending))}
+mirror.onclick=()=>{flip=!flip;mirror.classList.toggle('on',flip);draw()}
+function supplement(p,d){
+ if(!d.second)return ''
+ return `<h3>补稿<a href="${p}/second.png" target="_blank">补稿原图 ↗</a></h3><nav><span>参考</span><span>D</span><span>E</span><span>F</span></nav>${flip?'<nav>'+['guide','D','E','F'].map(v=>'<img style="transform:scaleX(-1)" src="'+p+'/'+v+'.gif">').join('')+'</nav>':'<img src="'+p+'/second.gif">'}<footer>选稿 ${['D','E','F'].map(v=>'<button data-n="'+d.id+'" onclick="selectOne('+d.id+',this.innerText)">'+v+'</button>').join('')}</footer><details><summary>补稿逐帧</summary>${['D','E','F'].map(v=>'<img loading="lazy" src="'+p+'/'+v+'.png">').join('')}</details>`
+}
+function draw(){cards.innerHTML=data.filter(d=>d.done&&(!onlyPending||!choices[d.id])&&(!who.value||d.unit===who.value)&&(!what.value||d.a===what.value)).map(d=>{
+let p=d.path,mir=flip&&d.mirror,r=mir?({'右前':'左前','右后':'左后','左侧':'右侧'})[d.r]:d.r;
+return `<section><h3><small style="margin:0">#${d.id}</small>${d.unit} · ${r}${d.a}${mir?'（镜像）':''}<a target="_blank" href="${p}/raw.png">生成原图 ↗</a></h3><nav><span>参考</span><span>A</span><span>B</span><span>C</span></nav>${mir?'<nav>'+['guide','A','B','C'].map(v=>'<img style="transform:scaleX(-1)" src="'+p+'/'+v+'.gif">').join('')+'</nav>':'<img loading="lazy" src="'+p+'/comparison.gif">'}<footer>选稿 ${['A','B','C'].map(v=>'<button data-n="'+d.id+'" onclick="selectOne('+d.id+',this.innerText)">'+v+'</button>').join('')}<em>${d.qa.join(' ')}</em>${d.original?'<a href="'+d.original+'" target="_blank">旧图集</a>':''}</footer><details><summary>逐帧查看参考和三版帧条</summary>${[d.alt?'guide_display':'guide_strip','A','B','C'].map(v=>'<img loading="lazy" src="'+p+'/'+v+'.png">').join('')}</details>${supplement(p,d)}</section>`}).join('');refresh()}draw()
+</script></html>
