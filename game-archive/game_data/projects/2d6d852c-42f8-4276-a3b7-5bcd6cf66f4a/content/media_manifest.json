@@ -4230,6 +4230,16 @@
       "path": "characters/riding/mystery_merchant_outfit.webp",
       "sha256": "3bdeb3f59b87d1ee01f51ffd8cbcfb21c61848ece8370f57d2793b4d85d8c111",
       "bytes": 223508
+    },
+    {
+      "path": "characters/riding/veteran_shieldbearer_head.webp",
+      "sha256": "5b0c512f4bfc724fb68a7e5122ba734c5840546ed6e135b520ba1b66ceaebddd",
+      "bytes": 129964
+    },
+    {
+      "path": "characters/riding/veteran_shieldbearer_outfit.webp",
+      "sha256": "df448344dd27f49c382fff44895829eca4d2253ce07d8499149b2b59c9a9f0e4",
+      "bytes": 300234
     }
   ]
 }
