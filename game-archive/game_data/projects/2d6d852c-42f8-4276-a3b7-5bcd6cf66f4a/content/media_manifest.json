@@ -4160,6 +4160,16 @@
       "path": "characters/riding/priest_outfit.webp",
       "sha256": "d7dbfbeae58eba226d96611f16e52e56d9f29bc7e8606e3b5105e870c509b5c2",
       "bytes": 304442
+    },
+    {
+      "path": "characters/riding/hierarch_head.webp",
+      "sha256": "fcd06095791774fca4c377fecae8a4147f408c9a25102d820b39e8a6463daba3",
+      "bytes": 126366
+    },
+    {
+      "path": "characters/riding/hierarch_outfit.webp",
+      "sha256": "cdc9ed08003e1408e24bc2e1403997f121bebf8f8431cea8c17a4a7b976c2cf4",
+      "bytes": 276032
     }
   ]
 }

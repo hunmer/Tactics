@@ -6,7 +6,8 @@
     "knight_officer",
     "mercenary",
     "pegasus",
-    "priest"
+    "priest",
+    "hierarch"
   ],
   "columns": 12,
   "size": 64,
