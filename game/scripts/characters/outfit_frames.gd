@@ -11,8 +11,16 @@ const JOBS := {
 	"recruitKnight": "hero", "soldier": "knight_officer",
 	"pegasusKnight": "pegasus", "bishop": "hierarch",
 }
-const ROWS := ["diag_se_hurt", "attack_left", "walk_down", "walk_left", "downed", "gesture", "walk_up",
-	"run_down", "run_left", "run_up", "idle_breath", "pose_left", "stand_back"]
+const ROWS := ["diag_se_hurt", "attack_left", "walk_front", "walk_sw", "diag_se_downed", "use_item",
+	"walk_back", "run_front", "run_sw", "run_back", "idle_front", "idle_sw", "idle_back"]
+const ALIASES := {
+	"stand_front": "idle_front", "stand_back": "idle_back", "idle_breath": "idle_sw",
+	"walk_down": "walk_front", "walk_up": "walk_back", "walk_left": "walk_sw",
+	"run_down": "run_front", "run_up": "run_back", "run_left": "run_sw",
+	"diag_se_idle": "idle_se", "diag_ne_idle": "idle_ne",
+	"diag_se_run": "run_se", "diag_ne_run": "run_ne",
+	"downed": "diag_se_downed", "gesture": "use_item",
+}
 static var _data: Dictionary = {}
 static var _images := {}
 static var _frames := {}
@@ -48,7 +56,7 @@ static func cell(look: String, row: int, column: int, attack := "sword_slash") -
 	if row < 13:
 		if row == 4 and column >= 3:
 			return null
-		return frame(look, ROWS[row], column)
+		return frame(look, ROWS[row], column + 4 if row == 4 else column)
 	if row >= 22:
 		var offset := (row - 22) * 6 + column
 		return frame(look, attack, offset) if offset < 16 else null
@@ -58,7 +66,8 @@ static func cell(look: String, row: int, column: int, attack := "sword_slash") -
 	var direction := "diag_se_" if index < 25 else "diag_ne_"
 	index %= 25
 	for action in ["idle", "run", "hurt", "downed"]:
-		var count := int(_data.actions[direction + action][1])
+		# 六列兼容图集的斜向段固定为 4、8、6、7 帧。
+		var count := int({"idle": 4, "run": 8, "hurt": 6, "downed": 7}[action])
 		if index < count:
 			return frame(look, direction + action, index)
 		index -= count
@@ -67,6 +76,7 @@ static func cell(look: String, row: int, column: int, attack := "sword_slash") -
 
 static func frame(look: String, action: String, offset: int) -> AtlasTexture:
 	var actor := look.get_slice("@", 0)
+	action = ALIASES.get(action, action)
 	if not supports(actor) or not _data.actions.has(action):
 		return null
 	var spec: Array = _data.actions[action]

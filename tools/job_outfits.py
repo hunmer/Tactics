@@ -1,17 +1,10 @@
 """uv run --with pillow --with numpy tools/job_outfits.py [职业ID ...]
-按 64px 动作层的领口及材质重绘职业装。无外部参考图，导出双页试穿和游戏图层。
+按 64px 动作层的领口及材质重绘职业装。从工坊分层图导出游戏图层。
 """
 import sys
-from pathlib import Path
-from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image, ImageDraw
-from import_outfits import ROOT, SOURCE, OUTPUT, SIZE, read, cell, update_media
 
-sys.path.insert(0, str(ROOT / ".agents/skills/outfit-atlas-transfer/scripts"))
-import atlas
-
-WORK = ROOT / "gen/mannequin/job_sets"
 # 轮廓、主材质、辅材质、肩部材质、装饰色各自分组，留出靴子及深描边。
 SETS = {
     "swordsman": ("best_friend", "剑士 · 海军蓝礼服、绯红斜绶带和银色肩章",
@@ -53,8 +46,8 @@ def paint(tile, job, record, p):
     y, x = np.where(opaque)
     u, v = np.array(record["anchor"]) / 4
     action = record["action"]
-    rear = action.endswith(("_back", "_up")) or "_ne_" in action
-    side = action.endswith("_left") or action == "idle_breath"
+    rear = action.endswith(("_back", "_up", "_ne")) or "_ne_" in action
+    side = action.endswith(("_left", "_sw")) or action == "idle_breath"
     flat = action.endswith("downed") and (record["pose"] or record["frame"] in (3,4,5,6,10,11,12,13))
     if flat:
         dx, dy = y-v, x-u
@@ -65,7 +58,7 @@ def paint(tile, job, record, p):
     xx = np.rint(dx - lean * np.clip(dy, 0, 13)).astype(int)
     yy = np.rint(dy).astype(int)
     # 斜向及侧向的衣襟偏向面朝侧。
-    off = -4 if side else 2 if "_se_" in action else -2 if "attack" in record["folder"] else 0
+    off = -4 if side else 2 if "_se_" in action or action.endswith("_se") else -2 if "attack" in record["folder"] else 0
     z = xx - (0 if rear else off)
     w = abs(z)
     r, g, b = a[y, x, :3].astype(int).T
@@ -177,67 +170,9 @@ def paint(tile, job, record, p):
     return extra
 
 
-def build(job):
-    base, description = SETS[job][:2]
-    p = palette(job)
-    assert len(np.unique(p, axis=0)) == 16
-    work = WORK / job
-    pal = WORK / (job + ".hex")
-    pal.write_text("".join(bytes(row.tolist()).hex()+"\n" for row in p))
-    root = atlas.actor(SOURCE, base)
-    work.mkdir(exist_ok=True)
-    with TemporaryDirectory(dir=work) as tmp:
-        stage = Path(tmp) / "prepared"
-        atlas.prepare(stage, root, None, pal, description)
-        for file in stage.iterdir():
-            file.replace(work / file.name)
-    guides = [read(work / f"guide{j}.json")["list"] for j in (1,2)]
-    masks = read(SOURCE/"masks.json")
-    issues = {}
-    last = None
-    for j, records in enumerate(guides, 1):
-        page = Image.new("RGBA", (1024,576))
-        for i, rec in enumerate(records):
-            if last != rec["folder"]:
-                last = rec["folder"]
-                meta = read(root/last/"layers.json")
-                cols = meta["columns"]
-                sheet = Image.open(root/last/"outfit.png").convert("RGBA")
-            tile = sheet.crop(atlas.box(rec["frame"], cols, sheet.width//cols)).resize((64,64), Image.Resampling.NEAREST)
-            page.paste(paint(tile, job, rec, p), cell(i))
-        file = work / f"original{j}.png"
-        page.save(file)
-        issues[j] = atlas.validate(Image.open(file), Image.open(work/f"guide{j}.png"), records)
-    atlas.write(work/"qa.json",issues)
-    print(job, issues, flush=True)
-    if any(issues.values()):
-        return False
-    for size in (64, 170):
-        atlas.render(work, atlas.actor(SOURCE, "best_friend"), masks, p, guides, size)
-    layers = {name:Image.new("RGBA",SIZE) for name in ["outfit","front"]}
-    index = 0
-    for j, records in enumerate(guides,1):
-        page = Image.open(work/"64"/f"outfit{j}.png")
-        for i,rec in enumerate(records):
-            cloth = page.crop(atlas.box(i,16,64))
-            rule = masks["frames"].get(rec["folder"],{}).get(str(rec["frame"]),{})
-            if rule:
-                mask = Image.new("1",(64,64))
-                for poly in rule.get("front", masks["shapes"].get(rule.get("shape"),[])):
-                    ImageDraw.Draw(mask).polygon([(v+rec["anchor"][k%2])/4 for k,v in enumerate(poly)],fill=1)
-                layers["front"].paste(cloth,cell(index),mask)
-                cloth.paste((0,0,0,0),(0,0,64,64),mask)
-            layers["outfit"].paste(cloth,cell(index))
-            index += 1
-    assert index == 284
-    for name, layer in layers.items():
-        layer.save(OUTPUT/f"job_{job}_{name}.webp", lossless=True, method=3)
-    return True
-
-
 if __name__ == "__main__":
-    WORK.mkdir(exist_ok=True,parents=True)
-    results = [build(job) for job in (sys.argv[1:] or SETS)]
-    if not all(results):
-        raise SystemExit("请检查 qa.json")
-    update_media()
+    from import_outfits import main
+    jobs = sys.argv[1:]
+    if set(jobs) - SETS.keys():
+        raise SystemExit("未知职业 ID")
+    main(jobs)

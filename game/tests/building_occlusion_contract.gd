@@ -58,6 +58,15 @@ func _run() -> void:
 	var cell := Vector2i(1, 1)
 	var terrain: Node3D = renderer._terrain_3d
 	_expect(unit.is_in_group("building_occlusion_units"), "实际UnitSprite3D自动加入遮挡目标组")
+	# 相交区域缩小到有效像素后仍按原 alpha 阈值判断，不能把极淡的边缘算作实体。
+	var edge := Image.create(8, 8, false, Image.FORMAT_RGBA8)
+	edge.set_pixel(2, 2, Color(1, 1, 1, 2.0 / 255.0))
+	edge.set_pixel(6, 6, Color(1, 1, 1, 3.0 / 255.0))
+	var edge_entry := {"texture": ImageTexture.create_from_image(edge), "size_px": Vector2(8, 8)}
+	var rect := Rect2(10, 20, 16, 16)
+	_expect(not renderer._building_occlusion._opaque_overlap(edge_entry, rect, Rect2(12, 22, 6, 6))
+		and renderer._building_occlusion._opaque_overlap(edge_entry, rect, Rect2(20, 30, 6, 6)),
+		"局部扫描保留 0.01 透明度阈值和区域偏移")
 	for quadrant: int in 4:
 		camera.snap_to_angle(45.0 + 90.0 * quadrant)
 		renderer.set_camera_quadrant(quadrant)
@@ -122,6 +131,14 @@ func _run() -> void:
 		renderer._process(1.0)
 		_expect(absf(terrain.get_prop_fade_alpha(cell) - 0.1) < 0.001, "象限%d特写遮挡锁优先于常规淡化" % quadrant)
 		terrain.clear_prop_fade_hold(cell)
+	terrain.set_column_hidden(cell, true)
+	renderer.set_camera_quadrant(0)
+	_expect(terrain.get_prop_block_occlusion_data(cell).is_empty(), "换向时保留沉浸演出隐藏的地块")
+	terrain.set_column_hidden(cell, false)
+	renderer.set_camera_quadrant(1)
+	var restored: Array = terrain.get_prop_block_occlusion_data(cell)
+	_expect(restored.size() == 1 and restored[0].texture == entries[0].visual.directions[1].texture,
+		"同帧解除隐藏并转向时只恢复当前方向的一个建筑实例")
 	# 旋转后的 L 形地基只给实际占地上色，保留外伸格及缺口。
 	entries[0].visual.footprint = {"w": 2, "h": 2, "cells": [[0, 0], [0, 1], [1, 1], [0, 2]]}
 	entries[0].rotation = 1

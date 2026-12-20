@@ -94,6 +94,8 @@ var _terrain_faces: Dictionary = {}
 ## 单实例建筑：每项 {cell,instance_id,asset_id,rotation,visual}。
 ## 只挂在占地包围矩形 origin 格，grid_anchor 指向整片占地中心，绝不逐格复制。
 var _building_visuals: Array = []
+var _buildings_by_origin := {}
+var _interior_cells := {}
 var _building_ground := {}
 var _model_origins := {}
 var _building_models := preload("res://scripts/iso/building_models.gd").new()
@@ -164,6 +166,8 @@ func _sync_interiors() -> void:
 	if _interior_dirty:
 		_interior_view.rebuild(_building_visuals, self)
 		_interior_dirty = false
+	if _interior_cells.is_empty() and _interior_revealed.is_empty():
+		return
 	var zoom_value: Variant = camera.get("zoom")
 	var zoom := float(zoom_value) if zoom_value != null else 1.0
 	var next: Dictionary = {}
@@ -187,8 +191,7 @@ func _sync_interiors() -> void:
 			print_verbose("[building-interior] %s revealed=%s zoom=%.2f" % [id, reveal, zoom])
 	_interior_revealed = next
 	_interior_view.set_revealed(next)
-	for cell: Vector2i in affected:
-		refresh_cell(cell.x, cell.y)
+	_refresh_cells(affected)
 
 
 func interior_states_snapshot() -> Dictionary:
@@ -250,21 +253,28 @@ func rebuild_all() -> void:
 
 ## 重建单格并刷新渲染批次。
 func refresh_cell(x: int, y: int, refresh_environment := true) -> void:
-	var cell := Vector2i(x, y)
+	_refresh_cells({Vector2i(x, y): true}, refresh_environment)
+
+
+## 同批地块只提交一次分块和环境，避免逐格重建整张地图的天气与水面。
+func _refresh_cells(affected: Dictionary, refresh_environment := true) -> void:
+	if affected.is_empty() or grid == null:
+		return
 	# 台基非原点格发生高度变化时也要重新检查整栋的支撑面。
-	if _model_origins.has(cell):
-		var origin: Vector2i = _model_origins[cell]
-		if cell != origin:
-			refresh_cell(origin.x, origin.y, false)
-	if _columns.has(cell):
-		var old: Variant = _columns[cell]
-		_columns.erase(cell)
-		if old is Node:
-			old.queue_free()
-		elif _terrain_3d != null:
-			_terrain_3d.remove_cell(cell)
-	if grid != null and _in_bounds(cell):
-		_build_column(cell)
+	if not _model_origins.is_empty():
+		for cell in affected.keys():
+			if _model_origins.has(cell):
+				affected[_model_origins[cell]] = true
+	for cell: Vector2i in affected:
+		if _columns.has(cell):
+			var old: Variant = _columns[cell]
+			_columns.erase(cell)
+			if old is Node:
+				old.queue_free()
+			elif _terrain_3d != null:
+				_terrain_3d.remove_cell(cell)
+		if _in_bounds(cell):
+			_build_column(cell)
 	if _terrain_3d != null:
 		_terrain_3d.flush()
 		if refresh_environment and atmosphere != null:
@@ -438,9 +448,7 @@ func set_building_models(mapping: Dictionary) -> void:
 	var origins := {}
 	for cell in affected + _model_origins.values():
 		origins[cell] = true
-	for cell: Vector2i in origins:
-		if _columns.has(cell):
-			refresh_cell(cell.x, cell.y, false)
+	_refresh_cells(origins, false)
 	if not origins.is_empty() and atmosphere != null:
 		atmosphere.refresh_reflections(self)
 
@@ -460,20 +468,23 @@ func _model_surface(cell: Vector2i, allow_water: bool) -> float:
 func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 	_building_models.clear()
 	_model_origins.clear()
-	var affected := {}
-	for old_entry in _building_visuals:
-		if old_entry is Dictionary:
-			_mark_building_cells(affected, old_entry)
+	var affected := _interior_cells.duplicate()
+	for cell in _buildings_by_origin:
+		affected[cell] = true
 	_building_visuals = entries.duplicate(true)
+	_buildings_by_origin.clear()
+	_interior_cells.clear()
 	_building_ground = {}
 	_interior_dirty = true
 	for new_entry in _building_visuals:
 		if new_entry is Dictionary:
-			_mark_building_cells(affected, new_entry)
+			var origin := _building_cell(new_entry)
+			_buildings_by_origin.get_or_add(origin, []).append(new_entry)
+			affected[origin] = true
+			_mark_interior_cells(origin, new_entry)
 			var visual: Dictionary = new_entry.get("visual", {})
 			if visual.get("directions", []).size() != 4:
 				continue
-			var origin := _building_cell(new_entry)
 			var id := String(new_entry.get("asset_id", ""))
 			var placement := {
 				"asset_id": id, "x": origin.x, "y": origin.y,
@@ -488,9 +499,8 @@ func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 		_terrain_3d.set_building_ground(_building_ground)
 	if not refresh_existing or grid == null:
 		return
-	for cell in affected:
-		if cell is Vector2i and _columns.has(cell):
-			refresh_cell(cell.x, cell.y)
+	affected.merge(_interior_cells)
+	_refresh_cells(affected)
 
 
 ## 四向相机象限：按相机与建筑旋转差选择精灵帧。
@@ -505,11 +515,24 @@ func set_camera_quadrant(quadrant: int) -> void:
 	for entry in _building_visuals:
 		if entry is Dictionary and not _building_models.instances.has(entry.get("instance_id", "")):
 			var cell := _building_cell(entry)
-			affected[cell] = true
-	for cell in affected:
-		if _columns.has(cell):
-			refresh_cell(cell.x, cell.y, false)
-	if not affected.is_empty() and atmosphere != null:
+			if _columns.has(cell):
+				affected[cell] = true
+	if affected.is_empty():
+		return
+	if _terrain_3d == null:
+		_refresh_cells(affected, false)
+		return
+	# 保留原柱的地形、水位和植物，只替换随相机换向的块。
+	for cell: Vector2i in affected:
+		var blocks: Array[Dictionary] = _columns[cell]._blocks
+		for i in range(blocks.size() - 1, -1, -1):
+			if blocks[i].get("building", false) or blocks[i].get("torch", false):
+				blocks.remove_at(i)
+		_append_building_blocks(cell, blocks)
+		_append_torch_block(cell, blocks)
+		affected[cell] = blocks
+	_terrain_3d.refresh_prop_blocks(affected)
+	if atmosphere != null:
 		atmosphere.refresh_reflections(self)
 
 
@@ -1004,9 +1027,7 @@ func _asset_block_for(cell: Vector2i, visual: Dictionary, top_aligned := false) 
 	return block
 
 
-func _mark_building_cells(affected: Dictionary, entry: Dictionary) -> void:
-	var origin := _building_cell(entry)
-	affected[origin] = true
+func _mark_interior_cells(origin: Vector2i, entry: Dictionary) -> void:
 	var visual: Dictionary = entry.get("visual", {})
 	if not bool(visual.get("interior", {}).get("enabled", false)):
 		return
@@ -1016,22 +1037,11 @@ func _mark_building_cells(affected: Dictionary, entry: Dictionary) -> void:
 		size = Vector2i(size.y, size.x)
 	for y in size.y:
 		for x in size.x:
-			affected[origin + Vector2i(x, y)] = true
+			_interior_cells[origin + Vector2i(x, y)] = true
 
 
 func _inside_enterable_house(cell: Vector2i) -> bool:
-	for raw in _building_visuals:
-		var entry: Dictionary = raw
-		var visual: Dictionary = entry.get("visual", {})
-		if not bool(visual.get("interior", {}).get("enabled", false)):
-			continue
-		var footprint: Dictionary = visual.get("footprint", {})
-		var size := Vector2i(int(footprint.get("w", 1)), int(footprint.get("h", 1)))
-		if posmod(int(entry.get("rotation", 0)), 2) == 1:
-			size = Vector2i(size.y, size.x)
-		if Rect2i(_building_cell(entry), size).has_point(cell):
-			return true
-	return false
+	return _interior_cells.has(cell)
 
 
 ## 建筑只追加在 origin 列，并保留列里已有地形 blocks。
@@ -1059,12 +1069,7 @@ func _append_torch_block(cell: Vector2i, blocks: Array[Dictionary]) -> void:
 
 
 func _append_building_blocks(cell: Vector2i, blocks: Array[Dictionary]) -> void:
-	for raw in _building_visuals:
-		if not raw is Dictionary:
-			continue
-		var entry: Dictionary = raw
-		if _building_cell(entry) != cell:
-			continue
+	for entry: Dictionary in _buildings_by_origin.get(cell, []):
 		var front: Dictionary = entry.get("visual", {})
 		if front.is_empty():
 			continue

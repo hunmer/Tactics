@@ -25,8 +25,14 @@ const PROP_FADE_OUT_RATE := 14.0
 const PROP_FADE_IN_RATE := 7.0
 const PROP_FADE_SETTLE := 0.001
 
+## 地形和地基排在前面，后面的装饰批次与投影可随镜头方向单独替换。
+class TerrainChunk extends Node3D:
+	var ground_count := 0
+
+
 var _cells: Dictionary = {}
 var _building_ground: Dictionary = {}
+var _building_frame_bounds := {}
 var _foundation_box := BoxMesh.new()
 var _override_top_uv := _override_face_uv(0)
 var _override_right_uv := _override_face_uv(1, true)
@@ -59,6 +65,8 @@ var _prop_fade_holds: Dictionary = {}
 
 ## 地基阴影随地形分块烘焙。增删建筑时相邻分块的阴影边缘也要更新。
 func set_building_ground(cells: Dictionary) -> void:
+	# 替换建筑列表时释放旧的四向贴图引用。
+	_building_frame_bounds.clear()
 	for group in [_building_ground, cells]:
 		for cell: Vector2i in group:
 			if _building_ground.has(cell) == cells.has(cell):
@@ -103,6 +111,7 @@ func remove_cell(cell: Vector2i) -> void:
 
 func clear() -> void:
 	_cells.clear()
+	_building_frame_bounds.clear()
 	_dirty_chunks.clear()
 	_previous_surface_levels.clear()
 	_water_ripples.clear()
@@ -436,12 +445,29 @@ func _refresh_ripple_multimesh() -> void:
 		multimesh.set_instance_color(index * 2 + 1, tail_color)
 
 
-func _mark_chunk_dirty(cell: Vector2i) -> void:
-	var chunk := Vector2i(
+func _chunk_coord(cell: Vector2i) -> Vector2i:
+	return Vector2i(
 		floori(float(cell.x) / CHUNK_SIZE),
 		floori(float(cell.y) / CHUNK_SIZE)
 	)
-	_dirty_chunks[chunk] = true
+
+
+func _mark_chunk_dirty(cell: Vector2i) -> void:
+	_dirty_chunks[_chunk_coord(cell)] = true
+
+
+## 镜头换向只改装饰。已被地形编辑或沉浸遮挡标脏的分块仍走完整重建。
+func refresh_prop_blocks(changed: Dictionary) -> void:
+	var chunks := {}
+	for cell: Vector2i in changed:
+		if _cells.has(cell):
+			_cells[cell].blocks = changed[cell].duplicate(true)
+			chunks[_chunk_coord(cell)] = true
+	_mark_neighbor_edges_dirty()
+	for coord: Vector2i in chunks:
+		if not _dirty_chunks.has(coord) and _chunks.has(coord):
+			_rebuild_chunk_props(_chunks[coord], coord * CHUNK_SIZE)
+	flush()
 
 
 func _visible_surface_level(cell: Vector2i) -> float:
@@ -482,18 +508,15 @@ func _rebuild_chunk(chunk_coord: Vector2i) -> void:
 		var previous: Node3D = _chunks[chunk_coord]
 		_chunks.erase(chunk_coord)
 		previous.free()
-	var chunk := Node3D.new()
+	var chunk := TerrainChunk.new()
 	chunk.name = "Chunk_%d_%d" % [chunk_coord.x, chunk_coord.y]
 	add_child(chunk)
 	_chunks[chunk_coord] = chunk
 	var groups: Dictionary = {}
-	var props: Dictionary = {}
 	var min_cell := chunk_coord * CHUNK_SIZE
 	for y in range(min_cell.y, min_cell.y + CHUNK_SIZE):
 		for x in range(min_cell.x, min_cell.x + CHUNK_SIZE):
 			var cell := Vector2i(x, y)
-			# chunk 重建会替换该格全部 prop 实例，旧注册与代理同步清理。
-			_clear_prop_cell(cell)
 			if _hidden_columns.has(cell):
 				continue
 			if not _cells.has(cell):
@@ -516,18 +539,33 @@ func _rebuild_chunk(chunk_coord: Vector2i) -> void:
 				var next_direction: Vector2i = TOP_EDGE_NEIGHBORS[(edge + 1) % 4]
 				side_levels.append(_visible_surface_level(cell + direction))
 				corner_levels.append(_visible_surface_level(cell + direction + next_direction))
-			for block_value in blocks:
-				var block: Dictionary = block_value
-				if _is_prop(block):
-					_append_prop(props, cell, block)
-					if block.has("tree_root"):
-						_add_tree_shadow(chunk, cell, block)
-					elif block.has("alpha_shadow"):
-						_add_alpha_shadow(chunk, block)
-				else:
+			for block: Dictionary in blocks:
+				if not _is_prop(block):
 					_append_block(groups, cell, block, side_levels, corner_levels)
 	for group_value in groups.values():
 		_commit_mesh_group(chunk, group_value)
+	chunk.ground_count = chunk.get_child_count()
+	_rebuild_chunk_props(chunk, min_cell)
+
+
+func _rebuild_chunk_props(chunk: TerrainChunk, min_cell: Vector2i) -> void:
+	while chunk.get_child_count() > chunk.ground_count:
+		chunk.get_child(-1).free()
+	var props := {}
+	for y in range(min_cell.y, min_cell.y + CHUNK_SIZE):
+		for x in range(min_cell.x, min_cell.x + CHUNK_SIZE):
+			var cell := Vector2i(x, y)
+			_clear_prop_cell(cell)
+			if _hidden_columns.has(cell) or not _cells.has(cell):
+				continue
+			for block: Dictionary in _cells[cell].blocks:
+				if not _is_prop(block):
+					continue
+				_append_prop(props, cell, block)
+				if block.has("tree_root"):
+					_add_tree_shadow(chunk, cell, block)
+				elif block.has("alpha_shadow"):
+					_add_alpha_shadow(chunk, block)
 	for prop_value in props.values():
 		_commit_prop_group(chunk, prop_value)
 	# 透明度锁定重放：_clear_prop_cell 已清掉本 chunk 全部淡化状态，
@@ -1169,8 +1207,10 @@ func _prop_material(atlas: Texture2D, region: Rect2, lit: bool, normal_texture: 
 
 
 func _building_bounds(texture: Texture2D) -> Rect2i:
-	var image := texture.get_image()
-	return image.get_used_rect() if image != null else Rect2i()
+	if not _building_frame_bounds.has(texture):
+		var image := texture.get_image()
+		_building_frame_bounds[texture] = image.get_used_rect() if image != null else Rect2i()
+	return _building_frame_bounds[texture]
 
 
 ## 底座中心以下的 billboard 像素原本穿入地面。沿正交视线移到地面前方，

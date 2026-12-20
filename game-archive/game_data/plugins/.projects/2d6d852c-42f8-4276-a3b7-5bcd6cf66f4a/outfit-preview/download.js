@@ -1,14 +1,12 @@
 import { zip } from "./zip.js"
 
-const size = 256
-
 function png(canvas) {
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG 编码失败")), "image/png")
   })
 }
 
-export async function download({ items, columns, total, merged, character, load, draw, progress }) {
+export async function download({ items, columns, total, merged, size = 256, character, load, draw, progress }) {
   const tile = document.createElement("canvas")
   tile.width = tile.height = size
   const files = []

@@ -817,6 +817,12 @@ func _apply_idle_frame() -> void:
 
 func _apply_diagonal_frame() -> void:
 	var frame := int(_pose_elapsed * _diagonal_clip.z)
+	# 工坊斜向待机有六帧，直接读取以免越过旧图集四帧待机区进入奔跑段。
+	if _pose == CharacterSheet.POSE_IDLE and Sheet.layered(_character_id):
+		var action := "idle_ne" if _diagonal_clip.x == CharacterSheet.DIAGONAL_DIRECTION_FRAMES else "idle_se"
+		portrait.texture = Sheet.Outfits.frame(_character_id, action, frame)
+		_diagonal_cell = -1
+		return
 	if _pose == CharacterSheet.POSE_IDLE or _pose == CharacterSheet.POSE_RUN:
 		frame %= _diagonal_clip.y
 	else:

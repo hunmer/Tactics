@@ -5,16 +5,6 @@ const original = $("#original")
 const showAnchor = $("#anchor")
 const play = $("#play")
 const stage = $("section canvas")
-const batches = [
-  ["idle", "五向待机"],
-  ["walk_run", "步行与奔跑"],
-  ["batch_02_diag_combat", "斜向战斗与连招"],
-  ["batch_03_downed_pose", "倒地与防御"],
-  ["batch_04_combat_story", "战斗姿态与剧情"],
-  ["batch_05_story_rest", "日常动作"],
-  ["batch_06_attack_melee", "近战攻击"],
-  ["batch_07_attack_ranged_spec", "远程与特殊攻击"],
-]
 
 async function load(file) {
   const image = new Image()
@@ -29,21 +19,21 @@ async function load(file) {
 }
 
 const character = $("#character")
-const defaultId = "best_friend"
 const config = file => fetch(file).then(response => {
   if (!response.ok) throw new Error("无法加载 " + file)
   return response.json()
 })
 
 async function start() {
-  const [masks, cast, ...sheets] = await Promise.all([
-    config("./masks.json"),
-    config("./cast.json"),
-    ...batches.map(async ([folder, label]) => ({
-      ...await config("./" + folder + "/layers.json"), folder, label,
-    })),
+  const [masks, cast, catalog] = await Promise.all([
+    config("./masks.json"), config("./cast.json"), config("./workshop.json"),
   ])
-  const actors = [{ id: defaultId, name: "主角挚友" }, ...cast]
+  const sheets = [{
+    folder: "workshop", label: "工坊动作", columns: 16, actions: catalog.actions,
+    layers: [{ id: "outfit", visible: true }, { id: "hair", visible: true }],
+  }]
+  const actors = cast.filter(actor => catalog.actors.includes(actor.id))
+  $("#roster").textContent = "工坊动作 · " + actors.length + " 人"
   for (const actor of actors) character.append(new Option(actor.name, actor.id))
   const clips = []
   const selected = new Set()
@@ -58,7 +48,7 @@ async function start() {
     input.onchange = () => { original.checked = false; render(); updateThumbnails() }
     const icon = document.createElement("canvas")
     icon.width = icon.height = 128
-    const name = layer.id === "hair" ? "头发" : "整套服装"
+    const name = layer.id === "hair" ? "头部" : "整套服装"
     label.append(icon, input, name)
     const source = document.createElement("select")
     source.setAttribute("aria-label", name + "来源")
@@ -178,7 +168,8 @@ async function start() {
     const total = frameCount(items)
     const label = items.length === 1 ? items[0].label : items.length + " 个动作"
     const columns = Math.ceil(Math.sqrt(total))
-    $("#details").textContent = label + " · " + total + " 帧 · 每帧 256 × 256 透明 PNG"
+    const size = 64
+    $("#details").textContent = label + " · " + total + " 帧 · 每帧 " + size + " × " + size + " 透明 PNG"
     $("#layout").textContent = columns + " 列 × " + Math.ceil(total / columns) + " 行，按动作列表顺序从左到右逐行排列"
     $("#progress").textContent = ""
     formats.showModal()
@@ -190,7 +181,7 @@ async function start() {
       try {
         const { download } = await import("./download.js")
         await download({
-          items, columns, total, merged, character: character.value,
+          items, columns, total, merged, size, character: character.value,
           load: previewLayers, draw: drawLayers, progress: $("#progress"),
         })
         formats.close()
@@ -268,9 +259,6 @@ async function start() {
     const frame = clip.frames[offset]
     const dressed = parts.outfit.input.checked
     const styled = parts.hair.input.checked
-    // 同一动作存在不同姿势时，让头部跟随实际穿戴的躯干。
-    const pose = dressed && images.outfitPoses?.[frame]
-    const alternate = styled && images.hairPoses?.[frame]
     const key = [images.outfitId, clip.batch.folder, frame].join("/")
     const rule = masks.overrides[key] ?? masks.frames[clip.batch.folder]?.[frame]
     const strokes = masks.edits[key] ?? []
@@ -282,60 +270,37 @@ async function start() {
         : "请穿上服装并关闭原皮对照"
     }
     // 原图可能已为手臂挖空头部，借用同方向完整帧，再按当前衣领定位。
-    const headFrame = styled && dressed && rule?.head != null ? rule.head
-      : pose && !alternate ? pose.reference : !pose && alternate ? alternate.upright : frame
+    const headFrame = styled && dressed && rule?.head != null ? rule.head : frame
     if (preview) {
       paint(parts.outfit.icon, images.outfit, frame, columns)
       paint(parts.hair.icon, images.hair, headFrame, columns)
     }
     if (original.checked) return paint(canvas, images.original, frame, columns)
-    // 倒地和手臂越过头部时，按逐帧轮廓替换素体，避免水平裁切。
-    if (images.head) {
-      const source = styled ? images.hairAnchors?.[headFrame]?.head : images.bodyAnchors?.[headFrame]?.body
-      const target = dressed ? images.outfitAnchors?.[frame]?.outfit : images.bodyAnchors?.[frame]?.body
-      // 旧图集的偏移量相对素体；新图集直接对齐帧内的绝对接点，不再叠加姿势偏移。
-      const [hx, hy] = images.hairOffsets?.[headFrame] ?? [0, 0]
-      const [ox, oy] = dressed ? images.outfitOffsets?.[frame] ?? [0, 0] : [0, 0]
-      const [x, y] = headFrame === frame ? [0, 0] : pose?.shift ?? alternate?.uprightShift ?? [0, 0]
-      const [dx, dy] = source && target
-        ? [target[0] - source[0], target[1] - source[1]]
-        : styled ? [ox - hx + x, oy - hy + y] : pose ? [ox + x, oy + y] : [0, 0]
-      const fill = dressed && images.underlap && (!styled || images.mixed)
-      if (fill) paint(canvas, images.underlap, frame, columns)
-      const masked = dressed && target && (rule || strokes.length)
-      const context = canvas.getContext("2d")
-      if (masked) {
-        splitOutfit(images, frame, columns, target, rule?.front ?? masks.shapes[rule?.shape] ?? [], strokes, preview && highlight.checked)
-        if (!fill) context.clearRect(0, 0, canvas.width, canvas.height)
-        context.drawImage(back, 0, 0, canvas.width, canvas.height)
-      } else if (dressed && styled) paint(canvas, images.outfit, frame, columns, !!fill)
-      if (styled) {
-        paint(canvas, images.face, headFrame, columns, dressed, 0, 1, dx, dy)
-        paint(canvas, images.hair, headFrame, columns, true, 0, 1, dx, dy)
-      } else paint(canvas, images.head, headFrame, columns, !!fill || !!masked, 0, 1, dx, dy)
-      if (masked) context.drawImage(front, 0, 0, canvas.width, canvas.height)
-      else if (!styled || !dressed) paint(canvas, dressed ? images.outfit : images.torso, frame, columns, true)
-      if (preview && showAnchor.checked && target && source) {
-        const ctx = canvas.getContext("2d")
-        const px = Math.round(target[0] * canvas.width / 256)
-        const py = Math.round(target[1] * canvas.height / 256)
-        ctx.save()
-        for (const [color, width] of [["#101622", 5], ["#76ffde", 2]]) {
-          ctx.fillStyle = color
-          ctx.fillRect(px - 10, py - Math.floor(width / 2), 21, width)
-          ctx.fillRect(px - Math.floor(width / 2), py - 10, width, 21)
-        }
-        ctx.restore()
+    const source = styled && images.hairAnchors[headFrame]?.head
+    const target = dressed && images.outfitAnchors[frame]?.outfit
+    const [dx, dy] = source && target ? [target[0] - source[0], target[1] - source[1]] : [0, 0]
+    const masked = dressed && target && (rule || strokes.length)
+    const context = canvas.getContext("2d")
+    context.clearRect(0, 0, canvas.width, canvas.height)
+    if (dressed && styled && images.underlap) paint(canvas, images.underlap, frame, columns, true)
+    if (masked) {
+      splitOutfit(images, frame, columns, target, rule?.front ?? masks.shapes[rule?.shape] ?? [], strokes, preview && highlight.checked)
+      context.drawImage(back, 0, 0, canvas.width, canvas.height)
+    } else if (dressed) paint(canvas, images.outfit, frame, columns, true)
+    if (styled) paint(canvas, images.hair, headFrame, columns, true, 0, 1, dx, dy)
+    if (masked) context.drawImage(front, 0, 0, canvas.width, canvas.height)
+    if (preview && showAnchor.checked && target && source) {
+      const ctx = canvas.getContext("2d")
+      const px = Math.round(target[0] * canvas.width / 256)
+      const py = Math.round(target[1] * canvas.height / 256)
+      ctx.save()
+      for (const [color, width] of [["#101622", 5], ["#76ffde", 2]]) {
+        ctx.fillStyle = color
+        ctx.fillRect(px - 10, py - Math.floor(width / 2), 21, width)
+        ctx.fillRect(px - Math.floor(width / 2), py - 10, width, 21)
       }
-      return
+      ctx.restore()
     }
-    // 待机和步跑使用原来的 64px 素体颈线。
-    const neck = clip.neck?.[offset] ?? 39
-    if (styled) paint(canvas, images.face, frame, columns)
-    else paint(canvas, images.body, frame, columns, false, 0, dressed ? neck / 64 : 1)
-    if (dressed) paint(canvas, images.outfit, frame, columns, true)
-    else if (styled) paint(canvas, images.body, frame, columns, true, (neck - 1) / 64)
-    if (styled) paint(canvas, images.hair, frame, columns, true)
   }
 
   function render() {
@@ -364,31 +329,17 @@ async function start() {
     const id = character.value
     const hair = parts.hair.source.value || id
     const outfit = parts.outfit.source.value || id
-    async function sheet(actor) {
-      const path = "./" + (actor === defaultId ? "" : "cast/" + actor + "/") + folder + "/"
-      const meta = actor === defaultId ? batch : await resource(path + "layers.json", config)
-      return { meta, image: file => resource(path + file, load) }
-    }
-    const [base, style, suit, mannequin] = await Promise.all([id, hair, outfit, defaultId].map(sheet))
-    const files = {
-      original: base.image(base.meta.original),
-      face: style.image(style.meta.face),
-      hair: style.image(style.meta.layers.find(layer => layer.id === "hair").file),
-      outfit: suit.image(suit.meta.layers.find(layer => layer.id === "outfit").file),
-    }
-    if (outfit !== defaultId) files.underlap = suit.image("underlap.png")
-    if (!batch.anchors && batch.body && hair === defaultId && outfit === defaultId) files.body = mannequin.image(batch.body)
-    else {
-      files.head = mannequin.image(batch.head ?? "head.png")
-      files.torso = mannequin.image(batch.torso ?? "torso.png")
-    }
-    const loaded = await Promise.all(Object.entries(files).map(async ([key, image]) => [key, await image]))
-    return {
-      ...Object.fromEntries(loaded), mixed: hair !== outfit, outfitId: outfit,
-      hairAnchors: style.meta.anchors, outfitAnchors: suit.meta.anchors, bodyAnchors: batch.anchors,
-      hairOffsets: style.meta.offsets, outfitOffsets: suit.meta.offsets,
-      hairPoses: style.meta.poses, outfitPoses: suit.meta.poses,
-    }
+    const path = actor => "./cast/" + actor + "/" + folder + "/"
+    const [original, head, suit, hairAnchors, outfitAnchors] = await Promise.all([
+      resource(path(id) + "original.png", load),
+      resource(path(hair) + "head.png", load),
+      resource(path(outfit) + "outfit.png", load),
+      resource(path(hair) + "anchors.json", config),
+      resource(path(outfit) + "anchors.json", config),
+    ])
+    const mixed = hair !== outfit
+    const underlap = mixed ? await resource(path(outfit) + "underlap.png", load) : null
+    return { original, hair: head, outfit: suit, hairAnchors, outfitAnchors, outfitId: outfit, underlap }
   }
 
   // 同屏各组依次解码，画完只保留小画布，避免长期持有整套高分辨率图层。
@@ -405,7 +356,7 @@ async function start() {
     }
   }
 
-  function showThumb(item, offset = item.id === "stand_front" ? 0 : Math.floor(item.frames.length / 2)) {
+  function showThumb(item, offset = item.id === "idle_front" ? 0 : Math.floor(item.frames.length / 2)) {
     const ctx = item.thumb.getContext("2d")
     ctx.clearRect(0, 0, 64, 64)
     ctx.drawImage(item.previews[offset], 0, 0)

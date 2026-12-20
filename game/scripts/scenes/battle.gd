@@ -2151,6 +2151,12 @@ func _toggle_all_enemy_danger() -> void:
 
 
 func _refresh_enemy_danger() -> void:
+	# 没有要显示的危险范围时，避免每帧把全部单位的属性和武器转成字符串。
+	if not _show_all_enemy_danger and _pinned_enemy_ids.is_empty() and _hovered_enemy.is_empty():
+		if not _danger_signature.is_empty():
+			_danger_signature = ""
+			range_overlay.clear_danger_tiles()
+		return
 	var enemies: Array = _living_enemies()
 	var shown: Array = []
 	var signature_parts: Array[String] = [str(_show_all_enemy_danger), str(mode)]

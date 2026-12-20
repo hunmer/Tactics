@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="style.css">
 <header>
   <h1>角色换装预览</h1>
+  <span id="roster"></span>
   <div id="selection" hidden>
     <span id="summary" aria-live="polite">仅试穿 · 离开后复原</span>
     <button id="select">选择</button>
@@ -62,7 +63,7 @@
       <p id="mask-info"></p>
       <p>仅修改当前服装与帧。离开前导出 masks.json，替换插件同名文件后永久生效。</p>
     </details>
-    <p>可分别选择头发和整套服装，脸随头发切换。取消勾选可查看素体。切换角色会重置搭配，切换动作保留搭配。</p>
+    <p id="layer-help">头部包含脸和头发。取消勾选可单独查看另一层。切换动作保留搭配，切换角色重置来源。</p>
   </aside>
 </main>
 <script type="module" src="preview.js"></script>

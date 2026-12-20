@@ -67,7 +67,8 @@ const document = {
   stage.getBoundingClientRect = () => ({ left: 0, top: 0, width: 256, height: 256 })
   ch.value = 'hero'
   await ch.onchange()
-  await selectAction('greatsword_cleave')
+  const workshop = action.children.some(group => group.batch?.folder === 'workshop')
+  await selectAction(workshop ? 'idle_front' : 'greatsword_cleave')
   const frame = (n) => {
     slider.value = n
     slider.oninput()
@@ -77,14 +78,37 @@ const document = {
   $('#edit').onchange()
   $('#highlight').checked = true
   $('#highlight').onchange()
-  let adjacent = frame(5),
-    initial = frame(6)
+  const index = workshop ? 1 : 6
+  let adjacent = frame(index - 1),
+    initial = frame(index)
   function stroke(depth, x, y) {
     $('#depth').value = depth
     $('#radius').value = 44
     let e = { button: 0, pointerId: 3, clientX: x, clientY: y }
     stage.onpointerdown(e)
     stage.onpointerup(e)
+  }
+  if (workshop) {
+    // 新版头部和服装没有重叠，用高亮验证前景笔画和退回背景。
+    stroke('front', 128, 176)
+    const marked = hash()
+    assert.notEqual(marked, initial)
+    assert.equal(frame(index - 1), adjacent)
+    assert.equal(frame(index), marked)
+    stroke('back', 128, 176)
+    assert.notEqual(hash(), marked)
+    $('#undo').onclick()
+    assert.equal(hash(), marked)
+    os.value = 'best_friend'
+    await os.onchange()
+    assert($('#undo').disabled)
+    os.value = 'hero'
+    await os.onchange()
+    assert.equal(hash(), marked)
+    $('#reset').onclick()
+    assert.equal(hash(), initial)
+    console.log('PASS: workshop front/back, adjacent frame, suit isolation, undo/reset')
+    return
   }
   stroke('back', 147, 115)
   let changed = hash()

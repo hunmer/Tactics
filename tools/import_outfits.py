@@ -1,103 +1,143 @@
-"""uv run --with pillow tools/import_outfits.py — 从预览插件提取 64px 独立图层。"""
+"""uv run --with pillow --with numpy tools/import_outfits.py — 从预览插件提取 64px 独立图层。"""
 import hashlib
 import json
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "game-archive/game_data"
 PROJECT = "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a"
 SOURCE = DATA / "plugins/.projects" / PROJECT / "outfit-preview"
 OUTPUT = DATA / "projects" / PROJECT / "content/characters/outfits"
-SIZE = (16 * 64, 18 * 64)
+# 工坊每行一个动作。末尾仅保留工坊尚未提供的独立武器轨道。
+WEAPONS = ("sword_slash", "greatsword_cleave", "axe_sweep", "dagger_stab")
+SIZE = (1024, 64 * (32 + len(WEAPONS)))
+ROWS = ("diag_se_hurt", "attack_left", "walk_front", "walk_sw", "diag_se_downed",
+        "use_item", "walk_back", "run_front", "run_sw", "run_back", "idle_front", "idle_sw", "idle_back")
 
 
 def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
-def extract(folder, name, columns):
-    with Image.open(folder / (name + ".png")) as src:
-        scale = src.width // columns
-        assert scale in (64, 256)
-        return src.convert("RGBA").resize((64 * columns, src.height * 64 // scale),
-                                          Image.Resampling.NEAREST)
-
-
 def cell(index, columns=16):
     return index % columns * 64, index // columns * 64
+
+
+def tile(image, index):
+    x, y = cell(index)
+    return image.crop((x, y, x + 64, y + 64))
 
 
 def update_media():
     content = OUTPUT.parents[1]
     catalog = content / "media_manifest.json"
     media = read(catalog)
-    media["files"] = [r for r in media["files"] if not r["path"].startswith("characters/outfits/")]
-    for path in sorted(OUTPUT.glob("*.webp")):
-        raw = path.read_bytes()
-        media["files"].append(dict(path=path.relative_to(content).as_posix(),
-                                   sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw)))
-    catalog.write_text(json.dumps(media, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    for entry in media["files"]:
+        if entry["path"].startswith(("characters/outfits/", "characters/story_cast/")):
+            raw = (content / entry["path"]).read_bytes()
+            entry.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+    catalog.write_text(json.dumps(media, ensure_ascii=False, indent=2) + "\n")
 
 
-def main():
-    OUTPUT.mkdir(exist_ok=True)
-    masks = read(SOURCE / "masks.json")
-    assert not masks["edits"], "新增画笔遮罩需同步导入逻辑"
-    registry = read(ROOT / "game/assets/character_art_registry.json")
-    actors = {"best_friend": SOURCE}
-    actors.update({c["id"]: SOURCE / "cast" / c["id"] for c in read(SOURCE / "cast.json")})
-    assert actors.keys() == registry["characters"].keys()
-    manifest = {"actions": {}, "actors": {}}
-    batches = ["idle", "walk_run"] + sorted(p.name for p in SOURCE.glob("batch_*"))
-    for actor, root in actors.items():
-        layers = {k: Image.new("RGBA", SIZE) for k in ("head", "outfit", "fill", "front")}
-        anchors, swaps, poses = [], {}, {}
-        for batch in batches:
-            folder = root / batch
-            data = read(folder / "layers.json")
-            cols = data["columns"]
-            images = {k: extract(folder, k, cols) for k in ("face", "hair", "outfit")}
-            if (folder / "underlap.png").exists():
-                images["fill"] = extract(folder, "underlap", cols)
-            images["face"].alpha_composite(images.pop("hair"))
-            images["head"] = images.pop("face")
-            indices = {}
-            for action in data["actions"]:
-                spec = [len(anchors) + len(indices), len(action["frames"])]
-                assert manifest["actions"].setdefault(action["id"], spec) == spec
-                for frame in action["frames"]:
-                    indices[frame] = len(anchors) + len(indices)
-            for frame, index in indices.items():
-                x, y = cell(frame, cols)
-                key = str(frame)
-                a = data["anchors"][key]
-                anchors.append(a["head"] + a["outfit"])
-                if key in data.get("poses", {}):
-                    pose = data["poses"][key]
-                    poses[index] = [indices[pose["reference"]], indices[pose["upright"]]]
-                rule = masks["overrides"].get(f"{actor}/{batch}/{frame}",
-                                               masks["frames"].get(batch, {}).get(key, {}))
-                if "head" in rule:
-                    swaps[index] = indices[rule["head"]]
-                for name, image in images.items():
-                    tile = image.crop((x, y, x + 64, y + 64))
-                    if name == "outfit":
-                        assert tile.getbbox(), (actor, batch, frame)
-                    if name == "outfit" and rule:
-                        mask = Image.new("1", (64, 64))
-                        for poly in rule.get("front", masks["shapes"].get(rule.get("shape"), [])):
-                            ImageDraw.Draw(mask).polygon([(v + a["outfit"][i % 2]) / 4
-                                                        for i, v in enumerate(poly)], fill=1)
-                        layers["front"].paste(tile, cell(index), mask)
-                        tile.paste((0, 0, 0, 0), (0, 0, 64, 64), mask)
-                    layers[name].paste(tile, cell(index))
-        assert len(anchors) == 284
-        manifest["actors"][actor] = dict(anchors=anchors, swaps=swaps, poses=poses)
-        for name, layer in layers.items():
-            layer.save(OUTPUT / f"{actor}_{name}.webp", lossless=True, method=2)
+def story_sheet(actor, original, frames):
+    path = OUTPUT.parent / "story_cast" / (actor + ".webp")
+    sheet = Image.open(path).convert("RGBA")
+    # 旧六列接口最后三行是独立武器轨道。
+    sheet.paste((0, 0, 0, 0), (0, 0, 384, 22 * 64))
+    for row, action in enumerate(ROWS):
+        indices = frames[action]
+        if row == 4:
+            indices = indices[-3:]
+        elif row == 6:
+            indices = indices[:3]
+        for col, index in enumerate(indices[:6]):
+            sheet.paste(tile(original, index), (col * 64, row * 64))
+    diagonal = []
+    for direction in ("se", "ne"):
+        diagonal.extend(frames["idle_" + direction][:4] + frames["run_" + direction]
+                        + frames[f"diag_{direction}_hurt"] + frames[f"diag_{direction}_downed"])
+    assert len(diagonal) == 50
+    for i, index in enumerate(diagonal):
+        sheet.paste(tile(original, index), cell(13 * 6 + i, 6))
+    sheet.save(path, lossless=True, method=2)
+    raw = path.read_bytes()
+    return dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+
+
+def main(jobs=None):
+    from job_outfits import SETS, paint, palette
+    meta = ROOT / "game/data/outfit_frames.json"
+    old = read(meta)
+    workshop = read(SOURCE / "workshop.json")
+    frames = {a["id"]: a["frames"] for a in workshop["actions"]}
+    registry = ROOT / "game/assets/character_art_registry.json"
+    art = read(registry)
+    library = DATA / "assets" / PROJECT / "library.json"
+    assets = read(library)
+    chars = {a["id"]: a for a in assets["assets"] if a["kind"] == "character"}
+    assert set(workshop["actors"]) == art["characters"].keys() == old["actors"].keys()
+    assert len(frames) == 32 and sum(map(len, frames.values())) == 274
+    actions = {}
+    for row, (name, indices) in enumerate(frames.items()):
+        assert indices == list(range(row * 16, row * 16 + len(indices)))
+        actions[name] = [indices[0], len(indices)]
+    remap = {}
+    for row, name in enumerate(WEAPONS, len(frames)):
+        start, count = old["actions"][name]
+        assert count == 16
+        actions[name] = [row * 16, count]
+        remap.update({start + i: row * 16 + i for i in range(count)})
+
+    def save(name, layer):
+        path = OUTPUT / (name + ".webp")
+        prior = Image.open(path).convert("RGBA")
+        for src, dst in remap.items():
+            layer.paste(tile(prior, src), cell(dst))
+        layer.save(path, lossless=True, method=2)
+
+    actors = {}
+    for actor in workshop["actors"]:
+        folder = SOURCE / "cast" / actor / "workshop"
+        anchors = read(folder / "anchors.json")
+        prior = old["actors"][actor]
+        points = [[] for _ in range(SIZE[1] // 64 * 16)]
+        for key, pair in anchors.items():
+            points[int(key)] = pair["head"] + pair["outfit"]
+        for src, dst in remap.items():
+            points[dst] = prior["anchors"][src]
+        swaps = {str(remap[int(k)]): remap[v] for k, v in prior["swaps"].items() if int(k) in remap}
+        actors[actor] = dict(anchors=points, swaps=swaps, poses={})
+        original = Image.open(folder / "original.png").convert("RGBA")
+        layers = {}
+        for part, source in (("head", "head"), ("outfit", "outfit"), ("fill", "underlap"), ("front", None)):
+            layer = Image.new("RGBA", SIZE)
+            if source:
+                layer.paste(Image.open(folder / (source + ".png")).convert("RGBA"))
+            layers[part] = layer
+            save(actor + "_" + part, layer)
+        info = story_sheet(actor, original, frames)
+        art["characters"][actor]["sha256"] = info["sha256"]
+        entry = chars["char_" + actor]
+        entry.update(info)
+        entry["animation"]["actions"]["downed"]["frames"] = [24]
+        for job, setting in SETS.items():
+            if setting[0] != actor or (jobs and job not in jobs):
+                continue
+            suit = Image.new("RGBA", SIZE)
+            colors = palette(job)
+            cloth = Image.alpha_composite(layers["fill"], layers["outfit"])
+            for action, indices in frames.items():
+                for offset, index in enumerate(indices):
+                    record = dict(anchor=points[index][2:], action=action, frame=offset, pose=False, folder=action)
+                    suit.paste(paint(tile(cloth, index), job, record, colors), cell(index))
+            save("job_" + job + "_outfit", suit)
+            save("job_" + job + "_front", Image.new("RGBA", SIZE))
+        print(actor, flush=True)
+    meta.write_text(json.dumps(dict(actions=actions, actors=actors), separators=(',', ':')) + "\n")
+    registry.write_text(json.dumps(art, ensure_ascii=False, indent=2) + "\n")
+    library.write_text(json.dumps(assets, ensure_ascii=False, indent="\t") + "\n")
     update_media()
-    (ROOT / "game/data/outfit_frames.json").write_text(json.dumps(manifest, separators=(',', ':')) + "\n")
 
 
 if __name__ == "__main__":

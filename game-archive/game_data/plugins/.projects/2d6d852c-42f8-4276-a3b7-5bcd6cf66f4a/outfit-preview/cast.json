@@ -4,6 +4,10 @@
     "name": "主角"
   },
   {
+    "id": "best_friend",
+    "name": "主角挚友"
+  },
+  {
     "id": "elf_companion",
     "name": "精灵同伴"
   },
