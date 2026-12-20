@@ -1,8 +1,10 @@
 extends ConfirmationDialog
 
+const Riding = preload("res://scripts/characters/riding_frames.gd")
 const PARTY_LIMIT := CampaignRoster.TOWN_PARTY_LIMIT
 var members: Array = []
 var roles := OptionButton.new()
+var mounts := OptionButton.new()
 var outfits := ItemList.new()
 var follow := CheckButton.new()
 var leader := CheckButton.new()
@@ -67,6 +69,14 @@ func open(roster: Array, selected_id: String, current_leader: String, apply: Cal
 		_slots.append(slot)
 	follow.text = "参与跟随"
 	leader.text = "设为队长"
+	mounts.name = "Mount"
+	for label in ["徒步", "战马", "飞龙"]:
+		mounts.add_item(label)
+	mounts.tooltip_text = "骑乘时显示角色原装，战斗动作沿用徒步姿势"
+	mounts.item_selected.connect(func(index: int):
+		members[roles.selected].mountId = Riding.MOUNTS[index]
+		_refresh())
+	box.add_child(mounts)
 	box.add_child(follow)
 	box.add_child(leader)
 	box.add_child(summary)
@@ -139,6 +149,12 @@ func _refresh() -> void:
 	summary.text = "队长 %s   ·   队列 %d/%d" % [captain, count, PARTY_LIMIT]
 	if not unit.townFollow and count >= PARTY_LIMIT:
 		summary.text += "   请先取消一名队员跟随"
+	var mount := Riding.selected(unit)
+	mounts.disabled = not Riding.supports(unit)
+	mounts.select(Riding.MOUNTS.find(mount))
+	if mount != "":
+		preview.texture = Riding.frame(FreeCharacterSheet.character_for_unit(unit), 0 if mount == "horse" else 2, 1, 0)
+		return
 	preview.texture = FreeCharacterSheet.atlas_cell(FreeCharacterSheet.look_for_unit(unit), 10, 0)
 
 

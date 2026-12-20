@@ -996,6 +996,14 @@ func configure_party(members: Array) -> Dictionary:
 			return {ok = false, error = "队长必须参与跟随"}
 		leaders += int(unit.townLeader)
 		count += int(unit.townFollow)
+		var mount := String(member.get("mountId", ""))
+		if mount.is_empty():
+			unit.erase("mountId")
+		else:
+			var riding := preload("res://scripts/characters/riding_frames.gd")
+			if mount not in riding.MOUNTS or not riding.supports(unit):
+				return {ok = false, error = "坐骑不可用"}
+			unit.mountId = mount
 		unit.jobOutfit = member.get("jobOutfit", false)
 		unit.erase("outfitId")
 		if unit.jobOutfit:

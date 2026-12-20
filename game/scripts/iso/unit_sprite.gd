@@ -8,6 +8,7 @@ extends Node3D
 
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const BattleSky = preload("res://scripts/iso/battle_sky.gd")
+const Riding = preload("res://scripts/characters/riding_frames.gd")
 const Sheet = preload("res://scripts/characters/free_character_sheet.gd")
 const Animator = preload("res://scripts/characters/free_character_animator.gd")
 const YAW_EPSILON := 0.001
@@ -60,6 +61,9 @@ var _pose: StringName = CharacterSheet.POSE_IDLE
 var _has_diagonal_atlas := false
 var _diagonal_clip := Vector3i.ZERO
 var _idle_frames: SpriteFrames
+var _mount := ""
+var _ride_gait := -1
+var _ride_direction := 0
 var _pose_elapsed := 0.0
 const STEP_SECONDS := 0.18
 var strolling := false
@@ -175,6 +179,7 @@ func setup_placed(placed: Dictionary, board: IsoBoard) -> void:
 		id = placed.get(&"id"),
 		classId = placed.get(&"classId"),
 		characterId = placed.get(&"characterId", &""),
+		mountId = placed.get(&"mountId", ""),
 		jobOutfit = placed.get(&"jobOutfit", false),
 		faction = placed.get(&"faction"),
 		stats = stats,
@@ -238,8 +243,10 @@ func refresh_outfit() -> void:
 	if _animator == null:
 		return
 	var look := Sheet.look_for_unit(unit)
-	if look == _character_id:
+	var mount := Riding.selected(unit)
+	if look == _character_id and mount == _mount:
 		return
+	_mount = mount
 	# 换装沿用当前动作、朝向和步频。set_character 会清空移动计时。
 	_character_id = look
 	_animator.character_id = look
@@ -249,6 +256,7 @@ func refresh_outfit() -> void:
 
 
 func _build_visual() -> void:
+	_mount = Riding.selected(unit)
 	_character_id = Sheet.look_for_unit(unit)
 	if not _studio_frame.is_empty():
 		# 自定义角色按当前姿态初始化，未声明动作时使用帧 0。显示高度对齐内置
@@ -281,6 +289,8 @@ func _build_visual() -> void:
 		_has_diagonal_atlas = CharacterSheet.has_diagonal_atlas(_character_id)
 		portrait = Sprite3D.new()
 		portrait.texture = CharacterSheet.character_frame(_character_id, CharacterSheet.FRAME_FRONT)
+		if _mount != "":
+			_start_ride(Vector2.DOWN)
 		portrait.pixel_size = Sheet.pixel_size()
 		portrait.position.y = Sheet.foot_offset().y * portrait.pixel_size
 		_configure_billboard(portrait)
@@ -387,7 +397,10 @@ func _process(delta: float) -> void:
 		var travel := global_position - _run_sample
 		pose_delta = Vector2(travel.x, travel.z).length() / IsoProjection.GRID_STEP * STEP_SECONDS
 		_run_sample = global_position
-	if _diagonal_clip.y > 0:
+	if _ride_gait >= 0:
+		_pose_elapsed += pose_delta
+		_apply_ride_frame()
+	elif _diagonal_clip.y > 0:
 		_pose_elapsed += pose_delta
 		_apply_diagonal_frame()
 	elif _idle_frames != null:
@@ -770,7 +783,33 @@ func _map_direction(camera: Camera3D, visual_facing: Vector3) -> Vector2:
 	return Vector2(facing.x, 0.0) if absf(facing.x) > absf(facing.y) else Vector2(0.0, facing.y)
 
 
+func _start_ride(delta: Vector2) -> bool:
+	_ride_direction = Riding.direction(delta)
+	var moving := _pose == CharacterSheet.POSE_RUN
+	if _mount == "horse":
+		_ride_gait = 1 if moving and not (strolling or _last_map_perspective) else 0
+	else:
+		_ride_gait = 3 if moving else 2
+	_diagonal_clip = Vector3i.ZERO
+	_diagonal_cell = -1
+	return _apply_ride_frame()
+
+
+func _apply_ride_frame() -> bool:
+	var index := int(_pose_elapsed * Riding.FPS[_ride_gait])
+	if _ride_gait == 0 and _pose == CharacterSheet.POSE_IDLE:
+		index = 0
+	var image := Riding.frame(String(_character_id).get_slice("@", 0), _ride_gait, _ride_direction, index)
+	if image == null:
+		_ride_gait = -1
+		return false
+	portrait.flip_h = false
+	portrait.texture = image
+	return true
+
+
 func _refresh_pose_texture() -> void:
+	_ride_gait = -1
 	_idle_frames = null
 	if _pose == CharacterSheet.POSE_ATTACK and _apply_attack_frame():
 		_diagonal_clip = Vector3i.ZERO
@@ -794,6 +833,8 @@ func _refresh_pose_texture() -> void:
 		delta = _map_direction(camera, visual_facing)
 	else:
 		delta = CharacterSheet.facing_screen_delta(camera, global_position, visual_facing)
+	if _mount != "" and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN] and _start_ride(delta):
+		return
 	if _has_diagonal_atlas:
 		var clip_direction := delta
 		# 横向对峙使用朝镜头的斜向待机，左右仍按原朝向镜像。

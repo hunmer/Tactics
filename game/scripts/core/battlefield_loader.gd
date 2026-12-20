@@ -680,6 +680,8 @@ static func _parse_unit_entries(
 				return {"ok": false, "error": "%s 第 %d 项 %s" % [label, i + 1, bag_error]}
 		if character_id != &"":
 			unit[&"characterId"] = character_id
+		if rd.get("mountId", "") in ["horse", "wyvern"]:
+			unit[&"mountId"] = rd.mountId
 		# P3 单位级自定义角色素材：服务器 attachUnitAsset 写入的 asset_id（snake_case JSON），
 		# 宽松透传为 unit.assetId——渲染层缺失/失败时走内置立绘，加载阶段不校验存在性。
 		var raw_asset_id: Variant = rd.get("asset_id", "")

@@ -4080,6 +4080,26 @@
       "path": "characters/outfits/young_crusader_outfit.webp",
       "sha256": "60a1a2d1862e6452305c6061368ad2b3d1847ab3f33345a0ddb937656c6b2552",
       "bytes": 421266
+    },
+    {
+      "path": "characters/riding/hero_head.webp",
+      "sha256": "17e360047c10417cd6cd370ee9d6fa6002b92250e1c24efc224c59e05cb6f83f",
+      "bytes": 17014
+    },
+    {
+      "path": "characters/riding/hero_outfit.webp",
+      "sha256": "7a65baac8767bc03aae5c03362239372be4ab9cd4e17e3c34194aa219da6b787",
+      "bytes": 228892
+    },
+    {
+      "path": "characters/riding/horse.webp",
+      "sha256": "9dddce0203d02543ea7bb1cfaa2ed48b55b28a167b96683a0675fa709538d0a3",
+      "bytes": 376474
+    },
+    {
+      "path": "characters/riding/wyvern.webp",
+      "sha256": "791bf4819a4cad683c5cbdc036d8afdfd4a389f83b34ca8f894f70aa31ab10e0",
+      "bytes": 452026
     }
   ]
 }

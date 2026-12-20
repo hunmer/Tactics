@@ -1,0 +1,23 @@
+{
+  "actors": [
+    "hero"
+  ],
+  "columns": 12,
+  "size": 64,
+  "rows": [
+    "horse_walk",
+    "horse_run",
+    "wyvern_idle",
+    "wyvern_fly"
+  ],
+  "directions": [
+    "s",
+    "se",
+    "e",
+    "ne",
+    "n",
+    "nw",
+    "w",
+    "sw"
+  ]
+}

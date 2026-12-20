@@ -1,0 +1,61 @@
+extends SceneTree
+
+const Riding = preload("res://scripts/characters/riding_frames.gd")
+const Wardrobe = preload("res://ui/srpg/wardrobe_dialog.gd")
+var failed := false
+
+
+func check(ok: bool, message: String) -> void:
+	if not ok:
+		push_error(message)
+		failed = true
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var actors: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/riding_frames.json")).actors
+	check(actors.has("hero"), "缺少主角")
+	check(Riding.selected({classId = "knight", mountId = "horse"}) == "", "NPC 职业误匹配")
+	check(Riding.selected({characterId = "hero", mountId = "ship"}) == "", "无效坐骑")
+	for actor in actors:
+		check(Riding.selected({characterId = actor, mountId = "wyvern"}) == "wyvern", actor)
+		for part in ["_head", "_outfit"]:
+			var layer := Riding._layer(actor + part)
+			check(layer != null and layer.get_size() == Vector2i(768, 2048), actor + part)
+		for gait in 4:
+			for facing in 8:
+				var image := Riding.compose(actor, gait, facing)
+				if image == null:
+					quit(1)
+					return
+				for i in 12:
+					check(image.get_region(Rect2i(i * 64, 0, 64, 64)).get_used_rect().has_area(), actor)
+				if gait == 3 and facing in [3, 5]:
+					var atlas := Riding._layer("wyvern")
+					var y := (8 + facing) * 192
+					for row in 64:
+						for x in 768:
+							if atlas.get_pixel(x, y + row + 64).a > 0 or atlas.get_pixel(x, y + row + 128).a > 0:
+								if image.get_pixel(x, row) != atlas.get_pixel(x, y + row):
+									check(false, actor + " 飞行遮挡错误")
+									quit(1)
+									return
+	for i in 8:
+		check(Riding.direction(Vector2.DOWN.rotated(-i * PI / 4.0)) == i, "八方向错误")
+	var sprite := UnitSprite3D.new()
+	sprite.portrait = Sprite3D.new()
+	sprite.add_child(sprite.portrait)
+	sprite._character_id = &"hero"
+	sprite._mount = "wyvern"
+	sprite._pose = CharacterSheet.POSE_RUN
+	check(sprite._start_ride(Vector2(-1, -1)) and sprite._ride_gait == 3 and sprite._ride_direction == 5, "左后飞行")
+	sprite._mount = "horse"
+	check(sprite._start_ride(Vector2(1, -1)) and sprite._ride_gait == 1 and sprite._ride_direction == 3, "右后奔跑")
+	sprite.strolling = true
+	check(sprite._start_ride(Vector2.DOWN) and sprite._ride_gait == 0, "骑马慢行")
+	sprite.free()
+	print("骑乘图层与遮罩检查 ", actors.size(), " 人 ", actors.size() * 384, " 帧")
+	quit(1 if failed else 0)

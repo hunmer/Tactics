@@ -660,6 +660,7 @@ func _build_preview_members() -> void:
 		member.merge({id = "preview_" + String(id), name = entry.get("name_cn", id),
 			characterId = id, classId = entry.get("class_id", hero.classId),
 			assetId = "", townFollow = false, townLeader = false, jobOutfit = false}, true)
+		member.erase("mountId")
 		member.erase("outfitId")
 		_preview_members.append(member)
 
@@ -674,6 +675,7 @@ func _apply_look(target: Dictionary, member: Dictionary) -> void:
 	target.assetId = member.get("assetId", "")
 	target.classId = member.classId
 	target.name = member.name
+	target.mountId = member.get("mountId", "")
 	target.jobOutfit = member.get("jobOutfit", false)
 	target.erase("outfitId")
 	if member.has("outfitId"):
