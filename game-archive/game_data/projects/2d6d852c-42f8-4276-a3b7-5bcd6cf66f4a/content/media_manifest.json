@@ -4100,6 +4100,16 @@
       "path": "characters/riding/wyvern.webp",
       "sha256": "791bf4819a4cad683c5cbdc036d8afdfd4a389f83b34ca8f894f70aa31ab10e0",
       "bytes": 452026
+    },
+    {
+      "path": "characters/riding/best_friend_head.webp",
+      "sha256": "5a2dfa47f67f74b9df7cbd7923a3f751db1b636637674553037efe8a39f04d4c",
+      "bytes": 122536
+    },
+    {
+      "path": "characters/riding/best_friend_outfit.webp",
+      "sha256": "e5164448c9c94575a768be995590e25afdd7f0fa8b773f263069d0b77cce5791",
+      "bytes": 295304
     }
   ]
 }

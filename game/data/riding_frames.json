@@ -1,6 +1,7 @@
 {
   "actors": [
-    "hero"
+    "hero",
+    "best_friend"
   ],
   "columns": 12,
   "size": 64,
