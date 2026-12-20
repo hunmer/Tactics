@@ -3,7 +3,8 @@
     "hero",
     "best_friend",
     "elf_companion",
-    "knight_officer"
+    "knight_officer",
+    "mercenary"
   ],
   "columns": 12,
   "size": 64,

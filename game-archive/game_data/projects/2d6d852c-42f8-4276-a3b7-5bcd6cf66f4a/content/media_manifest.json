@@ -4130,6 +4130,16 @@
       "path": "characters/riding/knight_officer_outfit.webp",
       "sha256": "57d6ecf358d605275e8c4d872f1a27a243848f0f58bf9810efc7959be0224d7c",
       "bytes": 222440
+    },
+    {
+      "path": "characters/riding/mercenary_head.webp",
+      "sha256": "8a386d7ccf204320a3cd7cc2f376b6ea2c3d9c02483d9b19f5a580b3995f439a",
+      "bytes": 115874
+    },
+    {
+      "path": "characters/riding/mercenary_outfit.webp",
+      "sha256": "b62da4dff0b291eb97aa9cd7d5b03fd787487341b919e23fd8a564a7d16e0124",
+      "bytes": 213738
     }
   ]
 }
