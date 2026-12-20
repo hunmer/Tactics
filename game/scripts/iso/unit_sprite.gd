@@ -393,7 +393,7 @@ func _process(delta: float) -> void:
 				portrait.texture = _animator.current_texture()
 		else:
 			_advance_studio_loop(pose_delta)
-	elif strolling and _pose == CharacterSheet.POSE_IDLE and not _studio_frame.is_empty():
+	elif (strolling or _last_map_perspective) and _pose == CharacterSheet.POSE_IDLE and not _studio_frame.is_empty():
 		_advance_studio_loop(delta)
 	if portrait != null:
 		var tint := _portrait_tint(portrait.modulate.a)
@@ -492,7 +492,7 @@ func hit_test_screen(screen_pos: Vector2) -> bool:
 
 ## 切换投影时即使相机没有旋转，也要重选移动和待机动画。
 func _track_camera_yaw() -> void:
-	if _animator == null:
+	if _animator == null and _studio_frame.is_empty():
 		return
 	var locomotion := _pose == CharacterSheet.POSE_RUN or _pose == CharacterSheet.POSE_IDLE
 	if not _has_diagonal_atlas and not locomotion:
@@ -683,7 +683,7 @@ func set_facing_world(facing_dir: Vector3) -> void:
 	_facing_world = flat.normalized()
 	_refresh_pose_texture()
 
-## 透视地图移动与待机使用同一四向朝向，其余姿态优先使用双斜向动画。
+## 透视地图移动与待机使用同一朝向，其余姿态优先使用双斜向动画。
 ## facing_dir 为世界空间水平朝向；省略时保持当前 _facing_world。
 func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 	if facing_dir != Vector3.INF:
@@ -753,33 +753,39 @@ func _apply_attack_frame() -> bool:
 	return true
 
 
+func _map_direction(camera: Camera3D, visual_facing: Vector3) -> Vector2:
+	# 只按水平视角取朝向，避免角色偏离画面中心后透视投影改变朝向。
+	# 45° 分界沿用未旋转的按键方向，留出相机缓动的角度误差。
+	var facing := Vector2(visual_facing.x, visual_facing.z).rotated(camera.rotation.y - YAW_EPSILON)
+	# 斜视地图的 W/S 分别沿右上、左下移动。保留这两个方向的斜向帧，
+	# A/D 沿用侧身动作，街景正前后及无斜向图集的角色仍走四向。
+	if _has_diagonal_atlas and facing.x * facing.y < 0.0 and minf(absf(facing.x), absf(facing.y)) >= sin(PI / 8.0):
+		return facing
+	return Vector2(facing.x, 0.0) if absf(facing.x) > absf(facing.y) else Vector2(0.0, facing.y)
+
+
 func _refresh_pose_texture() -> void:
 	_idle_frames = null
 	if _pose == CharacterSheet.POSE_ATTACK and _apply_attack_frame():
 		_diagonal_clip = Vector3i.ZERO
 		_diagonal_cell = -1
 		return
+	var camera := _active_camera()
+	_last_map_perspective = camera != null and camera.get(&"map_perspective") == true
 	if _animator == null:
-		# 行营居民有独立的分方向步行动作。
 		if _studio_frame.is_empty():
 			return
-		var resident_idle := strolling and _pose == CharacterSheet.POSE_IDLE
-		if resident_idle or (_pose == CharacterSheet.POSE_RUN and (strolling or _studio_loop_elapsed > 0.0)):
+		var directional := strolling or _last_map_perspective
+		if (directional and _pose == CharacterSheet.POSE_IDLE) or (_pose == CharacterSheet.POSE_RUN and (directional or _studio_loop_elapsed > 0.0)):
 			_advance_studio_loop(0.0)
 		else:
-			if strolling:
-				portrait.flip_h = false
+			portrait.flip_h = false
 			_apply_studio_pose_frame()
 		return
 	var visual_facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
-	var camera := _active_camera()
-	_last_map_perspective = camera != null and camera.get(&"map_perspective") == true
 	var delta: Vector2
 	if _last_map_perspective and (_pose == CharacterSheet.POSE_RUN or _pose == CharacterSheet.POSE_IDLE):
-		# 只按水平视角取四向，避免角色偏离画面中心后透视投影改变朝向。
-		# 45° 分界沿用未旋转的按键方向，留出相机缓动的角度误差。
-		var facing := Vector2(visual_facing.x, visual_facing.z).rotated(camera.rotation.y - YAW_EPSILON)
-		delta = Vector2(facing.x, 0.0) if absf(facing.x) > absf(facing.y) else Vector2(0.0, facing.y)
+		delta = _map_direction(camera, visual_facing)
 	else:
 		delta = CharacterSheet.facing_screen_delta(camera, global_position, visual_facing)
 	if _has_diagonal_atlas:
@@ -869,14 +875,16 @@ func _apply_studio_frame_index(idx: int) -> void:
 			atlas_tex.region = Rect2(region)
 
 
-## 漫游居民的步行和待机共用朝向，右侧镜像左侧。旧图集回退通用姿态。
+## 透视地图角色与漫游居民的步行和待机共用朝向，右侧镜像左侧。旧图集回退通用姿态。
 func _advance_studio_loop(delta: float) -> void:
 	if portrait == null or _studio_frame.is_empty():
 		return
 	var actions: Dictionary = _studio_frame.get("actions", {})
 	var decl: Variant = actions.get(String(_pose), {})
-	if strolling:
-		var facing := CharacterSheet.facing_screen_delta(_active_camera(), global_position, _facing_world)
+	portrait.flip_h = false
+	if strolling or _last_map_perspective:
+		var camera := _active_camera()
+		var facing := _map_direction(camera, _facing_world) if _last_map_perspective else CharacterSheet.facing_screen_delta(camera, global_position, _facing_world)
 		var side := absf(facing.x) > absf(facing.y)
 		var direction := "left" if side else ("up" if facing.y < 0 else "down")
 		var action := ("idle_" if _pose == CharacterSheet.POSE_IDLE else "walk_") + direction

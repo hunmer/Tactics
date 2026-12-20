@@ -356,6 +356,12 @@ func _test_campaign_to_battle(session: Node) -> void:
 		_expect(toggle != null and jobs != null and jobs.item_count == ProfessionData.player_pool().size(), "整备必须提供全职业转职和换装")
 		if toggle != null:
 			toggle.pressed.emit()
+			var dialog = campaign._modal_layer.get_node("Wardrobe")
+			_expect(dialog.outfits.item_count == FreeCharacterSheet.Outfits.JOBS.size() + 1, "换装应列出原装和可用套装")
+			for i in dialog.outfits.item_count:
+				if dialog.outfits.get_item_metadata(i) == roster[0].classId:
+					dialog.outfits.item_selected.emit(i)
+			dialog.get_ok_button().pressed.emit()
 			await process_frame
 			await process_frame
 			var changed: Dictionary = session.get_profile().roster[0]
@@ -378,6 +384,9 @@ func _test_campaign_to_battle(session: Node) -> void:
 				changed = session.get_profile().roster[0]
 				_expect(changed.classId == target and changed.jobOutfit, "转职后职业皮应跟随新职业")
 			(prep_view.find_child("ToggleOutfit", true, false) as Button).pressed.emit()
+			dialog = campaign._modal_layer.get_node("Wardrobe")
+			dialog.outfits.item_selected.emit(0)
+			dialog.get_ok_button().pressed.emit()
 			await process_frame
 			await process_frame
 	var tab_inventory: Button = _button_by_text(prep_view, "背包") if prep_view != null else null

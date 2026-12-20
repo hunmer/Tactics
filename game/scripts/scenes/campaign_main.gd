@@ -152,10 +152,32 @@ func _home_or_map() -> void:
 		show_srpg("worldmap")
 
 
+func _open_wardrobe(selected_id: String) -> void:
+	if modal_open():
+		return
+	var head := ""
+	if _town != null:
+		_town.cancel_route()
+		head = _town.hero.get("rosterId", "")
+	var dialog := preload("res://ui/srpg/wardrobe_dialog.gd").new()
+	_modal_layer.add_child(dialog)
+	dialog.open(session().get_profile().roster, selected_id, head, _apply_wardrobe)
+
+
+func _apply_wardrobe(members: Array) -> void:
+	var result: Dictionary = session().configure_party(members)
+	if not result.ok:
+		open_error("换装失败", result.error)
+	elif _town != null:
+		_town.refresh_party(session().get_profile().roster, true)
+
+
 func _use_facility(action: String) -> void:
 	if _srpg_screen_id != "town" or modal_open():
 		return
 	match action:
+		"wardrobe":
+			_open_wardrobe(_town.hero.get("rosterId", ""))
 		"outfit":
 			var leader: Dictionary = _town.hero
 			_on_srpg_action("prep.appearance", {
@@ -601,6 +623,8 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			_srpg_state.selected_entry_id = String(payload.get("entry_id", payload.get("item_id", "")))
 			_srpg_state.selected_unit_id = String(payload.get("unit_id", _srpg_state.selected_unit_id))
 			_refresh_srpg()
+		"prep.wardrobe":
+			_open_wardrobe(payload.unit_id)
 		"prep.appearance":
 			var result := CampaignFormatScript.call_dict(sess, "change_appearance", [
 				payload.unit_id, StringName(payload.job), payload.job_outfit])

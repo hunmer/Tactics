@@ -965,11 +965,52 @@ func change_appearance(roster_id: String, job: StringName, job_outfit: bool) -> 
 	var unit := _find_roster_unit(staged, roster_id)
 	if unit.is_empty() or unit.get("isDead", false) or not ProfessionData.has_profession(job):
 		return {ok = false, error = "角色或职业不可用"}
-	if job_outfit and (not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(job)):
+	if not job_outfit:
+		unit.erase("outfitId")
+	if job_outfit and (not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(unit.get("outfitId", job))):
 		return {ok = false, error = "暂无该职业服装"}
 	if job != unit.classId:
 		Roster.reclass_unit(unit, job)
 	unit.jobOutfit = job_outfit
+	return _save_appearance(staged)
+
+
+func configure_party(members: Array) -> Dictionary:
+	if _state.is_empty() or not _attempt.is_empty():
+		return {ok = false, error = "当前不可调整队伍"}
+	var staged := _state.duplicate(true)
+	var leaders := 0
+	var count := 0
+	var seen := {}
+	for member in members:
+		var unit := _find_roster_unit(staged, member.id)
+		if unit.is_empty() or unit.get("isDead", false) or seen.has(member.id):
+			return {ok = false, error = "队员不可用"}
+		seen[member.id] = true
+		unit.townLeader = member.townLeader
+		unit.townFollow = member.townFollow
+		unit.erase("townOrder")
+		if unit.townFollow and not unit.townLeader and member.has("townOrder"):
+			unit.townOrder = int(member.townOrder)
+		if unit.townLeader and not unit.townFollow:
+			return {ok = false, error = "队长必须参与跟随"}
+		leaders += int(unit.townLeader)
+		count += int(unit.townFollow)
+		unit.jobOutfit = member.get("jobOutfit", false)
+		unit.erase("outfitId")
+		if unit.jobOutfit:
+			var suit: String = member.get("outfitId", unit.classId)
+			if not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(suit):
+				return {ok = false, error = "服装不可用"}
+			if member.has("outfitId"):
+				unit.outfitId = suit
+	var living: Array = staged.roster.filter(func(u): return not u.get("isDead", false))
+	if leaders != 1 or count > Roster.TOWN_PARTY_LIMIT or living.size() != seen.size():
+		return {ok = false, error = "队列配置无效"}
+	return _save_appearance(staged)
+
+
+func _save_appearance(staged: Dictionary) -> Dictionary:
 	var result := _persist(staged)
 	if not result.ok:
 		return result

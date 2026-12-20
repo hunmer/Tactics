@@ -27,7 +27,9 @@ const TRACKS := {
 	"": "地图原曲",
 }
 
-const PARTY_LIMIT := 5
+const Wardrobe = preload("res://ui/srpg/wardrobe_dialog.gd")
+const PARTY_LIMIT := CampaignRoster.TOWN_PARTY_LIMIT
+var _preview_members: Array = []
 const FOLLOW_RATE := 40.0
 const FOLLOW_EPSILON := 0.001 # 世界单位，放大后仍小于一个像素。
 var party_roster: Array = []
@@ -78,11 +80,14 @@ func _ready() -> void:
 	if party_roster.is_empty():
 		var initial := BattlefieldLoaderScript.initial_units(chapter)
 		party_roster = initial.get("units", chapter.playerUnits).slice(1)
+		if studio_preview:
+			_build_preview_members()
 	else:
 		# 存档使用独立的队员 ID。只有“队长”占位的场景由首位存活队员带队。
-		var index := -1
+		var index := party_roster.find_custom(func(u): return u.get("townLeader", false) and not u.get("isDead", false))
+		_party_enabled = index >= 0
 		for field in ["characterId", "assetId", "name"]:
-			if str(hero.get(field, "")).is_empty():
+			if index >= 0 or str(hero.get(field, "")).is_empty():
 				continue
 			index = party_roster.find_custom(func(member): return member.get(field) == hero[field] and not member.get("isDead", false))
 			if index >= 0:
@@ -92,21 +97,16 @@ func _ready() -> void:
 		if index >= 0:
 			_apply_look(hero, party_roster[index])
 			party_roster.remove_at(index)
-	party_roster = party_roster.filter(func(member): return not member.get("isDead", false)).slice(0, PARTY_LIMIT - 1)
+	var configured := party_roster.any(func(u): return u.has("townFollow"))
+	party_roster = CampaignRoster.town_followers(party_roster, not configured)
+	_party_enabled = _party_enabled and not party_roster.is_empty()
 	chapter.playerUnits = [hero]
 	_configure_battle_grid()
 	_setup_b2_render()
 	# 漫步时从东侧看主街，向北上楼在屏幕上向右移动。仅启用街景的地图使用此角度。
 	board.camera.street_yaw_radians = PI * 0.5
 	range_overlay.create_cursor_particles()
-	_sprites.spawn(hero)
-	actor = _unit_sprites[hero.id]
-	_lantern = Torch.make_light(actor, Vector3.ZERO)
-	_sync_lantern()
-	actor.set_pose(&"idle")
-	actor.show_profession_icon = false
-	actor.update_state()
-	actor.set_persistent_bar_visible(false)
+	_spawn_leader()
 	for npc: Dictionary in chapter.get("npcUnits", []):
 		if bool(npc.get(&"isDead", false)):
 			continue
@@ -311,16 +311,32 @@ func _input(event: InputEvent) -> void:
 		if hovered == null or not is_ancestor_of(hovered):
 			_handle_map_zoom(event, _follow_actor)
 		return
-	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F, KEY_C] and event.pressed and not event.echo \
+	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F, KEY_C, KEY_P] and event.pressed and not event.echo \
 			and not event.is_command_or_control_pressed() and not event.alt_pressed:
-		if event.keycode == KEY_C:
+		if event.keycode == KEY_P:
+			if event.shift_pressed:
+				return
+			get_viewport().set_input_as_handled()
+			cancel_route()
+			if studio_preview:
+				var dialog := Wardrobe.new()
+				add_child(dialog)
+				dialog.open(_preview_members, hero.rosterId, hero.rosterId, _apply_preview)
+			else:
+				facility_requested.emit("wardrobe")
+		elif event.keycode == KEY_C:
 			if event.shift_pressed or event.meta_pressed or event.ctrl_pressed or not _can_toggle_outfit():
 				return
 			get_viewport().set_input_as_handled()
-			if hero.has("rosterId"):
+			if hero.has("rosterId") and not studio_preview:
 				facility_requested.emit("outfit")
 			else:
 				hero.jobOutfit = not hero.get("jobOutfit", false)
+				hero.erase("outfitId")
+				for member in _preview_members:
+					if member.id == hero.rosterId:
+						member.jobOutfit = hero.jobOutfit
+						member.erase("outfitId")
 				actor.refresh_outfit()
 				_update_hint()
 		elif event.keycode == KEY_F:
@@ -476,7 +492,7 @@ func _update_hint() -> void:
 	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
 	var view := "透视" if board.camera.map_perspective else "正交"
 	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
-	_hint.text += "  ·  F 队伍跟随（%s）" % ("无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关"))
+	_hint.text += "  ·  P 换装与队列  ·  F 队伍跟随（%s）" % ("无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关"))
 	if _can_toggle_outfit():
 		_hint.text += "  ·  C " + ("换回原皮" if hero.get("jobOutfit", false) else "换职业皮")
 
@@ -615,18 +631,79 @@ func step(direction: Vector2i, sprint := false) -> bool:
 	return _start_step(_camera_relative_direction(direction), sprint)
 
 
+func _spawn_leader() -> void:
+	_sprites.spawn(hero)
+	actor = _unit_sprites[hero.id]
+	_lantern = Torch.make_light(actor, Vector3.ZERO)
+	_sync_lantern()
+	actor.set_pose(&"idle")
+	actor.show_profession_icon = false
+	actor.update_state()
+	actor.set_persistent_bar_visible(false)
+
+
+func _build_preview_members() -> void:
+	_preview_members = [hero.duplicate(true)] + party_roster.duplicate(true)
+	hero.rosterId = hero.id
+	var present := {}
+	for i in _preview_members.size():
+		var member: Dictionary = _preview_members[i]
+		member.townLeader = i == 0
+		member.townFollow = i < PARTY_LIMIT
+		if FreeCharacterSheet.can_dress(member):
+			present[FreeCharacterSheet.character_for_unit(member)] = true
+	for id in FreeCharacterSheet.character_ids():
+		if present.has(id):
+			continue
+		var entry := FreeCharacterSheet.character_entry(id)
+		var member := hero.duplicate(true)
+		member.merge({id = "preview_" + String(id), name = entry.get("name_cn", id),
+			characterId = id, classId = entry.get("class_id", hero.classId),
+			assetId = "", townFollow = false, townLeader = false, jobOutfit = false}, true)
+		member.erase("outfitId")
+		_preview_members.append(member)
+
+
+func _apply_preview(members: Array) -> void:
+	_preview_members = members
+	refresh_party(members, true)
+
+
 func _apply_look(target: Dictionary, member: Dictionary) -> void:
 	target.characterId = FreeCharacterSheet.character_for_unit(member)
+	target.assetId = member.get("assetId", "")
 	target.classId = member.classId
+	target.name = member.name
 	target.jobOutfit = member.get("jobOutfit", false)
+	target.erase("outfitId")
+	if member.has("outfitId"):
+		target.outfitId = member.outfitId
 	target.rosterId = member.id
 
 
-func refresh_party(roster: Array) -> void:
+func refresh_party(roster: Array, rebuild := false) -> void:
+	if rebuild:
+		_trim_followers(0)
+		party_roster = CampaignRoster.town_followers(roster)
+		_party_enabled = not party_roster.is_empty()
 	for member in roster:
-		if hero.get("rosterId") == member.id:
+		if member.get("isDead", false):
+			continue
+		var is_leader: bool = member.get("townLeader", false) if rebuild else hero.get("rosterId") == member.id
+		if is_leader:
+			var changed: bool = hero.get("rosterId") != member.id
 			_apply_look(hero, member)
-			actor.refresh_outfit()
+			if changed:
+				_portrait_origins.erase(actor)
+				actor.hide()
+				actor.queue_free()
+				moving = false
+				_spawn_leader()
+				if actor.portrait != null:
+					actor.portrait.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					_portrait_origins[actor] = actor.portrait.position
+			else:
+				actor.refresh_outfit()
 			_update_hint()
 		for i in party_roster.size():
 			if party_roster[i].id == member.id:
@@ -744,7 +821,7 @@ func _process(delta: float) -> void:
 
 
 func poll_movement(delta := 0.0) -> void:
-	if _talking:
+	if _talking or has_node("Wardrobe"):
 		return
 	_wander(delta)
 	_bubbles.tick(delta)

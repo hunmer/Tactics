@@ -586,16 +586,15 @@ func _add_wardrobe(unit: Dictionary) -> void:
 		change.disabled = jobs.get_item_metadata(index) == current)
 	change.pressed.connect(func() -> void:
 		emit_action("prep.appearance", {"unit_id": unit.id, "job": jobs.get_item_metadata(jobs.selected), "job_outfit": dressed}))
-	if unit.get("can_dress", false):
-		var clothes := Ui.hbox(6)
-		_inspector.add_child(clothes)
-		clothes.add_child(_unit_preview(unit, Vector2(64, 64)))
-		var outfit := Ui.button("换回原皮" if dressed else "换职业皮", "", ComponentThemeScript.SRPG_TAB)
-		outfit.name = "ToggleOutfit"
-		outfit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		clothes.add_child(outfit)
-		outfit.pressed.connect(func() -> void:
-			emit_action("prep.appearance", {"unit_id": unit.id, "job": current, "job_outfit": not dressed}))
+	var clothes := Ui.hbox(6)
+	_inspector.add_child(clothes)
+	clothes.add_child(_unit_preview(unit, Vector2(64, 64)))
+	var outfit := Ui.button("换装", "", ComponentThemeScript.SRPG_TAB)
+	outfit.name = "ToggleOutfit"
+	outfit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	clothes.add_child(outfit)
+	outfit.pressed.connect(func() -> void:
+		emit_action("prep.wardrobe", {"unit_id": unit.id}))
 
 
 ## 右栏装备区：四槽一行横向图标，点击打开替换弹层。

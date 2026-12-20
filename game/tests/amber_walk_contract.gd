@@ -100,6 +100,20 @@ func _check_town_side(chapter: Dictionary) -> void:
 			_check_town_zoom(town)
 			_check_town_stairs(town)
 	check(not camera.map_perspective and is_equal_approx(camera.yaw_radians, original), "返回原正交方向")
+	var wardrobe_key := InputEventKey.new()
+	wardrobe_key.keycode = KEY_P
+	wardrobe_key.pressed = true
+	town._input(wardrobe_key)
+	var dialog = town.get_node("Wardrobe")
+	check(dialog.members.size() >= FreeCharacterSheet.character_ids().size(), "测试地图解锁角色")
+	var pick: int = dialog.members.size() - 1
+	dialog.roles.select(pick)
+	dialog.roles.item_selected.emit(pick)
+	check(dialog.outfits.item_count == FreeCharacterSheet.Outfits.JOBS.size() + 1, "测试地图解锁服装")
+	dialog.outfits.item_selected.emit(1)
+	dialog.leader.button_pressed = true
+	dialog.get_ok_button().pressed.emit()
+	check(town.hero.rosterId == dialog.members[pick].id and town.hero.jobOutfit and town._party_enabled, "换装与切换领队")
 	town.free()
 
 

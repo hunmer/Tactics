@@ -58,9 +58,6 @@ func _run() -> void:
 	root.push_input(outfit, true)
 	var pan_ok := await _check_pan(town)
 	var projection_ok := _check_projection(town)
-	town.facility_requested.disconnect(main._use_facility)
-	session.leave_profile()
-	session.delete_profile(profile.id)
 	var follow := InputEventKey.new()
 	follow.keycode = KEY_F
 	follow.pressed = true
@@ -116,6 +113,69 @@ func _run() -> void:
 	ok = ok and town._followers.is_empty() and town._unit_sprites.size() == 1
 	if ok:
 		ok = await _check_clicks(town)
+	var wardrobe_key := InputEventKey.new()
+	wardrobe_key.keycode = KEY_P
+	wardrobe_key.pressed = true
+	root.push_input(wardrobe_key, true)
+	var dialog = main._modal_layer.get_node("Wardrobe")
+	dialog.roles.select(1)
+	dialog.roles.item_selected.emit(1)
+	dialog.leader.button_pressed = true
+	dialog.roles.select(0)
+	dialog.roles.item_selected.emit(0)
+	dialog.follow.button_pressed = false
+	dialog.outfits.item_selected.emit(2)
+	await process_frame
+	var first: Vector2 = dialog._slots[0].get_global_rect().get_center() + Vector2(dialog.position)
+	var third: Vector2 = dialog._slots[2].get_global_rect().get_center() + Vector2(dialog.position)
+	var hover := InputEventMouseMotion.new()
+	hover.position = third
+	root.push_input(hover, true)
+	var drag := InputEventMouseButton.new()
+	drag.position = third
+	drag.button_index = MOUSE_BUTTON_LEFT
+	drag.pressed = true
+	root.push_input(drag, true)
+	var motion := InputEventMouseMotion.new()
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	motion.relative = Vector2(0, -14)
+	motion.position = third + motion.relative
+	root.push_input(motion, true)
+	if not dialog.gui_is_dragging():
+		push_error("拖动未开始 %s %s %s" % [third, dialog.gui_get_hovered_control(), dialog.size])
+		shortcuts_ok = false
+	motion.relative = first - motion.position
+	motion.position = first
+	root.push_input(motion, true)
+	if dialog.gui_get_hovered_control() != dialog._slots[0] or dialog.gui_get_drag_data() != dialog._slots[2]:
+		push_error("拖放目标异常 %s -> %s at %s, %s, %s" % [dialog.gui_get_drag_data(), dialog.gui_get_hovered_control(), first, third, dialog.get_mouse_position()])
+		shortcuts_ok = false
+	drag.position = first
+	drag.pressed = false
+	root.push_input(drag, true)
+	if dialog._followers[0].id != dialog.members[4].id:
+		push_error("将第三位拖至首位应保留其余跟随者顺序")
+		shortcuts_ok = false
+	dialog.get_ok_button().pressed.emit()
+	var saved: Array = session.get_profile().roster
+	shortcuts_ok = shortcuts_ok and town.hero.rosterId == saved[1].id and saved[1].townLeader \
+		and not saved[0].townFollow and not town.party_roster.has(saved[0]) \
+		and session.load_profile(profile.id).ok and session.get_profile().roster[1].townLeader \
+		and String(FreeCharacterSheet.look_for_unit(session.get_profile().roster[0])).ends_with("@knight")
+	var expected := [saved[4].id, saved[2].id, saved[3].id]
+	if town.party_roster.map(func(u): return u.id) != expected:
+		push_error("地图跟随顺序未更新 %s" % [town.party_roster.map(func(u): return u.id)])
+		shortcuts_ok = false
+	await process_frame
+	root.push_input(wardrobe_key, true)
+	dialog = main._modal_layer.get_node("Wardrobe")
+	if dialog._followers.map(func(u): return u.id) != expected:
+		push_error("读档后应还原跟随顺序")
+		shortcuts_ok = false
+	dialog.get_cancel_button().pressed.emit()
+	town.facility_requested.disconnect(main._use_facility)
+	session.leave_profile()
+	session.delete_profile(profile.id)
 	main.queue_free()
 	await process_frame
 	quit(0 if ok and shortcuts_ok and pan_ok and projection_ok and bgm.stream == original else 1)
@@ -179,6 +239,24 @@ func _check_projection(town: Node) -> bool:
 		actor._process(0.15)
 		animation_ok = animation_ok and actor.portrait.texture != standing
 		actor.set_pose(CharacterSheet.POSE_RUN)
+	for i in 4:
+		camera.snap_to_angle(45.0 + i * 90.0)
+		for input_dir: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var grid_dir: Vector2i = town._camera_relative_direction(input_dir)
+			actor.set_pose(CharacterSheet.POSE_RUN, Vector3(grid_dir.x, 0, grid_dir.y))
+			if input_dir.x != 0:
+				animation_ok = animation_ok and _check_run_frame(actor, FreeCharacterSheet.RUN_LEFT_ROW, input_dir.x > 0)
+				continue
+			var screen_dir := Vector2(-input_dir.y, input_dir.y)
+			for pose in [CharacterSheet.POSE_RUN, CharacterSheet.POSE_IDLE]:
+				actor.set_pose(pose)
+				var clip := CharacterSheet.diagonal_clip(pose, screen_dir)
+				animation_ok = animation_ok and actor._diagonal_clip == clip and actor.portrait.flip_h == (input_dir.y > 0)
+				var first := actor.portrait.texture
+				actor._process(0.2)
+				animation_ok = animation_ok and first != null and actor.portrait.texture != first
+	actor.set_pose(CharacterSheet.POSE_IDLE)
+	actor.set_pose(CharacterSheet.POSE_RUN, Vector3.RIGHT)
 	camera.snap_to_angle(rad_to_deg(yaw))
 	actor._process(0.0)
 	ok = ok and camera.focus_position == focus and not town._follow_actor
@@ -216,7 +294,7 @@ func _check_projection(town: Node) -> bool:
 	if not ok:
 		push_error("V 切换应保留拖拽焦点、逐层拾取和寻路，忽略重复按键并还原正交视角")
 	if not animation_ok:
-		push_error("移动与待机应保持同一朝向，旋转或切换投影时同步更新透视四向与正交斜向动画")
+		push_error("移动与待机应保持同一朝向，旋转或切换投影时同步更新透视与正交方向动画")
 	return ok and animation_ok
 
 

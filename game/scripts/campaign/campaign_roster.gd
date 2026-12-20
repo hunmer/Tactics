@@ -9,6 +9,7 @@
 class_name CampaignRoster
 extends RefCounted
 
+const TOWN_PARTY_LIMIT := 5
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const Buildings := preload("res://scripts/core/building_layout.gd")
 const ItemDataScript := preload("res://scripts/core/items.gd")
@@ -16,6 +17,15 @@ const CampaignConfigScript := preload("res://scripts/campaign/campaign_config.gd
 const TerrainDataScript := preload("res://scripts/core/terrain.gd")
 const ProfessionDataScript := preload("res://scripts/core/professions.gd")
 const EquipmentDataScript := preload("res://scripts/core/equipment.gd")
+
+
+## 跟随顺序独立于出击名册。旧档按名册顺序，新加入的跟随者排在队尾。
+static func town_followers(roster: Array, default_follow := false) -> Array:
+	var followers := roster.filter(func(u):
+		return not u.get("isDead", false) and not u.get("townLeader", false) and u.get("townFollow", default_follow))
+	if followers.any(func(u): return u.has("townOrder")):
+		followers.sort_custom(func(a, b): return int(a.get("townOrder", TOWN_PARTY_LIMIT)) < int(b.get("townOrder", TOWN_PARTY_LIMIT)))
+	return followers.slice(0, TOWN_PARTY_LIMIT - 1)
 
 
 ## 从首关战场确定性重建初始队伍。

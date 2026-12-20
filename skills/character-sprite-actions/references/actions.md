@@ -1,6 +1,8 @@
-# best_friend 正式动作清单
+# 工坊正式动作清单
 
-路径相对 `sprite-action-studio/outputs/best_friend/`。每个动作目录下的 `strip64.png` 是横向帧条，`result.gif` 是预览。图集行号从 0 开始，空白补位不计帧。
+常规角色直接使用表中子目录作为动作键。三表行号为分组内行号，当前统一图集分别加 0、15、24，实际以各角色 `atlas.json` 的 `row` 为准。插件 ID 将 `/` 换成 `_`。A 版标记只属于主角挚友。
+
+best_friend 的路径相对 `sprite-action-studio/outputs/best_friend/`。每个动作目录下的 `strip64.png` 是横向帧条，`result.gif` 是预览。图集行号从 0 开始，空白补位不计帧。
 
 31 个独立动作共 266 帧。加上左前奔跑镜像，导出 32 条、274 帧。比较页把镜像放在右前奔跑卡片中。
 

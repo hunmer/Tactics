@@ -532,14 +532,17 @@ func _group_resident_idle() -> void:
 		"idle_left": {"frames": [2, 3], "fps": 2},
 		"idle_up": {"frames": [4, 5], "fps": 2},
 		"walk_left": {"frames": [6, 7], "fps": 2},
+		"walk_up": {"frames": [5]},
+		"walk_down": {"frames": [1]},
 	}})
 	descriptor.width = 512
 	var board := IsoBoard.new()
-	board.camera = Camera3D.new()
+	board.camera = preload("res://scripts/iso/isometric_camera_3d.gd").new()
 	board.camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	board.camera.position = Vector3(0, 10, 10)
 	board.camera.rotation.x = -PI / 4.0
 	root.add_child(board.camera)
+	board.camera.snap_to_angle(0.0)
 	var resident := UnitSprite3D.new()
 	root.add_child(resident)
 	resident.set_studio_frame(StudioUnitVisual.resolve_frame(TMP, descriptor))
@@ -557,6 +560,21 @@ func _group_resident_idle() -> void:
 		_expect(atlas.region.position.x == (start + 1) * 64, "居民待机推进 %s" % facing)
 		resident._process(0.5)
 		_expect(atlas.region.position.x == start * 64, "居民待机循环 %s" % facing)
+	resident.strolling = false
+	resident.set_pose(CharacterSheet.POSE_RUN, Vector3.RIGHT)
+	board.camera.toggle_map_projection()
+	for i in 4:
+		board.camera.snap_to_angle(i * 90.0)
+		resident._process(0.0)
+		_expect(atlas.region.position.x == [6, 1, 6, 5][i] * 64 and resident.portrait.flip_h == (i == 0), "透视下普通单位随相机切换步行方向 %d" % i)
+		resident.set_pose(CharacterSheet.POSE_IDLE)
+		_expect(atlas.region.position.x == [2, 0, 2, 4][i] * 64, "透视下停步保持方向 %d" % i)
+		resident.set_pose(CharacterSheet.POSE_RUN)
+	board.camera.snap_to_angle(0.0)
+	resident._process(0.0)
+	board.camera.toggle_map_projection()
+	resident._process(0.0)
+	_expect(atlas.region.position.x == 0 and not resident.portrait.flip_h, "切回正交恢复普通单位通用帧")
 	resident.free()
 	board.camera.free()
 	board.free()
