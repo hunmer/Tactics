@@ -2,7 +2,8 @@
   "actors": [
     "hero",
     "best_friend",
-    "elf_companion"
+    "elf_companion",
+    "knight_officer"
   ],
   "columns": 12,
   "size": 64,

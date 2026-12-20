@@ -4120,6 +4120,16 @@
       "path": "characters/riding/elf_companion_outfit.webp",
       "sha256": "f3a6b910ea1648c049fe973629f9e5376ecdc27a279bca73f04d0d712c2913e7",
       "bytes": 249152
+    },
+    {
+      "path": "characters/riding/knight_officer_head.webp",
+      "sha256": "f2bafe494a7d45ab64e1de622546282b36a78228f4b00659565641a42d8e7802",
+      "bytes": 120244
+    },
+    {
+      "path": "characters/riding/knight_officer_outfit.webp",
+      "sha256": "57d6ecf358d605275e8c4d872f1a27a243848f0f58bf9810efc7959be0224d7c",
+      "bytes": 222440
     }
   ]
 }
