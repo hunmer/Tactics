@@ -4170,6 +4170,16 @@
       "path": "characters/riding/hierarch_outfit.webp",
       "sha256": "cdc9ed08003e1408e24bc2e1403997f121bebf8f8431cea8c17a4a7b976c2cf4",
       "bytes": 276032
+    },
+    {
+      "path": "characters/riding/emperor_head.webp",
+      "sha256": "527bc010ba9d882d5235645d181fb3f6fc77f89628a3a79381132ff17acc2db7",
+      "bytes": 106756
+    },
+    {
+      "path": "characters/riding/emperor_outfit.webp",
+      "sha256": "10fbc847863f44bd88f7e743b776d304e41991db5f0d07aff9e8014e882f66f4",
+      "bytes": 280070
     }
   ]
 }
