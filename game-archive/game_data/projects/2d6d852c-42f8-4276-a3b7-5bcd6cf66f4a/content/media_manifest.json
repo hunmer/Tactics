@@ -4240,6 +4240,16 @@
       "path": "characters/riding/veteran_shieldbearer_outfit.webp",
       "sha256": "df448344dd27f49c382fff44895829eca4d2253ce07d8499149b2b59c9a9f0e4",
       "bytes": 300234
+    },
+    {
+      "path": "characters/riding/hero_brother_head.webp",
+      "sha256": "271c0fd753341f5b115847efa8685ccc4fe5b5c74d0c0907624e6f755664d9bc",
+      "bytes": 118796
+    },
+    {
+      "path": "characters/riding/hero_brother_outfit.webp",
+      "sha256": "e05e0d8a7ac5feb01f11af15806b6d8a34ea9f9928a4c74d35462bceeb5d88d6",
+      "bytes": 281122
     }
   ]
 }
