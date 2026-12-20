@@ -38,6 +38,9 @@ def main():
             atlas = Image.open(args.mounts / (mount + ".png")).convert("RGBA")
             assert atlas.size == (768, 3072)
             save(mount, atlas)
+            (SOURCE / "mounts").mkdir(exist_ok=True)
+            name = mount + ".webp"
+            (SOURCE / "mounts" / name).write_bytes((DEST / name).read_bytes())
         assert (DEST / (mount + ".webp")).exists()
     for actor in args.actors or cast:
         assert actor in cast

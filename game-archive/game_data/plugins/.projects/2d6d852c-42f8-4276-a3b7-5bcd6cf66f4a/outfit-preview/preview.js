@@ -25,13 +25,25 @@ const config = file => fetch(file).then(response => {
 })
 
 async function start() {
-  const [masks, cast, catalog] = await Promise.all([
-    config("./masks.json"), config("./cast.json"), config("./workshop.json"),
+  const [masks, cast, catalog, riding] = await Promise.all([
+    config("./masks.json"), config("./cast.json"), config("./workshop.json"), config("./riding.json"),
   ])
   const sheets = [{
     folder: "workshop", label: "工坊动作", columns: 16, actions: catalog.actions,
     layers: [{ id: "outfit", visible: true }, { id: "hair", visible: true }],
   }]
+  const showMount = $("#show-mount")
+  const directions = ["正面", "右前", "右侧", "右后", "背面", "左后", "左侧", "左前"]
+  const motions = ["骑马步行", "骑马奔跑", "骑龙待机", "骑龙飞行"]
+  sheets.push({
+    folder: "riding", label: "骑乘动作", columns: riding.columns,
+    actions: riding.rows.flatMap((motion, gait) => riding.directions.map((dir, facing) => ({
+      id: motion + "_" + dir, label: motions[gait] + " · " + directions[facing],
+      fps: [12, 20, 6, 14][gait],
+      frames: Array.from({ length: riding.columns }, (_, i) =>
+        (gait * 8 + facing) * riding.columns + i),
+    }))),
+  })
   const actors = cast.filter(actor => catalog.actors.includes(actor.id))
   $("#roster").textContent = "工坊动作 · " + actors.length + " 人"
   for (const actor of actors) character.append(new Option(actor.name, actor.id))
@@ -275,6 +287,26 @@ async function start() {
       paint(parts.outfit.icon, images.outfit, frame, columns)
       paint(parts.hair.icon, images.hair, headFrame, columns)
     }
+    if (images.mounts && showMount.checked) {
+      const ctx = canvas.getContext("2d")
+      ctx.save()
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      if (original.checked) paint(canvas, images.original, frame, columns)
+      else {
+        if (dressed) paint(canvas, images.outfit, frame, columns, true)
+        if (styled) paint(canvas, images.hair, frame, columns, true)
+      }
+      const row = Math.floor(frame / columns)
+      const atlas = images.mounts[Math.floor(row / 16)]
+      const base = row % 16 * columns * 3 + frame % columns
+      ctx.globalCompositeOperation = "destination-out"
+      paint(canvas, atlas, base + columns, columns, true)
+      paint(canvas, atlas, base + columns * 2, columns, true)
+      ctx.globalCompositeOperation = "destination-over"
+      paint(canvas, atlas, base, columns, true)
+      ctx.restore()
+      return
+    }
     if (original.checked) return paint(canvas, images.original, frame, columns)
     const source = styled && images.hairAnchors[headFrame]?.head
     const target = dressed && images.outfitAnchors[frame]?.outfit
@@ -330,6 +362,19 @@ async function start() {
     const hair = parts.hair.source.value || id
     const outfit = parts.outfit.source.value || id
     const path = actor => "./cast/" + actor + "/" + folder + "/"
+    if (folder === "riding") {
+      if (![id, hair, outfit].every(actor => riding.actors.includes(actor))) {
+        throw new Error("所选角色的骑乘动作尚未入库")
+      }
+      const [original, head, suit, horse, wyvern] = await Promise.all([
+        resource(path(id) + "original.png", load),
+        resource(path(hair) + "head.png", load),
+        resource(path(outfit) + "outfit.png", load),
+        resource("./mounts/horse.webp", load), resource("./mounts/wyvern.webp", load),
+      ])
+      return { original, hair: head, outfit: suit, hairAnchors: [], outfitAnchors: [],
+        outfitId: outfit, mounts: [horse, wyvern] }
+    }
     const [original, head, suit, hairAnchors, outfitAnchors] = await Promise.all([
       resource(path(id) + "original.png", load),
       resource(path(hair) + "head.png", load),
@@ -459,7 +504,7 @@ async function start() {
     original.checked = false
     return refresh()
   }
-  original.onchange = () => { render(); updateThumbnails() }
+  showMount.onchange = original.onchange = () => { render(); updateThumbnails() }
   showAnchor.onchange = render
   highlight.onchange = render
   edit.onchange = () => {

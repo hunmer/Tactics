@@ -45,6 +45,29 @@ func _run() -> void:
 									return
 	for i in 8:
 		check(Riding.direction(Vector2.DOWN.rotated(-i * PI / 4.0)) == i, "八方向错误")
+	var loader := preload("res://scripts/core/battlefield_loader.gd")
+	var world := loader.load_battlefield_inline({
+		"rows": ["...", "..."],
+		"playerUnits": [{"class": "swordsman", "characterId": "hero", "mountId": "horse", "x": 0, "y": 0}],
+		"enemyUnits": [{"class": "archer", "x": 2, "y": 1}],
+	})
+	if not world.ok:
+		push_error(str(world))
+		quit(1)
+		return
+	var hero: Dictionary = world.chapter.playerUnits[0]
+	check(Riding.selected(hero) == "horse", "战场未保留坐骑")
+	var dialog := Wardrobe.new()
+	root.add_child(dialog)
+	var saved := []
+	dialog.open([hero], hero.id, hero.id, func(members): saved.append_array(members))
+	check(not dialog.mounts.disabled and dialog.mounts.selected == 1, "坐骑菜单初始值")
+	dialog.mounts.item_selected.emit(2)
+	check(dialog.preview.texture == Riding.frame("hero", 2, 1, 0), "飞龙预览")
+	dialog.confirmed.emit()
+	check(saved[0].mountId == "wyvern" and hero.mountId == "horse", "换装应用及草稿隔离")
+	dialog.free()
+	await create_timer(0.5).timeout
 	var sprite := UnitSprite3D.new()
 	sprite.portrait = Sprite3D.new()
 	sprite.add_child(sprite.portrait)
