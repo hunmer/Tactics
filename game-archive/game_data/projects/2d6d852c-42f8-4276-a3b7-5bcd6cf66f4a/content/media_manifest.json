@@ -4110,6 +4110,16 @@
       "path": "characters/riding/best_friend_outfit.webp",
       "sha256": "e5164448c9c94575a768be995590e25afdd7f0fa8b773f263069d0b77cce5791",
       "bytes": 295304
+    },
+    {
+      "path": "characters/riding/elf_companion_head.webp",
+      "sha256": "b36490dc851f34d9f7eafffaf01214c1a8a7959bab1932ec046dc0fddb329980",
+      "bytes": 180970
+    },
+    {
+      "path": "characters/riding/elf_companion_outfit.webp",
+      "sha256": "f3a6b910ea1648c049fe973629f9e5376ecdc27a279bca73f04d0d712c2913e7",
+      "bytes": 249152
     }
   ]
 }
