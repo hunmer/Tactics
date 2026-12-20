@@ -11,8 +11,11 @@ static var _strips := {}
 
 static func supports(unit: Dictionary) -> bool:
 	var actor := String(FreeCharacterSheet.character_for_unit(unit))
+	# 旧关卡常只登记剧情姓名。禁止把仅靠职业回退的 NPC 当成正式角色。
+	var registered := String(FreeCharacterSheet.character_entry(actor).get("name_cn", ""))
 	if actor != String(unit.get("characterId", "")) and unit.get("assetId", "") != "char_" + actor:
-		return false
+		if registered.is_empty() or registered != String(unit.get("name", "")):
+			return false
 	if _actors.is_empty():
 		_actors = JSON.parse_string(FileAccess.get_file_as_string("res://data/riding_frames.json")).actors
 	return actor in _actors and FreeCharacterSheet.can_dress(unit)

@@ -22,6 +22,8 @@ func _run() -> void:
 	check(Riding.selected({characterId = "hero", mountId = "ship"}) == "", "无效坐骑")
 	for actor in actors:
 		check(Riding.selected({characterId = actor, mountId = "wyvern"}) == "wyvern", actor)
+		var registered: String = FreeCharacterSheet.character_entry(actor).name_cn
+		check(Riding.selected({name = registered, mountId = "horse"}) == "horse", "旧关卡 " + actor)
 		for part in ["_head", "_outfit"]:
 			var layer := Riding._layer(actor + part)
 			check(layer != null and layer.get_size() == Vector2i(768, 2048), actor + part)
@@ -48,7 +50,7 @@ func _run() -> void:
 	var loader := preload("res://scripts/core/battlefield_loader.gd")
 	var world := loader.load_battlefield_inline({
 		"rows": ["...", "..."],
-		"playerUnits": [{"class": "swordsman", "characterId": "hero", "mountId": "horse", "x": 0, "y": 0}],
+		"playerUnits": [{"class": "swordsman", "name": "主角", "mountId": "horse", "x": 0, "y": 0}],
 		"enemyUnits": [{"class": "archer", "x": 2, "y": 1}],
 	})
 	if not world.ok:
