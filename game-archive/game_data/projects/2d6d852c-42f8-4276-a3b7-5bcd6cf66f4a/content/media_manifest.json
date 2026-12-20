@@ -4150,6 +4150,16 @@
       "path": "characters/riding/pegasus_outfit.webp",
       "sha256": "a658aeeca99347bade1f2b3f7abb1d96dc8ce9dfde8c1caf25c2dcdc0b801c50",
       "bytes": 254066
+    },
+    {
+      "path": "characters/riding/priest_head.webp",
+      "sha256": "52a095d319afd83c0aac60826c55f05ae5632ba77d6600bf7153ae30997f56dc",
+      "bytes": 111778
+    },
+    {
+      "path": "characters/riding/priest_outfit.webp",
+      "sha256": "d7dbfbeae58eba226d96611f16e52e56d9f29bc7e8606e3b5105e870c509b5c2",
+      "bytes": 304442
     }
   ]
 }

@@ -5,7 +5,8 @@
     "elf_companion",
     "knight_officer",
     "mercenary",
-    "pegasus"
+    "pegasus",
+    "priest"
   ],
   "columns": 12,
   "size": 64,
