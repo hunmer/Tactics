@@ -4200,6 +4200,16 @@
       "path": "characters/riding/young_crusader_outfit.webp",
       "sha256": "edec24743aac982d38d6e787ec9519edfdd4f704dff1462206aecfb0049c3158",
       "bytes": 297670
+    },
+    {
+      "path": "characters/riding/thief_head.webp",
+      "sha256": "91ec26bb9867d95c47209c46bd2f6253226ecd94a14dc4dcac4e08bc3f08eb23",
+      "bytes": 117238
+    },
+    {
+      "path": "characters/riding/thief_outfit.webp",
+      "sha256": "c84274749617290fcf085ff1d5908f23e4e3adcd2ffc8afa25ad7791b7cd65d7",
+      "bytes": 250084
     }
   ]
 }
