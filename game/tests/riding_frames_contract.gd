@@ -62,17 +62,23 @@ func _run() -> void:
 	var saved := []
 	dialog.open([hero], hero.id, hero.id, func(members): saved.append_array(members))
 	check(not dialog.mounts.disabled and dialog.mounts.selected == 1, "坐骑菜单初始值")
-	dialog.mounts.item_selected.emit(2)
+	dialog._select_mount(2)
 	check(dialog.preview.texture == Riding.frame("hero", 2, 1, 0), "飞龙预览")
 	dialog.confirmed.emit()
 	check(saved[0].mountId == "wyvern" and hero.mountId == "horse", "换装应用及草稿隔离")
 	dialog.free()
-	await create_timer(0.5).timeout
+	await process_frame
 	var sprite := UnitSprite3D.new()
 	sprite.portrait = Sprite3D.new()
 	sprite.add_child(sprite.portrait)
 	sprite._character_id = &"hero"
 	sprite._mount = "wyvern"
+	var camera := Camera3D.new()
+	for i in 8:
+		var delta := Vector2.DOWN.rotated(-i * PI / 4.0)
+		var facing := sprite._map_direction(camera, Vector3(delta.x, 0.0, delta.y))
+		check(Riding.direction(facing) == i, "地图骑乘方向被压缩")
+	camera.free()
 	sprite._pose = CharacterSheet.POSE_RUN
 	check(sprite._start_ride(Vector2(-1, -1)) and sprite._ride_gait == 3 and sprite._ride_direction == 5, "左后飞行")
 	sprite._mount = "horse"

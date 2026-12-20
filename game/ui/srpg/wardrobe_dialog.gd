@@ -73,9 +73,7 @@ func open(roster: Array, selected_id: String, current_leader: String, apply: Cal
 	for label in ["徒步", "战马", "飞龙"]:
 		mounts.add_item(label)
 	mounts.tooltip_text = "骑乘时显示角色原装，战斗动作沿用徒步姿势"
-	mounts.item_selected.connect(func(index: int):
-		members[roles.selected].mountId = Riding.MOUNTS[index]
-		_refresh())
+	mounts.item_selected.connect(_select_mount)
 	box.add_child(mounts)
 	box.add_child(follow)
 	box.add_child(leader)
@@ -116,6 +114,11 @@ func _select_role(index: int) -> void:
 			if unit.get("jobOutfit", false) and job == unit.get("outfitId", unit.classId):
 				outfits.select(slot)
 	outfits.ensure_current_is_visible()
+	_refresh()
+
+
+func _select_mount(index: int) -> void:
+	members[roles.selected].mountId = Riding.MOUNTS[index]
 	_refresh()
 
 

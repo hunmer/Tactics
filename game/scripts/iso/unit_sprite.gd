@@ -776,6 +776,8 @@ func _map_direction(camera: Camera3D, visual_facing: Vector3) -> Vector2:
 	# 只按水平视角取朝向，避免角色偏离画面中心后透视投影改变朝向。
 	# 45° 分界沿用未旋转的按键方向，留出相机缓动的角度误差。
 	var facing := Vector2(visual_facing.x, visual_facing.z).rotated(camera.rotation.y - YAW_EPSILON)
+	if _mount != "":
+		return facing
 	# 斜视地图的 W/S 分别沿右上、左下移动。保留这两个方向的斜向帧，
 	# A/D 沿用侧身动作，街景正前后及无斜向图集的角色仍走四向。
 	if _has_diagonal_atlas and facing.x * facing.y < 0.0 and minf(absf(facing.x), absf(facing.y)) >= sin(PI / 8.0):
