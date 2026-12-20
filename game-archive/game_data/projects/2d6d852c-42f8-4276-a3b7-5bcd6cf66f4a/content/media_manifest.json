@@ -4210,6 +4210,16 @@
       "path": "characters/riding/thief_outfit.webp",
       "sha256": "c84274749617290fcf085ff1d5908f23e4e3adcd2ffc8afa25ad7791b7cd65d7",
       "bytes": 250084
+    },
+    {
+      "path": "characters/riding/imperial_friend_head.webp",
+      "sha256": "1cefd588686e782fa2a76eeed9b7db104c205336cd58f49ec711aa2ecca446a8",
+      "bytes": 99326
+    },
+    {
+      "path": "characters/riding/imperial_friend_outfit.webp",
+      "sha256": "c5467ab088318a7b2fbf61facc60d9e79d50d171530d78885d10103cd95963f0",
+      "bytes": 244604
     }
   ]
 }
