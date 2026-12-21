@@ -13,7 +13,6 @@ import { listAssets, assetBlobUrl } from "../api"
 import type { AssetDescriptor } from "../descriptor.mjs"
 import { useAssetImage } from "../useAssetImage"
 import type { AssetsController } from "../useAssets"
-import source from "../../../../../tools/weapon_equip/weapon_attach_data.json?raw"
 import media from "../../../../shared/weapon_media.json"
 import catalog from "../../../../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/weapons/catalog.json?raw"
 import { outfitActor, useOutfit } from "./OutfitTab"
@@ -34,21 +33,11 @@ function actorCells(a?: AssetDescriptor) {
   return undefined
 }
 
-const strips = import.meta.glob<string>(
-  "../../../../../tools/weapon_equip/assets/sprites_r1/*_strip.png",
-  { eager: true, import: "default", query: "?url" },
-)
-const presets = JSON.parse(source) as {
-  weapons: Record<string, { pivot: Point; name: string }>
-  tracks: Record<string, Track>
-}
-const actions = Object.keys(presets.tracks).map((key) => {
-  const [id, wid] = key.split("::")
-  return { id, wid, name: presets.weapons[wid].name, track: presets.tracks[key] }
-})
-function referenceStrip(id: string) {
-  return Object.entries(strips).find(([k]) => k.endsWith(`/sprites_r1/${id}_strip.png`))?.[1]
-}
+// 动作与重置均使用当前换装轨迹，避免回退到旧素体的握点。
+const actions = Object.entries(stock)
+  .filter(([wid]) => !wid.startsWith("studio_"))
+  .map(([wid, {name, weapon}]) => ({wid, name, id: weapon.action, tracks: weapon.tracks, cue: weapon.cue}))
+
 function useImage(url?: string) {
   const [img, set] = useState<HTMLImageElement>()
   useEffect(() => {
@@ -78,15 +67,13 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
   const wid = form.id.replace(/^weapon_/, "")
   const preset = actions.find((a) => a.wid === wid) ?? actions[0]
   const data = (form.weapon as Weapon | undefined) ?? {
-    pivot: presets.weapons[wid]?.pivot ?? ([(form.width || 10) / 2, (form.height || 32) * 0.8] as Point),
+    pivot: stock[wid]?.weapon.pivot ?? ([(form.width || 10) / 2, (form.height || 32) * 0.8] as Point),
     action: preset.id,
-    tracks: { [preset.id]: preset.track },
+    tracks: preset.tracks,
   }
   const [id, setId] = useState(data.action)
   const fallback = actions.find((a) => a.id === id) ?? preset
   const original = stock[wid]?.weapon
-  const resetTrack = original?.tracks[id] ?? fallback.track
-  const track = data.tracks[id] ?? resetTrack
   const cue = data.cue ?? original?.cue ?? { effect:"", sound:"", frame:6, soundFrame:6, volume:80, scale:100, x:0, y:0 }
   const effect = useImage(urls[cue.effect + ".png"])
   const audio = useRef<HTMLAudioElement | null>(null)
@@ -141,8 +128,11 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
   const outfit = useOutfit(outfitId)
   const actorUrl = useAssetImage(actor && !outfitId ? assetBlobUrl(c.projectId, actor.id, actor.sha256) : null)
   const image = useImage(actor ? actorUrl : custom)
-  const body = outfitId ? outfit?.strip?.(id) : image,
-    ref = useImage(referenceStrip(id))
+  const body = outfitId ? outfit?.strip?.(id) : image
+  const castKey = id + "_cast"
+  const trackId = outfitId && outfitId !== "hero" && fallback.tracks[castKey] ? castKey : id
+  const resetTrack = original?.tracks[trackId] ?? fallback.tracks[trackId]
+  const track = data.tracks[trackId] ?? resetTrack
   const cells = outfitId ? frames : actorCells(actor)
   const idle = (actor?.animation?.actions as { idle?: { frames: number[] } })?.idle?.frames?.[0] ?? 0
   const cols = outfitId ? 16 : actor ? (actor.width ?? 384) / 64 : 16
@@ -161,7 +151,7 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
   }, [playing, i])
   useEffect(() => () => { audio.current?.pause() }, [playing, cue.sound])
   const change = (patch: Partial<Track>) =>
-    save({ tracks: { ...data.tracks, [id]: bake({ ...track, ...patch }) } })
+    save({ tracks: { ...data.tracks, [trackId]: bake({ ...track, ...patch }) } })
   const pose = (patch: Partial<Pose>) => {
     const next = { ...p, ...patch }
     next.scale = clamp(next.scale, 0.05, 8)
@@ -264,19 +254,22 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
     ctx.imageSmoothingEnabled = false
     ctx.globalAlpha = 0.35
     if (flags["洋葱皮"] && i) ctx.drawImage(timeline.current!, 64 * (i - 1), 0, 64, 64, 0, 0, 64, 64)
-    if (flags["原图"] && ref) ctx.drawImage(ref, 64 * i, 0, 64, 64, 0, 0, 64, 64)
     ctx.globalAlpha = 1
-    ctx.drawImage(preview.current!, 0, 0)
+    if (flags["原图"] && body) {
+      const cell = cells?.[i] ?? (actor ? idle : i)
+      ctx.drawImage(body, cell % cols * 64, Math.floor(cell / cols) * 64, 64, 64, 0, 0, 64, 64)
+    }
+    if (!flags["原图"]) ctx.drawImage(preview.current!, 0, 0)
     // 时间轴和导出仍为 64px，主画布额外显示伸出格子的武器。
     ctx.save()
     ctx.beginPath()
     ctx.rect(-32,-32,128,128)
     ctx.rect(0,0,64,64)
     ctx.clip("evenodd")
-    drawWeapon(ctx, p)
+    if (!flags["原图"]) drawWeapon(ctx, p)
     ctx.restore()
     const phase = i - cue.frame + 2
-    if (effect && phase >= 0 && phase < 6) {
+    if (!flags["原图"] && effect && phase >= 0 && phase < 6) {
       const t = track.bakedFrames[Math.min(i, cue.frame)]
       const bow = id === "bow_shoot"
       const angle = (t.rot - (bow ? 0 : 90)) * Math.PI / 180
@@ -356,10 +349,10 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
       const json = JSON.parse(await file.text())
       const tracks = { ...data.tracks }
       let count = 0
-      for (const a of actions) {
-        const t = json.tracks?.[a.id + "::" + wid]
+      for (const key of actions.flatMap(a => Object.keys(a.tracks))) {
+        const t = json.tracks?.[key + "::" + wid]
         if (t) {
-          tracks[a.id] = bake({ ...t, masks: t.masks ?? {} })
+          tracks[key] = bake({ ...t, masks: t.masks ?? {} })
           count++
         }
       }
@@ -438,7 +431,14 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
           ))}
         </select>
         <button
-          onClick={() => save({ action: id, tracks: { ...data.tracks, [id]: track } })}
+          onClick={() => {
+            const frame = fallback.cue?.frame ?? cue.frame
+            save({
+              action: id,
+              tracks: { ...fallback.tracks, ...data.tracks, [trackId]: track },
+              cue: { ...cue, frame, soundFrame: clamp(frame + cue.soundFrame - cue.frame, 0, 15) },
+            })
+          }}
           disabled={data.action === id && !!form.weapon}
         >
           设为默认动作

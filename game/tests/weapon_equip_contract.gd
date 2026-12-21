@@ -29,6 +29,7 @@ func _run() -> void:
 		quit(1)
 		return
 	var chapter: Dictionary = result.chapter
+	_check_grips(chapter.user_assets)
 	var camera := Camera3D.new()
 	root.add_child(camera)
 	camera.position.z = 5
@@ -111,3 +112,19 @@ func _run() -> void:
 	camera.free()
 	print("weapon_equip checks failed: ", failures)
 	quit(1 if failures else 0)
+
+
+## 握点附近必须存在角色像素，防止换装动作替换后武器悬空。
+func _check_grips(assets: Dictionary) -> void:
+	for actor in Sheet.registry().characters:
+		for asset: Dictionary in assets.values():
+			if asset.get("kind") != "weapon" or not asset.has("weapon"):
+				continue
+			var spec: Dictionary = asset.weapon
+			var track := Visual.attack_track(spec, actor)
+			for i in 16:
+				var pose: Dictionary = track.bakedFrames[i]
+				var tile := Sheet.Outfits.frame(actor, spec.action, i)
+				var hand := Rect2i(int(pose.x) - 2, int(pose.y) - 2, 4, 4)
+				var patch := tile.get_image().get_region(hand)
+				_check(patch.get_used_rect().has_area(), "%s %s F%d 握点悬空" % [actor, asset.id, i])

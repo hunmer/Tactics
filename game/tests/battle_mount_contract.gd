@@ -25,7 +25,7 @@ func _run() -> void:
 	var ally := UnitFactory.create_random_unit(&"ally", "步兵", &"player", 1, Vector2i(0, 1),
 		ProfessionData.get_profession(&"swordsman"))
 	var enemy := UnitFactory.create_random_unit(&"enemy", "敌人", &"enemy", 1, Vector2i(2, 1),
-		ProfessionData.get_profession(&"archer"))
+		ProfessionData.get_profession(&"lancer"))
 	var chapter := {
 		"id": &"mount", "name": "骑兵切换", "width": 3, "height": 2,
 		"map": [[&"plain", &"mountain", &"plain"], [&"plain", &"plain", &"plain"]],
@@ -36,6 +36,10 @@ func _run() -> void:
 	root.add_child(battle)
 	await battle.battle_ready
 	await process_frame
+	var cavalry: UnitSprite3D = battle._unit_sprites[enemy.id]
+	_expect(cavalry.is_riding() and cavalry.portrait.texture == Riding.frame(
+		FreeCharacterSheet.look_for_unit(enemy), 0, cavalry._ride_direction, 0, "horse"),
+		"无角色 ID 的普通枪骑兵入场显示战马待机帧")
 	battle._select_unit(ally)
 	battle._open_menu_in_place()
 	_expect(_button(battle) == null, "普通步兵不显示坐骑操作")

@@ -5135,6 +5135,11 @@
       "path": "weapons/studio_dagger.webp",
       "sha256": "4820c13f32b857e7ca3a99d0703da3eb1f90fc28620fdf306872dae29a07816b",
       "bytes": 324
+    },
+    {
+      "path": "weapons/fx/slash-battle-axe.png",
+      "bytes": 2534,
+      "sha256": "a88f534ceadbecaab32be9e0d0ecb4a4ea1d225b47c032ca041bb6cdc1d700b9"
     }
   ]
 }

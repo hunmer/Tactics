@@ -64,12 +64,21 @@ static func resolve(unit: Dictionary, chapter: Dictionary) -> Dictionary:
 			return {}
 	var spec: Dictionary = descriptor.get("weapon", {})
 	var action := String(spec.get("action", ""))
-	var track: Dictionary = spec.get("tracks", {}).get(action, {})
+	var track := attack_track(spec, FreeCharacterSheet.look_for_unit(unit))
 	if track.get("bakedFrames", []).size() != 16 or spec.get("pivot", []).size() != 2:
 		return {}
 	return {"id": id, "action": action, "image": image, "track": track,
 		"cue": spec.get("cue", _defaults.get(id, {}).get("weapon", {}).get("cue", {})),
 		"pivot": Vector2(spec.pivot[0], spec.pivot[1])}
+
+
+## 职业套装采用主角身体。部分近战动作的原装角色有独立手位和挥击时序。
+static func attack_track(spec: Dictionary, look: StringName) -> Dictionary:
+	var action := String(spec.get("action", ""))
+	var tracks: Dictionary = spec.get("tracks", {})
+	if look != &"hero" and not String(look).contains("@") and FreeCharacterSheet.layered(look):
+		return tracks.get(action + "_cast", tracks.get(action, {}))
+	return tracks.get(action, {})
 
 
 func setup(data: Dictionary, actor: Sprite3D) -> void:
