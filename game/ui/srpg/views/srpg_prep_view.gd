@@ -1,6 +1,7 @@
 ## srpg_prep_view.gd — 出征名册、三页签与角色检查器；背包网格 + 右栏装备/技能，装备替换走弹层；仅发出请求
 extends SrpgView
 
+const Riding = preload("res://scripts/characters/riding_frames.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
@@ -227,7 +228,18 @@ func _deployed_ids() -> Array[String]:
 ## 64px 帧的原生脚点一致。将约 44px 高的有效区域放在预览中心。
 func _unit_preview(unit: Dictionary, preview_size := Vector2.ZERO) -> Control:
 	var character_id := StringName(unit.get("look", unit.get("character_id", "")))
-	var frames := FreeCharacterSheet.front_idle_frames(character_id)
+	var mount := String(unit.get("mount_id", ""))
+	var mounted := not mount.is_empty() and mount in Riding.MOUNTS
+	var frames: SpriteFrames
+	if mounted:
+		var gait := 0 if Riding.is_horse(mount) else 2
+		frames = SpriteFrames.new()
+		frames.add_animation(&"idle")
+		frames.set_animation_speed(&"idle", Riding.FPS[gait])
+		for i in (1 if gait == 0 else 12):
+			frames.add_frame(&"idle", Riding.frame(character_id, gait, 1, i, mount))
+	else:
+		frames = FreeCharacterSheet.front_idle_frames(character_id)
 	if frames == null:
 		return Ui.portrait(str(unit.get("portrait", unit.get("id", ""))), false, "left", true, preview_size)
 	var preview := Control.new()
@@ -238,11 +250,11 @@ func _unit_preview(unit: Dictionary, preview_size := Vector2.ZERO) -> Control:
 	sprite.name = "IdleSprite"
 	sprite.sprite_frames = frames
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.offset.y = -10.0
+	sprite.offset.y = -4.0 if mounted else -10.0
 	preview.add_child(sprite)
 	var fit := func() -> void:
 		sprite.position = preview.size * 0.5
-		sprite.scale = Vector2.ONE * (minf(preview.size.x, preview.size.y) / 44.0)
+		sprite.scale = Vector2.ONE * (minf(preview.size.x, preview.size.y) / (64.0 if mounted else 44.0))
 	preview.resized.connect(fit)
 	fit.call()
 	sprite.play(&"idle")

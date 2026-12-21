@@ -42,6 +42,11 @@ func _run() -> void:
 	battle._select_unit(rider)
 	var sprite: UnitSprite3D = battle._unit_sprites[rider.id]
 	_expect(sprite._mount == "horse" and not battle.current_move_range.has("1,0"), "骑兵不能上山")
+	rider.mountId = "horse09"
+	rider.jobOutfit = true
+	rider.outfitId = "paladin"
+	sprite.refresh_outfit()
+	_expect(sprite._mount == "horse09" and sprite._character_id == &"hero@paladin", "骑乘指定套装")
 	battle._open_menu_in_place()
 	_expect(_button(battle).text == "下来", "骑兵菜单")
 	_button(battle).pressed.emit()
@@ -58,11 +63,11 @@ func _run() -> void:
 	_expect(rider.position == Vector2i.ZERO and rider.moveType == &"foot", "撤销恢复出发模式")
 	battle._open_menu_in_place()
 	_button(battle).pressed.emit()
-	_expect(rider.moveType == &"cavalry" and sprite._mount == "horse" and not rider.hasActed and not rider.hasMoved, "重新乘骑不消耗行动")
+	_expect(rider.moveType == &"cavalry" and sprite._mount == "horse09" and sprite._character_id == &"hero@paladin" and not rider.hasActed and not rider.hasMoved, "重新乘骑不消耗行动")
 	battle._open_menu_in_place()
 	_button(battle).pressed.emit()
 	battle._history_flow._apply_snapshot(battle._action_history.baseline)
-	_expect(rider.moveType == &"cavalry" and sprite._mount == "horse", "行动回退同步坐骑")
+	_expect(rider.moveType == &"cavalry" and sprite._mount == "horse" and sprite._character_id == &"hero", "行动回退同步开场坐骑与原装")
 	battle.queue_free()
 	await process_frame
 	await process_frame

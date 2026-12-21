@@ -332,7 +332,7 @@ func _test_wardrobe() -> void:
 	var promoted := _mk_session()
 	_expect(promoted.load_profile(session.get_profile().id).ok, "高级职业读档")
 	var master: Dictionary = promoted.get_profile().roster[0]
-	_expect(master.classId == &"swordmaster" and master.skills.has(&"powerSurge") and FreeCharacterSheet.look_for_unit(master) == &"hero@swordsman", "剑圣保留身份、职业皮与技能")
+	_expect(master.classId == &"swordmaster" and master.skills.has(&"powerSurge") and FreeCharacterSheet.look_for_unit(master) == &"hero@swordmaster", "剑圣保留身份、职业皮与技能")
 	var sortie := promoted.prepare_battle(L0)
 	_expect(sortie.ok, "进阶后可以出战")
 	if sortie.ok:
@@ -353,8 +353,21 @@ func _test_wardrobe() -> void:
 	var restored: Dictionary = fresh.get_profile().roster[0]
 	_expect(FreeCharacterSheet.look_for_unit(restored) == original and restored.stats == unit.stats, "原皮不得改变职业能力")
 	_expect(fresh.change_appearance("r_0", &"archer", true).ok, "再次换装失败")
+	var party: Array = fresh.get_profile().roster.duplicate(true)
+	for i in party.size():
+		party[i].townLeader = i == 0
+		party[i].townFollow = i == 0
+	party[0].mountId = "wyvern08"
+	party[1].mountId = "horse03"
+	party[1].jobOutfit = true
+	party[1].outfitId = "highPriest"
+	_expect(fresh.configure_party(party).ok, "坐骑与指定服装保存")
+	var reload := _mk_session()
+	_expect(reload.load_profile(fresh.get_profile().id).ok, "坐骑读档")
+	var loaded: Array = reload.get_profile().roster
+	_expect(loaded[0].mountId == "wyvern08" and loaded[1].mountId == "horse03" and loaded[1].outfitId == "highPriest", "读档保留变体和指定职业服")
 	var battle := fresh.prepare_battle(L0)
-	_expect(battle.ok and FreeCharacterSheet.look_for_unit(battle.chapter.playerUnits[0]) == &"hero@archer", "未带入战场")
+	_expect(battle.ok and FreeCharacterSheet.look_for_unit(battle.chapter.playerUnits[0]) == &"hero@archer" and battle.chapter.playerUnits[0].get("mountId") == "wyvern08", "未带入战场")
 	_expect(not fresh.change_appearance("r_0", &"mage", false).ok, "战斗中不能转职")
 
 

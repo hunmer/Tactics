@@ -23,6 +23,8 @@
 class_name BattleUiUnitMenu
 extends RefCounted
 
+const Riding = preload("res://scripts/characters/riding_frames.gd")
+
 const ACTION_MENU_WIDTH := 384.0
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
@@ -69,7 +71,7 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 	var summary := "HP %d/%d · MP %d/%d" % [int(u.hp), EquipmentData.capacity_hp(u),
 		int(u.get(&"mp", 0)), EquipmentData.capacity_mp(u)]
 	var on_foot := u.has("mountedMoveType")
-	var can_ride: bool = on_foot or u.moveType == &"cavalry" or u.get("mountId", "") in ["horse", "wyvern"]
+	var can_ride: bool = on_foot or u.moveType == &"cavalry" or Riding.selected(u) != ""
 	if can_ride:
 		summary += " · 步兵" if on_foot else " · 乘骑"
 	var list := _action_list(title, summary, u) if _ui.srpg_ui else _menu_list(title, summary + " · Esc 撤销 / 关闭", 5)

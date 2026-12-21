@@ -188,6 +188,8 @@ func setup_placed(placed: Dictionary, board: IsoBoard) -> void:
 		hasActed = false,
 		isDead = false,
 	}
+	if placed.has("outfitId"):
+		adapted.outfitId = placed.outfitId
 	setup(adapted, board)
 
 func _configure_billboard(sprite: Sprite3D) -> void:
@@ -788,7 +790,7 @@ func _map_direction(camera: Camera3D, visual_facing: Vector3) -> Vector2:
 func _start_ride(delta: Vector2) -> bool:
 	_ride_direction = Riding.direction(delta)
 	var moving := _pose == CharacterSheet.POSE_RUN
-	if _mount == "horse":
+	if Riding.is_horse(_mount):
 		_ride_gait = 1 if moving and not (strolling or _last_map_perspective) else 0
 	else:
 		_ride_gait = 3 if moving else 2
@@ -801,7 +803,7 @@ func _apply_ride_frame() -> bool:
 	var index := int(_pose_elapsed * Riding.FPS[_ride_gait])
 	if _ride_gait == 0 and _pose == CharacterSheet.POSE_IDLE:
 		index = 0
-	var image := Riding.frame(String(_character_id).get_slice("@", 0), _ride_gait, _ride_direction, index)
+	var image := Riding.frame(_character_id, _ride_gait, _ride_direction, index, _mount)
 	if image == null:
 		_ride_gait = -1
 		return false

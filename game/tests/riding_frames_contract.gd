@@ -64,6 +64,26 @@ func _run() -> void:
 	var saved := []
 	dialog.open([hero], hero.id, hero.id, func(members): saved.append_array(members))
 	check(not dialog.mounts.disabled and dialog.mounts.selected == 1, "坐骑菜单初始值")
+	check(dialog.mounts.item_count == 11 and dialog.outfits.item_count == 19, "原版和全部定稿均可用")
+	for id in Riding.MOUNTS.slice(3):
+		var gait := 0 if Riding.is_horse(id) else 2
+		dialog._select_mount(Riding.MOUNTS.find(id))
+		check(dialog.preview.texture == Riding.frame("hero", gait, 1, 0, id), "坐骑选择 " + id)
+		check(dialog.preview.texture != Riding.frame("hero", gait, 1, 0), "变体缓存隔离 " + id)
+		for g in [gait, gait + 1]:
+			for facing in 8:
+				var image := Riding.compose("hero@paladin", g, facing, id)
+				check(image != null, "坐骑资源 " + id)
+				if image != null:
+					for i in 12:
+						check(image.get_region(Rect2i(i * 64, 0, 64, 64)).get_used_rect().has_area(), id)
+	for i in range(1, dialog.outfits.item_count):
+		dialog._dress(i)
+		var job: String = dialog.outfits.get_item_metadata(i)
+		var worn := Riding.frame("hero@" + job, 2, 1, 0, "wyvern08")
+		check(worn != null and dialog.preview.texture == worn, "骑乘换装 " + job)
+		check(worn.get_image().get_data() != Riding.frame("hero", 2, 1, 0, "wyvern08").get_image().get_data(), "骑乘原装未替换 " + job)
+	dialog._dress(0)
 	dialog._select_mount(2)
 	check(dialog.preview.texture == Riding.frame("hero", 2, 1, 0), "飞龙预览")
 	dialog.confirmed.emit()

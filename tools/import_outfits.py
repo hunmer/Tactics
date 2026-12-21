@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "game-archive/game_data"
@@ -33,6 +33,11 @@ def update_media():
     content = OUTPUT.parents[1]
     catalog = content / "media_manifest.json"
     media = read(catalog)
+    listed = {entry["path"] for entry in media["files"]}
+    for file in sorted(OUTPUT.glob("job_*.webp")):
+        name = file.relative_to(content).as_posix()
+        if name not in listed:
+            media["files"].append(dict(path=name))
     for entry in media["files"]:
         if entry["path"].startswith(("characters/outfits/", "characters/story_cast/")):
             raw = (content / entry["path"]).read_bytes()
@@ -65,8 +70,35 @@ def story_sheet(actor, original, frames):
     return dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
 
 
+def import_jobs(actions, jobs=None):
+    """Unpack the approved compact pages into the game's sparse, 16-column rows."""
+    folder = ROOT / "docs/outfit_catalog/hero338"
+    catalog = read(folder / "manifest.json")
+    indices = catalog["runtimeIndices"]
+    assert catalog["base"] == "hero" and len(catalog["clips"]) == len(actions) == 36
+    for clip in catalog["clips"]:
+        start, count = actions[clip["id"]]
+        assert [indices[p][n] for p, n in clip["frames"]] == list(range(start, start + count))
+    mask = Image.open(OUTPUT / "hero_front.webp").convert("RGBA").getchannel("A")
+    for role in catalog["roles"]:
+        job = role["id"]
+        if jobs and job not in jobs:
+            continue
+        suit = Image.new("RGBA", SIZE)
+        for page, frames in enumerate(indices, 1):
+            image = Image.open(folder / role["directory"] / f"outfit{page}.png").convert("RGBA")
+            assert image.size == (1024, 768)
+            for i, target in enumerate(frames):
+                cloth = tile(image, i)
+                assert cloth.getbbox(), (job, target)
+                suit.paste(cloth, cell(target))
+        front = suit.copy()
+        front.putalpha(ImageChops.darker(suit.getchannel("A"), mask))
+        for part, image in (("outfit", suit), ("front", front)):
+            image.save(OUTPUT / f"job_{job}_{part}.webp", lossless=True, method=3)
+
+
 def main(jobs=None):
-    from job_outfits import SETS, paint, palette
     meta = ROOT / "game/data/outfit_frames.json"
     old = read(meta)
     workshop = read(SOURCE / "workshop.json")
@@ -121,19 +153,8 @@ def main(jobs=None):
         entry = chars["char_" + actor]
         entry.update(info)
         entry["animation"]["actions"]["downed"]["frames"] = [24]
-        for job, setting in SETS.items():
-            if setting[0] != actor or (jobs and job not in jobs):
-                continue
-            suit = Image.new("RGBA", SIZE)
-            colors = palette(job)
-            cloth = Image.alpha_composite(layers["fill"], layers["outfit"])
-            for action, indices in frames.items():
-                for offset, index in enumerate(indices):
-                    record = dict(anchor=points[index][2:], action=action, frame=offset, pose=False, folder=action)
-                    suit.paste(paint(tile(cloth, index), job, record, colors), cell(index))
-            save("job_" + job + "_outfit", suit)
-            save("job_" + job + "_front", Image.new("RGBA", SIZE))
         print(actor, flush=True)
+    import_jobs(actions, jobs)
     meta.write_text(json.dumps(dict(actions=actions, actors=actors), separators=(',', ':')) + "\n")
     registry.write_text(json.dumps(art, ensure_ascii=False, indent=2) + "\n")
     library.write_text(json.dumps(assets, ensure_ascii=False, indent="\t") + "\n")

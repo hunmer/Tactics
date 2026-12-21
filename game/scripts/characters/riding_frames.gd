@@ -2,11 +2,23 @@
 extends RefCounted
 
 const Seed = preload("res://scripts/studio/seed_content_pack.gd")
-const MOUNTS := ["", "horse", "wyvern"]
+const LABELS := {
+	"": "徒步", "horse": "战马", "wyvern": "飞龙",
+	"horse02": "战马 02 · 赤缨玄甲", "horse03": "战马 03 · 栗鬃驮马",
+	"horse08": "战马 08 · 霜晶白马", "horse09": "战马 09 · 紫金王骑",
+	"wyvern01": "飞龙 01 · 赤焰", "wyvern03": "飞龙 03 · 夜紫",
+	"wyvern07": "飞龙 07 · 辉金", "wyvern08": "飞龙 08 · 幽骨",
+}
 const FPS := [12, 20, 6, 14]
+const STRIP_LIMIT := 256
+static var MOUNTS := LABELS.keys()
 static var _actors: Array = []
 static var _images := {}
 static var _strips := {}
+
+
+static func is_horse(mount: String) -> bool:
+	return mount.begins_with("horse") and LABELS.has(mount)
 
 
 static func supports(unit: Dictionary) -> bool:
@@ -44,10 +56,17 @@ static func _layer(key: String) -> Image:
 	return _images[key]
 
 
-static func compose(actor: String, gait: int, facing: int) -> Image:
-	var mount := _layer("horse" if gait < 2 else "wyvern")
+static func compose(look: String, gait: int, facing: int, mount_id := "") -> Image:
+	if mount_id.is_empty():
+		mount_id = "horse" if gait < 2 else "wyvern"
+	if not LABELS.has(mount_id) or is_horse(mount_id) != (gait < 2):
+		return null
+	var actor := look.get_slice("@", 0)
+	var job := look.get_slice("@", 1) if look.contains("@") else ""
+	var suit := "job_" + job if FreeCharacterSheet.Outfits.JOBS.has(job) else actor
+	var mount := _layer(mount_id)
 	var head := _layer(actor + "_head")
-	var outfit := _layer(actor + "_outfit")
+	var outfit := _layer(suit + "_outfit")
 	if mount == null or head == null or outfit == null:
 		return null
 	var region := Rect2i(0, (8 * gait + facing) * 64, 768, 64)
@@ -63,10 +82,12 @@ static func compose(actor: String, gait: int, facing: int) -> Image:
 	return result
 
 
-static func frame(actor: String, gait: int, facing: int, index: int) -> Texture2D:
-	var key := "%s/%d/%d" % [actor, gait, facing]
+static func frame(look: String, gait: int, facing: int, index: int, mount_id := "") -> Texture2D:
+	if mount_id.is_empty():
+		mount_id = "horse" if gait < 2 else "wyvern"
+	var key := "%s/%s/%d/%d" % [look, mount_id, gait, facing]
 	if not _strips.has(key):
-		var image := compose(actor, gait, facing)
+		var image := compose(look, gait, facing, mount_id)
 		if image == null:
 			return null
 		var strip := ImageTexture.create_from_image(image)
@@ -76,5 +97,8 @@ static func frame(actor: String, gait: int, facing: int, index: int) -> Texture2
 			cell.atlas = strip
 			cell.region = Rect2(i * 64, 0, 64, 64)
 			frames.append(cell)
+		# 名册可组合角色、套装、坐骑和方向，限制驻留的整行动画纹理数量。
+		if _strips.size() >= STRIP_LIMIT:
+			_strips.erase(_strips.keys()[0])
 		_strips[key] = frames
 	return _strips[key][index % 12]

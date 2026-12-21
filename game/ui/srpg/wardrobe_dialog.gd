@@ -70,9 +70,9 @@ func open(roster: Array, selected_id: String, current_leader: String, apply: Cal
 	follow.text = "参与跟随"
 	leader.text = "设为队长"
 	mounts.name = "Mount"
-	for label in ["徒步", "战马", "飞龙"]:
-		mounts.add_item(label)
-	mounts.tooltip_text = "骑乘时显示角色原装，战斗动作沿用徒步姿势"
+	for id in Riding.MOUNTS:
+		mounts.add_item(Riding.LABELS[id])
+	mounts.tooltip_text = "骑乘时保留所选服装，战斗动作沿用徒步姿势"
 	mounts.item_selected.connect(_select_mount)
 	box.add_child(mounts)
 	box.add_child(follow)
@@ -109,9 +109,9 @@ func _select_role(index: int) -> void:
 	if FreeCharacterSheet.can_dress(unit):
 		for job in FreeCharacterSheet.Outfits.JOBS:
 			var label := String(ProfessionData.get_profession(job).name) if ProfessionData.has_profession(job) else String(job)
-			var slot := outfits.add_item(label + ("（随职业）" if job == ProfessionData.base_job(unit.classId) else ""))
+			var slot := outfits.add_item(label + ("（随职业）" if job == unit.classId else ""))
 			outfits.set_item_metadata(slot, job)
-			if unit.get("jobOutfit", false) and job == unit.get("outfitId", ProfessionData.base_job(unit.classId)):
+			if unit.get("jobOutfit", false) and job == unit.get("outfitId", unit.classId):
 				outfits.select(slot)
 	outfits.ensure_current_is_visible()
 	_refresh()
@@ -127,7 +127,7 @@ func _dress(index: int) -> void:
 	var job: String = outfits.get_item_metadata(index)
 	unit.jobOutfit = not job.is_empty()
 	unit.erase("outfitId")
-	if unit.jobOutfit and job != ProfessionData.base_job(unit.classId):
+	if unit.jobOutfit and job != unit.classId:
 		unit.outfitId = job
 	_refresh()
 
@@ -156,7 +156,7 @@ func _refresh() -> void:
 	mounts.disabled = not Riding.supports(unit)
 	mounts.select(Riding.MOUNTS.find(mount))
 	if mount != "":
-		preview.texture = Riding.frame(FreeCharacterSheet.character_for_unit(unit), 0 if mount == "horse" else 2, 1, 0)
+		preview.texture = Riding.frame(FreeCharacterSheet.look_for_unit(unit), 0 if Riding.is_horse(mount) else 2, 1, 0, mount)
 		return
 	preview.texture = FreeCharacterSheet.atlas_cell(FreeCharacterSheet.look_for_unit(unit), 10, 0)
 

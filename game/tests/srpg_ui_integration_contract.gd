@@ -384,6 +384,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 			for i in dialog.outfits.item_count:
 				if dialog.outfits.get_item_metadata(i) == roster[0].classId:
 					dialog.outfits.item_selected.emit(i)
+			dialog._select_mount(dialog.mounts.item_count - 1)
 			dialog.get_ok_button().pressed.emit()
 			await process_frame
 			await process_frame
@@ -391,7 +392,8 @@ func _test_campaign_to_battle(session: Node) -> void:
 			_expect(changed.get("jobOutfit", false) and changed.classId == roster[0].classId, "职业皮不改变职业")
 			var updated := prep_view.find_child("PrepRosterPreview_" + first_id, true, false)
 			var idle := updated.get_node("IdleSprite") as AnimatedSprite2D
-			_expect(idle.sprite_frames == FreeCharacterSheet.front_idle_frames(FreeCharacterSheet.look_for_unit(changed)) and idle.sprite_frames != expected, "换装后立即刷新名册")
+			var riding := preload("res://scripts/characters/riding_frames.gd")
+			_expect(changed.get("mountId") == "wyvern08" and idle.sprite_frames.get_frame_texture(&"idle", 0) == riding.frame(FreeCharacterSheet.look_for_unit(changed), 2, 1, 0, "wyvern08") and idle.sprite_frames != expected, "换装后立即刷新名册坐骑和服装")
 			prep_view.find_child("PromotionTree", true, false).pressed.emit()
 			await process_frame
 			var promote := prep_view.find_child("ConfirmPromotion", true, false) as Button

@@ -2,14 +2,13 @@
 extends RefCounted
 
 const Seed = preload("res://scripts/studio/seed_content_pack.gd")
-## 职业套装只复用指定角色的动作锚点及姿势，图像取自独立 job_* 图层。
+## 定稿的 18 套职业服装均按主角的帧序和锚点生成。
 const JOBS := {
-	"swordsman": "best_friend", "knight": "veteran_shieldbearer",
-	"archer": "mercenary", "mage": "elf_companion",
-	"berserker": "ash_berserker", "assassin": "thief",
-	"lancer": "imperial_friend", "priest": "priest",
-	"recruitKnight": "hero", "soldier": "knight_officer",
-	"pegasusKnight": "pegasus", "bishop": "hierarch",
+	"swordsman": "hero", "knight": "hero", "archer": "hero", "mage": "hero",
+	"berserker": "hero", "assassin": "hero", "lancer": "hero", "priest": "hero",
+	"recruitKnight": "hero", "soldier": "hero", "pegasusKnight": "hero", "bishop": "hero",
+	"swordmaster": "hero", "paladin": "hero", "sniper": "hero", "archmage": "hero",
+	"warlord": "hero", "highPriest": "hero",
 }
 const ROWS := ["diag_se_hurt", "attack_left", "walk_front", "walk_sw", "diag_se_downed", "use_item",
 	"walk_back", "run_front", "run_sw", "run_back", "idle_front", "idle_sw", "idle_back"]
