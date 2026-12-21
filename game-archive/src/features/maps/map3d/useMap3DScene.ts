@@ -65,6 +65,10 @@ export function useMap3DScene({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
 
     const scene = new THREE.Scene()
+    // 固定屏幕左上方的柔光，仅带法线的建筑使用受光材质。
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.7)
+    keyLight.position.set(-0.15, 1, 1)
+    scene.add(new THREE.AmbientLight(0xffffff, 2.35), keyLight)
     scene.background = new THREE.Color("#2a2723")
     const camera = new THREE.OrthographicCamera(-20, 20, 15, -15, 1, 200)
     const pitchCos = Math.cos(PITCH)

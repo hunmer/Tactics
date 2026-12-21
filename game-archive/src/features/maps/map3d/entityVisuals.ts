@@ -14,15 +14,22 @@ export function createSpriteVisual(
   assetId: string,
   sheet: LoadedSpriteSheet,
   render: SceneAssetRenderMeta | null,
+  normal: LoadedSpriteSheet | null,
 ): SpriteVisual {
   const texture = new THREE.Texture(sheet.image)
   configureTerrainAtlasTexture(texture)
   texture.needsUpdate = true
-  const material = new THREE.MeshBasicMaterial({
-    map: texture,
-    alphaTest: SPRITE_ALPHA_TEST,
-    side: THREE.DoubleSide,
-  })
+  const options = { map: texture, alphaTest: SPRITE_ALPHA_TEST, side: THREE.DoubleSide } as const
+  let material: SpriteVisual["material"]
+  if (normal && normal.widthPx === sheet.widthPx && normal.heightPx === sheet.heightPx) {
+    const normalMap = new THREE.Texture(normal.image)
+    configureTerrainAtlasTexture(normalMap)
+    normalMap.colorSpace = THREE.NoColorSpace
+    material = new THREE.MeshLambertMaterial({ ...options, normalMap })
+  } else {
+    material = new THREE.MeshBasicMaterial(options)
+  }
+  if (normal) URL.revokeObjectURL(normal.objectUrl)
   const geometries: THREE.PlaneGeometry[] = []
   for (let frame = 0; frame < sheet.frames; frame += 1) {
     const geometry = new THREE.PlaneGeometry(1, 1)
@@ -49,6 +56,7 @@ export function createSpriteVisual(
 
 export function disposeSpriteVisual(visual: SpriteVisual): void {
   if (visual.model) disposeModel(visual.model)
+  if (visual.material instanceof THREE.MeshLambertMaterial) visual.material.normalMap?.dispose()
   visual.material.dispose()
   visual.texture.dispose()
   for (const geometry of visual.geometries) geometry.dispose()

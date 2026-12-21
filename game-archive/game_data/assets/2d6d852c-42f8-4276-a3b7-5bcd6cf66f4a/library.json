@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"updated_ms": 1797871768468,
+	"updated_ms": 1797874846516,
 	"settings": {},
 	"assets": [
 		{
@@ -5937,55 +5937,26 @@
 				"direction_mode": "four_directions",
 				"footprint": {
 					"w": 2,
-					"h": 2,
-					"cells": [
-						[
-							0,
-							0
-						],
-						[
-							1,
-							0
-						],
-						[
-							0,
-							1
-						],
-						[
-							1,
-							1
-						],
-						[
-							-1,
-							-1
-						],
-						[
-							0,
-							-1
-						],
-						[
-							1,
-							-1
-						],
-						[
-							-1,
-							0
-						],
-						[
-							-1,
-							1
-						]
-					]
+					"h": 2
 				},
-				"ground_width_px": 278,
+				"ground_width_px": 324,
 				"pivot": {
 					"x": 0.5,
-					"y": 0.84
+					"y": 0.73046875
 				},
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"source_file": "content/buildings/ch01_watchtower_ruin/sheet.webp"
+			"source_file": "content/buildings/ch01_watchtower_ruin/sheet.webp",
+			"normal_map": {
+				"sha256": "ca806a87721e6ffa771053c8a48892d7f76d10ff74bde08081f7a50f766d7d5e",
+				"bytes": 516780,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_watchtower_ruin/normal.webp"
+			}
 		},
 		{
 			"id": "ch01_burned_granary_ruin",
@@ -6010,15 +5981,24 @@
 					"w": 2,
 					"h": 2
 				},
-				"ground_width_px": 331.2,
+				"ground_width_px": 422,
 				"pivot": {
 					"x": 0.5,
-					"y": 0.84
+					"y": 0.671875
 				},
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"source_file": "content/buildings/ch01_burned_granary_ruin/sheet.webp"
+			"source_file": "content/buildings/ch01_burned_granary_ruin/sheet.webp",
+			"normal_map": {
+				"sha256": "34f9e838925ee8b73930d7d0579e0d5f639fbf00d51fa7cd4b57e8a245691621",
+				"bytes": 373938,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_burned_granary_ruin/normal.webp"
+			}
 		},
 		{
 			"id": "ch01_stone_arch_bridge",
@@ -6043,15 +6023,32 @@
 					"w": 3,
 					"h": 1
 				},
-				"ground_width_px": 331.2,
+				"ground_width_px": 424,
 				"pivot": {
 					"x": 0.5,
-					"y": 0.84
+					"y": 0.64453125
 				},
 				"pivot_space": "frame",
-				"scale": 1
+				"scale": 1,
+				"interior": {
+					"enabled": true,
+					"rows": [
+						"DDD"
+					],
+					"reveal_zoom": 4,
+					"hide_zoom": 3.9
+				}
 			},
-			"source_file": "content/buildings/ch01_stone_arch_bridge/sheet.webp"
+			"source_file": "content/buildings/ch01_stone_arch_bridge/sheet.webp",
+			"normal_map": {
+				"sha256": "71decaf304d8f469529efdbb6aa7d2f2d07e1999634f5d35dd54f2fc26496a46",
+				"bytes": 358492,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_stone_arch_bridge/normal.webp"
+			}
 		},
 		{
 			"id": "ch01_rope_wooden_causeway",
@@ -6073,18 +6070,35 @@
 				"crop": null,
 				"direction_mode": "four_directions",
 				"footprint": {
-					"w": 3,
+					"w": 4,
 					"h": 1
 				},
-				"ground_width_px": 331.2,
+				"ground_width_px": 448,
 				"pivot": {
 					"x": 0.5,
-					"y": 0.84
+					"y": 0.66015625
 				},
 				"pivot_space": "frame",
-				"scale": 1
+				"scale": 1,
+				"interior": {
+					"enabled": true,
+					"rows": [
+						"DDDD"
+					],
+					"reveal_zoom": 4,
+					"hide_zoom": 3.9
+				}
 			},
-			"source_file": "content/buildings/ch01_rope_wooden_causeway/sheet.webp"
+			"source_file": "content/buildings/ch01_rope_wooden_causeway/sheet.webp",
+			"normal_map": {
+				"sha256": "dfa0a952406917e3921d6d618cbb4f25cf67c1405b9ad781d5e3a93e50ba939a",
+				"bytes": 282440,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_rope_wooden_causeway/normal.webp"
+			}
 		},
 		{
 			"id": "ch01_bridgehead_palisade",
@@ -6106,18 +6120,27 @@
 				"crop": null,
 				"direction_mode": "four_directions",
 				"footprint": {
-					"w": 2,
-					"h": 1
+					"w": 1,
+					"h": 2
 				},
-				"ground_width_px": 331.2,
+				"ground_width_px": 540,
 				"pivot": {
 					"x": 0.5,
-					"y": 0.84
+					"y": 0.623046875
 				},
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"source_file": "content/buildings/ch01_bridgehead_palisade/sheet.webp"
+			"source_file": "content/buildings/ch01_bridgehead_palisade/sheet.webp",
+			"normal_map": {
+				"sha256": "e95c237b2cead31dd11fd9f0d338a30a24017d583fbfa9c52bbf22458d80b6c6",
+				"bytes": 337798,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_bridgehead_palisade/normal.webp"
+			}
 		},
 		{
 			"id": "ch01_iron_crate_barricade",
@@ -6139,18 +6162,27 @@
 				"crop": null,
 				"direction_mode": "four_directions",
 				"footprint": {
-					"w": 2,
-					"h": 1
+					"w": 1,
+					"h": 2
 				},
-				"ground_width_px": 331.2,
+				"ground_width_px": 510,
 				"pivot": {
 					"x": 0.5,
-					"y": 0.84
+					"y": 0.736328125
 				},
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"source_file": "content/buildings/ch01_iron_crate_barricade/sheet.webp"
+			"source_file": "content/buildings/ch01_iron_crate_barricade/sheet.webp",
+			"normal_map": {
+				"sha256": "a0d67b5f10e1f2263db4ac42a90cb898aacb05ac3f568e7d5618ce80b08848de",
+				"bytes": 249616,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_iron_crate_barricade/normal.webp"
+			}
 		},
 		{
 			"id": "ch01_grass_slope",
@@ -24731,7 +24763,7 @@
 							154,
 							155
 						],
-						"fps": 20.0
+						"fps": 20
 					},
 					"attack": {
 						"frames": [
@@ -24769,7 +24801,7 @@
 							148,
 							149
 						],
-						"fps": 20.0
+						"fps": 20
 					},
 					"run_left": {
 						"frames": [
@@ -24786,7 +24818,7 @@
 							154,
 							155
 						],
-						"fps": 20.0
+						"fps": 20
 					},
 					"run_up": {
 						"frames": [
@@ -24803,7 +24835,7 @@
 							160,
 							161
 						],
-						"fps": 20.0
+						"fps": 20
 					},
 					"walk_down": {
 						"frames": [
@@ -24820,7 +24852,7 @@
 							106,
 							107
 						],
-						"fps": 12.0
+						"fps": 12
 					},
 					"walk_left": {
 						"frames": [
@@ -24837,7 +24869,7 @@
 							112,
 							113
 						],
-						"fps": 12.0
+						"fps": 12
 					},
 					"walk_up": {
 						"frames": [
@@ -24854,7 +24886,7 @@
 							118,
 							119
 						],
-						"fps": 12.0
+						"fps": 12
 					},
 					"idle_down": {
 						"frames": [
@@ -24926,7 +24958,7 @@
 							130,
 							131
 						],
-						"fps": 12.0
+						"fps": 12
 					},
 					"walk_ne": {
 						"frames": [
@@ -24943,7 +24975,7 @@
 							142,
 							143
 						],
-						"fps": 12.0
+						"fps": 12
 					},
 					"run_se": {
 						"frames": [
@@ -24960,7 +24992,7 @@
 							172,
 							173
 						],
-						"fps": 20.0
+						"fps": 20
 					},
 					"run_ne": {
 						"frames": [
@@ -24977,7 +25009,7 @@
 							184,
 							185
 						],
-						"fps": 20.0
+						"fps": 20
 					}
 				}
 			},
@@ -25038,7 +25070,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"attack": {
 						"frames": [
@@ -25070,7 +25102,7 @@
 							46,
 							47
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_left": {
 						"frames": [
@@ -25081,7 +25113,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_up": {
 						"frames": [
@@ -25092,7 +25124,7 @@
 							58,
 							59
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"walk_down": {
 						"frames": [
@@ -25219,7 +25251,7 @@
 							124,
 							125
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_ne": {
 						"frames": [
@@ -25232,7 +25264,7 @@
 							132,
 							133
 						],
-						"fps": 10.0
+						"fps": 10
 					}
 				}
 			},
@@ -25293,7 +25325,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"attack": {
 						"frames": [
@@ -25325,7 +25357,7 @@
 							46,
 							47
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_left": {
 						"frames": [
@@ -25336,7 +25368,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_up": {
 						"frames": [
@@ -25347,7 +25379,7 @@
 							58,
 							59
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"walk_down": {
 						"frames": [
@@ -25474,7 +25506,7 @@
 							124,
 							125
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_ne": {
 						"frames": [
@@ -25487,7 +25519,7 @@
 							132,
 							133
 						],
-						"fps": 10.0
+						"fps": 10
 					}
 				}
 			},
@@ -25548,7 +25580,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"attack": {
 						"frames": [
@@ -25580,7 +25612,7 @@
 							46,
 							47
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_left": {
 						"frames": [
@@ -25591,7 +25623,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_up": {
 						"frames": [
@@ -25602,7 +25634,7 @@
 							58,
 							59
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"walk_down": {
 						"frames": [
@@ -25729,7 +25761,7 @@
 							124,
 							125
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_ne": {
 						"frames": [
@@ -25742,7 +25774,7 @@
 							132,
 							133
 						],
-						"fps": 10.0
+						"fps": 10
 					}
 				}
 			},
@@ -25803,7 +25835,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"attack": {
 						"frames": [
@@ -25835,7 +25867,7 @@
 							46,
 							47
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_left": {
 						"frames": [
@@ -25846,7 +25878,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_up": {
 						"frames": [
@@ -25857,7 +25889,7 @@
 							58,
 							59
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"walk_down": {
 						"frames": [
@@ -25984,7 +26016,7 @@
 							124,
 							125
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_ne": {
 						"frames": [
@@ -25997,7 +26029,7 @@
 							132,
 							133
 						],
-						"fps": 10.0
+						"fps": 10
 					}
 				}
 			},
@@ -26058,7 +26090,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"attack": {
 						"frames": [
@@ -26090,7 +26122,7 @@
 							46,
 							47
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_left": {
 						"frames": [
@@ -26101,7 +26133,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_up": {
 						"frames": [
@@ -26112,7 +26144,7 @@
 							58,
 							59
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"walk_down": {
 						"frames": [
@@ -26239,7 +26271,7 @@
 							124,
 							125
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_ne": {
 						"frames": [
@@ -26252,7 +26284,7 @@
 							132,
 							133
 						],
-						"fps": 10.0
+						"fps": 10
 					}
 				}
 			},
@@ -26313,7 +26345,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"attack": {
 						"frames": [
@@ -26345,7 +26377,7 @@
 							46,
 							47
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_left": {
 						"frames": [
@@ -26356,7 +26388,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_up": {
 						"frames": [
@@ -26367,7 +26399,7 @@
 							58,
 							59
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"walk_down": {
 						"frames": [
@@ -26494,7 +26526,7 @@
 							124,
 							125
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_ne": {
 						"frames": [
@@ -26507,7 +26539,7 @@
 							132,
 							133
 						],
-						"fps": 10.0
+						"fps": 10
 					}
 				}
 			},
@@ -26568,7 +26600,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"attack": {
 						"frames": [
@@ -26600,7 +26632,7 @@
 							46,
 							47
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_left": {
 						"frames": [
@@ -26611,7 +26643,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_up": {
 						"frames": [
@@ -26622,7 +26654,7 @@
 							58,
 							59
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"walk_down": {
 						"frames": [
@@ -26749,7 +26781,7 @@
 							124,
 							125
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_ne": {
 						"frames": [
@@ -26762,7 +26794,7 @@
 							132,
 							133
 						],
-						"fps": 10.0
+						"fps": 10
 					}
 				}
 			},
@@ -26823,7 +26855,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"attack": {
 						"frames": [
@@ -26855,7 +26887,7 @@
 							46,
 							47
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_left": {
 						"frames": [
@@ -26866,7 +26898,7 @@
 							52,
 							53
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_up": {
 						"frames": [
@@ -26877,7 +26909,7 @@
 							58,
 							59
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"walk_down": {
 						"frames": [
@@ -27004,7 +27036,7 @@
 							124,
 							125
 						],
-						"fps": 10.0
+						"fps": 10
 					},
 					"run_ne": {
 						"frames": [
@@ -27017,7 +27049,7 @@
 							132,
 							133
 						],
-						"fps": 10.0
+						"fps": 10
 					}
 				}
 			},

@@ -19,7 +19,7 @@
     "...wwwwggFgrgggr",
     "....wwwggFgggggr",
     "....wwwwgFggggrr",
-    ".....w...Fggggrr",
+    ".........Fggggrr",
     "......www.gggggr",
     ".......wwwwggggg",
     "ff......wwwwgggg",
@@ -68,6 +68,8 @@
       "extract_desc": "地图西北角的熏黑残破灰石望楼（带城垛缺口、拱门入口与底部少量碎石）",
       "rotation_views": "第1格：拱门在左前立面、大缺口偏正面；第2格：顺时针90°拱门转至隐藏面；第3格：180°背面；第4格：270°拱门转至右前立面。",
       "footprint": { "w": 2, "h": 2 },
+      "ground_width_px": 324,
+      "pivot": { "x": 0.5, "y": 0.73046875 },
       "tags": ["ch01", "watchtower", "ruin"]
     },
     {
@@ -75,6 +77,8 @@
       "cn_name": "焚毁坍塌谷仓废墟",
       "extract_desc": "地图北侧的焚毁坍塌木构谷仓废墟（半塌焦黑木框架与断裂木梁）",
       "footprint": { "w": 2, "h": 2 },
+      "ground_width_px": 422,
+      "pivot": { "x": 0.5, "y": 0.671875 },
       "tags": ["ch01", "granary", "ruin"]
     },
     {
@@ -82,36 +86,48 @@
       "cn_name": "沾灰石砌拱桥",
       "extract_desc": "地图中央银泪河上的厚重沾灰石砌拱桥（双石墩、阶梯桥面与矮石护栏）",
       "footprint": { "w": 3, "h": 1 },
+      "ground_width_px": 424,
+      "pivot": { "x": 0.5, "y": 0.64453125 },
+      "interior": {"enabled":true,"rows":["DDD"],"reveal_zoom":4,"hide_zoom":3.9},
       "tags": ["ch01", "bridge", "stone"]
     },
     {
       "name": "rope_wooden_causeway",
       "cn_name": "麻绳窄木栈道",
       "extract_desc": "地图南侧银泪河上的窄木栈道（木板桥面、两侧木桩与粗麻绳护栏）",
-      "footprint": { "w": 3, "h": 1 },
+      "footprint": { "w": 4, "h": 1 },
+      "ground_width_px": 448,
+      "pivot": { "x": 0.5, "y": 0.66015625 },
+      "interior": {"enabled":true,"rows":["DDDD"],"reveal_zoom":4,"hide_zoom":3.9},
       "tags": ["ch01", "bridge", "wood"]
     },
     {
       "name": "bridgehead_palisade",
       "cn_name": "桥头木栅防御工事",
       "extract_desc": "地图东岸桥头的尖木栅栏防御工事（带斜撑木桩的军用木栅拒马）",
-      "footprint": { "w": 2, "h": 1 },
+      "footprint": { "w": 1, "h": 2 },
+      "ground_width_px": 540,
+      "pivot": { "x": 0.5, "y": 0.623046875 },
       "tags": ["ch01", "fortification", "palisade"]
     },
     {
       "name": "iron_crate_barricade",
       "cn_name": "铁箍木箱防御路障",
       "extract_desc": "地图东岸桥头南侧的铁箍木箱防御路障（堆叠的深棕铁箍木箱工事）",
-      "footprint": { "w": 2, "h": 1 },
+      "footprint": { "w": 1, "h": 2 },
+      "ground_width_px": 510,
+      "pivot": { "x": 0.5, "y": 0.736328125 },
       "tags": ["ch01", "fortification", "barricade"]
     }
   ],
   "buildings": [
     { "instance_id": "ch01_watchtower", "asset_id": "ch01_watchtower_ruin", "x": 0, "y": 4, "rotation": 0 },
     { "instance_id": "ch01_granary", "asset_id": "ch01_burned_granary_ruin", "x": 0, "y": 1, "rotation": 0 },
-    { "instance_id": "ch01_palisade_north", "asset_id": "ch01_bridgehead_palisade", "x": 9, "y": 1, "rotation": 1 },
-    { "instance_id": "ch01_palisade_south", "asset_id": "ch01_bridgehead_palisade", "x": 11, "y": 4, "rotation": 0 },
-    { "instance_id": "ch01_crates_south", "asset_id": "ch01_iron_crate_barricade", "x": 12, "y": 6, "rotation": 0 }
+    { "instance_id": "ch01_palisade_north", "asset_id": "ch01_bridgehead_palisade", "x": 9, "y": 1, "rotation": 0 },
+    { "instance_id": "ch01_palisade_south", "asset_id": "ch01_bridgehead_palisade", "x": 9, "y": 5, "rotation": 1 },
+    { "instance_id": "ch01_crates_south", "asset_id": "ch01_iron_crate_barricade", "x": 12, "y": 6, "rotation": 1 },
+    { "instance_id": "ch01_stone_bridge", "asset_id": "ch01_stone_arch_bridge", "x": 6, "y": 4, "rotation": 0 },
+    { "instance_id": "ch01_wood_bridge", "asset_id": "ch01_rope_wooden_causeway", "x": 9, "y": 8, "rotation": 0 }
   ],
   "playerUnits": [
     { "class": "swordsman", "name": "主角", "level": 2, "x": 10, "y": 4 },

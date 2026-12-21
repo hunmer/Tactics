@@ -18,6 +18,7 @@ export function toAssetEntry(raw: Record<string, unknown>): AssetLibraryEntry {
     kind: String(raw.kind ?? ""),
     name: String(raw.name ?? raw.id ?? ""),
     sha256: typeof raw.sha256 === "string" && raw.sha256.length > 0 ? raw.sha256 : undefined,
+    normalSha256: descriptor.normal_map?.sha256,
     avatarSha256: typeof avatarSha === "string" && avatarSha.length > 0 ? avatarSha : undefined,
     bytes: typeof raw.bytes === "number" && Number.isFinite(raw.bytes) ? raw.bytes : undefined,
     footprint: render.footprint,

@@ -63,7 +63,8 @@ export function useMap3DSpriteAssets(
     const wanted = new Set(neededSpriteIds === "" ? [] : neededSpriteIds.split("|"))
     let changed = false
     for (const [assetId, visual] of [...bundle.sprites]) {
-      if (wanted.has(assetId) && visual.sourceUrl === assetSources?.get(assetId)?.url) continue
+      if (wanted.has(assetId) && visual.sourceUrl === assetSources?.get(assetId)?.url &&
+          visual.normalUrl === assetSources?.get(assetId)?.normalUrl) continue
       bundle.sprites.delete(assetId)
       disposeSpriteVisual(visual)
       changed = true
@@ -77,7 +78,14 @@ export function useMap3DSpriteAssets(
       const frames = source.render?.directionMode === "four_directions" ? 4 : 1
       loadSpriteSheet(source.url, studioFetch, frames)
         .then(async (sheet) => {
-          const visual = createSpriteVisual(assetId, sheet, source.render ?? null)
+          const normal = source.normalUrl
+            ? await loadSpriteSheet(source.normalUrl, studioFetch, frames).catch((error) => {
+                console.warn(`[Map3DView] 法线贴图加载失败：${assetId}`, error)
+                return null
+              })
+            : null
+          const visual = createSpriteVisual(assetId, sheet, source.render ?? null, normal)
+          visual.normalUrl = source.normalUrl
           visual.sourceUrl = source.url
           if (frames === 4 && assetId.startsWith("amber_")) {
             visual.model = await loadAmberModel(assetId, source.sha256).catch((error) => {

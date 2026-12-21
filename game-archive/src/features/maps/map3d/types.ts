@@ -118,6 +118,7 @@ export interface SceneBundle {
 export interface SpriteVisual {
   model?: import("./amberTown").AmberModel
   sourceUrl?: string
+  normalUrl?: string
   assetId: string
   frames: number
   widthPx: number
@@ -126,7 +127,7 @@ export interface SpriteVisual {
   alpha: Uint8Array
   render: SceneAssetRenderMeta | null
   texture: THREE.Texture
-  material: THREE.MeshBasicMaterial
+  material: THREE.MeshBasicMaterial | THREE.MeshLambertMaterial
   geometries: THREE.PlaneGeometry[]
   objectUrl: string
 }

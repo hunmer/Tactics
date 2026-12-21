@@ -45,6 +45,7 @@ export interface AssetLibraryEntry {
   kind: string
   name: string
   sha256?: string
+  normalSha256?: string
   avatarSha256?: string
   bytes?: number
   footprint?: BuildingFootprint

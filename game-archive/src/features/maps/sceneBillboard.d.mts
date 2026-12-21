@@ -26,6 +26,7 @@ export interface SceneAssetRenderMeta {
 
 /** 3D 视图需要的素材来源：blob URL + render 元数据。 */
 export interface SceneAssetSource {
+	normalUrl?: string
 	url: string
 	sha256?: string
 	render?: SceneAssetRenderMeta | null

@@ -3,7 +3,7 @@
 // 预览/等距画布同一换算，assetId/rotation 供真实贴图摆放）、植物引用，以及
 // 真实贴图来源（素材的 blob URL + render 元数据）。
 import { useMemo } from "react"
-import { assetBlobUrl } from "../assets/api"
+import { assetBlobUrl, normalMapBlobUrl } from "../assets/api"
 import { buildingOccupiedCells, scaledBuildingFootprint } from "../../../shared/battlefield.mjs"
 import type { AssetLibraryEntry } from "./AssetBrushPanel"
 import type { SceneAssetSource } from "./sceneBillboard.mjs"
@@ -48,6 +48,8 @@ export function useSceneLayers({ projectId, assetLibrary, docProps, docBuildings
       if (!entry.sha256) continue
       map.set(entry.id, {
         url: assetUrl ? assetUrl(entry) : assetBlobUrl(projectId, entry.id, entry.sha256),
+        normalUrl: !assetUrl && entry.kind === "building" && entry.normalSha256
+          ? normalMapBlobUrl(projectId, entry.id, entry.normalSha256) : undefined,
         sha256: entry.sha256,
         render: entry.render ?? null,
       })
