@@ -22,9 +22,9 @@ $work = "gen/mannequin/scout09_$(Get-Date -Format yyyyMMdd_HHmmss)"
 python $cli prepare $work --base hero --reference "$skill/assets/scout09.png" --palette "$skill/assets/scout09.hex" --description '藏蓝围巾和蓝色短披风，深色轻甲、棕斜带、银方扣、棕手套和靴子。'
 ```
 
-选择未使用过的工作目录。多项目时两步都传 `--plugin <outfit-preview目录>`。底图来自所选角色的整套服装，沿用 layers.json 的 outfit 接点。缺少接点时先按 `cast-outfit-pipeline` 标定，避免覆盖手调数据。
+选择未使用过的工作目录。多项目时两步都传 `--plugin <outfit-preview目录>`。从该项目 content/characters/outfits 的现用 WebP 图层读取服装和前景。以 game/data/outfit_frames.json 的动作顺序、帧号和 256 坐标锚点为准，核对 workshop.json 的 32 个动作、274 帧，附加游戏保留的 4 个近战动作、64 帧。不要从旧版分组目录的 layers.json 取帧。主角用 hero，其他角色可用 --base 指定。
 
-脚本按动作边界平分，当前 42 动作共 284 帧，两张 16×9 横图分别为 140、144 帧。检查每个粉十字落在领口，保留 guide1/2.json 中的帧号和 256 坐标系。不得按非透明包围盒重排。
+共 36 动作、338 帧。按动作边界分为两张 4:3 横图，每张 16 列 × 12 行，分别使用 165、173 格。核对每个粉十字位于领口，保留 guide1/2.json 的原始游戏帧号。不可按包围盒重排，旧版底图须重新生成。
 
 ## 3. AI 原位换装
 
@@ -35,11 +35,11 @@ python $cli prepare $work --base hero --reference "$skill/assets/scout09.png" --
 ## 4. 减色与试穿
 
 ```powershell
-python $cli render $work --head best_friend
+python $cli render $work --head hero
 ```
 
-- render 检查 PNG 透明通道和网格，按 64px 尺度检查空格、漏帧、重心偏移超过 4px、底边偏移超过 3px、接点周围 3px 内无服装。qa.json 格号从 0 开始，按行排列。异常先核对原图与 guide，必要时仅重做问题页。粉色服装可能触发十字颜色筛查，先检查实际残留。
-- 两页共用固定色板，按 RGB 加权距离就近映射，无抖色。校验每页颜色属于色板，允许部分颜色未用。脸和头发保持原色。头部按目标 outfit 减来源 head 平移，复用 masks.json 的通用遮罩和完整头部替代帧。新衣服不继承旧衣服的专属笔迹。
+- render 检查 PNG 透明通道和网格，按 64px 尺度检查空格、漏帧、重心偏移超过 4px、底边偏移超过 3px、接点周围 3px 内无服装。qa.json 格号从 0 开始，按行排列。异常先核对原图与 guide。仅当确认重心或底边提示来自服装剪影差异时，可加 --reviewed 保留提示并继续。漏帧、空格污染、领口异常必须先修复。粉色服装可能触发十字颜色筛查，先检查实际残留。
+- 两页共用固定色板，按 RGB 加权距离就近映射，无抖色。校验每页颜色属于色板，允许部分颜色未用。脸和头发保持原色。头部按目标 outfit 减来源 head 平移，按游戏 swaps 取替代头部帧。用当前 front 层透明度限定手臂前景，只覆盖新衣服的有效像素。
 - 领口只在合成时处理。取中央多列间距中位数，有缝时向领口移动至多一个逻辑像素。下巴或后发与衣领相邻一行取两侧 RGB 中间值。横卧转为水平采样。近侧手臂最后覆盖，避免把手套混入头部。过渡色不写回装备层。
-- `64/`、`170/` 分别按每格 64px 和 170px 输出。compare.html 可离线播放、暂停、逐帧切换原版领口。outfit1/2.png 是服装，worn1/2.png 是试穿，clothes/ 和 worn/ 按动作拆图。重跑会覆盖这两个输出目录中的同名文件，比较不同头部时先另存。
+- `64/`、`170/` 分别按每格 64px 和 170px 输出。compare.html 可离线播放、暂停、逐帧切换原版领口。clips.json 记录动作顺序、速度和格号，base1/2.png 是原装，outfit1/2.png 是服装，worn1/2.png 是试穿，clothes/ 和 worn/ 按动作拆图。重跑会覆盖这两个输出目录中的同名文件，比较不同头部时先另存。
 - 人工抽查正背面、侧走、跑步、倒地、举臂、跨页胸甲及动画抖动。报告结果、异常帧和预览路径。保留原生图与映射，不自动改动插件。
