@@ -4,6 +4,7 @@ import {
   bake,
   validateWeapon,
   type Weapon,
+  type WeaponCue,
   type Pose,
   type Track,
   type Point,
@@ -13,10 +14,28 @@ import type { AssetDescriptor } from "../descriptor.mjs"
 import { useAssetImage } from "../useAssetImage"
 import type { AssetsController } from "../useAssets"
 import source from "../../../../../tools/weapon_equip/weapon_attach_data.json?raw"
+import media from "../../../../shared/weapon_media.json"
+import catalog from "../../../../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/weapons/catalog.json?raw"
+import { outfitActor, useOutfit } from "./OutfitTab"
 import "./weapon-editor.css"
 
+const stock = JSON.parse(catalog) as Record<string, { name: string; weapon: Weapon }>
+const files = import.meta.glob<string>(
+  "../../../../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/weapons/{fx/*.png,sounds/*.wav}",
+  { eager: true, import: "default", query: "?url" },
+)
+const urls = Object.fromEntries(Object.entries(files).map(([path, url]) => [path.split("/").pop()!, url]))
+const shortAttack = [0,0,1,1,2,2,3,3,3,4,4,4,5,5,5,5]
+function actorCells(a?: AssetDescriptor) {
+  const actions = a?.animation?.actions as Record<string, { frames: number[] }> | undefined
+  const attack = actions?.attack?.frames
+  if (attack?.length === 16) return attack
+  if (attack?.length === 6) return shortAttack.map(i => attack[i])
+  return undefined
+}
+
 const strips = import.meta.glob<string>(
-  "../../../../../tools/weapon_equip/assets/{sprites,sprites_r1}/*_strip.png",
+  "../../../../../tools/weapon_equip/assets/sprites_r1/*_strip.png",
   { eager: true, import: "default", query: "?url" },
 )
 const presets = JSON.parse(source) as {
@@ -27,8 +46,8 @@ const actions = Object.keys(presets.tracks).map((key) => {
   const [id, wid] = key.split("::")
   return { id, wid, name: presets.weapons[wid].name, track: presets.tracks[key] }
 })
-function strip(id: string, ref = false) {
-  return Object.entries(strips).find(([k]) => k.endsWith(`/sprites${ref ? "_r1" : ""}/${id}_strip.png`))?.[1]
+function referenceStrip(id: string) {
+  return Object.entries(strips).find(([k]) => k.endsWith(`/sprites_r1/${id}_strip.png`))?.[1]
 }
 function useImage(url?: string) {
   const [img, set] = useState<HTMLImageElement>()
@@ -65,13 +84,26 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
   }
   const [id, setId] = useState(data.action)
   const fallback = actions.find((a) => a.id === id) ?? preset
-  const track = data.tracks[id] ?? fallback.track
+  const original = stock[wid]?.weapon
+  const resetTrack = original?.tracks[id] ?? fallback.track
+  const track = data.tracks[id] ?? resetTrack
+  const cue = data.cue ?? original?.cue ?? { effect:"", sound:"", frame:6, soundFrame:6, volume:80, scale:100, x:0, y:0 }
+  const effect = useImage(urls[cue.effect + ".png"])
+  const audio = useRef<HTMLAudioElement | null>(null)
+  function audition(sound = cue.sound, volume = cue.volume) {
+    audio.current?.pause()
+    if (!sound) return
+    const clip = new Audio(urls[sound + ".wav"])
+    audio.current = clip
+    clip.volume = volume / 100
+    void clip.play().catch(e => { if (e.name !== "AbortError") report("无法播放音效") })
+  }
   const [i, seek] = useState(0)
   const [playing, play] = useState(false)
   const [fps, rate] = useState(10)
   const [tool, mode] = useState<Tool>("移动")
   const [brush, size] = useState(3)
-  const [zoom, magnify] = useState(6)
+  const [zoom, magnify] = useState(3)
   const [bg, background] = useState("深色")
   const [flags, toggle] = useState<Record<string, boolean>>({ 遮罩: true, 握点: true, 吸附: true })
   const [custom, setCustom] = useState<string>()
@@ -81,23 +113,19 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
   const preview = useRef<HTMLCanvasElement>(null)
   const drag = useRef<{ rotate: boolean; dx: number; dy: number; points: Point[] } | null>(null)
   const [cast, setCast] = useState<AssetDescriptor[]>([])
-  const [actorId, selectActor] = useState("")
+  const storageKey = "weapon-preview:" + c.projectId
+  const [actorId, selectActor] = useState(() => sessionStorage.getItem(storageKey) ?? "char_hero")
   useEffect(() => {
     let active = true
     listAssets(c.projectId, "character")
       .then(({ assets }) => {
-        if (active)
-          setCast(
-            assets.filter(
-              (a) =>
-                a.sha256 &&
-                a.animation?.frame_width === 64 &&
-                a.animation?.frame_height === 64 &&
-                (a.animation.actions as { attack?: { frames?: number[] } })?.attack?.frames?.length === 16,
-            ),
-          )
+        if (!active) return
+        const actors = assets.filter(a => a.sha256 && a.animation?.frame_width === 64 &&
+          a.animation.frame_height === 64).sort((a,b) => Number(!!actorCells(b)) - Number(!!actorCells(a)))
+        setCast(actors)
+        if (!actors.length) report("当前项目没有 64 × 64 角色图集")
       })
-      .catch(() => report("加载角色失败，仍可使用素体预览"))
+      .catch(() => { if (active) report("加载项目角色失败") })
     return () => {
       active = false
     }
@@ -108,18 +136,30 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
     },
     [custom],
   )
-  const actor = cast.find((a) => a.id === actorId)
-  const actorUrl = useAssetImage(actor ? assetBlobUrl(c.projectId, actor.id, actor.sha256) : null)
-  const body = useImage(actor ? actorUrl : (custom ?? strip(id))),
-    ref = useImage(strip(id, true))
-  const cells = (actor?.animation?.actions as { attack?: { frames: number[] } })?.attack?.frames
-  const cols = actor ? (actor.width ?? 384) / 64 : 16
+  const actor = custom ? undefined : (cast.find((a) => a.id === actorId) ?? cast[0])
+  const outfitId = outfitActor(c.projectId, actor?.id)
+  const outfit = useOutfit(outfitId)
+  const actorUrl = useAssetImage(actor && !outfitId ? assetBlobUrl(c.projectId, actor.id, actor.sha256) : null)
+  const image = useImage(actor ? actorUrl : custom)
+  const body = outfitId ? outfit?.strip?.(id) : image,
+    ref = useImage(referenceStrip(id))
+  const cells = outfitId ? frames : actorCells(actor)
+  const idle = (actor?.animation?.actions as { idle?: { frames: number[] } })?.idle?.frames?.[0] ?? 0
+  const cols = outfitId ? 16 : actor ? (actor.width ?? 384) / 64 : 16
   const weapon = useImage(useAssetImage(form.sha256 ? c.blobUrl : null))
   const p = track.bakedFrames[i]
   const mask = track.masks?.[i] ?? []
   const save = (patch: Partial<Weapon>) => {
     if (!c.uploading) c.editWeapon({ weapon: { ...data, ...patch } })
   }
+  const bind = (patch: Partial<WeaponCue>) => save({cue: {...cue, ...patch}})
+  useEffect(() => {
+    if (!playing) return
+    if (i === cue.soundFrame) audition()
+    else if (cue.sound === "spellpulse" && i === Math.max(0, cue.soundFrame - 4))
+      audition("manarise", cue.volume * 0.55)
+  }, [playing, i])
+  useEffect(() => () => { audio.current?.pause() }, [playing, cue.sound])
   const change = (patch: Partial<Track>) =>
     save({ tracks: { ...data.tracks, [id]: bake({ ...track, ...patch }) } })
   const pose = (patch: Partial<Pose>) => {
@@ -186,6 +226,16 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
     const small = preview.current!.getContext("2d")!
     sheet.clearRect(0, 0, 1024, 64)
     sheet.imageSmoothingEnabled = false
+    function drawWeapon(target: CanvasRenderingContext2D, t: Pose) {
+      if (weapon && t.visible) {
+        target.save()
+        target.translate(t.x, t.y)
+        target.rotate((t.rot * Math.PI) / 180)
+        target.scale(t.scale * (t.flipX ? -1 : 1), t.scale * (t.flipY ? -1 : 1))
+        target.drawImage(weapon, -data.pivot[0], -data.pivot[1])
+        target.restore()
+      }
+    }
     for (const n of frames) {
       const t = track.bakedFrames[n]
       sheet.save()
@@ -193,37 +243,50 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
       sheet.beginPath()
       sheet.rect(0, 0, 64, 64)
       sheet.clip()
-      const cell = cells?.[n] ?? n
-      const actor = () =>
+      const cell = cells?.[n] ?? (actor ? idle : n)
+      const drawActor = () =>
         body && sheet.drawImage(body, (cell % cols) * 64, Math.floor(cell / cols) * 64, 64, 64, 0, 0, 64, 64)
-      if (t.zOrder === "front") actor()
-      if (weapon && t.visible) {
-        sheet.save()
-        sheet.translate(t.x, t.y)
-        sheet.rotate((t.rot * Math.PI) / 180)
-        sheet.scale(t.scale * (t.flipX ? -1 : 1), t.scale * (t.flipY ? -1 : 1))
-        sheet.drawImage(weapon, -data.pivot[0], -data.pivot[1])
-        sheet.restore()
-      }
-      if (t.zOrder === "behind") actor()
+      if (t.zOrder === "front") drawActor()
+      drawWeapon(sheet, t)
+      if (t.zOrder === "behind") drawActor()
       else if (track.masks?.[n]?.length) {
         sheet.beginPath()
         for (const [x, y] of track.masks[n]) sheet.rect(x, y, 1, 1)
         sheet.clip()
-        actor()
+        drawActor()
       }
       sheet.restore()
     }
     small.clearRect(0, 0, 64, 64)
     small.drawImage(timeline.current!, 64 * i, 0, 64, 64, 0, 0, 64, 64)
-    ctx.setTransform(zoom, 0, 0, zoom, 0, 0)
-    ctx.clearRect(0, 0, 64, 64)
+    ctx.setTransform(zoom, 0, 0, zoom, zoom * 32, zoom * 32)
+    ctx.clearRect(-32, -32, 128, 128)
     ctx.imageSmoothingEnabled = false
     ctx.globalAlpha = 0.35
     if (flags["洋葱皮"] && i) ctx.drawImage(timeline.current!, 64 * (i - 1), 0, 64, 64, 0, 0, 64, 64)
     if (flags["原图"] && ref) ctx.drawImage(ref, 64 * i, 0, 64, 64, 0, 0, 64, 64)
     ctx.globalAlpha = 1
     ctx.drawImage(preview.current!, 0, 0)
+    // 时间轴和导出仍为 64px，主画布额外显示伸出格子的武器。
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(-32,-32,128,128)
+    ctx.rect(0,0,64,64)
+    ctx.clip("evenodd")
+    drawWeapon(ctx, p)
+    ctx.restore()
+    const phase = i - cue.frame + 2
+    if (effect && phase >= 0 && phase < 6) {
+      const t = track.bakedFrames[Math.min(i, cue.frame)]
+      const bow = id === "bow_shoot"
+      const angle = (t.rot - (bow ? 0 : 90)) * Math.PI / 180
+      const reach = bow ? 2 : (data.pivot[1] - 1) * t.scale
+      const size = 128 * cue.scale / 100
+      ctx.save()
+      ctx.translate(t.x + Math.cos(angle)*reach + cue.x, t.y + Math.sin(angle)*reach + cue.y)
+      ctx.drawImage(effect, phase*128, 0, 128, 128, -size/2, -size/2, size, size)
+      ctx.restore()
+    }
     if (flags["网格"]) {
       ctx.fillStyle = "#9098b033"
       for (let j = 0; j < 64; j++) {
@@ -251,7 +314,7 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
   })
   function point(e: PointerEvent<HTMLCanvasElement>): Point {
     const r = e.currentTarget.getBoundingClientRect()
-    return [((e.clientX - r.left) * 64) / r.width, ((e.clientY - r.top) * 64) / r.height]
+    return [((e.clientX - r.left) * 128) / r.width - 32, ((e.clientY - r.top) * 128) / r.height - 32]
   }
   function move(e: PointerEvent<HTMLCanvasElement>) {
     if (c.uploading) return
@@ -281,7 +344,7 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
         frameWidth: 64,
         frameHeight: 64,
         fps,
-        weapons: { [wid]: { name: form.name, width: form.width, height: form.height, pivot: data.pivot } },
+        weapons: { [wid]: { name: form.name, width: form.width, height: form.height, pivot: data.pivot, cue } },
         tracks: Object.fromEntries(Object.entries(data.tracks).map(([aid, t]) => [aid + "::" + wid, t])),
       },
       null,
@@ -301,7 +364,7 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
         }
       }
       if (!count) throw Error("未找到当前武器的轨迹")
-      const next = { ...data, pivot: json.weapons?.[wid]?.pivot ?? data.pivot, tracks }
+      const next = { ...data, cue: json.weapons?.[wid]?.cue ?? cue, pivot: json.weapons?.[wid]?.pivot ?? data.pivot, tracks }
       const err = validateWeapon(next)
       if (err) throw Error(err.error)
       save(next)
@@ -343,16 +406,17 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
       <div className="we-row">
         <select
           aria-label="预览角色"
-          value={actorId}
+          value={actor?.id ?? ""}
           onChange={(e) => {
             selectActor(e.target.value)
+            sessionStorage.setItem(storageKey, e.target.value)
             setCustom(undefined)
           }}
         >
-          <option value="">{custom ? "导入动作" : "素体预览"}</option>
+          {!actor && <option value="">{custom ? "导入动作" : "项目角色"}</option>}
           {cast.map((a) => (
             <option key={a.id} value={a.id}>
-              {a.name}
+              {a.name}{outfitActor(c.projectId, a.id) ? " · 换装" : actorCells(a) ? "" : " · 待机"}
             </option>
           ))}
         </select>
@@ -381,7 +445,7 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
         </button>
         <button
           onClick={() => {
-            if (confirm("恢复当前动作的默认轨迹与遮罩？")) change(fallback.track)
+            if (confirm("恢复当前动作的默认轨迹与遮罩？")) change(resetTrack)
           }}
         >
           重置本动作
@@ -392,19 +456,40 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
           ))}
         </select>
         <select aria-label="缩放" value={zoom} onChange={(e) => magnify(+e.target.value)}>
-          {[4, 6, 8, 10, 12].map((n) => (
+          {[3, 4, 6, 8, 10, 12].map((n) => (
             <option value={n} key={n}>
               {n}×
             </option>
           ))}
         </select>
       </div>
+      <div className="we-row we-cues">
+        {original && !wid.startsWith("studio_") && <label>实战外观 <select value={data.appearance ?? ""}
+          onChange={e => save({appearance:e.target.value})}>
+          <option value="">本武器</option>
+          {Object.entries(stock).filter(([k]) => k !== wid).map(([k,v]) => <option key={k} value={k}>{v.name}</option>)}
+        </select></label>}
+        {data.appearance && <span>实战使用{stock[data.appearance]?.name}的动作、特效和音效</span>}
+        <label>特效 <select value={cue.effect} onChange={e => bind({effect:e.target.value})}>
+          <option value="">无</option>
+          {Object.entries(media.effects).map(([k,v]) => <option key={k} value={k}>{v}</option>)}
+        </select></label>
+        <label>音效 <select value={cue.sound} onChange={e => bind({sound:e.target.value})}>
+          <option value="">无</option>
+          {Object.entries(media.sounds).map(([k,v]) => <option key={k} value={k}>{v}</option>)}
+        </select></label>
+        <button disabled={!cue.sound} onClick={() => audition()}>试听</button>
+        {([["frame","命中帧",1,14],["soundFrame","音效帧",0,15],["volume","音量 %",0,100],
+          ["scale","特效 %",10,300],["x","偏移 X",-64,64],["y","偏移 Y",-64,64]] as const)
+          .map(([k,label,min,max]) => <label key={k}>{label} <input type="number" min={min} max={max}
+            value={cue[k]} onChange={e => bind({[k]:clamp(Math.round(+e.target.value), min, max)})}/></label>)}
+      </div>
       <fieldset disabled={c.uploading} className="we-layout">
         <div className="we-stage" data-bg={bg}>
           <canvas
             ref={board}
-            width={64 * zoom}
-            height={64 * zoom}
+            width={128 * zoom}
+            height={128 * zoom}
             aria-label="逐帧编辑画布"
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId)

@@ -14,7 +14,7 @@ const Adapter := preload("res://scripts/assets/user_asset_visual_adapter.gd")
 const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 const SeedPack := preload("res://scripts/studio/seed_content_pack.gd")
 
-const HERO_SEED := "res://archive_content/characters/story_cast/hero.webp"
+const HERO_SEED := "res://archive_content/characters/outfit_sheets/hero.webp"
 const TOWER_SEED := "res://archive_content/buildings/medieval_watchtower/sheet.webp"
 const FIXTURE_DIR := "user://seed_pack_export_contract_tmp"
 const FIXTURE_PCK := FIXTURE_DIR + "/fixture.pck"

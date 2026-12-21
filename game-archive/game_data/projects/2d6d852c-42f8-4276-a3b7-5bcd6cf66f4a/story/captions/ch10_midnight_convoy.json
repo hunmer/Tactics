@@ -151,7 +151,7 @@
           "speaker": "hero",
           "emotion": "sad",
           "text": "……全军按兵不动。如果义勇军在苍脊全军覆没，死的不止一个边镇。这笔血债，记在我一个人头上。",
-          "background": "bg_ch10_blackpine_camp"
+          "background": "bg_ch10_gorge_distant_fire"
         },
         {
           "speaker": "pegasus",
@@ -200,7 +200,7 @@
           "emotion": "determined",
           "sfx": "sfx_fire_burst",
           "text": "放箭！点燃油桶——一辆车也别放过！",
-          "background": "bg_ch10_canyon_ambush"
+          "background": "bg_ch10_gorge_road_fire"
         },
         {
           "speaker": "thief",
@@ -248,7 +248,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "帝国突袭精锐被彻底击溃，西南方的青石边镇灯火安然。负伤的[帝国旧友]退至峡谷北口，看着怀里被火箭烧成残渣的军情图。",
-          "background": "bg_ch10_canyon_ambush"
+          "background": "bg_ch10_gorge_north_charred"
         },
         {
           "speaker": "imperial_friend",

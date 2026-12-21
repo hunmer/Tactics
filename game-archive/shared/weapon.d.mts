@@ -15,7 +15,17 @@ export type Track = {
   masks: Record<number, Point[]>
   bakedFrames: Pose[]
 }
-export type Weapon = { pivot: Point; action: string; tracks: Record<string, Track> }
+export type WeaponCue = {
+  effect: string
+  sound: string
+  frame: number
+  soundFrame: number
+  volume: number
+  scale: number
+  x: number
+  y: number
+}
+export type Weapon = { appearance?: string; cue?: WeaponCue; pivot: Point; action: string; tracks: Record<string, Track> }
 export function sample(track: Track, frame: number): Pose
 export function bake(track: Omit<Track, "bakedFrames">): Track
 export function validateWeapon(value: unknown): { error: string; path: string } | null

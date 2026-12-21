@@ -210,6 +210,8 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 			var striker: UnitSprite3D = _sprites.get(pseudo[&"attacker_id"])
 			if is_instance_valid(striker):
 				striker.set_hovered(true)
+				if striker.has_weapon_audio():
+					pseudo[&"weapon_audio"] = true
 			strike_scheduled.emit(pseudo)
 			_announce_label(pseudo)
 			await _anim.run_strike(pseudo)

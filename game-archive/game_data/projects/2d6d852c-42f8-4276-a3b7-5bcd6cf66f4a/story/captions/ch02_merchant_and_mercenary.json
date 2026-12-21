@@ -86,7 +86,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "撤向[中立国]腹地的流亡路上，灰石关议事厅内仍在为「求和还是死守」激烈扯皮，难民却被挡在寒风呼啸的关门之外。",
-          "background": "bg_ch02_council_hall"
+          "background": "bg_ch02_greystone_hall"
         },
         {
           "speaker": "council_envoy",
@@ -199,7 +199,7 @@
           "emotion": "angry",
           "sfx": "sfx_shield_bash",
           "text": "都给我滚开！议会那群软骨头让老子锁死隘口不准放难民过去——老子守了三十年边防，还从来没拿盾牌挡过自己国家的百姓！",
-          "background": "bg_ch02_trade_pass"
+          "background": "bg_ch02_trade_road_pass"
         },
         {
           "speaker": "adjutant",
@@ -229,7 +229,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "帝国追兵溃退，难民车队终于冲出重围。[随军司祭]静静蹲在草坡旁，以柔和的微光替伤员疗伤。",
-          "background": "bg_ch02_trade_pass"
+          "background": "bg_ch02_trade_road_clearing"
         },
         {
           "speaker": "shield_veteran",

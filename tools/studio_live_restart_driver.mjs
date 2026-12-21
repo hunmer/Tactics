@@ -160,7 +160,7 @@ async function probeReport(phase, probe) {
 async function seedFixture(baseUrl, workDir) {
 	const root = join(workDir, "fixture")
 	const maps = join(root, "data", "battlefields")
-	const sheets = join(root, "characters", "story_cast")
+	const sheets = join(root, "characters", "outfit_sheets")
 	await mkdir(maps, { recursive: true })
 	await mkdir(sheets, { recursive: true })
 	await writeFile(join(sheets, "hero.png"), encodeRgbaPng(384, 768, Buffer.alloc(384 * 768 * 4, 255)))

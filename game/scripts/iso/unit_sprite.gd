@@ -52,6 +52,7 @@ var _animator: FreeCharacterAnimator
 # 动作帧（未声明的姿态回落帧 0，run 按 fps 轮播）。
 var _studio_frame: Dictionary = {}
 const WeaponVisual = preload("res://scripts/iso/weapon_visual.gd")
+var weapon_chapter: Dictionary = {}
 var _held: WeaponVisual
 var _attack_frame := 0
 var _native_pixel_size := 0.0
@@ -746,9 +747,10 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		_run_sample = Vector3.INF
 	if pose == CharacterSheet.POSE_ATTACK:
 		_attack_frame = 0
-		# 地图只在骑乘出招时临时装配武器，收招或跳过后恢复地图立绘。
-		if is_riding() and _board != null and _held == null:
-			_equip_weapon({})
+		# 地图出招时读取本关武器快照，收招或跳过后恢复地图立绘。
+		if _board != null and _held == null and (is_riding() or not weapon_chapter.is_empty()):
+			if portrait != null and portrait.texture != null and portrait.texture.get_size() == Vector2(64, 64):
+				_equip_weapon(weapon_chapter)
 	elif _pose == CharacterSheet.POSE_ATTACK:
 		if _board != null and _held != null:
 			_held.hide()
@@ -768,6 +770,10 @@ func get_pose() -> StringName:
 	return _pose
 
 ## 按当前姿态和相机朝向刷新图集帧。
+func has_weapon_audio() -> bool:
+	return _held != null and _held.equipment.cue.has("sound")
+
+
 func attack_impact() -> int:
 	return _held.impact if _held != null else 6
 

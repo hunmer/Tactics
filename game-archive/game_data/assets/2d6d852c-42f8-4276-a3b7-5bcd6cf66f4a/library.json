@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"updated_ms": 1797355008509,
+	"updated_ms": 1797871768468,
 	"settings": {},
 	"assets": [
 		{
@@ -85,8 +85,8 @@
 			"kind": "character",
 			"name": "best_friend",
 			"image": "res://assets/characters/story_cast/best_friend.png",
-			"sha256": "2fb1d1325d47135c40e0e95fcd4ec5b4725670f74d6d8c079e6807a5f8d728b8",
-			"bytes": 222806,
+			"sha256": "9142d06fa48db7b932431c028a794894a905809c09f306a5dcee3e5ca03b2e3a",
+			"bytes": 222472,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -301,23 +301,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "1b8d17c475b92bdc54d242ed2cc2705f8b695766ec8b002a8f48cc575e1e9e72",
-				"bytes": 146276,
+				"sha256": "f4792e7a09640ed6e90465e963d2523b97cf8ec4c4c0624f2b0935b3c8acac9f",
+				"bytes": 61644,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_best_friend/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/best_friend.webp"
+			"source_file": "content/characters/outfit_sheets/best_friend.webp"
 		},
 		{
 			"id": "char_elf_companion",
 			"kind": "character",
 			"name": "elf_companion",
 			"image": "res://assets/characters/story_cast/elf_companion.png",
-			"sha256": "ae405bf4ad1f6965616bc864b18a242a93089927995585b152ac2423c4740b3e",
-			"bytes": 224278,
+			"sha256": "bf60be2d758ddf8a8fccf84f62b3fde8843046697290af5d278f545ef2a32736",
+			"bytes": 215578,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -538,23 +538,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "eaa8afa946f9695458f357cb8049a7d47d42de79500a89f34d0ca911f3a8638b",
-				"bytes": 150130,
+				"sha256": "b32105cdaba6d3bc080d40cf38766c7f7e5f388a67fd3b019a869c5c2284d210",
+				"bytes": 63768,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_elf_companion/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/elf_companion.webp"
+			"source_file": "content/characters/outfit_sheets/elf_companion.webp"
 		},
 		{
 			"id": "char_emperor",
 			"kind": "character",
 			"name": "emperor",
 			"image": "res://assets/characters/story_cast/emperor.png",
-			"sha256": "a1f9d844539c81458823d52cf8fa1dcc770e19aabf216e3a420669827e65989e",
-			"bytes": 228284,
+			"sha256": "baa67cb8864b7091fb0467ef48ca6f4436a7c449b670512e6a97e4a4212f381c",
+			"bytes": 191772,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -769,23 +769,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "7017fce866762a292acb8a7337e64600d510ed77fb3b6c936a0a17994f12ca04",
-				"bytes": 168362,
+				"sha256": "441d98dfba0e68607ab20bf997bb56505afa6b06ad793ddc0bf9b68497cb2e8b",
+				"bytes": 66522,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_emperor/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/emperor.webp"
+			"source_file": "content/characters/outfit_sheets/emperor.webp"
 		},
 		{
 			"id": "char_hero",
 			"kind": "character",
 			"name": "hero",
 			"image": "res://assets/characters/story_cast/hero.png",
-			"sha256": "067126f46f53b77fe116e57bfe3a12293a5b0df090aa1359295d3299bda0ca90",
-			"bytes": 159422,
+			"sha256": "16c6139cd71727108cde692cebba18fa30ff8d7350a1399da8d70bd7c79653fa",
+			"bytes": 157174,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -1006,23 +1006,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "7a7b4d8a0e11bcb6ea650b0c3d0d5f1283e109d7d79529dfba221ee00b787d2a",
-				"bytes": 216404,
+				"sha256": "2cb04b0007a395752ca2d13d0fbe956276646b120950f59ff01394f1e65c431c",
+				"bytes": 224504,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "LibTV General Image 3 (nebula-3); resampled and vector-normalized; exact source alpha; silhouette normals fill uncovered pixels",
 				"source_file": "content/characters/char_hero/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/hero.webp"
+			"source_file": "content/characters/outfit_sheets/hero.webp"
 		},
 		{
 			"id": "char_hierarch",
 			"kind": "character",
 			"name": "hierarch",
 			"image": "res://assets/characters/story_cast/hierarch.png",
-			"sha256": "5afb707219ebdb264e058021d9255c43d8a412e171210780b984766c8ee59ada",
-			"bytes": 203382,
+			"sha256": "957fc1a5a549722466f427a76e9d951cf141bf73e9836104954aac1972a32199",
+			"bytes": 202270,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -1243,23 +1243,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "38739fb02942e00e1f71c5e413e5d1d5999b842dc32d7d897c92c0eb25b87450",
-				"bytes": 140942,
+				"sha256": "40c0b95dd45c35e873eb02db3897321623decaf55b3aa81fba20eb67a5dce7f5",
+				"bytes": 59508,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_hierarch/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/hierarch.webp"
+			"source_file": "content/characters/outfit_sheets/hierarch.webp"
 		},
 		{
 			"id": "char_imperial_friend",
 			"kind": "character",
 			"name": "imperial_friend",
 			"image": "res://assets/characters/story_cast/imperial_friend.png",
-			"sha256": "38460e62ce70d0b5c4f14c4d0c13b4562468211129858d287c8f6ba4e47ce898",
-			"bytes": 180300,
+			"sha256": "4ffea1e1555c6b6dc3d53298faf3d07345d59cb98688c83d96a759348294fdd4",
+			"bytes": 175326,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -1474,23 +1474,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "fc0b99a15af76cc4d397632d25dda3e0c51819ea105660af61758ce35a91bdd0",
-				"bytes": 152416,
+				"sha256": "a1545244215675b8afa630f80fc816ba375ba317b700c1592f79e41ecca46fe3",
+				"bytes": 62700,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_imperial_friend/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/imperial_friend.webp"
+			"source_file": "content/characters/outfit_sheets/imperial_friend.webp"
 		},
 		{
 			"id": "char_knight_officer",
 			"kind": "character",
 			"name": "knight_officer",
 			"image": "res://assets/characters/story_cast/knight_officer.png",
-			"sha256": "7e0ba91c2050f1153af8b989ae7047cfb79a7753c1602456bdfe5475b829fec6",
-			"bytes": 179212,
+			"sha256": "dfd33015a10e340c05661a7901e098cfd3f455ed749c4fcfadd205665ddf7ad5",
+			"bytes": 176148,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -1705,23 +1705,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "b58ce59f3b45822f3686ea8733d99eba69a5b4d10731b0dec0277dbd5b85c747",
-				"bytes": 137970,
+				"sha256": "c55c056a42fdad4c1d0b1056cdf09db8a7c543383add551a16c982131e777444",
+				"bytes": 54936,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_knight_officer/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/knight_officer.webp"
+			"source_file": "content/characters/outfit_sheets/knight_officer.webp"
 		},
 		{
 			"id": "char_mercenary",
 			"kind": "character",
 			"name": "mercenary",
 			"image": "res://assets/characters/story_cast/mercenary.png",
-			"sha256": "d81cd3e3d53074506f2af0939c7da785fc7bf6e2d0a5c54302c0c4ed2de6cc15",
-			"bytes": 178670,
+			"sha256": "0c1116c932f55599d691366d84c00cb54ee27aa59c4988d5d5ef597143286895",
+			"bytes": 164994,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -1942,23 +1942,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "5ac13b6794847d75fe2fc2e831772cee72d2dfdfb6a1978ce2a58c99394e2cb5",
-				"bytes": 148568,
+				"sha256": "1bb7d33a8446cbf5ec4443db0204a922ed942b9e40880231b7e21a54db2ba2cc",
+				"bytes": 53722,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_mercenary/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/mercenary.webp"
+			"source_file": "content/characters/outfit_sheets/mercenary.webp"
 		},
 		{
 			"id": "char_pegasus",
 			"kind": "character",
 			"name": "pegasus",
 			"image": "res://assets/characters/story_cast/pegasus.png",
-			"sha256": "974b3d03f92831ea19549d2dd983d24a18585ecbe849ff0da9c9d402c786b139",
-			"bytes": 241392,
+			"sha256": "fc3e0031e850fe250615f81ab6bbcafb8a44c2cf9fa6325fff1a301fb094d1db",
+			"bytes": 226820,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -2179,23 +2179,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "f9e81a082dd81019476e61a3d5786a20f8ad6ec214a7445756f640024e954e7e",
-				"bytes": 171392,
+				"sha256": "ee77f74c3649cc97c7495b5fb26f1943a2db388f5a6739486c9dd989363e12f5",
+				"bytes": 67172,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_pegasus/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/pegasus.webp"
+			"source_file": "content/characters/outfit_sheets/pegasus.webp"
 		},
 		{
 			"id": "char_priest",
 			"kind": "character",
 			"name": "priest",
 			"image": "res://assets/characters/story_cast/priest.png",
-			"sha256": "5ac06953ee25a2e07bdfafcd2982b6a2d15520c23e025450996e760ae7d9bfe6",
-			"bytes": 214288,
+			"sha256": "974be60465dcfaded84fc3596bb80fee3c740a9aa307c565ba70422ab8489c78",
+			"bytes": 206474,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -2416,23 +2416,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "2cee7a0b23068b25676859618d4d07c51579744910fbf4505190b6ceacd52f77",
-				"bytes": 134250,
+				"sha256": "5e9661e69ed1f3a2ebe10a907c44d3a7723160db2bf2daabe763d37063b4049a",
+				"bytes": 59640,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_priest/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/priest.webp"
+			"source_file": "content/characters/outfit_sheets/priest.webp"
 		},
 		{
 			"id": "char_young_crusader",
 			"kind": "character",
 			"name": "young_crusader",
 			"image": "res://assets/characters/story_cast/young_crusader.png",
-			"sha256": "3e483871c93e1305b73891c9b8bae947efc41622b8266de6613fc0154ca4b65c",
-			"bytes": 231508,
+			"sha256": "d5cbaa91f9839dc7a6026175307d6e0e9e706cbb5a96136a40579e0aba255a58",
+			"bytes": 224398,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -2647,23 +2647,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "1547e654f2fa42c794295724293510b23ce10e0c292568724668f0bed56229a1",
-				"bytes": 154142,
+				"sha256": "7a0cb84ffd2e75e6ec442972eb357f13807625dcbd7fdc1c8c9d1f149a8ae384",
+				"bytes": 64182,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_young_crusader/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/young_crusader.webp"
+			"source_file": "content/characters/outfit_sheets/young_crusader.webp"
 		},
 		{
 			"id": "char_ash_berserker",
 			"kind": "character",
 			"name": "ash_berserker",
 			"image": "res://assets/characters/story_cast/ash_berserker.png",
-			"sha256": "224563bbbd867ac2f066773fc1aab068cd23ae906ce01f6ea7cae15f639ce300",
-			"bytes": 170312,
+			"sha256": "e68dd50fbad8ca5e05444e1be060b101309b356bdbb3beaf6e6b97aedd1bdcc8",
+			"bytes": 159094,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -2878,23 +2878,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "4a5d2eab484899602b24b7367a793a0729d5dfaef8c3bae1cf7d894624b49e5f",
-				"bytes": 166210,
+				"sha256": "e3ab1e1477bf6ad19e085c4d617a597207f5352c8eed38971caa292a98a43962",
+				"bytes": 58326,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_ash_berserker/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/ash_berserker.webp"
+			"source_file": "content/characters/outfit_sheets/ash_berserker.webp"
 		},
 		{
 			"id": "char_hero_brother",
 			"kind": "character",
 			"name": "hero_brother",
 			"image": "res://assets/characters/story_cast/hero_brother.png",
-			"sha256": "d16c73252b270bca2e9071d7990068e5b4e5e9797caa1ca85af8b379f20aa561",
-			"bytes": 221852,
+			"sha256": "7efdf0859bf953ca2d532b08f6f0bb28721c5872b1c35221051d80b5111897dc",
+			"bytes": 216664,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -3109,25 +3109,25 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "5b8ac50d91daf61e9ce81a7fc3910f3cffaeda7bd72f312224a3b23e2c0884d4",
-				"bytes": 148060,
+				"sha256": "6dc279b5332f88d8997f83179a6fa2c03c25211188899261cbcc0c25d83f00eb",
+				"bytes": 65610,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_hero_brother/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/hero_brother.webp"
+			"source_file": "content/characters/outfit_sheets/hero_brother.webp"
 		},
 		{
 			"id": "char_mystery_merchant",
 			"kind": "character",
 			"name": "mystery_merchant",
 			"image": "res://assets/characters/story_cast/mystery_merchant.png",
-			"sha256": "01e45408aeb57157599142654c71659d2b3455ea7c26393f4852ee60179550cd",
-			"bytes": 109840,
+			"sha256": "703741979356e5bb605dd6244dac9a7c8bc476c9839392e1d46be4f0754fac06",
+			"bytes": 199782,
 			"width": 384,
-			"height": 832,
+			"height": 1600,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -3166,8 +3166,24 @@
 					},
 					"attack": {
 						"frames": [
-							9
-						]
+							132,
+							133,
+							134,
+							135,
+							136,
+							137,
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145,
+							146,
+							147
+						],
+						"fps": 24
 					}
 				}
 			},
@@ -3216,23 +3232,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "95198d534b43c6c14a402ae0c2e674077cb696fcf2040a6d7e1b2f0c7717bfd9",
-				"bytes": 65544,
+				"sha256": "7b4a266c2708a63221417fbd76b14b6cdc803d56a3a3c411e8a48f3002a05fac",
+				"bytes": 63322,
 				"width": 384,
-				"height": 832,
+				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_mystery_merchant/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/mystery_merchant.webp"
+			"source_file": "content/characters/outfit_sheets/mystery_merchant.webp"
 		},
 		{
 			"id": "char_thief",
 			"kind": "character",
 			"name": "thief",
 			"image": "res://assets/characters/story_cast/thief.png",
-			"sha256": "29d4ad298aa3b9cbf0da792f6803a515b4b408d43af497d4ca462476d48b8b3f",
-			"bytes": 179234,
+			"sha256": "f6c6b7e20db73277576c51f343a65fa54209bdb2fe6cc5462ff4e2b6f46e04ed",
+			"bytes": 182956,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -3447,23 +3463,23 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "b1afae883dd507ebbdc451dfc131098a78fc1fe76fa49fb65cf81f40cb426a4b",
-				"bytes": 139744,
+				"sha256": "ecaf89672c3e073da444b2316be81eb3f376547905ed34ced47bdf2d860a12e7",
+				"bytes": 60254,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_thief/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/thief.webp"
+			"source_file": "content/characters/outfit_sheets/thief.webp"
 		},
 		{
 			"id": "char_veteran_shieldbearer",
 			"kind": "character",
 			"name": "veteran_shieldbearer",
 			"image": "res://assets/characters/story_cast/veteran_shieldbearer.png",
-			"sha256": "0f3d6807d8b16b70a2ddba29ac110a938d6a0f1cb2a328ee51c74e0fcbb910d3",
-			"bytes": 208978,
+			"sha256": "5e50f4f53efa5dea2729709e86cb1fe8d6eaca7f1ad03fa99a6f9d62d49922d3",
+			"bytes": 207054,
 			"width": 384,
 			"height": 1600,
 			"animation": {
@@ -3678,15 +3694,15 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "11ae30aa9c457fca9c9dfa3c32467bb15d94b0eb6103cef92e346c7eb95b7ca2",
-				"bytes": 151690,
+				"sha256": "46033e53d697a55bd83339d05f233fb981d0011d7adea53c0e4706f09f348274",
+				"bytes": 61550,
 				"width": 384,
 				"height": 1600,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_veteran_shieldbearer/normal.webp"
 			},
-			"source_file": "content/characters/story_cast/veteran_shieldbearer.webp"
+			"source_file": "content/characters/outfit_sheets/veteran_shieldbearer.webp"
 		},
 		{
 			"id": "terrain_plain",
@@ -13748,6 +13764,16 @@
 							}
 						]
 					}
+				},
+				"cue": {
+					"effect": "slash-sword",
+					"sound": "starlight",
+					"frame": 6,
+					"soundFrame": 6,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
 				}
 			},
 			"source_file": "content/weapons/iron_sword.webp"
@@ -15153,6 +15179,16 @@
 							}
 						]
 					}
+				},
+				"cue": {
+					"effect": "slash-saber",
+					"sound": "crescent",
+					"frame": 3,
+					"soundFrame": 1,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
 				}
 			},
 			"source_file": "content/weapons/greatsword.webp"
@@ -16558,6 +16594,16 @@
 							}
 						]
 					}
+				},
+				"cue": {
+					"effect": "thrust",
+					"sound": "spearpierce",
+					"frame": 6,
+					"soundFrame": 6,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
 				}
 			},
 			"source_file": "content/weapons/iron_lance.webp"
@@ -17963,6 +18009,16 @@
 							}
 						]
 					}
+				},
+				"cue": {
+					"effect": "slash-axe",
+					"sound": "axechop",
+					"frame": 10,
+					"soundFrame": 10,
+					"volume": 80,
+					"scale": 110,
+					"x": 0,
+					"y": 0
 				}
 			},
 			"source_file": "content/weapons/battle_axe.webp"
@@ -19368,6 +19424,16 @@
 							}
 						]
 					}
+				},
+				"cue": {
+					"effect": "slash-dagger",
+					"sound": "knifecut",
+					"frame": 6,
+					"soundFrame": 6,
+					"volume": 80,
+					"scale": 75,
+					"x": 0,
+					"y": 0
 				}
 			},
 			"source_file": "content/weapons/dagger.webp"
@@ -20773,6 +20839,16 @@
 							}
 						]
 					}
+				},
+				"cue": {
+					"effect": "arrow-shot",
+					"sound": "longbow",
+					"frame": 12,
+					"soundFrame": 12,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
 				}
 			},
 			"source_file": "content/weapons/longbow.webp"
@@ -22178,6 +22254,16 @@
 							}
 						]
 					}
+				},
+				"cue": {
+					"effect": "polksiezyc-ognia",
+					"sound": "spellpulse",
+					"frame": 10,
+					"soundFrame": 10,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
 				}
 			},
 			"source_file": "content/weapons/magic_staff.webp"
@@ -23517,6 +23603,16 @@
 							}
 						]
 					}
+				},
+				"cue": {
+					"effect": "sword-overhead-cleave",
+					"sound": "thundermaul",
+					"frame": 10,
+					"soundFrame": 10,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
 				}
 			},
 			"source_file": "content/weapons/war_hammer.webp"
@@ -23865,6 +23961,16 @@
 							}
 						]
 					}
+				},
+				"cue": {
+					"effect": "slash-hammer",
+					"sound": "slam",
+					"frame": 10,
+					"soundFrame": 10,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
 				}
 			},
 			"source_file": "content/weapons/knight_shield.webp"
@@ -32374,544 +32480,964 @@
 			]
 		},
 		{
-			"id": "bg_ch00_ash_ruins",
+			"id": "bg_ch00_pure_white_altar",
 			"kind": "dialogue_background",
-			"name": "烬海废墟",
-			"image": "res://assets/backgrounds/dialogue/bg_ch00_ash_ruins.webp",
+			"name": "东南高原与荒漠交界处的纯白石砌祭坛",
+			"image": "res://assets/backgrounds/dialogue/bg_ch00_pure_white_altar.webp",
 			"tags": [
 				"ch00"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 600944,
-			"sha256": "9291b58c21721decd8f9af7aaf192ac0671540581781beeba40858c43808ee56",
+			"width": 1456,
+			"height": 816,
+			"bytes": 169192,
+			"sha256": "55d0c2bb3ba5a4f77eb40f5b60642a10a33c8117b3e091c21dd5a8d5321b89d3",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch00_ash_ruins.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch00_pure_white_altar.webp"
 		},
 		{
-			"id": "bg_ch00_white_altar",
+			"id": "bg_ch00_ash_sea_edge",
 			"kind": "dialogue_background",
-			"name": "纯白祭坛",
-			"image": "res://assets/backgrounds/dialogue/bg_ch00_white_altar.webp",
+			"name": "烬海废墟边缘",
+			"image": "res://assets/backgrounds/dialogue/bg_ch00_ash_sea_edge.webp",
 			"tags": [
 				"ch00"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 686746,
-			"sha256": "b1a457bb3e498d59e7943f2893ba925d5a550b2e5799f29b156b968c56940364",
+			"width": 1456,
+			"height": 816,
+			"bytes": 149522,
+			"sha256": "6d8e41e0bafff9c34a81ade4bcd3773a0af3c0cc7d474f21980ceca359c3bc7d",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch00_white_altar.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch00_ash_sea_edge.webp"
 		},
 		{
 			"id": "bg_ch01_border_watchtower",
 			"kind": "dialogue_background",
-			"name": "边境望楼",
+			"name": "中立国边境封地木石望楼",
 			"image": "res://assets/backgrounds/dialogue/bg_ch01_border_watchtower.webp",
 			"tags": [
 				"ch01"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 495346,
-			"sha256": "67254d1617fe105380e37bdb14f0ac5256bd6b08dca3c9dcb81959f085de2612",
+			"width": 1456,
+			"height": 816,
+			"bytes": 111258,
+			"sha256": "c22dd71dee21de5960afef60d5341462b3978d0cfaeb7b80a47987fb71c9f5da",
 			"saved": true,
 			"source_file": "content/backgrounds/dialogue/bg_ch01_border_watchtower.webp"
 		},
 		{
 			"id": "bg_ch01_silver_tear_ford",
 			"kind": "dialogue_background",
-			"name": "银泪河渡口",
+			"name": "银泪河渡口与石桥木栈道",
 			"image": "res://assets/backgrounds/dialogue/bg_ch01_silver_tear_ford.webp",
 			"tags": [
 				"ch01"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 640392,
-			"sha256": "f67cbedcdbf511535e26534ecf899f0abbe59ef7c9287733dcc78d6dc0ef61d2",
+			"width": 1456,
+			"height": 816,
+			"bytes": 145236,
+			"sha256": "ab538e932439290923fb0f91496821a24dcc501744ed76752cdbca1310c53eca",
 			"saved": true,
 			"source_file": "content/backgrounds/dialogue/bg_ch01_silver_tear_ford.webp"
 		},
 		{
-			"id": "bg_ch02_council_hall",
+			"id": "bg_ch01_river_bank_ember",
 			"kind": "dialogue_background",
-			"name": "灰石关议事厅",
-			"image": "res://assets/backgrounds/dialogue/bg_ch02_council_hall.webp",
+			"name": "银泪河东岸高坡",
+			"image": "res://assets/backgrounds/dialogue/bg_ch01_river_bank_ember.webp",
+			"tags": [
+				"ch01"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 184616,
+			"sha256": "3266ad837a8d423943e054f6c875e8e129b24fed82daca17effc58560a46274e",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch01_river_bank_ember.webp"
+		},
+		{
+			"id": "bg_ch02_greystone_hall",
+			"kind": "dialogue_background",
+			"name": "灰石关驿站石砌议事厅",
+			"image": "res://assets/backgrounds/dialogue/bg_ch02_greystone_hall.webp",
 			"tags": [
 				"ch02"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 651192,
-			"sha256": "c1128c265dea561f1d0987c08f93634f7a0da329d74418f2a131030a51deb82f",
+			"width": 1456,
+			"height": 816,
+			"bytes": 148170,
+			"sha256": "793f4188f3544dca69f6931e5494c304aa45e37f35e41a370f33aa28e437e3d0",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch02_council_hall.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch02_greystone_hall.webp"
 		},
 		{
 			"id": "bg_ch02_refugee_stables",
 			"kind": "dialogue_background",
-			"name": "难民马厩",
+			"name": "灰石关外简陋难民马厩",
 			"image": "res://assets/backgrounds/dialogue/bg_ch02_refugee_stables.webp",
 			"tags": [
 				"ch02"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 771678,
-			"sha256": "e9ac005e98d2b7899f2a62397785111658d4dc03d0111868f48d470ec8b5c884",
+			"width": 1456,
+			"height": 816,
+			"bytes": 156632,
+			"sha256": "2c22d4961511b272caa23e8f4ed18b2e3ca5bacbfb5aaa0188a33e10d7af2c58",
 			"saved": true,
 			"source_file": "content/backgrounds/dialogue/bg_ch02_refugee_stables.webp"
 		},
 		{
-			"id": "bg_ch02_trade_pass",
+			"id": "bg_ch02_trade_road_pass",
 			"kind": "dialogue_background",
-			"name": "通商古道隘口",
-			"image": "res://assets/backgrounds/dialogue/bg_ch02_trade_pass.webp",
+			"name": "通商古道中段山间隘口",
+			"image": "res://assets/backgrounds/dialogue/bg_ch02_trade_road_pass.webp",
 			"tags": [
 				"ch02"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 625076,
-			"sha256": "7013288320724c6c621fef8aa6388344425798f491071066ef9e4b5307340a03",
+			"width": 1456,
+			"height": 816,
+			"bytes": 185966,
+			"sha256": "510fd7c6e71cd055882d03994ab070c9387ed4a74fdd8190b68f573e29fd6169",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch02_trade_pass.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch02_trade_road_pass.webp"
 		},
 		{
-			"id": "bg_ch03_pinewind_village",
+			"id": "bg_ch02_trade_road_clearing",
 			"kind": "dialogue_background",
-			"name": "松风村",
-			"image": "res://assets/backgrounds/dialogue/bg_ch03_pinewind_village.webp",
+			"name": "商道南侧林间草坡空地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch02_trade_road_clearing.webp",
+			"tags": [
+				"ch02"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 190604,
+			"sha256": "4f9d62316f639125fe29e10a906e260d5eff0b348e6aa9a7df5f70d0b9221e6c",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch02_trade_road_clearing.webp"
+		},
+		{
+			"id": "bg_ch03_cangji_foothill",
+			"kind": "dialogue_background",
+			"name": "苍脊山麓北侧高坡",
+			"image": "res://assets/backgrounds/dialogue/bg_ch03_cangji_foothill.webp",
 			"tags": [
 				"ch03"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 803910,
-			"sha256": "50b6dc71d7295a495bfde9a201f3ca6e46678d9f4436972f5a7f74fc38b656ca",
+			"width": 1456,
+			"height": 816,
+			"bytes": 177204,
+			"sha256": "3535a2f89a5edda70c5fbfd0c9626b0da46844ecd21122c12e894192f7809a3d",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch03_pinewind_village.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch03_cangji_foothill.webp"
 		},
 		{
-			"id": "bg_ch04_forest_stream",
+			"id": "bg_ch03_pinewind_square",
 			"kind": "dialogue_background",
-			"name": "密林溪畔",
-			"image": "res://assets/backgrounds/dialogue/bg_ch04_forest_stream.webp",
+			"name": "东境松风村石板广场",
+			"image": "res://assets/backgrounds/dialogue/bg_ch03_pinewind_square.webp",
+			"tags": [
+				"ch03"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 167024,
+			"sha256": "dfaaa28cd1401e3c6fdc6f57752a4113a2703e7c85d0a996428a49c02974d3e3",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch03_pinewind_square.webp"
+		},
+		{
+			"id": "bg_ch03_pinewind_gate",
+			"kind": "dialogue_background",
+			"name": "松风村村口官道",
+			"image": "res://assets/backgrounds/dialogue/bg_ch03_pinewind_gate.webp",
+			"tags": [
+				"ch03"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 182180,
+			"sha256": "2ab838b14bee6f2c5ec10222a8071d048a584a9bb6e4f277610f1e5675eccfd5",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch03_pinewind_gate.webp"
+		},
+		{
+			"id": "bg_ch04_elf_camp_altar",
+			"kind": "dialogue_background",
+			"name": "东境幽暗密林深处的精灵奴隶营与「净世祭」血台",
+			"image": "res://assets/backgrounds/dialogue/bg_ch04_elf_camp_altar.webp",
 			"tags": [
 				"ch04"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 690466,
-			"sha256": "414e1f5ad5b2beb6a6b5a6d1744b4e5e5ef0da18aed54793a8587c683612032d",
+			"width": 1456,
+			"height": 816,
+			"bytes": 154074,
+			"sha256": "57dab03670828fa6ad8b34dcb56368385e89fec1c9ae3f87fd693c5fac654410",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch04_forest_stream.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch04_elf_camp_altar.webp"
 		},
 		{
-			"id": "bg_ch04_slave_camp_altar",
+			"id": "bg_ch04_elf_camp_cages",
 			"kind": "dialogue_background",
-			"name": "奴隶营祭坛",
-			"image": "res://assets/backgrounds/dialogue/bg_ch04_slave_camp_altar.webp",
+			"name": "奴隶营西侧铁笼区",
+			"image": "res://assets/backgrounds/dialogue/bg_ch04_elf_camp_cages.webp",
 			"tags": [
 				"ch04"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 618998,
-			"sha256": "4443c7a015b75565f55368ce389aaf9ccfa62f0bdcf60567f5c07ee7fac8fde8",
+			"width": 1456,
+			"height": 816,
+			"bytes": 141048,
+			"sha256": "14d6cf18e42bc94653db7cf81862b6142d7301e3942aa94a363ee1b18722e28b",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch04_slave_camp_altar.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch04_elf_camp_cages.webp"
 		},
 		{
-			"id": "bg_ch05_blue_lantern_post",
+			"id": "bg_ch04_forest_brook_night",
 			"kind": "dialogue_background",
-			"name": "蓝灯驿站",
-			"image": "res://assets/backgrounds/dialogue/bg_ch05_blue_lantern_post.webp",
+			"name": "东境密林边缘溪畔林地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch04_forest_brook_night.webp",
+			"tags": [
+				"ch04"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 146162,
+			"sha256": "bc8e0723403e5e01251e0af6c3e2c63a1f444952719b6babe880dad702adbdd9",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch04_forest_brook_night.webp"
+		},
+		{
+			"id": "bg_ch05_eroded_valley_sunset",
+			"kind": "dialogue_background",
+			"name": "东境风蚀荒谷与北侧高地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch05_eroded_valley_sunset.webp",
 			"tags": [
 				"ch05"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 530234,
-			"sha256": "59118c1a81ff8bac94d4eaa2ae66b471cbed9bedb71126a9bcc743e3f3dbcc4e",
+			"width": 1456,
+			"height": 816,
+			"bytes": 144238,
+			"sha256": "6a4ce8cf99b2f3d7d19c7598d0deadc0cf9e43fa789ad7ee83d76058425bb8fd",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch05_blue_lantern_post.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch05_eroded_valley_sunset.webp"
 		},
 		{
-			"id": "bg_ch05_riverbank_night",
+			"id": "bg_ch05_ruined_post_lantern",
 			"kind": "dialogue_background",
-			"name": "夜色河岸",
-			"image": "res://assets/backgrounds/dialogue/bg_ch05_riverbank_night.webp",
+			"name": "荒谷南缘残破驿站",
+			"image": "res://assets/backgrounds/dialogue/bg_ch05_ruined_post_lantern.webp",
 			"tags": [
 				"ch05"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 511368,
-			"sha256": "31e550705b80adf42a263a7c243d37932680b154148a590e92ccaa54722a5c79",
+			"width": 1456,
+			"height": 816,
+			"bytes": 149512,
+			"sha256": "73253e998cd075ad95449ed135466548c55fc3428cb85a96fa8da39a10eba0c8",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch05_riverbank_night.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch05_ruined_post_lantern.webp"
 		},
 		{
-			"id": "bg_ch05_windswept_valley",
+			"id": "bg_ch05_riverbank_woods_night",
 			"kind": "dialogue_background",
-			"name": "风蚀荒谷",
-			"image": "res://assets/backgrounds/dialogue/bg_ch05_windswept_valley.webp",
+			"name": "荒谷外河岸隐蔽林地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch05_riverbank_woods_night.webp",
 			"tags": [
 				"ch05"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 636162,
-			"sha256": "580892c112119c7b6364b88b60543b4e8ff9fdcd9fc5f7410dd9b74216b323d4",
+			"width": 1456,
+			"height": 816,
+			"bytes": 122026,
+			"sha256": "fcd48ba964625b4bed25a5210ff2cdc86f61e19a547e7343a052093d604156c7",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch05_windswept_valley.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch05_riverbank_woods_night.webp"
+		},
+		{
+			"id": "bg_ch06_fortress_ext_night",
+			"kind": "dialogue_background",
+			"name": "碎月河谷黑市灰石要塞外",
+			"image": "res://assets/backgrounds/dialogue/bg_ch06_fortress_ext_night.webp",
+			"tags": [
+				"ch06"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 91796,
+			"sha256": "cefd37bb724e1585e4fcbe3cd051d299ffc2fd25128e477c88c90887a38f6683",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch06_fortress_ext_night.webp"
+		},
+		{
+			"id": "bg_ch06_fortress_courtyard",
+			"kind": "dialogue_background",
+			"name": "河谷要塞外城石砌广场",
+			"image": "res://assets/backgrounds/dialogue/bg_ch06_fortress_courtyard.webp",
+			"tags": [
+				"ch06"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 162168,
+			"sha256": "3573f24bb826bda85cb9c349beda36e617a4908f0d17e147ea34252632b968b2",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch06_fortress_courtyard.webp"
 		},
 		{
 			"id": "bg_ch06_fortress_vault",
 			"kind": "dialogue_background",
-			"name": "要塞密室",
+			"name": "河谷要塞内堡密室",
 			"image": "res://assets/backgrounds/dialogue/bg_ch06_fortress_vault.webp",
 			"tags": [
 				"ch06"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 536604,
-			"sha256": "f4e91552c24ff5f832330da296aeea71036a2345e024bcb15480ed64760d265e",
+			"width": 1456,
+			"height": 816,
+			"bytes": 116524,
+			"sha256": "46ad8859aba4a801450c3ccb316d67ae73eb944e59d57e3e02daa98a14b402f4",
 			"saved": true,
 			"source_file": "content/backgrounds/dialogue/bg_ch06_fortress_vault.webp"
 		},
 		{
-			"id": "bg_ch06_valley_fortress_ext",
+			"id": "bg_ch06_fortress_hall",
 			"kind": "dialogue_background",
-			"name": "碎月河谷要塞",
-			"image": "res://assets/backgrounds/dialogue/bg_ch06_valley_fortress_ext.webp",
+			"name": "河谷要塞内堡石砌大厅",
+			"image": "res://assets/backgrounds/dialogue/bg_ch06_fortress_hall.webp",
 			"tags": [
 				"ch06"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 618980,
-			"sha256": "33c0e518d66698d7097220f1b6c1fc2a5052d7fbbd6a6c1342356f5f3cf21da5",
+			"width": 1456,
+			"height": 816,
+			"bytes": 124016,
+			"sha256": "c9cf36d096294d0c182bf1f74a8b0d34a93ef8e9c1d216b5c6bb06b1349f5134",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch06_valley_fortress_ext.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch06_fortress_hall.webp"
 		},
 		{
-			"id": "bg_ch07_fortress_courtyard",
+			"id": "bg_ch07_fortress_wall_rain",
 			"kind": "dialogue_background",
-			"name": "要塞内庭",
-			"image": "res://assets/backgrounds/dialogue/bg_ch07_fortress_courtyard.webp",
+			"name": "碎月河谷要塞城墙",
+			"image": "res://assets/backgrounds/dialogue/bg_ch07_fortress_wall_rain.webp",
 			"tags": [
 				"ch07"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 594642,
-			"sha256": "b1dc411156dfe72fe6c71e29bb038a170b11b2bd823fa52d5d4344f8f1f5c74f",
+			"width": 1456,
+			"height": 816,
+			"bytes": 138670,
+			"sha256": "f605cb40dae85e521d409b4a2ab5cecc2dca9652e2d14405b64f25672e7f51d5",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch07_fortress_courtyard.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch07_fortress_wall_rain.webp"
 		},
 		{
-			"id": "bg_ch08_campfire_hill",
+			"id": "bg_ch07_fortress_gate_mud",
 			"kind": "dialogue_background",
-			"name": "碎月湾营火",
-			"image": "res://assets/backgrounds/dialogue/bg_ch08_campfire_hill.webp",
+			"name": "河谷要塞前门碎石坡",
+			"image": "res://assets/backgrounds/dialogue/bg_ch07_fortress_gate_mud.webp",
+			"tags": [
+				"ch07"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 145400,
+			"sha256": "dcbd7a384afeb750c2dcc1eb54f57263e4a20d48c522cc68bb55b87fbe5656bc",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch07_fortress_gate_mud.webp"
+		},
+		{
+			"id": "bg_ch07_inner_steps_rain",
+			"kind": "dialogue_background",
+			"name": "河谷要塞内庭石阶",
+			"image": "res://assets/backgrounds/dialogue/bg_ch07_inner_steps_rain.webp",
+			"tags": [
+				"ch07"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 152434,
+			"sha256": "4ccc8599fdaed0dfde9ba312efcafb62c04733b7c3c6f61358c9742ceb7bec59",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch07_inner_steps_rain.webp"
+		},
+		{
+			"id": "bg_ch08_shattered_moon_camp",
+			"kind": "dialogue_background",
+			"name": "碎月湾外围高地营地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch08_shattered_moon_camp.webp",
 			"tags": [
 				"ch08"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 422438,
-			"sha256": "72bdffa48f9d82e55f0bd3b35391fbd60f0765a5f3792bb12dfa10ee18ad4ed1",
+			"width": 1456,
+			"height": 816,
+			"bytes": 136230,
+			"sha256": "91809df36501c70e5384aa0a952983553a0a60316343c12f102303abbc4c82b7",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch08_campfire_hill.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch08_shattered_moon_camp.webp"
 		},
 		{
-			"id": "bg_ch09_altar_stele_ruins",
+			"id": "bg_ch08_ruined_wall_moon",
 			"kind": "dialogue_background",
-			"name": "祭坛碑林遗址",
-			"image": "res://assets/backgrounds/dialogue/bg_ch09_altar_stele_ruins.webp",
+			"name": "营地东南边缘残破石墙",
+			"image": "res://assets/backgrounds/dialogue/bg_ch08_ruined_wall_moon.webp",
 			"tags": [
-				"ch09"
+				"ch08"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 750680,
-			"sha256": "3cf2fe1ff5e9600fd824bf2501d09d923193be37e99297815f01656d96d11636",
+			"width": 1456,
+			"height": 816,
+			"bytes": 111396,
+			"sha256": "9b675c855ac3043b7d05c336f6ab2bb087d8d17fb97858862f7d7e27405278a3",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch09_altar_stele_ruins.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch08_ruined_wall_moon.webp"
+		},
+		{
+			"id": "bg_ch08_camp_rocky_slope",
+			"kind": "dialogue_background",
+			"name": "营地北侧碎石高坡",
+			"image": "res://assets/backgrounds/dialogue/bg_ch08_camp_rocky_slope.webp",
+			"tags": [
+				"ch08"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 116940,
+			"sha256": "e64c59e44e87be1b25282c0aa57e49101035c649e9d3cac85b90ca6eae705e7d",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch08_camp_rocky_slope.webp"
+		},
+		{
+			"id": "bg_ch08_medical_tent_night",
+			"kind": "dialogue_background",
+			"name": "伤兵帐篷外夜色暗处",
+			"image": "res://assets/backgrounds/dialogue/bg_ch08_medical_tent_night.webp",
+			"tags": [
+				"ch08"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 122400,
+			"sha256": "f780f038150f1facb092d16a2cc6d73600496915e32113686e92f226bccb2b9c",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch08_medical_tent_night.webp"
 		},
 		{
 			"id": "bg_ch09_petrified_village",
 			"kind": "dialogue_background",
-			"name": "石化废村",
+			"name": "东南烬海边缘石化废村",
 			"image": "res://assets/backgrounds/dialogue/bg_ch09_petrified_village.webp",
 			"tags": [
 				"ch09"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 863604,
-			"sha256": "02c39a479f313e8e0d4e383885d84cb5a455eba73fea9eaf8178590808570c11",
+			"width": 1456,
+			"height": 816,
+			"bytes": 158466,
+			"sha256": "ab88db9e97ed52fa5aa95796b395460f193b9508ea1ac5d48c46bc458226642a",
 			"saved": true,
 			"source_file": "content/backgrounds/dialogue/bg_ch09_petrified_village.webp"
 		},
 		{
+			"id": "bg_ch09_altar_ruins_stele",
+			"kind": "dialogue_background",
+			"name": "二十年前纯白祭坛遗址中央",
+			"image": "res://assets/backgrounds/dialogue/bg_ch09_altar_ruins_stele.webp",
+			"tags": [
+				"ch09"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 130306,
+			"sha256": "b6194b76c06286d52c174ca7e6e8c8c3a4f84e9ca8d9115e56aa4d3ea15552f7",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch09_altar_ruins_stele.webp"
+		},
+		{
 			"id": "bg_ch10_blackpine_camp",
 			"kind": "dialogue_background",
-			"name": "黑松林营",
+			"name": "苍脊南麓黑松峡谷林营",
 			"image": "res://assets/backgrounds/dialogue/bg_ch10_blackpine_camp.webp",
 			"tags": [
 				"ch10"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 563912,
-			"sha256": "cbe75273871e3a8544f5b94eea7631021b7cb08aab2bc324bbc70dd275a04e68",
+			"width": 1456,
+			"height": 816,
+			"bytes": 132346,
+			"sha256": "ee0185e57fb43165cb61812b2485c5d34be82068a50491eb41748f66ac8641d6",
 			"saved": true,
 			"source_file": "content/backgrounds/dialogue/bg_ch10_blackpine_camp.webp"
 		},
 		{
-			"id": "bg_ch10_canyon_ambush",
+			"id": "bg_ch10_gorge_distant_fire",
 			"kind": "dialogue_background",
-			"name": "峡谷伏击",
-			"image": "res://assets/backgrounds/dialogue/bg_ch10_canyon_ambush.webp",
+			"name": "黑松峡谷南侧密林边缘",
+			"image": "res://assets/backgrounds/dialogue/bg_ch10_gorge_distant_fire.webp",
 			"tags": [
 				"ch10"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 559864,
-			"sha256": "24db9658f726fe637f80725cee9f0ee8eda7269425d415e5772073e3eca53915",
+			"width": 1456,
+			"height": 816,
+			"bytes": 115060,
+			"sha256": "2c3a1a6509935f3dea0bff146f00d91a77860fc634799d405099879a954b7697",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch10_canyon_ambush.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch10_gorge_distant_fire.webp"
 		},
 		{
-			"id": "bg_ch11_cangji_rift",
+			"id": "bg_ch10_gorge_road_fire",
 			"kind": "dialogue_background",
-			"name": "苍脊裂谷",
-			"image": "res://assets/backgrounds/dialogue/bg_ch11_cangji_rift.webp",
+			"name": "黑松峡谷中段官道",
+			"image": "res://assets/backgrounds/dialogue/bg_ch10_gorge_road_fire.webp",
+			"tags": [
+				"ch10"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 183708,
+			"sha256": "75b8b19b94b5b4ab8b8d7b10f521ec8792050f7803dd4cc4441072160fe693a9",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch10_gorge_road_fire.webp"
+		},
+		{
+			"id": "bg_ch10_gorge_north_charred",
+			"kind": "dialogue_background",
+			"name": "黑松峡谷北口焦黑官道",
+			"image": "res://assets/backgrounds/dialogue/bg_ch10_gorge_north_charred.webp",
+			"tags": [
+				"ch10"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 145798,
+			"sha256": "e340c8ca14f802ea32c55b686200fa3dd18508adb1b4c05a151de4ffb16df89f",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch10_gorge_north_charred.webp"
+		},
+		{
+			"id": "bg_ch11_cangji_main_pass",
+			"kind": "dialogue_background",
+			"name": "苍脊山脉主隘口高地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch11_cangji_main_pass.webp",
 			"tags": [
 				"ch11"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 619032,
-			"sha256": "72ffee9a643ac3f427dc135657bb3e75cae21d5a5ae7025844e139fcf50a0efd",
+			"width": 1456,
+			"height": 816,
+			"bytes": 156682,
+			"sha256": "c029061f4e9e3bb2c9fb65f046d43539e932f1441a6f55366862b16bd0006457",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch11_cangji_rift.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch11_cangji_main_pass.webp"
 		},
 		{
-			"id": "bg_ch12_farewell_cliff",
+			"id": "bg_ch11_west_ridge_white_beam",
 			"kind": "dialogue_background",
-			"name": "初雪告别孤崖",
-			"image": "res://assets/backgrounds/dialogue/bg_ch12_farewell_cliff.webp",
+			"name": "苍脊山脉西侧山脊与东崖（A线）",
+			"image": "res://assets/backgrounds/dialogue/bg_ch11_west_ridge_white_beam.webp",
 			"tags": [
-				"ch12"
+				"ch11"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 342816,
-			"sha256": "9fc5bd3257e58bb844715c4500ecef73af4d8ec5704d4ef1a1a9ca421818cfe3",
+			"width": 1456,
+			"height": 816,
+			"bytes": 133996,
+			"sha256": "a6dbb4c026c6e62729c24fa2a70189cccefe9c182d378c3260fcf9737a9be5a6",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch12_farewell_cliff.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch11_west_ridge_white_beam.webp"
 		},
 		{
-			"id": "bg_ch12a_highland_camp",
+			"id": "bg_ch11_east_rift_blood_sunset",
 			"kind": "dialogue_background",
-			"name": "东境高地营寨",
-			"image": "res://assets/backgrounds/dialogue/bg_ch12a_highland_camp.webp",
+			"name": "苍脊山脉东侧裂谷与西崖（B线）",
+			"image": "res://assets/backgrounds/dialogue/bg_ch11_east_rift_blood_sunset.webp",
+			"tags": [
+				"ch11"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 128796,
+			"sha256": "6ce4e335674a13b79702a7919a689c1fc264e6ab84f0b6c2a5d3492be0dbf494",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch11_east_rift_blood_sunset.webp"
+		},
+		{
+			"id": "bg_ch12a_east_camp_beam",
+			"kind": "dialogue_background",
+			"name": "东境高地临时营寨与石阶",
+			"image": "res://assets/backgrounds/dialogue/bg_ch12a_east_camp_beam.webp",
 			"tags": [
 				"ch12a"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 700294,
-			"sha256": "db558441cef4205ad74a9e6f2bdcbac250f6291138d5c3fe9e8fffe6f1327c6a",
+			"width": 1456,
+			"height": 816,
+			"bytes": 111814,
+			"sha256": "9817238046bd29c459abda754024b031ddd7d9b7f479fcd23df65fe0aaf2eaf9",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch12a_highland_camp.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch12a_east_camp_beam.webp"
 		},
 		{
-			"id": "bg_ch12b_outpost_camp",
+			"id": "bg_ch12a_east_camp_dusk",
 			"kind": "dialogue_background",
-			"name": "东线前哨",
-			"image": "res://assets/backgrounds/dialogue/bg_ch12b_outpost_camp.webp",
+			"name": "东境高地营地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch12a_east_camp_dusk.webp",
+			"tags": [
+				"ch12a"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 129448,
+			"sha256": "a7659b7688d0acbfd6fd6fd21212f787e966efb865d0475dc93d2a5256de4d07",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch12a_east_camp_dusk.webp"
+		},
+		{
+			"id": "bg_ch12a_cliff_first_snow",
+			"kind": "dialogue_background",
+			"name": "营地边缘孤崖",
+			"image": "res://assets/backgrounds/dialogue/bg_ch12a_cliff_first_snow.webp",
+			"tags": [
+				"ch12a"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 126454,
+			"sha256": "7d44d56f5f448466160db3568f4608769d738931dae0b4e1e11ac9369af01ba0",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch12a_cliff_first_snow.webp"
+		},
+		{
+			"id": "bg_ch12b_outpost_dust",
+			"kind": "dialogue_background",
+			"name": "东线前哨营地与右翼山道",
+			"image": "res://assets/backgrounds/dialogue/bg_ch12b_outpost_dust.webp",
 			"tags": [
 				"ch12b"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 645346,
-			"sha256": "547e704c285cd510198d8ded0d6faf77d408a93488267d525c5323a8df2d591e",
+			"width": 1456,
+			"height": 816,
+			"bytes": 159112,
+			"sha256": "1c07a2d061c45bbb2c36fecdc7476fc7f7694ece51dbe8ec98ab9b5dc0d5706a",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch12b_outpost_camp.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch12b_outpost_dust.webp"
 		},
 		{
-			"id": "bg_ch13_first_era_ruins",
+			"id": "bg_ch12b_command_tent",
 			"kind": "dialogue_background",
-			"name": "第一纪元遗迹",
-			"image": "res://assets/backgrounds/dialogue/bg_ch13_first_era_ruins.webp",
+			"name": "东线前哨主帐室内",
+			"image": "res://assets/backgrounds/dialogue/bg_ch12b_command_tent.webp",
 			"tags": [
-				"ch13"
+				"ch12b"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 864794,
-			"sha256": "6b92bc4bff180dac24a0fc44f3605418485ec64cf4e37bf9d60eb29541b520ab",
+			"width": 1456,
+			"height": 816,
+			"bytes": 178332,
+			"sha256": "1edd973e34fc8f14e8c233aa4e07f8334fd25f7cfe67d73e65d8baf81a72a7df",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch13_first_era_ruins.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch12b_command_tent.webp"
 		},
 		{
-			"id": "bg_ch13a_snow_camp",
+			"id": "bg_ch12b_rocky_slope_ash_night",
 			"kind": "dialogue_background",
-			"name": "北坡雪营",
-			"image": "res://assets/backgrounds/dialogue/bg_ch13a_snow_camp.webp",
+			"name": "营地后方石坡",
+			"image": "res://assets/backgrounds/dialogue/bg_ch12b_rocky_slope_ash_night.webp",
+			"tags": [
+				"ch12b"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 171722,
+			"sha256": "0975dd0ad1919c25827e9cc078c35e5727c0b5ab34c717cb2a274e5c425094e3",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch12b_rocky_slope_ash_night.webp"
+		},
+		{
+			"id": "bg_ch13a_north_camp_dawn",
+			"kind": "dialogue_background",
+			"name": "苍脊北坡行军营地与阵前雪地隘口",
+			"image": "res://assets/backgrounds/dialogue/bg_ch13a_north_camp_dawn.webp",
 			"tags": [
 				"ch13a"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 520630,
-			"sha256": "8d467c38120544597bac40e2bd6907a17ad8f6c52ecccd6451eb00a41f5a39fa",
+			"width": 1456,
+			"height": 816,
+			"bytes": 152918,
+			"sha256": "7f552e2b5be2a7bfc03259ee64259618a40f0bb24e4e7d469d970bfc82388f6d",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch13a_snow_camp.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch13a_north_camp_dawn.webp"
 		},
 		{
-			"id": "bg_ch14a_sacred_grove",
+			"id": "bg_ch13a_ancient_stele_blizzard",
 			"kind": "dialogue_background",
-			"name": "隐匿圣林",
-			"image": "res://assets/backgrounds/dialogue/bg_ch14a_sacred_grove.webp",
+			"name": "苍脊西麓第一纪元古碑废墟",
+			"image": "res://assets/backgrounds/dialogue/bg_ch13a_ancient_stele_blizzard.webp",
+			"tags": [
+				"ch13a"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 172752,
+			"sha256": "dab12804bec6b213d345fee743ea8d0852b5d1e4d0d27e961d0e5d1edc8373c3",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch13a_ancient_stele_blizzard.webp"
+		},
+		{
+			"id": "bg_ch13a_grove_outer_camp",
+			"kind": "dialogue_background",
+			"name": "隐匿圣林外围雪坡营地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch13a_grove_outer_camp.webp",
+			"tags": [
+				"ch13a"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 164640,
+			"sha256": "3ae44fbffc095a7e5619f7fe1003ccf56de274c3186660ff204e5a08ed53726a",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch13a_grove_outer_camp.webp"
+		},
+		{
+			"id": "bg_ch13b_valley_leaflets",
+			"kind": "dialogue_background",
+			"name": "东线前哨山谷",
+			"image": "res://assets/backgrounds/dialogue/bg_ch13b_valley_leaflets.webp",
+			"tags": [
+				"ch13b"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 170750,
+			"sha256": "06338e99b3c7ad0596ad3bdd11a02701395214590db7033d69d65e2a19863db2",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch13b_valley_leaflets.webp"
+		},
+		{
+			"id": "bg_ch13b_academy_ruins_ash",
+			"kind": "dialogue_background",
+			"name": "东南烬海边缘古学院废墟",
+			"image": "res://assets/backgrounds/dialogue/bg_ch13b_academy_ruins_ash.webp",
+			"tags": [
+				"ch13b"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 130284,
+			"sha256": "b5efa0953e0c780de276aaf24b5a5ef530f6fa8fa0517180a508793c1a2e35dc",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch13b_academy_ruins_ash.webp"
+		},
+		{
+			"id": "bg_ch13b_outpost_dusk",
+			"kind": "dialogue_background",
+			"name": "东线前哨营地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch13b_outpost_dusk.webp",
+			"tags": [
+				"ch13b"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 128676,
+			"sha256": "fa1384a2061248c87bc5cac0a9ed4149b63d20e3224fc3569155165ddce85319",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch13b_outpost_dusk.webp"
+		},
+		{
+			"id": "bg_ch14a_sacred_grove_stele",
+			"kind": "dialogue_background",
+			"name": "苍脊北麓精灵隐匿圣林与古树石碑",
+			"image": "res://assets/backgrounds/dialogue/bg_ch14a_sacred_grove_stele.webp",
 			"tags": [
 				"ch14a"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 999538,
-			"sha256": "631855bcf2bd5ed94dd4018b3e332a6e03905cb931de1c297f552b56dd9760f1",
+			"width": 1456,
+			"height": 816,
+			"bytes": 214728,
+			"sha256": "c7e24fbe60fcf4a00e5efafe59f6e55be433beadc7bb10dd99663cfd21ac9940",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch14a_sacred_grove.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch14a_sacred_grove_stele.webp"
 		},
 		{
-			"id": "bg_ch14b_iron_bastion_ext",
+			"id": "bg_ch14a_sacred_grove_dust",
 			"kind": "dialogue_background",
-			"name": "黑铁要塞",
-			"image": "res://assets/backgrounds/dialogue/bg_ch14b_iron_bastion_ext.webp",
+			"name": "圣林雪地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch14a_sacred_grove_dust.webp",
+			"tags": [
+				"ch14a"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 193960,
+			"sha256": "a6d5a511b9497a0397b3ad9f16d3bf91333a82a6017bd1c627ffc36ad7e75b66",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch14a_sacred_grove_dust.webp"
+		},
+		{
+			"id": "bg_ch14b_blackiron_highland",
+			"kind": "dialogue_background",
+			"name": "黑铁要塞外围高地",
+			"image": "res://assets/backgrounds/dialogue/bg_ch14b_blackiron_highland.webp",
 			"tags": [
 				"ch14b"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 652228,
-			"sha256": "8529ff62010175929226f5d14c35cecadbd17a8339e825ce85f8b21be9ce9393",
+			"width": 1456,
+			"height": 816,
+			"bytes": 130208,
+			"sha256": "3cffb50308a145c799fd90f3a7e7647112809e269e51a8ae6e2b1df745375fad",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch14b_iron_bastion_ext.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch14b_blackiron_highland.webp"
 		},
 		{
-			"id": "bg_ch14b_iron_gate_wall",
+			"id": "bg_ch14b_blackiron_gate",
 			"kind": "dialogue_background",
-			"name": "铁闸城墙",
-			"image": "res://assets/backgrounds/dialogue/bg_ch14b_iron_gate_wall.webp",
+			"name": "黑铁要塞外城广场与内城门洞",
+			"image": "res://assets/backgrounds/dialogue/bg_ch14b_blackiron_gate.webp",
 			"tags": [
 				"ch14b"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 718472,
-			"sha256": "f58c7701f25f2ae67b3a92ad2223cf6da429280641c66a5ead4203bb6288c838",
+			"width": 1456,
+			"height": 816,
+			"bytes": 149156,
+			"sha256": "497a5fd22e24373269db321b97867ccc25fd1cf38507cdf0b875eb8e39d6787a",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch14b_iron_gate_wall.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch14b_blackiron_gate.webp"
 		},
 		{
-			"id": "bg_ch15a_elsa_ruins_steps",
+			"id": "bg_ch14b_blackiron_north_wall",
 			"kind": "dialogue_background",
-			"name": "艾尔萨废墟长阶",
-			"image": "res://assets/backgrounds/dialogue/bg_ch15a_elsa_ruins_steps.webp",
+			"name": "黑铁要塞北门城头",
+			"image": "res://assets/backgrounds/dialogue/bg_ch14b_blackiron_north_wall.webp",
+			"tags": [
+				"ch14b"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 139708,
+			"sha256": "58184b38850f28622c7d9d6443274e0f1ff4839f9f52d48b99ec34a898044f7f",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch14b_blackiron_north_wall.webp"
+		},
+		{
+			"id": "bg_ch15a_elsath_ruins",
+			"kind": "dialogue_background",
+			"name": "圣城艾尔萨外城废墟",
+			"image": "res://assets/backgrounds/dialogue/bg_ch15a_elsath_ruins.webp",
 			"tags": [
 				"ch15a"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 899780,
-			"sha256": "afa28b83bb498489377b68d46830dc3250062fe1a78369941fbd79f1d93dc6c2",
+			"width": 1456,
+			"height": 816,
+			"bytes": 168982,
+			"sha256": "e4e57a5417c783d8f10537de4e3fa2f660b1e44caa3ad98c4e470cfb9d12f482",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch15a_elsa_ruins_steps.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch15a_elsath_ruins.webp"
 		},
 		{
-			"id": "bg_ch15a_white_cathedral",
+			"id": "bg_ch15a_elsath_stairs",
 			"kind": "dialogue_background",
-			"name": "白色大殿",
-			"image": "res://assets/backgrounds/dialogue/bg_ch15a_white_cathedral.webp",
+			"name": "圣城艾尔萨汉白玉长阶",
+			"image": "res://assets/backgrounds/dialogue/bg_ch15a_elsath_stairs.webp",
 			"tags": [
 				"ch15a"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 649210,
-			"sha256": "7b57431706def040d0bd45df59297e7385eaae17ce3258cb88593c7e5bdf0de2",
+			"width": 1456,
+			"height": 816,
+			"bytes": 157576,
+			"sha256": "27b5d1ee25067eeb642068bdd34ab022df0749221c0cba3fc76264315bf71c14",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch15a_white_cathedral.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch15a_elsath_stairs.webp"
 		},
 		{
-			"id": "bg_ch15b_ash_snow_road",
+			"id": "bg_ch15a_elsath_hall_altar",
 			"kind": "dialogue_background",
-			"name": "灰雪古道",
-			"image": "res://assets/backgrounds/dialogue/bg_ch15b_ash_snow_road.webp",
+			"name": "圣城艾尔萨白色大殿祭坛",
+			"image": "res://assets/backgrounds/dialogue/bg_ch15a_elsath_hall_altar.webp",
+			"tags": [
+				"ch15a"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 262320,
+			"sha256": "05a7e1dfb7e76cf761022c98157189d6e1caf7dd8cb3ce9917ed85690458bbba",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch15a_elsath_hall_altar.webp"
+		},
+		{
+			"id": "bg_ch15b_iron_ash_road",
+			"kind": "dialogue_background",
+			"name": "铁都北郊通往世界大树的灰雪古道",
+			"image": "res://assets/backgrounds/dialogue/bg_ch15b_iron_ash_road.webp",
 			"tags": [
 				"ch15b"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 681076,
-			"sha256": "5d787c0200ba2857916cf32f10dc4ec523078d513bf3d3bd8962ce44c987aa91",
+			"width": 1456,
+			"height": 816,
+			"bytes": 154068,
+			"sha256": "ea7c6f0f7092a7b5f2804d1e170832d38bba6d2d16e502badd7aab739a4160a9",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch15b_ash_snow_road.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch15b_iron_ash_road.webp"
 		},
 		{
 			"id": "bg_ch15b_world_tree_roots",
 			"kind": "dialogue_background",
-			"name": "世界大树根下",
+			"name": "北方群山之巅 · 世界大树根下",
 			"image": "res://assets/backgrounds/dialogue/bg_ch15b_world_tree_roots.webp",
 			"tags": [
 				"ch15b"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 623802,
-			"sha256": "bc1553eac375364a27a7ca24fe52bcdc9254be56dd3f451c9cd95d225bad822b",
+			"width": 1456,
+			"height": 816,
+			"bytes": 154510,
+			"sha256": "9dbf0f11c41b2505d4fc6bf1f431e9fe4e28fcb396e29a3490fe4ed178a0cbbd",
 			"saved": true,
 			"source_file": "content/backgrounds/dialogue/bg_ch15b_world_tree_roots.webp"
 		},
 		{
-			"id": "bg_ch16_nameless_stele",
+			"id": "bg_ch16_end1_ash_wasteland",
 			"kind": "dialogue_background",
-			"name": "无名石碑",
-			"image": "res://assets/backgrounds/dialogue/bg_ch16_nameless_stele.webp",
+			"name": "东南烬海边缘灰白废土",
+			"image": "res://assets/backgrounds/dialogue/bg_ch16_end1_ash_wasteland.webp",
 			"tags": [
 				"ch16"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 414472,
-			"sha256": "1a0c5c2d9b1da9f1519dd81e9b01d568f333092039463650d0fb16bace95e794",
+			"width": 1456,
+			"height": 816,
+			"bytes": 116022,
+			"sha256": "96e9167a28cfe76d23587ab5cfe7f858fc313b277295e0e3725f94bbeb619762",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch16_nameless_stele.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch16_end1_ash_wasteland.webp"
 		},
 		{
-			"id": "bg_ch16_new_throne_hall",
+			"id": "bg_ch16_end2_snow_hill_stele",
 			"kind": "dialogue_background",
-			"name": "新王城王座厅",
-			"image": "res://assets/backgrounds/dialogue/bg_ch16_new_throne_hall.webp",
+			"name": "北方雪地高坡与无名石碑",
+			"image": "res://assets/backgrounds/dialogue/bg_ch16_end2_snow_hill_stele.webp",
 			"tags": [
 				"ch16"
 			],
-			"width": 2816,
-			"height": 1584,
-			"bytes": 578138,
-			"sha256": "fbdd9cdda125be13e0e3f60b677f38ef29369b175f2e12d21f2795f5d4fb7ff3",
+			"width": 1456,
+			"height": 816,
+			"bytes": 184070,
+			"sha256": "5e84308bc3c47b219d8b178b5be4493a3ecf742f9dbe404417930e8cf919ac27",
 			"saved": true,
-			"source_file": "content/backgrounds/dialogue/bg_ch16_new_throne_hall.webp"
+			"source_file": "content/backgrounds/dialogue/bg_ch16_end2_snow_hill_stele.webp"
+		},
+		{
+			"id": "bg_ch16_end3_river_ford_calm",
+			"kind": "dialogue_background",
+			"name": "银泪河东渡口",
+			"image": "res://assets/backgrounds/dialogue/bg_ch16_end3_river_ford_calm.webp",
+			"tags": [
+				"ch16"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 172398,
+			"sha256": "c18431d7f3a2ce6a487d38e26ab9f5e1298015c88848aa02dad5ba3ff25fc706",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch16_end3_river_ford_calm.webp"
+		},
+		{
+			"id": "bg_ch16_end4_new_throne_hall",
+			"kind": "dialogue_background",
+			"name": "新王城石砌王座厅",
+			"image": "res://assets/backgrounds/dialogue/bg_ch16_end4_new_throne_hall.webp",
+			"tags": [
+				"ch16"
+			],
+			"width": 1456,
+			"height": 816,
+			"bytes": 159634,
+			"sha256": "d2aa21d5ea4bbc8b5e98d04d8ff0f39507aea2def97b657973debe980b53c1ae",
+			"saved": true,
+			"source_file": "content/backgrounds/dialogue/bg_ch16_end4_new_throne_hall.webp"
 		},
 		{
 			"id": "piercing_arrow",
@@ -35537,6 +36063,3228 @@
 			"width": 768,
 			"height": 640,
 			"source_file": "content/characters/unit_wyvern_rider/sheet.webp"
+		},
+		{
+			"id": "weapon_studio_sword",
+			"kind": "weapon",
+			"name": "星辉剑",
+			"image": "res://assets/weapons/studio_sword.webp",
+			"sha256": "3cd99d0c3e2d846bb3563a1153bd9855dcf59d238b52e932d67db598a41a5c93",
+			"bytes": 574,
+			"width": 12,
+			"height": 31,
+			"weapon": {
+				"pivot": [
+					6,
+					26
+				],
+				"action": "sword_slash",
+				"tracks": {
+					"sword_slash": {
+						"interp": "linear",
+						"keyframes": {
+							"0": {
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"1": {
+								"x": 28,
+								"y": 48,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"2": {
+								"x": 24,
+								"y": 38,
+								"rot": -33,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"3": {
+								"x": 20,
+								"y": 34,
+								"rot": -60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"4": {
+								"x": 20,
+								"y": 32,
+								"rot": -75,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"5": {
+								"x": 20,
+								"y": 32,
+								"rot": -82,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"6": {
+								"x": 22,
+								"y": 38,
+								"rot": -26,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"7": {
+								"x": 38,
+								"y": 46,
+								"rot": 32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"8": {
+								"x": 50,
+								"y": 40,
+								"rot": 91,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"9": {
+								"x": 48,
+								"y": 38,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"10": {
+								"x": 46,
+								"y": 36,
+								"rot": 60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"11": {
+								"x": 44,
+								"y": 40,
+								"rot": 52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"12": {
+								"x": 40,
+								"y": 46,
+								"rot": 42,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"13": {
+								"x": 36,
+								"y": 48,
+								"rot": 36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"14": {
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"15": {
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						},
+						"masks": {},
+						"bakedFrames": [
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 28,
+								"y": 48,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 24,
+								"y": 38,
+								"rot": -33,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 20,
+								"y": 34,
+								"rot": -60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 20,
+								"y": 32,
+								"rot": -75,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 20,
+								"y": 32,
+								"rot": -82,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 22,
+								"y": 38,
+								"rot": -26,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 46,
+								"rot": 32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 50,
+								"y": 40,
+								"rot": 91,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 48,
+								"y": 38,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 36,
+								"rot": 60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 44,
+								"y": 40,
+								"rot": 52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 46,
+								"rot": 42,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 36,
+								"y": 48,
+								"rot": 36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						]
+					}
+				},
+				"cue": {
+					"effect": "slash-sword",
+					"sound": "starlight",
+					"frame": 8,
+					"soundFrame": 8,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
+				}
+			},
+			"source_file": "content/weapons/studio_sword.webp"
+		},
+		{
+			"id": "weapon_studio_axe",
+			"kind": "weapon",
+			"name": "赤刃斧",
+			"image": "res://assets/weapons/studio_axe.webp",
+			"sha256": "3698db385ac97a10e4d4f1a0d6484bc46d7ab241b48fcacc0be9b476ef96ff95",
+			"bytes": 654,
+			"width": 17,
+			"height": 29,
+			"weapon": {
+				"pivot": [
+					7,
+					23
+				],
+				"action": "axe_sweep",
+				"tracks": {
+					"axe_sweep": {
+						"interp": "linear",
+						"keyframes": {
+							"0": {
+								"x": 26,
+								"y": 50,
+								"rot": -35,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"1": {
+								"x": 32,
+								"y": 48,
+								"rot": 15,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"2": {
+								"x": 26,
+								"y": 48,
+								"rot": -38,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"3": {
+								"x": 22,
+								"y": 45,
+								"rot": -69,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"4": {
+								"x": 20,
+								"y": 40,
+								"rot": -88,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"5": {
+								"x": 22,
+								"y": 38,
+								"rot": -98,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"6": {
+								"x": 24,
+								"y": 40,
+								"rot": -65,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"7": {
+								"x": 40,
+								"y": 42,
+								"rot": 52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"8": {
+								"x": 48,
+								"y": 40,
+								"rot": 72,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"9": {
+								"x": 50,
+								"y": 38,
+								"rot": 76,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"10": {
+								"x": 48,
+								"y": 36,
+								"rot": 65,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"11": {
+								"x": 46,
+								"y": 40,
+								"rot": 70,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"12": {
+								"x": 41,
+								"y": 46,
+								"rot": 68,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"13": {
+								"x": 36,
+								"y": 49,
+								"rot": 52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"14": {
+								"x": 28,
+								"y": 50,
+								"rot": -18,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"15": {
+								"x": 26,
+								"y": 50,
+								"rot": -35,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						},
+						"masks": {},
+						"bakedFrames": [
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -35,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 32,
+								"y": 48,
+								"rot": 15,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 48,
+								"rot": -38,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 22,
+								"y": 45,
+								"rot": -69,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 20,
+								"y": 40,
+								"rot": -88,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 22,
+								"y": 38,
+								"rot": -98,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 24,
+								"y": 40,
+								"rot": -65,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 42,
+								"rot": 52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 48,
+								"y": 40,
+								"rot": 72,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 50,
+								"y": 38,
+								"rot": 76,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 48,
+								"y": 36,
+								"rot": 65,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 40,
+								"rot": 70,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 41,
+								"y": 46,
+								"rot": 68,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 36,
+								"y": 49,
+								"rot": 52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 28,
+								"y": 50,
+								"rot": -18,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -35,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						]
+					}
+				},
+				"cue": {
+					"effect": "slash-axe",
+					"sound": "axechop",
+					"frame": 8,
+					"soundFrame": 8,
+					"volume": 80,
+					"scale": 110,
+					"x": 0,
+					"y": 0
+				}
+			},
+			"source_file": "content/weapons/studio_axe.webp"
+		},
+		{
+			"id": "weapon_studio_hammer",
+			"kind": "weapon",
+			"name": "雷霆锤",
+			"image": "res://assets/weapons/studio_hammer.webp",
+			"sha256": "094c5d76a8efec64b47d2fbb20678990875acdd5254345b20e65c2de1ca0d9ca",
+			"bytes": 846,
+			"width": 18,
+			"height": 29,
+			"weapon": {
+				"pivot": [
+					9,
+					22
+				],
+				"action": "hammer_slam",
+				"tracks": {
+					"hammer_slam": {
+						"interp": "linear",
+						"keyframes": {
+							"0": {
+								"x": 26,
+								"y": 50,
+								"rot": -32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"1": {
+								"x": 28,
+								"y": 49,
+								"rot": -52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"2": {
+								"x": 25,
+								"y": 49,
+								"rot": -68,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"3": {
+								"x": 24,
+								"y": 32,
+								"rot": -40,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"4": {
+								"x": 31,
+								"y": 23,
+								"rot": -21,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"5": {
+								"x": 35,
+								"y": 18,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"6": {
+								"x": 44,
+								"y": 26,
+								"rot": 43,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"7": {
+								"x": 44,
+								"y": 46,
+								"rot": 92,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"8": {
+								"x": 40,
+								"y": 53,
+								"rot": 106,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"9": {
+								"x": 39,
+								"y": 55,
+								"rot": 106,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"10": {
+								"x": 39,
+								"y": 54,
+								"rot": 105,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"11": {
+								"x": 37,
+								"y": 46,
+								"rot": 86,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"12": {
+								"x": 38,
+								"y": 45,
+								"rot": 59,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"13": {
+								"x": 39,
+								"y": 46,
+								"rot": 40,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"14": {
+								"x": 26,
+								"y": 50,
+								"rot": -32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"15": {
+								"x": 26,
+								"y": 50,
+								"rot": -32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						},
+						"masks": {},
+						"bakedFrames": [
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 28,
+								"y": 49,
+								"rot": -52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 25,
+								"y": 49,
+								"rot": -68,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 24,
+								"y": 32,
+								"rot": -40,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 31,
+								"y": 23,
+								"rot": -21,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 35,
+								"y": 18,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 44,
+								"y": 26,
+								"rot": 43,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 44,
+								"y": 46,
+								"rot": 92,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 53,
+								"rot": 106,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 39,
+								"y": 55,
+								"rot": 106,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 39,
+								"y": 54,
+								"rot": 105,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 37,
+								"y": 46,
+								"rot": 86,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 45,
+								"rot": 59,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 39,
+								"y": 46,
+								"rot": 40,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						]
+					}
+				},
+				"cue": {
+					"effect": "sword-overhead-cleave",
+					"sound": "thundermaul",
+					"frame": 8,
+					"soundFrame": 8,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
+				}
+			},
+			"source_file": "content/weapons/studio_hammer.webp"
+		},
+		{
+			"id": "weapon_studio_spear",
+			"kind": "weapon",
+			"name": "红缨枪",
+			"image": "res://assets/weapons/studio_spear.webp",
+			"sha256": "1a592268a9a34d156fce55377fec88e992e6b6abd713dbd1dd3c851805e80272",
+			"bytes": 756,
+			"width": 11,
+			"height": 44,
+			"weapon": {
+				"pivot": [
+					4,
+					27
+				],
+				"action": "lance_thrust",
+				"tracks": {
+					"lance_thrust": {
+						"interp": "linear",
+						"keyframes": {
+							"0": {
+								"x": 28,
+								"y": 48,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"1": {
+								"x": 30,
+								"y": 44,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"2": {
+								"x": 30,
+								"y": 46,
+								"rot": 67,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"3": {
+								"x": 27,
+								"y": 48,
+								"rot": 73,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"4": {
+								"x": 26,
+								"y": 49,
+								"rot": 74,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"5": {
+								"x": 22,
+								"y": 49,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"6": {
+								"x": 21,
+								"y": 47,
+								"rot": 102,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"7": {
+								"x": 19,
+								"y": 47,
+								"rot": 109,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"8": {
+								"x": 37,
+								"y": 41,
+								"rot": 91,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"9": {
+								"x": 40,
+								"y": 49,
+								"rot": 64,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"10": {
+								"x": 50,
+								"y": 44,
+								"rot": 90,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"11": {
+								"x": 26,
+								"y": 49,
+								"rot": 73,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"12": {
+								"x": 27,
+								"y": 48,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"13": {
+								"x": 28,
+								"y": 48,
+								"rot": 85,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"14": {
+								"x": 27,
+								"y": 49,
+								"rot": 85,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"15": {
+								"x": 26,
+								"y": 50,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						},
+						"masks": {},
+						"bakedFrames": [
+							{
+								"x": 28,
+								"y": 48,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 30,
+								"y": 44,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 30,
+								"y": 46,
+								"rot": 67,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 27,
+								"y": 48,
+								"rot": 73,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 49,
+								"rot": 74,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 22,
+								"y": 49,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 21,
+								"y": 47,
+								"rot": 102,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 19,
+								"y": 47,
+								"rot": 109,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 37,
+								"y": 41,
+								"rot": 91,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 49,
+								"rot": 64,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 50,
+								"y": 44,
+								"rot": 90,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 49,
+								"rot": 73,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 27,
+								"y": 48,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 28,
+								"y": 48,
+								"rot": 85,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 27,
+								"y": 49,
+								"rot": 85,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						]
+					}
+				},
+				"cue": {
+					"effect": "thrust",
+					"sound": "spearpierce",
+					"frame": 10,
+					"soundFrame": 10,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
+				}
+			},
+			"source_file": "content/weapons/studio_spear.webp"
+		},
+		{
+			"id": "weapon_studio_trident",
+			"kind": "weapon",
+			"name": "碧海戟",
+			"image": "res://assets/weapons/studio_trident.webp",
+			"sha256": "2dd28c1b80f69b863d415086bf3eaf65068dcb6202c9e3f00d99207056d2acad",
+			"bytes": 824,
+			"width": 16,
+			"height": 42,
+			"weapon": {
+				"pivot": [
+					8,
+					26
+				],
+				"action": "lance_thrust",
+				"tracks": {
+					"lance_thrust": {
+						"interp": "linear",
+						"keyframes": {
+							"0": {
+								"x": 28,
+								"y": 48,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"1": {
+								"x": 30,
+								"y": 44,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"2": {
+								"x": 30,
+								"y": 46,
+								"rot": 67,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"3": {
+								"x": 27,
+								"y": 48,
+								"rot": 73,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"4": {
+								"x": 26,
+								"y": 49,
+								"rot": 74,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"5": {
+								"x": 22,
+								"y": 49,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"6": {
+								"x": 21,
+								"y": 47,
+								"rot": 102,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"7": {
+								"x": 19,
+								"y": 47,
+								"rot": 109,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"8": {
+								"x": 37,
+								"y": 41,
+								"rot": 91,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"9": {
+								"x": 40,
+								"y": 49,
+								"rot": 64,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"10": {
+								"x": 50,
+								"y": 44,
+								"rot": 90,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"11": {
+								"x": 26,
+								"y": 49,
+								"rot": 73,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"12": {
+								"x": 27,
+								"y": 48,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"13": {
+								"x": 28,
+								"y": 48,
+								"rot": 85,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"14": {
+								"x": 27,
+								"y": 49,
+								"rot": 85,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"15": {
+								"x": 26,
+								"y": 50,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						},
+						"masks": {},
+						"bakedFrames": [
+							{
+								"x": 28,
+								"y": 48,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 30,
+								"y": 44,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 30,
+								"y": 46,
+								"rot": 67,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 27,
+								"y": 48,
+								"rot": 73,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 49,
+								"rot": 74,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 22,
+								"y": 49,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 21,
+								"y": 47,
+								"rot": 102,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 19,
+								"y": 47,
+								"rot": 109,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 37,
+								"y": 41,
+								"rot": 91,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 49,
+								"rot": 64,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 50,
+								"y": 44,
+								"rot": 90,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 49,
+								"rot": 73,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 27,
+								"y": 48,
+								"rot": 84,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 28,
+								"y": 48,
+								"rot": 85,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 27,
+								"y": 49,
+								"rot": 85,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						]
+					}
+				},
+				"cue": {
+					"effect": "thrust",
+					"sound": "tidalprong",
+					"frame": 10,
+					"soundFrame": 10,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
+				}
+			},
+			"source_file": "content/weapons/studio_trident.webp"
+		},
+		{
+			"id": "weapon_studio_staff",
+			"kind": "weapon",
+			"name": "紫晶杖",
+			"image": "res://assets/weapons/studio_staff.webp",
+			"sha256": "065e9a473d59b12a7b7ea67ba64ae5a3912974296b150db5114d15b1cd00224e",
+			"bytes": 858,
+			"width": 15,
+			"height": 38,
+			"weapon": {
+				"pivot": [
+					7,
+					26
+				],
+				"action": "staff_cast",
+				"tracks": {
+					"staff_cast": {
+						"interp": "linear",
+						"keyframes": {
+							"0": {
+								"x": 38,
+								"y": 48,
+								"rot": 12,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"1": {
+								"x": 38,
+								"y": 45,
+								"rot": 21,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"2": {
+								"x": 38,
+								"y": 40,
+								"rot": 18,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"3": {
+								"x": 38,
+								"y": 33,
+								"rot": 16,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"4": {
+								"x": 37,
+								"y": 31,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"5": {
+								"x": 37,
+								"y": 30,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"6": {
+								"x": 37,
+								"y": 31,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"7": {
+								"x": 35,
+								"y": 32,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"8": {
+								"x": 40,
+								"y": 39,
+								"rot": 18,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"9": {
+								"x": 40,
+								"y": 45,
+								"rot": 45,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"10": {
+								"x": 40,
+								"y": 46,
+								"rot": 45,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"11": {
+								"x": 40,
+								"y": 43,
+								"rot": 45,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"12": {
+								"x": 39,
+								"y": 43,
+								"rot": 36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"13": {
+								"x": 34,
+								"y": 49,
+								"rot": 60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"14": {
+								"x": 38,
+								"y": 48,
+								"rot": 12,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"15": {
+								"x": 38,
+								"y": 48,
+								"rot": 12,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						},
+						"masks": {},
+						"bakedFrames": [
+							{
+								"x": 38,
+								"y": 48,
+								"rot": 12,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 45,
+								"rot": 21,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 40,
+								"rot": 18,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 33,
+								"rot": 16,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 37,
+								"y": 31,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 37,
+								"y": 30,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 37,
+								"y": 31,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 35,
+								"y": 32,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 39,
+								"rot": 18,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 45,
+								"rot": 45,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 46,
+								"rot": 45,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 43,
+								"rot": 45,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 39,
+								"y": 43,
+								"rot": 36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 34,
+								"y": 49,
+								"rot": 60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 48,
+								"rot": 12,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 48,
+								"rot": 12,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						]
+					}
+				},
+				"cue": {
+					"effect": "polksiezyc-ognia",
+					"sound": "spellpulse",
+					"frame": 9,
+					"soundFrame": 9,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
+				}
+			},
+			"source_file": "content/weapons/studio_staff.webp"
+		},
+		{
+			"id": "weapon_studio_bow",
+			"kind": "weapon",
+			"name": "金羽弓",
+			"image": "res://assets/weapons/studio_bow.webp",
+			"sha256": "ded049aed986b92043dbe19c27ff3c575eee218f231a46ac5a813df5556a4513",
+			"bytes": 482,
+			"width": 11,
+			"height": 32,
+			"weapon": {
+				"pivot": [
+					3,
+					16
+				],
+				"action": "bow_shoot",
+				"tracks": {
+					"bow_shoot": {
+						"interp": "linear",
+						"keyframes": {
+							"0": {
+								"x": 38,
+								"y": 48,
+								"rot": 25,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"1": {
+								"x": 43,
+								"y": 42,
+								"rot": 13,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"2": {
+								"x": 46,
+								"y": 38,
+								"rot": 3,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"3": {
+								"x": 46,
+								"y": 37,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"4": {
+								"x": 46,
+								"y": 37,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"5": {
+								"x": 46,
+								"y": 37,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"6": {
+								"x": 46,
+								"y": 37,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"7": {
+								"x": 46,
+								"y": 36,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"8": {
+								"x": 46,
+								"y": 36,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"9": {
+								"x": 46,
+								"y": 36,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"10": {
+								"x": 45,
+								"y": 38,
+								"rot": 6,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"11": {
+								"x": 42,
+								"y": 47,
+								"rot": 17,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"12": {
+								"x": 40,
+								"y": 48,
+								"rot": 22,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"13": {
+								"x": 38,
+								"y": 48,
+								"rot": 25,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"14": {
+								"x": 38,
+								"y": 49,
+								"rot": 25,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"15": {
+								"x": 38,
+								"y": 48,
+								"rot": 25,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						},
+						"masks": {},
+						"bakedFrames": [
+							{
+								"x": 38,
+								"y": 48,
+								"rot": 25,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 43,
+								"y": 42,
+								"rot": 13,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 38,
+								"rot": 3,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 37,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 37,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 37,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 37,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 36,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 36,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 36,
+								"rot": 0,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 45,
+								"y": 38,
+								"rot": 6,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 42,
+								"y": 47,
+								"rot": 17,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 48,
+								"rot": 22,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 48,
+								"rot": 25,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 49,
+								"rot": 25,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 48,
+								"rot": 25,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						]
+					}
+				},
+				"cue": {
+					"effect": "arrow-shot",
+					"sound": "longbow",
+					"frame": 8,
+					"soundFrame": 8,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
+				}
+			},
+			"source_file": "content/weapons/studio_bow.webp"
+		},
+		{
+			"id": "weapon_studio_saber",
+			"kind": "weapon",
+			"name": "冰弯刀",
+			"image": "res://assets/weapons/studio_saber.webp",
+			"sha256": "b27dffc9a8c38f34516d66ae8c98ab6d21b90da911c3b62149f531ea718c24db",
+			"bytes": 516,
+			"width": 9,
+			"height": 29,
+			"weapon": {
+				"pivot": [
+					5,
+					24
+				],
+				"action": "greatsword_cleave",
+				"tracks": {
+					"greatsword_cleave": {
+						"interp": "linear",
+						"keyframes": {
+							"0": {
+								"x": 26,
+								"y": 50,
+								"rot": -36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"1": {
+								"x": 28,
+								"y": 50,
+								"rot": -67,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"2": {
+								"x": 23,
+								"y": 48,
+								"rot": -100,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"3": {
+								"x": 22,
+								"y": 28,
+								"rot": -76,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"4": {
+								"x": 26,
+								"y": 23,
+								"rot": -50,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"5": {
+								"x": 30,
+								"y": 22,
+								"rot": -20,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"6": {
+								"x": 40,
+								"y": 28,
+								"rot": 24,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"7": {
+								"x": 45,
+								"y": 42,
+								"rot": 67,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"8": {
+								"x": 44,
+								"y": 48,
+								"rot": 106,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"9": {
+								"x": 42,
+								"y": 50,
+								"rot": 117,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"10": {
+								"x": 40,
+								"y": 51,
+								"rot": 120,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"11": {
+								"x": 37,
+								"y": 50,
+								"rot": 96,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"12": {
+								"x": 33,
+								"y": 50,
+								"rot": 58,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"13": {
+								"x": 30,
+								"y": 49,
+								"rot": 12,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"14": {
+								"x": 26,
+								"y": 50,
+								"rot": -36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"15": {
+								"x": 26,
+								"y": 50,
+								"rot": -36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						},
+						"masks": {},
+						"bakedFrames": [
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 28,
+								"y": 50,
+								"rot": -67,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 23,
+								"y": 48,
+								"rot": -100,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 22,
+								"y": 28,
+								"rot": -76,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 23,
+								"rot": -50,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 30,
+								"y": 22,
+								"rot": -20,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 28,
+								"rot": 24,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 45,
+								"y": 42,
+								"rot": 67,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 44,
+								"y": 48,
+								"rot": 106,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 42,
+								"y": 50,
+								"rot": 117,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 51,
+								"rot": 120,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 37,
+								"y": 50,
+								"rot": 96,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 33,
+								"y": 50,
+								"rot": 58,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 30,
+								"y": 49,
+								"rot": 12,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						]
+					}
+				},
+				"cue": {
+					"effect": "slash-saber",
+					"sound": "crescent",
+					"frame": 7,
+					"soundFrame": 5,
+					"volume": 80,
+					"scale": 100,
+					"x": 0,
+					"y": 0
+				}
+			},
+			"source_file": "content/weapons/studio_saber.webp"
+		},
+		{
+			"id": "weapon_studio_dagger",
+			"kind": "weapon",
+			"name": "绯匕首",
+			"image": "res://assets/weapons/studio_dagger.webp",
+			"sha256": "4820c13f32b857e7ca3a99d0703da3eb1f90fc28620fdf306872dae29a07816b",
+			"bytes": 324,
+			"width": 8,
+			"height": 19,
+			"weapon": {
+				"pivot": [
+					4,
+					16
+				],
+				"action": "sword_slash",
+				"tracks": {
+					"sword_slash": {
+						"interp": "linear",
+						"keyframes": {
+							"0": {
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"1": {
+								"x": 28,
+								"y": 48,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"2": {
+								"x": 24,
+								"y": 38,
+								"rot": -33,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"3": {
+								"x": 20,
+								"y": 34,
+								"rot": -60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"4": {
+								"x": 20,
+								"y": 32,
+								"rot": -75,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"5": {
+								"x": 20,
+								"y": 32,
+								"rot": -82,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"6": {
+								"x": 22,
+								"y": 38,
+								"rot": -26,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"7": {
+								"x": 38,
+								"y": 46,
+								"rot": 32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"8": {
+								"x": 50,
+								"y": 40,
+								"rot": 91,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"9": {
+								"x": 48,
+								"y": 38,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"10": {
+								"x": 46,
+								"y": 36,
+								"rot": 60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"11": {
+								"x": 44,
+								"y": 40,
+								"rot": 52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"12": {
+								"x": 40,
+								"y": 46,
+								"rot": 42,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"13": {
+								"x": 36,
+								"y": 48,
+								"rot": 36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"14": {
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							"15": {
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						},
+						"masks": {},
+						"bakedFrames": [
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 28,
+								"y": 48,
+								"rot": 8,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 24,
+								"y": 38,
+								"rot": -33,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 20,
+								"y": 34,
+								"rot": -60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 20,
+								"y": 32,
+								"rot": -75,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 20,
+								"y": 32,
+								"rot": -82,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 22,
+								"y": 38,
+								"rot": -26,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 38,
+								"y": 46,
+								"rot": 32,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 50,
+								"y": 40,
+								"rot": 91,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 48,
+								"y": 38,
+								"rot": 78,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 46,
+								"y": 36,
+								"rot": 60,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 44,
+								"y": 40,
+								"rot": 52,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 40,
+								"y": 46,
+								"rot": 42,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 36,
+								"y": 48,
+								"rot": 36,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							},
+							{
+								"x": 26,
+								"y": 50,
+								"rot": -28,
+								"scale": 1,
+								"flipX": false,
+								"flipY": false,
+								"zOrder": "front",
+								"visible": true
+							}
+						]
+					}
+				},
+				"cue": {
+					"effect": "slash-dagger",
+					"sound": "knifecut",
+					"frame": 8,
+					"soundFrame": 8,
+					"volume": 80,
+					"scale": 75,
+					"x": 0,
+					"y": 0
+				}
+			},
+			"source_file": "content/weapons/studio_dagger.webp"
 		}
 	]
 }

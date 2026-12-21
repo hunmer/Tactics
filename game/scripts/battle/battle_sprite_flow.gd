@@ -41,6 +41,7 @@ func spawn(u: Dictionary, auto_mount := true) -> void:
 	if not studio_frame.is_empty():
 		us.set_studio_frame(studio_frame)
 	_board.add_child(us)
+	us.weapon_chapter = _chapter
 	us.setup(u, _board, Callable(_renderer, "visual_top_level"))
 	us.stair_profiles = _renderer.stair_profiles
 	_unit_sprites[u.id] = us

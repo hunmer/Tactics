@@ -218,9 +218,13 @@ func run_strike(strike_event: Dictionary) -> void:
 		finish_event()
 		return
 
-	phase_started.emit(PHASE_STRIKE, strike_event)
 	if attacker != null:
 		attacker.set_pose(CharacterSheet.POSE_ATTACK)
+	var strike_phase := strike_event
+	if attacker != null and attacker.has_weapon_audio():
+		strike_phase = strike_event.duplicate()
+		strike_phase[&"weapon_audio"] = true
+	phase_started.emit(PHASE_STRIKE, strike_phase)
 	if not strike_event.has(&"area_world") or not strike_event.has(&"pixel_fx"):
 		_spawn_template(strike_event, attacker_id, target_id)
 	_camera_push(attacker, target, strike_seconds, bool(strike_event.get(&"weakness", false)))

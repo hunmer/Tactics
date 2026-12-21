@@ -96,6 +96,8 @@ func play_strike(event: Dictionary) -> void:
 			slot = "attack"
 	if not slot.is_empty():
 		_play_voice(_action_voice, _voice_id(attacker), slot)
+	if event.get(&"weapon_audio", false):
+		return
 	var anim := String(event.get(&"anim", &"slash"))
 	var cue := StringName()
 	if anim == "projectile:arrow":

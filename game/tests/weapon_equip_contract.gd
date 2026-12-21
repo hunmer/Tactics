@@ -63,6 +63,9 @@ func _run() -> void:
 		sprite.set_pose(&"attack")
 		for i in 16:
 			sprite.set_attack_frame(i)
+			if i == sprite.attack_impact():
+				_check(sprite._held._fx != null and sprite._held._fx.visible and sprite._held._fx.frame == 2, "命中特效 " + id)
+				_check(sprite._held._audio != null and sprite._held._audio.stream != null, "出手音效 " + id)
 			var expected := Sheet.Outfits.frame(Sheet.look_for_unit(unit), spec.action, i)
 			_check(actor.texture == expected and expected.get_image().get_used_rect().has_area(), "%s frame %d" % [prof.id, i])
 			_check(not actor.flip_h and not layer.flip_h, "right-facing attack")
@@ -75,6 +78,35 @@ func _run() -> void:
 		sprite.free()
 		_check(not map_sprite.portrait.has_node("HeldWeapon"), "%s after stage" % prof.id)
 		map_sprite.free()
+	# 原外观切到 Studio 素材，保留装备类型和数值。直接跨过音效帧。
+	var snapshot: Dictionary = chapter.user_assets.duplicate(true)
+	var test_chapter := chapter.duplicate()
+	test_chapter.user_assets = snapshot
+	var weapon: Dictionary = snapshot.weapon_iron_sword.weapon
+	var unit := {"weapon": {"type": "sword"}}
+	var count := 0
+	for key: String in snapshot:
+		if not key.begins_with("weapon_studio_"):
+			continue
+		count += 1
+		weapon.appearance = key.trim_prefix("weapon_")
+		var data := Visual.resolve(unit, test_chapter)
+		_check(data.get("id") == weapon.appearance, "实战外观 " + key)
+		if data.is_empty():
+			continue
+		var actor := Sprite3D.new()
+		root.add_child(actor)
+		actor.texture = ImageTexture.create_from_image(Image.create(64, 64, false, Image.FORMAT_RGBA8))
+		var held := Visual.new()
+		held.setup(data, actor)
+		held.sync(actor, &"attack", 0)
+		held.sync(actor, &"attack", held.impact + 1)
+		_check(held._fx != null and held._fx.visible and held._fx.frame == 3, "特效帧 " + key)
+		_check(held._audio != null and held._audio.stream != null and held._audio.bus == &"Effects", "音效帧 " + key)
+		held.sync(actor, &"idle", 0)
+		_check(held._fx != null and not held._fx.visible, "收招清理 " + key)
+		actor.free()
+	_check(count == 9, "Studio 武器数量")
 	board.free()
 	camera.free()
 	print("weapon_equip checks failed: ", failures)

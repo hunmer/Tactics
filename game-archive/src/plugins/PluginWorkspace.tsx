@@ -38,7 +38,16 @@ export function PluginWorkspace({ project, pluginId, mapId, onExit, onExitTo, re
 
   // 外部插件：同站契约 iframe；入口校验失败 → 不可用态（不渲染 iframe）。
   if (descriptor !== null && descriptor.kind === "external") {
-    const src = iframeSrc(descriptor.id, project.id)
+    let src = iframeSrc(descriptor.id, project.id)
+    if (src && descriptor.id === "outfit-preview") {
+      const params = new URLSearchParams(window.location.hash.slice(1))
+      const selection = new URLSearchParams()
+      for (const key of ["actor", "motion"]) {
+        const value = params.get(key)
+        if (value && /^[a-z0-9_]+$/.test(value)) selection.set(key, value)
+      }
+      if (selection.size) src += "#" + selection
+    }
     if (src !== null) {
       return (
         <div className="flex min-h-0 flex-1 flex-col">

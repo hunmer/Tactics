@@ -1012,84 +1012,84 @@
       "bytes": 589472
     },
     {
-      "path": "characters/story_cast/ash_berserker.webp",
-      "sha256": "224563bbbd867ac2f066773fc1aab068cd23ae906ce01f6ea7cae15f639ce300",
-      "bytes": 170312
+      "path": "characters/outfit_sheets/ash_berserker.webp",
+      "sha256": "e68dd50fbad8ca5e05444e1be060b101309b356bdbb3beaf6e6b97aedd1bdcc8",
+      "bytes": 159094
     },
     {
-      "path": "characters/story_cast/best_friend.webp",
-      "sha256": "2fb1d1325d47135c40e0e95fcd4ec5b4725670f74d6d8c079e6807a5f8d728b8",
-      "bytes": 222806
+      "path": "characters/outfit_sheets/best_friend.webp",
+      "sha256": "9142d06fa48db7b932431c028a794894a905809c09f306a5dcee3e5ca03b2e3a",
+      "bytes": 222472
     },
     {
-      "path": "characters/story_cast/elf_companion.webp",
-      "sha256": "ae405bf4ad1f6965616bc864b18a242a93089927995585b152ac2423c4740b3e",
-      "bytes": 224278
+      "path": "characters/outfit_sheets/elf_companion.webp",
+      "sha256": "bf60be2d758ddf8a8fccf84f62b3fde8843046697290af5d278f545ef2a32736",
+      "bytes": 215578
     },
     {
-      "path": "characters/story_cast/emperor.webp",
-      "sha256": "a1f9d844539c81458823d52cf8fa1dcc770e19aabf216e3a420669827e65989e",
-      "bytes": 228284
+      "path": "characters/outfit_sheets/emperor.webp",
+      "sha256": "baa67cb8864b7091fb0467ef48ca6f4436a7c449b670512e6a97e4a4212f381c",
+      "bytes": 191772
     },
     {
-      "path": "characters/story_cast/hero.webp",
-      "sha256": "067126f46f53b77fe116e57bfe3a12293a5b0df090aa1359295d3299bda0ca90",
-      "bytes": 159422
+      "path": "characters/outfit_sheets/hero.webp",
+      "sha256": "16c6139cd71727108cde692cebba18fa30ff8d7350a1399da8d70bd7c79653fa",
+      "bytes": 157174
     },
     {
-      "path": "characters/story_cast/hero_brother.webp",
-      "sha256": "d16c73252b270bca2e9071d7990068e5b4e5e9797caa1ca85af8b379f20aa561",
-      "bytes": 221852
+      "path": "characters/outfit_sheets/hero_brother.webp",
+      "sha256": "7efdf0859bf953ca2d532b08f6f0bb28721c5872b1c35221051d80b5111897dc",
+      "bytes": 216664
     },
     {
-      "path": "characters/story_cast/hierarch.webp",
-      "sha256": "5afb707219ebdb264e058021d9255c43d8a412e171210780b984766c8ee59ada",
-      "bytes": 203382
+      "path": "characters/outfit_sheets/hierarch.webp",
+      "sha256": "957fc1a5a549722466f427a76e9d951cf141bf73e9836104954aac1972a32199",
+      "bytes": 202270
     },
     {
-      "path": "characters/story_cast/imperial_friend.webp",
-      "sha256": "38460e62ce70d0b5c4f14c4d0c13b4562468211129858d287c8f6ba4e47ce898",
-      "bytes": 180300
+      "path": "characters/outfit_sheets/imperial_friend.webp",
+      "sha256": "4ffea1e1555c6b6dc3d53298faf3d07345d59cb98688c83d96a759348294fdd4",
+      "bytes": 175326
     },
     {
-      "path": "characters/story_cast/knight_officer.webp",
-      "sha256": "7e0ba91c2050f1153af8b989ae7047cfb79a7753c1602456bdfe5475b829fec6",
-      "bytes": 179212
+      "path": "characters/outfit_sheets/knight_officer.webp",
+      "sha256": "dfd33015a10e340c05661a7901e098cfd3f455ed749c4fcfadd205665ddf7ad5",
+      "bytes": 176148
     },
     {
-      "path": "characters/story_cast/mercenary.webp",
-      "sha256": "d81cd3e3d53074506f2af0939c7da785fc7bf6e2d0a5c54302c0c4ed2de6cc15",
-      "bytes": 178670
+      "path": "characters/outfit_sheets/mercenary.webp",
+      "sha256": "0c1116c932f55599d691366d84c00cb54ee27aa59c4988d5d5ef597143286895",
+      "bytes": 164994
     },
     {
-      "path": "characters/story_cast/mystery_merchant.webp",
-      "sha256": "01e45408aeb57157599142654c71659d2b3455ea7c26393f4852ee60179550cd",
-      "bytes": 109840
+      "path": "characters/outfit_sheets/mystery_merchant.webp",
+      "sha256": "703741979356e5bb605dd6244dac9a7c8bc476c9839392e1d46be4f0754fac06",
+      "bytes": 199782
     },
     {
-      "path": "characters/story_cast/pegasus.webp",
-      "sha256": "974b3d03f92831ea19549d2dd983d24a18585ecbe849ff0da9c9d402c786b139",
-      "bytes": 241392
+      "path": "characters/outfit_sheets/pegasus.webp",
+      "sha256": "fc3e0031e850fe250615f81ab6bbcafb8a44c2cf9fa6325fff1a301fb094d1db",
+      "bytes": 226820
     },
     {
-      "path": "characters/story_cast/priest.webp",
-      "sha256": "5ac06953ee25a2e07bdfafcd2982b6a2d15520c23e025450996e760ae7d9bfe6",
-      "bytes": 214288
+      "path": "characters/outfit_sheets/priest.webp",
+      "sha256": "974be60465dcfaded84fc3596bb80fee3c740a9aa307c565ba70422ab8489c78",
+      "bytes": 206474
     },
     {
-      "path": "characters/story_cast/thief.webp",
-      "sha256": "29d4ad298aa3b9cbf0da792f6803a515b4b408d43af497d4ca462476d48b8b3f",
-      "bytes": 179234
+      "path": "characters/outfit_sheets/thief.webp",
+      "sha256": "f6c6b7e20db73277576c51f343a65fa54209bdb2fe6cc5462ff4e2b6f46e04ed",
+      "bytes": 182956
     },
     {
-      "path": "characters/story_cast/veteran_shieldbearer.webp",
-      "sha256": "0f3d6807d8b16b70a2ddba29ac110a938d6a0f1cb2a328ee51c74e0fcbb910d3",
-      "bytes": 208978
+      "path": "characters/outfit_sheets/veteran_shieldbearer.webp",
+      "sha256": "5e50f4f53efa5dea2729709e86cb1fe8d6eaca7f1ad03fa99a6f9d62d49922d3",
+      "bytes": 207054
     },
     {
-      "path": "characters/story_cast/young_crusader.webp",
-      "sha256": "3e483871c93e1305b73891c9b8bae947efc41622b8266de6613fc0154ca4b65c",
-      "bytes": 231508
+      "path": "characters/outfit_sheets/young_crusader.webp",
+      "sha256": "d5cbaa91f9839dc7a6026175307d6e0e9e706cbb5a96136a40579e0aba255a58",
+      "bytes": 224398
     },
     {
       "path": "characters/turnarounds/ash_berserker.webp",
@@ -3462,184 +3462,324 @@
       "bytes": 9983
     },
     {
-      "path": "backgrounds/dialogue/bg_ch00_ash_ruins.webp",
-      "sha256": "9291b58c21721decd8f9af7aaf192ac0671540581781beeba40858c43808ee56",
-      "bytes": 600944
+      "path": "backgrounds/dialogue/bg_ch00_pure_white_altar.webp",
+      "sha256": "55d0c2bb3ba5a4f77eb40f5b60642a10a33c8117b3e091c21dd5a8d5321b89d3",
+      "bytes": 169192
     },
     {
-      "path": "backgrounds/dialogue/bg_ch00_white_altar.webp",
-      "sha256": "b1a457bb3e498d59e7943f2893ba925d5a550b2e5799f29b156b968c56940364",
-      "bytes": 686746
+      "path": "backgrounds/dialogue/bg_ch00_ash_sea_edge.webp",
+      "sha256": "6d8e41e0bafff9c34a81ade4bcd3773a0af3c0cc7d474f21980ceca359c3bc7d",
+      "bytes": 149522
     },
     {
       "path": "backgrounds/dialogue/bg_ch01_border_watchtower.webp",
-      "sha256": "67254d1617fe105380e37bdb14f0ac5256bd6b08dca3c9dcb81959f085de2612",
-      "bytes": 495346
+      "sha256": "c22dd71dee21de5960afef60d5341462b3978d0cfaeb7b80a47987fb71c9f5da",
+      "bytes": 111258
     },
     {
       "path": "backgrounds/dialogue/bg_ch01_silver_tear_ford.webp",
-      "sha256": "f67cbedcdbf511535e26534ecf899f0abbe59ef7c9287733dcc78d6dc0ef61d2",
-      "bytes": 640392
+      "sha256": "ab538e932439290923fb0f91496821a24dcc501744ed76752cdbca1310c53eca",
+      "bytes": 145236
     },
     {
-      "path": "backgrounds/dialogue/bg_ch02_council_hall.webp",
-      "sha256": "c1128c265dea561f1d0987c08f93634f7a0da329d74418f2a131030a51deb82f",
-      "bytes": 651192
+      "path": "backgrounds/dialogue/bg_ch01_river_bank_ember.webp",
+      "sha256": "3266ad837a8d423943e054f6c875e8e129b24fed82daca17effc58560a46274e",
+      "bytes": 184616
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch02_greystone_hall.webp",
+      "sha256": "793f4188f3544dca69f6931e5494c304aa45e37f35e41a370f33aa28e437e3d0",
+      "bytes": 148170
     },
     {
       "path": "backgrounds/dialogue/bg_ch02_refugee_stables.webp",
-      "sha256": "e9ac005e98d2b7899f2a62397785111658d4dc03d0111868f48d470ec8b5c884",
-      "bytes": 771678
+      "sha256": "2c22d4961511b272caa23e8f4ed18b2e3ca5bacbfb5aaa0188a33e10d7af2c58",
+      "bytes": 156632
     },
     {
-      "path": "backgrounds/dialogue/bg_ch02_trade_pass.webp",
-      "sha256": "7013288320724c6c621fef8aa6388344425798f491071066ef9e4b5307340a03",
-      "bytes": 625076
+      "path": "backgrounds/dialogue/bg_ch02_trade_road_pass.webp",
+      "sha256": "510fd7c6e71cd055882d03994ab070c9387ed4a74fdd8190b68f573e29fd6169",
+      "bytes": 185966
     },
     {
-      "path": "backgrounds/dialogue/bg_ch03_pinewind_village.webp",
-      "sha256": "50b6dc71d7295a495bfde9a201f3ca6e46678d9f4436972f5a7f74fc38b656ca",
-      "bytes": 803910
+      "path": "backgrounds/dialogue/bg_ch02_trade_road_clearing.webp",
+      "sha256": "4f9d62316f639125fe29e10a906e260d5eff0b348e6aa9a7df5f70d0b9221e6c",
+      "bytes": 190604
     },
     {
-      "path": "backgrounds/dialogue/bg_ch04_forest_stream.webp",
-      "sha256": "414e1f5ad5b2beb6a6b5a6d1744b4e5e5ef0da18aed54793a8587c683612032d",
-      "bytes": 690466
+      "path": "backgrounds/dialogue/bg_ch03_cangji_foothill.webp",
+      "sha256": "3535a2f89a5edda70c5fbfd0c9626b0da46844ecd21122c12e894192f7809a3d",
+      "bytes": 177204
     },
     {
-      "path": "backgrounds/dialogue/bg_ch04_slave_camp_altar.webp",
-      "sha256": "4443c7a015b75565f55368ce389aaf9ccfa62f0bdcf60567f5c07ee7fac8fde8",
-      "bytes": 618998
+      "path": "backgrounds/dialogue/bg_ch03_pinewind_square.webp",
+      "sha256": "dfaaa28cd1401e3c6fdc6f57752a4113a2703e7c85d0a996428a49c02974d3e3",
+      "bytes": 167024
     },
     {
-      "path": "backgrounds/dialogue/bg_ch05_blue_lantern_post.webp",
-      "sha256": "59118c1a81ff8bac94d4eaa2ae66b471cbed9bedb71126a9bcc743e3f3dbcc4e",
-      "bytes": 530234
+      "path": "backgrounds/dialogue/bg_ch03_pinewind_gate.webp",
+      "sha256": "2ab838b14bee6f2c5ec10222a8071d048a584a9bb6e4f277610f1e5675eccfd5",
+      "bytes": 182180
     },
     {
-      "path": "backgrounds/dialogue/bg_ch05_riverbank_night.webp",
-      "sha256": "31e550705b80adf42a263a7c243d37932680b154148a590e92ccaa54722a5c79",
-      "bytes": 511368
+      "path": "backgrounds/dialogue/bg_ch04_elf_camp_altar.webp",
+      "sha256": "57dab03670828fa6ad8b34dcb56368385e89fec1c9ae3f87fd693c5fac654410",
+      "bytes": 154074
     },
     {
-      "path": "backgrounds/dialogue/bg_ch05_windswept_valley.webp",
-      "sha256": "580892c112119c7b6364b88b60543b4e8ff9fdcd9fc5f7410dd9b74216b323d4",
-      "bytes": 636162
+      "path": "backgrounds/dialogue/bg_ch04_elf_camp_cages.webp",
+      "sha256": "14d6cf18e42bc94653db7cf81862b6142d7301e3942aa94a363ee1b18722e28b",
+      "bytes": 141048
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch04_forest_brook_night.webp",
+      "sha256": "bc8e0723403e5e01251e0af6c3e2c63a1f444952719b6babe880dad702adbdd9",
+      "bytes": 146162
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch05_eroded_valley_sunset.webp",
+      "sha256": "6a4ce8cf99b2f3d7d19c7598d0deadc0cf9e43fa789ad7ee83d76058425bb8fd",
+      "bytes": 144238
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch05_ruined_post_lantern.webp",
+      "sha256": "73253e998cd075ad95449ed135466548c55fc3428cb85a96fa8da39a10eba0c8",
+      "bytes": 149512
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch05_riverbank_woods_night.webp",
+      "sha256": "fcd48ba964625b4bed25a5210ff2cdc86f61e19a547e7343a052093d604156c7",
+      "bytes": 122026
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch06_fortress_ext_night.webp",
+      "sha256": "cefd37bb724e1585e4fcbe3cd051d299ffc2fd25128e477c88c90887a38f6683",
+      "bytes": 91796
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch06_fortress_courtyard.webp",
+      "sha256": "3573f24bb826bda85cb9c349beda36e617a4908f0d17e147ea34252632b968b2",
+      "bytes": 162168
     },
     {
       "path": "backgrounds/dialogue/bg_ch06_fortress_vault.webp",
-      "sha256": "f4e91552c24ff5f832330da296aeea71036a2345e024bcb15480ed64760d265e",
-      "bytes": 536604
+      "sha256": "46ad8859aba4a801450c3ccb316d67ae73eb944e59d57e3e02daa98a14b402f4",
+      "bytes": 116524
     },
     {
-      "path": "backgrounds/dialogue/bg_ch06_valley_fortress_ext.webp",
-      "sha256": "33c0e518d66698d7097220f1b6c1fc2a5052d7fbbd6a6c1342356f5f3cf21da5",
-      "bytes": 618980
+      "path": "backgrounds/dialogue/bg_ch06_fortress_hall.webp",
+      "sha256": "c9cf36d096294d0c182bf1f74a8b0d34a93ef8e9c1d216b5c6bb06b1349f5134",
+      "bytes": 124016
     },
     {
-      "path": "backgrounds/dialogue/bg_ch07_fortress_courtyard.webp",
-      "sha256": "b1dc411156dfe72fe6c71e29bb038a170b11b2bd823fa52d5d4344f8f1f5c74f",
-      "bytes": 594642
+      "path": "backgrounds/dialogue/bg_ch07_fortress_wall_rain.webp",
+      "sha256": "f605cb40dae85e521d409b4a2ab5cecc2dca9652e2d14405b64f25672e7f51d5",
+      "bytes": 138670
     },
     {
-      "path": "backgrounds/dialogue/bg_ch08_campfire_hill.webp",
-      "sha256": "72bdffa48f9d82e55f0bd3b35391fbd60f0765a5f3792bb12dfa10ee18ad4ed1",
-      "bytes": 422438
+      "path": "backgrounds/dialogue/bg_ch07_fortress_gate_mud.webp",
+      "sha256": "dcbd7a384afeb750c2dcc1eb54f57263e4a20d48c522cc68bb55b87fbe5656bc",
+      "bytes": 145400
     },
     {
-      "path": "backgrounds/dialogue/bg_ch09_altar_stele_ruins.webp",
-      "sha256": "3cf2fe1ff5e9600fd824bf2501d09d923193be37e99297815f01656d96d11636",
-      "bytes": 750680
+      "path": "backgrounds/dialogue/bg_ch07_inner_steps_rain.webp",
+      "sha256": "4ccc8599fdaed0dfde9ba312efcafb62c04733b7c3c6f61358c9742ceb7bec59",
+      "bytes": 152434
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch08_shattered_moon_camp.webp",
+      "sha256": "91809df36501c70e5384aa0a952983553a0a60316343c12f102303abbc4c82b7",
+      "bytes": 136230
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch08_ruined_wall_moon.webp",
+      "sha256": "9b675c855ac3043b7d05c336f6ab2bb087d8d17fb97858862f7d7e27405278a3",
+      "bytes": 111396
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch08_camp_rocky_slope.webp",
+      "sha256": "e64c59e44e87be1b25282c0aa57e49101035c649e9d3cac85b90ca6eae705e7d",
+      "bytes": 116940
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch08_medical_tent_night.webp",
+      "sha256": "f780f038150f1facb092d16a2cc6d73600496915e32113686e92f226bccb2b9c",
+      "bytes": 122400
     },
     {
       "path": "backgrounds/dialogue/bg_ch09_petrified_village.webp",
-      "sha256": "02c39a479f313e8e0d4e383885d84cb5a455eba73fea9eaf8178590808570c11",
-      "bytes": 863604
+      "sha256": "ab88db9e97ed52fa5aa95796b395460f193b9508ea1ac5d48c46bc458226642a",
+      "bytes": 158466
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch09_altar_ruins_stele.webp",
+      "sha256": "b6194b76c06286d52c174ca7e6e8c8c3a4f84e9ca8d9115e56aa4d3ea15552f7",
+      "bytes": 130306
     },
     {
       "path": "backgrounds/dialogue/bg_ch10_blackpine_camp.webp",
-      "sha256": "cbe75273871e3a8544f5b94eea7631021b7cb08aab2bc324bbc70dd275a04e68",
-      "bytes": 563912
+      "sha256": "ee0185e57fb43165cb61812b2485c5d34be82068a50491eb41748f66ac8641d6",
+      "bytes": 132346
     },
     {
-      "path": "backgrounds/dialogue/bg_ch10_canyon_ambush.webp",
-      "sha256": "24db9658f726fe637f80725cee9f0ee8eda7269425d415e5772073e3eca53915",
-      "bytes": 559864
+      "path": "backgrounds/dialogue/bg_ch10_gorge_distant_fire.webp",
+      "sha256": "2c3a1a6509935f3dea0bff146f00d91a77860fc634799d405099879a954b7697",
+      "bytes": 115060
     },
     {
-      "path": "backgrounds/dialogue/bg_ch11_cangji_rift.webp",
-      "sha256": "72ffee9a643ac3f427dc135657bb3e75cae21d5a5ae7025844e139fcf50a0efd",
-      "bytes": 619032
+      "path": "backgrounds/dialogue/bg_ch10_gorge_road_fire.webp",
+      "sha256": "75b8b19b94b5b4ab8b8d7b10f521ec8792050f7803dd4cc4441072160fe693a9",
+      "bytes": 183708
     },
     {
-      "path": "backgrounds/dialogue/bg_ch12_farewell_cliff.webp",
-      "sha256": "9fc5bd3257e58bb844715c4500ecef73af4d8ec5704d4ef1a1a9ca421818cfe3",
-      "bytes": 342816
+      "path": "backgrounds/dialogue/bg_ch10_gorge_north_charred.webp",
+      "sha256": "e340c8ca14f802ea32c55b686200fa3dd18508adb1b4c05a151de4ffb16df89f",
+      "bytes": 145798
     },
     {
-      "path": "backgrounds/dialogue/bg_ch12a_highland_camp.webp",
-      "sha256": "db558441cef4205ad74a9e6f2bdcbac250f6291138d5c3fe9e8fffe6f1327c6a",
-      "bytes": 700294
+      "path": "backgrounds/dialogue/bg_ch11_cangji_main_pass.webp",
+      "sha256": "c029061f4e9e3bb2c9fb65f046d43539e932f1441a6f55366862b16bd0006457",
+      "bytes": 156682
     },
     {
-      "path": "backgrounds/dialogue/bg_ch12b_outpost_camp.webp",
-      "sha256": "547e704c285cd510198d8ded0d6faf77d408a93488267d525c5323a8df2d591e",
-      "bytes": 645346
+      "path": "backgrounds/dialogue/bg_ch11_west_ridge_white_beam.webp",
+      "sha256": "a6dbb4c026c6e62729c24fa2a70189cccefe9c182d378c3260fcf9737a9be5a6",
+      "bytes": 133996
     },
     {
-      "path": "backgrounds/dialogue/bg_ch13_first_era_ruins.webp",
-      "sha256": "6b92bc4bff180dac24a0fc44f3605418485ec64cf4e37bf9d60eb29541b520ab",
-      "bytes": 864794
+      "path": "backgrounds/dialogue/bg_ch11_east_rift_blood_sunset.webp",
+      "sha256": "6ce4e335674a13b79702a7919a689c1fc264e6ab84f0b6c2a5d3492be0dbf494",
+      "bytes": 128796
     },
     {
-      "path": "backgrounds/dialogue/bg_ch13a_snow_camp.webp",
-      "sha256": "8d467c38120544597bac40e2bd6907a17ad8f6c52ecccd6451eb00a41f5a39fa",
-      "bytes": 520630
+      "path": "backgrounds/dialogue/bg_ch12a_east_camp_beam.webp",
+      "sha256": "9817238046bd29c459abda754024b031ddd7d9b7f479fcd23df65fe0aaf2eaf9",
+      "bytes": 111814
     },
     {
-      "path": "backgrounds/dialogue/bg_ch14a_sacred_grove.webp",
-      "sha256": "631855bcf2bd5ed94dd4018b3e332a6e03905cb931de1c297f552b56dd9760f1",
-      "bytes": 999538
+      "path": "backgrounds/dialogue/bg_ch12a_east_camp_dusk.webp",
+      "sha256": "a7659b7688d0acbfd6fd6fd21212f787e966efb865d0475dc93d2a5256de4d07",
+      "bytes": 129448
     },
     {
-      "path": "backgrounds/dialogue/bg_ch14b_iron_bastion_ext.webp",
-      "sha256": "8529ff62010175929226f5d14c35cecadbd17a8339e825ce85f8b21be9ce9393",
-      "bytes": 652228
+      "path": "backgrounds/dialogue/bg_ch12a_cliff_first_snow.webp",
+      "sha256": "7d44d56f5f448466160db3568f4608769d738931dae0b4e1e11ac9369af01ba0",
+      "bytes": 126454
     },
     {
-      "path": "backgrounds/dialogue/bg_ch14b_iron_gate_wall.webp",
-      "sha256": "f58c7701f25f2ae67b3a92ad2223cf6da429280641c66a5ead4203bb6288c838",
-      "bytes": 718472
+      "path": "backgrounds/dialogue/bg_ch12b_outpost_dust.webp",
+      "sha256": "1c07a2d061c45bbb2c36fecdc7476fc7f7694ece51dbe8ec98ab9b5dc0d5706a",
+      "bytes": 159112
     },
     {
-      "path": "backgrounds/dialogue/bg_ch15a_elsa_ruins_steps.webp",
-      "sha256": "afa28b83bb498489377b68d46830dc3250062fe1a78369941fbd79f1d93dc6c2",
-      "bytes": 899780
+      "path": "backgrounds/dialogue/bg_ch12b_command_tent.webp",
+      "sha256": "1edd973e34fc8f14e8c233aa4e07f8334fd25f7cfe67d73e65d8baf81a72a7df",
+      "bytes": 178332
     },
     {
-      "path": "backgrounds/dialogue/bg_ch15a_white_cathedral.webp",
-      "sha256": "7b57431706def040d0bd45df59297e7385eaae17ce3258cb88593c7e5bdf0de2",
-      "bytes": 649210
+      "path": "backgrounds/dialogue/bg_ch12b_rocky_slope_ash_night.webp",
+      "sha256": "0975dd0ad1919c25827e9cc078c35e5727c0b5ab34c717cb2a274e5c425094e3",
+      "bytes": 171722
     },
     {
-      "path": "backgrounds/dialogue/bg_ch15b_ash_snow_road.webp",
-      "sha256": "5d787c0200ba2857916cf32f10dc4ec523078d513bf3d3bd8962ce44c987aa91",
-      "bytes": 681076
+      "path": "backgrounds/dialogue/bg_ch13a_north_camp_dawn.webp",
+      "sha256": "7f552e2b5be2a7bfc03259ee64259618a40f0bb24e4e7d469d970bfc82388f6d",
+      "bytes": 152918
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch13a_ancient_stele_blizzard.webp",
+      "sha256": "dab12804bec6b213d345fee743ea8d0852b5d1e4d0d27e961d0e5d1edc8373c3",
+      "bytes": 172752
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch13a_grove_outer_camp.webp",
+      "sha256": "3ae44fbffc095a7e5619f7fe1003ccf56de274c3186660ff204e5a08ed53726a",
+      "bytes": 164640
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch13b_valley_leaflets.webp",
+      "sha256": "06338e99b3c7ad0596ad3bdd11a02701395214590db7033d69d65e2a19863db2",
+      "bytes": 170750
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch13b_academy_ruins_ash.webp",
+      "sha256": "b5efa0953e0c780de276aaf24b5a5ef530f6fa8fa0517180a508793c1a2e35dc",
+      "bytes": 130284
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch13b_outpost_dusk.webp",
+      "sha256": "fa1384a2061248c87bc5cac0a9ed4149b63d20e3224fc3569155165ddce85319",
+      "bytes": 128676
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch14a_sacred_grove_stele.webp",
+      "sha256": "c7e24fbe60fcf4a00e5efafe59f6e55be433beadc7bb10dd99663cfd21ac9940",
+      "bytes": 214728
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch14a_sacred_grove_dust.webp",
+      "sha256": "a6d5a511b9497a0397b3ad9f16d3bf91333a82a6017bd1c627ffc36ad7e75b66",
+      "bytes": 193960
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch14b_blackiron_highland.webp",
+      "sha256": "3cffb50308a145c799fd90f3a7e7647112809e269e51a8ae6e2b1df745375fad",
+      "bytes": 130208
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch14b_blackiron_gate.webp",
+      "sha256": "497a5fd22e24373269db321b97867ccc25fd1cf38507cdf0b875eb8e39d6787a",
+      "bytes": 149156
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch14b_blackiron_north_wall.webp",
+      "sha256": "58184b38850f28622c7d9d6443274e0f1ff4839f9f52d48b99ec34a898044f7f",
+      "bytes": 139708
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch15a_elsath_ruins.webp",
+      "sha256": "e4e57a5417c783d8f10537de4e3fa2f660b1e44caa3ad98c4e470cfb9d12f482",
+      "bytes": 168982
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch15a_elsath_stairs.webp",
+      "sha256": "27b5d1ee25067eeb642068bdd34ab022df0749221c0cba3fc76264315bf71c14",
+      "bytes": 157576
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch15a_elsath_hall_altar.webp",
+      "sha256": "05a7e1dfb7e76cf761022c98157189d6e1caf7dd8cb3ce9917ed85690458bbba",
+      "bytes": 262320
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch15b_iron_ash_road.webp",
+      "sha256": "ea7c6f0f7092a7b5f2804d1e170832d38bba6d2d16e502badd7aab739a4160a9",
+      "bytes": 154068
     },
     {
       "path": "backgrounds/dialogue/bg_ch15b_world_tree_roots.webp",
-      "sha256": "bc1553eac375364a27a7ca24fe52bcdc9254be56dd3f451c9cd95d225bad822b",
-      "bytes": 623802
+      "sha256": "9dbf0f11c41b2505d4fc6bf1f431e9fe4e28fcb396e29a3490fe4ed178a0cbbd",
+      "bytes": 154510
     },
     {
-      "path": "backgrounds/dialogue/bg_ch16_nameless_stele.webp",
-      "sha256": "1a0c5c2d9b1da9f1519dd81e9b01d568f333092039463650d0fb16bace95e794",
-      "bytes": 414472
+      "path": "backgrounds/dialogue/bg_ch16_end1_ash_wasteland.webp",
+      "sha256": "96e9167a28cfe76d23587ab5cfe7f858fc313b277295e0e3725f94bbeb619762",
+      "bytes": 116022
     },
     {
-      "path": "backgrounds/dialogue/bg_ch16_new_throne_hall.webp",
-      "sha256": "fbdd9cdda125be13e0e3f60b677f38ef29369b175f2e12d21f2795f5d4fb7ff3",
-      "bytes": 578138
+      "path": "backgrounds/dialogue/bg_ch16_end2_snow_hill_stele.webp",
+      "sha256": "5e84308bc3c47b219d8b178b5be4493a3ecf742f9dbe404417930e8cf919ac27",
+      "bytes": 184070
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch16_end3_river_ford_calm.webp",
+      "sha256": "c18431d7f3a2ce6a487d38e26ab9f5e1298015c88848aa02dad5ba3ff25fc706",
+      "bytes": 172398
+    },
+    {
+      "path": "backgrounds/dialogue/bg_ch16_end4_new_throne_hall.webp",
+      "sha256": "d2aa21d5ea4bbc8b5e98d04d8ff0f39507aea2def97b657973debe980b53c1ae",
+      "bytes": 159634
     },
     {
       "path": "characters/outfits/ash_berserker_fill.webp",
@@ -4740,6 +4880,261 @@
       "path": "characters/riding/special_job_warlord_outfit.webp",
       "sha256": "ab843482b76d1b126c7957634d131f8d77b512d20337f13215f846b4656d4082",
       "bytes": 13224
+    },
+    {
+      "path": "weapons/fx/arrow-shot.png",
+      "sha256": "e211d3f634f38473c6b629076fddbaace872236bf5a2487547fa4bfbe1505398",
+      "bytes": 2702
+    },
+    {
+      "path": "weapons/fx/bow-fire-arrow.png",
+      "sha256": "b34ab6d2a1fd52d6f367ee4ff0919e94840d3d3c23e8458ded24d990839edcbe",
+      "bytes": 3096
+    },
+    {
+      "path": "weapons/fx/ciecie-switu.png",
+      "sha256": "ff3db75cb9124e868446ffb6e896fcb91476668c8f20a75ce3249e934f8d693a",
+      "bytes": 30102
+    },
+    {
+      "path": "weapons/fx/dagger-flurry.png",
+      "sha256": "463e3eaf70fff9598f85cf4a9c91e641a8cc8aab6154c75eac16f184e70f4be5",
+      "bytes": 24601
+    },
+    {
+      "path": "weapons/fx/double-slash.png",
+      "sha256": "72899e9b72e086aa5f7ec7cc987ec0c5921eb98b46ab389a38cfc10b1582a262",
+      "bytes": 43603
+    },
+    {
+      "path": "weapons/fx/polksiezyc-ognia.png",
+      "sha256": "89d60baed3c517067eadde714e1eee2cca84e8e1ce8db908071c40a79847c041",
+      "bytes": 13044
+    },
+    {
+      "path": "weapons/fx/seria-trzech-ciec-ognia.png",
+      "sha256": "c9692b6be86f661cb995aad1911d5fcd973ec365140fe6c3dd1e0e00ef76cd71",
+      "bytes": 36471
+    },
+    {
+      "path": "weapons/fx/spear-sweep.png",
+      "sha256": "3f44c00c912a11afbdade49f53e3aaf0890c7821bdb947381661fb88007cf4c8",
+      "bytes": 15905
+    },
+    {
+      "path": "weapons/fx/sword-overhead-cleave.png",
+      "sha256": "f883b3a36418366199c183ef4f156410857d8965beed4587294a2d23e11b0d7b",
+      "bytes": 55797
+    },
+    {
+      "path": "weapons/fx/sword-thrust-lunge.png",
+      "sha256": "625717a12ecb482242068dec2e1c5c0979e58d4bf789fbe3016b940b85cde525",
+      "bytes": 11052
+    },
+    {
+      "path": "weapons/fx/thrust.png",
+      "sha256": "509251427d955d38324f83bd57f17a4931f2ac48ea1de52f5ff763f4c1f4ab80",
+      "bytes": 12543
+    },
+    {
+      "path": "weapons/fx/slash-sword.png",
+      "sha256": "453eb17959676f3a0fe815b142b0a1742df31d45ce92463456b552068a2a60e7",
+      "bytes": 2613
+    },
+    {
+      "path": "weapons/fx/slash-axe.png",
+      "sha256": "4c3d71f939785261d6351190f5f8823b4bed8d73438789d8b579993833f5dc04",
+      "bytes": 1905
+    },
+    {
+      "path": "weapons/fx/slash-hammer.png",
+      "sha256": "e1191ec65ea5275159c7b9c5390495f977fa6a89de7bdd7f2884b4bd39e610f7",
+      "bytes": 1916
+    },
+    {
+      "path": "weapons/fx/slash-spear.png",
+      "sha256": "f0436fd78d58296d4bb34c80114af62a7d3742fa1888182284d29f84b8fc357a",
+      "bytes": 1922
+    },
+    {
+      "path": "weapons/fx/slash-trident.png",
+      "sha256": "decf642cb03f8e1898ec542e39e867e0025a7cfc4e468c88d5386becb252a882",
+      "bytes": 1984
+    },
+    {
+      "path": "weapons/fx/slash-staff.png",
+      "sha256": "2893c900b821c16495b301e3544c41d97e538a227273920078cf21b946ff360b",
+      "bytes": 1943
+    },
+    {
+      "path": "weapons/fx/slash-bow.png",
+      "sha256": "7d9b0797196c86d396df4fffd900b8044c954be13ce5e298a55cea1912027875",
+      "bytes": 1969
+    },
+    {
+      "path": "weapons/fx/slash-saber.png",
+      "sha256": "68cbe71c3ac16430e7c03ca3eed2d6816acdb982904151ecf225a7f4ded54f56",
+      "bytes": 2556
+    },
+    {
+      "path": "weapons/fx/slash-dagger.png",
+      "sha256": "71d732cebf821876f93c6b36c0d87d558b53606600be9cddc1bdea51e71e78c8",
+      "bytes": 1994
+    },
+    {
+      "path": "weapons/sounds/starlight.wav",
+      "sha256": "a6657bffd2052f3487cf51e181f2492e4325e8e1ecb798e3aaa3761971246a7f",
+      "bytes": 20228
+    },
+    {
+      "path": "weapons/sounds/axechop.wav",
+      "sha256": "d82f19dd0675c20f13d32e988a7ba816c9208c26d5fc04f6eb95eb42485c18b1",
+      "bytes": 29376
+    },
+    {
+      "path": "weapons/sounds/thundermaul.wav",
+      "sha256": "be0b06f2f96bd3e97e748dccbe44df93aa142fcc919d270ae8f729aa6007a816",
+      "bytes": 45398
+    },
+    {
+      "path": "weapons/sounds/spearpierce.wav",
+      "sha256": "97d784461cd0412701812e86efffbf0417d1d35058e2eca4029877019cec75d7",
+      "bytes": 25438
+    },
+    {
+      "path": "weapons/sounds/tidalprong.wav",
+      "sha256": "da5c86962648acc32ea2812c00670a853fdabb29e23fe5884570b882f7a1f34f",
+      "bytes": 19554
+    },
+    {
+      "path": "weapons/sounds/crystalcast.wav",
+      "sha256": "671c4349d383d7e6d4844e124a9afe9aeb645c27cf48f2c9c5ba048424919aac",
+      "bytes": 25036
+    },
+    {
+      "path": "weapons/sounds/longbow.wav",
+      "sha256": "19c3a5d69035af2bbc9a3285d7a7827bc432e9b7a185beb2dd04c6985f8b86c4",
+      "bytes": 15630
+    },
+    {
+      "path": "weapons/sounds/frostblade.wav",
+      "sha256": "6cb575ceecb417588c9048890615382025a258b5488097b3fbefb27b57625e41",
+      "bytes": 36754
+    },
+    {
+      "path": "weapons/sounds/knifecut.wav",
+      "sha256": "b2f7b771f118de28da580c866aa59503fac579090ad109ffa2770b04ecc82e7d",
+      "bytes": 21408
+    },
+    {
+      "path": "weapons/sounds/firebolt.wav",
+      "sha256": "9dc78e0cdd703e2e6f74e03b9a1870a5ba4f0fcfb373c29ea4037c0308e15f01",
+      "bytes": 20932
+    },
+    {
+      "path": "weapons/sounds/flurry.wav",
+      "sha256": "7c108b27e42532fcbe2e8cb9743a9e64adc758eec7f7aa383f5581aad01da0c9",
+      "bytes": 25696
+    },
+    {
+      "path": "weapons/sounds/halberd.wav",
+      "sha256": "33210a1333eada7061627ee134cf658872ddca0dc33773e9f59e35dd7adc38d7",
+      "bytes": 37426
+    },
+    {
+      "path": "weapons/sounds/crescent.wav",
+      "sha256": "dcb4121f30b337a930c632547f0db8c6e7d42f7d3839ae70e6c7db79bfd1dbf5",
+      "bytes": 26240
+    },
+    {
+      "path": "weapons/sounds/manarise.wav",
+      "sha256": "97c7c0969063c8afbc93605931fa4653104bb99538f985de414b7038e4ec6885",
+      "bytes": 19296
+    },
+    {
+      "path": "weapons/sounds/spellpulse.wav",
+      "sha256": "dcc46c5bfb2c5217d0814dca7a90a257e8c7b015ac14d7ea37203c27af8a5315",
+      "bytes": 30216
+    },
+    {
+      "path": "weapons/sounds/swing.wav",
+      "sha256": "bf493444795bb660505922fcd646b0750120bef1fb70c449e6f7f3531de53267",
+      "bytes": 19890
+    },
+    {
+      "path": "weapons/sounds/steel.wav",
+      "sha256": "4a67e0c8418647ed566e36877ef0f1068ce7c592878a3bf2fc41d29a01eee042",
+      "bytes": 15920
+    },
+    {
+      "path": "weapons/sounds/hit.wav",
+      "sha256": "352a3a1df07bdb33fb020c83eda81ef570ca13b58519667f5ac4887e3d435154",
+      "bytes": 13760
+    },
+    {
+      "path": "weapons/sounds/slam.wav",
+      "sha256": "3ffa4c888a1d0e64d13ce8d17b05dd30c94019e185553631140a5a42bd9cc3e6",
+      "bytes": 28180
+    },
+    {
+      "path": "weapons/sounds/bow.wav",
+      "sha256": "12d6f54d2cd45d65ab45965854890480386f6a124ab9e48c1c8b35f69d2b33a7",
+      "bytes": 15392
+    },
+    {
+      "path": "weapons/sounds/magic.wav",
+      "sha256": "ae6f0cc1ee0e5ca174e4133ca0bb9b6314f6df6b4f7216e2713a3141cba97039",
+      "bytes": 19316
+    },
+    {
+      "path": "weapons/sounds/step.wav",
+      "sha256": "8ecc34872aef1f79237d5ee4edce0b04e07220b47cfe7cb4a6c9a60f596c85b7",
+      "bytes": 8908
+    },
+    {
+      "path": "weapons/studio_sword.webp",
+      "sha256": "3cd99d0c3e2d846bb3563a1153bd9855dcf59d238b52e932d67db598a41a5c93",
+      "bytes": 574
+    },
+    {
+      "path": "weapons/studio_axe.webp",
+      "sha256": "3698db385ac97a10e4d4f1a0d6484bc46d7ab241b48fcacc0be9b476ef96ff95",
+      "bytes": 654
+    },
+    {
+      "path": "weapons/studio_hammer.webp",
+      "sha256": "094c5d76a8efec64b47d2fbb20678990875acdd5254345b20e65c2de1ca0d9ca",
+      "bytes": 846
+    },
+    {
+      "path": "weapons/studio_spear.webp",
+      "sha256": "1a592268a9a34d156fce55377fec88e992e6b6abd713dbd1dd3c851805e80272",
+      "bytes": 756
+    },
+    {
+      "path": "weapons/studio_trident.webp",
+      "sha256": "2dd28c1b80f69b863d415086bf3eaf65068dcb6202c9e3f00d99207056d2acad",
+      "bytes": 824
+    },
+    {
+      "path": "weapons/studio_staff.webp",
+      "sha256": "065e9a473d59b12a7b7ea67ba64ae5a3912974296b150db5114d15b1cd00224e",
+      "bytes": 858
+    },
+    {
+      "path": "weapons/studio_bow.webp",
+      "sha256": "ded049aed986b92043dbe19c27ff3c575eee218f231a46ac5a813df5556a4513",
+      "bytes": 482
+    },
+    {
+      "path": "weapons/studio_saber.webp",
+      "sha256": "b27dffc9a8c38f34516d66ae8c98ab6d21b90da911c3b62149f531ea718c24db",
+      "bytes": 516
+    },
+    {
+      "path": "weapons/studio_dagger.webp",
+      "sha256": "4820c13f32b857e7ca3a99d0703da3eb1f90fc28620fdf306872dae29a07816b",
+      "bytes": 324
     }
   ]
 }

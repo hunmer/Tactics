@@ -1,3 +1,5 @@
+import media from "./weapon_media.json" with { type: "json" }
+
 // Shared by the editor and the archive API. All tracks use the same 64px frame space.
 export function sample(track, frame) {
   const keys = Object.keys(track.keyframes)
@@ -38,6 +40,18 @@ export function validateWeapon(value) {
     p.scale <= 8 &&
     ["front", "behind"].includes(p.zOrder) &&
     [p.flipX, p.flipY, p.visible].every((v) => typeof v === "boolean")
+  if (value?.appearance !== undefined && (typeof value.appearance !== "string" || !/^[a-z0-9_]{0,56}$/.test(value.appearance)))
+    return bad("实战外观无效", ".appearance")
+  if (value?.cue !== undefined) {
+    const c = value.cue
+    const within = (v, min, max) => Number.isInteger(v) && v >= min && v <= max
+    if (!c || typeof c.effect !== "string" || (c.effect && !Object.hasOwn(media.effects, c.effect)) ||
+        typeof c.sound !== "string" || (c.sound && !Object.hasOwn(media.sounds, c.sound)) ||
+        !within(c.frame, 1, 14) || !within(c.soundFrame, 0, 15) ||
+        !within(c.volume, 0, 100) || !within(c.scale, 10, 300) ||
+        !within(c.x, -64, 64) || !within(c.y, -64, 64))
+      return bad("武器特效或音效配置无效", ".cue")
+  }
   if (!point(value?.pivot)) return bad("握点必须是二维坐标", ".pivot")
   if (!value.tracks || typeof value.action !== "string" || !Object.hasOwn(value.tracks, value.action))
     return bad("缺少默认动作", ".action")

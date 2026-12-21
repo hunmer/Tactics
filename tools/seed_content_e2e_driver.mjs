@@ -128,7 +128,7 @@ try {
 	const hero = library.assets.find(asset => asset.id === 'char_hero');
 	const heroFile = path.join(workDir, 'maps', FIXED_PROJECT_ID, hero.source_file);
 	const heroSeed = await readFile(path.join(
-		contentRoot, 'characters', 'story_cast', 'hero.webp'));
+		contentRoot, 'characters', 'outfit_sheets', 'hero.webp'));
 	// 角色图集字节登记进项目素材库（具名原件），
 	// Godot 工作室编辑器经资产路由消费；游戏运行时按 default_sheet_dir 原位读种子目录。
 	const heroLib = await readFile(heroFile);

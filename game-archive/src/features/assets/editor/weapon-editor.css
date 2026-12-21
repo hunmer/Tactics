@@ -126,3 +126,9 @@
 .weapon-editor [role="alert"] {
   color: var(--destructive);
 }
+.we-cues label {
+  white-space: nowrap;
+}
+.we-cues input {
+  width: 66px;
+}

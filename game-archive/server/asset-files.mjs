@@ -101,7 +101,7 @@ function existingName(asset, slot, ext) {
     return "audio/voice/" + id + "/" + slot.slice("voice/".length) + ext
   }
   if (slot !== "main") return null
-  if (asset.kind === "character") return "characters/story_cast/" + character + ext
+  if (asset.kind === "character") return "characters/outfit_sheets/" + character + ext
   if (asset.kind === "terrain") return "terrain/" + id.replace(/^terrain_/, "") + ext
   if (asset.kind === "plant") return "tiles/" + id.replace(/^plant_([^_]+)_/, "$1/") + ext
   if (asset.kind === "building") {

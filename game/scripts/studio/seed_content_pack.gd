@@ -9,7 +9,7 @@ extends RefCounted
 const ArchivePaths := preload("res://scripts/studio/archive_paths.gd")
 const SEED_DIR := ArchivePaths.BUILTIN_PROJECT_DIR + "/content"
 const PACKED_SEED_DIR := "res://archive_content"
-const CONTENT_MARKER := PACKED_SEED_DIR + "/characters/story_cast/hero.webp"
+const CONTENT_MARKER := PACKED_SEED_DIR + "/characters/outfit_sheets/hero.webp"
 const PCK_NAME := "seed_content.pck"
 ## 测试与验收驱动用：显式指定边车包路径（优先于自动探测）。
 const PCK_ENV := "SEED_CONTENT_PCK"
@@ -54,6 +54,8 @@ static func readable_path(key: String) -> String:
 	ensure_mounted()
 	var source := source_dir()
 	# 旧地图、音效表与历史身份路径继续使用原来的扩展名。
+	# 已发布档案仍使用原来的角色来源标识。
+	key = key.replace("characters/story_cast/", "characters/outfit_sheets/")
 	var keys := [key]
 	if key.ends_with(".png"):
 		keys.append(key.get_basename() + ".webp")

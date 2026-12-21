@@ -3,6 +3,7 @@
 // 动作帧表单：本地文本中间态，素材切换时回读描述符（无 effect）。
 // 立绘/语音/对话页：角色档案（profile）= 头像 + 表情集 + 语音集 + 对话组，与精灵图同描述符整合。
 import { useState } from "react"
+import { OutfitTab, outfitActor } from "./OutfitTab"
 import { Input } from "@/components/ui/input"
 import { Field, NumberInput } from "./formControls"
 import { ModeAndCropFields, PivotFields, ScaleField } from "./renderFields"
@@ -186,6 +187,7 @@ export function CharacterAssetEditor({ controller }: { controller: AssetsControl
 				/>
 			),
 		},
+		{ value: "outfit", label: "换装", content: <OutfitTab key={form.id} actor={outfitActor(controller.projectId, form.id)} /> },
 		{ value: "voice", label: "语音", content: <VoiceTab controller={controller} /> },
 		{ value: "dialogue", label: "对话", content: <DialogueTab controller={controller} /> },
 	]

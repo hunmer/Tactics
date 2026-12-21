@@ -95,7 +95,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "次日黎明，[主角] 悄然离队，只留下一张简短字条——他无法接受精灵必死的命运，独自奔走去寻找替代方案。",
-          "background": "bg_ch13a_snow_camp"
+          "background": "bg_ch13a_north_camp_dawn"
         },
         {
           "speaker": "pegasus",
@@ -146,7 +146,7 @@
           "emotion": "neutral",
           "sfx": "sfx_holy_bell",
           "text": "白金战辇停于高坡，[神权国圣座] 亲自现身阵前，挥袖撒下二十年前盖着教廷红蜡封印的清洗密令。",
-          "background": "bg_ch13a_snow_camp"
+          "background": "bg_ch13a_north_camp_dawn"
         },
         {
           "speaker": "hierarch",
@@ -212,7 +212,7 @@
           "emotion": "neutral",
           "sfx": "sfx_wind_snow",
           "text": "风雪漫天的古碑废墟里，[主角] 满手血污地翻找着残破手抄本，双眼通红，近乎失魂落魄。",
-          "background": "bg_ch13_first_era_ruins"
+          "background": "bg_ch13a_ancient_stele_blizzard"
         },
         {
           "speaker": "hero",
@@ -263,7 +263,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "义勇军苦战突围，退至圣林外围。司祭沉默地照料伤兵，裂痕虽深，却无一人离开队伍。",
-          "background": "bg_ch13a_snow_camp"
+          "background": "bg_ch13a_grove_outer_camp"
         },
         {
           "speaker": "pegasus",

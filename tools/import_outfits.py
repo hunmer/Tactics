@@ -1,4 +1,4 @@
-"""uv run --with pillow --with numpy tools/import_outfits.py — 从预览插件提取 64px 独立图层。"""
+"""uv run --with pillow --with numpy --with scipy tools/import_outfits.py — 从预览插件提取 64px 独立图层。"""
 import hashlib
 import json
 from pathlib import Path
@@ -39,17 +39,36 @@ def update_media():
         if name not in listed:
             media["files"].append(dict(path=name))
     for entry in media["files"]:
-        if entry["path"].startswith(("characters/outfits/", "characters/story_cast/")):
+        if entry["path"].startswith(("characters/outfits/", "characters/outfit_sheets/")):
             raw = (content / entry["path"]).read_bytes()
             entry.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
     catalog.write_text(json.dumps(media, ensure_ascii=False, indent=2) + "\n")
 
 
-def story_sheet(actor, original, frames):
-    path = OUTPUT.parent / "story_cast" / (actor + ".webp")
-    sheet = Image.open(path).convert("RGBA")
-    # 旧六列接口最后三行是独立武器轨道。
-    sheet.paste((0, 0, 0, 0), (0, 0, 384, 22 * 64))
+def outfit_sheet(actor, meta, entry):
+    """用当前换装图层生成动画编辑器和旧六列接口需要的兼容帧。"""
+    import numpy as np
+    from scipy.ndimage import distance_transform_edt
+
+    path = OUTPUT.parent / "outfit_sheets" / (actor + ".webp")
+    path.parent.mkdir(exist_ok=True)
+    info = meta["actors"][actor]
+    frames = {k: list(range(start, start + n)) for k, (start, n) in meta["actions"].items()}
+    head, outfit, front = [Image.open(OUTPUT / f"{actor}_{part}.webp").convert("RGBA")
+                           for part in ("head", "outfit", "front")]
+    original = Image.new("RGBA", SIZE)
+    for indices in frames.values():
+        for index in indices:
+            source = info["swaps"].get(str(index), index)
+            a, b = info["anchors"][source], info["anchors"][index]
+            shift = tuple(int(np.sign(d)) * ((abs(d) + 2) // 4)
+                          for d in (b[2] - a[0], b[3] - a[1]))
+            merged = tile(outfit, index)
+            merged.alpha_composite(tile(head, source), shift)
+            merged.alpha_composite(tile(front, index))
+            assert merged.getbbox(), (actor, index)
+            original.paste(merged, cell(index))
+    sheet = Image.new("RGBA", (384, 1600))
     for row, action in enumerate(ROWS):
         indices = frames[action]
         if row == 4:
@@ -65,7 +84,29 @@ def story_sheet(actor, original, frames):
     assert len(diagonal) == 50
     for i, index in enumerate(diagonal):
         sheet.paste(tile(original, index), cell(13 * 6 + i, 6))
+    for i, index in enumerate(frames["sword_slash"]):
+        sheet.paste(tile(original, index), cell(132 + i, 6))
     sheet.save(path, lossless=True, method=2)
+    entry.update(source_file="content/characters/outfit_sheets/" + path.name, height=sheet.height)
+    entry["animation"]["actions"]["attack"] = dict(frames=list(range(132, 148)), fps=24)
+    normal = entry.get("normal_map")
+    if normal and normal.get("source_file"):
+        pixels = np.array(sheet)
+        for y in range(0, sheet.height, 64):
+            for x in range(0, sheet.width, 64):
+                block = pixels[y:y+64, x:x+64]
+                dy, dx = np.gradient(distance_transform_edt(block[:, :, 3] > 0))
+                vectors = np.stack((-dx, dy, np.ones_like(dx)), axis=-1)
+                block[:, :, :3] = np.rint(128 + 127 * vectors / np.linalg.norm(vectors, axis=-1, keepdims=True))
+        target = DATA / "projects" / PROJECT / normal["source_file"]
+        if normal.get("source", "").startswith("LibTV"):
+            prior = np.asarray(Image.open(target).convert("RGBA"))
+            if prior.shape == pixels.shape:
+                covered = prior[:, :, 3] > 0
+                pixels[covered, :3] = prior[covered, :3]
+        Image.fromarray(pixels).save(target, lossless=True, method=2)
+        raw = target.read_bytes()
+        normal.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), height=sheet.height)
     raw = path.read_bytes()
     return dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
 
@@ -140,7 +181,6 @@ def main(jobs=None):
             points[dst] = prior["anchors"][src]
         swaps = {str(remap[int(k)]): remap[v] for k, v in prior["swaps"].items() if int(k) in remap}
         actors[actor] = dict(anchors=points, swaps=swaps, poses={})
-        original = Image.open(folder / "original.png").convert("RGBA")
         layers = {}
         for part, source in (("head", "head"), ("outfit", "outfit"), ("fill", "underlap"), ("front", None)):
             layer = Image.new("RGBA", SIZE)
@@ -148,7 +188,7 @@ def main(jobs=None):
                 layer.paste(Image.open(folder / (source + ".png")).convert("RGBA"))
             layers[part] = layer
             save(actor + "_" + part, layer)
-        info = story_sheet(actor, original, frames)
+        info = outfit_sheet(actor, dict(actions=actions, actors=actors), chars["char_" + actor])
         art["characters"][actor]["sha256"] = info["sha256"]
         entry = chars["char_" + actor]
         entry.update(info)

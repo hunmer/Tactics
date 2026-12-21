@@ -32,7 +32,7 @@ const BATTLEFIELDS_DIR = "data/battlefields"
 /** 战役关卡定义（相对游戏仓库根）。 */
 const CAMPAIGN_FILE = "data/campaign.json"
 /** 角色图集目录（相对种子内容根）：目录内全部 PNG 入库（64px 帧格）。 */
-const CHARACTER_SHEETS_DIR = "characters/story_cast"
+const CHARACTER_SHEETS_DIR = "characters/outfit_sheets"
 /** 角色半身立绘目录（相对种子内容根）：<id>.png = 角色头像。 */
 const CHARACTER_BUSTS_DIR = "characters/busts"
 /** 角色表情集目录（相对种子内容根）：<id>.webp = 整张表情集图（profile.expressions.sheet）。 */
@@ -50,7 +50,7 @@ const CHARACTER_ACTIONS = (frontRow, runRow, height) => ({
 	idle: { frames: Array.from({ length: 6 }, (_, i) => frontRow * 6 + i), fps: 8 },
 	run: { frames: Array.from({ length: 6 }, (_, i) => runRow * 6 + i), fps: 10 },
 	hurt: { frames: [0] },
-	downed: { frames: [4] },
+	downed: { frames: [24] },
 	attack: height === 1600 ? { frames: Array.from({ length: 16 }, (_, i) => 132 + i), fps: 24 } : { frames: [9] },
 })
 

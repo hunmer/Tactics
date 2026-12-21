@@ -95,7 +95,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "灰潮已席卷大陆腹地，天空飘落漫天灰白石化尘雪。光收集卷轴还不够，必须抵达北方「世界大树」才能发动终极力量。",
-          "background": "bg_ch15b_ash_snow_road"
+          "background": "bg_ch15b_iron_ash_road"
         },
         {
           "speaker": "adjutant",
@@ -137,7 +137,7 @@
           "emotion": "stern",
           "sfx": "sfx_heavy_sword_clash",
           "text": "回答朕！杀了朕之后，你们这些软弱的城邦拿什么挡住灰潮、拿什么阻止下一个二十年？！",
-          "background": "bg_ch15b_ash_snow_road"
+          "background": "bg_ch15b_iron_ash_road"
         },
         {
           "speaker": "hero",
@@ -163,7 +163,7 @@
           "emotion": "neutral",
           "sfx": "sfx_shockwave",
           "text": "[帝国君主]震退周围守军，高举黑铁重剑，朝单膝跪地的[主角]劈出避无可避的致命一击！",
-          "background": "bg_ch15b_ash_snow_road"
+          "background": "bg_ch15b_iron_ash_road"
         },
         {
           "speaker": "best_friend",

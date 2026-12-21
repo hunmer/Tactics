@@ -62,6 +62,7 @@ export default defineConfig({
         fileURLToPath(new URL("../tools/weapon_equip/assets/", import.meta.url)),
         fileURLToPath(new URL("../tools/weapon_equip/weapon_attach_data.json", import.meta.url)),
         fileURLToPath(new URL("./", import.meta.url)),
+        fileURLToPath(new URL("../game/data/outfit_frames.json", import.meta.url)),
         fileURLToPath(new URL("../game/data/professions.json", import.meta.url)),
         fileURLToPath(new URL("../game/shaders/forest_stage_wind.gdshader", import.meta.url)),
         fileURLToPath(new URL("../game/shaders/flower_meadow_wind.gdshader", import.meta.url)),

@@ -2,6 +2,12 @@
 extends Sprite3D
 
 const Seed = preload("res://scripts/studio/seed_content_pack.gd")
+const Resolver = preload("res://scripts/studio/seed_content_resolver.gd")
+static var _media := {}
+var _fx: Sprite3D
+var _last_frame := -1
+var _audio: AudioStreamPlayer
+
 const BY_TYPE := {
 	"sword": "iron_sword", "lance": "iron_lance", "axe": "battle_axe",
 	"bow": "longbow", "staff": "magic_staff", "anima": "magic_staff", "dark": "magic_staff",
@@ -16,7 +22,10 @@ var _last_key := ""
 
 static func weapon_id(unit: Dictionary) -> String:
 	var job := StringName(unit.get(&"classId", &""))
-	var weapon: Dictionary = unit.get(&"weapon", {})
+	var weapon := WeaponData.unit_weapon(unit)
+	var explicit := String(weapon.get("assetId", weapon.get("id", "")))
+	if explicit.begins_with("weapon_") and explicit.is_valid_identifier():
+		return explicit.trim_prefix("weapon_")
 	var kind := String(weapon.get(&"type", ProfessionData.get_profession(job).get(&"weaponType", "")))
 	if job == &"assassin" and kind == "sword":
 		return "dagger"
@@ -29,6 +38,14 @@ static func resolve(unit: Dictionary, chapter: Dictionary) -> Dictionary:
 		return {}
 	var snapshot: Dictionary = chapter.get("user_assets", {})
 	var descriptor: Dictionary = snapshot.get("weapon_" + id, {})
+	if _defaults.is_empty():
+		var path := Seed.readable_path("weapons/catalog.json")
+		if not path.is_empty():
+			_defaults = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var appearance := String(descriptor.get("weapon", {}).get("appearance", ""))
+	if _defaults.has(appearance):
+		id = appearance
+		descriptor = snapshot.get("weapon_" + id, {})
 	var image: Image
 	if descriptor.get("kind") == "weapon":
 		var loaded := StudioUnitVisual.load_blob_texture(chapter.get("studio_asset_root", ""),
@@ -36,11 +53,8 @@ static func resolve(unit: Dictionary, chapter: Dictionary) -> Dictionary:
 		if loaded.get("ok", false):
 			image = loaded.texture.get_image()
 	if image == null:
-		if _defaults.is_empty():
-			var path := Seed.readable_path("weapons/catalog.json")
-			if path.is_empty():
-				return {}
-			_defaults = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if not _defaults.has(id):
+			return {}
 		descriptor = _defaults.get(id, {})
 		var source := Seed.readable_path("weapons/" + id + ".webp")
 		if source.is_empty():
@@ -54,12 +68,13 @@ static func resolve(unit: Dictionary, chapter: Dictionary) -> Dictionary:
 	if track.get("bakedFrames", []).size() != 16 or spec.get("pivot", []).size() != 2:
 		return {}
 	return {"id": id, "action": action, "image": image, "track": track,
+		"cue": spec.get("cue", _defaults.get(id, {}).get("weapon", {}).get("cue", {})),
 		"pivot": Vector2(spec.pivot[0], spec.pivot[1])}
 
 
 func setup(data: Dictionary, actor: Sprite3D) -> void:
 	equipment = data
-	impact = IMPACT.get(data.action, 6)
+	impact = clampi(int(data.cue.get("frame", IMPACT.get(data.action, 6))), 1, 14)
 	name = "HeldWeapon"
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
@@ -70,6 +85,10 @@ func setup(data: Dictionary, actor: Sprite3D) -> void:
 
 
 func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
+	if pose != &"attack":
+		_last_frame = -1
+		if _fx != null:
+			_fx.hide()
 	visible = pose in [&"idle", &"run", &"attack"] and actor.texture != null
 	if not visible:
 		return
@@ -82,6 +101,8 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
 	var mounted := attacking and not mount.is_empty()
 	if mounted:
 		flip_h = not actor.flip_h
+	if attacking and not equipment.cue.is_empty():
+		_sync_cue(frame, mount if mounted else "")
 	var region := (actor.texture as AtlasTexture).region if actor.texture is AtlasTexture else Rect2()
 	var key := "%s:%d:%s:%d" % [pose, frame if attacking else 0, region.position, actor.texture.get_instance_id()]
 	if key == _last_key:
@@ -95,8 +116,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
 		var grip := Vector2.ZERO
 		if mounted:
 			body.flip_x()
-			var rise := clampf(minf(frame - 2, 12 - frame) / 3.0, 0.0, 1.0)
-			grip = Vector2(36, 34).lerp(Vector2(31, 31), rise) if mount.begins_with("horse") else Vector2(39, 34).lerp(Vector2(36, 31), rise)
+			grip = _mounted_grip(frame, mount)
 		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame if attacking else 0, attacking, grip))
 	texture = _cache[key]
 
@@ -104,7 +124,9 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
 ## Inverse nearest-neighbour sampling matches the editor's canvas transform.
 ## Mask only opaque actor pixels, so a glove never cuts a hole in empty space.
 static func render_layer(data: Dictionary, body: Image, frame: int, attacking: bool, grip := Vector2.ZERO) -> Image:
-	var layer := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	# 角色仍按 64 像素采样，给越过角色格的枪尖和刀刃留出空间。
+	const PAD := 32
+	var layer := Image.create(64 + 2 * PAD, 64 + 2 * PAD, false, Image.FORMAT_RGBA8)
 	var tf: Dictionary = data.track.bakedFrames[frame]
 	if not tf.get("visible", true):
 		return layer
@@ -126,14 +148,86 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 	var transform := Transform2D(deg_to_rad(tf.rot), axes, 0, pos).affine_inverse()
 	var source: Image = data.image
 	var bounds := Rect2i(Vector2i.ZERO, source.get_size())
-	for y in 64:
-		for x in 64:
+	var area := (transform.affine_inverse() * Rect2(-Vector2(data.pivot), source.get_size())).abs().grow(1)
+	var body_bounds := Rect2i(Vector2i.ZERO, body.get_size())
+	for y in range(maxi(-PAD, floori(area.position.y)), mini(64 + PAD, ceili(area.end.y))):
+		for x in range(maxi(-PAD, floori(area.position.x)), mini(64 + PAD, ceili(area.end.x))):
 			var pixel := Vector2i(x, y)
 			var local := Vector2i((transform * Vector2(x + 0.5, y + 0.5) + Vector2(data.pivot)).floor())
 			if not bounds.has_point(local):
 				continue
 			var covered := mask.has(pixel) if attacking and grip == Vector2.ZERO else pos.distance_squared_to(Vector2(pixel)) <= 4.0
-			if (tf.zOrder == "behind" or covered) and body.get_pixel(x, y).a > 0.5:
+			if (tf.zOrder == "behind" or covered) and body_bounds.has_point(pixel) and body.get_pixel(x, y).a > 0.5:
 				continue
-			layer.set_pixel(x, y, source.get_pixelv(local))
+			layer.set_pixel(x + PAD, y + PAD, source.get_pixelv(local))
 	return layer
+
+
+static func _mounted_grip(frame: int, mount: String) -> Vector2:
+	var rise := clampf(minf(frame - 2, 12 - frame) / 3.0, 0.0, 1.0)
+	return Vector2(36, 34).lerp(Vector2(31, 31), rise) if mount.begins_with("horse") else Vector2(39, 34).lerp(Vector2(36, 31), rise)
+
+
+func _play_sound(sound: String, volume: float) -> void:
+	if not sound.is_valid_identifier() or volume <= 0:
+		return
+	var path := "res://assets/weapons/sounds/" + sound + ".wav"
+	if not _media.has(path):
+		_media[path] = Resolver.load_audio(path)
+	if _media[path] == null:
+		return
+	if _audio == null:
+		_audio = AudioStreamPlayer.new()
+		_audio.bus = &"Effects"
+		add_child(_audio)
+	_audio.stream = _media[path]
+	_audio.volume_db = linear_to_db(volume)
+	_audio.play()
+
+
+func _sync_cue(frame: int, mount: String) -> void:
+	var cue: Dictionary = equipment.cue
+	# Tween 可能跨帧，命中停顿时又会重复同步同一帧。
+	var at := int(cue.get("soundFrame", impact))
+	var sound := String(cue.get("sound", ""))
+	var volume := clampf(float(cue.get("volume", 80)) / 100.0, 0, 1)
+	if _last_frame < at and frame >= at:
+		_play_sound(sound, volume)
+	elif sound == "spellpulse" and _last_frame < maxi(0, at - 4) and frame >= maxi(0, at - 4):
+		_play_sound("manarise", volume * 0.55)
+	_last_frame = maxi(_last_frame, frame)
+	var phase := frame - impact + 2
+	var effect := String(cue.get("effect", ""))
+	if phase < 0 or phase >= 6 or not effect.replace("-", "_").is_valid_identifier():
+		if _fx != null:
+			_fx.hide()
+		return
+	if _fx == null:
+		var path := "res://assets/weapons/fx/" + effect + ".png"
+		if not _media.has(path):
+			_media[path] = Resolver.load_texture(path)
+		if _media[path] == null:
+			return
+		_fx = Sprite3D.new()
+		_fx.name = "WeaponFX"
+		_fx.texture = _media[path]
+		_fx.hframes = 6
+		_fx.billboard = billboard
+		_fx.texture_filter = texture_filter
+		_fx.render_priority = 2
+		add_child(_fx)
+	var index := mini(frame, impact)
+	var pose: Dictionary = equipment.track.bakedFrames[index]
+	var grip := Vector2(pose.x, pose.y) if mount.is_empty() else _mounted_grip(index, mount)
+	var bow: bool = equipment.action == "bow_shoot"
+	var angle := deg_to_rad(float(pose.rot) - (0.0 if bow else 90.0))
+	var reach := 2.0 if bow else (float(equipment.pivot.y) - 1.0) * float(pose.scale)
+	var tip := grip + Vector2.from_angle(angle) * reach * (1.0 if mount.is_empty() else 0.7)
+	var delta := tip + Vector2(cue.x, cue.y) - Vector2(32, 32)
+	var factor := clampf(float(cue.scale) / 100.0, 0.1, 3.0)
+	_fx.offset = (offset + Vector2(-delta.x if flip_h else delta.x, -delta.y)) / factor
+	_fx.pixel_size = pixel_size * factor
+	_fx.flip_h = flip_h
+	_fx.frame = phase
+	_fx.modulate = modulate
+	_fx.show()

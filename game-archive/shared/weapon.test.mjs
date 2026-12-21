@@ -24,3 +24,12 @@ test("武器校验拒绝缺失的默认轨迹、无效缩放和越界遮罩", ()
     assert.equal(validateWeapon({ ...weapon, tracks: { swing: { ...track, ...patch } } }).path, "weapon.tracks.swing")
   }
 })
+
+test("声画绑定允许静音，拒绝未知素材、越界帧和无效音量", () => {
+  const weapon = { pivot: [6, 26], action: "swing", tracks: { swing: track } }
+  const cue = { effect: "slash-sword", sound: "starlight", frame: 8, soundFrame: 7, volume: 80, scale: 100, x: 0, y: 0 }
+  assert.equal(validateWeapon({ ...weapon, cue }), null)
+  assert.equal(validateWeapon({ ...weapon, cue: { ...cue, sound: "", effect: "" } }), null)
+  for (const patch of [{ effect: "../other" }, { sound: "absent" }, { soundFrame: 16 }, { frame: -1 }, { volume: 101 }])
+    assert.equal(validateWeapon({ ...weapon, cue: { ...cue, ...patch } }).path, "weapon.cue")
+})

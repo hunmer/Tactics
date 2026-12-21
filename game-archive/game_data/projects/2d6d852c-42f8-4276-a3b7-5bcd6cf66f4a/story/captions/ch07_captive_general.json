@@ -95,7 +95,7 @@
           "emotion": "neutral",
           "sfx": "sfx_rain_ambient",
           "text": "阴雨黎明。帝国攻城部队推着包铁冲车逼近河谷要塞，阵前高悬一面黑铁狼牙偏师战旗。",
-          "background": "bg_ch06_valley_fortress_ext"
+          "background": "bg_ch07_fortress_wall_rain"
         },
         {
           "speaker": "pegasus",
@@ -136,7 +136,7 @@
           "emotion": "neutral",
           "sfx": "sfx_weapon_drop",
           "text": "攻城冲车倾覆燃烧，帝国先遣军溃散。重剑被震飞的[帝国降将]负伤跪倒在泥泞之中。",
-          "background": "bg_ch06_valley_fortress_ext"
+          "background": "bg_ch07_fortress_gate_mud"
         },
         {
           "speaker": "captive_general",
@@ -172,7 +172,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "冷雨敲打石阶。双手反绑的[帝国降将]跪在积水里，义勇军众人围立四周，空气紧绷得一触即断。",
-          "background": "bg_ch07_fortress_courtyard"
+          "background": "bg_ch07_inner_steps_rain"
         },
         {
           "speaker": "adjutant",
@@ -255,7 +255,7 @@
           "speaker": "hero",
           "emotion": "serious",
           "text": "灰柳村的账，不能拿情报去抵。按军法——处决。",
-          "background": "bg_ch07_fortress_courtyard"
+          "background": "bg_ch07_inner_steps_rain"
         },
         {
           "speaker": "captive_general",
@@ -315,7 +315,7 @@
           "speaker": "hero",
           "emotion": "determined",
           "text": "收剑吧，副官。留他一条命，戴上重枷收押进地牢——把帝国防备神权国的布防图与密语，全部套出来。",
-          "background": "bg_ch07_fortress_courtyard"
+          "background": "bg_ch07_inner_steps_rain"
         },
         {
           "speaker": "adjutant",

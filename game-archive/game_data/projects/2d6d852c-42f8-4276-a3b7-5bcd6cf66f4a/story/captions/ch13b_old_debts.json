@@ -94,7 +94,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "清晨，营地大乱。[主角]连夜独自离队，只留下一张写着「防线暂托副官与挚友，勿寻」的短笺。",
-          "background": "bg_ch12b_outpost_camp"
+          "background": "bg_ch12b_command_tent"
         },
         {
           "speaker": "pegasus",
@@ -145,7 +145,7 @@
           "emotion": "neutral",
           "sfx": "sfx_paper_storm",
           "text": "激战正酣，帝国后阵射出漫天印刷传单，如大雪般落满义勇军阵地。",
-          "background": "bg_ch12b_outpost_camp"
+          "background": "bg_ch13b_valley_leaflets"
         },
         {
           "speaker": "imperial_officer",
@@ -229,7 +229,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "东南烬海边缘的古学院残垣中，[主角]翻遍了所有关于源脉与灵语残卷的石碑，却只得到同一个冰冷的结论——根本没有替代方案。",
-          "background": "bg_ch13_first_era_ruins"
+          "background": "bg_ch13b_academy_ruins_ash"
         },
         {
           "speaker": "best_friend",
@@ -280,7 +280,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "帝国侦察兵团被击退，宣传战未能击垮防线。战后营地气氛沉重，成员间裂痕犹在，却无一人真正离开。",
-          "background": "bg_ch12b_outpost_camp"
+          "background": "bg_ch13b_outpost_dusk"
         },
         {
           "speaker": "merc",

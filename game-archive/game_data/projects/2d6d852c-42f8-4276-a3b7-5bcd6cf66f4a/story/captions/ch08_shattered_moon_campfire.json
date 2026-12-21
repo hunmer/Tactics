@@ -64,7 +64,7 @@
           "emotion": "neutral",
           "sfx": "sfx_campfire_loop",
           "text": "暴风雨前唯一安静的夜晚。碎月悬在云隙间，[精灵同伴]正半跪在伤兵身侧施展元素疗愈，兜帽阴影下，额头水晶传来的灼痛令她指尖微微发颤。",
-          "background": "bg_ch08_campfire_hill"
+          "background": "bg_ch08_shattered_moon_camp"
         },
         {
           "speaker": "pegasus",
@@ -125,7 +125,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "夜色渐深。断墙边，[精灵同伴]独自望着东南方泛着铅灰薄雾的天际，[主角]提着父亲留下的长剑走了过来。",
-          "background": "bg_ch08_campfire_hill"
+          "background": "bg_ch08_ruined_wall_moon"
         },
         {
           "speaker": "hero",
@@ -185,7 +185,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "北侧高坡上，[主角挚友]靠在巨石旁，慢条斯理地擦拭着系有蓝丝带与金色剑穗的长剑。",
-          "background": "bg_ch08_campfire_hill"
+          "background": "bg_ch08_camp_rocky_slope"
         },
         {
           "speaker": "best_friend",
@@ -241,7 +241,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "text": "夜色最深时，[精灵同伴]独自掀开兜帽擦拭额头冷汗。碎月清辉正巧落在她额头正中那枚流转着银白脉纹的母晶上。",
-          "background": "bg_ch08_campfire_hill"
+          "background": "bg_ch08_medical_tent_night"
         },
         {
           "speaker": "narrator",
