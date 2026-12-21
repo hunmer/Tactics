@@ -44,7 +44,7 @@ async function start() {
         (gait * 8 + facing) * riding.columns + i),
     }))),
   })
-  const special = await config("./cast/hero/riding_special/atlas.json")
+  const special = await config("./riding_special.json")
   sheets.push(special)
   const actors = cast.filter(actor => catalog.actors.includes(actor.id))
   $("#roster").textContent = "工坊动作 · " + actors.length + " 人"
@@ -148,7 +148,7 @@ async function start() {
   }
   function available(batch) {
     return batch !== special || [character.value, parts.hair.source.value, parts.outfit.source.value]
-      .every(id => !id || id === special.character)
+      .every(id => !id || special.actors.includes(id))
   }
   const activeClips = () => clips.filter(item => available(item.batch))
   function syncSelection() {
@@ -380,8 +380,13 @@ async function start() {
     const path = actor => "./cast/" + actor + "/" + folder + "/"
     if (batch === special) {
       const [original, head, suit, mount, foreground] = await Promise.all(
-        ["original", "head", "outfit", "mount", "foreground"].map(name =>
-          resource(path(special.character) + name + ".png", load)))
+        [
+          resource(path(id) + "original.png", load),
+          resource(path(hair) + "head.png", load),
+          resource(path(outfit) + "outfit.png", load),
+          resource(path(special.character) + "mount.png", load),
+          resource(path(special.character) + "foreground.png", load),
+        ])
       return { original, hair: head, outfit: suit, mount, foreground,
         hairAnchors: [], outfitAnchors: [], outfitId: outfit }
     }
