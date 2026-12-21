@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "choices": [
+    {
+      "id": "swordsman",
+      "name": "剑士",
+      "number": 8
+    },
+    {
+      "id": "knight",
+      "name": "重骑士",
+      "number": 8
+    },
+    {
+      "id": "archer",
+      "name": "猎手",
+      "number": 8
+    },
+    {
+      "id": "mage",
+      "name": "魔导师",
+      "number": 1
+    },
+    {
+      "id": "berserker",
+      "name": "狂战士",
+      "number": 1
+    },
+    {
+      "id": "assassin",
+      "name": "影刺客",
+      "number": 1
+    },
+    {
+      "id": "lancer",
+      "name": "枪骑兵",
+      "number": 5
+    },
+    {
+      "id": "priest",
+      "name": "牧师",
+      "number": 7
+    },
+    {
+      "id": "recruitKnight",
+      "name": "见习骑士",
+      "number": 4
+    },
+    {
+      "id": "soldier",
+      "name": "士兵",
+      "number": 9
+    },
+    {
+      "id": "pegasusKnight",
+      "name": "天马骑士",
+      "number": 3
+    },
+    {
+      "id": "bishop",
+      "name": "主教",
+      "number": 3
+    },
+    {
+      "id": "swordmaster",
+      "name": "剑圣",
+      "number": 1
+    },
+    {
+      "id": "paladin",
+      "name": "圣骑士",
+      "number": 1
+    },
+    {
+      "id": "sniper",
+      "name": "神射手",
+      "number": 8
+    },
+    {
+      "id": "archmage",
+      "name": "大魔导师",
+      "number": 2
+    },
+    {
+      "id": "warlord",
+      "name": "战斧统领",
+      "number": 1
+    },
+    {
+      "id": "highPriest",
+      "name": "大祭司",
+      "number": 9
+    }
+  ]
+}
