@@ -295,7 +295,7 @@ async function start() {
       paint(parts.outfit.icon, images.outfit, frame, columns)
       paint(parts.hair.icon, images.hair, headFrame, columns)
     }
-    if ((images.mounts || images.mount) && showMount.checked) {
+    if (images.mounts && showMount.checked) {
       const ctx = canvas.getContext("2d")
       ctx.save()
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -304,15 +304,14 @@ async function start() {
         if (dressed) paint(canvas, images.outfit, frame, columns, true)
         if (styled) paint(canvas, images.hair, frame, columns, true)
       }
-      if (images.mount) {
-        ctx.globalCompositeOperation = "destination-out"
-        paint(canvas, images.foreground, frame, columns, true)
+      const row = Math.floor(frame / columns)
+      if (clip.batch === special) {
+        // 游戏专属图集每种坐骑四行，骑手直接覆盖，不使用素体遮挡层。
         ctx.globalCompositeOperation = "destination-over"
-        paint(canvas, images.mount, frame, columns, true)
+        paint(canvas, images.mounts[Math.floor(row / 4)], frame % (4 * columns), columns, true)
         ctx.restore()
         return
       }
-      const row = Math.floor(frame / columns)
       const atlas = images.mounts[Math.floor(row / 16)]
       const base = row % 16 * columns * 3 + frame % columns
       ctx.globalCompositeOperation = "destination-out"
@@ -378,27 +377,17 @@ async function start() {
     const hair = parts.hair.source.value || id
     const outfit = parts.outfit.source.value || id
     const path = actor => "./cast/" + actor + "/" + folder + "/"
-    if (batch === special) {
-      const [original, head, suit, mount, foreground] = await Promise.all(
-        [
-          resource(path(id) + "original.png", load),
-          resource(path(hair) + "head.png", load),
-          resource(path(outfit) + "outfit.png", load),
-          resource(path(special.character) + "mount.png", load),
-          resource(path(special.character) + "foreground.png", load),
-        ])
-      return { original, hair: head, outfit: suit, mount, foreground,
-        hairAnchors: [], outfitAnchors: [], outfitId: outfit }
-    }
-    if (folder === "riding") {
-      if (![id, hair, outfit].every(actor => riding.actors.includes(actor))) {
+    if (batch === special || folder === "riding") {
+      const actors = batch === special ? special.actors : riding.actors
+      const prefix = batch === special ? "./mounts/special_" : "./mounts/"
+      if (![id, hair, outfit].every(actor => actors.includes(actor))) {
         throw new Error("所选角色的骑乘动作尚未入库")
       }
       const [original, head, suit, horse, wyvern] = await Promise.all([
         resource(path(id) + "original.png", load),
         resource(path(hair) + "head.png", load),
         resource(path(outfit) + "outfit.png", load),
-        resource("./mounts/horse.webp", load), resource("./mounts/wyvern.webp", load),
+        resource(prefix + "horse.webp", load), resource(prefix + "wyvern.webp", load),
       ])
       return { original, hair: head, outfit: suit, hairAnchors: [], outfitAnchors: [],
         outfitId: outfit, mounts: [horse, wyvern] }

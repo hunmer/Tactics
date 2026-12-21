@@ -92,6 +92,10 @@ def main():
     if args.mounts:
         for key, atlas in mount_atlases(args.mounts).items():
             save(key, atlas)
+            if key in ("horse", "wyvern"):
+                name = "special_" + key + ".webp"
+                (SOURCE / "mounts").mkdir(exist_ok=True)
+                (SOURCE / "mounts" / name).write_bytes((DEST / name).read_bytes())
     else:
         for actor in meta["actors"]:
             folder = SOURCE / "cast" / actor / "riding_special"
