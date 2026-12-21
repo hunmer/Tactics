@@ -515,6 +515,7 @@ func _fade_defeated_target(target_id: StringName) -> void:
 	sprite.set_pose(CharacterSheet.POSE_DOWNED)
 	var tween := sprite.create_tween()
 	_death_tweens.append(tween)
+	sprite.tween_mount_fall(tween, _speed)
 	tween.tween_method(sprite.fade_alpha, 1.0, 0.0, DEATH_FADE / _speed)
 	while tween.is_valid() and not _skip_requested and not _cancelled and is_inside_tree():
 		await get_tree().process_frame

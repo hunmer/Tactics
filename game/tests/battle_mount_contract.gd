@@ -1,5 +1,6 @@
 extends SceneTree
 
+const Riding = preload("res://scripts/characters/riding_frames.gd")
 var failures := 0
 
 
@@ -50,6 +51,7 @@ func _run() -> void:
 	battle._open_menu_in_place()
 	_expect(_button(battle).text == "下来", "骑兵菜单")
 	_button(battle).pressed.emit()
+	_expect(sprite.portrait.texture == Riding.special_frame("hero@paladin", "horse09", Riding.Special.DISMOUNT, 0), "下来使用切换前的坐骑")
 	_expect(rider.moveType == &"foot" and sprite._mount == "" and battle.current_move_range.has("1,0"), "下马重算范围")
 	battle._on_tile_click(1, 0)
 	await create_timer(0.4).timeout
@@ -58,6 +60,7 @@ func _run() -> void:
 	battle._on_tile_click(1, 1)
 	await create_timer(0.7).timeout
 	_button(battle).pressed.emit()
+	_expect(sprite.portrait.texture == Riding.special_frame("hero@paladin", "horse09", Riding.Special.MOUNT, 0), "上马首帧")
 	_expect(rider.hasMoved and rider.moveType == &"cavalry" and battle.battle_ui.has_open_menu(), "移动后切换保留菜单")
 	battle._cancel_move()
 	_expect(rider.position == Vector2i.ZERO and rider.moveType == &"foot", "撤销恢复出发模式")
@@ -68,6 +71,34 @@ func _run() -> void:
 	_button(battle).pressed.emit()
 	battle._history_flow._apply_snapshot(battle._action_history.baseline)
 	_expect(rider.moveType == &"cavalry" and sprite._mount == "horse" and sprite._character_id == &"hero", "行动回退同步开场坐骑与原装")
+	var anim: ActionAnim = battle.action_anim
+	var origin := sprite.global_position
+	var event := {attacker_id = rider.id, primary_target_id = enemy.id, impacts = [], anim = &"slash"}
+	for mount in ["horse09", "wyvern03"]:
+		rider.mountId = mount
+		sprite.refresh_outfit()
+		var seen := false
+		var weapon_seen := false
+		var stable := true
+		anim.play(event, 1.0, false)
+		while anim.is_playing():
+			stable = stable and sprite.global_position.is_equal_approx(origin) and sprite.scale == Vector3.ONE
+			if sprite.get_pose() == CharacterSheet.POSE_ATTACK and sprite._attack_frame > 0:
+				weapon_seen = weapon_seen or (sprite._held != null and sprite._held.visible)
+				seen = sprite.portrait.texture == Riding.special_frame("hero", mount, Riding.Special.ATTACK, sprite._attack_frame)
+			await process_frame
+		_expect(weapon_seen and sprite._held == null, "地图骑乘攻击同步武器并在收招后清理")
+		_expect(stable and seen, mount + " 原地攻击使用专属动作")
+		_expect(sprite.get_pose() == CharacterSheet.POSE_IDLE, mount + " 收招回到骑乘待机")
+		rider.isDead = true
+		battle._on_unit_death(rider)
+		sprite.update_state()
+		await create_timer(0.74).timeout
+		_expect(sprite.visible and sprite.portrait.texture == Riding.special_frame("hero", mount, Riding.Special.FALL, 11), mount + " 倒地不回弹")
+		await create_timer(0.40).timeout
+		_expect(not sprite.visible, "倒地后淡出")
+		battle._history_flow._apply_snapshot(battle._action_history.baseline)
+		_expect(sprite.visible and sprite.get_pose() == CharacterSheet.POSE_IDLE, "死亡回退恢复骑姿")
 	battle.queue_free()
 	await process_frame
 	await process_frame

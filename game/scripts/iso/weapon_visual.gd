@@ -69,7 +69,7 @@ func setup(data: Dictionary, actor: Sprite3D) -> void:
 	actor.add_child(self)
 
 
-func sync(actor: Sprite3D, pose: StringName, frame: int) -> void:
+func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
 	visible = pose in [&"idle", &"run", &"attack"] and actor.texture != null
 	if not visible:
 		return
@@ -78,6 +78,10 @@ func sync(actor: Sprite3D, pose: StringName, frame: int) -> void:
 	flip_h = actor.flip_h
 	modulate = actor.modulate
 	var attacking := pose == &"attack"
+	# Weapon tracks face right. Mounted art is left-facing and uses the saddle grip.
+	var mounted := attacking and not mount.is_empty()
+	if mounted:
+		flip_h = not actor.flip_h
 	var region := (actor.texture as AtlasTexture).region if actor.texture is AtlasTexture else Rect2()
 	var key := "%s:%d:%s:%d" % [pose, frame if attacking else 0, region.position, actor.texture.get_instance_id()]
 	if key == _last_key:
@@ -88,13 +92,18 @@ func sync(actor: Sprite3D, pose: StringName, frame: int) -> void:
 		if body == null or body.get_size() != Vector2i(64, 64):
 			visible = false
 			return
-		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame if attacking else 0, attacking))
+		var grip := Vector2.ZERO
+		if mounted:
+			body.flip_x()
+			var rise := clampf(minf(frame - 2, 12 - frame) / 3.0, 0.0, 1.0)
+			grip = Vector2(36, 34).lerp(Vector2(31, 31), rise) if mount.begins_with("horse") else Vector2(39, 34).lerp(Vector2(36, 31), rise)
+		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame if attacking else 0, attacking, grip))
 	texture = _cache[key]
 
 
 ## Inverse nearest-neighbour sampling matches the editor's canvas transform.
 ## Mask only opaque actor pixels, so a glove never cuts a hole in empty space.
-static func render_layer(data: Dictionary, body: Image, frame: int, attacking: bool) -> Image:
+static func render_layer(data: Dictionary, body: Image, frame: int, attacking: bool, grip := Vector2.ZERO) -> Image:
 	var layer := Image.create(64, 64, false, Image.FORMAT_RGBA8)
 	var tf: Dictionary = data.track.bakedFrames[frame]
 	if not tf.get("visible", true):
@@ -104,7 +113,10 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 	var mask := {}
 	for pair in data.track.get("masks", {}).get(str(frame), []):
 		mask[Vector2i(pair[0], pair[1])] = true
-	if not attacking:
+	if grip != Vector2.ZERO:
+		pos = grip
+		factor *= 0.70
+	elif not attacking:
 		# Original idle/run sprites are shorter and stand at y=63 instead of y=60.
 		factor *= 0.86
 		pos = Vector2(32, 63) + (pos - Vector2(29, 60)) * 0.86
@@ -120,7 +132,7 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 			var local := Vector2i((transform * Vector2(x + 0.5, y + 0.5) + Vector2(data.pivot)).floor())
 			if not bounds.has_point(local):
 				continue
-			var covered := mask.has(pixel) if attacking else pos.distance_squared_to(Vector2(pixel)) <= 4.0
+			var covered := mask.has(pixel) if attacking and grip == Vector2.ZERO else pos.distance_squared_to(Vector2(pixel)) <= 4.0
 			if (tf.zOrder == "behind" or covered) and body.get_pixel(x, y).a > 0.5:
 				continue
 			layer.set_pixel(x, y, source.get_pixelv(local))

@@ -10,6 +10,9 @@ const LABELS := {
 	"wyvern07": "飞龙 07 · 辉金", "wyvern08": "飞龙 08 · 幽骨",
 }
 const FPS := [12, 20, 6, 14]
+# 工坊的 16 帧循环中，上下坐骑和倒地的后半段会逆放复位。战斗只播单程。
+enum Special { ATTACK, MOUNT, DISMOUNT, FALL }
+const LAST_FRAME := [15, 11, 8, 11]
 const STRIP_LIMIT := 256
 static var MOUNTS := LABELS.keys()
 static var _actors: Array = []
@@ -87,12 +90,44 @@ static func frame(look: String, gait: int, facing: int, index: int, mount_id := 
 		mount_id = "horse" if gait < 2 else "wyvern"
 	var key := "%s/%s/%d/%d" % [look, mount_id, gait, facing]
 	if not _strips.has(key):
-		var image := compose(look, gait, facing, mount_id)
-		if image == null:
-			return null
+		_cache_strip(key, compose(look, gait, facing, mount_id), 12)
+	return _strips[key][index % 12] if _strips.has(key) else null
+
+
+static func special_frame(look: String, mount: String, action: Special, index: int) -> Texture2D:
+	if mount.is_empty() or not LABELS.has(mount):
+		return null
+	var key := "%s/%s/special/%d" % [look, mount, action]
+	if not _strips.has(key):
+		_cache_strip(key, _special_strip(look, mount, action), 16)
+	return _strips[key][clampi(index, 0, 15)] if _strips.has(key) else null
+
+
+static func _special_strip(look: String, mount: String, action: Special) -> Image:
+	var actor := look.get_slice("@", 0)
+	var horse := is_horse(mount)
+	var row := int(action) + (0 if horse else 4)
+	var rect := Rect2i(0, row * 64, 1024, 64)
+	var skin := _layer("special_" + mount)
+	var head := _layer("special_" + actor + "_head")
+	var job := look.get_slice("@", 1) if look.contains("@") else ""
+	var outfit := "job_" + job if FreeCharacterSheet.Outfits.JOBS.has(job) else actor
+	var suit := _layer("special_" + outfit + "_outfit")
+	if skin == null or head == null or suit == null:
+		return null
+	var result := skin.get_region(Rect2i(0, int(action) * 64, 1024, 64))
+	var rider := suit.get_region(rect)
+	rider.blend_rect(head, rect, Vector2i.ZERO)
+	# 素体脚底与游戏皮肤的鞍座基准相差三像素。
+	result.blend_rect(rider, Rect2i(0, 0, 1024, 61), Vector2i(0, 3))
+	return result
+
+
+static func _cache_strip(key: String, image: Image, count: int) -> void:
+	if image != null:
 		var strip := ImageTexture.create_from_image(image)
 		var frames := []
-		for i in 12:
+		for i in count:
 			var cell := AtlasTexture.new()
 			cell.atlas = strip
 			cell.region = Rect2(i * 64, 0, 64, 64)
@@ -101,4 +136,3 @@ static func frame(look: String, gait: int, facing: int, index: int, mount_id := 
 		if _strips.size() >= STRIP_LIMIT:
 			_strips.erase(_strips.keys()[0])
 		_strips[key] = frames
-	return _strips[key][index % 12]

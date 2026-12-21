@@ -45,6 +45,18 @@ func _run() -> void:
 									check(false, actor + " 飞行遮挡错误")
 									quit(1)
 									return
+	for actor in actors:
+		for mount in ["horse", "wyvern"]:
+			for action in Riding.Special.values():
+				var strip := Riding._special_strip(actor, mount, action)
+				check(strip != null and strip.get_size() == Vector2i(1024, 64), "专属动作 " + actor)
+	for mount in Riding.MOUNTS.slice(1):
+		var first := Riding.special_frame("hero", mount, Riding.Special.ATTACK, 0)
+		var peak := Riding.special_frame("hero", mount, Riding.Special.ATTACK, 6)
+		check(first.get_image().get_data() != peak.get_image().get_data(), "扬蹄或咆哮 " + mount)
+	for job in FreeCharacterSheet.Outfits.JOBS:
+		var layer := Riding._layer("special_job_" + job + "_outfit")
+		check(layer != null and layer.get_size() == Vector2i(1024, 512), "专属骑乘服装 " + job)
 	for i in 8:
 		check(Riding.direction(Vector2.DOWN.rotated(-i * PI / 4.0)) == i, "八方向错误")
 	var loader := preload("res://scripts/core/battlefield_loader.gd")

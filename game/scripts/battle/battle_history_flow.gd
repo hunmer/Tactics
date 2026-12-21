@@ -150,6 +150,9 @@ func _apply_snapshot(snap: Dictionary) -> void:
 			if raw_tw != null and (raw_tw as Tween).is_valid():
 				(raw_tw as Tween).kill()
 			_result_stage.tweens.erase(u[&"id"])
+			us.hold_death_visual = false
+			if us.get_pose() == CharacterSheet.POSE_DOWNED:
+				us.set_pose(CharacterSheet.POSE_IDLE)
 			us.visible = true
 			us.fade_alpha(1.0)
 			us.scale = Vector3.ONE

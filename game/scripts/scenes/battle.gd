@@ -2309,7 +2309,8 @@ func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
 	# 死亡收尾（isDead 已由 resolver 置位，这里补 grid 移除 + 演出）
 	for victim in outcome[&"deaths"]:
 		_on_unit_death(victim)
-	atk_us.update_state()
+	if not attacker.get("isDead", false):
+		atk_us.update_state()
 	# 升级薄演出：结算/死亡收尾后、on_done 返还控制与终局判定前，按 exp.levels 播放。
 	await _present_rewards(outcome.exp_unit, outcome, options)
 	# 章回剧情幕：boss 接战（attacker 或 defender 是 boss——被攻击/成为目标/出手
@@ -2680,7 +2681,7 @@ func _reset_state_after_rewind() -> void:
 	_sprites.refresh_all()
 
 
-func _switch_mount_mode(u: Dictionary) -> void:
+func _switch_mount_mode(u: Dictionary, animate := false) -> void:
 	if u.has("mountedMoveType"):
 		u.moveType = StringName(u.mountedMoveType)
 		u.erase("mountedMoveType")
@@ -2688,12 +2689,13 @@ func _switch_mount_mode(u: Dictionary) -> void:
 		u.mountedMoveType = u.moveType
 		u.moveType = &"foot"
 	if _unit_sprites.has(u.id):
-		_unit_sprites[u.id].refresh_outfit()
+		var sprite: UnitSprite3D = _unit_sprites[u.id]
+		sprite.refresh_outfit(animate)
 
 
 func _toggle_mount(u: Dictionary) -> void:
 	var origin: Vector2i = _pending_move_undo.get("from", u.position)
-	_switch_mount_mode(u)
+	_switch_mount_mode(u, true)
 	battle_ui.close_menu()
 	if u.position == origin:
 		_clear_pending_move_undo()

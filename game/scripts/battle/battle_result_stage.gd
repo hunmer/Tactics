@@ -3,7 +3,7 @@
 ## 职责：
 ##   - 胜利欢呼：存活单位跳一下（global_position 上抛回落）
 ##   - 败北倒地：立绘 rotation:z 倒下 + 半透明
-##   - 死亡淡出：fade_alpha 1→0 + 放大 1.5x + 隐藏
+##   - 死亡淡出：乘骑先倒地，徒步放大 1.5x，淡出后隐藏
 ##   - 姿态捕获/恢复：演出前记录 sprite 姿态（位置/缩放/可见性/立绘角度/子节点 modulate），
 ##     跳过/退出/重演时恢复，绝不写 HP、isDead 或逻辑格
 ##
@@ -107,10 +107,16 @@ func play_death_fade(unit_id: StringName, us: UnitSprite3D) -> void:
 	_track_tween(unit_id, tw)
 	us.set_pose(CharacterSheet.POSE_DOWNED)
 	us.visible = true
+	us.hold_death_visual = us.is_riding()
+	us.tween_mount_fall(tw)
 	# 通过 UnitSprite3D.fade_alpha 统一淡出立绘与头顶状态图标、回合数字。
 	tw.tween_method(us.fade_alpha, 1.0, 0.0, 0.4)
-	tw.parallel().tween_property(us, "scale", us.scale * 1.5, 0.4)
-	tw.tween_callback(func(): us.visible = false)
+	if not us.is_riding():
+		tw.parallel().tween_property(us, "scale", us.scale * 1.5, 0.4)
+	tw.tween_callback(func():
+		us.hold_death_visual = false
+		us.visible = false
+	)
 
 
 ## 跳过/退出只结束显示时间轴；恢复姿态与透明度，绝不写 HP、isDead 或逻辑格。

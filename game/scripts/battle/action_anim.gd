@@ -184,8 +184,9 @@ func run_strike(strike_event: Dictionary) -> void:
 	var skill := StringName(strike_event.get(&"kind", &"normal")) == &"skill"
 	var strike_seconds := float(STRIKE_SECONDS.get(template_for(strike_event), STRIKE_SECONDS[&"slash"]))
 
+	var mounted := attacker != null and attacker.is_riding()
 	phase_started.emit(PHASE_WINDUP, strike_event)
-	if attacker != null:
+	if attacker != null and not mounted:
 		var start_scale: Vector3 = _visual_states[attacker_id][&"scale"]
 		var windup_scale := start_scale * Vector3(0.96, 1.08, 0.96)
 		await _main_property(attacker, "scale", windup_scale, WINDUP_SKILL if skill else WINDUP_NORMAL)
@@ -204,9 +205,13 @@ func run_strike(strike_event: Dictionary) -> void:
 		var direction := destination - start
 		direction.y = 0.0
 		direction = direction.normalized()
-		var step_position := start + direction * (IsoProjection.GRID_STEP * 0.5)
-		attacker.set_pose(CharacterSheet.POSE_RUN, direction)
-		await _main_property(attacker, "global_position", step_position, STEP_SKILL if skill else STEP_NORMAL)
+		if mounted:
+			attacker.set_pose(CharacterSheet.POSE_IDLE, direction)
+			await _wait(STEP_SKILL if skill else STEP_NORMAL)
+		else:
+			var step_position := start + direction * (IsoProjection.GRID_STEP * 0.5)
+			attacker.set_pose(CharacterSheet.POSE_RUN, direction)
+			await _main_property(attacker, "global_position", step_position, STEP_SKILL if skill else STEP_NORMAL)
 	else:
 		await _wait(STEP_SKILL if skill else STEP_NORMAL)
 	if _skip_requested:
@@ -237,7 +242,7 @@ func run_strike(strike_event: Dictionary) -> void:
 
 	phase_started.emit(PHASE_RETURN, strike_event)
 	_camera_restore(RETURN_SKILL if skill else RETURN_NORMAL)
-	if attacker != null:
+	if attacker != null and not mounted:
 		var start: Vector3 = _visual_states[attacker_id][&"position"]
 		var start_scale: Vector3 = _visual_states[attacker_id][&"scale"]
 		var tween := _new_main_tween()
@@ -627,8 +632,11 @@ func _react_to_impact(impact: Dictionary) -> void:
 		tween.tween_interval(AttackEventScript.WEAKNESS_HITSTOP_SECONDS)
 		_spawn_shield_crack(unit_id)
 		_flash_border()
-	tween.tween_property(sprite, "global_position", start - direction * 0.10, 0.07)
-	tween.tween_property(sprite, "global_position", start + direction * 0.16, 0.11)
+	if sprite.is_riding():
+		tween.tween_interval(0.18)
+	else:
+		tween.tween_property(sprite, "global_position", start - direction * 0.10, 0.07)
+		tween.tween_property(sprite, "global_position", start + direction * 0.16, 0.11)
 	if sprite.portrait != null:
 		tween.parallel().tween_property(sprite.portrait, "modulate", original_modulate, WHITE_FLASH_SECONDS)
 

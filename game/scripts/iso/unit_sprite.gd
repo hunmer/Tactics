@@ -62,9 +62,13 @@ var _has_diagonal_atlas := false
 var _diagonal_clip := Vector3i.ZERO
 var _idle_frames: SpriteFrames
 var _mount := ""
+var _switch_mount := ""
+var _switch_time := 0.0
+var _fall_index := 0
 var _ride_gait := -1
 var _ride_direction := 0
 var _pose_elapsed := 0.0
+const SWITCH_SECONDS := 0.60
 const STEP_SECONDS := 0.18
 var strolling := false
 var _run_sample := Vector3.INF
@@ -127,13 +131,18 @@ func setup_stage(p_unit: Dictionary, p_camera: Camera3D, visual_facing := Vector
 	if portrait != null:
 		var shadow := _add_foot_shadow(0.95)
 		shadow.scale.y = 0.8
-		# 手持层只属于沉浸式舞台代理，随代理一起销毁。
 		if portrait.texture.get_size() == Vector2(64, 64):
-			var equipment := WeaponVisual.resolve(unit, chapter)
-			if not equipment.is_empty():
-				_held = WeaponVisual.new()
-				_held.setup(equipment, portrait)
+			_equip_weapon(chapter)
+			if _held != null:
 				_held.sync(portrait, _pose, 0)
+
+
+func _equip_weapon(chapter: Dictionary) -> void:
+	var equipment := WeaponVisual.resolve(unit, chapter)
+	if not equipment.is_empty():
+		_held = WeaponVisual.new()
+		_held.setup(equipment, portrait)
+
 
 func _add_foot_shadow(diameter: float) -> Sprite3D:
 	if _foot_shadow_texture == null:
@@ -241,12 +250,20 @@ func copy_battle_visual(original: UnitSprite3D) -> void:
 		set_studio_frame(visual)
 
 
-func refresh_outfit() -> void:
+func refresh_outfit(animate_switch := false) -> void:
 	if _animator == null:
 		return
 	var look := Sheet.look_for_unit(unit)
 	var mount := Riding.selected(unit)
+	var old_mount := _mount
+	var switching := not _switch_mount.is_empty()
+	_switch_mount = ""
+	if animate_switch and mount != old_mount and _pose == CharacterSheet.POSE_IDLE:
+		_switch_mount = old_mount if mount.is_empty() else mount
+		_switch_time = 0.0
 	if look == _character_id and mount == _mount:
+		if switching:
+			_refresh_pose_texture()
 		return
 	_mount = mount
 	# 换装沿用当前动作、朝向和步频。set_character 会清空移动计时。
@@ -399,7 +416,12 @@ func _process(delta: float) -> void:
 		var travel := global_position - _run_sample
 		pose_delta = Vector2(travel.x, travel.z).length() / IsoProjection.GRID_STEP * STEP_SECONDS
 		_run_sample = global_position
-	if _ride_gait >= 0:
+	if not _switch_mount.is_empty():
+		_switch_time += delta
+		if _switch_time >= SWITCH_SECONDS:
+			_switch_mount = ""
+		_refresh_pose_texture()
+	elif _ride_gait >= 0:
 		_pose_elapsed += pose_delta
 		_apply_ride_frame()
 	elif _diagonal_clip.y > 0:
@@ -425,7 +447,7 @@ func _process(delta: float) -> void:
 			tint.b *= pulse
 		portrait.modulate = tint
 	if _held != null:
-		_held.sync(portrait, _pose, _attack_frame)
+		_held.sync(portrait, _pose, _attack_frame, _mount)
 	if _hover_marker != null and _hover_marker.visible:
 		_hover_phase += delta * TAU
 		# 指针跳动基准锚在有状态图标时抬到状态行上方，指针不遮挡图标/数字。
@@ -715,11 +737,22 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		# 自定义 studio 帧（无动画器）也消费姿态：换代表帧 / 触发 run 轮播。
 		if _studio_frame.is_empty():
 			return
+	if pose != CharacterSheet.POSE_IDLE:
+		_switch_mount = ""
+	if pose == CharacterSheet.POSE_DOWNED:
+		_fall_index = 0
 	if pose != CharacterSheet.POSE_RUN:
 		_run_sample = Vector3.INF
 	if pose == CharacterSheet.POSE_ATTACK:
 		_attack_frame = 0
+		# 地图只在骑乘出招时临时装配武器，收招或跳过后恢复地图立绘。
+		if is_riding() and _board != null and _held == null:
+			_equip_weapon({})
 	elif _pose == CharacterSheet.POSE_ATTACK:
+		if _board != null and _held != null:
+			_held.hide()
+			_held.queue_free()
+			_held = null
 		portrait.pixel_size = _native_pixel_size
 		portrait.offset = Vector2.ZERO
 		if not _studio_frame.is_empty():
@@ -812,9 +845,52 @@ func _apply_ride_frame() -> bool:
 	return true
 
 
+func is_riding() -> bool:
+	return _mount != "" and _animator != null
+
+
+func tween_mount_fall(tween: Tween, speed := 1.0) -> void:
+	if is_riding():
+		tween.tween_method(_set_fall_frame, 0.0, float(Riding.LAST_FRAME[Riding.Special.FALL]), 0.65 / speed)
+
+
+func _set_fall_frame(value: float) -> void:
+	if _pose == CharacterSheet.POSE_DOWNED:
+		_fall_index = roundi(value)
+		_refresh_pose_texture()
+
+
+func _apply_special_ride() -> bool:
+	var mount := _mount
+	var action := Riding.Special.ATTACK
+	var index := _attack_frame
+	if not _switch_mount.is_empty():
+		mount = _switch_mount
+		action = Riding.Special.DISMOUNT if _mount.is_empty() else Riding.Special.MOUNT
+		index = int(_switch_time * (Riding.LAST_FRAME[action] + 1) / SWITCH_SECONDS)
+	elif _pose == CharacterSheet.POSE_DOWNED:
+		action = Riding.Special.FALL
+		index = _fall_index
+	elif _pose != CharacterSheet.POSE_ATTACK:
+		return false
+	var tex := Riding.special_frame(_character_id, mount, action, index)
+	if tex == null:
+		return false
+	var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
+	portrait.flip_h = CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x > 0
+	portrait.texture = tex
+	if _held != null:
+		_held.sync(portrait, _pose, _attack_frame, mount)
+	_diagonal_clip = Vector3i.ZERO
+	_diagonal_cell = -1
+	return true
+
+
 func _refresh_pose_texture() -> void:
 	_ride_gait = -1
 	_idle_frames = null
+	if (is_riding() or not _switch_mount.is_empty()) and _apply_special_ride():
+		return
 	if _pose == CharacterSheet.POSE_ATTACK and _apply_attack_frame():
 		_diagonal_clip = Vector3i.ZERO
 		_diagonal_cell = -1
@@ -837,7 +913,7 @@ func _refresh_pose_texture() -> void:
 		delta = _map_direction(camera, visual_facing)
 	else:
 		delta = CharacterSheet.facing_screen_delta(camera, global_position, visual_facing)
-	if _mount != "" and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN] and _start_ride(delta):
+	if _mount != "" and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN, CharacterSheet.POSE_HURT] and _start_ride(delta):
 		return
 	if _has_diagonal_atlas:
 		var clip_direction := delta

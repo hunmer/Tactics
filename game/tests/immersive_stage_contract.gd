@@ -719,7 +719,7 @@ func _run_forest_preview() -> void:
 							"树冠遮罩应排除露出的树干 %s" % point)
 			var grass_mask := material.get_shader_parameter(&"foreground_grass_mask") as Texture2D
 			_expect(grass_mask != null and grass_mask.resource_path ==
-				"res://assets/bg/battle_%s_grass_mask.png" % expected[0], "%s：应加载本场景的草地遮罩" % label)
+				"res://assets/bg/battle_%s_grass_mask.webp" % expected[0], "%s：应加载本场景的草地遮罩" % label)
 			if grass_mask != null:
 				var image := grass_mask.get_image()
 				var center_x := image.get_width() >> 1
