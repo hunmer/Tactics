@@ -44,6 +44,8 @@ async function start() {
         (gait * 8 + facing) * riding.columns + i),
     }))),
   })
+  const special = await config("./cast/hero/riding_special/atlas.json")
+  sheets.push(special)
   const actors = cast.filter(actor => catalog.actors.includes(actor.id))
   $("#roster").textContent = "工坊动作 · " + actors.length + " 人"
   for (const actor of actors) character.append(new Option(actor.name, actor.id))
@@ -88,6 +90,7 @@ async function start() {
   for (const batch of sheets) {
     const group = document.createElement("div")
     group.batch = batch
+    batch.group = group
     const title = document.createElement("h3")
     title.textContent = batch.label
     group.append(title)
@@ -143,11 +146,16 @@ async function start() {
   function frameCount(items) {
     return items.reduce((sum, item) => sum + item.frames.length, 0)
   }
+  function available(batch) {
+    return batch !== special || [character.value, parts.hair.source.value, parts.outfit.source.value]
+      .every(id => !id || id === special.character)
+  }
+  const activeClips = () => clips.filter(item => available(item.batch))
   function syncSelection() {
     action.classList.toggle("selecting", selecting)
     $("#select").hidden = selecting
     $("#exit").hidden = $("#download").hidden = $("#all").hidden = !selecting
-    $("#all").textContent = selected.size === clips.length ? "取消全选" : "全选"
+    $("#all").textContent = selected.size === activeClips().length ? "取消全选" : "全选"
     $("#download").disabled = !selected.size
     $("#summary").textContent = selecting
       ? "已选 " + selected.size + " 个动作 · " + frameCount([...selected]) + " 帧" : "仅试穿 · 离开后复原"
@@ -166,8 +174,8 @@ async function start() {
     syncSelection()
   }
   $("#all").onclick = () => {
-    if (selected.size === clips.length) selected.clear()
-    else for (const item of clips) selected.add(item)
+    if (selected.size === activeClips().length) selected.clear()
+    else for (const item of activeClips()) selected.add(item)
     syncSelection()
   }
   $("#cancel").onclick = () => formats.close()
@@ -287,7 +295,7 @@ async function start() {
       paint(parts.outfit.icon, images.outfit, frame, columns)
       paint(parts.hair.icon, images.hair, headFrame, columns)
     }
-    if (images.mounts && showMount.checked) {
+    if ((images.mounts || images.mount) && showMount.checked) {
       const ctx = canvas.getContext("2d")
       ctx.save()
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -295,6 +303,14 @@ async function start() {
       else {
         if (dressed) paint(canvas, images.outfit, frame, columns, true)
         if (styled) paint(canvas, images.hair, frame, columns, true)
+      }
+      if (images.mount) {
+        ctx.globalCompositeOperation = "destination-out"
+        paint(canvas, images.foreground, frame, columns, true)
+        ctx.globalCompositeOperation = "destination-over"
+        paint(canvas, images.mount, frame, columns, true)
+        ctx.restore()
+        return
       }
       const row = Math.floor(frame / columns)
       const atlas = images.mounts[Math.floor(row / 16)]
@@ -362,6 +378,13 @@ async function start() {
     const hair = parts.hair.source.value || id
     const outfit = parts.outfit.source.value || id
     const path = actor => "./cast/" + actor + "/" + folder + "/"
+    if (batch === special) {
+      const [original, head, suit, mount, foreground] = await Promise.all(
+        ["original", "head", "outfit", "mount", "foreground"].map(name =>
+          resource(path(special.character) + name + ".png", load)))
+      return { original, hair: head, outfit: suit, mount, foreground,
+        hairAnchors: [], outfitAnchors: [], outfitId: outfit }
+    }
     if (folder === "riding") {
       if (![id, hair, outfit].every(actor => riding.actors.includes(actor))) {
         throw new Error("所选角色的骑乘动作尚未入库")
@@ -461,6 +484,13 @@ async function start() {
   }
 
   async function refresh(reset = false) {
+    special.group.hidden = !available(special)
+    $("#count").textContent = activeClips().length + " 个动作"
+    for (const item of selected) if (!available(item.batch)) selected.delete(item)
+    if (!available(clip.batch)) {
+      clip = clips[0]
+      slider.value = 0
+    }
     currentKey = stroke = null
     const token = ++request
     syncSelection()
