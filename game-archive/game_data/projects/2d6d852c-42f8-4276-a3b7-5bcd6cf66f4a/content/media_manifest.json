@@ -4603,53 +4603,53 @@
     },
     {
       "path": "characters/riding/special_horse.webp",
-      "sha256": "9f30b6e1546732aa8e46e76029bc7251373c264ea0c859a0824d85cef28a7689",
-      "bytes": 32116
+      "sha256": "9553e17d65797a5ea2d36d18f0604092fcfd4b4698fb3c57a9a2bf63c4dee73a",
+      "bytes": 102266
     },
     {
       "path": "characters/riding/special_horse02.webp",
-      "sha256": "fe8d80cc974a2c98d2fb687671945ab3bf388ab51407485bed8426d80bb93176",
-      "bytes": 25460
+      "sha256": "9e8d635b8873f81d9f604dbdd7573f84df0d9aee4277fbc4a016e3964ca3c0cb",
+      "bytes": 101930
     },
     {
       "path": "characters/riding/special_horse03.webp",
-      "sha256": "ed52b6abdd8d465aa20ed00a08e206b39ba13360f65d8542f7392bcb816276af",
-      "bytes": 30176
+      "sha256": "69bf1757132d802052e91c767f6213b2822a418d285805a66203560754eaf2ac",
+      "bytes": 109984
     },
     {
       "path": "characters/riding/special_horse08.webp",
-      "sha256": "bf8a438059494603b5292a45450c1098acb6a7964a5c023cd94ac251fe5af140",
-      "bytes": 11516
+      "sha256": "7fe07044893497e7fcb4c279d2e2c6737ffde1f9e4cb8571096bf2013fce602d",
+      "bytes": 110110
     },
     {
       "path": "characters/riding/special_horse09.webp",
-      "sha256": "04e0b0b67eab180ca185bffc063d0f8e91f30f4f2a1a4dc439555cb77a4ecc65",
-      "bytes": 39804
+      "sha256": "2359fb9ef9f0e5213ade36ccafb106770d94e569e9df4c2a9495b780ae2a7402",
+      "bytes": 120450
     },
     {
       "path": "characters/riding/special_wyvern.webp",
-      "sha256": "04e51adc97665c5e1a0cd4bd7f52b1ebeab62956b228569da66cc0a53540dcfa",
-      "bytes": 28450
+      "sha256": "dab97f278b07a77115c3b205d721b0a321718cb92e14340808bf50d54336908a",
+      "bytes": 94172
     },
     {
       "path": "characters/riding/special_wyvern01.webp",
-      "sha256": "762890e76e39b7950a12d079b00aa299f8220316acb8c9078d0f20c616746cf9",
-      "bytes": 25946
+      "sha256": "e093d10f402ecf0f7e8c450e16943e0d8e34acb7dd4daf085a1c90b1abde3408",
+      "bytes": 91932
     },
     {
       "path": "characters/riding/special_wyvern03.webp",
-      "sha256": "672683ebe0b2d95fd9f48f738b476cd46377176a7e39ffa0614eeacca6530155",
-      "bytes": 29984
+      "sha256": "e3614990214631f1bb1ff7e11dd177074d044f579d24f4070abd1c257d005b44",
+      "bytes": 88482
     },
     {
       "path": "characters/riding/special_wyvern07.webp",
-      "sha256": "5aefd81d04a01d8a9055032e3c1c3b57c73e73a6b4a6747c8315c548b2f5bd00",
-      "bytes": 30434
+      "sha256": "45b3c07934729bbcdbfc11dd1c07c6acd7a49aead951abc8c0b97b021f93b3b3",
+      "bytes": 90994
     },
     {
       "path": "characters/riding/special_wyvern08.webp",
-      "sha256": "a8edf46701ad72c49112237cdb9aa6489d0522e7be4d0b415ef2b0c169f7d021",
-      "bytes": 28112
+      "sha256": "3d3c57dc1f6268a841149cf45ceaf9aae940de878353552e4af6e02d133a198b",
+      "bytes": 87136
     },
     {
       "path": "characters/riding/special_job_archer_outfit.webp",

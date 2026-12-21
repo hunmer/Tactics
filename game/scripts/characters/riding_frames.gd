@@ -118,8 +118,8 @@ static func _special_strip(look: String, mount: String, action: Special) -> Imag
 	var result := skin.get_region(Rect2i(0, int(action) * 64, 1024, 64))
 	var rider := suit.get_region(rect)
 	rider.blend_rect(head, rect, Vector2i.ZERO)
-	# 素体脚底与游戏皮肤的鞍座基准相差三像素。
-	result.blend_rect(rider, Rect2i(0, 0, 1024, 61), Vector2i(0, 3))
+	# 骑手与坐骑共用工坊原始帧坐标。
+	result.blend_rect(rider, Rect2i(0, 0, 1024, 64), Vector2i.ZERO)
 	return result
 
 

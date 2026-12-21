@@ -1,63 +1,14 @@
 """Build one-shot mounted combat strips from the approved riders and in-game skins."""
+import argparse
 import hashlib
 import json
-from PIL import Image, ImageDraw
+from pathlib import Path
+from PIL import Image
 from import_riding import OUTPUT, SOURCE, DEST, CATALOG, read
 
 # Left-facing, 64 px, 16 columns. The return half of each loop stays in the source.
 ACTIONS = ["ride_horse_rear_w", "ride_horse_mount_w", "ride_horse_dismount_w", "ride_horse_fall_w",
            "ride_wyvern_roar_w", "ride_wyvern_mount_w", "ride_wyvern_dismount_w", "ride_wyvern_fall_w"]
-ATTACK = (0, 0, .12, .55, .9, 1, 1, 1, .92, .57, .24, .1, 0, 0, 0, 0)
-ROAR = (0, 0, .05, .3, .74, .9, 1, 1, .9, .94, 1, .92, .6, .2, 0, 0)
-FALL = (0, 0, .04, .18, .46, .8, 1, 1, 1, 1, 1, 1, 1, .85, .38, 0)
-
-
-def split(image, points):
-    mask = Image.new("L", image.size)
-    ImageDraw.Draw(mask).polygon(points, fill=255)
-    part = Image.new("RGBA", image.size)
-    part.paste(image, mask=mask)
-    rest = image.copy()
-    rest.paste((0, 0, 0, 0), mask=mask)
-    return part, rest
-
-
-def pose(skin, dragon, action, i):
-    # Keep support feet fixed. Only articulate the neck, wings or forequarters.
-    if action == 3:
-        t = FALL[i]
-        if t:
-            # Bend the neck toward the ground and fold the feet under the body.
-            feet, trunk = split(skin, [(0, 49), (41, 49), (47, 63), (0, 63)])
-            neck, back = split(trunk, [(0, 0), (26, 0), (26, 35), (19, 46), (0, 46)])
-            body = Image.new("RGBA", (88, 88))
-            if t < .75:
-                body.alpha_composite(feet.rotate(-54*t, center=(32, 49)), (12, 12))
-            body.alpha_composite(back, (12, 12))
-            body.alpha_composite(neck.rotate(46*t, center=(23, 39)), (12, 12))
-            body = body.rotate(7*t, center=(44, 54))
-            result = Image.new("RGBA", skin.size)
-            # As the knees fold the chest takes the weight, without a sliding root.
-            result.alpha_composite(body, (-12, min(63-body.getbbox()[3], -12+round(12*t))))
-            return result
-    if action != 0:
-        return skin
-    t = (ROAR if dragon else ATTACK)[i]
-    if not t:
-        return skin
-    if dragon:
-        neck, body = split(skin, [(0, 0), (26, 0), (26, 37), (31, 43), (19, 48), (0, 48)])
-        wing, body = split(body, [(0, 0), (63, 0), (63, 34), (47, 44), (38, 49), (0, 54)])
-        jaw, neck = split(neck, [(0, 34), (14, 32), (16, 36), (0, 39)])
-        neck.alpha_composite(jaw.rotate(18*t, center=(15, 34)))
-        body.alpha_composite(neck.rotate(-36*t, center=(24, 42)))
-        body.alpha_composite(wing.rotate(24*t, center=(34, 44)))
-        return body
-    front, base = split(skin, [(0, 0), (42, 0), (42, 41), (34, 47), (29, 63), (0, 63)])
-    legs, torso = split(front, [(0, 47), (31, 47), (31, 63), (0, 63)])
-    torso.alpha_composite(legs.rotate(-33*t, center=(25, 47)))
-    base.alpha_composite(torso.rotate(-29*t, center=(39, 46)))
-    return base
 
 
 # The job sets share hero's skeleton. Use the west saddle, climbing, stepping,
@@ -96,7 +47,36 @@ def job_strip(path):
     return out
 
 
+def mount_atlases(root):
+    """Validate the entire approved release before replacing any game files."""
+    items = read(root / "manifest.json")["items"]
+    mounts = sorted(p.stem for kind in ("horse", "wyvern") for p in DEST.glob(kind + "*.webp"))
+    expected = {(key, i + (4 if key.startswith("wyvern") else 0)) for key in mounts for i in range(4)}
+    if len(items) != len(expected) or {(e["mount"], e["row"]) for e in items} != expected or any(e["qa"] for e in items):
+        raise ValueError("Incomplete or unapproved mount release")
+    result = {}
+    for key in mounts:
+        folder = root / key
+        atlas = Image.open(folder / "atlas.png")
+        if atlas.mode != "RGBA" or atlas.size != (1024, 256):
+            raise ValueError(f"Invalid atlas: {key}")
+        start = 4 if key.startswith("wyvern") else 0
+        for row, action in enumerate(ACTIONS[start:start+4]):
+            strip = Image.open(folder / action / "strip.png").convert("RGBA")
+            y = row * 64
+            if strip.size != (1024, 64) or strip.tobytes() != atlas.crop((0, y, 1024, y+64)).tobytes():
+                raise ValueError(f"Mismatched strip: {key}/{action}")
+            for x in range(0, 1024, 64):
+                if not strip.crop((x, 0, x+64, 64)).getchannel("A").getbbox():
+                    raise ValueError(f"Empty frame: {key}/{action}/{x//64}")
+        result[key] = atlas
+    return result
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mounts", type=Path, help="Import only mount atlases from a verified release directory")
+    args = parser.parse_args()
     meta = read(SOURCE / "riding_special.json")
     assert [a["id"] for a in meta["actions"]] == ACTIONS
     media = read(CATALOG)
@@ -109,24 +89,19 @@ def main():
         raw = path.read_bytes()
         records[name] = dict(path=name, sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
 
-    for actor in meta["actors"]:
-        folder = SOURCE / "cast" / actor / "riding_special"
-        assert [a["id"] for a in read(folder / "atlas.json")["actions"]] == ACTIONS
-        for part in ("head", "outfit"):
-            layer = Image.open(folder / (part + ".png")).convert("RGBA")
-            assert layer.size == (1024, 512)
-            save(actor + "_" + part, layer)
-    for path in sorted(DEST.glob("job_*_outfit.webp")):
-        save(path.stem, job_strip(path))
-    for kind in ("horse", "wyvern"):
-        for path in sorted(DEST.glob(kind + "*.webp")):
-            # Facing west, first walk/idle frame, excluding the occlusion rows.
-            skin = Image.open(path).convert("RGBA").crop((0, 1152, 64, 1216))
-            atlas = Image.new("RGBA", (1024, 256))
-            for row in range(4):
-                for i in range(16):
-                    atlas.paste(pose(skin, kind == "wyvern", row, i), (i*64, row*64))
-            save(path.stem, atlas)
+    if args.mounts:
+        for key, atlas in mount_atlases(args.mounts).items():
+            save(key, atlas)
+    else:
+        for actor in meta["actors"]:
+            folder = SOURCE / "cast" / actor / "riding_special"
+            assert [a["id"] for a in read(folder / "atlas.json")["actions"]] == ACTIONS
+            for part in ("head", "outfit"):
+                layer = Image.open(folder / (part + ".png")).convert("RGBA")
+                assert layer.size == (1024, 512)
+                save(actor + "_" + part, layer)
+        for path in sorted(DEST.glob("job_*_outfit.webp")):
+            save(path.stem, job_strip(path))
     media["files"] = list(records.values())
     CATALOG.write_text(json.dumps(media, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
 
