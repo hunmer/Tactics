@@ -1,5 +1,5 @@
-## tests/profession_growths_contract.gd — 十二职业成长表（growths）契约
-## 覆盖：①表形状（固定九键、int 0–100、总和 250–300、十二职齐全互异）
+## tests/profession_growths_contract.gd — 职业成长表（growths）契约
+## 覆盖：①表形状（固定九键、int 0–100、总和 250–300、十八职齐全互异）
 ## ②成长方向（魔法职 str=0/mag>0，物理职 str>0/mag=0，极值职业差异）
 ## ③创建链（create_random_unit / CampaignRoster.build_initial 新档与表逐键一致）
 ## ④回退与隔离（growths_for 缺键/非法值逐键回退 DEFAULT_GROWTHS、String 键等价、
@@ -11,8 +11,9 @@ const CampaignFixture := preload("res://tests/fixtures/campaign_fixture.gd")
 const NINE_KEYS: Array[StringName] = [&"hp", &"mp", &"str", &"mag", &"skl", &"spd", &"luk", &"def", &"res"]
 const PHYSICAL_PROFESSIONS: Array[StringName] = [
 	&"swordsman", &"knight", &"archer", &"berserker", &"assassin", &"lancer", &"recruitKnight", &"soldier", &"pegasusKnight",
+	&"swordmaster", &"paladin", &"sniper", &"warlord",
 ]
-const MAGICAL_PROFESSIONS: Array[StringName] = [&"mage", &"priest", &"bishop"]
+const MAGICAL_PROFESSIONS: Array[StringName] = [&"mage", &"priest", &"bishop", &"archmage", &"highPriest"]
 
 var failures := 0
 
@@ -56,7 +57,7 @@ func _growth(prof_id: StringName) -> Dictionary:
 
 func _run_table_shape() -> void:
 	var list: Array = ProfessionData.PROFESSION_LIST
-	_expect(list.size() == 12, "职业数应为 12，实际 %d" % list.size())
+	_expect(list.size() == 18, "职业数应为 18，实际 %d" % list.size())
 	var expected_keys: Array = NINE_KEYS.map(func(k: StringName) -> String: return String(k))
 	expected_keys.sort()
 	var unique_hashes := {}
@@ -79,7 +80,7 @@ func _run_table_shape() -> void:
 				sum += v
 		_expect(sum >= 250 and sum <= 300, "%s growths 总和 %d 超出 250–300" % [String(pid), sum])
 		unique_hashes[g.hash()] = true
-	_expect(unique_hashes.size() == 12, "十二职成长表应互异（唯一表 %d/12）" % unique_hashes.size())
+	_expect(unique_hashes.size() == list.size(), "职业成长表应互异（唯一表 %d）" % unique_hashes.size())
 
 
 func _run_growth_direction() -> void:
@@ -189,6 +190,12 @@ func _run_balance() -> void:
 	_expect(WeaponData.exp_to_next(2) == 47, "档案经验增量")
 	BattleActionResolver.gain_exp(u, 200)
 	_expect(u.level == 3 and u.exp == 118, "按档案阈值扣经验并在上限停止")
+	var legacy := config.duplicate(true)
+	legacy.professions = legacy.professions.filter(func(job): return not ProfessionData.ADVANCED_BASE.has(job.id))
+	_expect(ProfessionData.set_context(legacy).ok and ProfessionData.PROFESSION_LIST.size() == 18, "旧版十二职业战役补全进阶职业")
+	_expect(ProfessionData.get_profession(&"swordsman").hp == 41 and legacy.professions.size() == 12, "保留战役数值且不修改源数据")
+	for i in 100:
+		_expect(not ProfessionData.ADVANCED_BASE.has(ProfessionData.random_profession().id), "随机新兵不得跳过进阶条件")
 	config.experience.first = 0
 	_expect(not ProfessionData.set_context(config).ok, "拒绝零经验阈值")
 	ProfessionData.clear_context()

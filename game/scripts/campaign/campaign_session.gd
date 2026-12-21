@@ -967,7 +967,7 @@ func change_appearance(roster_id: String, job: StringName, job_outfit: bool) -> 
 		return {ok = false, error = "角色或职业不可用"}
 	if not job_outfit:
 		unit.erase("outfitId")
-	if job_outfit and (not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(unit.get("outfitId", job))):
+	if job_outfit and (not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(unit.get("outfitId", ProfessionData.base_job(job)))):
 		return {ok = false, error = "暂无该职业服装"}
 	if job != unit.classId:
 		var reason := Roster.reclass_unit(unit, job)
@@ -1009,7 +1009,7 @@ func configure_party(members: Array) -> Dictionary:
 		unit.jobOutfit = member.get("jobOutfit", false)
 		unit.erase("outfitId")
 		if unit.jobOutfit:
-			var suit: String = member.get("outfitId", unit.classId)
+			var suit: String = member.get("outfitId", ProfessionData.base_job(unit.classId))
 			if not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(suit):
 				return {ok = false, error = "服装不可用"}
 			if member.has("outfitId"):

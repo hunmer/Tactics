@@ -357,6 +357,25 @@ func _test_campaign_to_battle(session: Node) -> void:
 		if jobs != null:
 			for index in jobs.item_count:
 				_expect(jobs.is_item_disabled(index), "新角色未练习武器时不可转职")
+		var tree_button := prep_view.find_child("PromotionTree", true, false) as Button
+		tree_button.pressed.emit()
+		await process_frame
+		await process_frame
+		var branches := prep_view.find_child("PromotionBranches", true, false) as VBoxContainer
+		_expect(branches.get_child_count() == 5, "进化树应展示五条分支")
+		var advanced := branches.get_node("Path_swordmaster") as Button
+		advanced.button_pressed = true
+		advanced.pressed.emit()
+		await process_frame
+		var locked_promotion := prep_view.find_child("ConfirmPromotion", true, false) as Button
+		_expect(locked_promotion.disabled and locked_promotion.text.contains("30"), "锁定分支展示熟练度缺口")
+		_expect(prep_view.find_child("PromotionStats", true, false).get_child_count() == 10, "允许提前比较十项能力")
+		var tree_panel := prep_view.find_child("PromotionPickerPanel", true, false) as Control
+		_expect(tree_panel.get_global_rect().encloses(locked_promotion.get_global_rect()) and tree_panel.get_global_rect().encloses(advanced.get_global_rect()), "进化树节点和确认按钮在面板内")
+		locked_promotion.pressed.emit()
+		_expect(session.get_profile().roster[0].classId == roster[0].classId, "锁定分支不可转职")
+		prep_view.find_child("PromotionClose", true, false).pressed.emit()
+		await process_frame
 		session.get("_state").roster[0].weaponMastery = {&"sword": 30, &"bow": 30}
 		if toggle != null:
 			toggle.pressed.emit()
@@ -373,6 +392,14 @@ func _test_campaign_to_battle(session: Node) -> void:
 			var updated := prep_view.find_child("PrepRosterPreview_" + first_id, true, false)
 			var idle := updated.get_node("IdleSprite") as AnimatedSprite2D
 			_expect(idle.sprite_frames == FreeCharacterSheet.front_idle_frames(FreeCharacterSheet.look_for_unit(changed)) and idle.sprite_frames != expected, "换装后立即刷新名册")
+			prep_view.find_child("PromotionTree", true, false).pressed.emit()
+			await process_frame
+			var promote := prep_view.find_child("ConfirmPromotion", true, false) as Button
+			_expect(not promote.disabled and promote.text.contains("剑圣"), "满熟练度默认聚焦高级兵种")
+			promote.pressed.emit()
+			await process_frame
+			await process_frame
+			_expect(session.get_profile().roster[0].classId == &"swordmaster" and prep_view.find_child("PromotionPickerPanel", true, false) == null, "从进化树晋升并关闭面板")
 			for target in [&"archer", &"swordsman", &"recruitKnight"]:
 				jobs = prep_view.find_child("JobList", true, false) as OptionButton
 				for i in jobs.item_count:

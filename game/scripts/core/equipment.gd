@@ -255,7 +255,7 @@ static func catalog_for(class_id: StringName) -> Array:
 	for key in _entries:
 		var e: Dictionary = _entries[key]
 		var allowed: Array = e[&"allowed_professions"]
-		if not allowed.is_empty() and not allowed.has(class_id):
+		if not allowed.is_empty() and not allowed.has(class_id) and not allowed.has(ProfessionData.base_job(class_id)):
 			continue
 		out.append({
 			id = String(e[&"id"]),
@@ -280,7 +280,7 @@ static func can_equip(unit: Dictionary, entry_id: StringName) -> Dictionary:
 	if not allowed.is_empty():
 		if not ProfessionData.has_profession(class_id):
 			return { ok = false, reason = "单位职业未知：%s" % String(class_id), slot = slot }
-		if not allowed.has(class_id):
+		if not allowed.has(class_id) and not allowed.has(ProfessionData.base_job(class_id)):
 			return { ok = false, reason = "%s 不能装备 %s（职业不符）" % [String(class_id), String(entry_id)], slot = slot }
 	if slot == &"weapon" or slot == &"staff":
 		# 数据装载期已保证类型一致；这里兜底挡住 classId 与档内数据错配的单位。

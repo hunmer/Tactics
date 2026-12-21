@@ -103,6 +103,21 @@ static func build_initial_from_chapter(chapter: Dictionary) -> Dictionary:
 	}
 
 
+## 预览与实际转职共用基值差，保留已获得的成长，不计装备。
+static func reclass_stats(unit: Dictionary, job: StringName) -> Dictionary:
+	var result := UnitFactory.empty_stats()
+	var previous := ProfessionDataScript.get_profession(unit.classId)
+	var target := ProfessionDataScript.get_profession(job)
+	var base := {stats = UnitFactory.empty_stats()}
+	ProfessionDataScript.apply_profession(base, previous)
+	base.stats.mp = UnitFactory.default_max_mp_for(previous)
+	ProfessionDataScript.apply_profession({stats = result}, target)
+	result.mp = UnitFactory.default_max_mp_for(target)
+	for key in result:
+		result[key] = maxi(0, int(result[key]) + int(unit.stats.get(key, base.stats[key])) - int(base.stats[key]))
+	return result
+
+
 static func reclass_unit(unit: Dictionary, job: StringName) -> String:
 	var error := ProfessionDataScript.promotion_error(unit, job)
 	if not error.is_empty():
@@ -111,14 +126,9 @@ static func reclass_unit(unit: Dictionary, job: StringName) -> String:
 	var target := ProfessionDataScript.get_profession(job)
 	# 固定旧档中仅靠职业推导的角色身份。按职业基值差换算，保留升级所得。
 	unit.characterId = FreeCharacterSheet.character_for_unit(unit)
-	var base := {stats = UnitFactory.empty_stats()}
-	ProfessionDataScript.apply_profession(base, previous)
-	base.stats.mp = UnitFactory.default_max_mp_for(previous)
-	var stats: Dictionary = unit.stats.duplicate()
+	var stats := reclass_stats(unit, job)
 	ProfessionDataScript.apply_profession(unit, target)
-	unit.stats.mp = UnitFactory.default_max_mp_for(target)
-	for key in base.stats:
-		unit.stats[key] = maxi(0, int(unit.stats[key]) + int(stats[key]) - int(base.stats[key]))
+	unit.stats.merge(stats, true)
 	var old_skills := SkillData.default_skills_for(previous)
 	var skills: Array = unit.skills.filter(func(id): return not old_skills.has(id))
 	for id in SkillData.default_skills_for(target):

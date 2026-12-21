@@ -97,7 +97,14 @@ static func _apply_config(config: Dictionary) -> void:
 		# 把 json 的字符串 key 归一化：attackRange/weaponType/moveType 等转 StringName
 		var d := _normalize(p)
 		_professions[d[&"id"]] = d
-	_list = _list.map(_normalize)
+	# 旧版战役完整职业表缺少进阶职业。仅补全内置体系，保留自定义职业表。
+	var base_ids := PROMOTIONS.keys().filter(func(id): return not ADVANCED_BASE.has(id))
+	if _professions.has_all(base_ids) and not _professions.has_all(ADVANCED_BASE.keys()):
+		var builtin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/professions.json"))
+		for job in builtin.professions:
+			if ADVANCED_BASE.has(job.id) and not _professions.has(job.id):
+				_professions[StringName(job.id)] = _normalize(job)
+	_list = _professions.values()
 
 
 ## 把 json 里的一条职业 dict 重建为「全部 StringName key」的结构。
@@ -174,22 +181,41 @@ static var PROFESSION_LIST: Array:
 		return _list
 
 
+# 高级兵种沿用同武器基础兵种的套装与装备权限。
+const ADVANCED_BASE := {
+	&"swordmaster": &"swordsman",
+	&"paladin": &"lancer",
+	&"sniper": &"archer",
+	&"archmage": &"mage",
+	&"warlord": &"berserker",
+	&"highPriest": &"priest",
+}
 # 按当前职业的主武器熟练度依次开放。跨武器路线无需预先装备目标武器。
 const PROMOTION_COSTS := [5, 10, 15, 20, 30]
 const PROMOTIONS := {
-	"swordsman": ["recruitKnight", "archer", "soldier", "assassin", "berserker"],
-	"knight": ["soldier", "lancer", "recruitKnight", "berserker", "pegasusKnight"],
-	"archer": ["swordsman", "soldier", "assassin", "mage", "pegasusKnight"],
-	"mage": ["priest", "archer", "swordsman", "assassin", "bishop"],
-	"berserker": ["soldier", "swordsman", "knight", "lancer", "assassin"],
-	"assassin": ["swordsman", "archer", "mage", "berserker", "recruitKnight"],
-	"lancer": ["soldier", "recruitKnight", "knight", "archer", "pegasusKnight"],
-	"priest": ["mage", "soldier", "archer", "pegasusKnight", "bishop"],
-	"recruitKnight": ["swordsman", "soldier", "archer", "lancer", "knight"],
-	"soldier": ["swordsman", "archer", "knight", "lancer", "berserker"],
-	"pegasusKnight": ["lancer", "knight", "archer", "priest", "bishop"],
-	"bishop": ["priest", "mage", "knight", "pegasusKnight", "assassin"],
+	"swordsman": ["recruitKnight", "archer", "soldier", "assassin", "swordmaster"],
+	"knight": ["soldier", "lancer", "recruitKnight", "berserker", "paladin"],
+	"archer": ["swordsman", "soldier", "assassin", "mage", "sniper"],
+	"mage": ["priest", "archer", "swordsman", "assassin", "archmage"],
+	"berserker": ["soldier", "swordsman", "knight", "lancer", "warlord"],
+	"assassin": ["swordsman", "archer", "mage", "berserker", "swordmaster"],
+	"lancer": ["soldier", "recruitKnight", "knight", "archer", "paladin"],
+	"priest": ["mage", "soldier", "archer", "pegasusKnight", "highPriest"],
+	"recruitKnight": ["swordsman", "soldier", "archer", "lancer", "swordmaster"],
+	"soldier": ["swordsman", "archer", "knight", "lancer", "paladin"],
+	"pegasusKnight": ["lancer", "knight", "archer", "bishop", "paladin"],
+	"bishop": ["priest", "mage", "knight", "pegasusKnight", "archmage"],
+	"swordmaster": ["swordsman", "assassin", "recruitKnight", "archer", "berserker"],
+	"paladin": ["lancer", "knight", "soldier", "pegasusKnight", "priest"],
+	"sniper": ["archer", "swordsman", "assassin", "lancer", "mage"],
+	"archmage": ["mage", "bishop", "priest", "archer", "assassin"],
+	"warlord": ["berserker", "soldier", "knight", "swordsman", "lancer"],
+	"highPriest": ["priest", "bishop", "mage", "pegasusKnight", "knight"],
 }
+
+
+static func base_job(job: StringName) -> StringName:
+	return ADVANCED_BASE.get(job, job)
 
 
 static func promotion_options(unit: Dictionary) -> Array:
@@ -229,7 +255,9 @@ static func enemy_pool() -> Array:
 
 static func random_profession(pool: Array = []) -> Dictionary:
 	_ensure_loaded()
-	var p := pool if not pool.is_empty() else _list
+	var p := pool
+	if pool.is_empty() or is_same(pool, _list):
+		p = _list.filter(func(job): return not ADVANCED_BASE.has(job.id))
 	if p.is_empty():
 		return DEFAULT_PROFESSION
 	return p[randi() % p.size()]

@@ -179,7 +179,7 @@ static func character_entry(character_id: StringName) -> Dictionary:
 static func character_for_class(class_id: StringName) -> StringName:
 	_load_registry()
 	var defaults: Dictionary = _registry_cache.get("class_defaults", {})
-	return StringName(defaults.get(String(class_id), ""))
+	return StringName(defaults.get(String(class_id), defaults.get(String(ProfessionData.base_job(class_id)), "")))
 
 
 static func character_for_unit(unit: Dictionary) -> StringName:
@@ -247,7 +247,7 @@ static func can_dress(unit: Dictionary) -> bool:
 
 static func look_for_unit(unit: Dictionary) -> StringName:
 	var actor := character_for_unit(unit)
-	var job := String(unit.get("outfitId", unit.get("classId", "")))
+	var job := String(unit.get("outfitId", ProfessionData.base_job(unit.get("classId", &""))))
 	if unit.get("jobOutfit", false) == true and can_dress(unit) and Outfits.JOBS.has(job):
 		return StringName("%s@%s" % [actor, job])
 	return actor

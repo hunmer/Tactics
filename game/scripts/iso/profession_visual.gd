@@ -18,6 +18,12 @@ const CLASS_ICONS := {
 	&"soldier": "icon_mail.png",
 	&"pegasusKnight": "gen/levelup_wing_badge.png",
 	&"bishop": "icon_scroll.png",
+	&"swordmaster": "icon_trophy.png",
+	&"paladin": "icon_crown.png",
+	&"sniper": "icon_hourglass.png",
+	&"archmage": "icon_vortex.png",
+	&"warlord": "icon_skull_emblem.png",
+	&"highPriest": "icon_crystal.png",
 }
 
 static var _icons: Dictionary = {}

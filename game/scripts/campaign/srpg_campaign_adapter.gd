@@ -432,6 +432,8 @@ static func prep_model(session: Node, chapter_id: String, selected_unit_id := ""
 					model["deployed"] = units.size() in chapter.deployment_order
 				units.append(model)
 	var selected := _selected_unit(units, selected_unit_id)
+	for option in selected.get("promotions", []):
+		option.stats = Roster.reclass_stats({classId = selected.class_id, stats = selected.stats}, option.id)
 	var inventory: Array = _inventory_model(profile.get("inventory", []))
 	var selected_entry := _selected_entry(selected, inventory, selected_entry_id)
 	return {
@@ -589,7 +591,7 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		"character_id": String(FreeCharacterSheet.character_for_unit(unit)),
 		"look": FreeCharacterSheet.look_for_unit(unit),
 		"job_outfit": unit.get("jobOutfit", false),
-		"can_dress": FreeCharacterSheet.can_dress(unit) and FreeCharacterSheet.Outfits.JOBS.has(class_id),
+		"can_dress": FreeCharacterSheet.can_dress(unit) and FreeCharacterSheet.Outfits.JOBS.has(ProfessionDataScript.base_job(class_id)),
 		"class_name": ProfessionDataScript.profession_name(class_id),
 		"level": level,
 		"exp": CampaignFormatScript.as_int(unit.get("exp", 0), 0),

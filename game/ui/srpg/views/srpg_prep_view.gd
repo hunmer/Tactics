@@ -604,6 +604,12 @@ func _add_wardrobe(unit: Dictionary) -> void:
 	outfit.name = "ToggleOutfit"
 	outfit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	clothes.add_child(outfit)
+	var tree := Ui.button("进化树", "icon_crown.png", ComponentThemeScript.SRPG_TAB)
+	tree.name = "PromotionTree"
+	tree.disabled = options.is_empty()
+	tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tree.pressed.connect(func() -> void: _open_promotions(unit, tree))
+	clothes.add_child(tree)
 	outfit.pressed.connect(func() -> void:
 		emit_action("prep.wardrobe", {"unit_id": unit.id}))
 
@@ -740,9 +746,166 @@ func _skill_caption(skill: Dictionary) -> String:
 	return " · ".join(parts)
 
 
-## 装备替换弹层：全屏遮罩 + 居中选择面板；卸下/装备行均只发请求并关闭弹层。
+func _open_promotions(unit: Dictionary, opener: Control) -> void:
+	var frame := _picker_panel("PromotionPicker", Vector2(960, 536), opener)
+	var content := frame.get_content_slot()
+	var header := Ui.hbox(10)
+	content.add_child(header)
+	header.add_child(Ui.icon("icon_crown.png"))
+	var heading := Ui.label("职业进化树 · " + str(unit.name), ComponentThemeScript.SRPG_TITLE)
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	header.add_child(heading)
+	var close := Ui.button("", "icon_close.png", ComponentThemeScript.SRPG_ICON_BUTTON)
+	close.name = "PromotionClose"
+	close.tooltip_text = "关闭进化树"
+	close.pressed.connect(_close_picker)
+	header.add_child(close)
+	content.add_child(Ui.divider())
+	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(scroll)
+	var body := Ui.hbox(0)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(body)
+	var root_card := Ui.info_card(UIThemeScript.SRPG_DARK_GOLD, 3, 12)
+	root_card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	body.add_child(root_card)
+	var source := Ui.vbox(8)
+	root_card.add_child(source)
+	var options: Array = unit.promotions
+	var first: Dictionary = options.front()
+	var preview := _unit_preview(unit, Vector2(88, 88))
+	preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	source.add_child(preview)
+	var current := Ui.label(unit.class_name, ComponentThemeScript.SRPG_GOLD)
+	current.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	source.add_child(current)
+	source.add_child(Ui.label("%s熟练度 %d/%d" % [WeaponData.TYPE_NAMES[first.kind], first.points, WeaponData.MAX_MASTERY], ComponentThemeScript.SRPG_CAPTION))
+	var links := Control.new()
+	links.custom_minimum_size.x = 46
+	body.add_child(links)
+	var branches := Ui.vbox(10)
+	branches.name = "PromotionBranches"
+	branches.alignment = BoxContainer.ALIGNMENT_CENTER
+	branches.custom_minimum_size.x = 258
+	body.add_child(branches)
+	var gap := Control.new()
+	gap.custom_minimum_size.x = 20
+	body.add_child(gap)
+	var card := Ui.info_card(UIThemeScript.SRPG_DARK_GOLD, 2, 16)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.custom_minimum_size.x = 350
+	body.add_child(card)
+	var detail := Ui.vbox(10)
+	card.add_child(detail)
+	var group := ButtonGroup.new()
+	var selected := 0
+	for index in options.size():
+		var option: Dictionary = options[index]
+		var advanced := ProfessionData.ADVANCED_BASE.has(option.id)
+		var label := ("进阶 · " if advanced else "") + str(option.name)
+		var button := Ui.button(label, ProfessionVisual.profession_icon(option.id), ComponentThemeScript.SRPG_BLADE_BUTTON)
+		button.name = "Path_" + str(option.id)
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width", 26)
+		button.custom_minimum_size.y = 60
+		button.toggle_mode = true
+		button.button_group = group
+		button.tooltip_text = "%s熟练度 %d / %d" % [WeaponData.TYPE_NAMES[option.kind], option.points, option.required]
+		var cost := Ui.label("%s %d" % [WeaponData.TYPE_NAMES[option.kind], option.required], ComponentThemeScript.SRPG_GOLD if option.available else ComponentThemeScript.SRPG_CAPTION)
+		cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		cost.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		cost.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cost.offset_right = -18
+		button.add_child(cost)
+		if option.available:
+			selected = index
+		else:
+			button.self_modulate = Color(0.72, 0.75, 0.82)
+		branches.add_child(button)
+		button.pressed.connect(func() -> void:
+			_show_promotion(detail, unit, option)
+			links.queue_redraw())
+	links.draw.connect(func() -> void:
+		var start := Vector2(0, links.size.y * 0.5)
+		var joint := start + Vector2(links.size.x * 0.48, 0)
+		for active in [false, true]:
+			for branch: Button in branches.get_children():
+				if branch.button_pressed != active:
+					continue
+				var end := Vector2(links.size.x, branch.get_rect().get_center().y)
+				var color := UIThemeScript.SRPG_DARK_GOLD if active else Color("535460")
+				links.draw_polyline(PackedVector2Array([start, joint, Vector2(joint.x, end.y), end]), color, 3 if active else 1))
+	branches.sort_children.connect(links.queue_redraw)
+	var initial: Button = branches.get_child(selected)
+	initial.button_pressed = true
+	initial.grab_focus.call_deferred()
+	_show_promotion(detail, unit, options[selected])
+
+
+func _show_promotion(detail: VBoxContainer, unit: Dictionary, option: Dictionary) -> void:
+	Ui.clear_children(detail)
+	var job := ProfessionData.get_profession(option.id)
+	var movement := {"foot": "步行", "armor": "重甲", "cavalry": "乘骑", "flying": "飞行"}
+	detail.add_child(Ui.label("%s · %s" % [job.name, job.title], ComponentThemeScript.SRPG_TITLE))
+	detail.add_child(Ui.label("%s  /  %s  /  射程 %d–%d" % [WeaponData.TYPE_NAMES[job.weaponType],
+		movement[job.moveType], job.attackRange[0], job.attackRange[1]], ComponentThemeScript.SRPG_GOLD))
+	var skills := SkillData.default_skills_for(job).map(func(id): return SkillData.skill_name(id))
+	detail.add_child(Ui.label("职业技能  " + ("、".join(skills) if not skills.is_empty() else "无"), ComponentThemeScript.SRPG_CAPTION, true))
+	detail.add_child(Ui.divider())
+	detail.add_child(Ui.label("基础能力变化（不含装备）", ComponentThemeScript.SRPG_CAPTION))
+	var grid := Ui.grid(2)
+	grid.name = "PromotionStats"
+	detail.add_child(grid)
+	for key in STAT_LABELS:
+		var before := int(unit.stats.get(key, 0))
+		var after := int(option.stats[key])
+		var stat := Ui.label("%s  %d → %d" % [STAT_LABELS[key], before, after])
+		stat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if before != after:
+			stat.add_theme_color_override("font_color", Color("87debb") if after > before else Color("ff9987"))
+		grid.add_child(stat)
+	detail.add_child(Ui.spacer())
+	var text := "转职为" + str(job.name) if option.available else "%s熟练度还差 %d 点" % [WeaponData.TYPE_NAMES[option.kind], option.required - option.points]
+	var confirm := Ui.button(text, "icon_check.png" if option.available else "icon_lock.png")
+	confirm.name = "ConfirmPromotion"
+	confirm.disabled = not option.available
+	confirm.pressed.connect(func() -> void:
+		if option.available:
+			_close_picker()
+			emit_action("prep.appearance", {"unit_id": unit.id, "job": option.id, "job_outfit": unit.job_outfit}))
+	detail.add_child(confirm)
+
+
+## 装备和进化树共用居中面板、遮罩及焦点恢复。
+func _picker_panel(picker_name: String, bounds: Vector2, opener: Control) -> SrpgFrame:
+	_close_picker()
+	var layer := ColorRect.new()
+	layer.name = picker_name
+	layer.color = Color(UIThemeScript.SRPG_DEEP_INK, 0.74)
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.mouse_force_pass_scroll_events = false
+	add_child(Ui.full_rect(layer))
+	layer.gui_input.connect(_on_picker_layer_input)
+	_picker_layer = layer
+	_picker_opener = opener if opener != null and is_instance_valid(opener) else null
+	var frame := Ui.frame(ComponentThemeScript.SRPG_PICKER_PANEL, ComponentThemeScript.SRPG_PANEL_BG, ComponentThemeScript.SPACE_MD)
+	frame.name = picker_name + "Panel"
+	layer.add_child(frame)
+	_picker_frame = frame
+	var fit := func() -> void:
+		var available := layer.size - Vector2.ONE * (2.0 * ComponentThemeScript.SRPG_SCREEN_MARGIN)
+		frame.size = available.clamp(Vector2.ZERO, bounds)
+		frame.position = (layer.size - frame.size) * 0.5
+	layer.resized.connect(fit)
+	fit.call()
+	return frame
+
+
 func _open_equipment_picker(slot: String, unit: Dictionary, opener: Control = null) -> void:
-	_close_equipment_picker()
 	var unit_id := str(unit.get("id", ""))
 	var equipment: Variant = unit.get("equipment", {})
 	var current: Dictionary = {}
@@ -753,25 +916,7 @@ func _open_equipment_picker(slot: String, unit: Dictionary, opener: Control = nu
 	var current_name := str(current.get("name", ""))
 	if current_name.is_empty() or current_name == "（未装备）":
 		current_name = "空槽"
-	var layer := ColorRect.new()
-	layer.name = "PrepEquipPicker"
-	layer.color = Color(UIThemeScript.SRPG_DEEP_INK, 0.74)
-	layer.mouse_filter = Control.MOUSE_FILTER_STOP
-	layer.mouse_force_pass_scroll_events = false
-	add_child(Ui.full_rect(layer))
-	layer.gui_input.connect(_on_picker_layer_input)
-	_picker_layer = layer
-	_picker_opener = opener if opener != null and is_instance_valid(opener) else null
-	var frame := Ui.frame(ComponentThemeScript.SRPG_PICKER_PANEL, ComponentThemeScript.SRPG_PANEL_BG, ComponentThemeScript.SPACE_MD)
-	frame.name = "PrepEquipPickerPanel"
-	layer.add_child(frame)
-	_picker_frame = frame
-	var fit := func() -> void:
-		var available := layer.size - Vector2.ONE * (2.0 * ComponentThemeScript.SRPG_SCREEN_MARGIN)
-		frame.size = available.clamp(Vector2.ZERO, Vector2(EQUIP_PICKER_WIDTH, EQUIP_PICKER_MAX_HEIGHT))
-		frame.position = (layer.size - frame.size) * 0.5
-	layer.resized.connect(fit)
-	fit.call()
+	var frame := _picker_panel("PrepEquipPicker", Vector2(EQUIP_PICKER_WIDTH, EQUIP_PICKER_MAX_HEIGHT), opener)
 	var content := frame.get_content_slot()
 	var header := Ui.hbox(8)
 	content.add_child(header)
@@ -784,7 +929,7 @@ func _open_equipment_picker(slot: String, unit: Dictionary, opener: Control = nu
 	close.name = "PrepPickerClose"
 	close.custom_minimum_size.x = ComponentThemeScript.SRPG_PLAQUE_HEIGHT
 	close.tooltip_text = "关闭装备选择"
-	close.pressed.connect(_close_equipment_picker)
+	close.pressed.connect(_close_picker)
 	header.add_child(close)
 	content.add_child(Ui.label("%s · 当前：%s" % [str(unit.get("name", "未命名")), current_name], ComponentThemeScript.SRPG_CAPTION, true))
 	content.add_child(Ui.divider())
@@ -801,7 +946,7 @@ func _open_equipment_picker(slot: String, unit: Dictionary, opener: Control = nu
 		unequip.tooltip_text = "%s · %s" % [slot_label, current_name]
 		unequip.disabled = not bool(current.get("can_unequip", true))
 		unequip.pressed.connect(func() -> void:
-			_close_equipment_picker()
+			_close_picker()
 			emit_action("prep.unequip", {"unit_id": unit_id, "slot": slot}))
 		list.add_child(unequip)
 	var catalog: Variant = unit.get("catalog", model.get("catalog", []))
@@ -842,7 +987,7 @@ func _make_picker_row(entry: Dictionary, unit_id: String) -> Control:
 		status_variation = ComponentThemeScript.SRPG_MUTED
 	button.tooltip_text = str(entry.get("reason", "")) if not can_equip else str(entry.get("description", entry.get("desc", "")))
 	button.pressed.connect(func() -> void:
-		_close_equipment_picker()
+		_close_picker()
 		var id := str(entry.get("weapon_id", entry_id)) if replace_broken else entry_id
 		emit_action("prep.equip", {"unit_id": unit_id, "entry_id": id, "replace_broken": replace_broken}))
 	var margin := PixelMargin.new()
@@ -869,7 +1014,7 @@ func _make_picker_row(entry: Dictionary, unit_id: String) -> Control:
 	return button
 
 
-func _close_equipment_picker() -> void:
+func _close_picker() -> void:
 	var opener := _picker_opener
 	_picker_opener = null
 	if is_instance_valid(_picker_layer):
@@ -887,24 +1032,24 @@ func _on_picker_layer_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		var click := event as InputEventMouseButton
 		if not _picker_frame.get_global_rect().has_point(click.global_position):
-			_close_equipment_picker()
+			_close_picker()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _picker_layer == null or not visible:
 		return
 	if event.is_action_pressed(&"ui_cancel"):
-		_close_equipment_picker()
+		_close_picker()
 		get_viewport().set_input_as_handled()
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED and not visible:
-		_close_equipment_picker()
+		_close_picker()
 
 
 func _exit_tree() -> void:
-	_close_equipment_picker()
+	_close_picker()
 	super._exit_tree()
 
 

@@ -298,11 +298,18 @@ func _test_wardrobe() -> void:
 			sample.weaponMastery[source.weaponType] += 1
 			_expect(ProfessionData.promotion_error(sample, option.id).is_empty(), "达到武器门槛即可转职")
 		_expect(seen.size() == 5, source.name + " 应有五种进化方向")
+		if not ProfessionData.ADVANCED_BASE.has(source.id):
+			var advanced: Dictionary = options.back()
+			var candidate := UnitFactory.create_random_unit(&"preview", "转职", &"player", 1, Vector2i.ZERO, source)
+			candidate.weaponMastery = {source.weaponType: 30}
+			var preview := RosterScript.reclass_stats(candidate, advanced.id)
+			_expect(ProfessionData.ADVANCED_BASE.has(advanced.id) and RosterScript.reclass_unit(candidate, advanced.id).is_empty(), "满熟练度可晋升")
+			_expect(candidate.stats == preview and candidate.weapon.type == source.weaponType and EquipmentData.can_equip(candidate, candidate.weapon.id).ok, "进阶能力与装备匹配")
 	var grown: Dictionary = initial.duplicate(true)
 	grown.stats.str += 3
 	var stats: Dictionary = grown.stats.duplicate()
-	var cycle := ["swordsman", "recruitKnight", "knight", "lancer", "pegasusKnight", "priest",
-		"bishop", "mage", "assassin", "berserker", "soldier", "archer"]
+	var cycle := ["swordsman", "recruitKnight", "lancer", "knight", "berserker", "soldier",
+		"archer", "assassin", "mage", "priest", "pegasusKnight", "bishop", "mage"]
 	grown.weaponMastery = {}
 	for kind in WeaponData.TYPE_NAMES:
 		grown.weaponMastery[kind] = 30
@@ -321,6 +328,19 @@ func _test_wardrobe() -> void:
 		_expect(skin.get_image().get_data() != plain.get_image().get_data(), "职业皮必须区别于原皮 " + str(job.id))
 	_expect(grown.stats == stats, "循环转职不应改变累计成长")
 	session._state.roster[0].weaponMastery = {&"sword": 30}
+	_expect(session.change_appearance("r_0", &"swordmaster", true).ok, "晋升剑圣")
+	var promoted := _mk_session()
+	_expect(promoted.load_profile(session.get_profile().id).ok, "高级职业读档")
+	var master: Dictionary = promoted.get_profile().roster[0]
+	_expect(master.classId == &"swordmaster" and master.skills.has(&"powerSurge") and FreeCharacterSheet.look_for_unit(master) == &"hero@swordsman", "剑圣保留身份、职业皮与技能")
+	var sortie := promoted.prepare_battle(L0)
+	_expect(sortie.ok, "进阶后可以出战")
+	if sortie.ok:
+		var deployed: Dictionary = sortie.chapter.playerUnits[0]
+		_expect(deployed.classId == &"swordmaster" and SkillSystem.can_use(deployed, &"powerSurge")
+			and WeaponData.unit_weapon(deployed).type == &"sword", "进阶技能与武器带入战场")
+		_expect(promoted.settle_battle(sortie.token, "abandon").ok, "进阶出战返回整备")
+	_expect(session.change_appearance("r_0", initial.classId, false).ok, "剑圣可以切回见习骑士")
 	_expect(not session.change_appearance("r_0", &"bishop", false).ok, "满熟练度不能越过路线限制")
 	_expect(session.change_appearance("r_0", &"archer", true).ok, "转职猎手失败")
 	var fresh := _mk_session()

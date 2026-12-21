@@ -109,9 +109,9 @@ func _select_role(index: int) -> void:
 	if FreeCharacterSheet.can_dress(unit):
 		for job in FreeCharacterSheet.Outfits.JOBS:
 			var label := String(ProfessionData.get_profession(job).name) if ProfessionData.has_profession(job) else String(job)
-			var slot := outfits.add_item(label + ("（随职业）" if job == unit.classId else ""))
+			var slot := outfits.add_item(label + ("（随职业）" if job == ProfessionData.base_job(unit.classId) else ""))
 			outfits.set_item_metadata(slot, job)
-			if unit.get("jobOutfit", false) and job == unit.get("outfitId", unit.classId):
+			if unit.get("jobOutfit", false) and job == unit.get("outfitId", ProfessionData.base_job(unit.classId)):
 				outfits.select(slot)
 	outfits.ensure_current_is_visible()
 	_refresh()
@@ -127,7 +127,7 @@ func _dress(index: int) -> void:
 	var job: String = outfits.get_item_metadata(index)
 	unit.jobOutfit = not job.is_empty()
 	unit.erase("outfitId")
-	if unit.jobOutfit and job != unit.classId:
+	if unit.jobOutfit and job != ProfessionData.base_job(unit.classId):
 		unit.outfitId = job
 	_refresh()
 
