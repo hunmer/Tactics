@@ -36,6 +36,20 @@ static func supports(unit: Dictionary) -> bool:
 	return actor in _actors and FreeCharacterSheet.can_dress(unit)
 
 
+## 场景测试只替换渲染用的副本，卸下后仍使用原角色资料。
+static func preview_unit(unit: Dictionary) -> Dictionary:
+	if unit.get("mountId", "") == "" or supports(unit):
+		return unit
+	var visual := unit.duplicate()
+	visual.erase("assetId")
+	visual.characterId = FreeCharacterSheet.character_for_unit(unit)
+	if not supports(visual):
+		visual.characterId = FreeCharacterSheet.character_for_class(unit.get("classId", &""))
+	if not supports(visual):
+		visual.characterId = &"hero"
+	return visual
+
+
 static func selected(unit: Dictionary) -> String:
 	if unit.has("mountedMoveType"):
 		return ""

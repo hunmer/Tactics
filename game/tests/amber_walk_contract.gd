@@ -103,9 +103,53 @@ func _check_town_side(chapter: Dictionary) -> void:
 	var wardrobe_key := InputEventKey.new()
 	wardrobe_key.keycode = KEY_P
 	wardrobe_key.pressed = true
+	var guest: Dictionary = town._preview_members[0].duplicate(true)
+	guest.merge({id = "test_guest", name = "测试访客", assetId = "custom_guest",
+		characterId = "", classId = "knight", townLeader = false, townFollow = false}, true)
+	town._preview_members.insert(1, guest)
 	town._input(wardrobe_key)
 	var dialog = town.get_node("Wardrobe")
 	check(dialog.members.size() >= FreeCharacterSheet.character_ids().size(), "测试地图解锁角色")
+	dialog.roles.select(1)
+	dialog.roles.item_selected.emit(1)
+	check(not dialog.mounts.disabled, "场景测试允许自定义角色选择坐骑")
+	dialog._select_mount(2)
+	check(dialog.preview.texture != null and dialog.mounts.selected == 2, "访客飞龙预览")
+	dialog.leader.button_pressed = true
+	dialog.get_ok_button().pressed.emit()
+	check(town.actor._mount == "wyvern" and town._preview_members[1].assetId == "custom_guest", "访客骑乘并保留原素材")
+	town.remove_child(dialog)
+	dialog.free()
+	var toggle := InputEventKey.new()
+	toggle.keycode = KEY_G
+	toggle.pressed = true
+	town._input(toggle)
+	check(not town.actor.is_riding() and town.hero.assetId == "custom_guest", "G 下坐骑并还原外观")
+	town._input(toggle)
+	check(town.actor._mount == "wyvern", "G 重新骑上已选飞龙")
+	_check_flight(town)
+	var roof: Vector2i = town.hero.position
+	town._input(toggle)
+	check(town.actor.rides_wyvern() and town.hero.position == roof, "屋顶禁止快捷键下坐骑")
+	town._input(wardrobe_key)
+	dialog = town.get_node("Wardrobe")
+	check(dialog.mounts.selected == 2, "重开保留访客坐骑")
+	dialog._select_mount(0)
+	check(dialog.mounts.selected == 2 and dialog._dismount.disabled, "屋顶禁止卸下飞龙")
+	dialog._select_mount(1)
+	check(dialog.mounts.selected == 2, "屋顶禁止换战马")
+	dialog.roles.select(0)
+	dialog.roles.item_selected.emit(0)
+	check(dialog.leader.disabled, "屋顶不能换成徒步队长")
+	town.remove_child(dialog)
+	dialog.free()
+	var ground: Vector2i = town._preview_members[0].position
+	town.grid.place_unit(town.hero, ground.x, ground.y)
+	town.actor.update_state()
+	town._input(wardrobe_key)
+	dialog = town.get_node("Wardrobe")
+	dialog._select_mount(0)
+	check(dialog.mounts.selected == 0, "回到地面允许卸下坐骑")
 	var pick: int = dialog.members.size() - 1
 	dialog.roles.select(pick)
 	dialog.roles.item_selected.emit(pick)
@@ -114,7 +158,47 @@ func _check_town_side(chapter: Dictionary) -> void:
 	dialog.leader.button_pressed = true
 	dialog.get_ok_button().pressed.emit()
 	check(town.hero.rosterId == dialog.members[pick].id and town.hero.jobOutfit and town._party_enabled, "换装与切换领队")
+	check(town.grid.can_stand(town.hero.position.x, town.hero.position.y), "切回地面角色时安全落地")
 	town.free()
+
+
+func _check_flight(town: Node) -> void:
+	var actor: UnitSprite3D = town.actor
+	check(town._highest_roof > 2, "按建筑素材计算屋顶高度")
+	check(not town._flight_cell(Vector2i(-1, 0)), "飞龙不能飞出边界")
+	for roof: Vector2i in town._roofs:
+		if not town.grid.is_building_cell(roof.x, roof.y):
+			continue
+		for direction: Vector2i in town.ADJACENT:
+			var start := roof - direction
+			if town._hover_cells.has(start) or not town._free_cell(start):
+				continue
+			town.grid.place_unit(town.hero, start.x, start.y)
+			actor.update_state()
+			check(town._walking_path(roof) == [start, roof], "飞龙可直接寻路到屋顶")
+			var screen := Iso.world_to_screen(town.board.camera, Iso.grid_to_world(roof, town._roofs[roof]))
+			town.walk_to_screen(screen)
+			check(not town._route.is_empty() and town._roofs.has(town._route.back()), "点击屋顶可规划飞行路径")
+			town.cancel_route()
+			for step in [direction, -direction, direction]:
+				var before := get_processed_tweens()
+				if not town._start_step(step):
+					check(false, "飞龙跨越建筑格")
+					return
+				for move: Tween in get_processed_tweens():
+					if not before.has(move):
+						move.custom_step(1.0)
+				actor.set_pose(&"idle")
+				if town.hero.position == roof:
+					var ground := Iso.grid_to_world(roof, town.renderer.visual_top_level(roof.x, roof.y))
+					check(actor.global_position.is_equal_approx(ground) and actor.camera_follow_position().is_equal_approx(ground), "飞越建筑不抬高角色和镜头")
+					check(actor.portrait.no_depth_test and actor.portrait.render_priority == 1, "飞龙绘制在建筑前")
+					check(actor._ride_gait == 3, "屋顶悬停使用飞行动作")
+				else:
+					check(not actor.portrait.no_depth_test and actor.portrait.render_priority == 0, "离开建筑恢复深度测试")
+					check(actor._ride_gait == 2, "离开建筑后恢复待机")
+			return
+	check(false, "没有找到可测试的屋顶")
 
 
 func _check_town_zoom(town: Node) -> void:

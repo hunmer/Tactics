@@ -66,6 +66,7 @@ var _switch_mount := ""
 var _switch_time := 0.0
 var _fall_index := 0
 var _ride_gait := -1
+var flying_over_obstacle := false
 var _ride_direction := 0
 var _pose_elapsed := 0.0
 const SWITCH_SECONDS := 0.60
@@ -826,7 +827,7 @@ func _start_ride(delta: Vector2) -> bool:
 	if Riding.is_horse(_mount):
 		_ride_gait = 1 if moving and not (strolling or _last_map_perspective) else 0
 	else:
-		_ride_gait = 3 if moving else 2
+		_ride_gait = 3 if moving or flying_over_obstacle else 2
 	_diagonal_clip = Vector3i.ZERO
 	_diagonal_cell = -1
 	return _apply_ride_frame()
@@ -843,6 +844,21 @@ func _apply_ride_frame() -> bool:
 	portrait.flip_h = false
 	portrait.texture = image
 	return true
+
+
+## Sprite3D 的透明绘制顺序对应 2D 的 z_index，保留地格和镜头坐标。
+func set_flight_overlay(enabled: bool) -> void:
+	if flying_over_obstacle == enabled:
+		return
+	flying_over_obstacle = enabled
+	portrait.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if enabled else SpriteBase3D.ALPHA_CUT_DISCARD
+	portrait.no_depth_test = enabled
+	portrait.render_priority = 1 if enabled else 0
+	_refresh_pose_texture()
+
+
+func rides_wyvern() -> bool:
+	return is_riding() and not Riding.is_horse(_mount)
 
 
 func is_riding() -> bool:

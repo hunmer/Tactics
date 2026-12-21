@@ -1,0 +1,20 @@
+{
+  "job_swordsman": "剑士",
+  "job_knight": "重骑士",
+  "job_archer": "猎手",
+  "job_mage": "魔导师",
+  "job_berserker": "狂战士",
+  "job_assassin": "影刺客",
+  "job_lancer": "枪骑兵",
+  "job_priest": "牧师",
+  "job_recruitKnight": "见习骑士",
+  "job_soldier": "士兵",
+  "job_pegasusKnight": "天马骑士",
+  "job_bishop": "主教",
+  "job_swordmaster": "剑圣",
+  "job_paladin": "圣骑士",
+  "job_sniper": "神射手",
+  "job_archmage": "大魔导师",
+  "job_warlord": "战斧统领",
+  "job_highPriest": "大祭司"
+}

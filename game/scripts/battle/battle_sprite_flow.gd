@@ -26,8 +26,8 @@ func setup(board: Node, renderer: Node, grid: GridSystem, chapter: Dictionary, s
 	_damage_camera_fn = damage_camera_fn
 
 
-func spawn(u: Dictionary) -> void:
-	if u.moveType == &"cavalry" and u.get("mountId", "") == "":
+func spawn(u: Dictionary, auto_mount := true) -> void:
+	if auto_mount and u.moveType == &"cavalry" and u.get("mountId", "") == "":
 		u.mountId = "horse"
 	var us := UnitSprite3D.new()
 	us.portrait_receives_battle_light = true

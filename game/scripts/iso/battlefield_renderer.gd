@@ -143,7 +143,7 @@ func _process(delta: float) -> void:
 	var targets: Array[Sprite3D] = []
 	if building_fade_enabled and not _building_visuals.is_empty():
 		for node: Node in get_tree().get_nodes_in_group("building_occlusion_units"):
-			if not node is UnitSprite3D or node.unit.get(&"faction") == &"other":
+			if not node is UnitSprite3D or node.flying_over_obstacle or node.unit.get(&"faction") == &"other":
 				continue
 			if node.get_viewport() == get_viewport() and is_instance_valid(node.portrait):
 				targets.append(node.portrait)
@@ -415,6 +415,9 @@ func align_town_portraits(origins: Dictionary) -> void:
 			origin = axes.x * origin.x + axes.y * origin.y
 		else:
 			origin.y /= maxf(axes.y.y, 0.001)
+		if sprite.flying_over_obstacle:
+			portrait.position = origin
+			continue
 		var center := sprite.to_global(origin)
 		var half := portrait.texture.get_size() * portrait.pixel_size * 0.5
 		var push := 0.0
@@ -534,6 +537,27 @@ func set_camera_quadrant(quadrant: int) -> void:
 	_terrain_3d.refresh_prop_blocks(affected)
 	if atmosphere != null:
 		atmosphere.refresh_reflections(self)
+
+
+## 取模型包围盒顶面，四向贴图按锚点到图顶的像素高度换算。
+func roof_level(entry: Dictionary) -> int:
+	var origin := Vector2i(entry.x, entry.y)
+	var ground := visual_top_level(origin.x, origin.y)
+	var model: Node3D = _building_models.instances.get(entry.get("instance_id", ""))
+	if model != null:
+		var top := ground * IsoProjection.LEVEL_HEIGHT
+		var meshes := model.find_children("*", "MeshInstance3D", true, false)
+		if model is MeshInstance3D:
+			meshes.append(model)
+		for mesh: MeshInstance3D in meshes:
+			var bounds := mesh.global_transform * mesh.get_aabb()
+			top = maxf(top, bounds.end.y)
+		return ceili(top / IsoProjection.LEVEL_HEIGHT)
+	for block: Dictionary in cell_blocks_snapshot(origin):
+		if block.get("building", false) and block.building_instance_id == entry.get("instance_id", ""):
+			var pixels: float = block.texture.get_height() * block.display_scale * 0.5 - block.render_offset.y
+			return ground + maxi(1, ceili(pixels / IsoProjection.LEVEL_PIXELS))
+	return ground + 1
 
 
 func building_visuals_snapshot() -> Array:

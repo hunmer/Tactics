@@ -88,9 +88,9 @@ func unit_at(x: int, y: int) -> Dictionary:
 ## 传送/推退等直接调用方若违规，单位留在原地并告警）
 ## 移动落位时同步维护逻辑朝向：单位面向移动方向（FacingRules.face_move，
 ## from=旧 position → to=新格；原地重放 delta 为零不动朝向）。
-func place_unit(unit: Dictionary, x: int, y: int) -> void:
+func place_unit(unit: Dictionary, x: int, y: int, airborne := false) -> void:
 	var pos: Vector2i = unit[&"position"]
-	if is_building_cell(x, y):
+	if not airborne and is_building_cell(x, y):
 		push_warning("[grid] 单位 %s 试图落位建筑格 (%d,%d)，已拒绝" % [str(unit.get(&"id", "?")), x, y])
 		return
 	if in_bounds(pos.x, pos.y):
@@ -118,6 +118,8 @@ const DIRS := [[1,0],[-1,0],[0,1],[0,-1]]
 
 ## 进入相邻格的花费，99 表示地形、建筑或单位阻挡。
 func _move_cost(x: int, y: int, move_type: StringName) -> int:
+	if move_type == &"town_flight":
+		return 1 if in_bounds(x, y) and cell_to_unit[y][x] == null else 99
 	if not can_stand(x, y) or cell_to_unit[y][x] != null:
 		return 99
 	return tiles[y][x][&"move_cost"].get(move_type, 99)

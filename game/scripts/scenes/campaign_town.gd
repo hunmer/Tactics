@@ -54,6 +54,10 @@ var _lantern: OmniLight3D
 var _lantern_energy := Torch.DEFAULT_LIGHT_ENERGY
 var moving := false
 var _route: Array = []
+var _paused_mount := ""
+var _hover_cells := {}
+var _roofs := {}
+var _highest_roof := 0
 var nearby := {}
 var _facilities: Array[Dictionary] = []
 var _hint := Label.new()
@@ -106,6 +110,7 @@ func _ready() -> void:
 	# 漫步时从东侧看主街，向北上楼在屏幕上向右移动。仅启用街景的地图使用此角度。
 	board.camera.street_yaw_radians = PI * 0.5
 	range_overlay.create_cursor_particles()
+	_build_hover_cells()
 	_spawn_leader()
 	for npc: Dictionary in chapter.get("npcUnits", []):
 		if bool(npc.get(&"isDead", false)):
@@ -311,9 +316,14 @@ func _input(event: InputEvent) -> void:
 		if hovered == null or not is_ancestor_of(hovered):
 			_handle_map_zoom(event, _follow_actor)
 		return
-	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F, KEY_C, KEY_P] and event.pressed and not event.echo \
+	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F, KEY_C, KEY_P, KEY_G] and event.pressed and not event.echo \
 			and not event.is_command_or_control_pressed() and not event.alt_pressed:
-		if event.keycode == KEY_P:
+		if event.keycode == KEY_G:
+			if event.shift_pressed or has_node("Wardrobe"):
+				return
+			get_viewport().set_input_as_handled()
+			_toggle_town_mount()
+		elif event.keycode == KEY_P:
 			if event.shift_pressed:
 				return
 			get_viewport().set_input_as_handled()
@@ -321,6 +331,8 @@ func _input(event: InputEvent) -> void:
 			if studio_preview:
 				var dialog := Wardrobe.new()
 				add_child(dialog)
+				dialog.studio_preview = true
+				dialog.require_flight = requires_flight()
 				dialog.open(_preview_members, hero.rosterId, hero.rosterId, _apply_preview)
 			else:
 				facility_requested.emit("wardrobe")
@@ -468,6 +480,35 @@ func _cycle_music(button: Button) -> void:
 	button.tooltip_text = "正在播放：%s · 点击切换下一首" % button.text
 
 
+func requires_flight() -> bool:
+	return actor.rides_wyvern() and _hover_cells.has(hero.position)
+
+
+func _toggle_town_mount() -> void:
+	if moving:
+		return
+	cancel_route()
+	_update_hint()
+	if requires_flight():
+		_hint.text += "  ·  请先飞到空地再下坐骑"
+		return
+	var mount := Wardrobe.Riding.selected(hero)
+	if mount.is_empty() and _paused_mount.is_empty():
+		_hint.text += "  ·  请先按 P 选择坐骑"
+		return
+	# 仅切换当前漫步形象，保留队伍里装备的坐骑和自定义角色素材。
+	var member := hero.duplicate()
+	member.id = hero.get("rosterId", hero.id)
+	if studio_preview:
+		for source: Dictionary in _preview_members:
+			if source.id == member.id:
+				member = source.duplicate()
+				break
+	member.mountId = _paused_mount
+	_paused_mount = mount
+	refresh_party([member])
+
+
 func _can_toggle_outfit() -> bool:
 	return FreeCharacterSheet.can_dress(hero) and FreeCharacterSheet.Outfits.JOBS.has(hero.classId)
 
@@ -493,6 +534,8 @@ func _update_hint() -> void:
 	var view := "透视" if board.camera.map_perspective else "正交"
 	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
 	_hint.text += "  ·  P 换装与队列  ·  F 队伍跟随（%s）" % ("无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关"))
+	if actor.is_riding() or not _paused_mount.is_empty():
+		_hint.text += "  ·  G " + ("下坐骑" if actor.is_riding() else "上坐骑")
 	if _can_toggle_outfit():
 		_hint.text += "  ·  C " + ("换回原皮" if hero.get("jobOutfit", false) else "换职业皮")
 
@@ -522,6 +565,23 @@ func _wander(delta: float) -> void:
 		sprite.move_along_path([next], func(): pass)
 
 
+func _build_hover_cells() -> void:
+	for y in grid.height:
+		for x in grid.width:
+			if not grid.can_stand(x, y) or chapter.map[y][x] == &"water":
+				_hover_cells[Vector2i(x, y)] = true
+	for entry: Dictionary in chapter.get("buildings", []):
+		var roof: int = renderer.roof_level(entry)
+		_highest_roof = maxi(_highest_roof, roof)
+		for cell in Layout.occupied_cells(entry, chapter.get("user_assets", {})):
+			_roofs[cell] = maxi(roof, _roofs.get(cell, 0))
+			_hover_cells[cell] = true
+
+
+func _flight_cell(cell: Vector2i) -> bool:
+	return grid.in_bounds(cell.x, cell.y) and grid.unit_at(cell.x, cell.y).is_empty()
+
+
 func _free_cell(cell: Vector2i) -> bool:
 	return grid.can_stand(cell.x, cell.y) and chapter.map[cell.y][cell.x] != &"water" \
 		and grid.unit_at(cell.x, cell.y).is_empty()
@@ -533,6 +593,8 @@ func _can_cross(origin: Vector2i, target: Vector2i) -> bool:
 
 
 func _walking_path(goal: Vector2i) -> Array:
+	if actor.rides_wyvern():
+		return grid.find_path(hero.position, goal, &"town_flight", grid.width * grid.height)
 	return grid.find_path(hero.position, goal, &"foot", grid.width * grid.height, true, _can_cross)
 
 
@@ -605,6 +667,10 @@ func walk_to_screen(screen_pos: Vector2) -> void:
 	if _talking:
 		return
 	var goal := _pick_battle_cell(screen_pos)
+	if actor.rides_wyvern() and not _roofs.is_empty():
+		var hit := IsoProjection.pick_top_face(board.camera, screen_pos, 0, _highest_roof,
+			func(cell: Vector2i): return _roofs.get(cell, -1))
+		goal = hit.get("cell", goal)
 	if not grid.in_bounds(goal.x, goal.y):
 		return
 	cancel_route()
@@ -616,7 +682,7 @@ func walk_to_screen(screen_pos: Vector2) -> void:
 		_approach(npc)
 		return
 	# 移动中逻辑位置已是本步落点，从这里改道，不打断当前动画。
-	if grid.can_stand(goal.x, goal.y) and chapter.map[goal.y][goal.x] != &"water":
+	if actor.rides_wyvern() or _free_cell(goal):
 		_route = _walking_path(goal)
 	if _route.is_empty():
 		_hint.text += "  ·  这里无法到达"
@@ -632,8 +698,9 @@ func step(direction: Vector2i, sprint := false) -> bool:
 
 
 func _spawn_leader() -> void:
-	_sprites.spawn(hero)
+	_sprites.spawn(hero, not studio_preview)
 	actor = _unit_sprites[hero.id]
+	actor.set_flight_overlay(requires_flight())
 	_lantern = Torch.make_light(actor, Vector3.ZERO)
 	_sync_lantern()
 	actor.set_pose(&"idle")
@@ -694,6 +761,15 @@ func refresh_party(roster: Array, rebuild := false) -> void:
 		var is_leader: bool = member.get("townLeader", false) if rebuild else hero.get("rosterId") == member.id
 		if is_leader:
 			var changed: bool = hero.get("rosterId") != member.id
+			if changed or (rebuild and member.get("mountId", "") != _paused_mount):
+				_paused_mount = ""
+			elif not _paused_mount.is_empty() and member.get("mountId", "") == _paused_mount:
+				member = member.duplicate()
+				member.mountId = ""
+			if studio_preview:
+				member = Wardrobe.Riding.preview_unit(member)
+				if hero.get("assetId", "") != member.get("assetId", ""):
+					changed = true
 			_apply_look(hero, member)
 			if changed:
 				_portrait_origins.erase(actor)
@@ -706,9 +782,12 @@ func refresh_party(roster: Array, rebuild := false) -> void:
 					_portrait_origins[actor] = actor.portrait.position
 			else:
 				actor.refresh_outfit()
+				actor.set_flight_overlay(requires_flight())
 			_update_hint()
 		for i in party_roster.size():
 			if party_roster[i].id == member.id:
+				if studio_preview:
+					member = Wardrobe.Riding.preview_unit(member)
 				party_roster[i] = member
 				if i < _followers.size():
 					_apply_look(_followers[i].unit, member)
@@ -740,7 +819,7 @@ func _advance_followers(previous: Vector2i, target: Vector2i, speed: float) -> v
 	var member: Dictionary = party_roster[_followers.size()].duplicate(true)
 	member.id = StringName("town_follower_%d" % _followers.size())
 	member.position = previous
-	_sprites.spawn(member)
+	_sprites.spawn(member, not studio_preview)
 	var follower: UnitSprite3D = _unit_sprites[member.id]
 	_followers.append(follower)
 	follower.show_profession_icon = false
@@ -755,16 +834,24 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 	if _talking or moving or direction not in CURSOR_KEY_DIRECTIONS.values():
 		return false
 	var target: Vector2i = hero.position + direction
-	if not _free_cell(target) or not _can_cross(hero.position, target):
+	var flying := actor.rides_wyvern()
+	if flying:
+		if not _flight_cell(target):
+			return false
+	elif not _free_cell(target) or not _can_cross(hero.position, target):
 		return false
 	_follow_actor = true
 	moving = true
 	var speed := 2.0 if sprint else 1.0
-	if _party_enabled:
+	if flying and (_hover_cells.has(target) or _hover_cells.has(hero.position)):
+		actor.set_flight_overlay(true)
+		_trim_followers(0)
+	elif _party_enabled:
 		_advance_followers(hero.position, target, speed)
-	grid.place_unit(hero, target.x, target.y)
+	grid.place_unit(hero, target.x, target.y, flying)
 	actor.move_along_path([target], func() -> void:
 		moving = false
+		actor.set_flight_overlay(requires_flight())
 		if _route.size() <= 1:
 			var target_npc := _target_npc
 			cancel_route()
@@ -773,7 +860,7 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 		elif not _route.is_empty():
 			range_overlay.show_path(_route, Color("#78dfff"))
 		_update_hint()
-	, _play_step, true, speed)
+	, Callable() if flying else _play_step, true, speed)
 	return true
 
 

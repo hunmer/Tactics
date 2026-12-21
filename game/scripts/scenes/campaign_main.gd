@@ -161,6 +161,7 @@ func _open_wardrobe(selected_id: String) -> void:
 		head = _town.hero.get("rosterId", "")
 	var dialog := preload("res://ui/srpg/wardrobe_dialog.gd").new()
 	_modal_layer.add_child(dialog)
+	dialog.require_flight = _town != null and _town.requires_flight()
 	dialog.open(session().get_profile().roster, selected_id, head, _apply_wardrobe)
 
 

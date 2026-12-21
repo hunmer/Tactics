@@ -29,7 +29,10 @@
   </aside>
   <section>
     <div class="bar">
-      <h2 id="current-action"></h2>
+      <div class="action-title">
+        <h2 id="current-action"></h2>
+        <button id="flip" aria-pressed="false" title="水平反转预览，下载仍使用右向帧" hidden>反转</button>
+      </div>
       <label><input id="anchor" type="checkbox"> 显示头部锚点</label>
       <label><input id="original" type="checkbox"> 对照原皮</label>
     </div>
@@ -48,8 +51,9 @@
     </div>
   </section>
   <aside id="layers">
-    <h2>分层试穿</h2>
+    <div class="bar"><h2>自由换装</h2><button id="restore">恢复原装</button></div>
     <label class="actor">角色<select id="character"></select></label>
+    <label class="actor">套装<select id="suit" aria-label="整套服装来源"></select></label>
     <label><input type="checkbox" id="show-mount" checked> 骑乘动作显示坐骑</label>
     <div id="parts" role="group" aria-label="独立穿脱"></div>
     <details id="masks">
@@ -64,7 +68,7 @@
       <p id="mask-info"></p>
       <p>仅修改当前服装与帧。离开前导出 masks.json，替换插件同名文件后永久生效。</p>
     </details>
-    <p id="layer-help">头部包含脸和头发。取消勾选可单独查看另一层。切换动作保留搭配，切换角色重置来源。</p>
+    <p id="layer-help">可试穿职业套装或其他角色的服装，头部可独立搭配。切换动作保留搭配，切换角色恢复原装。</p>
   </aside>
 </main>
 <script type="module" src="preview.js"></script>

@@ -25,23 +25,23 @@ const config = file => fetch(file).then(response => {
 })
 
 async function start() {
-  const [masks, cast, catalog, riding] = await Promise.all([
-    config("./masks.json"), config("./cast.json"), config("./workshop.json"), config("./riding.json"),
+  const [masks, cast, catalog, riding, jobs] = await Promise.all([
+    config("./masks.json"), config("./cast.json"), config("./workshop.json"), config("./riding.json"), config("./jobs/catalog.json"),
   ])
   const sheets = [{
-    folder: "workshop", label: "工坊动作", columns: 16, actions: catalog.actions,
+    folder: "workshop", label: "工坊动作", columns: 16, actions: catalog.actions.filter(item => !item.id.endsWith("_sw")),
     layers: [{ id: "outfit", visible: true }, { id: "hair", visible: true }],
   }]
   const showMount = $("#show-mount")
-  const directions = ["正面", "右前", "右侧", "右后", "背面", "左后", "左侧", "左前"]
+  const directions = ["正面", "右前", "右侧", "右后", "背面"]
   const motions = ["骑马步行", "骑马奔跑", "骑龙待机", "骑龙飞行"]
   sheets.push({
     folder: "riding", label: "骑乘动作", columns: riding.columns,
-    actions: riding.rows.flatMap((motion, gait) => riding.directions.map((dir, facing) => ({
+    actions: riding.rows.flatMap((motion, gait) => riding.directions.slice(0, directions.length).map((dir, facing) => ({
       id: motion + "_" + dir, label: motions[gait] + " · " + directions[facing],
       fps: [12, 20, 6, 14][gait],
       frames: Array.from({ length: riding.columns }, (_, i) =>
-        (gait * 8 + facing) * riding.columns + i),
+        (gait * riding.directions.length + facing) * riding.columns + i),
     }))),
   })
   const special = await config("./riding_special.json")
@@ -64,17 +64,28 @@ async function start() {
     icon.width = icon.height = 128
     const name = layer.id === "hair" ? "头部" : "整套服装"
     label.append(icon, input, name)
-    const source = document.createElement("select")
+    const isSuit = layer.id === "outfit"
+    const source = isSuit ? $("#suit") : document.createElement("select")
     source.setAttribute("aria-label", name + "来源")
-    source.append(new Option("跟随角色", ""))
-    for (const actor of actors) source.append(new Option(actor.name, actor.id))
+    source.append(new Option(isSuit ? "角色原装" : "跟随角色", ""))
+    if (isSuit) {
+      const group = document.createElement("optgroup")
+      group.label = "职业套装"
+      for (const [id, title] of Object.entries(jobs)) group.append(new Option(title, id))
+      source.append(group)
+    }
+    const roster = document.createElement("optgroup")
+    roster.label = isSuit ? "角色套装" : "角色头部"
+    for (const actor of actors) roster.append(new Option(actor.name, actor.id))
+    source.append(roster)
     source.onchange = () => {
       input.checked = true
       original.checked = false
       return refresh()
     }
     const card = document.createElement("div")
-    card.append(label, source)
+    card.append(label)
+    if (!isSuit) card.append(source)
     $("#parts").append(card)
     parts[layer.id] = { input, icon, source }
   }
@@ -101,9 +112,13 @@ async function start() {
       thumb.setAttribute("aria-hidden", "true")
       const count = document.createElement("span")
       count.textContent = data.frames.length + " 帧"
-      button.append(thumb, data.label, count)
-      const item = { ...data, batch, button, thumb }
-      button.value = data.id
+      // 仅有左向原图的动作也统一按右向预览和导出，保留原图集帧索引。
+      const sourceLeft = data.label.includes("左")
+      const label = data.label.replace("左", "右")
+      const id = data.id.replace(/_left$/, "_right").replace(/_w$/, "_e")
+      button.append(thumb, label, count)
+      const item = { ...data, id, label, sourceLeft, batch, button, thumb }
+      button.value = id
       button.onmouseenter = () => {
         if (item.frames.length === 1) return
         let offset = 0
@@ -142,12 +157,23 @@ async function start() {
   let cache = new Map()
   let playing = true
 
+  const flip = $("#flip")
+  let reversed = false
+  function updateFacing(value) {
+    reversed = value
+    flip.hidden = !clip.label.includes("右")
+    flip.setAttribute("aria-pressed", String(reversed))
+    $("section").classList.toggle("reversed", reversed)
+    $("#current-action").textContent = reversed ? clip.label.replace("右", "左") : clip.label
+  }
+  flip.onclick = () => updateFacing(!reversed)
+
   const formats = $("#formats")
   function frameCount(items) {
     return items.reduce((sum, item) => sum + item.frames.length, 0)
   }
   function available(batch) {
-    return batch !== special || [character.value, parts.hair.source.value, parts.outfit.source.value]
+    return batch !== special || [character.value, parts.hair.source.value, outfitBase()]
       .every(id => !id || special.actors.includes(id))
   }
   const activeClips = () => clips.filter(item => available(item.batch))
@@ -274,6 +300,8 @@ async function start() {
   }
 
   function drawLayers(offset, canvas, clip, images) {
+    // 下载时多种动作共用画布，每帧重置变换。
+    canvas.getContext("2d").setTransform(clip.sourceLeft ? -1 : 1, 0, 0, 1, clip.sourceLeft ? canvas.width : 0, 0)
     const preview = canvas === stage
     const { columns } = clip.batch
     const frame = clip.frames[offset]
@@ -335,6 +363,7 @@ async function start() {
       context.drawImage(back, 0, 0, canvas.width, canvas.height)
     } else if (dressed) paint(canvas, images.outfit, frame, columns, true)
     if (styled) paint(canvas, images.hair, headFrame, columns, true, 0, 1, dx, dy)
+    if (dressed && styled && images.foreground) paint(canvas, images.foreground, frame, columns, true)
     if (masked) context.drawImage(front, 0, 0, canvas.width, canvas.height)
     if (preview && showAnchor.checked && target && source) {
       const ctx = canvas.getContext("2d")
@@ -371,37 +400,48 @@ async function start() {
     }
   }
 
+  // 职业套装共用主角的衣领锚点和骑乘帧序。
+  function outfitBase() {
+    const suit = parts.outfit.source.value
+    return jobs[suit] ? "hero" : suit || character.value
+  }
+
   async function loadBatch(batch, resource) {
     const { folder } = batch
     const id = character.value
     const hair = parts.hair.source.value || id
     const outfit = parts.outfit.source.value || id
+    const base = outfitBase()
+    const job = jobs[outfit]
     const path = actor => "./cast/" + actor + "/" + folder + "/"
+    const suitPath = job ? "./jobs/" + outfit + "_" + (folder === "workshop" ? "outfit" : folder) + ".webp"
+      : path(outfit) + "outfit.png"
     if (batch === special || folder === "riding") {
       const actors = batch === special ? special.actors : riding.actors
       const prefix = batch === special ? "./mounts/special_" : "./mounts/"
-      if (![id, hair, outfit].every(actor => actors.includes(actor))) {
+      if (![id, hair, base].every(actor => actors.includes(actor))) {
         throw new Error("所选角色的骑乘动作尚未入库")
       }
       const [original, head, suit, horse, wyvern] = await Promise.all([
         resource(path(id) + "original.png", load),
         resource(path(hair) + "head.png", load),
-        resource(path(outfit) + "outfit.png", load),
+        resource(suitPath, load),
         resource(prefix + "horse.webp", load), resource(prefix + "wyvern.webp", load),
       ])
       return { original, hair: head, outfit: suit, hairAnchors: [], outfitAnchors: [],
         outfitId: outfit, mounts: [horse, wyvern] }
     }
-    const [original, head, suit, hairAnchors, outfitAnchors] = await Promise.all([
+    const [original, head, suit, hairAnchors, outfitAnchors, foreground] = await Promise.all([
       resource(path(id) + "original.png", load),
       resource(path(hair) + "head.png", load),
-      resource(path(outfit) + "outfit.png", load),
+      resource(suitPath, load),
       resource(path(hair) + "anchors.json", config),
-      resource(path(outfit) + "anchors.json", config),
+      resource(path(base) + "anchors.json", config),
+      job ? resource("./jobs/" + outfit + "_front.webp", load) : null,
     ])
-    const mixed = hair !== outfit
+    const mixed = !job && hair !== outfit
     const underlap = mixed ? await resource(path(outfit) + "underlap.png", load) : null
-    return { original, hair: head, outfit: suit, hairAnchors, outfitAnchors, outfitId: outfit, underlap }
+    return { original, hair: head, outfit: suit, hairAnchors, outfitAnchors, outfitId: outfit, underlap, foreground }
   }
 
   // 同屏各组依次解码，画完只保留小画布，避免长期持有整套高分辨率图层。
@@ -490,7 +530,7 @@ async function start() {
     syncSelection()
     frameButtons = []
     $("#frames").replaceChildren()
-    $("#current-action").textContent = clip.label
+    updateFacing(reset || !clip.label.includes("右") ? false : reversed)
     slider.max = clip.frames.length - 1
     if (reset) slider.value = 0
     clearInterval(timer)
@@ -523,8 +563,11 @@ async function start() {
       $("#status").textContent = "预览加载失败 · " + error.message
     }
   }
-  character.onchange = () => {
-    for (const { source } of Object.values(parts)) source.value = ""
+  character.onchange = $("#restore").onclick = () => {
+    for (const { source, input } of Object.values(parts)) {
+      source.value = ""
+      input.checked = true
+    }
     original.checked = false
     return refresh()
   }
@@ -550,7 +593,8 @@ async function start() {
     if (!stroke || event.pointerId !== stroke.id || stroke.key !== currentKey) return
     const rect = stage.getBoundingClientRect()
     const [x, y] = images.outfitAnchors[clip.frames[slider.valueAsNumber]].outfit
-    const point = [Math.round((event.clientX - rect.left) * 256 / rect.width) - x,
+    const localX = clip.sourceLeft !== reversed ? rect.right - event.clientX : event.clientX - rect.left
+    const point = [Math.round(localX * 256 / rect.width) - x,
       Math.round((event.clientY - rect.top) * 256 / rect.height) - y]
     const points = stroke.data.points
     const last = points.at(-1)

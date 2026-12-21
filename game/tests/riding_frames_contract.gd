@@ -77,6 +77,14 @@ func _run() -> void:
 	dialog.open([hero], hero.id, hero.id, func(members): saved.append_array(members))
 	check(not dialog.mounts.disabled and dialog.mounts.selected == 1, "坐骑菜单初始值")
 	check(dialog.mounts.item_count == 11 and dialog.outfits.item_count == 19, "原版和全部定稿均可用")
+	dialog._advance_ride()
+	check(dialog.preview.texture == Riding.frame("hero", 0, 1, 1), "坐骑动态预览")
+	dialog._dismount.pressed.emit()
+	check(dialog.mounts.selected == 0 and dialog._ride_timer.is_stopped() and not dialog.members[0].has("mountId"), "卸下坐骑")
+	dialog._previous_mount.pressed.emit()
+	check(dialog.mounts.selected == 10, "徒步向前切到末尾坐骑")
+	dialog._next_mount.pressed.emit()
+	check(dialog.mounts.selected == 1, "坐骑循环切换")
 	for id in Riding.MOUNTS.slice(3):
 		var gait := 0 if Riding.is_horse(id) else 2
 		dialog._select_mount(Riding.MOUNTS.find(id))

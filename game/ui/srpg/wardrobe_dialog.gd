@@ -3,8 +3,16 @@ extends ConfirmationDialog
 const Riding = preload("res://scripts/characters/riding_frames.gd")
 const PARTY_LIMIT := CampaignRoster.TOWN_PARTY_LIMIT
 var members: Array = []
+var studio_preview := false
+var require_flight := false
+var _ride_look: StringName
 var roles := OptionButton.new()
 var mounts := OptionButton.new()
+var _previous_mount := Button.new()
+var _next_mount := Button.new()
+var _dismount := Button.new()
+var _ride_timer := Timer.new()
+var _ride_frame := 0
 var outfits := ItemList.new()
 var follow := CheckButton.new()
 var leader := CheckButton.new()
@@ -16,7 +24,7 @@ var _slots: Array[Button] = []
 
 func open(roster: Array, selected_id: String, current_leader: String, apply: Callable) -> void:
 	name = "Wardrobe"
-	title = "换装与队列"
+	title = "换装、坐骑与队列"
 	ok_button_text = "应用"
 	cancel_button_text = "取消"
 	members = roster.filter(func(u): return not u.get("isDead", false)).duplicate(true)
@@ -69,12 +77,29 @@ func open(roster: Array, selected_id: String, current_leader: String, apply: Cal
 		_slots.append(slot)
 	follow.text = "参与跟随"
 	leader.text = "设为队长"
+	var mount_row := HBoxContainer.new()
+	box.add_child(mount_row)
+	var mount_label := Label.new()
+	mount_label.text = "坐骑"
+	mount_row.add_child(mount_label)
+	_previous_mount.text = "上一个"
+	_previous_mount.pressed.connect(_cycle_mount.bind(-1))
+	mount_row.add_child(_previous_mount)
 	mounts.name = "Mount"
+	mounts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for id in Riding.MOUNTS:
 		mounts.add_item(Riding.LABELS[id])
 	mounts.tooltip_text = "骑乘时保留所选服装，战斗动作沿用徒步姿势"
 	mounts.item_selected.connect(_select_mount)
-	box.add_child(mounts)
+	mount_row.add_child(mounts)
+	_next_mount.text = "下一个"
+	_next_mount.pressed.connect(_cycle_mount.bind(1))
+	mount_row.add_child(_next_mount)
+	_dismount.text = "卸下"
+	_dismount.pressed.connect(_select_mount.bind(0))
+	mount_row.add_child(_dismount)
+	preview.add_child(_ride_timer)
+	_ride_timer.timeout.connect(_advance_ride)
 	box.add_child(follow)
 	box.add_child(leader)
 	box.add_child(summary)
@@ -117,8 +142,33 @@ func _select_role(index: int) -> void:
 	_refresh()
 
 
+func _cycle_mount(step: int) -> void:
+	# 徒步单独由卸下按钮处理，轮换时只浏览坐骑。
+	var count := mounts.item_count - 1
+	var current := mounts.selected
+	if current == 0 and step < 0:
+		current = 1
+	for i in count:
+		current = 1 + posmod(current - 1 + step, count)
+		if not mounts.is_item_disabled(current):
+			_select_mount(current)
+			return
+
+
+func _advance_ride() -> void:
+	_ride_frame = (_ride_frame + 1) % 12
+	var mount: String = Riding.MOUNTS[mounts.selected]
+	preview.texture = Riding.frame(_ride_look, 0 if Riding.is_horse(mount) else 2, 1, _ride_frame, mount)
+
+
 func _select_mount(index: int) -> void:
-	members[roles.selected].mountId = Riding.MOUNTS[index]
+	if mounts.disabled or mounts.is_item_disabled(index):
+		mounts.select(Riding.MOUNTS.find(members[roles.selected].get("mountId", "")))
+		return
+	if index == 0:
+		members[roles.selected].erase("mountId")
+	else:
+		members[roles.selected].mountId = Riding.MOUNTS[index]
 	_refresh()
 
 
@@ -152,11 +202,25 @@ func _refresh() -> void:
 	summary.text = "队长 %s   ·   队列 %d/%d" % [captain, count, PARTY_LIMIT]
 	if not unit.townFollow and count >= PARTY_LIMIT:
 		summary.text += "   请先取消一名队员跟随"
-	var mount := Riding.selected(unit)
-	mounts.disabled = not Riding.supports(unit)
+	var visual := Riding.preview_unit(unit) if studio_preview else unit
+	var mount := Riding.selected(visual)
+	mounts.disabled = not studio_preview and not Riding.supports(unit)
+	_previous_mount.disabled = mounts.disabled
+	_next_mount.disabled = mounts.disabled
+	var locked: bool = require_flight and unit.townLeader
+	for i in mounts.item_count:
+		mounts.set_item_disabled(i, locked and not String(Riding.MOUNTS[i]).begins_with("wyvern"))
+	if require_flight:
+		leader.disabled = unit.townLeader or not mount.begins_with("wyvern")
+		summary.text += "   空中队长须骑飞龙，请先飞到空地再卸下"
+	_dismount.disabled = locked or mount.is_empty()
 	mounts.select(Riding.MOUNTS.find(mount))
+	_ride_timer.stop()
 	if mount != "":
-		preview.texture = Riding.frame(FreeCharacterSheet.look_for_unit(unit), 0 if Riding.is_horse(mount) else 2, 1, 0, mount)
+		_ride_look = FreeCharacterSheet.look_for_unit(visual)
+		_ride_frame = -1
+		_advance_ride()
+		_ride_timer.start(1.0 / Riding.FPS[0 if Riding.is_horse(mount) else 2])
 		return
 	preview.texture = FreeCharacterSheet.atlas_cell(FreeCharacterSheet.look_for_unit(unit), 10, 0)
 
