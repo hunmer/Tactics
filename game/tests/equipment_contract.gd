@@ -462,7 +462,7 @@ func _test_weapon_growth() -> void:
 	WeaponData.add_weapon(a, &"ironSword", 10, 2)
 	var entry: Dictionary = a.weaponBag[0]
 	entry.upgrade = 3
-	a.classMastery = {&"swordsman": 9}
+	a.weaponMastery = {&"sword": 9}
 	var w := WeaponData.unit_weapon(a)
 	_expect(w.might == 10 and w.hit == 90 and w.name.contains("+3"), "稀有 +3 铁剑叠加 5 威力")
 	var preview := SkillSystem.preview(a, b, &"smite")
@@ -471,7 +471,25 @@ func _test_weapon_growth() -> void:
 	_expect(b.hp - hp == preview.hp_delta and entry.uses == 9 and WeaponData.mastery(a) == 10, "战技预览与结算一致，扣除耐久后增长熟练度")
 	_expect(WeaponData.unit_weapon(a).hit == 93 and WeaponData.WEAPONS[&"ironSword"].hit == 90, "熟练度跨级只提升本人命中")
 	a.classId = &"assassin"
-	_expect(WeaponData.mastery(a) == 0, "转职后按职业分别记录熟练度")
+	_expect(WeaponData.mastery(a) == 10 and WeaponData.mastery(a, &"bow") == 0, "同武器跨职业共享，异类独立")
+	var practice := a.duplicate(true)
+	WeaponData.add_weapon(practice, &"steelSword", 1)
+	practice.weaponSlot = 1
+	WeaponData.spend(practice)
+	WeaponData.spend(practice)
+	_expect(WeaponData.mastery(practice) == 11, "钢剑与铁剑共享熟练度，耐久耗尽后不再增长")
+	WeaponData.add_weapon(practice, &"ironBow")
+	practice.weaponSlot = 2
+	WeaponData.spend(practice)
+	_expect(WeaponData.mastery(practice) == 1 and WeaponData.mastery(practice, &"sword") == 11, "按实际使用的武器槽累计")
+	var legacy := a.duplicate(true)
+	legacy.erase("weaponMastery")
+	legacy.classMastery = {"swordsman": 18, "assassin": 15, "archer": 7}
+	_expect(WeaponData.normalize_bag(legacy).is_empty() and not legacy.has("classMastery")
+		and WeaponData.mastery(legacy, &"sword") == 30 and WeaponData.mastery(legacy, &"bow") == 7, "旧档合并同类并封顶")
+	_expect(WeaponData.normalize_bag(legacy).is_empty() and WeaponData.mastery(legacy, &"bow") == 7, "旧档只迁移一次")
+	legacy.weaponMastery.bow = 31
+	_expect(not WeaponData.normalize_bag(legacy).is_empty(), "超限熟练度不能读入")
 	a.classId = &"swordsman"
 	_expect(TradeSystem.transfer_weapon(a, b, entry).ok, "专属武器可以交给友军携带")
 	_expect(WeaponData.remaining(b) == 0 and BattleUiUnitMenu.weapon_options(b, &"smite").is_empty(), "非主人不能使用专属武器")

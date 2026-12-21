@@ -658,7 +658,7 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			_srpg_state.skilltree_node = String(payload.get("node_id", ""))
 			_refresh_srpg()
 		"skilltree.unlock", "skilltree.reset", "skilltree.promote":
-			# 无持久技能树 / 转职系统：明示占位，绝不消费任何资源。
+			# 技能树只读，转职由整备处理：明示占位，绝不消费任何资源。
 			open_error("技能树", SrpgAdapter.NOTICE_SKILLTREE)
 		"skilltree.back":
 			show_srpg("prep")

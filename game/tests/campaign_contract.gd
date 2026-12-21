@@ -285,11 +285,31 @@ func _test_wardrobe() -> void:
 	var initial: Dictionary = session.get_profile().roster[0]
 	var original := FreeCharacterSheet.look_for_unit(initial)
 	_expect(not session.change_appearance("r_0", &"invalid", true).ok, "拒绝未知职业")
+	_expect(not session.change_appearance("r_0", &"archer", false).ok, "熟练度不足不能转职")
+	for source in ProfessionData.player_pool():
+		var sample := {classId = source.id, weaponMastery = {}}
+		var options := ProfessionData.promotion_options(sample)
+		var seen := {}
+		for option in options:
+			_expect(option.id != source.id and not seen.has(option.id) and option.required > 0, "进化目标必须有效且不重复")
+			seen[option.id] = true
+			sample.weaponMastery[source.weaponType] = option.required - 1
+			_expect(not RosterScript.reclass_unit(sample, option.id).is_empty() and sample.classId == source.id, "未达门槛禁止转职")
+			sample.weaponMastery[source.weaponType] += 1
+			_expect(ProfessionData.promotion_error(sample, option.id).is_empty(), "达到武器门槛即可转职")
+		_expect(seen.size() == 5, source.name + " 应有五种进化方向")
 	var grown: Dictionary = initial.duplicate(true)
 	grown.stats.str += 3
 	var stats: Dictionary = grown.stats.duplicate()
-	for job in ProfessionData.player_pool():
-		RosterScript.reclass_unit(grown, job.id)
+	var cycle := ["swordsman", "recruitKnight", "knight", "lancer", "pegasusKnight", "priest",
+		"bishop", "mage", "assassin", "berserker", "soldier", "archer"]
+	grown.weaponMastery = {}
+	for kind in WeaponData.TYPE_NAMES:
+		grown.weaponMastery[kind] = 30
+	var start := cycle.find(String(initial.classId))
+	for step in range(1, cycle.size() + 1):
+		var job := ProfessionData.get_profession(cycle[(start + step) % cycle.size()])
+		_expect(RosterScript.reclass_unit(grown, job.id).is_empty(), "合法进化路线应可转职")
 		grown.jobOutfit = true
 		var look := FreeCharacterSheet.look_for_unit(grown)
 		_expect(look != original and FreeCharacterSheet.character_for_unit(grown) == original, "职业皮保留角色身份")
@@ -299,12 +319,14 @@ func _test_wardrobe() -> void:
 		var skin := FreeCharacterSheet.frame_texture(StringName("%s@%s" % [rig, job.id]), 10, 0)
 		var plain := FreeCharacterSheet.frame_texture(rig, 10, 0)
 		_expect(skin.get_image().get_data() != plain.get_image().get_data(), "职业皮必须区别于原皮 " + str(job.id))
-	RosterScript.reclass_unit(grown, initial.classId)
 	_expect(grown.stats == stats, "循环转职不应改变累计成长")
+	session._state.roster[0].weaponMastery = {&"sword": 30}
+	_expect(not session.change_appearance("r_0", &"bishop", false).ok, "满熟练度不能越过路线限制")
 	_expect(session.change_appearance("r_0", &"archer", true).ok, "转职猎手失败")
 	var fresh := _mk_session()
 	_expect(fresh.load_profile(session.get_profile().id).ok, "转职读档失败")
 	var unit: Dictionary = fresh.get_profile().roster[0]
+	_expect(WeaponData.mastery(unit, &"sword") == 30 and WeaponData.mastery(unit, &"bow") == 0, "转职读档保留各武器进度")
 	_expect(unit.classId == &"archer" and unit.weapon.type == &"bow" and unit.attackRange == ProfessionData.get_profession(&"archer").attackRange, "职业战斗数据未保存")
 	_expect(FreeCharacterSheet.look_for_unit(unit) == &"hero@archer", "换装未保存")
 	_expect(fresh.change_appearance("r_0", &"archer", false).ok, "换回原皮失败")

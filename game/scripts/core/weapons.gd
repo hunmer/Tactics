@@ -77,8 +77,25 @@ const MASTERY_STEP := 10
 const MAX_MASTERY := 30
 
 
-static func mastery(unit: Dictionary) -> int:
-	return int(unit.get(&"classMastery", {}).get(unit.get(&"classId", &""), 0))
+const TYPE_NAMES := {
+	&"sword": "剑", &"lance": "枪", &"axe": "斧", &"bow": "弓",
+	&"anima": "魔法", &"dark": "暗魔法", &"staff": "杖",
+}
+
+
+static func active_type(unit: Dictionary) -> StringName:
+	# unit_weapon 本身会计算熟练度加成，直接读取实际出战的武器槽。
+	var slot := current_slot(unit)
+	if slot >= 0:
+		return WEAPONS[unit.weaponBag[slot].id].type
+	var id := EquipmentData.equipped_weapon_id(unit)
+	return WEAPONS.get(id, unit.get("weapon", {})).get("type", &"")
+
+
+static func mastery(unit: Dictionary, kind: StringName = &"") -> int:
+	if kind == &"":
+		kind = active_type(unit)
+	return int(unit.get("weaponMastery", {}).get(kind, 0))
 
 
 static func rank_for(unit: Dictionary) -> int:
@@ -86,7 +103,10 @@ static func rank_for(unit: Dictionary) -> int:
 
 
 static func mastery_text(unit: Dictionary) -> String:
-	return "职业熟练度 %d/%d · 命中 +%d · 治疗 +%d" % [mastery(unit), MAX_MASTERY, rank_for(unit) * 3, rank_for(unit)]
+	var kind := active_type(unit)
+	var points := mastery(unit, kind)
+	var rank := floori(float(points) / MASTERY_STEP)
+	return "%s熟练度 %d/%d · 命中 +%d · 治疗 +%d" % [TYPE_NAMES.get(kind, "武器"), points, MAX_MASTERY, rank * 3, rank]
 
 
 static func owner_matches(unit: Dictionary, entry: Dictionary) -> bool:
@@ -164,16 +184,26 @@ static func normalize_bag(unit: Dictionary) -> String:
 			normalized.owner = entry.owner
 			normalized.ownerName = str(entry.get("ownerName", entry.owner))
 		entries.append(normalized)
-	if unit.has("classMastery"):
-		if unit.classMastery is not Dictionary:
-			return "职业熟练度格式无效"
-		var progress := {}
-		for job in unit.classMastery:
-			var points: Variant = unit.classMastery[job]
-			if not (job is String or job is StringName) or not ProfessionData.has_profession(StringName(job)) or not (points is int or points is float) or points != int(points) or points < 0 or points > MAX_MASTERY:
-				return "职业熟练度无效"
-			progress[StringName(job)] = int(points)
-		unit.classMastery = progress
+	# 旧档按职业主武器合并，同类累加封顶，保存后只保留武器进度。
+	var progress := {}
+	for field in ["weaponMastery", "classMastery"]:
+		var raw: Variant = unit.get(field, {})
+		if raw is not Dictionary:
+			return "武器熟练度格式无效"
+		for key in raw:
+			var points: Variant = raw[key]
+			if not (key is String or key is StringName) or not (points is int or points is float) or points != int(points) or points < 0 or points > MAX_MASTERY:
+				return "武器熟练度无效"
+			var kind := StringName(key)
+			if field == "classMastery":
+				if not ProfessionData.has_profession(kind):
+					return "旧档职业无效"
+				kind = ProfessionData.get_profession(kind).weaponType
+			if not TYPE_NAMES.has(kind):
+				return "未知武器类型"
+			progress[kind] = mini(MAX_MASTERY, progress.get(kind, 0) + int(points))
+	unit.erase("classMastery")
+	unit.weaponMastery = progress
 	unit.weaponBag = entries
 	unit.erase(&"weaponSlot")
 	return ""
@@ -215,10 +245,10 @@ static func spend(unit: Dictionary) -> void:
 		if entry.uses <= 0:
 			return
 		entry.uses -= 1
-		if unit.has(&"classId"):
-			if not unit.has(&"classMastery"):
-				unit.classMastery = {}
-			unit.classMastery[unit.classId] = mini(MAX_MASTERY, mastery(unit) + 1)
+		var kind: StringName = WEAPONS[entry.id].type
+		if not unit.has("weaponMastery"):
+			unit.weaponMastery = {}
+		unit.weaponMastery[kind] = mini(MAX_MASTERY, mastery(unit, kind) + 1)
 
 
 const PRICES := {&"ironSword": 120, &"steelSword": 200, &"ironLance": 140, &"ironAxe": 140,

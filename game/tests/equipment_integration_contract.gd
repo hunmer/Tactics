@@ -240,7 +240,7 @@ func _test_victory_preserves_camp_slots() -> void:
 	var final_unit: Dictionary = ((profile["roster"] as Array)[0] as Dictionary).duplicate(true)
 	final_unit.erase(&"equipment")
 	final_unit.weaponBag[0].uses = 0
-	final_unit.classMastery = {final_unit.classId: 11}
+	final_unit.weaponMastery = {final_unit.weapon.type: 11}
 	final_unit["exp"] = int(final_unit.get("exp", 0)) + 40
 	var final_chapter := {"playerUnits": [final_unit], "enemyUnits": []}
 	var settled: Dictionary = session.settle_battle(token, "win", final_chapter)
@@ -251,7 +251,7 @@ func _test_victory_preserves_camp_slots() -> void:
 	_expect(after.weaponBag[0].uses == 0, "胜利回营保留损坏状态")
 	var reloaded := _mk_session()
 	_expect(reloaded.load_profile(String(profile.id)).ok and reloaded.get_profile().roster[0].weaponBag[0].uses == 0, "档案重载保留零耐久")
-	_expect(WeaponData.mastery(reloaded.get_profile().roster[0]) == 11, "回营读档保留职业熟练度")
+	_expect(WeaponData.mastery(reloaded.get_profile().roster[0]) == 11, "回营读档保留武器熟练度")
 	var wid := String(after.weaponBag[0].id)
 	reloaded._state.gold = 500
 	_expect(not reloaded.equip_item(rid, wid, true).ok, "足以维修时不能免费补领")

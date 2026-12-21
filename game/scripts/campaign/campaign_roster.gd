@@ -103,7 +103,10 @@ static func build_initial_from_chapter(chapter: Dictionary) -> Dictionary:
 	}
 
 
-static func reclass_unit(unit: Dictionary, job: StringName) -> void:
+static func reclass_unit(unit: Dictionary, job: StringName) -> String:
+	var error := ProfessionDataScript.promotion_error(unit, job)
+	if not error.is_empty():
+		return error
 	var previous := ProfessionDataScript.get_profession(unit.classId)
 	var target := ProfessionDataScript.get_profession(job)
 	# 固定旧档中仅靠职业推导的角色身份。按职业基值差换算，保留升级所得。
@@ -132,6 +135,7 @@ static func reclass_unit(unit: Dictionary, job: StringName) -> void:
 	if WeaponData.stock(unit, weapon).copies.is_empty():
 		WeaponData.add_weapon(unit, weapon)
 	_normalize_hub_unit(unit)
+	return ""
 
 
 ## 有上限的地图先按角色身份匹配剧情单位。缺席的剧情角色作为临时友军，
@@ -357,8 +361,8 @@ static func _absorb_final(unit: Dictionary, final_unit: Dictionary) -> void:
 	if final_unit.has("weaponBag"):
 		unit["weaponBag"] = final_unit.weaponBag.duplicate(true)
 		WeaponData.clear_missing_equipment(unit)
-	if final_unit.has("classMastery"):
-		unit.classMastery = final_unit.classMastery.duplicate()
+	if final_unit.has("weaponMastery"):
+		unit.weaponMastery = final_unit.weaponMastery.duplicate()
 	var final_skills: Variant = final_unit.get("skills")
 	if final_skills is Array:
 		var skills_out: Array = []

@@ -174,6 +174,49 @@ static var PROFESSION_LIST: Array:
 		return _list
 
 
+# 按当前职业的主武器熟练度依次开放。跨武器路线无需预先装备目标武器。
+const PROMOTION_COSTS := [5, 10, 15, 20, 30]
+const PROMOTIONS := {
+	"swordsman": ["recruitKnight", "archer", "soldier", "assassin", "berserker"],
+	"knight": ["soldier", "lancer", "recruitKnight", "berserker", "pegasusKnight"],
+	"archer": ["swordsman", "soldier", "assassin", "mage", "pegasusKnight"],
+	"mage": ["priest", "archer", "swordsman", "assassin", "bishop"],
+	"berserker": ["soldier", "swordsman", "knight", "lancer", "assassin"],
+	"assassin": ["swordsman", "archer", "mage", "berserker", "recruitKnight"],
+	"lancer": ["soldier", "recruitKnight", "knight", "archer", "pegasusKnight"],
+	"priest": ["mage", "soldier", "archer", "pegasusKnight", "bishop"],
+	"recruitKnight": ["swordsman", "soldier", "archer", "lancer", "knight"],
+	"soldier": ["swordsman", "archer", "knight", "lancer", "berserker"],
+	"pegasusKnight": ["lancer", "knight", "archer", "priest", "bishop"],
+	"bishop": ["priest", "mage", "knight", "pegasusKnight", "assassin"],
+}
+
+
+static func promotion_options(unit: Dictionary) -> Array:
+	var source := StringName(unit.classId)
+	var kind: StringName = get_profession(source).weaponType
+	var points := WeaponData.mastery(unit, kind)
+	var choices: Array = []
+	var targets: Array = PROMOTIONS.get(source, [])
+	for i in targets.size():
+		var target := StringName(targets[i])
+		if not has_profession(target):
+			continue
+		var required: int = PROMOTION_COSTS[i]
+		choices.append({id = target, name = profession_name(target), kind = kind,
+			points = points, required = required, available = points >= required})
+	return choices
+
+
+static func promotion_error(unit: Dictionary, job: StringName) -> String:
+	for option in promotion_options(unit):
+		if option.id == job:
+			if option.available:
+				return ""
+			return "%s熟练度不足（%d/%d）" % [WeaponData.TYPE_NAMES[option.kind], option.points, option.required]
+	return "该职业不在当前兵种的进化方向中"
+
+
 ## 职业池（玩家/敌人当前相同）
 static func player_pool() -> Array:
 	_ensure_loaded()

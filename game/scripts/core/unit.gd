@@ -161,12 +161,15 @@ static func create_placed_unit(
 
 ## 切换职业（保留 id/位置/阵营/等级），对应 reclass
 static func reclass(unit: Dictionary, new_class_id: StringName) -> Dictionary:
+	if not ProfessionData.promotion_error(unit, new_class_id).is_empty():
+		return {}
 	var fresh := create_placed_unit(new_class_id, unit[&"cellX"], unit[&"cellY"], {
 		&"name": unit[&"name"],
 		&"faction": unit[&"faction"],
 		&"level": unit[&"level"],
 	})
 	fresh[&"id"] = unit[&"id"]
+	fresh.weaponMastery = unit.get("weaponMastery", {}).duplicate()
 	return fresh
 
 

@@ -970,7 +970,9 @@ func change_appearance(roster_id: String, job: StringName, job_outfit: bool) -> 
 	if job_outfit and (not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(unit.get("outfitId", job))):
 		return {ok = false, error = "暂无该职业服装"}
 	if job != unit.classId:
-		Roster.reclass_unit(unit, job)
+		var reason := Roster.reclass_unit(unit, job)
+		if not reason.is_empty():
+			return {ok = false, error = reason}
 	unit.jobOutfit = job_outfit
 	return _save_appearance(staged)
 

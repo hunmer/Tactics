@@ -353,7 +353,11 @@ func _test_campaign_to_battle(session: Node) -> void:
 				"名册和出击位的待机帧应持续推进")
 		var toggle := prep_view.find_child("ToggleOutfit", true, false) as Button
 		var jobs := prep_view.find_child("JobList", true, false) as OptionButton
-		_expect(toggle != null and jobs != null and jobs.item_count == ProfessionData.player_pool().size(), "整备必须提供全职业转职和换装")
+		_expect(toggle != null and jobs != null and jobs.item_count == 5, "整备必须提供五个进化方向和换装")
+		if jobs != null:
+			for index in jobs.item_count:
+				_expect(jobs.is_item_disabled(index), "新角色未练习武器时不可转职")
+		session.get("_state").roster[0].weaponMastery = {&"sword": 30, &"bow": 30}
 		if toggle != null:
 			toggle.pressed.emit()
 			var dialog = campaign._modal_layer.get_node("Wardrobe")
@@ -369,10 +373,11 @@ func _test_campaign_to_battle(session: Node) -> void:
 			var updated := prep_view.find_child("PrepRosterPreview_" + first_id, true, false)
 			var idle := updated.get_node("IdleSprite") as AnimatedSprite2D
 			_expect(idle.sprite_frames == FreeCharacterSheet.front_idle_frames(FreeCharacterSheet.look_for_unit(changed)) and idle.sprite_frames != expected, "换装后立即刷新名册")
-			for target in [&"archer", roster[0].classId]:
+			for target in [&"archer", &"swordsman", &"recruitKnight"]:
 				jobs = prep_view.find_child("JobList", true, false) as OptionButton
 				for i in jobs.item_count:
 					if jobs.get_item_metadata(i) == target:
+						_expect(not jobs.is_item_disabled(i), "熟练度达标后路线解锁")
 						jobs.select(i)
 						jobs.item_selected.emit(i)
 						break

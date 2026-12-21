@@ -39,7 +39,7 @@ const TERRAIN_LABELS := {
 }
 
 ## 占位系统统一提示（UI 原样显示；不触发任何消费）。
-const NOTICE_SKILLTREE := "技能树 / 转职系统尚未接入：此处仅展示该单位已学技能，不消耗任何资源。"
+const NOTICE_SKILLTREE := "此处展示已学技能。转职请前往战前整备，查看武器熟练度要求。"
 const NOTICE_DEPLOY := "剧情角色优先出场，其余队员按队伍顺序自动补位。"
 const NOTICE_UIKIT := "素材与立绘来自 srpg-ui-prototype 原型目录；设置为游戏真实设置。"
 
@@ -446,7 +446,7 @@ static func prep_model(session: Node, chapter_id: String, selected_unit_id := ""
 		"inventory": inventory,
 		"selected_entry_id": String(selected_entry.get("id", "")),
 		"selected_entry": selected_entry,
-		"promotions": [],
+		"promotions": selected.get("promotions", []),
 		"deployment_notice": NOTICE_DEPLOY,
 		"funds": CampaignFormatScript.as_int(profile.get("gold", 0), 0),
 		"profile_name": CampaignFormatScript.profile_name(profile) if not profile.is_empty() else "",
@@ -584,6 +584,8 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		"id": uid,
 		"name": CampaignFormatScript.as_text(unit.get("name", uid), uid),
 		"class_id": String(class_id),
+		"promotions": ProfessionDataScript.promotion_options(unit),
+		"weapon_mastery": unit.get("weaponMastery", {}).duplicate(),
 		"character_id": String(FreeCharacterSheet.character_for_unit(unit)),
 		"look": FreeCharacterSheet.look_for_unit(unit),
 		"job_outfit": unit.get("jobOutfit", false),
@@ -723,7 +725,7 @@ static func _inventory_model(raw: Variant) -> Array:
 
 
 # ============================================================
-# 技能树（占位：无持久技能树 / 转职系统）
+# 技能树（只读）
 # ============================================================
 
 ## 星盘几何约定（与 ui/srpg/views/srpg_skill_graph.gd 统一坐标函数一致）：

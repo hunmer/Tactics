@@ -563,6 +563,14 @@ func _rebuild_inspector(unit: Dictionary) -> void:
 
 
 func _add_wardrobe(unit: Dictionary) -> void:
+	var options: Array = unit.get("promotions", [])
+	var progress: Dictionary = unit.get("weapon_mastery", {})
+	var scores := PackedStringArray()
+	for kind in WeaponData.TYPE_NAMES:
+		if progress.get(kind, 0) > 0 or (not options.is_empty() and options[0].kind == kind):
+			scores.append("%s %d" % [WeaponData.TYPE_NAMES[kind], progress.get(kind, 0)])
+	if not scores.is_empty():
+		_inspector.add_child(Ui.label("武器熟练度 · " + "  ".join(scores), ComponentThemeScript.SRPG_CAPTION, true))
 	var row := Ui.hbox(6)
 	_inspector.add_child(row)
 	var jobs := OptionButton.new()
@@ -570,22 +578,25 @@ func _add_wardrobe(unit: Dictionary) -> void:
 	jobs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	jobs.fit_to_longest_item = false
 	row.add_child(jobs)
-	var current := String(unit.class_id)
 	var dressed := bool(unit.get("job_outfit", false))
-	for job in ProfessionData.player_pool():
-		jobs.add_item(job.name)
-		jobs.set_item_metadata(jobs.item_count - 1, String(job.id))
-		if String(job.id) == current:
-			jobs.select(jobs.item_count - 1)
+	for option in options:
+		var caption := "%s · %s %d/%d" % [option.name, WeaponData.TYPE_NAMES[option.kind], option.points, option.required]
+		jobs.add_item(caption)
+		jobs.set_item_metadata(jobs.item_count - 1, String(option.id))
+		jobs.set_item_disabled(jobs.item_count - 1, not option.available)
 	var change := Ui.button("转职", "", ComponentThemeScript.SRPG_TAB)
 	change.name = "ChangeJob"
 	change.disabled = true
-	change.tooltip_text = "保留等级和成长，更新职业技能与武器，卸下不兼容装备"
+	change.tooltip_text = "武器熟练度达标即可转职，保留等级、成长和各类武器熟练度"
 	row.add_child(change)
+	jobs.select(-1)
+	jobs.text = "选择进化方向" if not options.is_empty() else "暂无进化方向"
+	jobs.disabled = options.is_empty()
 	jobs.item_selected.connect(func(index: int) -> void:
-		change.disabled = jobs.get_item_metadata(index) == current)
+		change.disabled = not options[index].available)
 	change.pressed.connect(func() -> void:
-		emit_action("prep.appearance", {"unit_id": unit.id, "job": jobs.get_item_metadata(jobs.selected), "job_outfit": dressed}))
+		if jobs.selected >= 0 and options[jobs.selected].available:
+			emit_action("prep.appearance", {"unit_id": unit.id, "job": jobs.get_item_metadata(jobs.selected), "job_outfit": dressed}))
 	var clothes := Ui.hbox(6)
 	_inspector.add_child(clothes)
 	clothes.add_child(_unit_preview(unit, Vector2(64, 64)))
