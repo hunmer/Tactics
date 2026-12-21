@@ -106,6 +106,7 @@ var on_finish_player_action: Callable
 var on_clear_selection: Callable
 var on_clear_pending_move_undo: Callable
 var on_cancel_move: Callable
+var on_toggle_mount: Callable
 var on_select_unit: Callable
 var on_set_mode: Callable
 var on_area_preview: Callable

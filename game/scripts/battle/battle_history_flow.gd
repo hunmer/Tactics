@@ -155,6 +155,7 @@ func _apply_snapshot(snap: Dictionary) -> void:
 			us.scale = Vector3.ONE
 		var pos: Vector2i = u[&"position"]
 		us.global_position = us._b2_cell_world(pos)
+		us.refresh_outfit()
 		_sync_facing_fn.call(u)
 		us.update_state()
 	# 5) 状态机复位（battle.gd 回调）：回到空闲态，玩家重新选择

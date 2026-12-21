@@ -27,6 +27,8 @@ func setup(board: Node, renderer: Node, grid: GridSystem, chapter: Dictionary, s
 
 
 func spawn(u: Dictionary) -> void:
+	if u.moveType == &"cavalry" and u.get("mountId", "") == "":
+		u.mountId = "horse"
 	var us := UnitSprite3D.new()
 	us.portrait_receives_battle_light = true
 	us.battle_sun = _sunlight.sun

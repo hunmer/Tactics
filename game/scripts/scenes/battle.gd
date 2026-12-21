@@ -875,6 +875,7 @@ func _inject_battle_ui_callables() -> void:
 	battle_ui.on_clear_selection = _clear_selection
 	battle_ui.on_clear_pending_move_undo = _clear_pending_move_undo
 	battle_ui.on_cancel_move = _cancel_move
+	battle_ui.on_toggle_mount = _toggle_mount
 	battle_ui.on_area_preview = _show_area_preview
 	battle_ui.on_show_support_range = _show_support_range
 	battle_ui.on_clear_support_range = _clear_support_range
@@ -2679,6 +2680,30 @@ func _reset_state_after_rewind() -> void:
 	_sprites.refresh_all()
 
 
+func _switch_mount_mode(u: Dictionary) -> void:
+	if u.has("mountedMoveType"):
+		u.moveType = StringName(u.mountedMoveType)
+		u.erase("mountedMoveType")
+	else:
+		u.mountedMoveType = u.moveType
+		u.moveType = &"foot"
+	if _unit_sprites.has(u.id):
+		_unit_sprites[u.id].refresh_outfit()
+
+
+func _toggle_mount(u: Dictionary) -> void:
+	var origin: Vector2i = _pending_move_undo.get("from", u.position)
+	_switch_mount_mode(u)
+	battle_ui.close_menu()
+	if u.position == origin:
+		_clear_pending_move_undo()
+		_select_unit(u)
+	else:
+		# 撤销位移时也要恢复出发时的模式，避免回到坐骑无法站立的格子。
+		_pending_move_undo.mount_changed = not _pending_move_undo.get("mount_changed", false)
+		battle_ui.open_unit_menu(u, u.position, origin)
+
+
 ## 取消移动（移动完成后弹出菜单、按 ESC 时调用）：
 ## 关菜单 → 单位送回出发点 → 复位 hasMoved → 重新进入 UNIT_SELECTED 并重算移动/攻击范围。
 ## 对「没真正移动」（from == 当前位置）的情况只关菜单、回到选中态即可。
@@ -2689,6 +2714,8 @@ func _cancel_move() -> void:
 		return
 	var u: Dictionary = _pending_move_undo[&"unit"]
 	var from: Vector2i = _pending_move_undo[&"from"]
+	if _pending_move_undo.get("mount_changed", false):
+		_switch_mount_mode(u)
 	var undo_facing: Vector2i = _pending_move_undo.get(&"facing", FacingRules.NO_FACING)
 	_pending_move_undo.clear()
 	if u.is_empty():

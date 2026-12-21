@@ -68,6 +68,10 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 	var title := ("行动指令 · " if _ui.srpg_ui else "行动菜单 · ") + String(u.name)
 	var summary := "HP %d/%d · MP %d/%d" % [int(u.hp), EquipmentData.capacity_hp(u),
 		int(u.get(&"mp", 0)), EquipmentData.capacity_mp(u)]
+	var on_foot := u.has("mountedMoveType")
+	var can_ride: bool = on_foot or u.moveType == &"cavalry" or u.get("mountId", "") in ["horse", "wyvern"]
+	if can_ride:
+		summary += " · 步兵" if on_foot else " · 乘骑"
 	var list := _action_list(title, summary, u) if _ui.srpg_ui else _menu_list(title, summary + " · Esc 撤销 / 关闭", 5)
 
 	_add_action(list, "Attack", "攻击", "icon_swords.png", KEY_1,
@@ -83,6 +87,13 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 				_ui.close_menu()
 				_open_trade_picker(u, trade_targets))
 		trade.tooltip_text = "与相邻友军转移物品或武器（自由动作，不消耗行动）"
+	if can_ride:
+		var target := StringName(u.mountedMoveType) if on_foot else &"foot"
+		var tile: Dictionary = _ui.grid.tile_at(at_pos.x, at_pos.y)
+		var allowed: bool = tile.move_cost.get(target, 99) < 99
+		var toggle := _add_action(list, "Mount", "骑上去" if on_foot else "下来", "icon_shield.png", KEY_NONE,
+			"乘骑" if on_foot else "步兵", allowed, _ui.on_toggle_mount.bind(u))
+		toggle.tooltip_text = "切换不消耗行动" if allowed else "当前地形无法切换到该模式"
 	_add_action(list, "Wait", "原地待命" if _ui.srpg_ui else "等待", "icon_shield.png", KEY_4,
 		"", true, _wait.bind(u))
 	if _ui.srpg_ui:

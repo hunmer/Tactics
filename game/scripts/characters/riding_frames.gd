@@ -22,6 +22,8 @@ static func supports(unit: Dictionary) -> bool:
 
 
 static func selected(unit: Dictionary) -> String:
+	if unit.has("mountedMoveType"):
+		return ""
 	var mount := String(unit.get("mountId", ""))
 	return mount if mount != "" and mount in MOUNTS and supports(unit) else ""
 
