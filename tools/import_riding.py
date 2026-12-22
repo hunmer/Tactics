@@ -109,7 +109,7 @@ def main():
     for mount in MOUNTS:
         if args.mounts:
             atlas = Image.open(args.mounts / (mount + ".png")).convert("RGBA")
-            assert atlas.size == (768, 3072)
+            assert atlas.size in ((768, 3072), (1536, 6144))
             save(mount, atlas)
         assert (DEST / (mount + ".webp")).exists()
     for actor in args.actors or (sorted(actors) if args.upgrade else [] if args.variants else cast):
