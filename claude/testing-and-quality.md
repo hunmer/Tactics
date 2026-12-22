@@ -55,7 +55,7 @@ env-skip 3 项：`immersive_battle_camera` / `sunlight_3d_gl` / `user_asset_sour
 
 ## 质量风险与观察项
 
-- **battle.gd 2969 行**、campaign_session.gd 1770 行：连续增长（battle.gd 已拆出 `battle/*_flow.gd` 四流），拆分建议见 `claude/report.md`。
+- **battle.gd 2928 行**、campaign_session.gd 1770 行：连续增长（battle.gd 已拆出 `battle/*_flow.gd` 四流），拆分建议见 `claude/report.md`。
 - **跨端 schema 一致性**：game-archive/shared/*.mjs（15 模块）与 Godot battlefield_loader 是同一契约的两端实现，改字段必须两边同步改。
 - 契约 110→83→118→126：旧世界/编辑器契约随子系统删除清理，2026-12 后随 SDK/live/剧情/小镇/pixelfx/技能扩容/环境演出/骑乘/建筑模型大量新增；manifest 与盘上 126 个 *_contract.gd 的对应关系以 `contract_manifest.json` 为准。新契约覆盖：暖石阶镇/松风村实图巡检（amber_walk/village_walk）、ch03 雪松（cedar_pilot）、桥面（bridge_deck）、参数化建筑模型（building_models）、装饰动物（map_animal）、小地图预览（minimap_preview）、树风（official_tree_wind）、骑乘（battle_mount/riding_frames）。
 - 10 个 fail（上表）多疑与未提交角色语音改动、node 驱动环境（studio 服务/夹具未起）相关；提交语音系统前应复核 battle_* / pixel_fx_orientation 组。

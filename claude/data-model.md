@@ -33,7 +33,7 @@
 - **本地同步**：studio_local_sync 直挂本机数据根（默认根有数据即免手动「本地同步」）。
 - **seed 内容**：seed_content_resolver(+pack) 解析 `game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/`（内置「战旗内容」档案，UUID `2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a`；素材 ID/存档关联/地图版本不因迁移改变——docs/asset_entity_migration.md）。
 - **对话**：studio_dialogue + `data/dialogue/*.json`（demo_intro.json 起步）；schema 见 `game-archive/shared/dialogue.mjs`；战斗内表现 studio_dialogue_overlay。
-- **内容 SDK（manifest v2）**：addons/game_content_sdk——v2 清单（纯逻辑校验+路径安全）+ RSA PKCS#1 v1.5 SHA-256 签名（纯 GDScript Montgomery 模幂）+ 盘上布局 `blobs/<sha256>` + `projects/.../registry.json`（登记表为唯一权威）；`studio_legacy_gate` 按项目在 SDK 与 legacy 间切换，两通道数字结果一致（`docs/studio_legacy_gate.md`、验收 `docs/content_sdk_acceptance.md`）。
+- **内容 SDK（manifest v2）**：addons/game_content_sdk——v2 清单（纯逻辑校验+路径安全）+ RSA PKCS#1 v1.5 SHA-256 签名（纯 GDScript Montgomery 模幂）+ 盘上布局 `blobs/<sha256>` + `projects/.../registry.json`（登记表为唯一权威）；本地同步统一经 SDK 读取，见 `docs/content_sdk_acceptance.md`。
 - **live 热重载状态**：`user://studio_projects.cfg [development] battle_hot_reload` 开关；live_watcher 清单代次（SDK manifest_watcher：SHA-256 字节指纹轮询）→ prepare/commit_live_reload 原子换出征态（旧战场标 superseded 不写回存档）。
 
 ## game-archive 服务端模型

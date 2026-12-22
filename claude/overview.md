@@ -23,7 +23,7 @@ scenes/Campaign.tscn（project.godot 主场景）
         → scenes/Battle.tscn（战棋 B2）→ 胜/负/弃 → CampaignSession.settle_battle
         → 首通/重复奖励 + loot_table 掉落 + 升级差分 level_ups → 回营地
 
-战棋战斗（battle.gd 装配层 2969 行 + scripts/battle/ 44 文件：演出/拆分流/自动化）
+战棋战斗（battle.gd 装配层 2928 行 + scripts/battle/ 45 文件：演出/拆分流/自动化）
   ├─ core/systems 纯逻辑：GridSystem / TurnManager / CombatSystem / 增援 / 胜利条件
   │   + facing_rules（背击）+ pincer_rules（夹击追击）+ EquipmentDataScript（装备四槽）
   ├─ battle.gd 功能拆分流（装配层瘦身）：battle_sprite_flow（sprite
@@ -43,8 +43,8 @@ scenes/Campaign.tscn（project.godot 主场景）
   ├─ 换装系统（2026-12 新增）：outfit_frames 插件图层按需合成单帧
   │          （外观键只用于渲染，角色身份仍用于语音和立绘）；
   │          srpg/wardrobe_dialog 衣橱预览；18 职业 338 帧服装图层
-  ├─ 角色语音（进行中）：battle_sfx 双轨（action/reaction）+
-  │          assets/audio/voice/voice_registry.json（seed-audio 日语，16 槽位）
+  ├─ 角色语音：battle_sfx 双轨（action/reaction）+
+  │          assets/audio/voice/voice_registry.json（日语 18 槽，音档经 SeedContentResolver 加载）
   ├─ 武器贴装：iso/weapon_visual 像素空间装备覆盖层（不动数值/源图集/法线）
   ├─ SRPG HUD：srpg_battle_adapter 只读模型适配 → ui/srpg 全幅 HUD（纯表现不结算）
   ├─ 双对话通道：studio_dialogue_overlay（graph nodes 格式）∥ story_captions_overlay
@@ -74,14 +74,14 @@ game-archive（Node 22.12 服务端 + Vite 网页，端口 4318）
   │   home/releases 网页端；maps 侧 torchBrush/map3d（torchMarkers/amberTown/animals）
   └─ 插件协议：iframe 隔离 + projectId 参数；srpg-map 为内置战旗地图编辑器插件
 
-scripts/studio/（Godot 端 Studio 客户端，16 文件）
+scripts/studio/（Godot 端 Studio 客户端，15 文件）
   studio_client（REST: catalog/releases manifest/blobs 三端点，blob 预取→同步安装）
   + studio_installer/studio_package/studio_manifest/studio_release_assets
   + seed_content_resolver/seed_content_pack（内置 seed 内容解析，14 文件消费）
   + studio_local_sync/studio_blob_cache/archive_paths
   + studio_dialogue/studio_unit_visual
   + 实时回路（2026-12 新增）：studio_live_diff（本关有效变化）/
-  │   studio_live_watcher（清单代次监听）/ studio_legacy_gate（按项目回退开关）
+  │   studio_live_watcher（清单代次监听）
   + pixel_effect_library（内置素材库独立读取，pixelfx 过渡层）
   + 战场热重载：battle_hot_reload（空闲确认→原子换出征态→整场景交接）
 
@@ -90,15 +90,15 @@ addons/game_content_sdk/（自研通用内容 SDK，14 .gd，零业务依赖）
   transport HTTP）+ signature_verifier（RSA 纯 GDScript 验签）
   + storage（installer/blob_cache/manifest v1）+ transfer（http_client/zip_package）
   + providers/local_source（原位读取）+ development/manifest_watcher（代次监听）
-  — SDK 迁移期与 studio_local_sync 并行（legacy_gate 按项目切换）；
+  — studio_local_sync 统一经 SDK 读取；
   examples/content_sdk_demo 为独立演示客户端
 ```
 
 ## 三大子系统与内容
 
-1. **战棋战斗子系统**：`scripts/core/`（纯逻辑 + 存档 codec/store + 增援 + 建筑/室内布局 + 装备四槽 + 技能/状态/物品/装备四图标目录 + professions.json 职业表）+ `scripts/systems/`（战斗结算 + AI 难度 ai_difficulty/ai_difficulty_scoring + 交换 + 背击/夹击 + item_system + attack_event）+ `scripts/iso/`（等距/3D 渲染 29 文件：渲染/舞台/武器贴装/风场/河流/天空/建筑模型）+ `scripts/battle/`（44 文件：演出/UI/自动化/出征桥/沉浸舞台/SRPG 适配/功能拆分流/pixelfx/章回幕）。地形材质表 `game/config/battlefield_materials.json`。技能池经 game-archive battle-skill-expansion 扩容（A 批 20 + B 批 32，`docs/battle_skill_expansion.md`）。旧 `scripts/editor/` 与 `game/map_editor.gd` 已删除——**战场编辑已整体迁至 game-archive 网页端**。
+1. **战棋战斗子系统**：`scripts/core/`（纯逻辑 + 存档 codec/store + 增援 + 建筑/室内布局 + 装备四槽 + 技能/状态/物品/装备四图标目录 + professions.json 职业表）+ `scripts/systems/`（战斗结算 + AI 难度 ai_difficulty/ai_difficulty_scoring + 交换 + 背击/夹击 + item_system + attack_event）+ `scripts/iso/`（等距/3D 渲染 29 文件：渲染/舞台/武器贴装/风场/河流/天空/建筑模型）+ `scripts/battle/`（45 文件：演出/UI/自动化/出征桥/沉浸舞台/SRPG 适配/功能拆分流/pixelfx/章回幕）。地形材质表 `game/config/battlefield_materials.json`。技能池经 game-archive battle-skill-expansion 扩容（A 批 20 + B 批 32，`docs/battle_skill_expansion.md`）。旧 `scripts/editor/` 与 `game/map_editor.gd` 已删除——**战场编辑已整体迁至 game-archive 网页端**。
 2. **冒险模式子系统（默认入口）**：`scripts/campaign/`（9 文件：CampaignSession autoload + 档案 codec/store + 关卡配置 campaign_config + 难度 campaign_difficulty + 队伍 roster + 商店目录 + srpg_campaign_adapter + **campaign_world_map 世界地图**）+ `scripts/scenes/campaign_*.gd`（营地 UI，共享取值格式化走 campaign_format）+ **小镇 Hub**（campaign_town/town_*：自由漫步 + 居民 + 气泡对话）+ **章回剧情**（scripts/story/ 5 文件：captions 解析/绑定表/loader/幕标记 sidecar + 战斗内四类钩子幕）+ **职业进化树**（战前六高级兵种分支预览与晋升，武器熟练度解锁）。权威文档 `docs/campaign_loop.md`：出征令牌 settle 一次、磁盘永远是安全态、掉落独立 RNG、限购周期=通关数。
-3. **game-archive 内容管线子系统**：网页端编辑 → 发布 release（不可变 manifest + blob sha256）→ Godot `studio_projects.gd`（StudioProjects.tscn 工作室项目屏：下载/本地同步/离线安装记录/战斗转场）→ `load_installed_chapter` 进战斗。本地开发走 live-sync 实时回路（live_diff → live_watcher → battle_hot_reload 原子热重载）。**通用内容 SDK**（addons/game_content_sdk：分发协议 v2 + RSA 验签 + 安装/缓存/传输/监听，零业务依赖）迁移期与 legacy 原位读取并行（studio_legacy_gate 按项目切换，`docs/studio_legacy_gate.md`）。内置 seed 内容在 `game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/`（content/terrain）。角色立绘批量生成流水线见 `docs/character_portraits.md`（LibTV CLI × Niji 8）。
+3. **game-archive 内容管线子系统**：网页端编辑 → 发布 release（不可变 manifest + blob sha256）→ Godot `studio_projects.gd`（StudioProjects.tscn 工作室项目屏：下载/本地同步/离线安装记录/战斗转场）→ `load_installed_chapter` 进战斗。本地开发走 live-sync 实时回路（live_diff → live_watcher → battle_hot_reload 原子热重载）。**通用内容 SDK**（addons/game_content_sdk：分发协议 v2 + RSA 验签 + 安装/缓存/传输/监听，零业务依赖）负责本地数字版与 live 的原位读取。内置 seed 内容在 `game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/`（content/terrain）。角色立绘批量生成流水线见 `docs/character_portraits.md`（LibTV CLI × Niji 8）。
 
 ## 重要设计取舍
 
@@ -112,12 +112,12 @@ addons/game_content_sdk/（自研通用内容 SDK，14 .gd，零业务依赖）
 - **SRPG HUD 只读适配（2026-12）**：srpg_battle_adapter 把权威状态翻译成 ui/srpg 消费的 Dictionary，**纯静态无状态不做任何结算**；预测数值全部来自 CombatSystem/SkillSystem 的权威 preview（UI 不新造公式）；行动序保持 turn.units 原顺序不伪造速度条。
 - **结算内核与表现分离**：`battle_action_resolver.gd` 是 battle.gd、无头自动化（battle/automation/ + tools/battle_cli.gd）与契约测试共享的行动结算内核；增援双链路共用 `reinforcement_spawner.gd`。
 - **胜利/增援走声明式 JSON**：chapter 可选 `victory`（rout / defend_turns / seize）与 `reinforcements`（按回合波次），battlefield_loader 静态严校验非法整卡拒绝。
-- **双对话格式并行（2026-12）**：graph nodes（studio_dialogue，战前对话）与幕/lines（story_captions，章回剧情）是两条独立通道，schema/解析器/overlay 互不复用；captions 不进 release 清单，由游戏侧 bindings 显式绑定（`data/story_bindings.json`），幕标记持久化在存档旁 `<stem>.story.json` sidecar（不改 campaign codec 契约）。
+- **双对话格式并行**（graph nodes 与幕/lines）仍由 story sidecar 契约约束。
 - **骑乘与工坊共坐标（2026-12-21）**：riding_frames 与 game-archive 工坊共用 128px 坐标，每个方向连续三行 = 坐骑/前景遮罩/远腿遮罩；上下坐骑是战棋行动（同步地形范围与回退状态），骑乘外观在整备/城镇/战斗三处一致；装饰动物（map_animal）只共享占格表、不注册战斗单位、不消耗战斗随机数。
 - **换装外观键只用于渲染（2026-12）**：outfit_frames 插件图层按需合成单帧，外观键不影响角色身份（语音/立绘仍按身份）；帧表登记在 `data/outfit_frames.json`，网页端 OutfitTab 编辑。
 - **世界地图职责分离（2026-12-21）**：campaign_world_map 只解析坐标与关卡引用，**解锁状态由当前战役提供**（不在地图数据里冗余）；网页端 WorldMapEditor 编辑，shared/worldMap.mjs 校验坐标归一化 0..1。
 - **参数化建筑模型带回退（2026-12-15 起）**：实景 3D 模型挂在地形根下自行投影，四向图回退时恢复地基代理；结构配方在 game-archive/scripts 维护（暖石阶镇/松风村/雪松），BuildingSample.tscn 为样板间。
-- **内容 SDK 与 legacy 双通道（2026-12）**：SDK（addons/game_content_sdk）与 studio_local_sync 原位读取两通道同一数字版结果一致、坏哈希均拒；studio_legacy_gate 按项目切换（计划§九 P7），契约 `tests/studio_legacy_gate_contract.gd` 锁定。热重载三段式：live_diff 识别有效变化 → manifest_watcher 清单代次 → 空闲确认后 prepare/commit_live_reload 原子换出征态，旧战场标记 superseded 不写回存档。
+- **本地同步**：数字版和 live 统一经 SDK 读取，由 `studio_local_sync` 契约验证。热重载三段式：live_diff 识别有效变化 → manifest_watcher 清单代次 → 空闲确认后 prepare/commit_live_reload 原子换出征态，旧战场标记 superseded 不写回存档。
 - **UI 设计规范单一事实来源（DESIGN.md）**：token 唯一实现 `ui/theme/component_theme.gd`（50 文件消费），六薄布局容器（PixelVBox/HBox/Grid/Margin/Center/Scroll）；ui/components 27 组件 + ui/srpg SRPG 子库（27 .gd，views 并入，+wardrobe_dialog 衣橱）。新界面禁止裸数字样式值/自建 StyleBox/绝对定位/横向滚动。
 - **Studio 下载与安装分层**：StudioClient 先异步预取全部 blob 进哈希缓存（限大小/超时/可取消），再调 StudioInstaller.install 同步安装，fetch Callable 只从缓存取字节——**网络层永不进入安装层**。
 - **用户素材走网络清单而非打包**：编辑器素材库从 HTTP 源导入 blob 到 `user://`，sha 去重幂等；源地址可配置（asset_source.cfg），断源优雅降级。
@@ -126,5 +126,5 @@ addons/game_content_sdk/（自研通用内容 SDK，14 .gd，零业务依赖）
 
 - **项目位置**：跨机开发（macOS `/Users/Zhuanz/Documents/Tactics` 与 Windows `E:\Tactics` 并存）。Godot 工程为仓库 `game/` 子目录；本文游戏路径相对 `game/`，文档与宿主命令相对仓库根。Godot：macOS `/Applications/Godot.app/Contents/MacOS/Godot`（4.7.1），Windows `D:/Godot/Godot_v4.7.2-stable_win64.exe`（console 版 stdout 全缓冲）。
 - **源项目引用**：战棋代码迁移自外部 phaserjs 项目（不在本仓库）；SRPG UI 素材源在 `game/srpg-ui-prototype/assets/`。
-- **文档分区**：`claude/`（本索引详情）、`rules/`（agent 规则 4 篇）、`story/`（21 篇目标态设计 bible + captions/maps/talks 等资源子目录）、`handoff/`（专题交接存档 21 篇，最新：parametric-buildings/best-friend-outfit-preview/mannequin-export-batches/8dir-turnaround-sprite-transfer/best-friend-actions-gemini-split/battle-npc-and-eight-direction-attacks）、`docs/`（campaign_loop / building_assets / asset_entity_migration / character_portraits / battle_automation / test_automation / user_assets / gameplay_gap / roadmap / content_sdk_acceptance / studio_legacy_gate / battle_skill_* 三篇 / archive_flow / branch_data_semantics / chapter_registry / launch_scope / lumina_effects / outfit_catalog 选款档案 / plans 计划存档 / feature_map.json+.html 等）、根 `roadmap/`（**16 篇功能路线图**：元素系统/地形效果/剧情编辑器/HD2D 升级等，目标态=可自定义剧情×可自定义地图）、`plans/`（开发计划存档）、根 `DESIGN.md`（UI 规范唯一事实来源）。
+- **文档分区**：`claude/`（本索引详情）、`rules/`（agent 规则 4 篇）、`story/`（21 篇目标态设计 bible + captions/maps/talks 等资源子目录）、`handoff/`（专题交接存档 21 篇，最新：parametric-buildings/best-friend-outfit-preview/mannequin-export-batches/8dir-turnaround-sprite-transfer/best-friend-actions-gemini-split/battle-npc-and-eight-direction-attacks）、`docs/`（campaign_loop / building_assets / asset_entity_migration / character_portraits / battle_automation / test_automation / user_assets / gameplay_gap / roadmap / content_sdk_acceptance / battle_skill_* 三篇 / archive_flow / branch_data_semantics / chapter_registry / launch_scope / lumina_effects / outfit_catalog 选款档案 / plans 计划存档 / feature_map.json+.html 等）、根 `roadmap/`（**16 篇功能路线图**：元素系统/地形效果/剧情编辑器/HD2D 升级等，目标态=可自定义剧情×可自定义地图）、`plans/`（开发计划存档）、根 `DESIGN.md`（UI 规范唯一事实来源）。
 - **不属于本仓库的内容**：`.godot/`（引擎生成物）、`game-archive/node_modules/`、`.tmp/`（跨机调试工作目录）。

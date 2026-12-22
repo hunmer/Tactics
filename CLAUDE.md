@@ -2,9 +2,9 @@
 
 ## 项目简单介绍
 
-Tactics 是一个 **Godot 4.7（GL Compatibility）等距回合制战棋游戏**（单体 Node2D/3D 正交），主入口 `res://scenes/Campaign.tscn`：存档选择 → 营地/小镇 Hub（棋盘漫步 + NPC 对话气泡）→ 关卡列表 / 世界地图（`WorldMap.tscn`，解锁状态由当前战役提供）→ 出征（先落盘快照再进战斗）→ 结算（首通/重复奖励 + 独立 RNG 掉落 + 升级差分演出）→ 回营地（权威文档 `docs/campaign_loop.md`）。战棋含胜利条件 rout/defend_turns/seize、波次增援、背击/夹击、行动历史【记录】Tab、战斗内升级演出、**章回剧情幕**（`scripts/story/` 四类钩子 + captions/演出）、战斗语音双轨（`battle_sfx.gd`，音档待落盘）、沉浸舞台（纯表现）、**参数化舞台** `BattleStage.tscn`（一战一场风场）、**战场环境演出**（云鸟/天气音效/河流倒影/装饰动物）、**骑乘系统**（上下坐骑=战棋行动）、**换装外观**（outfit_frames 外观键只用于渲染）、**职业进化树**（战前六高级兵种分支与晋升）与 **SRPG 全幅 HUD**（`ui/srpg/` 27 .gd + `srpg_battle_adapter` 只读翻译）；装备四槽（weapon/shield/staff/relic，`core/equipment.gd` 单一权威 + 双口径加成）。战役配置 `campaign.json` 已退役，改由 studio 安装链路注入（`campaign_config.gd set_context`）。
+Tactics 是一个 **Godot 4.7（GL Compatibility）等距回合制战棋游戏**（单体 Node2D/3D 正交），主入口 `res://scenes/Campaign.tscn`：存档选择 → 营地/小镇 Hub（棋盘漫步 + NPC 对话气泡）→ 关卡列表 / 世界地图（`WorldMap.tscn`，解锁状态由当前战役提供）→ 出征（先落盘快照再进战斗）→ 结算（首通/重复奖励 + 独立 RNG 掉落 + 升级差分演出）→ 回营地（权威文档 `docs/campaign_loop.md`）。战棋含胜利条件 rout/defend_turns/seize、波次增援、背击/夹击、行动历史【记录】Tab、战斗内升级演出、**章回剧情幕**（`scripts/story/` 四类钩子 + captions/演出）、战斗语音双轨（`battle_sfx.gd`，内置档案持有 15 人共 315 个 OGG，见 battle_voice 契约）、沉浸舞台（纯表现）、**参数化舞台** `BattleStage.tscn`（一战一场风场）、**战场环境演出**（云鸟/天气音效/河流倒影/装饰动物）、**骑乘系统**（上下坐骑=战棋行动）、**换装外观**（outfit_frames 外观键只用于渲染）、**职业进化树**（战前六高级兵种分支与晋升）与 **SRPG 全幅 HUD**（`ui/srpg/` 27 .gd + `srpg_battle_adapter` 只读翻译）；装备四槽（weapon/shield/staff/relic，`core/equipment.gd` 单一权威 + 双口径加成）。战役配置 `campaign.json` 已退役，改由 studio 安装链路注入（`campaign_config.gd set_context`）。
 
-战场内容由 **game-archive 网页工作台**（本仓库自带 Node 22 本地服务，端口 4318）制作：地图/关卡/战役/素材/发布编辑器 + 前后端共享 schema + 插件协议，产出战场 JSON 与 studio release。游戏侧通过 **studio 内容管线**（`scripts/studio/` 16 .gd：REST 拉取 catalog/manifest/blob → 本地安装 → seed 内容解析 → **live 热重载**）消费；素材迁移至固定档案 UUID（`docs/asset_entity_migration.md`）。另有自研 **`addons/game_content_sdk`**（14 .gd：manifest v2 + RSA 签名验证 + blob store + 回滚，与 studio 管线双通道并行）。角色立绘走 LibTV 生成流水线（`docs/character_portraits.md`）。
+战场内容由 **game-archive 网页工作台**（本仓库自带 Node 22 本地服务，端口 4318）制作：地图/关卡/战役/素材/发布编辑器 + 前后端共享 schema + 插件协议，产出战场 JSON 与 studio release。游戏侧通过 **studio 内容管线**（`scripts/studio/` 15 .gd：REST 拉取 catalog/manifest/blob → 本地安装 → seed 内容解析 → **live 热重载**）消费；素材迁移至固定档案 UUID（`docs/asset_entity_migration.md`）。另有自研 **`addons/game_content_sdk`**（14 .gd：manifest v2 + RSA 签名验证 + blob store + 回滚，负责 studio 本地同步读取）。角色立绘走 LibTV 生成流水线（`docs/character_portraits.md`）。
 
 运行 `godot --path game`。纯单机：磁盘持久化 = `user://settings.cfg`、`campaign_saves/`（冒险档案）、`battle_saves/`（战旗存档）、`battlefields/`（导入战场）、`custom_assets/`、`user://studio_projects.cfg`（live 热重载开关）；调试用 `game/config/startup.cfg`。
 
@@ -18,7 +18,7 @@ Tactics 是一个 **Godot 4.7（GL Compatibility）等距回合制战棋游戏**
 - **冒险模式磁盘安全**（`docs/campaign_loop.md`）：出征先落盘快照+attempt 再进战斗；`settle_battle(token)` 幂等；购买先落盘后内存；限购周期=通关数；campaign 存档与 battle_saves 隔离（出征 `save_identity` 留空）。
 - **结算与表现分离**：`battle_action_resolver.gd` 是共享结算内核，勿在演出层/srpg_battle_adapter/UI 复写结算（预测一律走 CombatSystem/SkillSystem.preview）；沉浸舞台、章回剧情幕、pixelfx 命中特效、语音同此约束——纯表现，不碰结算。建筑占用/重叠校验只走 `BuildingLayout`。
 - **跨端 schema 一致性**：`game-archive/shared/*.mjs`（15 模块）与 Godot `battlefield_loader.gd` 是同一战场契约的两端实现，**改字段必须两边同步改**并跑各自测试。
-- **studio 链路**：内容解析只走 `seed_content_resolver`（勿旁路直读 seed JSON）；live 热重载走 watcher→diff→campaign 热重载三段式（`studio_live_watcher`/`studio_live_diff` + CampaignSession.prepare/commit_live_reload）；studio REST 契约见 `plans/game-archive-execution-plan.md` §4；SDK/legacy 双通道同数字结果由 `studio_legacy_gate` 把关。
+- **studio 链路**：内容解析只走 `seed_content_resolver`（勿旁路直读 seed JSON）；live 热重载走 watcher→diff→campaign 热重载三段式（`studio_live_watcher`/`studio_live_diff` + CampaignSession.prepare/commit_live_reload）；studio REST 契约见 `plans/game-archive-execution-plan.md` §4；本地数字版和 live 均由 SDK 原位读取并复核大小与哈希。
 - **章回剧情幕**：绑定匹配 `campaign_level_id` > `chapter.id`（`data/story_bindings.json`）；幕标记 sidecar `<stem>.story.json` 幂等（不改 campaign_profile_codec）；播幕期间 mode=ANIMATING 锁输入。
 - **UI 走 DESIGN.md + 组件库**：新界面一律用 `ui/components/` Pixel* 组件（27 件）或 `ui/srpg/`（27 .gd）+ `component_theme` token，禁裸数字样式值 / 自建 StyleBox / 绝对定位 / 横向滚动（规范见根 `DESIGN.md`）；`tests/ui_contract.gd` 静态扫描禁直建 `Button/CheckButton/OptionButton.new()`。
 - **视角只支持 4 正交角度**（0/90/180/270，`isometric_view.gd`）：素材其余角度有拼缝，勿放开连续角度。
@@ -75,14 +75,14 @@ graph TD
     subgraph 战棋战斗子系统
         Core[scripts/core/ 纯逻辑<br/>battlefield_loader/装备/建筑/图标]
         Sys[scripts/systems/<br/>结算+AI难度+背击夹击+交换+状态兼容]
-        Battle[scripts/scenes/battle.gd 2969 行 + scripts/battle/ 44 .gd<br/>演出/SRPG HUD/历史/升级/沉浸舞台/剧情幕/骑乘/拆分流]
+        Battle[scripts/scenes/battle.gd 2928 行 + scripts/battle/ 45 .gd<br/>演出/SRPG HUD/历史/升级/沉浸舞台/剧情幕/骑乘/拆分流]
         Story[scripts/story/ 章回剧情<br/>四类钩子+captions+sidecar]
         Chars[scripts/characters/<br/>riding_frames 骑乘 + outfit_frames 换装]
         Iso[scripts/iso/ 29 .gd<br/>Camera3D/柱地形/风场/河流/天空/武器视觉/建筑模型]
     end
     subgraph game-archive 网页工作台 + studio 管线 + 内容 SDK
         GA[game-archive Node 22 服务 :4318<br/>maps/levels/story/stages/素材/插件/发布/数值平衡]
-        Studio[scripts/studio/ 16 .gd<br/>REST 拉取/安装/seed 解析/live 热重载]
+        Studio[scripts/studio/ 15 .gd<br/>REST 拉取/安装/seed 解析/live 热重载]
         SDK[addons/game_content_sdk 14 .gd<br/>manifest v2 + 签名 + blob store]
     end
     Campaign[scenes/Campaign.tscn 主入口] --> Camp --> CampScr --> Town
@@ -94,6 +94,7 @@ graph TD
     Battle --> Chars
     GA -- "战场 JSON / release blob" --> Studio
     GA -- "manifest v2" --> SDK
+    Studio -- "本地原位读取" --> SDK
     Studio -- "seed 内容（音乐/地形/立绘/战役配置）" --> Core
     GA -. "共享 schema（battlefield/block_layout/dialogue/worldMap）" .- Core
 ```
@@ -101,8 +102,8 @@ graph TD
 ## 扫描状态
 
 - **更新时间**：2026-12-22（第八轮增量：**战场天气/环境表现（云鸟/河流/装饰动物）+ 换装系统（18 职业 338 帧）+ 素体 sprite 流水线 + 骑乘系统 + 职业进化树 + 世界地图 + 数值平衡工作台 + 参数化建筑模型 + 沉浸近战挥击**；HEAD `5c778bf`，130 commits（12-15 起），Windows，Godot 4.7.2，工作区干净）。
-- **已扫描**：根目录全部源码结构（`scripts/` 204 .gd〔battle 44 / scenes 35 / iso 29 / core 21 / studio 16 / systems 14 / campaign 9 / ui_gallery 9 / story 5 / assets 5 / ui 4 / characters 4 / world 2 / tests 2 / audio 2 / 根 6〕、`ui/` components 27 + srpg 27、`tests/` 126 契约 + 5 探针、21 .tscn、28 .gdshader〔9 通用 + 19 battle_*〕+ 2 .inc、6 addons、game-archive 全仓〔server 55 .mjs / shared 15 / src/features 275 ts·tsx·mjs〕、`data/`+`config/` JSON〔+outfit_frames/riding_frames〕、`rules/`+`story/` 21 篇+`handoff/` 21 篇+`roadmap/` 16 篇+`docs/`+`plans/` 文档级、`skills/` 真身 + `.agents/skills/` 22 skill、根 `tools/` 新增换装/骑乘导入 5 件 + bake_building_relief.mjs、gitignored `gen/`〔素体/植物/树/音频生成输出〕）。
+- **已扫描**：根目录全部源码结构（`scripts/` 204 .gd〔battle 45 / scenes 35 / iso 29 / core 21 / studio 15 / systems 14 / campaign 9 / ui_gallery 9 / story 5 / assets 5 / ui 4 / characters 4 / world 2 / tests 2 / audio 2 / 根 6〕、`ui/` components 27 + srpg 27、`tests/` 126 契约 + 5 探针、21 .tscn、28 .gdshader〔9 通用 + 19 battle_*〕+ 2 .inc、6 addons、game-archive 全仓〔server 55 .mjs / shared 15 / src/features 275 ts·tsx·mjs〕、`data/`+`config/` JSON〔+outfit_frames/riding_frames〕、`rules/`+`story/` 21 篇+`handoff/` 21 篇+`roadmap/` 16 篇+`docs/`+`plans/` 文档级、`skills/` 真身 + `.agents/skills/` 22 skill、根 `tools/` 新增换装/骑乘导入 5 件 + bake_building_relief.mjs、gitignored `gen/`〔素体/植物/树/音频生成输出〕）。
 - **运行态验证**：最近全量基线 **2026-12-15 pass 105 / fail 10 / env-skip 3**（118 契约口径）；2026-12-22 扩到 126 契约后**未复测全量**（本轮零代码改动，按「不盲目跑全量」未执行；台账见 `claude/testing-and-quality.md`）。
 - **功能依赖图谱**：`docs/feature_map.json` + `feature_map.html` 已更新 —— **14 顶级功能类 / 83 功能节点（+6）/ 923 代码文件 100% 覆盖**（shared 多挂、vendored 5 目录、unmapped 显式列出；`feature_map.py all` check 全过，HTML 641430 字节）。新节点：campaign.worldmap / characters.outfit / battle.mount / battle.env / buildings.model / editor.balance。
 - **跳过**：`.godot/`（引擎生成）；`.tmp/`（跨机调试工作目录）；`gen/`（gitignored 生成素材）；`.libtv/`（LibTV 缓存）；二进制素材 `.png`/`.mp3`/`.webp`；引擎生成物 `.import`/`.uid`。
-- **下一步建议**：① 复测 126 契约全量基线（旧 10 fail 多与语音/舞台相关，收尾后应转绿）；② 语音音档与 registry 对齐落盘（`assets/audio/voice/` 只有 registry 无 .ogg）；③ battle.gd（2969 行）继续按流拆分收敛（report.md 观察项）；④ SDK/legacy 双通道择一收敛（studio_legacy_gate 回退开关长期保留成本）；⑤ `.agents/skills/sprite-to-mannequin` symlink stub 目标不存在（broken，需修复或删除）。完整清单见 [docs/roadmap.md](docs/roadmap.md) 与根 `roadmap/`（16 篇功能路线图）。
+- **下一步建议**：① 复测 126 契约全量基线；② `.agents/skills/sprite-to-mannequin` symlink stub 目标不存在（broken，需修复或删除）。完整清单见 [docs/roadmap.md](docs/roadmap.md) 与根 `roadmap/`（16 篇功能路线图）。

@@ -13,10 +13,7 @@
 ##   known_capabilities / entry_kinds / entry_kind_error  manifest 校验策略
 ##   entry_validator (m, document, read) -> {ok, …宿主解析结果}
 ##   fixed_project_id   catalog 置顶的固定档案 UUID（空 = 不置顶）
-## 读取通道：read_channel(project_id) 可被子类覆写（默认恒 "sdk"）。内置两套
-## 读取/校验原语——legacy 原位 FileAccess（存在 + 大小 + 哈希）与 sdk 哈希寻址
-## 缓存（storage/blob_cache.gd，读时复核、只读不写、零内容副本），两通道错误
-## 文案逐字一致。本类不引用任何宿主脚本/场景/自动加载（空白项目验收）。
+## 本地内容统一经 SDK blob cache 原位读取并复核大小和哈希。
 class_name ContentSdkLocalSource
 extends RefCounted
 
@@ -40,8 +37,6 @@ var entry_validator: Callable
 var fixed_project_id := ""
 ## 当前清单的字节目录（load_project/read_level_document 激活）：
 ## live → releases/<pid>/live/blobs（私有自包含）；数字版本 → releases/blobs（共享库）。
-var _blob_dir := ""
-## 新（sdk）通道的哈希寻址读取器（base_dir 随清单激活指向字节库；只读，绝不写）。
 var _sdk_cache := SdkBlobCacheScript.new()
 
 
@@ -174,12 +169,9 @@ func load_project(project_id: String, version := "") -> Dictionary:
 		return manifest
 	var m: Dictionary = manifest["manifest"]
 	_activate_blob_dirs(m)
-	# 读取通道可被子类按项目覆写（计划§九切换点）：legacy=原位 FileAccess 通道；
-	# sdk=SDK storage 哈希寻址通道（读时复核，只读不写、零内容副本）。
-	var channel := read_channel(project_id)
-	var read := _channel_reader(channel)
+	var read := Callable(self, "_read_file_bytes")
 	# 先整包校验：逐文件核对扁平 blob 的存在性、大小与哈希，再进解析管线。
-	var verify := _verify_all_files(m, channel)
+	var verify := _verify_all_files(m)
 	if not bool(verify.get("ok", false)):
 		return verify
 	var entry_file := _file_entry(m, String((m.get("entry", {}) as Dictionary).get("path", "")))
@@ -203,7 +195,7 @@ func load_project(project_id: String, version := "") -> Dictionary:
 		"ok": true,
 		"local": true,
 		"root": root,
-		"read_channel": channel,
+		"read_channel": "sdk",
 		"server_id": server_id(),
 		"project_id": String(m.get("project_id", project_id)),
 		"version": String(m.get("version", release_version)),
@@ -230,32 +222,13 @@ func read_level_document(loaded: Dictionary, source: String) -> Dictionary:
 	var entry := _file_entry(m, source)
 	if entry.is_empty() or String(entry.get("media_type", "")) != "application/json":
 		return {"ok": false, "error": "关卡未登记为 JSON 文件：%s" % source}
-	var channel := read_channel(String(loaded.get("project_id", "")))
-	var read := _channel_reader(channel)
-	var verify := _verify_file(entry) if channel == "legacy" else _verify_file_sdk(entry)
+	var verify := _sdk_get_verified(entry)
 	if not bool(verify.get("ok", false)):
 		return {"ok": false, "error": "关卡文件损坏（%s）：%s" % [source, verify.get("error", "")]}
-	var document: Variant = JSON.parse_string(read.call(entry).get_string_from_utf8())
+	var document: Variant = JSON.parse_string((verify["bytes"] as PackedByteArray).get_string_from_utf8())
 	if not document is Dictionary:
 		return {"ok": false, "error": "关卡 JSON 无效：%s" % source}
-	return {"ok": true, "document": document, "read_channel": channel}
-
-
-# ============================================================
-# 读取通道
-# ============================================================
-
-## 项目当前使用的读取通道："sdk"（默认，SDK storage 哈希寻址读取）或
-## "legacy"（原位 FileAccess 通道）。宿主可按项目覆写。
-func read_channel(_project_id: String) -> String:
-	return "sdk"
-
-
-## 通道字节读取回调选择：legacy → _read_file_bytes；sdk → _read_file_bytes_sdk。
-func _channel_reader(channel: String) -> Callable:
-	if channel == "legacy":
-		return Callable(self, "_read_file_bytes")
-	return Callable(self, "_read_file_bytes_sdk")
+	return {"ok": true, "document": document, "read_channel": "sdk"}
 
 
 ## 根目录检查（宿主可覆写以附加安装提示文案）。
@@ -269,8 +242,7 @@ func _require_root() -> String:
 
 ## 激活清单对应的字节目录（读 blob 前调用）。
 func _activate_blob_dirs(m: Dictionary) -> void:
-	_blob_dir = _asset_blob_root(m).path_join("blobs")
-	_sdk_cache.base_dir = _blob_dir
+	_sdk_cache.base_dir = _asset_blob_root(m).path_join("blobs")
 
 
 ## 清单的字节库根目录：live → releases/<pid>/live（自包含私有库）；
@@ -282,31 +254,11 @@ func _asset_blob_root(m: Dictionary) -> String:
 	return releases_dir
 
 
-## 扁平 blob 路径：<激活的字节目录>/<sha>。
-func _blob_path(sha: String) -> String:
-	return _blob_dir.path_join(sha)
-
-
-## legacy 通道字节读取回调（file 字典 → 字节；失败返回空数组让上层报格式错误）。
 func _read_file_bytes(file: Dictionary) -> PackedByteArray:
-	if String(file.get("sha256", "")).is_empty():
-		return PackedByteArray()
-	return FileAccess.get_file_as_bytes(_blob_path(String(file["sha256"])))
-
-
-## SDK 通道字节读取回调（与 _read_file_bytes 同一契约：失败返回空数组）。
-func _read_file_bytes_sdk(file: Dictionary) -> PackedByteArray:
-	if String(file.get("sha256", "")).is_empty():
-		return PackedByteArray()
 	var fetched := _sdk_get_verified(file)
 	if not bool(fetched.get("ok", false)):
 		return PackedByteArray()
 	return fetched["bytes"]
-
-
-## SDK 通道单文件校验：哈希寻址读取 + 大小 + 哈希复核（错误文案与旧通道一致）。
-func _verify_file_sdk(file: Dictionary) -> Dictionary:
-	return _sdk_get_verified(file)
 
 
 ## 经 SDK blob cache 读取并复核（get_bytes 内 validate_sha256 先行杜绝路径注入；
@@ -351,26 +303,13 @@ func _read_manifest(project_id: String, version: String) -> Dictionary:
 
 
 ## 逐文件核对扁平 blob：存在 + 大小 + 哈希。防篡改/防半写。
-func _verify_all_files(m: Dictionary, channel := "legacy") -> Dictionary:
+func _verify_all_files(m: Dictionary) -> Dictionary:
 	for raw in m.get("files", []):
 		if not raw is Dictionary:
 			continue
-		var result := _verify_file(raw) if channel == "legacy" else _verify_file_sdk(raw)
+		var result := _sdk_get_verified(raw)
 		if not bool(result.get("ok", false)):
 			return result
-	return {"ok": true}
-
-
-func _verify_file(file: Dictionary) -> Dictionary:
-	var sha := String(file.get("sha256", ""))
-	var path := _blob_path(sha)
-	if not FileAccess.file_exists(path):
-		return {"ok": false, "error": "缺少 %s（%s）" % [String(file.get("path", "")), sha]}
-	var bytes := FileAccess.get_file_as_bytes(path)
-	if bytes.size() != int(file.get("size", -1)):
-		return {"ok": false, "error": "%s 大小不符" % String(file.get("path", ""))}
-	if SdkManifestScript.sha256_hex(bytes) != sha:
-		return {"ok": false, "error": "%s 哈希不符" % String(file.get("path", ""))}
 	return {"ok": true}
 
 

@@ -431,7 +431,9 @@ func _test_tamper_rejected() -> void:
 	var lost: Dictionary = local.load_project(PID)
 	_expect(not bool(lost.get("ok", false)) and String(lost.get("error", "")).contains("缺少"),
 		"缺 blob 拒绝加载：%s" % lost.get("error", ""))
-	_write_bytes(sheet_path, original)
+	_write_bytes(sheet_path, original.slice(1))
+	var truncated: Dictionary = local.load_project(PID)
+	_expect(not truncated.ok and truncated.error.contains("大小"), "截断 blob 拒绝加载")
 	# 同尺寸篡改（哈希不符）
 	var corrupted := original.duplicate()
 	corrupted[128] = (int(corrupted[128]) + 1) % 256
@@ -457,6 +459,7 @@ func _test_load_campaign_and_levels() -> void:
 	_expect((document.get("levels", []) as Array).size() == 1, "战役文档关卡数")
 	_expect((result.get("content_snapshot", {}) as Dictionary).is_empty(), "无规则快照能力时快照为空")
 	var level: Dictionary = local.load_level(result, "campaign/levels/1.json")
+	_expect(result.get("read_channel") == "sdk" and level.get("read_channel") == "sdk", "战役及关卡统一经 SDK 读取")
 	_expect(bool(level.get("ok", false)), "关卡惰性加载成功: %s" % level.get("error", ""))
 	var chapter: Dictionary = level.get("chapter", {})
 	_expect(not (chapter.get("user_assets", {}) as Dictionary).is_empty(), "关卡素材快照")
@@ -529,6 +532,7 @@ func _test_live_view() -> void:
 	_expect(levels.size() == 1 and String((levels[0] as Dictionary).get("name", "")) == "第一关（草稿改名）",
 		"live 读到草稿关卡名（普通保存，未发布）")
 	var level: Dictionary = local.load_level(live, "campaign/levels/1.json")
+	_expect(live.get("read_channel") == "sdk" and level.get("read_channel") == "sdk", "战役及关卡统一经 SDK 读取")
 	_expect(bool(level.get("ok", false)), "live 关卡惰性加载: %s" % level.get("error", ""))
 	var live_chapter: Dictionary = level.get("chapter", {})
 	_expect(str(live_chapter.get("studio_blob_root")) == _live_dir(), "素材根指向 live 私有库")

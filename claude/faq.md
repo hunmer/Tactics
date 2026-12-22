@@ -6,7 +6,7 @@
 Godot 4.7 单体战棋游戏：**冒险模式**（营地/小镇/关卡/商店/装备/出征结算，主入口 `Campaign.tscn`）消费**战棋战斗**；战场 JSON 由 **game-archive 网页端**（地图/关卡/战役编辑器）产出，经 `battlefield_loader.gd` 加载。世界生态子系统（main.gd/无限地形/ecology/animals）已整体删除；旧 Godot 内地图编辑器同步移除。详见 `overview.md`。
 
 ### Q2：battle.gd / campaign_session.gd 还能继续拆吗？
-两者是"装配层 + 能力模块"形态（battle.gd 2969 行；campaign_session.gd 1770 行）：battle.gd 已拆出功能四流（`battle/sprite_flow・history_flow・settlement_flow・story_flow`），难度已拆 `campaign_difficulty`。仍可按同法继续抽（见 roadmap 与 `report.md`）。约定不变：新能力先进模块再挂装配层。
+两者是"装配层 + 能力模块"形态（battle.gd 2928 行；campaign_session.gd 1770 行）：battle.gd 已拆出功能四流（`battle/sprite_flow・history_flow・settlement_flow・story_flow`），难度已拆 `campaign_difficulty`。仍可按同法继续抽（见 roadmap 与 `report.md`）。约定不变：新能力先进模块再挂装配层。
 
 ### Q3：怎么加 / 打开一个 JSON 战场？
 两条路：① 手写 JSON（schema 见 `public-interfaces.md`——`rows` 是顶层字段，可选 `victory`/`reinforcements`；样例参考 `tests/victory_conditions_contract.gd` 等内联夹具；`BattlefieldLoader` 唯一权威校验）；② **game-archive 网页编辑器**画图导出/发布安装（启动与数据根见 `claude/dependencies-and-config.md`；流程 `game-archive/README.md`）。用户目录战场放 `user://battlefields/`（内置 `data/battlefields/` 已清空，仅 README）。
@@ -77,8 +77,8 @@ LibTV CLI 生成流水线（`docs/character_portraits.md`）：立绘 PNG 走 ga
 ### Q25：godot MCP 工具怎么用不了（tool not found）？
 工具默认不在工具表里（连接已配置、注入模式「按会话启用」）。用前 `mcp_connector_session_tools` preview-activate → activate（connectionKey `json-godot`）。`tool not found` ≠ 没装 MCP。自检 `find_symbol` + `runtime_get_monitors`。295 工具地图与激活配方见 `rules/godot-tools-map.md`，流程见 `rules/mcp-debugging.md`。**未激活不允许改用 bash 跑 godot 替代。**
 
-### Q26：内容 SDK 与 legacy 双通道是什么关系？热重载怎么开？
-`addons/game_content_sdk`（自研通用 SDK：manifest v2 + RSA 验签 + blob 缓存）与 `scripts/studio/studio_local_sync`（legacy 原位读取）**同一数字版结果一致、坏哈希均拒**；`studio_legacy_gate` 按项目切换（`docs/studio_legacy_gate.md`，验收 `docs/content_sdk_acceptance.md`）。热重载三段式：live_diff 识别有效变化 → live_watcher 清单代次 → 空闲确认后 prepare/commit_live_reload 原子换出征态；开关 `user://studio_projects.cfg [development] battle_hot_reload`。
+### Q26：本地同步走哪个通道？热重载怎么开？
+`addons/game_content_sdk`（自研通用 SDK：manifest v2 + RSA 验签 + blob 缓存）与 `scripts/studio/studio_local_sync`（legacy 原位读取）**同一数字版结果一致、坏哈希均拒**；本地同步统一经 SDK 读取，见 `docs/content_sdk_acceptance.md`。
 
 ### Q27：章回剧情幕 / 小镇对话 / 角色语音的现状？
 章回剧情：`scripts/story/` + `data/story_bindings.json` 显式绑定（captions 不进 release），幕标记落 `<存档stem>.story.json` sidecar；预览 `scenes/StoryFlowPreview.tscn`。小镇：campaign_town 自由漫步棋盘 + 居民条件气泡（数据=素材档案【对话】组 level/map 条件）。角色语音：battle_sfx 双轨 + `assets/audio/voice/voice_registry.json`（seed-audio 日语 16 槽位）接入中，`.ogg` 尚未全部落盘。pixelfx 命中特效：game-archive 烘焙图集 → pixel_effect_library → pixel_fx_player（`docs/lumina_effects.md`，演示 `scenes/LuminaGlade.tscn`）。

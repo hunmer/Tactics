@@ -44,7 +44,7 @@
 - `studio_dialogue` / `studio_unit_visual`：对话与单位视觉表现消费。
 - live 实时回路：`studio_live_diff`（本关有效变化 none/reload）→ `studio_live_watcher`（清单代次监听，宿主门面；通用管线在 SDK manifest_watcher）→ `battle_hot_reload`（空闲确认后整场景交接）；开关在 `user://studio_projects.cfg [development] battle_hot_reload`。
 - `pixel_effect_library`：内置特效图集库独立读取（kind=skill/effect，pixelfx 过渡层）。
-- **内容 SDK 通道**（addons/game_content_sdk）：`ContentSdk` 门面（configure→sync→资源 API texture/audio/json + LRU）；manifest v2 + RSA 验签（signature_verifier）+ blobs/<sha256> 缓存；`studio_legacy_gate` 按项目在 SDK 与 legacy 原位读取间切换（`docs/studio_legacy_gate.md`），两通道数字结果一致。
+- **内容 SDK 通道**（addons/game_content_sdk）：`ContentSdk` 门面（configure→sync→资源 API texture/audio/json + LRU）；manifest v2 + RSA 验签（signature_verifier）+ blobs/<sha256> 缓存；本地同步统一经 SDK 读取，见 `docs/content_sdk_acceptance.md`。
 
 ## game-archive 服务端 HTTP（server/*.mjs，本机监听）
 

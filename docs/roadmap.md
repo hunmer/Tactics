@@ -9,10 +9,10 @@
 
 | 层 | 主题 | 条目 |
 | --- | --- | --- |
-| **P0** | 堵漏（小时–天级） | 1 十个 fail 契约复核 + 语音音档落盘 · 2 campaign.json 退役引用核查 |
+| **P0** | 堵漏（小时–天级） | 1 十个 fail 契约复核 · 2 campaign.json 退役引用核查 |
 | **P1** | 保正确 & 收敛（天级） | 3 story ↔ 运行时差距映射表（**关键路径根**）· 4 双对话格式收敛 · 5 素材源/用户资产文档收尾 |
 | **P2** | 内容扩张（story 目标态） | 6 职业扩 12→13 · 7 技能/道具后端扩容（前端 A20+B32 已落）· 8 战役章节扩容（studio 载体）· 9 新手引导对话接入 · 10 用户素材四向展开 |
-| **P3** | 重构 & 打磨（有余力再做） | 11 装配层持续治理（battle.gd 2806 / campaign_session.gd 1678）· 12 SDK/legacy 双通道收敛 · 13 UI 组件库推广余项 · 14 CI/lint · 15 导出配置 · 16 音乐/语音扩容 |
+| **P3** | 重构 & 打磨（有余力再做） | 11 装配层持续治理（battle.gd 2928 / campaign_session.gd 1678）· 12 SDK 本地读取已统一 · 13 UI 组件库推广余项 · 14 CI/lint · 15 导出配置 · 16 音乐/语音扩容 |
 
 ### 依赖关系（箭头 = 前置）
 
@@ -43,7 +43,7 @@ graph LR
 - **P0-2 清理脏文件** ✅：`data/battlefields/*.bak` 与 `assets/ui/tmp/` 均已不存在；`data/battlefields/` 现仅 README（building_demo.json 退役）。
 - **章回剧情幕** ✅：`scripts/story/` 5 .gd（四类钩子 pre_battle/turn_start/boss_engage/battle_won）+ `data/story_bindings.json` + captions 演出（`story_captions_overlay` 复用 SRPG 对话视图）+ 幕标记 sidecar `<stem>.story.json` 幂等。
 - **小镇 Hub** ✅：`campaign_town` 棋盘漫步 + NPC 气泡（user_assets dialogues 按 level/map 条件）+ 居民日语招呼。
-- **战斗语音双轨（代码）** ✅：`battle_sfx.gd` 218 行 action/reaction 双轨 + VOICE_REGISTRY；**音档未落盘**（见 P0-1）。
+- **战斗语音双轨** ✅：内置档案持有 15 人 ×（18 槽 + 3 份样本或合辑），`battle_voice` 验证全量解码与双轨触发。
 - **参数化舞台** ✅：`BattleStage.tscn` + `battle_environment` 一战一场风场（替换旧 5 群系舞台）；**武器视觉层** `iso/weapon_visual`（不动结算）。
 - **battle.gd 流拆分（第一波）** ✅：history/settlement/sprite/story_flow/test_cheats 五流拆出；本体仍 2806 行（见 P3-11）。
 - **studio live 热重载** ✅：watcher→diff→campaign 三段式（`studio_live_watcher`/`studio_live_diff` + CampaignSession.prepare/commit_live_reload，`user://studio_projects.cfg` 开关）。
@@ -57,11 +57,10 @@ graph LR
 
 ## P0 — 堵漏（小时–天级，无前置，可立即做）
 
-### 1. 十个 fail 契约复核 + 语音音档落盘 ⭐
+### 1. 十个 fail 契约复核 ⭐
 
-- **做什么**：2026-12-15 基线的 10 个 fail 逐个定性修复：battle_3d / battle_action_chain（`B2 技能飘字节点数与 impact 呈现不一致: floats=2 expect=1`）/ battle_automation（script_exhausted）/ battle_ui_components（`行动指令应使用角色专属半身像`）/ immersive_stage / battle_levelup_flow / pixel_fx_orientation（`brave_heart 首事件与声音同步`）/ studio_live_restart（node 驱动 3 断言全挂）/ studio_content_baseline（`ENOENT ... releases\1\manifest.json`）/ content_sdk_demo（99s 超时）。台账见 `claude/testing-and-quality.md`。其中语音相关（battle_ui_components 等）大概率等 `.ogg` 落盘即转绿：`game/assets/audio/voice/voice_registry.json`（16 情绪槽 × 日语）已入库但音频文件全缺。
-- **为什么**：基线 fail 10 是回归护栏的破洞；语音系统是未提交改动（`battle_sfx.gd` +63 / `battle.gd` +1 / 契约 +20），不收尾则基线永远红。
-- **前置**：无。**验收**：`python tools/run_contracts.py --godot "D:/Godot/Godot_v4.7.2-stable_win64_console.exe" --all` 全绿（或 fail 清零 + 剩余项定性为 env 限制并录 manifest）。**规模**：中（语音素材生成 + 逐项定性）。
+- **做什么**：2026-12-15 基线的 10 个 fail 逐个定性修复：battle_3d / battle_action_chain（`B2 技能飘字节点数与 impact 呈现不一致: floats=2 expect=1`）/ battle_automation（script_exhausted）/ battle_ui_components（`行动指令应使用角色专属半身像`）/ immersive_stage / battle_levelup_flow / pixel_fx_orientation（`brave_heart 首事件与声音同步`）/ studio_live_restart（node 驱动 3 断言全挂）/ studio_content_baseline（`ENOENT ... releases\1\manifest.json`）/ content_sdk_demo（99s 超时）。台账见 `claude/testing-and-quality.md`。
+- **前置**：无。**验收**：`python tools/run_contracts.py --godot "D:/Godot/Godot_v4.7.2-stable_win64_console.exe" --all` 全绿（或 fail 清零 + 剩余项定性为 env 限制并录 manifest）。**规模**：中（逐项定性）。
 
 ### 2. campaign.json 退役引用核查（小）
 
@@ -126,18 +125,16 @@ graph LR
 
 ## P3 — 重构 & 打磨（有余力再做，勿阻塞 P2）
 
-### 11. 装配层持续治理（battle.gd 2806 / campaign_session.gd 1678）
+### 11. 装配层持续治理（battle.gd 2928 / campaign_session.gd 1678）
 
-- **背景**：第一波流拆分已出（history/settlement/sprite/story_flow/test_cheats 五流），但 battle.gd 仍 **2806 行**（连续三轮 +100 行级回涨：SRPG HUD → 沉浸舞台 → 剧情幕接线）；campaign_session.gd **1678 行**（+热重载 + 幕标记落盘）——证据与建议见 `claude/report.md`。
+- **背景**：第一波流拆分已出（history/settlement/sprite/story_flow/test_cheats 五流），但 已抽出选人、镜头与延迟交接流程，battle.gd 现为 **2928 行**（连续三轮 +100 行级回涨：SRPG HUD → 沉浸舞台 → 剧情幕接线）；campaign_session.gd **1678 行**（+热重载 + 幕标记落盘）——证据与建议见 `claude/report.md`。
 - **做什么**（增量拆分，沿用"模块 RefCounted + Callable 注入 + 同名薄委托"模式）：battle.gd 继续按流拆（下一个候选：语音/SFX 接线、升级演出、沉浸舞台接线）；campaign_session.gd 拆 `campaign_settlement` 结算簇与 live_reload 编排，autoload 收敛为档案路由 + 存储。
 - **红线**：结算逻辑行为不得变（`campaign` / `battle_drop` / `battle_levelup_flow` 契约是护栏）；每抽一簇跑相关契约 + terrain 快照。
 - **前置**：无。**验收**：每次抽取独立 commit、相关契约绿、无行为 diff。**规模**：中（分多次）。
 
-### 12. SDK / legacy 双通道收敛
+### 12. SDK 本地读取已统一 ✅
 
-- **做什么**：`addons/game_content_sdk`（manifest v2 + 签名）与 studio 安装管线（legacy）并行，`studio_legacy_gate` 按项目回退开关保证两通道同数字结果。评估择一为主通道，另一条降级为迁移兼容层；明确签名/离线 ZIP 是否进主流程。
-- **为什么**：双通道长期并行的维护成本（同一安装语义两处实现、两套测试）。
-- **前置**：无。**验收**：决策落档 + `docs/content_sdk_acceptance.md` 更新；主通道单一。**规模**：中–大（决策先行）。
+数字版本与 live 均通过 SDK 原位读取，已移除按项目回退逻辑。见[验收说明](content_sdk_acceptance.md#本地同步)。
 
 ### 13. UI 组件库推广余项
 

@@ -2,6 +2,12 @@
 
 [实施计划](plans/godot_content_sdk.md) · [架构速查](archive_flow.md) · [独立游戏示例](../examples/content_sdk_demo/README.md)
 
+## 本地同步
+
+数字版本使用共享 blobs，live 使用项目私有 blobs。两者均由 `ContentSdkLocalSource` 经 SDK 缓存原位读取，核对大小与 SHA-256。关卡出征时重新校验，直接解析本次校验过的字节。战役和关卡返回的 `read_channel` 固定为 `sdk`。
+
+按项目回退开关已移除。远程下载、签名策略与离线 ZIP 安装流程保持原样。运行 `studio_local_sync` 契约覆盖两个目录及缺失、截断、篡改和恢复。
+
 ## 2026-12-14 验收记录
 
 在 macOS 27.2.1 arm64、Godot 4.7.1、Node 25.8.1 上验证，工作区基于 `e305f797`。所有发布均使用隔离测试项目。
@@ -68,7 +74,7 @@
 node --test game-archive/server/{live-sync,releases,content_routes}.test.mjs
 node --test game-archive/cli/content-publish.test.mjs
 python3 tools/test_run_contracts.py RunContractTests
-python3 tools/run_contracts.py --test studio_live_restart studio_content_baseline studio_live_diff studio_live_watcher studio_legacy_gate battle_live_session battle_hot_reload_ui battle_hot_reload
+python3 tools/run_contracts.py --test studio_live_restart studio_content_baseline studio_live_diff studio_live_watcher studio_local_sync battle_live_session battle_hot_reload_ui battle_hot_reload
 python3 tools/run_contracts.py --test studio_local_sync studio_install studio_http studio_zip studio_projects_startup studio_unit_visual campaign_battle_integration campaign_save_recovery
 python3 tools/run_contracts.py --test content_sdk content_sdk_demo
 python3 tools/test_content_release_gate.py --template /path/to/godot_macos_release.universal

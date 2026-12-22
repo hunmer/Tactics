@@ -1,6 +1,6 @@
 ## studio_local_sync.gd — 本地同步模式：原位读取 game-archive 服务器磁盘上的权威文件（宿主门面）。
 ##
-## 通用原位读取管线（catalog / 清单校验与身份核对 / 双通道字节校验 / 入口验证
+## 通用原位读取管线（catalog / 清单校验与身份核对 / 字节校验 / 入口验证
 ## 回调 / 关卡文档惰性读取 / 结果组装）在 SDK：
 ## addons/game_content_sdk/providers/local_source.gd（零业务依赖，空白项目可用）。
 ## 本类注入战棋策略与业务：
@@ -8,10 +8,6 @@
 ##   - entry_validator = StudioInstaller.validate_release_entry（复用战役及素材校验管线，
 ##     不经 HTTP、不写入 user://studio_projects，无第二份安装副本）
 ##   - 固定内置档案置顶（FIXED_PROJECT_ID）
-##   - 读取通道按项目切换（计划§九 P7 切换点）：read_channel 覆写为 StudioLegacyGate
-##     判定（legacy_overrides 注入或环境变量 STUDIO_SYNC_LEGACY_PROJECTS；legacy=旧
-##     原位 FileAccess 通道，sdk=SDK storage 哈希寻址通道；两通道同一数字版结果一致、
-##     坏哈希均被拒，tests/studio_legacy_gate_contract.gd）
 ##   - load_level 的战场业务解析（BattlefieldLoader）与素材根注入（baked_base）
 ##   - 根目录解析与旧路径改写（user://、STUDIO_SYNC_ROOT、remap_legacy_root）
 ##
@@ -23,8 +19,8 @@
 ## （与远程安装模式把烘焙图写进安装目录同一语义，不构成内容副本）。
 ## 已捕获 live 清单的会话按需读旧代字节：live 私有 blob 永不自动回收，旧会话不断供。
 ##
-## 兼容面（签名与返回键不变）：catalog / load_project / load_level / read_channel /
-## legacy_overrides / baked_base / LIVE_VERSION（继承自 SDK）/ FIXED_* /
+## 兼容面（签名与返回键不变）：catalog / load_project / load_level /
+## baked_base / LIVE_VERSION（继承自 SDK）/ FIXED_* /
 ## static default_root、user_data_root、remap_legacy_root、remap_path_to_current_root、is_local_path。
 ## 默认使用系统用户数据目录下的 Tactics/game-archive，可由 STUDIO_SYNC_ROOT 覆盖。
 class_name StudioLocalSync
@@ -34,7 +30,6 @@ const Manifest := preload("res://scripts/studio/studio_manifest.gd")
 const Installer := preload("res://scripts/studio/studio_installer.gd")
 const LoaderScript := preload("res://scripts/core/battlefield_loader.gd")
 const ArchivePaths := preload("res://scripts/studio/archive_paths.gd")
-const LegacyGate := preload("res://scripts/studio/studio_legacy_gate.gd")
 
 ## 固定内置档案 UUID（与 game-archive/server/seed-builtin.mjs 同一契约，勿改）。
 const FIXED_PROJECT_ID := ArchivePaths.BUILTIN_PROJECT_ID
@@ -45,8 +40,6 @@ const USER_DATA_SUBDIR := "Tactics/game-archive"
 
 ## 本地烘焙缓存根（测试可指向隔离目录）。
 var baked_base := "user://studio_local"
-## 按项目回退开关的显式注入（键=项目 UUID，值=走旧通道；见 StudioLegacyGate）。
-var legacy_overrides: Dictionary = {}
 
 var _installer: StudioInstaller
 
@@ -120,16 +113,6 @@ static func is_local_path(text: String) -> bool:
 	return value.begins_with("/") or value.begins_with("~") or value.match("?:/*")
 
 
-# ============================================================
-# 读取通道（计划§九 P7 切换点，宿主覆写）
-# ============================================================
-
-## 项目当前使用的读取通道："sdk"（默认，SDK storage 哈希寻址读取）或
-## "legacy"（既有原位 FileAccess 通道）。按项目独立判定。
-func read_channel(project_id: String) -> String:
-	return "legacy" if LegacyGate.uses_legacy(project_id, legacy_overrides) else "sdk"
-
-
 ## 根目录检查（战棋安装提示文案：环境变量与默认根目录）。
 func _require_root() -> String:
 	if root.is_empty():
@@ -154,14 +137,14 @@ func live_opening_source(server: String, project: String) -> Dictionary:
 	if manifest.entry.kind != "campaign":
 		return {}
 	_activate_blob_dirs(manifest)
-	var entry := _read_file_bytes_sdk(_file_entry(manifest, manifest.entry.path))
+	var entry := _read_file_bytes(_file_entry(manifest, manifest.entry.path))
 	if entry.is_empty():
 		return {}
 	var doc: Variant = JSON.parse_string(entry.get_string_from_utf8())
 	if not doc is Dictionary or not doc.get("opening") is Dictionary:
 		return {}
 	for file: Dictionary in manifest.files:
-		if (file.path.begins_with("campaign/videos/") or file.path.begins_with("campaign/backgrounds/")) and not _verify_file_sdk(file).ok:
+		if (file.path.begins_with("campaign/videos/") or file.path.begins_with("campaign/backgrounds/")) and not _sdk_get_verified(file).ok:
 			return {}
 	return {"campaign_document": doc, "manifest": manifest, "local": true,
 		"root": root, "version": LIVE_VERSION, "version_dir": _asset_blob_root(manifest)}

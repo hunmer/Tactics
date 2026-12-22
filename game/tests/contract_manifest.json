@@ -90,6 +90,15 @@
    "evidence": "2026-11-18 PASS 24项：真实CLI四向房屋、单条幂等注册、用户标定保留、自包含快照与地基对齐"
   },
   {
+   "name": "battle_voice",
+   "path": "tests/battle_voice_contract.gd",
+   "group": "user-assets",
+   "tags": [],
+   "parallel_safe": true,
+   "fast_flag_safe": false,
+   "evidence": "角色语音全槽解码及战斗双轨触发"
+  },
+  {
    "name": "asset_entity_migration",
    "path": "tests/asset_entity_migration_contract.gd",
    "group": "user-assets",
@@ -1382,15 +1391,6 @@
    "parallel_safe": false,
    "fast_flag_safe": false,
    "evidence": "热更新弹窗、推迟与重试"
-  },
-  {
-   "name": "studio_legacy_gate",
-   "path": "tests/studio_legacy_gate_contract.gd",
-   "group": "game-archive",
-   "tags": ["pure"],
-   "parallel_safe": false,
-   "fast_flag_safe": false,
-   "evidence": "按项目回退本地读取路径及哈希校验"
   },
   {
    "name": "battle_hot_reload",
