@@ -1,0 +1,960 @@
+{
+	"id": "921b5d97-a739-4623-9c48-4ee7bca48986",
+	"name": "支线 · 河谷黑市后街",
+	"revision": 1,
+	"updatedAt": "2026-12-22T18:43:47.464Z",
+	"document": {
+		"id": "sq_black_market",
+		"name": "支线 · 河谷黑市后街",
+		"description": "20×16 黄昏后街：大货仓、带酒窖的老酒馆、砖墙小货仓与灯油柜、箱堆迷道和小码头。供支线 25、26、47 复用。",
+		"hosting": false,
+		"victory": {
+			"type": "defeat_boss"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "sq_black_market_warehouse_1",
+				"asset_id": "sq_black_market_warehouse",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_old_tavern_2",
+				"asset_id": "sq_black_market_old_tavern",
+				"x": 13,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_oil_cabinet_3",
+				"asset_id": "sq_black_market_oil_cabinet",
+				"x": 0,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_brick_wall_4",
+				"asset_id": "sq_black_market_brick_wall",
+				"x": 0,
+				"y": 9,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_black_market_brick_wall_5",
+				"asset_id": "sq_black_market_brick_wall",
+				"x": 0,
+				"y": 15,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_black_market_brick_wall_6",
+				"asset_id": "sq_black_market_brick_wall",
+				"x": 6,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_crates_7",
+				"asset_id": "sq_black_market_crates",
+				"x": 10,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_grain_8",
+				"asset_id": "sq_black_market_grain",
+				"x": 10,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_cage_9",
+				"asset_id": "sq_black_market_cage",
+				"x": 14,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_stores_10",
+				"asset_id": "sq_black_market_stores",
+				"x": 7,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_crates_11",
+				"asset_id": "sq_black_market_crates",
+				"x": 3,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_stores_12",
+				"asset_id": "sq_black_market_stores",
+				"x": 12,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_black_market_boat_13",
+				"asset_id": "sq_black_market_boat",
+				"x": 16,
+				"y": 13,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "assassin",
+				"name": "黑市窃贼",
+				"level": 8,
+				"x": 18,
+				"y": 10
+			},
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 8,
+				"x": 17,
+				"y": 9
+			},
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 8,
+				"x": 18,
+				"y": 9
+			},
+			{
+				"class": "knight",
+				"name": "骑士团副官",
+				"level": 8,
+				"x": 17,
+				"y": 10
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "berserker",
+				"name": "人贩头子",
+				"level": 10,
+				"x": 8,
+				"y": 4,
+				"is_boss": true
+			},
+			{
+				"class": "soldier",
+				"name": "人贩打手",
+				"level": 8,
+				"x": 9,
+				"y": 7
+			},
+			{
+				"class": "soldier",
+				"name": "人贩打手",
+				"level": 8,
+				"x": 10,
+				"y": 9
+			},
+			{
+				"class": "assassin",
+				"name": "人贩探子",
+				"level": 8,
+				"x": 13,
+				"y": 10
+			},
+			{
+				"class": "archer",
+				"name": "人贩弩手",
+				"level": 8,
+				"x": 10,
+				"y": 2
+			},
+			{
+				"class": "berserker",
+				"name": "人贩打手",
+				"level": 8,
+				"x": 5,
+				"y": 8
+			}
+		],
+		"user_assets": {
+			"sq_black_market_warehouse": {
+				"id": "sq_black_market_warehouse",
+				"name": "大型木石货仓",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_black_market_warehouse_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 978307,
+				"sha256": "f12f9f4fe977e3bd245381404a569a77b8934d5f04cd19f1cbacab15aed5e3a0",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 6,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								5,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								5,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								5,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								5,
+								3
+							],
+							[
+								0,
+								4
+							],
+							[
+								1,
+								4
+							],
+							[
+								2,
+								4
+							],
+							[
+								3,
+								4
+							],
+							[
+								4,
+								4
+							],
+							[
+								5,
+								4
+							]
+						]
+					},
+					"ground_width_px": 442.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_black_market_old_tavern": {
+				"id": "sq_black_market_old_tavern",
+				"name": "老酒馆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_black_market_old_tavern_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1207497,
+				"sha256": "c27799d6877c5867b26b64347599cb9945b66b956b83896087be9fcb3eb31ee0",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								0,
+								4
+							],
+							[
+								1,
+								4
+							],
+							[
+								2,
+								4
+							],
+							[
+								3,
+								4
+							],
+							[
+								4,
+								4
+							]
+						]
+					},
+					"ground_width_px": 435.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_black_market_oil_cabinet": {
+				"id": "sq_black_market_oil_cabinet",
+				"name": "蓝灯灯油柜",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_black_market_oil_cabinet_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 522036,
+				"sha256": "951ff5c2430a89908a565ae81222ae2ca224590b01edd0ef4f1881cb26fa2caf",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 258.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7891
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_black_market_brick_wall": {
+				"id": "sq_black_market_brick_wall",
+				"name": "残破红砖墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_black_market_brick_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 756122,
+				"sha256": "2e8744c57a66265b7c7220431a866eb138f65221768224ddb2455759aa6eeb4b",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							]
+						]
+					},
+					"ground_width_px": 427,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7168
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_black_market_crates": {
+				"id": "sq_black_market_crates",
+				"name": "木箱货堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_black_market_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 537840,
+				"sha256": "a9f7f271f5b692e9cb67bc2e1ae11cba7593128213f6739b0b5b53ec45c2158a",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6777
+					},
+					"pivot_space": "frame",
+					"scale": 1.03
+				}
+			},
+			"sq_black_market_stores": {
+				"id": "sq_black_market_stores",
+				"name": "酒桶货堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_black_market_stores_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 588988,
+				"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 461.44,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.71484375
+					},
+					"pivot_space": "frame",
+					"scale": 0.8
+				}
+			},
+			"sq_black_market_grain": {
+				"id": "sq_black_market_grain",
+				"name": "米袋木箱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_black_market_grain_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 581959,
+				"sha256": "305f17bc90d6626b2a4ae6c39c3b6f72d1f3cec43f9e7cb542d5dd78c9630899",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 437,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 0.82
+				}
+			},
+			"sq_black_market_cage": {
+				"id": "sq_black_market_cage",
+				"name": "双锁铁笼",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_black_market_cage_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1247564,
+				"sha256": "e2ea2c62757238e0ee13f5c193717f2d13d3995bf5413a66bbf7c9f62317dc7f",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 453.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7012
+					},
+					"pivot_space": "frame",
+					"scale": 0.94
+				}
+			},
+			"sq_black_market_boat": {
+				"id": "sq_black_market_boat",
+				"name": "走私小船",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_black_market_boat_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 168612,
+				"sha256": "73e9976a68ffbe209a69cf9f70ba4f2014a69f94cac16240aebd2458274b1143",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 182.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8359
+					},
+					"pivot_space": "frame",
+					"scale": 1.06
+				}
+			},
+			"sq_black_market_wetcobble": {
+				"id": "sq_black_market_wetcobble",
+				"name": "湿润石路",
+				"kind": "terrain",
+				"image": "tiles/sq_black_market_wetcobble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10016,
+				"sha256": "0a5acca07315f0d89c0ed0accaab5f85b95b2a015b3a45a93d96e921319c043d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_black_market_wetmud": {
+				"id": "sq_black_market_wetmud",
+				"name": "后街泥地",
+				"kind": "terrain",
+				"image": "tiles/sq_black_market_wetmud.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8346,
+				"sha256": "380a7473a2c27cd7ca47dbaf3a074c8a5bb4d7a34691b510f6e521b1fc0f3953",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_black_market_store": {
+				"id": "sq_black_market_store",
+				"name": "货仓石板",
+				"kind": "terrain",
+				"image": "tiles/sq_black_market_store.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8390,
+				"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_black_market_quay": {
+				"id": "sq_black_market_quay",
+				"name": "码头石阶",
+				"kind": "terrain",
+				"image": "tiles/sq_black_market_quay.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10239,
+				"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_black_market_water": {
+				"id": "sq_black_market_water",
+				"name": "深溪水",
+				"kind": "terrain",
+				"image": "tiles/sq_black_market_water.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8209,
+				"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"reinforcements": [
+			{
+				"turn": 3,
+				"units": [
+					{
+						"class": "soldier",
+						"name": "人贩打手",
+						"level": 8
+					},
+					{
+						"class": "archer",
+						"name": "人贩弩手",
+						"level": 8
+					}
+				],
+				"positions": [
+					{
+						"x": 8,
+						"y": 15
+					},
+					{
+						"x": 9,
+						"y": 15
+					}
+				]
+			}
+		],
+		"time_of_day": 18
+	}
+}

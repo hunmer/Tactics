@@ -1,0 +1,737 @@
+{
+	"id": "9add494d-4d92-48f9-8065-6b568a59ca58",
+	"name": "支线 · 桥神木桥",
+	"revision": 1,
+	"updatedAt": "2026-12-22T18:42:56.556Z",
+	"document": {
+		"id": "sq_toll_bridge",
+		"name": "支线 · 桥神木桥",
+		"description": "20×16 深谷两岸仅以两格宽木桥相连，西北岸高台立着桥神石祭坛。供支线 33 使用。",
+		"hosting": false,
+		"victory": {
+			"type": "seize",
+			"cell": [
+				3,
+				7
+			]
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "sq_toll_bridge_timber_bridge_1",
+				"asset_id": "sq_toll_bridge_timber_bridge",
+				"x": 9,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_bridge_shrine_2",
+				"asset_id": "sq_toll_bridge_bridge_shrine",
+				"x": 1,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_toll_hut_3",
+				"asset_id": "sq_toll_bridge_toll_hut",
+				"x": 15,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_toll_bar_4",
+				"asset_id": "sq_toll_bridge_toll_bar",
+				"x": 15,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_boulder_pile_5",
+				"asset_id": "sq_toll_bridge_boulder_pile",
+				"x": 7,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_boulder_pile_6",
+				"asset_id": "sq_toll_bridge_boulder_pile",
+				"x": 17,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_boulder_pile_7",
+				"asset_id": "sq_toll_bridge_boulder_pile",
+				"x": 18,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_boulder_pile_8",
+				"asset_id": "sq_toll_bridge_boulder_pile",
+				"x": 0,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_cedar_cottage_9",
+				"asset_id": "sq_toll_bridge_cedar_cottage",
+				"x": 3,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_slate_cottage_10",
+				"asset_id": "sq_toll_bridge_slate_cottage",
+				"x": 0,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_toll_bridge_slate_cottage_11",
+				"asset_id": "sq_toll_bridge_slate_cottage",
+				"x": 15,
+				"y": 0,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 5,
+				"x": 18,
+				"y": 7
+			},
+			{
+				"class": "swordsman",
+				"name": "主角挚友",
+				"level": 5,
+				"x": 18,
+				"y": 8
+			},
+			{
+				"class": "knight",
+				"name": "骑士团副官",
+				"level": 5,
+				"x": 17,
+				"y": 7
+			},
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 5,
+				"x": 19,
+				"y": 8
+			},
+			{
+				"class": "priest",
+				"name": "随军司祭",
+				"level": 5,
+				"x": 19,
+				"y": 7
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "mage",
+				"name": "桥神使者",
+				"level": 6,
+				"x": 3,
+				"y": 8
+			},
+			{
+				"class": "knight",
+				"name": "假石人",
+				"level": 4,
+				"x": 8,
+				"y": 7
+			},
+			{
+				"class": "knight",
+				"name": "假石人",
+				"level": 4,
+				"x": 8,
+				"y": 8
+			},
+			{
+				"class": "knight",
+				"name": "假石人",
+				"level": 4,
+				"x": 5,
+				"y": 7
+			},
+			{
+				"class": "archer",
+				"name": "使者帮手",
+				"level": 4,
+				"x": 7,
+				"y": 5
+			},
+			{
+				"class": "soldier",
+				"name": "使者帮手",
+				"level": 4,
+				"x": 15,
+				"y": 8
+			}
+		],
+		"user_assets": {
+			"sq_toll_bridge_timber_bridge": {
+				"id": "sq_toll_bridge_timber_bridge",
+				"name": "粗绳大木桥",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_toll_bridge_timber_bridge_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 551464,
+				"sha256": "cf9f1749f9c6515d0235b20605ee11db5f6e489e0dbd8b508364e21deb5afee8",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 6,
+						"h": 4
+					},
+					"ground_width_px": 433,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1,
+					"interior": {
+						"enabled": true,
+						"rows": [
+							"######",
+							"D....D",
+							"D....D",
+							"######"
+						],
+						"reveal_zoom": 3.9,
+						"hide_zoom": 3.8,
+						"bridge_deck": true
+					}
+				}
+			},
+			"sq_toll_bridge_bridge_shrine": {
+				"id": "sq_toll_bridge_bridge_shrine",
+				"name": "桥神石祭坛",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_toll_bridge_bridge_shrine_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 621803,
+				"sha256": "ed2c9c8f43fbb15a60308f4d1663c45c081cda5db245e377246d1b772c4ba765",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 371.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7402
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_toll_bridge_toll_hut": {
+				"id": "sq_toll_bridge_toll_hut",
+				"name": "收费木棚",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_toll_bridge_toll_hut_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 719661,
+				"sha256": "12c75596c89be400787aa073b582e4793bfb317196cafc8da6007fbce44d01e4",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 346.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7676
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_toll_bridge_toll_bar": {
+				"id": "sq_toll_bridge_toll_bar",
+				"name": "拦路木杆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_toll_bridge_toll_bar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 317310,
+				"sha256": "95ca8d2b653ba42d01f8b4e8a4e01e5572c18ea962d07d9fa25646d237f07bf6",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 454,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7188
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				}
+			},
+			"sq_toll_bridge_boulder_pile": {
+				"id": "sq_toll_bridge_boulder_pile",
+				"name": "灰岩堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_toll_bridge_boulder_pile_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 477907,
+				"sha256": "636d998f5e961bab6b8b537c59aa2b362ae7075fe71b9986e109790cf1c074b0",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 389.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7383
+					},
+					"pivot_space": "frame",
+					"scale": 0.8
+				}
+			},
+			"sq_toll_bridge_cedar_cottage": {
+				"id": "sq_toll_bridge_cedar_cottage",
+				"name": "灰杉木屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_toll_bridge_cedar_cottage_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 803751,
+				"sha256": "8a81e83bab300559dce95e7f3549b5c51ec98930149b0a15dff39acd8e7f474e",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 425,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 0.96
+				}
+			},
+			"sq_toll_bridge_slate_cottage": {
+				"id": "sq_toll_bridge_slate_cottage",
+				"name": "青石瓦民宅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_toll_bridge_slate_cottage_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 807361,
+				"sha256": "39253f8ef434a5d12ebae3a48c6974bbf033b5438a70cb4d34aeba1fa98982bb",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 420.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7148
+					},
+					"pivot_space": "frame",
+					"scale": 0.96
+				}
+			},
+			"sq_toll_bridge_grass": {
+				"id": "sq_toll_bridge_grass",
+				"name": "青草坡土",
+				"kind": "terrain",
+				"image": "tiles/sq_toll_bridge_grass.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9373,
+				"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_toll_bridge_gorge": {
+				"id": "sq_toll_bridge_gorge",
+				"name": "峡谷岩壁",
+				"kind": "terrain",
+				"image": "tiles/sq_toll_bridge_gorge.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9293,
+				"sha256": "04496de5912f4b9ac886828fcef407f9bcd3b4a5d4121cb006a9ff226c5caedf",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_toll_bridge_water": {
+				"id": "sq_toll_bridge_water",
+				"name": "深溪水",
+				"kind": "terrain",
+				"image": "tiles/sq_toll_bridge_water.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8209,
+				"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_toll_bridge_gravel": {
+				"id": "sq_toll_bridge_gravel",
+				"name": "碎石小路",
+				"kind": "terrain",
+				"image": "tiles/sq_toll_bridge_gravel.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10447,
+				"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_toll_bridge_slab": {
+				"id": "sq_toll_bridge_slab",
+				"name": "哨所石台",
+				"kind": "terrain",
+				"image": "tiles/sq_toll_bridge_slab.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10239,
+				"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_toll_bridge_stair": {
+				"id": "sq_toll_bridge_stair",
+				"name": "石阶",
+				"kind": "terrain",
+				"image": "tiles/sq_toll_bridge_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8806,
+				"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"reinforcements": [
+			{
+				"turn": 3,
+				"units": [
+					{
+						"class": "knight",
+						"name": "假石人",
+						"level": 4
+					},
+					{
+						"class": "soldier",
+						"name": "使者帮手",
+						"level": 4
+					}
+				],
+				"positions": [
+					{
+						"x": 6,
+						"y": 3
+					},
+					{
+						"x": 7,
+						"y": 3
+					}
+				]
+			}
+		]
+	}
+}
