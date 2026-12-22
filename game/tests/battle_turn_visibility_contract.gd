@@ -139,7 +139,7 @@ func _run() -> void:
 	_expect(player.hasActed, "等待后我方未标记已行动")
 	await create_timer(0.1).timeout
 	_expect(battle.selected_unit.is_empty(), "行动态收尾后应短暂停顿再切换队友")
-	await create_timer(battle.NEXT_UNIT_DELAY + battle.NEXT_UNIT_FOCUS_DURATION).timeout
+	await create_timer(battle.HandoffFlow.DELAY + battle.HandoffFlow.FOCUS_DURATION).timeout
 	_expect(battle.turn.phase == &"player" and battle.mode == battle.Mode.UNIT_SELECTED
 		and battle.selected_unit.get(&"id") == ally.id and battle.cursor_pos == ally.position,
 		"队尾角色待命后应回绕选中尚未行动的友军，光标随选择移动")

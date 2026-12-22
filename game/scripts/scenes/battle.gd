@@ -141,12 +141,10 @@ var _level_up: LevelUpPresentationScript = null
 
 # 状态机
 enum Mode { IDLE, UNIT_SELECTED, MOVING, MENU, ENEMY_TURN, ANIMATING }
-const NEXT_UNIT_DELAY := 0.35
-const NEXT_UNIT_FOCUS_DURATION := 0.38
+const HandoffFlow := preload("res://scripts/battle/battle_handoff_flow.gd")
 var mode: int = Mode.IDLE
 var selected_unit: Dictionary = {}
-var _next_unit_handoff: Tween
-var _next_unit_focus: Tween
+var _handoff := HandoffFlow.new()
 var current_move_range: Dictionary = {}   # { "x,y" -> cost }
 var current_attack_tiles: Dictionary = {} # { "x,y" -> true }
 ## 当前移动落点预览可攻击的敌方单位 ID。
@@ -535,7 +533,7 @@ func _configure_ui_layer() -> void:
 		_action_history, grid, turn, chapter, _unit_sprites, _result_stage, _drop_ctx, battle_ui,
 		Callable(self, "_sync_sprite_facing"),
 		Callable(self, "_reset_state_after_rewind"),
-		Callable(self, "_cancel_next_unit_handoff"),
+		_handoff.cancel,
 		Callable(self, "_commit_snapshot")
 	)
 	# 胜负结算接线（收据/结果演出在模块；_check_battle_end 判定仍在本文件）
@@ -1044,7 +1042,7 @@ func _on_condition_tick(unit: Dictionary, delta: int) -> void:
 
 
 func _on_player_phase(turn_num: int) -> void:
-	_cancel_next_unit_handoff()
+	_handoff.cancel()
 	if _battle_ended:
 		return  # 战斗已分胜负，丢弃后续回合信号
 	# L1 埋点：回合切换（按 AGENTS.md 调试埋点强制原则）
@@ -1077,7 +1075,7 @@ func _on_player_phase(turn_num: int) -> void:
 
 
 func _on_enemy_phase(turn_num: int) -> void:
-	_cancel_next_unit_handoff()
+	_handoff.cancel()
 	if _battle_ended:
 		return  # 战斗已分胜负，丢弃后续回合信号
 	# L1 埋点：回合切换
@@ -1787,7 +1785,7 @@ func _handle_mouse_motion_input(mm: InputEventMouseMotion) -> void:
 
 ## 平移拖拽：Ctrl 只水平转视角，否则平移棋盘；位移超阈值记为拖拽（抑制释放点击）。
 func _handle_pan_motion(mm: InputEventMouseMotion) -> void:
-	_stop_unit_focus()
+	_handoff.stop_focus()
 	if mm.ctrl_pressed:
 		board.camera.drag_by(Vector2(mm.position.x - _pan_last.x, 0.0))
 	else:
@@ -1893,7 +1891,7 @@ func _on_cancel() -> void:
 		return
 	if mode in [Mode.ANIMATING, Mode.ENEMY_TURN]:
 		return
-	_cancel_next_unit_handoff()
+	_handoff.cancel()
 	if mode == Mode.MENU and battle_ui.has_action_submenu():
 		if battle_ui.go_back_in_action_menu():
 			return
@@ -1981,7 +1979,7 @@ func _on_tile_click(x: int, y: int) -> void:
 # 选中 & 范围高亮
 # ============================================================
 func _select_unit(u: Dictionary) -> void:
-	_cancel_next_unit_handoff()
+	_handoff.cancel()
 	_clear_attack_preview_targets()
 	var selection_changed: bool = selected_unit.get(&"id") != u.id
 	selected_unit = u
@@ -2577,7 +2575,7 @@ func _present_level_up(u: Dictionary, exp_info: Dictionary, options: Dictionary)
 ## 玩家手动行动（攻击/技能/物品/等待）结束后的统一收尾。
 ## label：行动记录文案（battle_ui 传入；空则记「行动 · 单位名」）。
 func _finish_player_action(u: Dictionary, label: String = "") -> void:
-	_cancel_next_unit_handoff()
+	_handoff.cancel()
 	if label.is_empty():
 		label = "行动 · " + String(u.get(&"name", u.id))
 	_record_player_action(label)
@@ -2595,26 +2593,10 @@ func _finish_player_action(u: Dictionary, label: String = "") -> void:
 		if not _battle_ended and turn.phase == &"player" and turn.all_player_acted() and mode == Mode.IDLE:
 			turn.end_turn()
 		return
-	_next_unit_handoff = create_tween()
-	_next_unit_handoff.tween_interval(NEXT_UNIT_DELAY)
-	_next_unit_handoff.tween_callback(_select_next_ready_unit.bind(u.id))
-
-
-func _cancel_next_unit_handoff() -> void:
-	if _next_unit_handoff != null:
-		_next_unit_handoff.kill()
-		_next_unit_handoff = null
-	_stop_unit_focus()
-
-
-func _stop_unit_focus() -> void:
-	if _next_unit_focus != null:
-		_next_unit_focus.kill()
-		_next_unit_focus = null
+	_handoff.schedule(self, _select_next_ready_unit.bind(u.id))
 
 
 func _select_next_ready_unit(previous_id: StringName) -> void:
-	_next_unit_handoff = null
 	if _battle_ended or mode != Mode.IDLE or turn.phase != &"player" or turn_director.is_hosting():
 		return
 	_select_ready_unit(previous_id, 1)
@@ -2630,43 +2612,19 @@ func _cycle_movable_unit(step: int) -> void:
 
 
 func _select_ready_unit(previous_id: StringName, step: int, require_move := false) -> void:
-	var current_index := turn.units.find_custom(func(unit: Dictionary) -> bool: return unit.id == previous_id)
-	if current_index == -1 and step < 0:
-		current_index = 0
-	for offset in range(1, turn.units.size() + 1):
-		var next_unit: Dictionary = turn.units[posmod(current_index + offset * step, turn.units.size())]
-		if next_unit.faction != &"player" or next_unit.isDead or next_unit.hasActed:
-			continue
-		if require_move and (next_unit.id == previous_id or not _has_legal_move(next_unit)):
-			continue
-		if require_move:
-			battle_ui.close_unit_detail()
-		cursor_pos = next_unit.position
-		cursor_visible = true
-		_select_unit(next_unit)
-		_focus_next_unit(next_unit)
+	var next_unit := _handoff.next_ready(turn.units, grid, previous_id, step, require_move)
+	if next_unit.is_empty():
 		return
-
-
-func _has_legal_move(unit: Dictionary) -> bool:
-	var movement: int = unit.stats.mov
-	if unit.hasMoved or movement <= 0:
-		return false
-	var pos: Vector2i = unit.position
-	var reachable := grid.compute_move_range(pos.x, pos.y, unit.moveType, movement, unit.faction)
-	for cell_key: String in reachable:
-		if grid.unit_at(cell_key.get_slice(",", 0).to_int(), cell_key.get_slice(",", 1).to_int()).is_empty():
-			return true
-	return false
+	if require_move:
+		battle_ui.close_unit_detail()
+	cursor_pos = next_unit.position
+	cursor_visible = true
+	_select_unit(next_unit)
+	_focus_next_unit(next_unit)
 
 
 func _focus_next_unit(unit: Dictionary) -> void:
-	var sprite := _unit_sprites.get(unit.id) as UnitSprite3D
-	if not is_instance_valid(sprite):
-		return
-	_stop_unit_focus()
-	_next_unit_focus = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_next_unit_focus.tween_property(board.camera, "focus_position", sprite.global_position, NEXT_UNIT_FOCUS_DURATION)
+	_handoff.focus(self, board, _unit_sprites.get(unit.id) as UnitSprite3D)
 
 
 # ============================================================
@@ -2794,7 +2752,7 @@ func _toggle_battle_panel() -> void:
 
 
 func _toggle_hosting() -> void:
-	_cancel_next_unit_handoff()
+	_handoff.cancel()
 	turn_director.toggle_hosting(turn.phase == &"player" and mode == Mode.IDLE)
 
 
@@ -2927,6 +2885,7 @@ func _play_story_post_battle_act() -> void:
 # 切换场景入口
 # ============================================================
 func _exit_tree() -> void:
+	_handoff.cancel()
 	_restore_battle_bgm()
 	if is_instance_valid(_immersive_camera):
 		_immersive_camera.cancel()
