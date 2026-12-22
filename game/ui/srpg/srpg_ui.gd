@@ -4,6 +4,7 @@ extends RefCounted
 
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
+const Riding = preload("res://scripts/characters/riding_frames.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const ButtonScript = preload("res://ui/srpg/srpg_button.gd")
 const ProgressScript = preload("res://ui/srpg/srpg_progress_bar.gd")
@@ -159,6 +160,42 @@ static func frame(
 	frame.content_margin = margin
 	frame.refresh_skin()
 	return frame
+
+
+## 64px 帧的原生脚点一致。将约 44px 高的有效区域放在预览中心。
+static func unit_preview(unit: Dictionary, preview_size := Vector2.ZERO) -> Control:
+	var character_id := StringName(unit.get("look", unit.get("character_id", "")))
+	var mount := String(unit.get("mount_id", ""))
+	var mounted := not mount.is_empty() and mount in Riding.MOUNTS
+	var frames: SpriteFrames
+	if mounted:
+		var gait := 0 if Riding.is_horse(mount) else 2
+		frames = SpriteFrames.new()
+		frames.add_animation(&"idle")
+		frames.set_animation_speed(&"idle", Riding.FPS[gait])
+		for i in (1 if gait == 0 else 12):
+			frames.add_frame(&"idle", Riding.frame(character_id, gait, 1, i, mount))
+	else:
+		frames = FreeCharacterSheet.front_idle_frames(character_id)
+	if frames == null:
+		return portrait(str(unit.get("portrait", unit.get("id", ""))), false, "left", true, preview_size)
+	var preview := Control.new()
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	preview.clip_contents = true
+	preview.custom_minimum_size = preview_size
+	var sprite := AnimatedSprite2D.new()
+	sprite.name = "IdleSprite"
+	sprite.sprite_frames = frames
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.offset.y = -8.0 if mounted else -10.0
+	preview.add_child(sprite)
+	var fit := func() -> void:
+		sprite.position = preview.size * 0.5
+		sprite.scale = Vector2.ONE * (minf(preview.size.x, preview.size.y) / (float(Riding.SIZE) if mounted else 44.0))
+	preview.resized.connect(fit)
+	fit.call()
+	sprite.play(&"idle")
+	return preview
 
 
 static func portrait(

@@ -33,7 +33,7 @@ func _lighting_counts(node: Node) -> Vector2i:
 func _expect_profession_icon(sprite: UnitSprite3D, camera: Camera3D) -> void:
 	var badge := sprite.get_node_or_null("StatusBadges/ProfessionIcon") as Sprite3D
 	_expect(badge != null and badge.is_visible_in_tree() and badge.texture != null,
-		"存活战场单位应显示职业图标")
+		"选中战场单位应显示职业图标")
 	if badge == null:
 		return
 	_expect(badge.texture == ProfessionVisual.profession_icon(sprite.unit[&"classId"]),
@@ -96,9 +96,15 @@ func _run() -> void:
 	_expect(b2._sunlight._clock == null, "B2 静态白昼不应绑定主世界时钟")
 	_expect(not b2._unit_sprites.is_empty(), "B2 没有战棋单位")
 	for sprite in b2._unit_sprites.values():
-		_expect_profession_icon(sprite, b2.board.camera)
+		_expect(not sprite.show_profession_icon, "未选中单位应隐藏职业图标")
 	var first_unit: Dictionary = b2.grid.units.values()[0]
 	var first_sprite: UnitSprite3D = b2._unit_sprites[first_unit.id]
+	b2._on_tile_click(first_unit.position.x, first_unit.position.y)
+	b2._refresh_pointer_hover(Vector2(-100, -100))
+	_expect_profession_icon(first_sprite, b2.board.camera)
+	b2._on_cancel()
+	b2._refresh_pointer_hover(Vector2(-100, -100))
+	_expect(not first_sprite.show_profession_icon, "取消选中应隐藏职业图标")
 	var lighting_progress: float = b2._lighting_progress
 	b2.set_lighting_cycle_progress(0.5)
 	first_sprite.update_state()

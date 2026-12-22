@@ -178,7 +178,46 @@ func _run() -> void:
 	session.delete_profile(profile.id)
 	main.queue_free()
 	await process_frame
-	quit(0 if ok and shortcuts_ok and pan_ok and projection_ok and bgm.stream == original else 1)
+	quit(0 if ok and shortcuts_ok and pan_ok and projection_ok and bgm.stream == original and _check_water_flight() else 1)
+
+
+func _check_water_flight() -> bool:
+	var loaded := Loader.load_battlefield_inline({
+		"mapType": "scene", "rows": [".ww.", ".ww."],
+		"block_layout": {"version": 1, "cells": [
+			{"x": 1, "y": 0, "z": 2}, {"x": 1, "y": 1, "z": 2},
+		]},
+		"playerUnits": [{"characterId": "hero", "mountId": "wyvern", "x": 0, "y": 0}],
+	})
+	if not loaded.ok:
+		push_error(loaded.error)
+		return false
+	var town = load("res://scripts/scenes/campaign_town.gd").new()
+	town.chapter = loaded.chapter
+	town.studio_preview = true
+	root.add_child(town)
+	var layers: Dictionary = town.renderer.atmosphere.layers
+	var portrait: Sprite3D = town.actor.portrait
+	var ok: bool = town.actor.rides_wyvern() and layers.has("Glints") and layers.has("Falls")
+	for x in range(1, 4):
+		var before := get_processed_tweens()
+		if not ok or not town._start_step(Vector2i.RIGHT):
+			ok = false
+			break
+		for tween in get_processed_tweens():
+			if tween not in before:
+				tween.custom_step(1.0)
+		if x < 3:
+			ok = portrait.no_depth_test and portrait.alpha_cut == SpriteBase3D.ALPHA_CUT_DISABLED \
+				and portrait.render_priority > layers.Glints.material_override.render_priority \
+				and portrait.render_priority > layers.Falls.material_override.render_priority
+		else:
+			ok = not portrait.no_depth_test and portrait.render_priority == 0 \
+				and portrait.alpha_cut == SpriteBase3D.ALPHA_CUT_DISCARD
+	town.free()
+	if not ok:
+		push_error("飞龙应绘制在波光和瀑布白沫上方，上岸后恢复地面深度测试")
+	return ok
 
 
 func _check_projection(town: Node) -> bool:

@@ -1,7 +1,6 @@
 ## srpg_prep_view.gd — 出征名册、三页签与角色检查器；背包网格 + 右栏装备/技能，装备替换走弹层；仅发出请求
 extends SrpgView
 
-const Riding = preload("res://scripts/characters/riding_frames.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
@@ -225,42 +224,6 @@ func _deployed_ids() -> Array[String]:
 	return ids
 
 
-## 64px 帧的原生脚点一致。将约 44px 高的有效区域放在预览中心。
-func _unit_preview(unit: Dictionary, preview_size := Vector2.ZERO) -> Control:
-	var character_id := StringName(unit.get("look", unit.get("character_id", "")))
-	var mount := String(unit.get("mount_id", ""))
-	var mounted := not mount.is_empty() and mount in Riding.MOUNTS
-	var frames: SpriteFrames
-	if mounted:
-		var gait := 0 if Riding.is_horse(mount) else 2
-		frames = SpriteFrames.new()
-		frames.add_animation(&"idle")
-		frames.set_animation_speed(&"idle", Riding.FPS[gait])
-		for i in (1 if gait == 0 else 12):
-			frames.add_frame(&"idle", Riding.frame(character_id, gait, 1, i, mount))
-	else:
-		frames = FreeCharacterSheet.front_idle_frames(character_id)
-	if frames == null:
-		return Ui.portrait(str(unit.get("portrait", unit.get("id", ""))), false, "left", true, preview_size)
-	var preview := Control.new()
-	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	preview.clip_contents = true
-	preview.custom_minimum_size = preview_size
-	var sprite := AnimatedSprite2D.new()
-	sprite.name = "IdleSprite"
-	sprite.sprite_frames = frames
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.offset.y = -8.0 if mounted else -10.0
-	preview.add_child(sprite)
-	var fit := func() -> void:
-		sprite.position = preview.size * 0.5
-		sprite.scale = Vector2.ONE * (minf(preview.size.x, preview.size.y) / (float(Riding.SIZE) if mounted else 44.0))
-	preview.resized.connect(fit)
-	fit.call()
-	sprite.play(&"idle")
-	return preview
-
-
 func _rebuild_roster() -> void:
 	Ui.clear_children(_roster)
 	var units: Array = model.get("units", [])
@@ -291,7 +254,7 @@ func _rebuild_roster() -> void:
 		var ring := Ui.icon("ring_04.png", tint, 42)
 		ring.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(ring)
-		var head := _unit_preview(unit)
+		var head := Ui.unit_preview(unit)
 		head.name = "PrepRosterPreview_%s" % unit_id
 		ring.add_child(head)
 		head.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -488,7 +451,7 @@ func _rebuild_deploy() -> void:
 		var slot := Ui.label("出击位 %02d" % position_index, ComponentThemeScript.SRPG_GOLD)
 		slot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		body.add_child(slot)
-		var portrait := _unit_preview(unit, Vector2(40, 40))
+		var portrait := Ui.unit_preview(unit, Vector2(40, 40))
 		portrait.name = "PrepDeployPreview_%s" % unit_id
 		portrait.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		body.add_child(portrait)
@@ -611,7 +574,7 @@ func _add_wardrobe(unit: Dictionary) -> void:
 			emit_action("prep.appearance", {"unit_id": unit.id, "job": jobs.get_item_metadata(jobs.selected), "job_outfit": dressed}))
 	var clothes := Ui.hbox(6)
 	_inspector.add_child(clothes)
-	clothes.add_child(_unit_preview(unit, Vector2(64, 64)))
+	clothes.add_child(Ui.unit_preview(unit, Vector2(64, 64)))
 	var outfit := Ui.button("换装", "", ComponentThemeScript.SRPG_TAB)
 	outfit.name = "ToggleOutfit"
 	outfit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -789,7 +752,7 @@ func _open_promotions(unit: Dictionary, opener: Control) -> void:
 	root_card.add_child(source)
 	var options: Array = unit.promotions
 	var first: Dictionary = options.front()
-	var preview := _unit_preview(unit, Vector2(88, 88))
+	var preview := Ui.unit_preview(unit, Vector2(88, 88))
 	preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	source.add_child(preview)
 	var current := Ui.label(unit.class_name, ComponentThemeScript.SRPG_GOLD)

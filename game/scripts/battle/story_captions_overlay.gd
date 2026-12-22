@@ -31,6 +31,7 @@ const EXPRESSION_CELLS := {
 	"shy": 10, "flustered": 11,
 }
 
+var battle_mode := false
 var _background: TextureRect
 var _previous: TextureRect
 var _veil: ColorRect
@@ -63,6 +64,14 @@ func play(captions: Dictionary, scene: Dictionary, end_label: String = "继续",
 	_preview_options = preview_options
 	_view = DialogueView.new()
 	add_child(_view)
+	if not battle_mode:
+		_build_background()
+	_view.action_requested.connect(_on_action)
+	_swap_bgm(str(scene.get("bgm", "")))
+	_show_line()
+
+
+func _build_background() -> void:
 	_previous = TextureRect.new()
 	_background = TextureRect.new()
 	_veil = ColorRect.new()
@@ -75,9 +84,6 @@ func play(captions: Dictionary, scene: Dictionary, end_label: String = "继续",
 		_view.add_child(node)
 		_view.move_child(node, 0)
 		node.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_view.action_requested.connect(_on_action)
-	_swap_bgm(str(scene.get("bgm", "")))
-	_show_line()
 
 
 ## 手动收尾（外部不再等待时安全调用；幂等）。
@@ -92,7 +98,7 @@ func _show_line() -> void:
 		return
 	var line: Dictionary = lines[_index]
 	_end_transition()
-	if line.has("background"):
+	if not battle_mode and line.has("background"):
 		_change_background(line.background, line.get("transition", {}))
 	var speakers: Dictionary = _captions.get("speakers", {})
 	var speaker_key := str(line.get("speaker", ""))
@@ -103,7 +109,8 @@ func _show_line() -> void:
 		"speaker_title": str(speaker.get("title", "")),
 		"text": str(line.get("text", "")),
 		"can_skip": true,
-		"fade_portraits": true,
+		"battle_mode": battle_mode,
+		"fade_portraits": not battle_mode,
 		"advance_text": _end_label if _index == lines.size() - 1 else "继续",
 	}
 	if not _preview_options.is_empty():
@@ -116,7 +123,7 @@ func _show_line() -> void:
 	var color: Variant = speaker.get("color", null)
 	if color is Color:
 		model["speaker_color"] = color
-	var side := str(speaker.get("side", "center"))
+	var side := "center" if battle_mode else str(speaker.get("side", "center"))
 	var portrait := _resolve_speaker_portrait(speaker, line.get("emotion", "neutral")) if side != "center" else null
 	if side == "left":
 		if portrait != null:

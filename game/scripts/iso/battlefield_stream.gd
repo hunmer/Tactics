@@ -3,6 +3,8 @@ extends RefCounted
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 const SIDE := 8
 const MIN_AREA := 128 * 128
+const MAX_DECODES := 2
+const LOOKAHEAD := 4
 
 var _adapter: RefCounted
 var _assets: Dictionary
@@ -11,14 +13,19 @@ var _tiles: Dictionary
 var _props := {}
 var _visuals := {}
 var _buildings := {}
-var _loaded_buildings := {}
+var _building_refs := {}
+var _waiting := {}
+var _wanted := {}
+var _sources := {}
+var _jobs := {}
+var _retire: Array[Vector2i] = []
 var _loaded := {}
 var _pending: Array[Vector2i] = []
 var _map: Rect2i
 var _window: Rect2i
 var _center: Vector2i
 var _camera: Camera3D
-var _environment_dirty := false
+var _changed_chunks := {}
 
 
 func _init(chapter: Dictionary, adapter: RefCounted, camera: Camera3D) -> void:
@@ -41,10 +48,13 @@ func _init(chapter: Dictionary, adapter: RefCounted, camera: Camera3D) -> void:
 
 
 func start(renderer: Node) -> void:
-	if not _loaded_buildings.is_empty():
+	if not _building_refs.is_empty():
 		renderer.set_building_visuals([], false)
-		_loaded_buildings.clear()
-	_environment_dirty = false
+	_building_refs.clear()
+	_waiting.clear()
+	_wanted.clear()
+	_changed_chunks.clear()
+	_retire.clear()
 	_loaded.clear()
 	_pending.clear()
 	_window = Rect2i()
@@ -55,6 +65,8 @@ func start(renderer: Node) -> void:
 			var chunk := _center + Vector2i(x, y)
 			if chunk != _center and _map.has_point(chunk * SIDE):
 				_load(renderer, chunk)
+
+	_changed_chunks.clear()  # 首批由 populate 统一创建。
 
 
 func advance(renderer: Node) -> void:
@@ -70,13 +82,22 @@ func advance(renderer: Node) -> void:
 	area = area.grow(1).intersection(Rect2i(Vector2i.ZERO, (_map.size + Vector2i.ONE * (SIDE - 1)) / SIDE))
 	if area != _window or center != _center:
 		_window = area
+		_wanted.clear()
 		_center = center
 		_pending.clear()
+		_retire.clear()
+		# 加载区外多保留一圈，贴边往返不反复释放、解码。
+		var keep := area.grow(1)
+		for chunk: Vector2i in _loaded:
+			if not keep.has_point(chunk):
+				_retire.append(chunk)
 		var priorities := {}
 		var screen := Rect2(Vector2.ZERO, viewport)
 		for y in range(area.position.y, area.end.y):
 			for x in range(area.position.x, area.end.x):
 				var chunk := Vector2i(x, y)
+				for entry: Dictionary in _buildings.get(chunk, []):
+					_wanted[entry.instance_id] = true
 				if _loaded.has(chunk):
 					continue
 				var middle := Iso.grid_to_world(chunk * SIDE + Vector2i.ONE * (SIDE / 2))
@@ -87,37 +108,136 @@ func advance(renderer: Node) -> void:
 					priorities[chunk] += area.size.length_squared()
 				_pending.append(chunk)
 		_pending.sort_custom(func(a: Vector2i, b: Vector2i): return priorities[a] > priorities[b])
+	_finish_one_decode()
+	var changed := false
+	if not _retire.is_empty():
+		_unload(renderer, _retire.pop_back())
+		changed = true
 	if not _pending.is_empty():
 		_load(renderer, _pending.pop_back())
+		changed = true
+	elif not _waiting.is_empty():
+		changed = _attach_ready(renderer) or changed
+	# 只预取队首附近的素材，镜头跳转时不会留下长队。
+	for i in mini(LOOKAHEAD, _pending.size()):
+		if _jobs.size() >= MAX_DECODES:
+			break
+		for entry: Dictionary in _buildings.get(_pending[-1 - i], []):
+			if not _building_refs.has(entry.instance_id):
+				_request(entry)
+	if changed:
 		renderer._terrain_3d.flush()
-		_environment_dirty = true
-	elif _environment_dirty and renderer.atmosphere != null:
-		# 镜头停稳后合并刷新天气和水面，避免逐块重建环境。
-		_environment_dirty = false
-		renderer.atmosphere.populate(renderer)
-		renderer.atmosphere.reflect_torches(renderer._torch_blocks)
+	if renderer.atmosphere != null:
+		renderer.atmosphere.sync_chunks(renderer, _changed_chunks)
+	_changed_chunks.clear()
+
+
+func invalidate_surface(cell: Vector2i) -> void:
+	# 河道、地基需要一格邻域，只有紧贴块边的修改才影响邻块。
+	var lo := (cell - Vector2i.ONE) / SIDE
+	var hi := (cell + Vector2i.ONE) / SIDE
+	for y in range(lo.y, hi.y + 1):
+		for x in range(lo.x, hi.x + 1):
+			var chunk := Vector2i(x, y)
+			if _loaded.has(chunk):
+				_changed_chunks[chunk] = true
+
+
+func _request(entry: Dictionary) -> Dictionary:
+	var key := String(entry.asset_id) + (":library" if entry.get("use_library", false) and not _pinned else ":snapshot")
+	if not _sources.has(key):
+		_sources[key] = _adapter.building_source(entry, _assets, _pinned)
+	var source: Dictionary = _sources[key]
+	if not source.is_empty() and not _adapter.building_cached(source) \
+			and _jobs.size() < MAX_DECODES and not _jobs.has(source.key):
+		_jobs[source.key] = _adapter.start_building_decode(source)
+	return source
+
+
+func _finish_one_decode() -> void:
+	for key in _jobs.keys():
+		var pending: Dictionary = _jobs[key]
+		if not WorkerThreadPool.is_task_completed(pending.task):
+			continue
+		WorkerThreadPool.wait_for_task_completion(pending.task)
+		_jobs.erase(key)
+		_adapter.finish_building_decode(pending.job)
+		return
+
+
+func shutdown() -> void:
+	# 任务不访问场景节点。退出时收回线程池任务句柄，丢弃尚未上传的图像。
+	for pending: Dictionary in _jobs.values():
+		WorkerThreadPool.wait_for_task_completion(pending.task)
+	_jobs.clear()
 
 
 func _load(renderer: Node, chunk: Vector2i) -> void:
 	_loaded[chunk] = true
-	var batch := []
+	_changed_chunks[chunk] = true
 	for entry: Dictionary in _buildings.get(chunk, []):
-		if not _loaded_buildings.has(entry.instance_id):
-			_loaded_buildings[entry.instance_id] = true
-			batch.append(entry)
-	if not batch.is_empty():
-		renderer._append_building_visuals(_adapter.visual_for_buildings(batch, _assets, _pinned))
+		var id: String = entry.instance_id
+		if not _building_refs.has(id):
+			_waiting[id] = entry
+		_building_refs[id] = int(_building_refs.get(id, 0)) + 1
+	_attach_ready(renderer)
 	var rect := Rect2i(chunk * SIDE, Vector2i.ONE * SIDE).intersection(_map)
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
 			if not renderer._columns.has(cell):
 				renderer._build_column(cell)
+
+
+func _attach_ready(renderer: Node) -> bool:
+	var visuals := []
+	var batch := []
+	for id in _waiting.keys():
+		if _window.has_area() and not _wanted.has(id):
+			continue
+		var entry: Dictionary = _waiting[id]
+		var source := _request(entry)
+		if source.is_empty():
+			_waiting.erase(id)
+		elif _adapter.building_cached(source):
+			_waiting.erase(id)
+			batch.append(entry)
+			visuals.append(_adapter.cached_building_entry(entry, source))
+	if batch.is_empty():
+		return false
+	renderer._append_building_visuals(visuals)
 	for entry: Dictionary in batch:
 		var origin := Vector2i(entry.x, entry.y)
-		if not rect.has_point(origin):
-			renderer._build_column(origin)
+		renderer._build_column(origin)
 		renderer.building_loaded.emit(entry)
+	return true
+
+
+func _unload(renderer: Node, chunk: Vector2i) -> void:
+	_loaded.erase(chunk)
+	_changed_chunks[chunk] = false
+	var expired := {}
+	for entry: Dictionary in _buildings.get(chunk, []):
+		var id: String = entry.instance_id
+		_building_refs[id] -= 1
+		if _building_refs[id] == 0:
+			_building_refs.erase(id)
+			_waiting.erase(id)
+			expired[id] = true
+	if not expired.is_empty():
+		renderer._remove_stream_buildings(expired)
+	var rect := Rect2i(chunk * SIDE, Vector2i.ONE * SIDE).intersection(_map)
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			var cell := Vector2i(x, y)
+			if not renderer._buildings_by_origin.has(cell):
+				renderer._release_column(cell)
+	# 建筑跨块时，原点柱可能在更早回收的区块内。
+	for entry: Dictionary in _buildings.get(chunk, []):
+		var origin := Vector2i(entry.x, entry.y)
+		if expired.has(entry.instance_id) and not rect.has_point(origin) and not _loaded.has(origin / SIDE) \
+				and not renderer._buildings_by_origin.has(origin):
+			renderer._release_column(origin)
 
 
 func _visual(id: String) -> Dictionary:
@@ -126,13 +246,16 @@ func _visual(id: String) -> Dictionary:
 	return _visuals[id]
 
 
+func tile_at(cell: Vector2i) -> Dictionary:
+	var id: String = _tiles.get("%d,%d" % [cell.x, cell.y], {}).get("asset_id", "")
+	return {} if id.is_empty() else _visual(id)
+
+
 func prepare_cell(cell: Vector2i, overrides: Dictionary) -> void:
-	# 石阶的低半格也依赖左/上相邻块的素材。
-	for neighbor: Vector2i in [cell, cell + Vector2i.LEFT, cell + Vector2i.UP]:
-		if overrides.has(neighbor):
-			continue
-		var id: String = _tiles.get("%d,%d" % [neighbor.x, neighbor.y], {}).get("asset_id", "")
-		if not id.is_empty():
-			overrides[neighbor] = {"tile": _visual(id)}
+	if overrides.has(cell):
+		return
+	var tile := tile_at(cell)
+	if not tile.is_empty():
+		overrides[cell] = {"tile": tile}
 	if _props.has(cell):
 		overrides.get_or_add(cell, {})["prop"] = _visual(_props[cell])

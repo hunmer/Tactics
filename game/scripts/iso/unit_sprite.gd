@@ -19,7 +19,11 @@ const SHORT_ATTACK_TIMELINE := [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5]
 
 var unit: Dictionary
 var portrait: Sprite3D
-var show_profession_icon := false
+var show_profession_icon := false:
+	set(value):
+		if show_profession_icon != value:
+			show_profession_icon = value
+			_refresh_status_badges()
 ## 战场本体受光，演出代理和血条仍保持原有亮度。
 var portrait_receives_battle_light := false
 var battle_sun: DirectionalLight3D
@@ -61,6 +65,7 @@ var _attack_frame := 0
 var _native_pixel_size := 0.0
 var _studio_loop_elapsed := 0.0
 var _studio_eight_way := false
+var _studio_hurt_faces_left := false
 var _pose: StringName = CharacterSheet.POSE_IDLE
 var _has_diagonal_atlas := false
 var _diagonal_clip := Vector3i.ZERO
@@ -75,6 +80,8 @@ var _ride_direction := 0
 var _pose_elapsed := 0.0
 const SWITCH_SECONDS := 0.60
 const STEP_SECONDS := 0.18
+## 城镇飞行立绘须后于水面波光（1）和瀑布白沫（2）绘制。
+const FLIGHT_RENDER_PRIORITY := 3
 var strolling := false
 var _run_sample := Vector3.INF
 var _diagonal_cell := -1
@@ -249,6 +256,12 @@ func set_studio_frame(frame: Dictionary) -> void:
 	_studio_frame = frame if frame.get("texture", null) is Texture2D else {}
 	var actions: Dictionary = _studio_frame.get("actions", {})
 	_studio_eight_way = actions.has_all(["idle_se", "idle_ne"])
+	# 六列战斗图集的第 0 帧与侧身待机同朝左，其他八向图集沿用朝右原帧。
+	var hurt: PackedInt32Array = actions.get("hurt", {}).get("frames", PackedInt32Array())
+	var idle_left: PackedInt32Array = actions.get("idle_left", {}).get("frames", PackedInt32Array())
+	_studio_hurt_faces_left = (_studio_frame.get("cols", 1) == 6
+		and not hurt.is_empty() and hurt[0] == 0
+		and not idle_left.is_empty() and idle_left[0] == 84)
 
 func copy_battle_visual(original: UnitSprite3D) -> void:
 	if not original._studio_frame.is_empty():
@@ -654,7 +667,10 @@ func update_state() -> void:
 	if portrait != null:
 		portrait.modulate = _portrait_tint(1.0)
 	visible = not bool(unit[&"isDead"])
-	# 头顶状态行：死亡清理不残留；存活按 buffs 顺序刷新（签名未变不重建节点）。
+	_refresh_status_badges()
+
+
+func _refresh_status_badges() -> void:
 	if _status_badges != null:
 		if bool(unit.get(&"isDead", false)):
 			_status_badges.clear()
@@ -872,7 +888,7 @@ func set_flight_overlay(enabled: bool) -> void:
 	flying_over_obstacle = enabled
 	portrait.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if enabled else SpriteBase3D.ALPHA_CUT_DISCARD
 	portrait.no_depth_test = enabled
-	portrait.render_priority = 1 if enabled else 0
+	portrait.render_priority = FLIGHT_RENDER_PRIORITY if enabled else 0
 	_refresh_pose_texture()
 
 
@@ -944,9 +960,8 @@ func _refresh_pose_texture() -> void:
 		else:
 			portrait.flip_h = false
 			if _stage_camera != null and _studio_eight_way and _pose == CharacterSheet.POSE_HURT:
-				# 八向图集的受击原帧朝右。
 				var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
-				portrait.flip_h = CharacterSheet.facing_screen_delta(camera, global_position, facing).x < 0.0
+				portrait.flip_h = (CharacterSheet.facing_screen_delta(camera, global_position, facing).x < 0.0) != _studio_hurt_faces_left
 			_apply_studio_pose_frame()
 		return
 	var visual_facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing

@@ -192,7 +192,7 @@ func _check_flight(town: Node) -> void:
 				if town.hero.position == roof:
 					var ground := Iso.grid_to_world(roof, town.renderer.visual_top_level(roof.x, roof.y))
 					check(actor.global_position.is_equal_approx(ground) and actor.camera_follow_position().is_equal_approx(ground), "飞越建筑不抬高角色和镜头")
-					check(actor.portrait.no_depth_test and actor.portrait.render_priority == 1, "飞龙绘制在建筑前")
+					check(actor.portrait.no_depth_test and actor.portrait.render_priority == UnitSprite3D.FLIGHT_RENDER_PRIORITY, "飞龙绘制在建筑前")
 					check(actor._ride_gait == 3, "屋顶悬停使用飞行动作")
 				else:
 					check(not actor.portrait.no_depth_test and actor.portrait.render_priority == 0, "离开建筑恢复深度测试")
@@ -338,6 +338,8 @@ func _run() -> void:
 	battle.board.set_process(false)
 	battle.set_lighting_cycle_progress(0.455)
 	var r: BattlefieldRenderer = battle.renderer
+	# 预建战斗默认关闭淡化，下面的漫步巡检需要验证遮挡时的模型淡化和局部切面。
+	r.building_fade_enabled = true
 	var models = r._building_models
 	var grid = battle.grid
 	var unit: Dictionary = grid.unit_at(9, 14)

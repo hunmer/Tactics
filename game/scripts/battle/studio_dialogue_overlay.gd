@@ -102,6 +102,7 @@ func _show_node(id: String) -> void:
 	for index in range(choices.size()):
 		options.append({"id": str(index), "label": choices[index]["text"]})
 	var model := {
+		"battle_mode": true,
 		"chapter_title": _title, "speaker": node["speaker"], "text": node["text"],
 		"choices": options, "show_back": false, "can_skip": true,
 		"advance_text": "开始战斗" if not node.has("next") else "继续",

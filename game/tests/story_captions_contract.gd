@@ -674,7 +674,11 @@ func _group_p_prologue() -> void:
 		await process_frame
 		var overlay = flow.get_child(flow.get_child_count() - 1)
 		played.append(String(overlay._scene.get("id", "")))
-		overlay._on_action("dialogue.skip", {})
+		var view = overlay._view
+		_expect(overlay._background == null and not view._stage.visible, "战场不创建背景、隐藏立绘")
+		_expect(not view._back.visible and view._skip.text == "退出对话" and view._skip.is_visible_in_tree(), "战场显示退出对话按钮")
+		_expect(view._skip.get_global_rect().get_center().y > root.size.y * 0.5, "退出按钮位于地图下方")
+		view._skip.pressed.emit()
 		await process_frame
 	for _settle: int in 4:
 		await process_frame

@@ -237,13 +237,7 @@ static func _alpha_shadow(frame: Image, visual: Dictionary) -> void:
 			var center := Vector3(x + 0.5 - SIZE * 0.5, base + 1.0 - (top + y) * 0.5, base + 1.0 - SIZE * 0.5)
 			var dimensions := Vector3(1.0, y - top, 1.0)
 			strips.append(Transform3D(Basis.from_scale(dimensions / SIZE), center / SIZE))
-	var caster := MultiMesh.new()
-	caster.transform_format = MultiMesh.TRANSFORM_3D
-	caster.mesh = BoxMesh.new()
-	caster.instance_count = strips.size()
-	for i in strips.size():
-		caster.set_instance_transform(i, strips[i])
-	visual["shadow_caster"] = caster
+	visual["strips"] = strips
 	# 二项式核分两次处理，透明像素只在轮廓边缘参与羽化。
 	for axis in [1, SIZE]:
 		var blurred := PackedByteArray()
@@ -257,7 +251,7 @@ static func _alpha_shadow(frame: Image, visual: Dictionary) -> void:
 	rgba.resize(mask.size() * 4)
 	for i in mask.size():
 		rgba[i * 4 + 3] = mask[i]
-	visual["alpha_shadow"] = ImageTexture.create_from_image(Image.create_from_data(SIZE, SIZE, false, Image.FORMAT_RGBA8, rgba))
+	visual["shadow_image"] = Image.create_from_data(SIZE, SIZE, false, Image.FORMAT_RGBA8, rgba)
 
 
 ## 烘焙后的图 → visual：pivot 内容锚定偏移 + 元数据（无像素处理，纯算术）。
@@ -265,61 +259,100 @@ func _visual_from_image(descriptor: Dictionary, img: Image) -> Dictionary:
 	if String(descriptor.get("kind", "")) == "building":
 		if not Catalog.is_four_direction_building(descriptor) or img.get_width() != img.get_height() * 4:
 			return placeholder_visual(String(descriptor.get("id", "")))
-		var frames: Array[Dictionary] = []
-		var relief_row: int = RELIEF_ROWS.get(str(descriptor.get("sha256", "")).left(16), -1)
-		var normal: Image
-		var normal_map: Variant = descriptor.get("normal_map")
-		if normal_map is Dictionary:
-			var sha := String(normal_map.get("sha256", ""))
-			if sha.length() == 64 and sha.is_valid_hex_number(false):
-				normal = _load_blob_image(sha)
-				if normal != null and normal.get_size() != img.get_size():
-					normal = null
-		var frame_descriptor: Dictionary = descriptor.duplicate(true)
-		frame_descriptor["kind"] = Catalog.KIND_PLANT
-		frame_descriptor["render"] = preload("res://scripts/assets/builtin_building_assets.gd").corrected_render(descriptor)
-		var building_render: Dictionary = frame_descriptor["render"]
-		var footprint: Dictionary = building_render.get("footprint", {})
-		var source_width := float(building_render.get("ground_width_px", 0.0))
-		if source_width <= 0.0:
-			var first := img.get_region(Rect2i(0, 0, img.get_height(), img.get_height()))
-			var bounds := _opaque_bounds(first)
-			source_width = float(bounds.get("max_x", img.get_height() - 1)) - float(bounds.get("min_x", 0)) + 1.0
-		var target_width: float = 16.0 * float(clampi(int(footprint.get("w", 1)), 1, 8) + clampi(int(footprint.get("h", 1)), 1, 8))
-		var display_scale: float = target_width / source_width * float(building_render.get("scale", 1.0))
-		for direction: int in 4:
-			var region := Rect2i(direction * img.get_height(), 0, img.get_height(), img.get_height())
-			var frame: Image = img.get_region(region)
-			var frame_visual: Dictionary = _visual_from_image(frame_descriptor, frame)
-			frame_visual["display_scale"] = display_scale
-			frame_visual["render_offset"] *= display_scale
-			frame_visual["canvas_size"] *= display_scale
-			frame_visual["kind"] = "building"
-			frame_visual["direction"] = direction
-			if relief_row >= 0:
-				frame_visual["relief_frame"] = relief_row * 4 + direction
-			if normal != null:
-				frame_visual["normal_texture"] = ImageTexture.create_from_image(normal.get_region(region))
-				frame_visual["normal_map"] = true
-			elif relief_row in [0, 1]:
-				var atlas := AtlasTexture.new()
-				atlas.atlas = preload("res://assets/buildings/cottage_normals.png")
-				atlas.region = Rect2(direction * 512, relief_row * 512, 512, 512)
-				frame_visual["normal_texture"] = atlas
-				frame_visual["normal_map"] = true
-			if not frame_visual.has("tree_root") and building_render.get("shadow_mode", "footprint") == "alpha":
-				_alpha_shadow(frame, frame_visual)
-			frames.append(frame_visual)
-		var building: Dictionary = frames[0].duplicate()
-		building["directions"] = frames
-		building["direction_mode"] = "four_directions"
-		building["footprint"] = descriptor.get("render", {}).get("footprint", {"w": 1, "h": 1})
-		# 桥沿用通道格校验，但没有屋顶或可揭开的室内层。
-		var interior: Dictionary = building_render.get("interior", {})
-		building["bridge_deck"] = interior.get("bridge_deck", false)
-		building["water_surface"] = building_render.get("water_surface", false) == true
-		building["interior"] = {} if building.bridge_deck else interior.duplicate(true)
-		return building
+		var normal := _load_blob_image(_normal_sha(descriptor))
+		return _upload_building(descriptor, _building_frames(descriptor, img, normal))
+	var visual := _frame_data(descriptor, img)
+	visual["texture"] = ImageTexture.create_from_image(img)
+	return visual
+
+
+static func _normal_sha(descriptor: Dictionary) -> String:
+	var normal: Variant = descriptor.get("normal_map")
+	var sha := String(normal.get("sha256", "")) if normal is Dictionary else ""
+	return sha if sha.length() == 64 and sha.is_valid_hex_number(false) else ""
+
+
+## 只处理独占的 CPU 图像和数组，供同步烘焙与后台解码共用。
+func _building_frames(descriptor: Dictionary, img: Image, normal: Image) -> Array[Dictionary]:
+	var frames: Array[Dictionary] = []
+	if normal != null and normal.get_size() != img.get_size():
+		normal = null
+	var relief_row: int = RELIEF_ROWS.get(str(descriptor.get("sha256", "")).left(16), -1)
+	var frame_descriptor: Dictionary = descriptor.duplicate(true)
+	frame_descriptor["kind"] = Catalog.KIND_PLANT
+	frame_descriptor["render"] = preload("res://scripts/assets/builtin_building_assets.gd").corrected_render(descriptor)
+	var building_render: Dictionary = frame_descriptor["render"]
+	var footprint: Dictionary = building_render.get("footprint", {})
+	var source_width := float(building_render.get("ground_width_px", 0.0))
+	if source_width <= 0.0:
+		var first := img.get_region(Rect2i(0, 0, img.get_height(), img.get_height()))
+		var bounds := _opaque_bounds(first)
+		source_width = float(bounds.get("max_x", img.get_height() - 1)) - float(bounds.get("min_x", 0)) + 1.0
+	var target_width: float = 16.0 * float(clampi(int(footprint.get("w", 1)), 1, 8) + clampi(int(footprint.get("h", 1)), 1, 8))
+	var display_scale: float = target_width / source_width * float(building_render.get("scale", 1.0))
+	for direction: int in 4:
+		var region := Rect2i(direction * img.get_height(), 0, img.get_height(), img.get_height())
+		var frame: Image = img.get_region(region)
+		var frame_visual: Dictionary = _frame_data(frame_descriptor, frame)
+		frame_visual["image"] = frame
+		frame_visual["display_scale"] = display_scale
+		frame_visual["render_offset"] *= display_scale
+		frame_visual["canvas_size"] *= display_scale
+		frame_visual["kind"] = "building"
+		frame_visual["direction"] = direction
+		if relief_row >= 0:
+			frame_visual["relief_frame"] = relief_row * 4 + direction
+		if normal != null:
+			frame_visual["normal_image"] = normal.get_region(region)
+		if not frame_visual.has("tree_root") and building_render.get("shadow_mode", "footprint") == "alpha":
+			_alpha_shadow(frame, frame_visual)
+		frames.append(frame_visual)
+	return frames
+
+
+## GPU 资源只在主线程创建。
+func _upload_building(descriptor: Dictionary, frames: Array[Dictionary]) -> Dictionary:
+	if frames.is_empty():
+		return placeholder_visual(String(descriptor.get("id", "")))
+	for frame in frames:
+		frame["texture"] = ImageTexture.create_from_image(frame.image)
+		frame.erase("image")
+		if frame.has("normal_image"):
+			frame["normal_texture"] = ImageTexture.create_from_image(frame.normal_image)
+			frame.erase("normal_image")
+			frame["normal_map"] = true
+		elif int(frame.get("relief_frame", -1)) in range(8):
+			var atlas := AtlasTexture.new()
+			atlas.atlas = preload("res://assets/buildings/cottage_normals.png")
+			atlas.region = Rect2(frame.direction * 512, 0, 512, 512)
+			frame["normal_texture"] = atlas
+			frame["normal_map"] = true
+		if frame.has("shadow_image"):
+			frame["alpha_shadow"] = ImageTexture.create_from_image(frame.shadow_image)
+			var strips: Array[Transform3D] = frame.strips
+			frame.erase("strips")
+			frame.erase("shadow_image")
+			var caster := MultiMesh.new()
+			caster.transform_format = MultiMesh.TRANSFORM_3D
+			caster.mesh = BoxMesh.new()
+			caster.instance_count = strips.size()
+			for i in strips.size():
+				caster.set_instance_transform(i, strips[i])
+			frame["shadow_caster"] = caster
+	var building_render: Dictionary = descriptor.get("render", {})
+	var building: Dictionary = frames[0].duplicate()
+	building["directions"] = frames
+	building["direction_mode"] = "four_directions"
+	building["footprint"] = descriptor.get("render", {}).get("footprint", {"w": 1, "h": 1})
+	# 桥沿用通道格校验，但没有屋顶或可揭开的室内层。
+	var interior: Dictionary = building_render.get("interior", {})
+	building["bridge_deck"] = interior.get("bridge_deck", false)
+	building["water_surface"] = building_render.get("water_surface", false) == true
+	building["interior"] = {} if building.bridge_deck else interior.duplicate(true)
+	return building
+
+
+func _frame_data(descriptor: Dictionary, img: Image) -> Dictionary:
 	var render: Dictionary = descriptor.get("render", {})
 	if render.is_empty():
 		render = Catalog.default_render()
@@ -343,7 +376,6 @@ func _visual_from_image(descriptor: Dictionary, img: Image) -> Dictionary:
 		span_y = float(bounds["max_y"] - bounds["min_y"] + 1)
 	var offset := Vector2(w * 0.5 - (min_x + px * span_x), h * 0.5 - (min_y + py * span_y))
 	var visual := {
-		"texture": ImageTexture.create_from_image(img),
 		"render_offset": offset,
 		"canvas_size": Vector2(w, h),
 		"asset_id": String(descriptor.get("id", "")),
@@ -528,6 +560,52 @@ func library_descriptor(asset_id: String) -> Dictionary:
 	return {}
 
 
+static func _snapshot_key(source: Dictionary) -> String:
+	return "s:%s:%s" % [source.id, JSON.stringify(source).sha256_text()]
+
+
+## 预览索引、种子内容挂载及 LRU 均由主线程访问。任务只持有私有快照和文件路径。
+func building_source(entry: Dictionary, assets: Dictionary, pinned: bool) -> Dictionary:
+	var source := _building_descriptor(entry, assets, pinned)
+	if not Catalog.is_four_direction_building(source) or String(source.get("id", "")).is_empty():
+		return {}
+	return {"descriptor": source, "key": _snapshot_key(source)}
+
+
+func building_cached(source: Dictionary) -> bool:
+	return _cache.has(source.key)
+
+
+func start_building_decode(source: Dictionary) -> Dictionary:
+	var descriptor: Dictionary = source.descriptor.duplicate(true)
+	var frames: Array[Dictionary] = []
+	var job := {
+		"descriptor": descriptor, "key": source.key,
+		"path": _image_path(descriptor.get("sha256", "")),
+		"normal": _image_path(_normal_sha(descriptor)),
+		"fallback": seed_content_building_path(descriptor.get("image", "")),
+		"frames": frames,
+	}
+	var task := WorkerThreadPool.add_task(_decode_building.bind(job), false, "Building " + str(descriptor.id))
+	return {"task": task, "job": job}
+
+
+func _decode_building(job: Dictionary) -> void:
+	var img := _read_image(job.path)
+	if img == null:
+		img = _read_image(job.fallback, job.descriptor.get("sha256", ""))
+	if img == null:
+		return
+	img = bake_image(job.descriptor, img)
+	if img.get_width() == img.get_height() * 4:
+		job.frames = _building_frames(job.descriptor, img, _read_image(job.normal))
+
+
+func finish_building_decode(job: Dictionary) -> void:
+	if not _cache.has(job.key):
+		_put(job.key, _upload_building(job.descriptor, job.frames))
+
+
 ## 建筑快照解析：descriptor 参与缓存键，且直接按快照烘焙，避免同 id 的当前库配置串图。
 func resolve_snapshot(descriptor: Dictionary) -> Dictionary:
 	if descriptor.is_empty():
@@ -535,8 +613,7 @@ func resolve_snapshot(descriptor: Dictionary) -> Dictionary:
 	var aid := String(descriptor.get("id", ""))
 	if aid.is_empty():
 		return placeholder_visual("")
-	var descriptor_json := JSON.stringify(descriptor)
-	var cache_key := "s:%s:%s" % [aid, descriptor_json.sha256_text()]
+	var cache_key := _snapshot_key(descriptor)
 	if _cache.has(cache_key):
 		_touch(cache_key)
 		return _cache[cache_key]
@@ -549,6 +626,14 @@ func resolve_snapshot(descriptor: Dictionary) -> Dictionary:
 	var visual := _visual_from_image(descriptor, img)
 	_put(cache_key, visual)
 	return visual
+
+
+func _building_descriptor(entry: Dictionary, assets: Dictionary, pinned: bool) -> Dictionary:
+	var id := String(entry.asset_id)
+	var descriptor: Dictionary = assets.get(id, {})
+	if (entry.get("use_library", false) and not pinned) or descriptor.is_empty():
+		return library_descriptor(id)
+	return descriptor
 
 
 ## 输出 renderer.set_building_visuals() 的单实例建筑条目。
@@ -565,30 +650,20 @@ func visual_for_buildings(buildings: Array, user_assets: Dictionary = {}, pinned
 		var cell := Vector2i(int(building.get("x", -1)), int(building.get("y", -1)))
 		if cell.x < 0 or cell.y < 0:
 			continue
-		var descriptor: Dictionary = user_assets.get(aid, {})
-		var use_library := bool(building.get("use_library", false))
-		if use_library and not pinned:
-			descriptor = {}
-		var front := _building_visual(aid, descriptor)
-		if front.is_empty():
-			continue
-		entries.append({
-			"cell": cell,
-			"instance_id": String(building.get("instance_id", "")),
-			"asset_id": aid,
-			"rotation": posmod(int(building.get("rotation", 0)), 4),
-			"scale": float(building.get("scale", 1.0)),
-			"layer": "building",
-			"visual": front,
-		})
+		var descriptor := _building_descriptor(building, user_assets, pinned)
+		if Catalog.is_four_direction_building(descriptor):
+			entries.append(_building_entry(building, descriptor, resolve_snapshot(descriptor)))
 	return entries
 
 
-func _building_visual(aid: String, descriptor: Dictionary) -> Dictionary:
-	var source: Dictionary = descriptor if not descriptor.is_empty() else library_descriptor(aid)
-	if not Catalog.is_four_direction_building(source):
-		return {}
-	var visual: Dictionary = resolve_snapshot(source).duplicate()
+func cached_building_entry(entry: Dictionary, source: Dictionary) -> Dictionary:
+	_touch(source.key)
+	return _building_entry(entry, source.descriptor, _cache[source.key])
+
+
+func _building_entry(entry: Dictionary, source: Dictionary, resolved: Dictionary) -> Dictionary:
+	var aid := String(entry.asset_id)
+	var visual := resolved.duplicate()
 	visual["kind"] = "building"
 	visual["asset_id"] = aid
 	visual["source_sha256"] = String(source.get("sha256", ""))
@@ -617,7 +692,15 @@ func _building_visual(aid: String, descriptor: Dictionary) -> Dictionary:
 			frame["direction"] = direction
 			frames.append(frame)
 		visual["directions"] = frames
-	return visual
+	return {
+		"cell": Vector2i(entry.x, entry.y),
+		"instance_id": String(entry.get("instance_id", "")),
+		"asset_id": aid,
+		"rotation": posmod(int(entry.get("rotation", 0)), 4),
+		"scale": float(entry.get("scale", 1.0)),
+		"layer": "building",
+		"visual": visual,
+	}
 
 
 
@@ -673,29 +756,26 @@ func _load_descriptor_image(descriptor: Dictionary) -> Image:
 		return image
 	# 内置示例兜底：不依赖用户库已初始化，从服务端种子内容原位读取；
 	# 旧存档/旧战场描述符仍带历史 res:// 路径，仍核对快照内容哈希。
-	var source := seed_content_building_path(String(descriptor.get("image", "")))
-	if not source.is_empty() and FileAccess.file_exists(source):
-		var bytes: PackedByteArray = FileAccess.get_file_as_bytes(source)
-		if ServiceScript.compute_sha256_hex(bytes) == sha:
-			image = Image.new()
-			if not ServiceScript.decode_image_bytes(bytes, image).is_empty():
-				return image
-	return null
+	return _read_image(seed_content_building_path(String(descriptor.get("image", ""))), sha)
+
+
+func _image_path(sha: String) -> String:
+	if sha.length() != 64:
+		return ""
+	return _blob_path(sha) if blob_root.is_empty() else blob_root + "/" + BLOB_DIRNAME + "/" + sha
 
 
 func _load_blob_image(sha: String) -> Image:
-	if sha.length() != 64:
+	return _read_image(_image_path(sha))
+
+
+func _read_image(path: String, expected_sha: Variant = null) -> Image:
+	if path.is_empty() or not FileAccess.file_exists(path):
 		return null
-	# 本地同步模式：按哈希从服务器扁平 blob 库原位读取（blobs/<sha>）。
-	if not blob_root.is_empty():
-		var flat := blob_root + "/" + BLOB_DIRNAME + "/" + sha
-		if not FileAccess.file_exists(flat):
-			return null
-		return _decode_blob_bytes(FileAccess.get_file_as_bytes(flat))
-	var path := _blob_path(sha)
-	if not FileAccess.file_exists(path):
+	var bytes := FileAccess.get_file_as_bytes(path)
+	if expected_sha != null and ServiceScript.compute_sha256_hex(bytes) != expected_sha:
 		return null
-	return _decode_blob_bytes(FileAccess.get_file_as_bytes(path))
+	return _decode_blob_bytes(bytes)
 
 
 ## blob 为无扩展名内容寻址文件，load_from_file 按扩展名识别会失败（ERR_FILE_UNRECOGNIZED），

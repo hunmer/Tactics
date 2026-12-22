@@ -281,18 +281,28 @@ func _test_mage_area_and_reachability() -> void:
 			"恢复六项技能后应全部可选：%s" % String(skill_id))
 	var focus_owner := root.gui_get_focus_owner()
 	_expect(focus_owner != null and focus_owner.name == "PlanNormal", "战技菜单初始焦点应为普通攻击")
+	var details := ui.menu_container.get_node("SkillDetails") as Control
+	var body := details.find_child("SkillDescription", true, false) as Label
+	_expect(details.position.x >= ui.menu_container.get_node("SrpgBattlePicker").get_rect().end.x
+		and details.get_rect().end.x <= ui.menu_container.size.x, "说明应位于战技右侧且不越界")
+	_expect(body.text == "使用武器进行普通攻击", "默认显示普通攻击说明")
+	_skill_button(ui, &"fire_bolt").mouse_entered.emit()
+	_expect(body.text == SkillData.get_skill(&"fire_bolt").desc, "悬停应更新说明")
 	for i in 6:
 		ui.handle_action_menu_shortcut(KEY_DOWN)
 		await _settle()
 	focus_owner = root.gui_get_focus_owner()
 	_expect(focus_owner != null and focus_owner.name == "PlanSkill_curse",
 		"按下键六次应聚焦第六项技能（诅咒），实际 %s" % (focus_owner.name if focus_owner != null else "none"))
+	_expect(body.text == "敌方防御降低", "键盘选择应更新说明")
 	# 回车打开武器面板（确认未执行，仅选择）；再返回战技菜单。
 	ui.handle_action_menu_shortcut(KEY_ENTER)
 	await _settle()
 	var weapon := ui.menu_container.find_child("PlanWeapon_fire", true, false) as Button
 	_expect(weapon != null, "选择诅咒应打开魔法书武器面板并列出火焰魔法书")
 	_expect(ui.has_action_submenu(), "武器面板打开时应处于子菜单状态")
+	_expect(ui.menu_container.find_child("SkillDescription", true, false).text == "敌方防御降低",
+		"选择武器时应保留战技说明")
 	var backed: bool = ui.go_back_in_action_menu()
 	await _settle()
 	_expect(backed and ui.menu_container.find_child("PlanWeapon_fire", true, false) == null
@@ -408,10 +418,20 @@ func _test_mage_area_and_reachability() -> void:
 	_expect(bless_btn != null and not bless_btn.disabled, "仍有友军可被祝福时祝福应保持可用")
 	var bolt_btn := _skill_button(ui, &"fire_bolt")
 	_expect(bolt_btn != null and not bolt_btn.disabled, "范围内仍有敌人时火矢应保持可用")
+	await _press(ui, "PlanSkill_fire_bolt")
+	await _press(ui, "PlanWeapon_fire")
+	var rows: Array = ui.menu_container.find_children("AttackTarget_*", "Button", true, false)
+	_expect(rows.size() == 4 and root.gui_get_focus_owner() == rows[0], "多目标默认选择第一行")
+	for row in rows:
+		_expect(row.find_child("IdleSprite", true, false) != null, "每行应有角色待机动画")
+	ui.handle_action_menu_shortcut(KEY_DOWN)
+	_expect(root.gui_get_focus_owner() == rows[1] and ui.get_srpg_forecast().defender.id == String(rows[1].get_meta("hover_target_id")),
+		"方向键切换目标时应同步更新预测")
+	ui.go_back_in_action_menu()
 	ui.close_menu()
 	await _settle()
 
-	_expect(_snapshot(units) == before, "打开无目标禁用菜单不得改动任何单位状态与装备")
+	_expect(_snapshot(units) == before, "切换目标并返回不得改动任何单位状态与装备")
 	await _free_ui(ctx)
 
 

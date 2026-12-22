@@ -246,6 +246,7 @@ func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 	var previous_mode: int = _mode_now.call()
 	_set_mode.call(_animating_mode)
 	var overlay := StoryCaptionsOverlayScript.new()
+	overlay.battle_mode = true
 	add_child(overlay)
 	var picked: Array = [""]
 	overlay.choice_selected.connect(func(choice_id: String) -> void: picked[0] = choice_id)

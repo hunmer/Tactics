@@ -76,6 +76,13 @@ func _run() -> void:
 	_expect(camera.focus_position.is_equal_approx(enemy_sprite.global_position), "敌军逐格移动时镜头跟随")
 	await create_timer(0.35).timeout
 	_expect(camera.focus_position.is_equal_approx(enemy_sprite.global_position), "敌军到达后镜头停在落点")
+	battle.cursor_pos = Vector2i(1, 1)
+	_tap_key(KEY_D)
+	_tap_key(KEY_S)
+	await create_timer(battle.HandoffFlow.CURSOR_DURATION + 0.08).timeout
+	_expect(battle.cursor_pos == Vector2i(2, 2) and camera.focus_position.is_equal_approx(
+		battle.IsoProjection.grid_to_world(Vector2i(2, 2), battle.renderer.unit_level(2, 2))),
+		"连续按 D、S 后镜头应跟随光标到最后一格")
 	camera.focus_position = initial_focus
 	_expect_living_visible(battle, "初始")
 	_expect(battle.battle_ui.phase_label.text == "第 1 轮 · 我方行动", "初始轮数文案错误")

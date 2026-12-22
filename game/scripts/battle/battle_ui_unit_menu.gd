@@ -295,6 +295,26 @@ func has_usable_skill(u: Dictionary) -> bool:
 	return false
 
 
+func _skill_details() -> Callable:
+	var panel := SrpgUiScript.frame(ComponentThemeScript.SRPG_PICKER_PANEL)
+	panel.name = "SkillDetails"
+	_ui.menu_container.add_child(panel)
+	var content := panel.get_content_slot()
+	var heading := SrpgUiScript.label("", ComponentThemeScript.SRPG_GOLD)
+	content.add_child(heading)
+	content.add_child(SrpgUiScript.divider())
+	var scroll := SrpgUiScript.scroll()
+	content.add_child(scroll)
+	var body := SrpgUiScript.label("", ComponentThemeScript.SRPG_TEXT, true)
+	body.name = "SkillDescription"
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(body)
+	return func(skill: Dictionary) -> void:
+		heading.text = skill.name
+		body.text = skill.desc
+		scroll.scroll_vertical = 0
+
+
 func _open_skill_picker(u: Dictionary, selected := &"") -> void:
 	_ui.close_menu()
 	_ui.cancel_action_preview()
@@ -302,6 +322,7 @@ func _open_skill_picker(u: Dictionary, selected := &"") -> void:
 		open_unit_menu(u, u.position, u.position)
 	var skills := SkillData.owned_skills(u)
 	skills.push_front({id = &"", name = "普通攻击", mpCost = 0, desc = "使用武器进行普通攻击"})
+	var show_details := _skill_details() if _ui.srpg_ui else Callable()
 	var list := _picker_list("战技", "MP %d/%d · ↑↓ 选择 · Enter 确认" % [u.mp, EquipmentData.capacity_mp(u)],
 		skills.size(), "icon_flame.png", Callable(), 1)
 	for sk in skills:
@@ -309,7 +330,13 @@ func _open_skill_picker(u: Dictionary, selected := &"") -> void:
 		var b := _picker_button()
 		b.name = "PlanNormal" if id == &"" else "PlanSkill_" + String(id)
 		b.text = String(sk.name) + (" · MP %d" % SkillData.mp_cost(u, sk) if id != &"" else "")
-		b.tooltip_text = sk.desc
+		if show_details.is_valid():
+			b.mouse_entered.connect(show_details.bind(sk))
+			b.focus_entered.connect(show_details.bind(sk))
+			if id == selected:
+				show_details.call(sk)
+		else:
+			b.tooltip_text = sk.desc
 		if id != &"":
 			b.icon = SkillData.skill_icon(id)
 			b.expand_icon = true
@@ -404,16 +431,34 @@ func _open_targets(u: Dictionary, skill: StringName, gear: int) -> void:
 	for t in targets:
 		var b := _picker_button()
 		b.name = "AttackTarget_%s" % t.id
-		b.text = _target_text(t)
+		var row := SrpgUiScript.hbox()
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(row)
+		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		row.offset_left = 12
+		row.offset_right = -12
+		var model := SrpgBattleAdapterScript.portrait_for(t)
+		model.look = FreeCharacterSheet.look_for_unit(t)
+		model.mount_id = Riding.selected(t)
+		var idle := SrpgUiScript.unit_preview(model, Vector2(48, 48))
+		idle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		idle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(idle)
+		var label := SrpgUiScript.label(_target_text(t), ComponentThemeScript.SRPG_TEXT, true)
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(label)
+		b.custom_minimum_size.y = maxf(56.0, b.custom_minimum_size.y)
 		b.set_meta("hover_target_id", t.id)
 		if skill == &"":
 			b.set_meta("hover_attack_target", true)
-			b.mouse_entered.connect(preview_attack.bind(actor, t))
-			b.mouse_exited.connect(func():
-				if not has_plan():
-					_ui.close_preview())
+			b.focus_entered.connect(preview_attack.bind(actor, t))
+		else:
+			b.focus_entered.connect(_ui._show_skill_preview.bind(actor, t, skill))
+		b.mouse_entered.connect(b.grab_focus)
 		b.pressed.connect(select_skill_target.bind(t.id))
 		list.add_child(b)
+	_focus_first_enabled(list)
 
 
 func _open_area_picker(u: Dictionary, skill: StringName, gear: int) -> void:
@@ -495,9 +540,15 @@ func _area_target_text(actor: Dictionary, target: Dictionary, skill: StringName)
 
 
 func _select_target(id: StringName, u: Dictionary, skill: StringName, gear: int) -> void:
-	for target in _targets(u, skill):
+	if not weapon_options(u, skill).has(gear):
+		return
+	for target in _targets(_with_weapon(u, gear), skill):
 		if target.id == id:
-			open_plan(u, target, skill, gear)
+			if target.faction != u.faction:
+				_plan = {unit = u, target = target, skill = skill, gear = gear}
+				submit_plan()
+			else:
+				_open_support_plan(u, target, skill, gear)
 			return
 
 
@@ -726,24 +777,21 @@ func preview_attack(attacker: Dictionary, defender: Dictionary) -> void:
 	_ui._show_preview_panel(attacker, defender, prev)
 
 
-func open_plan(u: Dictionary, target: Dictionary, skill: StringName, gear: int) -> void:
+func _open_support_plan(u: Dictionary, target: Dictionary, skill: StringName, gear: int) -> void:
 	_ui.close_menu()
 	if not weapon_options(u, skill).has(gear):
 		return
 	var actor := _with_weapon(u, gear)
-	var title := "普通攻击" if skill == &"" else SkillData.skill_name(skill)
+	var title := SkillData.skill_name(skill)
 	var list := _picker_list(title + " · " + String(WeaponData.unit_weapon(actor).name), _target_text(target), 1,
 		"icon_swords.png", _open_targets.bind(u, skill, gear) if target != u else _open_weapons.bind(u, skill))
 	_plan = {unit = u, target = target, skill = skill, gear = gear}
 	var commit := _picker_button()
 	commit.name = "PlanConfirm"
-	commit.text = "确认施放" if target.faction == u.faction else "发动进攻"
+	commit.text = "确认施放"
 	commit.pressed.connect(submit_plan)
 	list.add_child(commit)
-	if skill == &"":
-		preview_attack(actor, target)
-	else:
-		_ui._show_skill_preview(actor, target, skill)
+	_ui._show_skill_preview(actor, target, skill)
 
 
 func has_plan() -> bool:
@@ -844,7 +892,7 @@ func _menu_list(title: String, description: String, item_count: int) -> VBoxCont
 	return list
 
 
-## 战技单独居中；选定战技后，两个面板按实际高度整体居中。
+## 战技和武器上下排列，说明固定在战技右侧。
 func _fit_attack_panels(host: Control, menu: Control) -> void:
 	var upper := host.get_node_or_null("SrpgBattlePicker") as Control
 	if upper == null:
@@ -864,6 +912,17 @@ func _fit_attack_panels(host: Control, menu: Control) -> void:
 	upper.position.y = clampf(menu.get_rect().get_center().y - height * 0.5, margin, maxf(margin, margin + available - height))
 	if lower != null:
 		lower.position.y = upper.get_rect().end.y + gap
+	var details := host.get_node_or_null("SkillDetails") as Control
+	if details != null:
+		var inset := float(ComponentThemeScript.SPACE_MD)
+		var width := minf(340.0, host.size.x * 0.3)
+		var left := minf((host.size.x - upper.size.x) * 0.5, host.size.x - margin - width - inset - upper.size.x)
+		upper.position.x = maxf(margin, left)
+		if lower != null:
+			lower.position.x = upper.position.x
+		menu.visible = upper.position.x >= menu.get_rect().end.x
+		details.size = Vector2(width, minf(240.0, available))
+		details.position = Vector2(upper.get_rect().end.x + inset, minf(upper.position.y, margin + available - details.size.y))
 
 
 func _picker_list(title: String, description: String, item_count: int, icon_file: String, back := Callable(), section := 0) -> VBoxContainer:
@@ -907,10 +966,8 @@ func _picker_list(title: String, description: String, item_count: int, icon_file
 		var bottom := float(ComponentThemeScript.SRPG_TURN_BAR_HEIGHT + ComponentThemeScript.SPACE_SM)
 		var available := host.size.y - top - margin - bottom
 		if section != 0:
-			width = minf(440.0, host.size.x - 2.0 * margin)
-			left = minf(maxf(ACTION_MENU_WIDTH + margin + inset, (host.size.x - width) * 0.5), host.size.x - width - margin)
+			width = minf(440.0, host.size.x - 2.0 * margin - inset - minf(340.0, host.size.x * 0.3))
 			panel.set_meta("desired_height", header_height + rows_height)
-			panel.position.x = left
 			panel.size.x = maxf(width, 0.0)
 			_fit_attack_panels(host, host.get_node("SrpgBattleActionMenu"))
 			return

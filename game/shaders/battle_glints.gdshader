@@ -3,6 +3,7 @@ render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never;
 #include "battle_sky.gdshaderinc"
 uniform sampler2D wave_map : filter_linear, repeat_enable;
 uniform sampler2D water_tiles : source_color, filter_nearest, repeat_disable;
+uniform ivec2 course_origin = ivec2(0);
 uniform sampler2D river_course : filter_linear, repeat_disable;
 uniform sampler2D water_settings : filter_linear, repeat_disable;
 uniform bool mix_tiles;
@@ -37,7 +38,7 @@ void vertex() {
 	tile_uv = VERTEX.xz / 0.70710678 + 0.5;
 	shore = mix(vec4(1.0), vec4(tile_uv, 1.0 - tile_uv), COLOR);
 	style = INSTANCE_CUSTOM;
-	course_cell = ivec2(round(MODEL_MATRIX[3].xz / 0.70710678));
+	course_cell = ivec2(round(MODEL_MATRIX[3].xz / 0.70710678)) - course_origin;
 	atlas_columns = max(1, textureSize(water_tiles, 0).x / max(1, face_size));
 	right = INV_VIEW_MATRIX[0].xz;
 	vec2 toward = vec2(-right.y, right.x);

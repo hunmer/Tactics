@@ -572,7 +572,74 @@ func _check_sky(battle: Node) -> void:
 			"日出后所有投影跟上当前云层")
 
 
+func _check_streaming(camera: Camera3D) -> void:
+	const Stream = preload("res://scripts/iso/battlefield_stream.gd")
+	var map := []
+	var layout := preload("res://scripts/core/block_layout.gd").create(224, 224)
+	for y in 224:
+		var row := []
+		row.resize(224)
+		row.fill(&"plain")
+		if y == 83:
+			row.fill(&"water")
+			for x in 88:
+				layout.cells[y * 224 + x].z = 2
+		map.append(row)
+	map[84][88] = &"forest"
+	var renderer := BattlefieldRenderer.new()
+	root.add_child(renderer)
+	camera.focus_position = Field.Iso.grid_to_world(Vector2i(84, 83))
+	var stream := Stream.new({"width": 224, "height": 224}, UserAssetVisualAdapter.new(), camera)
+	renderer.stream = stream
+	renderer.set_custom_props([{"x": 88, "y": 84, "texture": "res://tiles/trees/broadleaf_tree.png"}])
+	renderer.set_block_layout(layout)
+	renderer.enable_environment()
+	renderer.setup(GridSystem.new(224, 224, map))
+	var field: Field = renderer.atmosphere
+	field.set_weather("snow")
+	field.advance(1.0)
+	var center := Vector2i(10, 10)
+	var region: Field.Region = field._regions[center]
+	var water: Node = region.layers.Glints
+	var weather: Node = region.layers.Weather
+	var lookup: Texture2D = water.material_override.get_shader_parameter("bank_sources")
+	var mask := field._snow_mask
+	check(region.water.size() == 8 and region.layers.Falls.multimesh.instance_count == 1
+		and not field._regions[center + Vector2i.RIGHT].layers.has("Falls"), "块边水帘仅在高侧生成一次")
+	check(region.layers.Cliffs.multimesh.instance_count == 16, "只在河道两侧生成岩壁")
+	check(region.reflections._sources.get_pixel(7 * Field.Reflections.STRIDE + 2, 0).a > 0.0,
+		"相邻块树木可投影")
+	camera.focus_position = Field.Iso.grid_to_world(Vector2i(100, 83))
+	stream.advance(renderer)
+	var added: Field.Region = field._regions[Vector2i(12, 10)]
+	check(added.layers.Weather.material_override == weather.material_override
+		and added.layers.Weather.material_override.get_shader_parameter("fall_time") == field._fall_time,
+		"新增区块立即沿用当前雪势和降水相位")
+	check(field._snow_mask == mask and field._snow_image.get_pixel(100, 84).r == 1.0, "移动只补新格积雪")
+	check(field._regions[center].layers.Glints == water and field._regions[center].layers.Weather == weather
+		and water.material_override.get_shader_parameter("bank_sources") == lookup, "保留区块复用水面、降水和倒影")
+	renderer.set_custom_props([])
+	renderer.refresh_cell(88, 84, false)
+	stream.advance(renderer)
+	check(region.layers.Glints == water and region.reflections._sources.get_pixel(7 * Field.Reflections.STRIDE + 2, 0).a == 0.0,
+		"树木移除只刷新相邻水块倒影")
+	camera.focus_position = Field.Iso.grid_to_world(Vector2i(202, 203))
+	for i in 16:
+		stream.advance(renderer)
+	check(not is_instance_valid(weather) and not is_instance_valid(water) and not field._regions.has(center)
+		and not field._drop_indices.has(Vector2i(84, 84)) and field._snow_image.get_pixel(84, 84).r == 0.0,
+		"远离后回收水面、降水、积雪和格索引")
+	check(field._regions.size() == stream._loaded.size(), "环境区块跟随地形回收")
+	renderer.free()
+
+
 func _run() -> void:
+	var fps := root.get_node("FpsDisplay")
+	fps._since = Time.get_ticks_usec() - 300000
+	fps._process(0.0)
+	var label: Label = fps._label
+	check(label.anchor_right == 1.0 and label.anchor_top == 0.0 and label.mouse_filter == Control.MOUSE_FILTER_IGNORE
+		and label.text.trim_suffix(" FPS").is_valid_int(), "右上角显示实时 FPS 且不拦截鼠标")
 	check(Field.choose_landscape({&"sand": 4}, 12, "") == "desert", "沙海阈值")
 	check(Field.choose_landscape({&"snow": 6, &"sand": 4}, 12, "") == "alpine", "雪地优先")
 	check(Field.choose_landscape({&"wall": 1, &"village": 1}, 10, "") == "town", "城镇地形合计")
@@ -767,6 +834,7 @@ func _run() -> void:
 	_check_water_tiles(renderer)
 	_check_falls(renderer)
 	renderer.free()
+	_check_streaming(camera)
 	camera.free()
 	field.free()
 	var demo: Node = load("res://tests/LuminaGlade.tscn").instantiate()

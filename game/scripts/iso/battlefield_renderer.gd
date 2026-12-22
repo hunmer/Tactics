@@ -138,6 +138,12 @@ func _ready() -> void:
 	if _active_camera() != null:
 		_ensure_terrain_3d()
 
+
+func _exit_tree() -> void:
+	if stream != null:
+		stream.shutdown()
+
+
 ## 中立居民在建筑旁漫步时不触发淡化。
 func _process(delta: float) -> void:
 	if stream != null and grid != null and _terrain_3d != null:
@@ -239,6 +245,9 @@ func setup(p_grid: GridSystem) -> void:
 		return
 	if stream != null:
 		_ensure_terrain_3d()
+		_asset_overrides.clear()
+		stair_profiles.clear()
+		_terrain_3d.cull_buried = true
 		stream.start(self)
 	else:
 		for y in range(grid.height):
@@ -275,6 +284,8 @@ func _refresh_cells(affected: Dictionary, refresh_environment := true) -> void:
 			if _model_origins.has(cell):
 				affected[_model_origins[cell]] = true
 	for cell: Vector2i in affected:
+		if stream != null and not _columns.has(cell):
+			continue
 		if _columns.has(cell):
 			var old: Variant = _columns[cell]
 			_columns.erase(cell)
@@ -287,7 +298,11 @@ func _refresh_cells(affected: Dictionary, refresh_environment := true) -> void:
 	if _terrain_3d != null:
 		_terrain_3d.flush()
 		if refresh_environment and atmosphere != null:
-			atmosphere.populate(self)
+			if stream == null:
+				atmosphere.populate(self)
+			else:
+				for cell: Vector2i in affected:
+					stream.invalidate_surface(cell)
 
 
 ## 批量设置自定义植物覆盖（setup 前调用即可生效；setup 后需 rebuild_all）。
@@ -525,6 +540,38 @@ func _append_building_visuals(entries: Array) -> void:
 		_terrain_3d.set_building_ground(_building_ground)
 	if previous_size != _interior_cells.size():
 		_interior_dirty = true
+
+
+func _remove_stream_buildings(expired: Dictionary) -> void:
+	var previous_size := _interior_cells.size()
+	_building_ground = _building_ground.duplicate()
+	for i in range(_building_visuals.size() - 1, -1, -1):
+		var entry: Dictionary = _building_visuals[i]
+		if not expired.has(entry.instance_id):
+			continue
+		_building_visuals.remove_at(i)
+		var origin: Vector2i = entry.cell
+		_buildings_by_origin[origin].erase(entry)
+		if _buildings_by_origin[origin].is_empty():
+			_buildings_by_origin.erase(origin)
+		_building_models.remove(entry.instance_id)
+		_mark_interior_cells(origin, entry, true)
+		_interior_revealed.erase(entry.instance_id)
+		var placement := {"asset_id": entry.asset_id, "x": origin.x, "y": origin.y,
+			"rotation": entry.rotation, "scale": entry.scale}
+		for cell in BuildingLayout.occupied_cells(placement, {entry.asset_id: {"render": entry.visual}}):
+			_building_ground.erase(cell)
+			_model_origins.erase(cell)
+	if previous_size != _interior_cells.size():
+		_interior_dirty = true
+	_terrain_3d.set_building_ground(_building_ground)
+
+
+func _release_column(cell: Vector2i) -> void:
+	_columns.erase(cell)
+	_asset_overrides.erase(cell)
+	stair_profiles.erase(cell)
+	_terrain_3d.remove_cell(cell)
 
 
 ## 四向相机象限：按相机与建筑旋转差选择精灵帧。
@@ -785,6 +832,9 @@ func _stair_profile(cell: Vector2i) -> Dictionary:
 
 func _stair_edge(high: Vector2i, low: Vector2i, axis: Vector2i) -> bool:
 	var tile: Dictionary = _asset_overrides.get(high, {}).get("tile", {})
+	if stream != null and tile.is_empty() and not _columns.has(high):
+		# 跨块石阶只查询相邻高格，不为已回收的区块保留覆盖记录。
+		tile = stream.tile_at(high)
 	return STAIR_AXES.get(tile.get("asset_id", "")) == axis and not tile.get("missing", false) \
 		and _in_bounds(high) and _in_bounds(low) and cell_z(high) == cell_z(low) + 1 \
 		and not BlockLayoutScript.is_empty_cell(_block_layout, low, grid.width)
@@ -946,6 +996,12 @@ func _append_water_column(cell: Vector2i, blocks: Array[Dictionary]) -> void:
 	blocks.append(surface)
 
 
+func _has_foundation(cell: Vector2i) -> bool:
+	if not is_finite(_model_surface(cell, true)):
+		return false
+	return not has_explicit_block_layout() or _tile_type(cell.x, cell.y) != &"water" or not stream.tile_at(cell).is_empty()
+
+
 func _mark_shore(surface: Dictionary, cell: Vector2i) -> void:
 	var shore := 0
 	if _neighbor_is_land(cell.x - 1, cell.y, false):
@@ -1082,7 +1138,7 @@ func _asset_block_for(cell: Vector2i, visual: Dictionary, top_aligned := false) 
 	return block
 
 
-func _mark_interior_cells(origin: Vector2i, entry: Dictionary) -> void:
+func _mark_interior_cells(origin: Vector2i, entry: Dictionary, remove := false) -> void:
 	var visual: Dictionary = entry.get("visual", {})
 	if not bool(visual.get("interior", {}).get("enabled", false)):
 		return
@@ -1092,7 +1148,15 @@ func _mark_interior_cells(origin: Vector2i, entry: Dictionary) -> void:
 		size = Vector2i(size.y, size.x)
 	for y in size.y:
 		for x in size.x:
-			_interior_cells[origin + Vector2i(x, y)] = true
+			var cell := origin + Vector2i(x, y)
+			if stream != null and _columns.has(cell):
+				stream.invalidate_surface(cell)
+			if remove:
+				_interior_cells.erase(cell)
+			else:
+				_interior_cells[cell] = true
+				if stream != null and cell != origin and _columns.has(cell):
+					_build_column(cell)
 
 
 func _inside_enterable_house(cell: Vector2i) -> bool:

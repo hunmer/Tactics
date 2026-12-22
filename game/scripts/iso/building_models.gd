@@ -106,12 +106,15 @@ func advance(delta: float, camera: Camera3D, targets: Array[Sprite3D], atmospher
 func update(parent: Node3D, entry: Dictionary, origin: Vector2i, surface: Callable) -> bool:
 	if _place(parent, entry, origin, surface):
 		return true
-	var id := String(entry.get("instance_id", ""))
+	remove(String(entry.get("instance_id", "")))
+	return false
+
+
+func remove(id: String) -> void:
 	if instances.has(id):
 		instances[id].free()
 		_views.erase(id)
 		instances.erase(id)
-	return false
 
 
 func _place(parent: Node3D, entry: Dictionary, origin: Vector2i, surface: Callable) -> bool:

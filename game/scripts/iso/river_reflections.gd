@@ -27,22 +27,58 @@ func _thumbnail(texture: Texture2D) -> Image:
 	return frame
 
 
-## 每格只保留最近的四个候选，避免密林中为每个水格收集和排序整片树木。
-static func _collect(renderer: Node, water: Array[Vector3]) -> Dictionary:
-	var terrain: Node = renderer._terrain_3d
+## 用实际立绘中心和倒影半径索引，跨块建筑的原点可能远离河岸。
+class BankIndex:
+	var buckets := {}
+	var _by_cell := {}
+	var changed := {}
+	var dirty := {}
+
+	func flush(renderer: Node, side: int) -> void:
+		for cell: Vector2i in changed:
+			var next := {}
+			for prop: Dictionary in renderer._terrain_3d.get_prop_block_occlusion_data(cell):
+				if not prop.building and not renderer.atmosphere.canopies.has(prop.texture):
+					continue
+				var center: Vector3 = prop.center - prop.get("depth_offset", Vector3.ZERO)
+				var size: Vector2 = prop.size_px * prop.display_scale / Iso.TILE_PIXELS
+				var origin := Iso.world_to_grid(center)
+				var reach := clampi(ceili(size.y * 2.0 / Iso.GRID_STEP), 2, 9)
+				var item := {center = center, size = size, origin = origin, reach = reach, texture = prop.texture}
+				var lo := (origin - Vector2i.ONE * reach) / side
+				var hi := (origin + Vector2i.ONE * reach) / side
+				for y in range(lo.y, hi.y + 1):
+					for x in range(lo.x, hi.x + 1):
+						next.get_or_add(Vector2i(x, y), []).append(item)
+			# 地形批次重建也会重挂未变化的树木，等整批提交后再比较。
+			var old: Dictionary = _by_cell.get(cell, {})
+			if next == old:
+				continue
+			for chunk in old:
+				buckets[chunk].erase(cell)
+				if buckets[chunk].is_empty():
+					buckets.erase(chunk)
+				dirty[chunk] = true
+			_by_cell.erase(cell)
+			if not next.is_empty():
+				_by_cell[cell] = next
+				for chunk in next:
+					buckets.get_or_add(chunk, {})[cell] = next[chunk]
+					dirty[chunk] = true
+		changed.clear()
+
+
+## 每格只保留最近的四个候选。
+static func _collect(water: Array[Vector3], bounds: Rect2i, sources: Dictionary) -> Dictionary:
 	var nearby := {}
 	for point in water:
 		nearby[Iso.world_to_grid(point)] = []
-	for cell in terrain.get_prop_cells():
-		for prop: Dictionary in terrain.get_prop_block_occlusion_data(cell):
-			if not prop.building and not renderer.atmosphere.canopies.has(prop.texture):
-				continue
-			var center: Vector3 = prop.center - prop.get("depth_offset", Vector3.ZERO)
-			var size: Vector2 = prop.size_px * prop.display_scale / Iso.TILE_PIXELS
-			var origin := Iso.world_to_grid(center)
-			var reach := clampi(ceili(size.y * 2.0 / Iso.GRID_STEP), 2, 9)
-			for y in range(origin.y - reach, origin.y + reach + 1):
-				for x in range(origin.x - reach, origin.x + reach + 1):
+	for cell in sources:
+		for prop: Dictionary in sources[cell]:
+			var origin: Vector2i = prop.origin
+			var reach: int = prop.reach
+			for y in range(maxi(bounds.position.y, origin.y - reach), mini(bounds.end.y, origin.y + reach + 1)):
+				for x in range(maxi(bounds.position.x, origin.x - reach), mini(bounds.end.x, origin.x + reach + 1)):
 					var tile := Vector2i(x, y)
 					if not nearby.has(tile):
 						continue
@@ -54,15 +90,15 @@ static func _collect(renderer: Node, water: Array[Vector3]) -> Dictionary:
 					while index > 0 and list[index - 1].distance > distance:
 						index -= 1
 					if index < SLOTS:
-						list.insert(index, {center = center, size = size, texture = prop.texture, distance = distance})
+						list.insert(index, {center = prop.center, size = prop.size, texture = prop.texture, distance = distance})
 						if list.size() > SLOTS:
 							list.pop_back()
 	return nearby
 
 
 ## 按 Glints 的实例顺序紧凑排列。前两个像素是火光，其后每两像素对应一张立绘。
-func bind(renderer: Node, water: Array[Vector3], material: ShaderMaterial) -> void:
-	var nearby := _collect(renderer, water)
+func bind(renderer: Node, water: Array[Vector3], material: ShaderMaterial, bounds: Rect2i, sources: Dictionary) -> void:
+	var nearby := _collect(water, bounds, sources)
 	_sources = Image.create(mini(ROW, water.size()) * STRIDE, ceili(float(water.size()) / ROW), false, Image.FORMAT_RGBAF)
 	var frames := {}
 	for i in water.size():

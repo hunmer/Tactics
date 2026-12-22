@@ -6,7 +6,7 @@ const SIDES := [Vector2i.LEFT, Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN]
 
 
 static func bake(size: Vector2i, water: Array[Vector3], banks: PackedByteArray, styles: PackedColorArray,
-		falls: Array[Vector2i] = []) -> Image:
+		falls: Array[Vector2i] = [], course_origin := Vector2i.ZERO) -> Image:
 	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBAH)
 	var cells: Array[Vector2i] = []
 	var indices := {}
@@ -83,7 +83,7 @@ static func bake(size: Vector2i, water: Array[Vector3], banks: PackedByteArray, 
 			var depth := minf(1.0, (distance.get(j, 3) + 0.5) / 3.0)
 			var speed := 0.0 if flat and section.size() < 3 else 0.58 + 0.42 * depth
 			velocity = velocity.normalized() * speed
-			image.set_pixelv(cells[j], Color(velocity.x, velocity.y, depth, styles[j].r + 1.0))
+			image.set_pixelv(cells[j] - course_origin, Color(velocity.x, velocity.y, depth, styles[j].r + 1.0))
 	return image
 
 

@@ -33,6 +33,7 @@ func _init() -> void:
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(margin)
 	var page := Ui.vbox(0)
+	page.alignment = BoxContainer.ALIGNMENT_END
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(page)
 	_stage = Control.new()
@@ -152,7 +153,7 @@ func _apply_portraits() -> void:
 	_right.texture = _target_right
 
 
-func _rebuild() -> void:
+func _rebuild_portraits() -> void:
 	var left_value := str(model.get("left_portrait", ""))
 	var right_value := str(model.get("right_portrait", ""))
 	# 自定义立绘：left_texture/right_texture 直接给 Texture2D（工作室对话立绘）；
@@ -171,6 +172,14 @@ func _rebuild() -> void:
 	var single := bool(model.get("fade_portraits", false))
 	_left.modulate.a = 1.0 if single or active == "left" else 0.42
 	_right.modulate.a = 1.0 if single or active == "right" else 0.42
+
+
+func _rebuild() -> void:
+	var battle_mode := bool(model.get("battle_mode", false))
+	_stage.visible = not battle_mode
+	_title.visible = not battle_mode
+	if not battle_mode:
+		_rebuild_portraits()
 	_title.text = str(model.get("chapter_title", "剧情"))
 	var speaker := str(model.get("speaker", "未知"))
 	var speaker_title := str(model.get("speaker_title", ""))
@@ -180,12 +189,13 @@ func _rebuild() -> void:
 		_heading.add_theme_color_override("font_color", color)
 	else:
 		_heading.remove_theme_color_override("font_color")
-	_back.visible = bool(model.get("show_back", true))
+	_back.visible = not battle_mode and bool(model.get("show_back", true))
 	_text.text = str(model.get("text", model.get("placeholder_notice", "对话数据未接入")))
 	set_text_reveal(int(model.get("visible_characters", -1)))
 	_text_scroll.scroll_vertical = 0
 	_hint.text = str(model.get("hint", ""))
 	_advance.text = str(model.get("advance_text", "继续"))
+	_skip.text = "退出对话" if battle_mode else "跳过"
 	_skip.visible = bool(model.get("show_skip", true))
 	_skip.disabled = not bool(model.get("can_skip", false))
 	var choices: Array = model.get("choices", [])

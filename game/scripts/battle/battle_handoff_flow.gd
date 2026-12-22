@@ -3,6 +3,7 @@ extends RefCounted
 
 const DELAY := 0.35
 const FOCUS_DURATION := 0.38
+const CURSOR_DURATION := 0.12
 
 var _handoff: Tween
 var _focus: Tween
@@ -57,6 +58,10 @@ func _has_legal_move(grid: GridSystem, unit: Dictionary) -> bool:
 func focus(owner: Node, board: IsoBoard, sprite: UnitSprite3D) -> void:
 	if not is_instance_valid(sprite):
 		return
+	focus_position(owner, board, sprite.global_position, FOCUS_DURATION, Tween.EASE_IN_OUT)
+
+
+func focus_position(owner: Node, board: IsoBoard, target: Vector3, duration: float, easing: Tween.EaseType) -> void:
 	stop_focus()
-	_focus = owner.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_focus.tween_property(board.camera, "focus_position", sprite.global_position, FOCUS_DURATION)
+	_focus = owner.create_tween().set_trans(Tween.TRANS_SINE).set_ease(easing)
+	_focus.tween_property(board.camera, "focus_position", target, duration)

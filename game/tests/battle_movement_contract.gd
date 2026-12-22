@@ -285,10 +285,21 @@ func _run_b2() -> void:
 		"预览第一次 Esc 应回到行动菜单并保留移动")
 	battle._input(cancel)
 	_expect(player.position == Vector2i.ZERO, "行动菜单 Esc 应撤回初始位置")
-	# 悬停 / 固定 / 全体危险层可以与玩家移动范围共存。
+	# 只有主动选中、固定或全体显示才开启危险层。
 	battle._hovered_enemy = enemy
 	battle._refresh_enemy_danger()
-	_expect(not battle.range_overlay._danger_markers.is_empty(), "悬停敌人未显示危险范围")
+	_expect(battle.range_overlay._danger_markers.is_empty(), "悬停敌人不应显示危险范围")
+	battle._on_cancel()
+	battle._on_tile_click(enemy.position.x, enemy.position.y)
+	battle._refresh_pointer_hover(Vector2(-100, -100))
+	_expect(not battle.range_overlay._danger_markers.is_empty(), "选中敌人应显示危险范围")
+	_expect(battle._unit_sprites[enemy.id].show_profession_icon and not sprite.show_profession_icon,
+		"只显示选中敌人的职业")
+	battle._on_cancel()
+	battle._refresh_pointer_hover(Vector2(-100, -100))
+	_expect(battle.range_overlay._danger_markers.is_empty(), "取消选择应清除危险范围")
+	battle._select_unit(player)
+	battle._hovered_enemy = enemy
 	battle._toggle_enemy_danger()
 	battle._hovered_enemy = {}
 	battle._refresh_enemy_danger()
@@ -360,20 +371,23 @@ func _run_b2() -> void:
 	_expect(root.gui_get_focus_owner().name == "PlanWeapon_steelSword", "下键选中钢剑")
 	_menu_key(KEY_ENTER)
 	var target_name := "AttackTarget_%s" % enemy.id
-	menu.find_child(target_name, true, false).pressed.emit()
+	var first_target := menu.find_child(target_name, true, false) as Button
+	_expect(root.gui_get_focus_owner() == first_target, "目标列表默认选中第一名角色")
+	var idle := first_target.find_child("IdleSprite", true, false) as AnimatedSprite2D
+	_expect(idle != null and idle.is_playing(), "目标行应播放角色待机动画")
 	var armed: Dictionary = ui.get_srpg_forecast()
 	_expect(armed.kind == "skill" and armed.attacker.weapon == "钢剑" and armed.defender.damage > -SkillSystem.preview(player, enemy, &"smite").hp_delta, "钢剑应增强重击预测")
 	_expect(not player.has("equipment") and player.mp == 10 and not player.hasActed, "试装不能修改单位")
 	battle._input(cancel)
 	_expect(not ui.has_attack_plan() and player.mp == 10 and attacks[0] == 0 and player.weaponBag[1].uses == 2, "取消进攻不能扣费")
-	menu.find_child(target_name, true, false).pressed.emit()
+	menu.find_child("PlanWeapon_steelSword", true, false).pressed.emit()
 	var finished := [0]
 	var finish_action: Callable = ui.on_finish_player_action
 	ui.on_finish_player_action = func(_unit, _label): finished[0] += 1
 	ui.on_resolve_skill = func(caster, targets, id):
 		_expect(WeaponData.unit_weapon(caster).id == &"steelSword" and id == &"smite", "结算应采用钢剑和重击")
 		SkillSystem.execute(caster, [targets[0].duplicate(true)], id)
-	var strike := menu.find_child("PlanConfirm", true, false) as Button
+	var strike := menu.find_child(target_name, true, false) as Button
 	strike.pressed.emit()
 	strike.pressed.emit()
 	_expect(finished[0] == 1 and player.mp == 6 and not player.has("equipment"), "战技仅扣费一次并恢复装备")
@@ -387,9 +401,8 @@ func _run_b2() -> void:
 	attack.mouse_entered.emit()
 	_expect(attacks[0] == 0 and ui.get_srpg_forecast().defender.id == String(enemy.id), "悬停仅显示预测")
 	attack.mouse_exited.emit()
-	_expect(ui.get_srpg_forecast().is_empty(), "移开目标清空预测")
-	attack.pressed.emit()
-	menu.find_child("PlanConfirm", true, false).pressed.emit()
+	_expect(not ui.get_srpg_forecast().is_empty(), "移开鼠标保留当前选中目标的预测")
+	_menu_key(KEY_ENTER)
 	_expect(attacks[0] == 1 and ui.get_srpg_forecast().is_empty() and not ui.has_open_menu(), "确认后应提交一次攻击并关闭菜单、预测")
 	# 敌人占据 (2,0)，从 (1,0) 到 (3,0) 必须向下绕行，最后向上落位。
 	player.hasMoved = false

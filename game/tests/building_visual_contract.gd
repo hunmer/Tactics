@@ -356,12 +356,37 @@ func _test_large_map_stream(adapter: RefCounted, tower: Dictionary) -> void:
 	_expect(not grid.can_stand(3, 4) and renderer.cell_blocks_snapshot(far_cell).is_empty()
 		and renderer.building_visuals_snapshot().size() == 1, "远处建筑尚未加载，碰撞已生效")
 	renderer.stream.advance(renderer)
+	# 清空素材缓存，强制下一次跳转走后台解码。地形和碰撞不等贴图。
+	adapter.clear_cache()
 	camera.focus_position = IsoProjection.grid_to_world(far_cell)
 	renderer.stream.advance(renderer)
-	_expect(_building_block(renderer, far_cell).get("building_instance_id") == "far",
-		"镜头跳转后下一批优先加载新焦点建筑")
+	_expect(not renderer.cell_blocks_snapshot(far_cell).is_empty() and renderer.stream._jobs.size() == 1
+		and _building_block(renderer, far_cell).is_empty(), "冷启动只提交解码任务，优先显示焦点地形")
+	var deadline := Time.get_ticks_msec() + 5000
+	while (not renderer.stream._jobs.is_empty() or not renderer.stream._retire.is_empty()) and Time.get_ticks_msec() < deadline:
+		renderer.stream.advance(renderer)
+		OS.delay_msec(1)
+	var far_block := _building_block(renderer, far_cell)
+	_expect(far_block.get("building_instance_id") == "far" and far_block.texture.get_width() == 512,
+		"后台解码原图后补齐新焦点建筑")
+	_expect(renderer.cell_blocks_snapshot(hero).is_empty() and not renderer._terrain_3d.has_cell(Vector2i(175, 200))
+		and not renderer._building_ground.has(Vector2i(176, 200)) and not grid.can_stand(176, 200),
+		"移出缓存区释放地形、跨块原点和地基，碰撞仍生效")
+	_expect(renderer._terrain_3d.cell_count() == renderer.column_count()
+		and renderer._terrain_3d.chunk_count() <= renderer.stream._loaded.size() * 16 + 1,
+		"空的 3D 分块随地形释放")
 	camera.focus_position = IsoProjection.grid_to_world(hero)
+	for i in 40:
+		renderer.stream.advance(renderer)
+		if renderer.stream._retire.is_empty() and not _building_block(renderer, Vector2i(175, 200)).is_empty():
+			break
+	_expect(_building_block(renderer, Vector2i(175, 200)).get("building_instance_id") == "near"
+		and renderer.building_visuals_snapshot().size() == 1 and not renderer._terrain_3d.has_cell(far_cell),
+		"折返恢复跨块建筑，远处建筑已释放且没有重复实例")
+	adapter.clear_cache()
+	camera.focus_position = IsoProjection.grid_to_world(far_cell)
 	renderer.stream.advance(renderer)
-	_expect(renderer.building_visuals_snapshot().size() == 2, "返回出生点不会重复添加建筑")
+	var stream = renderer.stream
 	renderer.free()
+	_expect(stream._jobs.is_empty(), "解码期间退出场景收回全部后台任务")
 	camera.free()

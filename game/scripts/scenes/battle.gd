@@ -144,7 +144,13 @@ var _level_up: LevelUpPresentationScript = null
 # 状态机
 enum Mode { IDLE, UNIT_SELECTED, MOVING, MENU, ENEMY_TURN, ANIMATING }
 const HandoffFlow := preload("res://scripts/battle/battle_handoff_flow.gd")
-var mode: int = Mode.IDLE
+## 敌方及已行动单位只供查看，不进入我方移动和攻击流程。
+var _inspected_unit: Dictionary = {}
+var mode: int = Mode.IDLE:
+	set(value):
+		mode = value
+		if mode != Mode.IDLE and not _inspected_unit.is_empty():
+			_inspected_unit = {}
 var selected_unit: Dictionary = {}
 var _handoff := HandoffFlow.new()
 var current_move_range: Dictionary = {}   # { "x,y" -> cost }
@@ -1025,6 +1031,7 @@ func _inject_turn_director_callables() -> void:
 
 
 func _clear_selection() -> void:
+	_inspected_unit = {}
 	selected_unit = {}
 
 
@@ -1889,7 +1896,7 @@ func _refresh_pointer_hover(mouse: Vector2) -> void:
 	# hover 离开 / 取消（close_preview 清 pair）/ 技能切换 / 模式变化在此统一兜底清理。
 	var engage_defender: Dictionary = {}
 	var preview_pair: Dictionary = battle_ui.preview_engagement_pair()
-	var selected_id: StringName = selected_unit.get(&"id", &"")
+	var selected_id: StringName = _inspected_unit.get(&"id", selected_unit.get(&"id", &""))
 	for raw_sprite in _unit_sprites.values():
 		var sprite := raw_sprite as UnitSprite3D
 		if not is_instance_valid(sprite):
@@ -1906,6 +1913,7 @@ func _refresh_pointer_hover(mouse: Vector2) -> void:
 			if can_engage:
 				engage_defender = sprite.unit
 		var is_selected: bool = sprite.unit.id == selected_id
+		sprite.show_profession_icon = is_selected
 		sprite.set_hovered(is_selected or sprite == candidate, attack_target and not is_selected)
 	if engage_defender.is_empty() and not preview_pair.is_empty():
 		engage_defender = preview_pair.get(&"defender", {})
@@ -2032,7 +2040,8 @@ func _on_tile_click_at_screen(screen_pos: Vector2) -> void:
 		if sprite != null:
 			battle_ui.select_skill_target(sprite.unit.id)
 			return
-	var cell := _pick_battle_cell(screen_pos)
+	var clicked := _unit_sprite_at_screen(screen_pos) if mode == Mode.IDLE else null
+	var cell: Vector2i = clicked.unit.position if clicked != null else _pick_battle_cell(screen_pos)
 	if cell.x < 0 or cell.x >= grid.width or cell.y < 0 or cell.y >= grid.height:
 		return
 	if picking_skill_target:
@@ -2052,10 +2061,14 @@ func _move_cursor(dx: int, dy: int) -> void:
 		return
 	var target := cursor_pos + _camera_relative_direction(Vector2i(dx, dy))
 	target = target.clamp(Vector2i.ZERO, Vector2i(grid.width - 1, grid.height - 1))
-	if battle_ui.is_picking_area():
-		battle_ui.aim_area(target)
+	var aiming := battle_ui.is_picking_area()
+	if not aiming and battle_ui.has_open_menu():
 		return
-	if battle_ui.has_open_menu():
+	if target != cursor_pos:
+		var focus := IsoProjection.grid_to_world(target, renderer.unit_level(target.x, target.y))
+		_handoff.focus_position(self, board, focus, HandoffFlow.CURSOR_DURATION, Tween.EASE_OUT)
+	if aiming:
+		battle_ui.aim_area(target)
 		return
 	cursor_pos = target
 	cursor_visible = true
@@ -2111,6 +2124,8 @@ func _on_cancel() -> void:
 		# 移动完成后的菜单：ESC = 取消移动，把单位送回原位并重新选中。
 		_cancel_move()
 		return
+	if mode == Mode.IDLE:
+		_inspected_unit = {}
 	if mode == Mode.UNIT_SELECTED:
 		_clear_range_highlight()
 		selected_unit = {}
@@ -2146,6 +2161,8 @@ func _on_tile_click(x: int, y: int) -> void:
 	if mode == Mode.IDLE:
 		if not u.is_empty() and u.faction == &"player" and not u.hasActed:
 			_select_unit(u)
+		else:
+			_inspected_unit = u
 	elif mode == Mode.UNIT_SELECTED and not selected_unit.is_empty():
 		var key := "%d,%d" % [x, y]
 		# 原地点击当前角色：不移动，直接弹行动菜单（攻击/技能/物品/等待无需先移动）。
@@ -2170,6 +2187,8 @@ func _on_tile_click(x: int, y: int) -> void:
 			_select_unit(u)
 		else:
 			_on_cancel()
+			if mode == Mode.IDLE:
+				_inspected_unit = u
 
 
 # ============================================================
@@ -2356,8 +2375,11 @@ func _toggle_all_enemy_danger() -> void:
 
 
 func _refresh_enemy_danger() -> void:
+	var inspected_id: StringName = &""
+	if _inspected_unit.get(&"faction", &"player") != &"player":
+		inspected_id = _inspected_unit.id
 	# 没有要显示的危险范围时，避免每帧把全部单位的属性和武器转成字符串。
-	if not _show_all_enemy_danger and _pinned_enemy_ids.is_empty() and _hovered_enemy.is_empty():
+	if not _show_all_enemy_danger and _pinned_enemy_ids.is_empty() and inspected_id == &"":
 		if not _danger_signature.is_empty():
 			_danger_signature = ""
 			range_overlay.clear_danger_tiles()
@@ -2370,7 +2392,7 @@ func _refresh_enemy_danger() -> void:
 		signature_parts.append(str([unit.get(&"id"), unit.get(&"position"), unit.get(&"isDead"), unit.get(&"stats"), unit.get(&"weapon"), unit.get(&"attackRange")]))
 	for enemy: Dictionary in enemies:
 		var id: StringName = enemy.get(&"id", &"")
-		if _show_all_enemy_danger or _pinned_enemy_ids.has(id) or id == _hovered_enemy.get(&"id", &""):
+		if _show_all_enemy_danger or _pinned_enemy_ids.has(id) or id == inspected_id:
 			shown.append(enemy)
 			signature_parts.append("显示:" + String(id))
 	var signature: String = "|".join(signature_parts)
@@ -2688,6 +2710,7 @@ func _rewind_player_action(index: int) -> void:
 
 ## 快照回写后的状态机复位（battle_history_flow 回调）：回退后回到空闲态，玩家重新选择。
 func _reset_state_after_rewind() -> void:
+	_inspected_unit = {}
 	if _cheats != null:
 		_cheats.cancel_teleport()
 		_cheats.sync_units()

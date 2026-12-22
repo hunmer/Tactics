@@ -588,5 +588,22 @@ func _group_resident_idle() -> void:
 		fighter.set_pose(CharacterSheet.POSE_HURT, facing)
 		_expect(fighter.portrait.flip_h == (facing == Vector3.LEFT), "舞台八向角色受击朝向 %s" % facing)
 	fighter.free()
+	# 样章六列战斗图集，第 0 帧受击与第 84 帧待机均朝左。
+	descriptor.sha256 = _write_blob(_sheet_png(64, 64 * 23, 6))
+	descriptor.width = 384
+	descriptor.height = 64 * 23
+	actions.idle_left = {"frames": [84, 85], "fps": 5}
+	fighter = UnitSprite3D.new()
+	root.add_child(fighter)
+	fighter.set_studio_frame(StudioUnitVisual.resolve_frame(TMP, descriptor))
+	fighter.setup_stage(_make_unit(), board.camera)
+	for facing: Vector3 in [Vector3.LEFT, Vector3.RIGHT]:
+		fighter.set_pose(CharacterSheet.POSE_HURT, facing)
+		_expect(fighter.portrait.flip_h == (facing == Vector3.RIGHT), "六列图集受击朝向 %s" % facing)
+		fighter.set_pose(CharacterSheet.POSE_IDLE)
+		for elapsed: float in [0.0, 0.21]:
+			fighter._process(elapsed)
+			_expect(fighter.portrait.flip_h == (facing == Vector3.RIGHT), "受击后待机朝向 %s" % facing)
+	fighter.free()
 	board.camera.free()
 	board.free()

@@ -30,6 +30,7 @@ class TerrainChunk extends Node3D:
 	var ground_count := 0
 
 
+var cull_buried := false
 var _cells: Dictionary = {}
 var _building_ground: Dictionary = {}
 var _building_frame_bounds := {}
@@ -95,6 +96,7 @@ func set_cell(cell: Vector2i, blocks: Array, stand_level: float = 0.0) -> void:
 		"blocks": blocks.duplicate(true),
 		"stand_level": stand_level,
 		"surface_level": top,
+		"solid": cull_buried and not blocks.is_empty() and blocks[0].get("terrain_override_faces", false) and blocks[0].level == 0,
 	}
 	_mark_surface_dirty(cell, previous_top)
 
@@ -503,17 +505,27 @@ func _is_prop(block: Dictionary) -> bool:
 	return block.has("flora_species_id") or StringName(block.get("occluder_class", &"")) == &"prop"
 
 
+func _chunk_has_cells(origin: Vector2i) -> bool:
+	for y in CHUNK_SIZE:
+		for x in CHUNK_SIZE:
+			if _cells.has(origin + Vector2i(x, y)):
+				return true
+	return false
+
+
 func _rebuild_chunk(chunk_coord: Vector2i) -> void:
 	if _chunks.has(chunk_coord):
 		var previous: Node3D = _chunks[chunk_coord]
 		_chunks.erase(chunk_coord)
 		previous.free()
+	var min_cell := chunk_coord * CHUNK_SIZE
+	if not _chunk_has_cells(min_cell):
+		return
 	var chunk := TerrainChunk.new()
 	chunk.name = "Chunk_%d_%d" % [chunk_coord.x, chunk_coord.y]
 	add_child(chunk)
 	_chunks[chunk_coord] = chunk
 	var groups: Dictionary = {}
-	var min_cell := chunk_coord * CHUNK_SIZE
 	for y in range(min_cell.y, min_cell.y + CHUNK_SIZE):
 		for x in range(min_cell.x, min_cell.x + CHUNK_SIZE):
 			var cell := Vector2i(x, y)
@@ -539,9 +551,21 @@ func _rebuild_chunk(chunk_coord: Vector2i) -> void:
 				var next_direction: Vector2i = TOP_EDGE_NEIGHBORS[(edge + 1) % 4]
 				side_levels.append(_visible_surface_level(cell + direction))
 				corner_levels.append(_visible_surface_level(cell + direction + next_direction))
+			# 自定义地形为连续实心柱。只省略被四周实心柱包住的层，保留台阶与外露侧壁。
+			var solid_top := -INF
+			var buried := -INF
+			if _cells[cell].solid:
+				solid_top = _visible_surface_level(cell)
+				buried = solid_top
+				for edge in TOP_EDGE_NEIGHBORS.size():
+					var side: Vector2i = cell + TOP_EDGE_NEIGHBORS[edge]
+					if not _cells.get(side, {}).get("solid", false):
+						buried = -INF
+						break
+					buried = minf(buried, side_levels[edge])
 			for block: Dictionary in blocks:
-				if not _is_prop(block):
-					_append_block(groups, cell, block, side_levels, corner_levels)
+				if not _is_prop(block) and float(block.get("level", 0)) >= buried:
+					_append_block(groups, cell, block, side_levels, corner_levels, solid_top)
 	for group_value in groups.values():
 		_commit_mesh_group(chunk, group_value)
 	chunk.ground_count = chunk.get_child_count()
@@ -582,7 +606,7 @@ func _rebuild_chunk_props(chunk: TerrainChunk, min_cell: Vector2i) -> void:
 
 func _append_block(
 	groups: Dictionary, cell: Vector2i, block: Dictionary,
-	side_levels: PackedFloat64Array, corner_levels: PackedFloat64Array
+	side_levels: PackedFloat64Array, corner_levels: PackedFloat64Array, solid_top := -INF
 ) -> void:
 	var texture: Texture2D = block.get("texture")
 	if texture == null:
@@ -637,10 +661,13 @@ func _append_block(
 		return
 	var top_uv: Array = _override_top_uv if override_faces else TOP_UV
 	var edge_tint := tint.darkened(0.64)
-	_add_surface(group, cell, level, top, top_uv, texture, tint)
+	if level >= solid_top:
+		_add_surface(group, cell, level, top, top_uv, texture, tint)
 	if not transparent and level == _visible_surface_level(cell):
 		_add_top_edges(group, side_levels, level, top, top_uv, texture, edge_tint)
 	for edge in TOP_EDGE_NEIGHBORS.size():
+		if solid_top != -INF and side_levels[edge] > level and _cells[cell + TOP_EDGE_NEIGHBORS[edge]].solid:
+			continue
 		var next := (edge + 1) % 4
 		var side := [top[edge], top[next], top[next] + down, top[edge] + down]
 		var uvs: Array = SIDE_UVS[edge]
@@ -1054,6 +1081,8 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 		if not _prop_instances.has(cell):
 			_prop_instances[cell] = []
 		(_prop_instances[cell] as Array).append(entry)
+		if atmosphere != null:
+			atmosphere.banks.changed[cell] = true
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multimesh
 	# 建筑 billboard 已沿视线前移，从该平面投射的太阳阴影会落在地基之外。
@@ -1122,7 +1151,8 @@ func _clear_prop_cell(cell: Vector2i) -> void:
 			if is_instance_valid(sprite):
 				sprite.queue_free()
 		_prop_fades.erase(cell)
-	_prop_instances.erase(cell)
+	if _prop_instances.erase(cell) and atmosphere != null:
+		atmosphere.banks.changed[cell] = true
 
 
 func _clear_all_prop_cells() -> void:
