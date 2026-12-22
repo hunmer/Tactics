@@ -1,0 +1,922 @@
+{
+	"id": "bd5abf7b-3276-49d7-bfda-f772a15a480a",
+	"name": "支线 · 溪畔磨坊村",
+	"revision": 1,
+	"updatedAt": "2026-12-22T17:58:57.785Z",
+	"document": {
+		"id": "sq_millbrook",
+		"name": "支线 · 溪畔磨坊村",
+		"description": "20×16 溪边小村：水车磨坊、砌到一半的井墙、红谷仓与鸡舍。供支线 10、14、17、21、22 复用。",
+		"hosting": false,
+		"victory": {
+			"type": "defend_turns",
+			"turns": 6
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "sq_millbrook_watermill_1",
+				"asset_id": "sq_millbrook_watermill",
+				"x": 1,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_millbrook_stone_bridge_2",
+				"asset_id": "sq_millbrook_stone_bridge",
+				"x": 3,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_millbrook_roofed_well_3",
+				"asset_id": "sq_millbrook_roofed_well",
+				"x": 10,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_millbrook_half_wall_4",
+				"asset_id": "sq_millbrook_half_wall",
+				"x": 10,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_millbrook_half_wall_5",
+				"asset_id": "sq_millbrook_half_wall",
+				"x": 13,
+				"y": 6,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_millbrook_red_barn_6",
+				"asset_id": "sq_millbrook_red_barn",
+				"x": 14,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_millbrook_cedar_cottage_7",
+				"asset_id": "sq_millbrook_cedar_cottage",
+				"x": 9,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_millbrook_slate_cottage_8",
+				"asset_id": "sq_millbrook_slate_cottage",
+				"x": 16,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_millbrook_hen_house_9",
+				"asset_id": "sq_millbrook_hen_house",
+				"x": 13,
+				"y": 14,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 7,
+				"x": 2,
+				"y": 8
+			},
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 7,
+				"x": 8,
+				"y": 9
+			},
+			{
+				"class": "knight",
+				"name": "老将盾卫",
+				"level": 7,
+				"x": 9,
+				"y": 10
+			},
+			{
+				"class": "pegasusKnight",
+				"name": "天马斥候",
+				"level": 6,
+				"x": 8,
+				"y": 7
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "knight",
+				"name": "帝国征粮队长",
+				"level": 8,
+				"x": 18,
+				"y": 5
+			},
+			{
+				"class": "lancer",
+				"name": "帝国轻骑",
+				"level": 7,
+				"x": 17,
+				"y": 6
+			},
+			{
+				"class": "soldier",
+				"name": "征粮兵甲",
+				"level": 6,
+				"x": 15,
+				"y": 5
+			},
+			{
+				"class": "soldier",
+				"name": "征粮兵乙",
+				"level": 6,
+				"x": 15,
+				"y": 6
+			},
+			{
+				"class": "archer",
+				"name": "征粮弓手",
+				"level": 6,
+				"x": 18,
+				"y": 6
+			},
+			{
+				"class": "mage",
+				"name": "火把手",
+				"level": 6,
+				"x": 9,
+				"y": 1
+			}
+		],
+		"user_assets": {
+			"sq_millbrook_watermill": {
+				"id": "sq_millbrook_watermill",
+				"name": "溪畔水车磨坊",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_millbrook_watermill_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 923373,
+				"sha256": "018d65943ea7dd8e7d23397c7eedf53fbdba080e1cdbcd7140e08e19328152f9",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 415.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6973
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_millbrook_red_barn": {
+				"id": "sq_millbrook_red_barn",
+				"name": "红木板谷仓",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_millbrook_red_barn_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 869932,
+				"sha256": "db6846d6500f37aa19e39a3b8cead465186edefcac7fb6018073f9ae8fb7f85c",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 434,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_millbrook_hen_house": {
+				"id": "sq_millbrook_hen_house",
+				"name": "木板鸡舍",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_millbrook_hen_house_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 745930,
+				"sha256": "4229497fd3fd446e390782eff96f57e0734f7325cb807d73f4da8b45605cfafb",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 429,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7148
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_millbrook_roofed_well": {
+				"id": "sq_millbrook_roofed_well",
+				"name": "带棚石井",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_millbrook_roofed_well_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 611592,
+				"sha256": "70f38ddb29d7697f5b6ff7517c018e5415ca61e955125525be76c5b34463a568",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 257,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8047
+					},
+					"pivot_space": "frame",
+					"scale": 0.62
+				}
+			},
+			"sq_millbrook_cedar_cottage": {
+				"id": "sq_millbrook_cedar_cottage",
+				"name": "灰杉木屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_millbrook_cedar_cottage_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 803751,
+				"sha256": "8a81e83bab300559dce95e7f3549b5c51ec98930149b0a15dff39acd8e7f474e",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 425,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 0.96
+				}
+			},
+			"sq_millbrook_slate_cottage": {
+				"id": "sq_millbrook_slate_cottage",
+				"name": "青石瓦民宅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_millbrook_slate_cottage_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 807361,
+				"sha256": "39253f8ef434a5d12ebae3a48c6974bbf033b5438a70cb4d34aeba1fa98982bb",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 420.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7148
+					},
+					"pivot_space": "frame",
+					"scale": 0.96
+				}
+			},
+			"sq_millbrook_half_wall": {
+				"id": "sq_millbrook_half_wall",
+				"name": "半截井墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_millbrook_half_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 357932,
+				"sha256": "417e96344d6904ce18bfec1cbb84399b5f94a7da04277626f4c9a99b451449de",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 348.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7773
+					},
+					"pivot_space": "frame",
+					"scale": 0.92
+				}
+			},
+			"sq_millbrook_stone_bridge": {
+				"id": "sq_millbrook_stone_bridge",
+				"name": "村口石拱桥",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_millbrook_stone_bridge_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 535049,
+				"sha256": "c2495228b3c5534a9043b115243e2c8705f6914c868db78c23bad0a5ece3000d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 4
+					},
+					"ground_width_px": 415,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6992
+					},
+					"pivot_space": "frame",
+					"scale": 0.92,
+					"interior": {
+						"enabled": true,
+						"rows": [
+							"#####",
+							"D...D",
+							"D...D",
+							"#####"
+						],
+						"reveal_zoom": 3.9,
+						"hide_zoom": 3.8,
+						"bridge_deck": true
+					}
+				}
+			},
+			"sq_millbrook_grass": {
+				"id": "sq_millbrook_grass",
+				"name": "青草坡土",
+				"kind": "terrain",
+				"image": "tiles/sq_millbrook_grass.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9373,
+				"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_millbrook_water": {
+				"id": "sq_millbrook_water",
+				"name": "深溪水",
+				"kind": "terrain",
+				"image": "tiles/sq_millbrook_water.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8209,
+				"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_millbrook_road": {
+				"id": "sq_millbrook_road",
+				"name": "夯土路",
+				"kind": "terrain",
+				"image": "tiles/sq_millbrook_road.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6075,
+				"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_millbrook_rut": {
+				"id": "sq_millbrook_rut",
+				"name": "车辙泥路",
+				"kind": "terrain",
+				"image": "tiles/sq_millbrook_rut.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 7188,
+				"sha256": "90dead7eb2df8e378cdc4b845db922a675ab4acd2ad0fe2d342e8b72460d4554",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_millbrook_furrow": {
+				"id": "sq_millbrook_furrow",
+				"name": "新翻田垄",
+				"kind": "terrain",
+				"image": "tiles/sq_millbrook_furrow.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10953,
+				"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"reinforcements": [
+			{
+				"turn": 3,
+				"units": [
+					{
+						"class": "soldier",
+						"name": "征粮增援兵",
+						"level": 6
+					},
+					{
+						"class": "soldier",
+						"name": "征粮增援兵",
+						"level": 6
+					}
+				],
+				"positions": [
+					{
+						"x": 9,
+						"y": 0
+					},
+					{
+						"x": 10,
+						"y": 0
+					}
+				]
+			},
+			{
+				"turn": 5,
+				"units": [
+					{
+						"class": "lancer",
+						"name": "帝国增援骑",
+						"level": 7
+					},
+					{
+						"class": "archer",
+						"name": "帝国增援弓手",
+						"level": 6
+					}
+				],
+				"positions": [
+					{
+						"x": 19,
+						"y": 5
+					},
+					{
+						"x": 19,
+						"y": 6
+					}
+				]
+			}
+		]
+	}
+}
