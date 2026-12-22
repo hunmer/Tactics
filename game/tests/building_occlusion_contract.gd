@@ -248,6 +248,7 @@ func _run() -> void:
 	renderer.queue_free()
 	camera.queue_free()
 	await process_frame
+	_check_town_walk(descriptor)
 	print("BUILDING_OCCLUSION_CONTRACT %s checks=%d" % ["PASS" if failures == 0 else "FAIL", checks])
 	quit(0 if failures == 0 else 1)
 
@@ -304,3 +305,40 @@ func _check_relief(renderer: Node, camera: Camera3D, unit: UnitSprite3D, adapter
 		renderer._process(1.0)
 		_expect(is_equal_approx(terrain.get_prop_fade_alpha(cell), 1.0), "透视下前排角色不使建筑变透明")
 		unit.portrait.position = Vector3.ZERO
+
+
+func _check_town_walk(descriptor: Dictionary) -> void:
+	var loaded := preload("res://scripts/core/battlefield_loader.gd").load_battlefield_inline({
+		"mapType": "scene", "rows": ["......", "......", "......", "......", "......", "......"],
+		"playerUnits": [{"classId": "swordsman", "x": 4, "y": 4}],
+		"user_assets": {descriptor.id: descriptor},
+		"buildings": [{"instance_id": "house", "asset_id": descriptor.id, "x": 2, "y": 2}],
+	})
+	if not loaded.ok:
+		_expect(false, loaded.error)
+		return
+	var town = load("res://scripts/scenes/campaign_town.gd").new()
+	town.chapter = loaded.chapter
+	town.studio_preview = true
+	root.add_child(town)
+	var actor: UnitSprite3D = town.actor
+	var camera: Camera3D = town.board.camera
+	var back := camera.global_basis.z
+	var house: Dictionary = town.renderer._terrain_3d.get_prop_block_occlusion_data(Vector2i(2, 2))[0]
+	# 模拟大房屋防穿地前移的绘制平面，人物沿右墙往返，脚点始终在房屋前方。
+	house.center = actor.portrait.global_position + back * 1.0
+	for direction in [Vector2i.UP, Vector2i.DOWN]:
+		var existing := get_processed_tweens()
+		_expect(town.step(direction), "可沿右墙移动")
+		var moves := get_processed_tweens().filter(func(t): return not existing.has(t))
+		_expect(not moves.is_empty(), "沿墙移动应启动补间")
+		for i in 6:
+			# Godot 先运行节点 _process，再推进该帧的 Tween。
+			var dt := UnitSprite3D.STEP_SECONDS / 6.0 + 0.00001
+			town._process(dt)
+			for move: Tween in moves:
+				if move.is_valid():
+					move.custom_step(dt)
+			_expect(back.dot(actor.portrait.global_position - house.center) > 0.0,
+				"沿墙%s第%d帧立绘应在建筑前" % [direction, i])
+	town.free()

@@ -6,6 +6,8 @@
 class_name UnitSprite3D
 extends Node3D
 
+signal position_changed
+
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const BattleSky = preload("res://scripts/iso/battle_sky.gd")
 const Riding = preload("res://scripts/characters/riding_frames.gd")
@@ -111,6 +113,11 @@ const _FOOT_SHADOW_LIFT := 0.012
 
 static var _hp_bar_textures: Dictionary = {}
 static var _foot_shadow_texture: GradientTexture2D
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_LOCAL_TRANSFORM_CHANGED:
+		position_changed.emit()
+
 
 func _enter_tree() -> void:
 	add_to_group("building_occlusion_units")

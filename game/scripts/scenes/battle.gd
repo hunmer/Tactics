@@ -41,6 +41,7 @@ const SunlightSystemScript = preload("res://scripts/sunlight_system.gd")
 const EncounterTransitionScript = preload("res://scripts/battle/encounter_transition.gd")
 const CampaignAdapter = preload("res://scripts/campaign/srpg_campaign_adapter.gd")
 const BattlePresentationScript = preload("res://scripts/battle/battle_presentation.gd")
+const BattlefieldStream = preload("res://scripts/iso/battlefield_stream.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const ActionAnimScript = preload("res://scripts/battle/action_anim.gd")
 const ImmersiveCameraScript = preload("res://scripts/battle/immersive_camera.gd")
@@ -908,14 +909,23 @@ func _setup_b2_render() -> void:
 	var blob_root := String(chapter.get("studio_blob_root", ""))
 	var visual_adapter: RefCounted = UserAssetVisualAdapterScript.new() if asset_root.is_empty() else UserAssetVisualAdapterScript.new(asset_root, blob_root)
 	var snapshot: Dictionary = chapter.get("user_assets", {})
-	renderer.set_custom_assets(visual_adapter.visual_for_entries(
-		chapter.get("props", []), chapter.get("tile_overrides", {}),
-		{} if asset_root.is_empty() else snapshot))
 	_building_pilot = BuildingModels.PILOTS.get(String(chapter.get("id", "")), {})
 	if not _building_pilot.is_empty():
 		renderer.set_building_models(_building_pilot)
-	renderer.set_building_visuals(visual_adapter.visual_for_buildings(
-		chapter.get("buildings", []), snapshot, not asset_root.is_empty()), false)
+	if grid.width * grid.height >= BattlefieldStream.MIN_AREA:
+		var focus := Vector2i(grid.width, grid.height) / 2
+		for unit: Dictionary in chapter.playerUnits + chapter.enemyUnits:
+			if not unit.get("isDead", false) and grid.in_bounds(unit.position.x, unit.position.y):
+				focus = unit.position
+				break
+		board.camera.focus_position = IsoProjection.grid_to_world(focus)
+		renderer.stream = BattlefieldStream.new(chapter, visual_adapter, board.camera)
+	else:
+		renderer.set_custom_assets(visual_adapter.visual_for_entries(
+			chapter.get("props", []), chapter.get("tile_overrides", {}),
+			{} if asset_root.is_empty() else snapshot))
+		renderer.set_building_visuals(visual_adapter.visual_for_buildings(
+			chapter.get("buildings", []), snapshot, not asset_root.is_empty()), false)
 	renderer.set_block_layout(chapter.get("block_layout", {}))
 	renderer.enable_environment()
 	renderer.atmosphere.landscape_override = chapter.get("landscape", "")
@@ -953,7 +963,11 @@ func _setup_b2_render() -> void:
 		Callable(renderer, "sort_for"),
 		Callable(renderer, "unit_level")
 	)
-	board.center_on_map(chapter.width, chapter.height)
+	if renderer.stream == null:
+		board.center_on_map(chapter.width, chapter.height)
+	else:
+		var cell := IsoProjection.world_to_grid(board.camera.focus_position)
+		board.camera.focus_position = IsoProjection.grid_to_world(cell, renderer.unit_level(cell.x, cell.y))
 	# B2 相机取景：新全幅布局（srpg_ui）战场占满窗口，不再为侧栏预留；
 
 	# 预留换算用名义 size（isometric_camera_3d._reserved_lateral_world），不受 ActionAnim
@@ -1023,7 +1037,7 @@ func _mode_now() -> int:
 
 
 func _on_viewport_resized() -> void:
-	if is_instance_valid(board) and not chapter.is_empty() and not board.camera.street_view:
+	if is_instance_valid(board) and not chapter.is_empty() and not board.camera.street_view and renderer.stream == null:
 		board.center_on_map(chapter.width, chapter.height)
 
 

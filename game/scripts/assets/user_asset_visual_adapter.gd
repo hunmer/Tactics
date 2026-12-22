@@ -72,26 +72,31 @@ func _init(p_root: String = "user://custom_assets", p_blob_root := "") -> void:
 ## 不透明内容包围盒 → {min_x,max_x,min_y,max_y}（含端点的像素坐标）；
 ## 全透明图返回 {}（调用方回退整图锚定）。
 func _opaque_bounds(img: Image) -> Dictionary:
-	var w := img.get_width()
-	var h := img.get_height()
-	var min_x := w
-	var min_y := h
-	var max_x := -1
-	var max_y := -1
-	for y in range(h):
-		for x in range(w):
-			if img.get_pixel(x, y).a > 0.04:
-				if x < min_x:
-					min_x = x
-				if x > max_x:
-					max_x = x
-				if y < min_y:
-					min_y = y
-				if y > max_y:
-					max_y = y
-	if max_x < 0:
+	# 原生扫描先去掉透明留白。只在四条边向内找首个达标像素，保留原 0.04 阈值。
+	var rect := img.get_used_rect()
+	if not rect.has_area():
 		return {}
-	return {"min_x": min_x, "max_x": max_x, "min_y": min_y, "max_y": max_y}
+	var min_x := _opaque_edge(img, rect, true, false)
+	if min_x < 0:
+		return {}
+	return {
+		"min_x": min_x, "max_x": _opaque_edge(img, rect, true, true),
+		"min_y": _opaque_edge(img, rect, false, false), "max_y": _opaque_edge(img, rect, false, true),
+	}
+
+
+func _opaque_edge(img: Image, rect: Rect2i, vertical: bool, reverse: bool) -> int:
+	var first := rect.position.x if vertical else rect.position.y
+	var end := rect.end.x if vertical else rect.end.y
+	var start := rect.position.y if vertical else rect.position.x
+	var stop := rect.end.y if vertical else rect.end.x
+	for i in range(end - first):
+		var edge := end - 1 - i if reverse else first + i
+		for j in range(start, stop):
+			var pixel := img.get_pixel(edge, j) if vertical else img.get_pixel(j, edge)
+			if pixel.a > 0.04:
+				return edge
+	return -1
 
 
 ## 纯函数烘焙：descriptor.render（crop/scale/pivot）+ 源图 → visual。
@@ -275,11 +280,11 @@ func _visual_from_image(descriptor: Dictionary, img: Image) -> Dictionary:
 		frame_descriptor["render"] = preload("res://scripts/assets/builtin_building_assets.gd").corrected_render(descriptor)
 		var building_render: Dictionary = frame_descriptor["render"]
 		var footprint: Dictionary = building_render.get("footprint", {})
-		var first: Image = img.get_region(Rect2i(0, 0, img.get_height(), img.get_height()))
-		var bounds: Dictionary = _opaque_bounds(first)
-		var content_width: float = float(bounds.get("max_x", img.get_height() - 1)) - float(bounds.get("min_x", 0)) + 1.0
-		var ground_width: float = float(building_render.get("ground_width_px", 0.0))
-		var source_width: float = ground_width if ground_width > 0.0 else content_width
+		var source_width := float(building_render.get("ground_width_px", 0.0))
+		if source_width <= 0.0:
+			var first := img.get_region(Rect2i(0, 0, img.get_height(), img.get_height()))
+			var bounds := _opaque_bounds(first)
+			source_width = float(bounds.get("max_x", img.get_height() - 1)) - float(bounds.get("min_x", 0)) + 1.0
 		var target_width: float = 16.0 * float(clampi(int(footprint.get("w", 1)), 1, 8) + clampi(int(footprint.get("h", 1)), 1, 8))
 		var display_scale: float = target_width / source_width * float(building_render.get("scale", 1.0))
 		for direction: int in 4:

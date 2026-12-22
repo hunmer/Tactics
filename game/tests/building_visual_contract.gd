@@ -74,6 +74,7 @@ func _run() -> void:
 	var normal_directions: Array = builtin_building_entries[0]["visual"].get("directions", []) if not builtin_building_entries.is_empty() else []
 	_expect(normal_directions.size() == 4 and normal_directions[0].get("normal_texture") is Texture2D,
 		"瞭望塔生成法线图按四方向帧附着到建筑 visual")
+	_test_large_map_stream(adapter, builtin)
 	var builtin_frames: Array = builtin_visual.get("directions", [])
 	for direction: int in builtin_frames.size():
 		var frame: Dictionary = builtin_frames[direction]
@@ -319,3 +320,48 @@ func _remove_recursive(path: String) -> void:
 		entry = dir.get_next()
 	dir.list_dir_end()
 	DirAccess.remove_absolute(path)
+
+
+func _test_large_map_stream(adapter: RefCounted, tower: Dictionary) -> void:
+	const Stream = preload("res://scripts/iso/battlefield_stream.gd")
+	var row := []
+	row.resize(224)
+	row.fill(&"plain")
+	var map := []
+	map.resize(224)
+	map.fill(row)
+	var grid := GridSystem.new(224, 224, map)
+	var chapter := {
+		"width": 224, "height": 224, "user_assets": {tower.id: tower},
+		"buildings": [
+			{"instance_id": "near", "asset_id": tower.id, "x": 175, "y": 200},
+			{"instance_id": "far", "asset_id": tower.id, "x": 3, "y": 4},
+		],
+	}
+	grid.apply_buildings(chapter.buildings, chapter.user_assets)
+	var camera := CameraScript.new()
+	root.add_child(camera)
+	camera.make_current()
+	var hero := Vector2i(189, 201)
+	var far_cell := Vector2i(3, 4)
+	camera.focus_position = IsoProjection.grid_to_world(hero)
+	var renderer := RendererScript.new()
+	root.add_child(renderer)
+	renderer.stream = Stream.new(chapter, adapter, camera)
+	renderer.setup(grid)
+	_expect(renderer.column_count() < 1024 and not renderer.cell_blocks_snapshot(hero).is_empty(),
+		"224×224 首批只创建角色附近地形")
+	_expect(_building_block(renderer, Vector2i(175, 200)).get("building_instance_id") == "near",
+		"占地跨首批边界的建筑原点在块外也能显示")
+	_expect(not grid.can_stand(3, 4) and renderer.cell_blocks_snapshot(far_cell).is_empty()
+		and renderer.building_visuals_snapshot().size() == 1, "远处建筑尚未加载，碰撞已生效")
+	renderer.stream.advance(renderer)
+	camera.focus_position = IsoProjection.grid_to_world(far_cell)
+	renderer.stream.advance(renderer)
+	_expect(_building_block(renderer, far_cell).get("building_instance_id") == "far",
+		"镜头跳转后下一批优先加载新焦点建筑")
+	camera.focus_position = IsoProjection.grid_to_world(hero)
+	renderer.stream.advance(renderer)
+	_expect(renderer.building_visuals_snapshot().size() == 2, "返回出生点不会重复添加建筑")
+	renderer.free()
+	camera.free()

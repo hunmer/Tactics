@@ -523,7 +523,7 @@ static func _parse_tile_overrides(d: Dictionary, width: int, height: int) -> Dic
 		if x < 0 or y < 0 or x >= width or y >= height:
 			push_warning("[battlefield_loader] 地块覆盖坐标越界，跳过: %s" % str(key))
 			continue
-		out[String(key)] = { "asset_id": aid }
+		out["%d,%d" % [x, y]] = { "asset_id": aid }
 	return out
 
 
@@ -856,7 +856,7 @@ static func _is_standable(t: StringName) -> bool:
 ## 与现有战场柱顶站立高度一致；显式布局直接采用 z。
 static func building_ground_level(map: Array, layout: Dictionary, cell: Vector2i) -> int:
 	if not layout.is_empty():
-		return BlockLayoutScript.z_at(layout, cell)
+		return BlockLayoutScript.z_at(layout, cell, map[0].size() if not map.is_empty() else 0)
 	var terrain: StringName = map[cell.y][cell.x]
 	match terrain:
 		&"water": return 1

@@ -111,6 +111,8 @@ func _ready() -> void:
 	board.camera.street_yaw_radians = PI * 0.5
 	range_overlay.create_cursor_particles()
 	_build_hover_cells()
+	if renderer.stream != null:
+		renderer.building_loaded.connect(_register_roof)
 	_spawn_leader()
 	for npc: Dictionary in chapter.get("npcUnits", []):
 		if bool(npc.get(&"isDead", false)):
@@ -126,10 +128,7 @@ func _ready() -> void:
 			npc_sprite.update_state()
 			npc_sprite.set_persistent_bar_visible(false)
 	for sprite: UnitSprite3D in _unit_sprites.values():
-		if sprite.portrait != null:
-			# 避让建筑的立绘沿视线前移，不能再从该平面向地面投第二道影子。
-			sprite.portrait.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			_portrait_origins[sprite] = sprite.portrait.position
+		_track_portrait(sprite)
 	_greeting.bus = &"Effects"
 	add_child(_greeting)
 	board.camera.focus_position = actor.global_position
@@ -571,11 +570,15 @@ func _build_hover_cells() -> void:
 			if not grid.can_stand(x, y) or chapter.map[y][x] == &"water":
 				_hover_cells[Vector2i(x, y)] = true
 	for entry: Dictionary in chapter.get("buildings", []):
-		var roof: int = renderer.roof_level(entry)
-		_highest_roof = maxi(_highest_roof, roof)
-		for cell in Layout.occupied_cells(entry, chapter.get("user_assets", {})):
-			_roofs[cell] = maxi(roof, _roofs.get(cell, 0))
-			_hover_cells[cell] = true
+		_register_roof(entry)
+
+
+func _register_roof(entry: Dictionary) -> void:
+	var roof: int = renderer.roof_level(entry)
+	_highest_roof = maxi(_highest_roof, roof)
+	for cell in Layout.occupied_cells(entry, chapter.get("user_assets", {})):
+		_roofs[cell] = maxi(roof, _roofs.get(cell, 0))
+		_hover_cells[cell] = true
 
 
 func _flight_cell(cell: Vector2i) -> bool:
@@ -777,9 +780,7 @@ func refresh_party(roster: Array, rebuild := false) -> void:
 				actor.queue_free()
 				moving = false
 				_spawn_leader()
-				if actor.portrait != null:
-					actor.portrait.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-					_portrait_origins[actor] = actor.portrait.position
+				_track_portrait(actor)
 			else:
 				actor.refresh_outfit()
 				actor.set_flight_overlay(requires_flight())
@@ -825,9 +826,18 @@ func _advance_followers(previous: Vector2i, target: Vector2i, speed: float) -> v
 	follower.show_profession_icon = false
 	follower.update_state()
 	follower.set_persistent_bar_visible(false)
-	if follower.portrait != null:
-		follower.portrait.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_portrait_origins[follower] = follower.portrait.position
+	_track_portrait(follower)
+
+
+func _track_portrait(sprite: UnitSprite3D) -> void:
+	if sprite.portrait == null:
+		return
+	# 避让建筑的立绘沿视线前移，不能再从该平面向地面投第二道影子。
+	sprite.portrait.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_portrait_origins[sprite] = sprite.portrait.position
+	# Tween 在 _process 后移动。用这一帧的实际脚点修正深度，避免向远处走时穿回墙后。
+	sprite.position_changed.connect(renderer.align_town_portraits.bind({sprite: sprite.portrait.position}))
+	sprite.set_notify_local_transform(true)
 
 
 func _start_step(direction: Vector2i, sprint := false) -> bool:

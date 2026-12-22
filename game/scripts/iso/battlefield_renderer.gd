@@ -16,6 +16,8 @@
 class_name BattlefieldRenderer
 extends Node2D
 
+signal building_loaded(entry: Dictionary)
+
 const ColumnBatchScript = preload("res://scripts/isometric_column_batch.gd")
 const Terrain3DScript = preload("res://scripts/iso/isometric_terrain_3d.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
@@ -73,6 +75,7 @@ const SORT_DIAGONAL_STRIDE := 128.0
 ## 拾取时尝试的最高层（显式布局允许 0..16，旧柱最高 5）
 const PICK_MAX_LEVEL := BlockLayoutScript.MAX_Z
 
+var stream: RefCounted
 var grid: GridSystem = null
 var _columns: Dictionary = {}  # 2D 编辑器: Vector2i -> ColumnBatch；3D: cell -> block 记录
 var atmosphere: Node3D
@@ -137,6 +140,8 @@ func _ready() -> void:
 
 ## 中立居民在建筑旁漫步时不触发淡化。
 func _process(delta: float) -> void:
+	if stream != null and grid != null and _terrain_3d != null:
+		stream.advance(self)
 	_sync_interiors()
 	if _terrain_3d == null:
 		return
@@ -232,17 +237,21 @@ func setup(p_grid: GridSystem) -> void:
 	_clear_columns()
 	if grid == null:
 		return
-	for y in range(grid.height):
-		for x in range(grid.width):
-			_build_column(Vector2i(x, y))
+	if stream != null:
+		_ensure_terrain_3d()
+		stream.start(self)
+	else:
+		for y in range(grid.height):
+			for x in range(grid.width):
+				_build_column(Vector2i(x, y))
 	if _terrain_3d != null:
 		_terrain_3d.flush()
 		if atmosphere != null:
 			atmosphere.populate(self)
 	if not _torch_blocks.is_empty():
 		set_torch_blocks(_torch_blocks)
-	print("[battlefield-render] 等距 3D 方块渲染完成: %dx%d, %d 柱" % [
-		grid.width, grid.height, _columns.size()
+	print("[battlefield-render] 等距 3D 方块%s: %dx%d, %d 柱" % [
+		"首批就绪" if stream != null else "渲染完成", grid.width, grid.height, _columns.size()
 	])
 
 
@@ -371,7 +380,7 @@ func set_torch_blocks(torch_entries: Array) -> void:
 				atmosphere.attach_glow(_torch_lights.back())
 	if grid != null:
 		for cell: Vector2i in affected:
-			if _in_bounds(cell):
+			if _in_bounds(cell) and (stream == null or _columns.has(cell)):
 				_build_column(cell)
 		if _terrain_3d != null:
 			_terrain_3d.flush()
@@ -474,16 +483,30 @@ func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 	var affected := _interior_cells.duplicate()
 	for cell in _buildings_by_origin:
 		affected[cell] = true
-	_building_visuals = entries.duplicate(true)
+	_building_visuals = []
 	_buildings_by_origin.clear()
 	_interior_cells.clear()
 	_building_ground = {}
 	_interior_dirty = true
-	for new_entry in _building_visuals:
+	_append_building_visuals(entries.duplicate(true))
+	if not refresh_existing or grid == null:
+		return
+	affected.merge(_interior_cells)
+	for cell in _buildings_by_origin:
+		affected[cell] = true
+	_refresh_cells(affected)
+
+
+func _append_building_visuals(entries: Array) -> void:
+	if stream != null:
+		# 地基更新需要与地形层持有的上一版占地对比。
+		_building_ground = _building_ground.duplicate()
+	var previous_size := _interior_cells.size()
+	for new_entry in entries:
 		if new_entry is Dictionary:
+			_building_visuals.append(new_entry)
 			var origin := _building_cell(new_entry)
 			_buildings_by_origin.get_or_add(origin, []).append(new_entry)
-			affected[origin] = true
 			_mark_interior_cells(origin, new_entry)
 			var visual: Dictionary = new_entry.get("visual", {})
 			if visual.get("directions", []).size() != 4:
@@ -500,10 +523,8 @@ func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 					_model_origins[cell] = origin
 	if _terrain_3d != null:
 		_terrain_3d.set_building_ground(_building_ground)
-	if not refresh_existing or grid == null:
-		return
-	affected.merge(_interior_cells)
-	_refresh_cells(affected)
+	if previous_size != _interior_cells.size():
+		_interior_dirty = true
 
 
 ## 四向相机象限：按相机与建筑旋转差选择精灵帧。
@@ -770,6 +791,8 @@ func _stair_edge(high: Vector2i, low: Vector2i, axis: Vector2i) -> bool:
 
 
 func _build_column(cell: Vector2i) -> void:
+	if stream != null:
+		stream.prepare_cell(cell, _asset_overrides)
 	stair_profiles.erase(cell)
 	var blocks: Array[Dictionary] = []
 	var tile_type := _tile_type(cell.x, cell.y)
