@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import * as THREE from "three"
-import { isBlockCellEmpty } from "../../../../shared/battlefield.mjs"
-import { LEVEL_HEIGHT_3D as LEVEL, standLevelAt } from "../isoProjection.mjs"
+import { terrainIndexFor } from "../mapPreparation"
+import { buildTerrain, type TerrainChunk } from "./terrainChunks"
+import { LEVEL_HEIGHT_3D as LEVEL } from "../isoProjection.mjs"
 import type { SceneAssetSource } from "../sceneBillboard.mjs"
 import { TERRAIN_COLOR_UNKNOWN, terrainMeta } from "../terrain"
 import atlasLayout from "../terrain-atlas.json"
-import { addTerrainAtlasFaces, configureTerrainAtlasTexture, TERRAIN_DATA_ATTRIBUTE } from "../terrainMaterial"
+import { configureTerrainAtlasTexture, TERRAIN_DATA_ATTRIBUTE } from "../terrainMaterial"
 import { loadTerrainFaces } from "../terrainOverrides"
-import { cellKeyOf, createBakedBoxGeometry } from "./geometry"
-import type { Cell, GridDimensions, Map3DViewProps, SceneRef } from "./types"
+import type { GridDimensions, Map3DViewProps, SceneRef } from "./types"
 
 const TERRAIN_ATLAS_ROWS = new Map(atlasLayout.terrainIds.flatMap(
   (id, row) => typeof id === "string" ? [[id, row] as const] : [],
@@ -33,85 +33,84 @@ function flatTerrainColor(terrainId: string | undefined, assetId: string | undef
   }
 }
 
-type TerrainStateOptions = Pick<Map3DViewProps, "grid" | "blockLayout" | "tileOverrides" | "movementCosts" | "movementPath">
+type TerrainStateOptions = Pick<Map3DViewProps, "grid" | "tileOverrides" | "movementCosts" | "movementPath">
   & { flatColor: boolean }
 
 export function useMap3DTerrainState(
   bundleRef: SceneRef,
-  { grid, blockLayout, tileOverrides, movementCosts, movementPath, flatColor }: TerrainStateOptions,
+  { grid, tileOverrides, movementCosts, movementPath, flatColor }: TerrainStateOptions,
 ) {
   // 场景监听与高度查询从引用读取当前网格。
   const gridRef = useRef(grid)
   gridRef.current = grid
-  const blockRef = useRef(blockLayout)
-  blockRef.current = blockLayout
   const overridesRef = useRef(tileOverrides)
   overridesRef.current = tileOverrides
   const movementRef = useRef({ costs: movementCosts, path: movementPath })
   movementRef.current = { costs: movementCosts, path: movementPath }
-  const cellListRef = useRef<Cell[]>([])
-  const topListRef = useRef<number[]>([])
+  const topListRef = useRef<ArrayLike<number>>([])
 
-  /** 水面方块比正常方块下沉半格以形成岸壁视差。 */
-  const WATER_SURFACE_DROP = LEVEL * 0.5
-
-  /** 显式布局的 z 指向方块顶面，z=0 仍有完整一层厚度（供建筑/单位基准使用）。 */
+  // 实体直接读取当前布局的行优先索引，避免在主线程重新建立稀疏高度表。
+  const surfaceTop = useCallback((x: number, y: number) => {
+    const row = gridRef.current[y]
+    if (!row || x < 0 || x >= row.length) return 0
+    return topListRef.current[y * row.length + x] ?? 0
+  }, [])
   const columnTop = useCallback(
-    (x: number, y: number) => standLevelAt(gridRef.current, blockRef.current, x, y) * LEVEL,
-    [],
+    (x: number, y: number) => surfaceTop(x, y) + (gridRef.current[y]?.[x] === "water" ? LEVEL * 0.5 : 0),
+    [surfaceTop],
   )
 
-  /** 地形可视化顶面高度：水面格比正常方块向下偏移半格。 */
-  const surfaceTop = useCallback(
-    (x: number, y: number) =>
-      columnTop(x, y) - (gridRef.current[y]?.[x] === "water" ? WATER_SURFACE_DROP : 0),
-    [columnTop],
-  )
-
-  const applyMovementColors = useCallback(() => {
+  const applyMovementColors = useCallback((chunks?: TerrainChunk[]) => {
     const bundle = bundleRef.current
     if (!bundle || !bundle.terrain) return
+    if (!chunks) bundle.needsRender = true
     const { costs, path } = movementRef.current
     const localGrid = gridRef.current
-    const terrain = bundle.terrain
-    const data = terrain.geometry.getAttribute(TERRAIN_DATA_ATTRIBUTE)
-    const tint = new THREE.Color()
-    for (let index = 0; index < cellListRef.current.length; index += 1) {
-      const cell = cellListRef.current[index]
-      const key = cellKeyOf(cell.x, cell.y)
-      const onPath = path?.has(key)
-      const reachable = costs?.has(key)
-      const assetId = overridesRef.current.get(key)
-      if (flatColor) {
-        data.setX(index, 0)
-        terrain.setColorAt(index, tint.set(flatTerrainColor(localGrid[cell.y]?.[cell.x], assetId)))
-        data.setY(index, 1)
-        continue
+    const colors = new Map<string, THREE.Color>()
+    function tint(color: string) {
+      let value = colors.get(color)
+      if (!value) {
+        value = new THREE.Color(color)
+        colors.set(color, value)
       }
-      const slot = assetId === undefined ? undefined : bundle.terrainOverrideSlots.get(assetId)
-      const row = slot === undefined ? TERRAIN_ATLAS_ROWS.get(localGrid[cell.y]?.[cell.x]) ?? 0 : -1 - slot
-      data.setX(index, row)
-      const textured = bundle.terrainMaterial.map !== null && row !== 0
-      const color = onPath ? "#1e40af" : reachable ? "#7dd3fc" : textured ? "#fff" :
-        terrainMeta(localGrid[cell.y]?.[cell.x])?.color ?? TERRAIN_COLOR_UNKNOWN
-      terrain.setColorAt(index, tint.set(color))
-      // 保留可辨认的路径/可达颜色，仍可看见底下的贴图纹理。
-      data.setY(index, onPath ? 0.86 : reachable ? 0.64 : 0)
+      return value
     }
-    data.needsUpdate = true
-    if (terrain.instanceColor) terrain.instanceColor.needsUpdate = true
+    for (const chunk of chunks ?? bundle.terrain.children) {
+      const data = chunk.geometry.getAttribute(TERRAIN_DATA_ATTRIBUTE)
+      for (let index = 0; index < chunk.count; index++) {
+        const { x, y, key } = chunk.cells[index]
+        const terrainId = localGrid[y][x]
+        const assetId = overridesRef.current.get(key)
+        if (flatColor) {
+          data.setXY(index, 0, 1)
+          chunk.setColorAt(index, tint(flatTerrainColor(terrainId, assetId)))
+          continue
+        }
+        const onPath = path?.has(key)
+        const reachable = costs?.has(key)
+        const slot = assetId === undefined ? undefined : bundle.terrainOverrideSlots.get(assetId)
+        const row = slot === undefined ? TERRAIN_ATLAS_ROWS.get(terrainId) ?? 0 : -1 - slot
+        const textured = bundle.terrainMaterial.map !== null && row !== 0
+        const color = onPath ? "#1e40af" : reachable ? "#7dd3fc" : textured ? "#fff" :
+          terrainMeta(terrainId)?.color ?? TERRAIN_COLOR_UNKNOWN
+        chunk.setColorAt(index, tint(color))
+        data.setXY(index, row, onPath ? 0.86 : reachable ? 0.64 : 0)
+      }
+      data.needsUpdate = true
+      if (chunk.instanceColor) chunk.instanceColor.needsUpdate = true
+    }
   }, [flatColor])
 
-  return { gridRef, cellListRef, topListRef, columnTop, surfaceTop, applyMovementColors }
+  return { gridRef, topListRef, columnTop, surfaceTop, applyMovementColors }
 }
 
 type TerrainOptions = GridDimensions & Pick<Map3DViewProps, "grid" | "blockLayout" | "tileOverrides" |
-  "assetSources" | "movementCosts" | "movementPath">
+  "assetSources" | "movementCosts" | "movementPath"> & { lazy: boolean }
 
 export function useMap3DTerrain(
   bundleRef: SceneRef,
-  { cellListRef, topListRef, surfaceTop, applyMovementColors }: ReturnType<typeof useMap3DTerrainState>,
-  { grid, blockLayout, tileOverrides, assetSources, movementCosts, movementPath, rows, cols, hasGrid }: TerrainOptions,
+  { topListRef, applyMovementColors }: ReturnType<typeof useMap3DTerrainState>,
+  { grid, blockLayout, tileOverrides, assetSources, movementCosts, movementPath, rows, cols, hasGrid, lazy }: TerrainOptions,
 ) {
   const terrainFacesCache = useRef(new WeakMap<SceneAssetSource, Promise<ImageData | null>>())
   const pathKey = useMemo(() => (movementPath ? [...movementPath].sort().join("|") : ""), [movementPath])
@@ -120,69 +119,17 @@ export function useMap3DTerrain(
   useEffect(() => {
     const bundle = bundleRef.current
     if (!bundle || !hasGrid) return
-    if (bundle.terrain) {
-      bundle.world.remove(bundle.terrain)
-      bundle.terrain.geometry.dispose()
-      bundle.terrain.dispose()
-      bundle.terrain = null
-    }
-    // 每条相差一层的石阶边跨两个半格。渲染分段，拾取与覆盖层仍按原格索引。
-    const stairs = new Map<number, { dx: number; dy: number; up: boolean; down: boolean }>()
-    if (blockLayout) for (const [key, id] of tileOverrides) {
-      if (id !== "amber_stone_stair_x" && id !== "amber_stone_stair_y") continue
-      const [x, y] = key.split(",").map(Number)
-      const dx = id.endsWith("_x") ? 1 : 0
-      const dy = 1 - dx
-      if (x + dx >= cols || y + dy >= rows || isBlockCellEmpty(blockLayout, x, y) ||
-          isBlockCellEmpty(blockLayout, x + dx, y + dy) ||
-          Math.abs(surfaceTop(x, y) - surfaceTop(x + dx, y + dy) - LEVEL) > 1e-6) continue
-      for (const half of [0, 1]) {
-        const index = (y + dy * half) * cols + x + dx * half
-        const profile = stairs.get(index) ?? { dx, dy, up: false, down: false }
-        if (profile.dx !== dx) continue
-        if (half) profile.up = true
-        else profile.down = true
-        stairs.set(index, profile)
-      }
-    }
-    const count = rows * cols + 2 * stairs.size
-    const terrainGeometry = createBakedBoxGeometry()
-    addTerrainAtlasFaces(terrainGeometry)
-    const terrain = new THREE.InstancedMesh(terrainGeometry, bundle.terrainMaterial, count)
-    const materialData = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3)
-    materialData.setUsage(THREE.DynamicDrawUsage)
-    terrain.geometry.setAttribute(TERRAIN_DATA_ATTRIBUTE, materialData)
-    const dummy = new THREE.Object3D()
-    const cellList: Array<{ x: number; y: number }> = []
-    const topList: number[] = []
-    const bottom = blockLayout ? -LEVEL : 0
-    for (let y = 0; y < rows; y += 1) {
-      for (let x = 0; x < cols; x += 1) {
-        const top = surfaceTop(x, y)
-        const empty = isBlockCellEmpty(blockLayout, x, y)
-        const stair = stairs.get(y * cols + x)
-        const dx = stair?.dx ?? 0, dy = stair?.dy ?? 0
-        for (let i = stair ? -1 : 0; i <= (stair ? 1 : 0); i++) {
-          const index = cellList.length
-          const rise = i < 0 && stair?.up ? 1 : i > 0 && stair?.down ? -1 : 0
-          // 空格保留薄拾取面，材质不绘制它，方便重新填入方块。
-          const height = empty ? LEVEL * 0.02 : Math.max(LEVEL * 0.5, top + rise * LEVEL / 3 - bottom)
-          materialData.setZ(index, empty ? 0 : height / LEVEL)
-          dummy.position.set(x + 0.5 - cols / 2 + dx * i / 3, empty ? top - height : bottom, y + 0.5 - rows / 2 + dy * i / 3)
-          dummy.scale.set(dx ? 1 / 3 : 1, height, dy ? 1 / 3 : 1)
-          dummy.updateMatrix()
-          terrain.setMatrixAt(index, dummy.matrix)
-          cellList.push({ x, y })
-        }
-        topList.push(top)
-      }
-    }
-    terrain.instanceMatrix.needsUpdate = true
+    const previous = bundle.terrain
+    const index = terrainIndexFor(grid, blockLayout)
+    const { terrain, topList } = buildTerrain(rows, cols, blockLayout, tileOverrides, index, bundle.terrainMaterial, lazy)
+    previous?.dispose()
     bundle.terrain = terrain
-    cellListRef.current = cellList
     topListRef.current = topList
     bundle.world.add(terrain)
+    // 编辑时一次补齐当前可见区域，避免笔刷落下后整幅地图重新逐帧出现。
+    if (lazy && previous) terrain.loadVisible(bundle.camera, undefined, true)
 
+    const count = rows * cols
     if (bundle.overlayCapacity < count) {
       if (bundle.overlay) {
         bundle.world.remove(bundle.overlay)
@@ -199,13 +146,12 @@ export function useMap3DTerrain(
       bundle.overlayCapacity = count
       bundle.world.add(overlay)
     }
-    applyMovementColors()
-  }, [grid, blockLayout, tileOverrides, hasGrid, rows, cols, surfaceTop, applyMovementColors])
+  }, [grid, blockLayout, tileOverrides, hasGrid, rows, cols, lazy])
 
   // —— 移动着色与地块画笔；保留原实例几何及拾取 ——
   useEffect(() => {
     applyMovementColors()
-  }, [applyMovementColors, movementCosts, pathKey, tileOverrides])
+  }, [grid, blockLayout, tileOverrides, hasGrid, rows, cols, lazy, applyMovementColors, movementCosts, pathKey])
 
   const terrainOverrideIds = useMemo(() => JSON.stringify([...new Set(tileOverrides.values())].sort()), [tileOverrides])
   useEffect(() => {

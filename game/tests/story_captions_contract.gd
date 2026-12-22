@@ -15,6 +15,10 @@
 ##      advance_text 换 end_label、推进到 finished
 ##   G. 档案 store 的剧情 sidecar：story_progress_path 形状、delete_profile
 ##      连带清理 story 三件套
+##   P. 序章（ch00）：样章战役 ch01 首战三幕按 JSON 原序接开场链（断点
+##      续播/播放幂等/模式与 HUD 恢复/非样章与旧档排除）
+##   T. 教学卡（battle_tutorial.gd 接线）：首战/次战章节判定、tutorial_v1
+##      标记幂等、battle.gd 首看与 F1 重看门槛、卡重放公开契约
 ##
 ## 运行：godot --headless --path . --script res://tests/story_captions_contract.gd
 extends SceneTree
@@ -28,6 +32,11 @@ const Progress := preload("res://scripts/story/story_progress.gd")
 const ProfileStore := preload("res://scripts/campaign/campaign_profile_store.gd")
 
 const TMP := "res://.tmp/story_captions_tmp"
+## 样章战役关卡 UUID（story_bindings.json ch01/ch02 条目 level_ids）。
+const SAMPLE_LEVEL_CH01 := "2d4d289f-b10c-4051-b376-b7d3c675a721"
+const SAMPLE_LEVEL_CH02 := "1d42ffaf-aa46-4293-ad27-bbfe13bf3ca5"
+## ch00 序章三幕（ch00_prologue_ash_snow.json 原序）。
+const PROLOGUE_SCENE_IDS := ["ch00_prologue_ritual", "ch00_prologue_fracture", "ch00_prologue_parting"]
 
 var _failures: Array = []
 var _checks := 0
@@ -57,6 +66,8 @@ func _run() -> void:
 	_group_g_profile_store()
 	_group_h_all_chapters()
 	await _group_i_choice_flow()
+	await _group_p_prologue()
+	await _group_t_tutorial()
 	_cleanup_tmp()
 	_cleanup_tmp()
 	if _failures.is_empty():
@@ -602,3 +613,188 @@ func _group_i_choice_flow() -> void:
 	DirAccess.remove_absolute(path + ".bak")
 	flow.queue_free()
 	hud.queue_free()
+
+
+# ---------------------------------------------------------------------------
+# P. 序章（ch00）：样章战役 ch01 首战三幕（顺序/断点/幂等/模式恢复/排除）
+# ---------------------------------------------------------------------------
+
+## CampaignSession 替身（battle_story_flow 只按 has_method 门控鸭子类型调用：
+## story_seen_scenes / mark_story_scene_seen / list_levels），注入 root 供序章
+## 判定读取；标记落在内存，验证幂等语义而非磁盘（磁盘侧组 C 已覆盖）。
+class FakeCampaignSession:
+	extends Node
+	var seen: Dictionary = {}
+	var levels: Array = []
+
+	func story_seen_scenes(chapter_id: String) -> Array:
+		return seen.get(chapter_id, [])
+
+	func mark_story_scene_seen(chapter_id: String, scene_id: String) -> void:
+		if not (seen.get(chapter_id, []) as Array).has(scene_id):
+			if not seen.has(chapter_id):
+				seen[chapter_id] = []
+			(seen[chapter_id] as Array).append(scene_id)
+
+	func list_levels() -> Array:
+		return levels
+
+
+func _group_p_prologue() -> void:
+	var flow = load("res://scripts/battle/battle_story_flow.gd").new()
+	var hud := CanvasLayer.new()
+	root.add_child(hud)
+	var mode: Array = [0]
+	flow.setup_presentation(hud, func() -> int: return mode[0], func(value: int) -> void: mode[0] = value, 9)
+	root.add_child(flow)
+	# 契约环境里真实 CampaignSession autoload 在树（Panku 同批加载），同名为
+	# 查找命中者；改走 _session_override 注入口把替身设为权威会话。
+	var session := FakeCampaignSession.new()
+	flow._session_override = session
+	var _ids := func(scenes: Array) -> Array:
+		return scenes.map(func(scene: Dictionary) -> String: return String(scene.get("id", "")))
+	# P1 三幕按原序接 ch01 首战（未通关、未看 ch01、ch00 全未看的全新档案）。
+	_expect(_ids.call(flow.prologue_scenes_for(SAMPLE_LEVEL_CH01)) == PROLOGUE_SCENE_IDS,
+		"P1 序章三幕按原序接 ch01 首战（实际 %s）" % str(_ids.call(flow.prologue_scenes_for(SAMPLE_LEVEL_CH01))))
+	# P2 断点续播：ch00 已看 ritual → 只播剩余两幕（中断能接剩余）。
+	session.mark_story_scene_seen("ch00", PROLOGUE_SCENE_IDS[0])
+	_expect(_ids.call(flow.prologue_scenes_for(SAMPLE_LEVEL_CH01)) == PROLOGUE_SCENE_IDS.slice(1),
+		"P2 断点续播只播剩余两幕")
+	session.mark_story_scene_seen("ch00", PROLOGUE_SCENE_IDS[1])
+	session.mark_story_scene_seen("ch00", PROLOGUE_SCENE_IDS[2])
+	_expect(flow.prologue_scenes_for(SAMPLE_LEVEL_CH01).is_empty(), "P2 ch00 全看后不播")
+	# P3 播放链（重置为全新档案）：三幕逐个播、逐幕跳过；mode 与 HUD 精确恢复。
+	session.seen = {}
+	mode[0] = 3
+	# 逐幕驱动（组 I 同款）：不 await 协程句柄，跳过一幕即 finished，
+	# flow 续播下一幕；末幕跳过后数帧内恢复 mode/HUD 并收尾。
+	flow.pre_battle_prologue(SAMPLE_LEVEL_CH01)
+	var played: Array = []
+	for _index: int in PROLOGUE_SCENE_IDS.size():
+		await process_frame
+		var overlay = flow.get_child(flow.get_child_count() - 1)
+		played.append(String(overlay._scene.get("id", "")))
+		overlay._on_action("dialogue.skip", {})
+		await process_frame
+	for _settle: int in 4:
+		await process_frame
+	_expect(played == PROLOGUE_SCENE_IDS, "P3 三幕按序逐个播放（实际 %s）" % str(played))
+	_expect(mode[0] == 3 and hud.visible, "P3 播后 mode 与 HUD 精确恢复")
+	# P4 播放幂等：播完已看标记全写 → 再查为空（重打/崩溃续播语义）。
+	_expect(flow.prologue_scenes_for(SAMPLE_LEVEL_CH01).is_empty(), "P4 播放后幂等（已看标记全写）")
+	_expect((session.seen.get("ch00", []) as Array) == PROLOGUE_SCENE_IDS, "P4 ch00 标记按序落盘")
+	# P5 排除项：非样章/恢复语境/ch02 次战/已通关/已看 ch01 开场的旧档。
+	session.seen = {}
+	_expect(flow.prologue_scenes_for(SAMPLE_LEVEL_CH02).is_empty(), "P5 ch02 次战关卡不接序章")
+	_expect(flow.prologue_scenes_for("").is_empty(), "P5 空关卡 id（恢复/热重载语境不触发）")
+	_expect(flow.prologue_scenes_for("00000000-0000-0000-0000-000000000000").is_empty(), "P5 未知 uuid 不触发")
+	session.levels = [{"id": SAMPLE_LEVEL_CH01, "completed": true}]
+	_expect(flow.prologue_scenes_for(SAMPLE_LEVEL_CH01).is_empty(), "P5 已通关旧档不重播序章")
+	session.levels = []
+	session.mark_story_scene_seen("ch01", "ch01_pre_battle")
+	_expect(flow.prologue_scenes_for(SAMPLE_LEVEL_CH01).is_empty(), "P5 已看 ch01 开场的旧档不接序章")
+	# P6 ch00 数据前提（序章直播路径不走调度器的前提是无抉择幕）。
+	var archive := ProjectSettings.globalize_path("res://../game-archive").simplify_path()
+	var loaded := Loader.load_for_binding({"captions_file": "ch00_prologue_ash_snow.json"}, archive)
+	if bool(loaded.get("ok", false)):
+		var scenes: Array = loaded.captions.scenes
+		_expect(scenes.size() == 3, "P6 ch00 三幕结构")
+		var has_choices := false
+		for scene: Dictionary in scenes:
+			has_choices = has_choices or not (scene.get("choices", []) as Array).is_empty()
+		_expect(not has_choices, "P6 ch00 无抉择幕（_scheduler 置空的安全前提）")
+	else:
+		_expect(false, "P6 ch00 载入（%s）" % str(loaded.get("error", "")))
+	session.free()
+	flow.queue_free()
+	hud.queue_free()
+
+
+# ---------------------------------------------------------------------------
+# T. 教学卡：章节判定 / tutorial_v1 标记幂等 / battle.gd 首看与 F1 重看门槛
+# ---------------------------------------------------------------------------
+
+func _group_t_tutorial() -> void:
+	# T1 章节判定：绑定表 level_ids 反查（首战 ch01 / 次战 ch02 / 其余空）。
+	var flow = load("res://scripts/battle/battle_story_flow.gd").new()
+	root.add_child(flow)
+	_expect(flow.tutorial_chapter_for_level(SAMPLE_LEVEL_CH01) == "ch01", "T1 首战关卡 → ch01")
+	_expect(flow.tutorial_chapter_for_level(SAMPLE_LEVEL_CH02) == "ch02", "T1 次战关卡 → ch02")
+	_expect(flow.tutorial_chapter_for_level("00000000-0000-0000-0000-000000000000") == "", "T1 非样章 → 空")
+	_expect(flow.tutorial_chapter_for_level("") == "", "T1 空关卡 → 空（非战役局无行为）")
+	flow.queue_free()
+	# T2 首看标记幂等（StoryProgress 槽 tutorial_v1：CampaignSession 首看/跳过
+	# 后写标记的同一通道；首战/次战各一次 = 各章值各写一次）。
+	var path := TMP.path_join("tutorial.story.json")
+	DirAccess.make_dir_recursive_absolute(TMP)
+	Progress.save_seen(path, "tutorial_v1", "ch01")
+	_expect(Progress.load_seen(path, "tutorial_v1") == ["ch01"], "T2 首看标记落盘（首战一次）")
+	Progress.save_seen(path, "tutorial_v1", "ch01")
+	_expect(Progress.load_seen(path, "tutorial_v1") == ["ch01"], "T2 标记幂等不重复")
+	Progress.save_seen(path, "tutorial_v1", "ch02")
+	_expect(Progress.load_seen(path, "tutorial_v1") == ["ch01", "ch02"], "T2 次战补写 ch02（各章各一次）")
+	DirAccess.remove_absolute(path)
+	DirAccess.remove_absolute(path + ".bak")
+	# T3 battle.gd 首看/重看门槛（脚本实例离树驱动：new 后未入树，_ready 不
+	# 触发，只考纯判定面；托管/弹层负例在实例上无注入面，由 F1 按键路由
+	# 集成与人工验证覆盖）。
+	var battle = load("res://scripts/scenes/battle.gd").new()
+	battle.set("_tutorial_chapter", "ch01")
+	_expect(battle._tutorial_opening_context_ok(), "T3 首看门槛默认放行（全新首战语境）")
+	battle.set("_save_state", {"units": []})
+	_expect(not battle._tutorial_opening_context_ok(), "T3 恢复局排除首看")
+	battle.set("_save_state", {})
+	battle.set("_prebuilt_started", true)
+	_expect(not battle._tutorial_opening_context_ok(), "T3 热重载接管排除首看")
+	battle.set("_prebuilt_started", false)
+	var stub_overlay := CanvasLayer.new()
+	battle.set("_tutorial_overlay", stub_overlay)
+	_expect(not battle._tutorial_opening_context_ok(), "T3 卡已开排除首看（防叠开）")
+	_expect(not battle._tutorial_replay_allowed(), "T3 卡已开排除重看（防叠开）")
+	battle.set("_tutorial_overlay", null)
+	_expect(battle._tutorial_replay_allowed(), "T3 重看门槛默认放行（IDLE/非托管/无弹层）")
+	battle.set("mode", 3)
+	_expect(not battle._tutorial_replay_allowed(), "T3 非 IDLE 拒绝重看")
+	battle.set("mode", 0)
+	battle.set("_tutorial_chapter", "")
+	_expect(not battle._tutorial_replay_allowed(), "T3 非样章局 F1 无行为")
+	stub_overlay.free()
+	battle.free()
+	# T4 教学卡公开契约（battle_tutorial.gd 并行装配件维护，运行时 load）：
+	# play 从头播、翻页推进、未知章节一次 finished 自释放、ESC 跳过一次
+	# finished（battle.gd 首看/重看路径依赖这三条语义）。
+	var tutorial_script := load("res://scripts/battle/battle_tutorial.gd") as GDScript
+	if tutorial_script == null or not tutorial_script.can_instantiate():
+		_expect(false, "T4 教学卡脚本可载入（并行装配件）")
+		return
+	var card = tutorial_script.new()
+	root.add_child(card)
+	card.play("ch01")
+	_expect(card.get_page_index() == 0 and card.get_page_count() >= 1, "T4 卡从头播")
+	card._go_next()
+	card._go_next()
+	_expect(card.get_page_index() == 2, "T4 翻页推进（实际 %d）" % card.get_page_index())
+	var replay = tutorial_script.new()
+	root.add_child(replay)
+	replay.play("ch01")
+	_expect(replay.get_page_index() == 0, "T4 重看=新实例从头播（F1 路径）")
+	var card_done: Array = [0]
+	card.finished.connect(func() -> void: card_done[0] += 1)
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.pressed = true
+	card._input(esc)
+	for _i: int in 4:
+		await process_frame
+	_expect(card_done[0] == 1, "T4 ESC 跳过一次 finished（首看跳过路径）")
+	_expect(not is_instance_valid(card), "T4 跳过后卡自释放")
+	var other = tutorial_script.new()
+	root.add_child(other)
+	var other_done: Array = [0]
+	other.finished.connect(func() -> void: other_done[0] += 1)
+	other.play("nonsense-chapter")
+	for _i: int in 4:
+		await process_frame
+	_expect(other_done[0] == 1, "T4 未知章节一次 finished（缺内容降级不挂死）")
+	_expect(not is_instance_valid(other), "T4 未知章节卡自释放")
+	replay.queue_free()

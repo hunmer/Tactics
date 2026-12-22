@@ -1,3 +1,4 @@
+import type { TerrainGroup } from "./terrainChunks"
 import type { RefObject } from "react"
 import type * as THREE from "three"
 import type { PreviewCaptureOptions } from "../mapPreviewCapture"
@@ -81,11 +82,12 @@ export interface Map3DViewProps {
 }
 
 export interface SceneBundle {
+  needsRender: boolean
   renderer: THREE.WebGLRenderer
   scene: THREE.Scene
   camera: THREE.OrthographicCamera
   world: THREE.Group
-  terrain: THREE.InstancedMesh<THREE.BoxGeometry, THREE.MeshBasicMaterial> | null
+  terrain: TerrainGroup | null
   terrainMaterial: THREE.MeshBasicMaterial
   terrainOverrides: Parameters<typeof createTerrainMaterial>[1]
   terrainOverrideSlots: Map<string, number>

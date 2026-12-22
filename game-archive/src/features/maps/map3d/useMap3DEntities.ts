@@ -41,14 +41,21 @@ function flatBuildingStyle(assetId: string | undefined): { color: string; height
   return { color: "#EF4444", height: 1.45 }
 }
 
-type SpriteOptions = Pick<Map3DViewProps, "assetSources" | "propsList" | "buildings" | "buildingBrush"> & { hasGrid: boolean }
+type SpriteOptions = Pick<Map3DViewProps, "assetSources" | "propsList" | "buildings" | "buildingBrush"> & GridDimensions & { lazy: boolean; topListRef: RefObject<ArrayLike<number>> }
 
 export function useMap3DSpriteAssets(
   bundleRef: SceneRef,
-  { assetSources, propsList, buildings, buildingBrush, hasGrid }: SpriteOptions,
+  { assetSources, propsList, buildings, buildingBrush, hasGrid, cols, rows, lazy, topListRef }: SpriteOptions,
 ) {
   // 素材贴图装配完成时自增，驱动实体 effect 用真图重建 billboard。
   const [spriteTick, setSpriteTick] = useState(0)
+  const placements = useRef({ propsList, buildings, buildingBrush })
+  placements.current = { propsList, buildings, buildingBrush }
+  const refreshFrame = useRef(0)
+  useEffect(() => () => {
+    cancelAnimationFrame(refreshFrame.current)
+    refreshFrame.current = 0
+  }, [])
 
   // —— 素材贴图装配（assetId → 纹理/材质/逐帧几何；失败静默回退几何色块）——
   const neededSpriteIds = useMemo(() => {
@@ -71,10 +78,45 @@ export function useMap3DSpriteAssets(
       changed = true
     }
     let cancelled = false
-    for (const assetId of wanted) {
-      if (bundle.sprites.has(assetId)) continue
-      const source = assetSources?.get(assetId)
-      if (!source) continue
+    // 同一帧内到达的素材只触发一次植物和建筑重建。
+    function refreshSprites() {
+      if (refreshFrame.current) return
+      refreshFrame.current = requestAnimationFrame(() => {
+        refreshFrame.current = 0
+        setSpriteTick((tick) => tick + 1)
+      })
+    }
+    const waiting = new Set([...wanted].filter(id => !bundle.sprites.has(id) && assetSources?.has(id)))
+    // 同一素材可能出现在多处。每次释放下载名额时按最新相机选择离视窗中心最近的实例。
+    const loadNext = () => {
+      if (!waiting.size || cancelled) return
+      let assetId = waiting.values().next().value!
+      if (lazy) {
+        const { camera, world } = bundle
+        camera.updateWorldMatrix(true, false)
+        world.updateWorldMatrix(true, false)
+        const project = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+          .multiply(world.matrixWorld)
+        const point = new THREE.Vector3()
+        let best = Infinity
+        const consider = (id: string | undefined, x: number, y: number, w = 1, h = 1) => {
+          if (!id || !waiting.has(id)) return
+          point.set(x + w / 2 - cols / 2, topListRef.current[y * cols + x] ?? 0, y + h / 2 - rows / 2)
+            .applyMatrix4(project)
+          const distance = Math.max(Math.abs(point.x), Math.abs(point.y))
+          if (distance < best) {
+            assetId = id
+            best = distance
+          }
+        }
+        const current = placements.current
+        for (const b of current.buildings) consider(b.assetId, b.x, b.y, b.w, b.h)
+        for (const p of current.propsList) consider(p.assetId, p.x, p.y)
+        const brushId = current.buildingBrush?.assetId
+        if (brushId && waiting.has(brushId)) assetId = brushId
+      }
+      waiting.delete(assetId)
+      const source = assetSources!.get(assetId)!
       // 四朝向素材按 1×4 横排切片；单帧素材整图一帧。
       const frames = source.render?.directionMode === "four_directions" ? 4 : 1
       loadSpriteSheet(source.url, studioFetch, frames)
@@ -99,17 +141,20 @@ export function useMap3DSpriteAssets(
             return
           }
           bundle.sprites.set(assetId, visual)
-          setSpriteTick((tick) => tick + 1)
+          refreshSprites()
         })
         .catch((error) => {
           console.warn(`[Map3DView] 素材贴图加载失败（回退几何色块）：${assetId}`, error)
         })
+        .finally(loadNext)
     }
-    if (changed) setSpriteTick((tick) => tick + 1)
+    const concurrency = lazy ? Math.min(8, waiting.size) : waiting.size
+    for (let i = 0; i < concurrency; i++) loadNext()
+    if (changed) refreshSprites()
     return () => {
       cancelled = true
     }
-  }, [hasGrid, assetSources, neededSpriteIds])
+  }, [hasGrid, assetSources, neededSpriteIds, rows, cols, lazy, topListRef])
 
   return { neededSpriteIds, spriteTick }
 }
@@ -146,7 +191,7 @@ export function useMap3DEntities(
     world.updateMatrixWorld(true)
     camera.updateMatrixWorld(true)
     raycaster.setFromCamera(new THREE.Vector2(), camera)
-    const ground = terrain ? raycaster.intersectObject(terrain, false)[0] : undefined
+    const ground = terrain ? raycaster.intersectObject(terrain, true)[0] : undefined
     const subject = raycaster.intersectObjects([...unitsGroup.children, ...trees.children, ...buildingsGroup.children], false)
       .find((hit) => (!ground || hit.distance <= ground.distance) && (
         hit.object instanceof THREE.Sprite
@@ -255,16 +300,17 @@ export function useMap3DEntities(
         .clone()
         .addScaledVector(rightLocal, placement.rightDx)
         .addScaledVector(UP_AXIS, placement.upDy)
-      // 桥面水平放置，沿视线补偿高度，保留四向图的屏幕投影。
-      const deck = render.bridgeDeck
-      const lift = deck ? (DECK_RISE - 0.005 - placement.upDy) / PITCH_SIN
+      // 船和桥水平投影到不同高度，避免直立船图穿过桥面。
+      const horizontal = render.bridgeDeck || render.waterSurface
+      const surfaceOffset = render.bridgeDeck ? DECK_RISE - 0.005 : 0.01
+      const lift = horizontal ? (surfaceOffset - placement.upDy) / PITCH_SIN
         : depthLift(placement, visual.heightPx, anchor.y, center.y, PITCH_SIN)
       center.addScaledVector(viewLocal, lift)
       const sprite = new THREE.Mesh(visual.geometries[frame], materialFor(visual.material))
       sprite.userData = { cell: building, visual }
       sprite.scale.set(placement.worldW, placement.worldH, 1)
       sprite.rotation.y = Math.PI / 4 - worldYaw
-      if (deck) {
+      if (horizontal) {
         sprite.rotateX(-Math.PI / 2)
         sprite.scale.y *= PITCH_COS / PITCH_SIN
       }

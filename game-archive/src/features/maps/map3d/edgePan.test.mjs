@@ -6,6 +6,7 @@ import { canEdgePan } from "./edgePan.mjs"
 function mapView() {
   const terrain = new InstancedMesh(new BoxGeometry(8, 2, 4), undefined, 1)
   terrain.setMatrixAt(0, new Matrix4())
+  terrain.computeBoundingBox()
   const camera = new OrthographicCamera(-5, 5, 4, -4)
   camera.position.set(10, 10, 10)
   camera.lookAt(0, 0, 0)

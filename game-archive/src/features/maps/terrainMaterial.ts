@@ -1,4 +1,4 @@
-// 3D 地形材质：单图集 + 单实例批次，保留原柱体和射线拾取。
+// 3D 地形材质：单图集 + 分块实例批次，保留原柱体和射线拾取。
 import * as THREE from "three"
 
 export interface TerrainAtlasLayout {

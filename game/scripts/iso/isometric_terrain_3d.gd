@@ -561,8 +561,8 @@ func _rebuild_chunk_props(chunk: TerrainChunk, min_cell: Vector2i) -> void:
 			for block: Dictionary in _cells[cell].blocks:
 				if not _is_prop(block):
 					continue
-				if block.get("bridge_deck", false):
-					_add_bridge_deck(chunk, block)
+				if block.get("bridge_deck", false) or block.get("water_surface", false):
+					_add_surface_sprite(chunk, block)
 					continue
 				_append_prop(props, cell, block)
 				if block.has("tree_root"):
@@ -866,13 +866,14 @@ func _add_alpha_shadow(chunk: Node3D, block: Dictionary) -> void:
 
 
 ## 将四向图按相机俯角反投影到水平面，保留原来的屏幕轮廓。
-## 桥面与地形一起参与深度测试，不注册为可淡化的立面。
-func _add_bridge_deck(chunk: Node3D, block: Dictionary) -> void:
+## 船贴近水面，桥面高出半层。两者参与深度测试，不注册为可淡化的立面。
+func _add_surface_sprite(chunk: Node3D, block: Dictionary) -> void:
 	var texture: Texture2D = block.texture
 	var right: Vector3 = block.camera_right.normalized()
 	var back := right.cross(Vector3.UP)
 	var pitch := IsoProjection.CAMERA_ELEVATION
-	var lift := IsoProjection.DECK_RISE * IsoProjection.LEVEL_HEIGHT - 0.005
+	var is_bridge: bool = block.get("bridge_deck", false)
+	var lift := IsoProjection.DECK_RISE * IsoProjection.LEVEL_HEIGHT - 0.005 if is_bridge else 0.01
 	var offset: Vector2 = block.render_offset / IsoProjection.TILE_PIXELS
 	var center := IsoProjection.visual_to_world(block.grid_anchor, block.level)
 	center += right * offset.x + Vector3.UP * lift + back * ((offset.y + lift * cos(pitch)) / sin(pitch))
@@ -889,7 +890,7 @@ func _add_bridge_deck(chunk: Node3D, block: Dictionary) -> void:
 		material.normal_texture = block.normal_texture
 	quad.material = material
 	var deck := MeshInstance3D.new()
-	deck.name = "BridgeDeck"
+	deck.name = "BridgeDeck" if is_bridge else "WaterSurfaceSprite"
 	deck.mesh = quad
 	deck.transform = Transform3D(Basis(right, -back, Vector3.UP), center)
 	deck.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

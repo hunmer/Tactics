@@ -2,6 +2,7 @@ import { difficultyView, mergeDifficulty, type Difficulty } from "./unitDifficul
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react"
 import { useProjectChanges } from "../../projectChanges"
 import { ApiError, createMap, deleteMap, exportMapBlob, getMap, listMaps, previewMapInGodot, updateMap } from "./api"
+import { loadedInspections } from "./mapPreparation"
 import { defaultProfessionId, listProfessions } from "./professions"
 import { toSharedFailure, tryInspectEditor, type BattlefieldDocument, type InspectOutcome } from "./shared"
 import type { MapMeta, MapRecord } from "./types"
@@ -81,17 +82,18 @@ export function useMapEditor(projectId: string, initialMapId: string | null, onM
   const [previewing, setPreviewing] = useState(false)
   const [conflict, setConflict] = useState<ConflictState | null>(null)
   const listRequest = useRef(0)
+  const opening = useRef<AbortController | null>(null)
   const [remoteCheck, setRemoteCheck] = useState(0)
   const [incoming, setIncoming] = useState<{ mapId: string; record: MapRecord | null } | null>(null)
   const openMapId = record?.id
 
   const view = useMemo(() => document && difficultyView(document, difficulty), [document, difficulty])
   const inspect: InspectOutcome | null = useMemo(
-    () => (view ? tryInspectEditor(view) : null),
+    () => (view ? loadedInspections.get(view) ?? tryInspectEditor(view) : null),
     [view],
   )
   const dirty = useMemo(
-    () => Boolean(document && savedDocument && JSON.stringify(document) !== JSON.stringify(savedDocument)),
+    () => Boolean(document && savedDocument && document !== savedDocument && JSON.stringify(document) !== JSON.stringify(savedDocument)),
     [document, savedDocument],
   )
 
@@ -124,6 +126,8 @@ export function useMapEditor(projectId: string, initialMapId: string | null, onM
   }
 
   function adopt(next: MapRecord, navigate = true) {
+    opening.current?.abort()
+    opening.current = null
     setRecord(next)
     setDocument(next.document as BattlefieldDocument)
     setSavedDocument(next.document as BattlefieldDocument)
@@ -134,11 +138,16 @@ export function useMapEditor(projectId: string, initialMapId: string | null, onM
   }
 
   async function openMap(mapId: string): Promise<boolean> {
+    opening.current?.abort()
+    const controller = new AbortController()
+    opening.current = controller
     try {
-      const next = await getMap(projectId, mapId)
+      const next = await getMap(projectId, mapId, controller.signal)
+      if (controller.signal.aborted) return false
       adopt(next)
       return true
     } catch (error) {
+      if (controller.signal.aborted) return false
       notifyApiError("打开地图失败：", error)
       if (error instanceof ApiError && error.status === 404) {
         onMapChange(null)
@@ -149,6 +158,7 @@ export function useMapEditor(projectId: string, initialMapId: string | null, onM
   }
 
   function closeMap() {
+    opening.current?.abort()
     setRecord(null)
     setDocument(null)
     setSavedDocument(null)
@@ -402,6 +412,7 @@ export function useMapEditor(projectId: string, initialMapId: string | null, onM
   useEffect(() => {
     void refreshMaps()
     if (initialMapId) void openMap(initialMapId)
+    return () => opening.current?.abort()
     // 仅在挂载时执行一次初始加载。
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

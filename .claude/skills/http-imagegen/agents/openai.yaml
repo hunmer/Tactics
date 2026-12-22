@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTTP Image Generation"
+  short_description: "Generate images through Gemini or OpenAI-compatible HTTP endpoints"
+  default_prompt: "Use $http-imagegen to generate or edit an image with IMAGEGEN_* credentials."

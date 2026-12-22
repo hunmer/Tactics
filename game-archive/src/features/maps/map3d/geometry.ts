@@ -1,10 +1,32 @@
 import * as THREE from "three"
+import { BLOCK_LAYOUT_MAX_Z } from "../../../../shared/battlefield.mjs"
 import { CAMERA_PITCH_3D as PITCH, LEVEL_HEIGHT_3D } from "../isoProjection.mjs"
 
 export const YAW = Math.PI / 4
 export const PITCH_COS = Math.cos(PITCH)
 export const PITCH_SIN = Math.sin(PITCH)
 export const UP_AXIS = new THREE.Vector3(0, 1, 0)
+
+export function fitMapCamera(
+  camera: THREE.OrthographicCamera, basePosition: THREE.Vector3,
+  rows: number, cols: number, aspect: number, fixedPreview: boolean,
+) {
+  const diag = Math.max(cols + rows, 6)
+  const heightMargin = (BLOCK_LAYOUT_MAX_Z + 2) * LEVEL_HEIGHT_3D
+  // 正交投影中距离只影响裁剪。给旋转、聚焦到对角及最高地形留出整张图的深度。
+  const depth = diag + heightMargin
+  basePosition.setLength(Math.max(60, depth))
+  camera.far = basePosition.length() + depth
+  const halfH = Math.max(
+    diag * 0.27 + 3.5,
+    diag * 0.42 / aspect,
+    fixedPreview ? diag / (2 * Math.SQRT2) * PITCH_SIN + heightMargin * PITCH_COS : 0,
+  )
+  camera.left = -halfH * aspect
+  camera.right = halfH * aspect
+  camera.top = halfH
+  camera.bottom = -halfH
+}
 
 export function cellKeyOf(x: number, y: number): string {
   return `${x},${y}`

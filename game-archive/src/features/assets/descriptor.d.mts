@@ -54,6 +54,7 @@ export interface AssetRender {
   footprint?: { w: number; h: number; cells?: [number, number][] }
   ground_width_px?: number
   interior?: Record<string, unknown>
+  water_surface?: boolean
   direction_mode?: string
   shadow_mode?: "footprint" | "alpha"
   [key: string]: unknown

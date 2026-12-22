@@ -5,8 +5,7 @@ const terrainToView = new Matrix4()
 const viewSize = new Vector3()
 
 export function canEdgePan({ camera, terrain }) {
-  if (!terrain || terrain.count === 0) return false
-  if (!terrain.boundingBox) terrain.computeBoundingBox()
+  if (!terrain || terrain.boundingBox.isEmpty()) return false
   camera.updateWorldMatrix(true, false)
   terrain.updateWorldMatrix(true, false)
   terrainToView.multiplyMatrices(camera.matrixWorldInverse, terrain.matrixWorld)

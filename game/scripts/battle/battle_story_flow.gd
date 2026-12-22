@@ -20,10 +20,19 @@ var _captions: Dictionary = {}
 var _scheduler = null
 var _chapter_id := ""
 var _battle_ui: CanvasLayer = null
+## 会话替身注入口（契约测试用）；生产恒为 null，走 CampaignSession 查找。
+var _session_override: Node = null
 var _mode_now: Callable
 var _set_mode: Callable
 var _animating_mode := -1
 var _enemies: Array = []
+
+
+## CampaignSession 查找（测试可经 _session_override 注入替身）。
+func _session() -> Node:
+	if _session_override != null:
+		return _session_override
+	return get_tree().root.get_node_or_null("CampaignSession")
 
 
 ## 装配剧情幕：campaign 战斗按绑定表（campaign_level_id > 战场 id > 名称包含）
@@ -49,7 +58,7 @@ func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 	scheduler.setup(captions, binding.get("trigger_overrides", {}), binding.get("required_scenes", []))
 	_enemies = chapter.get("enemyUnits", [])
 	# 幂等底座：战役侧已看标记注入调度器（读档/重试不重播）。
-	var session := get_tree().root.get_node_or_null("CampaignSession")
+	var session := _session()
 	if session != null and session.has_method("story_seen_scenes"):
 		scheduler.mark_seen(session.story_seen_scenes(chapter_id))
 	if session != null and session.has_method("story_choices"):
@@ -100,6 +109,114 @@ func post_battle_act() -> void:
 	await _play_all(func() -> Dictionary: return _scheduler.post_battle_act())
 
 
+# ---------------------------------------------------------------------------
+# 序章（ch00）：仅样章战役 ch01 首战的开场链三幕，先于章回战前幕播完。
+# ---------------------------------------------------------------------------
+
+## 序章章 id。ch00 在绑定表无 level_ids（章前叙事不绑定战斗），只接 ch01
+## 首战的第一次出征，不接管其他自定义战役；真实样章关卡 UUID 由 ch01
+## 条目的 level_ids 提供唯一命中。
+const PROLOGUE_CHAPTER_ID := "ch00"
+
+
+## 序章待播幕（battle.gd 开场链判定与契约测试共用；空数组 = 不播）。
+## 判定全部满足才播：本场关卡在 ch01 绑定 level_ids（样章首战语境）；未通关
+## （重打旧档不重播）；未看过 ch01 开场（旧档已越过章首叙事）；ch00 还有
+## 未看幕（CampaignSession 已看标记断点续播）。恢复局/热重载由 battle.gd
+## 传空 campaign_level_id 排除，不属于本方法职责。
+func prologue_scenes_for(campaign_level_id: String) -> Array:
+	return _prologue_payload(campaign_level_id).get("pending", [])
+
+
+## 播序章三幕：按 captions JSON 原序逐个播（不能用触发调度器——三幕原
+## trigger 为 pre_battle/mid_event/post_battle，走调度会漏掉中间幕）。
+## 播放与 ch01 装配隔离：临时换入 ch00 字幕/章节、清空调度器（ch00 幕无
+## 抉择，_play_act 不会触碰调度器），播完精确恢复。幂等复用 _play_act 的
+## 幕前落盘（崩溃/重试只续播剩余）；末幕推进按钮「开始战斗」其余「继续」。
+func pre_battle_prologue(campaign_level_id: String) -> void:
+	if _battle_ui == null:
+		return
+	var payload: Dictionary = _prologue_payload(campaign_level_id)
+	var pending: Array = payload.get("pending", [])
+	if pending.is_empty():
+		return
+	var main_captions := _captions
+	var main_chapter_id := _chapter_id
+	var main_scheduler = _scheduler
+	_captions = payload.get("captions", {})
+	_chapter_id = PROLOGUE_CHAPTER_ID
+	_scheduler = null
+	for index: int in pending.size():
+		if not is_inside_tree():
+			break
+		var end_label := "开始战斗" if index == pending.size() - 1 else "继续"
+		await _play_act(pending[index], end_label)
+	_captions = main_captions
+	_chapter_id = main_chapter_id
+	_scheduler = main_scheduler
+
+
+## 序章判定 + 载入（两个入口共用）：非样章/已通关/已看 ch01 开场返回空。
+## ch00 缺文件 push_warning 后降级为不播，不阻断战斗。
+func _prologue_payload(campaign_level_id: String) -> Dictionary:
+	var empty: Dictionary = {"captions": {}, "pending": []}
+	if campaign_level_id.is_empty() or _battle_ui == null:
+		return empty
+	var session := _session()
+	if session == null or not session.has_method("story_seen_scenes"):
+		return empty
+	var loaded_bindings: Dictionary = StoryBindingsScript.load_bindings()
+	if not bool(loaded_bindings.get("ok", false)):
+		return empty
+	var bindings: Dictionary = loaded_bindings.get("bindings", {})
+	var ch01_entry: Dictionary = bindings.get("ch01", {})
+	if not (ch01_entry.get("level_ids", []) as Array).has(campaign_level_id):
+		return empty
+	if session.has_method("list_levels") and _level_completed(session, campaign_level_id):
+		return empty
+	if not (session.story_seen_scenes("ch01") as Array).is_empty():
+		return empty
+	var binding: Dictionary = bindings.get(PROLOGUE_CHAPTER_ID, {})
+	if binding.is_empty():
+		return empty
+	var loaded: Dictionary = StoryCaptionsLoaderScript.load_for_binding(binding)
+	if not bool(loaded.get("ok", false)):
+		push_warning("[story] 序章禁用：%s" % String(loaded.get("error", "")))
+		return empty
+	var captions: Dictionary = loaded.get("captions", {})
+	var scenes: Array = captions.get("scenes", []) if captions.get("scenes", []) is Array else []
+	var seen: Array = session.story_seen_scenes(PROLOGUE_CHAPTER_ID)
+	var pending: Array = []
+	for scene: Variant in scenes:
+		if scene is Dictionary and not seen.has(String((scene as Dictionary).get("id", ""))):
+			pending.append(scene)
+	return {"captions": captions, "pending": pending}
+
+
+static func _level_completed(session: Node, campaign_level_id: String) -> bool:
+	for level: Variant in session.list_levels():
+		if level is Dictionary and String((level as Dictionary).get("id", "")) == campaign_level_id:
+			return bool((level as Dictionary).get("completed", false))
+	return false
+
+
+## 教学卡章节判定（battle.gd 首看/F1 重看共用）：绑定表 level_ids 反查
+## 「关卡 → 首战 ch01 / 次战 ch02」。非样章关卡（自定义战役/非战役局）
+## 返回空 = 教学无行为；判定只用绑定表，不依赖 CampaignSession。
+func tutorial_chapter_for_level(campaign_level_id: String) -> String:
+	if campaign_level_id.is_empty():
+		return ""
+	var loaded_bindings: Dictionary = StoryBindingsScript.load_bindings()
+	if not bool(loaded_bindings.get("ok", false)):
+		return ""
+	var bindings: Dictionary = loaded_bindings.get("bindings", {})
+	for chapter_id: Variant in ["ch01", "ch02"]:
+		var entry: Dictionary = bindings.get(String(chapter_id), {})
+		if (entry.get("level_ids", []) as Array).has(campaign_level_id):
+			return String(chapter_id)
+	return ""
+
+
 ## 连续播放同一时机的所有幕。
 func _play_all(next_scene: Callable, end_label: String = "继续") -> void:
 	if _scheduler == null or _battle_ui == null:
@@ -119,7 +236,7 @@ func _play_all(next_scene: Callable, end_label: String = "继续") -> void:
 func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 	if scene.is_empty() or _captions.is_empty() or _battle_ui == null:
 		return
-	var session := get_tree().root.get_node_or_null("CampaignSession")
+	var session := _session()
 	var scene_id := String(scene.get("id", ""))
 	var choices: Array = scene.get("choices", [])
 	if choices.is_empty() and session != null and session.has_method("mark_story_scene_seen"):

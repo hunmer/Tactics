@@ -106,6 +106,7 @@ export function clearBuildingHighlights(bundle: SceneBundle) {
 
 export function updateBuildingHover(bundle: SceneBundle, building: BuildingView | null) {
   if (bundle.hoveredBuilding === building) return
+  bundle.needsRender = true
   bundle.hoveredBuilding = building
   syncBuildingHighlights(bundle)
 }

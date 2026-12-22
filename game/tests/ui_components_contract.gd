@@ -21,6 +21,8 @@
 ##   真实摆位、演示页无说明文本、1024x640 / 1280x720 / 1280x800 / 1920x1080
 ##   铺满与有效布局、焦点回归（720 为发布清单附加档，DESIGN.md 正典三档
 ##   仍为 640/800/1080）。
+## - battle_tutorial.gd：ch01/ch02 教学文案、PixelPanel/PixelButton 组件结构、翻页/回退/
+##   跳过/完成/Esc/未知章节单次 finished 与释放、再开、三档分辨率不溢出与无残留。
 ##
 ## 只做组件级断言，不启动游戏主场景、不依赖世界/战斗状态。
 extends SceneTree
@@ -52,6 +54,7 @@ const PixelGridScript = preload("res://ui/components/pixel_grid.gd")
 const PixelMarginScript = preload("res://ui/components/pixel_margin.gd")
 const PixelCenterScript = preload("res://ui/components/pixel_center.gd")
 const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
+const BattleTutorialScript = preload("res://scripts/battle/battle_tutorial.gd")
 
 ## 画廊页签标题的期望值（与脚本内 DEMO_TAB_TITLES 保持一致，改名时必须同步）。
 const EXPECTED_TAB_TITLES: Array[String] = ["按钮", "卡片", "输入", "数值", "媒体", "菜单", "布局", "鼠标", "边框", "名牌", "头像", "战棋"]
@@ -75,6 +78,7 @@ func _run() -> void:
 	_test_pixel_controls()
 	await _test_pixel_media_controls()
 	await _test_gallery()
+	await _test_battle_tutorial()
 	_finish()
 
 
@@ -1403,3 +1407,292 @@ func _test_gallery() -> void:
 
 	root.remove_child(gallery)
 	gallery.queue_free()
+
+
+# ---------------------------------------------------------------- BattleTutorial
+
+func _tutorial_pages_text(chapter_id: String) -> String:
+	var entry: Dictionary = BattleTutorialScript.PAGES_BY_CHAPTER.get(chapter_id, {})
+	var parts: PackedStringArray = PackedStringArray()
+	for page in entry.get("pages", []):
+		parts.append(String(page.get("title", "")) + "\n" + String(page.get("body", "")))
+	return "\n".join(parts)
+
+
+func _press_key(keycode: Key) -> void:
+	var ev := InputEventKey.new()
+	ev.keycode = keycode
+	ev.physical_keycode = keycode
+	ev.pressed = true
+	ev.echo = false
+	root.push_input(ev)
+
+
+func _test_battle_tutorial() -> void:
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+
+	# 1) 文案内容契约：覆盖对应章节行动指引且不写死数值。
+	var ch01_text := _tutorial_pages_text("ch01")
+	for word: String in ["选友军", "移动", "预测", "普通攻击", "确认", "结束回合", "靠近", "待机"]:
+		_expect(ch01_text.contains(word), "ch01 教学文案覆盖「%s」" % word)
+	var ch02_text := _tutorial_pages_text("ch02")
+	for word: String in ["战技", "MP", "治疗友军", "确认施放", "地形", "防御", "回避"]:
+		_expect(ch02_text.contains(word), "ch02 教学文案覆盖「%s」" % word)
+	_expect(
+		(BattleTutorialScript.PAGES_BY_CHAPTER["ch01"]["pages"] as Array).size() == 5
+		and (BattleTutorialScript.PAGES_BY_CHAPTER["ch02"]["pages"] as Array).size() == 3,
+		"ch01 五步行动指引、ch02 三主题教学页数固定"
+	)
+
+	# 2) 未知章节：延后一帧 emit 一次 finished 并释放，同步 await finished 不丢失。
+	var unknown: CanvasLayer = BattleTutorialScript.new()
+	root.add_child(unknown)
+	var unknown_finishes: Array[int] = [0]
+	unknown.connect("finished", func() -> void: unknown_finishes[0] += 1)
+	unknown.play("ch99")
+	_expect(unknown_finishes[0] == 0 and not unknown.is_queued_for_deletion(), "未知章节不在 play 同步帧立即收尾")
+	await process_frame
+	await process_frame
+	_expect(unknown_finishes[0] == 1 and not is_instance_valid(unknown), "未知章节延后一帧 emit finished 一次并 queue_free")
+
+	var unknown_await_resumed: Array[bool] = [false]
+	var run_unknown_await := func() -> void:
+		var pending_card: CanvasLayer = BattleTutorialScript.new()
+		root.add_child(pending_card)
+		pending_card.play("ch99")
+		await pending_card.finished
+		unknown_await_resumed[0] = true
+	run_unknown_await.call()
+	await process_frame
+	await process_frame
+	_expect(unknown_await_resumed[0], "未知章节 play 后同步注册的 await finished 正常恢复")
+
+	# 3) ch01 翻页 / 回退 / 键盘焦点 / 完成关闭 / 关闭后幂等 / 无残留。
+	root.size = Vector2i(1280, 800)
+	await process_frame
+	var card: CanvasLayer = BattleTutorialScript.new()
+	_expect(card.layer > 101, "教学卡 layer 高于战斗 HUD（101）")
+	root.add_child(card)
+	var finishes: Array[int] = [0]
+	card.connect("finished", func() -> void: finishes[0] += 1)
+	card.play("ch01")
+	await process_frame
+	await process_frame
+
+	var root_ctrl: Control = card.find_child("TutorialRoot", true, false) as Control
+	var panel: PanelContainer = card.find_child("TutorialPanel", true, false) as PanelContainer
+	var page_label: Label = card.find_child("TutorialPageLabel", true, false) as Label
+	var page_title: Label = card.find_child("TutorialPageTitle", true, false) as Label
+	var body_label: Label = card.find_child("TutorialBody", true, false) as Label
+	var hint_label: Label = card.find_child("TutorialHintLabel", true, false) as Label
+	var prev_btn: Button = card.find_child("TutorialPrevButton", true, false) as Button
+	var next_btn: Button = card.find_child("TutorialNextButton", true, false) as Button
+	var finish_btn: Button = card.find_child("TutorialFinishButton", true, false) as Button
+	var skip_btn: Button = card.find_child("TutorialSkipButton", true, false) as Button
+	_expect(
+		root_ctrl != null and panel != null and page_label != null and page_title != null
+		and body_label != null and hint_label != null and prev_btn != null and next_btn != null
+		and finish_btn != null and skip_btn != null,
+		"教学卡包含根遮罩、PixelPanel、标题/正文/页数/提示与四个操作按钮"
+	)
+	if panel == null or root_ctrl == null or prev_btn == null or next_btn == null or finish_btn == null or skip_btn == null:
+		card.queue_free()
+		return
+	_expect(root_ctrl.mouse_filter == Control.MOUSE_FILTER_STOP, "根容器阻止点击穿透")
+	_expect(panel is PixelPanel and panel.call("get_content_slot") != null, "面板为 PixelPanel 并使用 get_content_slot()")
+	_expect(card.call("get_page_index") == 0 and card.call("get_page_count") == 5, "ch01 初始第 1 页共 5 页")
+	_expect(page_label.text == "第 1/5 页" and prev_btn.disabled and not next_btn.disabled, "首页页码与上页禁用状态正确")
+	_expect(
+		next_btn.visible and skip_btn.visible and not finish_btn.visible,
+		"前页（首页）保留下页/跳过且隐藏完成按钮"
+	)
+	_expect(
+		next_btn.semantic == 0 and prev_btn.semantic == 1 and skip_btn.semantic == 1,
+		"下页为主按钮（semantic=0），上页/跳过为次按钮（semantic=1）"
+	)
+	_expect(hint_label.text.contains("F1") and hint_label.text.contains("我方空闲"), "界面提示包含我方空闲时按 F1 重看")
+	var focus_owner: Control = root.gui_get_focus_owner()
+	_expect(
+		focus_owner is Button and root_ctrl.is_ancestor_of(focus_owner) and focus_owner.visible,
+		"初始键盘焦点落在教学卡可见按钮上（实际 %s）" % (focus_owner.name if focus_owner != null else "null")
+	)
+
+	# 首页按上页不越界。
+	prev_btn.pressed.emit()
+	_expect(card.call("get_page_index") == 0, "首页点上页不发生回退越界")
+
+	var tutorial_scroll: ScrollContainer = card.find_child("TutorialScroll", true, false) as ScrollContainer
+	var first_body: String = body_label.text
+	var expected_labels: Array[String] = ["第 2/5 页", "第 3/5 页", "第 4/5 页", "第 5/5 页"]
+	for expected_label: String in expected_labels:
+		tutorial_scroll.scroll_vertical = 80
+		next_btn.pressed.emit()
+		_expect(page_label.text == expected_label, "点下页后页码更新为「%s」" % expected_label)
+		_expect(tutorial_scroll.scroll_vertical == 0, "切页后 TutorialScroll 滚动位置归零（%s）" % expected_label)
+		if expected_label != "第 5/5 页":
+			_expect(next_btn.visible and skip_btn.visible and not finish_btn.visible, "%s 前页按钮显隐正确" % expected_label)
+	_expect(body_label.text != first_body and body_label.text.contains("结束回合"), "翻到最后一页正文内容已切换且为结束回合")
+	_expect(
+		finish_btn.visible and not next_btn.visible and not skip_btn.visible and prev_btn.visible and not prev_btn.disabled,
+		"末页显示完成主按钮并隐藏下页/跳过，保留上页可回退"
+	)
+	_expect(finish_btn.semantic == 0, "末页完成按钮为主按钮（semantic=0）")
+	_expect(root.gui_get_focus_owner() == finish_btn, "进入末页后键盘焦点落在可见的完成按钮上")
+	next_btn.pressed.emit()
+	_expect(page_label.text == "第 5/5 页", "末页重复触发下页不越界")
+
+	# 键盘翻页回退与末页焦点衔接。
+	_press_key(KEY_PAGEUP)
+	await process_frame
+	_expect(card.call("get_page_index") == 3 and next_btn.visible and not finish_btn.visible, "末页按 PageUp 退回第 4 页恢复前页按钮")
+	var after_back_focus: Control = root.gui_get_focus_owner()
+	_expect(
+		after_back_focus != null and root_ctrl.is_ancestor_of(after_back_focus)
+		and after_back_focus.visible and (not (after_back_focus is BaseButton) or not (after_back_focus as BaseButton).disabled),
+		"末页回退后键盘焦点落在可见且可用的按钮上"
+	)
+	prev_btn.pressed.emit()
+	_expect(page_label.text == "第 3/5 页", "继续点上页回退到第 3 页")
+	prev_btn.pressed.emit()
+	prev_btn.pressed.emit()
+	_expect(page_label.text == "第 1/5 页" and prev_btn.disabled and next_btn.visible, "连按上页回到首页时上页禁用、下页可见")
+	var home_focus: Control = root.gui_get_focus_owner()
+	_expect(
+		home_focus != null and home_focus.visible and not (home_focus as BaseButton).disabled,
+		"从第 2 页退回首页（上页禁用）后焦点不落在禁用按钮上"
+	)
+	while card.call("get_page_index") < 4:
+		next_btn.pressed.emit()
+	_expect(page_label.text == "第 5/5 页" and finish_btn.visible and root.gui_get_focus_owner() == finish_btn, "重新到末页焦点在完成的按钮上")
+
+	finish_btn.pressed.emit()
+	_expect(finishes[0] == 1 and card.is_queued_for_deletion(), "点完成后 emit finished 一次并 queue_free")
+	finish_btn.pressed.emit()
+	skip_btn.pressed.emit()
+	_expect(finishes[0] == 1, "关闭后重复触发按钮不会重复 emit finished")
+	await process_frame
+	_expect(not is_instance_valid(card), "完成后节点无残留释放")
+
+	# 4) ch02 跳过按钮、PageUp/PageDown 键盘翻页与关闭后再开。
+	var card2: CanvasLayer = BattleTutorialScript.new()
+	root.add_child(card2)
+	var skip_finishes: Array[int] = [0]
+	card2.connect("finished", func() -> void: skip_finishes[0] += 1)
+	card2.play("ch02")
+	_expect(card2.call("get_page_count") == 3 and card2.call("get_page_index") == 0, "ch02 初始共 3 页")
+	_press_key(KEY_PAGEDOWN)
+	await process_frame
+	_expect(card2.call("get_page_index") == 1, "PageDown 翻到下一页")
+	_press_key(KEY_PAGEUP)
+	await process_frame
+	_expect(card2.call("get_page_index") == 0, "PageUp 退回上一页")
+	(card2.find_child("TutorialNextButton", true, false) as Button).pressed.emit()
+	_expect(card2.call("get_page_index") == 1, "ch02 点下页进入治疗友军页")
+	(card2.find_child("TutorialSkipButton", true, false) as Button).pressed.emit()
+	_press_key(KEY_ESCAPE)
+	_expect(skip_finishes[0] == 1, "点跳过后只 emit 一次 finished，随后 Esc 不重复触发")
+	await process_frame
+	_expect(not is_instance_valid(card2), "跳过后节点无残留释放")
+
+	# 再开新实例：章节页码从头开始。
+	var card3: CanvasLayer = BattleTutorialScript.new()
+	root.add_child(card3)
+	card3.play("ch02")
+	(card3.find_child("TutorialNextButton", true, false) as Button).pressed.emit()
+	_expect(card3.call("get_page_index") == 1, "再开实例翻页正常")
+	(card3.find_child("TutorialSkipButton", true, false) as Button).pressed.emit()
+	await process_frame
+
+	var card4: CanvasLayer = BattleTutorialScript.new()
+	root.add_child(card4)
+	card4.play("ch02")
+	_expect(card4.call("get_page_index") == 0 and card4.visible, "再开新实例重置回第 1 页并显示")
+	(card4.find_child("TutorialSkipButton", true, false) as Button).pressed.emit()
+	await process_frame
+	_expect(not is_instance_valid(card4), "再开实例关闭后无残留")
+
+	# 5) Esc 键跳过（_press_key 经 root.push_input 同步派发进 viewport）并验证只触发一次。
+	var card_esc: CanvasLayer = BattleTutorialScript.new()
+	root.add_child(card_esc)
+	var esc_finishes: Array[int] = [0]
+	card_esc.connect("finished", func() -> void: esc_finishes[0] += 1)
+	card_esc.play("ch01")
+	_press_key(KEY_ESCAPE)
+	await process_frame
+	_expect(esc_finishes[0] == 1 and not is_instance_valid(card_esc), "按 Esc 跳过教学卡并 emit finished 一次")
+
+	# 6) 三档分辨率 × 两章每一页：铺满视口、卡片与按钮不越界、无横向溢出。
+	var resolutions: Array[Vector2i] = [Vector2i(1024, 640), Vector2i(1280, 800), Vector2i(1920, 1080)]
+	for target: Vector2i in resolutions:
+		root.size = target
+		await process_frame
+		await process_frame
+		for chapter_id: String in ["ch01", "ch02"]:
+			var layout_card: CanvasLayer = BattleTutorialScript.new()
+			root.add_child(layout_card)
+			layout_card.play(chapter_id)
+			await process_frame
+			await process_frame
+			var card_root: Control = layout_card.find_child("TutorialRoot", true, false) as Control
+			var card_margin: Control = layout_card.find_child("TutorialMargin", true, false) as Control
+			var card_panel: PanelContainer = layout_card.find_child("TutorialPanel", true, false) as PanelContainer
+			var card_next: Button = layout_card.find_child("TutorialNextButton", true, false) as Button
+			var card_prev: Button = layout_card.find_child("TutorialPrevButton", true, false) as Button
+			var card_finish: Button = layout_card.find_child("TutorialFinishButton", true, false) as Button
+			var card_skip: Button = layout_card.find_child("TutorialSkipButton", true, false) as Button
+			var card_scroll: ScrollContainer = layout_card.find_child("TutorialScroll", true, false) as ScrollContainer
+			var page_count: int = layout_card.call("get_page_count")
+			for p: int in range(page_count):
+				if p > 0:
+					card_next.pressed.emit()
+				await process_frame
+				var viewport_rect := Rect2(Vector2.ZERO, Vector2(target))
+				var panel_rect := card_panel.get_global_rect()
+				_expect(
+					card_root.get_global_rect().size == Vector2(target)
+					and card_margin.get_global_rect() == card_root.get_global_rect(),
+					"%s 在 %dx%d 根遮罩与 TutorialMargin 铺满视口" % [chapter_id, target.x, target.y]
+				)
+				_expect(
+					panel_rect.size.x > 0.0 and panel_rect.size.y > 0.0
+					and panel_rect.position.x >= -1.0 and panel_rect.position.y >= -1.0
+					and panel_rect.end.x <= viewport_rect.end.x + 1.0
+					and panel_rect.end.y <= viewport_rect.end.y + 1.0,
+					"%s 第 %d 页在 %dx%d 卡片不越出视口（rect=%s）" % [chapter_id, p + 1, target.x, target.y, str(panel_rect)]
+				)
+				_expect(
+					panel_rect.get_center().distance_to(viewport_rect.get_center()) <= 2.0,
+					"%s 第 %d 页在 %dx%d 卡片真实居中（中心误差=%.2fpx）" % [
+						chapter_id, p + 1, target.x, target.y,
+						panel_rect.get_center().distance_to(viewport_rect.get_center()),
+					]
+				)
+				var is_last := p == page_count - 1
+				_expect(
+					card_prev.visible and card_finish.visible == is_last and card_next.visible != is_last and card_skip.visible != is_last,
+					"%s 第 %d 页按钮显隐符合前页/末页规则" % [chapter_id, p + 1]
+				)
+				var buttons_fit := true
+				for btn_node: Node in layout_card.find_children("Tutorial*Button", "Button", true, false):
+					var btn_ctrl := btn_node as Control
+					if not btn_ctrl.visible:
+						continue
+					var b_rect: Rect2 = btn_ctrl.get_global_rect()
+					if b_rect.size.x <= 0.0 or b_rect.size.y <= 0.0 \
+							or b_rect.position.x < -1.0 or b_rect.end.x > viewport_rect.end.x + 1.0 \
+							or b_rect.position.y < -1.0 or b_rect.end.y > viewport_rect.end.y + 1.0:
+						buttons_fit = false
+				_expect(
+					buttons_fit and card_prev.size.x > 0.0 and card_prev.visible,
+					"%s 第 %d 页在 %dx%d 所有可见操作按钮完整可见" % [chapter_id, p + 1, target.x, target.y]
+				)
+				_expect(
+					card_scroll.get_h_scroll_bar().max_value - card_scroll.get_h_scroll_bar().page <= 1.0,
+					"%s 第 %d 页在 %dx%d 正文无横向滚动溢出" % [chapter_id, p + 1, target.x, target.y]
+				)
+			card_finish.pressed.emit()
+			await process_frame
+			_expect(not is_instance_valid(layout_card), "%s 在 %dx%d 末页点完成后无残留" % [chapter_id, target.x, target.y])
+
+	root.size = Vector2i(1280, 800)
+	await process_frame

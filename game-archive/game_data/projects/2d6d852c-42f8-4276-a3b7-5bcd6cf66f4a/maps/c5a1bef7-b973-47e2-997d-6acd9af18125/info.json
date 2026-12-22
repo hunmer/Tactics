@@ -1,0 +1,4203 @@
+{
+	"id": "c5a1bef7-b973-47e2-997d-6acd9af18125",
+	"name": "暖石阶城·双钟河市",
+	"revision": 1,
+	"updatedAt": "2026-12-22T15:28:54.126Z",
+	"document": {
+		"id": "amber_city",
+		"name": "暖石阶城·双钟河市",
+		"description": "从南市集穿过双桥与中街，沿石阶登上双钟堂前的高台。",
+		"hosting": false,
+		"victory": {
+			"type": "seize",
+			"cell": [
+				45,
+				45
+			]
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "city_000",
+				"asset_id": "ac_wine",
+				"x": 3,
+				"y": 17,
+				"rotation": 2,
+				"scale": 1.06
+			},
+			{
+				"instance_id": "city_001",
+				"asset_id": "ac_twins",
+				"x": 12,
+				"y": 6,
+				"rotation": 0,
+				"scale": 1.175
+			},
+			{
+				"instance_id": "city_002",
+				"asset_id": "ac_chapel",
+				"x": 13,
+				"y": 43,
+				"rotation": 0,
+				"scale": 1.235
+			},
+			{
+				"instance_id": "city_003",
+				"asset_id": "ac_chapel",
+				"x": 43,
+				"y": 8,
+				"rotation": 0,
+				"scale": 1.05
+			},
+			{
+				"instance_id": "city_004",
+				"asset_id": "ac_clay",
+				"x": 2,
+				"y": 66,
+				"rotation": 0,
+				"scale": 1.125
+			},
+			{
+				"instance_id": "city_005",
+				"asset_id": "ac_lamp",
+				"x": 12,
+				"y": 77,
+				"rotation": 0,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_006",
+				"asset_id": "ac_lamp",
+				"x": 32,
+				"y": 77,
+				"rotation": 0,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_007",
+				"asset_id": "ac_inn",
+				"x": 6,
+				"y": 98,
+				"rotation": 0,
+				"scale": 1.25
+			},
+			{
+				"instance_id": "city_008",
+				"asset_id": "ac_bakery",
+				"x": 5,
+				"y": 131,
+				"rotation": 0,
+				"scale": 1.25
+			},
+			{
+				"instance_id": "city_009",
+				"asset_id": "ac_stall",
+				"x": 29,
+				"y": 115,
+				"rotation": 1
+			},
+			{
+				"instance_id": "city_010",
+				"asset_id": "ac_booth",
+				"x": 54,
+				"y": 136,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_011",
+				"asset_id": "ac_shop",
+				"x": 84,
+				"y": 32,
+				"rotation": 0,
+				"scale": 1.285
+			},
+			{
+				"instance_id": "city_012",
+				"asset_id": "ac_stall",
+				"x": 62,
+				"y": 40,
+				"rotation": 0,
+				"scale": 1.2
+			},
+			{
+				"instance_id": "city_013",
+				"asset_id": "ac_trough",
+				"x": 70,
+				"y": 52,
+				"rotation": 0,
+				"scale": 1.18
+			},
+			{
+				"instance_id": "city_014",
+				"asset_id": "ac_trough",
+				"x": 50,
+				"y": 96,
+				"rotation": 3,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_015",
+				"asset_id": "ac_clay",
+				"x": 72,
+				"y": 3,
+				"rotation": 3,
+				"scale": 0.965
+			},
+			{
+				"instance_id": "city_016",
+				"asset_id": "ac_wine",
+				"x": 82,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "city_017",
+				"asset_id": "ac_slate",
+				"x": 93,
+				"y": 4,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_018",
+				"asset_id": "ac_twins",
+				"x": 106,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "city_019",
+				"asset_id": "ac_clay",
+				"x": 116,
+				"y": 2,
+				"rotation": 0,
+				"scale": 1.03
+			},
+			{
+				"instance_id": "city_020",
+				"asset_id": "ac_clay",
+				"x": 2,
+				"y": 207,
+				"rotation": 0,
+				"scale": 1.14
+			},
+			{
+				"instance_id": "city_021",
+				"asset_id": "ac_booth",
+				"x": 2,
+				"y": 195,
+				"rotation": 0,
+				"scale": 1.2
+			},
+			{
+				"instance_id": "city_022",
+				"asset_id": "ac_wine",
+				"x": 2,
+				"y": 177,
+				"rotation": 2,
+				"scale": 1.125
+			},
+			{
+				"instance_id": "city_023",
+				"asset_id": "ac_slate",
+				"x": 6,
+				"y": 164,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_024",
+				"asset_id": "ac_clay",
+				"x": 19,
+				"y": 165,
+				"rotation": 3
+			},
+			{
+				"instance_id": "city_025",
+				"asset_id": "ac_clay",
+				"x": 23,
+				"y": 189,
+				"rotation": 0,
+				"scale": 1.125
+			},
+			{
+				"instance_id": "city_026",
+				"asset_id": "ac_slate",
+				"x": 42,
+				"y": 189,
+				"rotation": 1,
+				"scale": 1.025
+			},
+			{
+				"instance_id": "city_027",
+				"asset_id": "ac_slate",
+				"x": 45,
+				"y": 200,
+				"rotation": 1,
+				"scale": 0.88
+			},
+			{
+				"instance_id": "city_028",
+				"asset_id": "ac_slate",
+				"x": 25,
+				"y": 208,
+				"rotation": 2
+			},
+			{
+				"instance_id": "city_029",
+				"asset_id": "ac_twins",
+				"x": 42,
+				"y": 209,
+				"rotation": 0,
+				"scale": 1.095
+			},
+			{
+				"instance_id": "city_030",
+				"asset_id": "ac_lamp",
+				"x": 24,
+				"y": 219,
+				"rotation": 2,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_031",
+				"asset_id": "ac_lamp",
+				"x": 57,
+				"y": 191,
+				"rotation": 0,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_032",
+				"asset_id": "ac_trough",
+				"x": 67,
+				"y": 213,
+				"rotation": 3,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_033",
+				"asset_id": "ac_wine",
+				"x": 75,
+				"y": 207,
+				"rotation": 2,
+				"scale": 1.09
+			},
+			{
+				"instance_id": "city_034",
+				"asset_id": "ac_wine",
+				"x": 76,
+				"y": 193,
+				"rotation": 3,
+				"scale": 1.115
+			},
+			{
+				"instance_id": "city_035",
+				"asset_id": "ac_wine",
+				"x": 37,
+				"y": 166,
+				"rotation": 0,
+				"scale": 1.06
+			},
+			{
+				"instance_id": "city_036",
+				"asset_id": "ac_twins",
+				"x": 51,
+				"y": 167,
+				"rotation": 0,
+				"scale": 1.11
+			},
+			{
+				"instance_id": "city_037",
+				"asset_id": "ac_wine",
+				"x": 68,
+				"y": 164,
+				"rotation": 2,
+				"scale": 1.145
+			},
+			{
+				"instance_id": "city_038",
+				"asset_id": "ac_twins",
+				"x": 82,
+				"y": 165,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_039",
+				"asset_id": "ac_twins",
+				"x": 95,
+				"y": 165,
+				"rotation": 0,
+				"scale": 1.015
+			},
+			{
+				"instance_id": "city_040",
+				"asset_id": "ac_slate",
+				"x": 69,
+				"y": 149,
+				"rotation": 1,
+				"scale": 0.9
+			},
+			{
+				"instance_id": "city_041",
+				"asset_id": "ac_clay",
+				"x": 70,
+				"y": 137,
+				"rotation": 0,
+				"scale": 1.115
+			},
+			{
+				"instance_id": "city_042",
+				"asset_id": "ac_depot",
+				"x": 82,
+				"y": 133,
+				"rotation": 3,
+				"scale": 0.955
+			},
+			{
+				"instance_id": "city_043",
+				"asset_id": "ac_wine",
+				"x": 100,
+				"y": 147,
+				"rotation": 2,
+				"scale": 0.98
+			},
+			{
+				"instance_id": "city_044",
+				"asset_id": "ac_wine",
+				"x": 99,
+				"y": 135,
+				"rotation": 3,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_045",
+				"asset_id": "ac_clay",
+				"x": 98,
+				"y": 122,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_046",
+				"asset_id": "ac_clay",
+				"x": 83,
+				"y": 101,
+				"rotation": 0,
+				"scale": 1.14
+			},
+			{
+				"instance_id": "city_047",
+				"asset_id": "ac_wine",
+				"x": 80,
+				"y": 86,
+				"rotation": 3,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_048",
+				"asset_id": "ac_depot",
+				"x": 89,
+				"y": 83,
+				"rotation": 3,
+				"scale": 0.88
+			},
+			{
+				"instance_id": "city_049",
+				"asset_id": "ac_well",
+				"x": 108,
+				"y": 107,
+				"rotation": 0,
+				"scale": 0.84
+			},
+			{
+				"instance_id": "city_050",
+				"asset_id": "ac_wine",
+				"x": 115,
+				"y": 78,
+				"rotation": 2,
+				"scale": 1.135
+			},
+			{
+				"instance_id": "city_051",
+				"asset_id": "ac_clay",
+				"x": 114,
+				"y": 64,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_052",
+				"asset_id": "ac_clay",
+				"x": 139,
+				"y": 90,
+				"rotation": 0,
+				"scale": 1.115
+			},
+			{
+				"instance_id": "city_053",
+				"asset_id": "ac_slate",
+				"x": 124,
+				"y": 33,
+				"rotation": 1
+			},
+			{
+				"instance_id": "city_054",
+				"asset_id": "ac_slate",
+				"x": 123,
+				"y": 41,
+				"rotation": 2,
+				"scale": 0.875
+			},
+			{
+				"instance_id": "city_055",
+				"asset_id": "ac_wine",
+				"x": 123,
+				"y": 48,
+				"rotation": 2,
+				"scale": 1.105
+			},
+			{
+				"instance_id": "city_056",
+				"asset_id": "ac_clay",
+				"x": 149,
+				"y": 38,
+				"rotation": 3,
+				"scale": 1.02
+			},
+			{
+				"instance_id": "city_057",
+				"asset_id": "ac_clay",
+				"x": 152,
+				"y": 25,
+				"rotation": 2
+			},
+			{
+				"instance_id": "city_058",
+				"asset_id": "ac_shop",
+				"x": 169,
+				"y": 25,
+				"rotation": 2,
+				"scale": 1.165
+			},
+			{
+				"instance_id": "city_059",
+				"asset_id": "ac_slate",
+				"x": 170,
+				"y": 47,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_060",
+				"asset_id": "ac_wine",
+				"x": 154,
+				"y": 63,
+				"rotation": 1,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_061",
+				"asset_id": "ac_twins",
+				"x": 168,
+				"y": 64,
+				"rotation": 0,
+				"scale": 1.11
+			},
+			{
+				"instance_id": "city_062",
+				"asset_id": "ac_wine",
+				"x": 159,
+				"y": 86,
+				"rotation": 2,
+				"scale": 1.05
+			},
+			{
+				"instance_id": "city_063",
+				"asset_id": "ac_clay",
+				"x": 171,
+				"y": 89,
+				"rotation": 3
+			},
+			{
+				"instance_id": "city_064",
+				"asset_id": "ac_wine",
+				"x": 183,
+				"y": 88,
+				"rotation": 1,
+				"scale": 0.98
+			},
+			{
+				"instance_id": "city_065",
+				"asset_id": "ac_wine",
+				"x": 138,
+				"y": 4,
+				"rotation": 2,
+				"scale": 1.105
+			},
+			{
+				"instance_id": "city_066",
+				"asset_id": "ac_clay",
+				"x": 151,
+				"y": 3,
+				"rotation": 3,
+				"scale": 1.125
+			},
+			{
+				"instance_id": "city_067",
+				"asset_id": "ac_slate",
+				"x": 170,
+				"y": 2,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_068",
+				"asset_id": "ac_twins",
+				"x": 185,
+				"y": 2,
+				"rotation": 0,
+				"scale": 1.125
+			},
+			{
+				"instance_id": "city_069",
+				"asset_id": "ac_clay",
+				"x": 198,
+				"y": 2,
+				"rotation": 3
+			},
+			{
+				"instance_id": "city_070",
+				"asset_id": "ac_wine",
+				"x": 210,
+				"y": 2,
+				"rotation": 0,
+				"scale": 1.115
+			},
+			{
+				"instance_id": "city_071",
+				"asset_id": "ac_slate",
+				"x": 208,
+				"y": 24,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_072",
+				"asset_id": "ac_depot",
+				"x": 193,
+				"y": 22,
+				"rotation": 3,
+				"scale": 0.895
+			},
+			{
+				"instance_id": "city_073",
+				"asset_id": "ac_wine",
+				"x": 211,
+				"y": 34,
+				"rotation": 2,
+				"scale": 1.05
+			},
+			{
+				"instance_id": "city_074",
+				"asset_id": "ac_shop",
+				"x": 205,
+				"y": 50,
+				"rotation": 0,
+				"scale": 1.285
+			},
+			{
+				"instance_id": "city_075",
+				"asset_id": "ac_lamp",
+				"x": 201,
+				"y": 71,
+				"rotation": 0,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_076",
+				"asset_id": "ac_depot",
+				"x": 213,
+				"y": 85,
+				"rotation": 1
+			},
+			{
+				"instance_id": "city_077",
+				"asset_id": "ac_slate",
+				"x": 128,
+				"y": 175,
+				"rotation": 1,
+				"scale": 1.065
+			},
+			{
+				"instance_id": "city_078",
+				"asset_id": "ac_wine",
+				"x": 128,
+				"y": 160,
+				"rotation": 3,
+				"scale": 1.03
+			},
+			{
+				"instance_id": "city_079",
+				"asset_id": "ac_slate",
+				"x": 129,
+				"y": 148,
+				"rotation": 1,
+				"scale": 0.97
+			},
+			{
+				"instance_id": "city_080",
+				"asset_id": "ac_lamp",
+				"x": 141,
+				"y": 147,
+				"rotation": 1,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_081",
+				"asset_id": "ac_booth",
+				"x": 94,
+				"y": 214,
+				"rotation": 0,
+				"scale": 1.25
+			},
+			{
+				"instance_id": "city_082",
+				"asset_id": "ac_twins",
+				"x": 98,
+				"y": 198,
+				"rotation": 0,
+				"scale": 1.045
+			},
+			{
+				"instance_id": "city_083",
+				"asset_id": "ac_clay",
+				"x": 121,
+				"y": 200,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_084",
+				"asset_id": "ac_clay",
+				"x": 123,
+				"y": 211,
+				"rotation": 0,
+				"scale": 1.075
+			},
+			{
+				"instance_id": "city_085",
+				"asset_id": "ac_trough",
+				"x": 115,
+				"y": 219,
+				"rotation": 3
+			},
+			{
+				"instance_id": "city_086",
+				"asset_id": "ac_lamp",
+				"x": 133,
+				"y": 202,
+				"rotation": 0,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_087",
+				"asset_id": "ac_lamp",
+				"x": 148,
+				"y": 142,
+				"rotation": 0,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_088",
+				"asset_id": "ac_slate",
+				"x": 149,
+				"y": 131,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_089",
+				"asset_id": "ac_clay",
+				"x": 163,
+				"y": 131,
+				"rotation": 3,
+				"scale": 1.125
+			},
+			{
+				"instance_id": "city_090",
+				"asset_id": "ac_slate",
+				"x": 179,
+				"y": 130,
+				"rotation": 1,
+				"scale": 1.075
+			},
+			{
+				"instance_id": "city_091",
+				"asset_id": "ac_lamp",
+				"x": 204,
+				"y": 140,
+				"rotation": 0,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_092",
+				"asset_id": "ac_depot",
+				"x": 212,
+				"y": 131,
+				"rotation": 0
+			},
+			{
+				"instance_id": "city_093",
+				"asset_id": "ac_lamp",
+				"x": 221,
+				"y": 121,
+				"rotation": 0,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_094",
+				"asset_id": "ac_fountain",
+				"x": 167,
+				"y": 167,
+				"rotation": 0
+			},
+			{
+				"instance_id": "city_095",
+				"asset_id": "ac_booth",
+				"x": 152,
+				"y": 181,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_096",
+				"asset_id": "ac_booth",
+				"x": 152,
+				"y": 172,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_097",
+				"asset_id": "ac_booth",
+				"x": 152,
+				"y": 163,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_098",
+				"asset_id": "ac_stall",
+				"x": 163,
+				"y": 153,
+				"rotation": 0,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_099",
+				"asset_id": "ac_booth",
+				"x": 172,
+				"y": 152,
+				"rotation": 3,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_100",
+				"asset_id": "ac_booth",
+				"x": 182,
+				"y": 152,
+				"rotation": 3,
+				"scale": 1.025
+			},
+			{
+				"instance_id": "city_101",
+				"asset_id": "ac_booth",
+				"x": 185,
+				"y": 165,
+				"rotation": 1,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_102",
+				"asset_id": "ac_booth",
+				"x": 185,
+				"y": 174,
+				"rotation": 1,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_103",
+				"asset_id": "ac_booth",
+				"x": 175,
+				"y": 185,
+				"rotation": 2,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_104",
+				"asset_id": "ac_stall",
+				"x": 166,
+				"y": 185,
+				"rotation": 2,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_105",
+				"asset_id": "ac_wine",
+				"x": 214,
+				"y": 157,
+				"rotation": 2,
+				"scale": 1.14
+			},
+			{
+				"instance_id": "city_106",
+				"asset_id": "ac_stall",
+				"x": 203,
+				"y": 163,
+				"rotation": 1,
+				"scale": 1.145
+			},
+			{
+				"instance_id": "city_107",
+				"asset_id": "ac_booth",
+				"x": 203,
+				"y": 181,
+				"rotation": 1,
+				"scale": 1.165
+			},
+			{
+				"instance_id": "city_108",
+				"asset_id": "ac_depot",
+				"x": 212,
+				"y": 182,
+				"rotation": 0
+			},
+			{
+				"instance_id": "city_109",
+				"asset_id": "ac_lamp",
+				"x": 206,
+				"y": 196,
+				"rotation": 1,
+				"scale": 0.75
+			},
+			{
+				"instance_id": "city_110",
+				"asset_id": "ac_stall",
+				"x": 214,
+				"y": 205,
+				"rotation": 0,
+				"scale": 1.085
+			},
+			{
+				"instance_id": "city_111",
+				"asset_id": "ac_slate",
+				"x": 152,
+				"y": 213,
+				"rotation": 0,
+				"scale": 1.125
+			},
+			{
+				"instance_id": "city_112",
+				"asset_id": "ac_booth",
+				"x": 152,
+				"y": 203,
+				"rotation": 3,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_113",
+				"asset_id": "ac_twins",
+				"x": 177,
+				"y": 211,
+				"rotation": 0,
+				"scale": 1.195
+			},
+			{
+				"instance_id": "city_114",
+				"asset_id": "ac_booth",
+				"x": 183,
+				"y": 201,
+				"rotation": 3,
+				"scale": 1.005
+			},
+			{
+				"instance_id": "city_115",
+				"asset_id": "ac_twins",
+				"x": 196,
+				"y": 213,
+				"rotation": 0,
+				"scale": 1.07
+			},
+			{
+				"instance_id": "street_116",
+				"asset_id": "ac_guide",
+				"x": 162,
+				"y": 215,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_117",
+				"asset_id": "ac_guide",
+				"x": 175,
+				"y": 209,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_118",
+				"asset_id": "ac_guide",
+				"x": 136,
+				"y": 190,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_119",
+				"asset_id": "ac_guide",
+				"x": 137,
+				"y": 156,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_120",
+				"asset_id": "ac_guide",
+				"x": 189,
+				"y": 137,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_121",
+				"asset_id": "ac_guide",
+				"x": 202,
+				"y": 153,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_122",
+				"asset_id": "ac_guide",
+				"x": 181,
+				"y": 86,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_123",
+				"asset_id": "ac_guide",
+				"x": 157,
+				"y": 95,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_124",
+				"asset_id": "ac_guide",
+				"x": 93,
+				"y": 72,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_125",
+				"asset_id": "ac_guide",
+				"x": 71,
+				"y": 59,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_126",
+				"asset_id": "ac_guide",
+				"x": 50,
+				"y": 56,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_127",
+				"asset_id": "ac_guide",
+				"x": 29,
+				"y": 71,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_128",
+				"asset_id": "ac_guide",
+				"x": 30,
+				"y": 93,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_129",
+				"asset_id": "ac_guide",
+				"x": 71,
+				"y": 176,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_130",
+				"asset_id": "ac_guide",
+				"x": 54,
+				"y": 159,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_131",
+				"asset_id": "ac_bench",
+				"x": 57,
+				"y": 27,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_132",
+				"asset_id": "ac_bench",
+				"x": 12,
+				"y": 57,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_133",
+				"asset_id": "ac_bench",
+				"x": 48,
+				"y": 61,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_134",
+				"asset_id": "ac_bench",
+				"x": 26,
+				"y": 122,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_135",
+				"asset_id": "ac_bench",
+				"x": 56,
+				"y": 129,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_136",
+				"asset_id": "ac_bench",
+				"x": 91,
+				"y": 99,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_137",
+				"asset_id": "ac_bench",
+				"x": 120,
+				"y": 107,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_138",
+				"asset_id": "ac_bench",
+				"x": 130,
+				"y": 157,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_139",
+				"asset_id": "ac_bench",
+				"x": 205,
+				"y": 151,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_140",
+				"asset_id": "ac_bench",
+				"x": 202,
+				"y": 188,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_141",
+				"asset_id": "ac_bench",
+				"x": 166,
+				"y": 24,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_142",
+				"asset_id": "ac_bench",
+				"x": 49,
+				"y": 85,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_143",
+				"asset_id": "ac_wagon",
+				"x": 202,
+				"y": 88,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_144",
+				"asset_id": "ac_wagon",
+				"x": 202,
+				"y": 130,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_145",
+				"asset_id": "ac_wagon",
+				"x": 108,
+				"y": 209,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_146",
+				"asset_id": "ac_wagon",
+				"x": 75,
+				"y": 120,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_147",
+				"asset_id": "ac_wagon",
+				"x": 47,
+				"y": 144,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_148",
+				"asset_id": "ac_wagon",
+				"x": 113,
+				"y": 34,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_149",
+				"asset_id": "ac_wagon",
+				"x": 10,
+				"y": 114,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_150",
+				"asset_id": "ac_wagon",
+				"x": 210,
+				"y": 63,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_151",
+				"asset_id": "ac_wagon",
+				"x": 131,
+				"y": 204,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_152",
+				"asset_id": "ac_cargo",
+				"x": 209,
+				"y": 92,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_153",
+				"asset_id": "ac_cargo",
+				"x": 202,
+				"y": 93,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_154",
+				"asset_id": "ac_cargo",
+				"x": 215,
+				"y": 67,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_155",
+				"asset_id": "ac_cargo",
+				"x": 132,
+				"y": 91,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_156",
+				"asset_id": "ac_cargo",
+				"x": 132,
+				"y": 86,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_157",
+				"asset_id": "ac_cargo",
+				"x": 207,
+				"y": 130,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_158",
+				"asset_id": "ac_cargo",
+				"x": 207,
+				"y": 136,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_159",
+				"asset_id": "ac_cargo",
+				"x": 174,
+				"y": 130,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_160",
+				"asset_id": "ac_cargo",
+				"x": 116,
+				"y": 206,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_161",
+				"asset_id": "ac_cargo",
+				"x": 102,
+				"y": 209,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_162",
+				"asset_id": "ac_cargo",
+				"x": 216,
+				"y": 192,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_163",
+				"asset_id": "ac_cargo",
+				"x": 112,
+				"y": 148,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_164",
+				"asset_id": "ac_cargo",
+				"x": 87,
+				"y": 142,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_165",
+				"asset_id": "ac_cargo",
+				"x": 43,
+				"y": 110,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_166",
+				"asset_id": "ac_cargo",
+				"x": 15,
+				"y": 127,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_167",
+				"asset_id": "ac_cargo",
+				"x": 54,
+				"y": 142,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_168",
+				"asset_id": "ac_cargo",
+				"x": 75,
+				"y": 94,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_169",
+				"asset_id": "ac_cargo",
+				"x": 96,
+				"y": 41,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_170",
+				"asset_id": "ac_cargo",
+				"x": 73,
+				"y": 35,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_171",
+				"asset_id": "ac_cargo",
+				"x": 204,
+				"y": 37,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_172",
+				"asset_id": "ac_cargo",
+				"x": 129,
+				"y": 62,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_173",
+				"asset_id": "ac_lamp",
+				"x": 138,
+				"y": 150,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_174",
+				"asset_id": "ac_lamp",
+				"x": 137,
+				"y": 174,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_175",
+				"asset_id": "ac_lamp",
+				"x": 134,
+				"y": 190,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_176",
+				"asset_id": "ac_lamp",
+				"x": 202,
+				"y": 150,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_177",
+				"asset_id": "ac_lamp",
+				"x": 202,
+				"y": 176,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_178",
+				"asset_id": "ac_lamp",
+				"x": 202,
+				"y": 191,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_179",
+				"asset_id": "ac_lamp",
+				"x": 158,
+				"y": 140,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_180",
+				"asset_id": "ac_lamp",
+				"x": 178,
+				"y": 139,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_181",
+				"asset_id": "ac_lamp",
+				"x": 190,
+				"y": 140,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_182",
+				"asset_id": "ac_lamp",
+				"x": 151,
+				"y": 202,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_183",
+				"asset_id": "ac_lamp",
+				"x": 178,
+				"y": 202,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_184",
+				"asset_id": "ac_lamp",
+				"x": 192,
+				"y": 202,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_185",
+				"asset_id": "ac_lamp",
+				"x": 147,
+				"y": 89,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_186",
+				"asset_id": "ac_lamp",
+				"x": 157,
+				"y": 93,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_187",
+				"asset_id": "ac_lamp",
+				"x": 188,
+				"y": 96,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_188",
+				"asset_id": "ac_lamp",
+				"x": 207,
+				"y": 95,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_189",
+				"asset_id": "ac_lamp",
+				"x": 16,
+				"y": 178,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_190",
+				"asset_id": "ac_lamp",
+				"x": 48,
+				"y": 178,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_191",
+				"asset_id": "ac_lamp",
+				"x": 78,
+				"y": 178,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_192",
+				"asset_id": "ac_lamp",
+				"x": 103,
+				"y": 178,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_193",
+				"asset_id": "ac_lamp",
+				"x": 115,
+				"y": 178,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_194",
+				"asset_id": "ac_lamp",
+				"x": 56,
+				"y": 109,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_195",
+				"asset_id": "ac_lamp",
+				"x": 56,
+				"y": 147,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_196",
+				"asset_id": "ac_lamp",
+				"x": 56,
+				"y": 177,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_197",
+				"asset_id": "ac_lamp",
+				"x": 95,
+				"y": 79,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_198",
+				"asset_id": "ac_lamp",
+				"x": 95,
+				"y": 96,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_199",
+				"asset_id": "ac_lamp",
+				"x": 90,
+				"y": 123,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_200",
+				"asset_id": "ac_lamp",
+				"x": 53,
+				"y": 43,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_201",
+				"asset_id": "ac_lamp",
+				"x": 76,
+				"y": 43,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_202",
+				"asset_id": "ac_lamp",
+				"x": 131,
+				"y": 73,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_203",
+				"asset_id": "ac_lamp",
+				"x": 147,
+				"y": 73,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_204",
+				"asset_id": "ac_lamp",
+				"x": 162,
+				"y": 73,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_205",
+				"asset_id": "ac_lamp",
+				"x": 181,
+				"y": 73,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_206",
+				"asset_id": "ac_lamp",
+				"x": 136,
+				"y": 26,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_207",
+				"asset_id": "ac_lamp",
+				"x": 164,
+				"y": 25,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_208",
+				"asset_id": "ac_lamp",
+				"x": 182,
+				"y": 25,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_209",
+				"asset_id": "ac_lamp",
+				"x": 204,
+				"y": 25,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_210",
+				"asset_id": "ac_lamp",
+				"x": 29,
+				"y": 27,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_211",
+				"asset_id": "ac_lamp",
+				"x": 43,
+				"y": 27,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_212",
+				"asset_id": "ac_lamp",
+				"x": 24,
+				"y": 58,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_213",
+				"asset_id": "ac_lamp",
+				"x": 45,
+				"y": 62,
+				"rotation": 0
+			},
+			{
+				"instance_id": "street_214",
+				"asset_id": "ac_lamp",
+				"x": 37,
+				"y": 115,
+				"rotation": 1
+			},
+			{
+				"instance_id": "street_215",
+				"asset_id": "ac_lamp",
+				"x": 48,
+				"y": 115,
+				"rotation": 2
+			},
+			{
+				"instance_id": "street_216",
+				"asset_id": "ac_lamp",
+				"x": 37,
+				"y": 144,
+				"rotation": 3
+			},
+			{
+				"instance_id": "street_217",
+				"asset_id": "ac_lamp",
+				"x": 46,
+				"y": 143,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h218",
+				"asset_id": "ac_arch",
+				"x": 148,
+				"y": 106,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h219",
+				"asset_id": "ac_arch",
+				"x": 191,
+				"y": 106,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h220",
+				"asset_id": "ac_gate",
+				"x": 166,
+				"y": 219,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h221",
+				"asset_id": "ac_rail",
+				"x": 130,
+				"y": 99,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h222",
+				"asset_id": "ac_rail",
+				"x": 138,
+				"y": 99,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h223",
+				"asset_id": "ac_rail",
+				"x": 158,
+				"y": 99,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h224",
+				"asset_id": "ac_rail",
+				"x": 166,
+				"y": 99,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h225",
+				"asset_id": "ac_rail",
+				"x": 174,
+				"y": 99,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h226",
+				"asset_id": "ac_rail",
+				"x": 182,
+				"y": 99,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h227",
+				"asset_id": "ac_rail",
+				"x": 200,
+				"y": 99,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h228",
+				"asset_id": "ac_rail",
+				"x": 128,
+				"y": 120,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h229",
+				"asset_id": "ac_rail",
+				"x": 138,
+				"y": 120,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h230",
+				"asset_id": "ac_rail",
+				"x": 157,
+				"y": 120,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h231",
+				"asset_id": "ac_rail",
+				"x": 171,
+				"y": 120,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h232",
+				"asset_id": "ac_rail",
+				"x": 179,
+				"y": 120,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h233",
+				"asset_id": "ac_rail",
+				"x": 200,
+				"y": 120,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h234",
+				"asset_id": "ac_rail",
+				"x": 214,
+				"y": 120,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h235",
+				"asset_id": "ac_rail",
+				"x": 127,
+				"y": 102,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h236",
+				"asset_id": "ac_rail",
+				"x": 127,
+				"y": 110,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h237",
+				"asset_id": "ac_pier",
+				"x": 165,
+				"y": 112,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h238",
+				"asset_id": "ac_pier",
+				"x": 207,
+				"y": 112,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h239",
+				"asset_id": "ac_pier",
+				"x": 132,
+				"y": 100,
+				"rotation": 2
+			},
+			{
+				"instance_id": "h240",
+				"asset_id": "ac_pier",
+				"x": 214,
+				"y": 100,
+				"rotation": 2
+			},
+			{
+				"instance_id": "h241",
+				"asset_id": "ac_boat",
+				"x": 135,
+				"y": 108,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h242",
+				"asset_id": "ac_boat",
+				"x": 168,
+				"y": 109,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h243",
+				"asset_id": "ac_boat",
+				"x": 213,
+				"y": 109,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h244",
+				"asset_id": "ac_boat",
+				"x": 178,
+				"y": 103,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h245",
+				"asset_id": "ac_crane",
+				"x": 165,
+				"y": 120,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h246",
+				"asset_id": "ac_crane",
+				"x": 213,
+				"y": 95,
+				"rotation": 2
+			},
+			{
+				"instance_id": "h247",
+				"asset_id": "ac_fish",
+				"x": 214,
+				"y": 121,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h248",
+				"asset_id": "ac_fish",
+				"x": 179,
+				"y": 121,
+				"rotation": 2
+			},
+			{
+				"instance_id": "h249",
+				"asset_id": "ac_tower",
+				"x": 127,
+				"y": 94,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h250",
+				"asset_id": "ac_tower",
+				"x": 219,
+				"y": 95,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h251",
+				"asset_id": "ac_rail",
+				"x": 54,
+				"y": 28,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h252",
+				"asset_id": "ac_rail",
+				"x": 54,
+				"y": 36,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h253",
+				"asset_id": "ac_rail",
+				"x": 54,
+				"y": 58,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h254",
+				"asset_id": "ac_rail",
+				"x": 54,
+				"y": 66,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h255",
+				"asset_id": "ac_rail",
+				"x": 32,
+				"y": 83,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h256",
+				"asset_id": "ac_rail",
+				"x": 40,
+				"y": 83,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h257",
+				"asset_id": "ac_rail",
+				"x": 95,
+				"y": 44,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h258",
+				"asset_id": "ac_rail",
+				"x": 95,
+				"y": 52,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h259",
+				"asset_id": "ac_rail",
+				"x": 109,
+				"y": 143,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h260",
+				"asset_id": "ac_rail",
+				"x": 109,
+				"y": 151,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h261",
+				"asset_id": "ac_rail",
+				"x": 109,
+				"y": 159,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h262",
+				"asset_id": "ac_rail",
+				"x": 109,
+				"y": 167,
+				"rotation": 1
+			},
+			{
+				"instance_id": "h263",
+				"asset_id": "ac_rail",
+				"x": 111,
+				"y": 131,
+				"rotation": 0
+			},
+			{
+				"instance_id": "h264",
+				"asset_id": "ac_rail",
+				"x": 119,
+				"y": 131,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w265",
+				"asset_id": "ac_bastion",
+				"x": 0,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w266",
+				"asset_id": "ac_bastion",
+				"x": 220,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w267",
+				"asset_id": "ac_bastion",
+				"x": 0,
+				"y": 220,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w268",
+				"asset_id": "ac_bastion",
+				"x": 220,
+				"y": 220,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w269",
+				"asset_id": "ac_bastion",
+				"x": 51,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w270",
+				"asset_id": "ac_bastion",
+				"x": 92,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w271",
+				"asset_id": "ac_bastion",
+				"x": 126,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w272",
+				"asset_id": "ac_bastion",
+				"x": 165,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w273",
+				"asset_id": "ac_bastion",
+				"x": 0,
+				"y": 40,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w274",
+				"asset_id": "ac_bastion",
+				"x": 0,
+				"y": 80,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w275",
+				"asset_id": "ac_bastion",
+				"x": 0,
+				"y": 110,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w276",
+				"asset_id": "ac_bastion",
+				"x": 0,
+				"y": 150,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w277",
+				"asset_id": "ac_bastion",
+				"x": 0,
+				"y": 202,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w278",
+				"asset_id": "ac_bastion",
+				"x": 40,
+				"y": 220,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w279",
+				"asset_id": "ac_bastion",
+				"x": 87,
+				"y": 220,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w280",
+				"asset_id": "ac_bastion",
+				"x": 135,
+				"y": 220,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w281",
+				"asset_id": "ac_bastion",
+				"x": 220,
+				"y": 48,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w282",
+				"asset_id": "ac_bastion",
+				"x": 220,
+				"y": 80,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w283",
+				"asset_id": "ac_bastion",
+				"x": 220,
+				"y": 145,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w284",
+				"asset_id": "ac_bastion",
+				"x": 220,
+				"y": 197,
+				"rotation": 0
+			},
+			{
+				"instance_id": "w285",
+				"asset_id": "ac_wall",
+				"x": 4,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w286",
+				"asset_id": "ac_flagwall",
+				"x": 16,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w287",
+				"asset_id": "ac_wallshort",
+				"x": 28,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w288",
+				"asset_id": "ac_wall",
+				"x": 39,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w289",
+				"asset_id": "ac_wall",
+				"x": 55,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w290",
+				"asset_id": "ac_flagwall",
+				"x": 67,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.52
+			},
+			{
+				"instance_id": "w291",
+				"asset_id": "ac_wall",
+				"x": 80,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w292",
+				"asset_id": "ac_walllong",
+				"x": 96,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.77
+			},
+			{
+				"instance_id": "w293",
+				"asset_id": "ac_flagwalllong",
+				"x": 111,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.77
+			},
+			{
+				"instance_id": "w294",
+				"asset_id": "ac_wall",
+				"x": 130,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w295",
+				"asset_id": "ac_flagwallshort",
+				"x": 142,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w296",
+				"asset_id": "ac_wall",
+				"x": 153,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w297",
+				"asset_id": "ac_wall",
+				"x": 169,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.52
+			},
+			{
+				"instance_id": "w298",
+				"asset_id": "ac_flagwall",
+				"x": 182,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.52
+			},
+			{
+				"instance_id": "w299",
+				"asset_id": "ac_wall",
+				"x": 195,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w300",
+				"asset_id": "ac_wall",
+				"x": 207,
+				"y": 0,
+				"rotation": 0,
+				"scale": 1.52
+			},
+			{
+				"instance_id": "w301",
+				"asset_id": "ac_wallshort",
+				"x": 222,
+				"y": 4,
+				"rotation": 1,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w302",
+				"asset_id": "ac_flagwallshort",
+				"x": 222,
+				"y": 15,
+				"rotation": 1,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w303",
+				"asset_id": "ac_wallshort",
+				"x": 222,
+				"y": 26,
+				"rotation": 1,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w304",
+				"asset_id": "ac_wallshort",
+				"x": 222,
+				"y": 37,
+				"rotation": 1,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w305",
+				"asset_id": "ac_walllong",
+				"x": 222,
+				"y": 52,
+				"rotation": 1,
+				"scale": 1.645
+			},
+			{
+				"instance_id": "w306",
+				"asset_id": "ac_flagwalllong",
+				"x": 222,
+				"y": 66,
+				"rotation": 1,
+				"scale": 1.645
+			},
+			{
+				"instance_id": "w307",
+				"asset_id": "ac_wallshort",
+				"x": 222,
+				"y": 84,
+				"rotation": 1,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w308",
+				"asset_id": "ac_wall",
+				"x": 222,
+				"y": 120,
+				"rotation": 1,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w309",
+				"asset_id": "ac_flagwall",
+				"x": 222,
+				"y": 132,
+				"rotation": 1,
+				"scale": 1.52
+			},
+			{
+				"instance_id": "w310",
+				"asset_id": "ac_wall",
+				"x": 222,
+				"y": 149,
+				"rotation": 1,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w311",
+				"asset_id": "ac_flagwall",
+				"x": 222,
+				"y": 161,
+				"rotation": 1,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w312",
+				"asset_id": "ac_wall",
+				"x": 222,
+				"y": 173,
+				"rotation": 1,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w313",
+				"asset_id": "ac_wall",
+				"x": 222,
+				"y": 185,
+				"rotation": 1,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w314",
+				"asset_id": "ac_wallshort",
+				"x": 222,
+				"y": 201,
+				"rotation": 1,
+				"scale": 1.25
+			},
+			{
+				"instance_id": "w315",
+				"asset_id": "ac_flagwallshort",
+				"x": 222,
+				"y": 211,
+				"rotation": 1,
+				"scale": 1.125
+			},
+			{
+				"instance_id": "w316",
+				"asset_id": "ac_wall",
+				"x": 4,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w317",
+				"asset_id": "ac_flagwall",
+				"x": 16,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w318",
+				"asset_id": "ac_wall",
+				"x": 28,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w319",
+				"asset_id": "ac_wallshort",
+				"x": 44,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w320",
+				"asset_id": "ac_flagwallshort",
+				"x": 55,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w321",
+				"asset_id": "ac_wallshort",
+				"x": 66,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.25
+			},
+			{
+				"instance_id": "w322",
+				"asset_id": "ac_wallshort",
+				"x": 76,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w323",
+				"asset_id": "ac_wallshort",
+				"x": 91,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w324",
+				"asset_id": "ac_flagwallshort",
+				"x": 102,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w325",
+				"asset_id": "ac_wallshort",
+				"x": 113,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w326",
+				"asset_id": "ac_wallshort",
+				"x": 124,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w327",
+				"asset_id": "ac_walllong",
+				"x": 139,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.645
+			},
+			{
+				"instance_id": "w328",
+				"asset_id": "ac_flagwall",
+				"x": 153,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.52
+			},
+			{
+				"instance_id": "w329",
+				"asset_id": "ac_wall",
+				"x": 174,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w330",
+				"asset_id": "ac_flagwallshort",
+				"x": 186,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w331",
+				"asset_id": "ac_wallshort",
+				"x": 197,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.375
+			},
+			{
+				"instance_id": "w332",
+				"asset_id": "ac_wall",
+				"x": 208,
+				"y": 222,
+				"rotation": 2,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w333",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 4,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w334",
+				"asset_id": "ac_flagwall",
+				"x": 0,
+				"y": 16,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w335",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 28,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w336",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 44,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w337",
+				"asset_id": "ac_flagwall",
+				"x": 0,
+				"y": 56,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w338",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 68,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w339",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 84,
+				"rotation": 3,
+				"scale": 1.52
+			},
+			{
+				"instance_id": "w340",
+				"asset_id": "ac_flagwall",
+				"x": 0,
+				"y": 97,
+				"rotation": 3,
+				"scale": 1.52
+			},
+			{
+				"instance_id": "w341",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 114,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w342",
+				"asset_id": "ac_flagwall",
+				"x": 0,
+				"y": 126,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w343",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 138,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w344",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 154,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w345",
+				"asset_id": "ac_flagwall",
+				"x": 0,
+				"y": 166,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w346",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 178,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w347",
+				"asset_id": "ac_wall",
+				"x": 0,
+				"y": 190,
+				"rotation": 3,
+				"scale": 1.5
+			},
+			{
+				"instance_id": "w348",
+				"asset_id": "ac_walllong",
+				"x": 0,
+				"y": 206,
+				"rotation": 3,
+				"scale": 1.645
+			},
+			{
+				"instance_id": "w349",
+				"asset_id": "ac_sluice",
+				"x": 221,
+				"y": 100,
+				"rotation": 1,
+				"scale": 2.5
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "旅人",
+				"level": 3,
+				"x": 189,
+				"y": 201
+			},
+			{
+				"class": "archer",
+				"name": "弓手",
+				"level": 3,
+				"x": 188,
+				"y": 202
+			},
+			{
+				"class": "priest",
+				"name": "医师",
+				"level": 3,
+				"x": 190,
+				"y": 202
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "soldier",
+				"name": "街卫",
+				"level": 3,
+				"x": 165,
+				"y": 187
+			},
+			{
+				"class": "lancer",
+				"name": "市集守卫",
+				"level": 3,
+				"x": 152,
+				"y": 100
+			},
+			{
+				"class": "archer",
+				"name": "钟堂弓手",
+				"level": 3,
+				"x": 45,
+				"y": 48
+			},
+			{
+				"class": "knight",
+				"name": "巡卫长",
+				"level": 3,
+				"x": 46,
+				"y": 45
+			}
+		],
+		"user_assets": {
+			"ac_inn": {
+				"id": "ac_inn",
+				"name": "石阶旅店",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_inn_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1091078,
+				"sha256": "e68712b070ace09b1906b7ed9e7fe131c12cdc5624734c7160afefea1114050e",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 8
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 406.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1.35
+				}
+			},
+			"ac_chapel": {
+				"id": "ac_chapel",
+				"name": "铜绿钟堂",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_chapel_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 693528,
+				"sha256": "90a25c741dbc3f3a855da7109b4824ee5413b2c87ec8e502e35d8cb8b82afa86",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 8
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 297,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.793
+					},
+					"pivot_space": "frame",
+					"scale": 1.5
+				}
+			},
+			"ac_bakery": {
+				"id": "ac_bakery",
+				"name": "炉火面包房",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_bakery_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1058420,
+				"sha256": "d3548b0535242c3df432b03ac2aa4c309e98485cf32af8e67c0eb9405e589c65",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 7
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 454.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7188
+					},
+					"pivot_space": "frame",
+					"scale": 1.3
+				}
+			},
+			"ac_shop": {
+				"id": "ac_shop",
+				"name": "山墙商店",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_shop_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 964121,
+				"sha256": "51874c72a86b6911e7e3525ffd764681494c7ebbd7658b27476b83af0ba8c582",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 7,
+						"h": 7
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 350.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7754
+					},
+					"pivot_space": "frame",
+					"scale": 1.25
+				}
+			},
+			"ac_depot": {
+				"id": "ac_depot",
+				"name": "河港仓库",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_depot_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 865510,
+				"sha256": "5ff4ce0545e26868ce57a18089e9d0ea0ee288701f1abb5bcc3cc54909ec7d60",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 7
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 436.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 1.18
+				}
+			},
+			"ac_stall": {
+				"id": "ac_stall",
+				"name": "蓝篷摊",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_stall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 660753,
+				"sha256": "8f3253d6cdd159abdf940eb2dce94065b83b3a979542b7f34fa7e6e48b1093fe",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 4
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 429.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1.1
+				}
+			},
+			"ac_trough": {
+				"id": "ac_trough",
+				"name": "饮水槽",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_trough_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 493992,
+				"sha256": "e93bbac4e74981f922cdf4e7ff27d60d65127262e03dcefa201a08678df6f4fa",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 5
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 441,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6719
+					},
+					"pivot_space": "frame",
+					"scale": 1.1
+				}
+			},
+			"ac_clay": {
+				"id": "ac_clay",
+				"name": "陶瓦街屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_clay_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 284504,
+				"sha256": "b9664355b315a8cab49bb69dc53b548211dba46f6d6a68f702022213f81a285c",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 7,
+						"h": 8
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 164.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8398
+					},
+					"pivot_space": "frame",
+					"scale": 1.06
+				}
+			},
+			"ac_slate": {
+				"id": "ac_slate",
+				"name": "蓝瓦街屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_slate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 330172,
+				"sha256": "96df796ff88429635823688652547987b64aa5a3f6e9ad50f04abdfd345e8f28",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 8
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 186.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8281
+					},
+					"pivot_space": "frame",
+					"scale": 1.06
+				}
+			},
+			"ac_wine": {
+				"id": "ac_wine",
+				"name": "酒红商宅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_wine_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 302564,
+				"sha256": "6a7aedfff6d5c9458dcf9ed7b78d63ab1d4c7a6b65b666ebd1131f4c19d5dc13",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 7,
+						"h": 8
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 179,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8145
+					},
+					"pivot_space": "frame",
+					"scale": 1.06
+				}
+			},
+			"ac_twins": {
+				"id": "ac_twins",
+				"name": "双门联排",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_twins_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 345739,
+				"sha256": "75f9fa3c77c0238631c5d61150be0a8a9d1333bd7d69356fd8897d5ff021c8a5",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 8
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 199.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8223
+					},
+					"pivot_space": "frame",
+					"scale": 1.06
+				}
+			},
+			"ac_fountain": {
+				"id": "ac_fountain",
+				"name": "喷泉",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_fountain_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 575655,
+				"sha256": "8f197202d867fdb933823d0c7cfaa34409120fa60b4a279c6b50b8a0618b2d70",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 6,
+						"h": 6
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 356,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8047
+					},
+					"pivot_space": "frame",
+					"scale": 1.15
+				}
+			},
+			"ac_well": {
+				"id": "ac_well",
+				"name": "绞盘井",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_well_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 623426,
+				"sha256": "b7b6078ab4836501daff437e5805ce3c753446e54c729e2b63b520c6df5ceae9",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 230,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8086
+					},
+					"pivot_space": "frame",
+					"scale": 1.1
+				}
+			},
+			"ac_lamp": {
+				"id": "ac_lamp",
+				"name": "铸铁路灯",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_lamp_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 155292,
+				"sha256": "0914ad56d95901fe9ee8e207bda12c736a39966dcd8c774df5f2a1da3d6df7dd",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 56.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8984
+					},
+					"pivot_space": "frame",
+					"scale": 0.67
+				}
+			},
+			"ac_booth": {
+				"id": "ac_booth",
+				"name": "条纹摊",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_booth_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 662307,
+				"sha256": "edaecc65d67d614aa62569904ae68d3fc2212c854821c471b4cdff46c11cf604",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 4
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 328,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7969
+					},
+					"pivot_space": "frame",
+					"scale": 1.08
+				}
+			},
+			"ac_wagon": {
+				"id": "ac_wagon",
+				"name": "商队货车",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_wagon_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 189617,
+				"sha256": "9b63e0910b461105009644a5fce4033a3a5ff4c81e6169456e68e1cb00bc1fc8",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 6,
+						"h": 4
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 166.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8457
+					},
+					"pivot_space": "frame",
+					"scale": 1.23
+				}
+			},
+			"ac_cargo": {
+				"id": "ac_cargo",
+				"name": "码头箱桶",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_cargo_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 224295,
+				"sha256": "363911fadb60647d4ea137cd192591bec2b75d9d1aa026f00aa6bcfe76f77254",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 179.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8379
+					},
+					"pivot_space": "frame",
+					"scale": 1.12
+				}
+			},
+			"ac_guide": {
+				"id": "ac_guide",
+				"name": "挂灯路标",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_guide_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 120572,
+				"sha256": "a48afc047d4a68ceb3b38230970c2e05f264683c5af3228f34136455ad462b17",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 53,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8945
+					},
+					"pivot_space": "frame",
+					"scale": 0.72
+				}
+			},
+			"ac_bench": {
+				"id": "ac_bench",
+				"name": "石脚长椅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_bench_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 164501,
+				"sha256": "65acd5b46953e3c1a23b22cfbe127d4321bdc432d21920d5d5e94dff56a55b26",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 6
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 173.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8164
+					},
+					"pivot_space": "frame",
+					"scale": 1.1
+				}
+			},
+			"ac_arch": {
+				"id": "ac_arch",
+				"name": "双河石拱桥",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_arch_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 610190,
+				"sha256": "3833d00c84f0a85ee8f02ebf3995a3cd6bffbd80ab6752069578bd8efeb9034d",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 8
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 433.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.586
+					},
+					"pivot_space": "frame",
+					"scale": 1.69,
+					"interior": {
+						"enabled": true,
+						"rows": [
+							"#DDDDDD#",
+							"#......#",
+							"#......#",
+							"#......#",
+							"#......#",
+							"#......#",
+							"#......#",
+							"#DDDDDD#"
+						],
+						"reveal_zoom": 3.9,
+						"hide_zoom": 3.8,
+						"bridge_deck": true
+					}
+				}
+			},
+			"ac_gate": {
+				"id": "ac_gate",
+				"name": "南街双塔城门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 854924,
+				"sha256": "f0a4469b48ca1b6264ce279134eee493dd6c9b50363101a5228d524d416d4667",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 5
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 345,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7539
+					},
+					"pivot_space": "frame",
+					"scale": 1.7,
+					"interior": {
+						"enabled": true,
+						"rows": [
+							"##DDDD##",
+							"##....##",
+							"##....##",
+							"##....##",
+							"##DDDD##"
+						],
+						"reveal_zoom": 3.9,
+						"hide_zoom": 3.8,
+						"bridge_deck": false
+					}
+				}
+			},
+			"ac_rail": {
+				"id": "ac_rail",
+				"name": "石砌望柱栏杆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_rail_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 368742,
+				"sha256": "28e00f4e088b2c1f24bd6032bd603e37b8a43734367020590a4568a3a189d13b",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 1
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 390,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.726
+					},
+					"pivot_space": "frame",
+					"scale": 1.01
+				}
+			},
+			"ac_pier": {
+				"id": "ac_pier",
+				"name": "木栈码头",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_pier_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 503401,
+				"sha256": "57c20f38dc11d7e6f6992bbbb93bd46bc622ab34245f220eca7ab1a84c832a8a",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 8
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 396.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.65
+					},
+					"pivot_space": "frame",
+					"scale": 1.09
+				}
+			},
+			"ac_crane": {
+				"id": "ac_crane",
+				"name": "木轮吊机",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_crane_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 210288,
+				"sha256": "df2c804565f824f51fe29bfae9cba8f129aa842592368ccee235e16626c51ed5",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 4
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 187.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8262
+					},
+					"pivot_space": "frame",
+					"scale": 1.48
+				}
+			},
+			"ac_boat": {
+				"id": "ac_boat",
+				"name": "河运货舟",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_boat_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 164736,
+				"sha256": "6be17e7bd99affc9866da41247fc0efa72ceaf1e43204a399cea617e464933cc",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 3
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 182.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8359
+					},
+					"pivot_space": "frame",
+					"scale": 1.24,
+					"water_surface": true
+				}
+			},
+			"ac_fish": {
+				"id": "ac_fish",
+				"name": "河畔鱼铺",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_fish_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 269522,
+				"sha256": "627707ae35c27b110110f3ed50b0569a9e4a9581f36cd6999c20b6cfcb13088c",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 7,
+						"h": 6
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 202.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8359
+					},
+					"pivot_space": "frame",
+					"scale": 1.24
+				}
+			},
+			"ac_tower": {
+				"id": "ac_tower",
+				"name": "水关岗楼",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_tower_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 220167,
+				"sha256": "0301c86a0652fe6125c5fb4e39918799f91e65aca440d0acc0d03deaedc82b93",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 5
+					},
+					"shadow_mode": "alpha",
+					"ground_width_px": 116.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8477
+					},
+					"pivot_space": "frame",
+					"scale": 1.08
+				}
+			},
+			"ac_wall": {
+				"id": "ac_wall",
+				"name": "灰岩垛墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 756943,
+				"sha256": "4045c60315cd77739b94c2773ec2e721d1fa86324f57a7fa24f33ea8fd28db4d",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 1
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 412,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.724609375
+					},
+					"pivot_space": "frame",
+					"scale": 0.82
+				}
+			},
+			"ac_wallshort": {
+				"id": "ac_wallshort",
+				"name": "灰岩垛墙·短",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_wallshort_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 756943,
+				"sha256": "4045c60315cd77739b94c2773ec2e721d1fa86324f57a7fa24f33ea8fd28db4d",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 1
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 412,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.724609375
+					},
+					"pivot_space": "frame",
+					"scale": 0.995
+				}
+			},
+			"ac_walllong": {
+				"id": "ac_walllong",
+				"name": "灰岩垛墙·长",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_walllong_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 756943,
+				"sha256": "4045c60315cd77739b94c2773ec2e721d1fa86324f57a7fa24f33ea8fd28db4d",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 1
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 412,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.724609375
+					},
+					"pivot_space": "frame",
+					"scale": 0.726
+				}
+			},
+			"ac_flagwall": {
+				"id": "ac_flagwall",
+				"name": "蓝旗垛墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_flagwall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 764102,
+				"sha256": "8f3228adf6b62d29baa5d897f0193d93a61d55d12d7d4d7c95e72cf59099f573",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 1
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 412,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.724609375
+					},
+					"pivot_space": "frame",
+					"scale": 0.82
+				}
+			},
+			"ac_flagwallshort": {
+				"id": "ac_flagwallshort",
+				"name": "蓝旗垛墙·短",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_flagwallshort_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 764102,
+				"sha256": "8f3228adf6b62d29baa5d897f0193d93a61d55d12d7d4d7c95e72cf59099f573",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 1
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 412,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.724609375
+					},
+					"pivot_space": "frame",
+					"scale": 0.995
+				}
+			},
+			"ac_flagwalllong": {
+				"id": "ac_flagwalllong",
+				"name": "蓝旗垛墙·长",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_flagwalllong_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 764102,
+				"sha256": "8f3228adf6b62d29baa5d897f0193d93a61d55d12d7d4d7c95e72cf59099f573",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 1
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 412,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.724609375
+					},
+					"pivot_space": "frame",
+					"scale": 0.726
+				}
+			},
+			"ac_bastion": {
+				"id": "ac_bastion",
+				"name": "城墙角楼",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_bastion_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 781195,
+				"sha256": "aab3459cd1fee97bd6b86b63a0beeea11b817b5abbbc95d98db9b881c2925c60",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 290,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7841796875
+					},
+					"pivot_space": "frame",
+					"scale": 2.24
+				}
+			},
+			"ac_sluice": {
+				"id": "ac_sluice",
+				"name": "运河水关",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ac_sluice_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 720219,
+				"sha256": "f4895ccd9102277fc9f750b1ebf04d13aa1973da75747d0f1b2ccc6c5b346d93",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 8,
+						"h": 1
+					},
+					"shadow_mode": "footprint",
+					"ground_width_px": 412,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.724609375
+					},
+					"pivot_space": "frame",
+					"scale": 0.447
+				}
+			},
+			"acp": {
+				"id": "acp",
+				"name": "暖灰石板",
+				"kind": "terrain",
+				"image": "tiles/acp.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9326,
+				"sha256": "b6ba7403f7cf1343d7a85df0fcf82765176b56222df28e829a8fa74f31d49b7c",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_sx": {
+				"id": "ac_sx",
+				"name": "东阶",
+				"kind": "terrain",
+				"image": "tiles/ac_sx.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 5489,
+				"sha256": "5f74a87ccd52a7696bbff5e206edc0b9c110f9e35ec14e0b4417c8d0b7d77b6f",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_sy": {
+				"id": "ac_sy",
+				"name": "西阶",
+				"kind": "terrain",
+				"image": "tiles/ac_sy.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 5368,
+				"sha256": "0bd25e97cd3e4f846a42b18f8e05d872dcc509f9ecb65d0249f2e1acf3393dac",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_g": {
+				"id": "ac_g",
+				"name": "砂砾",
+				"kind": "terrain",
+				"image": "tiles/ac_g.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9347,
+				"sha256": "0fa02e2c95684c1a078970c745c94d5e96152ab6ff35a0d507ec3d26ee495ae9",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_bridge": {
+				"id": "ac_bridge",
+				"name": "石桥",
+				"kind": "terrain",
+				"image": "tiles/ac_bridge.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 19144,
+				"sha256": "91a760807e89eed32cb87f2d0d77533f369837133cd56ff3809c07aee73631ce",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_water": {
+				"id": "ac_water",
+				"name": "河水",
+				"kind": "terrain",
+				"image": "tiles/ac_water.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9563,
+				"sha256": "0acd60fce35dcd7bb54e5cdead3abea829176bf515eb53377289a68db1838d82",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"acr": {
+				"id": "acr",
+				"name": "中轴街·青灰大砖",
+				"kind": "terrain",
+				"image": "tiles/acr.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9086,
+				"sha256": "bc411fd69cef4b58a24c4974bf2fed028dd1ee03a48db315f55829d7ce93d9c2",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"acc": {
+				"id": "acc",
+				"name": "石灰岩路缘",
+				"kind": "terrain",
+				"image": "tiles/acc.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4908,
+				"sha256": "4154ee59aed5bdc7cd1a17d87f17bf74764451685aa2795cd5fa0164d0fcccdd",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"acl": {
+				"id": "acl",
+				"name": "街巷·小方石",
+				"kind": "terrain",
+				"image": "tiles/acl.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10262,
+				"sha256": "7edc285387659b6fbe4e5ae6a0b0f43b18fcdc8e8d374118e066d814945ea442",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_d": {
+				"id": "ac_d",
+				"name": "玄武岩嵌线",
+				"kind": "terrain",
+				"image": "tiles/ac_d.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8507,
+				"sha256": "734f0ed70b4f567918092e633db35829cf87a9515ee06cb17ce9e1e2daa78695",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_o": {
+				"id": "ac_o",
+				"name": "琥珀石镶嵌",
+				"kind": "terrain",
+				"image": "tiles/ac_o.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10867,
+				"sha256": "4c6cc3747e6e5fd294435d855e1374d98abd653cdbcfa867fca2aa0b7c1d342f",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_a": {
+				"id": "ac_a",
+				"name": "广场·浅色石灰岩",
+				"kind": "terrain",
+				"image": "tiles/ac_a.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10412,
+				"sha256": "59d61c8425b2be3635158ec2c0a58d8ec038b721a72bd82da48727e042ab6cdf",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_t": {
+				"id": "ac_t",
+				"name": "陶红腰线",
+				"kind": "terrain",
+				"image": "tiles/ac_t.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9255,
+				"sha256": "712836314c549f39ae0d9234388c1003f557cbe9a00ee33c5c31f5f6ae0c60a2",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"ac_q": {
+				"id": "ac_q",
+				"name": "驳岸压顶石",
+				"kind": "terrain",
+				"image": "tiles/ac_q.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9059,
+				"sha256": "8d6085bc9af05ca89e70b6345280b2fe250d429e66a4146e1d36386c7cb22256",
+				"saved": true,
+				"tags": [
+					"ac"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		}
+	}
+}

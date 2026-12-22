@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState, type Dispatch, type RefObject, type SetStateAction } from "react"
 import * as THREE from "three"
-import { BLOCK_LAYOUT_MAX_Z } from "../../../../shared/battlefield.mjs"
-import { CAMERA_PITCH_3D as PITCH, LEVEL_HEIGHT_3D as LEVEL } from "../isoProjection.mjs"
+import { CAMERA_PITCH_3D as PITCH } from "../isoProjection.mjs"
 import atlasLayout from "../terrain-atlas.json"
 import atlasUrl from "../terrain-atlas.png"
 import { configureTerrainAtlasTexture, createTerrainMaterial } from "../terrainMaterial"
-import { createBakedBoxGeometry, YAW } from "./geometry"
+import { createBakedBoxGeometry, fitMapCamera, YAW } from "./geometry"
 import { canEdgePan } from "./edgePan.mjs"
 import { clearBuildingHighlights, disposePortraitMaterial, disposeSpriteVisual } from "./entityVisuals"
+import type { TerrainChunk } from "./terrainChunks"
 import type { Map3DViewProps, SceneBundle, SceneRef } from "./types"
 
-const CAMERA_DISTANCE = 60
 const EDGE_PAN_SPEED = 480
 
 // 缩放范围（状态栏 zoomPct 百分比口径）：最小 70%，最大 1800%。
@@ -27,12 +26,12 @@ interface SceneOptions {
   coordinateLayerRef: RefObject<HTMLDivElement | null>
   regionHandlesRef: RefObject<HTMLDivElement | null>
   gridRef: RefObject<Map3DViewProps["grid"]>
-  topListRef: RefObject<number[]>
+  topListRef: RefObject<ArrayLike<number>>
   edgePan: RefObject<THREE.Vector2>
   showCoordinates: boolean
   hasGrid: boolean
   fixedPreviewCamera: boolean
-  applyMovementColors: () => void
+  applyMovementColors: (chunks?: TerrainChunk[]) => void
   setZoomPct: Dispatch<SetStateAction<number>>
   onPreviewCapture: Map3DViewProps["onPreviewCapture"]
   onRelease: (event: PointerEvent) => void
@@ -44,6 +43,9 @@ export function useMap3DScene({
   showCoordinates, hasGrid, fixedPreviewCamera, applyMovementColors, setZoomPct, onPreviewCapture, onRelease, onCancel,
 }: SceneOptions) {
   const [webglFailed, setWebglFailed] = useState(false)
+  const refit = useRef<() => void>(undefined)
+  const rows = gridRef.current.length
+  const cols = gridRef.current[0]?.length ?? 0
   const showCoordinatesRef = useRef(showCoordinates)
   showCoordinatesRef.current = showCoordinates
 
@@ -76,7 +78,7 @@ export function useMap3DScene({
       Math.sin(YAW) * pitchCos,
       Math.sin(PITCH),
       Math.cos(YAW) * pitchCos,
-    ).multiplyScalar(CAMERA_DISTANCE)
+    )
     const panOffset = new THREE.Vector3()
     const world = new THREE.Group()
     scene.add(world)
@@ -135,6 +137,7 @@ export function useMap3DScene({
     world.add(regionBox)
 
     const bundle: SceneBundle = {
+      needsRender: true,
       renderer,
       scene,
       camera,
@@ -190,6 +193,7 @@ export function useMap3DScene({
     }, undefined, () => onPreviewCapture?.(new Error("无法加载内置地形图集。")))
 
     function applyCameraTransform() {
+      bundle.needsRender = true
       camera.position.copy(basePosition).add(panOffset)
       camera.lookAt(panOffset)
       camera.updateProjectionMatrix()
@@ -201,40 +205,15 @@ export function useMap3DScene({
       const gridCols = gridRows > 0 ? localGrid[0].length : 0
       const width = mount.clientWidth || 640
       const height = mount.clientHeight || 420
-      const diag = Math.max(gridCols + gridRows, 6)
-      const needHalfW = diag * 0.42
-      let needHalfH = diag * 0.27 + 3.5
-      if (fixedPreviewCamera) {
-        // 只按网格尺寸给出固定取景，给高度上限和底板留空间。
-        const heightMargin = (BLOCK_LAYOUT_MAX_Z + 2) * LEVEL
-        needHalfH = Math.max(needHalfH, diag / (2 * Math.SQRT2) * Math.sin(PITCH) + heightMargin * pitchCos)
-        const distance = Math.max(CAMERA_DISTANCE, diag + heightMargin)
-        basePosition.setLength(distance)
-        camera.far = distance + diag + heightMargin
-      }
-      const aspect = width / Math.max(height, 1)
-      let halfW = needHalfW
-      let halfH = needHalfH
-      if (needHalfH >= needHalfW / aspect) {
-        halfH = needHalfH
-        halfW = halfH * aspect
-      } else {
-        halfW = needHalfW
-        halfH = halfW / aspect
-      }
-      camera.left = -halfW
-      camera.right = halfW
-      camera.top = halfH
-      camera.bottom = -halfH
+      fitMapCamera(camera, basePosition, gridRows, gridCols, width / Math.max(height, 1), fixedPreviewCamera)
       renderer.setSize(width, height)
       applyCameraTransform()
     }
 
-    fitCamera()
+    refit.current = fitCamera
     const resizeObserver = new ResizeObserver(() => {
       edgePan.current.set(0, 0)
       fitCamera()
-      renderer.render(scene, camera)
     })
     resizeObserver.observe(mount)
 
@@ -255,6 +234,8 @@ export function useMap3DScene({
 
     let frame = 0
     let lastFrameTime = performance.now()
+    const lastPosition = new THREE.Vector3()
+    let lastZoom = 0, lastYaw = 0
     const coordinatePoint = new THREE.Vector3()
     const cornerPoint = new THREE.Vector3()
     const cameraRight = new THREE.Vector3()
@@ -274,6 +255,14 @@ export function useMap3DScene({
         panOffset.addScaledVector(cameraUp, -direction.y * distance)
         applyCameraTransform()
       }
+      if (!bundle.needsRender && !marker.visible) return
+      bundle.needsRender = bundle.terrain?.loadVisible(camera, applyMovementColors) ?? false
+      // 首批立即显示。静止加载时合并中间帧，相机移动和最后一批及时绘制。
+      if (bundle.needsRender && direction.lengthSq() === 0 &&
+          camera.position.distanceToSquared(lastPosition) < 1e-12 && camera.zoom === lastZoom && world.rotation.y === lastYaw) return
+      lastPosition.copy(camera.position)
+      lastZoom = camera.zoom
+      lastYaw = world.rotation.y
       marker.rotation.y += 0.02
       const handles = regionHandlesRef.current
       if (regionBox.visible && handles) {
@@ -327,7 +316,8 @@ export function useMap3DScene({
           }
 
           coordinatePoint.applyMatrix4(world.matrixWorld).project(camera)
-          const visible = coordinatePoint.z >= -1 && coordinatePoint.z <= 1
+          const visible = Math.abs(coordinatePoint.z) <= 1 &&
+            Math.abs(coordinatePoint.x) <= 1 + 48 / canvasWidth && Math.abs(coordinatePoint.y) <= 1 + 24 / canvasHeight
           element.hidden = !visible
           if (visible) {
             const x = ((coordinatePoint.x + 1) / 2) * canvasWidth
@@ -354,9 +344,11 @@ export function useMap3DScene({
       }
       renderer.render(scene, camera)
     }
-    frame = requestAnimationFrame(loop)
+    // 离屏预览由 capture 在素材就绪后绘制一次，避免加载时反复提交整图。
+    if (!onPreviewCapture) frame = requestAnimationFrame(loop)
 
     return () => {
+      refit.current = undefined
       cancelAnimationFrame(frame)
       resizeObserver.disconnect()
       mount.removeEventListener("wheel", onWheel)
@@ -365,11 +357,7 @@ export function useMap3DScene({
       disposed = true
       atlasTexture?.dispose()
       terrainOverrides.texture.value?.dispose()
-      if (bundle.terrain) {
-        world.remove(bundle.terrain)
-        bundle.terrain.geometry.dispose()
-        bundle.terrain.dispose()
-      }
+      bundle.terrain?.dispose()
       if (bundle.overlay) {
         world.remove(bundle.overlay)
         bundle.overlay.dispose()
@@ -389,6 +377,14 @@ export function useMap3DScene({
     // hasGrid 翻转时整体重建（挂载/卸载语义；grid 内容变化由地形 effect 处理）。
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasGrid])
+
+  // 原地调整地图尺寸时容器可能没变，ResizeObserver 不会触发。
+  useEffect(() => { refit.current?.() }, [rows, cols])
+
+  // 编辑器状态更新会改变地形、实体或覆盖层。静止时跳过重复绘制。
+  useEffect(() => {
+    if (bundleRef.current) bundleRef.current.needsRender = true
+  })
 
   return webglFailed
 }

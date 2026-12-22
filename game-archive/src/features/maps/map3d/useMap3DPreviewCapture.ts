@@ -8,8 +8,7 @@ function framePreview(bundle: SceneBundle, terrain: NonNullable<SceneBundle["ter
   const { scene, camera, renderer, trees, buildingsGroup, unitsGroup } = bundle
   scene.updateMatrixWorld(true)
   camera.updateMatrixWorld(true)
-  terrain.computeBoundingBox()
-  const bounds = terrain.boundingBox!.clone().applyMatrix4(
+  const bounds = terrain.boundingBox.clone().applyMatrix4(
     new THREE.Matrix4().multiplyMatrices(camera.matrixWorldInverse, terrain.matrixWorld),
   )
   for (const node of [...trees.children, ...buildingsGroup.children, ...unitsGroup.children]) {
@@ -37,7 +36,7 @@ type CaptureOptions = GridDimensions & Pick<Map3DViewProps, "onPreviewCapture" |
 
 export function useMap3DPreviewCapture(
   bundleRef: SceneRef,
-  topListRef: RefObject<number[]>,
+  topListRef: RefObject<ArrayLike<number>>,
   { onPreviewCapture, previewCaptureOptions, tileOverrides, buildings, propsList, blockLayout, neededSpriteIds,
     fixedPreviewCamera, surfaceTop, flatColor, cols, rows, hasGrid }: CaptureOptions,
 ) {

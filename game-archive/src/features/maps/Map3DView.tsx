@@ -88,15 +88,16 @@ export function Map3DView({
   const hasGrid = rows > 0 && cols > 0
 
   const dimensions = { rows, cols, hasGrid }
+  const lazy = !onPreviewCapture && rows * cols >= 128 * 128
 
-  const terrain = useMap3DTerrainState(bundleRef, { grid, blockLayout, tileOverrides, movementCosts, movementPath, flatColor })
-  const { gridRef, cellListRef, topListRef, columnTop, surfaceTop, applyMovementColors } = terrain
+  const terrain = useMap3DTerrainState(bundleRef, { grid, tileOverrides, movementCosts, movementPath, flatColor })
+  const { gridRef, topListRef, columnTop, surfaceTop, applyMovementColors } = terrain
   const {
     hovered, zoomPct, regionDrag, copyPreview, spacePan, isPanning, edgePan, interactionRef,
     setZoomPct, resetView, onRelease, onCancel,
     handleKeyDown, handlePointerDown, handlePointerMove, handlePointerUp,
     handleLostPointerCapture, handlePointerLeave, handleDoubleClick,
-  } = useMap3DInteraction(bundleRef, cellListRef, topListRef, {
+  } = useMap3DInteraction(bundleRef, topListRef, {
     pickPortraits, pickScenery, pickBuildingForMove, buildings, onActivate, onSelectBuilding, onOpenBuildingActions, onCopyBuilding,
     onPointerDownCell, onPointerEnterCell, onToggleScenery,
     onPointerLeaveCell, onRegionSelect, isTerrainShortcutHeld, onClearRegionSelection, onRotate, onPreviewCapture,
@@ -109,7 +110,7 @@ export function Map3DView({
     showCoordinates, hasGrid, fixedPreviewCamera, applyMovementColors, setZoomPct, onPreviewCapture, onRelease, onCancel,
   })
   useMap3DRegionBox(bundleRef, { ...dimensions, regionRect: visibleRegionRect, regionResize })
-  useMap3DTerrain(bundleRef, terrain, { ...dimensions, grid, blockLayout, tileOverrides, assetSources, movementCosts, movementPath })
+  useMap3DTerrain(bundleRef, terrain, { ...dimensions, grid, blockLayout, tileOverrides, assetSources, movementCosts, movementPath, lazy })
   useEffect(() => {
     const world = bundleRef.current?.world
     if (!world || !hasGrid || !torches?.length) return
@@ -131,7 +132,9 @@ export function Map3DView({
       let material = materials.get(species)
       if (!material) {
         const frame = animalFrame(species)
-        const map = loader.load(frame.src)
+        const map = loader.load(frame.src, () => {
+          if (bundleRef.current) bundleRef.current.needsRender = true
+        })
         map.colorSpace = SRGBColorSpace
         map.magFilter = NearestFilter
         map.repeat.set(1 / frame.cols, 1 / frame.rows)
@@ -156,7 +159,7 @@ export function Map3DView({
   useMap3DShapePresetPreview(bundleRef, topListRef, {
     ...dimensions, grid, blockLayout, hovered, shapePresetPreview,
   })
-  const { neededSpriteIds, spriteTick } = useMap3DSpriteAssets(bundleRef, { hasGrid, propsList, buildings, buildingBrush, assetSources })
+  const { neededSpriteIds, spriteTick } = useMap3DSpriteAssets(bundleRef, { ...dimensions, lazy, topListRef, propsList, buildings, buildingBrush, assetSources })
   const occupied = useMemo(() => selectedBuildingIds && !buildingMoveFootprint
     ? (buildings ?? []).filter(b => b.instanceId && selectedBuildingIds.has(b.instanceId)).flatMap(canvasCells)
     : [], [buildings, selectedBuildingIds, buildingMoveFootprint])

@@ -29,7 +29,7 @@ export function useMap3DRegionBox(
 
 export function useMap3DShapePresetPreview(
   bundleRef: SceneRef,
-  topListRef: RefObject<number[]>,
+  topListRef: RefObject<ArrayLike<number>>,
   { hovered, shapePresetPreview, grid, blockLayout, hasGrid, cols, rows }: GridDimensions &
     Pick<Map3DViewProps, "shapePresetPreview" | "grid" | "blockLayout"> & { hovered: Cell | null },
 ) {
@@ -86,7 +86,7 @@ type OverlayOptions = GridDimensions & Pick<Map3DViewProps, "strokeKeys" | "sele
 
 export function useMap3DOverlays(
   bundleRef: SceneRef,
-  topListRef: RefObject<number[]>,
+  topListRef: RefObject<ArrayLike<number>>,
   { hovered, buildingBrush, plantBrush, brushPreviewSize, strokeKeys, selectedSceneryCells, bandRect, regionRect, pasteRect, buildingMoveFootprint, grid, blockLayout,
     hasGrid, rows, cols }: OverlayOptions,
 ) {
@@ -162,7 +162,7 @@ export function useMap3DOverlays(
 // 选中地基按真实柱顶投影。比建筑描边晚绘制，避免立面挡住脚下格子。
 export function useSelectedFootprint(
   bundleRef: SceneRef,
-  topListRef: RefObject<number[]>,
+  topListRef: RefObject<ArrayLike<number>>,
   cells: [number, number][],
   { cols, rows, grid, blockLayout, hasGrid }: GridDimensions & Pick<Map3DViewProps, "grid" | "blockLayout">,
 ) {

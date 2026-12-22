@@ -151,11 +151,55 @@ func _check_ui_roundtrip() -> void:
 	if battle == null:
 		return
 	_check(not String(battle.get("_campaign_token")).is_empty(), "跨场景出征携带冒险令牌")
+	# 等待真实就绪：battle_ready 在遭遇开场演出结束后发出一次，之后再进入终局，
+	# 避免在 EncounterTransition/开场期间改战斗状态与演出链路竞态（首战同样等它）。
+	var battle_ready := { "ready": false }
+	battle.connect("battle_ready", func() -> void: battle_ready["ready"] = true)
+	for frame in range(1800):
+		if battle_ready["ready"] or not is_instance_valid(battle):
+			break
+		if frame % 300 == 299:
+			var standoff: Node = battle.get("_battle_presentation")
+			var battle_ui_node: Node = battle.get("battle_ui")
+			var sprite_alpha := -1.0
+			var sprites: Dictionary = battle.get("_unit_sprites")
+			for sprite_node in sprites.values():
+				var probe_child: Node = null
+				for child in (sprite_node as Node).get_children():
+					if child is SpriteBase3D:
+						probe_child = child
+						break
+				if probe_child != null:
+					sprite_alpha = (probe_child as SpriteBase3D).modulate.a
+					break
+			print("[diag-roundtrip] frame=%d msec=%d paused=%s standoff_playing=%s objectives=%s alpha=%.3f" % [
+				frame,
+				Time.get_ticks_msec(),
+				str(get_tree().paused),
+				str(standoff != null and bool(standoff.get("_playing"))),
+				str(battle_ui_node != null and bool(battle_ui_node.call("is_showing_objectives"))),
+				sprite_alpha,
+			])
+		await get_tree().process_frame
+	if not battle_ready["ready"]:
+		_check(false, "roundtrip 等待战斗就绪超时")
+		return
 	for enemy: Dictionary in battle.get("chapter")["enemyUnits"]:
 		enemy["hp"] = 0
 		enemy["isDead"] = true
 		battle.get("grid").remove_unit(enemy)
 	battle.call("_check_battle_end")
+	_check(bool(battle.get("_battle_ended")), "roundtrip 真实胜负判定进入终局")
+	# 结算演出按公开跳过接口驱动（与 Space/点击跳过同源，battle.gd 输入处理同样
+	# 调 battle_ui.skip_presentation）：立即落到演出终态并发出 result_finished，
+	# 由真实回调 _on_result_finished 切回营地场景，不伪造回营。
+	var battle_ui: Node = battle.get("battle_ui")
+	for frame in range(120):
+		if not is_instance_valid(battle) or battle_ui == null or bool(battle_ui.call("is_presentation_active")):
+			break
+		await get_tree().process_frame
+	if is_instance_valid(battle) and battle_ui != null:
+		battle_ui.call("skip_presentation")
 	campaign = await _await_scene("res://scenes/Campaign.tscn")
 	if campaign == null:
 		return

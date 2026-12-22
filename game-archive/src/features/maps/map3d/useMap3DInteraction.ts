@@ -9,6 +9,7 @@ import type { Rect } from "../regionOps.mjs"
 import { buildingAtCell, buildingContainsCell, canvasCells } from "../workspaceTools"
 import { regionFootprintDragSteps, roundDragSteps } from "../regionResize"
 import { cellKeyOf, dragProjection } from "./geometry"
+import { terrainHitCell } from "./terrainChunks"
 import { canEdgePan } from "./edgePan.mjs"
 import { portraitUvCenter, updateBuildingHover, visibleSceneryHit } from "./entityVisuals"
 import type { BuildingView, Cell, GridDimensions, InteractionState, Map3DViewProps, SceneBundle, SceneRef } from "./types"
@@ -23,8 +24,7 @@ type InteractionOptions = Pick<Map3DViewProps, "pickPortraits" | "pickScenery" |
 
 export function useMap3DInteraction(
   bundleRef: SceneRef,
-  cellListRef: RefObject<Cell[]>,
-  topListRef: RefObject<number[]>,
+  topListRef: RefObject<ArrayLike<number>>,
   {
     pickPortraits, pickScenery, pickBuildingForMove, buildings, onActivate, onSelectBuilding, onOpenBuildingActions, onCopyBuilding,
     onPointerDownCell, onPointerEnterCell, onToggleScenery,
@@ -185,7 +185,7 @@ export function useMap3DInteraction(
         -((clientY - rect.top) / rect.height) * 2 + 1,
       )
       bundle.raycaster.setFromCamera(ndc, bundle.camera)
-      const hits = bundle.raycaster.intersectObject(bundle.terrain, false)
+      const hits = bundle.raycaster.intersectObject(bundle.terrain, true)
       if (includeEntities && pickPortraits) {
         for (const hit of bundle.raycaster.intersectObjects(bundle.unitsGroup.children, false)) {
           if (hits[0] && hits[0].distance < hit.distance) break
@@ -201,12 +201,7 @@ export function useMap3DInteraction(
           if (visibleSceneryHit(hit)) return hit.object.userData.cell as { x: number; y: number }
         }
       }
-      for (const hit of hits) {
-        const id = hit.instanceId
-        if (id === undefined || id < 0 || id >= cellListRef.current.length) continue
-        return cellListRef.current[id]
-      }
-      return null
+      return hits[0] ? terrainHitCell(hits[0]) : null
     },
     [pickPortraits, pickScenery],
   )
@@ -221,7 +216,7 @@ export function useMap3DInteraction(
       -((clientY - rect.top) / rect.height) * 2 + 1,
     )
     bundle.raycaster.setFromCamera(ndc, bundle.camera)
-    const terrainHit = bundle.raycaster.intersectObject(bundle.terrain, false)[0]
+    const terrainHit = bundle.raycaster.intersectObject(bundle.terrain, true)[0]
     const objects = [...bundle.trees.children, ...bundle.buildingsGroup.children]
     for (const hit of bundle.raycaster.intersectObjects(objects, false)) {
       if (terrainHit && terrainHit.distance < hit.distance) break
@@ -396,6 +391,7 @@ export function useMap3DInteraction(
         .copy(state.pan.offset)
         .addScaledVector(right, -(event.clientX - state.pan.x) * worldPerPixel)
         .addScaledVector(up, (event.clientY - state.pan.y) * worldPerPixel)
+      bundle.needsRender = true
       bundle.camera.position.copy(bundle.basePosition).add(bundle.panOffset)
       bundle.camera.lookAt(bundle.panOffset)
       return
@@ -500,6 +496,7 @@ export function useMap3DInteraction(
   function resetView() {
     const bundle = bundleRef.current
     if (!bundle) return
+    bundle.needsRender = true
     bundle.camera.zoom = 1
     edgePan.current.set(0, 0)
     bundle.panOffset.set(0, 0, 0)

@@ -195,6 +195,17 @@ var _drop_ctx: Dictionary = {}
 # 装配与播放逻辑在 BattleStoryFlow 模块；场景在各触发点直接调用模块。
 # campaign 战斗（_campaign_token 非空）按绑定表装配；未装配时钩子零行为。
 var _story_flow: BattleStoryFlowScript = null
+# 本场战役关卡 id（SceneArgs/预建 args 的 campaign_level_id；非战役局为空）。
+# 序章三幕（ch00）与战术教学卡的样章关卡判定输入。
+var _campaign_level_id := ""
+
+# ---- 战术教学卡（battle_tutorial.gd，并行装配件维护；运行时 load 实例化）----
+# 样章关卡 → "ch01"（首战）/"ch02"（次战）；其余空 = 教学无行为。
+# 首看与 F1 重看共用；首看/跳过写独立 sidecar 标记（TUTORIAL_SEEN_SLOT）。
+const TUTORIAL_SEEN_SLOT := "tutorial_v1"
+const TUTORIAL_SCRIPT_PATH := "res://scripts/battle/battle_tutorial.gd"
+var _tutorial_chapter := ""
+var _tutorial_overlay: CanvasLayer = null
 
 # ---- 胜负结算（receipt/result 演出接线在 BattleSettlementFlow 模块）----
 # 判定（_check_battle_end 状态机部分）留本文件；收据/结果数据本体在模块，
@@ -269,7 +280,17 @@ func _ready() -> void:
 		battle_ui.visible = hud_visible
 	# 章回剧情战前幕（story/captions 幕/lines 格式）：与上方 graph 战前对话并行，
 	# 未装配/已看过的幕为空字典直接跳过。播放期间沿用同一套输入锁与 HUD 遮挡。
+	# 序章三幕（ch00）：仅样章战役 ch01 首次出征（恢复/热重载传空关卡 id 不
+	# 触发），先于章回战前幕按 JSON 原序播完三幕；已看/中断续播/缺文件在
+	# flow 内降级，非首战零行为。
+	await _story_flow.pre_battle_prologue(_prologue_level_id())
 	await _story_flow.pre_battle_act()
+	if not is_inside_tree() or _battle_ended:
+		return
+	# 战术教学卡首看：首战 ch01/次战 ch02 各一次，完成或跳过后写 sidecar
+	# 标记；恢复/热重载/已通关/已看过标记的旧档在 _show_tutorial_opening 内
+	# 排除。播放期间沿用开场链既有的输入锁与 mode，只额外收起 HUD。
+	await _show_tutorial_opening()
 	if not is_inside_tree() or _battle_ended:
 		return
 	await _play_encounter_opening()
@@ -346,7 +367,13 @@ func _start_prebuilt_openings() -> void:
 		})
 		await overlay.finished
 		battle_ui.visible = hud_visible
+	# 序章/教学两行与 _ready 后半一致（预建语境 _prologue_level_id 为空、
+	# _show_tutorial_opening 被接管门槛排除，保持两条链逐句同构）。
+	await _story_flow.pre_battle_prologue(_prologue_level_id())
 	await _story_flow.pre_battle_act()
+	if not is_inside_tree() or _battle_ended:
+		return
+	await _show_tutorial_opening()
 	if not is_inside_tree() or _battle_ended:
 		return
 	await _play_encounter_opening()
@@ -357,6 +384,137 @@ func _start_prebuilt_openings() -> void:
 	set_process_unhandled_input(true)
 	print("[Battle] BattleReady units=%d" % _unit_sprites.size())
 	_start_first_turn_or_resume()
+
+
+## 序章判定用的关卡 id：仅「非恢复、非热重载」的冒险出征（首战语境）。
+## 恢复局（_save_state 非空，含 battle_save 断点重进）与热重载（预建或已
+## 接管）返回空 → 序章零行为；判定与降级其余部分在 flow 内完成。
+func _prologue_level_id() -> String:
+	if _campaign_level_id.is_empty() or not _save_state.is_empty() or _prebuilt_mode or _prebuilt_started:
+		return ""
+	return _campaign_level_id
+
+
+## 战术教学卡首看（开场链：章回战前幕之后）：首战 ch01 / 次战 ch02 各一次。
+## 完成或跳过后写独立 sidecar 标记（slot=TUTORIAL_SEEN_SLOT、值=章节 id，
+## 幂等底座与章回幕同一文件不同章节键）；重打已看标记/已通关旧档不再弹。
+## 播放期间沿开场链既有的 mode=ANIMATING 与输入锁，只额外收起 HUD 并精确
+## 恢复；卡本体的按键吞噬在其自身 _input/_unhandled_input 内完成。
+func _show_tutorial_opening() -> void:
+	if battle_ui == null or not _tutorial_opening_context_ok() \
+			or _tutorial_marker_seen(_tutorial_chapter) or _campaign_level_completed():
+		return
+	var hud_visible := battle_ui.visible
+	battle_ui.visible = false
+	var overlay := _instantiate_tutorial()
+	if overlay == null:
+		battle_ui.visible = hud_visible
+		return
+	_tutorial_overlay = overlay
+	add_child(overlay)
+	overlay.play(_tutorial_chapter)
+	await overlay.finished
+	if not is_inside_tree():
+		return
+	_tutorial_overlay = null
+	_mark_tutorial_seen(_tutorial_chapter)
+	battle_ui.visible = hud_visible
+
+
+## 教学首看的树内门槛（不含 session 侧的已看标记/已通关判定，另查）：
+## 教学章节非空、卡未开、非恢复局（_save_state 非空）、非热重载接管
+## （_prebuilt_started；预建语境 _ready 提前返回本就不走此链）。
+func _tutorial_opening_context_ok() -> bool:
+	return not _tutorial_chapter.is_empty() and _tutorial_overlay == null \
+		and not _prebuilt_started and _save_state.is_empty()
+
+
+## 教学卡首看标记是否已写（session 侧幂等：完成或跳过后各章各一次）。
+func _tutorial_marker_seen(chapter_id: String) -> bool:
+	var session := get_tree().root.get_node_or_null("CampaignSession")
+	if session == null or not session.has_method("story_seen_scenes"):
+		return false
+	return (session.story_seen_scenes(TUTORIAL_SEEN_SLOT) as Array).has(chapter_id)
+
+
+## 写教学卡首看标记（CampaignSession → <stem>.story.json 原子落盘）。
+func _mark_tutorial_seen(chapter_id: String) -> void:
+	var session := get_tree().root.get_node_or_null("CampaignSession")
+	if session != null and session.has_method("mark_story_scene_seen"):
+		session.mark_story_scene_seen(TUTORIAL_SEEN_SLOT, chapter_id)
+
+
+## 本场战役关卡是否已通关（重打旧档：序章/教学首看都不重播）。
+func _campaign_level_completed() -> bool:
+	if _campaign_level_id.is_empty():
+		return false
+	var session := get_tree().root.get_node_or_null("CampaignSession")
+	if session == null or not session.has_method("list_levels"):
+		return false
+	for level: Variant in session.list_levels():
+		if level is Dictionary and String((level as Dictionary).get("id", "")) == _campaign_level_id:
+			return bool((level as Dictionary).get("completed", false))
+	return false
+
+
+## 运行时实例化教学卡（load 而非 preload：卡由并行装配件维护，本文件只在
+## 实际开卡时才触发其编译，避免并行开发缺文件时整个战斗场景起不来）。
+func _instantiate_tutorial() -> CanvasLayer:
+	var script := load(TUTORIAL_SCRIPT_PATH) as GDScript
+	if script == null or not script.can_instantiate():
+		return null
+	return script.new()
+
+
+## F1 教学重看门槛：教学章节非空（非战役/自定义战役局无行为）、卡未开
+## （防叠开：卡自身也吞 F1）、我方空闲（mode=IDLE 且非托管、无情报/目标
+## 弹层——弹层自身已吞输入，这里只挡非弹层语境下的穿透）。
+func _tutorial_replay_allowed() -> bool:
+	if _tutorial_chapter.is_empty() or _tutorial_overlay != null:
+		return false
+	if mode != Mode.IDLE:
+		return false
+	if turn_director != null and turn_director.is_hosting():
+		return false
+	if battle_ui != null and (battle_ui.is_intel_modal_open() or battle_ui.is_showing_objectives()):
+		return false
+	return true
+
+
+## F1 重看入口（_unhandled_input 调用）：条件满足即开卡。重看不写标记、
+## 每次新建实例从头播（卡实例页码归零）。
+func _try_replay_tutorial() -> bool:
+	if not _tutorial_replay_allowed():
+		return false
+	_replay_tutorial()
+	return true
+
+
+## 教学卡重看播放：mode=ANIMATING + 关闭本场景输入处理（含
+## _handle_input_while_animating 的跳过语义都不会触发；战斗是回合制，我方
+## 空闲期间没有协程会在卡打开期间推进战场），HUD 收起；播完精确恢复
+## mode/HUD/输入（开卡时这些值都在手，无第三方并发改写路径）。
+func _replay_tutorial() -> void:
+	var overlay := _instantiate_tutorial()
+	if overlay == null:
+		return
+	_tutorial_overlay = overlay
+	var hud_visible := battle_ui.visible
+	var previous_mode := mode
+	mode = Mode.ANIMATING
+	set_process_input(false)
+	set_process_unhandled_input(false)
+	battle_ui.visible = false
+	add_child(overlay)
+	overlay.play(_tutorial_chapter)
+	await overlay.finished
+	if not is_inside_tree():
+		return
+	_tutorial_overlay = null
+	battle_ui.visible = hud_visible
+	mode = previous_mode
+	set_process_input(true)
+	set_process_unhandled_input(true)
 
 
 func _load_studio_map(path: String) -> Dictionary:
@@ -443,6 +601,12 @@ func _configure_scene_args() -> bool:
 	_story_flow.name = "BattleStoryFlow"
 	add_child(_story_flow)
 	_story_flow.setup_captions(chapter, _campaign_token)
+	# 序章/教学判定输入：本场战役关卡 id（非战役局为空）。教学章节在装配期
+	# 经绑定表反查一次解析（首战 ch01/次战 ch02），首看与 F1 重看共用；
+	# 恢复/热重载局同样解析出章节，但首看门槛在 _show_tutorial_opening
+	# 内排除，F1 重看不受影响（重看本来就不写标记）。
+	_campaign_level_id = String(args.get("campaign_level_id", ""))
+	_tutorial_chapter = _story_flow.tutorial_chapter_for_level(_campaign_level_id)
 	return true
 
 
@@ -1400,6 +1564,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _studio_map_preview:
 		_handle_studio_preview_input(event)
+		return
+	# F1 教学重看：仅战役样章局且重看门槛满足时开卡（_try_replay_tutorial
+	# 内判定；非战役/条件不满足时无行为）。开卡期间本场景输入处理已停，
+	# 卡自身吞全部按键；F1 不在其他战斗快捷键路由中，这里直接消费。
+	if event is InputEventKey and event.keycode == KEY_F1 and event.pressed and not event.echo:
+		if _try_replay_tutorial():
+			get_viewport().set_input_as_handled()
 		return
 	if mode == Mode.ANIMATING:
 		_handle_input_while_animating(event)

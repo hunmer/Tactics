@@ -1017,6 +1017,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
             <div className="min-h-0 min-w-0 flex-1">
               {viewMode === "3d" ? (
                 <Map3DView
+                  key={mapId}
                   grid={rotatedView?.grid ?? inspect.grid}
                   blockLayout={movePreview?.previewLayout ?? canvasProjections.blockLayout}
                   torches={canvasTorches}

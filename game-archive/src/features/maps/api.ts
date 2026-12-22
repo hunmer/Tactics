@@ -1,5 +1,6 @@
 import { studioFetch } from "../../studioFetch.mjs"
 import type { BattlefieldDocument } from "./shared"
+import { readMapResponse } from "./mapLoad"
 import type { MapMeta, MapRecord } from "./types"
 
 const BASE = "/api/v1/projects"
@@ -41,7 +42,7 @@ async function raiseApiError(response: Response): Promise<never> {
   })
 }
 
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+async function request(path: string, init?: RequestInit): Promise<Response> {
   let response: Response
   try {
     response = await studioFetch(path, init)
@@ -49,6 +50,11 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ApiError("网络请求失败，请确认开发服务正在运行。", 0)
   }
   if (!response.ok) await raiseApiError(response)
+  return response
+}
+
+async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await request(path, init)
   const text = await response.text()
   if (!text) return null as T
   try {
@@ -77,7 +83,13 @@ export async function createMap(projectId: string, document: BattlefieldDocument
 }
 
 export async function getMap(projectId: string, mapId: string, signal?: AbortSignal): Promise<MapRecord> {
-  return requestJson<MapRecord>(mapsPath(projectId, mapId), { signal })
+  const response = await request(mapsPath(projectId, mapId), { signal })
+  try {
+    return await readMapResponse(response, signal)
+  } catch {
+    signal?.throwIfAborted()
+    throw new ApiError("服务返回了无法解析的内容。", response.status)
+  }
 }
 
 export async function updateMap(

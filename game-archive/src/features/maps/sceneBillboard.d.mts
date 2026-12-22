@@ -10,6 +10,7 @@ export const DEFAULT_ALPHA_THRESHOLD: number
 /** 素材服务端 descriptor 的 render 元数据（前端窄化时不再丢弃的部分）。 */
 export interface SceneAssetRenderMeta {
 	bridgeDeck?: boolean
+	waterSurface?: boolean
 	crop?: { x: number; y: number; w: number; h: number } | null
 	/** 描述符里的 pivot；缺省 x=0.5、y=1。 */
 	pivot?: { x?: number; y?: number } | null

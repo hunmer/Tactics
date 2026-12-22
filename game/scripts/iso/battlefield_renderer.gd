@@ -494,7 +494,7 @@ func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 				"rotation": new_entry.get("rotation", 0), "scale": new_entry.get("scale", 1.0),
 			}
 			for cell in BuildingLayout.occupied_cells(placement, {id: {"render": visual}}):
-				if not visual.get("bridge_deck", false) and not visual.has("alpha_shadow") and not visual.has("tree_root"):
+				if not visual.get("bridge_deck", false) and not visual.get("water_surface", false) and not visual.has("alpha_shadow") and not visual.has("tree_root"):
 					_building_ground[cell] = true
 				if _building_models.mapping.has(new_entry.get("instance_id", "")):
 					_model_origins[cell] = origin
@@ -1167,6 +1167,7 @@ func _building_block_for(
 	block["asset_id"] = String(visual.get("asset_id", ""))
 	block["building"] = true
 	block["bridge_deck"] = front.get("bridge_deck", false)
+	block["water_surface"] = front.get("water_surface", false)
 	block["normal_texture"] = visual.get("normal_texture", null)
 	block["relief_frame"] = visual.get("relief_frame", -1)
 	block["display_scale"] = float(visual.get("display_scale", 1.0)) * visual_scale
