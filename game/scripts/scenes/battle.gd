@@ -191,7 +191,7 @@ var _drop_rng: RandomNumberGenerator = null
 var _drop_ctx: Dictionary = {}
 
 # ---- 章回剧情幕（story/captions 幕/lines 格式；与 studio_dialogue graph 通道并行）----
-# 装配与播放逻辑在 BattleStoryFlow 模块；本文件只保留装配时机与钩子薄委托。
+# 装配与播放逻辑在 BattleStoryFlow 模块；场景在各触发点直接调用模块。
 # campaign 战斗（_campaign_token 非空）按绑定表装配；未装配时钩子零行为。
 var _story_flow: BattleStoryFlowScript = null
 
@@ -268,7 +268,7 @@ func _ready() -> void:
 		battle_ui.visible = hud_visible
 	# 章回剧情战前幕（story/captions 幕/lines 格式）：与上方 graph 战前对话并行，
 	# 未装配/已看过的幕为空字典直接跳过。播放期间沿用同一套输入锁与 HUD 遮挡。
-	await _play_story_pre_battle_act()
+	await _story_flow.pre_battle_act()
 	if not is_inside_tree() or _battle_ended:
 		return
 	await _play_encounter_opening()
@@ -345,7 +345,7 @@ func _start_prebuilt_openings() -> void:
 		})
 		await overlay.finished
 		battle_ui.visible = hud_visible
-	await _play_story_pre_battle_act()
+	await _story_flow.pre_battle_act()
 	if not is_inside_tree() or _battle_ended:
 		return
 	await _play_encounter_opening()
@@ -438,7 +438,10 @@ func _configure_scene_args() -> bool:
 	if _save_state.is_empty():
 		chapter["pending_loot"] = []
 	_drop_ctx = { "rng": _drop_rng, "loot": chapter["pending_loot"], "rolled": {} }
-	_setup_story_captions()
+	_story_flow = BattleStoryFlowScript.new()
+	_story_flow.name = "BattleStoryFlow"
+	add_child(_story_flow)
+	_story_flow.setup_captions(chapter, _campaign_token)
 	return true
 
 
@@ -523,10 +526,7 @@ func _configure_ui_layer() -> void:
 	if _prebuilt_mode:
 		battle_ui.visible = false
 	# 章回剧情幕表现接线（HUD 遮挡 + mode 锁经回调，模块不持有本场景）
-	if _story_flow != null:
-		_story_flow.setup_presentation(
-			battle_ui, Callable(self, "_mode_now"), _set_mode_from_director, Mode.ANIMATING
-		)
+	_story_flow.setup_presentation(battle_ui, _mode_now, _set_mode_from_director, Mode.ANIMATING)
 	# 记录/回退接线簇（数据本体在 _action_history；快照回写后状态机复位经回调回本场景）
 	_history_flow = BattleHistoryFlowScript.new()
 	_history_flow.setup(
@@ -543,7 +543,7 @@ func _configure_ui_layer() -> void:
 	_settlement.setup(
 		turn, grid, chapter, battle_ui, _campaign_token, _standalone_debug or _studio_battle, return_to_scene,
 		Callable(self, "_restore_result_visuals"),
-		Callable(self, "_play_story_post_battle_act")
+		_story_flow.post_battle_act
 	)
 	# 托管偏好面板模块（容器由 battle_ui 提供；数据面读写走 turn_director）
 	_pref_panel = BattlePrefPanelScript.new()
@@ -1053,7 +1053,7 @@ func _on_player_phase(turn_num: int) -> void:
 	# 章回剧情幕：turn_<N>_start 与 boss 幕的回合兜底（boss_engage_or_turn_<N>，
 	# 两条件先到先播，播过一个即不再播）。播完再刷新单位、记 baseline、提交快照，
 	# 幕期间 mode=ANIMATING 锁输入，玩家无法在对话下行动。
-	await _play_story_turn_act(turn_num)
+	await _story_flow.turn_act(turn_num)
 	_level_up.show_phase(true, turn_num)
 	_sprites.refresh_all()
 	# 行动记录：首个玩家回合开始记 baseline，整场战斗累积（跨回合可回退）
@@ -2326,7 +2326,7 @@ func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
 	# 章回剧情幕：boss 接战（attacker 或 defender 是 boss——被攻击/成为目标/出手
 	# 都算接战）触发 boss_engage_or_turn_<N> 幕；纯表现钩子，结算已由共享
 	# resolver 完成，未装配/已播过为空跳过。
-	await _play_story_boss_engage_act(attacker, defender)
+	await _story_flow.boss_engage_act(attacker, defender)
 
 
 # ============================================================
@@ -2437,7 +2437,7 @@ func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, ce
 	# 升级薄演出：死亡收尾后、返还控制与终局判定前，按 exp.levels 播放。
 	await _present_rewards(caster, outcome, options)
 	mode = Mode.IDLE
-	await _play_story_boss_state_act()
+	await _story_flow.boss_state_act()
 	_check_battle_end()
 	return true
 
@@ -2491,7 +2491,7 @@ func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> 
 		_on_unit_death(victim)
 	await _present_rewards(user, outcome, turn_director.get_action_anim_options(user.id))
 	mode = Mode.IDLE
-	await _play_story_boss_state_act()
+	await _story_flow.boss_state_act()
 	_check_battle_end()
 	return true
 
@@ -2835,50 +2835,6 @@ func _settle_campaign(result: StringName) -> bool:
 ## 结算演出结束收尾（契约兼容委托；权威实现 BattleSettlementFlow._on_result_finished）。
 func _on_result_presentation_finished(result: StringName, skipped: bool) -> void:
 	await _settlement._on_result_finished(result, skipped)
-
-
-# ============================================================
-# 章回剧情幕（story/captions 幕/lines 通道；与 studio_dialogue graph 通道并行）
-# ============================================================
-
-## 装配剧情幕（模块懒建：campaign 战斗按绑定表定位章回 captions；装配与幂等
-## 底座在 BattleStoryFlow，非 campaign/绑定未命中 → 空装配，各钩子零行为）。
-func _setup_story_captions() -> void:
-	if _story_flow == null:
-		_story_flow = BattleStoryFlowScript.new()
-		_story_flow.name = "BattleStoryFlow"
-		add_child(_story_flow)
-	_story_flow.setup_captions(chapter, _campaign_token)
-
-
-func _play_story_pre_battle_act() -> void:
-	if _story_flow == null:
-		return
-	await _story_flow.pre_battle_act()
-
-
-func _play_story_turn_act(turn_num: int) -> void:
-	if _story_flow == null:
-		return
-	await _story_flow.turn_act(turn_num)
-
-
-func _play_story_boss_engage_act(attacker: Dictionary, defender: Dictionary) -> void:
-	if _story_flow == null:
-		return
-	await _story_flow.boss_engage_act(attacker, defender)
-
-
-func _play_story_boss_state_act() -> void:
-	if _story_flow == null:
-		return
-	await _story_flow.boss_state_act()
-
-
-func _play_story_post_battle_act() -> void:
-	if _story_flow == null:
-		return
-	await _story_flow.post_battle_act()
 
 
 # ============================================================

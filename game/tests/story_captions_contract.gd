@@ -407,7 +407,9 @@ func _background_changes() -> void:
 	root.add_child(overlay)
 	overlay.play(loaded.captions, scene)
 	var ruins := overlay._background.texture
-	_expect(ruins != null and ruins.get_size() == Vector2(2816, 1584), "首句显示祭坛遗址")
+	# 对照实际背景内容，避免素材重采样后旧分辨率失效。
+	var expected := Image.load_from_file(loaded.captions.backgrounds["bg_ch09_altar_ruins_stele"])
+	_expect(ruins != null and expected != null and ruins.get_image().get_data() == expected.get_data(), "首句显示祭坛遗址")
 	overlay._on_action("dialogue.advance", {})
 	_expect(overlay._background.texture == ruins, "无换景字段时沿用上一张背景")
 	overlay._on_action("dialogue.advance", {})
