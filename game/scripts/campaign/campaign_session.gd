@@ -1423,13 +1423,35 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 	var completed_new: Array = _state.completed_levels.duplicate(true)
 	if first_clear:
 		completed_new.append(level_id)
+	# 首胜入队：仅战役首章首通且存在次章时执行，入队信息随同一次 staged 落盘。
+	# 任何装载 / 素材缺失都退化为不入队，不影响结算本身。
+	var recruits: Array = []
+	if first_clear:
+		recruits = _recruit_next_chapter_healer(level_id, imported.roster_new)
+	var roster_final: Array = imported.roster_new
+	var templates_final: Array = _templates_for_survivors(imported.roster_new).duplicate()
+	var recruit_receipts: Array = []
+	if not recruits.is_empty():
+		roster_final = imported.roster_new.duplicate()
+		for recruit: Dictionary in recruits:
+			roster_final.append(recruit["unit"])
+			templates_final.append(recruit["template"])
+			for entry: Variant in recruit["items"]:
+				if entry is Dictionary:
+					inventory_new.append((entry as Dictionary).duplicate(true))
+			recruit_receipts.append({
+				"id": String(recruit["unit"].get("id", "")),
+				"class": String(recruit["unit"].get("classId", "")),
+				"name": String(recruit["unit"].get("name", "")),
+				"level": int(recruit["unit"].get("level", 1)),
+			})
 	var staged := _state.duplicate()
 	staged.merge({
 		"gold": gold_before + int(rewards.gold),
-		"roster": imported.roster_new,
+		"roster": roster_final,
 		"inventory": inventory_new,
 		"completed_levels": completed_new,
-		"carry_templates": _templates_for_survivors(imported.roster_new),
+		"carry_templates": templates_final,
 		"saved_at": Time.get_unix_time_from_system(),
 	}, true)
 	var persisted := _persist(staged)
@@ -1458,6 +1480,7 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 		"gold_before": gold_before,
 		"gold_after": int(staged.gold),
 		"items_recovered": int(imported.recovered.size()),
+		"recruits": recruit_receipts,
 		"level_ups": level_ups,
 		"persisted": true,
 	}
@@ -1472,6 +1495,93 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 func _difficulty_rewards(level_id: String, first_clear: bool) -> Dictionary:
 	var rewards := CampaignConfigScript.rewards_for(level_id, first_clear)
 	return CampaignDifficultyScript.adjust_rewards(rewards, str(_state.get("difficulty_preset", "")))
+
+
+## 首胜入队（次章候补司祭）：刚结算的关卡是战役首章、配置存在次章、且次章
+## 候补名册（initialRoster）携带治疗职业（priest）时，把司祭编入队伍——
+## 次章开战前即有治疗可用。返回 [{unit, template, items}]（空=无入队）。
+## 设计约束：
+## - 身份匹配走固定数据（classId+name）；r_id 每档不稳定，不用 id 匹配；
+## - 防重复：档内已有同身份司祭（含阵亡，不复活）则跳过，重打首章不重复入队；
+## - ID 冲突：新单位取现有 r_N 最大序号 +1，weaponBag owner 同步改指新 id；
+## - 库存：候补初始携带按模板数从 ItemData 满充生成；template 对齐队尾；
+## - 安全退化：次章装载失败 / 构建失败 / 无候补司祭 → 空数组，结算不受影响；
+## - 旧档与其他战役：非首章首通或次章无司祭候补均为无操作（不改其行为）。
+func _recruit_next_chapter_healer(level_id: String, roster: Array) -> Array:
+	if CampaignConfigScript.level_index(level_id) != 0 or CampaignConfigScript.level_count() < 2:
+		return []
+	var next_level: Dictionary = CampaignConfigScript.levels()[1]
+	var probe: Dictionary = CampaignConfigScript.load_level_source(str(next_level.get("source", "")))
+	if not probe.get("ok", false):
+		return []
+	var chapter: Dictionary = probe.get("chapter", {})
+	var reserve: Array = chapter.get("initialRoster", [])
+	if reserve.is_empty():
+		return []
+	# 只把候补名册当入队来源：次章固定出场位（playerUnits）留在次章战场。
+	var filtered: Dictionary = chapter.duplicate(true)
+	filtered["playerUnits"] = []
+	var built: Dictionary = Roster.build_initial_from_chapter(filtered)
+	if not bool(built.get("ok", false)):
+		return []
+	var candidates: Array = built.get("roster", [])
+	var templates: Array = built.get("templates", [])
+	var out: Array = []
+	var next_index := _next_roster_index(roster)
+	for i in candidates.size():
+		var unit: Dictionary = candidates[i]
+		if StringName(String(unit.get("classId", ""))) != &"priest":
+			continue
+		var identity := String(unit.get("name", ""))
+		if not _identity_in_entries(reserve, &"priest", identity):
+			continue
+		if _identity_in_entries(roster, &"priest", identity):
+			continue
+		var old_id := String(unit.get("id", ""))
+		var new_id := StringName("r_%d" % next_index)
+		next_index += 1
+		unit["id"] = new_id
+		for entry: Variant in unit.get("weaponBag", []):
+			if entry is Dictionary and String((entry as Dictionary).get("owner", "")) == old_id:
+				(entry as Dictionary)["owner"] = String(new_id)
+		var template: Array = templates[i] if i < templates.size() else []
+		var items: Array = []
+		for raw: Variant in template:
+			if raw is not Dictionary:
+				continue
+			var iid := StringName(String((raw as Dictionary).get("id", "")))
+			if iid == &"" or ItemDataScript.get_item(iid).get("id", &"") != iid:
+				continue
+			var max_uses := maxi(1, int(ItemDataScript.get_item(iid).get("uses", 0)))
+			for c in int((raw as Dictionary).get("count", 0)):
+				items.append({"id": iid, "uses": max_uses})
+		out.append({"unit": unit, "template": template, "items": items})
+	return out
+
+
+## 队伍里下一个可用的 r_N 序号（r_0..r_n 连续命名；未知形状安全跳过）。
+func _next_roster_index(roster: Array) -> int:
+	var next_index := 0
+	for member: Variant in roster:
+		if member is not Dictionary:
+			continue
+		var mid := String((member as Dictionary).get("id", ""))
+		if mid.begins_with("r_") and mid.substr(2).is_valid_int():
+			next_index = maxi(next_index, int(mid.substr(2)) + 1)
+	return next_index
+
+
+## 固定数据身份（classId+name）在单位集合里是否已存在。roster 用 classId 字段、
+## initialRoster 原始条目用 class 字段，两种口径都兼容。
+func _identity_in_entries(entries: Array, class_id: StringName, unit_name: String) -> bool:
+	for raw: Variant in entries:
+		if raw is not Dictionary:
+			continue
+		var entry: Dictionary = raw
+		var entry_class := String(entry.get("class", entry.get("classId", "")))
+		if StringName(entry_class) == class_id and String(entry.get("name", "")) == unit_name:
+			return true
+	return false
 
 
 func _templates_for_survivors(survivors: Array) -> Array:

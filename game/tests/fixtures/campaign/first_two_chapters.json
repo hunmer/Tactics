@@ -1,0 +1,100 @@
+{
+	"version": 1,
+	"levels": [
+		{
+			"index": 0,
+			"id": "2d4d289f-b10c-4051-b376-b7d3c675a721",
+			"name": "第一章 · 银泪烽烟",
+			"source": "res://tests/fixtures/battlefields/contract_ch01_silver_tear.json",
+			"rewards": {
+				"first_clear": {
+					"gold": 200,
+					"items": [
+						{
+							"id": "hpPotion",
+							"count": 1
+						}
+					],
+					"loot_table": [
+						{
+							"id": "shuriken",
+							"count": 1,
+							"weight": 60
+						},
+						{
+							"id": "bomb",
+							"count": 1,
+							"weight": 40
+						}
+					],
+					"loot_rolls": 1
+				},
+				"repeat": {
+					"gold": 50,
+					"items": [],
+					"loot_table": [
+						{
+							"id": "hpPotion",
+							"count": 1,
+							"weight": 100
+						}
+					],
+					"loot_rolls": 1
+				}
+			}
+		},
+		{
+			"index": 1,
+			"id": "1d42ffaf-aa46-4293-ad27-bbfe13bf3ca5",
+			"name": "第二章 · 溃兵与商道",
+			"source": "res://tests/fixtures/battlefields/contract_ch02_trade_road.json",
+			"rewards": {
+				"first_clear": {
+					"gold": 220,
+					"items": [
+						{
+							"id": "mpPotion",
+							"count": 1
+						}
+					],
+					"loot_table": [
+						{
+							"id": "antidote",
+							"count": 1,
+							"weight": 50
+						},
+						{
+							"id": "hpPotion",
+							"count": 1,
+							"weight": 30
+						},
+						{
+							"id": "powerRing",
+							"count": 1,
+							"weight": 20
+						}
+					],
+					"loot_rolls": 2
+				},
+				"repeat": {
+					"gold": 60,
+					"items": [],
+					"loot_table": [
+						{
+							"id": "antidote",
+							"count": 1,
+							"weight": 60
+						},
+						{
+							"id": "hpPotion",
+							"count": 1,
+							"weight": 40
+						}
+					],
+					"loot_rolls": 1
+				}
+			}
+		}
+	],
+	"rewards": {}
+}

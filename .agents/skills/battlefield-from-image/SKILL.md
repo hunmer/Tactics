@@ -89,6 +89,8 @@ python3 "$S/build_battlefield_json.py" \
 
 构建时优先保留 `building_defs[].footprint.cells` 或转换 `footprint.mask`。只有宽高时，脚本利用校准过的透明图集估算前侧外伸格。核对日志中的基准尺寸与实际格数。越界、建筑重叠或单位踩进建筑会停止构建，按报错坐标修正源定义或摆放后重建。
 
+新增建筑先按[人物与门洞比例](references/restoration.md#人物与门洞比例)标定四向贴图。住宅量门洞，街具量可见轮廓。检查 `map/scale_report.json` 的异常实例和未标定列表。新素材可用 `"scale":"auto"` 自动定标，已有数值保持不变。需要将比例异常作为验收失败时加 `--strict-scale`。
+
 ### Stage 5 — Render, Semantic Blockout Diff, and Review the Built Map
 
 ```bash

@@ -394,6 +394,7 @@ func _run() -> void:
 		return
 	root.add_child(b2)
 	await b2.battle_ready
+	await _exercise_f1_tutorial_replay(b2)
 	await _exercise_actions(b2, "B2")
 	b2.queue_free()
 	await process_frame
@@ -402,3 +403,84 @@ func _run() -> void:
 	if failures == 0:
 		print("BATTLE_ACTION_CHAIN_CONTRACT_OK")
 	quit(0 if failures == 0 else 1)
+
+
+## 向 root 推一对按下/释放按键事件（真实输入分发路径，非直接调处理器）。
+func _push_key_pair(keycode: Key) -> void:
+	for pressed_flag: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = keycode
+		event.physical_keycode = keycode
+		event.pressed = pressed_flag
+		event.echo = false
+		root.push_input(event)
+
+
+## F1 教学重看实测（真实输入路径）：夹具非样章 F1 无行为；注入章节判定
+## 输出（真实局由绑定表反查）后 F1 开真实卡（HUD 收起、mode ANIMATING、
+## 本场景输入处理停摆）；二次 F1 不叠加；PageDown 翻页；Esc 关闭后
+## HUD/mode/输入处理原样恢复且无弹窗残留；重开新实例页码归零；最后
+## 还原夹具继续原行动链断言。不直接调 _replay_tutorial —— F1 走
+## root.push_input 真实分发，暴露被其他输入层抢走的问题。
+func _exercise_f1_tutorial_replay(battle: Node) -> void:
+	# 开局定态：battle_ready 时首个玩家回合已同步置 IDLE，再等数帧让
+	# turn_act 空转收尾（本夹具无章回幕）。
+	for _settle: int in 6:
+		await process_frame
+	_expect(int(battle.mode) == 0, "F1 实测前提：开局我方 IDLE（实际 %d）" % int(battle.mode))
+	_expect(not battle.battle_ui.is_intel_modal_open() \
+		and not battle.battle_ui.is_showing_objectives(), "F1 实测前提：无弹窗")
+	# 非样章（夹具无 campaign_level_id → 教学章节为空）：F1 无行为。
+	_expect(String(battle.get("_tutorial_chapter")) == "", "F1 实测前提：夹具非样章无教学章节")
+	var input_processing_before := battle.is_processing_input()
+	var unhandled_processing_before := battle.is_processing_unhandled_input()
+	_push_key_pair(KEY_F1)
+	_expect(battle.get("_tutorial_overlay") == null and int(battle.mode) == 0, "非样章 F1 不开卡且不影响路由")
+	# 模拟章节判定输出：ch01（首战）。
+	battle.set("_tutorial_chapter", "ch01")
+	_push_key_pair(KEY_F1)
+	var overlay = battle.get("_tutorial_overlay")
+	_expect(overlay != null, "F1 打开真实教学卡（root.push_input 分发）")
+	if overlay == null:
+		battle.set("_tutorial_chapter", "")
+		return
+	_expect(int(battle.mode) == 5, "卡打开期间 mode=ANIMATING（实际 %d）" % int(battle.mode))
+	_expect(not battle.battle_ui.visible, "卡打开期间 HUD 收起")
+	_expect(not battle.is_processing_input() and not battle.is_processing_unhandled_input(), "卡打开期间本场景输入处理停摆")
+	_expect(int(overlay.get_page_index()) == 0, "重看实例从头播（页码 0）")
+	# 二次 F1：不叠加（卡自身吞 F1 + 门槛防叠开）。
+	_push_key_pair(KEY_F1)
+	_expect(battle.get("_tutorial_overlay") == overlay and is_instance_valid(overlay), "二次 F1 不叠加新卡")
+	# PageDown 翻页（ch01 共 5 页）。
+	_push_key_pair(KEY_PAGEDOWN)
+	_expect(int(overlay.get_page_index()) == 1, "PageDown 翻页（实际 %d）" % int(overlay.get_page_index()))
+	# Esc 关闭：HUD/mode/输入处理原样恢复且无弹窗残留。
+	_push_key_pair(KEY_ESCAPE)
+	for _closing: int in 20:
+		await process_frame
+		if battle.get("_tutorial_overlay") == null:
+			break
+	_expect(battle.get("_tutorial_overlay") == null and not is_instance_valid(overlay), "Esc 关闭教学卡并释放实例")
+	_expect(int(battle.mode) == 0, "Esc 关闭后 mode 恢复 IDLE（实际 %d）" % int(battle.mode))
+	_expect(battle.battle_ui.visible, "Esc 关闭后 HUD 恢复显示")
+	_expect(battle.is_processing_input() == input_processing_before \
+		and battle.is_processing_unhandled_input() == unhandled_processing_before, "Esc 关闭后输入处理恢复原值")
+	_expect(not battle.battle_ui.is_intel_modal_open() \
+		and not battle.battle_ui.is_showing_objectives() \
+		and not battle.battle_ui.has_open_menu(), "关闭后无情报/目标/菜单弹窗残留")
+	# 重开：新实例页码归零再关闭，验证可重入。
+	_push_key_pair(KEY_F1)
+	var reopened = battle.get("_tutorial_overlay")
+	_expect(reopened != null and reopened != overlay, "F1 重开新教学卡实例")
+	if reopened != null:
+		_expect(int(reopened.get_page_index()) == 0, "重开页码归零")
+		_push_key_pair(KEY_ESCAPE)
+		for _reclosing: int in 20:
+			await process_frame
+			if battle.get("_tutorial_overlay") == null:
+				break
+		_expect(battle.get("_tutorial_overlay") == null, "重开卡可再关闭")
+	_expect(int(battle.mode) == 0 and battle.battle_ui.visible, "重开关闭后战斗状态恢复")
+	# 还原夹具（章节注入清空），继续原行动链断言。
+	battle.set("_tutorial_chapter", "")
+	_expect(battle.get("_tutorial_overlay") == null, "夹具还原：无卡残留")

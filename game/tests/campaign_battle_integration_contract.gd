@@ -158,31 +158,16 @@ func _check_ui_roundtrip() -> void:
 	for frame in range(1800):
 		if battle_ready["ready"] or not is_instance_valid(battle):
 			break
-		if frame % 300 == 299:
-			var standoff: Node = battle.get("_battle_presentation")
-			var battle_ui_node: Node = battle.get("battle_ui")
-			var sprite_alpha := -1.0
-			var sprites: Dictionary = battle.get("_unit_sprites")
-			for sprite_node in sprites.values():
-				var probe_child: Node = null
-				for child in (sprite_node as Node).get_children():
-					if child is SpriteBase3D:
-						probe_child = child
-						break
-				if probe_child != null:
-					sprite_alpha = (probe_child as SpriteBase3D).modulate.a
-					break
-			print("[diag-roundtrip] frame=%d msec=%d paused=%s standoff_playing=%s objectives=%s alpha=%.3f" % [
-				frame,
-				Time.get_ticks_msec(),
-				str(get_tree().paused),
-				str(standoff != null and bool(standoff.get("_playing"))),
-				str(battle_ui_node != null and bool(battle_ui_node.call("is_showing_objectives"))),
-				sprite_alpha,
-			])
 		await get_tree().process_frame
 	if not battle_ready["ready"]:
-		_check(false, "roundtrip 等待战斗就绪超时")
+		var standoff: Node = battle.get("_battle_presentation") if is_instance_valid(battle) else null
+		_check(
+			false,
+			"roundtrip 等待战斗就绪超时 paused=%s standoff_playing=%s" % [
+				str(get_tree().paused),
+				str(standoff != null and bool(standoff.get("_playing"))),
+			]
+		)
 		return
 	for enemy: Dictionary in battle.get("chapter")["enemyUnits"]:
 		enemy["hp"] = 0

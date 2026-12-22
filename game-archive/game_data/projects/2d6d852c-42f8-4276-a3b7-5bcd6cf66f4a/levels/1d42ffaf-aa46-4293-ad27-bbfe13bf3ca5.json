@@ -1,11 +1,57 @@
 {
 	"id": "1d42ffaf-aa46-4293-ad27-bbfe13bf3ca5",
 	"name": "第二章 · 溃兵与商道",
-	"revision": 2,
-	"updatedAt": "2026-12-22T15:08:45.020Z",
+	"revision": 3,
+	"updatedAt": "2026-12-22T16:18:26.000Z",
 	"document": {
 		"mapId": "f71a26f9-56a5-4565-bf89-3c1c467dbb9b",
 		"name": "第二章 · 溃兵与商道",
-		"published": true
+		"published": true,
+		"rewards": {
+			"first_clear": {
+				"gold": 220,
+				"items": [
+					{
+						"id": "mpPotion",
+						"count": 1
+					}
+				],
+				"loot_table": [
+					{
+						"id": "antidote",
+						"count": 1,
+						"weight": 50
+					},
+					{
+						"id": "hpPotion",
+						"count": 1,
+						"weight": 30
+					},
+					{
+						"id": "powerRing",
+						"count": 1,
+						"weight": 20
+					}
+				],
+				"loot_rolls": 2
+			},
+			"repeat": {
+				"gold": 60,
+				"items": [],
+				"loot_table": [
+					{
+						"id": "antidote",
+						"count": 1,
+						"weight": 60
+					},
+					{
+						"id": "hpPotion",
+						"count": 1,
+						"weight": 40
+					}
+				],
+				"loot_rolls": 1
+			}
+		}
 	}
 }

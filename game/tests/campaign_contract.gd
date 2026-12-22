@@ -6,7 +6,8 @@
 ## 落盘失败不发布、幂等重放回带）、
 ## 快照回滚、存档往返、JSON 损坏与结构损坏回退、新版本拒绝（不回退备份）、
 ## 损坏档删除、重命名/删除、手动保存、中断标记、断档解锁、落盘故障重试、
-## 备份保护自愈（损坏主档+合法备份下落盘失败仍有好档）、最近使用标记、目录隔离。
+## 备份保护自愈（损坏主档+合法备份下落盘失败仍有好档）、最近使用标记、目录隔离、
+## 真实前两章 UUID 端到端（首胜入队/跨档恢复/幂等重放/重复挑战/失败不发奖）。
 ## 临时目录：user://campaign_contract_tmp/<tag>（每个测试独立子目录，互不污染）。
 
 extends SceneTree
@@ -32,6 +33,10 @@ const L2 := "ambush_reinforce"
 const L3 := "mountain_pass"
 const L4 := "last_stand"
 const L5 := "arena_1v1"
+
+## 真实档案前两章 UUID（与 game-archive 关卡 JSON / studio 注入的战役同源）。
+const CH01_ID := "2d4d289f-b10c-4051-b376-b7d3c675a721"
+const CH02_ID := "1d42ffaf-aa46-4293-ad27-bbfe13bf3ca5"
 
 var failures: Array[String] = []
 var _sessions: Array = []
@@ -83,6 +88,7 @@ func _run() -> void:
 	_test_last_opened_level()
 	_test_difficulty_chain()
 	_test_prototype_difficulty_rules()
+	_test_first_two_chapters_recruit()
 	_test_builtin_retired()
 	_cleanup_root()
 	for raw_session in _sessions:
@@ -113,6 +119,176 @@ func _test_builtin_retired() -> void:
 		return
 	_expect(str(builtin.get("error", "")).contains("冒险配置缺失"),
 		"retired: 失败文案应提示配置缺失，实际 %s" % str(builtin.get("error", "")))
+
+
+# ============================================================
+# 首两章真实 UUID：真实奖励 / 首胜入队 / 新档跨章恢复
+# ============================================================
+
+## 用真实档案前两章 UUID 与真实奖励跑完整冒险环（战场用隔离夹具：building_demo
+## 网格 + 真实地图的出场位/候补名册/出场上限，因真实地图在 game-archive/ 仓内
+## res:// 无法直接装载）。覆盖：ch01 首胜奖励与司祭入队（全新 r_id + 回执）、
+## 同 token 重放幂等（不重复发奖/入队）、回营重读入队已随结算同次落盘、
+## ch02 解锁且司祭可部署（部署上限 6 = 队伍 6）、中断战斗跨读档恢复、
+## 两关通关读档、重复挑战不重复入队、失败不发奖不入队。
+func _test_first_two_chapters_recruit() -> void:
+	var injected: Dictionary = CampaignFixture.setup_path(
+		"res://tests/fixtures/campaign/first_two_chapters.json", "contract-first-two")
+	_expect(bool(injected.get("ok", false)), "first-two: 真实两章夹具注入失败：%s" % str(injected.get("error", "")))
+	if not bool(injected.get("ok", false)):
+		CampaignFixture.setup()
+		return
+	var session := _begin("first_two")
+	var created: Dictionary = session.create_profile("首胜入队")
+	if not bool(created.get("ok", false)):
+		_expect(false, "first-two: 创建档案失败：%s" % str(created.get("error", "")))
+		CampaignFixture.setup()
+		return
+	var pid := str(session.get_profile().id)
+	# 两章配置：真实 UUID、真实奖励、第二章首胜前锁定。
+	var levels: Array = session.list_levels()
+	_expect(levels.size() == 2, "first-two: 应有 2 章，实际 %d" % levels.size())
+	if levels.size() == 2:
+		_expect(str(levels[0].id) == CH01_ID and str(levels[1].id) == CH02_ID,
+			"first-two: 关卡应使用真实档案 UUID")
+		_expect(int(levels[0].reward_gold) == 200 and int(levels[0].reward_gold_repeat) == 50,
+			"first-two: ch01 首通 200/重复 50，实际 %d/%d" % [int(levels[0].reward_gold), int(levels[0].reward_gold_repeat)])
+		_expect(int(levels[1].reward_gold) == 220 and int(levels[1].reward_gold_repeat) == 60,
+			"first-two: ch02 首通 220/重复 60，实际 %d/%d" % [int(levels[1].reward_gold), int(levels[1].reward_gold_repeat)])
+		_expect(not bool(levels[1].unlocked), "first-two: 首胜前第二章应锁定")
+	# 新档现有队伍 5：1 出场位 + 4 候补。
+	_expect(session.get_profile().roster.size() == 5,
+		"first-two: 初始队伍应为 5 人，实际 %d" % session.get_profile().roster.size())
+	# 出征 + 行动边界快照（中断链路）。
+	var prepared: Dictionary = session.prepare_battle(CH01_ID)
+	_expect(bool(prepared.get("ok", false)), "first-two: ch01 出征失败：%s" % str(prepared.get("error", "")))
+	if not bool(prepared.get("ok", false)):
+		CampaignFixture.setup()
+		return
+	var chapter: Dictionary = prepared.chapter
+	var kill_gold := int(ResolverScript.dropped_gold(chapter.get("enemyUnits", [])))
+	var battle_state := {
+		"turn_number": 3,
+		"phase": &"player",
+		"hosting": false,
+		"prefs": {},
+		"result": &"",
+	}
+	var mid: Dictionary = session.save_battle_progress(str(prepared.token), chapter, battle_state)
+	_expect(bool(mid.get("ok", false)), "first-two: 行动边界快照应落盘：%s" % str(mid.get("error", "")))
+	# 新档跨章恢复：重读档案后中断战斗仍可结算。
+	var fresh := _mk_session()
+	var reloaded: Dictionary = fresh.load_profile(pid)
+	_expect(bool(reloaded.get("ok", false)), "first-two: 重读档案失败：%s" % str(reloaded.get("error", "")))
+	var token := str(fresh.get_interrupted_battle().get("token", ""))
+	_expect(token == str(prepared.token), "first-two: 重读后应还原中断战斗令牌")
+	var receipt: Dictionary = fresh.settle_battle(token, &"win", chapter)
+	_expect(bool(receipt.get("ok", false)), "first-two: 中断战斗结算失败：%s" % str(receipt.get("error", "")))
+	if bool(receipt.get("ok", false)):
+		_expect(bool(receipt.first_clear), "first-two: ch01 应为首胜")
+		_expect(int(receipt.gold_awarded) == 200 + kill_gold,
+			"first-two: ch01 入账应 = 首胜 200 + 击杀 %d，实际 %d" % [kill_gold, int(receipt.gold_awarded)])
+		# 首胜入队：司祭以全新 r_id 加入候补（r_5，不与旧 id 冲突）。
+		var recruits: Array = receipt.get("recruits", [])
+		_expect(recruits.size() == 1, "first-two: 首胜应入队 1 名司祭，实际 %d" % recruits.size())
+		if recruits.size() == 1:
+			_expect(str(recruits[0].get("id", "")) == "r_5" and str(recruits[0].get("class", "")) == "priest"
+				and str(recruits[0].get("name", "")) == "随军司祭" and int(recruits[0].get("level", 1)) == 2,
+				"first-two: 入队回执应为 r_5/priest/随军司祭/lv2，实际 %s" % str(recruits[0]))
+		# 队伍 6 人、司祭恰好 1 名存活、装备包归属同步到新 r_id。
+		var roster1: Array = fresh.get_profile().roster
+		_expect(roster1.size() == 6, "first-two: 入队后队伍 6 人，实际 %d" % roster1.size())
+		var priests := 0
+		for unit: Variant in roster1:
+			if unit is Dictionary and String((unit as Dictionary).get("classId", "")) == "priest":
+				priests += 1
+				_expect(not bool((unit as Dictionary).get("isDead", false)) and int((unit as Dictionary).get("hp", 0)) > 0,
+					"first-two: 入队司祭应为存活满状态")
+				for entry: Variant in (unit as Dictionary).get("weaponBag", []):
+					if entry is Dictionary and (entry as Dictionary).has("owner"):
+						_expect(str((entry as Dictionary).get("owner", "")) == str((unit as Dictionary).get("id", "")),
+							"first-two: 入队司祭 weaponBag.owner 应同步到新 r_id（不得残留旧 id）")
+		_expect(priests == 1, "first-two: 司祭应恰好 1 名（不重复入队/不复活旧亡员），实际 %d" % priests)
+	# 同 token 重放：幂等，不重复发奖/入队。
+	var gold_after_win := int(fresh.get_profile().gold)
+	var replay: Dictionary = fresh.settle_battle(token, &"win", chapter)
+	_expect(bool(replay.get("ok", false)) and bool(replay.get("already_settled", false)),
+		"first-two: 同 token 重放应幂等返回缓存结果")
+	_expect(int(fresh.get_profile().gold) == gold_after_win, "first-two: 重放不应重复发金币")
+	_expect((replay.get("recruits", []) as Array).size() == 1, "first-two: 重放入队人数不应翻倍")
+	# 回营重读：入队已随结算同一次落盘。
+	var home := _mk_session()
+	var home_load: Dictionary = home.load_profile(pid)
+	_expect(bool(home_load.get("ok", false)), "first-two: 回营重读档案失败：%s" % str(home_load.get("error", "")))
+	var priest_on_disk := 0
+	for unit: Variant in home.get_profile().roster:
+		if unit is Dictionary and String((unit as Dictionary).get("classId", "")) == "priest":
+			priest_on_disk += 1
+	_expect(priest_on_disk == 1, "first-two: 回营重读后司祭应在队（随结算同次落盘），实际 %d" % priest_on_disk)
+	# 第二章：解锁、司祭在队、部署上限 6 全员出战。
+	var levels_now: Array = home.list_levels()
+	if levels_now.size() == 2:
+		_expect(bool(levels_now[1].unlocked), "first-two: ch01 首胜后第二章应解锁")
+	var prepared2: Dictionary = home.prepare_battle(CH02_ID)
+	_expect(bool(prepared2.get("ok", false)), "first-two: ch02 出征失败：%s" % str(prepared2.get("error", "")))
+	if bool(prepared2.get("ok", false)):
+		var chapter2: Dictionary = prepared2.chapter
+		var kill_gold2 := int(ResolverScript.dropped_gold(chapter2.get("enemyUnits", [])))
+		_expect(int(prepared2.deployed_count) == 6,
+			"first-two: ch02 应部署全部 6 人（部署上限 6），实际 %d" % int(prepared2.deployed_count))
+		var deployed_priest: Array = []
+		for unit: Variant in chapter2.playerUnits:
+			if unit is Dictionary and String((unit as Dictionary).get("classId", "")) == "priest":
+				deployed_priest = (unit as Dictionary).get("items", [])
+		_expect(not deployed_priest.is_empty(),
+			"first-two: ch02 出战名单应含治疗（司祭）且携行栏对齐（补给发放成功）")
+		var receipt2: Dictionary = home.settle_battle(str(prepared2.token), &"win", chapter2)
+		_expect(bool(receipt2.get("ok", false)), "first-two: ch02 结算失败：%s" % str(receipt2.get("error", "")))
+		if bool(receipt2.get("ok", false)):
+			_expect(bool(receipt2.first_clear), "first-two: ch02 应为首胜")
+			_expect(int(receipt2.gold_awarded) == 220 + kill_gold2,
+				"first-two: ch02 入账应 = 首胜 220 + 击杀 %d，实际 %d" % [kill_gold2, int(receipt2.gold_awarded)])
+			_expect((receipt2.get("recruits", []) as Array).is_empty(), "first-two: 非首关首胜不应再入队")
+		# 重读：两关均完成。
+		var final_load: Dictionary = home.load_profile(pid)
+		_expect(bool(final_load.get("ok", false)), "first-two: 两关后重读失败：%s" % str(final_load.get("error", "")))
+		var completed: Array = home.get_profile().completed_levels
+		_expect(completed.has(CH01_ID) and completed.has(CH02_ID), "first-two: 两章均应记为完成")
+		# 重复挑战 ch01：重复奖励、不再入队。
+		var prepared3: Dictionary = home.prepare_battle(CH01_ID)
+		_expect(bool(prepared3.get("ok", false)), "first-two: 重复挑战 ch01 出征失败：%s" % str(prepared3.get("error", "")))
+		if bool(prepared3.get("ok", false)):
+			var chapter3: Dictionary = prepared3.chapter
+			var kill_gold3 := int(ResolverScript.dropped_gold(chapter3.get("enemyUnits", [])))
+			var receipt3: Dictionary = home.settle_battle(str(prepared3.token), &"win", chapter3)
+			_expect(bool(receipt3.get("ok", false)), "first-two: 重复挑战结算失败：%s" % str(receipt3.get("error", "")))
+			if bool(receipt3.get("ok", false)):
+				_expect(not bool(receipt3.first_clear), "first-two: 重复挑战应为非首胜")
+				_expect(int(receipt3.gold_awarded) == 50 + kill_gold3,
+					"first-two: 重复奖励应 = 50 + 击杀 %d，实际 %d" % [kill_gold3, int(receipt3.gold_awarded)])
+				_expect((receipt3.get("recruits", []) as Array).is_empty(), "first-two: 重复挑战不应再次入队")
+				var priest_after_replay := 0
+				for unit: Variant in home.get_profile().roster:
+					if unit is Dictionary and String((unit as Dictionary).get("classId", "")) == "priest":
+						priest_after_replay += 1
+				_expect(priest_after_replay == 1, "first-two: 重复挑战后司祭仍恰好 1 名，实际 %d" % priest_after_replay)
+		# 失败不发奖不入队：ch02 lose 回滚快照。
+		var gold_before_lose := int(home.get_profile().gold)
+		var prepared4: Dictionary = home.prepare_battle(CH02_ID)
+		_expect(bool(prepared4.get("ok", false)), "first-two: 失败路径出征失败：%s" % str(prepared4.get("error", "")))
+		if bool(prepared4.get("ok", false)):
+			var chapter4: Dictionary = prepared4.chapter
+			var lose: Dictionary = home.settle_battle(str(prepared4.token), &"lose", chapter4)
+			_expect(bool(lose.get("ok", false)), "first-two: 失败结算应成功回滚：%s" % str(lose.get("error", "")))
+			_expect(int(home.get_profile().gold) == gold_before_lose, "first-two: 失败不应发金币")
+			_expect((lose.get("recruits", []) as Array).is_empty(), "first-two: 失败不应入队")
+			var priests_lose := 0
+			for unit: Variant in home.get_profile().roster:
+				if unit is Dictionary and String((unit as Dictionary).get("classId", "")) == "priest":
+					priests_lose += 1
+			_expect(priests_lose == 1, "first-two: 失败后队伍不应变化")
+	# 恢复 legacy 上下文，避免影响后续用例。
+	CampaignFixture.setup()
 
 
 func _test_config() -> void:

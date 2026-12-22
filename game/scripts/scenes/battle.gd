@@ -198,8 +198,12 @@ var _story_flow: BattleStoryFlowScript = null
 # 本场战役关卡 id（SceneArgs/预建 args 的 campaign_level_id；非战役局为空）。
 # 序章三幕（ch00）与战术教学卡的样章关卡判定输入。
 var _campaign_level_id := ""
+# 本场是热重载预建语境（campaign_battle_bridge.hot_reload_args 带
+# hot_reload=true）：序章与教学首看都不弹（热重载无 save_state，仅凭
+# 快照口径恢复，不能作为首战语境重播开场演出）。
+var _hot_reload_launch := false
 
-# ---- 战术教学卡（battle_tutorial.gd，并行装配件维护；运行时 load 实例化）----
+# ---- 战术教学卡（battle_tutorial.gd；运行时 load 实例化）----
 # 样章关卡 → "ch01"（首战）/"ch02"（次战）；其余空 = 教学无行为。
 # 首看与 F1 重看共用；首看/跳过写独立 sidecar 标记（TUTORIAL_SEEN_SLOT）。
 const TUTORIAL_SEEN_SLOT := "tutorial_v1"
@@ -390,7 +394,8 @@ func _start_prebuilt_openings() -> void:
 ## 恢复局（_save_state 非空，含 battle_save 断点重进）与热重载（预建或已
 ## 接管）返回空 → 序章零行为；判定与降级其余部分在 flow 内完成。
 func _prologue_level_id() -> String:
-	if _campaign_level_id.is_empty() or not _save_state.is_empty() or _prebuilt_mode or _prebuilt_started:
+	if _campaign_level_id.is_empty() or not _save_state.is_empty() or _hot_reload_launch \
+			or _prebuilt_mode or _prebuilt_started:
 		return ""
 	return _campaign_level_id
 
@@ -426,7 +431,7 @@ func _show_tutorial_opening() -> void:
 ## （_prebuilt_started；预建语境 _ready 提前返回本就不走此链）。
 func _tutorial_opening_context_ok() -> bool:
 	return not _tutorial_chapter.is_empty() and _tutorial_overlay == null \
-		and not _prebuilt_started and _save_state.is_empty()
+		and not _hot_reload_launch and not _prebuilt_started and _save_state.is_empty()
 
 
 ## 教学卡首看标记是否已写（session 侧幂等：完成或跳过后各章各一次）。
@@ -457,8 +462,8 @@ func _campaign_level_completed() -> bool:
 	return false
 
 
-## 运行时实例化教学卡（load 而非 preload：卡由并行装配件维护，本文件只在
-## 实际开卡时才触发其编译，避免并行开发缺文件时整个战斗场景起不来）。
+## 运行时实例化教学卡（load 而非 preload：延迟到实际开卡才编译，battle.gd
+## 不静态依赖教学卡脚本；缺文件只降级不开卡，不影响战斗场景装配）。
 func _instantiate_tutorial() -> CanvasLayer:
 	var script := load(TUTORIAL_SCRIPT_PATH) as GDScript
 	if script == null or not script.can_instantiate():
@@ -501,6 +506,8 @@ func _replay_tutorial() -> void:
 	_tutorial_overlay = overlay
 	var hud_visible := battle_ui.visible
 	var previous_mode := mode
+	var input_processing := is_processing_input()
+	var unhandled_processing := is_processing_unhandled_input()
 	mode = Mode.ANIMATING
 	set_process_input(false)
 	set_process_unhandled_input(false)
@@ -513,8 +520,8 @@ func _replay_tutorial() -> void:
 	_tutorial_overlay = null
 	battle_ui.visible = hud_visible
 	mode = previous_mode
-	set_process_input(true)
-	set_process_unhandled_input(true)
+	set_process_input(input_processing)
+	set_process_unhandled_input(unhandled_processing)
 
 
 func _load_studio_map(path: String) -> Dictionary:
@@ -601,11 +608,13 @@ func _configure_scene_args() -> bool:
 	_story_flow.name = "BattleStoryFlow"
 	add_child(_story_flow)
 	_story_flow.setup_captions(chapter, _campaign_token)
-	# 序章/教学判定输入：本场战役关卡 id（非战役局为空）。教学章节在装配期
+	# 序章/教学判定输入：本场战役关卡 id（仅冒险出征——campaign_token 非空
+	# ——才有意义，其他来源的 campaign_level_id 一律置空）。教学章节在装配期
 	# 经绑定表反查一次解析（首战 ch01/次战 ch02），首看与 F1 重看共用；
 	# 恢复/热重载局同样解析出章节，但首看门槛在 _show_tutorial_opening
 	# 内排除，F1 重看不受影响（重看本来就不写标记）。
-	_campaign_level_id = String(args.get("campaign_level_id", ""))
+	_hot_reload_launch = bool(args.get("hot_reload", false))
+	_campaign_level_id = String(args.get("campaign_level_id", "")) if not _campaign_token.is_empty() else ""
 	_tutorial_chapter = _story_flow.tutorial_chapter_for_level(_campaign_level_id)
 	return true
 

@@ -17,9 +17,15 @@ const FIXTURE_PATH := "res://tests/fixtures/campaign/legacy_campaign.json"
 ## 读取夹具并注入配置上下文（可重复调用，后一次覆盖前一次）。
 ## 返回 {ok:true} 或 {ok:false, error}。
 static func setup(context_id := "contract-campaign") -> Dictionary:
-	var text := FileAccess.get_file_as_string(FIXTURE_PATH)
+	return setup_path(FIXTURE_PATH, context_id)
+
+
+## 按路径注入任意战役夹具（首两章真实 UUID 契约等场景用）。
+## 返回 {ok:true} 或 {ok:false, error}。
+static func setup_path(path: String, context_id := "contract-campaign") -> Dictionary:
+	var text := FileAccess.get_file_as_string(path)
 	if text.is_empty():
-		return {"ok": false, "error": "战役夹具缺失：%s" % FIXTURE_PATH}
+		return {"ok": false, "error": "战役夹具缺失：%s" % path}
 	var parsed: Variant = JSON.parse_string(text)
 	if parsed is not Dictionary:
 		return {"ok": false, "error": "战役夹具 JSON 解析失败"}

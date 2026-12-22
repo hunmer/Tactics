@@ -1,11 +1,47 @@
 {
 	"id": "2d4d289f-b10c-4051-b376-b7d3c675a721",
 	"name": "第一章 · 银泪烽烟",
-	"revision": 2,
-	"updatedAt": "2026-12-22T15:08:45.020Z",
+	"revision": 3,
+	"updatedAt": "2026-12-22T16:18:26.000Z",
 	"document": {
 		"mapId": "c52a779c-c28a-446f-88bb-568d2b04f0d5",
 		"name": "第一章 · 银泪烽烟",
-		"published": true
+		"published": true,
+		"rewards": {
+			"first_clear": {
+				"gold": 200,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 1
+					}
+				],
+				"loot_table": [
+					{
+						"id": "shuriken",
+						"count": 1,
+						"weight": 60
+					},
+					{
+						"id": "bomb",
+						"count": 1,
+						"weight": 40
+					}
+				],
+				"loot_rolls": 1
+			},
+			"repeat": {
+				"gold": 50,
+				"items": [],
+				"loot_table": [
+					{
+						"id": "hpPotion",
+						"count": 1,
+						"weight": 100
+					}
+				],
+				"loot_rolls": 1
+			}
+		}
 	}
 }

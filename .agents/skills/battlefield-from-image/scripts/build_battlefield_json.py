@@ -16,6 +16,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import hashlib
 import json
 import os
@@ -25,6 +26,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from building_scale import PERSON_PX, check_scale
 from footprints import initialize
 from restoration_audit import layout
 from seamless_tile import make_seamless_iso_tile
@@ -79,6 +81,7 @@ def main() -> None:
     ap.add_argument("--spec", required=True, help="Path to map spec JSON")
     ap.add_argument("--bundle-root", default="tactical_maps", help="Parent folder; outputs go into <bundle-root>/<map_id>/")
     ap.add_argument("--raw-tiles", action="store_true", help="Disable seamless cube tiling normalization and resize raw tile PNGs directly")
+    ap.add_argument("--strict-scale", action="store_true", help="已标定的建筑或设施超出人物比例范围时停止构建")
     args = ap.parse_args()
 
     with open(args.spec, encoding="utf-8-sig") as f:
@@ -138,6 +141,12 @@ def main() -> None:
         except Exception:
             cal_map = {}
 
+    placements = defaultdict(list)
+    for entry in spec.get("buildings", []):
+        placements[entry["asset_id"]].append(entry)
+    person_px = spec.get("person_height_px", PERSON_PX)
+    report = {"person_height_px": person_px, "checked": {}, "unchecked": []}
+    warnings = []
     for b in spec.get("building_defs", []):
         aid = f"{prefix}_{b['name']}"
         cal = cal_map.get(aid, {})
@@ -175,7 +184,7 @@ def main() -> None:
                 "ground_width_px": float(b.get("ground_width_px", cal.get("ground_width_px", 240.0))),
                 "pivot": b.get("pivot", cal.get("pivot", {"x": 0.5, "y": 0.84})),
                 "pivot_space": "frame",
-                "scale": float(b.get("scale", 1.0)),
+                "scale": 1.0 if b.get("scale") == "auto" else float(b.get("scale", 1.0)),
                 **({"interior": b["interior"]} if b.get("interior") else {}),
             },
         }
@@ -183,6 +192,19 @@ def main() -> None:
         render = user_assets[aid]["render"]
         calibrated = all(key in b or key in cal for key in ("pivot", "ground_width_px"))
         try:
+            if b.get("scale") == "auto" and not ("ground_width_px" in b or "ground_width_px" in cal):
+                raise ValueError("自动定标需要已测量的 ground_width_px")
+            result = check_scale(b, render, im, placements[aid], person_px)
+            if result is None:
+                report["unchecked"].append(aid)
+            else:
+                report["checked"][aid] = result
+                if result["failures"]:
+                    first = result["failures"][0]
+                    suggestion = result["suggested_scale"]
+                    fix = f"建议 scale={suggestion:.5g}" if suggestion else "请按尺寸拆分素材或重新标定"
+                    warnings.append(f"{aid} 实例 {first['instance']} 朝向 {first['frame']} "
+                                    f"为 {first['people']} 个人高，目标 {result['target']}，{fix}")
             fp = initialize(render, im, calibrated)
         except ValueError as exc:
             raise ValueError(f"{aid} {exc}") from exc
@@ -191,6 +213,15 @@ def main() -> None:
         render["footprint"] = fp
         count = len(fp["cells"]) if "cells" in fp else fp["w"] * fp["h"]
         print(f"{aid} 占地 {fp['w']}×{fp['h']}，实际 {count} 格")
+
+    report_path = os.path.join(map_dir, "scale_report.json")
+    with open(report_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    print(f"人物比例已检查 {len(report['checked'])} 类，未标定 {len(report['unchecked'])} 类。详见 {report_path}")
+    for warning in warnings:
+        print(f"比例提醒 {warning}", file=sys.stderr)
+    if warnings and args.strict_scale:
+        raise SystemExit("建筑比例超出范围，请检查 scale_report.json")
 
     # 2. Collect & normalize 128x128 terrain tiles into bundle/tiles/
     for t in spec.get("tile_defs", []):
