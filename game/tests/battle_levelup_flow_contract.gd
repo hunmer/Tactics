@@ -176,6 +176,9 @@ func _mutate_attacker(unit: Dictionary, exp: int) -> void:
 	}
 	unit[&"hp"] = 50
 	unit[&"mp"] = 99
+	# 探针武器不在武器库中，清除加载器生成的旧武器槽，避免被判为耐久耗尽。
+	unit.erase(&"weaponBag")
+	unit.erase(&"weaponSlot")
 	unit[&"weapon"] = {
 		&"id": &"probe_sword", &"name": "探针剑", &"type": &"sword",
 		&"might": 30, &"hit": 100, &"crit": 0, &"weight": 0, &"range": [1, 1],
@@ -199,6 +202,9 @@ func _mutate_defender(unit: Dictionary, hp: int) -> void:
 	}
 	unit[&"hp"] = hp
 	unit[&"mp"] = 0
+	# 探针武器不在武器库中，清除加载器生成的旧武器槽，避免被判为耐久耗尽。
+	unit.erase(&"weaponBag")
+	unit.erase(&"weaponSlot")
 	unit[&"weapon"] = {
 		&"id": &"probe_staff", &"name": "探针杖", &"type": &"staff",
 		&"might": 0, &"hit": 0, &"crit": 0, &"weight": 0, &"range": [1, 2],

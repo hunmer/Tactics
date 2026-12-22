@@ -32,22 +32,26 @@ func _expect(condition: bool, message: String) -> void:
 		assert(condition, message)
 
 
-## 每个 impact 的飘字容器期望子节点数（与现行呈现链一致，作为断言口径）：
-##   ActionAnim._present_float_text → BattleFx.spawn_float_text：每个 impact 至多 1 个
-##     outline 标签（未命中 "MISS" / 治疗 "+N" / 伤害 "-N" / 纯 buff；与 _present_float_text 的 elif 链同序）。
+## 物理攻击通常只飘一次。技能图集按同类事件拆分数值，每个非零分段只飘一次。
 func _expected_float_node_count(event: Dictionary) -> int:
+	var cues: Array = event.get("pixel_fx", {}).get("events", [])
 	var count := 0
-	for impact_value in event.get(&"impacts", []):
-		var impact: Dictionary = impact_value
-		if not bool(impact.get(&"hit", true)):
-			count += 1  # "MISS" 标签
+	for impact: Dictionary in event.get(&"impacts", []):
+		if not impact.get("hit", true):
+			count += 1
 			continue
-		if int(impact.get(&"healing", 0)) > 0:
-			count += 1  # "+N" 治疗标签
-		elif int(impact.get(&"damage", 0)) > 0:
-			count += 1  # "-N" 伤害标签
-		elif not (impact.get(&"statuses", []) as Array).is_empty():
-			count += 1  # 纯 buff 标签
+		var healing := int(impact.get("healing", 0))
+		var amount := healing if healing > 0 else int(impact.get("damage", 0))
+		if amount > 0:
+			var kind := "heal" if healing > 0 else "damage"
+			var pulses := 0
+			if not impact.get("pincer", false):
+				for cue in cues:
+					if cue.type == kind:
+						pulses += 1
+			count += mini(amount, maxi(1, pulses))
+		elif not impact.get("statuses", []).is_empty():
+			count += 1
 	return count
 
 
