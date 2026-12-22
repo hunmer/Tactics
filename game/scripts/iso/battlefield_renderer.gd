@@ -494,7 +494,7 @@ func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 				"rotation": new_entry.get("rotation", 0), "scale": new_entry.get("scale", 1.0),
 			}
 			for cell in BuildingLayout.occupied_cells(placement, {id: {"render": visual}}):
-				if not visual.has("alpha_shadow") and not visual.has("tree_root"):
+				if not visual.get("bridge_deck", false) and not visual.has("alpha_shadow") and not visual.has("tree_root"):
 					_building_ground[cell] = true
 				if _building_models.mapping.has(new_entry.get("instance_id", "")):
 					_model_origins[cell] = origin
@@ -685,7 +685,7 @@ func pick_cell(screen_pos: Vector2, _viewport_size: Vector2) -> Vector2i:
 	var camera := _active_camera()
 	if camera != null:
 		var hit := IsoProjection.pick_top_face(
-			camera, screen_pos, 0, PICK_MAX_LEVEL, _surface_level, _in_bounds, true
+			camera, screen_pos, 0, PICK_MAX_LEVEL + 1, _surface_level, _in_bounds, true
 		)
 		return hit.get("cell", Vector2i(-1, -1)) as Vector2i
 	var canvas := get_viewport().get_canvas_transform()
@@ -693,10 +693,18 @@ func pick_cell(screen_pos: Vector2, _viewport_size: Vector2) -> Vector2i:
 	return pick_world(world)
 
 
-## 逻辑层数仍为整数。顶面、拾取和涟漪使用同一个实际水位。
+## 桥面与岸边相差半层。裸水面仍沿用原有单位高度。
+func unit_level(x: int, y: int) -> float:
+	var level := visual_top_level(x, y)
+	return level + IsoProjection.DECK_RISE if grid != null and grid.bridge_cells.has(Vector2i(x, y)) else float(level)
+
+
+## 格子拾取、移动高亮和脚底指向同一桥面。
 func _surface_level(cell: Vector2i) -> float:
 	if not _in_bounds(cell):
 		return -1.0
+	if grid.bridge_cells.has(cell):
+		return unit_level(cell.x, cell.y)
 	return visual_top_level(cell.x, cell.y) - (WATER_DROP if _tile_type(cell.x, cell.y) == &"water" else 0.0)
 
 
@@ -1158,6 +1166,7 @@ func _building_block_for(
 	block["occluder_class"] = &"prop"
 	block["asset_id"] = String(visual.get("asset_id", ""))
 	block["building"] = true
+	block["bridge_deck"] = front.get("bridge_deck", false)
 	block["normal_texture"] = visual.get("normal_texture", null)
 	block["relief_frame"] = visual.get("relief_frame", -1)
 	block["display_scale"] = float(visual.get("display_scale", 1.0)) * visual_scale

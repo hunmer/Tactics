@@ -312,9 +312,9 @@ static func _status_worth(caster: Dictionary, unit: Dictionary) -> float:
 		if turns <= 0:
 			continue
 		var value := float(buff.get(&"value", 0))
-		if stat in [&"burn", &"poison", &"regen"]:
+		if stat in BuffSystem.PERIODIC:
 			worth += sign_f * value * float(turns) * STATUS_VALUE_PER_TURN
-		elif stat in [&"freeze", &"stun", &"silence"]:
+		elif BuffSystem.CONDITIONS.has(stat):
 			worth += sign_f * value * float(turns) * STATUS_CONTROL_WEIGHT
 		else:
 			worth += sign_f * value * float(turns) * STATUS_VALUE_PER_TURN

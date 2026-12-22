@@ -13,6 +13,7 @@ const cues = {
 
 // Seed Audio 1.0 成品已裁掉前导空白。多段音轨绑定帧间隔，改帧率时需重新对齐。
 export function pixelCues(slug, fps, count) {
+  if (slug === "disintegrate") return {}
   const [type, frames] = cues[slug]
   const trackFps = { flame_pillar: 12, lightning_strike: 20, heal: 24 }
   if (frames.length > 1 && fps !== trackFps[slug]) throw new Error(`${slug} 帧率变化，请重新对齐音效`)

@@ -331,6 +331,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
     inspect,
     units,
     docBuildings,
+    sceneAssetSources,
     buildingFootprints: placement.buildingFootprints,
   })
   const { showMovement, movementActive, movementPath, setMovementTarget, chooseMovementCell, toggleMovement } =

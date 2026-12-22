@@ -253,7 +253,7 @@ func populate(renderer: Node) -> void:
 		var kind: StringName = renderer._tile_type(cell.x, cell.y)
 		counts[kind] = int(counts.get(kind, 0)) + 1
 		var top := Iso.grid_to_world(cell, renderer.visual_top_level(cell.x, cell.y))
-		if kind in [&"snow", &"sand", &"water"]:
+		if kind in [&"snow", &"sand", &"water"] and not renderer.grid.bridge_cells.has(cell):
 			_step_surfaces[cell] = {"kind": kind, "height": top.y}
 		# 雨滴命中时贴合实际水位，水面比同层陆地低半层。
 		drops.append(top - Vector3.UP * Iso.LEVEL_HEIGHT * 0.5 if kind == &"water" else top)

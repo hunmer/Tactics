@@ -80,7 +80,7 @@ func _run(scenario: Dictionary) -> Dictionary:
 	var all_units: Array = []
 	all_units.append_array(_chapter["playerUnits"])
 	all_units.append_array(_chapter["enemyUnits"])
-	_turn = TurnManager.new(all_units)
+	_turn = TurnManager.new(all_units, _grid)
 	# 胜利条件（chapter 可选键；缺省 rout = 旧歼灭制）
 	_turn.victory = _chapter.get("victory", { &"type": &"rout" })
 	_turn.defeat = _chapter.get("defeat", {})

@@ -244,7 +244,7 @@ static func execute(caster: Dictionary, targets: Array, skill_id: StringName, gr
 				result[&"healed"].append({ unit = t, hp_delta = int(t[&"hp"]) - before })
 		&"buff", &"debuff":
 			for t in targets:
-				apply_buff(t, sk[&"stat"], int(sk[&"buffValue"]), int(sk[&"buffTurns"]), String(sk[&"name"]))
+				BuffSystem.apply_buff(t, sk.stat, int(sk.buffValue), int(sk.buffTurns), String(sk.name), 1, String(sk.get("effectId", "")))
 				var status := {
 					&"stat": sk[&"stat"], &"value": int(sk[&"buffValue"]),
 					&"turns": int(sk[&"buffTurns"]), &"label": String(sk[&"name"]),
@@ -258,7 +258,7 @@ static func execute(caster: Dictionary, targets: Array, skill_id: StringName, gr
 	if not sk.onHit.is_empty():
 		_apply_hit_effects(sk, caster, result, grid)
 	if not sk.condition.is_empty():
-		_apply_condition(sk.condition, result)
+		_apply_condition(sk.condition, result, String(sk.get("effectId", "")))
 	return result
 
 
@@ -286,7 +286,7 @@ static func _condition_result(target: Dictionary, condition: Dictionary) -> Dict
 	return {text = "%s %d回合" % [text, status.turns], status = status}
 
 
-static func _apply_condition(condition: Dictionary, result: Dictionary) -> void:
+static func _apply_condition(condition: Dictionary, result: Dictionary, effect_id := "") -> void:
 	# 与 from_skill 相同的顺序，未命中记录排在最后。
 	var affected: Array = result.hits + result.healed + result.buffed
 	for i in affected.size():
@@ -299,7 +299,7 @@ static func _apply_condition(condition: Dictionary, result: Dictionary) -> void:
 		var status: Dictionary = outcome.status
 		if status.is_empty():
 			continue
-		BuffSystem.apply_buff(target, status.stat, status.value, status.turns, status.label, status.stacks)
+		BuffSystem.apply_buff(target, status.stat, status.value, status.turns, status.label, status.stacks, effect_id)
 		impact.statuses.append(status.duplicate())
 		result.attack_event.statuses.append(status.duplicate())
 
@@ -360,7 +360,7 @@ static func _apply_hit_effects(sk: Dictionary, caster: Dictionary, result: Dicti
 		if not extra.status.is_empty():
 			var status := {stat = StringName(extra.status.stat), value = int(extra.status.value),
 				turns = int(extra.status.turns), label = String(sk.name)}
-			apply_buff(target, status.stat, status.value, status.turns, status.label)
+			BuffSystem.apply_buff(target, status.stat, status.value, status.turns, status.label, 1, String(sk.get("effectId", "")))
 			impact.on_hit_status = status
 			impact.statuses.append(status)
 			event.statuses.append(status)
@@ -418,7 +418,7 @@ static func _apply_damage_to_targets(caster: Dictionary, targets: Array, sk: Dic
 		if randf() * 100.0 < hit_roll:
 			var dmg: int = _skill_damage(caster, t, sk)
 			var before: int = int(t[&"hp"])
-			t[&"hp"] = maxi(0, before - dmg)
+			BuffSystem.deal_direct_damage(t, dmg)
 			var delta: int = int(t[&"hp"]) - before   # 负数
 			var died: bool = int(t[&"hp"]) <= 0
 			result[&"hits"].append({ unit = t, hp_delta = delta, dmg = dmg, died = died, resisted = dmg == 0 and _resistance(t, sk) > 0 })

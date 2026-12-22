@@ -576,5 +576,17 @@ func _group_resident_idle() -> void:
 	resident._process(0.0)
 	_expect(atlas.region.position.x == 0 and not resident.portrait.flip_h, "切回正交恢复普通单位通用帧")
 	resident.free()
+	var actions: Dictionary = descriptor.animation.actions
+	actions["idle_se"] = {"frames": [2]}
+	actions["idle_ne"] = {"frames": [4]}
+	actions["hurt"] = {"frames": [0]}
+	var fighter := UnitSprite3D.new()
+	root.add_child(fighter)
+	fighter.set_studio_frame(StudioUnitVisual.resolve_frame(TMP, descriptor))
+	fighter.setup_stage(_make_unit(), board.camera)
+	for facing: Vector3 in [Vector3.LEFT, Vector3.RIGHT]:
+		fighter.set_pose(CharacterSheet.POSE_HURT, facing)
+		_expect(fighter.portrait.flip_h == (facing == Vector3.LEFT), "舞台八向角色受击朝向 %s" % facing)
+	fighter.free()
 	board.camera.free()
 	board.free()

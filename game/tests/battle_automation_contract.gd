@@ -387,9 +387,10 @@ func _test_runner_buff_tick_expire() -> void:
 		_expect(false, "场景 A 错误: %s" % String(res_a.get("error", "")))
 		return
 	var skills: Array = res_a["scenario"]["chapter"]["playerUnits"][0][&"skills"]
-	_expect(skills == [&"smite"], "剑士默认只带重击")
-	# 仅为持续时间测试显式授予自增益。
-	skills.append(&"powerSurge")
+	var defaults := SkillData.default_skills_for(ProfessionData.get_profession(&"swordsman"))
+	_expect(skills == defaults, "剑士开局技能与当前职业配置一致")
+	if not skills.has(&"powerSurge"):
+		skills.append(&"powerSurge")
 	(res_a["scenario"] as Dictionary)["stop_after_steps"] = 1
 	var run_a := Runner.run(res_a["scenario"])
 	_expect(int(run_a["exit_code"]) == 0, "场景 A：施放后 1 步即停（exit 0）")
@@ -416,7 +417,7 @@ func _test_runner_buff_tick_expire() -> void:
 	cfg_b["limits"] = {"max_turns": 2}
 	var res_b := ScenarioLoader.load_from_dict(cfg_b)
 	_expect(bool(res_b["ok"]), "场景 B 加载成功")
-	res_b["scenario"]["chapter"]["playerUnits"][0][&"skills"].append(&"powerSurge")
+	res_b["scenario"]["chapter"]["playerUnits"][0][&"skills"] = skills.duplicate()
 	var run_b := Runner.run(res_b["scenario"])
 	_expect(int(run_b["exit_code"]) == 3, "场景 B：max_turns=2 僵持保护（exit 3）")
 	var unit_b: Dictionary = _find_unit((run_b["result"] as Dictionary).get("final_units", []), "u_p_0")

@@ -47,6 +47,7 @@ const GIF_MAX_FRAMES = 48;
 
 // 六款选定特效：slug=素材 ID 后缀，fxId=pixelfx 相对 id，fps=烘焙帧率（约定 1..60）
 const EFFECTS = [
+  { slug: "disintegrate", fxId: "spawn/disintegrate", fps: 30, name: "倒地消散", tags: ["builtin", "pixelfx", "death", "one-shot"] },
   { slug: "sword_slash", fxId: "melee/sword-slash", fps: 30, name: "剑击斩痕", tags: ["builtin", "pixelfx", "melee", "slash", "one-shot"] },
   { slug: "flame_pillar", fxId: "fire/flame-pillar", fps: 12, name: "火焰立柱", tags: ["builtin", "pixelfx", "fire", "spell", "one-shot"] },
   { slug: "frost_nova", fxId: "ice/frost-nova", fps: 15, name: "霜寒新星", tags: ["builtin", "pixelfx", "ice", "aoe", "one-shot"] },
@@ -59,12 +60,22 @@ const EFFECTS = [
 // CLI 参数
 // ---------------------------------------------------------------------------
 
+const STATUS_EFFECTS = Object.entries({
+  bleeding: "流血", burning: "灼烧", charmed: "魅惑", confused: "混乱", cursed: "诅咒",
+  frozen: "冻结", haste: "加速", petrified: "石化", poisoned: "中毒", rage: "狂怒",
+  sleep: "睡眠", slowed: "减速", stunned: "眩晕",
+}).map(([id, name]) => ({
+  slug: `status_${id}`, fxId: `status/${id}`, fps: 30, name,
+  tags: ["builtin", "pixelfx", "status", id === "petrified" ? "one-shot" : "loop"],
+}));
+
 function parseArgs(argv) {
   const options = { fxRoot: null, out: null, checkOnly: false, skills: false, only: null, help: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") options.help = true;
     else if (arg === "--check-only") options.checkOnly = true;
+    else if (arg === "--status") options.status = true;
     else if (arg === "--skills") options.skills = true;
     else if (arg === "--only") options.only = argv[++i];
     else if (arg === "--fx-root") options.fxRoot = argv[++i];
@@ -77,11 +88,12 @@ function parseArgs(argv) {
   return options;
 }
 
-const USAGE = `用法：node game-archive/tools/pixelfx-bake.mjs [--fx-root <pixelfx-studio 目录>] [--out <目录>] [--check-only] [--skills [--only <slug,...>]]
+const USAGE = `用法：node game-archive/tools/pixelfx-bake.mjs [--fx-root <pixelfx-studio 目录>] [--out <目录>] [--check-only] [--skills | --status] [--only <slug,...>]
 
   --fx-root    PixelFX studio 源码目录（默认 $PIXELFX_ROOT 或 ${DEFAULT_FX_ROOT}）
   --out        烘焙输出目录（默认 ${DEFAULT_OUT}；--skills 时默认 ${DEFAULT_SKILLS_OUT}）
   --check-only 不重新渲染，只校验输出目录中已有产物
+  --status     状态特效，只生成图集和预览，不创建演示技能
   --skills     技能扩充路径：烘焙 pixelfx-skills.mjs 的 23 个无演员图集及音轨，仅输出 fx_*.json 与预览（无 demo）
   --only       仅烘焙指定 slug（逗号分隔，可配 --skills 做抽样验证）
   --help       显示本帮助
@@ -412,11 +424,26 @@ async function bakeEffect(entry, fxlib, fxRoot, options = {}) {
   // --skills：除了不叠加 stock actor，也传入空 actor，避免效果自身（life-steal、thunderclap）
   // 把 o.actor.pixels/mask 复写进 bare 层。真实游戏由运行时演员承担，素材只保留特效。
   const blankActor = { mask: { w: 0, h: 0, data: new Uint8Array(0) }, pixels: new Uint32Array(0), x: 0, y: 0, w: 0, h: 0, k: 1 };
+  // 消散粒子依赖身体像素。横置轮廓并使用特效色板，避免倒地后出现站立的示例角色。
+  let actor = options.skills ? blankActor : null;
+  if (entry.slug === "disintegrate") {
+    const { stockActor } = await import(pathToFileURL(join(fxRoot, "src/core/index.js")).href);
+    const mask = stockActor(2).mask;
+    const w = mask.h, h = mask.w, data = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) data[y * w + x] = mask.data[x * h + h - 1 - y];
+    actor = { mask: { w, h, data }, x: -Math.floor(w / 2), y: -h, w, h };
+  }
+  if (options.status) {
+    // 保留粒子所需的轮廓和锚点，移除示例角色的肤色、衣服与眼睛。
+    const { stockActor } = await import(pathToFileURL(join(fxRoot, "src/core/index.js")).href);
+    actor = { ...stockActor(2), pixels: null, eyes: [] };
+  }
   const rendered = fxlib.renderFrames(fx, {
     bg: "none",
     actor: false,
     fps: entry.fps,
-    ...(options.skills ? { options: { actor: blankActor } } : {}),
+    ...(actor ? { options: { actor } } : {}),
   });
   const { w, h, fps } = rendered;
   if (w !== size[0] || h !== size[1]) throw new Error(`${entry.fxId} 渲染尺寸 ${w}x${h} 与 meta.size ${size[0]}x${size[1]} 不符`);
@@ -425,6 +452,17 @@ async function bakeEffect(entry, fxlib, fxRoot, options = {}) {
   const trimStart = Number(entry.trimStart ?? 0);
   const startIndex = trimStart > 0 ? Math.max(0, Math.min(sourceFrameCount - 1, Math.round(trimStart * fps))) : 0;
   const frames = startIndex > 0 ? rendered.frames.slice(startIndex) : rendered.frames;
+  if (options.status) {
+    // 部分配方直接重绘身体。减弱身体区域的覆盖，保留外围粒子原有亮度。
+    const { mask, x, y } = actor;
+    for (const { clear } of frames) {
+      for (let i = 0; i < mask.data.length; i++) {
+        if (!mask.data[i]) continue;
+        const px = meta.origin[0] + x + i % mask.w, py = meta.origin[1] + y + Math.floor(i / mask.w);
+        clear[(py * w + px) * 4 + 3] *= 0.25;
+      }
+    }
+  }
   const n = frames.length;
   if (n < 2) throw new Error(`${entry.fxId} 帧数 ${n} < 2，无法生成动效`);
 
@@ -531,7 +569,7 @@ async function bakeEffect(entry, fxlib, fxRoot, options = {}) {
   const origin = pivotOverride ?? (Array.isArray(meta.origin) && meta.origin.length === 2 ? meta.origin : [Math.floor(w / 2), Math.floor(h / 2)]);
   const pivotX = Math.max(0, Math.min(w, Math.round(origin[0])));
   const pivotY = Math.max(0, Math.min(h, Math.round(origin[1])));
-  const cues = options.skills ? skillCues(entry.slug, n, fps) : pixelCues(entry.slug, fps, n);
+  const cues = options.status ? {} : options.skills ? skillCues(entry.slug, n, fps) : pixelCues(entry.slug, fps, n);
   const descriptor = {
     id: `fx_${entry.slug}`,
     kind: "effect",
@@ -552,7 +590,7 @@ async function bakeEffect(entry, fxlib, fxRoot, options = {}) {
       ...cues,
     },
   };
-  const skill = options.skills ? null : {
+  const skill = options.status || options.skills ? null : {
     id: `demo_${entry.slug}`,
     kind: "skill",
     name: `演示·${entry.name}`,
@@ -614,7 +652,7 @@ async function loadSharedValidator() {
 function verifyDescriptors(outDir, entries = EFFECTS, options = {}) {
   const failures = [];
   const checks = [];
-  const withDemo = options.skills !== true;
+  const withDemo = !options.status && !options.skills;
   const expectedJsonCount = entries.length * (withDemo ? 2 : 1);
   const add = (ok, label, detail) => {
     checks.push({ ok, label, detail: detail ?? "" });
@@ -796,7 +834,8 @@ async function main() {
     console.log(USAGE);
     return 0;
   }
-  const allEntries = options.skills ? SKILL_EFFECTS : EFFECTS;
+  if (options.status && options.skills) throw new Error("--status 和 --skills 不能同时使用");
+  const allEntries = options.status ? STATUS_EFFECTS : options.skills ? SKILL_EFFECTS : EFFECTS;
   let entries = allEntries;
   if (options.only) {
     const needles = String(options.only).split(",").map((s) => s.trim()).filter(Boolean);
@@ -807,17 +846,17 @@ async function main() {
       return 1;
     }
   }
-  const defaultOut = options.skills ? DEFAULT_SKILLS_OUT : DEFAULT_OUT;
+  const defaultOut = options.status ? join(DEFAULT_OUT, "../status_fx") : options.skills ? DEFAULT_SKILLS_OUT : DEFAULT_OUT;
   const outDir = options.out ? (isAbsolute(options.out) ? options.out : resolve(process.cwd(), options.out)) : defaultOut;
 
   if (options.checkOnly) {
     console.log(`校验已有产物：${outDir}`);
-    const { checks, failures } = verifyDescriptors(outDir, entries, { skills: options.skills });
+    const { checks, failures } = verifyDescriptors(outDir, entries, options);
     const failed = checks.filter((c) => !c.ok).length;
     for (const check of checks) console.log(`${check.ok ? "✔" : "✘"} ${check.label}${check.detail ? `（${check.detail}）` : ""}`);
     console.log(`共 ${checks.length} 项检查，失败 ${failed} 项`);
     let validatorFailed = 0;
-    if (options.skills) {
+    if (options.skills || options.status) {
       const validation = await validateDescriptors(outDir, entries);
       for (const row of validation.results) console.log(`${row.ok ? "✔" : "✘"} validatePixelEffect ${row.id}${row.error ? `（${row.error}）` : ""}`);
       validatorFailed = validation.failures.length;
@@ -850,7 +889,7 @@ async function main() {
   const results = [];
   for (const entry of entries) {
     process.stdout.write(`烘焙 ${entry.fxId} @${entry.fps}fps ... `);
-    const result = await bakeEffect(entry, fxlib, fxRoot, { skills: options.skills });
+    const result = await bakeEffect(entry, fxlib, fxRoot, options);
     writeFileSync(join(outDir, `fx_${entry.slug}.json`), JSON.stringify(result.descriptor));
     if (result.skill) writeFileSync(join(outDir, `demo_${entry.slug}.json`), JSON.stringify(result.skill));
     writeFileSync(join(outDir, "preview", `fx_${entry.slug}.png`), result.pngBuf);
@@ -870,7 +909,7 @@ async function main() {
       vendoredIn: "https://github.com/hunmer/game-asset-canvas",
       gitCommit: gitCommit(fxRoot),
     },
-    regenerate: `node game-archive/tools/pixelfx-bake.mjs --fx-root ${fxRoot} --out ${outDir}${options.skills ? " --skills" : ""}${options.only ? ` --only ${options.only}` : ""}`,
+    regenerate: `node game-archive/tools/pixelfx-bake.mjs --fx-root ${fxRoot} --out ${outDir}${options.status ? " --status" : options.skills ? " --skills" : ""}${options.only ? ` --only ${options.only}` : ""}`,
     license: "tools/PIXELFX_LICENSE.md（MIT © Patch / Hugo Duprez，含 Sprite Fusion 适配声明）",
     dependencies: { node: process.version, ffmpeg: ffmpegVersion() },
     quantization: `中位切分索引色（≤${PALETTE_MAX_COLORS} 色 + 1 全透明索引，源 alpha<${ALPHA_TRANSPARENT_BELOW} 并入透明）；相对原始渲染的合成 PSNR 见各条目，门槛 ${PSNR_MIN_DB}dB`,
@@ -896,13 +935,13 @@ async function main() {
     console.log("\n事件表（帧号从 0 计）：");
     for (const r of results) console.log(`  ${r.descriptor.id}: ${r.descriptor.effect.events.map((e) => `${e.type}@${e.frame}`).join(", ")}`);
   }
-  const { checks, failures } = verifyDescriptors(outDir, entries, { skills: options.skills });
+  const { checks, failures } = verifyDescriptors(outDir, entries, options);
   const failed = checks.filter((c) => !c.ok);
   for (const check of checks) console.log(`${check.ok ? "✔" : "✘"} ${check.label}${check.detail ? `（${check.detail}）` : ""}`);
   console.log(`\n产物目录：${outDir}`);
   console.log(`共 ${checks.length} 项检查，失败 ${failed.length} 项`);
   let validatorFailures = [];
-  if (options.skills) {
+  if (options.skills || options.status) {
     const validation = await validateDescriptors(outDir, entries);
     for (const row of validation.results) console.log(`${row.ok ? "✔" : "✘"} validatePixelEffect ${row.id}${row.error ? `（${row.error}）` : ""}`);
     validatorFailures = validation.failures;

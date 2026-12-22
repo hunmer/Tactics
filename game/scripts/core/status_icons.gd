@@ -34,7 +34,10 @@ static var ICON_LIST: Array:
 		return ICON_PATHS.keys()
 
 
-const CONDITION_ICONS := {"burn": &"11", "poison": &"46", "regen": &"32", "freeze": &"31", "stun": &"37", "silence": &"52"}
+const CONDITION_ICONS := {
+	"bleed": &"09", "charm": &"33", "confuse": &"38", "curse": &"47", "sleep": &"41", "petrify": &"44",
+	"burn": &"11", "poison": &"46", "regen": &"32", "freeze": &"31", "stun": &"37", "silence": &"52",
+}
 
 
 static func has_icon(icon_id: StringName) -> bool:

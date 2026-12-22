@@ -24,6 +24,7 @@ export function toAssetEntry(raw: Record<string, unknown>): AssetLibraryEntry {
     footprint: render.footprint,
     dialogues: dialoguesToForm(descriptor.profile?.dialogues),
     render: {
+      bridgeDeck: render.interior?.bridge_deck === true,
       crop: render.mode === "crop" ? render.crop : null,
       pivot: render.pivot,
       pivotSpace: render.pivotSpace,

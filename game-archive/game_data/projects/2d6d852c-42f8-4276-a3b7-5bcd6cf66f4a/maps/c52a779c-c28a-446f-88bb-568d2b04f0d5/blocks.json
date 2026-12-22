@@ -19,11 +19,11 @@
 		"...wwwwggFgrgggr",
 		"....wwwggFgggggr",
 		"....wwwwgFggggrr",
-		".........Fggggrr",
+		"......wwwFggggrr",
 		"......www.gggggr",
 		".......wwwwggggg",
 		"ff......wwwwgggg",
-		"ff...........ggg",
+		"ff.......wwwwggg",
 		".........wwwwggg"
 	],
 	"block_layout": {
@@ -1044,13 +1044,13 @@
 			"asset_id": "ch01_rutted_ford_mud"
 		},
 		"6,4": {
-			"asset_id": "ch01_bridge_stone"
+			"asset_id": "ch01_silver_river"
 		},
 		"7,4": {
-			"asset_id": "ch01_bridge_stone"
+			"asset_id": "ch01_silver_river"
 		},
 		"8,4": {
-			"asset_id": "ch01_bridge_stone"
+			"asset_id": "ch01_silver_river"
 		},
 		"9,4": {
 			"asset_id": "ch01_dirt_road"
@@ -1245,16 +1245,16 @@
 			"asset_id": "ch01_ember_sand"
 		},
 		"9,8": {
-			"asset_id": "ch01_rope_causeway"
+			"asset_id": "ch01_silver_river"
 		},
 		"10,8": {
-			"asset_id": "ch01_rope_causeway"
+			"asset_id": "ch01_silver_river"
 		},
 		"11,8": {
-			"asset_id": "ch01_rope_causeway"
+			"asset_id": "ch01_silver_river"
 		},
 		"12,8": {
-			"asset_id": "ch01_rope_causeway"
+			"asset_id": "ch01_silver_river"
 		},
 		"13,8": {
 			"asset_id": "ch01_dirt_road"

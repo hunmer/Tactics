@@ -15,7 +15,11 @@ class_name BuffSystem
 extends RefCounted
 
 
-const CONDITIONS := {"burn": "灼烧", "poison": "中毒", "regen": "再生", "freeze": "冻结", "stun": "眩晕", "silence": "沉默"}
+const CONDITIONS := {
+	"bleed": "流血", "charm": "魅惑", "confuse": "混乱", "curse": "诅咒", "sleep": "睡眠", "petrify": "石化",
+	"burn": "灼烧", "poison": "中毒", "regen": "再生", "freeze": "冻结", "stun": "眩晕", "silence": "沉默",
+}
+const PERIODIC := ["burn", "poison", "bleed", "regen"]
 
 
 const ELEMENTS := ["physical", "fire", "ice", "lightning", "wind", "holy", "dark"]
@@ -36,11 +40,33 @@ static func valid_defenses(resistances: Variant, immunities: Variant) -> bool:
 	return true
 
 
-static func silenced(unit: Dictionary) -> bool:
+static func has_condition(unit: Dictionary, kind: String) -> bool:
 	for buff in unit.get("buffs", []):
-		if buff.get("stat") == "silence" and buff.get("turns", 0) > 0:
+		if buff.get("stat") == kind and buff.get("turns", 0) > 0:
 			return true
 	return false
+
+
+static func silenced(unit: Dictionary) -> bool:
+	return has_condition(unit, "silence")
+
+
+static func blocks_reaction(unit: Dictionary) -> bool:
+	for buff in unit.get("buffs", []):
+		if buff.get("stat") in ["sleep", "petrify", "charm", "confuse"] and buff.get("turns", 0) > 0:
+			return true
+	return false
+
+
+## 直接伤害统一在这里唤醒，持续扣血和零伤害不唤醒。
+static func deal_direct_damage(unit: Dictionary, damage: int) -> void:
+	if damage <= 0:
+		return
+	unit.hp = maxi(0, int(unit.hp) - damage)
+	var buffs: Array = unit.get("buffs", [])
+	for i in range(buffs.size() - 1, -1, -1):
+		if buffs[i].get("stat") == "sleep":
+			buffs.remove_at(i)
 
 
 ## 同阵营阶段开始时合并生命变化。标记本阶段生效的状态，避免刚施放就扣回合。
@@ -50,12 +76,11 @@ static func start_conditions(unit: Dictionary) -> int:
 		if not CONDITIONS.has(buff.get("stat")):
 			continue
 		buff.active = true
-		match String(buff.stat):
-			"burn", "poison", "regen":
-				delta += int(buff.value)
-			"freeze", "stun":
-				unit.hasActed = true
-				unit.hasMoved = true
+		if buff.stat in PERIODIC:
+			delta += int(buff.value)
+		elif buff.stat in ["freeze", "stun", "sleep", "petrify"]:
+			unit.hasActed = true
+			unit.hasMoved = true
 	if delta == 0:
 		return 0
 	var before := int(unit.hp)
@@ -82,11 +107,16 @@ static func effective_stat(unit: Dictionary, stat: StringName) -> int:
 	for b in unit.get(&"buffs", []):
 		if b.get(&"stat", &"") == stat:
 			total += int(b.get(&"value", 0))
+	if stat in [&"def", &"res"] and total > 0:
+		var petrified := has_condition(unit, "petrify")
+		var cursed := has_condition(unit, "curse")
+		if petrified != cursed:
+			return total * 2 if petrified else floori(total * 0.5)
 	return total
 
 
 ## 给单位挂一个 buff/debuff（同属性同 label 刷新时长并覆盖值）。
-static func apply_buff(unit: Dictionary, stat: StringName, value: int, turns: int, label: String = "", stacks: int = 1) -> void:
+static func apply_buff(unit: Dictionary, stat: StringName, value: int, turns: int, label: String = "", stacks: int = 1, effect_id := "") -> void:
 	var buffs: Array = unit.get(&"buffs", [])
 	for b in buffs:
 		if b.get(&"stat", &"") == stat and b.get(&"label", &"") == label:
@@ -96,9 +126,15 @@ static func apply_buff(unit: Dictionary, stat: StringName, value: int, turns: in
 			else:
 				b.erase("stacks")
 			b.erase("active")
+			if effect_id.begins_with("fx_status_"):
+				b.statusEffectId = effect_id
+			else:
+				b.erase("statusEffectId")
 			b[&"turns"] = turns
 			return
 	var buff := { stat = stat, value = value, turns = turns, label = label }
+	if effect_id.begins_with("fx_status_"):
+		buff.statusEffectId = effect_id
 	if stacks > 1:
 		buff.stacks = stacks
 	buffs.append(buff)

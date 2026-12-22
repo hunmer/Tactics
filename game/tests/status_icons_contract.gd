@@ -213,6 +213,36 @@ func _run_head_badges() -> void:
 	sprite.update_state()
 	_expect(badges.slot_count() == 0, "无 buff 时槽位应为 0，实际 %d" % badges.slot_count())
 	_expect(sprite.visible, "存活单位应可见")
+	_expect(sprite._status_effects.is_empty(), "无状态时不播放附身特效")
+	for kind in ["bleeding", "burning", "charmed", "confused", "cursed", "frozen", "haste",
+			"petrified", "poisoned", "rage", "sleep", "slowed", "stunned"]:
+		u.buffs = [{stat = "spd", value = -1, turns = 2, statusEffectId = "fx_status_" + kind}]
+		sprite.update_state()
+		var fx := sprite._status_effects.get("fx_status_" + kind) as AnimatedSprite3D
+		_expect(fx != null and fx.is_playing() and fx.sprite_frames.get_frame_count(&"default") > 1
+			and fx.sprite_frames.get_animation_loop(&"default") == (kind != "petrified"),
+			"状态图集可播放且循环设置匹配源动画 %s" % kind)
+	u.buffs.clear()
+	var guard := SkillData.get_skill(&"guard")
+	var previous: String = guard.effectId
+	guard.effectId = "fx_status_charmed"
+	SkillSystem.execute(u, [u], &"guard")
+	guard.effectId = previous
+	sprite.update_state()
+	_expect(sprite._status_effects.has("fx_status_charmed"), "技能配置的状态特效优先于属性默认效果")
+	BuffSystem.apply_buff(u, &"def", 5, 3, String(guard.name))
+	sprite.update_state()
+	_expect(not sprite._status_effects.has("fx_status_charmed"), "重新施放时清除旧特效绑定")
+	u.buffs = [{stat = "burn", turns = 2, value = -8, stacks = 2}, {stat = "burn", turns = 1, value = -1}]
+	sprite.update_state()
+	var burning := sprite._status_effects.get("fx_status_burning") as AnimatedSprite3D
+	_expect(burning != null and sprite._status_effects.size() == 1, "同种灼烧效果只挂一次")
+	u.buffs[0].turns = 1
+	sprite.update_state()
+	_expect(sprite._status_effects.get("fx_status_burning") == burning, "刷新回合不重播特效")
+	u.buffs.clear()
+	sprite.update_state()
+	_expect(sprite._status_effects.is_empty(), "状态清空立即移除特效")
 	# hover 基准（无状态）：指针仍在 head_y+0.32 附近（±sin 波动 0.06）。
 	sprite.set_hovered(true, false)
 	await process_frame
@@ -228,6 +258,8 @@ func _run_head_badges() -> void:
 	u[&"mp"] = 40
 	sprite.update_state()
 	_expect(badges.slot_count() == 4, "四状态应有 4 槽，实际 %d" % badges.slot_count())
+	for id in ["fx_status_rage", "fx_shield_block", "fx_status_cursed", "fx_status_haste"]:
+		_expect(sprite._status_effects.has(id), "真实技能附加特效 %s" % id)
 	_expect(badges._signature == "power_up:3|defense_up:3|defense_down:3|speed_up:3|",
 		"槽位顺序应按 buffs 数组映射，实际签名 %s" % badges._signature)
 	for i in range(badges._labels.size()):
@@ -346,6 +378,7 @@ func _run_head_badges() -> void:
 	sprite.update_state()
 	_expect(badges.slot_count() == 1 and badges._signature.begins_with("power_up:"),
 		"cleanse 后仅剩正面槽位，实际 %d 槽 %s" % [badges.slot_count(), badges._signature])
+	_expect(sprite._status_effects.keys() == ["fx_status_rage"], "净化只保留增益特效")
 	# 淡出联动：整行 alpha 跟随 fade_alpha（battle_result_stage 死亡淡出走此链）。
 	sprite.fade_alpha(0.25)
 	_expect(is_equal_approx(badges._sprites[0].modulate.a, 0.25) and is_equal_approx(badges._labels[0].modulate.a, 0.25),
@@ -401,6 +434,7 @@ func _run_head_badges() -> void:
 	_expect(badges.slot_count() == 0, "死亡后状态行必须清空，实际 %d 槽" % badges.slot_count())
 	_expect(profession_badge == null or not profession_badge.visible, "死亡后应隐藏职业图标")
 	_expect(not sprite.visible, "死亡单位应隐藏")
+	_expect(sprite._status_effects.is_empty(), "死亡单位清除附身特效")
 	board.queue_free()
 	sprite.queue_free()
 	await process_frame

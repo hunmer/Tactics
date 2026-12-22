@@ -135,6 +135,7 @@ static func _with_player_at(grid: GridSystem, player: Dictionary, target: Vector
 	snapshot.height = grid.height
 	snapshot.tiles = grid.tiles
 	snapshot.building_cells = grid.building_cells
+	snapshot.bridge_cells = grid.bridge_cells
 	snapshot.units = grid.units.duplicate()
 	snapshot.cell_to_unit = grid.cell_to_unit.duplicate(true)
 	var defender: Dictionary = player.duplicate()

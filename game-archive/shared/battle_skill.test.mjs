@@ -63,7 +63,14 @@ test("持续状态按技能类型和回合数校验", () => {
       for (const patch of [{ maxStacks: 0 }, { maxStacks: 10 }, { maxStacks: 1.5 }, { turns: 0 }, { amount: -1 }, { kind: friendly ? "poison" : "regen" }, { kind: "silence" }]) {
         assert.equal(validate({ ...skill, condition: { ...condition, ...patch } })?.path, "condition")
       }
-      if (!friendly) assert.equal(validate({ ...skill, condition: { kind: "stun", turns: 1 } }), null)
+      for (const kind of ["stun", "bleed", "charm", "confuse", "curse", "sleep", "petrify"]) {
+        const status = { kind, turns: 2, ...(kind === "bleed" ? { amount: 4, maxStacks: 3 } : {}) }
+        const error = validate({ ...skill, condition: status })
+        if (friendly) assert.equal(error?.path, "condition")
+        else assert.equal(error, null)
+        const invalid = kind === "bleed" ? { kind, turns: 1 } : { ...status, amount: 3 }
+        assert.equal(validate({ ...skill, condition: invalid })?.path, "condition")
+      }
     }
   }
 })

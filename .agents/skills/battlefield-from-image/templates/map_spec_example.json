@@ -19,11 +19,11 @@
     "...wwwwggFgrgggr",
     "....wwwggFgggggr",
     "....wwwwgFggggrr",
-    ".........Fggggrr",
+    "......wwwFggggrr",
     "......www.gggggr",
     ".......wwwwggggg",
     "ff......wwwwgggg",
-    "ff...........ggg",
+    "ff.......wwwwggg",
     ".........wwwwggg"
   ],
   "elevated_cells": [
@@ -43,8 +43,7 @@
   },
   "ember_tile_id": "ch01_ember_sand",
   "tile_zones": [
-    { "asset_id": "ch01_bridge_stone", "cells": [[6, 4], [7, 4], [8, 4], [10, 0], [11, 0], [10, 1], [11, 1]] },
-    { "asset_id": "ch01_rope_causeway", "cells": [[9, 8], [10, 8], [11, 8], [12, 8]] },
+    { "asset_id": "ch01_bridge_stone", "cells": [[10, 0], [11, 0], [10, 1], [11, 1]] },
     { "asset_id": "ch01_rutted_ford_mud", "cells": [[2, 6], [3, 5], [4, 5], [5, 4]] },
     { "asset_id": "ch01_dirt_road", "cells": [[9, 4], [10, 4], [10, 3], [11, 3], [10, 5], [11, 5], [11, 6], [12, 7], [13, 7], [13, 8]] }
   ],
@@ -87,8 +86,8 @@
       "extract_desc": "地图中央银泪河上的厚重沾灰石砌拱桥（双石墩、阶梯桥面与矮石护栏）",
       "footprint": { "w": 3, "h": 1 },
       "ground_width_px": 424,
-      "pivot": { "x": 0.5, "y": 0.64453125 },
-      "interior": {"enabled":true,"rows":["DDD"],"reveal_zoom":4,"hide_zoom":3.9},
+      "pivot": { "x": 0.5, "y": 0.6484375 },
+      "interior": {"enabled":true,"rows":["DDD"],"reveal_zoom":4,"hide_zoom":3.9,"bridge_deck":true},
       "tags": ["ch01", "bridge", "stone"]
     },
     {
@@ -97,8 +96,8 @@
       "extract_desc": "地图南侧银泪河上的窄木栈道（木板桥面、两侧木桩与粗麻绳护栏）",
       "footprint": { "w": 4, "h": 1 },
       "ground_width_px": 448,
-      "pivot": { "x": 0.5, "y": 0.66015625 },
-      "interior": {"enabled":true,"rows":["DDDD"],"reveal_zoom":4,"hide_zoom":3.9},
+      "pivot": { "x": 0.5, "y": 0.71484375 },
+      "interior": {"enabled":true,"rows":["DDDD"],"reveal_zoom":4,"hide_zoom":3.9,"bridge_deck":true},
       "tags": ["ch01", "bridge", "wood"]
     },
     {

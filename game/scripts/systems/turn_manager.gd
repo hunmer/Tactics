@@ -6,12 +6,14 @@ class_name TurnManager
 extends Node
 
 signal condition_tick(unit: Dictionary, delta: int)
+signal forced_strike(unit: Dictionary, target: Dictionary, kind: String, hit: bool)
 signal phase_player(turn_number: int)
 signal phase_enemy(turn_number: int)
 
 var phase: StringName = &"player"
 var turn_number: int = 1
 var units: Array = [] # [UnitData dict, ...]
+var grid: GridSystem
 
 ## 胜利条件（由 chapter 注入；缺省 = 歼灭制 rout，兼容旧存档/旧战场）：
 ##   {&"type": &"rout"}                                敌全灭=胜（=旧行为）
@@ -21,8 +23,9 @@ var victory: Dictionary = { &"type": &"rout" }
 var defeat: Dictionary = {}
 
 
-func _init(p_units: Array = []) -> void:
+func _init(p_units: Array = [], p_grid: GridSystem = null) -> void:
 	units = p_units
+	grid = p_grid
 
 
 func start_player_phase() -> void:
@@ -47,6 +50,51 @@ func _start_phase(side: StringName) -> void:
 		var delta := BuffSystem.start_conditions(u)
 		if delta != 0:
 			condition_tick.emit(u, delta)
+	# 全员先结算持续伤害与硬控，避免后复位的单位额外行动。
+	for u in units:
+		if u.faction != phase or u.get("isDead", false) or u.hasActed:
+			continue
+		if BuffSystem.has_condition(u, "charm"):
+			_force_strike(u, "charm")
+		elif BuffSystem.has_condition(u, "confuse"):
+			_force_strike(u, "confuse")
+
+
+## 不改阵营，原地出手一次，沿用普攻命中、地形和伤害，不触发连击、反击或夹击。
+func _force_strike(unit: Dictionary, kind: String) -> void:
+	unit.hasActed = true
+	unit.hasMoved = true
+	if WeaponData.remaining(unit) <= 0 or WeaponData.unit_weapon(unit).type == &"staff":
+		return
+	var candidates: Array[Dictionary] = []
+	var reach := ProfessionData.unit_attack_range(unit)
+	var nearest := 2147483647
+	for other in units:
+		if other.id == unit.id or other.get("isDead", false) or other.hp <= 0:
+			continue
+		var offset: Vector2i = other.position - unit.position
+		var distance := absi(offset.x) + absi(offset.y)
+		if distance < reach[0] or distance > reach[1]:
+			continue
+		if kind == "charm":
+			if other.faction != unit.faction or distance >= nearest:
+				continue
+			nearest = distance
+			candidates.clear()
+		candidates.append(other)
+	if candidates.is_empty():
+		return
+	var target: Dictionary = candidates[0] if candidates.size() == 1 else candidates.pick_random()
+	var tile := grid.tile_at(target.position.x, target.position.y) if grid != null else {}
+	var preview := CombatSystem.preview(unit, target, tile.get("avoid_bonus", 0), tile.get("def_bonus", 0))
+	var hit := randf() * 100.0 < int(preview.atkHit)
+	WeaponData.spend(unit)
+	forced_strike.emit(unit, target, kind, hit)
+	if hit and preview.atkDmg > 0:
+		var before := int(target.hp)
+		BuffSystem.deal_direct_damage(target, preview.atkDmg)
+		target.isDead = target.hp == 0
+		condition_tick.emit(target, int(target.hp) - before)
 
 
 ## 技能冷却 -1（≥0），在该单位所属阵营回合开始时调用。

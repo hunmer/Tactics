@@ -309,7 +309,10 @@ func _visual_from_image(descriptor: Dictionary, img: Image) -> Dictionary:
 		building["directions"] = frames
 		building["direction_mode"] = "four_directions"
 		building["footprint"] = descriptor.get("render", {}).get("footprint", {"w": 1, "h": 1})
-		building["interior"] = building_render.get("interior", {}).duplicate(true)
+		# 桥沿用通道格校验，但没有屋顶或可揭开的室内层。
+		var interior: Dictionary = building_render.get("interior", {})
+		building["bridge_deck"] = interior.get("bridge_deck", false)
+		building["interior"] = {} if building.bridge_deck else interior.duplicate(true)
 		return building
 	var render: Dictionary = descriptor.get("render", {})
 	if render.is_empty():

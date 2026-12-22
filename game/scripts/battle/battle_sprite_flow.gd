@@ -42,7 +42,7 @@ func spawn(u: Dictionary, auto_mount := true) -> void:
 		us.set_studio_frame(studio_frame)
 	_board.add_child(us)
 	us.weapon_chapter = _chapter
-	us.setup(u, _board, Callable(_renderer, "visual_top_level"))
+	us.setup(u, _board, Callable(_renderer, "unit_level"))
 	us.stair_profiles = _renderer.stair_profiles
 	_unit_sprites[u.id] = us
 
@@ -129,9 +129,7 @@ func debug_print_alignment() -> void:
 			continue
 		var pos: Vector2i = u.position
 
-		var lvl := 0
-		if _renderer != null:
-			lvl = _renderer.visual_top_level(pos.x, pos.y)
+		var lvl: float = _renderer.unit_level(pos.x, pos.y) if _renderer != null else 0.0
 		var projection_camera: Camera3D = _damage_camera_fn.call()
 		if projection_camera == null:
 			continue

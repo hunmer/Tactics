@@ -225,7 +225,7 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	_tap_key(KEY_K)
 	_expect(ui.menu_container.find_child("WeaponPicker", true, false) == null, "武器列表返回战技列表")
 	_tap_key(KEY_K)
-	var skill_action := ui.menu_container.find_child("BattleActionAttack", true, false) as Button
+	var skill_action := ui.menu_container.find_child("BattleActionSkill", true, false) as Button
 	_expect(skill_action != null, "再按 K 应从技能列表返回行动菜单")
 	if skill_action == null:
 		return

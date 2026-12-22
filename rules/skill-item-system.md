@@ -57,7 +57,9 @@ MP 上限由职业推导（`unit.gd:default_max_mp_for`）：`anima`/`dark` 30�
 
 - 伤害、范围伤害和减益可配灼烧或中毒，如 `"condition":{"kind":"burn","turns":2,"amount":4}`。中毒用 `poison`。治疗和增益可用 `regen` 再生。每回合数值均填正整数。
 - 敌方目标还可选 `freeze` 冻结、`stun` 眩晕或 `silence` 沉默，如 `"condition":{"kind":"stun","turns":1}`。冻结和眩晕跳过行动，沉默限制技能，保留普攻和物品。
-- 灼烧、中毒、再生可加 `maxStacks`（1～9，默认 1）。例如 `"condition":{"kind":"burn","turns":2,"amount":4,"maxStacks":3}`。同类每次命中加一层，达到上限后刷新时长。单层数值、上限、回合数按最后一次施加的配置计算，净化一次清除整个负面状态。
+- 流血 `bleed`、灼烧、中毒、再生可加 `maxStacks`（1～9，默认 1）。例如 `"condition":{"kind":"bleed","turns":2,"amount":4,"maxStacks":3}`。同类每次命中加一层，达到上限后刷新时长。单层数值、上限、回合数按最后一次施加的配置计算，净化一次清除整个负面状态。
+- 魅惑 `charm` 攻击射程内最近的同阵营单位，混乱 `confuse` 随机攻击射程内另一单位。回合开始时先处理持续伤害、恢复及跳过行动，再处理魅惑或混乱，二者共存时优先魅惑。原地出手一次，按武器命中、伤害和地形结算并消耗一次耐久，不触发反击、夹击或连击。没有可用武器或目标时待机。
+- 睡眠 `sleep` 跳过行动，受到直接伤害后解除，本次交锋不能反击。石化 `petrify` 跳过行动且防御、魔防翻倍。诅咒 `curse` 使正数双防减半并向下取整，与石化的防御变化抵消。睡眠、石化、魅惑、混乱期间不能反击或参与夹击。
 - 在地图编辑器选中战斗单位，展开「技能抗性与状态免疫」。例如单位字段 `"resistances":{"fire":50,"ice":100},"immunities":["burn","stun"]`。抗性为 0～100 的整数百分比，适用于 physical、fire、ice、lightning、wind、holy、dark 七类技能直接伤害，背击后减免并向下取整。普攻、持续扣血不受影响。满抗仍算命中，免疫单独阻止指定负面状态。战役我方出场位配置只作用于本关。
 - 目标阵营回合开始时合并持续伤害和恢复，回合结束时扣除已生效状态的剩余回合。头顶图标显示回合数。读档不重复结算。
 - 致死命中保留 HP 结算及飘字时间，等待图集和尾粒子结束后再倒地淡出。验收运行 `python3 "tools/run_contracts.py" --test attack_event status_icons immersive_stage immersive_battle_integration immersive_stage_fx_real --no-warmup`。

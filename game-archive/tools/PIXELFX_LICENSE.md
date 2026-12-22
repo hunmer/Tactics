@@ -50,7 +50,7 @@ https://github.com/rehan-remade/hollow-crown, Copyright (c) 2026 rehan-remade, M
 
 本烘焙不使用 gallery 字体（渲染走 `bg:'none'` + `actor:false`，无文字 UI）。
 
-## 3. 六款特效的逐款适配来源（源文件头声明）
+## 3. 特效的逐款适配来源（源文件头声明）
 
 | 烘焙 ID | pixelfx id | 适配来源（文件头声明） |
 | --- | --- | --- |
@@ -60,6 +60,7 @@ https://github.com/rehan-remade/hollow-crown, Copyright (c) 2026 rehan-remade, M
 | fx_lightning_strike | lightning/lightning-strike | 先导/回击/冷却通道/焦痕跟随 Sprite Fusion [lightning](https://www.spritefusion.com/pixel-art-vfx/lightning)，© 2026 Hugo Duprez，MIT |
 | fx_heal | holy/heal | pixelfx 原创配方（同上，核心通用声明适用） |
 | fx_shield_block | holy/divine-shield | pixelfx 原创配方（同上，核心通用声明适用） |
+| fx_disintegrate | spawn/disintegrate | 轮廓、闪白与消散粒子适配 Sprite Fusion [movement](https://www.spritefusion.com/pixel-art-vfx/movement)，© 2026 Hugo Duprez，MIT。烘焙时横置身体遮罩用于倒地退场。 |
 
 ## 4. 出处与再生成
 
@@ -127,3 +128,23 @@ node game-archive/tools/pixelfx-bake.mjs --skills
 | lightning_strike.wav | a-houOvqvSZn | 0、12000、18000 |
 | heal.wav | a-SBgQop8jVn | 0、15000 |
 | shield_block.wav | a-VX187hYcwO | 0 |
+
+## 战棋状态特效（--status）
+
+`src/fx/status/` 下的 13 个效果以 `fx_status_文件名` 入库。保留源动画帧率、脚点和时长。石化播放一次，其余循环。烘焙使用去除角色颜色的遮罩，降低身体区域不透明度，让战棋立绘可见。复现命令如下。
+
+```bash
+node "game-archive/tools/pixelfx-bake.mjs" --status --fx-root "<pixelfx-studio 目录>" --out ".tmp/status_fx"
+```
+
+源文件及共用的 `_lib.js` 使用 Sprite Fusion 的像素特效配方，© 2026 Hugo Duprez，适用上文 MIT 许可。各配方来源见下表。
+
+| 效果 | 适配来源 |
+| --- | --- |
+| bleeding | [blood](https://www.spritefusion.com/pixel-art-vfx/blood) |
+| burning、rage、共用火焰粒子 | [fire](https://www.spritefusion.com/pixel-art-vfx/fire) |
+| charmed、confused、rage、sleep、stunned、共用图标 | [heal](https://www.spritefusion.com/pixel-art-vfx/heal) |
+| cursed | [poison](https://www.spritefusion.com/pixel-art-vfx/poison) |
+| haste | [movement](https://www.spritefusion.com/pixel-art-vfx/movement) |
+| petrified | [ice](https://www.spritefusion.com/pixel-art-vfx/ice) |
+| frozen、poisoned、slowed | PixelFX 原创配方，适用共用模块声明 |

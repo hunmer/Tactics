@@ -123,6 +123,59 @@ func _check_defenses(base: Dictionary) -> void:
 	SkillConfig.set_context({"skills": [base]})
 
 
+func _check_extended_conditions(base: Dictionary) -> void:
+	for kind in ["bleed", "charm", "confuse", "curse", "sleep", "petrify"]:
+		var rule := base.duplicate(true)
+		rule.condition = {kind = kind, turns = 2}
+		if kind == "bleed":
+			rule.condition.merge({amount = 3, maxStacks = 2})
+		_expect(SkillConfig.set_context({"skills": [rule]}).ok, "编辑器状态可加载 " + kind)
+		var caster := _unit(&"source", &"player", Vector2i.ZERO, &"anima")
+		var target := _unit(&"victim", &"enemy", Vector2i.RIGHT)
+		target.stats.def = 9
+		target.stats.res = 6
+		target.immunities = [kind]
+		Skills.execute(caster, [target], &"drain_blast")
+		_expect(target.buffs.is_empty(), "免疫 " + kind)
+		target.immunities = []
+		target.hp = 100
+		Skills.execute(caster, [target], &"drain_blast")
+		_expect(target.buffs.size() == 1 and target.buffs[0].stat == kind, "实际命中施加 " + kind)
+		var ally := _unit(&"ally", &"enemy", Vector2i(2, 0))
+		if kind == "confuse":
+			ally.position = Vector2i(5, 0)
+		if kind == "bleed":
+			Skills.execute(caster, [target], &"drain_blast")
+		var turn := TurnManager.new([caster, target, ally])
+		var hp := int(target.hp)
+		turn.start_enemy_phase()
+		match kind:
+			"bleed":
+				_expect(target.hp == hp - 6 and target.buffs[0].stacks == 2, "流血按层扣血")
+			"charm":
+				_expect(ally.hp < 100 and caster.hp == 100 and target.hasActed and target.faction == &"enemy", "魅惑只攻击友军且不改阵营")
+			"confuse":
+				_expect(caster.hp < 100 and ally.hp == 100 and target.hasActed, "混乱只攻击射程内其他单位")
+			"curse":
+				_expect(BuffSystem.effective_stat(target, &"def") == 4 and BuffSystem.effective_stat(target, &"res") == 3 and not target.hasActed, "诅咒双防减半")
+			"sleep":
+				_expect(target.hasActed and not Combat.can_counter(caster, target), "睡眠跳过行动且无法反击")
+				BuffSystem.deal_direct_damage(target, 0)
+				_expect(BuffSystem.has_condition(target, "sleep"), "零伤害不唤醒")
+				var result := Combat.execute(caster, target, 0, 0)
+				_expect(target.buffs.is_empty() and not result.defenderHits and Combat.can_counter(caster, target), "直接伤害唤醒，本次不反击")
+			"petrify":
+				_expect(target.hasActed and not Combat.can_counter(caster, target) and BuffSystem.effective_stat(target, &"def") == 18
+					and BuffSystem.effective_stat(target, &"res") == 12, "石化跳过行动且双防翻倍")
+				BuffSystem.apply_buff(target, &"curse", -1, 1, "诅咒")
+				_expect(BuffSystem.effective_stat(target, &"def") == 9, "石化与诅咒抵消")
+		turn.end_turn()
+		if kind != "sleep":
+			_expect(target.buffs[0].turns == 1 and BuffSystem.cleanse_debuffs(target) > 0 and target.buffs.is_empty(), "回合计时与净化 " + kind)
+		turn.free()
+	SkillConfig.set_context({"skills": [base]})
+
+
 func _check_conditions(rule: Dictionary) -> void:
 	for bad in [{kind = "regen", turns = 1, amount = 2}, {kind = "burn", turns = 0}, {kind = "stun", turns = 1, amount = 5}]:
 		_expect(not SkillConfig.validate_context({"skills": [rule.merged({"condition": bad})]}).ok, "拒绝不适用的状态")
@@ -130,6 +183,7 @@ func _check_conditions(rule: Dictionary) -> void:
 	base.erase("onHit")
 	base.condition = {kind = "burn", turns = 2, amount = 4}
 	_expect(SkillConfig.set_context({"skills": [base]}).ok, "灼烧可声明加载")
+	_check_extended_conditions(base)
 	_check_defenses(base)
 	var caster := _unit(&"caster", &"player", Vector2i.ZERO, &"anima")
 	var target := _unit(&"enemy", &"enemy", Vector2i.RIGHT)

@@ -301,7 +301,7 @@ static func _valid_condition(value: Variant, type: StringName) -> bool:
 		return false
 	if not _is_int(value.get("turns")) or value.turns < 1:
 		return false
-	if value.kind in ["burn", "poison", "regen"]:
+	if value.kind in BuffSystem.PERIODIC:
 		var limit: Variant = value.get("maxStacks", 1)
 		return _is_int(value.get("amount")) and value.amount > 0 and _is_int(limit) and limit >= 1 and limit <= 9
 	return not value.has("amount") and not value.has("maxStacks")

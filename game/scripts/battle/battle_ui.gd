@@ -446,6 +446,10 @@ func preview_attack(attacker: Dictionary, defender: Dictionary) -> void:
 	_menu.preview_attack(attacker, defender)
 
 
+func has_usable_skill(u: Dictionary) -> bool:
+	return _menu.has_usable_skill(u)
+
+
 func open_skill_picker(u: Dictionary) -> void:
 	_menu._open_skill_picker(u)
 

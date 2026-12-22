@@ -561,6 +561,9 @@ func _rebuild_chunk_props(chunk: TerrainChunk, min_cell: Vector2i) -> void:
 			for block: Dictionary in _cells[cell].blocks:
 				if not _is_prop(block):
 					continue
+				if block.get("bridge_deck", false):
+					_add_bridge_deck(chunk, block)
+					continue
 				_append_prop(props, cell, block)
 				if block.has("tree_root"):
 					_add_tree_shadow(chunk, cell, block)
@@ -860,6 +863,37 @@ func _add_alpha_shadow(chunk: Node3D, block: Dictionary) -> void:
 	caster.basis = Basis(right * size.x, up * size.y, down * size.y)
 	caster.position = anchor + right * offset.x + down * offset.y
 	chunk.add_child(caster)
+
+
+## 将四向图按相机俯角反投影到水平面，保留原来的屏幕轮廓。
+## 桥面与地形一起参与深度测试，不注册为可淡化的立面。
+func _add_bridge_deck(chunk: Node3D, block: Dictionary) -> void:
+	var texture: Texture2D = block.texture
+	var right: Vector3 = block.camera_right.normalized()
+	var back := right.cross(Vector3.UP)
+	var pitch := IsoProjection.CAMERA_ELEVATION
+	var lift := IsoProjection.DECK_RISE * IsoProjection.LEVEL_HEIGHT - 0.005
+	var offset: Vector2 = block.render_offset / IsoProjection.TILE_PIXELS
+	var center := IsoProjection.visual_to_world(block.grid_anchor, block.level)
+	center += right * offset.x + Vector3.UP * lift + back * ((offset.y + lift * cos(pitch)) / sin(pitch))
+	var quad := QuadMesh.new()
+	quad.size = texture.get_size() * block.display_scale / IsoProjection.TILE_PIXELS * Vector2(1.0, 1.0 / sin(pitch))
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = texture
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	material.alpha_scissor_threshold = 0.1
+	material.metallic_specular = 0.0
+	if block.normal_texture != null:
+		material.normal_enabled = true
+		material.normal_texture = block.normal_texture
+	quad.material = material
+	var deck := MeshInstance3D.new()
+	deck.name = "BridgeDeck"
+	deck.mesh = quad
+	deck.transform = Transform3D(Basis(right, -back, Vector3.UP), center)
+	deck.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	chunk.add_child(deck)
 
 
 func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:

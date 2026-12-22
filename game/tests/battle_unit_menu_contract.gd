@@ -128,6 +128,8 @@ func _open_skill_picker(ui: Node, u: Dictionary) -> void:
 	ui.open_unit_menu(u, u.position, u.position)
 	await _settle()
 	var attack := ui.menu_container.find_child("BattleActionAttack", true, false) as Button
+	if attack == null:
+		attack = ui.menu_container.find_child("BattleActionSkill", true, false) as Button
 	_expect(attack != null and not attack.disabled, "行动菜单应有可用的战技入口")
 	if attack != null:
 		attack.pressed.emit()
@@ -211,6 +213,13 @@ func _test_self_skill() -> void:
 	ui.on_resolve_skill = func(caster, targets, skill):
 		_expect(is_same(caster, actor) and targets.size() == 1 and is_same(targets[0], actor), "自身技能作用于原单位")
 		casts.append(skill)
+	actor.mp = 0
+	ui.open_unit_menu(actor, actor.position, actor.position)
+	_expect(ui.menu_container.find_child("BattleActionAttack", true, false) == null
+		and ui.menu_container.find_child("BattleActionSkill", true, false) == null
+		and ui.menu_container.find_child("BattleActionWait", true, false) != null, "无目标且无法施法时只保留其他行动")
+	ui.close_menu()
+	actor.mp = 30
 	await _open_skill_picker(ui, actor)
 	_press(ui, "PlanSkill_powerSurge")
 	_expect(casts == [&"powerSurge"] and not ui.has_attack_plan(), "力量觉醒点击一次直接施放")

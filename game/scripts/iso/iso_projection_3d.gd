@@ -4,6 +4,7 @@ extends RefCounted
 const TILE_PIXELS := 32.0
 const TILE_HEIGHT_PIXELS := 16.0
 const LEVEL_PIXELS := 10.0
+const DECK_RISE := 0.5
 const CAMERA_YAW := PI * 0.25
 const CAMERA_ELEVATION := PI / 6.0
 # 等宽 X/Z 方格在 yaw=45°、pitch=30° 下保持 32×16 像素菱形。

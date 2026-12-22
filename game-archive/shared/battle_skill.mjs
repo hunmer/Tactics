@@ -29,8 +29,11 @@ export function archiveSkillTable(library) {
 }
 
 export const elementLabels = { physical: "物理", fire: "火", ice: "冰", lightning: "雷", wind: "风", holy: "神圣", dark: "暗" }
-export const conditionLabels = { burn: "灼烧", poison: "中毒", freeze: "冻结", stun: "眩晕", silence: "沉默", regen: "再生" }
-export const periodicKinds = ["burn", "poison", "regen"]
+export const conditionLabels = {
+  bleed: "流血", charm: "魅惑", confuse: "混乱", curse: "诅咒", sleep: "睡眠", petrify: "石化",
+  burn: "灼烧", poison: "中毒", freeze: "冻结", stun: "眩晕", silence: "沉默", regen: "再生",
+}
+export const periodicKinds = ["burn", "poison", "bleed", "regen"]
 
 export function validateCondition({ type, condition }) {
   if (condition === undefined) return null
@@ -41,7 +44,7 @@ export function validateCondition({ type, condition }) {
   if (!Number.isSafeInteger(condition.turns) || condition.turns < 1) return "状态回合须为正整数"
   if (condition.maxStacks !== undefined && (!periodicKinds.includes(condition.kind) ||
       !Number.isInteger(condition.maxStacks) || condition.maxStacks < 1 || condition.maxStacks > 9)) {
-    return "仅灼烧、中毒和再生可叠加，层数上限须为 1～9 的整数"
+    return "仅灼烧、中毒、流血和再生可叠加，层数上限须为 1～9 的整数"
   }
   if (periodicKinds.includes(condition.kind)) {
     if (!Number.isSafeInteger(condition.amount) || condition.amount < 1) return "每回合数值须为正整数"

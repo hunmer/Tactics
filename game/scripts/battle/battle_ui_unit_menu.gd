@@ -76,8 +76,12 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 		summary += " · 步兵" if on_foot else " · 乘骑"
 	var list := _action_list(title, summary, u) if _ui.srpg_ui else _menu_list(title, summary + " · Esc 撤销 / 关闭", 5)
 
-	_add_action(list, "Attack", "攻击", "icon_swords.png", KEY_1,
-		"战技 / 魔法", true, _open_skill_picker.bind(u))
+	if not _ui.attack_targets_for(u, at_pos).is_empty():
+		_add_action(list, "Attack", "攻击", "icon_swords.png", KEY_1,
+			"战技 / 魔法", true, _open_skill_picker.bind(u))
+	elif has_usable_skill(u):
+		_add_action(list, "Skill", "战技", "icon_flame.png", KEY_1,
+			"", true, _open_skill_picker.bind(u))
 	if _ui.srpg_ui or has_items:
 		_add_action(list, "Item", "随身物品", "icon_potion.png", KEY_3,
 			"%d 可用" % usable_items.size(), has_items, func() -> void:
@@ -279,6 +283,16 @@ func _targets(u: Dictionary, skill: StringName) -> Array:
 				return covered
 		return []
 	return SkillSystem.targets_for(u, skill, _ui.grid)
+
+
+func has_usable_skill(u: Dictionary) -> bool:
+	for skill in SkillData.owned_skills(u):
+		var options := weapon_options(u, skill.id)
+		if options.is_empty() or not SkillSystem.can_use(_with_weapon(u, options[0]), skill.id):
+			continue
+		if not _targets(u, skill.id).is_empty():
+			return true
+	return false
 
 
 func _open_skill_picker(u: Dictionary, selected := &"") -> void:

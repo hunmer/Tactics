@@ -8,6 +8,14 @@ import type { AssetsController } from "../useAssets"
 import { elementLabels as elements, conditionLabels, isInPlaceArea, periodicKinds, skillStats as labels, skillTargets, skillTypes as kinds } from "../../../../shared/battle_skill.mjs"
 
 const classes = professions.professions
+const conditionHelp: Record<string, string> = {
+  charm: "回合开始时对射程内最近的友军出手一次，无目标则待机。",
+  confuse: "回合开始时随机攻击射程内一名其他单位，不分敌我，无目标则待机。",
+  curse: "防御、魔防减半，向下取整。与石化的防御加成抵消。",
+  sleep: "跳过行动，受到直接伤害后醒来。持续伤害不会唤醒。",
+  petrify: "跳过行动，防御、魔防翻倍。",
+  silence: "沉默期间只能普攻或使用物品。",
+}
 const targets: Record<string, string> = { self: "自身", ally: "单个友军", enemy: "单个敌军", aoe_enemy: "群体敌军", aoe_ally: "群体友军" }
 
 export type SkillRangeMemory = {
@@ -179,7 +187,8 @@ export function BattleSkillFields({ controller }: { controller: AssetsController
           </select>
         </label>}
         <p className="col-span-2 text-xs text-muted-foreground">按目标所属阵营的回合计时，同类状态刷新时长。{(condition.maxStacks ?? 1) > 1 && "每次命中加一层，按最新单层数值结算。"}
-          {condition.kind === "silence" ? "沉默期间只能普攻或使用物品。" : periodicKinds.includes(condition.kind) ? "回合开始时结算。" : "目标跳过行动。"}</p>
+          {conditionHelp[condition.kind] ?? (periodicKinds.includes(condition.kind) ? "回合开始时结算。" : "目标跳过行动。")}
+          {["charm", "confuse", "sleep", "petrify"].includes(condition.kind) && "期间不能反击或夹击。"}</p>
       </>}
     </fieldset>
     <fieldset className="grid grid-cols-2 gap-2">

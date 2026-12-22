@@ -3,7 +3,7 @@ import * as THREE from "three"
 import { studioFetch } from "../../../studioFetch.mjs"
 import { canvasCells } from "../workspaceTools"
 import { scaledBuildingFootprint } from "../../../../shared/battlefield.mjs"
-import { CAMERA_PITCH_3D as PITCH } from "../isoProjection.mjs"
+import { CAMERA_PITCH_3D as PITCH, LEVEL_HEIGHT_3D } from "../isoProjection.mjs"
 import { billboardPlacement, depthLift, frameForDirection, loadSpriteSheet } from "../sceneBillboard.mjs"
 import { loadAmberModel } from "./amberTown"
 import { unitKey } from "../unitPortraits"
@@ -23,6 +23,7 @@ import { PITCH_COS, PITCH_SIN, UP_AXIS, YAW } from "./geometry"
 import type { BuildingView, Cell, GridDimensions, InteractionState, Map3DViewProps, SceneBundle, SceneRef } from "./types"
 
 // billboard 世界向量（相机固定正交：视线 / 屏幕右方向为常量；象限只旋转 world 组）。
+const DECK_RISE = LEVEL_HEIGHT_3D * 0.5
 const WORLD_VIEW = new THREE.Vector3(
   Math.sin(YAW) * Math.cos(PITCH),
   Math.sin(PITCH),
@@ -254,11 +255,19 @@ export function useMap3DEntities(
         .clone()
         .addScaledVector(rightLocal, placement.rightDx)
         .addScaledVector(UP_AXIS, placement.upDy)
-      center.addScaledVector(viewLocal, depthLift(placement, visual.heightPx, anchor.y, center.y, PITCH_SIN))
+      // 桥面水平放置，沿视线补偿高度，保留四向图的屏幕投影。
+      const deck = render.bridgeDeck
+      const lift = deck ? (DECK_RISE - 0.005 - placement.upDy) / PITCH_SIN
+        : depthLift(placement, visual.heightPx, anchor.y, center.y, PITCH_SIN)
+      center.addScaledVector(viewLocal, lift)
       const sprite = new THREE.Mesh(visual.geometries[frame], materialFor(visual.material))
       sprite.userData = { cell: building, visual }
       sprite.scale.set(placement.worldW, placement.worldH, 1)
       sprite.rotation.y = Math.PI / 4 - worldYaw
+      if (deck) {
+        sprite.rotateX(-Math.PI / 2)
+        sprite.scale.y *= PITCH_COS / PITCH_SIN
+      }
       sprite.position.copy(center)
       group.add(sprite)
       return
@@ -341,7 +350,9 @@ export function useMap3DEntities(
       portrait.center.set(0.5, 0)
       portrait.scale.setScalar(unit.isBoss ? 0.9 : 0.78)
       portrait.userData.cell = unit
-      const top = columnTop(unit.x, unit.y)
+      const onDeck = buildings.some(b => b.assetId && assetSources?.get(b.assetId)?.render?.bridgeDeck &&
+        canvasCells(b).some(([x, y]) => x === unit.x && y === unit.y))
+      const top = columnTop(unit.x, unit.y) + (onDeck ? DECK_RISE : 0)
       portrait.position.set(unit.x + 0.5 - cols / 2, top + 0.06, unit.y + 0.5 - rows / 2)
       bundle.unitsGroup.add(portrait)
       if (selection && selection.side === unit.side && selection.index === unit.index) {
@@ -367,7 +378,7 @@ export function useMap3DEntities(
     } else {
       bundle.marker.visible = false
     }
-  }, [units, portraits, selection, targetCell, grid, blockLayout, hasGrid, rows, cols, columnTop])
+  }, [units, portraits, selection, targetCell, buildings, assetSources, grid, blockLayout, hasGrid, rows, cols, columnTop])
 
   // 跟随物体重建后的实际位置，补偿不同朝向贴图的轴心和位置偏移。
   useEffect(() => {

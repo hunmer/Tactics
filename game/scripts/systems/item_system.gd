@@ -145,7 +145,7 @@ static func execute(user: Dictionary, targets: Array, item_entry: Dictionary) ->
 				# 投掷物固定伤害，通常必中（不做命中判定）；背击经 FacingRules 增幅（与 preview 同公式）。
 				var dmg: int = FacingRules.apply_backstab(user[&"position"], t, int(idef[&"power"]))
 				var before_d: int = int(t[&"hp"])
-				t[&"hp"] = maxi(0, before_d - dmg)
+				BuffSystem.deal_direct_damage(t, dmg)
 				result[&"hp_deltas"].append({ unit = t, delta = int(t[&"hp"]) - before_d, died = int(t[&"hp"]) <= 0 })
 			&"buff":
 				SkillSystem.apply_buff(t, idef[&"stat"], int(idef[&"buffValue"]), int(idef[&"buffTurns"]), String(idef[&"name"]))

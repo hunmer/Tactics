@@ -24,6 +24,8 @@ var units: Dictionary = {}
 var cell_to_unit: Array = []
 # 建筑占用格：{"x,y" -> instance_id}（apply_buildings 派生；阻挡移动/寻路，不挡攻击射程）
 var building_cells: Dictionary = {}
+# 保留 tiles 中的水面供渲染。移动与战斗属性从桥面读取。
+var bridge_cells: Dictionary = {}
 
 
 func _init(w: int, h: int, terrain: Array) -> void:
@@ -51,6 +53,14 @@ func in_bounds(x: int, y: int) -> bool:
 ## 越界格忽略（文档校验已拒绝越界）。
 func apply_buildings(buildings: Array, assets: Dictionary) -> void:
 	building_cells = BuildingLayoutScript.blocking_occupancy(buildings, assets)
+	bridge_cells.clear()
+	for entry: Dictionary in buildings:
+		var render: Dictionary = assets.get(entry.get("asset_id", ""), {}).get("render", {})
+		if not render.get("interior", {}).get("bridge_deck", false):
+			continue
+		for cell: Vector2i in BuildingLayoutScript.occupied_cells(entry, assets):
+			if in_bounds(cell.x, cell.y) and not is_building_cell(cell.x, cell.y):
+				bridge_cells[cell] = TerrainData.get_tile(&"plain")
 
 
 ## 该格是否被建筑占用（阻挡站立/移动/寻路；不支持登楼）。
@@ -64,14 +74,14 @@ func can_stand(x: int, y: int) -> bool:
 		return false
 	if is_building_cell(x, y):
 		return false
-	var tile: Dictionary = tiles[y][x]
+	var tile: Dictionary = tile_at(x, y)
 	return bool(tile.get(&"walkable", false))
 
 
 func tile_at(x: int, y: int) -> Dictionary:
 	if not in_bounds(x, y):
 		return {}
-	return tiles[y][x]
+	return bridge_cells.get(Vector2i(x, y), tiles[y][x])
 
 
 func unit_at(x: int, y: int) -> Dictionary:
@@ -122,7 +132,7 @@ func _move_cost(x: int, y: int, move_type: StringName) -> int:
 		return 1 if in_bounds(x, y) and cell_to_unit[y][x] == null else 99
 	if not can_stand(x, y) or cell_to_unit[y][x] != null:
 		return 99
-	return tiles[y][x][&"move_cost"].get(move_type, 99)
+	return tile_at(x, y)[&"move_cost"].get(move_type, 99)
 
 
 ## Dijkstra：从 (sx,sy) 出发，移动类型 move_type、移动力 mov 的所有可达格子。

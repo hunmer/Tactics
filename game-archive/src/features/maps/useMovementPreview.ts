@@ -5,6 +5,7 @@
 import { useMemo, useState, type Dispatch, type SetStateAction } from "react"
 import professions from "../../../../game/data/professions.json"
 import { buildingOccupiedCells } from "../../../shared/battlefield.mjs"
+import type { SceneAssetSource } from "./sceneBillboard.mjs"
 import { movementRange } from "./movementRange.mjs"
 import { cellKey } from "./regionOps.mjs"
 import type { InspectOutcome } from "./shared"
@@ -20,6 +21,7 @@ export interface MovementPreviewOptions {
   inspect: InspectOutcome | null
   units: UnitView[]
   docBuildings: DocumentBuildingRef[]
+  sceneAssetSources: ReadonlyMap<string, SceneAssetSource>
   buildingFootprints: Record<string, { w: number; h: number }>
 }
 
@@ -45,6 +47,7 @@ export function useMovementPreview({
   inspect,
   units,
   docBuildings,
+  sceneAssetSources,
   buildingFootprints,
 }: MovementPreviewOptions): MovementPreviewState {
   const [showMovement, setShowMovement] = useState(false)
@@ -57,11 +60,16 @@ export function useMovementPreview({
     const rule = professions.professions.find((entry) => entry.id === origin?.classId)
     if (!origin || !rule) return null
     const blocked = new Set<string>()
+    const grid = inspect.grid.map(row => row.slice())
     for (const building of docBuildings) {
-      for (const [x, y] of buildingOccupiedCells(building, buildingFootprints)) blocked.add(cellKey(x, y))
+      const deck = sceneAssetSources.get(building.asset_id)?.render?.bridgeDeck
+      for (const [x, y] of buildingOccupiedCells(building, buildingFootprints)) {
+        if (deck && grid[y]?.[x] === "water") grid[y][x] = "plain"
+        else if (!deck) blocked.add(cellKey(x, y))
+      }
     }
-    return movementRange(inspect.grid, origin, units, blocked, rule.moveType, rule.mov)
-  }, [movementActive, selection, inspect, units, docBuildings, buildingFootprints])
+    return movementRange(grid, origin, units, blocked, rule.moveType, rule.mov)
+  }, [movementActive, selection, inspect, units, docBuildings, buildingFootprints, sceneAssetSources])
   const movementPath = new Set(movementTarget ? movement?.pathTo(movementTarget.x, movementTarget.y) : [])
 
   function chooseMovementCell(x: number, y: number) {

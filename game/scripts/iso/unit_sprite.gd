@@ -11,6 +11,7 @@ const BattleSky = preload("res://scripts/iso/battle_sky.gd")
 const Riding = preload("res://scripts/characters/riding_frames.gd")
 const Sheet = preload("res://scripts/characters/free_character_sheet.gd")
 const Animator = preload("res://scripts/characters/free_character_animator.gd")
+const StatusFx = preload("res://scripts/iso/unit_status_fx.gd")
 const YAW_EPSILON := 0.001
 const SHORT_ATTACK_TIMELINE := [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5]
 
@@ -81,6 +82,7 @@ var _last_camera_yaw := 1.0e20
 var _last_map_perspective := false
 # 头顶状态图标行（buff/debuff → StatusIcons 图标 + 剩余回合数字）。
 var _status_badges: UnitStatusBadges = null
+var _status_effects := {}
 
 const FACTION_COLOR := {
 	player = Color(0.376, 0.647, 0.980),
@@ -179,10 +181,8 @@ func _sync_battle_foot_shadow() -> void:
 		_battle_foot_shadow.global_position.y = surface_y
 
 func _b2_cell_world(pos: Vector2i) -> Vector3:
-	var lvl := 0
-	if _level_fn.is_valid():
-		lvl = int(_level_fn.call(pos.x, pos.y))
-	return IsoProjection.grid_to_world(pos, float(lvl))
+	var lvl := float(_level_fn.call(pos.x, pos.y)) if _level_fn.is_valid() else 0.0
+	return IsoProjection.grid_to_world(pos, lvl)
 
 func setup_placed(placed: Dictionary, board: IsoBoard) -> void:
 	var stats: Dictionary = placed.get(&"stats", {})
@@ -338,8 +338,8 @@ func _build_visual() -> void:
 		mark.render_priority = 3
 		mark.pixel_size = _hp_bar.pixel_size
 		mark.offset = _hp_bar.offset + Vector2(-16, 0)
-		mark.font_size = 11
-		mark.outline_size = 4
+		mark.font_size = 8
+		mark.outline_size = 2
 		mark.outline_modulate = Color("501e10")
 		mark.modulate = Color("ffda76")
 		_hp_bar.add_child(mark)
@@ -626,6 +626,9 @@ func get_bar_y() -> float:
 
 
 func update_state() -> void:
+	if _board != null and (not _status_effects.is_empty() or not unit.get("buffs", []).is_empty()):
+		StatusFx.refresh(self, _status_effects, [] if unit.get("isDead", false) else unit.buffs,
+			maxf(_head_y - _HP_BAR_GAP_PX / 32.0, 0.1))
 	if hold_death_visual and unit.get("isDead", false):
 		_refresh_hp_bar()
 		return
@@ -656,7 +659,7 @@ func update_state() -> void:
 
 func _set_children_alpha(a: float) -> void:
 	for c in get_children():
-		if c is Sprite3D or c is Label3D:
+		if c is SpriteBase3D or c is Label3D:
 			c.modulate.a = a
 	# 状态行是 Node3D 容器，单独联动图标、文字及描边的淡出。
 	if _status_badges != null:
@@ -743,6 +746,8 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		_switch_mount = ""
 	if pose == CharacterSheet.POSE_DOWNED:
 		_fall_index = 0
+		if not _status_effects.is_empty():
+			StatusFx.refresh(self, _status_effects, [], 0.0)
 	if pose != CharacterSheet.POSE_RUN:
 		_run_sample = Vector3.INF
 	if pose == CharacterSheet.POSE_ATTACK:
@@ -927,6 +932,10 @@ func _refresh_pose_texture() -> void:
 			_advance_studio_loop(0.0)
 		else:
 			portrait.flip_h = false
+			if _stage_camera != null and _studio_eight_way and _pose == CharacterSheet.POSE_HURT:
+				# 八向图集的受击原帧朝右。
+				var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
+				portrait.flip_h = CharacterSheet.facing_screen_delta(camera, global_position, facing).x < 0.0
 			_apply_studio_pose_frame()
 		return
 	var visual_facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
@@ -939,8 +948,8 @@ func _refresh_pose_texture() -> void:
 		return
 	if _has_diagonal_atlas:
 		var clip_direction := delta
-		# 横向对峙使用朝镜头的斜向待机，左右仍按原朝向镜像。
-		if _stage_camera != null and _pose == CharacterSheet.POSE_IDLE and absf(delta.y) <= 0.0001:
+		# 横向对峙时待机和受击共用朝镜头的斜向，避免切回侧身帧时反向。
+		if _stage_camera != null and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_HURT] and absf(delta.y) <= 0.0001:
 			clip_direction.y = absf(delta.x)
 		_diagonal_clip = CharacterSheet.diagonal_clip(_pose, clip_direction)
 		if _diagonal_clip.y > 0:

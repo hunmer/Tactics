@@ -193,6 +193,7 @@ func _run() -> void:
 		"背景实例为松林空地场景")
 	_check(bd_visible_during.size() == 1 and bool(bd_visible_during[0]), "演出期间舞台层可见（背景显示）")
 	_check(backdrop_battle._stage_layer.visible == false, "演出结束舞台层恢复隐藏（背景不显示）")
+	await _check_stage_death(backdrop_battle, bd_caster, bd_defender)
 	backdrop_battle.queue_free()
 	await process_frame
 	await process_frame
@@ -364,6 +365,33 @@ func _check_area_picker(battle, caster: Dictionary) -> void:
 	_check(enemies[0].hp < 999 and enemies[1].hp < 999 and enemies[2].hp == 999 and ally.hp == 999, "只命中覆盖区域内敌军")
 	_check(caster.mp == 18 and caster.weaponBag[0].uses == uses - 1 and caster.skillCooldowns.blizzard == 2, "群体技能只消耗一次 MP、冷却及耐久")
 	_check(anim.pixel_player.active_count() == 0 and battle.range_overlay._area_markers.is_empty(), "演出后清理图集与选格")
+
+
+func _check_stage_death(battle, caster: Dictionary, target: Dictionary) -> void:
+	_reset_unit(target, 1)
+	caster.hasActed = false
+	caster.mp = 30
+	caster.skills = [&"fireball"]
+	var sprite: UnitSprite3D = battle._unit_sprites[target.id]
+	var observed := {}
+	battle._result_stage.child_entered_tree.connect(func(node: Node):
+		if node is Sprite3D:
+			observed.down = not battle._stage_layer.visible and sprite.visible and sprite.get_pose() == CharacterSheet.POSE_DOWNED
+			var bottom := INF
+			for vertex in node.generate_triangle_mesh().get_faces():
+				bottom = minf(bottom, vertex.y)
+			observed.anchored = absf(bottom / node.pixel_size + 14.0) < 0.01
+			node.frame_changed.connect(func():
+				if node.frame > 12:
+					observed.played = node.visible and node.global_position.is_equal_approx(sprite.global_position)
+			)
+	)
+	await battle._resolve_skill(caster, [target], &"fireball")
+	_check(observed.get("down", false), "沉浸致死返回地图后先倒地")
+	_check(observed.get("anchored", false), "消散图集脚点距画布底部 14 像素")
+	_check(observed.get("played", false), "消散图集在死亡格推进")
+	_check(not sprite.visible and not sprite.hold_death_visual and not battle.grid.units.has(target.id)
+		and battle._result_stage.death_effects.is_empty(), "消散结束后释放占位和特效")
 
 
 func _check_board_death(battle, caster: Dictionary, target: Dictionary) -> void:

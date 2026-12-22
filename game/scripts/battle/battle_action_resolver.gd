@@ -234,7 +234,7 @@ static func _apply_pincer(
 	# 追击友军面向目标（只转身；不移动、不动 hasActed/hasMoved）。
 	FacingRules.face_toward(partner, target[&"position"])
 	var hp_before := int(target[&"hp"])
-	target[&"hp"] = maxi(0, hp_before - dmg)
+	BuffSystem.deal_direct_damage(target, dmg)
 	var died := int(target[&"hp"]) <= 0
 	var impact: Dictionary = AttackEventBuilder.make_impact(
 			partner, target, true, dmg, hp_before, int(target[&"hp"]))

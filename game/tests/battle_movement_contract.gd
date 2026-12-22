@@ -161,6 +161,7 @@ func _run_b2() -> void:
 	root.add_child(battle)
 	# 开场链（转场/对峙演出）结束后才进入首个玩家回合，固定等待会读到"遭遇战"临时文案。
 	await battle.battle_ready
+	_expect(not battle.renderer.building_fade_enabled, "战斗地图中建筑遮挡单位时保持不透明")
 	await process_frame
 	await process_frame
 	_expect(battle.battle_ui.phase_label.text == "第 1 轮 · 我方行动", "B2 顶部未显示中文当前轮数")
@@ -216,6 +217,8 @@ func _run_b2() -> void:
 	second_enemy.stats.mov = second_mov
 	battle._last_path_update_msec = -100
 	battle._update_hover_path(target)
+	player.skills = [&"powerSurge"]
+	player.mp = 10
 	var target_screen: Vector2 = battle._b2_cell_to_screen(target.x, target.y)
 	battle._on_tile_click_at_screen(target_screen)
 	await create_timer(0.5).timeout
@@ -240,7 +243,9 @@ func _run_b2() -> void:
 		"落点预览清除后敌人闪烁状态必须清空")
 	player.attackRange = original_attack_range
 	# 技能菜单先返回，顶层菜单才撤销移动。
-	var skill_button := battle.battle_ui.menu_container.find_child("BattleActionAttack", true, false) as Button
+	_expect(battle.battle_ui.menu_container.find_child("BattleActionAttack", true, false) == null,
+		"移动后普攻范围内没有敌人时隐藏攻击")
+	var skill_button := battle.battle_ui.menu_container.find_child("BattleActionSkill", true, false) as Button
 	if skill_button != null and not skill_button.disabled:
 		skill_button.pressed.emit()
 	_expect(skill_button != null and not skill_button.disabled and battle.battle_ui.has_open_menu(),
@@ -255,7 +260,7 @@ func _run_b2() -> void:
 	battle._input(cancel)
 	_expect(player.position == target and player.hasMoved and not battle._pending_move_undo.is_empty(),
 		"技能菜单第一次 Esc 应保留移动和撤销记录")
-	_expect(battle.battle_ui.menu_container.find_child("BattleActionAttack", true, false) != null
+	_expect(battle.battle_ui.menu_container.find_child("BattleActionSkill", true, false) != null
 		and not battle.battle_ui.has_action_submenu(), "技能菜单第一次 Esc 应返回行动菜单")
 	_expect(battle.grid.unit_at(target.x, target.y).get(&"id", &"") == player.id
 		and sprite.global_position.is_equal_approx(sprite._b2_cell_world(target)), "返回菜单时应保留网格占位及立绘位置")

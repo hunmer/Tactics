@@ -112,6 +112,8 @@ static func execute(
 	attacker: Dictionary, defender: Dictionary,
 	defender_tile_avoid: int, defender_tile_def: int
 ) -> Dictionary:
+	# 睡眠在受击后解除，本次交锋仍按出手前的反击资格结算。
+	var blocked := BuffSystem.blocks_reaction(defender)
 	var p := preview(attacker, defender, defender_tile_avoid, defender_tile_def)
 	var result := {
 		&"attackerHits": false, &"defenderHits": false,
@@ -135,7 +137,7 @@ static func execute(
 		var base_dmg: int = int(p[&"atkDmg"])
 		var dmg: int = base_dmg * 3 if is_crit and not forced else base_dmg
 		var hp_before := int(defender[&"hp"])
-		defender[&"hp"] = maxi(0, hp_before - dmg)
+		BuffSystem.deal_direct_damage(defender, dmg)
 		result[&"attackerHits"] = true
 		result[&"attackerDamage"] = dmg
 		result[&"isCrit"] = is_crit
@@ -154,11 +156,11 @@ static func execute(
 	# 无反击、无 MISS 演出、不消耗 randf（弓手隔 2 格打近战不再被"隔空反击"）。
 	# 法杖在射程内仍进入本段：defHit=0 永不命中，保留原 randf 消耗（随机流对齐），
 	# 但 else 分支不伪造反击 MISS 演出。
-	if WeaponData.remaining(defender) > 0 and _in_range(attacker, defender):
+	if not blocked and WeaponData.remaining(defender) > 0 and _in_range(attacker, defender):
 		if randf() * 100.0 < int(p[&"defHit"]):
 			var dmg: int = int(p[&"defDmg"])
 			var hp_before := int(attacker[&"hp"])
-			attacker[&"hp"] = maxi(0, hp_before - dmg)
+			BuffSystem.deal_direct_damage(attacker, dmg)
 			result[&"defenderHits"] = true
 			result[&"defenderDamage"] = dmg
 			impacts.append(AttackEventBuilder.make_impact(
@@ -182,7 +184,7 @@ static func execute(
 			result[&"isCrit"] = result[&"isCrit"] or double_crit
 			var dmg: int = int(p[&"atkDmg"])
 			var hp_before := int(defender[&"hp"])
-			defender[&"hp"] = maxi(0, hp_before - dmg)
+			BuffSystem.deal_direct_damage(defender, dmg)
 			result[&"attackerDamage"] = int(result[&"attackerDamage"]) + dmg
 			impacts.append(AttackEventBuilder.make_impact(
 				attacker, defender, true, dmg, hp_before, int(defender[&"hp"]),
@@ -247,7 +249,7 @@ static func _crit_chance(attacker: Dictionary, defender: Dictionary) -> int:
 ## 守方能否反击攻方：非法杖 且 守方自身射程覆盖双方距离。
 ## UI 预览 / autosim 预测 / AI 评分统一走这里，勿再各自拼 `_in_range + staff` 判定。
 static func can_counter(attacker: Dictionary, defender: Dictionary) -> bool:
-	if WeaponData.remaining(defender) <= 0 or WeaponData.unit_weapon(defender)[&"type"] == &"staff":
+	if BuffSystem.blocks_reaction(defender) or WeaponData.remaining(defender) <= 0 or WeaponData.unit_weapon(defender)[&"type"] == &"staff":
 		return false
 	return _in_range(attacker, defender)
 

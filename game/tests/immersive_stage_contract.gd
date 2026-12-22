@@ -781,6 +781,11 @@ func _assert_grove_formation(stage) -> void:
 			var idle_frame := CharacterSheet.diagonal_frame(sprite.unit.characterId, 1)
 			_expect(sprite.portrait.texture == idle_frame and sprite.portrait.flip_h == (side == "enemy"),
 				"横向站位应播放斜向待机帧并面向对手")
+			sprite.set_pose(CharacterSheet.POSE_HURT)
+			sprite._process(0.1)
+			_expect(sprite.portrait.texture == CharacterSheet.diagonal_frame(sprite.unit.characterId, 15)
+				and sprite.portrait.flip_h == (side == "enemy"), "横向受击期间应继续面向对手")
+			sprite.set_pose(CharacterSheet.POSE_IDLE)
 		positions.sort()
 		for index in range(1, positions.size()):
 			_expect(positions[index] - positions[index - 1] >= 1.8 * pixels_per_unit,

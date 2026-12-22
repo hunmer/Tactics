@@ -22,7 +22,7 @@ var block_titles: Array = []
 var _parent: Node2D = null              # marker 挂哪（B1=main.gd；B2=注入 renderer 坐标时=board）
 var _coord_fn := Callable()            # (x, y) -> Vector2 屏幕坐标（B1=main._grid_to_screen；B2=空→IsoCoords.to_screen）
 var _sort_fn := Callable()             # (x, y) -> float sort_y（B1=main._column_sort_y；B2=空→固定 0）
-var _level_fn := Callable()            # (x, y) -> int，高度层（B1/等距方块模式用于范围描边透明度）
+var _level_fn := Callable()            # (x, y) -> float，站立面高度，保留桥面的半层偏移
 var _grid_origin := Vector2i.ZERO      # 内联战场的局部格转世界格
 
 # ---- 内部状态 ----
@@ -134,10 +134,10 @@ func _cell_to_sort_y(x: int, y: int) -> float:
 	return 0.0
 
 
-func _cell_level(x: int, y: int) -> int:
+func _cell_level(x: int, y: int) -> float:
 	if _level_fn.is_valid():
-		return int(_level_fn.call(x, y))
-	return 0
+		return float(_level_fn.call(x, y))
+	return 0.0
 
 
 ## 从当前投影的两条基向量构造格菱形，B1 旋转后仍贴合格子。
@@ -406,7 +406,7 @@ func _range_alpha_for_cell(x: int, y: int, selected_unit: Dictionary) -> float:
 	return clampf(1.0 - lower_penalty - occlusion_penalty, 0.28, 1.0)
 
 
-func _higher_neighbor_count(x: int, y: int, level: int) -> int:
+func _higher_neighbor_count(x: int, y: int, level: float) -> int:
 	var count := 0
 	for dir in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
 		var nx: int = x + dir.x

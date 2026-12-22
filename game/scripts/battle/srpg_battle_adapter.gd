@@ -196,19 +196,23 @@ static func hud_model(
 ## 指令清单（仅文案与可用性；执行由 battle.gd 状态机决定）。
 static func commands_model(
 	unit: Dictionary,
-	_attack_targets: Array,
-	_has_skills: bool,
+	attack_targets: Array,
+	has_skills: bool,
 	has_items: bool,
 	panel_enabled: bool
 ) -> Array:
 	var selected := not unit.is_empty()
-	return [
-		{"id": CMD_ATTACK, "label": "攻击", "icon": "icon_swords.png", "enabled": selected},
+	var commands := [
 		{"id": CMD_ITEM, "label": "随身物品", "icon": "icon_potion.png", "enabled": selected and has_items},
 		{"id": CMD_WAIT, "label": "待机", "icon": "icon_shield.png", "enabled": selected},
 		{"id": CMD_CANCEL, "label": "取消", "icon": "icon_close.png", "enabled": selected},
 		{"id": CMD_PANEL, "label": "情报面板", "icon": "icon_scroll.png", "enabled": panel_enabled},
 	]
+	if selected and not attack_targets.is_empty():
+		commands.push_front({"id": CMD_ATTACK, "label": "攻击", "icon": "icon_swords.png", "enabled": true})
+	elif selected and has_skills:
+		commands.push_front({"id": CMD_SKILL, "label": "战技", "icon": "icon_flame.png", "enabled": true})
+	return commands
 
 
 static func _terrain_model(grid, unit: Dictionary) -> Dictionary:

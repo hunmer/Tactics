@@ -1,8 +1,8 @@
 {
 	"id": "c52a779c-c28a-446f-88bb-568d2b04f0d5",
 	"name": "第一章 · 银泪河东渡口",
-	"revision": 7,
-	"updatedAt": "2026-12-21T17:40:46.516Z",
+	"revision": 8,
+	"updatedAt": "2026-12-21T17:50:55.871Z",
 	"document": {
 		"id": "ch01_silver_tear_ford",
 		"name": "第一章 · 银泪河东渡口",
@@ -236,7 +236,7 @@
 					"ground_width_px": 424,
 					"pivot": {
 						"x": 0.5,
-						"y": 0.64453125
+						"y": 0.6484375
 					},
 					"pivot_space": "frame",
 					"scale": 1,
@@ -246,7 +246,8 @@
 							"DDD"
 						],
 						"reveal_zoom": 4,
-						"hide_zoom": 3.9
+						"hide_zoom": 3.9,
+						"bridge_deck": true
 					}
 				},
 				"source_file": "content/buildings/ch01_stone_arch_bridge/sheet.webp",
@@ -286,7 +287,7 @@
 					"ground_width_px": 448,
 					"pivot": {
 						"x": 0.5,
-						"y": 0.66015625
+						"y": 0.71484375
 					},
 					"pivot_space": "frame",
 					"scale": 1,
@@ -296,7 +297,8 @@
 							"DDDD"
 						],
 						"reveal_zoom": 4,
-						"hide_zoom": 3.9
+						"hide_zoom": 3.9,
+						"bridge_deck": true
 					}
 				},
 				"source_file": "content/buildings/ch01_rope_wooden_causeway/sheet.webp",

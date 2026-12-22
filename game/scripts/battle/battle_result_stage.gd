@@ -26,6 +26,7 @@ var unit_sprites: Dictionary
 var states: Dictionary = {}
 ## unit_id -> 进行中的演出 Tween（新演出先 kill 旧的）。
 var tweens: Dictionary = {}
+var death_effects: Dictionary = {}
 
 
 func setup(p_unit_sprites: Dictionary) -> void:
@@ -40,7 +41,7 @@ func _capture_visual(sprite: UnitSprite3D) -> void:
 	var children: Array[Dictionary] = []
 	# 状态图标与回合数字位于独立子模块内，递归捕获以便跳过/重演恢复透明度。
 	for child in sprite.find_children("*", "", true, false):
-		if child is Sprite3D or child is Label3D:
+		if child is SpriteBase3D or child is Label3D:
 			children.append({"node": child, "modulate": child.modulate})
 	var state := {
 		"sprite": sprite,
@@ -119,8 +120,64 @@ func play_death_fade(unit_id: StringName, us: UnitSprite3D) -> void:
 	)
 
 
+## 舞台回到战棋后，在死亡格播放一次世界空间图集，镜头移动时仍贴住地面。
+func disintegrate(us: UnitSprite3D, atlas: Dictionary, speed: float) -> void:
+	var id := StringName(us.unit.id)
+	var tw := create_tween().set_speed_scale(maxf(0.1, speed))
+	_track_tween(id, tw)
+	us.hold_death_visual = true
+	us.set_pose(CharacterSheet.POSE_DOWNED)
+	us.visible = true
+	if us.is_riding():
+		us.tween_mount_fall(tw)
+	else:
+		tw.tween_interval(7.0 / 24.0)
+
+	var fx := Sprite3D.new()
+	fx.name = "DeathDisintegrate"
+	fx.texture = atlas.texture
+	fx.hframes = atlas.columns
+	fx.vframes = ceili(float(atlas.frame_count) / atlas.columns)
+	fx.centered = false
+	# Sprite3D 的局部原点在左下，图集 pivot 从左上计量。
+	fx.offset = Vector2(-atlas.pivot.x, atlas.pivot.y - atlas.frame_height)
+	fx.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	fx.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	fx.pixel_size = CharacterSheet.pixel_size() * us.scale.y
+	fx.visible = false
+	add_child(fx)
+	fx.global_position = us.global_position
+	death_effects[id] = fx
+	var duration: float = float(atlas.frame_count) / atlas.fps
+	tw.tween_callback(fx.show)
+	tw.tween_method(func(t: float):
+		fx.frame = mini(int(t * atlas.fps), atlas.frame_count - 1)
+	, 0.0, duration, duration)
+	# 源效果在 0.32 秒开始绘制发光轮廓，此时交接立绘。
+	tw.parallel().tween_method(us.fade_alpha, 1.0, 0.0, 0.07).set_delay(0.25)
+	tw.parallel().tween_callback(us.hide).set_delay(0.32)
+	tw.tween_callback(_finish_disintegration.bind(id))
+
+
+func _finish_disintegration(id: StringName) -> void:
+	var us: UnitSprite3D = unit_sprites.get(id)
+	if is_instance_valid(us):
+		us.hold_death_visual = false
+		us.visible = false
+	death_effects[id].queue_free()
+	death_effects.erase(id)
+	tweens.erase(id)
+
+
+func skip_disintegration() -> void:
+	for id in death_effects.keys():
+		tweens[id].kill()
+		_finish_disintegration(id)
+
+
 ## 跳过/退出只结束显示时间轴；恢复姿态与透明度，绝不写 HP、isDead 或逻辑格。
 func restore() -> void:
+	skip_disintegration()
 	for raw_tween in tweens.values():
 		var tween := raw_tween as Tween
 		if tween != null and tween.is_valid():
