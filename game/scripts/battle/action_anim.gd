@@ -176,7 +176,7 @@ func prepare_event(event: Dictionary, anim_speed: float = 1.0, skipped: bool = f
 ## 单次出手循环（windup→step→strike→hit→return），作用于 strike_event 的
 ## attacker_id / primary_target / impacts；结束不自动收尾，由调用方决定
 ## 继续下一次出手或 finish_event（快照恢复以 prepare_event 捕获值为准）。
-func run_strike(strike_event: Dictionary) -> void:
+func run_strike(strike_event: Dictionary, approach_target := false) -> void:
 	var attacker_id := StringName(strike_event.get(&"attacker_id", &""))
 	var target_id := AttackEventScript.primary_target_id(strike_event)
 	var attacker := _sprite(attacker_id)
@@ -204,8 +204,17 @@ func run_strike(strike_event: Dictionary) -> void:
 		var destination: Vector3 = strike_event.get(&"area_world", target.global_position)
 		var direction := destination - start
 		direction.y = 0.0
+		var distance := direction.length()
 		direction = direction.normalized()
-		if mounted:
+		if approach_target:
+			var travel := maxf(0.0, distance - IsoProjection.GRID_STEP)
+			if travel > 0.0:
+				var seconds := clampf(travel / (IsoProjection.GRID_STEP * 16.0), STEP_NORMAL, 0.8)
+				attacker.set_pose(CharacterSheet.POSE_RUN, direction)
+				await _main_property(attacker, "global_position", start + direction * travel, seconds)
+			else:
+				attacker.set_pose(CharacterSheet.POSE_IDLE, direction)
+		elif mounted:
 			attacker.set_pose(CharacterSheet.POSE_IDLE, direction)
 			await _wait(STEP_SKILL if skill else STEP_NORMAL)
 		else:
@@ -246,7 +255,7 @@ func run_strike(strike_event: Dictionary) -> void:
 
 	phase_started.emit(PHASE_RETURN, strike_event)
 	_camera_restore(RETURN_SKILL if skill else RETURN_NORMAL)
-	if attacker != null and not mounted:
+	if attacker != null and (not mounted or approach_target):
 		var start: Vector3 = _visual_states[attacker_id][&"position"]
 		var start_scale: Vector3 = _visual_states[attacker_id][&"scale"]
 		var tween := _new_main_tween()

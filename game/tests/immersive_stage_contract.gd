@@ -316,8 +316,38 @@ func _assert_sequenced(watcher: StageWatcher, label: String) -> Dictionary:
 ## ————— 主流程 —————
 
 
+func _test_approach() -> void:
+	var stage = load("res://scenes/ImmersiveStage.tscn").instantiate()
+	root.add_child(stage)
+	stage._ensure_nodes()
+	var strikes := []
+	var units := _fixture_units()
+	for unit in units.values():
+		unit.classId = &"swordsman"
+		unit.characterId = &"hero"
+		unit.stats = {&"hp": unit.hp}
+	stage._anim.phase_started.connect(func(phase, event):
+		if phase != &"strike":
+			return
+		var actor = stage._sprites[event.attacker_id]
+		var target = stage._sprites[event.primary_target_id]
+		strikes.append(event.anim)
+		_expect(actor.get_pose() == &"attack", "出手时应进入攻击姿态")
+		if event.anim == &"slash":
+			_expect(is_equal_approx(actor.global_position.distance_to(target.global_position),
+				IsoProjection.GRID_STEP), "近战应先跑至目标前一格再出手")
+		else:
+			var slot := IsoProjection.grid_to_world(actor.unit.position)
+			_expect(is_equal_approx(actor.global_position.distance_to(slot),
+				IsoProjection.GRID_STEP * 0.5), "弓箭反击应保留半格踏步"))
+	await stage.present_units(_fixture_event(), units, 4.0)
+	_expect(strikes == [&"slash", &"projectile:arrow", &"slash"], "应覆盖近战、远程反击和近战追击")
+	stage.queue_free()
+
+
 func _run() -> void:
 	_test_layout()
+	await _test_approach()
 	await _run_forest_preview()
 	await _run_framing()
 	var settings: Node = root.get_node("Settings")

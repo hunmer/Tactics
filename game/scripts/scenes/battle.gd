@@ -650,7 +650,7 @@ func _configure_action_modules() -> void:
 	if _standalone_debug:
 		battle_ui.immersive_toggle.set_pressed_no_signal(true)
 	battle_ui.immersive_presentation_changed.connect(_immersive_stage.set_enabled)
-	_immersive_stage.strike_scheduled.connect(_sfx.play_strike)
+	_immersive_stage.strike_audio.connect(_sfx.play_strike)
 	_immersive_stage.impact_presented.connect(_sfx.play_impact)
 	_immersive_stage.presentation_started.connect(_on_immersive_stage_started)
 	_immersive_stage.presentation_finished.connect(_on_immersive_stage_finished)

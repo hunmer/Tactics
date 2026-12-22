@@ -25,9 +25,10 @@ var _fx_waiting := false
 
 signal presentation_started(event: Dictionary)
 signal presentation_finished(event: Dictionary, skipped: bool)
-## 每次出手循环开始前发出（pseudo_event.anim 已按实际 source 武器解析），
-## 宿主接 BattleSfx.play_strike；impact_presented 宿主接 BattleSfx.play_impact。
+## 每次出手循环开始前发出（pseudo_event.anim 已按实际 source 武器解析）。
 signal strike_scheduled(pseudo_event: Dictionary)
+## 近战到位后才播放挥击音效。
+signal strike_audio(pseudo_event: Dictionary)
 signal impact_presented(impact: Dictionary)
 
 ## 预览专属收场前等待（可选回调）：设为非空时，present_units 在退出转场
@@ -214,7 +215,10 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 					pseudo[&"weapon_audio"] = true
 			strike_scheduled.emit(pseudo)
 			_announce_label(pseudo)
-			await _anim.run_strike(pseudo)
+			var melee := ActionAnimScript.template_for(pseudo) == &"slash"
+			if not melee:
+				strike_audio.emit(pseudo)
+			await _anim.run_strike(pseudo, melee)
 			_current_impact_index = -1
 			if not is_inside_tree():
 				_teardown()
@@ -373,6 +377,9 @@ func _ensure_nodes() -> void:
 	_anim.name = "StageActionAnim"
 	add_child(_anim)
 	_anim.setup(_sprites, _camera, Callable(self, "_on_float_text"))
+	_anim.phase_started.connect(func(phase, strike):
+		if phase == ActionAnimScript.PHASE_STRIKE and ActionAnimScript.template_for(strike) == &"slash":
+			strike_audio.emit(strike))
 	_anim.impact_presented.connect(_on_impact_presented)
 	_fx = BattleFxScript.new()
 	_fx.name = "StageBattleFx"
