@@ -2,6 +2,15 @@
 
 > 本文件记录 `CLAUDE.md` 索引本身的生成 / 更新，**不是产品 Changelog**。仅保留最近 5 条（倒序）。
 
+## 2026-12-22（第八轮增量：环境演出/换装/骑乘/世界地图/数值平衡，126 契约口径）
+
+- **触发**：`/init-project` 增量扫描。自 12-15 基线以来 git 从 3 commits 重写后增至 **130 commits**（HEAD `5c778bf`，工作区干净，旧未提交语音改动已收尾入库）。
+- **架构新增**：①**战场环境演出**（`iso/battle_sky` 云鸟/`battle_weather_audio` 天气音效/`river_course·falls·reflections` 河流三件套/`map_animal` 装饰动物——只共享占格表、不注册战斗单位、不消耗战斗随机数；+battle_falls/puddles/footprint/roof/roof_fade/building_model 六 shader）；②**换装系统**（`characters/outfit_frames.gd` 插件图层按需合成 + `data/outfit_frames.json` 18 职业 338 帧；**外观键只用于渲染**，角色身份仍用于语音/立绘；网页端 OutfitTab 编辑；导入链 import_outfits/import_workshop_outfits/job_outfits）；③**素体 sprite 流水线**（`skills/` 真身目录 character-sprite-actions + 多骨架 mannequin 64px_chibi_f/2h、256px_hd_chibi；`gen/`（gitignored）生成素材输出）；④**骑乘系统**（`characters/riding_frames.gd` + `data/riding_frames.json`：与工坊共用 128px 图集坐标、每方向三行=坐骑/前景/远腿遮罩；**上下坐骑是战棋行动**，同步地形范围与回退状态；骑乘外观在整备/城镇/战斗三处一致）；⑤**职业进化树**（战前六高级兵种分支预览与晋升，武器熟练度解锁五条转职路线）；⑥**世界地图**（`campaign/campaign_world_map.gd` + `scenes/world_map(+_travel).gd` + `WorldMap.tscn`；只解析坐标与关卡引用，**解锁状态由当前战役提供**；shared/worldMap.mjs 坐标归一化 0..1 校验 + 网页端 WorldMapEditor）；⑦**数值平衡工作台**（server/balance.mjs 与 professions.json validateProfessions 联动 + features/balance 三 tsx）；⑧**参数化建筑模型**（`iso/building_models(+_view).gd` 3D 模型挂地形根下自行投影、四向图回退恢复地基代理；game-archive/scripts 配方 export-amber/export-village/export-house/fit-cedar + BuildingSample.tscn 样板间 + bake_building_relief.mjs）；⑨沉浸近战跑至目标前挥击（12-22）。
+- **测试口径**：manifest **118→126 契约 + 5 探针**（+10：amber_walk/village_walk/cedar_pilot/bridge_deck/building_models/map_animal/minimap_preview/official_tree_wind/battle_mount/riding_frames）。**本轮零代码改动，未复测全量**（最近基线仍为 2026-12-15 pass 105/fail 10/env-skip 3，台账见 testing-and-quality.md）。
+- **feature_map**：**14 大类 / 83 功能节点（+6）/ 923 代码文件 = 100% 覆盖**（check 全过，HTML 641430 字节）。新节点：campaign.worldmap / characters.outfit / battle.mount / battle.env / buildings.model / editor.balance；battle.fx +unit_status_fx；ui.srpg tests +minimap_preview；agent_skills 重构（-octopath、+battle_skill_fx/cast_outfit_pipeline/outfit_atlas_transfer/character_sprite_actions/sprite_to_mannequin，22 节点）。
+- **文档更新 11 件**：CLAUDE.md + claude/ 全部定点——overview/module-responsibilities/entrypoints/public-interfaces/data-model/dependencies-and-config/testing-and-quality/file-map/faq/changelog 本条。
+- **环境事实**：scripts 204 .gd（scenes 32→35、iso 20→29、campaign 8→9、characters 2→4、ui_gallery 6→9）；scenes 21 .tscn（+WorldMap/BuildingSample）；shaders 28+2inc（battle_* 13→19）；shared 14→15 模块（+worldMap）；server 54→55（+balance）；features 268→275（+balance/WorldMapEditor/OutfitTab/animals/amberTown）；data +outfit_frames/riding_frames.json；story 22→21 篇 md + 9 资源子目录；handoff 15→21 篇；新根目录 `roadmap/`（16 篇功能路线图）、`skills/`（真身）、`gen/`（gitignored）、`.libtv/`；`.agents/skills/` 18→22（character-sprite-actions/sprite-to-mannequin 为 stub，后者 broken）。
+
 ## 2026-12-15（第七轮全量：章回剧情/小镇/热重载/内容 SDK/语音，118 契约基线）
 
 - **触发**：`/init-project` 增量扫描。**git 历史已重写**：仅存 3 commits（e2ee995 init / 3fd1e03 skill_icons webp 404 / 83da3cc 素材列表预览，HEAD caff832，全为 12-15）；旧 4300c4a4 基线不复存在，本轮按工作区现状全量重扫。
@@ -43,11 +52,3 @@
 - **report.md 重写**：四组自检实测——观察项 battle.gd 2186/116 函数（回涨）、campaign_session 973/38；复用计数刷新（ui_factory 38 文件、resolver 10 文件、BuildingLayout 10 文件）；新列 BattleThreatData/BattleActionHistory 为"可复用未消费"；复用守则 6 条。
 - **文档更新 13 件**：overview/entrypoints/module-responsibilities/file-map 全文重写（新数据流 C=Campaign 主链、场景表 16 tscn、scripts 791 .gd 实测地图）；data-model（+冒险档案模型/facing/buildings 层/九键）、public-interfaces（+CampaignSession 接口表/建筑素材契约/图标 ID 契约/信号表）、dependencies-and-config（+campaign.json/shop.json/battlefields 8/buildings）、testing-and-quality（103 分类表+基线行）、conventions（+冒险磁盘安全约定+建筑/图标契约）、faq（+Q27-Q29）、CLAUDE.md。
 - **环境事实**：本机 Godot 4.7.1（跨机 E:\Tactics 同步开发）；docs/campaign_loop.md 与 docs/building_assets.md 为两新子系统权威文档。
-
-## 2026-11-17（known-fail 清零轮：五项全部修复，基线 75/80 全绿）
-
-- **触发**：用户指令「按照优先度和收益，继续派发给团队任务」；按 收益÷风险 排序选定修 5 个 known-fail（基线干净+可能藏真 bug）优先于纯结构拆分，4 成员文件域互斥并行，先定性再修、禁为绿而绿。
-- **定性结论（全部实测取证）**：① `isometric_view`＝HUD 侧栏预留列（reserved 56/360px）把光轴平移到舞台中心，原契约"焦点=窗口中心"取样假设失效——探针实证投影/拾取数学无回归，契约改在 `unproject(焦点)` 实际渲染位取样并**新增**"焦点渲染在舞台中心 <0.25px"断言（强化）；② `battle_action_chain`＝飘字断言陈旧（pixelfx 接管后伤害=damage-number+health-bar-hit 两节点），helper 改 `_expected_float_node_count`；③ `battle_presentation_hooks`＝音效断言按素材优先设计改 either-or + 未映射 cue 探针守护程序化回退 + 密闭性修复（本机 `user://settings.cfg` 的 immersive 开关泄入 headless，`_pin/_restore` 固定），**附带修 `game_sfx.gd:84` Nil→Array 类型化赋值真 bug**；④ `map_editor_ui`＝6 项全部断言过时，按实现重锚（侧栏 ≥320 且=combined_minimum_size、单块 0..z 共 7 块、先关弹窗再断隐藏、历史断言前 `_seal_pending()`）；⑤ `user_asset_editor`＝`925fe0c` 吸管功能引入的**真行为回归**——`active_tool` PAINT 前置检查短路素材选中→`Tool.ASSET` 分支（植物素材完全无法放置）、`clear_asset_selection` 不回退前景槽；修复保留吸管特性。
-- **验收**：全量 **pass 75 / fail 0 / env-skip 5**（80 契约），manifest 五条 `known_status` 摘除、evidence 记录依据；runner 27 单测绿（known-fail 夹具测试改为无夹具 skip）。
-- **Lead 集成修复**：并行成员改同一 manifest 后写互踩（只剩 battle 两条幸存）——Lead 补齐另三条并验证；教训：共享 JSON 文件的并行编辑必须串行或由 Lead 统一收口。
-- 同步：CLAUDE.md、docs/test_automation.md §4、claude/testing-and-quality.md（台账+风险节）、docs/roadmap.md（P0-3 ✅）。

@@ -22,6 +22,7 @@
 - **CampaignSession 状态**：金币/公共库存/固定队伍 roster/关卡进度（completed_levels 驱动线性解锁与限购周期）/难度选择。
 - **出征-结算协议**（docs/campaign_loop.md 权威）：prepare_battle 落盘「出征前快照 + attempt 标记」→ `settle_battle(token)` 单令牌幂等 → 胜利 receipt（首通/重复奖励 + loot_table 掉落 + `level_ups` 升级差分）。掉落独立 RNG（种子 = 战场 id + 出征令牌），不触战斗随机流。
 - **难度**（campaign_difficulty.gd + data/campaign_difficulties.json）：`default / presets / axes / levels / options` 五段结构，按关卡覆盖预设。
+- **世界地图**（2026-12-21）：campaign_world_map 只解析坐标（worldMap schema 归一化 0..1）与关卡引用；**解锁状态由当前战役提供**（不在地图数据里冗余）；WorldMap.tscn + world_map_travel 处理旅行。
 - **存档隔离**：`user://campaign_saves/`（多档案，profile_codec/store）与旧 `user://battle_saves/`（battle_save_codec/store，行动边界快照）完全隔离；campaign 出征 save_identity 留空不写旧档。
 
 ## Studio 数据模型（scripts/studio/）
@@ -40,7 +41,8 @@
 - **档案（project）**：UUID 隔离，同名可并存；数据库 = 单个 `projects.json`（STUDIO_DATABASE 可覆盖路径）。
 - **地图草稿/关卡**：`projects/<projectId>/maps|levels/`（STUDIO_MAPS_ROOT 可覆盖共同根）；URL 即路由（project/map/view 参数，浏览器前进后退导航）；版本冲突可重载服务器版或另存新草稿。
 - **媒体库/资源树/发布**：releases.mjs 不可变 manifest + blob；media-library / resource-tree / trash（回收站）/ generations。
-- **共享 schema**（shared/*.mjs，14 模块）：battlefield / block_layout / dialogue / stages / storyGraph / terrainColors / aiBatch / paging / battle_skill / skill_area / weapon / pixel_effect / footprint / skill_icons，全部带 .d.mts 与 .test.mjs。
+- **共享 schema**（shared/*.mjs，15 模块）：battlefield / block_layout / dialogue / stages / storyGraph / terrainColors / aiBatch / paging / battle_skill / skill_area / weapon / pixel_effect / footprint / skill_icons / **worldMap**（世界地图：坐标归一化 0..1、关卡引用；网页端 WorldMapEditor 编辑、游戏侧 campaign_world_map 消费），全部带 .d.mts 与 .test.mjs。
+- **数值平衡**（server/balance.mjs + features/balance 工作台）：balance.json 多系统数值文档，与 professions.json validateProfessions 联动校验。
 - **内容发布协议**：content_publish（content_keys + content_routes + `cli/content-publish`）——release 之外的内容分发通道。
 - **插件**：`plugin.json`（apiVersion:1/id/label/entry）+ iframe 隔离 + projectId 参数；公共目录 `plugins/<id>/`；`srpg-map` 为内置战旗地图编辑器。
 
@@ -52,5 +54,9 @@
 - **pixelfx 命中特效**（2026-12-15）：game-archive `tools/pixelfx-*` 烘焙图集（shared/pixel_effect schema）→ Godot pixel_effect_library 读取 → battle/pixel_fx_player 播放（skill/effect 两类）；cues 与技能时间轴对齐（`docs/lumina_effects.md`）。
 - **角色语音**（接入中）：`assets/audio/voice/voice_registry.json`（seed-audio-1.5 日语，16 情绪槽位）+ battle_sfx 双轨 `_action_voice`/`_reaction_voice`（selection/understand、strike/critical、impact/death/dodge/hurt）；`.ogg` 音频文件尚未全部落盘。
 - **武器贴装**：iso/weapon_visual 像素空间装备覆盖层（不动战斗数值/源图集/法线贴图）。
-- **风场**：iso/battle_environment 一战一场（BattleStage 参数化舞台 + 14 个 battle_*.gdshader 环境特效）。
+- **风场**：iso/battle_environment 一战一场（BattleStage 参数化舞台 + battle_*.gdshader 环境特效）。
+- **骑乘**（2026-12-21）：`data/riding_frames.json` 帧表（与 game-archive 工坊共用 128px 图集坐标；每个方向连续三行 = 坐骑/前景遮罩/远腿遮罩）；riding_frames.gd 按 (unit, direction, frame) 取图集行；上下坐骑是**战棋行动**（同步地形范围与回退状态），骑乘外观在整备/城镇/战斗三处一致。
+- **换装**（2026-12）：`data/outfit_frames.json`（18 职业 338 帧）；outfit_frames.gd 插件图层按需合成单帧；**外观键只用于渲染**，角色身份（语音/立绘）仍按 unit 身份取值；网页端 OutfitTab 编辑图层，`tools/import_outfits.py`/`import_workshop_outfits.py`/`job_outfits.py` 导入。
+- **战场环境演出**（2026-12-15 晚）：battle_sky（云影鸟群，以战场 XZ 为坐标，相机只改变看到的天空）/ battle_weather_audio（天气音效）/ river_course·falls·reflections（河流三件套；每次生成水面计算一次 RG 通道：R=流向 G=视觉深度 B=顶面序号+1 陆地为零）/ map_animal（装饰动物只共享占格表，不注册战斗单位、不消耗战斗随机数）。
+- **参数化建筑模型**（2026-12-15 起）：building_models/building_model_view（3D 模型挂地形根下自行投影；四向图回退时恢复地基代理）；结构配方在 game-archive/scripts（export-amber 暖石阶镇 / export-village 松风村 / export-house / fit-cedar 雪松校准）；`tools/bake_building_relief.mjs` 烘焙 relief。
 - **旧世界引擎模型（CellContext/群落/确定性生态 RNG）已随世界子系统删除**——历史契约见 git 历史与 docs/testing_baseline 存档；现存 `scripts/world/terrain_material_parser(_registry).gd` 仅供 studio 地形导出链路使用。

@@ -6,7 +6,7 @@
 
 | 层 | 命令 | 说明 |
 | --- | --- | --- |
-| 契约统一 runner（默认） | `python tools/run_contracts.py [--test NAME…|--group G|--changed|--all] [--jobs 1-4] [--godot 路径]` | manifest `game/tests/contract_manifest.json`：**118 契约 + 5 探针**；五状态 pass/fail/timeout/environment-skip/executor-error；`--run-env-skip` 强制跑 env-skip 项。Windows 需显式 `--godot "D:/Godot/Godot_v4.7.2-stable_win64_console.exe"`（runner 默认走 macOS 路径） |
+| 契约统一 runner（默认） | `python tools/run_contracts.py [--test NAME…|--group G|--changed|--all] [--jobs 1-4] [--godot 路径]` | manifest `game/tests/contract_manifest.json`：**126 契约 + 5 探针**（2026-12-22 起，+10：amber_walk/village_walk/cedar_pilot/bridge_deck/building_models/map_animal/minimap_preview/official_tree_wind/battle_mount/riding_frames）；五状态 pass/fail/timeout/environment-skip/executor-error；`--run-env-skip` 强制跑 env-skip 项。Windows 需显式 `--godot "D:/Godot/Godot_v4.7.2-stable_win64_console.exe"`（runner 默认走 macOS 路径） |
 | 单契约（legacy 直跑） | `godot --headless --path game --script res://tests/<name>_contract.gd` | SceneTree 型，跑完即退 |
 | 战斗 CLI | `godot --headless --path game --script res://tools/battle_cli.gd -- --scenario-json '<inline>'` | 退出码 0–4 |
 | 批量模拟 | `godot --headless --path game --script res://tools/run_simulations.gd` | addons/godot_autosim 框架（`docs/battle_automation.md`） |
@@ -19,6 +19,7 @@
 
 | 日期 | 环境 | HEAD | 口径 | 结果 | 日志 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-22 | Windows 4.7.2 | `5c778bf` | 126 契约（文档增量扫描轮，**未复测全量**；10 新契约已入 manifest） | 待下一轮复测建立新基线 | — |
 | 2026-12-15 | Windows 4.7.2 | `caff832` + 未提交角色语音改动（battle_sfx/battle.gd/immersive 契约） | 118 契约 | **pass 105 / fail 10 / env-skip 3** | `%TEMP%/contract_run_mn6p8w3d` |
 | 2026-12-12 | Windows 4.7.2 | `4300c4a4` + 未提交 torchBrush 改动 | 83 契约 | pass 76 / fail 3 / env-skip 4 | `.tmp/init_baseline_2026-12-12/` |
 | 2026-11-19 | macOS 4.7.1 | `e3df43b` | 旧 110 契约 | pass 105 / fail 0 / env-skip 5 | `.tmp/init_baseline_2026-11-19/` |
@@ -54,8 +55,8 @@ env-skip 3 项：`immersive_battle_camera` / `sunlight_3d_gl` / `user_asset_sour
 
 ## 质量风险与观察项
 
-- **battle.gd 2806 行**、campaign_session.gd 1678 行：连续增长（battle.gd 已拆出 `battle/*_flow.gd` 四流），拆分建议见 `claude/report.md`。
-- **跨端 schema 一致性**：game-archive/shared/*.mjs（14 模块）与 Godot battlefield_loader 是同一契约的两端实现，改字段必须两边同步改。
-- 契约 110→83→118：旧世界/编辑器契约随子系统删除清理，2026-12 后随 SDK/live/剧情/小镇/pixelfx/技能扩容大量新增；manifest 与盘上 118 个 *_contract.gd 的对应关系以 `contract_manifest.json` 为准。
+- **battle.gd 2969 行**、campaign_session.gd 1770 行：连续增长（battle.gd 已拆出 `battle/*_flow.gd` 四流），拆分建议见 `claude/report.md`。
+- **跨端 schema 一致性**：game-archive/shared/*.mjs（15 模块）与 Godot battlefield_loader 是同一契约的两端实现，改字段必须两边同步改。
+- 契约 110→83→118→126：旧世界/编辑器契约随子系统删除清理，2026-12 后随 SDK/live/剧情/小镇/pixelfx/技能扩容/环境演出/骑乘/建筑模型大量新增；manifest 与盘上 126 个 *_contract.gd 的对应关系以 `contract_manifest.json` 为准。新契约覆盖：暖石阶镇/松风村实图巡检（amber_walk/village_walk）、ch03 雪松（cedar_pilot）、桥面（bridge_deck）、参数化建筑模型（building_models）、装饰动物（map_animal）、小地图预览（minimap_preview）、树风（official_tree_wind）、骑乘（battle_mount/riding_frames）。
 - 10 个 fail（上表）多疑与未提交角色语音改动、node 驱动环境（studio 服务/夹具未起）相关；提交语音系统前应复核 battle_* / pixel_fx_orientation 组。
 - 拆分护栏沿用：terrain_generation SHA-256 零漂移类快照测试（存档在 docs/plans/split_report_*.md）。

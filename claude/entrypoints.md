@@ -12,7 +12,7 @@
 
 F5 直跳最近场景；`scripts/scenes/startup_config.gd` 消费。带参运行：`scripts/core/cmd_args.gd` 解析 `--key / --key=value / --no-key`（如 `--battlefield <file>` 显式进某战场、重置战旗档案）。
 
-## 场景表（scenes/ 19 个 .tscn）
+## 场景表（scenes/ 21 个 .tscn）
 
 | 场景 | 脚本 | 用途 |
 | --- | --- | --- |
@@ -22,6 +22,8 @@ F5 直跳最近场景；`scripts/scenes/startup_config.gd` 消费。带参运行
 | Title.tscn | title.gd | 标题界面（背景/音乐经 seed_content_resolver） |
 | Battle.tscn | battle.gd | 战棋 B2（无参单挑示例 + 沉浸演出，可切演出背景） |
 | BattleStage.tscn | battle/battle_stage_scene.gd | **群系参数化演出舞台**（2026-12-14 起单一场景，替代旧 5 个分群系场景） |
+| WorldMap.tscn | scenes/world_map.gd(+_travel) | **世界地图**（2026-12-21）：campaign_world_map 解析坐标与关卡引用，world_map_travel 处理旅行/解锁（解锁状态由当前战役提供） |
+| BuildingSample.tscn | scenes/building_sample.gd | **参数化建筑样板间**：BuildingSample 3D 模型挂地形根下自行投影，四向图回退恢复地基代理 |
 | StudioProjects.tscn | studio_projects.gd(+_view) | 工作室项目：下载 / 本地同步 / 离线安装记录 / 战斗转场 |
 | CharacterCompendium.tscn | character_compendium.gd | 角色图鉴：立绘/职业路线/精灵图动作/语音（extends SrpgView） |
 | ImmersiveStage.tscn / ImmersiveStagePreview.tscn | battle/immersive_stage.gd 等 | 沉浸舞台与预览 |
@@ -31,7 +33,7 @@ F5 直跳最近场景；`scripts/scenes/startup_config.gd` 消费。带参运行
 | StoryFlowPreview.tscn | story_flow_preview.gd | 章回剧情幕流程预览（四类钩子触发） |
 | LightingTest.tscn / Isometric3DTest.tscn | lighting_test.gd 等 | 光照/等距 3D 测试台 |
 | LoadingScreen.tscn | — | autoload 加载屏 |
-| UIComponentGallery.tscn | ui_component_gallery.gd | UI 组件画廊 |
+| UIComponentGallery.tscn | ui_component_gallery.gd + `scripts/ui_gallery/` 9 页拆分 | UI 组件画廊 |
 
 > 已删除：旧 5 群系 `*BattleStage.tscn`（AncientGrove/BroadleafPath/FlowerMeadow/Forest/PineClearing，2026-12-14 并入 BattleStage.tscn）。另有演示场景 `scenes/LuminaGlade.tscn`（pixelfx 命中特效演示，非场景表主链）。
 

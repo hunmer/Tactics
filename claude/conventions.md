@@ -50,13 +50,13 @@ godot --path game -- --battlefield=<id> --reset-battle
   状态 `pass/fail/timeout/environment-skip/executor-error`，手册见 `docs/test_automation.md` §3）；
   legacy 单契约命令 `godot --headless --path game --script res://tests/x_contract.gd` 仍保留。
   测试形态：
-  1. `tests/*_contract.gd`（**118 契约默认跑 + 5 探针不默认**，manifest 见 `game/tests/contract_manifest.json`）：`extends SceneTree`，在 `_initialize` → `call_deferred("_run")` 中跑断言，失败用 `push_error` + `quit(1)`。**地形生成测试用固化的 SHA-256 快照检测回归**（改了确定性会挂）。
+  1. `tests/*_contract.gd`（**126 契约默认跑 + 5 探针不默认**，manifest 见 `game/tests/contract_manifest.json`）：`extends SceneTree`，在 `_initialize` → `call_deferred("_run")` 中跑断言，失败用 `push_error` + `quit(1)`。**地形生成测试用固化的 SHA-256 快照检测回归**（改了确定性会挂）。
   2. `scripts/tests/*.gd`：`extends Node`，`_ready` 里自跑 `_ok/_pass/_fail/_print_summary`（仿 `debug_test.gd` 框架）。
   3. 探针（`flat_rotation_probe` / `mesh_draw_probe` 等，manifest 收录但不默认跑）。
   4. Node `--test`（素材清单生成器 7 项 `tools/build_blocks_manifest.test.mjs` + 职业切片工具 6 项 `tools/slice_profession_sheets.test.py`）。
   5. UI 组件库 headless 契约 `tests/ui_contract.gd` + `ui_components_contract.gd`（1400+ checks；`ui_contract` 还静态扫描业务脚本禁直建控件）。
   6. gdtest 持久 worker 试点（`tests/gdtest/` 3 文件 8 test，`--backend gdtest` 可选后端）与批量模拟（`tools/run_simulations.gd`）。
-- 已知状态（台账，历史不改写，全表见 `testing-and-quality.md`）：**2026-12-15 Windows 全量基线 pass 105 / fail 10 / env-skip 3**（HEAD `caff832`+未提交角色语音改动，Godot 4.7.2；fail 项与摘要见 `testing-and-quality.md`；Windows 跑 runner 需显式 `--godot`）；2026-12-12 Windows pass 76 / fail 3 / env-skip 4（HEAD `4300c4a4`）；2026-11-19 macOS pass 105 / fail 0 / env-skip 5（HEAD `e3df43b`，口径为旧 manifest 110 契约）。manifest 现收录 118 契约 + 5 探针（SDK/live/剧情/小镇/pixelfx/技能扩容新契约大量入册）。
+- 已知状态（台账，历史不改写，全表见 `testing-and-quality.md`）：**2026-12-15 Windows 全量基线 pass 105 / fail 10 / env-skip 3**（HEAD `caff832`+未提交角色语音改动，Godot 4.7.2；fail 项与摘要见 `testing-and-quality.md`；Windows 跑 runner 需显式 `--godot`）；2026-12-12 Windows pass 76 / fail 3 / env-skip 4（HEAD `4300c4a4`）；2026-11-19 macOS pass 105 / fail 0 / env-skip 5（HEAD `e3df43b`，口径为旧 manifest 110 契约）。manifest 现收录 126 契约 + 5 探针（SDK/live/剧情/小镇/pixelfx/技能扩容/环境演出/骑乘/建筑模型新契约大量入册）。
 - **只跑改动相关测试，不盲目跑全量**（AGENTS.md）：先 `python3 tools/run_contracts.py --changed --dry-run` 预览；映射不到回退全选时检查原因，改用明确的 `--test` / `--group` 缩小范围。首跑 headless 含资源导入，耗时偏长属正常（runner 默认先 `--import` 预热）。
 - **验证优先级（代码优先）**：能由单元 / 契约 / headless / CLI / 自动模拟测试覆盖时，先跑相关代码测试；其次通过函数或 API 驱动流程并自动断言；只有真实输入、焦点、命中区域或视觉表现无法由前两者覆盖时，才进行必要的游戏内交互验证。运行态诊断才走 Godot MCP；截图是可选且需用户明确要求或同意的视觉手段。测试范围限于改动相关项，勿盲目全量运行。
 

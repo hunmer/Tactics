@@ -1,14 +1,14 @@
 # 代码自检报告
 
-> 2026-12-15 实测更新（HEAD `caff832`，Windows；行数实测，函数数未重测）。行数/复用计数为当日 grep 实测口径（`scripts/`+`ui/`，--include='*.gd'）。
+> 2026-12-22 增量更新（HEAD `5c778bf`；行数/文件数实测刷新，**函数数与复用计数仍为 2026-12-15 grep 口径**〔`scripts/`+`ui/`，--include='*.gd'〕，未重测）。
 
 ## 结构与职责
 
-- 战棋装配层 `scripts/scenes/battle.gd` **2806 行**（上轮 2590/134 函数）：持续增长，仍是最大观察项。增长来源：功能拆分流回接（sprite/history/settlement/story 四流已独立但装配层引用接线继续加厚）、SRPG HUD 接线、章回剧情幕、热重载。**继续拆分候选**：battle_story_flow 接线簇、演出编排 await 链下沉 turn_director。
-- `scripts/campaign/campaign_session.gd` **1678 行**（上轮 1248/52）：live_reload 出征态原子交接、结算收据接入后增长。`_settle_win` 簇仍是最重函数群（battle_settlement_flow 已分流战斗侧，campaign 侧抽取建议保留在 roadmap）。
-- `game-archive/server/app.mjs` 装配 54 路由模块——模块化良好，每模块自带 .test.mjs。
-- 子域消长：scripts/ 189 .gd（上轮 162）——battle（+12：拆分流/pixelfx/剧情幕）、studio（+4：live 回路）、iso（+2：风场/武器贴装）、story（+5）、scenes（+7：小镇/剧情预览）。
-- Godot↔网页双端 schema 收敛在 `game-archive/shared/`（14 模块：battlefield/block_layout/dialogue/stages/storyGraph/terrainColors/aiBatch/paging/battle_skill/skill_area/weapon/pixel_effect/footprint/skill_icons），**改字段必两边同步**——仍是头号跨端一致性风险点。
+- 战棋装配层 `scripts/scenes/battle.gd` **2969 行**（上轮 2806，12-15 时 134 函数）：持续增长，仍是最大观察项。增长来源：功能拆分流回接（sprite/history/settlement/story 四流已独立但装配层引用接线继续加厚）、SRPG HUD 接线、章回剧情幕、热重载、骑乘行动接线。**继续拆分候选**：battle_story_flow 接线簇、演出编排 await 链下沉 turn_director。
+- `scripts/campaign/campaign_session.gd` **1770 行**（上轮 1678，12-15 时 52 函数）：live_reload 出征态原子交接、结算收据接入后增长。`_settle_win` 簇仍是最重函数群（battle_settlement_flow 已分流战斗侧，campaign 侧抽取建议保留在 roadmap）。
+- `game-archive/server/app.mjs` 装配 55 路由模块（+balance 数值平衡）——模块化良好，每模块自带 .test.mjs。
+- 子域消长：scripts/ **204 .gd**（上轮 189）——12-22 增量：iso（+9：天空/天气/河流三件套/装饰动物/建筑模型/unit_status_fx）、scenes（+3：世界地图×2/建筑样板）、campaign（+1：campaign_world_map）、characters（+2：骑乘/换装）、ui_gallery（+3）。
+- Godot↔网页双端 schema 收敛在 `game-archive/shared/`（**15 模块**：battlefield/block_layout/dialogue/stages/storyGraph/terrainColors/aiBatch/paging/battle_skill/skill_area/weapon/pixel_effect/footprint/skill_icons/**worldMap**），**改字段必两边同步**——仍是头号跨端一致性风险点。
 - **双对话格式并行**（graph nodes vs 幕/lines）与 **SDK/legacy 双通道**是两处「并行态」设计——迁移期约定各自契约锁定（story sidecar / legacy_gate 契约），收尾前勿再开第三条。
 
 ## 重复与一致性
@@ -25,7 +25,7 @@
 | 资产 | 位置 | 复用计数 | 说明 |
 | --- | --- | --- | --- |
 | Pixel* 组件库 | `ui/components/` 27 件 | ui_factory 28 文件消费 | 六薄容器 + 全套控件；新界面首选 |
-| SRPG 子库 | `ui/srpg/` 26 .gd | SrpgUi 多文件 | 全幅 HUD/预测/头像/魔法阵 + 对话视图（story_captions 复用） |
+| SRPG 子库 | `ui/srpg/` 27 .gd | SrpgUi 多文件 | 全幅 HUD/预测/头像/魔法阵 + 对话视图 + 换装整备（story_captions 复用） |
 | token 体系 | `ui/theme/component_theme.gd` | 50 文件 | DESIGN.md 唯一实现 |
 | ui_theme | `scripts/ui/ui_theme.gd` | 58 文件 | 业务层取值入口 |
 | 结算内核 | `scripts/battle/battle_action_resolver.gd` | 3 链路 | 一切行动结算 |
@@ -35,9 +35,9 @@
 | 图标四目录 | `scripts/core/*_icons.gd` | 多处 | 稳定 ID + DEFAULT 兜底模式 |
 | studio 客户端 | `scripts/studio/` | resolver 14 文件 | 下载/安装/seed 解析/live 热重载全链 |
 | 内容 SDK | `addons/game_content_sdk/` | demo + studio | manifest v2/验签/缓存/监听，通用可移植 |
-| 共享 schema | `game-archive/shared/*.mjs` | 前后端 | 14 模块 |
+| 共享 schema | `game-archive/shared/*.mjs` | 前后端 | 15 模块 |
 | 自动模拟框架 | `addons/godot_autosim` + `game/tools/` | battle CLI | adapter+bot+runner+report |
-| 契约测试骨架 | `game/tests/*_contract.gd` | 118 契约 | SceneTree + push_error + quit(1) 模式 |
+| 契约测试骨架 | `game/tests/*_contract.gd` | 126 契约 | SceneTree + push_error + quit(1) 模式 |
 
 ## 复用守则（6 条，沿用并更新）
 
