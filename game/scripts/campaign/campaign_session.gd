@@ -35,6 +35,13 @@ const EquipmentDataScript := preload("res://scripts/core/equipment.gd")
 const StoryProgressScript := preload("res://scripts/story/story_progress.gd")
 const StudioLocalSyncScript := preload("res://scripts/studio/studio_local_sync.gd")
 
+## 官方样章前两章 UUID 与首胜入队身份（限定招募范围：任何自定义/换皮战役
+## 即使候补携带司祭也不触发；与 game-archive 关卡 JSON 同源，勿改）。
+const STORY_CH01_ID := "2d4d289f-b10c-4051-b376-b7d3c675a721"
+const STORY_CH02_ID := "1d42ffaf-aa46-4293-ad27-bbfe13bf3ca5"
+const STORY_RECRUIT_CLASS := &"priest"
+const STORY_RECRUIT_NAME := "随军司祭"
+
 ## 存档根目录（测试可改；改动在下次访问 store 时生效）。
 var base_dir: String = DEFAULT_STORE_DIR
 
@@ -1497,66 +1504,80 @@ func _difficulty_rewards(level_id: String, first_clear: bool) -> Dictionary:
 	return CampaignDifficultyScript.adjust_rewards(rewards, str(_state.get("difficulty_preset", "")))
 
 
-## 首胜入队（次章候补司祭）：刚结算的关卡是战役首章、配置存在次章、且次章
-## 候补名册（initialRoster）携带治疗职业（priest）时，把司祭编入队伍——
-## 次章开战前即有治疗可用。返回 [{unit, template, items}]（空=无入队）。
+## 首胜入队（官方样章限定）：刚结算的关卡是官方样章首章（CH01 UUID）且次章
+## 仍是官方样章（CH02 UUID、次序位）时，把次章候补名册里的第一个「随军司祭」
+## 编入队伍——次章开战前即有治疗可用。返回 [{unit, template, items}]（空=无入队）。
 ## 设计约束：
+## - UUID 门控：自定义 / 换皮战役（含 priest 的）一律不招，先校验再装载次章；
+## - 只招 initialRoster 中 class=priest 且 name=随军司祭 的首个（多个司祭不全招）；
 ## - 身份匹配走固定数据（classId+name）；r_id 每档不稳定，不用 id 匹配；
-## - 防重复：档内已有同身份司祭（含阵亡，不复活）则跳过，重打首章不重复入队；
-## - ID 冲突：新单位取现有 r_N 最大序号 +1，weaponBag owner 同步改指新 id；
+## - 防重复：战前 _state.roster 与战后 roster 任一已有同身份司祭（含阵亡，不复活）
+##   则跳过，重打首章不重复入队；
+## - ID 冲突：新单位序号取战前与战后两份队伍 r_N 最大值 +1，队尾老兵阵亡被
+##   剔除时也不复用其 id；weaponBag owner 同步改指新 id；
 ## - 库存：候补初始携带按模板数从 ItemData 满充生成；template 对齐队尾；
-## - 安全退化：次章装载失败 / 构建失败 / 无候补司祭 → 空数组，结算不受影响；
-## - 旧档与其他战役：非首章首通或次章无司祭候补均为无操作（不改其行为）。
+## - 原子性：任何失败在改动 _state 前返回空数组，入队只随结算 staged 落盘提交；
+## - 安全退化：次章装载失败 / 构建失败 / 无随军司祭候补 → 空数组，结算不受影响。
 func _recruit_next_chapter_healer(level_id: String, roster: Array) -> Array:
-	if CampaignConfigScript.level_index(level_id) != 0 or CampaignConfigScript.level_count() < 2:
+	# UUID 门控：只有官方样章首章首胜、且次章仍是官方样章（CH02 位于次序位）才执行。
+	if level_id != STORY_CH01_ID:
 		return []
-	var next_level: Dictionary = CampaignConfigScript.levels()[1]
+	var next_level: Dictionary = CampaignConfigScript.get_level(STORY_CH02_ID)
+	if next_level.is_empty() or int(next_level.get("index", -1)) != 1:
+		return []
+	# 防重复：战前或战后队伍已存在同身份司祭（含本次战斗阵亡被剔除的）都不招。
+	if _identity_in_entries(_state.roster, STORY_RECRUIT_CLASS, STORY_RECRUIT_NAME) \
+			or _identity_in_entries(roster, STORY_RECRUIT_CLASS, STORY_RECRUIT_NAME):
+		return []
 	var probe: Dictionary = CampaignConfigScript.load_level_source(str(next_level.get("source", "")))
 	if not probe.get("ok", false):
 		return []
 	var chapter: Dictionary = probe.get("chapter", {})
 	var reserve: Array = chapter.get("initialRoster", [])
-	if reserve.is_empty():
+	# 只把候补名册中首个「随军司祭」当入队来源：其余候参与次章固定出场位
+	# （playerUnits）都留在次章战场。浅复制战场，只替换出场位与候补名册。
+	var target: Dictionary = {}
+	for raw: Variant in reserve:
+		if raw is not Dictionary:
+			continue
+		var entry: Dictionary = raw
+		var entry_class := String(entry.get("class", entry.get("classId", "")))
+		if StringName(entry_class) == STORY_RECRUIT_CLASS and String(entry.get("name", "")) == STORY_RECRUIT_NAME:
+			target = entry
+			break
+	if target.is_empty():
 		return []
-	# 只把候补名册当入队来源：次章固定出场位（playerUnits）留在次章战场。
-	var filtered: Dictionary = chapter.duplicate(true)
+	var filtered: Dictionary = chapter.duplicate()
 	filtered["playerUnits"] = []
+	filtered["initialRoster"] = [target.duplicate(true)]
 	var built: Dictionary = Roster.build_initial_from_chapter(filtered)
 	if not bool(built.get("ok", false)):
 		return []
 	var candidates: Array = built.get("roster", [])
 	var templates: Array = built.get("templates", [])
-	var out: Array = []
-	var next_index := _next_roster_index(roster)
-	for i in candidates.size():
-		var unit: Dictionary = candidates[i]
-		if StringName(String(unit.get("classId", ""))) != &"priest":
+	if candidates.is_empty() or templates.is_empty():
+		return []
+	var unit: Dictionary = candidates[0]
+	var template: Array = templates[0]
+	var old_id := String(unit.get("id", ""))
+	# r_N 序号取战前与战后队伍最大值 +1：队尾老兵阵亡被剔除（permadeath 档）时
+	# 不复用其 id。
+	var new_id := StringName("r_%d" % maxi(_next_roster_index(_state.roster), _next_roster_index(roster)))
+	unit["id"] = new_id
+	for entry: Variant in unit.get("weaponBag", []):
+		if entry is Dictionary and String((entry as Dictionary).get("owner", "")) == old_id:
+			(entry as Dictionary)["owner"] = String(new_id)
+	var items: Array = []
+	for raw: Variant in template:
+		if raw is not Dictionary:
 			continue
-		var identity := String(unit.get("name", ""))
-		if not _identity_in_entries(reserve, &"priest", identity):
+		var iid := StringName(String((raw as Dictionary).get("id", "")))
+		if iid == &"" or ItemDataScript.get_item(iid).get("id", &"") != iid:
 			continue
-		if _identity_in_entries(roster, &"priest", identity):
-			continue
-		var old_id := String(unit.get("id", ""))
-		var new_id := StringName("r_%d" % next_index)
-		next_index += 1
-		unit["id"] = new_id
-		for entry: Variant in unit.get("weaponBag", []):
-			if entry is Dictionary and String((entry as Dictionary).get("owner", "")) == old_id:
-				(entry as Dictionary)["owner"] = String(new_id)
-		var template: Array = templates[i] if i < templates.size() else []
-		var items: Array = []
-		for raw: Variant in template:
-			if raw is not Dictionary:
-				continue
-			var iid := StringName(String((raw as Dictionary).get("id", "")))
-			if iid == &"" or ItemDataScript.get_item(iid).get("id", &"") != iid:
-				continue
-			var max_uses := maxi(1, int(ItemDataScript.get_item(iid).get("uses", 0)))
-			for c in int((raw as Dictionary).get("count", 0)):
-				items.append({"id": iid, "uses": max_uses})
-		out.append({"unit": unit, "template": template, "items": items})
-	return out
+		var max_uses := maxi(1, int(ItemDataScript.get_item(iid).get("uses", 0)))
+		for c in int((raw as Dictionary).get("count", 0)):
+			items.append({"id": iid, "uses": max_uses})
+	return [{"unit": unit, "template": template, "items": items}]
 
 
 ## 队伍里下一个可用的 r_N 序号（r_0..r_n 连续命名；未知形状安全跳过）。

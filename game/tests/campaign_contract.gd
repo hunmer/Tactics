@@ -23,6 +23,7 @@ const DifficultyScript := preload("res://scripts/campaign/campaign_difficulty.gd
 const HistoryScript := preload("res://scripts/battle/battle_action_history.gd")
 const TurnScript := preload("res://scripts/systems/turn_manager.gd")
 const ResolverScript := preload("res://scripts/battle/battle_action_resolver.gd")
+const SkillDataScript := preload("res://scripts/core/skills.gd")
 
 const ROOT := "user://campaign_contract_tmp"
 const CampaignFixture := preload("res://tests/fixtures/campaign_fixture.gd")
@@ -37,6 +38,7 @@ const L5 := "arena_1v1"
 ## 真实档案前两章 UUID（与 game-archive 关卡 JSON / studio 注入的战役同源）。
 const CH01_ID := "2d4d289f-b10c-4051-b376-b7d3c675a721"
 const CH02_ID := "1d42ffaf-aa46-4293-ad27-bbfe13bf3ca5"
+const FIXTURE_PATH := "res://tests/fixtures/campaign/first_two_chapters.json"
 
 var failures: Array[String] = []
 var _sessions: Array = []
@@ -89,6 +91,7 @@ func _run() -> void:
 	_test_difficulty_chain()
 	_test_prototype_difficulty_rules()
 	_test_first_two_chapters_recruit()
+	_test_recruit_identity_gated()
 	_test_builtin_retired()
 	_cleanup_root()
 	for raw_session in _sessions:
@@ -132,8 +135,7 @@ func _test_builtin_retired() -> void:
 ## ch02 解锁且司祭可部署（部署上限 6 = 队伍 6）、中断战斗跨读档恢复、
 ## 两关通关读档、重复挑战不重复入队、失败不发奖不入队。
 func _test_first_two_chapters_recruit() -> void:
-	var injected: Dictionary = CampaignFixture.setup_path(
-		"res://tests/fixtures/campaign/first_two_chapters.json", "contract-first-two")
+	var injected: Dictionary = CampaignFixture.setup_path(FIXTURE_PATH, "contract-first-two")
 	_expect(bool(injected.get("ok", false)), "first-two: 真实两章夹具注入失败：%s" % str(injected.get("error", "")))
 	if not bool(injected.get("ok", false)):
 		CampaignFixture.setup()
@@ -167,6 +169,8 @@ func _test_first_two_chapters_recruit() -> void:
 		return
 	var chapter: Dictionary = prepared.chapter
 	var kill_gold := int(ResolverScript.dropped_gold(chapter.get("enemyUnits", [])))
+	# 行动边界损伤：重读恢复后应原样保留，并用恢复出的战场结算。
+	chapter.playerUnits[0]["hp"] = maxi(1, int(chapter.playerUnits[0].get("hp", 1)) - 3)
 	var battle_state := {
 		"turn_number": 3,
 		"phase": &"player",
@@ -176,13 +180,20 @@ func _test_first_two_chapters_recruit() -> void:
 	}
 	var mid: Dictionary = session.save_battle_progress(str(prepared.token), chapter, battle_state)
 	_expect(bool(mid.get("ok", false)), "first-two: 行动边界快照应落盘：%s" % str(mid.get("error", "")))
-	# 新档跨章恢复：重读档案后中断战斗仍可结算。
+	# 新档跨章恢复：重读档案后用恢复出来的战场与回合状态结算。
 	var fresh := _mk_session()
 	var reloaded: Dictionary = fresh.load_profile(pid)
 	_expect(bool(reloaded.get("ok", false)), "first-two: 重读档案失败：%s" % str(reloaded.get("error", "")))
-	var token := str(fresh.get_interrupted_battle().get("token", ""))
+	var interrupted: Dictionary = fresh.get_interrupted_battle()
+	var token := str(interrupted.get("token", ""))
+	var restored_state: Dictionary = interrupted.get("state", {})
+	var restored_chapter: Dictionary = interrupted.get("chapter", {})
 	_expect(token == str(prepared.token), "first-two: 重读后应还原中断战斗令牌")
-	var receipt: Dictionary = fresh.settle_battle(token, &"win", chapter)
+	_expect(int(restored_state.get("turn_number", -1)) == 3, "first-two: 恢复的回合数应为 3")
+	_expect(not restored_chapter.is_empty()
+		and int((restored_chapter.get("playerUnits", [{}])[0] as Dictionary).get("hp", -1)) == int(chapter.playerUnits[0].hp),
+		"first-two: 恢复的战场应保留行动边界损伤")
+	var receipt: Dictionary = fresh.settle_battle(token, &"win", restored_chapter)
 	_expect(bool(receipt.get("ok", false)), "first-two: 中断战斗结算失败：%s" % str(receipt.get("error", "")))
 	if bool(receipt.get("ok", false)):
 		_expect(bool(receipt.first_clear), "first-two: ch01 应为首胜")
@@ -236,12 +247,22 @@ func _test_first_two_chapters_recruit() -> void:
 		var kill_gold2 := int(ResolverScript.dropped_gold(chapter2.get("enemyUnits", [])))
 		_expect(int(prepared2.deployed_count) == 6,
 			"first-two: ch02 应部署全部 6 人（部署上限 6），实际 %d" % int(prepared2.deployed_count))
-		var deployed_priest: Array = []
+		var deployed_priest: Dictionary = {}
 		for unit: Variant in chapter2.playerUnits:
 			if unit is Dictionary and String((unit as Dictionary).get("classId", "")) == "priest":
-				deployed_priest = (unit as Dictionary).get("items", [])
+				deployed_priest = unit
 		_expect(not deployed_priest.is_empty(),
-			"first-two: ch02 出战名单应含治疗（司祭）且携行栏对齐（补给发放成功）")
+			"first-two: ch02 出战名单应含治疗（司祭）")
+		if not deployed_priest.is_empty():
+			_expect(not (deployed_priest.get("items", []) as Array).is_empty(),
+				"first-two: 司祭应携带补给出征（携行栏对齐，补给发放成功）")
+			# 可用治疗：带 heal 战技且 MP 足够施展（数值按技能表判定）。
+			var heal_skill: Dictionary = SkillDataScript.get_skill(&"heal")
+			_expect((deployed_priest.get("skills", []) as Array).has("heal"),
+				"first-two: 司祭应带 heal 战技，实际 %s" % str(deployed_priest.get("skills", [])))
+			var heal_cost := maxi(1, int(heal_skill.get("mpCost", 0)))
+			_expect(int(deployed_priest.get("mp", 0)) >= heal_cost,
+				"first-two: 司祭 MP 应足够施展 heal（%d/%d）" % [int(deployed_priest.get("mp", 0)), heal_cost])
 		var receipt2: Dictionary = home.settle_battle(str(prepared2.token), &"win", chapter2)
 		_expect(bool(receipt2.get("ok", false)), "first-two: ch02 结算失败：%s" % str(receipt2.get("error", "")))
 		if bool(receipt2.get("ok", false)):
@@ -287,6 +308,76 @@ func _test_first_two_chapters_recruit() -> void:
 				if unit is Dictionary and String((unit as Dictionary).get("classId", "")) == "priest":
 					priests_lose += 1
 			_expect(priests_lose == 1, "first-two: 失败后队伍不应变化")
+	# 恢复 legacy 上下文，避免影响后续用例。
+	CampaignFixture.setup()
+
+
+## 招募身份门控：换皮战役（关卡 UUID 非官方样章）即使次章候补携带随军司祭，
+## 首胜也不得入队；官方样章首章未胜（失败结算）同样不入队。
+func _test_recruit_identity_gated() -> void:
+	# 场景A：同一份两章档案，仅把两章 id 换成自定义 UUID——战场、司祭候补
+	# 与奖励完全一致，但非官方样章 UUID，首胜不得触发司祭入队。
+	var text := FileAccess.get_file_as_string(FIXTURE_PATH)
+	var parsed: Variant = JSON.parse_string(text)
+	if not (parsed is Dictionary):
+		_expect(false, "recruit-gate: 两章夹具解析失败")
+		CampaignFixture.setup()
+		return
+	var reskinned: Dictionary = (parsed as Dictionary).duplicate(true)
+	var gate_levels: Array = reskinned.get("levels", [])
+	if gate_levels.size() != 2:
+		_expect(false, "recruit-gate: 两章夹具应含 2 关，实际 %d" % gate_levels.size())
+		CampaignFixture.setup()
+		return
+	(gate_levels[0] as Dictionary)["id"] = "custom_one"
+	(gate_levels[1] as Dictionary)["id"] = "custom_two"
+	var injected: Dictionary = CampaignConfigScript.set_context(reskinned, "contract-reskin")
+	_expect(bool(injected.get("ok", false)), "recruit-gate: 换皮战役注入失败：%s" % str(injected.get("error", "")))
+	if not bool(injected.get("ok", false)):
+		CampaignFixture.setup()
+		return
+	var session := _begin("recruit_gate")
+	var created: Dictionary = session.create_profile("换皮战役")
+	if not bool(created.get("ok", false)):
+		_expect(false, "recruit-gate: 创建档案失败：%s" % str(created.get("error", "")))
+		CampaignFixture.setup()
+		return
+	var prepared: Dictionary = session.prepare_battle("custom_one")
+	_expect(bool(prepared.get("ok", false)), "recruit-gate: 换皮首章出征失败：%s" % str(prepared.get("error", "")))
+	if bool(prepared.get("ok", false)):
+		var win: Dictionary = session.settle_battle(str(prepared.token), &"win", prepared.chapter)
+		_expect(bool(win.get("ok", false)), "recruit-gate: 换皮首章首胜结算失败：%s" % str(win.get("error", "")))
+		_expect((win.get("recruits", []) as Array).is_empty(),
+			"recruit-gate: 非官方样章 UUID 首胜不得入队，实际 %s" % str(win.get("recruits", [])))
+		var roster_after: Array = session.get_profile().roster
+		_expect(roster_after.size() == 5, "recruit-gate: 换皮首胜后队伍应仍为 5 人，实际 %d" % roster_after.size())
+		var priests_a := 0
+		for unit: Variant in roster_after:
+			if unit is Dictionary and String((unit as Dictionary).get("classId", "")) == "priest":
+				priests_a += 1
+		_expect(priests_a == 0, "recruit-gate: 换皮首胜后队伍不应出现司祭，实际 %d 名" % priests_a)
+	# 恢复官方样章两章上下文。
+	CampaignFixture.setup_path(FIXTURE_PATH, "contract-first-two")
+	# 场景B：官方样章首章未胜——失败结算不得入队（门控放行但胜负拦截）。
+	var session2 := _begin("recruit_lose")
+	var created2: Dictionary = session2.create_profile("首章失败")
+	if not bool(created2.get("ok", false)):
+		_expect(false, "recruit-gate: 失败路径建档失败：%s" % str(created2.get("error", "")))
+		CampaignFixture.setup()
+		return
+	var prepared2: Dictionary = session2.prepare_battle(CH01_ID)
+	_expect(bool(prepared2.get("ok", false)), "recruit-gate: 官方首章出征失败：%s" % str(prepared2.get("error", "")))
+	if bool(prepared2.get("ok", false)):
+		var gold_before := int(session2.get_profile().gold)
+		var lose: Dictionary = session2.settle_battle(str(prepared2.token), &"lose", prepared2.chapter)
+		_expect(bool(lose.get("ok", false)), "recruit-gate: 首章失败结算应成功回滚：%s" % str(lose.get("error", "")))
+		_expect((lose.get("recruits", []) as Array).is_empty(), "recruit-gate: 首章未胜不应入队")
+		_expect(int(session2.get_profile().gold) == gold_before, "recruit-gate: 首章失败不应发金币")
+		_expect(session2.get_profile().roster.size() == 5, "recruit-gate: 首章失败后队伍应仍为 5 人")
+		var levels_b: Array = session2.list_levels()
+		if levels_b.size() == 2:
+			_expect(not bool(levels_b[0].completed), "recruit-gate: 首章失败不应记为完成")
+			_expect(not bool(levels_b[1].unlocked), "recruit-gate: 首章失败次章应保持锁定")
 	# 恢复 legacy 上下文，避免影响后续用例。
 	CampaignFixture.setup()
 
