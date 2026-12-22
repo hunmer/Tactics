@@ -1637,6 +1637,19 @@ func mark_story_scene_seen(chapter_id: String, scene_id: String) -> void:
 	StoryProgressScript.save_seen(_story_progress_path(), chapter_id, scene_id)
 
 
+## 本章已做出的剧情抉择 id（剧情幕表现用，不影响结算）。
+func story_choices(chapter_id: String) -> Array:
+	if chapter_id == "" or _state.is_empty():
+		return []
+	return StoryProgressScript.load_choices(_story_progress_path(), chapter_id)
+
+
+func record_story_choice(chapter_id: String, choice_id: String) -> void:
+	if _state.is_empty():
+		return
+	StoryProgressScript.save_choice(_story_progress_path(), chapter_id, choice_id)
+
+
 ## 当前档案的剧情标记 sidecar 路径（<stem>.story.json，随档案删除一并清理）。
 func _story_progress_path() -> String:
 	return _ensure_store().story_progress_path(str(_state.get("id", "")))

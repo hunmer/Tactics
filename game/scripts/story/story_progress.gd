@@ -9,7 +9,8 @@
 class_name StoryProgress
 extends RefCounted
 
-## 顶层结构：{"version": 1, "chapters": {"<chapter_id>": ["<scene_id>", ...]}}
+## 顶层结构：{"version": 1, "chapters": {"<chapter_id>": ["<scene_id>", ...]},
+##           "choices": {"<chapter_id>": ["<choice_id>", ...]}}
 const FORMAT_VERSION := 1
 
 
@@ -61,6 +62,30 @@ static func save_seen(path: String, chapter_id: String, scene_id: String) -> voi
 		list.append(scene_id)
 	chapters[chapter_id] = list
 	document["chapters"] = chapters
+	_write_document(path, document)
+
+
+## 读某章已做出的抉择 id（顶层 "choices" 键，缺失/损坏 -> 空数组）。
+static func load_choices(path: String, chapter_id: String) -> Array:
+	var choices: Variant = _load_document(path).get("choices", {})
+	if not choices is Dictionary or not (choices as Dictionary).get(chapter_id, []) is Array:
+		return []
+	return ((choices as Dictionary).get(chapter_id, []) as Array).duplicate()
+
+
+## 追加一条抉择（与已看标记同一 sidecar、同一原子写）。
+static func save_choice(path: String, chapter_id: String, choice_id: String) -> void:
+	if chapter_id.is_empty() or choice_id.is_empty():
+		return
+	var document := _load_document(path)
+	var choices: Variant = document.get("choices", {})
+	if not choices is Dictionary:
+		choices = {}
+	var list: Array = load_choices(path, chapter_id)
+	if not list.has(choice_id):
+		list.append(choice_id)
+	choices[chapter_id] = list
+	document["choices"] = choices
 	_write_document(path, document)
 
 

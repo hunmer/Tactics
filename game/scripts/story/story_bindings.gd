@@ -105,6 +105,8 @@ static func _normalize_entry(entry: Variant, chapter_key: String = "") -> Dictio
 		"level_ids": level_ids,
 		"battlefield_ids": battlefield_ids,
 		"level_name_contains": level_name_contains,
+		"trigger_overrides": record.get("trigger_overrides", {}) if record.get("trigger_overrides", {}) is Dictionary else {},
+		"required_scenes": _string_array(record.get("required_scenes", [])),
 	}
 
 

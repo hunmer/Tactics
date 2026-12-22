@@ -110,6 +110,9 @@ func _show_line() -> void:
 		model["show_back"] = false
 		if _index == lines.size() - 1:
 			model["choices"] = _preview_options.get("choices", [])
+	elif _index == lines.size() - 1 and _scene.has("choices"):
+		model["choices"] = _scene["choices"]
+		model["show_skip"] = false
 	var color: Variant = speaker.get("color", null)
 	if color is Color:
 		model["speaker_color"] = color
@@ -200,6 +203,11 @@ func _on_action(action: String, payload: Dictionary) -> void:
 		return
 	match action:
 		"dialogue.skip":
+			# 抉择幕不能跳过抉择本身：直接翻到末行给出选项。
+			if _preview_options.is_empty() and _scene.has("choices"):
+				_index = (_scene["lines"] as Array).size() - 1
+				_show_line()
+				return
 			_finish()
 		"dialogue.advance":
 			if not (_view.model.get("choices", []) as Array).is_empty():

@@ -2439,6 +2439,7 @@ func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, ce
 	# 升级薄演出：死亡收尾后、返还控制与终局判定前，按 exp.levels 播放。
 	await _present_rewards(caster, outcome, options)
 	mode = Mode.IDLE
+	await _play_story_boss_state_act()
 	_check_battle_end()
 	return true
 
@@ -2492,6 +2493,7 @@ func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> 
 		_on_unit_death(victim)
 	await _present_rewards(user, outcome, turn_director.get_action_anim_options(user.id))
 	mode = Mode.IDLE
+	await _play_story_boss_state_act()
 	_check_battle_end()
 	return true
 
@@ -2907,6 +2909,12 @@ func _play_story_boss_engage_act(attacker: Dictionary, defender: Dictionary) -> 
 	if _story_flow == null:
 		return
 	await _story_flow.boss_engage_act(attacker, defender)
+
+
+func _play_story_boss_state_act() -> void:
+	if _story_flow == null:
+		return
+	await _story_flow.boss_state_act()
 
 
 func _play_story_post_battle_act() -> void:

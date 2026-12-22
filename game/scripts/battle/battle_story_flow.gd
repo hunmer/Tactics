@@ -23,6 +23,7 @@ var _battle_ui: CanvasLayer = null
 var _mode_now: Callable
 var _set_mode: Callable
 var _animating_mode := -1
+var _enemies: Array = []
 
 
 ## 装配剧情幕：campaign 战斗按绑定表（campaign_level_id > 战场 id > 名称包含）
@@ -44,11 +45,15 @@ func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 	var chapter_id := String(captions.get("chapter_id", ""))
 	if chapter_id.is_empty():
 		return
-	var scheduler = StoryActSchedulerScript.new(captions)
+	var scheduler = StoryActSchedulerScript.new()
+	scheduler.setup(captions, binding.get("trigger_overrides", {}), binding.get("required_scenes", []))
+	_enemies = chapter.get("enemyUnits", [])
 	# 幂等底座：战役侧已看标记注入调度器（读档/重试不重播）。
 	var session := get_tree().root.get_node_or_null("CampaignSession")
 	if session != null and session.has_method("story_seen_scenes"):
 		scheduler.mark_seen(session.story_seen_scenes(chapter_id))
+	if session != null and session.has_method("story_choices"):
+		scheduler.add_choices(session.story_choices(chapter_id))
 	_captions = captions
 	_scheduler = scheduler
 	_chapter_id = chapter_id
@@ -66,51 +71,80 @@ func setup_presentation(hud: CanvasLayer, mode_now: Callable, set_mode: Callable
 
 
 func pre_battle_act() -> void:
-	if _scheduler == null:
-		return
-	await _play_act(_scheduler.pre_battle_act(), "开始战斗")
+	await _play_all(func() -> Dictionary: return _scheduler.pre_battle_act(), "开始战斗")
 
 
 func turn_act(turn_num: int) -> void:
-	if _scheduler == null:
-		return
-	await _play_act(_scheduler.act_for_boss_or_turn(turn_num))
+	await boss_state_act()
+	await _play_all(func() -> Dictionary: return _scheduler.act_for_boss_or_turn(turn_num))
 
 
 func boss_engage_act(attacker: Dictionary, defender: Dictionary) -> void:
-	if _scheduler == null:
-		return
-	if not (bool(attacker.get("is_boss", false)) or bool(defender.get("is_boss", false))):
-		return
-	# boss 接战无视回合门槛（turn -1）：接战本身即命中条件。
-	await _play_act(_scheduler.boss_engage_act(-1))
+	if bool(attacker.get("is_boss", false)) or bool(defender.get("is_boss", false)):
+		# boss 接战无视回合门槛（turn -1）：接战本身即命中条件。
+		await _play_all(func() -> Dictionary: return _scheduler.boss_engage_act(-1))
+	await boss_state_act()
+
+
+## boss 血量过半 / 阵亡幕：行动结算后调用，只读单位状态。
+func boss_state_act() -> void:
+	for unit: Dictionary in _enemies:
+		if not bool(unit.get("is_boss", false)):
+			continue
+		var defeated := bool(unit.get("isDead", false))
+		var below_half := int(unit.get("hp", 0)) * 2 < int(unit.get("stats", {}).get("hp", 0))
+		await _play_all(func() -> Dictionary: return _scheduler.boss_state_act(below_half, defeated))
 
 
 func post_battle_act() -> void:
-	if _scheduler == null:
+	await _play_all(func() -> Dictionary: return _scheduler.post_battle_act())
+
+
+## 连续播放同一时机的所有幕。
+func _play_all(next_scene: Callable, end_label: String = "继续") -> void:
+	if _scheduler == null or _battle_ui == null:
 		return
-	await _play_act(_scheduler.post_battle_act())
+	while is_inside_tree():
+		var scene: Dictionary = next_scene.call()
+		if scene.is_empty():
+			return
+		await _play_act(scene, end_label)
 
 
-## 播一幕（空字典直接返回）：幕标记在播放前落盘（战役侧 sidecar，崩溃/
-## 重试/读档都不重播，跳过也算已看）；幕期间 mode=ANIMATING 锁输入并隐藏
-## 战斗 HUD（与 graph 战前对话同一遮挡理由：HUD layer 101 高于对话层 40 且
-## 参与命中测试），播完精确恢复。纯表现层，不写战斗状态与随机流。
+## 播一幕：幕标记在播放前落盘（战役侧 sidecar，崩溃/重试/读档都不重播，跳过
+## 也算已看）；带抉择的幕改在选定后落盘，避免中途退出丢掉选项。幕期间
+## mode=ANIMATING 锁输入并隐藏战斗 HUD（与 graph 战前对话同一遮挡理由：HUD
+## layer 101 高于对话层 40 且参与命中测试），播完精确恢复。纯表现层，不写
+## 战斗状态与随机流。抉择指向本章分支幕时紧接着播放。
 func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 	if scene.is_empty() or _captions.is_empty() or _battle_ui == null:
 		return
 	var session := get_tree().root.get_node_or_null("CampaignSession")
-	if session != null and session.has_method("mark_story_scene_seen"):
-		session.mark_story_scene_seen(_chapter_id, String(scene.get("id", "")))
+	var scene_id := String(scene.get("id", ""))
+	var choices: Array = scene.get("choices", [])
+	if choices.is_empty() and session != null and session.has_method("mark_story_scene_seen"):
+		session.mark_story_scene_seen(_chapter_id, scene_id)
 	var hud_visible := _battle_ui.visible
 	_battle_ui.visible = false
 	var previous_mode: int = _mode_now.call()
 	_set_mode.call(_animating_mode)
 	var overlay := StoryCaptionsOverlayScript.new()
 	add_child(overlay)
+	var picked: Array = [""]
+	overlay.choice_selected.connect(func(choice_id: String) -> void: picked[0] = choice_id)
 	overlay.play(_captions, scene, end_label)
 	await overlay.finished
 	if not is_inside_tree():
 		return
 	_battle_ui.visible = hud_visible
 	_set_mode.call(previous_mode)
+	if picked[0].is_empty():
+		return
+	_scheduler.add_choices([picked[0]])
+	if session != null and session.has_method("record_story_choice"):
+		session.record_story_choice(_chapter_id, picked[0])
+		session.mark_story_scene_seen(_chapter_id, scene_id)
+	for choice: Dictionary in choices:
+		if choice["id"] == picked[0]:
+			await _play_act(_scheduler.scene_by_id(choice["next_scene"]), end_label)
+			return

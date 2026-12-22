@@ -11,8 +11,9 @@
 class_name StoryCaptions
 extends RefCounted
 
-## 支持的触发器语法（ch01 契约；新语法由后续章节扩展并补测试）：
-##   pre_battle / post_battle / turn_<N>_start / boss_engage_or_turn_<N>
+## 支持的触发器语法见 FIXED_TRIGGERS / NUMBERED_TRIGGERS（另有 choice_<选项id>）。
+## 解析只认语法；何时播放由 StoryActScheduler 决定，没有对应战斗事件的触发器
+## 靠绑定表 trigger_overrides 指定时机。
 const BACKGROUND_TRANSITIONS := ["crossfade", "fade_black", "fade_white", "slide_left", "slide_right"]
 
 const TRIGGER_PRE_BATTLE := "pre_battle"
@@ -21,13 +22,28 @@ const TRIGGER_TURN_PREFIX := "turn_"
 const TRIGGER_TURN_SUFFIX := "_start"
 const TRIGGER_BOSS_PREFIX := "boss_engage_or_turn_"
 
+const FIXED_TRIGGERS: Array[String] = [
+	"pre_battle", "pre_battle_prep", "pre_battle_clash", "mid_event", "mid_battle_cutscene",
+	"boss_engage", "boss_defeated", "boss_hp_below_50",
+	"vault_engage", "palace_stairs_engage", "visit_post_station",
+	"post_battle", "post_battle_night", "post_battle_choice", "camp_night",
+	"post_battle_intercept_convoy", "post_battle_route_a", "post_battle_route_b",
+	"branch_execute", "branch_spare",
+]
+## [前缀, 后缀]，中间必须是 >=1 的整数。
+const NUMBERED_TRIGGERS := [
+	["turn_", "_start"], ["turn_", "_or_reach_cage"], ["turn_", "_or_crisis"],
+	["reach_altar_or_turn_", ""], ["boss_engage_or_turn_", ""],
+	["interlude_after_turn_", ""], ["camp_scene_", ""], ["ending_", ""],
+]
+const CHOICE_PREFIX := "choice_"
 const SIDES: Array[String] = ["left", "right", "center"]
 const EMOTION_MAX_LEN := 32
 
 
 ## JSON 文本 -> {ok, error, captions}。captions 结构：
 ## {chapter_id, chapter_title, stage_name, speakers:{key:{name,title,side,portrait,expression_sheet,color(Color|null)}},
-##  scenes:[{id,title,trigger,location,bgm,lines:[{speaker,emotion,text,voice_slot?,background?,transition?:{type,duration_ms}}]}]}
+##  scenes:[{id,title,trigger,location,bgm,choices?:[{id,label,next_scene}],lines:[{speaker,emotion,text,voice_slot?,background?,transition?:{type,duration_ms}}]}]}
 static func parse_text(json_text: String) -> Dictionary:
 	if json_text.strip_edges().is_empty():
 		return {"ok": false, "error": "captions 文本为空"}
@@ -136,14 +152,28 @@ static func _parse_scenes(raw: Variant, speakers: Dictionary) -> Dictionary:
 		var lines_result := _parse_lines(scene.get("lines", null), speakers, scene_id)
 		if not lines_result.get("ok", false):
 			return lines_result
-		scenes.append({
+		var parsed_scene := {
 			"id": scene_id,
 			"title": str(scene.get("title", "")),
 			"trigger": trigger,
 			"location": str(scene.get("location", "")),
 			"bgm": str(scene.get("bgm", "")),
 			"lines": lines_result["lines"],
-		})
+		}
+		var choices: Array = []
+		if scene.get("choices") is Array:
+			for option: Variant in scene["choices"]:
+				if not option is Dictionary or str(option.get("id", "")).strip_edges().is_empty():
+					return {"ok": false, "error": "幕 %s 的 choices 缺少 id" % scene_id}
+				var next: Variant = option.get("next_scene")
+				choices.append({
+					"id": str(option["id"]).strip_edges(),
+					"label": str(option.get("label", option["id"])),
+					"next_scene": next if next is String else "",
+				})
+		if not choices.is_empty():
+			parsed_scene["choices"] = choices
+		scenes.append(parsed_scene)
 	return {"ok": true, "error": "", "scenes": scenes}
 
 
@@ -184,19 +214,33 @@ static func _parse_lines(raw: Variant, speakers: Dictionary, scene_id: String) -
 	return {"ok": true, "error": "", "lines": lines}
 
 
-## 触发器语法校验：已知常量 + turn_<N>_start + boss_engage_or_turn_<N>。
+## 触发器语法校验：固定名 + 带回合号/序号的名字 + choice_<选项id>。
 static func trigger_is_valid(trigger: String) -> bool:
-	if trigger == TRIGGER_PRE_BATTLE or trigger == TRIGGER_POST_BATTLE:
+	if FIXED_TRIGGERS.has(trigger):
 		return true
-	if trigger.begins_with(TRIGGER_BOSS_PREFIX):
-		var suffix := trigger.substr(TRIGGER_BOSS_PREFIX.length())
-		return suffix.is_valid_int() and int(suffix) >= 1
-	if trigger.begins_with(TRIGGER_TURN_PREFIX) and trigger.ends_with(TRIGGER_TURN_SUFFIX):
-		var middle := trigger.substr(
-			TRIGGER_TURN_PREFIX.length(),
-			trigger.length() - TRIGGER_TURN_PREFIX.length() - TRIGGER_TURN_SUFFIX.length())
-		return middle.is_valid_int() and int(middle) >= 1
+	if trigger.begins_with(CHOICE_PREFIX):
+		return trigger.length() > CHOICE_PREFIX.length()
+	for pattern: Array in NUMBERED_TRIGGERS:
+		if _number_between(trigger, pattern[0], pattern[1]) >= 1:
+			return true
 	return false
+
+
+static func _number_between(text: String, prefix: String, suffix: String) -> int:
+	if not (text.begins_with(prefix) and text.ends_with(suffix)):
+		return -1
+	var middle := text.substr(prefix.length(), text.length() - prefix.length() - suffix.length())
+	return int(middle) if middle.is_valid_int() else -1
+
+
+## 触发器对应的回合号（该回合开始时可播）；与回合无关返回 -1。
+static func trigger_fire_turn(trigger: String) -> int:
+	for pattern: Array in [["turn_", "_start"], ["turn_", "_or_reach_cage"], ["turn_", "_or_crisis"], ["reach_altar_or_turn_", ""]]:
+		var number := _number_between(trigger, pattern[0], pattern[1])
+		if number >= 1:
+			return number
+	var after := _number_between(trigger, "interlude_after_turn_", "")
+	return after + 1 if after >= 1 else -1
 
 
 ## turn_<N>_start -> N；非该语法返回 -1。

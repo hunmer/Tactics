@@ -55,6 +55,9 @@ func _run() -> void:
 	await _background_changes()
 	await _expression_changes()
 	_group_g_profile_store()
+	_group_h_all_chapters()
+	await _group_i_choice_flow()
+	_cleanup_tmp()
 	_cleanup_tmp()
 	if _failures.is_empty():
 		print("STORY_CAPTIONS_CONTRACT_OK checks=%d" % _checks)
@@ -476,3 +479,100 @@ func _expression_changes() -> void:
 	_expect(view._left.texture == null and view._right.texture == null, "旁白清空表情")
 	overlay.stop()
 	await process_frame
+
+
+# ---------------------------------------------------------------------------
+# H. 全章节：都能载入、每一幕都有播放时机
+# ---------------------------------------------------------------------------
+
+func _group_h_all_chapters() -> void:
+	var archive := ProjectSettings.globalize_path("res://../game-archive").simplify_path()
+	var bindings: Dictionary = Bindings.load_bindings().get("bindings", {})
+	_expect(bindings.size() == 20, "H1 除尾声外 20 章都有绑定（实际 %d）" % bindings.size())
+	for key: String in bindings:
+		var binding: Dictionary = bindings[key]
+		var loaded := Loader.load_for_binding(binding, archive)
+		_expect(bool(loaded.get("ok", false)), "H2 %s 载入（%s）" % [key, str(loaded.get("error", ""))])
+		if not loaded.get("ok", false):
+			continue
+		var ids: Array = loaded.captions.scenes.map(func(scene: Dictionary) -> String: return scene.id)
+		for scene_id: String in binding.trigger_overrides:
+			_expect(ids.has(scene_id) and Captions.trigger_is_valid(binding.trigger_overrides[scene_id]), "H3 覆写有效 " + scene_id)
+		for scene_id: String in binding.required_scenes:
+			_expect(ids.has(scene_id), "H4 必播幕存在 " + scene_id)
+		var picks: Array = []
+		for scene: Dictionary in loaded.captions.scenes:
+			for choice: Dictionary in scene.get("choices", []):
+				picks.append(choice.id)
+		var scheduler = SchedulerScript.new()
+		scheduler.setup(loaded.captions, binding.trigger_overrides, binding.required_scenes)
+		scheduler.add_choices(picks)
+		_drain(func() -> Dictionary: return scheduler.pre_battle_act())
+		for turn_number in range(1, 9):
+			_drain(func() -> Dictionary: return scheduler.act_for_boss_or_turn(turn_number))
+		_drain(func() -> Dictionary: return scheduler.boss_engage_act(-1))
+		_drain(func() -> Dictionary: return scheduler.boss_state_act(true, true))
+		_drain(func() -> Dictionary: return scheduler.post_battle_act())
+		for scene: Dictionary in loaded.captions.scenes:
+			for choice: Dictionary in scene.get("choices", []):
+				if ids.has(choice.next_scene):
+					scheduler.scene_by_id(choice.next_scene)
+		for scene_id: String in ids:
+			_expect(scheduler.has_played(scene_id), "H5 %s 有播放时机" % scene_id)
+	var epilogue := Loader.load_for_binding({"captions_file": "ch16_epilogue_endings.json"}, archive)
+	_expect(bool(epilogue.get("ok", false)), "H6 尾声可解析")
+	for bad: String in ["turn_x_start", "choice_", "camp_scene_0", "post_battle_nonsense"]:
+		_expect(not Captions.trigger_is_valid(bad), "H7 仍拒绝 " + bad)
+
+
+func _drain(next_scene: Callable) -> void:
+	while not (next_scene.call() as Dictionary).is_empty():
+		pass
+
+
+# ---------------------------------------------------------------------------
+# I. 抉择：跳过停在选项上、选定后接播分支、条件战后幕
+# ---------------------------------------------------------------------------
+
+func _group_i_choice_flow() -> void:
+	var archive := ProjectSettings.globalize_path("res://../game-archive").simplify_path()
+	var loaded := Loader.load_for_binding({"captions_file": "ch10_midnight_convoy.json"}, archive)
+	if not loaded.get("ok", false):
+		_expect(false, "I0 ch10 载入")
+		return
+	var flow = load("res://scripts/battle/battle_story_flow.gd").new()
+	root.add_child(flow)
+	var hud := CanvasLayer.new()
+	root.add_child(hud)
+	var mode: Array = [0]
+	flow.setup_presentation(hud, func() -> int: return mode[0], func(value: int) -> void: mode[0] = value, 9)
+	flow._captions = loaded.captions
+	flow._scheduler = SchedulerScript.new(loaded.captions)
+	flow._chapter_id = "ch10"
+	flow.pre_battle_act()
+	var overlay = flow.get_child(flow.get_child_count() - 1)
+	overlay._on_action("dialogue.skip", {})
+	var choices: Array = overlay._view.model.get("choices", [])
+	_expect(choices.size() == 2, "I1 跳过停在两个选项上")
+	overlay._on_action("dialogue.advance", {})
+	_expect(not overlay._done, "I2 未选择不能推进")
+	overlay._on_action("dialogue.choice", {"choice_id": "intercept_convoy"})
+	await process_frame
+	var branch = flow.get_child(flow.get_child_count() - 1)
+	_expect(str(branch._scene.get("id", "")) == "ch10_branch_intercept", "I3 接播所选分支")
+	branch._on_action("dialogue.skip", {})
+	await process_frame
+	_expect(hud.visible and mode[0] == 0, "I4 HUD 与 mode 恢复")
+	_expect(str(flow._scheduler.post_battle_act().get("id", "")) == "ch10_branch_intercept_post", "I5 条件战后幕")
+	var other = SchedulerScript.new(loaded.captions)
+	other.add_choices(["allow_convoy"])
+	_expect(other.post_battle_act().is_empty(), "I6 另一分支不播截击战后幕")
+	var path := TMP.path_join("choice.story.json")
+	DirAccess.make_dir_recursive_absolute(TMP)
+	Progress.save_choice(path, "ch10", "allow_convoy")
+	Progress.save_seen(path, "ch10", "ch10_pre_choice")
+	_expect(Progress.load_choices(path, "ch10") == ["allow_convoy"], "I7 抉择落盘且不被看过标记覆盖")
+	DirAccess.remove_absolute(path)
+	DirAccess.remove_absolute(path + ".bak")
+	flow.queue_free()
+	hud.queue_free()

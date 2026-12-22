@@ -1,4 +1,19 @@
 {
+	"ch00": {
+		"captions_file": "ch00_prologue_ash_snow.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"序章"
+		],
+		"trigger_overrides": {
+			"ch00_prologue_fracture": "turn_2_start"
+		},
+		"required_scenes": [
+			"ch00_prologue_fracture"
+		]
+	},
 	"ch01": {
 		"captions_file": "ch01_silver_tear_beacon.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
@@ -10,6 +25,234 @@
 		"level_name_contains": [
 			"第一章",
 			"银泪"
+		]
+	},
+	"ch02": {
+		"captions_file": "ch02_merchant_and_mercenary.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第二章"
+		]
+	},
+	"ch03": {
+		"captions_file": "ch03_white_reinforcements.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第三章"
+		],
+		"required_scenes": [
+			"ch03_mid_young_paladin"
+		]
+	},
+	"ch04": {
+		"captions_file": "ch04_glimmer_in_cage.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第四章"
+		],
+		"required_scenes": [
+			"ch04_mid_open_cage"
+		]
+	},
+	"ch05": {
+		"captions_file": "ch05_between_two_wolves.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第五章"
+		],
+		"trigger_overrides": {
+			"ch05_mid_blue_lantern": "turn_4_start"
+		},
+		"required_scenes": [
+			"ch05_mid_wolves_clash",
+			"ch05_mid_blue_lantern"
+		]
+	},
+	"ch06": {
+		"captions_file": "ch06_valley_fortress.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第六章"
+		],
+		"trigger_overrides": {
+			"ch06_mid_vault_breach": "boss_engage_or_turn_5"
+		},
+		"required_scenes": [
+			"ch06_mid_thief_defects",
+			"ch06_mid_vault_breach"
+		]
+	},
+	"ch07": {
+		"captions_file": "ch07_captive_general.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第七章"
+		]
+	},
+	"ch08": {
+		"captions_file": "ch08_shattered_moon_campfire.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第八章"
+		],
+		"trigger_overrides": {
+			"ch08_campfire_healing": "pre_battle",
+			"ch08_moonlight_talk": "pre_battle",
+			"ch08_hilltop_promise": "pre_battle",
+			"ch08_priest_recognition": "pre_battle"
+		}
+	},
+	"ch09": {
+		"captions_file": "ch09_stele_of_ash_sea.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第九章"
+		],
+		"required_scenes": [
+			"ch09_mid_truth"
+		]
+	},
+	"ch10": {
+		"captions_file": "ch10_midnight_convoy.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十章"
+		]
+	},
+	"ch11": {
+		"captions_file": "ch11_cangji_rift.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十一章"
+		]
+	},
+	"ch12a": {
+		"captions_file": "ch12a_white_eclipse.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十二章 A",
+			"第十二章A"
+		]
+	},
+	"ch12b": {
+		"captions_file": "ch12b_iron_hooves_east.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十二章 B",
+			"第十二章B"
+		]
+	},
+	"ch13a": {
+		"captions_file": "ch13a_old_debts.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十三章 A",
+			"第十三章A"
+		],
+		"trigger_overrides": {
+			"ch13a_find_hero": "turn_5_start"
+		},
+		"required_scenes": [
+			"ch13a_mid_trial",
+			"ch13a_find_hero"
+		]
+	},
+	"ch13b": {
+		"captions_file": "ch13b_old_debts.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十三章 B",
+			"第十三章B"
+		],
+		"required_scenes": [
+			"ch13b_mid_propaganda",
+			"ch13b_find_hero"
+		]
+	},
+	"ch14a": {
+		"captions_file": "ch14a_sacred_grove_elegy.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十四章 A",
+			"第十四章A"
+		],
+		"required_scenes": [
+			"ch14a_mid_coercion",
+			"ch14a_mid_sacrifice"
+		]
+	},
+	"ch14b": {
+		"captions_file": "ch14b_iron_bastion.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十四章 B",
+			"第十四章B"
+		],
+		"required_scenes": [
+			"ch14b_mid_gate"
+		]
+	},
+	"ch15a": {
+		"captions_file": "ch15a_white_embers.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十五章 A",
+			"第十五章A"
+		],
+		"trigger_overrides": {
+			"ch15a_mid_brother_duel": "turn_2_start"
+		},
+		"required_scenes": [
+			"ch15a_mid_brother_duel",
+			"ch15a_mid_hierarch"
+		]
+	},
+	"ch15b": {
+		"captions_file": "ch15b_iron_capital_ash.json",
+		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+		"level_ids": [],
+		"battlefield_ids": [],
+		"level_name_contains": [
+			"第十五章 B",
+			"第十五章B"
+		],
+		"required_scenes": [
+			"ch15b_mid_emperor",
+			"ch15b_mid_elf_sacrifice"
 		]
 	}
 }
