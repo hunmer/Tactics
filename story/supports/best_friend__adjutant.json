@@ -1,0 +1,292 @@
+{
+  "chapter_id": "support_best_friend__adjutant",
+  "chapter_title": "支援对话 · [主角挚友] × [骑士团副官]",
+  "stage_name": "毒舌与铁板",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "best_friend": {
+      "name": "[主角挚友]",
+      "title": "名门剑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/best_friend.png",
+      "expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+      "color": "#5CA8FF"
+    },
+    "adjutant": {
+      "name": "[骑士团副官]",
+      "title": "正规军副官",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/knight_officer.png",
+      "expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+      "color": "#D4AF6A"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_best_friend__adjutant_c",
+      "title": "晾衣绳之争",
+      "trigger": "support_c",
+      "location": "营地 · 晾衣绳旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "adjutant"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 2,
+        "max_chapter": 15,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "你的斗篷占了整整三个人的位置。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "这叫舒展。皱了不好看。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "营规第七条，个人衣物不得超过一臂宽。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "surprised",
+          "text": "还有第七条？谁定的？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "我。昨天。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "那我明天定第八条：禁止穿着板甲吃早饭。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "你无权立规。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "confident",
+          "text": "打一场，赢的人有权。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "幼稚。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "一刻钟后，两人各拿一根晾衣杆，在泥地里打得有来有回。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "……下盘不错。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "你也是，铁罐头。斗篷我收一半。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__adjutant_b",
+      "title": "棋盘",
+      "trigger": "support_b",
+      "location": "营帐 · 雨天",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "adjutant"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 6,
+        "max_chapter": 15,
+        "requires_scene": "support_best_friend__adjutant_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "大雨封路。[骑士团副官]用石子摆了一副战棋，对面的位置空着。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "一个人下棋？真够寂寞的。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "复盘昨天的阵型。坐下，你执敌军。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "敌军是吧。我全军从左边冲。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "平原冲阵，半数折损。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "confident",
+          "text": "剩下半数已经砍到你弓手脸上了。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "surprised",
+          "text": "……"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "副官盯着石子看了很久，从怀里掏出本子记了两笔。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "surprised",
+          "text": "喂，你记什么？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "左侧的缺口。要是敌将像你一样不要命，我们守不住。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "你这人还挺听得进话。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "我反对的是莽撞，不是你。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "flustered",
+          "text": "……下雨天说这种话，肉麻不肉麻。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "再来一局。这次你不许悔棋。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__adjutant_a",
+      "title": "后背",
+      "trigger": "support_a",
+      "location": "营地 · 伤兵帐外",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "adjutant"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 12,
+        "requires_scene": "support_best_friend__adjutant_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "一场苦战过后，两人并排坐着，各自缠着绷带。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "下午那一下，你不该替我挡。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "顺手。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "你左肋开了道口子，这叫顺手？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "你倒了，正面那条线就没了。那个笨蛋就在线后面。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "……所以是为了他。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "hesitant",
+          "text": "也有点是因为你这人死了，没人记营规了。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "smirk",
+          "text": "你背得出几条？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "第七条。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "gentle",
+          "text": "足够了。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "下次出阵，我守正面，你的后背不用回头看。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "surprised",
+          "text": "这么大方？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "sincere",
+          "text": "换一个条件。哪天他钻了牛角尖，你去揪他，军阵交给我。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "成交。打人这种活，本来就没打算让给你。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "chapter_id": "support_hero__best_friend",
+  "chapter_title": "支援对话 · [主角] × [主角挚友]",
+  "stage_name": "挚友之间",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "hero": {
+      "name": "[主角]",
+      "title": "见习骑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/hero.png",
+      "expression_sheet": "res://assets/characters/expressions/hero.webp",
+      "color": "#66DBD8"
+    },
+    "best_friend": {
+      "name": "[主角挚友]",
+      "title": "名门剑士",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/best_friend.png",
+      "expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+      "color": "#5CA8FF"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_hero__best_friend_c",
+      "title": "旧账本与旧赌约",
+      "trigger": "support_c",
+      "location": "营地 · 辎重车旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "best_friend"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 2,
+        "max_chapter": 15,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "扎营后的第一个空当。[主角]蹲在辎重车边清点干粮，算到第三遍还是对不上数。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "别数了。少的那两块肉干在我肚子里。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "……我算了半个时辰。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "confident",
+          "text": "那你该谢我，帮你查明了军需亏空。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "从你下个月的份里扣。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "行啊。那你小时候欠我的那把木剑，什么时候还？"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "hesitant",
+          "text": "那把剑是你自己踩断的。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "angry",
+          "text": "是你绊的我！"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "smirk",
+          "text": "是你非要站在井沿上摆架势。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "……啧，记性倒好。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "他扔过来半块肉干，[主角]伸手接住。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "gentle",
+          "text": "吃吧。一看就知道你晚饭又让给难民小孩了。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__best_friend_b",
+      "title": "磨剑石",
+      "trigger": "support_b",
+      "location": "营火外沿 · 深夜",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "best_friend"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 6,
+        "max_chapter": 15,
+        "requires_scene": "support_hero__best_friend_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "营火快熄了。磨剑石的声音一下一下，[主角]循声找过去。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "这个时辰磨剑，明天手不酸？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "你这个时辰乱逛，明天脑子不糊？"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "睡不着。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "我就知道。剑拿来。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "hesitant",
+          "text": "这是父亲的剑。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "所以才给我。你那个磨法，再过两年它只剩一根铁签。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[主角]把剑递过去。对方接剑时双手一托，动作比平时郑重得多。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "小时候你爸教过我一次。刃口要顺着走，急不得。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "他教过你？我怎么不知道。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "那天你练输了，躲在马厩里哭。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "flustered",
+          "text": "……那段可以忘掉。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "gentle",
+          "text": "他说，「那小子心重，以后你多看着点」。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "melancholy",
+          "text": "……"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "别那副脸。我看着呢。去睡，磨好了放你枕头边。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__best_friend_a",
+      "title": "那杯欠着的酒",
+      "trigger": "support_a",
+      "location": "营地边缘 · 雨后",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "best_friend"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 12,
+        "requires_scene": "support_hero__best_friend_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "雨停了。[主角挚友]坐在倒扣的木桶上，脚边放着一小坛酒和两只缺口的碗。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "过来。银泪河那天你欠我一顿酒。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "你从哪弄来的？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "跟那个提蓝灯的行商换的。别问价钱。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "你的剑穗呢？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "flustered",
+          "text": "……说了别问价钱。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "两只碗碰在一起，声音很闷。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "有件事我一直没问。那天撕掉撤退令回来，你后悔过吗？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "后悔过。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "后悔没早点撕，还能少跑一段路。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "serious",
+          "text": "回卫队的话，你现在大概已经是队长了。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "队长手下管几百号人，可没有一个是小时候陪我掉进井里的。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "smirk",
+          "text": "掉进井里的是你，我是去捞你。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "gentle",
+          "text": "所以啊。轮到我捞你的时候，老实把手伸过来。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "……好。下一顿我请。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "记账上了。敢死了赖账，我追到地底下去要。"
+        }
+      ]
+    }
+  ]
+}

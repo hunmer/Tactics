@@ -1,0 +1,322 @@
+{
+  "chapter_id": "support_hero__elf",
+  "chapter_title": "支援对话 · [主角] × [精灵同伴]",
+  "stage_name": "兜帽与汤勺",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "hero": {
+      "name": "[主角]",
+      "title": "见习骑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/hero.png",
+      "expression_sheet": "res://assets/characters/expressions/hero.webp",
+      "color": "#66DBD8"
+    },
+    "elf": {
+      "name": "[精灵同伴]",
+      "title": "神秘的银发精灵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/elf_companion.png",
+      "expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+      "color": "#7EE8B8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_hero__elf_c",
+      "title": "多出来的一碗",
+      "trigger": "support_c",
+      "location": "营地 · 炊事火堆",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "elf"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 4,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "开饭时间过了很久，锅边还坐着一个戴兜帽的身影，手里没有碗。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "怎么不吃？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "排队的时候，后面的人一直盯着我的额头。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "serious",
+          "text": "我去跟他们说。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "然后让所有人都知道，统帅在替精灵撑腰？省省吧。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[主角]没有接话，盛了两碗汤，在隔着三步远的木桩上坐下。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "……你这是做什么。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "我也还没吃。你说过别靠太近，三步够不够？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "你还真记着。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "再不喝就凉了。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "hesitant",
+          "text": "……盐放多了。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "relieved",
+          "text": "是老将盾卫煮的。当面千万别提。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "碗我会自己洗。下次……也不用特意等。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__elf_b",
+      "title": "人类的字",
+      "trigger": "support_b",
+      "location": "营帐 · 油灯下",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "elf"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 8,
+        "max_chapter": 11,
+        "requires_scene": "support_hero__elf_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "帐里亮着灯。[精灵同伴]对着一张药材清单皱眉，看见[主角]进来，立刻把纸翻了过去。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "需要帮忙？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "不需要。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "那张纸拿反了。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "flustered",
+          "text": "……你们人类的字，笔画多得毫无道理。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "我一直以为你看得懂。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "会说，是在笼子外偷听来的。没人教过我写。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[主角]拖过一只弹药箱当桌子，蘸墨写下几个字。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "从常用的开始。这是「水」，这是「药」。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "那个呢。最长的那个。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "我的名字。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "……我没问这个。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "smirk",
+          "text": "以后军令上总得认出来吧。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她照着描了三遍，第三遍已经很像样了。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "作为交换，我教你一个精灵语的词。晚安时用的。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "什么意思？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "「明天还在」。跟着念，别念错。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__elf_a",
+      "title": "不落灰雪的地方",
+      "trigger": "support_a",
+      "location": "营地外 · 溪边",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "elf"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 11,
+        "requires_scene": "support_hero__elf_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "午后难得放晴。[精灵同伴]摘了兜帽，在溪边洗头发，额上的母晶映着水光。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "flustered",
+          "text": "抱歉，我不知道你在这——"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "站着吧。又不是第一次看见它了。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "以前你睡觉都不摘兜帽。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "以前身边都是会为它杀人的人。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她把湿发拢到一侧，往旁边让了让。不是三步，是一个手掌的距离。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "坐。你一直站着，挡太阳。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "等仗打完，你想做什么？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "……很少有人这么问我。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "那我问了。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "想看看海。族里老人说，西边的海是蓝的，没有灰。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "碎月湾就是。我小时候住过一个夏天。到时候带你去。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "hesitant",
+          "text": "不要随便许诺。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "不是随便。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "……那就说给我听吧。海是什么声音，什么味道。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[主角]讲了很久。她一直闭着眼睛，像是要把每一句都记牢。"
+        }
+      ]
+    }
+  ]
+}

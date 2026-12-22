@@ -1,0 +1,282 @@
+{
+  "chapter_id": "support_merc__pegasus",
+  "chapter_title": "支援对话 · [佣兵弓手] × [天马斥候]",
+  "stage_name": "佣兵课堂",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "merc": {
+      "name": "[佣兵弓手]",
+      "title": "自由佣兵",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/mercenary.png",
+      "expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+      "color": "#C98F5B"
+    },
+    "pegasus": {
+      "name": "[天马斥候]",
+      "title": "边境天马骑士",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/pegasus.png",
+      "expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+      "color": "#7AC7FF"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_merc__pegasus_c",
+      "title": "欠条",
+      "trigger": "support_c",
+      "location": "营地 · 补给摊",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "merc",
+          "pegasus"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 3,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "三支箭，两个铜板。承惠。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "是你自己射出去救我的！"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "对啊，救你另算。箭是成本价。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "你这人眼里只有钱吗？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "眼里还有风向。今天逆风，你俯冲慢了半拍，记得吗？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "……你看见了？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "不看见，你现在就是个刺猬。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "谢、谢谢。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "谢字不收。铜板收。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "flustered",
+          "text": "先赊着！"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "行。写欠条，按手印，利息按天算。"
+        }
+      ]
+    },
+    {
+      "id": "support_merc__pegasus_b",
+      "title": "弓手的眼睛",
+      "trigger": "support_b",
+      "location": "靶场 · 午后",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "merc",
+          "pegasus"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 7,
+        "max_chapter": 15,
+        "requires_scene": "support_merc__pegasus_c"
+      },
+      "lines": [
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "教我。弓箭手到底怎么瞄飞行单位的？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "哟，打听怎么打自己？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "determined",
+          "text": "知道了才躲得开。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "有长进。学费三个铜板。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "铜板拍在箭筒上。佣兵看了一眼，没有收。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "弓手瞄的不是你现在的位置，是你下一口气要去的地方。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "那我怎么办？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "别飞得那么诚实。想往左，先让肩膀往右。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "可那样多绕一段，下面的人可能就撑不住了。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "serious",
+          "text": "你摔下来，下面的人就永远等不到了。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她沉默了一会儿。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "……你以前见过有人这样摔下来？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "melancholy",
+          "text": "见过。跟你差不多大，嗓门也差不多大。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "行了，下课。铜板拿走，看着碍眼。"
+        }
+      ]
+    },
+    {
+      "id": "support_merc__pegasus_a",
+      "title": "还清了",
+      "trigger": "support_a",
+      "location": "营火旁 · 夜",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "merc",
+          "pegasus"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 15,
+        "requires_scene": "support_merc__pegasus_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[天马斥候]把一个沉甸甸的布袋扔到佣兵膝上。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "confident",
+          "text": "箭钱、利息、学费，全在里面。两清！"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "……你还真一笔一笔攒了。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "confident",
+          "text": "我记得比你清楚。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "两清啊。那以后你掉下来，可没人顺手捞了。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "哎？等等，还能这样？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "干我们这行，账清人散。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她一把将布袋抢了回来，数出一枚铜板，又扔回给他。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "determined",
+          "text": "那我欠你一枚。永远欠着。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "……"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "小丫头，从哪学的这种耍赖手法。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "smirk",
+          "text": "一个很抠门的老师。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "gentle",
+          "text": "啧。行吧，这枚我收着。想还的时候，得活着来还。"
+        }
+      ]
+    }
+  ]
+}

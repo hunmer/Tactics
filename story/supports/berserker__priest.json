@@ -1,0 +1,272 @@
+{
+  "chapter_id": "support_berserker__priest",
+  "chapter_title": "支援对话 · [烬民狂战士] × [随军司祭]",
+  "stage_name": "石臂与白发",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "berserker": {
+      "name": "[烬民狂战士]",
+      "title": "烬民重斧护卫",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/ash_berserker.png",
+      "expression_sheet": "res://assets/characters/expressions/ash_berserker.webp",
+      "color": "#D97A54"
+    },
+    "priest": {
+      "name": "[随军司祭]",
+      "title": "学院随军司祭",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/priest.png",
+      "expression_sheet": "res://assets/characters/expressions/priest.webp",
+      "color": "#9CC8B8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_berserker__priest_c",
+      "title": "不许碰",
+      "trigger": "support_c",
+      "location": "医疗帐外",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "berserker",
+          "priest"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 9,
+        "max_chapter": 10,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "石化的边缘在渗血，让老朽看看。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "angry",
+          "text": "离远点，白袍子。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "老朽现在穿的是学院的灰袍。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "angry",
+          "text": "皮换了，骨头换了没有？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "司祭没有争辩，把药膏和布条放在地上，退开两步。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "neutral",
+          "text": "那就自己敷。先清创，再上药，别缠太紧。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "cold",
+          "text": "你们当年也这么好心？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "melancholy",
+          "text": "当年没有。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "狂战士盯了他很久，弯腰捡起药膏。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "……单手缠不了。滚过来。"
+        }
+      ]
+    },
+    {
+      "id": "support_berserker__priest_b",
+      "title": "名字",
+      "trigger": "support_b",
+      "location": "营火旁 · 深夜",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "berserker",
+          "priest"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 9,
+        "max_chapter": 12,
+        "requires_scene": "support_berserker__priest_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "狂战士用斧刃在木板上刻着什么，一个字刻错了好几回。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "这是名字？"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "石碑上的。老婆子念，老子记。怕她哪天走了，没人念得全。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "老朽可以替你写。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "angry",
+          "text": "不要你写。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "那老朽念，你刻。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "surprised",
+          "text": "你念？你知道几个？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "司祭闭上眼睛，一个接一个念了下去。火堆矮了半截，他还没有停。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "hesitant",
+          "text": "……够了。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "melancholy",
+          "text": "还有很多。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "serious",
+          "text": "你背了二十年？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "每晚一遍。不敢漏。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "明晚接着念。慢点，老子刻字慢。"
+        }
+      ]
+    },
+    {
+      "id": "support_berserker__priest_a",
+      "title": "扳手腕",
+      "trigger": "support_a",
+      "location": "营地 · 木桩旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "berserker",
+          "priest"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 13,
+        "max_chapter": 13,
+        "requires_scene": "support_berserker__priest_b"
+      },
+      "lines": [
+        {
+          "speaker": "berserker",
+          "emotion": "confident",
+          "text": "老头，来扳手腕。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "surprised",
+          "text": "老朽这把年纪？"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "用左手。石头那只。没知觉，欺负不了你。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "司祭挽起袖子，握住那只冰凉粗糙的手。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "比上个月暖了些。药起作用了。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "少扯。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "serious",
+          "text": "营里那些纸，老子看不懂几个字，别人念给我听了。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "那你该用右手，用斧头。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "serious",
+          "text": "想过。想了一宿。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "砍了你，谁念名字？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "sad",
+          "text": "……"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "cold",
+          "text": "没说原谅你。名字念完之前，不许死。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "sincere",
+          "text": "好。老朽念得慢一些。"
+        }
+      ]
+    }
+  ]
+}

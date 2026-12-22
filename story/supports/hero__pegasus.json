@@ -1,0 +1,277 @@
+{
+  "chapter_id": "support_hero__pegasus",
+  "chapter_title": "支援对话 · [主角] × [天马斥候]",
+  "stage_name": "团长与斥候",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "hero": {
+      "name": "[主角]",
+      "title": "见习骑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/hero.png",
+      "expression_sheet": "res://assets/characters/expressions/hero.webp",
+      "color": "#66DBD8"
+    },
+    "pegasus": {
+      "name": "[天马斥候]",
+      "title": "边境天马骑士",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/pegasus.png",
+      "expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+      "color": "#7AC7FF"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_hero__pegasus_c",
+      "title": "侦察报告",
+      "trigger": "support_c",
+      "location": "指挥帐",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "pegasus"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 3,
+        "max_chapter": 7,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "pegasus",
+          "emotion": "confident",
+          "text": "报告团长！东边有敌人，很多！"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "很多是多少？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "就是……很多很多。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "骑兵还是步兵？有没有攻城器械？朝哪边走？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "flustered",
+          "text": "我一看见那面旗，就想冲下去了……"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "serious",
+          "text": "冲下去的话，谁把消息带回来？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sad",
+          "text": "……"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[主角]在地上画了三个圈，递给她一根树枝。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "calm",
+          "text": "数人头太慢。数营火，一堆火算十个人。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "原来可以这样。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "再飞一趟。这次只看，不打。回来的才是好斥候。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "determined",
+          "text": "明白！只看不打！……最多瞪他们几眼。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__pegasus_b",
+      "title": "马场的方向",
+      "trigger": "support_b",
+      "location": "高坡 · 傍晚",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "pegasus"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 8,
+        "max_chapter": 11,
+        "requires_scene": "support_hero__pegasus_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[天马斥候]坐在坡顶，脸朝着西边，天马在一旁啃草。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "你家在那个方向？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "嗯。飞半天就到。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "侦察的时候，没绕过去看看？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sad",
+          "text": "绕过一次。到了边上，又折回来了。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "melancholy",
+          "text": "我怕看见它什么都不剩。更怕它还好好的，只是没有人。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "melancholy",
+          "text": "我也没敢回头看封地。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "团长也会怕这个？"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "calm",
+          "text": "会。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "两人看着太阳一点点沉下去。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sincere",
+          "text": "打完仗，陪我飞一趟吧。一个人我不敢落地。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "好。不过我恐高。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "smirk",
+          "text": "那你抱紧一点，别抓马毛。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__pegasus_a",
+      "title": "敢说不的斥候",
+      "trigger": "support_a",
+      "location": "营地 · 马厩",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "pegasus"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 11,
+        "requires_scene": "support_hero__pegasus_b"
+      },
+      "lines": [
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "团长，我有话要说。说完你可以罚我。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "说。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "我以前觉得，听你的就行了。你说打谁，我就打谁。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "现在不这么想了。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "determined",
+          "text": "哪天你的命令要拿无辜的人去换胜利，我不飞。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "calm",
+          "text": "好。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "……就「好」？不生气？"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "我自己未必每次都看得清。需要有人从高处喊我一声。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sincere",
+          "text": "那我喊得很大声。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "这一点我从没怀疑过。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "flustered",
+          "text": "喂！"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "gentle",
+          "text": "说好了。你喊我，我一定到；我喊你，你得停下来听。"
+        }
+      ]
+    }
+  ]
+}

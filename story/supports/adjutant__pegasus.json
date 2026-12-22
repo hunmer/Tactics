@@ -1,0 +1,267 @@
+{
+  "chapter_id": "support_adjutant__pegasus",
+  "chapter_title": "支援对话 · [骑士团副官] × [天马斥候]",
+  "stage_name": "军纪课",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "adjutant": {
+      "name": "[骑士团副官]",
+      "title": "正规军副官",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/knight_officer.png",
+      "expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+      "color": "#D4AF6A"
+    },
+    "pegasus": {
+      "name": "[天马斥候]",
+      "title": "边境天马骑士",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/pegasus.png",
+      "expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+      "color": "#7AC7FF"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_adjutant__pegasus_c",
+      "title": "禁闭",
+      "trigger": "support_c",
+      "location": "指挥帐外",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "adjutant",
+          "pegasus"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 3,
+        "max_chapter": 7,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "未经下令，擅自俯冲。你可知错？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "我打中了他们的旗手！"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "你还让左翼空了整整一刻钟。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "……没出事啊。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "这次没有。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "flustered",
+          "text": "那要罚什么？关禁闭？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "抄军规。三遍。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "还不如关禁闭！"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "抄完去左翼，给昨天替你补位的人道谢。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sad",
+          "text": "……有人受伤了？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "两个。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她不吭声了，接过了纸笔。"
+        }
+      ]
+    },
+    {
+      "id": "support_adjutant__pegasus_b",
+      "title": "愤怒的用处",
+      "trigger": "support_b",
+      "location": "营地 · 晾草场",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "adjutant",
+          "pegasus"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 8,
+        "max_chapter": 13,
+        "requires_scene": "support_adjutant__pegasus_c"
+      },
+      "lines": [
+        {
+          "speaker": "pegasus",
+          "emotion": "neutral",
+          "text": "副官，你从来不生气吗？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "生气。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "看不出来。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "渡口那天，我气得握不住笔。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "那你怎么忍住的？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "没有忍。把它排进队列里，排在撤离百姓后面。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "排队……"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "gentle",
+          "text": "你的怒气没有错。只是它总想插队。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sad",
+          "text": "我一看见黑铁旗，就什么都顾不上了。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "下次看见，先报我一个数字。营火也好，敌人也好。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "团长教过我数营火。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "smirk",
+          "text": "他总算做对一件参谋的事。"
+        }
+      ]
+    },
+    {
+      "id": "support_adjutant__pegasus_a",
+      "title": "左翼指挥",
+      "trigger": "support_a",
+      "location": "营地 · 指挥帐",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "adjutant",
+          "pegasus"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 15,
+        "requires_scene": "support_adjutant__pegasus_b"
+      },
+      "lines": [
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "下一仗，左翼的空中编队由你指挥。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "我？你不怕我又冲下去？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "怕。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "那你还……"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "上个月你有三次想冲，三次都停住了。我记了。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "这也记？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "记录在案。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "他把一枚铜哨放在她手心。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "sincere",
+          "text": "吹响它的时候，后面的人是照你的判断在走。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "……好重。明明这么小。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "gentle",
+          "text": "知道它重，就可以交给你了。"
+        }
+      ]
+    }
+  ]
+}

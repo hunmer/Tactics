@@ -1,0 +1,262 @@
+{
+  "chapter_id": "support_berserker__elf",
+  "chapter_title": "支援对话 · [烬民狂战士] × [精灵同伴]",
+  "stage_name": "烬海的账",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "berserker": {
+      "name": "[烬民狂战士]",
+      "title": "烬民重斧护卫",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/ash_berserker.png",
+      "expression_sheet": "res://assets/characters/expressions/ash_berserker.webp",
+      "color": "#D97A54"
+    },
+    "elf": {
+      "name": "[精灵同伴]",
+      "title": "神秘的银发精灵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/elf_companion.png",
+      "expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+      "color": "#7EE8B8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_berserker__elf_c",
+      "title": "同一片灰",
+      "trigger": "support_c",
+      "location": "营地 · 外沿",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "berserker",
+          "elf"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 9,
+        "max_chapter": 11,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "berserker",
+          "emotion": "cold",
+          "text": "精灵。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "有事？"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "serious",
+          "text": "是你爹把那玩意抢走，灰潮才炸开的？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "serious",
+          "text": "是他打断了仪式。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "angry",
+          "text": "老子这条胳膊，算不算他的账？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她看着那条灰白的手臂，没有躲开视线。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "他不打断，你连恨的机会都没有。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "但胳膊是真的。疼也是真的。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "……倒没赖。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "赖有用吗？"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "没用。滚去睡吧。"
+        }
+      ]
+    },
+    {
+      "id": "support_berserker__elf_b",
+      "title": "石化的地方",
+      "trigger": "support_b",
+      "location": "医疗帐",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "berserker",
+          "elf"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 9,
+        "max_chapter": 12,
+        "requires_scene": "support_berserker__elf_c"
+      },
+      "lines": [
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "别动。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "angry",
+          "text": "干什么？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "石化的边缘在扩。我试着拦一拦。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "surprised",
+          "text": "治得好？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "serious",
+          "text": "治不好。能慢一点。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "淡绿的微光沿着裂纹游走，她的额角渗出了汗。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "serious",
+          "text": "停。你脸白得跟纸一样。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "多嘴。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "老子这胳膊不值你半条命。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "不会用掉半条。我的命……要省着用。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "surprised",
+          "text": "这话听着怪。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "手放平。"
+        }
+      ]
+    },
+    {
+      "id": "support_berserker__elf_a",
+      "title": "带路的歌",
+      "trigger": "support_a",
+      "location": "烬海方向的高地 · 夜",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "berserker",
+          "elf"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 13,
+        "requires_scene": "support_berserker__elf_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "狂战士哼着一段不成调的曲子，左手在膝头打着拍。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "这调子，你从哪学的？"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "老婆子哼的。说是当年有个精灵教给烬民的，在灰里走夜路用。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "hesitant",
+          "text": "……第三句你哼错了。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她轻声唱了一遍。声音很细，风一吹就散。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "gentle",
+          "text": "比老子的好听。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "是我母亲哄我睡觉的歌。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "calm",
+          "text": "那就没哼错地方。灰里走夜路的，都是找不着家的。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "再来一遍。这次跟紧我。"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "neutral",
+          "text": "老子嗓子粗。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "smirk",
+          "text": "听出来了。"
+        }
+      ]
+    }
+  ]
+}

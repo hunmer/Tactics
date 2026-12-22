@@ -1,0 +1,282 @@
+{
+  "chapter_id": "support_elf__priest",
+  "chapter_title": "支援对话 · [精灵同伴] × [随军司祭]",
+  "stage_name": "安神药水",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "elf": {
+      "name": "[精灵同伴]",
+      "title": "神秘的银发精灵",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/elf_companion.png",
+      "expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+      "color": "#7EE8B8"
+    },
+    "priest": {
+      "name": "[随军司祭]",
+      "title": "学院随军司祭",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/priest.png",
+      "expression_sheet": "res://assets/characters/expressions/priest.webp",
+      "color": "#9CC8B8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_elf__priest_c",
+      "title": "药方",
+      "trigger": "support_c",
+      "location": "医疗帐",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "elf",
+          "priest"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 4,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "药炉咕嘟作响。[随军司祭]把一只小瓶放在桌角，没有抬头。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "睡前敷在眉心。比上回那瓶温和些。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "你对母晶的药性，熟得过头了。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "老朽读过些旧书。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "哪本书会写「精灵幼时怕苦，须加蜜」？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "hesitant",
+          "text": "……"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "年纪大了，记岔了出处。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "是记岔了出处，还是不想说？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "melancholy",
+          "text": "孩子，老朽现在能给你的，只有药。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "……蜜加得太多了。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她还是把瓶子收进了怀里。"
+        }
+      ]
+    },
+    {
+      "id": "support_elf__priest_b",
+      "title": "不问与不答",
+      "trigger": "support_b",
+      "location": "营地 · 药圃",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "elf",
+          "priest"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 9,
+        "max_chapter": 12,
+        "requires_scene": "support_elf__priest_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "两人各蹲在一畦草药前，很久没有说话。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "那天在祭坛，你说你亲眼看见了。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "serious",
+          "text": "是。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "serious",
+          "text": "我父亲……是什么样子？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "老人摘药的手停住了。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "浑身是血，一只眼睛已经睁不开。可走向阵眼时，一步都没有慢。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "melancholy",
+          "text": "他经过老朽身边，看了老朽一眼。不是恨。像是在问：你还要看到什么时候。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "sad",
+          "text": "……族里人只告诉我，他很了不起。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "他是。他腰上还系着一只小蜜罐，拼杀的时候都腾出手护了一下。大概是要带给谁。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "你连这个都——"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "hesitant",
+          "text": "老朽多嘴了。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "不。再说一点。什么都行。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "好。边摘边说，这株叫月见，你父亲认得它。"
+        }
+      ]
+    },
+    {
+      "id": "support_elf__priest_a",
+      "title": "赎罪与放过",
+      "trigger": "support_a",
+      "location": "营地 · 晨祷处",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "elf",
+          "priest"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 13,
+        "max_chapter": 13,
+        "requires_scene": "support_elf__priest_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "司祭跪在石头前，念珠一颗一颗地拨。[精灵同伴]在身后等他念完。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "那张纸上的事，你都听见了。往后不必再来领药，老朽托人送去。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "嫌我烦？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "melancholy",
+          "text": "嫌老朽的手脏。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "是脏的。二十年也洗不掉。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "是。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她在他身旁坐下，把一只小罐放在石头上。是蜜。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "死人的事，我没资格替他们原谅。活人的事，我可以自己决定。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "我决定，药还是我自己来取。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "sad",
+          "text": "孩子……"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "serious",
+          "text": "还有。别老想着用命还账。活着多救几个，账才会变少。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "hesitant",
+          "text": "这话，你自己也听得进去么？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "晨风吹过。她很久没有回答。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "……蜜趁早吃，会结块。"
+        }
+      ]
+    }
+  ]
+}

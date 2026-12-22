@@ -1,0 +1,262 @@
+{
+  "chapter_id": "support_best_friend__pegasus",
+  "chapter_title": "支援对话 · [主角挚友] × [天马斥候]",
+  "stage_name": "木枪与木剑",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "best_friend": {
+      "name": "[主角挚友]",
+      "title": "名门剑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/best_friend.png",
+      "expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+      "color": "#5CA8FF"
+    },
+    "pegasus": {
+      "name": "[天马斥候]",
+      "title": "边境天马骑士",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/pegasus.png",
+      "expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+      "color": "#7AC7FF"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_best_friend__pegasus_c",
+      "title": "陪练",
+      "trigger": "support_c",
+      "location": "营地 · 空地",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "pegasus"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 3,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "pegasus",
+          "emotion": "confident",
+          "text": "来打一场！我从小就练枪！"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "没空。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "你明明在打哈欠！"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "打哈欠很忙的。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "一刻钟后，她第五次坐在了地上。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "再来！"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "你出枪之前先吸一大口气，隔着半个营地都听得见。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "有那么响？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "还有，别老盯着我的剑。看肩膀。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "determined",
+          "text": "肩膀、不吸气……再来！"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "flustered",
+          "text": "还来？我就不该开口。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__pegasus_b",
+      "title": "护短的道理",
+      "trigger": "support_b",
+      "location": "营火旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "pegasus"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 8,
+        "max_chapter": 13,
+        "requires_scene": "support_best_friend__pegasus_c"
+      },
+      "lines": [
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "问你个事。你跟团长从小一起，他要是做错了，你帮谁？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "帮他。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "错了也帮？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "帮他改。按在地上改。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "那要是外人骂他呢？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "confident",
+          "text": "外人闭嘴。要骂也是我骂。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "……我懂了。我现在看那个精灵大概就是这样。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "看出来了。前阵子还凶巴巴的。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "flustered",
+          "text": "那是以前！"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "gentle",
+          "text": "认错挺快，比那家伙强。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "smirk",
+          "text": "你这算夸我？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "算。过时不候。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__pegasus_a",
+      "title": "左边交给你",
+      "trigger": "support_a",
+      "location": "营地 · 木桩旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "pegasus"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 15,
+        "requires_scene": "support_best_friend__pegasus_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "木枪和木剑撞在一起，这一回，先退的是[主角挚友]。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "我赢了？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "脚滑。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "confident",
+          "text": "地是干的！"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "flustered",
+          "text": "……行，算你一回。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "他把一块旧护臂扔过去，皮带上有修补过好几次的痕迹。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "我十五岁那年用的。你左臂老露空当。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "gentle",
+          "text": "给我了？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "借。战场上我的左边归你看，看丢了要赔。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "determined",
+          "text": "保证看住！"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "别保证那么响，敌人听见了。"
+        }
+      ]
+    }
+  ]
+}

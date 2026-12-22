@@ -1,0 +1,272 @@
+{
+  "chapter_id": "support_hero__priest",
+  "chapter_title": "支援对话 · [主角] × [随军司祭]",
+  "stage_name": "棋局与忠告",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "hero": {
+      "name": "[主角]",
+      "title": "见习骑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/hero.png",
+      "expression_sheet": "res://assets/characters/expressions/hero.webp",
+      "color": "#66DBD8"
+    },
+    "priest": {
+      "name": "[随军司祭]",
+      "title": "学院随军司祭",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/priest.png",
+      "expression_sheet": "res://assets/characters/expressions/priest.webp",
+      "color": "#9CC8B8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_hero__priest_c",
+      "title": "药茶",
+      "trigger": "support_c",
+      "location": "医疗帐",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "priest"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 2,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "大人请坐。伸手。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "我没受伤。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "失眠不见血，也是伤。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "一碗颜色可疑的药茶推到面前。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "hesitant",
+          "text": "……很苦。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "苦就对了。苦得让人暂时想不起别的事。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "先生常喝？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "melancholy",
+          "text": "喝了许多年。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "也是睡不好？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "老朽这把年纪，觉本就少。大人不一样。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "neutral",
+          "text": "喝完躺下。天塌下来，老朽叫您。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__priest_b",
+      "title": "两害",
+      "trigger": "support_b",
+      "location": "营帐 · 棋盘前",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "priest"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 9,
+        "max_chapter": 12,
+        "requires_scene": "support_hero__priest_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "一盘棋下到中局，[主角]捏着一枚棋子迟迟不落。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "serious",
+          "text": "不管走哪步，都要丢子。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "那就丢。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "melancholy",
+          "text": "棋子可以。人呢？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "serious",
+          "text": "大人想问的是，怎样选才能问心无愧。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "有这种选法吗？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "melancholy",
+          "text": "老朽年轻时认为有，而且认定自己找到了。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "serious",
+          "text": "一个人确信自己毫无愧疚的时候，什么事都做得出来。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "……"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "所以睡不着不是坏事。哪天您睡得太香了，老朽才要担心。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "smirk",
+          "text": "先生刚才还给我灌安神茶。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "smirk",
+          "text": "医者和说教的，老朽是两份差事。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__priest_a",
+      "title": "旧账之后",
+      "trigger": "support_a",
+      "location": "营地 · 晨祷处",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "priest"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 14,
+        "max_chapter": 15,
+        "requires_scene": "support_hero__priest_b"
+      },
+      "lines": [
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "大人，老朽有一事相托。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "老人递来一卷纸，系得很紧。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "这是什么？"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "serious",
+          "text": "二十年前经老朽手的城镇和名字。能记起来的，都在上面。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "melancholy",
+          "text": "若老朽回不来，请交给还活着的人。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "serious",
+          "text": "我不收。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "surprised",
+          "text": "大人？"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "calm",
+          "text": "仗打完，您自己去送。一家一家地走。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "sad",
+          "text": "他们会朝老朽扔石头。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "也许会。我陪您去，您挨着，我不挡。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "老人握着纸卷，很久没有说话。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "gentle",
+          "text": "……这可比一死难多了。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "所以才要您活着办。"
+        }
+      ]
+    }
+  ]
+}

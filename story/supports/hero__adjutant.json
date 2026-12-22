@@ -1,0 +1,302 @@
+{
+  "chapter_id": "support_hero__adjutant",
+  "chapter_title": "支援对话 · [主角] × [骑士团副官]",
+  "stage_name": "军纪与人情",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "hero": {
+      "name": "[主角]",
+      "title": "见习骑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/hero.png",
+      "expression_sheet": "res://assets/characters/expressions/hero.webp",
+      "color": "#66DBD8"
+    },
+    "adjutant": {
+      "name": "[骑士团副官]",
+      "title": "正规军副官",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/knight_officer.png",
+      "expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+      "color": "#D4AF6A"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_hero__adjutant_c",
+      "title": "值夜表",
+      "trigger": "support_c",
+      "location": "营地 · 指挥帐",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "adjutant"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 2,
+        "max_chapter": 15,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "长官，这是值夜表。请过目。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "辛苦了。……怎么没有我的名字？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "统帅不值夜。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "hesitant",
+          "text": "大家都累，我站一班不算什么。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "您站岗，哨兵会紧张得不敢打哈欠，也不敢喊人换班。这是添乱。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "……我没想过这个。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "想当个好士兵是好事。可您现在不是士兵。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "那我能做什么？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "睡足四个时辰。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "smirk",
+          "text": "这是军令？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "是军纪参谋的正式建议。不采纳的话，我会记录在案。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__adjutant_b",
+      "title": "抚恤名册",
+      "trigger": "support_b",
+      "location": "指挥帐 · 烛火将尽",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "adjutant"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 7,
+        "max_chapter": 15,
+        "requires_scene": "support_hero__adjutant_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "蜡烛烧到了底。[骑士团副官]面前摊着一本名册，笔尖停在半空很久没动。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "还在写？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "阵亡者的家书。每一封都要写清时间和地点。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "serious",
+          "text": "这种事该我来。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "您签名。内容我写——您写的话，每一封都会写成自己的过错。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "melancholy",
+          "text": "……难道不是吗。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "渡口那天，我的长官跑了。那之后没有一个家属收到过信。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "melancholy",
+          "text": "有位母亲在营门口问了我三个月，她儿子是死了，还是逃了。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "你怎么回答的？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "我答不上来。所以从那以后，我只写确切的事。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[主角]拉过另一张凳子坐下，拿起一支秃笔。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "那你写经过，我在后面添一句他平时是什么样的人。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "surprised",
+          "text": "您记得？"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "calm",
+          "text": "这个爱把干粮分给马吃。我记得。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "gentle",
+          "text": "……很好。这一句，比军衔有用。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__adjutant_a",
+      "title": "议会的徽章",
+      "trigger": "support_a",
+      "location": "营地 · 晨练场",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "adjutant"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 11,
+        "max_chapter": 15,
+        "requires_scene": "support_hero__adjutant_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "天刚亮。[骑士团副官]坐在磨刀架旁，拇指反复擦着一枚旧的金鹰徽。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "那枚徽章从没见你取下来过。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "授衔那天发的。背面刻着「效忠议会」。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "现在呢？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "议会弃了边境，弃了难民，最后连自己都弃了。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "我想了很久，当年发誓时，我心里想的究竟是哪一个。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "想出来了？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "sincere",
+          "text": "是过桥的那些人。一直都是。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "他用刀尖把背面的刻字一点点划掉，划得很整齐。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "你连划字都要对齐。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "做事要有样子。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "长官，有句话只说一次。哪天您的命令对不起这些人，我会抗命。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "我正需要这样的人。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "在那之前，任何脏活，我替您扛。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "一起扛。这也算正式建议。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "smirk",
+          "text": "……记录在案。"
+        }
+      ]
+    }
+  ]
+}

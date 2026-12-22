@@ -1,0 +1,297 @@
+{
+  "chapter_id": "support_adjutant__merc",
+  "chapter_title": "支援对话 · [骑士团副官] × [佣兵弓手]",
+  "stage_name": "账本两本",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "adjutant": {
+      "name": "[骑士团副官]",
+      "title": "正规军副官",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/knight_officer.png",
+      "expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+      "color": "#D4AF6A"
+    },
+    "merc": {
+      "name": "[佣兵弓手]",
+      "title": "自由佣兵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/mercenary.png",
+      "expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+      "color": "#C98F5B"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_adjutant__merc_c",
+      "title": "军费",
+      "trigger": "support_c",
+      "location": "指挥帐",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "adjutant",
+          "merc"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 2,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "上月箭矢领用三百支，回收记录只有四十支。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "剩下的在帝国人身上。要不我去要回来？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "战后回收是规定。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "弯腰拔箭的时候挨一冷枪，抚恤金可比箭贵。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "……这一点我接受。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "这就接受了？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "账算得对，就接受。改成：确认安全后回收。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "谁来确认？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "我。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "行，长官替佣兵望风，这买卖划算。"
+        }
+      ]
+    },
+    {
+      "id": "support_adjutant__merc_b",
+      "title": "好钱与坏钱",
+      "trigger": "support_b",
+      "location": "营地 · 哨塔下",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "adjutant",
+          "merc"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 7,
+        "max_chapter": 15,
+        "requires_scene": "support_adjutant__merc_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "夜哨换班。佣兵靠着木桩，一枚金币在指间翻来翻去。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "军中不许赌。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "没赌。这是第一单挣的，花不出去。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "假币？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "真的。雇主是个村长，全村凑的。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "melancholy",
+          "text": "我守了三天，第四天对面开价更高，我走了。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "……村子呢？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "回头路过，只剩井还在。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "副官沉默良久。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "我不替你开脱。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "正好，我也不爱听。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "但渡口那天我也想过走。长官的马还有一匹。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "你？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "melancholy",
+          "text": "缰绳都握在手里了。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "……行啊铁板，你这秘密可比我这金币值钱。"
+        }
+      ]
+    },
+    {
+      "id": "support_adjutant__merc_a",
+      "title": "换班",
+      "trigger": "support_a",
+      "location": "哨塔上 · 黎明前",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "adjutant",
+          "merc"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 15,
+        "requires_scene": "support_adjutant__merc_b"
+      },
+      "lines": [
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "这不是你的班。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "睡不着，来陪陪缰绳握到一半的那位。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "小声。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "放心，没收封口费。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "surprised",
+          "text": "这不像你。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "人总有打折的时候。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "两人看着天边一点点发白，谁都没有觉得需要找话说。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "战后有什么打算。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "换个雇主。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "边防要重建，缺一个弓术教官。薪水很低。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "很低是多低？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "低到只有傻子肯干。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "那你找错人了。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "hesitant",
+          "text": "……管饭吗？"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "smirk",
+          "text": "管。老将亲自掌勺。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "那更得加钱。"
+        }
+      ]
+    }
+  ]
+}

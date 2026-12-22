@@ -1,0 +1,261 @@
+{
+  "chapter_id": "support_best_friend__imperial_friend",
+  "chapter_title": "支援对话 · [主角挚友] × [帝国旧友]",
+  "stage_name": "碎月湾旧识",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "best_friend": {
+      "name": "[主角挚友]",
+      "title": "名门剑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/best_friend.png",
+      "expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+      "color": "#5CA8FF"
+    },
+    "imperial_friend": {
+      "name": "[帝国旧友]",
+      "title": "帝国骑兵将领",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/imperial_friend.png",
+      "expression_sheet": "res://assets/characters/expressions/imperial_friend.webp",
+      "color": "#E05A5A"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_best_friend__imperial_friend_c",
+      "title": "不喝这碗",
+      "trigger": "support_c",
+      "location": "营地 · 外沿",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "imperial_friend"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 11,
+        "max_chapter": 13,
+        "requires_scene": null,
+        "requires": {
+          "choice": "allow_convoy"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "imperial_friend",
+          "emotion": "neutral",
+          "text": "三年前那家酒馆的酒，我还记得。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "cold",
+          "text": "我忘了。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "calm",
+          "text": "你当时欠了酒钱。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "angry",
+          "text": "青石边镇欠的东西，谁来还？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "对方举着酒碗的手停在半空。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "serious",
+          "text": "我还不起。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "cold",
+          "text": "那就别摆出叙旧的脸。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "neutral",
+          "text": "明白。阵图上有两处要改，看完你再走。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "hesitant",
+          "text": "……拿来。只看图。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__imperial_friend_b",
+      "title": "那一夜",
+      "trigger": "support_b",
+      "location": "哨塔下",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "imperial_friend"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 13,
+        "max_chapter": 15,
+        "requires_scene": "support_best_friend__imperial_friend_c",
+        "requires": {
+          "choice": "allow_convoy"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "那天押车的时候，你知道车里要去干什么。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "calm",
+          "text": "知道。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "angry",
+          "text": "回答得真痛快。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "melancholy",
+          "text": "装不知道，我做不到。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "serious",
+          "text": "我算过，两国互吞的军情能救下更多人。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "cold",
+          "text": "算过。你们都很会算。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "sad",
+          "text": "可钟声不在算式里。我每晚都听见。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "两人很久没有出声。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "那家伙也听见了。他点的头，他背着。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "neutral",
+          "text": "你呢？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "我站在他旁边。顺便盯着你们两个，别再算出第二次。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__imperial_friend_a",
+      "title": "欠着的酒钱",
+      "trigger": "support_a",
+      "location": "营地 · 雨夜",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "imperial_friend"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 14,
+        "max_chapter": 15,
+        "requires_scene": "support_best_friend__imperial_friend_b",
+        "requires": {
+          "choice": "allow_convoy"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "雨很大。[主角挚友]把两只碗搁在木箱上，先倒了其中一只。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "surprised",
+          "text": "给我的？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "别多想。酒要酸了。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "calm",
+          "text": "仗打完，我打算去青石边镇。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "去干什么？"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "serious",
+          "text": "盖房子。报上名字，任他们处置。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "会被打死。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "neutral",
+          "text": "也许。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "雨声里，[主角挚友]把自己那碗喝干了。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "先活到打完。到时候我押你去，免得你半路怂了。"
+        },
+        {
+          "speaker": "imperial_friend",
+          "emotion": "gentle",
+          "text": "三年前你也这么爱管闲事。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "三年前的酒钱，记你账上。"
+        }
+      ]
+    }
+  ]
+}

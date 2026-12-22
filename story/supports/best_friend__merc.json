@@ -1,0 +1,272 @@
+{
+  "chapter_id": "support_best_friend__merc",
+  "chapter_title": "支援对话 · [主角挚友] × [佣兵弓手]",
+  "stage_name": "毒舌对毒舌",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "best_friend": {
+      "name": "[主角挚友]",
+      "title": "名门剑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/best_friend.png",
+      "expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+      "color": "#5CA8FF"
+    },
+    "merc": {
+      "name": "[佣兵弓手]",
+      "title": "自由佣兵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/mercenary.png",
+      "expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+      "color": "#C98F5B"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_best_friend__merc_c",
+      "title": "贵少爷的剑法",
+      "trigger": "support_c",
+      "location": "营地 · 靶场边",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "merc"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 2,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "名门剑术，起手式真漂亮。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "羡慕？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "羡慕。敌人也很羡慕，有那么长时间看你摆姿势。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "angry",
+          "text": "要不要试试是你的箭快，还是我近身快？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "不试。没人付钱。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "怕了。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "对，怕赔本。你伤了，我得替你顶前排。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "剑光一闪，佣兵指间的干饼被削成了两半。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "……"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "confident",
+          "text": "一人一半，不收钱。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "那这剑法还有点用。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__merc_b",
+      "title": "逃兵的忠告",
+      "trigger": "support_b",
+      "location": "哨位 · 深夜",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "merc"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 7,
+        "max_chapter": 13,
+        "requires_scene": "support_best_friend__merc_c"
+      },
+      "lines": [
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "你这种人，一般死得早。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "你这种人一般怎么死？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "老死。因为该跑就跑。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "那家伙在前面，我往哪儿跑。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "serious",
+          "text": "问题就在这儿。你把命拴在一个人身上，他一犯傻，你跟着赔。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "所以我负责让他少犯傻。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "要是拦不住呢？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "hesitant",
+          "text": "……那就赔。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "melancholy",
+          "text": "啧。没得救。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "你也没跑啊，佣兵。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "hesitant",
+          "text": "账没结清。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "嗯，你就接着这么骗自己。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__merc_a",
+      "title": "两个人的约定",
+      "trigger": "support_a",
+      "location": "营地 · 酒桶旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "merc"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 12,
+        "requires_scene": "support_best_friend__merc_b"
+      },
+      "lines": [
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "喝。今天算我的。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "surprised",
+          "text": "太阳打西边出来了？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "serious",
+          "text": "有事跟你定一下。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "说。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "serious",
+          "text": "哪天非得有人断后，你别抢。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "angry",
+          "text": "凭什么？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "弓手能边退边打，拿剑的退不了。这是算术。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "你嘴里的算术，什么时候把自己算进去送死了？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "hesitant",
+          "text": "谁说送死。我跑得快。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "那就一起跑。我开路，你掩护，少一个都不算数。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "这买卖可没赚头。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "爱做不做。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "gentle",
+          "text": "……成交。"
+        }
+      ]
+    }
+  ]
+}

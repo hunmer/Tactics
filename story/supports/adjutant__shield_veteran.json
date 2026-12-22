@@ -1,0 +1,257 @@
+{
+  "chapter_id": "support_adjutant__shield_veteran",
+  "chapter_title": "支援对话 · [骑士团副官] × [老将盾卫]",
+  "stage_name": "两代老兵",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "adjutant": {
+      "name": "[骑士团副官]",
+      "title": "正规军副官",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/knight_officer.png",
+      "expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+      "color": "#D4AF6A"
+    },
+    "shield_veteran": {
+      "name": "[老将盾卫]",
+      "title": "边防巨盾老兵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/veteran_shieldbearer.png",
+      "expression_sheet": "res://assets/characters/expressions/veteran_shieldbearer.webp",
+      "color": "#D9A05B"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_adjutant__shield_veteran_c",
+      "title": "称呼",
+      "trigger": "support_c",
+      "location": "营地 · 盾架旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "adjutant",
+          "shield_veteran"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 2,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "老前辈，明日布阵请您过目。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "neutral",
+          "text": "别一口一个老前辈，听着像上坟。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "那该如何称呼？"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "confident",
+          "text": "叫老东西也行。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "不合军纪。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "老兵接过布阵图，拿远了看，又拿近了看。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "neutral",
+          "text": "这条防线画得太直。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "neutral",
+          "text": "直线便于传令。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "calm",
+          "text": "人累了会往后缩。中间先凸出去一点，缩完正好是直的。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "surprised",
+          "text": "……典籍上没有写。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "smirk",
+          "text": "写典籍的人没站过三个时辰。"
+        }
+      ]
+    },
+    {
+      "id": "support_adjutant__shield_veteran_b",
+      "title": "弃阵的长官",
+      "trigger": "support_b",
+      "location": "营火旁 · 夜",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "adjutant",
+          "shield_veteran"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 7,
+        "max_chapter": 13,
+        "requires_scene": "support_adjutant__shield_veteran_c"
+      },
+      "lines": [
+        {
+          "speaker": "shield_veteran",
+          "emotion": "neutral",
+          "text": "听说你以前那个长官，跑得挺快。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "cold",
+          "text": "请不要拿这件事说笑。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "calm",
+          "text": "没说笑。老子见过跑掉的长官，三个。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "surprised",
+          "text": "三位？"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "neutral",
+          "text": "第一个跑的时候，老子也跟着跑了。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "hesitant",
+          "text": "……您？"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "melancholy",
+          "text": "十九岁。跑出两里地，回头看见村子起烟。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "老兵拿布擦着盾面，擦得很慢。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "serious",
+          "text": "从那以后再没退过。不是胆子大，是忘不掉那股烟。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "多谢您告诉我。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "neutral",
+          "text": "谢什么。别让手底下的娃娃觉得，怕是丢人的事。"
+        }
+      ]
+    },
+    {
+      "id": "support_adjutant__shield_veteran_a",
+      "title": "传盾",
+      "trigger": "support_a",
+      "location": "营地 · 晨练场",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "adjutant",
+          "shield_veteran"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 15,
+        "requires_scene": "support_adjutant__shield_veteran_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "老兵解下背上的鸢盾，立在[骑士团副官]面前。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "neutral",
+          "text": "掂掂。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "surprised",
+          "text": "这是您的盾。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "calm",
+          "text": "老子膝盖不行了。哪天站不住，总得有人接着堵门。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "您还没到那一步。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "neutral",
+          "text": "等到了那一步，就没工夫交代了。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "副官双手扶住盾沿，手臂微微一沉。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "calm",
+          "text": "很重。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "smirk",
+          "text": "废话。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "sincere",
+          "text": "我先替您保管每天的早操。盾还是您的。"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "gentle",
+          "text": "滑头。……行，先练着。腰再低一寸。"
+        }
+      ]
+    }
+  ]
+}

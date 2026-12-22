@@ -1,0 +1,277 @@
+{
+  "chapter_id": "support_hero__merc",
+  "chapter_title": "支援对话 · [主角] × [佣兵弓手]",
+  "stage_name": "雇主与佣兵",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "hero": {
+      "name": "[主角]",
+      "title": "见习骑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/hero.png",
+      "expression_sheet": "res://assets/characters/expressions/hero.webp",
+      "color": "#66DBD8"
+    },
+    "merc": {
+      "name": "[佣兵弓手]",
+      "title": "自由佣兵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/mercenary.png",
+      "expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+      "color": "#C98F5B"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_hero__merc_c",
+      "title": "赊账",
+      "trigger": "support_c",
+      "location": "营地 · 辎重车旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "merc"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 2,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "雇主，聊聊钱。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "hesitant",
+          "text": "我知道欠着。下个月……"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "下个月你拿什么给？地契烧了，家产花了。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "剑还值一点。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "你爹的剑？你还真敢说。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "serious",
+          "text": "答应付的钱，就得付。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "打住。剑押给我，我还得天天替你擦。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "佣兵掏出一本卷了边的账册，舔了舔炭笔。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "记着呢，三百枚。利息嘛，每打一仗请我喝一碗热汤。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "就这样？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "别高兴。汤得是热的。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__merc_b",
+      "title": "会算账的统帅",
+      "trigger": "support_b",
+      "location": "营火旁 · 夜",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "merc"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 7,
+        "max_chapter": 12,
+        "requires_scene": "support_hero__merc_c"
+      },
+      "lines": [
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "帮我看看这份粮草账。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "副官呢？"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "hesitant",
+          "text": "他睡了。两天没合眼。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "你也差不多。拿来。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "炭笔在纸上划了几道。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "serious",
+          "text": "你把自己那份口粮记成零了。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "省一点是一点。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "serious",
+          "text": "统帅饿晕了，全队跟着赔本。这不叫仁义，叫亏空。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "melancholy",
+          "text": "难民营里有人一天只喝一顿稀的。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "那就去找粮，别从自己肠子里抠。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "南边有个磨坊主欠我人情。明天带两个人跟我走。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "这个人情算多少钱？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "记账上。反正你也还不起了。"
+        }
+      ]
+    },
+    {
+      "id": "support_hero__merc_a",
+      "title": "账本最后一页",
+      "trigger": "support_a",
+      "location": "营地外 · 土坡",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "hero",
+          "merc"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 12,
+        "requires_scene": "support_hero__merc_b"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "佣兵把那本旧账册丢到[主角]怀里，翻开的是最后一页。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "surprised",
+          "text": "这些名字是……"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "以前的雇主。划掉的，是没活到结账的。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "neutral",
+          "text": "几乎全划掉了。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "melancholy",
+          "text": "所以干这行的不记人，只记数。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "gentle",
+          "text": "我的名字后面，怎么写的是「小少爷」，没写数目？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "hesitant",
+          "text": "……笔没墨了。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "smirk",
+          "text": "前面那行墨很浓。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "啰嗦。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "serious",
+          "text": "听好。我不想划这一行。往前冲之前，先看看退路。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "sincere",
+          "text": "有你看着退路，我就敢看前面。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "这种话得加钱。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "gentle",
+          "text": "……这回先欠着吧。"
+        }
+      ]
+    }
+  ]
+}

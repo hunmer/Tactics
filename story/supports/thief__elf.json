@@ -1,0 +1,267 @@
+{
+  "chapter_id": "support_thief__elf",
+  "chapter_title": "支援对话 · [黑市窃贼] × [精灵同伴]",
+  "stage_name": "锁与疤",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "thief": {
+      "name": "[黑市窃贼]",
+      "title": "黑市盗贼",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/thief.png",
+      "expression_sheet": "res://assets/characters/expressions/thief.webp",
+      "color": "#C48F65"
+    },
+    "elf": {
+      "name": "[精灵同伴]",
+      "title": "神秘的银发精灵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/elf_companion.png",
+      "expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+      "color": "#7EE8B8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_thief__elf_c",
+      "title": "手别伸过来",
+      "trigger": "support_c",
+      "location": "营地 · 帐篷间",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "thief",
+          "elf"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 6,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "再靠近一步，我烧了你的手。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "surprised",
+          "text": "别别别，吃饭的家伙！"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "你盯着我额头看很久了。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "hesitant",
+          "text": "职业病，看见亮的就估价。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "angry",
+          "text": "多少钱？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "窃贼的笑僵在脸上。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "serious",
+          "text": "说啊。神权国给得起价。你卖不卖？"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "serious",
+          "text": "……我被人当货卖过。不干这个。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "嘴上说的。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "neutral",
+          "text": "那你把水壶看好。刚才那个伙夫往这边瞄了三回。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "……"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "smirk",
+          "text": "看，我这种眼睛还是有用的。"
+        }
+      ]
+    },
+    {
+      "id": "support_thief__elf_b",
+      "title": "开锁课",
+      "trigger": "support_b",
+      "location": "营火旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "thief",
+          "elf"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 8,
+        "max_chapter": 12,
+        "requires_scene": "support_thief__elf_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "窃贼摆出一排生锈的锁，嘴里叼着一根细铁丝。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "镣铐上的锁，是哪一种？"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "surprised",
+          "text": "……最左边那个。便宜货。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "便宜货。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "hesitant",
+          "text": "我不是那个意思。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "教我。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "铁丝断了两根，第三根进去时，锁簧轻轻一响。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "confident",
+          "text": "成了！手挺稳啊。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "serious",
+          "text": "要是早点会，族里那几个孩子……"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "calm",
+          "text": "别往回算。往回算的账，没有算得平的。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "你倒会安慰人。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "neutral",
+          "text": "安慰免费，铁丝两个铜板。"
+        }
+      ]
+    },
+    {
+      "id": "support_thief__elf_a",
+      "title": "一根细铁丝",
+      "trigger": "support_a",
+      "location": "营地 · 清晨",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "thief",
+          "elf"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 13,
+        "requires_scene": "support_thief__elf_b"
+      },
+      "lines": [
+        {
+          "speaker": "thief",
+          "emotion": "neutral",
+          "text": "拿着。发簪。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "我不戴首饰。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "smirk",
+          "text": "掰直了是开锁的。弯回去是发簪。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "……你做的？"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "hesitant",
+          "text": "打得糙了点。银的，花的正经钱。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "smirk",
+          "text": "正经钱？"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "flustered",
+          "text": "大部分是！"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她把发簪插进银发，对着水盆看了看。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "这样，以后没有人能把我关住了。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "sincere",
+          "text": "关住了也不怕。敲三下，我来。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "敲三下。记住了，可别睡死。"
+        }
+      ]
+    }
+  ]
+}

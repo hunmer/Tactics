@@ -1,0 +1,287 @@
+{
+  "chapter_id": "support_best_friend__elf",
+  "chapter_title": "支援对话 · [主角挚友] × [精灵同伴]",
+  "stage_name": "安静的人",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "best_friend": {
+      "name": "[主角挚友]",
+      "title": "名门剑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/best_friend.png",
+      "expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+      "color": "#5CA8FF"
+    },
+    "elf": {
+      "name": "[精灵同伴]",
+      "title": "神秘的银发精灵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/elf_companion.png",
+      "expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+      "color": "#7EE8B8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_best_friend__elf_c",
+      "title": "别出声",
+      "trigger": "support_c",
+      "location": "营地外 · 林间",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "elf"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 4,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[精灵同伴]在林中采药，身后一直跟着不远不近的脚步声。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "监视我？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "护卫。那家伙让我来的。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "监视换个好听的说法。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "本来是监视。走了半个时辰，发现你除了挖草什么都不干。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "失望了？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "困了。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "他往树根上一躺，帽檐一盖。过了片刻，又掀开一角。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "右边灌木后面有野猪。别往那边走。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "你不是困了吗。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "困归困，活儿归活儿。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__elf_b",
+      "title": "磨药与磨剑",
+      "trigger": "support_b",
+      "location": "营火旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "elf"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 8,
+        "max_chapter": 13,
+        "requires_scene": "support_best_friend__elf_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "一个磨药，一个磨剑。整整一刻钟，只有石头的声音。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "你平时话很多。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "对那个笨蛋话多。不说他就自己闷出病来。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "对我呢？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "calm",
+          "text": "你闷着挺舒服的样子，我凑什么热闹。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "……是很舒服。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "又过了很久。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "就问一句。你瞒着的事，会不会害死他？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "serious",
+          "text": "我不会让它害死任何人。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "「任何人」里面，算不算你自己？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "石臼里的声音停了一下，又继续响起来。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "你说过只问一句。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "……行。那这句先记着。"
+        }
+      ]
+    },
+    {
+      "id": "support_best_friend__elf_a",
+      "title": "剑穗",
+      "trigger": "support_a",
+      "location": "营地 · 清晨",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "best_friend",
+          "elf"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 13,
+        "requires_scene": "support_best_friend__elf_b"
+      },
+      "lines": [
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "喂，兜帽。手伸出来。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "做什么。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "一根蓝丝线编的细绳落在她掌心，编得歪歪扭扭。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "flustered",
+          "text": "剑穗上拆下来的线。挡一挡手腕上那道疤。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "……你编的？"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "flustered",
+          "text": "嫌丑就扔。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "很丑。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "neutral",
+          "text": "喂。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她单手打结打不上，把手腕递了过去。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "系紧一点。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "他低头系绳结，动作出乎意料地轻。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "队伍里的人，少一个都不行。那家伙受不了，我也嫌麻烦。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "你总是用麻烦当借口。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "smirk",
+          "text": "彼此彼此。你总是用「与你无关」。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "……这次算有关。"
+        }
+      ]
+    }
+  ]
+}

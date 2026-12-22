@@ -1,0 +1,271 @@
+{
+  "chapter_id": "support_pegasus__young_paladin",
+  "chapter_title": "支援对话 · [天马斥候] × [年轻圣裁骑士]",
+  "stage_name": "信过同一本书",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "pegasus": {
+      "name": "[天马斥候]",
+      "title": "边境天马骑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/pegasus.png",
+      "expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+      "color": "#7AC7FF"
+    },
+    "young_paladin": {
+      "name": "[年轻圣裁骑士]",
+      "title": "圣裁军官",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/young_crusader.png",
+      "expression_sheet": "res://assets/characters/expressions/young_crusader.webp",
+      "color": "#F5E2A8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_pegasus__young_paladin_c",
+      "title": "别跟着我",
+      "trigger": "support_c",
+      "location": "营地 · 马厩",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "pegasus",
+          "young_paladin"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 12,
+        "max_chapter": 13,
+        "requires_scene": null,
+        "requires": {
+          "route": "B"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "你站那儿干嘛？"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "neutral",
+          "text": "马料分派。我负责这一排。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "cold",
+          "text": "我的天马不吃你喂的东西。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "calm",
+          "text": "它已经吃了两天。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "叛徒！"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "天马嚼得很香，头也没抬。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "hesitant",
+          "text": "松风村的事，我欠一句话。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "cold",
+          "text": "欠着吧。我不收。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "neutral",
+          "text": "好。草料放在左边。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "……右边。它习惯右边。"
+        }
+      ]
+    },
+    {
+      "id": "support_pegasus__young_paladin_b",
+      "title": "布道书",
+      "trigger": "support_b",
+      "location": "营火旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "pegasus",
+          "young_paladin"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 13,
+        "max_chapter": 15,
+        "requires_scene": "support_pegasus__young_paladin_c",
+        "requires": {
+          "route": "B"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "年轻骑士手里摊着一本翻旧的《新世典》，离火很近。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "要烧？"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "melancholy",
+          "text": "想了很多次。下不了手。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "那上面全是骗人的！"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "calm",
+          "text": "第三章说，应当分面包给饥饿的人。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "……那句倒没错。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "serious",
+          "text": "我分不清哪些是他们塞进去的，哪些是本来就好的。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "我小时候也信。信到看见精灵就想躲。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "surprised",
+          "text": "你？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "neutral",
+          "text": "后来我就不看书了，看人。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "gentle",
+          "text": "看人。……比背经难。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "smirk",
+          "text": "难多了。先从看我的马开始，它饿了。"
+        }
+      ]
+    },
+    {
+      "id": "support_pegasus__young_paladin_a",
+      "title": "并肩",
+      "trigger": "support_a",
+      "location": "营地 · 哨位",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "pegasus",
+          "young_paladin"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 14,
+        "max_chapter": 15,
+        "requires_scene": "support_pegasus__young_paladin_b",
+        "requires": {
+          "route": "B"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "pegasus",
+          "emotion": "neutral",
+          "text": "喂。今天那一枪挡得不错。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "surprised",
+          "text": "这是在夸我？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "flustered",
+          "text": "只夸那一枪。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "calm",
+          "text": "在圣城，没人这样跟我说话。说的都是「愿神嘉许你」。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "neutral",
+          "text": "那听着挺没劲。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "gentle",
+          "text": "现在想想，确实。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "你还恨你自己吗？"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "melancholy",
+          "text": "有时候。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "我也是。恨着也能放哨。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她把半块干饼掰给他。"
+        },
+        {
+          "speaker": "young_paladin",
+          "emotion": "sincere",
+          "text": "下一班我来。你睡吧。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sincere",
+          "text": "嗯。信你一回。"
+        }
+      ]
+    }
+  ]
+}

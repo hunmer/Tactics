@@ -1,0 +1,282 @@
+{
+  "chapter_id": "support_thief__merc",
+  "chapter_title": "支援对话 · [黑市窃贼] × [佣兵弓手]",
+  "stage_name": "同行",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "thief": {
+      "name": "[黑市窃贼]",
+      "title": "黑市盗贼",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/thief.png",
+      "expression_sheet": "res://assets/characters/expressions/thief.webp",
+      "color": "#C48F65"
+    },
+    "merc": {
+      "name": "[佣兵弓手]",
+      "title": "自由佣兵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/mercenary.png",
+      "expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+      "color": "#C98F5B"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_thief__merc_c",
+      "title": "钱袋",
+      "trigger": "support_c",
+      "location": "营地 · 帐篷之间",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "thief",
+          "merc"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 6,
+        "max_chapter": 8,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "把我的钱袋放下。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "surprised",
+          "text": "哎呀，这是您的？我看它掉在地上。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "掉在我怀里的地上？"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "smirk",
+          "text": "手艺嘛，三天不练就生。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "钱袋抛了回来。佣兵掂了掂，脸色一变。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "angry",
+          "text": "分量不对。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "neutral",
+          "text": "服务费。帮您验了一下成色。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "那你摸摸你自己的靴子。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "surprised",
+          "text": "……我藏的银币呢？！"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "confident",
+          "text": "服务费。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "neutral",
+          "text": "老哥，我认栽。咱俩要不联手吧，专赢别人的。"
+        }
+      ]
+    },
+    {
+      "id": "support_thief__merc_b",
+      "title": "第一口饭",
+      "trigger": "support_b",
+      "location": "营火旁",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "thief",
+          "merc"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 8,
+        "max_chapter": 15,
+        "requires_scene": "support_thief__merc_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "窃贼往怀里塞了第三块干饼，被佣兵看个正着。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "营里又没断粮。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "hesitant",
+          "text": "习惯了。河谷那边，今天有不代表明天有。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "扣了你两年半工钱那位？"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "angry",
+          "text": "别提那老肥猪。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "neutral",
+          "text": "不过他第一天给过我一碗热饭。就为那一碗，我卖了三年命。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "melancholy",
+          "text": "便宜。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "smirk",
+          "text": "您贵？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "我？当年半块黑面包。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "两个人对着火堆笑了一会儿，笑得都不太好看。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "serious",
+          "text": "听着。下回谁给你一碗饭就要你卖命，先问工钱。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "neutral",
+          "text": "那这边呢？这边也给饭。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "这边的傻子雇主，把自己那份让给你了。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "surprised",
+          "text": "……"
+        }
+      ]
+    },
+    {
+      "id": "support_thief__merc_a",
+      "title": "合伙买卖",
+      "trigger": "support_a",
+      "location": "碎月湾外 · 土坡",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "thief",
+          "merc"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 15,
+        "requires_scene": "support_thief__merc_b"
+      },
+      "lines": [
+        {
+          "speaker": "thief",
+          "emotion": "confident",
+          "text": "老哥，我想好了。打完仗开个铺子，专卖开锁器具。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "第一天就被抓。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "neutral",
+          "text": "那改卖锁。什么锁能撬，没人比我清楚。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "surprised",
+          "text": "这倒是个正经主意。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "hesitant",
+          "text": "就是缺个本钱。还缺个镇场子的。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "拐弯抹角半天，在这儿等着我呢。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "sincere",
+          "text": "账对半分。我不偷您的。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "neutral",
+          "text": "发誓。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "neutral",
+          "text": "我发誓，不偷超过一成。"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "smirk",
+          "text": "成。诚实得让人放心。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "佣兵从怀里摸出钱袋，抛过去，没有数。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "surprised",
+          "text": "您不点一点？"
+        },
+        {
+          "speaker": "merc",
+          "emotion": "calm",
+          "text": "合伙人之间，点什么点。……回头我自己会查靴子。"
+        }
+      ]
+    }
+  ]
+}

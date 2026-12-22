@@ -1,0 +1,312 @@
+{
+  "chapter_id": "support_pegasus__elf",
+  "chapter_title": "支援对话 · [天马斥候] × [精灵同伴]",
+  "stage_name": "从敌视到护卫",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "title": "",
+      "side": "center",
+      "portrait": "",
+      "color": "#B8C4D4"
+    },
+    "pegasus": {
+      "name": "[天马斥候]",
+      "title": "边境天马骑士",
+      "side": "left",
+      "portrait": "res://assets/characters/busts/pegasus.png",
+      "expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+      "color": "#7AC7FF"
+    },
+    "elf": {
+      "name": "[精灵同伴]",
+      "title": "神秘的银发精灵",
+      "side": "right",
+      "portrait": "res://assets/characters/busts/elf_companion.png",
+      "expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+      "color": "#7EE8B8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "support_pegasus__elf_c",
+      "title": "马厩里的不速之客",
+      "trigger": "support_c",
+      "location": "营地 · 马厩",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "pegasus",
+          "elf"
+        ],
+        "rank": "C",
+        "required_points": 20,
+        "min_chapter": 4,
+        "max_chapter": 7,
+        "requires_scene": null
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[天马斥候]提着草料走进马厩，看见自己的天马正把脑袋往[精灵同伴]怀里拱。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "你对它做了什么？！"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "站着。是它自己过来的。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "它从来不让生人碰。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "那你该问它，不是问我。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "天马打了个响鼻，又蹭了蹭精灵的袖口。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "flustered",
+          "text": "喂！叛徒，草料在我这儿！"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "它右前蹄里嵌了块碎石。走路时偏了半拍。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "……哪只？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她蹲下翻起马蹄，果然抠出一粒尖石子。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "别以为这样我就信你了。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "cold",
+          "text": "我不需要。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "……它爱吃苹果干。我是说，它让我告诉你的。"
+        }
+      ]
+    },
+    {
+      "id": "support_pegasus__elf_b",
+      "title": "羽毛与针线",
+      "trigger": "support_b",
+      "location": "营地 · 树荫下",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "pegasus",
+          "elf"
+        ],
+        "rank": "B",
+        "required_points": 50,
+        "min_chapter": 8,
+        "max_chapter": 13,
+        "requires_scene": "support_pegasus__elf_c"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[天马斥候]跟一件扯破的斗篷搏斗了半天，手指上扎了好几个眼。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "你在缝衣服，还是在行刑？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "angry",
+          "text": "不许笑！"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "calm",
+          "text": "没笑。给我。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "你会这个？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "逃亡的人，衣服破了没处换。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "针线在她手里走得又快又密。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "hesitant",
+          "text": "这斗篷是我娘缝的。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "……那我不该乱动。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sincere",
+          "text": "不，你缝。总比烂在我手里强。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "过了一会儿，精灵在补丁边上多绣了一小片羽毛。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "这是什么？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "族里给远行者的记号。意思是「回得来」。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sincere",
+          "text": "……教我。下次我给你绣一个。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "smirk",
+          "text": "先学会不扎自己。"
+        }
+      ]
+    },
+    {
+      "id": "support_pegasus__elf_a",
+      "title": "低空练习",
+      "trigger": "support_a",
+      "location": "高坡 · 黄昏",
+      "bgm": "bgm_story_bond",
+      "support": {
+        "pair": [
+          "pegasus",
+          "elf"
+        ],
+        "rank": "A",
+        "required_points": 90,
+        "min_chapter": 9,
+        "max_chapter": 13,
+        "requires_scene": "support_pegasus__elf_b"
+      },
+      "lines": [
+        {
+          "speaker": "pegasus",
+          "emotion": "confident",
+          "text": "上来！我保证这次飞稳。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "hesitant",
+          "text": "你上次也这么说。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "flustered",
+          "text": "上次是风的问题！"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "天马腾空而起。精灵一开始死死抓着鞍带，过了很久才松开一只手。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "surprised",
+          "text": "……原来灰潮从上面看，是有边的。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "嗯。边这一头，全是还活着的地方。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "我很久没从高处看过什么了。笼子没有高处。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sad",
+          "text": "以后想看就说，我随叫随到。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "neutral",
+          "text": "你不是统帅的斥候吗。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "determined",
+          "text": "也是你的。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "风很大，精灵的回答几乎被吹散。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "我有过族人，没有过朋友。不知道该怎么做。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sincere",
+          "text": "简单。明天一起吃早饭，后天也是，一直这样就行。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "melancholy",
+          "text": "……一直啊。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "怎么了？"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "gentle",
+          "text": "没什么。明天早饭，帮我留个位置。"
+        }
+      ]
+    }
+  ]
+}
