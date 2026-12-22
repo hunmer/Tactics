@@ -474,6 +474,9 @@ func _configure_battle_core() -> void:
 	else:
 		turn_director.enemy_difficulty = AIDifficulty.normalize(Settings.enemy_ai_difficulty)
 	turn_director.host_difficulty = AIDifficulty.normalize(Settings.host_ai_difficulty)
+	# 演出节奏默认值：全局设置注入（倍速 1/2/4 + 跳过敌方演出）。
+	# pref 仍可在 get_action_anim_options 内逐单位覆盖；Shift 临时 ×2 在读取时采样。
+	turn_director.set_anim_defaults(float(Settings.battle_anim_speed), Settings.skip_enemy_anim)
 	# 1a. 战旗持久化模块（完整行动边界提交；toast 经 battle_ui 回交，调用时才求值）
 	_save = BattleSaveScript.new()
 	var campaign_commit := Callable()
@@ -2242,7 +2245,9 @@ func _perform_move(u: Dictionary, target: Vector2i) -> void:
 		battle_ui.open_unit_menu(u, target, from_pos)
 		_update_attack_preview_targets(target)
 		_update_threat_arrows(target)
-	us.move_along_path(path.slice(1), finish_move, play_footstep)
+	# 手动移动节奏走 director 选项（倍速压缩时间轴；手动玩家永不 skip）。
+	var move_anim := turn_director.get_action_anim_options(u.id)
+	us.move_along_path(path.slice(1), finish_move, play_footstep, false, float(move_anim[&"anim_speed"]))
 
 
 # ============================================================
@@ -2358,10 +2363,12 @@ func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> 
 	# 结算先行（execute+死亡标志+hasActed）走共享 resolver；投掷致死在演出后收尾。
 	var outcome := BattleActionResolver.resolve_item(user, targets, item_entry, _drop_ctx)
 	_sync_sprite_facing(user)
-	await _presentation.present_item(user, outcome)
+	# 演出与奖励共用同一次采样（普攻/技能同款：只影响表现，不动结算）。
+	var options := turn_director.get_action_anim_options(user.id)
+	await _presentation.present_item(user, outcome, options)
 	if not is_inside_tree():
 		return true
-	await _presentation.present_rewards(user, outcome, turn_director.get_action_anim_options(user.id))
+	await _presentation.present_rewards(user, outcome, options)
 	if not is_inside_tree():
 		return true
 	mode = Mode.IDLE
@@ -2409,7 +2416,8 @@ func _finish_player_action(u: Dictionary, label: String = "") -> void:
 	if _battle_ended or turn.phase != &"player" or turn_director.is_hosting():
 		return
 	if turn.all_player_acted():
-		await get_tree().create_timer(0.3).timeout
+		# 回合切换停顿与行动演出同节奏（倍速/Shift 采样；手动玩家无 skip）。
+		await turn_director._action_delay(u.id, 0.3)
 		if not _battle_ended and turn.phase == &"player" and turn.all_player_acted() and mode == Mode.IDLE:
 			turn.end_turn()
 		return

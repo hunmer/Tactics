@@ -51,6 +51,17 @@ func _event(anim_spec: StringName, kind: StringName = &"normal") -> Dictionary:
 	}
 
 
+## 模拟 Shift 按下/松开：parse + 等一帧 + flush 后 Input.is_key_pressed 立即可读
+##（实测单次 parse 后立即读取不生效；release 同法复位）。
+func _press_shift(pressed: bool) -> void:
+	var ev := InputEventKey.new()
+	ev.keycode = KEY_SHIFT
+	ev.pressed = pressed
+	Input.parse_input_event(ev)
+	await process_frame
+	Input.flush_buffered_events()
+
+
 func _run() -> void:
 	print("== action_anim_contract ==")
 	var attacker_unit := _unit(&"attacker", &"player", Vector2i(0, 0))
@@ -162,7 +173,50 @@ func _run() -> void:
 	_expect(director.get_action_anim_options(&"player") == {&"anim_speed": 3.0, &"skip": true}, "托管倍速/跳过选项")
 	director.set_pref(&"player", &"anim_speed", 4.0)
 	_expect(director.get_action_anim_options(&"player")[&"anim_speed"] == 4.0, "单位 pref 可覆盖托管倍速")
+	# ---- Settings 注入默认值：手动玩家 / 托管 / 敌方三档（battle.gd setup 后调用）----
+	director.hosting_active = false
+	director.set_anim_defaults(2.0, true)
+	_expect(director.get_action_anim_options(&"player2") == {&"anim_speed": 2.0, &"skip": false}, "注入默认给手动玩家，skip 仅作用敌方")
+	_expect(director.get_action_anim_options(&"enemy") == {&"anim_speed": 2.0, &"skip": true}, "注入默认给敌方倍速与跳过")
+	_expect(director.get_action_anim_options(&"player")[&"anim_speed"] == 4.0, "pref 覆盖优先于注入默认")
+	director.set_enemy_animation(1.5, false)
+	_expect(director.get_action_anim_options(&"enemy") == {&"anim_speed": 1.5, &"skip": false}, "注入后 set_enemy_animation 仍可独立覆盖")
+	# ---- Shift 临时倍速：采样点 = 每次调用 get_action_anim_options ----
+	director.set_anim_defaults(1.0, false)
+	await _press_shift(true)
+	_expect(director.get_action_anim_options(&"player2") == {&"anim_speed": 2.0, &"skip": false}, "Shift 按住时手动玩家 1x→2x")
+	_expect(director.get_action_anim_options(&"enemy")[&"anim_speed"] == 2.0, "Shift 对敌方同样 ×2")
+	_expect(director.get_action_anim_options(&"player")[&"anim_speed"] == 8.0, "pref 4x + Shift 截到 8x")
+	await _press_shift(false)
+	_expect(director.get_action_anim_options(&"player2")[&"anim_speed"] == 1.0, "松开 Shift 恢复注入默认")
 	director.free()
+	# ---- 手动移动倍速（battle.gd _perform_move 经 move_along_path speed_scale）----
+	# 1x 与 4x 走同一 sprite/路径：落位、逐步回调与完成回调语义不变，时长显著缩短。
+	var move_steps := [0]
+	var move_done := [0]
+	var move_path: Array = [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
+	var move_step_cb := func(_cell: Vector2i) -> void:
+		move_steps[0] += 1
+	var move_done_cb := func() -> void:
+		move_done[0] += 1
+	var t0 := Time.get_ticks_msec()
+	attacker.move_along_path(move_path, move_done_cb, move_step_cb, false, 1.0)
+	while move_done[0] == 0:
+		await process_frame
+	var slow_ms := Time.get_ticks_msec() - t0
+	var dest := attacker._b2_cell_world(Vector2i(3, 0))
+	_expect(attacker.global_position.is_equal_approx(dest), "1x 手动移动落位末格")
+	_expect(move_steps[0] == 3 and move_done[0] == 1, "1x 每格一步且恰好一次完成回调")
+	attacker.global_position = Vector3(-0.7, 0.0, 0.0)
+	move_steps[0] = 0
+	t0 = Time.get_ticks_msec()
+	attacker.move_along_path(move_path, move_done_cb, move_step_cb, false, 4.0)
+	while move_done[0] == 1:
+		await process_frame
+	var fast_ms := Time.get_ticks_msec() - t0
+	_expect(attacker.global_position.is_equal_approx(dest), "4x 手动移动落位末格")
+	_expect(move_steps[0] == 3 and move_done[0] == 2, "4x 回调语义不变")
+	_expect(slow_ms >= fast_ms * 2 and fast_ms > 0, "speed_scale=4 显著压缩移动时间（slow=%dms fast=%dms）" % [slow_ms, fast_ms])
 	anim.queue_free()
 	camera.queue_free()
 	attacker.queue_free()

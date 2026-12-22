@@ -182,6 +182,202 @@ func _exercise_actions(battle: Node, label: String) -> void:
 	battle.action_anim.finished.disconnect(on_finished)
 
 
+# ============================================================
+# 演出节奏对照：1x 基线 vs Settings 4x+跳过敌方 —— 结算必须完全一致
+# ============================================================
+var _anim_speed_saved := 0
+var _skip_enemy_saved := false
+
+
+func _pin_anim_settings() -> void:
+	var settings: Node = root.get_node("Settings")
+	_anim_speed_saved = int(settings.get("battle_anim_speed"))
+	_skip_enemy_saved = bool(settings.get("skip_enemy_anim"))
+
+
+func _set_anim_settings(speed: int, skip_enemy: bool) -> void:
+	# 只改内存属性（不触发 Settings.save()，契约不写磁盘）。
+	var settings: Node = root.get_node("Settings")
+	settings.set("battle_anim_speed", speed)
+	settings.set("skip_enemy_anim", skip_enemy)
+
+
+func _restore_anim_settings() -> void:
+	_set_anim_settings(_anim_speed_saved, _skip_enemy_saved)
+
+
+## 固定种子下的可复现行动序列：手动普攻 → 技能 → 敌方行动（含移动 tween）→
+## 敌方物品（1x 全演出 vs 4x+skip 全跳过）→ 手动物品（手动永不 skip，4x 只缩固定等待）。
+## 两个实例之间只允许演出节奏不同；结算快照必须一致。
+## 返回 {snapshot, metrics}；metrics 含 {enemy_item_ms, enemy_item_frames, player_item_ms}。
+func _exercise_deterministic(battle: Node, label: String) -> Dictionary:
+	var attacker := _first_unit(battle, &"player")
+	var defender := _first_unit(battle, &"enemy")
+	_expect(not attacker.is_empty() and not defender.is_empty(), "%s 缺少对照测试单位" % label)
+	if attacker.is_empty() or defender.is_empty():
+		return {}
+	for unit in [attacker, defender]:
+		unit[&"hp"] = 999
+		unit[&"maxHp"] = 999
+		unit[&"hasActed"] = false
+		unit[&"hasMoved"] = false
+	if not (attacker.get(&"skills", []) as Array).has(&"fireball"):
+		(attacker[&"skills"] as Array).append(&"fireball")
+	attacker.stats.skl = 200
+	attacker[&"mp"] = 99
+	attacker[&"skillCooldowns"][&"fireball"] = 0
+
+	var noop := func() -> void:
+		pass
+	await battle._resolve_combat(attacker, defender, noop)
+	attacker[&"hasActed"] = false
+	var handled: bool = await battle._resolve_skill(attacker, [defender], &"fireball")
+	_expect(handled, "%s 对照技能未走事件演出链" % label)
+	await battle.turn_director._enemy_act(defender)
+
+	# 敌方物品：HP/uses/hasActed/位置与演出节奏无关；skip 下应无跨帧等待。
+	var metrics := {
+		"enemy_item_ms": 0,
+		"enemy_item_frames": -1,
+		"player_item_ms": 0,
+	}
+	defender[&"hp"] = 1
+	var enemy_potion := {id = &"hpPotion", uses = 2}
+	var enemy_sprite: UnitSprite3D = battle._unit_sprites[defender.id]
+	var enemy_origin: Vector3 = enemy_sprite.global_position
+	var frames0 := Engine.get_process_frames()
+	var enemy_t0 := Time.get_ticks_msec()
+	await battle._resolve_item(defender, [defender], enemy_potion)
+	metrics["enemy_item_ms"] = Time.get_ticks_msec() - enemy_t0
+	metrics["enemy_item_frames"] = Engine.get_process_frames() - frames0
+	_expect(
+		defender.hp == mini(21, EquipmentData.capacity_hp(defender)) and int(enemy_potion.uses) == 1,
+		"%s 敌方物品结算一致（HP 恢复 + uses 消耗）" % label
+	)
+	_expect(bool(defender.hasActed) and bool(defender.hasMoved), "%s 敌方物品完成行动标志" % label)
+	_expect(enemy_sprite.global_position.is_equal_approx(enemy_origin), "%s 敌方物品演出不移动单位" % label)
+
+	attacker[&"hasActed"] = false
+	attacker[&"hp"] = 1
+	var potion := {id = &"hpPotion", uses = 2}
+	var player_t0 := Time.get_ticks_msec()
+	await battle._resolve_item(attacker, [attacker], potion)
+	metrics["player_item_ms"] = Time.get_ticks_msec() - player_t0
+	return {"snapshot": _settlement_snapshot(battle), "metrics": metrics}
+
+
+func _settlement_snapshot(battle: Node) -> Dictionary:
+	var units := {}
+	for unit_value in battle.grid.units.values():
+		var unit: Dictionary = unit_value
+		units[String(unit.get(&"id", &""))] = {
+			"cell": Vector2i(unit.get(&"position", Vector2i(-9, -9))),
+			"hp": int(unit.get(&"hp", -1)),
+			"hasActed": bool(unit.get(&"hasActed", false)),
+			"hasMoved": bool(unit.get(&"hasMoved", false)),
+			"isDead": bool(unit.get(&"isDead", false)),
+			"facing": unit.get(&"facing", &""),
+		}
+	return {"units": units, "mode": int(battle.mode), "phase": String(battle.turn.phase)}
+
+
+## 1x 基线 vs 4x+跳过敌方：同种子、同战场 JSON、同行动序列；
+## 快照不同 = 演出节奏泄漏进结算；时长对照验证 4x+skip 确实更快。
+func _run_tempo_comparison() -> void:
+	_pin_anim_settings()
+	_set_anim_settings(1, false)
+	var snap_slow := {}
+	var snap_fast := {}
+	var metrics_slow := {}
+	var metrics_fast := {}
+	var slow_ms := 0
+	var fast_ms := 0
+	for i in 2:
+		var fast := i == 1
+		var label := "FAST" if fast else "SLOW"
+		if fast:
+			_set_anim_settings(4, true)
+		seed(20261222)
+		# 每个实例独立重载战场：杜绝上一实例的内存态（位置/hp/朝向）串场。
+		var loaded := Loader.load_battlefield("res://tests/fixtures/battlefields/building_demo.json")
+		if not loaded.get("ok", false):
+			_expect(false, "%s 对照实例战场加载失败" % label)
+			break
+		root.get_node("SceneArgs").set("battle_args", {"chapter": loaded.chapter, "hosting": false})
+		var battle = load("res://scenes/Battle.tscn").instantiate()
+		if battle.get_script() == null:
+			_expect(false, "%s 对照实例 battle.gd 编译失败" % label)
+			quit(1)
+			return
+		root.add_child(battle)
+		await battle.battle_ready
+		if fast:
+			_expect(
+				battle.turn_director.player_anim_speed == 4.0
+					and battle.turn_director.hosting_anim_speed == 4.0
+					and battle.turn_director.enemy_anim_speed == 4.0
+					and battle.turn_director.skip_enemy_anim,
+				"%s Settings battle_anim_speed/skip_enemy_anim 注入三档默认" % label
+			)
+			var enemy_fast := _first_unit(battle, &"enemy")
+			if not enemy_fast.is_empty():
+				_expect(
+					battle.turn_director.get_action_anim_options(enemy_fast.id) == {&"anim_speed": 4.0, &"skip": true},
+					"%s 注入后敌方选项为 4x+skip" % label
+				)
+		else:
+			_expect(
+				battle.turn_director.player_anim_speed == 1.0 and not battle.turn_director.skip_enemy_anim,
+				"%s 默认注入 1x 不跳敌方" % label
+			)
+		var t0 := Time.get_ticks_msec()
+		var result: Dictionary = await _exercise_deterministic(battle, label)
+		var ms := Time.get_ticks_msec() - t0
+		if fast:
+			snap_fast = result.get("snapshot", {})
+			metrics_fast = result.get("metrics", {})
+			fast_ms = ms
+		else:
+			snap_slow = result.get("snapshot", {})
+			metrics_slow = result.get("metrics", {})
+			slow_ms = ms
+		battle.queue_free()
+		await process_frame
+	_restore_anim_settings()
+	if snap_slow.is_empty() or snap_fast.is_empty():
+		return
+	_expect(snap_slow == snap_fast, "1x 与 4x+skip 结算快照完全一致（演出节奏不改结算）")
+	if snap_slow != snap_fast:
+		var units_slow: Dictionary = snap_slow["units"]
+		var units_fast: Dictionary = snap_fast["units"]
+		for key in units_slow.keys():
+			if units_slow.get(key) != units_fast.get(key):
+				printerr("  snapshot diff unit=%s slow=%s fast=%s" % [
+					str(key), str(units_slow[key]), str(units_fast.get(key))])
+		printerr("  snapshot diff mode/phase slow=%s/%s fast=%s/%s" % [
+			str(snap_slow["mode"]), str(snap_slow["phase"]),
+			str(snap_fast["mode"]), str(snap_fast["phase"])])
+	_expect(fast_ms < slow_ms, "4x+skip 行动链显著更快（slow=%dms fast=%dms）" % [slow_ms, fast_ms])
+	# 敌方物品：skip 下演出无跨帧等待（帧数 0 = 无 tween/timer/信号等待）。
+	if not metrics_fast.is_empty():
+		_expect(
+			int(metrics_fast["enemy_item_frames"]) == 0,
+			"skip 下敌方物品演出无跨帧等待（frames=%d）" % int(metrics_fast["enemy_item_frames"])
+		)
+		if not metrics_slow.is_empty():
+			_expect(
+				int(metrics_fast["enemy_item_ms"]) < int(metrics_slow["enemy_item_ms"]),
+				"敌方物品 1x 全演出长于 4x+skip（slow=%dms fast=%dms）" % [
+					int(metrics_slow["enemy_item_ms"]), int(metrics_fast["enemy_item_ms"])]
+			)
+			# 手动物品永不 skip：4x 只缩短固定等待（相对阈值，避免绝对毫秒脆弱性）。
+			_expect(
+				int(metrics_fast["player_item_ms"]) < int(metrics_slow["player_item_ms"]),
+				"手动 4x 物品固定等待确实缩短（slow=%dms fast=%dms）" % [
+					int(metrics_slow["player_item_ms"]), int(metrics_fast["player_item_ms"])]
+			)
+
+
 func _run() -> void:
 	_pin_immersive_presentation()
 	var loaded := Loader.load_battlefield("res://tests/fixtures/battlefields/building_demo.json")
@@ -201,6 +397,7 @@ func _run() -> void:
 	await _exercise_actions(b2, "B2")
 	b2.queue_free()
 	await process_frame
+	await _run_tempo_comparison()
 	_restore_immersive_presentation()
 	if failures == 0:
 		print("BATTLE_ACTION_CHAIN_CONTRACT_OK")

@@ -58,6 +58,7 @@ func _run() -> void:
 	_test_roundtrip()
 	_test_api_tolerance()
 	_test_reset_defaults()
+	await _test_adapter_and_settings_view()
 	_test_set_volume_bus_application()
 	_test_bgm_single_player()
 	_restore_user_settings()
@@ -124,6 +125,8 @@ func _test_defaults_on_missing_file() -> void:
 	_expect(fresh.get("enemy_ai_difficulty") == "normal", "缺省敌方难度 normal")
 	_expect(fresh.get("host_ai_difficulty") == "normal", "缺省托管难度 normal")
 	_expect(fresh.get("battle_immersive_presentation") == false, "缺省沉浸演出关闭")
+	_expect(fresh.get("battle_anim_speed") == 1, "缺省演出速度 1×")
+	_expect(fresh.get("skip_enemy_anim") == false, "缺省跳过敌方演出关闭")
 	_expect(fresh.get("fullscreen") == false, "缺省窗口模式")
 	for key in VOLUME_KEYS:
 		_expect(fresh.call("get_volume", key) == 100, "缺省音量 100: %s" % key)
@@ -144,6 +147,8 @@ func _test_corrupted_file() -> void:
 	_expect(fresh.get("enemy_ai_difficulty") == "normal", "损坏文件敌方难度回 normal")
 	_expect(fresh.get("host_ai_difficulty") == "normal", "损坏文件托管难度回 normal")
 	_expect(fresh.get("battle_immersive_presentation") == false, "损坏文件沉浸演出关闭")
+	_expect(fresh.get("battle_anim_speed") == 1, "损坏文件演出速度回 1×")
+	_expect(fresh.get("skip_enemy_anim") == false, "损坏文件跳过敌方演出回关闭")
 	_expect(fresh.get("fullscreen") == false, "损坏文件窗口模式")
 	for key in VOLUME_KEYS:
 		_expect(fresh.call("get_volume", key) == 100, "损坏文件音量回 100: %s" % key)
@@ -163,6 +168,8 @@ func _test_file_value_tolerance() -> void:
 	cfg.set_value("battle", "enemy_ai_difficulty", "impossible")
 	cfg.set_value("battle", "host_ai_difficulty", 7)
 	cfg.set_value("battle", "immersive_presentation", true)
+	cfg.set_value("battle", "battle_anim_speed", 3)
+	cfg.set_value("battle", "skip_enemy_anim", "true")
 	cfg.set_value("display", "fullscreen", true)
 	cfg.save(SETTINGS_PATH)
 	var fresh := _new_settings()
@@ -173,8 +180,28 @@ func _test_file_value_tolerance() -> void:
 	_expect(fresh.get("enemy_ai_difficulty") == "normal", "非法难度字符串回 normal")
 	_expect(fresh.get("host_ai_difficulty") == "normal", "非字符串难度回 normal")
 	_expect(fresh.get("battle_immersive_presentation") == true, "沉浸演出 bool 保持")
+	_expect(fresh.get("battle_anim_speed") == 1, "非法倍速 3 回 1×")
+	_expect(fresh.get("skip_enemy_anim") == false, "非 bool 跳过敌方演出回 false")
 	_expect(fresh.get("fullscreen") == true, "fullscreen bool 保持")
 	fresh.free()
+	var cfg_bad_types := ConfigFile.new()
+	cfg_bad_types.set_value("battle", "battle_anim_speed", "4")
+	cfg_bad_types.set_value("battle", "skip_enemy_anim", 1)
+	cfg_bad_types.save(SETTINGS_PATH)
+	var fresh_types := _new_settings()
+	fresh_types.call("_load")
+	_expect(fresh_types.get("battle_anim_speed") == 1, "字符串倍速拒绝回 1×")
+	_expect(fresh_types.get("skip_enemy_anim") == false, "数字 1 不作 bool 回 false")
+	fresh_types.free()
+	var cfg_valid_battle := ConfigFile.new()
+	cfg_valid_battle.set_value("battle", "battle_anim_speed", 4)
+	cfg_valid_battle.set_value("battle", "skip_enemy_anim", true)
+	cfg_valid_battle.save(SETTINGS_PATH)
+	var fresh_valid := _new_settings()
+	fresh_valid.call("_load")
+	_expect(fresh_valid.get("battle_anim_speed") == 4 and fresh_valid.get("skip_enemy_anim") == true,
+		"文件内合法倍速 4 与跳过 true 正常加载")
+	fresh_valid.free()
 	# 浮点音量截断为整数
 	var cfg_float := ConfigFile.new()
 	cfg_float.set_value("audio", "music_volume", 55.7)
@@ -197,6 +224,8 @@ func _test_roundtrip() -> void:
 	writer.set("host_ai_difficulty", "nightmare")
 	writer.set("battle_immersive_presentation", true)
 	writer.set("fullscreen", true)
+	writer.call("set_battle_anim_speed", 4)
+	writer.call("set_skip_enemy_anim", true)
 	writer.call("set_volume", "music_volume", 37)
 	writer.call("set_volume", "effects_volume", 0)
 	writer.call("set_volume", "system_volume", 100)
@@ -206,6 +235,8 @@ func _test_roundtrip() -> void:
 	_expect(cfg.get_value("battle", "enemy_ai_difficulty") == "hard", "文件内敌方难度 hard")
 	_expect(cfg.get_value("battle", "host_ai_difficulty") == "nightmare", "文件内托管难度 nightmare")
 	_expect(cfg.get_value("battle", "immersive_presentation") == true, "文件内沉浸演出 true")
+	_expect(cfg.get_value("battle", "battle_anim_speed") == 4, "文件内倍速 4")
+	_expect(cfg.get_value("battle", "skip_enemy_anim") == true, "文件内跳过敌方演出 true")
 	_expect(cfg.get_value("audio", "music_volume") == 37, "文件内 music_volume 37")
 	_expect(cfg.get_value("audio", "effects_volume") == 0, "文件内 effects_volume 0")
 	_expect(cfg.get_value("display", "fullscreen") == true, "文件内 fullscreen true")
@@ -214,6 +245,8 @@ func _test_roundtrip() -> void:
 	_expect(loader.get("enemy_ai_difficulty") == "hard", "往返敌方难度 hard")
 	_expect(loader.get("host_ai_difficulty") == "nightmare", "往返托管难度 nightmare")
 	_expect(loader.get("battle_immersive_presentation") == true, "往返沉浸演出 true")
+	_expect(loader.get("battle_anim_speed") == 4, "新实例往返倍速 4")
+	_expect(loader.get("skip_enemy_anim") == true, "新实例往返跳过敌方演出 true")
 	_expect(loader.get("fullscreen") == true, "往返全屏 true")
 	_expect(loader.call("get_volume", "music_volume") == 37, "往返 music_volume 37")
 	_expect(loader.call("get_volume", "effects_volume") == 0, "往返 effects_volume 0")
@@ -245,9 +278,18 @@ func _test_api_tolerance() -> void:
 	var system_before: int = instance.call("get_volume", "system_volume")
 	instance.call("set_volume", "unknown_volume_key", 42)
 	_expect(instance.call("get_volume", "system_volume") == system_before, "未知音量键忽略")
+	instance.call("set_battle_anim_speed", 3)
+	_expect(instance.get("battle_anim_speed") == 1, "set_battle_anim_speed 非法 3 忽略")
+	instance.call("set_battle_anim_speed", 2)
+	instance.call("set_battle_anim_speed", 0)
+	_expect(instance.get("battle_anim_speed") == 2, "合法倍速 2 更新后非法 0 忽略")
+	instance.call("set_skip_enemy_anim", true)
+	_expect(instance.get("skip_enemy_anim") == true, "set_skip_enemy_anim(true) 更新")
 	var cfg := ConfigFile.new()
 	_expect(cfg.load(SETTINGS_PATH) == OK, "API 修改已持久化")
 	_expect(cfg.get_value("audio", "music_volume", -1) == 0, "钳制后的音量已落盘")
+	_expect(cfg.get_value("battle", "battle_anim_speed", -1) == 2 and cfg.get_value("battle", "skip_enemy_anim", false) == true,
+		"setter 合法变更已落盘")
 	instance.free()
 
 
@@ -261,21 +303,123 @@ func _test_reset_defaults() -> void:
 	instance.set("enemy_ai_difficulty", "hard")
 	instance.set("host_ai_difficulty", "nightmare")
 	instance.set("battle_immersive_presentation", true)
+	instance.set("battle_anim_speed", 4)
+	instance.set("skip_enemy_anim", true)
 	instance.set("fullscreen", true)
 	instance.call("set_volume", "music_volume", 12)
 	instance.call("reset_defaults")
 	_expect(instance.get("enemy_ai_difficulty") == "normal", "重置敌方难度")
 	_expect(instance.get("host_ai_difficulty") == "normal", "重置托管难度")
 	_expect(instance.get("battle_immersive_presentation") == false, "重置沉浸演出")
+	_expect(instance.get("battle_anim_speed") == 1 and instance.get("skip_enemy_anim") == false, "重置倍速 1× 与跳过关闭")
 	_expect(instance.get("fullscreen") == false, "重置窗口模式")
 	for key in VOLUME_KEYS:
 		_expect(instance.call("get_volume", key) == 100, "重置音量 100: %s" % key)
 	var loader := _new_settings()
 	loader.call("_load")
 	_expect(loader.get("enemy_ai_difficulty") == "normal", "重置落盘后难度 normal")
+	_expect(loader.get("battle_anim_speed") == 1 and loader.get("skip_enemy_anim") == false, "重置落盘后倍速与跳过默认")
 	_expect(loader.call("get_volume", "music_volume") == 100, "重置落盘后音量 100")
 	instance.free()
 	loader.free()
+
+
+# ---------------------------------------------------------------------------
+# 适配器模型 / apply_setting / 真实设置视图控件信号
+# ---------------------------------------------------------------------------
+
+func _model_entry(model: Dictionary, id: String) -> Dictionary:
+	for item: Variant in model.get("settings", []):
+		if item is Dictionary and String(item.get("id", "")) == id:
+			return item
+	return {}
+
+
+func _test_adapter_and_settings_view() -> void:
+	print("settings_contract: adapter 模型/apply_setting 与真实设置视图交互")
+	_remove_settings_file()
+	var adapter: Script = load("res://scripts/campaign/srpg_campaign_adapter.gd")
+	var settings := _new_settings()
+	settings.call("_load")
+
+	var model: Dictionary = adapter.call("settings_model", settings)
+	var speed_entry := _model_entry(model, "battle_anim_speed")
+	_expect(speed_entry.get("kind") == "option" and speed_entry.get("tab") == "game" and speed_entry.get("value") == 1,
+		"settings_model 演出速度 game 页 option 默认 1")
+	var speed_ids: Array = []
+	for opt: Variant in speed_entry.get("options", []):
+		speed_ids.append((opt as Dictionary).get("id"))
+	_expect(speed_ids == [1, 2, 4], "演出速度 options id 为整型 1/2/4")
+	var skip_entry := _model_entry(model, "skip_enemy_anim")
+	_expect(skip_entry.get("kind") == "bool" and skip_entry.get("tab") == "game" and skip_entry.get("value") == false,
+		"settings_model 跳过敌方演出 game 页 bool 默认关闭")
+
+	var res: Dictionary = adapter.call("apply_setting", settings, "battle_anim_speed", 4)
+	_expect(bool(res.get("ok")) and settings.get("battle_anim_speed") == 4, "apply_setting 演出速度 4 生效")
+	for bad_speed: Variant in [3, 0, "2", true, 2.0]:
+		res = adapter.call("apply_setting", settings, "battle_anim_speed", bad_speed)
+		_expect(not bool(res.get("ok")) and settings.get("battle_anim_speed") == 4,
+			"非法演出速度 %s 拒绝且不改值" % str(bad_speed))
+	res = adapter.call("apply_setting", settings, "skip_enemy_anim", true)
+	_expect(bool(res.get("ok")) and settings.get("skip_enemy_anim") == true, "apply_setting 跳过敌方演出 true 生效")
+	for bad_bool: Variant in ["true", 1, null]:
+		res = adapter.call("apply_setting", settings, "skip_enemy_anim", bad_bool)
+		_expect(not bool(res.get("ok")) and settings.get("skip_enemy_anim") == true,
+			"非 bool 跳过参数 %s 拒绝" % str(bad_bool))
+	res = adapter.call("apply_setting", settings, "enemy_ai_difficulty", "hard")
+	_expect(bool(res.get("ok")) and settings.get("enemy_ai_difficulty") == "hard", "AI 难度 option 仍正常设置")
+	res = adapter.call("apply_setting", settings, "enemy_ai_difficulty", 4)
+	_expect(not bool(res.get("ok")) and settings.get("enemy_ai_difficulty") == "hard", "AI 难度拒绝数字 4")
+
+	var empty_model: Dictionary = adapter.call("settings_model", null)
+	_expect(not bool(empty_model.get("can_change")) and _model_entry(empty_model, "battle_anim_speed").get("value") == 1
+		and _model_entry(empty_model, "skip_enemy_anim").get("value") == false, "空 settings 模型回默认且 can_change=false")
+	var empty_uikit: Dictionary = adapter.call("uikit_model", null)
+	_expect(not bool(empty_uikit.get("can_change")), "空 settings uikit_model 安全")
+	res = adapter.call("apply_setting", null, "battle_anim_speed", 2)
+	_expect(not bool(res.get("ok")), "空 settings apply_setting 返回 ok=false")
+
+	settings.call("set_battle_anim_speed", 2)
+	var uikit: Dictionary = adapter.call("uikit_model", settings)
+	var uk_speed := _model_entry(uikit, "battle_anim_speed")
+	_expect(uk_speed.get("value") == 2 and typeof(((uk_speed.get("options", []) as Array)[0] as Dictionary).get("id")) == TYPE_INT,
+		"uikit_model 演出速度 id/value 同为整型")
+
+	var view_script: Script = load("res://ui/srpg/views/srpg_settings_view.gd")
+	var view: Control = view_script.new()
+	root.add_child(view)
+	view.connect("action_requested", func(action: String, payload: Dictionary) -> void:
+		if action == "settings.change":
+			adapter.call("apply_setting", settings, String(payload.get("setting_id", "")), payload.get("value"))
+			view.set_model(adapter.call("settings_model", settings))
+	)
+	settings.call("set_skip_enemy_anim", false)
+	view.set_model(adapter.call("settings_model", settings))
+	(view.find_child("SettingsTab_game", true, false) as Button).pressed.emit()
+	var speed_next := view.find_child("Setting_battle_anim_speed_next", true, false) as Button
+	_expect(speed_next != null, "游戏页签存在 Setting_battle_anim_speed_next")
+	if speed_next != null:
+		speed_next.pressed.emit()
+		await process_frame
+		_expect(settings.get("battle_anim_speed") == 4, "点击演出速度 next 从 2 切到 4")
+		speed_next = view.find_child("Setting_battle_anim_speed_next", true, false) as Button
+		speed_next.pressed.emit()
+		await process_frame
+		_expect(settings.get("battle_anim_speed") == 1, "演出速度 next 循环回绕到 1")
+	var skip_next := view.find_child("Setting_skip_enemy_anim_next", true, false) as Button
+	_expect(skip_next != null, "游戏页签存在 Setting_skip_enemy_anim_next")
+	if skip_next != null:
+		skip_next.pressed.emit()
+		await process_frame
+		_expect(settings.get("skip_enemy_anim") == true, "点击跳过敌方演出切换为 true")
+	var reread := _new_settings()
+	reread.call("_load")
+	_expect(reread.get("battle_anim_speed") == 1 and reread.get("skip_enemy_anim") == true,
+		"view 修改落盘后新实例读回一致")
+	reread.free()
+	view.queue_free()
+	await process_frame
+	settings.free()
 
 
 # ---------------------------------------------------------------------------

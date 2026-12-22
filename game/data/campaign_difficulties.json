@@ -1,5 +1,5 @@
 {
-	"default": "veteran",
+	"default": "regular",
 	"presets": [
 		{
 			"id": "squire",
@@ -30,7 +30,7 @@
 			"id": "regular",
 			"name": "正规军",
 			"en": "REGULAR",
-			"recommended": false,
+			"recommended": true,
 			"ring": "ring_09.png",
 			"circle": "magic_circle_04.png",
 			"icon": "icon_shield.png",
@@ -55,7 +55,7 @@
 			"id": "veteran",
 			"name": "老兵",
 			"en": "VETERAN",
-			"recommended": true,
+			"recommended": false,
 			"ring": "ring_12.png",
 			"circle": "magic_circle_02.png",
 			"icon": "icon_swords.png",

@@ -16,9 +16,13 @@ const VOLUME_BUSES := {"music_volume": &"Music", "effects_volume": &"Effects", "
 const KEY_ENEMY_AI_DIFFICULTY := "enemy_ai_difficulty"
 const KEY_HOST_AI_DIFFICULTY := "host_ai_difficulty"
 const KEY_IMMERSIVE_PRESENTATION := "immersive_presentation"
+const KEY_ANIM_SPEED := "battle_anim_speed"
+const KEY_SKIP_ENEMY_ANIM := "skip_enemy_anim"
 
 ## 合法难度名单（与 scripts/systems/ai_difficulty.gd 的 VALID 保持一致）
 const AI_DIFFICULTY_VALID: Array = ["novice", "normal", "hard", "nightmare"]
+## 战斗演出合法倍速
+const ANIM_SPEED_VALID: Array[int] = [1, 2, 4]
 
 
 ## 敌方 AI 难度档（novice/normal/hard/nightmare，缺省 normal=历史行为）
@@ -27,6 +31,10 @@ var enemy_ai_difficulty: String = "normal"
 var host_ai_difficulty: String = "normal"
 ## 沉浸式交战镜头：默认关闭，保留原战术推近；战斗中也可切换。
 var battle_immersive_presentation: bool = false
+## 战斗演出倍速（1/2/4，缺省 1=原速）
+var battle_anim_speed: int = 1
+## 跳过敌方行动演出（默认关闭）
+var skip_enemy_anim: bool = false
 
 
 var fullscreen := false
@@ -86,6 +94,9 @@ func _load() -> void:
 	enemy_ai_difficulty = _clamp_difficulty(cfg.get_value(SECTION_BATTLE, KEY_ENEMY_AI_DIFFICULTY, "normal"))
 	host_ai_difficulty = _clamp_difficulty(cfg.get_value(SECTION_BATTLE, KEY_HOST_AI_DIFFICULTY, "normal"))
 	battle_immersive_presentation = bool(cfg.get_value(SECTION_BATTLE, KEY_IMMERSIVE_PRESENTATION, false))
+	battle_anim_speed = _clamp_anim_speed(cfg.get_value(SECTION_BATTLE, KEY_ANIM_SPEED, 1))
+	var skip_raw: Variant = cfg.get_value(SECTION_BATTLE, KEY_SKIP_ENEMY_ANIM, false)
+	skip_enemy_anim = skip_raw if typeof(skip_raw) == TYPE_BOOL else false
 
 
 func save() -> void:
@@ -93,6 +104,8 @@ func save() -> void:
 	cfg.set_value(SECTION_BATTLE, KEY_ENEMY_AI_DIFFICULTY, enemy_ai_difficulty)
 	cfg.set_value(SECTION_BATTLE, KEY_HOST_AI_DIFFICULTY, host_ai_difficulty)
 	cfg.set_value(SECTION_BATTLE, KEY_IMMERSIVE_PRESENTATION, battle_immersive_presentation)
+	cfg.set_value(SECTION_BATTLE, KEY_ANIM_SPEED, battle_anim_speed)
+	cfg.set_value(SECTION_BATTLE, KEY_SKIP_ENEMY_ANIM, skip_enemy_anim)
 	for key: String in VOLUME_BUSES:
 		cfg.set_value(SECTION_AUDIO, key, get_volume(key))
 	cfg.set_value(SECTION_DISPLAY, "fullscreen", fullscreen)
@@ -112,6 +125,13 @@ func _clamp_difficulty(value) -> String:
 		return "normal"
 	var s := String(value)
 	return s if AI_DIFFICULTY_VALID.has(s) else "normal"
+
+
+## 非法/缺失/非整数倍速回 1（只接受 1/2/4 整型）。
+func _clamp_anim_speed(value: Variant) -> int:
+	if typeof(value) != TYPE_INT or not ANIM_SPEED_VALID.has(value):
+		return 1
+	return int(value)
 
 
 ## 设置 AI 难度档并持久化。kind: "enemy"/"host"；非法难度忽略（不改配置）。
@@ -140,6 +160,24 @@ func set_battle_immersive_presentation(value: bool) -> void:
 	battle_immersive_presentation = value
 	save()
 	print("[Settings] 沉浸式演出 → %s" % ("开启" if value else "关闭"))
+
+
+## 设置战斗演出倍速（1/2/4）并持久化；非法倍速忽略。
+func set_battle_anim_speed(value: int) -> void:
+	if not ANIM_SPEED_VALID.has(value) or battle_anim_speed == value:
+		return
+	battle_anim_speed = value
+	save()
+	print("[Settings] 战斗演出速度 → %d×" % value)
+
+
+## 设置是否跳过敌方演出并持久化。
+func set_skip_enemy_anim(value: bool) -> void:
+	if skip_enemy_anim == value:
+		return
+	skip_enemy_anim = value
+	save()
+	print("[Settings] 跳过敌方演出 → %s" % ("开启" if value else "关闭"))
 
 
 func get_volume(key: String) -> int:
@@ -178,6 +216,8 @@ func reset_defaults() -> void:
 	enemy_ai_difficulty = "normal"
 	host_ai_difficulty = "normal"
 	battle_immersive_presentation = false
+	battle_anim_speed = 1
+	skip_enemy_anim = false
 	fullscreen = false
 	_volumes.clear()
 	for key: String in VOLUME_BUSES:

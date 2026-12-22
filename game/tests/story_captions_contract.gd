@@ -227,6 +227,30 @@ func _group_d_bindings() -> void:
 	_expect(str(normalized.get("project_id", "")) == Bindings.DEFAULT_PROJECT_ID, "D6 project_id 缺省回默认项目")
 	_expect((normalized.get("level_ids", []) as Array).size() == 2 and str((normalized.get("level_ids", [])[0])) == "L1" and str((normalized.get("level_ids", [])[1])) == "5", "D7 level_ids 规范化（字符串化+空项剔除）")
 	_expect(Bindings._normalize_entry({"project_id": "p"}, "chX").is_empty(), "D8 缺 captions_file 拒绝")
+	# 真实档案关卡 UUID 绑定（ch01/ch02 的 level_ids；campaign_level_id 路径不依赖名称）
+	var ch01_level_id := "2d4d289f-b10c-4051-b376-b7d3c675a721"
+	var ch02_level_id := "1d42ffaf-aa46-4293-ad27-bbfe13bf3ca5"
+	hit = Bindings.match({"id": "zzz", "name": ""}, ch01_level_id)
+	_expect(str(hit.get("chapter_id", "")) == "ch01", "D9 campaign 关卡 id 精确命中 ch01（真实档案 UUID）")
+	hit = Bindings.match({"id": "zzz", "name": ""}, ch02_level_id)
+	_expect(str(hit.get("chapter_id", "")) == "ch02", "D10 campaign 关卡 id 精确命中 ch02（真实档案 UUID）")
+	hit = Bindings.match({"id": "zzz", "name": "第一章 · 银泪河的烽火"}, ch02_level_id)
+	_expect(str(hit.get("chapter_id", "")) == "ch02", "D11 关卡 id 精确优先于名包含")
+	hit = Bindings.match({"id": "ch01_silver_tear_ford", "name": "x"}, ch02_level_id)
+	_expect(str(hit.get("chapter_id", "")) == "ch02", "D12 关卡 id 精确优先于战场 id")
+	hit = Bindings.match({"id": "zzz", "name": "第二章 · 溃兵与商道"}, "11111111-2222-4333-8444-555555555555")
+	_expect(str(hit.get("chapter_id", "")) == "ch02", "D13 未知关卡 id 回退名包含")
+	hit = Bindings.match({"id": "zzz", "name": ""}, "11111111-2222-4333-8444-555555555555")
+	_expect(hit.is_empty(), "D14 关卡 id 未知且无名称回退时返回空")
+	var archive := ProjectSettings.globalize_path("res://../game-archive").simplify_path()
+	for pair in [[ch01_level_id, "ch01", "第一章 · 银泪河的烽火"], [ch02_level_id, "ch02", "第二章 · 商会的算盘与雇佣兵的枪"]]:
+		var binding: Dictionary = Bindings.match({"id": "zzz", "name": ""}, str(pair[0]))
+		var loaded_by_level: Dictionary = Loader.load_for_binding(binding, archive)
+		_expect(bool(loaded_by_level.get("ok", false)), "D15 %s 关卡 id 绑定可载入真实字幕（%s）" % [str(pair[1]), str(loaded_by_level.get("error", ""))])
+		if bool(loaded_by_level.get("ok", false)):
+			_expect(str(loaded_by_level.captions.get("chapter_id", "")) == str(pair[1])
+				and str(loaded_by_level.captions.get("chapter_title", "")) == str(pair[2]),
+				"D16 %s 关卡 id 绑定字幕 chapter_id/chapter_title 一致" % str(pair[1]))
 
 
 # ---------------------------------------------------------------------------

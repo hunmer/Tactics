@@ -17,6 +17,7 @@
 ##   get_prefs() / get_pref(unit_id) / set_pref(unit_id, key, value)
 ##   get_action_anim_options(unit_id)  # -> { anim_speed:float, skip:bool }
 ##   set_enemy_animation(speed, skip) / set_hosting_animation(speed, skip)
+##   set_anim_defaults(speed, skip_enemy)  # battle.gd setup 后从 Settings 注入三档默认
 ##   start_enemy_phase()
 ##   start_player_auto_phase()
 ##   toggle_hosting(can_start_now: bool)   # can_start_now = (玩家回合 IDLE 态时)
@@ -71,6 +72,8 @@ var enemy_anim_speed: float = 1.0
 var skip_enemy_anim: bool = false
 var hosting_anim_speed: float = 1.0
 var skip_hosting_anim: bool = false
+## 手动玩家单位的演出默认速度（battle.gd 从 Settings.battle_anim_speed 注入）。
+var player_anim_speed: float = 1.0
 ## 敌方 / 玩家托管 AI 难度档（StringName：novice/normal/hard/nightmare）。
 ## 缺省 normal；由 battle.gd setup 后从 Settings 注入（本类不直接依赖 autoload）。
 var enemy_difficulty: StringName = &"normal"
@@ -138,11 +141,24 @@ func set_hosting_animation(speed: float, skipped: bool) -> void:
 	skip_hosting_anim = skipped
 
 
+## battle.gd setup 后从 Settings 注入演出默认值（本类不直接依赖 autoload）：
+## speed 同时作为手动玩家 / 托管 / 敌方三档默认；skip_enemy 只跳过敌方演出。
+## 之后 set_hosting_animation / set_enemy_animation 独立调用仍可覆盖对应档位。
+func set_anim_defaults(speed: float, skip_enemy: bool) -> void:
+	var s := clampf(speed, 0.1, 8.0)
+	player_anim_speed = s
+	hosting_anim_speed = s
+	enemy_anim_speed = s
+	skip_enemy_anim = skip_enemy
+
+
 ## 场景在 await ActionAnim.play 前读取；倍速只影响演出，不改变结算或 AI 决策。
+## 手动玩家用注入的 player_anim_speed；Shift 按住时临时 ×2（cap 8），采样点 =
+## 每次调用本函数（行动开始 / 固定等待 / 每格 tween），中途松开只影响之后的采样。
 func get_action_anim_options(unit_id: StringName) -> Dictionary:
 	var unit: Dictionary = grid.units.get(unit_id, {}) if grid != null else {}
 	var is_enemy := StringName(unit.get(&"faction", &"")) == &"enemy"
-	var speed := enemy_anim_speed if is_enemy else 1.0
+	var speed := enemy_anim_speed if is_enemy else player_anim_speed
 	var skipped := skip_enemy_anim if is_enemy else false
 	if hosting_active and not is_enemy:
 		speed = hosting_anim_speed
@@ -152,6 +168,8 @@ func get_action_anim_options(unit_id: StringName) -> Dictionary:
 		speed = clampf(float(pref[&"anim_speed"]), 0.1, 8.0)
 	if bool(pref.get(&"skip_anim", false)):
 		skipped = true
+	if Input.is_key_pressed(KEY_SHIFT):
+		speed = clampf(speed * 2.0, 0.1, 8.0)
 	return { &"anim_speed": speed, &"skip": skipped }
 
 
@@ -216,7 +234,9 @@ func start_player_auto_phase() -> void:
 		# 单位完整行动完成 → 提交快照（battle.gd 注入；无身份时是空操作）
 		if on_action_committed.is_valid():
 			on_action_committed.call()
-	await get_tree().create_timer(0.3).timeout
+	# 阶段收尾停顿与托管演出同节奏（skip 立即 / 倍速缩短；采样点在读取时）。
+	if not units.is_empty():
+		await _action_delay(units[0].id, 0.3)
 	_hosting_running = false
 	if turn.phase == &"player":
 		turn.end_turn()
@@ -253,7 +273,7 @@ func _player_auto_act(u: Dictionary) -> void:
 				FacingRules.face_move(u, path[path.size() - 2], path[path.size() - 1])
 			u.hasMoved = true
 			us.update_state()
-			await get_tree().create_timer(0.2).timeout
+			await _action_delay(u.id, 0.2)
 	# 按 action.type 分发：普攻 / 技能 / 物品
 	var act: Dictionary = decision.get(&"action", { &"type": &"normal" })
 	var act_type: StringName = act.get(&"type", &"normal")
@@ -302,7 +322,9 @@ func start_enemy_phase() -> void:
 		# 单位完整行动完成 → 提交快照（battle.gd 注入；无身份时是空操作）
 		if on_action_committed.is_valid():
 			on_action_committed.call()
-	await get_tree().create_timer(0.4).timeout
+	# 敌方阶段收尾停顿同演出节奏；无存活敌人（异常态）时直接推进。
+	if not enemies.is_empty():
+		await _action_delay(enemies[0].id, 0.4)
 	var check := on_round_end_check if on_round_end_check.is_valid() else on_check_battle_end
 	if bool(check.call()):
 		return
@@ -331,7 +353,7 @@ func _enemy_act(enemy: Dictionary) -> void:
 			if path.size() >= 2:
 				FacingRules.face_move(enemy, path[path.size() - 2], path[path.size() - 1])
 			us.update_state()
-			await get_tree().create_timer(0.2).timeout
+			await _action_delay(enemy.id, 0.2)
 	# 按 action.type 分发：普攻 / 技能 / 物品
 	var act: Dictionary = decision.get(&"action", { &"type": &"normal" })
 	var act_type: StringName = act.get(&"type", &"normal")
@@ -357,18 +379,34 @@ func _enemy_act(enemy: Dictionary) -> void:
 # 单位沿路径 tween 移动（共享 Camera3D 世界坐标）
 # ============================================================
 ## UnitSprite3D 继承 Node3D；B1/B2 都返回真实地形表面的 Vector3。
+## 演出节奏走 get_action_anim_options：倍速压缩转场与逐格时间；skip 时相机与单位
+## 直接落位、不逐步等待也不播脚步声（纯表现层；place_unit/朝向结算仍在调用方）。
+## Shift 在每格之间重新采样：中途松开只影响后续格。
 func _tween_move(us: UnitSprite3D, path: Array) -> void:
+	var unit_id := StringName(us.unit.get(&"id", &""))
+	var options := get_action_anim_options(unit_id)
+	var speed := float(options[&"anim_speed"])
+	var skipped := bool(options[&"skip"])
 	var camera := us._active_camera() if us.unit.faction == &"enemy" else null
-	if camera != null:
+	if camera != null and not skipped:
 		var focus := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		focus.tween_property(camera, "focus_position", us.global_position, 0.32)
+		focus.tween_property(camera, "focus_position", us.global_position, 0.32 / speed)
 		await focus.finished
 	for cell in path:
 		var target := us._b2_cell_world(cell)
 		us.face_movement(target)
+		if skipped:
+			us.global_position = target
+			continue
+		# 每格重新采样（响应 Shift 临时倍速；档位/pref 不变时与首格一致）。
+		options = get_action_anim_options(unit_id)
+		speed = float(options[&"anim_speed"])
 		var tw := create_tween()
-		tw.tween_property(us, "global_position", target, 0.15)
+		tw.tween_property(us, "global_position", target, 0.15 / speed)
 		if camera != null:
-			tw.parallel().tween_property(camera, "focus_position", target, 0.15)
+			tw.parallel().tween_property(camera, "focus_position", target, 0.15 / speed)
 		await tw.finished
 		Sfx.play_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")))
+	if camera != null and skipped:
+		# 跳过时相机直接落位移动终点，不做转场等待。
+		camera.set("focus_position", us.global_position)

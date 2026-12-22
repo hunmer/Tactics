@@ -49,6 +49,8 @@ const SETTINGS_KEYS := {
 	"effects_volume": {"label": "音效音量", "kind": "volume", "tab": "sound", "description": "调整战斗、地形与环境音效的音量。"},
 	"system_volume": {"label": "系统音量", "kind": "volume", "tab": "sound", "description": "调整菜单操作和存档提示音的音量。"},
 	"battle_immersive_presentation": {"label": "沉浸舞台演出", "kind": "bool", "tab": "game", "description": "开启后在交战时使用沉浸镜头。"},
+	"battle_anim_speed": {"label": "演出速度", "kind": "option", "tab": "game", "description": "切换战斗演出倍速（1×/2×/4×）；按住 Shift 可临时加速。"},
+	"skip_enemy_anim": {"label": "跳过敌方演出", "kind": "bool", "tab": "game", "description": "开启后跳过敌方行动演出；按住 Shift 可临时加速。"},
 	"enemy_ai_difficulty": {"label": "敌方 AI 难度", "kind": "option", "tab": "game", "description": "设置自由战斗的敌方 AI。冒险关卡使用档案记录的难度。"},
 	"host_ai_difficulty": {"label": "托管 AI 难度", "kind": "option", "tab": "game", "description": "设置自动战斗时玩家队伍的 AI 难度。"},
 	"fullscreen": {"label": "显示模式", "kind": "bool", "tab": "general", "description": "在窗口与全屏模式之间切换。"},
@@ -991,7 +993,7 @@ static func settings_model(settings: Node) -> Dictionary:
 			entry["options"] = [{"id": false, "label": captions[0]}, {"id": true, "label": captions[1]}]
 		else:
 			entry["value"] = _settings_get(settings, key)
-			entry["options"] = AIDifficultyScript.OPTIONS
+			entry["options"] = _option_choices(key)
 		items.append(entry)
 	return {"settings": items, "can_change": available}
 
@@ -1010,10 +1012,12 @@ static func uikit_model(settings: Node) -> Dictionary:
 		}
 		if String(spec.get("kind", "")) == "option":
 			var options: Array = []
-			for option: Variant in AIDifficultyScript.OPTIONS:
+			for option: Variant in _option_choices(key):
+				var opt: Dictionary = option
+				var opt_id: Variant = opt.get("id", "")
 				options.append({
-					"id": String((option as Dictionary).get("id", "")),
-					"label": String((option as Dictionary).get("label", "")),
+					"id": String(opt_id) if opt_id is StringName else opt_id,
+					"label": String(opt.get("label", "")),
 				})
 			entry["options"] = options
 		items.append(entry)
@@ -1028,11 +1032,30 @@ static func uikit_model(settings: Node) -> Dictionary:
 
 static func _settings_get(settings: Node, key: String) -> Variant:
 	if settings == null or not is_instance_valid(settings):
-		return false if String(SETTINGS_KEYS[key].get("kind", "")) == "bool" else String(AIDifficultyScript.DEFAULT)
+		return _settings_fallback(key)
 	var value: Variant = settings.get(key)
 	if value == null:
-		return false if String(SETTINGS_KEYS[key].get("kind", "")) == "bool" else String(AIDifficultyScript.DEFAULT)
+		return _settings_fallback(key)
 	return value
+
+
+static func _settings_fallback(key: String) -> Variant:
+	var kind := String(SETTINGS_KEYS[key].get("kind", ""))
+	if kind == "bool":
+		return false
+	if key == "battle_anim_speed":
+		return 1
+	return String(AIDifficultyScript.DEFAULT)
+
+
+static func _option_choices(key: String) -> Array:
+	if key == "battle_anim_speed":
+		return [
+			{"id": 1, "label": "1×"},
+			{"id": 2, "label": "2×"},
+			{"id": 4, "label": "4×"},
+		]
+	return AIDifficultyScript.OPTIONS
 
 
 ## 通过 Settings 单例真实 setter 应用设置（白名单键；返回 {ok,error}）。
@@ -1051,13 +1074,20 @@ static func apply_setting(settings: Node, key: String, value: Variant) -> Dictio
 			if value is not bool:
 				return {"ok": false, "error": "设置项需要开关值。"}
 		"option":
-			if not AIDifficultyScript.validate(value):
+			if key == "battle_anim_speed":
+				if typeof(value) != TYPE_INT or int(value) not in [1, 2, 4]:
+					return {"ok": false, "error": "演出速度只支持 1×、2×、4×。"}
+			elif not AIDifficultyScript.validate(value):
 				return {"ok": false, "error": "未知 AI 难度。"}
 	match key:
 		"fullscreen":
 			settings.call("set_fullscreen", value)
 		"battle_immersive_presentation":
 			settings.call("set_battle_immersive_presentation", value)
+		"battle_anim_speed":
+			settings.call("set_battle_anim_speed", int(value))
+		"skip_enemy_anim":
+			settings.call("set_skip_enemy_anim", bool(value))
 		"enemy_ai_difficulty":
 			settings.call("set_ai_difficulty", "enemy", String(value))
 		"host_ai_difficulty":

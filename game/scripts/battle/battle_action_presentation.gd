@@ -142,42 +142,49 @@ func skill_atlas(skill_id: StringName) -> Dictionary:
 	return {} if effect.is_empty() else PixelEffectLibrary.build_atlas(effect)
 
 
-func present_item(user: Dictionary, outcome: Dictionary) -> void:
+## options：{anim_speed: float, skip: bool}（turn_director.get_action_anim_options 采样）。
+## 倍速压缩抬升 tween 与收尾停顿；skip 跳过抬升/飘字/震动/等待等纯表现。
+## sprite 刷新、on_unit_death 移除死者与结算收尾照常（与演出节奏无关）。
+func present_item(user: Dictionary, outcome: Dictionary, options: Dictionary = {}) -> void:
+	var speed := float(options.get("anim_speed", 1.0))
+	var skipped := bool(options.get("skip", false))
 	var us: UnitSprite3D = _unit_sprites.get(user.id)
 	var result: Dictionary = outcome[&"item"]
 	# 简短使用动画：沿真实世界 Y 轴上抬 6 个美术像素。
-	if us != null:
+	if us != null and not skipped:
 		var start: Vector3 = us.global_position
 		var tween := create_tween()
-		tween.tween_property(us, "global_position", start + Vector3(0, 6.0 / 32.0, 0), 0.12)
-		tween.tween_property(us, "global_position", start, 0.12)
+		tween.tween_property(us, "global_position", start + Vector3(0, 6.0 / 32.0, 0), 0.12 / speed)
+		tween.tween_property(us, "global_position", start, 0.12 / speed)
 		await tween.finished
 		if not is_inside_tree():
 			return
-	# HP 变化飘字（治疗绿 / 伤害红）
-	for h in result.get(&"hp_deltas", []):
-		var t: Dictionary = h[&"unit"]
-		var delta: int = int(h[&"delta"])
-		if delta > 0:
-			_fx.spawn_float_text(t, "+%d" % delta, Color(0.29, 0.87, 0.50))
-		elif delta < 0:
-			_fx.spawn_float_text(t, "-%d" % -delta, Color(0.95, 0.30, 0.30))
-			if _unit_sprites.get(t.id) != null:
-				_fx.shake_sprite(_unit_sprites[t.id])
-	# MP 恢复飘字（蓝）
-	for h in result.get(&"mp_deltas", []):
-		var t: Dictionary = h[&"unit"]
-		_fx.spawn_float_text(t, "+%d MP" % int(h[&"delta"]), Color(0.35, 0.6, 1.0))
-	# buff 飘字
-	for b in result.get(&"buffed", []):
-		var t: Dictionary = b[&"unit"]
-		_fx.spawn_float_text(t, String(b[&"desc"]), Color(0.98, 0.84, 0.30))
-	# 刷新 sprite
+	if not skipped:
+		# HP 变化飘字（治疗绿 / 伤害红）
+		for h in result.get(&"hp_deltas", []):
+			var t: Dictionary = h[&"unit"]
+			var delta: int = int(h[&"delta"])
+			if delta > 0:
+				_fx.spawn_float_text(t, "+%d" % delta, Color(0.29, 0.87, 0.50))
+			elif delta < 0:
+				_fx.spawn_float_text(t, "-%d" % -delta, Color(0.95, 0.30, 0.30))
+				if _unit_sprites.get(t.id) != null:
+					_fx.shake_sprite(_unit_sprites[t.id])
+		# MP 恢复飘字（蓝）
+		for h in result.get(&"mp_deltas", []):
+			var t: Dictionary = h[&"unit"]
+			_fx.spawn_float_text(t, "+%d MP" % int(h[&"delta"]), Color(0.35, 0.6, 1.0))
+		# buff 飘字
+		for b in result.get(&"buffed", []):
+			var t: Dictionary = b[&"unit"]
+			_fx.spawn_float_text(t, String(b[&"desc"]), Color(0.98, 0.84, 0.30))
+	# 刷新 sprite（结算态刷新与演出节奏无关）
 	for h in result.get(&"hp_deltas", []):
 		_refresh(h[&"unit"])
-	await get_tree().create_timer(0.4).timeout
-	if not is_inside_tree():
-		return
+	if not skipped:
+		await get_tree().create_timer(0.4 / speed).timeout
+		if not is_inside_tree():
+			return
 	# 结算（execute+死亡标志+hasActed）走共享 resolver；投掷致死在演出后收尾。
 	for victim in outcome[&"deaths"]:
 		on_unit_death(victim)

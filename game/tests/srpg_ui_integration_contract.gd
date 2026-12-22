@@ -221,17 +221,22 @@ func _test_campaign_to_battle(session: Node) -> void:
 	_expect(save_select.visible and campaign.call("srpg_screen_id") == "saves", "从存档列表进入的新冒险页按 Esc 返回存档列表")
 	new_button.pressed.emit()
 	await process_frame
+	var regular := adventure_view.find_child("Difficulty_regular", true, false) as Button
 	var veteran := adventure_view.find_child("Difficulty_veteran", true, false) as Button
 	var legend := adventure_view.find_child("Difficulty_legend", true, false) as Button
 	var customize := adventure_view.find_child("CustomDifficultyButton", true, false) as Button
 	var create := adventure_view.find_child("CreateAdventureButton", true, false) as Button
-	_expect(veteran != null and legend != null and customize != null and create != null, "难度页应有原型五档、确认和自定义")
-	if veteran == null or legend == null or customize == null or create == null:
+	_expect(regular != null and veteran != null and legend != null and customize != null and create != null, "难度页应有原型五档、确认和自定义")
+	if regular == null or veteran == null or legend == null or customize == null or create == null:
 		return
-	_expect(veteran.button_pressed and not legend.button_pressed, "默认推荐老兵")
+	_expect(regular.button_pressed and not veteran.button_pressed and not legend.button_pressed, "默认推荐应为正规军")
+	var regular_entry: Dictionary = (adventure_view.get("_options") as Dictionary).get("regular", {})
+	_expect(int(regular_entry.get("rules", {}).get("permadeath", 9)) == 1, "正规军默认无永久阵亡（permadeath=1，章节结束归队）")
 	legend.mouse_entered.emit()
-	_expect(adventure_view.get("_preview_id") == "legend" and veteran.button_pressed, "悬停预览不得修改档位选中态")
+	_expect(adventure_view.get("_preview_id") == "legend" and regular.button_pressed, "悬停预览不得修改档位选中态")
 	legend.mouse_exited.emit()
+	veteran.button_pressed = true
+	_expect(veteran.button_pressed and not regular.button_pressed, "显选老兵后选中态切换")
 	customize.pressed.emit()
 	var editor := campaign.find_child("CampaignModal", true, false)
 	_expect(editor != null, "自定义规则应打开独立弹窗")
@@ -647,7 +652,45 @@ func _test_campaign_to_battle(session: Node) -> void:
 	var command_ids: Array = []
 	for c: Variant in sel_model.get("commands", []):
 		command_ids.append(String(c.get("id", "")))
-	_expect(command_ids.has("attack") and command_ids.has("wait") and command_ids.has("panel"), "选中态指令应含攻击/待机/情报面板（实际 %s）" % str(command_ids))
+	# 场景一（远敌）：夹具出生位最近敌也在武器射程外 → 战技顶位、不得出现攻击。
+	_expect(command_ids == ["skill", "item", "wait", "cancel", "panel"],
+		"远敌选中态指令应为 [战技,物品,待机,取消,情报面板]（实际 %s）" % str(command_ids))
+	_expect(_command_enabled(sel_model, "skill") and _command_enabled(sel_model, "wait"),
+		"远敌时战技与待机应可用（实际 %s）" % str(command_ids))
+	# 场景二（近敌）：真实 grid.place_unit 把敌人临时挪进武器射程内的合法空格，
+	# 重新走 _hud_select_unit → _build_hud_model：攻击顶位、不得出现战技。
+	var enemy_origin: Vector2i = enemy[&"position"]
+	var enemy_had_facing: bool = enemy.has(&"facing")
+	var enemy_facing: Variant = enemy.get(&"facing", null)
+	var reach: Array = ProfessionData.unit_attack_range(player)
+	var stand: Vector2i = _free_cell_in_reach(battle.get("grid"), player, reach)
+	_expect(stand.x >= 0, "应能在武器射程内找到合法空格（reach=%s）" % str(reach))
+	if stand.x >= 0:
+		print("[diag] near-stand cell=%s reach=%s origin=%s" % [str(stand), str(reach), str(enemy_origin)])
+		var bgrid = battle.get("grid")
+		bgrid.place_unit(enemy, stand.x, stand.y)
+		battle.call("_hud_select_unit", String(player.get(&"id", "")))
+		await process_frame
+		_expect(int(battle.get("mode")) == 1, "近敌场景应仍处选中态（Mode.UNIT_SELECTED）")
+		var near_model: Dictionary = battle.call("_build_hud_model")
+		var near_ids: Array = []
+		for c: Variant in near_model.get("commands", []):
+			near_ids.append(String(c.get("id", "")))
+		_expect(near_ids == ["attack", "item", "wait", "cancel", "panel"],
+			"近敌选中态指令应为 [攻击,物品,待机,取消,情报面板]（实际 %s）" % str(near_ids))
+		_expect(_command_enabled(near_model, "attack") and _command_enabled(near_model, "wait"),
+			"近敌时攻击与待机应可用（实际 %s）" % str(near_ids))
+		# 恢复占位/位置/朝向与选中态，再走预测。
+		bgrid.place_unit(enemy, enemy_origin.x, enemy_origin.y)
+		if enemy_had_facing:
+			enemy[&"facing"] = enemy_facing
+		else:
+			enemy.erase(&"facing")
+		battle.call("_hud_select_unit", String(player.get(&"id", "")))
+		await process_frame
+		_expect(String(bgrid.unit_at(enemy_origin.x, enemy_origin.y).get(&"id", "")) == String(enemy.get(&"id", ""))
+			and String(bgrid.unit_at(player[&"position"].x, player[&"position"].y).get(&"id", "")) == String(player.get(&"id", "")),
+			"临时挪位后敌人与我方占位都应复原")
 	_expect(bool(sel_model.get("can_end_turn", false)), "我方回合应可结束回合")
 	# 预测条：权威 CombatSystem.preview → 剩余 HP 按结算序列推演；真实立绘；详情卡可展开。
 	var prev: Dictionary = CombatSystem.preview(player, enemy, 0, 0, (battle.get("grid").units as Dictionary).values())
@@ -982,6 +1025,26 @@ func _pick(battle: Node, faction: StringName) -> Dictionary:
 		if unit.get(&"faction", &"") == faction and not bool(unit.get(&"isDead", false)):
 			return unit
 	return {}
+
+
+func _command_enabled(model: Dictionary, id: String) -> bool:
+	for c: Variant in model.get("commands", []):
+		if String((c as Dictionary).get("id", "")) == id:
+			return bool((c as Dictionary).get("enabled", false))
+	return false
+
+
+## 在武器射程（Manhattan 距离 reach[0]..reach[1]）内找一个可站立且无单位占位的空格。
+func _free_cell_in_reach(grid, unit: Dictionary, reach: Array) -> Vector2i:
+	var origin: Vector2i = unit[&"position"]
+	for d: int in range(maxi(1, int(reach[0])), int(reach[1]) + 1):
+		for dx: int in range(-d, d + 1):
+			var dy: int = d - absi(dx)
+			for sgn: int in [-1, 1]:
+				var cell: Vector2i = Vector2i(origin.x + dx, origin.y + dy * sgn)
+				if grid.can_stand(cell.x, cell.y) and grid.unit_at(cell.x, cell.y).is_empty():
+					return cell
+	return Vector2i(-1, -1)
 
 
 # ============================================================

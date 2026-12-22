@@ -346,7 +346,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					_check(card.tooltip_text != "" and card.get_child_count() >= 2, "Difficulty card lost its emblem or ribbon")
 					if preset_id == "squire":
 						common_top = rect.position.y
-					elif preset_id == "veteran":
+					elif preset_id == "regular":
 						_check(card.button_pressed and rect.position.y < common_top, "Recommended card should be selected and raised")
 					else:
 						_check(not card.button_pressed and is_equal_approx(rect.position.y, common_top), "Unselected card misaligned: " + label)
