@@ -1,4 +1,4 @@
-## tests/battle_action_chain_contract.gd — 固定战场 普攻、技能、敌方与托管统一 ActionAnim 集成契约
+## tests/battle_action_chain_contract.gd — 固定战场 普攻、技能、物品、敌方与托管统一 ActionAnim 集成契约
 extends SceneTree
 
 const Loader = preload("res://scripts/core/battlefield_loader.gd")
@@ -131,6 +131,7 @@ func _exercise_actions(battle: Node, label: String) -> void:
 	# 技能也复用同一个事件播放器，不再由 battle.gd 手工补一份冲撞/飘字。
 	if not (attacker.get(&"skills", []) as Array).has(&"fireball"):
 		(attacker[&"skills"] as Array).append(&"fireball")
+	attacker.stats.skl = 200  # 固定命中，覆盖图集分段飘字。
 	attacker[&"mp"] = 99
 	attacker[&"skillCooldowns"][&"fireball"] = 0
 	attacker[&"hasActed"] = false
@@ -165,6 +166,18 @@ func _exercise_actions(battle: Node, label: String) -> void:
 	if events.size() == 4:
 		_expect(bool(events[3]["skipped"]), "%s 托管 skip 选项未传入 ActionAnim" % label)
 	battle.turn_director.set_hosting(false)
+
+	# 物品使用自身短动画。药水只结算一次，返还控制时角色应已回到原位。
+	var potion := {id = &"hpPotion", uses = 2}
+	var origin := sprite.global_position
+	attacker.hp = 1
+	attacker.hasActed = false
+	float_count[0] = 0
+	var used: bool = await battle._resolve_item(attacker, [attacker], potion)
+	_expect(used and attacker.hasActed and potion.uses == 1, "药水恰好消耗一次并完成行动")
+	_expect(attacker.hp == mini(21, EquipmentData.capacity_hp(attacker)) and float_count[0] == 1, "药水治疗与飘字一致")
+	_expect(sprite.global_position.is_equal_approx(origin) and battle.mode == battle.Mode.IDLE, "物品演出归位后交回控制")
+	_expect(events.size() == 4, "物品不额外触发攻击事件")
 	container.child_entered_tree.disconnect(on_float)
 	battle.action_anim.finished.disconnect(on_finished)
 

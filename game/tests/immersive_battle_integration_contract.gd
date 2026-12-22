@@ -251,8 +251,7 @@ func _check_board_fx(battle, caster: Dictionary, defender: Dictionary) -> void:
 	_check(anim.pixel_player.active_count() == 0, "地图技能返回控制前已清场")
 
 	# 同次范围命中使用两份视觉、一份音频，跳过不能残留。
-	var skill := SkillData.get_skill(&"blizzard")
-	var atlas := PixelEffectLibrary.build_atlas(PixelEffectLibrary.resolve_effect(skill, battle._pixel_library.effects))
+	var atlas: Dictionary = battle._presentation.skill_atlas(&"blizzard")
 	var hits := []
 	for target in [caster, defender]:
 		hits.append({&"source_id": caster.id, &"target_id": target.id, &"hit": true, &"damage": 2})
@@ -369,6 +368,9 @@ func _check_area_picker(battle, caster: Dictionary) -> void:
 
 func _check_stage_death(battle, caster: Dictionary, target: Dictionary) -> void:
 	_reset_unit(target, 1)
+	# 与地图致死夹具一致，固定必中且足以击杀，避免随机闪避跳过死亡演出。
+	caster.stats.skl = 200
+	caster.stats.mag = 60
 	caster.hasActed = false
 	caster.mp = 30
 	caster.skills = [&"fireball"]
@@ -387,6 +389,7 @@ func _check_stage_death(battle, caster: Dictionary, target: Dictionary) -> void:
 			)
 	)
 	await battle._resolve_skill(caster, [target], &"fireball")
+	_check(target.isDead and target.hp == 0, "舞台致死夹具应命中并击杀")
 	_check(observed.get("down", false), "沉浸致死返回地图后先倒地")
 	_check(observed.get("anchored", false), "消散图集脚点距画布底部 14 像素")
 	_check(observed.get("played", false), "消散图集在死亡格推进")

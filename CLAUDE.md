@@ -75,7 +75,7 @@ graph TD
     subgraph 战棋战斗子系统
         Core[scripts/core/ 纯逻辑<br/>battlefield_loader/装备/建筑/图标]
         Sys[scripts/systems/<br/>结算+AI难度+背击夹击+交换+状态兼容]
-        Battle[scripts/scenes/battle.gd 2928 行 + scripts/battle/ 45 .gd<br/>演出/SRPG HUD/历史/升级/沉浸舞台/剧情幕/骑乘/拆分流]
+        Battle[scripts/scenes/battle.gd 2704 行 + scripts/battle/ 46 .gd<br/>演出/SRPG HUD/历史/升级/沉浸舞台/剧情幕/骑乘/拆分流]
         Story[scripts/story/ 章回剧情<br/>四类钩子+captions+sidecar]
         Chars[scripts/characters/<br/>riding_frames 骑乘 + outfit_frames 换装]
         Iso[scripts/iso/ 29 .gd<br/>Camera3D/柱地形/风场/河流/天空/武器视觉/建筑模型]
@@ -102,7 +102,7 @@ graph TD
 ## 扫描状态
 
 - **更新时间**：2026-12-22（第八轮增量：**战场天气/环境表现（云鸟/河流/装饰动物）+ 换装系统（18 职业 338 帧）+ 素体 sprite 流水线 + 骑乘系统 + 职业进化树 + 世界地图 + 数值平衡工作台 + 参数化建筑模型 + 沉浸近战挥击**；HEAD `5c778bf`，130 commits（12-15 起），Windows，Godot 4.7.2，工作区干净）。
-- **已扫描**：根目录全部源码结构（`scripts/` 204 .gd〔battle 45 / scenes 35 / iso 29 / core 21 / studio 15 / systems 14 / campaign 9 / ui_gallery 9 / story 5 / assets 5 / ui 4 / characters 4 / world 2 / tests 2 / audio 2 / 根 6〕、`ui/` components 27 + srpg 27、`tests/` 126 契约 + 5 探针、21 .tscn、28 .gdshader〔9 通用 + 19 battle_*〕+ 2 .inc、6 addons、game-archive 全仓〔server 55 .mjs / shared 15 / src/features 275 ts·tsx·mjs〕、`data/`+`config/` JSON〔+outfit_frames/riding_frames〕、`rules/`+`story/` 21 篇+`handoff/` 21 篇+`roadmap/` 16 篇+`docs/`+`plans/` 文档级、`skills/` 真身 + `.agents/skills/` 22 skill、根 `tools/` 新增换装/骑乘导入 5 件 + bake_building_relief.mjs、gitignored `gen/`〔素体/植物/树/音频生成输出〕）。
+- **已扫描**：根目录全部源码结构（`scripts/` 205 .gd〔battle 46 / scenes 35 / iso 29 / core 21 / studio 15 / systems 14 / campaign 9 / ui_gallery 9 / story 5 / assets 5 / ui 4 / characters 4 / world 2 / tests 2 / audio 2 / 根 6〕、`ui/` components 27 + srpg 27、`tests/` 126 契约 + 5 探针、21 .tscn、28 .gdshader〔9 通用 + 19 battle_*〕+ 2 .inc、6 addons、game-archive 全仓〔server 55 .mjs / shared 15 / src/features 275 ts·tsx·mjs〕、`data/`+`config/` JSON〔+outfit_frames/riding_frames〕、`rules/`+`story/` 21 篇+`handoff/` 21 篇+`roadmap/` 16 篇+`docs/`+`plans/` 文档级、`skills/` 真身 + `.agents/skills/` 22 skill、根 `tools/` 新增换装/骑乘导入 5 件 + bake_building_relief.mjs、gitignored `gen/`〔素体/植物/树/音频生成输出〕）。
 - **运行态验证**：最近全量基线 **2026-12-15 pass 105 / fail 10 / env-skip 3**（118 契约口径）；2026-12-22 扩到 126 契约后**未复测全量**（本轮零代码改动，按「不盲目跑全量」未执行；台账见 `claude/testing-and-quality.md`）。
 - **功能依赖图谱**：`docs/feature_map.json` + `feature_map.html` 已更新 —— **14 顶级功能类 / 83 功能节点（+6）/ 923 代码文件 100% 覆盖**（shared 多挂、vendored 5 目录、unmapped 显式列出；`feature_map.py all` check 全过，HTML 641430 字节）。新节点：campaign.worldmap / characters.outfit / battle.mount / battle.env / buildings.model / editor.balance。
 - **跳过**：`.godot/`（引擎生成）；`.tmp/`（跨机调试工作目录）；`gen/`（gitignored 生成素材）；`.libtv/`（LibTV 缓存）；二进制素材 `.png`/`.mp3`/`.webp`；引擎生成物 `.import`/`.uid`。

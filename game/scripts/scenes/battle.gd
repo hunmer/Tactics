@@ -9,6 +9,7 @@
 ##   - TurnDirector (Node)        敌方 AI 回合 + 玩家方托管编排 + 偏好数据
 ##   - BattleUI    (CanvasLayer)  屏幕空间 UI 装配层（信号/注入面/共用容器/预览面板/演出包装；
 ##     HUD/单位菜单/单位详情/结果横幅再拆为 battle_ui_{hud,unit_menu,unit_detail,banner}.gd 子模块）
+##   - BattleActionPresentation (Node) 地图与舞台行动演出、死亡收尾和奖励展示
 ##   - BattleFx    (Node)         飘字/抖动
 ##   - BattleSfx   (Node)         出手/受击/结算演出音效（含程序化回退波形）
 ##   - BattleResultStage (Node)   结算演出视觉（欢呼/倒地/死亡淡出 + 姿态捕获恢复）
@@ -59,15 +60,15 @@ const LevelUpPresentationScript = preload("res://scripts/battle/level_up_present
 const SrpgBattleAdapterScript = preload("res://scripts/battle/srpg_battle_adapter.gd")
 const ImmersiveStageScript = preload("res://scenes/ImmersiveStage.tscn")
 const BattleStoryFlowScript = preload("res://scripts/battle/battle_story_flow.gd")
+const ActionPresentationScript = preload("res://scripts/battle/battle_action_presentation.gd")
 const BattleHistoryFlowScript = preload("res://scripts/battle/battle_history_flow.gd")
 const BattleSettlementFlowScript = preload("res://scripts/battle/battle_settlement_flow.gd")
 const BattleSpriteFlowScript = preload("res://scripts/battle/battle_sprite_flow.gd")
 
 var action_anim: Node = null
+var _presentation: ActionPresentationScript
 var _immersive_camera: Node = null
 # 独立沉浸舞台（SubViewport 场景；开关开启时战斗演出整体进入舞台）。
-var _pixel_library: Dictionary = {}
-var _death_atlas: Dictionary = {}
 var _immersive_stage: ImmersiveStage = null
 var _stage_layer: CanvasLayer = null
 ## 独演期间隐藏的战场侧栏 → 原可见性（演出结束/取消后精确恢复；原本隐藏的不强行打开）。
@@ -652,6 +653,11 @@ func _configure_action_modules() -> void:
 	_immersive_stage.impact_presented.connect(_sfx.play_impact)
 	_immersive_stage.presentation_started.connect(_on_immersive_stage_started)
 	_immersive_stage.presentation_finished.connect(_on_immersive_stage_finished)
+	_presentation = ActionPresentationScript.new()
+	_presentation.name = "BattleActionPresentation"
+	add_child(_presentation)
+	_presentation.setup(_unit_sprites, action_anim, _immersive_stage, _fx, _result_stage,
+		_level_up, renderer, grid, _float_cell_to_screen)
 
 
 ## _ready 拆分件⑥：回合信号 + viewport resize（仅 B2 需要重居中）。
@@ -1259,12 +1265,6 @@ func _skip_action_presentation() -> void:
 		_immersive_stage.request_skip()
 	if action_anim != null and action_anim.is_playing():
 		action_anim.skip()
-
-
-## 舞台路径判定（开关开启 + 事件可演出 + 舞台实例可用）。
-func _use_immersive_stage(event: Dictionary, skipped: bool) -> bool:
-	return _immersive_stage != null \
-		and _immersive_stage.should_present(event, _unit_sprites, skipped)
 
 
 ## 演出开始/结束才显示舞台层：平时空舞台（或收尾黑幕）会盖住真实战场。
@@ -2285,8 +2285,6 @@ func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
 	mode = Mode.ANIMATING
 	print("[combat] %s → %s atk_hp=%d def_hp=%d" % [
 		attacker.name, defender.name, attacker.hp, defender.hp])
-	var atk_us: UnitSprite3D = _unit_sprites[attacker.id]
-	var def_us: UnitSprite3D = _unit_sprites[defender.id]
 	# 结算（execute+死亡标志+hasActed+经验）走共享 resolver；演出在结算后播放。
 	var outcome := BattleActionResolver.resolve_attack(attacker, defender, grid, _drop_ctx)
 	var result: Dictionary = outcome[&"combat"]
@@ -2299,33 +2297,10 @@ func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
 		str(options.get(&"skip", false)),
 	])
 	_log_pincer_result("combat", result)
-	var returned_from_stage := false
-	if action_anim != null and not event.is_empty():
-		var animation_speed := float(options.get(&"anim_speed", 1.0))
-		var skipped := bool(options.get(&"skip", false))
-		if _use_immersive_stage(event, skipped):
-			# 独立舞台路径：隔离 World3D 内逐 impact 演出，真实战场链路不被驱动。
-			await _immersive_stage.present(event, _unit_sprites, animation_speed, skipped)
-			returned_from_stage = not _immersive_stage.is_skip_requested()
-			if not is_inside_tree():
-				return
-		else:
-			await action_anim.play(event, animation_speed, skipped)
-			if not is_inside_tree():
-				return
-	atk_us.update_state()
-	def_us.update_state()
-	# 死亡收尾（isDead 已由 resolver 置位，这里补 grid 移除 + 演出）
-	await _finish_attack_deaths(outcome.deaths, returned_from_stage, options)
+	await _presentation.present_attack(attacker, defender, outcome, options)
 	if not is_inside_tree():
 		return
-	if not attacker.get("isDead", false):
-		atk_us.update_state()
-	# 升级薄演出：结算/死亡收尾后、on_done 返还控制与终局判定前，按 exp.levels 播放。
-	await _present_rewards(outcome.exp_unit, outcome, options)
-	# 章回剧情幕：boss 接战（attacker 或 defender 是 boss——被攻击/成为目标/出手
-	# 都算接战）触发 boss_engage_or_turn_<N> 幕；纯表现钩子，结算已由共享
-	# resolver 完成，未装配/已播过为空跳过。
+	# 双方任一为 boss 都算接战。奖励演出结束后再触发剧情。
 	await _story_flow.boss_engage_act(attacker, defender)
 
 
@@ -2350,14 +2325,9 @@ func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, ce
 		caster.hasActed = true
 		return true
 	mode = Mode.ANIMATING
-	var atk_us: UnitSprite3D = _unit_sprites.get(caster.id)
 	# 结算（execute+死亡标志+hasActed+经验）走共享 resolver；演出在结算后播放。
 	# grid 实参启用物理伤害技能的夹击追击（与普攻同规则，见 resolver 文件头）。
 	var outcome := BattleActionResolver.resolve_skill(caster, targets, skill_id, _drop_ctx, grid)
-	for victim in outcome.deaths:
-		var sprite: UnitSprite3D = _unit_sprites.get(victim.id)
-		if is_instance_valid(sprite):
-			sprite.hold_death_visual = true
 	var result: Dictionary = outcome[&"skill"]
 	_sync_attack_facings(caster, result)
 	var event: Dictionary = result.get(&"attack_event", {})
@@ -2368,81 +2338,16 @@ func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, ce
 		str(options.get(&"skip", false)),
 	])
 	_log_pincer_result("skill", result)
-	var returned_from_stage := false
-	if action_anim != null and not event.is_empty():
-		var animation_speed := float(options.get(&"anim_speed", 1.0))
-		var skipped := bool(options.get(&"skip", false))
-		var impacts: Array = event.get(&"impacts", [])
-		var self_only := impacts.all(func(impact: Dictionary) -> bool:
-			return impact[&"target_id"] == caster.id)
-		if not skipped:
-			var skill := SkillData.get_skill(skill_id)
-			if not String(skill.get("effectId", "")).is_empty():
-				if _pixel_library.is_empty():
-					_pixel_library = PixelEffectLibrary.load_skills()
-				var effect := PixelEffectLibrary.resolve_effect(skill, _pixel_library.get("effects", {}))
-				if not effect.is_empty():
-					var atlas := PixelEffectLibrary.build_atlas(effect)
-					if atlas.ok:
-						event = event.duplicate()
-						event[&"pixel_fx"] = atlas
-		# 选格技能以真实地块为中心，所有受影响单位共享一次战棋演出。
-		if center.x >= 0:
-			event = event.duplicate()
-			event[&"area_world"] = IsoProjection.grid_to_world(center, renderer.unit_level(center.x, center.y))
-			event[&"area_cell"] = center
-		if center.x < 0 and not self_only and _use_immersive_stage(event, skipped):
-			# 独立舞台路径：隔离 World3D 内逐 impact 演出，真实战场链路不被驱动。
-			await _immersive_stage.present(event, _unit_sprites, animation_speed, skipped)
-			returned_from_stage = not _immersive_stage.is_skip_requested()
-			if not is_inside_tree():
-				return true
-		else:
-			for impact in impacts:
-				if impact.has("destination"):
-					_fx.impact_cells[impact.target_id] = impact.target_cell
-			await action_anim.play(event, animation_speed, skipped)
-			if not is_inside_tree():
-				return true
-			_fx.impact_cells.clear()
-		if not skipped:
-			var slide: Tween
-			for impact in impacts:
-				if not impact.has("destination"):
-					continue
-				var pushed: UnitSprite3D = _unit_sprites.get(impact.target_id)
-				if not is_instance_valid(pushed) or pushed.unit.get("isDead", false):
-					continue
-				if slide == null:
-					slide = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-				var cell: Vector2i = impact.destination
-				var end := IsoProjection.grid_to_world(cell, renderer.unit_level(cell.x, cell.y))
-				slide.tween_property(pushed, "global_position", end, 0.16 / maxf(animation_speed, 0.1))
-			if slide != null:
-				await slide.finished
-				if not is_inside_tree():
-					return true
-	# 统一刷新施法者与全部目标（命中、未命中、治疗、buff 均由事件负责表现）。
-	if atk_us != null:
-		atk_us.update_state()
-	for target_value in targets:
-		var target: Dictionary = target_value
-		var target_sprite: UnitSprite3D = _unit_sprites.get(target.id)
-		if target_sprite != null:
-			target_sprite.update_state()
-	# 死亡收尾（isDead 已由 resolver 置位，这里补 grid 移除 + 演出）
-	await _finish_attack_deaths(outcome.deaths, returned_from_stage, options)
+	await _presentation.present_skill(caster, targets, skill_id, center, outcome, options)
 	if not is_inside_tree():
 		return true
-	# 升级薄演出：死亡收尾后、返还控制与终局判定前，按 exp.levels 播放。
-	await _present_rewards(caster, outcome, options)
 	mode = Mode.IDLE
 	await _story_flow.boss_state_act()
 	_check_battle_end()
 	return true
 
 
-## 物品演出。item_entry 为 {id, uses}。内部调 ItemSystem.execute。
+## 物品演出。item_entry 为 {id, uses}。
 func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> bool:
 	_clear_pending_move_undo()
 	_clear_range_highlight()
@@ -2450,78 +2355,23 @@ func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> 
 		user.hasActed = true
 		return true
 	mode = Mode.ANIMATING
-	var us: UnitSprite3D = _unit_sprites.get(user.id)
 	# 结算先行（execute+死亡标志+hasActed）走共享 resolver；投掷致死在演出后收尾。
 	var outcome := BattleActionResolver.resolve_item(user, targets, item_entry, _drop_ctx)
 	_sync_sprite_facing(user)
-	var result: Dictionary = outcome[&"item"]
-	# 简短使用动画：沿真实世界 Y 轴上抬 6 个美术像素。
-	if us != null:
-		var start: Vector3 = us.global_position
-		var tween := create_tween()
-		tween.tween_property(us, "global_position", start + Vector3(0, 6.0 / 32.0, 0), 0.12)
-		tween.tween_property(us, "global_position", start, 0.12)
-		await tween.finished
-	# HP 变化飘字（治疗绿 / 伤害红）
-	for h in result.get(&"hp_deltas", []):
-		var t: Dictionary = h[&"unit"]
-		var delta: int = int(h[&"delta"])
-		if delta > 0:
-			_fx.spawn_float_text(t, "+%d" % delta, Color(0.29, 0.87, 0.50))
-		elif delta < 0:
-			_fx.spawn_float_text(t, "-%d" % -delta, Color(0.95, 0.30, 0.30))
-			if _unit_sprites.get(t.id) != null:
-				_fx.shake_sprite(_unit_sprites[t.id])
-	# MP 恢复飘字（蓝）
-	for h in result.get(&"mp_deltas", []):
-		var t: Dictionary = h[&"unit"]
-		_fx.spawn_float_text(t, "+%d MP" % int(h[&"delta"]), Color(0.35, 0.6, 1.0))
-	# buff 飘字
-	for b in result.get(&"buffed", []):
-		var t: Dictionary = b[&"unit"]
-		_fx.spawn_float_text(t, String(b[&"desc"]), Color(0.98, 0.84, 0.30))
-	# 刷新 sprite
-	for h in result.get(&"hp_deltas", []):
-		var t: Dictionary = h[&"unit"]
-		if _unit_sprites.get(t.id) != null:
-			(_unit_sprites[t.id] as UnitSprite3D).update_state()
-	await get_tree().create_timer(0.4).timeout
-	# 结算（execute+死亡标志+hasActed）走共享 resolver；投掷致死在演出后收尾。
-	for victim in outcome[&"deaths"]:
-		_on_unit_death(victim)
-	await _present_rewards(user, outcome, turn_director.get_action_anim_options(user.id))
+	await _presentation.present_item(user, outcome)
+	if not is_inside_tree():
+		return true
+	await _presentation.present_rewards(user, outcome, turn_director.get_action_anim_options(user.id))
+	if not is_inside_tree():
+		return true
 	mode = Mode.IDLE
 	await _story_flow.boss_state_act()
 	_check_battle_end()
 	return true
 
 
-func _finish_attack_deaths(deaths: Array, returned_from_stage: bool, options: Dictionary) -> void:
-	if deaths.is_empty():
-		return
-	if returned_from_stage and _death_atlas.is_empty():
-		if _pixel_library.is_empty():
-			_pixel_library = PixelEffectLibrary.load_skills()
-		_death_atlas = PixelEffectLibrary.build_atlas(_pixel_library.get("effects", {}).get("fx_disintegrate", {}))
-	if not returned_from_stage or not _death_atlas.get("ok", false):
-		for victim in deaths:
-			_on_unit_death(victim)
-		return
-	for victim in deaths:
-		grid.remove_unit(victim)
-		var sprite: UnitSprite3D = _unit_sprites.get(victim.id)
-		if is_instance_valid(sprite):
-			_result_stage.disintegrate(sprite, _death_atlas, float(options.get("anim_speed", 1.0)))
-	while is_inside_tree() and not _result_stage.death_effects.is_empty():
-		await get_tree().process_frame
-
-
 func _on_unit_death(u: Dictionary) -> void:
-	var us: UnitSprite3D = _unit_sprites.get(u.id)
-	grid.remove_unit(u)
-	if us != null:
-		us.hold_death_visual = false
-		_result_stage.play_death_fade(StringName(u[&"id"]), us)
+	_presentation.on_unit_death(u)
 
 
 # ============================================================
@@ -2537,36 +2387,6 @@ func _gain_exp(u: Dictionary, amount: int) -> Dictionary:
 	if _unit_sprites.has(u.id):
 		(_unit_sprites[u.id] as UnitSprite3D).update_state()
 	return info
-
-
-func _present_rewards(unit: Dictionary, outcome: Dictionary, options: Dictionary) -> void:
-	var info: Dictionary = outcome.get(&"exp", {})
-	var gold := BattleActionResolver.dropped_gold(outcome.deaths)
-	if not options.skip:
-		var origins: Array[Vector2] = []
-		var items := {}
-		for victim: Dictionary in outcome.deaths:
-			if victim.get(&"gold_drop", 0) > 0:
-				origins.append(_float_cell_to_screen(victim.position.x, victim.position.y))
-			var drop: Dictionary = victim.get(&"item_drop", {})
-			if not drop.is_empty():
-				items[drop.id] = int(items.get(drop.id, 0)) + int(drop.count)
-		await _level_up.show_rewards(unit, info, gold, origins, items)
-	await _present_level_up(unit, info, options)
-
-
-## 升级薄演出入口（普攻/技能结算后统一走这里）：exp_info 为 resolver 返回的
-## 顶层 exp 字典 {amount,gained,levels}；空 levels 不展示，options.skip（敌方/
-## 托管跳过演出）只发音效不弹窗。await 到弹窗收尾，保证回合状态机不被卡死。
-func _present_level_up(u: Dictionary, exp_info: Dictionary, options: Dictionary) -> void:
-	if exp_info.is_empty():
-		return
-	var levels: Array = exp_info.get(&"levels", [])
-	if levels.is_empty() or _level_up == null or not is_inside_tree():
-		return
-	print("[levelup] unit=%s levels=%d skip=%s" % [
-		String(u.get(&"name", u.id)), levels.size(), str(bool(options.get(&"skip", false)))])
-	await _level_up.play(u, levels, options)
 
 
 # ============================================================

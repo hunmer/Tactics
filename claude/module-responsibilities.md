@@ -6,8 +6,8 @@
 
 | 子域 | 位置 | 规模 | 职责 |
 | --- | --- | --- | --- |
-| 战棋装配 | `scripts/scenes/battle.gd` | 2928 行 | B2 战斗场景装配层：状态机、演出编排、UI 挂载、SRPG HUD 接线、骑乘行动接线；正文功能持续拆入 `battle/*_flow.gd` |
-| 战棋演出 | `scripts/battle/` | 42 .gd + automation/ | 演出（action_anim/turn_director/immersive_*/result/level_up/battle_fx 飘字/battle_backdrop + BattleStage.tscn 群系舞台）、UI（battle_ui_*）、适配（srpg_battle_adapter/studio_dialogue_overlay/story_captions_overlay）、桥接（campaign_battle_bridge/battle_save）、历史（action_history）、**功能拆分流**（battle_sprite_flow/battle_history_flow/battle_settlement_flow/battle_story_flow）、**pixelfx**（pixel_fx_player 图集命中特效）、battle_hot_reload/test_cheats |
+| 战棋装配 | `scripts/scenes/battle.gd` | 2704 行 | B2 战斗场景装配层：状态机、演出编排、UI 挂载、SRPG HUD 接线、骑乘行动接线；正文功能持续拆入 `battle/*_flow.gd` |
+| 战棋演出 | `scripts/battle/` | 43 .gd + automation/ | 演出（battle_action_presentation/action_anim/turn_director/immersive_*/result/level_up/battle_fx 飘字/battle_backdrop + BattleStage.tscn 群系舞台）、UI（battle_ui_*）、适配（srpg_battle_adapter/studio_dialogue_overlay/story_captions_overlay）、桥接（campaign_battle_bridge/battle_save）、历史（action_history）、**功能拆分流**（battle_sprite_flow/battle_history_flow/battle_settlement_flow/battle_story_flow/battle_handoff_flow）、**pixelfx**（pixel_fx_player 图集命中特效）、battle_hot_reload/test_cheats |
 | 纯逻辑核心 | `scripts/core/` | 21 .gd | battlefield_loader（唯一权威校验）/terrain/unit/skills/items/weapons/professions/equipment（EquipmentDataScript 单一权威）+ 四图标目录 + building_layout/building_interior/block_layout + reinforcement_spawner + battle_save_codec/store + game_content_context/cmd_args/enums |
 | 战斗系统 | `scripts/systems/` | 14 .gd | grid_system/turn_manager/combat_system/skill_system/item_system/buff_system/enemy_ai/player_ai/ai_difficulty(+_scoring)/facing_rules/pincer_rules/trade_system/attack_event + battle_status_compat（状态兼容） |
 | 等距渲染 | `scripts/iso/` | 29 .gd | battlefield_renderer/iso_board/iso_coords/iso_projection_3d/isometric_camera_3d/column 系（terrain_draw/texture_batch/shoreline）/isometric_terrain_3d/terrain_override_faces/building_interior_view/building_occlusion_controller/battle_occluder/unit_sprite/unit_status_badges/unit_status_fx（地图持续状态特效）/character_sheet/profession_visual/torch_block + battle_environment（一战一场风场）+ weapon_visual（武器像素贴装）+ **战场环境演出**（battle_sky 云鸟/battle_weather_audio 天气音效/river_course·falls·reflections 河流三件套/map_animal 装饰动物）+ **building_models/building_model_view 参数化 3D 建筑模型**（实景自行投影，四向图回退恢复地基代理） |
@@ -54,7 +54,7 @@ SDK 通道：game_content_sdk（manifest v2 + RSA 验签 + blob 缓存）
 SceneArgs.battle_args{campaign_token | battlefield 路由 | studio chapter}
   → battle.gd 装配：battlefield_loader.load_*(JSON 严校验)
   → 每次行动：UI 意图 → battle_action_resolver 结算（背击/夹击/掉落/技能/物品）
-      → 权威状态（GridSystem/TurnManager/UnitData）→ 演出层（action_anim/turn_director）
+      → 权威状态（GridSystem/TurnManager/UnitData）→ 演出层（battle_action_presentation/action_anim/turn_director）
       → SRPG HUD：srpg_battle_adapter 只读翻译（预测走 CombatSystem/SkillSystem.preview）
   → 胜负：check_victory（声明式 victory 条件）→ result_presentation / level_up_presentation
   → 章回剧情幕：story_act_scheduler 四类钩子（战前/回合/BOSS 接战/胜利后）
@@ -77,7 +77,7 @@ project.godot 主场景 Campaign.tscn
 
 ## 关键文件内部职责分区
 
-- **battle.gd（2928 行）**：装配与状态机（回合推进/输入模式）、演出编排（await present 链）、行动历史回退、升级演出、沉浸舞台接线、SRPG HUD 接线、骑乘行动接线（上下坐骑=战棋行动）、campaign/studio 双桥接；sprite 流水线/历史回退/结算收据/剧情幕已拆入 `battle/*_flow.gd`（装配层引用拆分流实例）。**禁忌：结算逻辑勿写在此层**（进 battle_action_resolver）。
+- **battle.gd（2704 行）**：装配与状态机（回合推进/输入模式）、行动历史回退、沉浸舞台接线、SRPG HUD 接线、骑乘行动接线（上下坐骑=战棋行动）、campaign/studio 双桥接；行动演出和升级展示由 `battle_action_presentation.gd` 编排，sprite 流水线/历史回退/结算收据/剧情幕/选人已拆入 `battle/*_flow.gd`（装配层引用拆分流实例）。**禁忌：结算逻辑勿写在此层**（进 battle_action_resolver）。
 - **campaign_session.gd（1770 行）**：档案生命周期、出征令牌（快照+attempt 先落盘）、settle_battle 幂等结算、奖励/掉落（独立 RNG）、升级差分、限购（周期=通关数）、难度（campaign_difficulty 配合 campaign_difficulties.json 的 default/presets/axes/levels/options）、live_reload 出征态原子交接、世界地图关卡引用。
 - **studio_client.gd**：三端点 REST（catalog / releases/:version/manifest / blobs/:sha256）；下载进度 signal download_progress；限响应 256KB/超时 15s/可取消；UUID 严校验（SDK 通道等价能力见 addons/game_content_sdk/http_client.gd）。
 - **game-archive/server/app.mjs**：装配各路由模块；服务仅监听本机；数据根单进程独占写。

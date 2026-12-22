@@ -12,7 +12,7 @@
 | **P0** | 堵漏（小时–天级） | 1 十个 fail 契约复核 · 2 campaign.json 退役引用核查 |
 | **P1** | 保正确 & 收敛（天级） | 3 story ↔ 运行时差距映射表（**关键路径根**）· 4 双对话格式收敛 · 5 素材源/用户资产文档收尾 |
 | **P2** | 内容扩张（story 目标态） | 6 职业扩 12→13 · 7 技能/道具后端扩容（前端 A20+B32 已落）· 8 战役章节扩容（studio 载体）· 9 新手引导对话接入 · 10 用户素材四向展开 |
-| **P3** | 重构 & 打磨（有余力再做） | 11 装配层持续治理（battle.gd 2928 / campaign_session.gd 1678）· 12 SDK 本地读取已统一 · 13 UI 组件库推广余项 · 14 CI/lint · 15 导出配置 · 16 音乐/语音扩容 |
+| **P3** | 重构 & 打磨（有余力再做） | 11 装配层持续治理（battle.gd 2704 / campaign_session.gd 1678）· 12 SDK 本地读取已统一 · 13 UI 组件库推广余项 · 14 CI/lint · 15 导出配置 · 16 音乐/语音扩容 |
 
 ### 依赖关系（箭头 = 前置）
 
@@ -125,10 +125,10 @@ graph LR
 
 ## P3 — 重构 & 打磨（有余力再做，勿阻塞 P2）
 
-### 11. 装配层持续治理（battle.gd 2928 / campaign_session.gd 1678）
+### 11. 装配层持续治理（battle.gd 2704 / campaign_session.gd 1678）
 
-- **背景**：第一波流拆分已出（history/settlement/sprite/story_flow/test_cheats 五流），但 已抽出选人、镜头与延迟交接流程，battle.gd 现为 **2928 行**（连续三轮 +100 行级回涨：SRPG HUD → 沉浸舞台 → 剧情幕接线）；campaign_session.gd **1678 行**（+热重载 + 幕标记落盘）——证据与建议见 `claude/report.md`。
-- **做什么**（增量拆分，沿用"模块 RefCounted + Callable 注入 + 同名薄委托"模式）：battle.gd 继续按流拆（下一个候选：语音/SFX 接线、升级演出、沉浸舞台接线）；campaign_session.gd 拆 `campaign_settlement` 结算簇与 live_reload 编排，autoload 收敛为档案路由 + 存储。
+- **背景**：第一波流拆分已出（history/settlement/sprite/story_flow/test_cheats 五流），但 已抽出选人交接、行动演出、死亡与奖励展示，剧情幕直接接入触发点，battle.gd 现为 **2704 行**（连续三轮 +100 行级回涨：SRPG HUD → 沉浸舞台 → 剧情幕接线）；campaign_session.gd **1678 行**（+热重载 + 幕标记落盘）——证据与建议见 `claude/report.md`。
+- **做什么**（增量拆分，沿用"模块 RefCounted + Callable 注入 + 同名薄委托"模式）：battle.gd 继续按流拆（下一个候选：输入与移动预览）；campaign_session.gd 拆 `campaign_settlement` 结算簇与 live_reload 编排，autoload 收敛为档案路由 + 存储。
 - **红线**：结算逻辑行为不得变（`campaign` / `battle_drop` / `battle_levelup_flow` 契约是护栏）；每抽一簇跑相关契约 + terrain 快照。
 - **前置**：无。**验收**：每次抽取独立 commit、相关契约绿、无行为 diff。**规模**：中（分多次）。
 

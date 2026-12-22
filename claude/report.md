@@ -4,10 +4,10 @@
 
 ## 结构与职责
 
-- 战棋装配层 `scripts/scenes/battle.gd` **2928 行**（从 2969 行抽出 battle_handoff_flow，负责选人、延迟交接和镜头聚焦），仍是最大观察项。增长来源：功能拆分流回接（sprite/history/settlement/story 四流已独立但装配层引用接线继续加厚）、SRPG HUD 接线、章回剧情幕、热重载、骑乘行动接线。**继续拆分候选**：battle_story_flow 接线簇、演出编排 await 链下沉 turn_director。
+- 战棋装配层 `scripts/scenes/battle.gd` **2704 行**。行动交接由 `battle_handoff_flow` 负责，普攻、技能和物品的表现由 `battle_action_presentation` 编排。场景在原时机调用 `battle_story_flow`，保留回合状态、胜负判定和结算入口。后续可独立梳理输入与移动预览。
 - `scripts/campaign/campaign_session.gd` **1770 行**（上轮 1678，12-15 时 52 函数）：live_reload 出征态原子交接、结算收据接入后增长。`_settle_win` 簇仍是最重函数群（battle_settlement_flow 已分流战斗侧，campaign 侧抽取建议保留在 roadmap）。
 - `game-archive/server/app.mjs` 装配 55 路由模块（+balance 数值平衡）——模块化良好，每模块自带 .test.mjs。
-- 子域消长：scripts/ **204 .gd**（上轮 189）——12-22 增量：iso（+9：天空/天气/河流三件套/装饰动物/建筑模型/unit_status_fx）、scenes（+3：世界地图×2/建筑样板）、campaign（+1：campaign_world_map）、characters（+2：骑乘/换装）、ui_gallery（+3）。
+- 子域消长：scripts/ **205 .gd**（上轮 189）——12-22 增量：iso（+9：天空/天气/河流三件套/装饰动物/建筑模型/unit_status_fx）、scenes（+3：世界地图×2/建筑样板）、campaign（+1：campaign_world_map）、characters（+2：骑乘/换装）、ui_gallery（+3）。
 - Godot↔网页双端 schema 收敛在 `game-archive/shared/`（**15 模块**：battlefield/block_layout/dialogue/stages/storyGraph/terrainColors/aiBatch/paging/battle_skill/skill_area/weapon/pixel_effect/footprint/skill_icons/**worldMap**），**改字段必两边同步**——仍是头号跨端一致性风险点。
 - **双对话格式并行**（graph nodes 与幕/lines）仍由 story sidecar 契约约束。
 

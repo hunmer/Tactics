@@ -23,9 +23,10 @@ scenes/Campaign.tscn（project.godot 主场景）
         → scenes/Battle.tscn（战棋 B2）→ 胜/负/弃 → CampaignSession.settle_battle
         → 首通/重复奖励 + loot_table 掉落 + 升级差分 level_ups → 回营地
 
-战棋战斗（battle.gd 装配层 2928 行 + scripts/battle/ 45 文件：演出/拆分流/自动化）
+战棋战斗（battle.gd 装配层 2704 行 + scripts/battle/ 46 文件：演出/拆分流/自动化）
   ├─ core/systems 纯逻辑：GridSystem / TurnManager / CombatSystem / 增援 / 胜利条件
   │   + facing_rules（背击）+ pincer_rules（夹击追击）+ EquipmentDataScript（装备四槽）
+  ├─ battle_action_presentation（普攻/技能/物品、死亡、奖励与升级）/ battle_handoff_flow（选人与聚焦）
   ├─ battle.gd 功能拆分流（装配层瘦身）：battle_sprite_flow（sprite
   │   流水线）/ battle_history_flow（【记录】Tab 回退接线）/ battle_settlement_flow
   │   （campaign 结算收据+结果演出）/ battle_story_flow（章回剧情幕）/ battle_hot_reload
@@ -96,7 +97,7 @@ addons/game_content_sdk/（自研通用内容 SDK，14 .gd，零业务依赖）
 
 ## 三大子系统与内容
 
-1. **战棋战斗子系统**：`scripts/core/`（纯逻辑 + 存档 codec/store + 增援 + 建筑/室内布局 + 装备四槽 + 技能/状态/物品/装备四图标目录 + professions.json 职业表）+ `scripts/systems/`（战斗结算 + AI 难度 ai_difficulty/ai_difficulty_scoring + 交换 + 背击/夹击 + item_system + attack_event）+ `scripts/iso/`（等距/3D 渲染 29 文件：渲染/舞台/武器贴装/风场/河流/天空/建筑模型）+ `scripts/battle/`（45 文件：演出/UI/自动化/出征桥/沉浸舞台/SRPG 适配/功能拆分流/pixelfx/章回幕）。地形材质表 `game/config/battlefield_materials.json`。技能池经 game-archive battle-skill-expansion 扩容（A 批 20 + B 批 32，`docs/battle_skill_expansion.md`）。旧 `scripts/editor/` 与 `game/map_editor.gd` 已删除——**战场编辑已整体迁至 game-archive 网页端**。
+1. **战棋战斗子系统**：`scripts/core/`（纯逻辑 + 存档 codec/store + 增援 + 建筑/室内布局 + 装备四槽 + 技能/状态/物品/装备四图标目录 + professions.json 职业表）+ `scripts/systems/`（战斗结算 + AI 难度 ai_difficulty/ai_difficulty_scoring + 交换 + 背击/夹击 + item_system + attack_event）+ `scripts/iso/`（等距/3D 渲染 29 文件：渲染/舞台/武器贴装/风场/河流/天空/建筑模型）+ `scripts/battle/`（46 文件：演出/UI/自动化/出征桥/沉浸舞台/SRPG 适配/功能拆分流/pixelfx/章回幕）。地形材质表 `game/config/battlefield_materials.json`。技能池经 game-archive battle-skill-expansion 扩容（A 批 20 + B 批 32，`docs/battle_skill_expansion.md`）。旧 `scripts/editor/` 与 `game/map_editor.gd` 已删除——**战场编辑已整体迁至 game-archive 网页端**。
 2. **冒险模式子系统（默认入口）**：`scripts/campaign/`（9 文件：CampaignSession autoload + 档案 codec/store + 关卡配置 campaign_config + 难度 campaign_difficulty + 队伍 roster + 商店目录 + srpg_campaign_adapter + **campaign_world_map 世界地图**）+ `scripts/scenes/campaign_*.gd`（营地 UI，共享取值格式化走 campaign_format）+ **小镇 Hub**（campaign_town/town_*：自由漫步 + 居民 + 气泡对话）+ **章回剧情**（scripts/story/ 5 文件：captions 解析/绑定表/loader/幕标记 sidecar + 战斗内四类钩子幕）+ **职业进化树**（战前六高级兵种分支预览与晋升，武器熟练度解锁）。权威文档 `docs/campaign_loop.md`：出征令牌 settle 一次、磁盘永远是安全态、掉落独立 RNG、限购周期=通关数。
 3. **game-archive 内容管线子系统**：网页端编辑 → 发布 release（不可变 manifest + blob sha256）→ Godot `studio_projects.gd`（StudioProjects.tscn 工作室项目屏：下载/本地同步/离线安装记录/战斗转场）→ `load_installed_chapter` 进战斗。本地开发走 live-sync 实时回路（live_diff → live_watcher → battle_hot_reload 原子热重载）。**通用内容 SDK**（addons/game_content_sdk：分发协议 v2 + RSA 验签 + 安装/缓存/传输/监听，零业务依赖）负责本地数字版与 live 的原位读取。内置 seed 内容在 `game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/`（content/terrain）。角色立绘批量生成流水线见 `docs/character_portraits.md`（LibTV CLI × Niji 8）。
 
