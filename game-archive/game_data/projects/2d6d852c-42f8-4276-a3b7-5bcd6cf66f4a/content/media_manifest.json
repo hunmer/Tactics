@@ -4223,173 +4223,173 @@
     },
     {
       "path": "characters/riding/hero_head.webp",
-      "sha256": "17e360047c10417cd6cd370ee9d6fa6002b92250e1c24efc224c59e05cb6f83f",
-      "bytes": 17014
+      "sha256": "e24a5fd8f67029550035942810e38b90778735f3955d7bda43f58494c7abc456",
+      "bytes": 23158
     },
     {
       "path": "characters/riding/hero_outfit.webp",
-      "sha256": "7a65baac8767bc03aae5c03362239372be4ab9cd4e17e3c34194aa219da6b787",
-      "bytes": 228892
+      "sha256": "bb0085b496082630830b0e239b5000b90c0d1f9a35920712f2468417b6ce8dfd",
+      "bytes": 273772
     },
     {
       "path": "characters/riding/horse.webp",
-      "sha256": "9dddce0203d02543ea7bb1cfaa2ed48b55b28a167b96683a0675fa709538d0a3",
-      "bytes": 376474
+      "sha256": "649477a4f998d418cd2f79d9032eca181c6e33cfedf5bede6a945e6c094326b5",
+      "bytes": 417608
     },
     {
       "path": "characters/riding/wyvern.webp",
-      "sha256": "791bf4819a4cad683c5cbdc036d8afdfd4a389f83b34ca8f894f70aa31ab10e0",
-      "bytes": 452026
+      "sha256": "cfeda46eaea11e3bc57029b21d252dc0ffdb8705db8083184e90c33f05eab4ac",
+      "bytes": 497182
     },
     {
       "path": "characters/riding/best_friend_head.webp",
-      "sha256": "5a2dfa47f67f74b9df7cbd7923a3f751db1b636637674553037efe8a39f04d4c",
-      "bytes": 122536
+      "sha256": "438db3de74546efb9473d1bae51579ed453151e94b059889ef779fca3c16fc88",
+      "bytes": 143134
     },
     {
       "path": "characters/riding/best_friend_outfit.webp",
-      "sha256": "e5164448c9c94575a768be995590e25afdd7f0fa8b773f263069d0b77cce5791",
-      "bytes": 295304
+      "sha256": "0db73c42bc0c5ddbe97c66e56e0688b5fe37cccb4ca236e4aed5669439bdc36f",
+      "bytes": 348852
     },
     {
       "path": "characters/riding/elf_companion_head.webp",
-      "sha256": "b36490dc851f34d9f7eafffaf01214c1a8a7959bab1932ec046dc0fddb329980",
-      "bytes": 180970
+      "sha256": "b599b050914ea9467b3069c105937673dacd6fe03874fa3cdbcbd6906b63850b",
+      "bytes": 213508
     },
     {
       "path": "characters/riding/elf_companion_outfit.webp",
-      "sha256": "f3a6b910ea1648c049fe973629f9e5376ecdc27a279bca73f04d0d712c2913e7",
-      "bytes": 249152
+      "sha256": "50d8fdacf32621aecf64d62f2302329e9f79add81bd81baba6845053e098ad6f",
+      "bytes": 295978
     },
     {
       "path": "characters/riding/knight_officer_head.webp",
-      "sha256": "f2bafe494a7d45ab64e1de622546282b36a78228f4b00659565641a42d8e7802",
-      "bytes": 120244
+      "sha256": "c802bc29bc840ab77487d73d3f3dfe5e1a280ffee7b6d803f5a18b93e2c64b27",
+      "bytes": 142620
     },
     {
       "path": "characters/riding/knight_officer_outfit.webp",
-      "sha256": "57d6ecf358d605275e8c4d872f1a27a243848f0f58bf9810efc7959be0224d7c",
-      "bytes": 222440
+      "sha256": "d26b0c09d104ec28db2293161cfd2db1c68bc15becd4518cffc017e056d42fb1",
+      "bytes": 267318
     },
     {
       "path": "characters/riding/mercenary_head.webp",
-      "sha256": "8a386d7ccf204320a3cd7cc2f376b6ea2c3d9c02483d9b19f5a580b3995f439a",
-      "bytes": 115874
+      "sha256": "efdc83386c5702bccf386467b00be576e6ae5782fab0bbf9ccc0fb1efd523390",
+      "bytes": 143474
     },
     {
       "path": "characters/riding/mercenary_outfit.webp",
-      "sha256": "b62da4dff0b291eb97aa9cd7d5b03fd787487341b919e23fd8a564a7d16e0124",
-      "bytes": 213738
+      "sha256": "0f2fbb143d7c0f86bb98c61458440b01ea9eaec4bb3bcbff5407d0819e5bc4a6",
+      "bytes": 253252
     },
     {
       "path": "characters/riding/pegasus_head.webp",
-      "sha256": "757e6584cdf12d26a942cefad57db5067460b1ac82d2e8a6818cf7ceb549ec07",
-      "bytes": 172882
+      "sha256": "fa8f624151e03bb0e80470d60cfbe7bf98d169617e72bfa1ca3158669a96d406",
+      "bytes": 201712
     },
     {
       "path": "characters/riding/pegasus_outfit.webp",
-      "sha256": "a658aeeca99347bade1f2b3f7abb1d96dc8ce9dfde8c1caf25c2dcdc0b801c50",
-      "bytes": 254066
+      "sha256": "cb2267c842f98768ac8460a4225779558d9499edeccdad1924cbfc13e64bf548",
+      "bytes": 301984
     },
     {
       "path": "characters/riding/priest_head.webp",
-      "sha256": "52a095d319afd83c0aac60826c55f05ae5632ba77d6600bf7153ae30997f56dc",
-      "bytes": 111778
+      "sha256": "604aef6e091c8a001e1ecad06451462df3f683d231fb45508e083956656eadc5",
+      "bytes": 137434
     },
     {
       "path": "characters/riding/priest_outfit.webp",
-      "sha256": "d7dbfbeae58eba226d96611f16e52e56d9f29bc7e8606e3b5105e870c509b5c2",
-      "bytes": 304442
+      "sha256": "bfbd4dc1bc1372fc1ecdd55a745d6062ddd7c069576757175333ff88b7907f17",
+      "bytes": 334176
     },
     {
       "path": "characters/riding/hierarch_head.webp",
-      "sha256": "fcd06095791774fca4c377fecae8a4147f408c9a25102d820b39e8a6463daba3",
-      "bytes": 126366
+      "sha256": "409889e033938ad9969c531e24f8184f76717437529e74150e5c37b8a64fe8a4",
+      "bytes": 156266
     },
     {
       "path": "characters/riding/hierarch_outfit.webp",
-      "sha256": "cdc9ed08003e1408e24bc2e1403997f121bebf8f8431cea8c17a4a7b976c2cf4",
-      "bytes": 276032
+      "sha256": "b09888f210bb519c00f93df0bd683ea5897600071e69417d2c5749bfd67c92e9",
+      "bytes": 324226
     },
     {
       "path": "characters/riding/emperor_head.webp",
-      "sha256": "527bc010ba9d882d5235645d181fb3f6fc77f89628a3a79381132ff17acc2db7",
-      "bytes": 106756
+      "sha256": "fd20c14d00128dd1dca8d996416aff02255e7c343e2982057ba417313dea875b",
+      "bytes": 131880
     },
     {
       "path": "characters/riding/emperor_outfit.webp",
-      "sha256": "10fbc847863f44bd88f7e743b776d304e41991db5f0d07aff9e8014e882f66f4",
-      "bytes": 280070
+      "sha256": "09fd77157a89107d4bf2e319ea24948c79c481804f32ca623043115ff6524bd4",
+      "bytes": 336040
     },
     {
       "path": "characters/riding/ash_berserker_head.webp",
-      "sha256": "aeb448216f75111a64d3cbb34607a6ebf01755e7377a85f63ddeed095f066be4",
-      "bytes": 106452
+      "sha256": "d4c21bf27031b4abc181c8f972f855ba24836aca5a8705945f3107d9b79a88f6",
+      "bytes": 132208
     },
     {
       "path": "characters/riding/ash_berserker_outfit.webp",
-      "sha256": "fcdf59b1061e7268014ad9048aff7947c513a1234c53788e3ff5fdebab68d296",
-      "bytes": 213956
+      "sha256": "3dabe5b0bf66c90a86b4b09fca7cc16f0da351e42b4daa7fd5cce8c32fe1d0e2",
+      "bytes": 254604
     },
     {
       "path": "characters/riding/young_crusader_head.webp",
-      "sha256": "bc941c244cee57c93e081142225b3a86d34403fb16998272146c01f8ed0daf1d",
-      "bytes": 128834
+      "sha256": "066b949fd852464e6e65665263ecd9ada3219ab41fa172e23f57c7f8aeb6720a",
+      "bytes": 149970
     },
     {
       "path": "characters/riding/young_crusader_outfit.webp",
-      "sha256": "edec24743aac982d38d6e787ec9519edfdd4f704dff1462206aecfb0049c3158",
-      "bytes": 297670
+      "sha256": "fa316d9b18093b8a6468341ed0b96822ddedd746da3be14265dc4910367101b9",
+      "bytes": 353448
     },
     {
       "path": "characters/riding/thief_head.webp",
-      "sha256": "91ec26bb9867d95c47209c46bd2f6253226ecd94a14dc4dcac4e08bc3f08eb23",
-      "bytes": 117238
+      "sha256": "593229e3070443cd114134d5afcb65f0a75a86c8ee8890a41c539cd902141e05",
+      "bytes": 146748
     },
     {
       "path": "characters/riding/thief_outfit.webp",
-      "sha256": "c84274749617290fcf085ff1d5908f23e4e3adcd2ffc8afa25ad7791b7cd65d7",
-      "bytes": 250084
+      "sha256": "81061743e135a7600272d3d3fe08db53921937eea4e7bbb874b03b1353400e28",
+      "bytes": 299600
     },
     {
       "path": "characters/riding/imperial_friend_head.webp",
-      "sha256": "1cefd588686e782fa2a76eeed9b7db104c205336cd58f49ec711aa2ecca446a8",
-      "bytes": 99326
+      "sha256": "fe39b0c2e4fb4618e0ae2db9d5e74b490995c0aa46bad52adcd9fe82663a6e11",
+      "bytes": 123716
     },
     {
       "path": "characters/riding/imperial_friend_outfit.webp",
-      "sha256": "c5467ab088318a7b2fbf61facc60d9e79d50d171530d78885d10103cd95963f0",
-      "bytes": 244604
+      "sha256": "bfbd2c4166e40000d697323c128db9dd7e875f9618a55ac7b15b95e46a1e04a7",
+      "bytes": 306246
     },
     {
       "path": "characters/riding/mystery_merchant_head.webp",
-      "sha256": "8edcc94ad37dc768dc062df28d8f99fa4fda86d2242c1bac5745983b6d9a6255",
-      "bytes": 144582
+      "sha256": "07b23ecac20a1be12c33cbf8fd810b263d62b857fd262b93aba79f537fe1f009",
+      "bytes": 170806
     },
     {
       "path": "characters/riding/mystery_merchant_outfit.webp",
-      "sha256": "3bdeb3f59b87d1ee01f51ffd8cbcfb21c61848ece8370f57d2793b4d85d8c111",
-      "bytes": 223508
+      "sha256": "8696373424200859bef90011362f75b5ced748635fdf3cc27b793a82caebf192",
+      "bytes": 269722
     },
     {
       "path": "characters/riding/veteran_shieldbearer_head.webp",
-      "sha256": "5b0c512f4bfc724fb68a7e5122ba734c5840546ed6e135b520ba1b66ceaebddd",
-      "bytes": 129964
+      "sha256": "1934706c7eeb96839a4d9a8a79db56517ee80df0c6e4cc772fe0e11980197910",
+      "bytes": 143644
     },
     {
       "path": "characters/riding/veteran_shieldbearer_outfit.webp",
-      "sha256": "df448344dd27f49c382fff44895829eca4d2253ce07d8499149b2b59c9a9f0e4",
-      "bytes": 300234
+      "sha256": "ffcf06bd2236820b500983f5824ad4b6d1c8ba64f6b2788f0860d50369e5c86e",
+      "bytes": 357488
     },
     {
       "path": "characters/riding/hero_brother_head.webp",
-      "sha256": "271c0fd753341f5b115847efa8685ccc4fe5b5c74d0c0907624e6f755664d9bc",
-      "bytes": 118796
+      "sha256": "1c2e60ed83a29fbe41828ba615504abfd42e775e38b8d577fde7578be5dd16b1",
+      "bytes": 141046
     },
     {
       "path": "characters/riding/hero_brother_outfit.webp",
-      "sha256": "e05e0d8a7ac5feb01f11af15806b6d8a34ea9f9928a4c74d35462bceeb5d88d6",
-      "bytes": 281122
+      "sha256": "c97e6eee9fc6e7508e8b31124a2a8ea13ad04ed479e057d225f69b4381f48704",
+      "bytes": 331470
     },
     {
       "path": "characters/outfits/job_archmage_front.webp",
@@ -4453,433 +4453,433 @@
     },
     {
       "path": "characters/riding/horse02.webp",
-      "sha256": "7450b228a5f520ce0c75e411ab4780490f20d2f2b86b57f34f0beaf63ce811a4",
-      "bytes": 349210
+      "sha256": "11f5fb99e8e6d07956e61bb3781bd4b55b077c37538f8f7efe7f38bd60836c1a",
+      "bytes": 390698
     },
     {
       "path": "characters/riding/horse03.webp",
-      "sha256": "ef83a79c6b967f203b4697121d72ee657a284526852ad8201b644491cc649b60",
-      "bytes": 337626
+      "sha256": "324670f17872a967483fb58e2d30a48d1873247d9f791df28891b921497d2aeb",
+      "bytes": 375898
     },
     {
       "path": "characters/riding/horse08.webp",
-      "sha256": "48f6b48c048c48b948297e3024ec4cdb462ff7ffb19926e0533815cb0dd976ae",
-      "bytes": 372068
+      "sha256": "845b4bba794213164c527cd263b0439fb2f784e960b2a4256b589b9f445f5e43",
+      "bytes": 438042
     },
     {
       "path": "characters/riding/horse09.webp",
-      "sha256": "ec8c707c07f53f61cde8e6b385348e0fb78d25458cd2451029417cbebdb545f8",
-      "bytes": 381872
+      "sha256": "4d407e3b9af11e8e9a8ebdecd5b6e660b3ac696caf2e23b90f6e48f754c5dfe6",
+      "bytes": 422342
     },
     {
       "path": "characters/riding/wyvern01.webp",
-      "sha256": "88b3c492e2fb3c88352658308026bb7ef610d7f247f66ce3025ed5521afbd42c",
-      "bytes": 405984
+      "sha256": "1791023791c3822b0f1ee30c571c5a2fcb0fefeebf888bd288ef3a46745e37a5",
+      "bytes": 450740
     },
     {
       "path": "characters/riding/wyvern03.webp",
-      "sha256": "8a438afd79a978ed1330ded28dd53cec20a1555ea2d4ed00541cd3347f4b778a",
-      "bytes": 388718
+      "sha256": "4b2fce5e2607cced1e9cb0c24c48cb57906f67c4faf509353e1963dc018eafdc",
+      "bytes": 432622
     },
     {
       "path": "characters/riding/wyvern07.webp",
-      "sha256": "4e79416bb5f92503ed7d824f082b97b9d058bf69adcb7ed7bcbd75b5486d453b",
-      "bytes": 416854
+      "sha256": "fe95d7e93f6925e1458f78bdc06c529d1da9a471d3dc98ff6dd0eebc60ed98c1",
+      "bytes": 462504
     },
     {
       "path": "characters/riding/wyvern08.webp",
-      "sha256": "3b3a7012df54096427ffc4f517ac4ff70a74236a8307b654c8fffce619c8098f",
-      "bytes": 390346
+      "sha256": "ce90910a355919d56c6dde6f992dac874bfb6bbe1814c9596e4f5ba23d97403a",
+      "bytes": 431562
     },
     {
       "path": "characters/riding/job_swordsman_outfit.webp",
-      "sha256": "98a3e87de09961222c77c990d2dcfe604a16cdf2590ce91047aa9d127d292e5a",
-      "bytes": 87318
+      "sha256": "06eda32b84edd3460553ced45cb157467312bea18862433aa3a1e998e680e77e",
+      "bytes": 95806
     },
     {
       "path": "characters/riding/job_knight_outfit.webp",
-      "sha256": "fc6f5c8ff6bb937a0605f64db04b8e837886bbf77100a62fa3b833c4e5ad2fc5",
-      "bytes": 38118
+      "sha256": "34839541469918309c5e9d2840d18c976ea1677bd22eda926c00db38e0edda55",
+      "bytes": 47406
     },
     {
       "path": "characters/riding/job_archer_outfit.webp",
-      "sha256": "6a2ea2eaf9f2d74115ca7f9f3a15ac4dac20f2510c9545bc164d2456ab3f56e8",
-      "bytes": 30858
+      "sha256": "a9fe17e29284003c2f8b9e4f148101630e954cbf0d211d10c83329a2e771851b",
+      "bytes": 40314
     },
     {
       "path": "characters/riding/job_mage_outfit.webp",
-      "sha256": "51efe3899f1d7e3e9a7de47690fde87b15255a151d36a6f3f434f9fb2aeef326",
-      "bytes": 107542
+      "sha256": "315ec6414ef756526ec0311a6c142e09242003a90a4d51fe18d17f7d7fd7509e",
+      "bytes": 124962
     },
     {
       "path": "characters/riding/job_berserker_outfit.webp",
-      "sha256": "e147df3eacad991b8af1548332d9e2531bf1ab2ceeb1efe91f16f8dd55252d0d",
-      "bytes": 96968
+      "sha256": "7f40131ac944117eb3c7cf43d6e4ad10e6de495f6157637d0d3cabf9fe11b4ce",
+      "bytes": 111596
     },
     {
       "path": "characters/riding/job_assassin_outfit.webp",
-      "sha256": "fe0e7d1e9960a0881300386d15560a10a432c9c6a2b1476fe560dccfbf1698fb",
-      "bytes": 32170
+      "sha256": "d874421e1b0f752635efdf8701cfa84d5022b312f30b693c993049ca9fa7deb7",
+      "bytes": 41774
     },
     {
       "path": "characters/riding/job_lancer_outfit.webp",
-      "sha256": "59444f79e8a5eb7aab38c814122fcdffe87769dc57bfe1aa73c468754feb7f22",
-      "bytes": 103970
+      "sha256": "03c8ee4067557a1b1a507cf8f865c1eccfab846fb86c7d7fc2bd744e8af1b6f6",
+      "bytes": 126000
     },
     {
       "path": "characters/riding/job_priest_outfit.webp",
-      "sha256": "28794312a4606f947bf6b535842c60a12bf8c4c634fbc50f4678be013a922e51",
-      "bytes": 110942
+      "sha256": "7cf75c23a9a7e2aea4c0abab8aa0514bf0e6d632df8fb7a89b499dff64ca450f",
+      "bytes": 122900
     },
     {
       "path": "characters/riding/job_recruitKnight_outfit.webp",
-      "sha256": "31af40a5d41e7907bc8ff399d3b1dff3b28bc61205cdd255972f48d49c0bbd3e",
-      "bytes": 112908
+      "sha256": "7d18b6399986bd61174aa76ec4f3d1eb93dbfd3b1c72b681327a8add3342643a",
+      "bytes": 124102
     },
     {
       "path": "characters/riding/job_soldier_outfit.webp",
-      "sha256": "00dcb93da77217087cabb3533c535817fd111d9db44ad5dddffa53d37eef2f01",
-      "bytes": 32084
+      "sha256": "ca54b9e4476f40fd95874a07a100607cc253589879ea5147446e6d193675cddb",
+      "bytes": 41382
     },
     {
       "path": "characters/riding/job_pegasusKnight_outfit.webp",
-      "sha256": "f50932252b276cd6f4e40460f6aa49e46e5fdd7a3c2c7df6d01ada0067d152d1",
-      "bytes": 41026
+      "sha256": "c2f6ce95c68aa7617d2190d746240ff1e3ddb1b328cc7bb82e1bdd591d18565d",
+      "bytes": 51282
     },
     {
       "path": "characters/riding/job_bishop_outfit.webp",
-      "sha256": "48ce07a3e89174108730f8d7b33ecae340d2ddb72632b27882fa67cd14e30817",
-      "bytes": 37360
+      "sha256": "73e8a13f9f1e5154ddc6c8d1a8af6f9818584a54ff7474edfb7700f46ea6327c",
+      "bytes": 46522
     },
     {
       "path": "characters/riding/job_swordmaster_outfit.webp",
-      "sha256": "e16af44eaf9a5571058db5ab0aecbc4a6232280b26185963ab5bbf502901e8ce",
-      "bytes": 90340
+      "sha256": "e22435cd89e91d28e0ab37e6e225256aea458ed8e878bbac242070575c8fcca3",
+      "bytes": 102040
     },
     {
       "path": "characters/riding/job_paladin_outfit.webp",
-      "sha256": "3848972e2aa77b21e790eed12b3692d18ebd17a922c871d0a78b0f5cf7c093e9",
-      "bytes": 37826
+      "sha256": "ec29d9e8d1870ad4e76db6b8329650b55c5f23edcd7cd0cd70ed209e04c40679",
+      "bytes": 48202
     },
     {
       "path": "characters/riding/job_sniper_outfit.webp",
-      "sha256": "17d433132fe3db4b8c1c0dbae669110c2e67ddf37401852a5f79a1e79e6aeb1a",
-      "bytes": 91624
+      "sha256": "13bdebca03e82ecf6cc7cc4c179ba97c9c16fd257a801561401f26dc2a0d1a0d",
+      "bytes": 110618
     },
     {
       "path": "characters/riding/job_archmage_outfit.webp",
-      "sha256": "ae0958a0c043678639cf52489da76173bf0cca353805ada0788e7d44a0df70c5",
-      "bytes": 42406
+      "sha256": "d820a335a46b3a720ce2ef6b394ae708b3d92544b94e74637d3425e374cbe9a9",
+      "bytes": 52118
     },
     {
       "path": "characters/riding/job_warlord_outfit.webp",
-      "sha256": "0456aa8d25b7504055d0c01406352e4d404d0b47cb57ed97381cf3f2c4061914",
-      "bytes": 41882
+      "sha256": "fae2dda2ecbeb02287d82513254ac56a67fa6d86edb869d14cb0e32d67b9b6d3",
+      "bytes": 51652
     },
     {
       "path": "characters/riding/job_highPriest_outfit.webp",
-      "sha256": "9d9cb2733b00a27881eeec13112cfefadfc52ad5a72e296236eb18b1ab7b87a6",
-      "bytes": 38010
+      "sha256": "92bceb9d1373a5beeec003ddbad856950f983b190243c89f739628e9d4fc0644",
+      "bytes": 48346
     },
     {
       "path": "characters/riding/special_hero_head.webp",
-      "sha256": "bf6e175415bd93e47ab3fcf1a9c3ba7f696d23ede0aa626054a20fc67d211ffd",
-      "bytes": 24568
+      "sha256": "69591e3110aac0761858f4d39ae0713a395ec8a716a5adb14fb29a5c8071294c",
+      "bytes": 88712
     },
     {
       "path": "characters/riding/special_hero_outfit.webp",
-      "sha256": "8d52f41b507f1b4261afa65344c40f05c820e3f4347b115f2e5897318201698a",
-      "bytes": 48962
+      "sha256": "bb5fd3aeddca7a5be99739b43592f432c1dfe6489f7684c1eb31c48b323968f8",
+      "bytes": 186996
     },
     {
       "path": "characters/riding/special_best_friend_head.webp",
-      "sha256": "b04d98a600af3af0a15355c742cd88f1efce451f7a36accf17aca62be6984163",
-      "bytes": 28306
+      "sha256": "9710612490f22c092cc2d8b20bb484bffb18483c364e87f101bff312dda366e3",
+      "bytes": 102258
     },
     {
       "path": "characters/riding/special_best_friend_outfit.webp",
-      "sha256": "b83aad4fe2a4eff42def339818da46ff3ba0573d285895e2f7ef9c3a5e6bc837",
-      "bytes": 59170
+      "sha256": "b10adec93b08e182d108dbb27b1faf99dd00677de34bdd9d8f76142160f6dd75",
+      "bytes": 216222
     },
     {
       "path": "characters/riding/special_elf_companion_head.webp",
-      "sha256": "b7c87ed312178f423eae03fdfa846920cea430d0390f13482b7d79ff96538c66",
-      "bytes": 33284
+      "sha256": "303ba81dba5423a4fad673fcb8d5ba7be5ee05eccca9ec6bc50246ebd6fa15d3",
+      "bytes": 127328
     },
     {
       "path": "characters/riding/special_elf_companion_outfit.webp",
-      "sha256": "ea5a5866f5ec4c087e1715191d7ef464595b2135671d158f63231098c2997381",
-      "bytes": 53624
+      "sha256": "10163ad9735eb9bc39fd8a26cf085cd036e38ee9112f3155c9e5f7c3726ed338",
+      "bytes": 199676
     },
     {
       "path": "characters/riding/special_knight_officer_head.webp",
-      "sha256": "5ac6918b7e200f522826a1ce97259eb328dc6480731045aef3b1a5191a24118c",
-      "bytes": 26176
+      "sha256": "eec736468199a88c400c554216b77c80ce4bb971ba576fc96712d9bc8db95cbf",
+      "bytes": 94388
     },
     {
       "path": "characters/riding/special_knight_officer_outfit.webp",
-      "sha256": "602ceb705ac1fe18cb5de5dc1da95c8e9b9092a2e9de6f77d14fec46fd3469d0",
-      "bytes": 42222
+      "sha256": "c8529d2977fea21340441be04c8148f238cdba1576a33bbaedf66a3cfe9de6d9",
+      "bytes": 162162
     },
     {
       "path": "characters/riding/special_mercenary_head.webp",
-      "sha256": "b642941f534bd9014e8f10960bd2d829bdc33e659e5ebd4161b0c868d3719ee2",
-      "bytes": 23820
+      "sha256": "ff7b2ac47ca39f74de2d05e57344352145e0ece6713370e722384200b10b0287",
+      "bytes": 91248
     },
     {
       "path": "characters/riding/special_mercenary_outfit.webp",
-      "sha256": "53a83ee71177be3b1d41ab36b209736b46a6a54dc1baa55a171236372c728ce5",
-      "bytes": 41824
+      "sha256": "ea8021f801a00c6af16f2c6900c4c4bf2125791cb400fb4de77c847686fa37d1",
+      "bytes": 160084
     },
     {
       "path": "characters/riding/special_pegasus_head.webp",
-      "sha256": "3cce1df10653db32cb30609614e2ce4b355b2f225a3cf51279d6bde185c93cd3",
-      "bytes": 36344
+      "sha256": "02549affe5b3159d58e59dd60322789854a0a847e03c16ef6e7eeb2eebe47421",
+      "bytes": 139904
     },
     {
       "path": "characters/riding/special_pegasus_outfit.webp",
-      "sha256": "93dc3f51d47d925b2676669cbae0dea6fb29cf81ab99d505a95889649027ade8",
-      "bytes": 57444
+      "sha256": "4b70ebda77f72a393e579f4cfb893e1ce3322cc708304ef6db9938454783aec5",
+      "bytes": 221892
     },
     {
       "path": "characters/riding/special_priest_head.webp",
-      "sha256": "58f2d37f267af4b50a6a90c3c14cff6815abc081fc55e0fef0a485a33f80dab3",
-      "bytes": 23270
+      "sha256": "6518ed4b00e4e73cde4844c130b49ddf5a379ed0db4f1e17fc9af40a51ebf026",
+      "bytes": 87768
     },
     {
       "path": "characters/riding/special_priest_outfit.webp",
-      "sha256": "5f0096c2a4a78fbc8ad311c1bab639a799c9037b8e7821db16fe10616acc8ae8",
-      "bytes": 58930
+      "sha256": "527b0f33b4fbb6665a329def37fc24c266f879c2848bc6e4ed490688ad9bf56c",
+      "bytes": 210992
     },
     {
       "path": "characters/riding/special_hierarch_head.webp",
-      "sha256": "e1f9ffb65c972bb06e6d6707f2be230d724ef384dc837b908df126520d8ef26e",
-      "bytes": 25998
+      "sha256": "e8672672fffe3ed8b2dbab2aecf4dc4724485a276eee581fa3e7d44cb9d44aec",
+      "bytes": 98864
     },
     {
       "path": "characters/riding/special_hierarch_outfit.webp",
-      "sha256": "4d7bbdc6dfa32f13c182c1da1ae5f36bf86028ed58e4d00b1f624447b9ff3c3f",
-      "bytes": 55958
+      "sha256": "e51985f2ad79bacfe9b126aa5d130252027203dc0768fca96a3f1f0bf03880fd",
+      "bytes": 199894
     },
     {
       "path": "characters/riding/special_emperor_head.webp",
-      "sha256": "4a4138e50afea0da70ea38f141c8d67b3951355be30e6c2901a90677fb54c9b8",
-      "bytes": 23598
+      "sha256": "1bec933821e4dcf190be9370ce87d4d28d7239ff1b22a625724920da2e42d31c",
+      "bytes": 89660
     },
     {
       "path": "characters/riding/special_emperor_outfit.webp",
-      "sha256": "214b8b9aef55f4c28a37ae5be3b02a7f116cce77ab5ee3fba13ea01d48d82f44",
-      "bytes": 53208
+      "sha256": "bf7029f1eda26c05d8b425429428c4339caafc441da3b70a5e821440cbdc2726",
+      "bytes": 202652
     },
     {
       "path": "characters/riding/special_ash_berserker_head.webp",
-      "sha256": "1011a7613e5d84a5f1963949c7b1cbca0fc20002ff50d0108eaec1d38568a7ff",
-      "bytes": 22390
+      "sha256": "782113dc99fc524916050cf599ad5fb5ae65d8240785555202c8d337ecaf2cc4",
+      "bytes": 85518
     },
     {
       "path": "characters/riding/special_ash_berserker_outfit.webp",
-      "sha256": "f638bd23119798f0756169d276b43a45468b1bd6a8289590aaa44655b627a30b",
-      "bytes": 41224
+      "sha256": "8b8c3db7dc5d5d088cba799e163e317dd5e2df47b5017ff55c9031364c2a57e2",
+      "bytes": 158668
     },
     {
       "path": "characters/riding/special_young_crusader_head.webp",
-      "sha256": "a8ea4dcb04181b053b94c681fd41cfbefa443f2ac577d546b30476636c13e84f",
-      "bytes": 26314
+      "sha256": "56e7d98aae8cd147a281d1127c5079c2e1a54a60cd37c62d96cad75ec9242a6e",
+      "bytes": 96680
     },
     {
       "path": "characters/riding/special_young_crusader_outfit.webp",
-      "sha256": "577081fa2e958fd2f74613d7edb4f729aa31ba4d0020a2954892a535a6dc2569",
-      "bytes": 62602
+      "sha256": "936023aba9c47e5063d56b322f84428abfb08448bf906f6a1afd1866a3cc2ef3",
+      "bytes": 241152
     },
     {
       "path": "characters/riding/special_thief_head.webp",
-      "sha256": "759c980fd3d2a02c5a225bc7466b2b5fcf6e8140c971aab9713ce449610dfc07",
-      "bytes": 25386
+      "sha256": "773bfd1b395b38b4cf1610309d99e2511f9bbcae753b0f364d55e339461831a9",
+      "bytes": 96316
     },
     {
       "path": "characters/riding/special_thief_outfit.webp",
-      "sha256": "869077d6e739284b30aaa693fb141ebe1f931b6be413744c2fa89cad182ad650",
-      "bytes": 52976
+      "sha256": "f4261c3f4aa7b3cebae8a69c588d9dd950d8e8b32f8e3fa6f459a1bdbf4d71a0",
+      "bytes": 195034
     },
     {
       "path": "characters/riding/special_imperial_friend_head.webp",
-      "sha256": "9f6430907f33fecd8ed3cb45efeb5690a0dc6d6b954dca1af7b803fa40bf2c45",
-      "bytes": 21128
+      "sha256": "c3202dda806806697be5989569fe474ba1951c4f4d49efdf8648519dcd408383",
+      "bytes": 79492
     },
     {
       "path": "characters/riding/special_imperial_friend_outfit.webp",
-      "sha256": "fa1712906ea72c2b6290ef677f225bf52d9d638c2efdde36c9aeb14709e135b7",
-      "bytes": 50122
+      "sha256": "a799e9b67f3ce40c856a49ca5fd6ed4a14d3fa7ab5fc79f62fe740663367ee54",
+      "bytes": 192360
     },
     {
       "path": "characters/riding/special_mystery_merchant_head.webp",
-      "sha256": "1084adcff4a1ed2e17ad4e1e778d608aa09911eb2f76d922486321b5ec309d21",
-      "bytes": 34210
+      "sha256": "13db30d7519d959ac66c7675dcf5aa809f85ebc55815f5c1b6db5b03c8c51e74",
+      "bytes": 125596
     },
     {
       "path": "characters/riding/special_mystery_merchant_outfit.webp",
-      "sha256": "d309acc7a061a5f7a6d7003492ace623390554c36a803bc81d545733ae993437",
-      "bytes": 48080
+      "sha256": "0202115b8505b148778531e6d0a1c34ef931dd690a50d0d50979d0e1be16d0e5",
+      "bytes": 187220
     },
     {
       "path": "characters/riding/special_veteran_shieldbearer_head.webp",
-      "sha256": "6908d5fa1f505981e663893577e83c53289baa4e07cb9439009c51f6eff22c1a",
-      "bytes": 27014
+      "sha256": "ae069b1ed74f1d1e1ba6d5913999a827a722dc20724b4a8b6d4a66bd8ac9d18c",
+      "bytes": 96140
     },
     {
       "path": "characters/riding/special_veteran_shieldbearer_outfit.webp",
-      "sha256": "67ea95ad04726a98f0210d0efaa0a89503fe00793577649c6c49a3d32b8e840a",
-      "bytes": 56872
+      "sha256": "2d716d6d9bd37f002de49dc666e3a2e2922d0dd6243925a513aa9898314377cb",
+      "bytes": 221064
     },
     {
       "path": "characters/riding/special_hero_brother_head.webp",
-      "sha256": "df06272074c9c902bebf48cdb364b860280d8c37994f9de25aac9d4b941ceee8",
-      "bytes": 25678
+      "sha256": "4c361992566264b171734dd7174e86f1ac00236fd375a87976d027b566db6bc2",
+      "bytes": 90848
     },
     {
       "path": "characters/riding/special_hero_brother_outfit.webp",
-      "sha256": "d90d23846a498af3403f6f1ce133a9e358593674b21f242184da54db2a9e0997",
-      "bytes": 58492
+      "sha256": "73e0aae9c7ff47d75e25915f7d926a20c41095a9a7ee4baecb1f02897e5b13a3",
+      "bytes": 218340
     },
     {
       "path": "characters/riding/special_horse.webp",
-      "sha256": "9553e17d65797a5ea2d36d18f0604092fcfd4b4698fb3c57a9a2bf63c4dee73a",
-      "bytes": 102266
+      "sha256": "06d3f6e9fac819009f5442f0fea730e48f2bb72b766f77151b93acdf99c7a5aa",
+      "bytes": 352236
     },
     {
       "path": "characters/riding/special_horse02.webp",
-      "sha256": "9e8d635b8873f81d9f604dbdd7573f84df0d9aee4277fbc4a016e3964ca3c0cb",
-      "bytes": 101930
+      "sha256": "ad3e525825f98753f3ca6453ca5e5e4d2033edb22689c764fb8af4afe7d19fcc",
+      "bytes": 373948
     },
     {
       "path": "characters/riding/special_horse03.webp",
-      "sha256": "69bf1757132d802052e91c767f6213b2822a418d285805a66203560754eaf2ac",
-      "bytes": 109984
+      "sha256": "5c86f90a94bf242814d35c1d246f70e5f99c8a6727fabb0ac16342e5f22ab536",
+      "bytes": 363428
     },
     {
       "path": "characters/riding/special_horse08.webp",
-      "sha256": "7fe07044893497e7fcb4c279d2e2c6737ffde1f9e4cb8571096bf2013fce602d",
-      "bytes": 110110
+      "sha256": "6b5c86333de6b806e685927e3765192941af9975fc8d1662096ca4c7ce54a9d5",
+      "bytes": 374914
     },
     {
       "path": "characters/riding/special_horse09.webp",
-      "sha256": "2359fb9ef9f0e5213ade36ccafb106770d94e569e9df4c2a9495b780ae2a7402",
-      "bytes": 120450
+      "sha256": "d6a940c6a0c2a2fa3bebe5eeb6cca036ffbbdb75e4f7459f7dc1f8f3d8310e0e",
+      "bytes": 385984
     },
     {
       "path": "characters/riding/special_wyvern.webp",
-      "sha256": "dab97f278b07a77115c3b205d721b0a321718cb92e14340808bf50d54336908a",
-      "bytes": 94172
+      "sha256": "2f45694839ec7d105e7e6c460465be92089ecf73cbb579a26cdbb96bffa887ad",
+      "bytes": 321346
     },
     {
       "path": "characters/riding/special_wyvern01.webp",
-      "sha256": "e093d10f402ecf0f7e8c450e16943e0d8e34acb7dd4daf085a1c90b1abde3408",
-      "bytes": 91932
+      "sha256": "a3f95adf4a6c8df32e5812b6a0e386cce9d0eb0adb07d9f92949af22a569103b",
+      "bytes": 319550
     },
     {
       "path": "characters/riding/special_wyvern03.webp",
-      "sha256": "e3614990214631f1bb1ff7e11dd177074d044f579d24f4070abd1c257d005b44",
-      "bytes": 88482
+      "sha256": "9ae487f7db693c8f11ab670901be98e7162cda5dd0d8e70f3737b9d2cb44d920",
+      "bytes": 302768
     },
     {
       "path": "characters/riding/special_wyvern07.webp",
-      "sha256": "45b3c07934729bbcdbfc11dd1c07c6acd7a49aead951abc8c0b97b021f93b3b3",
-      "bytes": 90994
+      "sha256": "ed59a08a89fff3a95f035c87d2ba7295dcbdb12f004a6174ef4d7181355cc02f",
+      "bytes": 326430
     },
     {
       "path": "characters/riding/special_wyvern08.webp",
-      "sha256": "3d3c57dc1f6268a841149cf45ceaf9aae940de878353552e4af6e02d133a198b",
-      "bytes": 87136
+      "sha256": "9d689d4776a4573aea494f4fd1408d5701954ab078245c2808d5f190d4d44895",
+      "bytes": 297660
     },
     {
       "path": "characters/riding/special_job_archer_outfit.webp",
-      "sha256": "70e5198fb5ecf9ff9f822e9f3f25e4bd8d537d9b06e39eb895030cbb4ab5d546",
-      "bytes": 12068
+      "sha256": "c8c1df02e7fc46a435b2c70f9979d4ec4e0ae2b0fabf6b817aeaf18bff0f33ab",
+      "bytes": 23206
     },
     {
       "path": "characters/riding/special_job_archmage_outfit.webp",
-      "sha256": "8c33390d562ec8c9a8f72175f609e73d2ef054ab48de224b2e24e733b0541120",
-      "bytes": 13410
+      "sha256": "5f747515dc10eadcf4f65e40ddff40326de214e2dc76b58e9d25d01c8c67af7e",
+      "bytes": 27020
     },
     {
       "path": "characters/riding/special_job_assassin_outfit.webp",
-      "sha256": "c3f39087786a0e53331b4d12d4c51dc59ca622588164bc7416e58f1ca261ad46",
-      "bytes": 12524
+      "sha256": "cfd3c4dc4771dbec175501648226cee9cfad878c74ebaf391ad6d06064aba918",
+      "bytes": 24618
     },
     {
       "path": "characters/riding/special_job_berserker_outfit.webp",
-      "sha256": "40278eb51ec2b648bb20bbb751af66ef2b4ca301277846b79f60a3ff332e009a",
-      "bytes": 13040
+      "sha256": "84e149e29e1ae2aca197a1c04c101126595231280d6c6c87afaddad4b0dbf6ef",
+      "bytes": 26286
     },
     {
       "path": "characters/riding/special_job_bishop_outfit.webp",
-      "sha256": "f28beda71554536093a6f3e2e33feb5c51000489e41f12d21999c742c073ab83",
-      "bytes": 12712
+      "sha256": "3d4260704cb8caaec853f14d3b81929340574e0a1a0eff557de52fde9bfc22e9",
+      "bytes": 24596
     },
     {
       "path": "characters/riding/special_job_highPriest_outfit.webp",
-      "sha256": "b296731f5bd72453502e7bfd8f9c493f8c31b6ad2f5d682c6de30b65a2bedf2b",
-      "bytes": 13358
+      "sha256": "8d0a603a835dd9bd60729759c845c87a89d295544cc49c4eeb383a84a3981177",
+      "bytes": 26272
     },
     {
       "path": "characters/riding/special_job_knight_outfit.webp",
-      "sha256": "4f9293e95da6c2ca666e45a4dacae74a29c7b30b1871c04442a9b8ac5bc46e6e",
-      "bytes": 12624
+      "sha256": "2c30955d9b9ac7b63e7cb8cd12fde08a3d6a0a9420d130253ab2c9eb8dbdd273",
+      "bytes": 25400
     },
     {
       "path": "characters/riding/special_job_lancer_outfit.webp",
-      "sha256": "b6d093e8dfb6c929510a62401fd004901d8f04318d412a755c17929af3b96046",
-      "bytes": 11514
+      "sha256": "b7dd73a0d76520b4a725a2431e37a4c88732121c3b0900c4a768ad1bea21d4c0",
+      "bytes": 21516
     },
     {
       "path": "characters/riding/special_job_mage_outfit.webp",
-      "sha256": "aa2571b2e1b315984e6684edff334ba70967a78692462a15c0e7480d45d91179",
-      "bytes": 13296
+      "sha256": "4e583c8649869133d5e5d162aed21d8c2f385a0e9cb6820ab0c0ab267826a7f8",
+      "bytes": 25492
     },
     {
       "path": "characters/riding/special_job_paladin_outfit.webp",
-      "sha256": "868ccaa1abb2f7a302f9a5289cc7e6283664e09a1840de974f2eb7a04d0b2615",
-      "bytes": 12980
+      "sha256": "98491dd634fdefd835f48b16c139d6305dc495769e21fa7a553d9a414f7384c9",
+      "bytes": 26088
     },
     {
       "path": "characters/riding/special_job_pegasusKnight_outfit.webp",
-      "sha256": "f453adfe72674365b433e200a6d9bc0595c0f9facd49c84a426af44cfafef335",
-      "bytes": 13284
+      "sha256": "7c138ffc325d031181422fd5499deb993705edf8b6393e3891c70a81665f70df",
+      "bytes": 26162
     },
     {
       "path": "characters/riding/special_job_priest_outfit.webp",
-      "sha256": "4b9e3ce1bfabad86c02d124b0bea079dcdb502fea329378a30b179cc1cdd6574",
-      "bytes": 12310
+      "sha256": "59a47f38549bfe56238de8a4c70a727c6f56def3729d0172edf445c8c239d306",
+      "bytes": 23058
     },
     {
       "path": "characters/riding/special_job_recruitKnight_outfit.webp",
-      "sha256": "08c8cf1846715061010ac751a087a8a92d91b8c7f73c9f079f0dd9ec9a8d1e6c",
-      "bytes": 12046
+      "sha256": "3672c0b4d4bb6660e3fb2e5c97a7651b459d6473c089f2bfbf614151ce8fa7c7",
+      "bytes": 22578
     },
     {
       "path": "characters/riding/special_job_sniper_outfit.webp",
-      "sha256": "ca9527e9f5b5b76482a16ec6c36518db84f07ab2d402f43fa922dc29a0d974ba",
-      "bytes": 12168
+      "sha256": "1c12a3701bd32414faae7190ade4f410a2f6e7c9a6b1454463e8bf76211e81cf",
+      "bytes": 23394
     },
     {
       "path": "characters/riding/special_job_soldier_outfit.webp",
-      "sha256": "d479c04730a3d85fcd9f429f531259651b81e9b2bac300634f6d15a3971a40b7",
-      "bytes": 11706
+      "sha256": "ba2a74c7a637847aed92cabb908d9fa48e44ac0c9b7848924a4865a4014dc327",
+      "bytes": 22536
     },
     {
       "path": "characters/riding/special_job_swordmaster_outfit.webp",
-      "sha256": "c16224ee5fd7e0a7fb054ebf3c2920b87f7b34753c153470afbe131fc8ef1f30",
-      "bytes": 12418
+      "sha256": "1b3b096f48998c424ed12b9f447ef7e7815bb74c362b1d8abc770df110b60a9f",
+      "bytes": 24050
     },
     {
       "path": "characters/riding/special_job_swordsman_outfit.webp",
-      "sha256": "acc37fd3ba2dedb9ab85abf977dd91dc249031b02d49925dd841b10a015962b5",
-      "bytes": 11576
+      "sha256": "01c2f29e4e65570d1fb1340ca28ddc17f44d789ef68cddd4ae3317ae00bd9ed7",
+      "bytes": 21980
     },
     {
       "path": "characters/riding/special_job_warlord_outfit.webp",
-      "sha256": "ab843482b76d1b126c7957634d131f8d77b512d20337f13215f846b4656d4082",
-      "bytes": 13224
+      "sha256": "b4e78dfd62842ae3643a3a2a9d54570e254d5e6e4be69e64e93a40fccbdbddc2",
+      "bytes": 26000
     },
     {
       "path": "weapons/fx/arrow-shot.png",

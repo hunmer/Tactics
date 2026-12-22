@@ -101,7 +101,8 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
 	visible = pose in [&"idle", &"run", &"attack"] and actor.texture != null
 	if not visible:
 		return
-	pixel_size = actor.pixel_size
+	# 武器握点和遮罩仍以 64px 为基准，只缩放遮挡采样，不修改角色纹理。
+	pixel_size = actor.pixel_size * actor.texture.get_width() / 64.0
 	offset = actor.offset
 	flip_h = actor.flip_h
 	modulate = actor.modulate
@@ -119,6 +120,8 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
 	_last_key = key
 	if not _cache.has(key):
 		var body := actor.texture.get_image()
+		if body != null and body.get_size() == Vector2i(128, 128):
+			body.resize(64, 64, Image.INTERPOLATE_NEAREST)
 		if body == null or body.get_size() != Vector2i(64, 64):
 			visible = false
 			return

@@ -214,7 +214,7 @@ async function start() {
     const total = frameCount(items)
     const label = items.length === 1 ? items[0].label : items.length + " 个动作"
     const columns = Math.ceil(Math.sqrt(total))
-    const size = 64
+    const size = items.some(item => item.batch === special || item.batch.folder === "riding") ? 128 : 64
     $("#details").textContent = label + " · " + total + " 帧 · 每帧 " + size + " × " + size + " 透明 PNG"
     $("#layout").textContent = columns + " 列 × " + Math.ceil(total / columns) + " 行，按动作列表顺序从左到右逐行排列"
     $("#progress").textContent = ""

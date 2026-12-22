@@ -18,7 +18,7 @@
     "hero_brother"
   ],
   "columns": 12,
-  "size": 64,
+  "size": 128,
   "rows": [
     "horse_walk",
     "horse_run",

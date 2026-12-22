@@ -1,4 +1,4 @@
-## 和工坊共用 64px 坐标。每个方向连续三行分别是坐骑、前景和远腿遮罩。
+## 和工坊共用 128px 坐标。每个方向连续三行分别是坐骑、前景和远腿遮罩。
 extends RefCounted
 
 const Seed = preload("res://scripts/studio/seed_content_pack.gd")
@@ -13,7 +13,9 @@ const FPS := [12, 20, 6, 14]
 # 工坊的 16 帧循环中，上下坐骑和倒地的后半段会逆放复位。战斗只播单程。
 enum Special { ATTACK, MOUNT, DISMOUNT, FALL }
 const LAST_FRAME := [15, 11, 8, 11]
-const STRIP_LIMIT := 256
+const SIZE := 128
+const STRIP_LIMIT := 64
+const LAYER_LIMIT := 12
 static var MOUNTS := LABELS.keys()
 static var _actors: Array = []
 static var _images := {}
@@ -69,6 +71,8 @@ static func _layer(key: String) -> Image:
 			push_error("无法读取骑乘图层 " + key)
 			return null
 		image.convert(Image.FORMAT_RGBA8)
+		if _images.size() >= LAYER_LIMIT:
+			_images.erase(_images.keys()[0])
 		_images[key] = image
 	return _images[key]
 
@@ -86,16 +90,17 @@ static func compose(look: String, gait: int, facing: int, mount_id := "") -> Ima
 	var outfit := _layer(suit + "_outfit")
 	if mount == null or head == null or outfit == null:
 		return null
-	var region := Rect2i(0, (8 * gait + facing) * 64, 768, 64)
+	var region := Rect2i(0, (8 * gait + facing) * 128, 1536, 128)
 	var rider := outfit.get_region(region)
 	rider.blend_rect(head, region, Vector2i.ZERO)
-	var y := (8 * (gait % 2) + facing) * 192
-	var result := mount.get_region(Rect2i(0, y, 768, 64))
-	for row in 64:
-		for x in 768:
-			if mount.get_pixel(x, y + row + 64).a > 0 or mount.get_pixel(x, y + row + 128).a > 0:
-				rider.set_pixel(x, row, Color.TRANSPARENT)
-	result.blend_rect(rider, Rect2i(0, 0, 768, 64), Vector2i.ZERO)
+	var y := (8 * (gait % 2) + facing) * 384
+	var result := mount.get_region(Rect2i(0, y, 1536, 128))
+	# 前景和远腿遮罩有像素处，保留坐骑原图。
+	var blank := Image.create_empty(1536, SIZE, false, Image.FORMAT_RGBA8)
+	for offset in [SIZE, 2 * SIZE]:
+		var mask := mount.get_region(Rect2i(0, y + offset, 1536, SIZE))
+		rider.blit_rect_mask(blank, mask, Rect2i(0, 0, 1536, SIZE), Vector2i.ZERO)
+	result.blend_rect(rider, Rect2i(0, 0, 1536, 128), Vector2i.ZERO)
 	return result
 
 
@@ -121,7 +126,7 @@ static func _special_strip(look: String, mount: String, action: Special) -> Imag
 	var actor := look.get_slice("@", 0)
 	var horse := is_horse(mount)
 	var row := int(action) + (0 if horse else 4)
-	var rect := Rect2i(0, row * 64, 1024, 64)
+	var rect := Rect2i(0, row * 128, 2048, 128)
 	var skin := _layer("special_" + mount)
 	var head := _layer("special_" + actor + "_head")
 	var job := look.get_slice("@", 1) if look.contains("@") else ""
@@ -129,11 +134,11 @@ static func _special_strip(look: String, mount: String, action: Special) -> Imag
 	var suit := _layer("special_" + outfit + "_outfit")
 	if skin == null or head == null or suit == null:
 		return null
-	var result := skin.get_region(Rect2i(0, int(action) * 64, 1024, 64))
+	var result := skin.get_region(Rect2i(0, int(action) * 128, 2048, 128))
 	var rider := suit.get_region(rect)
 	rider.blend_rect(head, rect, Vector2i.ZERO)
 	# 骑手与坐骑共用工坊原始帧坐标。
-	result.blend_rect(rider, Rect2i(0, 0, 1024, 64), Vector2i.ZERO)
+	result.blend_rect(rider, Rect2i(0, 0, 2048, 128), Vector2i.ZERO)
 	return result
 
 
@@ -144,7 +149,7 @@ static func _cache_strip(key: String, image: Image, count: int) -> void:
 		for i in count:
 			var cell := AtlasTexture.new()
 			cell.atlas = strip
-			cell.region = Rect2(i * 64, 0, 64, 64)
+			cell.region = Rect2(i * SIZE, 0, SIZE, SIZE)
 			frames.append(cell)
 		# 名册可组合角色、套装、坐骑和方向，限制驻留的整行动画纹理数量。
 		if _strips.size() >= STRIP_LIMIT:

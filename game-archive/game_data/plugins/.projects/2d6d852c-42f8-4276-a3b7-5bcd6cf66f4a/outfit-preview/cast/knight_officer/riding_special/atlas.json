@@ -1,7 +1,7 @@
 {
   "character": "knight_officer",
   "columns": 16,
-  "size": 64,
+  "size": 128,
   "folder": "riding_special",
   "label": "骑乘专属动作",
   "actions": [

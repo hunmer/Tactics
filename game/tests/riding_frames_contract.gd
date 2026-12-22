@@ -26,7 +26,7 @@ func _run() -> void:
 		check(Riding.selected({name = registered, mountId = "horse"}) == "horse", "旧关卡 " + actor)
 		for part in ["_head", "_outfit"]:
 			var layer := Riding._layer(actor + part)
-			check(layer != null and layer.get_size() == Vector2i(768, 2048), actor + part)
+			check(layer != null and layer.get_size() == Vector2i(1536, 4096), actor + part)
 		for gait in 4:
 			for facing in 8:
 				var image := Riding.compose(actor, gait, facing)
@@ -34,13 +34,13 @@ func _run() -> void:
 					quit(1)
 					return
 				for i in 12:
-					check(image.get_region(Rect2i(i * 64, 0, 64, 64)).get_used_rect().has_area(), actor)
+					check(image.get_region(Rect2i(i * 128, 0, 128, 128)).get_used_rect().has_area(), actor)
 				if gait == 3 and facing in [3, 5]:
 					var atlas := Riding._layer("wyvern")
-					var y := (8 + facing) * 192
-					for row in 64:
-						for x in 768:
-							if atlas.get_pixel(x, y + row + 64).a > 0 or atlas.get_pixel(x, y + row + 128).a > 0:
+					var y := (8 + facing) * 384
+					for row in 128:
+						for x in 1536:
+							if atlas.get_pixel(x, y + row + 128).a > 0 or atlas.get_pixel(x, y + row + 256).a > 0:
 								if image.get_pixel(x, row) != atlas.get_pixel(x, y + row):
 									check(false, actor + " 飞行遮挡错误")
 									quit(1)
@@ -49,14 +49,14 @@ func _run() -> void:
 		for mount in ["horse", "wyvern"]:
 			for action in Riding.Special.values():
 				var strip := Riding._special_strip(actor, mount, action)
-				check(strip != null and strip.get_size() == Vector2i(1024, 64), "专属动作 " + actor)
+				check(strip != null and strip.get_size() == Vector2i(2048, 128), "专属动作 " + actor)
 	for mount in Riding.MOUNTS.slice(1):
 		var first := Riding.special_frame("hero", mount, Riding.Special.ATTACK, 0)
 		var peak := Riding.special_frame("hero", mount, Riding.Special.ATTACK, 6)
 		check(first.get_image().get_data() != peak.get_image().get_data(), "扬蹄或咆哮 " + mount)
 	for job in FreeCharacterSheet.Outfits.JOBS:
 		var layer := Riding._layer("special_job_" + job + "_outfit")
-		check(layer != null and layer.get_size() == Vector2i(1024, 512), "专属骑乘服装 " + job)
+		check(layer != null and layer.get_size() == Vector2i(2048, 1024), "专属骑乘服装 " + job)
 	for i in 8:
 		check(Riding.direction(Vector2.DOWN.rotated(-i * PI / 4.0)) == i, "八方向错误")
 	var loader := preload("res://scripts/core/battlefield_loader.gd")
@@ -96,7 +96,7 @@ func _run() -> void:
 				check(image != null, "坐骑资源 " + id)
 				if image != null:
 					for i in 12:
-						check(image.get_region(Rect2i(i * 64, 0, 64, 64)).get_used_rect().has_area(), id)
+						check(image.get_region(Rect2i(i * 128, 0, 128, 128)).get_used_rect().has_area(), id)
 	for i in range(1, dialog.outfits.item_count):
 		dialog._dress(i)
 		var job: String = dialog.outfits.get_item_metadata(i)

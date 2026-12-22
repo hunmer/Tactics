@@ -250,11 +250,11 @@ func _unit_preview(unit: Dictionary, preview_size := Vector2.ZERO) -> Control:
 	sprite.name = "IdleSprite"
 	sprite.sprite_frames = frames
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.offset.y = -4.0 if mounted else -10.0
+	sprite.offset.y = -8.0 if mounted else -10.0
 	preview.add_child(sprite)
 	var fit := func() -> void:
 		sprite.position = preview.size * 0.5
-		sprite.scale = Vector2.ONE * (minf(preview.size.x, preview.size.y) / (64.0 if mounted else 44.0))
+		sprite.scale = Vector2.ONE * (minf(preview.size.x, preview.size.y) / (float(Riding.SIZE) if mounted else 44.0))
 	preview.resized.connect(fit)
 	fit.call()
 	sprite.play(&"idle")

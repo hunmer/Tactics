@@ -40,6 +40,9 @@ func _run() -> void:
 	_expect(cavalry.is_riding() and cavalry.portrait.texture == Riding.frame(
 		FreeCharacterSheet.look_for_unit(enemy), 0, cavalry._ride_direction, 0, "horse"),
 		"无角色 ID 的普通枪骑兵入场显示战马待机帧")
+	_expect(cavalry.portrait.texture.get_size() == Vector2(128, 128), "骑乘帧应为 128px")
+	var mounted_width := cavalry.portrait.pixel_size * 128
+	_expect(is_equal_approx(mounted_width, FreeCharacterSheet.pixel_size() * 64), "骑乘世界尺寸不变")
 	battle._select_unit(ally)
 	battle._open_menu_in_place()
 	_expect(_button(battle) == null, "普通步兵不显示坐骑操作")

@@ -135,7 +135,7 @@ func setup_stage(p_unit: Dictionary, p_camera: Camera3D, visual_facing := Vector
 	if portrait != null:
 		var shadow := _add_foot_shadow(0.95)
 		shadow.scale.y = 0.8
-		if portrait.texture.get_size() == Vector2(64, 64):
+		if (portrait.texture.get_size() == Vector2(64, 64) or is_riding()):
 			_equip_weapon(chapter)
 			if _held != null:
 				_held.sync(portrait, _pose, 0)
@@ -310,16 +310,16 @@ func _build_visual() -> void:
 		_has_diagonal_atlas = CharacterSheet.has_diagonal_atlas(_character_id)
 		portrait = Sprite3D.new()
 		portrait.texture = CharacterSheet.character_frame(_character_id, CharacterSheet.FRAME_FRONT)
-		if _mount != "":
-			_start_ride(Vector2.DOWN)
 		portrait.pixel_size = Sheet.pixel_size()
 		portrait.position.y = Sheet.foot_offset().y * portrait.pixel_size
+		if _mount != "":
+			_start_ride(Vector2.DOWN)
 		_configure_billboard(portrait)
 		portrait.shaded = portrait_receives_battle_light and _stage_camera == null
 		add_child(portrait)
 		_head_y = _visible_top_world() + _HP_BAR_GAP_PX / 32.0
 	if portrait != null:
-		_native_pixel_size = portrait.pixel_size
+		_native_pixel_size = Sheet.pixel_size() if _ride_gait >= 0 else portrait.pixel_size
 	_hp_bar = Sprite3D.new()
 	_hp_bar.pixel_size = 1.0 / 32.0
 	_hp_bar.position = Vector3(0.0, _hp_bar_y, 0.0)
@@ -754,7 +754,7 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		_attack_frame = 0
 		# 地图出招时读取本关武器快照，收招或跳过后恢复地图立绘。
 		if _board != null and _held == null and (is_riding() or not weapon_chapter.is_empty()):
-			if portrait != null and portrait.texture != null and portrait.texture.get_size() == Vector2(64, 64):
+			if portrait != null and portrait.texture != null and (portrait.texture.get_size() == Vector2(64, 64) or is_riding()):
 				_equip_weapon(weapon_chapter)
 	elif _pose == CharacterSheet.POSE_ATTACK:
 		if _board != null and _held != null:
@@ -854,6 +854,7 @@ func _apply_ride_frame() -> bool:
 		return false
 	portrait.flip_h = false
 	portrait.texture = image
+	portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / Riding.SIZE
 	return true
 
 
@@ -905,6 +906,7 @@ func _apply_special_ride() -> bool:
 		return false
 	var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
 	portrait.flip_h = CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x > 0
+	portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / Riding.SIZE
 	portrait.texture = tex
 	if _held != null:
 		_held.sync(portrait, _pose, _attack_frame, mount)
@@ -918,6 +920,8 @@ func _refresh_pose_texture() -> void:
 	_idle_frames = null
 	if (is_riding() or not _switch_mount.is_empty()) and _apply_special_ride():
 		return
+	if _animator != null and _mount.is_empty():
+		portrait.pixel_size = _native_pixel_size
 	if _pose == CharacterSheet.POSE_ATTACK and _apply_attack_frame():
 		_diagonal_clip = Vector3i.ZERO
 		_diagonal_cell = -1

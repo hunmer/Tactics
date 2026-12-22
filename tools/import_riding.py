@@ -17,7 +17,7 @@ MOUNTS = ("horse", "wyvern")
 def import_variants(folder, save):
     """Rebuild skins using the masks and rider motion of the installed riding pack."""
     for kind, numbers in (("horse", ("02", "03", "08", "09")), ("wyvern", ("01", "03", "07", "08"))):
-        source = Image.open(DEST / (kind + ".webp")).convert("RGBA")
+        source = Image.open(DEST / (kind + ".webp")).convert("RGBA").resize((768, 3072), 0)
         for number in numbers:
             key = kind + number
             sheet = Image.open(folder / (key + ".png")).convert("RGBA")
@@ -35,7 +35,7 @@ def import_variants(folder, save):
             save(key, atlas)
 
     # Each row contains the same seated pose following the saddle through twelve frames.
-    head = Image.open(DEST / "hero_head.webp").convert("RGBA")
+    head = Image.open(DEST / "hero_head.webp").convert("RGBA").resize((768, 2048), 0)
     offsets = []
     for row in range(32):
         y = row * 64
@@ -77,6 +77,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("actors", nargs="*")
     parser.add_argument("--source", type=Path)
+    parser.add_argument("--upgrade", type=Path, help="Import archived 64px riding WebPs at double resolution")
     parser.add_argument("--mounts", type=Path)
     parser.add_argument("--variants", type=Path, help="工坊 resources/64px_3h/mounts/variants")
     args = parser.parse_args()
@@ -88,42 +89,53 @@ def main():
 
     def save(key, image):
         path = DEST / (key + ".webp")
+        if image.width == 768:
+            image = image.resize((1536, image.height * 2), 0)
+        assert image.size in ((1536, 4096), (1536, 6144))
         image.save(path, lossless=True, method=3)
+        if key in MOUNTS:
+            (SOURCE / "mounts").mkdir(exist_ok=True)
+            (SOURCE / "mounts" / path.name).write_bytes(path.read_bytes())
+        elif key.startswith("job_"):
+            (SOURCE / "jobs" / (key[:-7] + "_riding.webp")).write_bytes(path.read_bytes())
         raw = path.read_bytes()
         name = path.relative_to(CATALOG.parent).as_posix()
         records[name] = dict(path=name, sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
 
+    if args.upgrade:
+        for path in sorted(args.upgrade.glob("*.webp")):
+            if path.stem.startswith(("horse", "wyvern", "job_")):
+                save(path.stem, Image.open(path).convert("RGBA"))
     for mount in MOUNTS:
         if args.mounts:
             atlas = Image.open(args.mounts / (mount + ".png")).convert("RGBA")
             assert atlas.size == (768, 3072)
             save(mount, atlas)
-            (SOURCE / "mounts").mkdir(exist_ok=True)
-            name = mount + ".webp"
-            (SOURCE / "mounts" / name).write_bytes((DEST / name).read_bytes())
         assert (DEST / (mount + ".webp")).exists()
-    for actor in args.actors or ([] if args.variants else cast):
+    for actor in args.actors or (sorted(actors) if args.upgrade else [] if args.variants else cast):
         assert actor in cast
         target = SOURCE / "cast" / actor / "riding"
         src = args.source / actor / "release" if args.source else target
         layers = {part: Image.open(src / (part + ".png")).convert("RGBA")
                   for part in ("original", "head", "outfit")}
         original, head, outfit = layers.values()
-        assert all(layer.size == (768, 2048) for layer in layers.values())
+        assert original.size in ((768, 2048), (1536, 4096))
+        assert all(layer.size == original.size for layer in layers.values())
+        size = original.width // 12
         assert not ImageChops.multiply(head.getchannel("A"), outfit.getchannel("A")).getbbox()
         assert Image.alpha_composite(outfit, head).tobytes() == original.tobytes()
         for part, layer in layers.items():
-            for y in range(0, layer.height, 64):
-                for x in range(0, layer.width, 64):
-                    assert layer.crop((x, y, x+64, y+64)).getbbox(), (actor, part, x, y)
+            for y in range(0, layer.height, size):
+                for x in range(0, layer.width, size):
+                    assert layer.crop((x, y, x+size, y+size)).getbbox(), (actor, part, x, y)
             if part != "original":
                 save(actor + "_" + part, layer)
-        if args.source:
+        if args.source or size == 64:
             target.mkdir(exist_ok=True)
             for part, layer in layers.items():
-                layer.save(target / (part + ".png"))
+                layer.resize((1536, 4096), 0).save(target / (part + ".png"))
         actors.add(actor)
-    meta = dict(actors=[a for a in cast if a in actors], columns=12, size=64,
+    meta = dict(actors=[a for a in cast if a in actors], columns=12, size=128,
                 rows=["horse_walk", "horse_run", "wyvern_idle", "wyvern_fly"],
                 directions=["s", "se", "e", "ne", "n", "nw", "w", "sw"])
     for path in (META, SOURCE / "riding.json"):
