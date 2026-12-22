@@ -350,7 +350,7 @@ export function HomeDashboard({
         actionLabel={heroAction.label}
         onAction={heroAction.run}
         images={heroImages}
-        badge="Pixel World"
+        badge="Tactics"
       />
 
       <GamesAssets

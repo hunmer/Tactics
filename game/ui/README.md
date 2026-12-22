@@ -1,4 +1,4 @@
-# Pixel World · UI 组件库（ui/）
+# Tactics · UI 组件库（ui/）
 
 新增的共享 UI 组件层：集中 Theme + 二十三个 `@tool` 自定义控件（按钮 / 页签〔含垂直
 模式〕/ 卡片 +

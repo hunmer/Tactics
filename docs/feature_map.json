@@ -1,5 +1,5 @@
 {
-  "project": "Pixel World",
+  "project": "Tactics",
   "description": "功能 → 文件依赖图谱：哪些功能用到哪些代码/场景/着色器/配置文件，多层级分类。文件可归属多个功能（shared）。数据来自 2026-11-15 增量扫描 + 每个文件头部『## file.gd — 职责』注释。",
   "generated": "2026-12-22",
   "head_commit": "5c778bf",

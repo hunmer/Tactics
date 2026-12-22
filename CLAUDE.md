@@ -1,8 +1,8 @@
-# Pixel World — AI 上下文索引
+# Tactics — AI 上下文索引
 
 ## 项目简单介绍
 
-Pixel World 是一个 **Godot 4.7（GL Compatibility）等距回合制战棋游戏**（单体 Node2D/3D 正交），主入口 `res://scenes/Campaign.tscn`：存档选择 → 营地/小镇 Hub（棋盘漫步 + NPC 对话气泡）→ 关卡列表 / 世界地图（`WorldMap.tscn`，解锁状态由当前战役提供）→ 出征（先落盘快照再进战斗）→ 结算（首通/重复奖励 + 独立 RNG 掉落 + 升级差分演出）→ 回营地（权威文档 `docs/campaign_loop.md`）。战棋含胜利条件 rout/defend_turns/seize、波次增援、背击/夹击、行动历史【记录】Tab、战斗内升级演出、**章回剧情幕**（`scripts/story/` 四类钩子 + captions/演出）、战斗语音双轨（`battle_sfx.gd`，音档待落盘）、沉浸舞台（纯表现）、**参数化舞台** `BattleStage.tscn`（一战一场风场）、**战场环境演出**（云鸟/天气音效/河流倒影/装饰动物）、**骑乘系统**（上下坐骑=战棋行动）、**换装外观**（outfit_frames 外观键只用于渲染）、**职业进化树**（战前六高级兵种分支与晋升）与 **SRPG 全幅 HUD**（`ui/srpg/` 27 .gd + `srpg_battle_adapter` 只读翻译）；装备四槽（weapon/shield/staff/relic，`core/equipment.gd` 单一权威 + 双口径加成）。战役配置 `campaign.json` 已退役，改由 studio 安装链路注入（`campaign_config.gd set_context`）。
+Tactics 是一个 **Godot 4.7（GL Compatibility）等距回合制战棋游戏**（单体 Node2D/3D 正交），主入口 `res://scenes/Campaign.tscn`：存档选择 → 营地/小镇 Hub（棋盘漫步 + NPC 对话气泡）→ 关卡列表 / 世界地图（`WorldMap.tscn`，解锁状态由当前战役提供）→ 出征（先落盘快照再进战斗）→ 结算（首通/重复奖励 + 独立 RNG 掉落 + 升级差分演出）→ 回营地（权威文档 `docs/campaign_loop.md`）。战棋含胜利条件 rout/defend_turns/seize、波次增援、背击/夹击、行动历史【记录】Tab、战斗内升级演出、**章回剧情幕**（`scripts/story/` 四类钩子 + captions/演出）、战斗语音双轨（`battle_sfx.gd`，音档待落盘）、沉浸舞台（纯表现）、**参数化舞台** `BattleStage.tscn`（一战一场风场）、**战场环境演出**（云鸟/天气音效/河流倒影/装饰动物）、**骑乘系统**（上下坐骑=战棋行动）、**换装外观**（outfit_frames 外观键只用于渲染）、**职业进化树**（战前六高级兵种分支与晋升）与 **SRPG 全幅 HUD**（`ui/srpg/` 27 .gd + `srpg_battle_adapter` 只读翻译）；装备四槽（weapon/shield/staff/relic，`core/equipment.gd` 单一权威 + 双口径加成）。战役配置 `campaign.json` 已退役，改由 studio 安装链路注入（`campaign_config.gd set_context`）。
 
 战场内容由 **game-archive 网页工作台**（本仓库自带 Node 22 本地服务，端口 4318）制作：地图/关卡/战役/素材/发布编辑器 + 前后端共享 schema + 插件协议，产出战场 JSON 与 studio release。游戏侧通过 **studio 内容管线**（`scripts/studio/` 16 .gd：REST 拉取 catalog/manifest/blob → 本地安装 → seed 内容解析 → **live 热重载**）消费；素材迁移至固定档案 UUID（`docs/asset_entity_migration.md`）。另有自研 **`addons/game_content_sdk`**（14 .gd：manifest v2 + RSA 签名验证 + blob store + 回滚，与 studio 管线双通道并行）。角色立绘走 LibTV 生成流水线（`docs/character_portraits.md`）。
 

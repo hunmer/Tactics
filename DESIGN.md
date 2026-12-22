@@ -1,4 +1,4 @@
-# Pixel World · UI 设计规范（DESIGN.md）
+# Tactics · UI 设计规范（DESIGN.md）
 
 > 固定 UI 审美风格的单一事实来源。实现位于 `ui/theme/component_theme.gd`（token 与
 > StyleBox 工厂），组件位于 `ui/components/`，画廊 `scenes/UIComponentGallery.tscn`。

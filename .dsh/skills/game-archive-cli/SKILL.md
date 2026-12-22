@@ -1,6 +1,6 @@
 ---
 name: game-archive-cli
-description: "使用 Pixel World 的 game-archive CLI 查询或编辑档案、地图、战役关卡、素材、媒体、资源、编辑器插件和发布版本。需要通过 AI 或脚本调用网页 API、处理修订冲突、上传下载文件或运行 CLI 集成测试时使用。"
+description: "使用 Tactics 的 game-archive CLI 查询或编辑档案、地图、战役关卡、素材、媒体、资源、编辑器插件和发布版本。需要通过 AI 或脚本调用网页 API、处理修订冲突、上传下载文件或运行 CLI 集成测试时使用。"
 ---
 
 # Game Archive CLI

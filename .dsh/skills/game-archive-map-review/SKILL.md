@@ -1,6 +1,6 @@
 ---
 name: game-archive-map-review
-description: "在 Pixel World 中复核导入 Game Archive 的等距战棋地图。用户要按格区对照原图和网页地图、让 AI 试改方块并验收保存，或检查 CLI 保存后的网页 WebSocket 更新时使用。"
+description: "在 Tactics 中复核导入 Game Archive 的等距战棋地图。用户要按格区对照原图和网页地图、让 AI 试改方块并验收保存，或检查 CLI 保存后的网页 WebSocket 更新时使用。"
 ---
 
 # Game Archive 地图逐区复核

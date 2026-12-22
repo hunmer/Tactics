@@ -1,6 +1,6 @@
 ---
 name: building-normal-map
-description: 在 Pixel World 中用 LibTV General Image 3 给四向等距战棋建筑生成、校验和配置法线贴图。适用于为新建筑接入昼夜与局部灯光、替换旧法线图，或排查光向反转、方向错帧和贴图拉伸。
+description: 在 Tactics 中用 LibTV General Image 3 给四向等距战棋建筑生成、校验和配置法线贴图。适用于为新建筑接入昼夜与局部灯光、替换旧法线图，或排查光向反转、方向错帧和贴图拉伸。
 ---
 
 # 建筑四向法线贴图
