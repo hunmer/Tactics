@@ -26,16 +26,21 @@ func _run() -> void:
 		ProfessionData.get_profession(&"swordsman"))
 	var enemy := UnitFactory.create_random_unit(&"enemy", "敌人", &"enemy", 1, Vector2i(2, 1),
 		ProfessionData.get_profession(&"lancer"))
+	var pegasus := UnitFactory.create_random_unit(&"pegasus", "飞骑", &"enemy", 1, Vector2i(2, 0),
+		ProfessionData.get_profession(&"pegasusKnight"))
 	var chapter := {
 		"id": &"mount", "name": "骑兵切换", "width": 3, "height": 2,
 		"map": [[&"plain", &"mountain", &"plain"], [&"plain", &"plain", &"plain"]],
-		"playerUnits": [rider, ally], "enemyUnits": [enemy],
+		"playerUnits": [rider, ally], "enemyUnits": [enemy, pegasus],
 	}
 	root.get_node("SceneArgs").set("battle_args", {"chapter": chapter, "hosting": false})
 	var battle = load("res://scenes/Battle.tscn").instantiate()
 	root.add_child(battle)
 	await battle.battle_ready
 	await process_frame
+	var flying: UnitSprite3D = battle._unit_sprites[pegasus.id]
+	_expect(pegasus.moveType == &"flying" and flying.is_riding() and flying._mount == "horse",
+		"天马骑士入场骑马并保留飞行移动")
 	var cavalry: UnitSprite3D = battle._unit_sprites[enemy.id]
 	_expect(cavalry.is_riding() and cavalry.portrait.texture == Riding.frame(
 		FreeCharacterSheet.look_for_unit(enemy), 0, cavalry._ride_direction, 0, "horse"),
@@ -76,7 +81,18 @@ func _run() -> void:
 	_expect(rider.moveType == &"cavalry" and sprite._mount == "horse09" and sprite._character_id == &"hero@paladin" and not rider.hasActed and not rider.hasMoved, "重新乘骑不消耗行动")
 	battle._open_menu_in_place()
 	_button(battle).pressed.emit()
-	battle._history_flow._apply_snapshot(battle._action_history.baseline)
+	battle._record_player_action("下马")
+	battle._record_player_action("等待")
+	var ui: Node = battle.battle_ui
+	var undo: Button = ui.srpg_hud.get_node("%UndoButton")
+	undo.pressed.emit()
+	var history: VBoxContainer = ui._hud.history_list
+	_expect(ui.is_intel_modal_open() and history.is_visible_in_tree() and rider.moveType == &"foot", "行动回溯先弹出记录菜单")
+	ui._hud.modal_close_button.pressed.emit()
+	_expect(not ui.is_intel_modal_open() and battle._action_history.entries.size() == 2, "取消回溯保留记录")
+	undo.pressed.emit()
+	history.get_node("RewindPoint0").pressed.emit()
+	_expect(not ui.is_intel_modal_open() and battle._action_history.entries.is_empty(), "选择战斗开始可跨多条记录回溯")
 	_expect(rider.moveType == &"cavalry" and sprite._mount == "horse" and sprite._character_id == &"hero", "行动回退同步开场坐骑与原装")
 	var anim: ActionAnim = battle.action_anim
 	var origin := sprite.global_position

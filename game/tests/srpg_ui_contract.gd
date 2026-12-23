@@ -284,26 +284,16 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 						"Prep launch content overlaps plaque ends (%s): %s" % [state, label])
 			var roster := _assert_inside(view, "PrepRoster", bounds, label)
 			var detail := _assert_inside(view, "PrepDetail", bounds, label)
-			var inspector := _assert_inside(view, "PrepInspector", bounds, label)
+			_check(view.find_child("PrepInspector", true, false) == null, "备战页应移除右栏")
 			_check(view.find_child("PrepPartyMp", true, false) == null, "备战页不显示小队法力池")
 			var item_detail := _assert_inside(view, "ItemDetail", detail.get_global_rect(), label)
 			_check(item_detail.get_node("Body/Heading").text.contains("3/6 次"), "物品详情显示合计次数")
 			var uses := view.find_child("RemainingUses", true, false) as ProgressBar
 			_check(uses != null and uses.value == 3 and uses.max_value == 6, "背包剩余次数进度条")
-			var portrait := _assert_inside(view, "PrepInspectorPortrait", _scroll_rect(inspector), label) as TextureRect
-			_check(portrait != null and portrait.texture == Assets.portrait("elwin", true), "Prep inspector portrait missing: " + label)
-			var portrait_window := view.find_child("PrepInspectorPortraitWindow", true, false) as Control
-			var ornament := view.find_child("PrepInspectorPortraitFrame", true, false) as TextureRect
-			if portrait != null and portrait_window != null and ornament != null:
-				_check(portrait.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and portrait_window.clip_contents
-					and portrait_window.get_global_rect().encloses(portrait.get_global_rect())
-					and ornament.get_global_rect().encloses(portrait_window.get_global_rect()),
-					"Prep portrait must fit within the ornament: " + label)
-				var source_size := ornament.texture.get_size()
-				_check(absf(ornament.size.x - ornament.size.y * source_size.x / source_size.y) <= 2.0,
-					"Prep ornament must preserve its aspect ratio: " + label)
-			else:
-				_check(false, "Prep portrait clipping window or ornament missing: " + label)
+			var face := _assert_inside(view, "PrepRosterPreview_u0", _scroll_rect(roster), label) as TextureRect
+			_check(face != null and face.texture == Assets.portrait("elwin"), "无表情表时回退到角色头像")
+			_assert_inside(view, "wardrobe", detail.get_global_rect(), label)
+			_assert_inside(view, "promotions", detail.get_global_rect(), label)
 			_check(view.find_child("DeployCheck_u0", true, false) == null, "Prep roster must not offer a per-unit deploy toggle (all-out sortie): " + label)
 			var grid := view.find_child("PrepInventoryGrid", true, false) as GridContainer
 			var detail_scroll := _first_scroll(detail)
@@ -320,21 +310,13 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					await process_frame
 					await process_frame
 					_assert_inside(view, "SelectEntry_item_9", _scroll_rect(detail), label)
-			var inspector_scroll := _first_scroll(inspector)
 			var slot := view.find_child("PrepSlot_weapon", true, false) as Button
-			if slot != null and inspector_scroll != null:
-				inspector_scroll.ensure_control_visible(slot)
+			if slot != null and detail_scroll != null:
+				detail_scroll.ensure_control_visible(slot)
 				await process_frame
 				await process_frame
-			_assert_inside(view, "PrepSlot_weapon", _scroll_rect(inspector), label)
-			_assert_inside(view, "PrepSlotIcon_weapon", _scroll_rect(inspector), label)
-			var guard_row := view.find_child("PrepSkillRow_guard", true, false) as Control
-			if guard_row != null and inspector_scroll != null:
-				inspector_scroll.ensure_control_visible(guard_row)
-				await process_frame
-				await process_frame
-			_assert_inside(view, "PrepSkillRow_flame", _scroll_rect(inspector), label)
-			_assert_inside(view, "PrepSkillRow_guard", _scroll_rect(inspector), label)
+			_assert_inside(view, "PrepSlot_weapon", _scroll_rect(detail), label)
+			_assert_inside(view, "PrepSlotIcon_weapon", _scroll_rect(detail), label)
 			if viewport == Vector2i(1024, 640):
 				var first_cell := view.find_child("SelectEntry_item_0", true, false) as Control
 				if first_cell != null:
@@ -370,6 +352,16 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 							_check(not _actions[0]["payload"].has("item_id"), "prep.equip still has legacy item_id")
 						await process_frame
 						_check(view.find_child("PrepEquipPickerPanel", true, false) == null, "Picker must close after the equip request: " + label)
+			view._select_tab("units")
+			await process_frame
+			await process_frame
+			var guard_row := view.find_child("PrepSkillRow_guard", true, false) as Control
+			if guard_row != null and detail_scroll != null:
+				detail_scroll.ensure_control_visible(guard_row)
+				await process_frame
+				await process_frame
+			_assert_inside(view, "PrepSkillRow_flame", _scroll_rect(detail), label)
+			_assert_inside(view, "PrepSkillRow_guard", _scroll_rect(detail), label)
 		"skilltree":
 			var graph := _assert_inside(view, "SkillGraph", bounds, label) as SrpgSkillGraph
 			if graph != null:

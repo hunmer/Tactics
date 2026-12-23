@@ -236,12 +236,22 @@ func _run() -> void:
 	_expect(skill_preview != null and skill_preview.get("icon") == SkillData.skill_icon(&"fireball"), "技能预测显示当前技能图标")
 	_expect(before == [player.hp, enemy.hp, player.mp], "预测不得改动战斗数值")
 	_expect_forecast_target_color(ui.srpg_hud.forecast, UIThemeScript.SRPG_BLOOD_RED)
+	var forecast_bar: SrpgCombatForecast = ui.srpg_hud.forecast
+	var loss := forecast_bar.find_child("ForecastHpRight", true, false) as SrpgForecastGauge
+	_expect(forecast_bar.find_child("ForecastSkillName", true, false).text == "技能  %s" % SkillData.get_skill(&"fireball").name, "预测显示所选技能")
+	_expect(forecast_bar.find_child("ForecastWeapon", true, false).text == "武器  %s" % forecast_bar.model.attacker.weapon, "预测显示攻击方武器")
+	_expect(loss.is_processing(), "预计损血段应持续闪烁")
+	var phase := loss._phase
+	await _settle()
+	_expect(loss._phase != phase, "闪烁随帧推进")
 	var ally := UnitScript.create_random_unit(&"ui_ally", "友方目标", &"player", 3, Vector2i(1, 2), swordsman)
 	ui._show_skill_preview(player, ally, &"haste")
+	_expect(not loss.is_processing(), "增益技能不闪烁")
 	_expect_forecast_target_color(ui.srpg_hud.forecast, UIThemeScript.SRPG_LEY_BLUE)
 	ui._show_skill_preview(player, enemy, &"fireball")
 	_expect_forecast_target_color(ui.srpg_hud.forecast, UIThemeScript.SRPG_BLOOD_RED)
 	ui.close_preview()
+	_expect(not loss.is_processing(), "关闭预测停止闪烁")
 	var long_loot: Array = []
 	for index in range(30):
 		long_loot.append({name = "战利品 %d · 用于检验长奖励列表的完整展示" % index, count = index + 1})

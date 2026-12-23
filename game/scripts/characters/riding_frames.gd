@@ -26,11 +26,15 @@ static func is_horse(mount: String) -> bool:
 	return mount.begins_with("horse") and LABELS.has(mount)
 
 
+static func uses_default_horse(unit: Dictionary) -> bool:
+	return unit.get("moveType", &"") == &"cavalry" or unit.get("classId", &"") == &"pegasusKnight"
+
+
 static func supports(unit: Dictionary) -> bool:
 	var actor := String(FreeCharacterSheet.character_for_unit(unit))
 	# 普通骑兵沿用职业默认角色的骑姿，其他单位仍需匹配角色身份或旧关卡姓名。
 	var registered := String(FreeCharacterSheet.character_entry(actor).get("name_cn", ""))
-	if unit.get("moveType", &"") != &"cavalry" and actor != String(unit.get("characterId", "")) and unit.get("assetId", "") != "char_" + actor:
+	if not uses_default_horse(unit) and actor != String(unit.get("characterId", "")) and unit.get("assetId", "") != "char_" + actor:
 		if registered.is_empty() or registered != String(unit.get("name", "")):
 			return false
 	if _actors.is_empty():

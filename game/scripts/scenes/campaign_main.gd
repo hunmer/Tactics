@@ -539,6 +539,9 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 				String(_srpg_state.selected_unit_id), String(_srpg_state.active_tab),
 				String(_srpg_state.selected_entry_id)
 			)
+			if _town != null and prep.active_tab == "wardrobe":
+				prep["leader_id"] = _town.hero.get("rosterId", "")
+				prep["require_flight"] = _town.requires_flight()
 			if _town_prep:
 				prep["town"] = true
 				prep["chapter"] = {"name": _town.chapter.name}
@@ -627,8 +630,8 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			_srpg_state.selected_entry_id = String(payload.get("entry_id", payload.get("item_id", "")))
 			_srpg_state.selected_unit_id = String(payload.get("unit_id", _srpg_state.selected_unit_id))
 			_refresh_srpg()
-		"prep.wardrobe":
-			_open_wardrobe(payload.unit_id)
+		"prep.apply_wardrobe":
+			_apply_wardrobe(payload.members)
 		"prep.appearance":
 			var result := CampaignFormatScript.call_dict(sess, "change_appearance", [
 				payload.unit_id, StringName(payload.job), payload.job_outfit])

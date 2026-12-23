@@ -8,7 +8,6 @@ const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
-const GaugeScript = preload("res://ui/srpg/srpg_forecast_gauge.gd")
 
 var model: Dictionary = {}
 var reduce_motion: bool = false
@@ -61,7 +60,7 @@ func show_forecast(value: Dictionary) -> void:
 	_update_portrait(_right_portrait, defender, "right")
 	_rebuild_wing(_left_wing, attacker, true, left_color)
 	_rebuild_wing(_right_wing, defender, false, right_color)
-	_rebuild_center(attacker, defender, left_color, right_color)
+	_update_center(attacker, defender, left_color, right_color)
 	call_deferred("_play_enter")
 
 
@@ -176,42 +175,23 @@ func _rebuild_skills(box: PixelVBox, unit: Dictionary, attacker: bool) -> void:
 		row.add_child(detail)
 
 
-func _rebuild_center(attacker: Dictionary, defender: Dictionary, left_color: Color, right_color: Color) -> void:
-	Ui.clear_children(_center)
-	if model.get("kind", "") == "skill":
-		var skill_title := Ui.label(str(model.get("skill_title", "")), ComponentThemeScript.SRPG_GOLD)
-		skill_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_center.add_child(skill_title)
-	var hp_row := Ui.hbox(ComponentThemeScript.SPACE_SM)
-	hp_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	_center.add_child(hp_row)
-	hp_row.add_child(Ui.label(str(attacker.get("hp", "—")), ComponentThemeScript.SRPG_FORECAST_HP))
-	hp_row.add_child(Ui.label("HP", ComponentThemeScript.SRPG_GOLD))
-	hp_row.add_child(Ui.label(str(defender.get("hp", "—")), ComponentThemeScript.SRPG_FORECAST_HP))
-	var stats := Ui.grid(3)
-	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_center.add_child(stats)
-	stats.add_child(Ui.label("必杀 %s%%" % str(attacker.get("crit", "—")), ComponentThemeScript.SRPG_CAPTION))
-	stats.add_child(Ui.label(str(model.get("advantage_text", "战斗预测")), ComponentThemeScript.SRPG_GOLD))
-	stats.add_child(Ui.label("必杀 %s%%" % str(defender.get("crit", "—")), ComponentThemeScript.SRPG_CAPTION))
-	stats.add_child(Ui.label("命中 %s%%" % str(attacker.get("hit", "—")), ComponentThemeScript.SRPG_TEXT))
-	stats.add_child(Ui.label("伤害 %s" % str(attacker.get("damage", "—")), ComponentThemeScript.SRPG_RED))
-	stats.add_child(Ui.label("命中 %s%%" % str(defender.get("hit", "—")), ComponentThemeScript.SRPG_TEXT))
-	var gauges := Ui.hbox(ComponentThemeScript.SPACE_MD)
-	_center.add_child(gauges)
-	var left_gauge: SrpgForecastGauge = GaugeScript.new()
-	left_gauge.name = "ForecastHpLeft"
-	left_gauge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	left_gauge.set_values(float(attacker.get("hp", 0)), float(attacker.get("remaining_hp", attacker.get("hp", 0))), float(attacker.get("max_hp", 1)), "left", left_color)
-	gauges.add_child(left_gauge)
-	var remaining := Ui.label("%s  ↔  %s" % [str(attacker.get("remaining_hp", attacker.get("hp", "—"))), str(defender.get("remaining_hp", defender.get("hp", "—")))], ComponentThemeScript.SRPG_TITLE)
-	gauges.add_child(remaining)
-	var right_gauge: SrpgForecastGauge = GaugeScript.new()
-	right_gauge.name = "ForecastHpRight"
-	right_gauge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right_gauge.set_values(float(defender.get("hp", 0)), float(defender.get("remaining_hp", defender.get("hp", 0))), float(defender.get("max_hp", 1)), "right", right_color)
-	gauges.add_child(right_gauge)
-	_center.add_child(Ui.label(str(model.get("counter_text", "反击数据由战斗系统提供")), ComponentThemeScript.SRPG_CAPTION))
+func _update_center(attacker: Dictionary, defender: Dictionary, left_color: Color, right_color: Color) -> void:
+	_center.get_node("%ForecastSkillName").text = "技能  %s" % model.get("skill_title", "普通攻击")
+	_center.get_node("%ForecastWeapon").text = "武器  %s" % attacker.get("weapon", "—")
+	_center.get_node("%LeftCrit").text = "必杀 %s%%" % attacker.get("crit", "—")
+	_center.get_node("%RightCrit").text = "必杀 %s%%" % defender.get("crit", "—")
+	_center.get_node("%Advantage").text = str(model.get("advantage_text", "战斗预测"))
+	_center.get_node("%LeftHit").text = "命中 %s%%" % attacker.get("hit", "—")
+	_center.get_node("%RightHit").text = "命中 %s%%" % defender.get("hit", "—")
+	_center.get_node("%Damage").text = "伤害 %s" % attacker.get("damage", "—")
+	var left_gauge: SrpgForecastGauge = _center.get_node("%ForecastHpLeft")
+	var right_gauge: SrpgForecastGauge = _center.get_node("%ForecastHpRight")
+	var left_hp = attacker.get("remaining_hp", attacker.get("hp", 0))
+	var right_hp = defender.get("remaining_hp", defender.get("hp", 0))
+	left_gauge.set_values(float(attacker.get("hp", 0)), float(left_hp), float(attacker.get("max_hp", 1)), "left", left_color, reduce_motion)
+	right_gauge.set_values(float(defender.get("hp", 0)), float(right_hp), float(defender.get("max_hp", 1)), "right", right_color, reduce_motion)
+	_center.get_node("%Remaining").text = "%s  ↔  %s" % [left_hp, right_hp]
+	_center.get_node("%Counter").text = str(model.get("counter_text", "反击数据由战斗系统提供"))
 
 
 func _exit_tree() -> void:

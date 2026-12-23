@@ -314,6 +314,15 @@ func set_sidebar_visible(visible: bool) -> void:
 		sidebar.visible = visible
 
 
+func open_action_history() -> void:
+	var tabs: TabContainer = get_sidebar().get_node("%InfoTabs")
+	tabs.current_tab = tabs.get_tab_idx_from_control(tabs.get_node("记录Scroll"))
+	set_sidebar_visible(true)
+	var latest := _hud.history_list.get_node_or_null("RewindLatest") as Button
+	if latest != null and not latest.disabled:
+		latest.grab_focus()
+
+
 func toggle_sidebar() -> void:
 	set_sidebar_visible(not is_sidebar_visible())
 

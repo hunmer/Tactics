@@ -4,7 +4,7 @@
 ## 用真实 CampaignSession（临时目录 user://srpg_ui_integration_tmp）替换同名 autoload，
 ## 从默认入口 Campaign.tscn（srpg_ui 默认 true）出发，**按真实新路径按钮的 payload** 驱动：
 ## ①无档标题 → 新建档案 → 战略地图（真实 6 关 / 解锁状态 / 胜利条件 / 战场简报）
-## ②整备：真实名册 / 背包网格 + 选中条目 / 右栏装备槽弹层「装备」payload(entry_id) 真实落盘 / 「卸下」
+## ②整备：真实名册 / 背包网格 + 选中条目 / 背包装备槽弹层「装备」payload(entry_id) 真实落盘 / 「卸下」
 ## ③整备 → 商店（兼容旧屏）→ ESC 回整备；技能树占位不消费资源
 ## ④整备出击 → 直接出征（battle_requested + 真实出征快照，不经战前简报）→ B2 战场
 ## ⑤战场：全幅 HUD 模型 / 侧栏默认隐藏 / 相机不预留 / 头像真实立绘 / 预测条权威序列 /
@@ -342,28 +342,21 @@ func _test_campaign_to_battle(session: Node) -> void:
 	if prep_view != null and not units.is_empty():
 		var first_id := String(units[0].id)
 		var roster_preview := prep_view.find_child("PrepRosterPreview_" + first_id, true, false)
-		var roster_sprite := roster_preview.get_node_or_null("IdleSprite") as AnimatedSprite2D if roster_preview != null else null
+		_expect(roster_preview is TextureRect and roster_preview.texture != null and roster_preview.texture.get_width() == 128,
+			"名册应显示角色表情缩略图")
 		var deploy_preview := prep_view.find_child("PrepDeployPreview_" + first_id, true, false)
 		var deploy_sprite := deploy_preview.get_node_or_null("IdleSprite") as AnimatedSprite2D if deploy_preview != null else null
 		var expected := FreeCharacterSheet.front_idle_frames(StringName(units[0].get("character_id", "")))
-		var sprites := [roster_sprite, deploy_sprite]
-		for sprite: AnimatedSprite2D in sprites:
-			_expect(sprite != null and sprite.sprite_frames == expected and sprite.animation == &"idle"
-				and sprite.is_playing() and not sprite.flip_h and expected.get_animation_loop(&"idle"),
-				"名册和出击位应循环播放同一角色的正面待机")
-		if roster_sprite != null and deploy_sprite != null:
-			var initial_frame := roster_sprite.frame
-			await create_timer(0.25).timeout
-			_expect(roster_sprite.frame != initial_frame and deploy_sprite.frame == roster_sprite.frame,
-				"名册和出击位的待机帧应持续推进")
-		var toggle := prep_view.find_child("ToggleOutfit", true, false) as Button
+		_expect(deploy_sprite != null and deploy_sprite.sprite_frames == expected and deploy_sprite.is_playing()
+			and expected.get_animation_loop(&"idle"), "编队页保留正面待机动画")
+		prep_view._select_tab("units")
 		var jobs := prep_view.find_child("JobList", true, false) as OptionButton
-		_expect(toggle != null and jobs != null and jobs.item_count == 5, "整备必须提供五个进化方向和换装")
+		_expect(jobs != null and jobs.item_count == 5, "单位页提供五个转职方向")
 		if jobs != null:
 			for index in jobs.item_count:
 				_expect(jobs.is_item_disabled(index), "新角色未练习武器时不可转职")
-		var tree_button := prep_view.find_child("PromotionTree", true, false) as Button
-		tree_button.pressed.emit()
+		prep_view._select_tab("promotions")
+		_expect(prep_view.find_child("JobList", true, false) == null, "转职下拉框仅在单位页显示")
 		await process_frame
 		await process_frame
 		var branches := prep_view.find_child("PromotionBranches", true, false) as VBoxContainer
@@ -375,38 +368,43 @@ func _test_campaign_to_battle(session: Node) -> void:
 		var locked_promotion := prep_view.find_child("ConfirmPromotion", true, false) as Button
 		_expect(locked_promotion.disabled and locked_promotion.text.contains("30"), "锁定分支展示熟练度缺口")
 		_expect(prep_view.find_child("PromotionStats", true, false).get_child_count() == 10, "允许提前比较十项能力")
-		var tree_panel := prep_view.find_child("PromotionPickerPanel", true, false) as Control
+		var tree_panel := prep_view.find_child("PromotionTree", true, false) as Control
 		_expect(tree_panel.get_global_rect().encloses(locked_promotion.get_global_rect()) and tree_panel.get_global_rect().encloses(advanced.get_global_rect()), "进化树节点和确认按钮在面板内")
 		locked_promotion.pressed.emit()
 		_expect(session.get_profile().roster[0].classId == roster[0].classId, "锁定分支不可转职")
-		prep_view.find_child("PromotionClose", true, false).pressed.emit()
+		prep_view._select_tab("units")
 		await process_frame
 		session.get("_state").roster[0].weaponMastery = {&"sword": 30, &"bow": 30}
-		if toggle != null:
-			toggle.pressed.emit()
-			var dialog = campaign._modal_layer.get_node("Wardrobe")
+		prep_view._select_tab("wardrobe")
+		var dialog = prep_view.find_child("Wardrobe", true, false)
+		_expect(dialog != null and not dialog.visible and dialog.outfits.is_visible_in_tree(), "换装控件直接显示在页签中")
+		if dialog != null:
 			_expect(dialog.outfits.item_count == FreeCharacterSheet.Outfits.JOBS.size() + 1, "换装应列出原装和可用套装")
 			for i in dialog.outfits.item_count:
 				if dialog.outfits.get_item_metadata(i) == roster[0].classId:
 					dialog.outfits.item_selected.emit(i)
 			dialog._select_mount(dialog.mounts.item_count - 1)
-			dialog.get_ok_button().pressed.emit()
+			if units.size() > 1:
+				prep_view._select_unit(units[1].id)
+				prep_view._select_unit(first_id)
+				dialog = prep_view.find_child("Wardrobe", true, false)
+				_expect(dialog.mounts.selected == dialog.mounts.item_count - 1, "切换名册保留未应用的坐骑")
+			prep_view.find_child("ApplyWardrobe", true, false).pressed.emit()
 			await process_frame
 			await process_frame
 			var changed: Dictionary = session.get_profile().roster[0]
 			_expect(changed.get("jobOutfit", false) and changed.classId == roster[0].classId, "职业皮不改变职业")
-			var updated := prep_view.find_child("PrepRosterPreview_" + first_id, true, false)
-			var idle := updated.get_node("IdleSprite") as AnimatedSprite2D
-			var riding := preload("res://scripts/characters/riding_frames.gd")
-			_expect(changed.get("mountId") == "wyvern08" and idle.sprite_frames.get_frame_texture(&"idle", 0) == riding.frame(FreeCharacterSheet.look_for_unit(changed), 2, 1, 0, "wyvern08") and idle.sprite_frames != expected, "换装后立即刷新名册坐骑和服装")
-			prep_view.find_child("PromotionTree", true, false).pressed.emit()
+			var updated = prep_view.find_child("Wardrobe", true, false)
+			_expect(changed.get("mountId") == "wyvern08" and updated.mounts.selected == updated.mounts.item_count - 1, "换装页应刷新坐骑")
+			prep_view._select_tab("promotions")
 			await process_frame
 			var promote := prep_view.find_child("ConfirmPromotion", true, false) as Button
 			_expect(not promote.disabled and promote.text.contains("剑圣"), "满熟练度默认聚焦高级兵种")
 			promote.pressed.emit()
 			await process_frame
 			await process_frame
-			_expect(session.get_profile().roster[0].classId == &"swordmaster" and prep_view.find_child("PromotionPickerPanel", true, false) == null, "从进化树晋升并关闭面板")
+			_expect(session.get_profile().roster[0].classId == &"swordmaster", "从进化树晋升")
+			prep_view._select_tab("units")
 			for target in [&"archer", &"swordsman", &"recruitKnight"]:
 				jobs = prep_view.find_child("JobList", true, false) as OptionButton
 				for i in jobs.item_count:
@@ -422,10 +420,10 @@ func _test_campaign_to_battle(session: Node) -> void:
 				await process_frame
 				changed = session.get_profile().roster[0]
 				_expect(changed.classId == target and changed.jobOutfit, "转职后职业皮应跟随新职业")
-			(prep_view.find_child("ToggleOutfit", true, false) as Button).pressed.emit()
-			dialog = campaign._modal_layer.get_node("Wardrobe")
+			prep_view._select_tab("wardrobe")
+			dialog = prep_view.find_child("Wardrobe", true, false)
 			dialog.outfits.item_selected.emit(0)
-			dialog.get_ok_button().pressed.emit()
+			prep_view.find_child("ApplyWardrobe", true, false).pressed.emit()
 			await process_frame
 			await process_frame
 	var tab_inventory: Button = _button_by_text(prep_view, "背包") if prep_view != null else null
@@ -434,8 +432,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 		return
 	tab_inventory.pressed.emit()
 	var tab_body: Control = prep_view.get("_tab_content")
-	var inspector: Control = prep_view.get("_inspector")
-	_expect(prep_view.modulate.a == 1.0 and tab_body.modulate.a == 0.0 and inspector.modulate.a == 1.0,
+	_expect(prep_view.modulate.a == 1.0 and tab_body.modulate.a == 0.0,
 		"切换页签应只渐显中栏内容")
 	if units.size() > 1:
 		var second_id := String(units[1].get("id", ""))
@@ -445,15 +442,15 @@ func _test_campaign_to_battle(session: Node) -> void:
 			second_unit.click_sfx_enabled = false
 			second_unit.pressed.emit()
 			_expect(String(_srpg_state(campaign).get("selected_unit_id", "")) == second_id, "点击名册后应切换角色")
-			_expect(prep_view.modulate.a == 1.0 and tab_body.modulate.a == 0.0 and inspector.modulate.a == 0.0,
-				"切换角色应只渐显中栏内容及右栏角色详情")
+			_expect(prep_view.modulate.a == 1.0 and tab_body.modulate.a == 0.0,
+				"切换角色应只渐显中栏内容")
 			var first_unit := prep_view.find_child("PrepUnit_%s" % String(units[0].get("id", "")), true, false) as PixelButton
 			_expect(first_unit != null, "整备应能切回首位单位")
 			if first_unit != null:
 				campaign._srpg.transition_enabled = false
 				first_unit.click_sfx_enabled = false
 				first_unit.pressed.emit()
-				_expect(prep_view.modulate.a == 1.0 and tab_body.modulate.a == 1.0 and inspector.modulate.a == 1.0,
+				_expect(prep_view.modulate.a == 1.0 and tab_body.modulate.a == 1.0,
 					"关闭过渡时应直接显示新角色内容")
 				campaign._srpg.transition_enabled = true
 	await process_frame
@@ -487,7 +484,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 	var entry_id := String(entry.get("id", ""))
 	var slot_id := String(entry.get("slot", ""))
 	var slot_btn: Button = prep_view.find_child("PrepSlot_%s" % slot_id, true, false) as Button
-	_expect(slot_btn != null and not slot_btn.disabled, "右栏应有 %s 槽位按钮 PrepSlot_%s" % [slot_id, slot_id])
+	_expect(slot_btn != null and not slot_btn.disabled, "背包应有 %s 槽位按钮 PrepSlot_%s" % [slot_id, slot_id])
 	if slot_btn == null:
 		return
 	slot_btn.pressed.emit()
@@ -800,6 +797,9 @@ func _test_campaign_to_battle(session: Node) -> void:
 	_expect(int(battle.get("mode")) == 0, "待机后应回到空闲态")
 	_expect(String(String(battle.get("battle_ui").phase_label.text)).contains("我方行动"), "旧 phase_label 别名仍可用")
 	battle.call("_hud_undo")
+	_expect(ui.is_intel_modal_open() and player.hasActed and battle._action_history.rewinds_remaining == 3,
+		"打开回溯菜单不改变行动状态或消耗次数")
+	ui._hud.history_list.get_node("RewindLatest").pressed.emit()
 	_expect(not bool(player.get(&"hasActed", false)) and int(battle.get("_action_history").rewinds_remaining) == 2,
 		"战场 HUD 悔棋应恢复行动并从真实次数扣减")
 	# 放弃出征：幂等结算 → 回冒险结算屏（真实 Campaign.tscn 重进）。

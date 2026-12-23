@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="6_uccsf"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="7_rpw1e"]
 
+[ext_resource type="Script" path="res://ui/srpg/srpg_forecast_gauge.gd" id="8_gauge"]
+
 [node name="ForecastLayout" type="Control"]
 layout_mode = 3
 anchors_preset = -1
@@ -127,6 +129,109 @@ size_flags_vertical = 4
 theme_override_constants/separation = 4
 script = ExtResource("7_rpw1e")
 gap = 4
+
+[node name="ForecastSkillName" type="Label" parent="ForecastContent/HBoxContainer/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "技能  俯冲突击"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="ForecastWeapon" type="Label" parent="ForecastContent/HBoxContainer/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgForecastHp"
+text = "武器  铁枪"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="ForecastStats" type="GridContainer" parent="ForecastContent/HBoxContainer/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3
+size_flags_horizontal = 4
+
+[node name="LeftCrit" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "必杀 0%"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Advantage" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "伤害 ~9"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="RightCrit" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "必杀 0%"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="LeftHit" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "命中 100%"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Damage" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgRed"
+text = "伤害 9"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="RightHit" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "命中 87%"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="ForecastGauges" type="HBoxContainer" parent="ForecastContent/HBoxContainer/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ForecastHpLeft" type="Control" parent="ForecastContent/HBoxContainer/Center/ForecastGauges"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("8_gauge")
+
+[node name="Remaining" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastGauges"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgTitle"
+text = "21  ↔  13"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="ForecastHpRight" type="Control" parent="ForecastContent/HBoxContainer/Center/ForecastGauges"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("8_gauge")
+
+[node name="Counter" type="Label" parent="ForecastContent/HBoxContainer/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "技能预测 · MP 5"
+horizontal_alignment = 1
+mouse_filter = 2
 
 [node name="RightWing" type="VBoxContainer" parent="ForecastContent/HBoxContainer"]
 unique_name_in_owner = true

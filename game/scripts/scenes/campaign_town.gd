@@ -61,7 +61,7 @@ var _highest_roof := 0
 var nearby := {}
 var _facilities: Array[Dictionary] = []
 var _hint: Label
-var _tracker: PanelContainer
+var _tracker: SrpgFrame
 var _cinematic := false
 var _letterbox: Control
 var _bars_tween: Tween
@@ -174,6 +174,8 @@ func _ready() -> void:
 		_setup_shortcuts()
 		_tracker = preload("res://ui/layouts/town_tracker.tscn").instantiate()
 		add_child(_tracker)
+		var margin := _tracker.get_node("Margin") as MarginContainer
+		margin.minimum_size_changed.connect(func(): _tracker.size.y = margin.get_combined_minimum_size().y)
 		get_node("/root/CampaignSession").changed.connect(_refresh_tracker)
 		_refresh_tracker("loaded")
 
@@ -219,7 +221,7 @@ func _refresh_tracker(reason: String) -> void:
 	_tracker.get_node("%Title").text = "◆ " + quest.title
 	_tracker.get_node("%Goal").text = quest.goal
 	_tracker.get_node("%Progress").text = Sidequests.progress(id, context.records[id], true)
-	_tracker.size.y = 0
+	_tracker.size.y = _tracker.get_node("Margin").get_combined_minimum_size().y
 
 
 func _setup_environment_controls() -> void:

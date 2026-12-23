@@ -1,5 +1,7 @@
 extends ConfirmationDialog
 
+signal member_selected(unit_id: String)
+
 const Riding = preload("res://scripts/characters/riding_frames.gd")
 const PARTY_LIMIT := CampaignRoster.TOWN_PARTY_LIMIT
 var members: Array = []
@@ -32,10 +34,33 @@ func open(roster: Array, selected_id: String, current_leader: String, apply: Cal
 	title = "换装、坐骑与队列"
 	ok_button_text = "应用"
 	cancel_button_text = "取消"
+	if not _setup(roster, selected_id, current_leader):
+		return
+	confirmed.connect(func(): apply.call(members))
+	visibility_changed.connect(func():
+		if not visible:
+			queue_free())
+	popup_centered()
+
+
+## 备战页复用同一套换装控件和队列规则，角色由左侧名册选择。
+func open_inline(parent: Control, roster: Array, selected_id: String, current_leader: String, apply: Callable) -> void:
+	name = "Wardrobe"
+	_body.reparent(parent, false)
+	roles.hide()
+	if not _setup(roster, selected_id, current_leader):
+		_body.queue_free()
+		return
+	var save := _body.get_node("%ApplyWardrobe") as Button
+	save.show()
+	save.pressed.connect(func(): apply.call(members))
+
+
+func _setup(roster: Array, selected_id: String, current_leader: String) -> bool:
 	members = roster.filter(func(u): return not u.get("isDead", false)).duplicate(true)
 	if members.is_empty():
 		queue_free()
-		return
+		return false
 	var head := members.find_custom(func(u): return u.get("townLeader", false))
 	if head < 0:
 		head = maxi(0, members.find_custom(func(u): return String(u.id) == current_leader))
@@ -82,12 +107,8 @@ func open(roster: Array, selected_id: String, current_leader: String, apply: Cal
 		members[roles.selected].townLeader = true
 		members[roles.selected].townFollow = true
 		_refresh())
-	confirmed.connect(func(): apply.call(members))
-	visibility_changed.connect(func():
-		if not visible:
-			queue_free())
 	_select_role(roles.selected)
-	popup_centered()
+	return true
 
 
 func _select_role(index: int) -> void:
@@ -209,6 +230,9 @@ func _show_order() -> void:
 
 
 func _pick_follower(i: int) -> void:
+	if not roles.visible:
+		member_selected.emit(_followers[i].id)
+		return
 	var index := members.find(_followers[i])
 	roles.select(index)
 	_select_role(index)

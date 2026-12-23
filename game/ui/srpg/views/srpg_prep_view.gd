@@ -1,4 +1,4 @@
-## srpg_prep_view.gd — 出征名册、三页签与角色检查器；背包网格 + 右栏装备/技能，装备替换走弹层；仅发出请求
+## 出击名册与整备页签，装备替换走弹层。
 extends SrpgView
 
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
@@ -26,7 +26,7 @@ var _deployment: Label
 var _roster: PixelVBox
 var _tabs: HFlowContainer
 var _tab_content: PixelVBox
-var _inspector: PixelVBox
+var _faces: Dictionary = {}
 var _back: SrpgButton
 var _launch: SrpgButton
 var _item_detail: PanelContainer
@@ -51,12 +51,10 @@ func _init() -> void:
 	for button: SrpgButton in _tabs.get_children():
 		button.pressed.connect(_select_tab.bind(str(button.name)))
 	_tab_content = layout.get_node("%TabContent")
-	_inspector = layout.get_node("%Inspector")
 	_item_detail = layout.get_node("%ItemDetail")
 	var skilltree := layout.get_node("%SkillTreeButton") as Button
 	var shop := layout.get_node("%ShopButton") as Button
 	var roster_frame := layout.get_node("%PrepRoster") as Control
-	var inspector_frame := layout.get_node("%PrepInspector") as Control
 	var content := roster_frame.get_parent() as HBoxContainer
 	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled"]:
 		var plaque := _launch.theme.get_stylebox(state, _launch.skin).duplicate() as StyleBoxTexture
@@ -69,7 +67,6 @@ func _init() -> void:
 	}))
 	content.resized.connect(func() -> void:
 		roster_frame.custom_minimum_size.x = clampf(content.size.x * 0.214, 208.0, 265.0)
-		inspector_frame.custom_minimum_size.x = clampf(content.size.x * 0.276, 244.0, 340.0)
 	)
 	_back.pressed.connect(func() -> void: emit_action("prep.back"))
 	skilltree.pressed.connect(func() -> void: emit_action("prep.skilltree", {"unit_id": str(model.get("selected_unit_id", ""))}))
@@ -85,6 +82,14 @@ func animate_in() -> void:
 func refresh_content(value: Dictionary, reduced: bool) -> void:
 	var unit_changed := str(value.get("selected_unit_id", "")) != str(model.get("selected_unit_id", ""))
 	var tab_changed := str(value.get("active_tab", "units")) != str(model.get("active_tab", "units"))
+	if tab_changed or unit_changed:
+		_tab_content.get_parent().scroll_vertical = 0
+	# 换装一次应用全队，切换名册时保留尚未提交的服装、坐骑和队列。
+	if unit_changed and not tab_changed and value.get("active_tab") == "wardrobe":
+		var wardrobe := _tab_content.get_node_or_null("Wardrobe")
+		if wardrobe != null:
+			value = value.duplicate()
+			value["wardrobe_roster"] = wardrobe.members
 	set_model(value)
 	reduce_motion = reduced
 	if reduce_motion or unit_changed or tab_changed:
@@ -95,16 +100,12 @@ func refresh_content(value: Dictionary, reduced: bool) -> void:
 	_content_transition = create_tween().set_parallel()
 	_tab_content.modulate.a = 0.0
 	_content_transition.tween_property(_tab_content, "modulate:a", 1.0, ComponentThemeScript.SRPG_TRANSITION_SECONDS)
-	if unit_changed:
-		_inspector.modulate.a = 0.0
-		_content_transition.tween_property(_inspector, "modulate:a", 1.0, ComponentThemeScript.SRPG_TRANSITION_SECONDS)
 
 
 func _finish_content_transition() -> void:
 	if _content_transition != null and _content_transition.is_valid():
 		_content_transition.kill()
 	_tab_content.modulate.a = 1.0
-	_inspector.modulate.a = 1.0
 
 
 func _rebuild() -> void:
@@ -115,10 +116,8 @@ func _rebuild() -> void:
 	_back.text = "返回营地" if model.get("town", false) else "返回沙盘"
 	_launch.visible = not model.get("town", false)
 	_launch.disabled = not bool(model.get("can_launch", false))
-	var selected := _selected_unit()
 	_rebuild_roster()
 	_rebuild_tabs()
-	_rebuild_inspector(selected)
 	_deployment.text = "出征 %d / %d" % [model.get("deployed_count", 0), model.get("deployment_limit", 0)]
 
 
@@ -166,20 +165,17 @@ func _rebuild_roster() -> void:
 		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		row.offset_left = 10
 		row.offset_right = -8
-		var deployed := bool(unit.get("deployed", false))
-		var tint := UIThemeScript.SRPG_DARK_GOLD if deployed else Color(UIThemeScript.SRPG_PARCHMENT, 0.45)
-		var ring := Ui.icon("ring_04.png", UIThemeScript.SRPG_BONE if selected else tint, 46)
-		ring.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(ring)
-		var head := Ui.unit_preview(unit)
+		var head := TextureRect.new()
 		head.name = "PrepRosterPreview_%s" % unit_id
-		ring.add_child(head)
-		head.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		head.offset_left = 3
-		head.offset_top = 3
-		head.offset_right = -3
-		head.offset_bottom = -3
-		head.show_behind_parent = true
+		head.texture = _roster_face(unit)
+		head.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		head.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		head.custom_minimum_size = Vector2(50, 50)
+		head.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if not unit.get("deployed", false):
+			head.self_modulate = Color(1, 1, 1, 0.55)
+		row.add_child(head)
 		var labels := Ui.vbox(2)
 		labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		labels.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -192,6 +188,23 @@ func _rebuild_roster() -> void:
 		var profession := Ui.label("Lv.%s · %s" % [unit.get("level", "—"), unit.get("class_name", "—")], ComponentThemeScript.SRPG_CAPTION)
 		profession.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		labels.add_child(profession)
+
+
+func _roster_face(unit: Dictionary) -> Texture2D:
+	var entry := FreeCharacterSheet.character_entry(unit.get("character_id", ""))
+	var path := str(entry.get("expressions", ""))
+	if not path.is_empty():
+		if not _faces.has(path):
+			var sheet := FreeCharacterSheet.Resolver.load_texture(path)
+			if sheet != null and sheet.get_width() * 3 == sheet.get_height() * 4:
+				var side := sheet.get_width() / 4
+				var image := sheet.get_image().get_region(Rect2i(0, 0, side, side))
+				image.resize(128, 128, Image.INTERPOLATE_LANCZOS)
+				_faces[path] = ImageTexture.create_from_image(image)
+		if _faces.has(path):
+			return _faces[path]
+	var fallback := Assets.portrait(str(unit.get("portrait", unit.id)))
+	return fallback if fallback != null else Assets.ui_texture("icon_helmet.png")
 
 
 func _select_unit(unit_id: String) -> void:
@@ -231,10 +244,18 @@ func _rebuild_tabs() -> void:
 	match active:
 		"inventory":
 			_rebuild_inventory(unit)
+			_add_equipment_section(unit)
 		"deploy":
 			_rebuild_deploy()
+		"wardrobe":
+			_rebuild_wardrobe(unit)
+		"promotions":
+			_rebuild_promotions(unit)
 		_:
+			if unit.has("class_id"):
+				_add_job_change(unit)
 			_rebuild_stats(unit)
+			_add_skill_section(unit)
 
 
 func _rebuild_stats(unit: Dictionary) -> void:
@@ -395,8 +416,8 @@ func _rebuild_deploy() -> void:
 		_tab_content.add_child(Ui.label(notice, ComponentThemeScript.SRPG_CAPTION, true))
 
 
-func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary, columns: int = 3) -> void:
-	var grid := Ui.grid(columns)
+func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary) -> void:
+	var grid := Ui.grid(3)
 	grid.h_gap = 6
 	grid.v_gap = 6
 	parent.add_child(grid)
@@ -411,69 +432,25 @@ func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary, c
 		var caption := Ui.label(str(STAT_LABELS.get(str(key).to_lower(), key)), ComponentThemeScript.SRPG_CAPTION, true)
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		values.add_child(caption)
-		if columns == 2:
-			values.add_child(Ui.label(str(int(stats[key]) + bonus), ComponentThemeScript.SRPG_GOLD if bonus else ComponentThemeScript.SRPG_TEXT))
-		else:
-			values.add_child(Ui.label(str(stats[key])))
-			if bonus:
-				values.add_child(Ui.label("%+d" % bonus, ComponentThemeScript.SRPG_GREEN if bonus > 0 else ComponentThemeScript.SRPG_RED))
+		values.add_child(Ui.label(str(stats[key])))
+		if bonus:
+			values.add_child(Ui.label("%+d" % bonus, ComponentThemeScript.SRPG_GREEN if bonus > 0 else ComponentThemeScript.SRPG_RED))
 
 
-func _rebuild_inspector(unit: Dictionary) -> void:
-	Ui.clear_children(_inspector)
-	if unit.is_empty():
-		_inspector.add_child(Ui.placeholder("选择单位查看详情"))
+func _rebuild_wardrobe(unit: Dictionary) -> void:
+	var roster: Array = model.get("wardrobe_roster", [])
+	if roster.is_empty():
+		_tab_content.add_child(Ui.placeholder("暂无可换装角色"))
 		return
-	var portrait_value := str(unit.get("portrait", unit.get("id", "")))
-	var portrait_card := Ui.info_card(Color(UIThemeScript.SRPG_DARK_GOLD, 0.22))
-	portrait_card.custom_minimum_size.y = 220
-	_inspector.add_child(portrait_card)
-	var ornament := Ui.icon("frame_02.png", UIThemeScript.SRPG_DARK_GOLD, 0)
-	var frame_fit := AspectRatioContainer.new()
-	frame_fit.ratio = ornament.texture.get_width() / float(ornament.texture.get_height())
-	portrait_card.add_child(frame_fit)
-	var portrait_content := Control.new()
-	frame_fit.add_child(portrait_content)
-	var portrait_window := Control.new()
-	portrait_window.name = "PrepInspectorPortraitWindow"
-	portrait_window.clip_contents = true
-	portrait_content.add_child(Ui.full_rect(portrait_window))
-	portrait_window.anchor_left = 0.08
-	portrait_window.anchor_top = 0.08
-	portrait_window.anchor_right = 0.92
-	portrait_window.anchor_bottom = 0.92
-	var circle := Ui.icon("magic_circle_04.png", Color(UIThemeScript.SRPG_DARK_GOLD, 0.22), 0)
-	portrait_window.add_child(Ui.full_rect(circle))
-	var portrait := Ui.portrait(portrait_value, true, "right")
-	portrait.name = "PrepInspectorPortrait"
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	if portrait.texture == null:
-		portrait.texture = Assets.ui_texture("icon_helmet.png")
-		portrait.self_modulate = Color(UIThemeScript.SRPG_PARCHMENT, 0.48)
-	portrait_window.add_child(Ui.full_rect(portrait))
-	ornament.name = "PrepInspectorPortraitFrame"
-	portrait_content.add_child(Ui.full_rect(ornament))
-	var unit_name := Ui.label(str(unit.get("name", "未命名")), ComponentThemeScript.SRPG_TITLE, true)
-	unit_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_inspector.add_child(unit_name)
-	var profession := Ui.label("%s · Lv.%s" % [str(unit.get("class_name", "—")), str(unit.get("level", "—"))], ComponentThemeScript.SRPG_GOLD, true)
-	profession.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_inspector.add_child(profession)
-	if unit.has("class_id"):
-		_add_wardrobe(unit)
-	_inspector.add_child(Ui.divider("divider_08.png"))
-	_add_meter("HP 生命", unit.get("hp", 0), unit.get("max_hp", 0), ComponentThemeScript.SRPG_HP_BAR)
-	_add_meter("MP 法力", unit.get("mp", 0), unit.get("max_mp", 0), ComponentThemeScript.SRPG_MP_BAR)
-	var stats: Variant = unit.get("stats", {})
-	if stats is Dictionary and not stats.is_empty():
-		_add_stat_grid(_inspector, stats, unit.get("stat_bonuses", {}), 2)
-	_inspector.add_child(Ui.divider("divider_08.png"))
-	_add_equipment_section(unit)
-	_inspector.add_child(Ui.divider("divider_08.png"))
-	_add_skill_section(unit)
+	var wardrobe := preload("res://ui/srpg/wardrobe_dialog.gd").new()
+	wardrobe.require_flight = model.get("require_flight", false)
+	wardrobe.member_selected.connect(_select_unit)
+	_tab_content.add_child(wardrobe)
+	wardrobe.open_inline(_tab_content, roster, unit.id, model.get("leader_id", ""), func(members: Array):
+		emit_action("prep.apply_wardrobe", {"members": members}))
 
 
-func _add_wardrobe(unit: Dictionary) -> void:
+func _add_job_change(unit: Dictionary) -> void:
 	var options: Array = unit.get("promotions", [])
 	var progress: Dictionary = unit.get("weapon_mastery", {})
 	var scores := PackedStringArray()
@@ -481,9 +458,9 @@ func _add_wardrobe(unit: Dictionary) -> void:
 		if progress.get(kind, 0) > 0 or (not options.is_empty() and options[0].kind == kind):
 			scores.append("%s %d" % [WeaponData.TYPE_NAMES[kind], progress.get(kind, 0)])
 	if not scores.is_empty():
-		_inspector.add_child(Ui.label("武器熟练度 · " + "  ".join(scores), ComponentThemeScript.SRPG_CAPTION, true))
+		_tab_content.add_child(Ui.label("武器熟练度 · " + "  ".join(scores), ComponentThemeScript.SRPG_CAPTION, true))
 	var row := Ui.hbox(6)
-	_inspector.add_child(row)
+	_tab_content.add_child(row)
 	var jobs := OptionButton.new()
 	jobs.name = "JobList"
 	jobs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -508,27 +485,11 @@ func _add_wardrobe(unit: Dictionary) -> void:
 	change.pressed.connect(func() -> void:
 		if jobs.selected >= 0 and options[jobs.selected].available:
 			emit_action("prep.appearance", {"unit_id": unit.id, "job": jobs.get_item_metadata(jobs.selected), "job_outfit": dressed}))
-	var clothes := Ui.hbox(6)
-	_inspector.add_child(clothes)
-	clothes.add_child(Ui.unit_preview(unit, Vector2(64, 64)))
-	var outfit := Ui.button("换装", "", ComponentThemeScript.SRPG_TAB)
-	outfit.name = "ToggleOutfit"
-	outfit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	clothes.add_child(outfit)
-	var tree := Ui.button("进化树", "icon_crown.png", ComponentThemeScript.SRPG_TAB)
-	tree.name = "PromotionTree"
-	tree.disabled = options.is_empty()
-	tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tree.pressed.connect(func() -> void: _open_promotions(unit, tree))
-	clothes.add_child(tree)
-	outfit.pressed.connect(func() -> void:
-		emit_action("prep.wardrobe", {"unit_id": unit.id}))
 
 
-## 右栏装备区：四槽一行横向图标，点击打开替换弹层。
 func _add_equipment_section(unit: Dictionary) -> void:
 	var header := Ui.hbox(8)
-	_inspector.add_child(header)
+	_tab_content.add_child(header)
 	header.add_child(Ui.icon("icon_swords.png"))
 	var title := Ui.label("装备", ComponentThemeScript.SRPG_GOLD)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -536,10 +497,10 @@ func _add_equipment_section(unit: Dictionary) -> void:
 	header.add_child(Ui.label("点击替换", ComponentThemeScript.SRPG_CAPTION))
 	var equipment: Variant = unit.get("equipment", {})
 	if not equipment is Dictionary or equipment.is_empty():
-		_inspector.add_child(Ui.placeholder("装备数据未接入"))
+		_tab_content.add_child(Ui.placeholder("装备数据未接入"))
 		return
-	var row := Ui.grid(2)
-	_inspector.add_child(row)
+	var row := Ui.grid(4)
+	_tab_content.add_child(row)
 	for slot: String in _equipment_slots(equipment):
 		var entry: Variant = equipment.get(slot, {})
 		if not entry is Dictionary:
@@ -594,10 +555,10 @@ func _make_slot_stack(slot: String, entry: Dictionary, unit: Dictionary) -> Cont
 	return stack
 
 
-## 右栏技能区：左图标右信息的只读列表。
+## 单位页技能区：左图标右信息的只读列表。
 func _add_skill_section(unit: Dictionary) -> void:
 	var header := Ui.hbox(8)
-	_inspector.add_child(header)
+	_tab_content.add_child(header)
 	header.add_child(Ui.icon("icon_flame.png"))
 	var title := Ui.label("技能", ComponentThemeScript.SRPG_GOLD)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -605,14 +566,14 @@ func _add_skill_section(unit: Dictionary) -> void:
 	var skills: Variant = unit.get("skills", [])
 	if not skills is Array or skills.is_empty():
 		header.add_child(Ui.label("0 项", ComponentThemeScript.SRPG_CAPTION))
-		_inspector.add_child(Ui.placeholder("技能数据未接入"))
+		_tab_content.add_child(Ui.placeholder("技能数据未接入"))
 		return
 	header.add_child(Ui.label("%d 项" % skills.size(), ComponentThemeScript.SRPG_CAPTION))
 	for value: Variant in skills:
 		if value is Dictionary:
-			_inspector.add_child(_make_skill_row(value))
+			_tab_content.add_child(_make_skill_row(value))
 		else:
-			_inspector.add_child(Ui.label(str(value), ComponentThemeScript.SRPG_TEXT))
+			_tab_content.add_child(Ui.label(str(value), ComponentThemeScript.SRPG_TEXT))
 
 
 func _make_skill_row(skill: Dictionary) -> Control:
@@ -661,10 +622,12 @@ func _skill_caption(skill: Dictionary) -> String:
 	return " · ".join(parts)
 
 
-func _open_promotions(unit: Dictionary, opener: Control) -> void:
-	var layer := _picker_panel(preload("res://ui/layouts/prep_promotion.tscn"), opener)
-	layer.get_node("%Heading").text = "职业进化树 · " + str(unit.name)
-	layer.get_node("%PromotionClose").pressed.connect(_close_picker)
+func _rebuild_promotions(unit: Dictionary) -> void:
+	if unit.get("promotions", []).is_empty():
+		_tab_content.add_child(Ui.placeholder("暂无进化方向"))
+		return
+	var layer := preload("res://ui/layouts/prep_promotion.tscn").instantiate()
+	_tab_content.add_child(layer)
 	var source := layer.get_node("%Source") as VBoxContainer
 	var links := layer.get_node("%Links") as Control
 	var branches := layer.get_node("%PromotionBranches") as VBoxContainer
@@ -719,7 +682,6 @@ func _open_promotions(unit: Dictionary, opener: Control) -> void:
 	branches.sort_children.connect(links.queue_redraw)
 	var initial: Button = branches.get_child(selected)
 	initial.button_pressed = true
-	initial.grab_focus.call_deferred()
 	_show_promotion(detail, unit, options[selected])
 
 
@@ -752,12 +714,11 @@ func _show_promotion(detail: VBoxContainer, unit: Dictionary, option: Dictionary
 	confirm.disabled = not option.available
 	confirm.pressed.connect(func() -> void:
 		if option.available:
-			_close_picker()
 			emit_action("prep.appearance", {"unit_id": unit.id, "job": option.id, "job_outfit": unit.job_outfit}))
 	detail.add_child(confirm)
 
 
-## 装备和进化树共用居中面板、遮罩及焦点恢复。
+## 装备替换面板、遮罩及焦点恢复。
 func _picker_panel(scene: PackedScene, opener: Control) -> ColorRect:
 	_close_picker()
 	var layer := scene.instantiate() as ColorRect
@@ -927,12 +888,3 @@ func _notification(what: int) -> void:
 func _exit_tree() -> void:
 	_close_picker()
 	super._exit_tree()
-
-
-func _add_meter(caption: String, current: Variant, maximum: Variant, skin: StringName) -> void:
-	var labels := Ui.hbox()
-	_inspector.add_child(labels)
-	labels.add_child(Ui.label(caption, ComponentThemeScript.SRPG_CAPTION))
-	labels.add_child(Ui.spacer(false))
-	labels.add_child(Ui.label("%s / %s" % [str(current), str(maximum)]))
-	_inspector.add_child(Ui.progress(float(current), float(maximum), skin))

@@ -56,9 +56,11 @@ func _run() -> void:
 	var journal = preload("res://ui/layouts/town_journal.tscn").instantiate()
 	root.add_child(journal)
 	journal.present({}, town.chapter.npcUnits)
-	_check(journal.get_node("%Empty").visible and journal.list.item_count == 0, "日志空列表")
+	_check(journal.get_node("%Empty").visible and journal.list.get_child_count() == 0, "日志空列表")
 	var tracker = town.get_node("TownTracker")
 	var track = journal.get_node("%Track")
+	_check(tracker is SrpgFrame and tracker.get_node("Border").theme_type_variation == &"SrpgHudPanel", "追踪使用组件库 HUD")
+	_check(journal.get_node("Frame") is SrpgFrame and track is SrpgButton and journal.get_node("%Active").skin == &"SrpgTabActive", "日志使用组件库面板、按钮和页签")
 	_check(not tracker.visible and not session.track_town_quest("13"), "不可追踪未接任务")
 	var markers = town._markers
 	var giver = town._unit_sprites[town.chapter.npcUnits[0].id]
@@ -76,8 +78,15 @@ func _run() -> void:
 	layer.get_child(0).close("cancel")
 	_check(session.get_profile().sidequests["13"].state == "active", "对话接取")
 	journal.present(session.town_quest_context().records, town.chapter.npcUnits)
-	_check(journal.list.item_count == 1 and journal.get_node("%QuestTitle").text == "补一盏河灯" and "河灯老人" in journal.get_node("%Giver").text and "0 / 3" in journal.get_node("%Description").text, "日志显示已接任务、委托人和进度")
+	_check(journal.list.get_child_count() == 1 and journal.get_node("%QuestTitle").text == "补一盏河灯" and "河灯老人" in journal.get_node("%Giver").text and "0 / 3" in journal.get_node("%Description").text, "日志显示已接任务、委托人和进度")
+	var lamp_row = journal.list.get_node("Quest_13")
+	_check(lamp_row is SrpgButton and lamp_row.skin == &"SrpgPickerRow" and lamp_row.button_pressed, "任务列表使用选中行")
 	track.pressed.emit()
+	await process_frame
+	await process_frame
+	_check(tracker.get_global_rect().encloses(tracker.get_node("%Progress").get_global_rect()), "追踪框容纳进度文字")
+	_check(journal.get_node("Frame").get_global_rect().encloses(track.get_global_rect()), "追踪按钮位于任务面板内")
+	_check(lamp_row.icon != null and track.skin == &"SrpgPlaqueSecondary", "追踪旗标和取消按钮皮肤")
 	_check(tracker.visible and tracker.get_node("%Goal").text == Quests.QUESTS["13"].goal and "0 / 3" in tracker.get_node("%Progress").text, "追踪目标和进度")
 	track.pressed.emit()
 	_check(not tracker.visible and session.get_profile().tracked_quest == "", "取消追踪")
@@ -85,9 +94,7 @@ func _run() -> void:
 	_check(session.track_town_quest("04"), "追踪另一项任务")
 	journal.present(session.town_quest_context().records, town.chapter.npcUnits)
 	_check("迟到的家书" in tracker.get_node("%Title").text and journal.get_node("%QuestTitle").text == "迟到的家书", "优先显示追踪中的任务")
-	var lamp_row := 0 if journal.list.get_item_metadata(0) == "13" else 1
-	journal.list.select(lamp_row)
-	journal.list.item_selected.emit(lamp_row)
+	journal.list.get_node("Quest_13").pressed.emit()
 	track.pressed.emit()
 	_check("补一盏河灯" in tracker.get_node("%Title").text, "切换追踪")
 	_check(session.track_town_quest("04"), "切回家书")
@@ -128,9 +135,9 @@ func _run() -> void:
 	session.leave_profile()
 	_check(session.load_profile(profile_id).ok and session.get_profile().sidequests["13"].state == "B", "结局唯一且持久")
 	journal.present(session.town_quest_context().records, town.chapter.npcUnits)
-	_check(journal.list.item_count == 0, "已完成任务移出进行中")
-	journal.tabs.current_tab = 1
-	_check(journal.list.item_count == 1 and "祷词" in journal.get_node("%Description").text, "日志回顾实际结局")
+	_check(journal.list.get_child_count() == 0, "已完成任务移出进行中")
+	journal.get_node("%Completed").pressed.emit()
+	_check(journal.list.get_child_count() == 1 and "祷词" in journal.get_node("%Description").text, "日志回顾实际结局")
 	journal.queue_free()
 	town.studio_preview = true
 	_check(town._quest_context().records.is_empty(), "预览不读正式进度")

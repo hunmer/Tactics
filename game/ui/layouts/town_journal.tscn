@@ -1,23 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/scenes/town_journal.gd" id="script"]
-
-[sub_resource type="StyleBoxFlat" id="frame"]
-content_margin_left = 28.0
-content_margin_top = 22.0
-content_margin_right = 28.0
-content_margin_bottom = 26.0
-bg_color = Color(0.065, 0.105, 0.17, 0.99)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.7, 0.58, 0.38, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_size = 12
+[ext_resource type="PackedScene" path="res://ui/layouts/frame.tscn" id="frame"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="hbox"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="vbox"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_mail.png" id="mail"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_close.png" id="close"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="divider"]
 
 [node name="TownJournal" type="ColorRect"]
 z_index = 60
@@ -26,118 +17,183 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.015, 0.025, 0.06, 0.68)
+mouse_force_pass_scroll_events = false
+color = Color(0.10196, 0.10196, 0.14118, 0.74)
 script = ExtResource("script")
 
-[node name="Frame" type="PanelContainer" parent="."]
+[node name="Frame" parent="." instance=ExtResource("frame")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.14
 anchor_top = 0.16
 anchor_right = 0.86
 anchor_bottom = 0.84
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("frame")
 
-[node name="Rows" type="VBoxContainer" parent="Frame"]
-layout_mode = 2
-theme_override_constants/separation = 16
+[node name="Margin" parent="Frame" index="3"]
+margin_left_v = 32
+margin_right_v = 32
+margin_top_v = 24
+margin_bottom_v = 28
 
-[node name="Header" type="HBoxContainer" parent="Frame/Rows"]
+[node name="Header" type="HBoxContainer" parent="Frame/Margin/Content"]
 layout_mode = 2
+script = ExtResource("hbox")
 
-[node name="Title" type="Label" parent="Frame/Rows/Header"]
+[node name="Mail" type="TextureRect" parent="Frame/Margin/Content/Header"]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
-theme_override_font_sizes/font_size = 28
+custom_minimum_size = Vector2(32, 32)
+texture = ExtResource("mail")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Frame/Margin/Content/Header"]
+layout_mode = 2
+theme_type_variation = &"SrpgTitle"
 text = "任务日志"
 
-[node name="Close" type="Button" parent="Frame/Rows/Header"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(108, 38)
+[node name="Divider" type="TextureRect" parent="Frame/Margin/Content/Header"]
 layout_mode = 2
-text = "关闭  Esc"
+size_flags_horizontal = 3
+self_modulate = Color(0.788, 0.635, 0.153, 1)
+texture = ExtResource("divider")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Tabs" type="TabBar" parent="Frame/Rows"]
+[node name="Close" type="Button" parent="Frame/Margin/Content/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
-tab_count = 2
-tabs/0/title = "进行中"
-tabs/1/title = "已完成"
+custom_minimum_size = Vector2(48, 48)
+tooltip_text = "关闭任务日志（Esc）"
+icon = ExtResource("close")
+script = ExtResource("button")
+skin = &"SrpgIconButton"
+icon_size = 18
 
-[node name="Body" type="HBoxContainer" parent="Frame/Rows"]
+[node name="Tabs" type="HBoxContainer" parent="Frame/Margin/Content"]
+layout_mode = 2
+script = ExtResource("hbox")
+gap = 8
+
+[node name="Active" type="Button" parent="Frame/Margin/Content/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(168, 48)
+text = "进行中"
+script = ExtResource("button")
+skin = &"SrpgTabActive"
+
+[node name="Completed" type="Button" parent="Frame/Margin/Content/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(168, 48)
+text = "已完成"
+script = ExtResource("button")
+skin = &"SrpgTab"
+
+[node name="Body" type="HBoxContainer" parent="Frame/Margin/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 24
+script = ExtResource("hbox")
+gap = 24
 
-[node name="QuestList" type="ItemList" parent="Frame/Rows/Body"]
+[node name="ListScroll" type="ScrollContainer" parent="Frame/Margin/Content/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("scroll")
+custom_minimum_size = Vector2(224, 0)
+
+[node name="QuestList" type="VBoxContainer" parent="Frame/Margin/Content/Body/ListScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/v_separation = 12
-theme_override_constants/item_margin = 10
-theme_override_font_sizes/font_size = 18
-theme_override_colors/font_selected_color = Color(1, 0.89, 0.63, 1)
-allow_reselect = true
+script = ExtResource("vbox")
+gap = 6
 
-[node name="Details" type="VBoxContainer" parent="Frame/Rows/Body"]
+[node name="Details" type="VBoxContainer" parent="Frame/Margin/Content/Body"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.2
-theme_override_constants/separation = 12
+script = ExtResource("vbox")
+gap = 8
 
-[node name="QuestTitle" type="Label" parent="Frame/Rows/Body/Details"]
+[node name="QuestTitle" type="Label" parent="Frame/Margin/Content/Body/Details"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"SrpgTitle"
 text = "补一盏河灯"
 
-[node name="Giver" type="Label" parent="Frame/Rows/Body/Details"]
+[node name="Giver" type="Label" parent="Frame/Margin/Content/Body/Details"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.8, 0.88, 1)
-theme_override_font_sizes/font_size = 16
+theme_type_variation = &"SrpgMuted"
 text = "委托人　河灯老人"
 autowrap_mode = 3
 
-[node name="Rule" type="HSeparator" parent="Frame/Rows/Body/Details"]
-layout_mode = 2
-
-[node name="Description" type="RichTextLabel" parent="Frame/Rows/Body/Details"]
+[node name="DetailScroll" type="ScrollContainer" parent="Frame/Margin/Content/Body/Details"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/normal_font_size = 18
-theme_override_constants/line_separation = 6
-bbcode_enabled = true
-text = "[color=#ffdb91]任务目标[/color]\n帮老人找齐灯纸、灯油和画笔。\n\n[color=#ffdb91]当前进度[/color]\n已收集材料  0 / 3"
+script = ExtResource("scroll")
 
-[node name="Empty" type="Label" parent="Frame/Rows"]
+[node name="Text" type="VBoxContainer" parent="Frame/Margin/Content/Body/Details/DetailScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("vbox")
+gap = 8
+
+[node name="GoalHeading" type="Label" parent="Frame/Margin/Content/Body/Details/DetailScroll/Text"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "任务目标"
+
+[node name="Goal" type="Label" parent="Frame/Margin/Content/Body/Details/DetailScroll/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+autowrap_mode = 3
+text = "帮老人找齐灯纸、灯油和画笔。"
+
+[node name="Heading" type="Label" parent="Frame/Margin/Content/Body/Details/DetailScroll/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "当前进度"
+
+[node name="Description" type="Label" parent="Frame/Margin/Content/Body/Details/DetailScroll/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+autowrap_mode = 3
+text = "已收集材料  0 / 3"
+
+[node name="TrackError" type="Label" parent="Frame/Margin/Content/Body/Details"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"SrpgRed"
+text = "追踪状态保存失败，请重试。"
+
+[node name="Track" type="Button" parent="Frame/Margin/Content/Body/Details"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "追踪任务"
+script = ExtResource("button")
+skin = &"SrpgPlaqueButton"
+
+[node name="Empty" type="Label" parent="Frame/Margin/Content"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 19
+theme_type_variation = &"SrpgMuted"
 text = "暂无进行中的任务"
 
-[node name="TrackError" type="Label" parent="Frame/Rows/Body/Details"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.65, 0.55, 1)
-text = "追踪状态保存失败，请重试。"
-
-[node name="Track" type="Button" parent="Frame/Rows/Body/Details"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(144, 40)
-layout_mode = 2
-size_flags_horizontal = 8
-theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
-text = "追踪任务"
+[editable path="Frame"]

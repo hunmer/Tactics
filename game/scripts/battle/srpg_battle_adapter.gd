@@ -409,7 +409,7 @@ static func forecast_skill(caster: Dictionary, target: Dictionary, skill_id: Str
 		"can_change_weapon": false,
 		"advantage_text": " · ".join(notes),
 		"counter_text": "技能预测 · MP %d" % SkillData.mp_cost(caster, skill),
-		"skill_title": "%s → %s" % [String(skill.get(&"name", skill_id)), String(target.get(&"name", ""))],
+		"skill_title": String(skill.get(&"name", skill_id)),
 		"kind": "skill",
 		"heal": is_heal,
 	}

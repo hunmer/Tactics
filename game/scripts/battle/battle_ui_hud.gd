@@ -193,14 +193,16 @@ func refresh_action_history(labels: Array, remaining := -1) -> void:
 		return
 	for i in labels.size():
 		var idx := i
-		var row := _button("↩ %d. %s" % [i + 1, String(labels[i])],
+		var target := "战斗开始" if i == 0 else "第 %d 次行动后 · %s" % [i, labels[i - 1]]
+		var row := _button("回到 " + target,
 			func():
 				if _ui.on_rewind_action.is_valid():
 					_ui.on_rewind_action.call(idx))
+		row.name = "RewindLatest" if i == labels.size() - 1 else "RewindPoint%d" % i
 		row.disabled = remaining == 0
 		history_list.add_child(row)
 	if remaining != 0:
-		history_list.add_child(_label("点击记录回退到该行动之前（敌方回合中暂不可用）。", true, TEXT_DIM))
+		history_list.add_child(_label("选择时间点后，之后的行动记录将被清除。", true, TEXT_DIM))
 
 
 func set_forecast_summary(forecast: Dictionary) -> void:

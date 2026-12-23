@@ -1224,12 +1224,11 @@ func _hud_wait(unit: Dictionary) -> void:
 	_finish_player_action(unit, "等待 " + String(unit.get(&"name", unit.id)))
 
 
-## 行动回溯：回退最近一条已结算行动（【记录】Tab 同路径）。
+## 行动回溯只打开记录，选定时间点后才消耗次数。
 func _hud_undo() -> void:
-	var labels := _action_history.labels()
-	if labels.is_empty():
+	if _action_history.entries.is_empty() or _action_history.rewinds_remaining == 0:
 		return
-	_rewind_player_action(labels.size() - 1)
+	battle_ui.open_action_history()
 
 
 func _clear_pending_move_undo() -> void:
@@ -2707,6 +2706,8 @@ func _rewind_player_action(index: int) -> void:
 
 ## 快照回写后的状态机复位（battle_history_flow 回调）：回退后回到空闲态，玩家重新选择。
 func _reset_state_after_rewind() -> void:
+	if battle_ui != null and battle_ui.is_intel_modal_open():
+		battle_ui.set_sidebar_visible(false)
 	_inspected_unit = {}
 	if _cheats != null:
 		_cheats.cancel_teleport()

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_mail.png" id="mail"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_heart.png" id="heart"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_helmet.png" id="helmet"]
@@ -133,12 +135,9 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 custom_minimum_size = Vector2(84, 76)
 focus_mode = 0
-theme_override_constants/icon_max_width = 36
-theme_override_font_sizes/font_size = 16
-theme_override_colors/font_color = Color(1, 0.890196, 0.627451, 1)
-theme_override_styles/normal = SubResource("normal")
-theme_override_styles/hover = SubResource("hover")
-theme_override_styles/pressed = SubResource("pressed")
+script = ExtResource("button")
+skin = &"SrpgIconButton"
+icon_size = 32
 
 [node name="RightShortcuts" type="VBoxContainer" parent="."]
 layout_mode = 1
