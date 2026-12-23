@@ -11,10 +11,8 @@ extends Control
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
-const PixelMarginScript = preload("res://ui/components/pixel_margin.gd")
 const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
 const PixelHBoxScript = preload("res://ui/components/pixel_h_box.gd")
-const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
 const CampaignFormatScript = preload("res://scripts/scenes/campaign_format.gd")
 
 var _main: Control
@@ -42,61 +40,13 @@ func _ready() -> void:
 
 func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var page := PixelMarginScript.new()
-	page.name = "PageMargin"
-	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(page)
-
-	var box := PixelVBoxScript.new()
-	box.name = "PageBox"
-	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(box)
-
-	var header := PixelHBoxScript.new()
-	header.name = "HeaderRow"
-	box.add_child(header)
-
-	_back_btn = _make_action_button("← 返回基地", 1, _on_back)
-	_back_btn.name = "BackBtn"
-	header.add_child(_back_btn)
-
-	var title: Label = UIFactoryScript.label(
-		"营地商店", ComponentThemeScript.FONT_TITLE, UIThemeScript.TEXT_MAIN
-	)
-	title.name = "PageTitle"
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	header.add_child(title)
-
-	_gold_label = UIFactoryScript.label(
-		"", ComponentThemeScript.FONT_BODY, UIThemeScript.TOAST_COLOR
-	)
-	_gold_label.name = "GoldLabel"
-	_gold_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	header.add_child(_gold_label)
-
-	var caption: Label = UIFactoryScript.label(
-		"用金币购买补给。限购额度按通关周期刷新：每新通关一关额度重置。",
-		ComponentThemeScript.FONT_CAPTION, UIThemeScript.TEXT_DIM
-	)
-	caption.name = "PageCaption"
-	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(caption)
-
-	_notice = UIFactoryScript.label("", ComponentThemeScript.FONT_BODY, UIThemeScript.ERROR)
-	_notice.name = "ShopNotice"
-	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_notice.visible = false
-	box.add_child(_notice)
-
-	var scroll := PixelScrollScript.new()
-	scroll.name = "ShopScroll"
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(scroll)
-
-	_list = PixelVBoxScript.new()
-	_list.name = "ShopList"
-	scroll.add_child(_list)
+	var layout := preload("res://ui/layouts/campaign_shop.tscn").instantiate()
+	add_child(layout)
+	_back_btn = layout.get_node("%BackBtn")
+	_gold_label = layout.get_node("%GoldLabel")
+	_notice = layout.get_node("%ShopNotice")
+	_list = layout.get_node("%ShopList")
+	_back_btn.pressed.connect(_on_back)
 
 
 func _make_action_button(text: String, semantic: int, handler: Callable) -> Button:

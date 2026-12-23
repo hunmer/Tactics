@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+
+
+[sub_resource type="StyleBoxFlat" id="Frame"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0745, 0.1255, 0.2118, 0.929)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.698, 0.584, 0.376, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[sub_resource type="StyleBoxFlat" id="Selected"]
+bg_color = Color(1, 0.89, 0.627, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="ButtonGroup" id="Weather"]
+resource_local_to_scene = true
+
+[node name="EnvironmentControls" type="PanelContainer"]
+layout_mode = 3
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="clear" type="Button" parent="Rows/Row"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(62, 34)
+toggle_mode = true
+button_group = SubResource("Weather")
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+theme_override_colors/font_pressed_color = Color(0.0745, 0.1255, 0.2118, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0745, 0.1255, 0.2118, 1)
+text = "晴天"
+
+[node name="rain" type="Button" parent="Rows/Row"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(62, 34)
+toggle_mode = true
+button_group = SubResource("Weather")
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+theme_override_colors/font_pressed_color = Color(0.0745, 0.1255, 0.2118, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0745, 0.1255, 0.2118, 1)
+text = "雨天"
+
+[node name="snow" type="Button" parent="Rows/Row"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(62, 34)
+toggle_mode = true
+button_group = SubResource("Weather")
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+theme_override_colors/font_pressed_color = Color(0.0745, 0.1255, 0.2118, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0745, 0.1255, 0.2118, 1)
+text = "雪天"
+
+[node name="LeftSeparator" type="VSeparator" parent="Rows/Row"]
+layout_mode = 2
+
+[node name="Clock" type="Label" parent="Rows/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.89, 0.627, 1)
+custom_minimum_size = Vector2(90, 0)
+text = "时间  12:00"
+
+[node name="Time" type="HSlider" parent="Rows/Row"]
+layout_mode = 2
+focus_mode = 0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(220, 0)
+max_value = 1439.0
+tick_count = 5
+
+[node name="RightSeparator" type="VSeparator" parent="Rows/Row"]
+layout_mode = 2
+
+[node name="BuildingFade" type="CheckButton" parent="Rows/Row"]
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "建筑遮挡主角时自动淡化。关闭后可贴近观察灯光。"
+text = "建筑半透明"
+
+[node name="Separator" type="HSeparator" parent="Rows"]
+layout_mode = 2
+
+[node name="Lantern" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Caption" type="Label" parent="Rows/Lantern"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.89, 0.627, 1)
+text = "夜间随身灯"
+
+[node name="Color" type="ColorPickerButton" parent="Rows/Lantern"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(36, 28)
+tooltip_text = "灯光颜色"
+edit_alpha = false
+
+[node name="EnergyLabel" type="Label" parent="Rows/Lantern"]
+layout_mode = 2
+custom_minimum_size = Vector2(72, 0)
+text = "亮度"
+
+[node name="Energy" type="HSlider" parent="Rows/Lantern"]
+layout_mode = 2
+focus_mode = 0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(90, 0)
+min_value = 0
+max_value = 6
+step = 0.1
+
+[node name="RangeLabel" type="Label" parent="Rows/Lantern"]
+layout_mode = 2
+custom_minimum_size = Vector2(72, 0)
+text = "范围"
+
+[node name="Range" type="HSlider" parent="Rows/Lantern"]
+layout_mode = 2
+focus_mode = 0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(90, 0)
+min_value = 0.5
+max_value = 12
+step = 0.1
+
+[node name="Reset" type="Button" parent="Rows/Lantern"]
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "恢复随身灯默认参数"
+text = "重置"

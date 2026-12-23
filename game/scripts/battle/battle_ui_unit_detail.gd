@@ -16,70 +16,50 @@ func setup(p_ui) -> void:
 ## 详情的宽高由视口锚点限定，内容只纵向滚动，关闭按钮固定在滚动区之外。
 func open_unit_detail(u: Dictionary) -> void:
 	close_unit_detail()
-	var frame := Widgets.Margin.new()
-	frame.name = "UnitDetailPanel"
+	var frame := preload("res://ui/layouts/unit_detail.tscn").instantiate() as Control
 	frame.theme = Tokens.create()
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.preview_container.add_child(frame)
-	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	# 中间半幅作为详情舞台：1024 档可容纳属性网格，1920 档随视口扩展。
-	frame.anchor_left = 0.25
-	frame.anchor_right = 0.75
-	frame.anchor_top = 0.08
-	frame.anchor_bottom = 0.92
-	var shell: PanelContainer = Widgets.Card.instantiate()
-	shell.name = "UnitDetailCard"
-	shell.custom_minimum_size = Vector2.ZERO
-	shell.mouse_filter = Control.MOUSE_FILTER_STOP
-	frame.add_child(shell)
-	var body: VBoxContainer = shell.call("get_content_slot")
-	body.add_theme_constant_override("separation", Tokens.SPACE_SM)
-	var heading := Widgets.label("%s · %s" % [String(FACTION_NAME.get(u.get(&"faction", &""), "单位")), String(u.get(&"name", ""))])
-	heading.name = "UnitDetailTitle"
-	heading.add_theme_font_size_override("font_size", Tokens.FONT_TITLE)
-	body.add_child(heading)
-	body.add_child(Widgets.label("%s · Lv.%d · %s" % [ProfessionData.profession_name(u.get(&"classId", &"")), int(u.get(&"level", 1)), "已行动" if bool(u.get(&"hasActed", false)) else "未行动"], true, Palette.TEXT_DIM))
-	var scroll := Widgets.Scroll.new()
-	scroll.name = "UnitDetailScroll"
-	body.add_child(scroll)
-	var column := Widgets.Column.new()
-	column.name = "UnitDetailContent"
-	column.gap = Tokens.SPACE_SM
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(column)
+	_panel = frame
+	frame.get_node("%UnitDetailTitle").text = "%s · %s" % [String(FACTION_NAME.get(u.get(&"faction", &""), "单位")), String(u.get(&"name", ""))]
+	frame.get_node("%Summary").text = "%s · Lv.%d · %s" % [ProfessionData.profession_name(u.get(&"classId", &"")), int(u.get(&"level", 1)), "已行动" if bool(u.get(&"hasActed", false)) else "未行动"]
+	var column := frame.get_node("%UnitDetailContent") as VBoxContainer
 	var stats: Dictionary = u.get(&"stats", {})
-	var resources := Widgets.card(column, "状态", "UnitResourcesCard")
-	Widgets.bar(resources, "UnitDetailHp", "HP", float(u.get(&"hp", 0)), float(maxi(1, EquipmentData.capacity_hp(u))))
-	Widgets.bar(resources, "UnitDetailMp", "MP", float(u.get(&"mp", 0)), float(maxi(0, EquipmentData.capacity_mp(u))))
-	Widgets.bar(resources, "UnitDetailExp", "EXP", float(u.get(&"exp", 0)), float(WeaponData.exp_to_next(int(u.get(&"level", 1)))))
-	var grid := Widgets.Grid.new()
-	grid.name = "UnitDetailStats"
-	grid.columns = 3
-	grid.h_gap = Tokens.SPACE_SM
-	grid.v_gap = Tokens.SPACE_SM
-	resources.add_child(grid)
-	for pair: Array in [["力", &"str"], ["魔", &"mag"], ["技", &"skl"], ["速", &"spd"], ["防", &"def"], ["魔防", &"res"], ["运", &"luk"], ["移动", &"mov"]]:
-		grid.add_child(Widgets.label("%s %d" % [pair[0], int(stats.get(pair[1], 0))], true))
-	resources.add_child(Widgets.label("攻击射程 %s" % str(ProfessionData.unit_attack_range(u)), true))
+	var resources := (frame.get_node("%UnitResourcesCard") as PixelPanel).get_content_slot()
+	_set_bar("Hp", int(u.get(&"hp", 0)), maxi(1, EquipmentData.capacity_hp(u)))
+	_set_bar("Mp", int(u.get(&"mp", 0)), maxi(0, EquipmentData.capacity_mp(u)))
+	_set_bar("Exp", int(u.get(&"exp", 0)), WeaponData.exp_to_next(int(u.get(&"level", 1))))
+	var grid := frame.get_node("%UnitDetailStats") as GridContainer
+	for label: Label in grid.get_children():
+		label.text = label.text.replace("—", str(int(stats.get(label.name, 0))))
+	frame.get_node("%AttackRange").text = "攻击射程 %s" % str(ProfessionData.unit_attack_range(u))
 	var weapon = WeaponData.unit_weapon(u)
 	if weapon is Dictionary and not weapon.is_empty():
 		resources.add_child(Widgets.label("武器 · %s" % String(weapon.get(&"name", weapon.get(&"id", ""))), true, Palette.ACCENT))
-	var weapons := Widgets.card(column, "武器背包", "UnitWeaponsCard")
+	var weapons := (frame.get_node("%UnitWeaponsCard") as PixelPanel).get_content_slot()
 	weapons.add_child(Widgets.label(WeaponData.mastery_text(u), true, Palette.ACCENT))
 	for entry in u.get(&"weaponBag", []):
 		weapons.add_child(Widgets.label("%s · 耐久 %s" % [WeaponData.display_name(entry), WeaponData.durability_text(entry)], true, Palette.TEXT_DIM))
 	for item_id in u.get(&"equipped", []):
 		var definition: Dictionary = ItemData.get_item(StringName(item_id))
 		resources.add_child(Widgets.label("已装备 · %s · %s" % [ItemData.item_name(StringName(item_id)), String(definition.get(&"desc", ""))], true, Palette.ACCENT))
-	_build_skills(column, u)
-	_build_bag(column, u)
+	_build_skills(u)
+	_build_bag(u)
 	_build_status(column, u)
-	body.add_child(Widgets.button("关闭 (ESC)", close_unit_detail))
-	_panel = frame
+	frame.get_node("%Close").pressed.connect(close_unit_detail)
 
-func _build_skills(parent: Node, u: Dictionary) -> void:
+
+func _set_bar(key: String, current: int, maximum: int) -> void:
+	var bar := _panel.get_node("%UnitDetail" + key) as ProgressBar
+	_panel.get_node("%" + key + "Text").text = "%s %d/%d" % [key.to_upper(), current, maximum]
+	bar.max_value = maxi(maximum, 1)
+	bar.value = clampi(current, 0, maximum)
+
+
+func _build_skills(u: Dictionary) -> void:
 	var skills: Array = u.get(&"skills", [])
-	var slot := Widgets.card(parent, "技能 · %d" % skills.size(), "UnitSkillsCard")
+	var card := _panel.get_node("%UnitSkillsCard") as PixelPanel
+	card.title = "技能 · %d" % skills.size()
+	var slot := card.get_content_slot()
 	if skills.is_empty():
 		slot.add_child(Widgets.label("未习得技能", true, Palette.TEXT_DIM))
 		return
@@ -94,9 +74,11 @@ func _build_skills(parent: Node, u: Dictionary) -> void:
 		skill.add_child(Widgets.label(String(definition.get(&"desc", "")), true))
 
 ## 背包只展示运行时条目，不补画廊演示空槽，也不提供绕过行动流程的使用按钮。
-func _build_bag(parent: Node, u: Dictionary) -> void:
+func _build_bag(u: Dictionary) -> void:
 	var items: Array = u.get(&"items", [])
-	var bag := Widgets.card(parent, "背包 · %d 件" % items.size(), "BattleBagCard")
+	var card := _panel.get_node("%BattleBagCard") as PixelPanel
+	card.title = "背包 · %d 件" % items.size()
+	var bag := card.get_content_slot()
 	if items.is_empty():
 		bag.add_child(Widgets.label("背包为空", true, Palette.TEXT_DIM))
 		return

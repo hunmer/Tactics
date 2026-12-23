@@ -1,0 +1,474 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="preview"]
+
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="1_fmkfi"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="2_qbf7a"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="3_r13cf"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_scroll.png" id="4_ihav6"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_close.png" id="5_p0g83"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="6_v0vri"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="7_k6qsx"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_swords.png" id="8_5x206"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_vortex.png" id="9_ci5l4"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_settings.png" id="10_ru1im"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_mail.png" id="11_ug152"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_hourglass.png" id="12_fs4n8"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="13_q2usw"]
+[ext_resource type="PackedScene" path="res://scenes/BattleSettings.tscn" id="14_qfhg6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2i558"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.101960786, 0.101960786, 0.14117648, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9098039, 0.8509804, 0.6901961, 0.18)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xprb"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.101960786, 0.101960786, 0.14117648, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9098039, 0.8509804, 0.6901961, 0.18)
+
+[node name="BattleIntelModal" type="ColorRect"]
+script = ExtResource("preview")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_force_pass_scroll_events = false
+color = Color(0.101960786, 0.101960786, 0.14117648, 0.74)
+
+[node name="BattleIntelPanel" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -310.0
+offset_right = 380.0
+offset_bottom = 310.0
+
+[node name="Background" type="Panel" parent="BattleIntelPanel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPanelBg"
+
+[node name="Border" type="Panel" parent="BattleIntelPanel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPickerPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="BattleIntelPanel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+script = ExtResource("1_fmkfi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("3_r13cf")
+gap = 8
+
+[node name="IconScroll" type="TextureRect" parent="BattleIntelPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_ihav6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgTitle"
+text = "战场情报"
+
+[node name="BattleIntelClose" type="Button" parent="BattleIntelPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+tooltip_text = "关闭战场情报"
+theme_type_variation = &"SrpgIconButton"
+theme_override_constants/icon_max_width = 18
+icon = ExtResource("5_p0g83")
+script = ExtResource("6_v0vri")
+skin = &"SrpgIconButton"
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="Divider01" type="TextureRect" parent="BattleIntelPanel/MarginContainer/VBoxContainer"]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("7_k6qsx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoTabs" type="TabContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"SrpgIntelTabs"
+current_tab = 0
+tab_0/title = "回合"
+tab_0/icon = ExtResource("8_5x206")
+tab_1/title = "情报"
+tab_1/icon = ExtResource("4_ihav6")
+tab_2/title = "托管"
+tab_2/icon = ExtResource("9_ci5l4")
+tab_3/title = "设置"
+tab_3/icon = ExtResource("10_ru1im")
+tab_4/title = "日志"
+tab_4/icon = ExtResource("11_ug152")
+tab_5/title = "记录"
+tab_5/icon = ExtResource("12_fs4n8")
+
+[node name="回合Scroll" type="ScrollContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("13_q2usw")
+metadata/_tab_index = 0
+metadata/_tab_name = "回合"
+
+[node name="回合Tab" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/回合Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="BattleHudCard" type="PanelContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/回合Scroll/回合Tab"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2i558")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/回合Scroll/回合Tab/BattleHudCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="Label2" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/回合Scroll/回合Tab/BattleHudCard/VBoxContainer2"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "战场态势"
+autowrap_mode = 3
+
+[node name="BattleHudPhase" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/回合Scroll/回合Tab/BattleHudCard/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgText"
+text = "第 1 轮 · 我方行动"
+autowrap_mode = 3
+
+[node name="BattleHudObjective" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/回合Scroll/回合Tab/BattleHudCard/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgGold"
+autowrap_mode = 3
+
+[node name="EndTurn" type="Button" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/回合Scroll/回合Tab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgPlaqueButton"
+theme_override_constants/icon_max_width = 18
+text = "结束回合"
+autowrap_mode = 3
+script = ExtResource("6_v0vri")
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="Label3" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/回合Scroll/回合Tab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "全部行动后自动结束回合。"
+autowrap_mode = 3
+
+[node name="情报Scroll" type="ScrollContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("13_q2usw")
+metadata/_tab_index = 1
+metadata/_tab_name = "情报"
+
+[node name="情报Tab" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/情报Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="BattleInfoCard" type="PanelContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/情报Scroll/情报Tab"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4xprb")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/情报Scroll/情报Tab/BattleInfoCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="Label4" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/情报Scroll/情报Tab/BattleInfoCard/VBoxContainer3"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "单位与地形"
+autowrap_mode = 3
+
+[node name="BattleInfoText" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/情报Scroll/情报Tab/BattleInfoCard/VBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "显示打开面板前指向的单位或地形。"
+autowrap_mode = 3
+
+[node name="BattleIntelForecast" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/情报Scroll/情报Tab"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgText"
+autowrap_mode = 3
+
+[node name="托管Scroll" type="ScrollContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("13_q2usw")
+metadata/_tab_index = 2
+metadata/_tab_name = "托管"
+
+[node name="托管Tab" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/托管Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="HostButton" type="Button" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/托管Scroll/托管Tab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_constants/icon_max_width = 18
+text = "托管战斗"
+autowrap_mode = 3
+script = ExtResource("6_v0vri")
+skin = &"SrpgPlaqueSecondary"
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="Preferences" type="Button" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/托管Scroll/托管Tab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_constants/icon_max_width = 18
+text = "托管偏好"
+autowrap_mode = 3
+script = ExtResource("6_v0vri")
+skin = &"SrpgPlaqueSecondary"
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="Label5" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/托管Scroll/托管Tab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "托管自动代打本场战斗；偏好按单位配置目标与策略。"
+autowrap_mode = 3
+
+[node name="设置Scroll" type="ScrollContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("13_q2usw")
+metadata/_tab_index = 3
+metadata/_tab_name = "设置"
+
+[node name="设置Tab" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/设置Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="BattleSettingsCard" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/设置Scroll/设置Tab" instance=ExtResource("14_qfhg6")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="日志Scroll" type="ScrollContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("13_q2usw")
+metadata/_tab_index = 4
+metadata/_tab_name = "日志"
+
+[node name="日志Tab" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/日志Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/日志Scroll/日志Tab"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("3_r13cf")
+gap = 8
+
+[node name="ClearLog" type="Button" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/日志Scroll/日志Tab/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_constants/icon_max_width = 18
+text = "清空"
+autowrap_mode = 3
+script = ExtResource("6_v0vri")
+skin = &"SrpgPlaqueSecondary"
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="Label6" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/日志Scroll/日志Tab/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "引擎日志"
+autowrap_mode = 3
+
+[node name="LogLabel" type="RichTextLabel" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/日志Scroll/日志Tab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 336)
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 1
+theme_override_colors/default_color = Color(0.9098039, 0.8509804, 0.6901961, 1)
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+scroll_following = true
+context_menu_enabled = true
+selection_enabled = true
+
+[node name="记录Scroll" type="ScrollContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("13_q2usw")
+metadata/_tab_index = 5
+metadata/_tab_name = "记录"
+
+[node name="记录Tab" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/记录Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="Label7" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/记录Scroll/记录Tab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgGold"
+text = "本次战斗行动记录"
+autowrap_mode = 3
+
+[node name="ActionHistoryList" type="VBoxContainer" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/记录Scroll/记录Tab"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("2_qbf7a")
+gap = 8
+
+[node name="Label8" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/InfoTabs/记录Scroll/记录Tab/ActionHistoryList"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "暂无已结算行动。"
+autowrap_mode = 3
+
+[node name="Label9" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "Z/X 左右旋转 · R 复位 · V 切换视角 · 中键平移 · Esc / I 关闭"
+autowrap_mode = 3
+
+[node name="Label10" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "T 固定当前敌人范围 · G 全体危险范围"
+autowrap_mode = 3
+
+[node name="Label11" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "蓝 移动 · 红 攻击 · 绿 辅助 · 紫 危险
+连线：红 普通 · 黄 高必杀/克制"
+autowrap_mode = 3

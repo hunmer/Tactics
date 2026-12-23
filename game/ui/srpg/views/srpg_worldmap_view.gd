@@ -2,7 +2,6 @@
 extends SrpgView
 
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
-const WorldMapScene = preload("res://scenes/WorldMap.tscn")
 const Palette = preload("res://scripts/ui/ui_theme.gd")
 
 var _topology: SrpgMapTopology
@@ -13,55 +12,24 @@ var _funds: Label
 func _init() -> void:
 	super._init()
 	screen_id = "worldmap"
-	var margin := Ui.campaign_page_margin()
-	margin.margin_top_v = 20
-	margin.margin_bottom_v = 20
-	add_child(margin)
-	var content := Ui.hbox(22)
-	margin.add_child(content)
-	var map_frame := Ui.frame(ComponentThemeScript.SRPG_MAP_BOARD)
-	map_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	content.add_child(map_frame)
-	var header := Ui.hbox(12)
-	map_frame.get_content_slot().add_child(header)
-	header.add_child(Ui.icon("icon_flags.png"))
-	var map_title := Ui.label("世界地图 · 战略沙盘", ComponentThemeScript.SRPG_GOLD, true)
-	map_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(map_title)
-	_funds = Ui.label("", ComponentThemeScript.SRPG_GOLD)
-	header.add_child(_funds)
-	var studio := Ui.button("工作室项目", "icon_flags.png", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	studio.name = "MapStudioProjectsButton"
-	studio.pressed.connect(func() -> void: emit_action("studio.projects"))
-	header.add_child(studio)
-	var settings := Ui.button("设置", "icon_settings.png", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	settings.name = "MapSettingsButton"
-	settings.pressed.connect(func() -> void: emit_action("map.settings"))
-	header.add_child(settings)
-	var back := Ui.button("返回", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	back.pressed.connect(func() -> void: emit_action("map.back"))
-	header.add_child(back)
-	map_frame.get_content_slot().add_child(Ui.divider("divider_03.png"))
-	_topology = WorldMapScene.instantiate()
-	_topology.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_topology.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_topology.chapter_selected.connect(_on_chapter_selected)
-	_topology.chapter_entered.connect(func(id: String) -> void: emit_action("map.enter", {"chapter_id": id}))
-	map_frame.get_content_slot().add_child(_topology)
-	var side_frame := Ui.frame(ComponentThemeScript.SRPG_PANEL, ComponentThemeScript.SRPG_PANEL_BG, 24)
-	side_frame.name = "ChapterDetail"
-	side_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(side_frame)
+	var layout := preload("res://ui/layouts/worldmap.tscn").instantiate()
+	add_child(layout)
+	_funds = layout.get_node("%Funds")
+	_topology = layout.get_node("%WorldMap")
+	_briefing = layout.get_node("%Briefing")
+	var side_frame := layout.get_node("%ChapterDetail") as Control
+	var content := side_frame.get_parent() as PixelHBox
+	var studio := layout.get_node("%MapStudioProjectsButton") as Button
+	var settings := layout.get_node("%MapSettingsButton") as Button
+	var back := layout.get_node("%BackButton") as Button
 	content.resized.connect(func() -> void:
 		side_frame.custom_minimum_size.x = minf((content.size.x - content.gap) / 2.62, 460.0)
 	)
-	var scroll := Ui.scroll()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	side_frame.get_content_slot().add_child(scroll)
-	_briefing = Ui.vbox(12)
-	_briefing.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_briefing.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_briefing)
+	studio.pressed.connect(func() -> void: emit_action("studio.projects"))
+	settings.pressed.connect(func() -> void: emit_action("map.settings"))
+	back.pressed.connect(func() -> void: emit_action("map.back"))
+	_topology.chapter_selected.connect(_on_chapter_selected)
+	_topology.chapter_entered.connect(func(id: String) -> void: emit_action("map.enter", {"chapter_id": id}))
 
 
 func _rebuild() -> void:

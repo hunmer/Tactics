@@ -15,7 +15,6 @@ signal hot_reload_toggled(enabled: bool)
 
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
-const PanelScene = preload("res://ui/components/pixel_panel.tscn")
 
 var _address: PixelLineEdit
 var _refresh: PixelButton
@@ -35,97 +34,39 @@ var _hot_reload_hint: Label
 
 func _ready() -> void:
 	theme = ComponentThemeScript.create()
-	var background := ColorRect.new()
-	background.color = UIThemeScript.BG
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(background)
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var margin := PixelMargin.new()
-	add_child(margin)
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var page := PixelVBox.new()
-	margin.add_child(page)
-
-	var header := PixelHBox.new()
-	page.add_child(header)
-	var title := _label("工作室项目", UIThemeScript.TEXT_MAIN, ComponentThemeScript.FONT_DISPLAY)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(title)
-	_back = _button("返回")
+	var layout := preload("res://ui/layouts/studio.tscn").instantiate()
+	add_child(layout)
+	_back = layout.get_node("%Back")
+	_address = layout.get_node("%Address")
+	_refresh = layout.get_node("%Refresh")
+	_local_sync = layout.get_node("%LocalSync")
+	_import_package = layout.get_node("%ImportPackage")
+	_cancel = layout.get_node("%Cancel")
+	_hot_reload = layout.get_node("%HotReload")
+	_hot_reload_hint = layout.get_node("%HotReloadHint")
+	_status = layout.get_node("%Status")
+	_local_panel = layout.get_node("%LocalPanel")
+	_local = layout.get_node("%Local")
+	_installed = layout.get_node("%Installed")
+	_catalog = layout.get_node("%Catalog")
+	var package_dialog := layout.get_node("%PackageDialog") as FileDialog
 	_back.pressed.connect(func() -> void: back_requested.emit())
-	header.add_child(_back)
-	_build_directory_controls(page)
-
-	var scroll := PixelScroll.new()
-	page.add_child(scroll)
-	var sections := PixelVBox.new()
-	sections.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(sections)
-	_local_panel = _add_panel(sections, "本地项目")
-	_local = _add_section_list(_local_panel)
-	_installed = _add_section_list(_add_panel(sections, "已安装"))
-	_catalog = _add_section_list(_add_panel(sections, "服务器目录"))
-	show_local([])
-	show_installed([])
-	show_catalog([])
-	_back.grab_focus()
-
-
-func _build_directory_controls(page: PixelVBox) -> void:
-	var panel := _add_panel(page)
-	var controls := PixelVBox.new()
-	controls.gap = ComponentThemeScript.SPACE_SM
-	panel.get_content_slot().add_child(controls)
-	controls.add_child(_label("目录地址", UIThemeScript.TEXT_MAIN))
-	_address = PixelLineEdit.new()
-	_address.theme = theme
-	_address.placeholder_text = "服务器网址或本地绝对路径"
 	_address.text_changed.connect(func(_text: String) -> void: address_changed.emit())
 	_address.text_submitted.connect(func(_text: String) -> void:
 		if not _refresh.disabled:
 			_request_refresh())
-	controls.add_child(_address)
-
-	var actions := PixelHBox.new()
-	actions.gap = ComponentThemeScript.SPACE_SM
-	controls.add_child(actions)
-	_refresh = _button("读取目录", ComponentThemeScript.ButtonSemantic.PRIMARY)
 	_refresh.pressed.connect(_request_refresh)
-	actions.add_child(_refresh)
-	_local_sync = _button("本地同步")
 	_local_sync.pressed.connect(func() -> void: local_sync_requested.emit())
-	actions.add_child(_local_sync)
-	_import_package = _button("导入离线包")
 	_import_package.visible = package_requested.has_connections()
-	actions.add_child(_import_package)
-	var package_dialog := FileDialog.new()
-	package_dialog.title = "选择工作室离线包"
-	package_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
-	package_dialog.access = FileDialog.ACCESS_FILESYSTEM
-	package_dialog.filters = PackedStringArray(["*.zip ; 工作室离线包"])
-	package_dialog.exclusive = true
 	package_dialog.file_selected.connect(func(path: String) -> void: package_requested.emit(path))
-	add_child(package_dialog)
 	_import_package.pressed.connect(func() -> void: package_dialog.popup_centered_ratio(0.7))
-	_cancel = _button("取消")
 	_cancel.pressed.connect(func() -> void: cancel_requested.emit())
-	_cancel.hide()
-	actions.add_child(_cancel)
-	# 开发区：战场热更新勾选框（偏好门控，运行环境不支持时写入也不生效）。
-	_hot_reload = PixelCheckButton.new()
-	_hot_reload.theme = theme
-	_hot_reload.text = "战场热更新"
-	_hot_reload.tooltip_text = "游玩本地同步的实时战役时，检测到清单变化自动提示重载。"
 	_hot_reload.toggled.connect(func(on: bool) -> void: hot_reload_toggled.emit(on))
-	controls.add_child(_hot_reload)
-	_hot_reload_hint = _label("", UIThemeScript.TEXT_DIM)
-	_hot_reload_hint.max_lines_visible = 3
-	controls.add_child(_hot_reload_hint)
-	_status = _label("", UIThemeScript.TEXT_DIM)
-	_status.max_lines_visible = 3
-	_status.mouse_filter = Control.MOUSE_FILTER_PASS
-	controls.add_child(_status)
 	set_status("")
+	show_local([])
+	show_installed([])
+	show_catalog([])
+	_back.grab_focus()
 
 
 ## 同步战场热更新开关状态与范围说明（checked 只回显不触发信号）。
@@ -135,20 +76,6 @@ func set_hot_reload(enabled: bool, editable: bool, hint: String) -> void:
 	_hot_reload_hint.text = hint
 	_hot_reload_hint.tooltip_text = hint
 	_hot_reload_hint.visible = not hint.is_empty()
-
-
-func _add_panel(parent: PixelVBox, title: String = "") -> PixelPanel:
-	var panel := PanelScene.instantiate() as PixelPanel
-	panel.title = title
-	parent.add_child(panel)
-	return panel
-
-
-func _add_section_list(panel: PixelPanel) -> PixelVBox:
-	var list := PixelVBox.new()
-	list.gap = ComponentThemeScript.SPACE_SM
-	panel.get_content_slot().add_child(list)
-	return list
 
 
 func _button(text: String, semantic: int = ComponentThemeScript.ButtonSemantic.SECONDARY) -> PixelButton:

@@ -2,7 +2,6 @@
 extends SrpgView
 
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
-const GraphScript = preload("res://ui/srpg/views/srpg_skill_graph.gd")
 
 var _points: Label
 var _unit: Label
@@ -13,44 +12,15 @@ var _details: PixelVBox
 func _init() -> void:
 	super._init()
 	screen_id = "skilltree"
-	var margin := PixelMargin.new()
-	margin.set_margin_all(ComponentThemeScript.SRPG_SCREEN_MARGIN)
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(margin)
-	var page := Ui.vbox(ComponentThemeScript.SPACE_SM)
-	margin.add_child(page)
-	var header := Ui.hbox()
-	page.add_child(header)
-	var titles := Ui.vbox(ComponentThemeScript.SPACE_XS)
-	header.add_child(titles)
-	titles.add_child(Ui.label("技能星盘", ComponentThemeScript.SRPG_TITLE))
-	_unit = Ui.label("", ComponentThemeScript.SRPG_CAPTION)
-	titles.add_child(_unit)
-	header.add_child(Ui.spacer(false))
-	_points = Ui.label("", ComponentThemeScript.SRPG_GOLD)
-	header.add_child(_points)
-	var back := Ui.button("返回", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
+	var layout := preload("res://ui/layouts/skilltree.tscn").instantiate()
+	add_child(layout)
+	_unit = layout.get_node("%Unit")
+	_points = layout.get_node("%Points")
+	_graph = layout.get_node("%SkillGraph")
+	_details = layout.get_node("%Details")
+	var back := layout.get_node("%BackButton") as Button
 	back.pressed.connect(func() -> void: emit_action("skilltree.back", {"unit_id": str(model.get("unit_id", ""))}))
-	header.add_child(back)
-	page.add_child(Ui.divider())
-	var content := Ui.hbox(ComponentThemeScript.SPACE_MD)
-	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(content)
-	var graph_frame := Ui.frame(ComponentThemeScript.SRPG_PANEL, ComponentThemeScript.SRPG_CLEAR_BG)
-	graph_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	graph_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(graph_frame)
-	_graph = GraphScript.new()
-	_graph.name = "SkillGraph"
-	_graph.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_graph.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_graph.node_selected.connect(_on_node_selected)
-	graph_frame.get_content_slot().add_child(_graph)
-	var details_frame := Ui.frame()
-	details_frame.custom_minimum_size.x = ComponentThemeScript.SRPG_SIDEBAR_WIDTH
-	details_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(details_frame)
-	_details = details_frame.get_content_slot()
 
 
 func _rebuild() -> void:

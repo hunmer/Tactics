@@ -12,9 +12,6 @@ const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const CampaignFormatScript = preload("res://scripts/scenes/campaign_format.gd")
-const PixelPanelScene = preload("res://ui/components/pixel_panel.tscn")
-const PixelCenterScript = preload("res://ui/components/pixel_center.gd")
-const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
 const PixelHBoxScript = preload("res://ui/components/pixel_h_box.gd")
 const SrpgUi = preload("res://ui/srpg/srpg_ui.gd")
 
@@ -58,76 +55,31 @@ func build(
 	# 整层拦截鼠标，屏蔽下方屏幕的点击（子内容在其上正常接收）。
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
-	# 遮罩：色板取 UITheme.BG，不新增硬编码颜色。
-	var scrim := ColorRect.new()
-	scrim.name = "Scrim"
-	scrim.color = Color(UIThemeScript.SRPG_DEEP_INK, 0.74) if srpg_style else UIThemeScript.BG
-	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(scrim)
-
-	var center := PixelCenterScript.new()
-	center.name = "ModalCenter"
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-
-	var slot: Container
+	var scene := preload("res://ui/layouts/modal.tscn") if srpg_style else preload("res://ui/layouts/pixel_modal.tscn")
+	var layout := scene.instantiate()
+	add_child(layout)
 	if srpg_style:
 		theme = ComponentThemeScript.create()
-		var panel := SrpgUi.info_card(UIThemeScript.SRPG_DARK_GOLD, 1, ComponentThemeScript.SPACE_LG)
-		panel.name = "SrpgModalPanel"
-		panel.custom_minimum_size.x = 460
-		center.add_child(panel)
-		if bool(presentation.get("ornate", false)):
-			var trim := Control.new()
-			trim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			panel.add_child(trim)
-			var frame := Panel.new()
-			frame.name = "OrnateBorder"
-			frame.theme_type_variation = ComponentThemeScript.SRPG_DIALOG_PANEL
-			frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			trim.add_child(frame)
-			frame.set_anchors_and_offsets_preset(
-				Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, -ComponentThemeScript.SPACE_LG
-			)
-		var content := SrpgUi.vbox(12)
-		panel.add_child(content)
-		var header := SrpgUi.hbox(8)
-		var title_icon := str(presentation.get("icon", ""))
-		if not title_icon.is_empty():
-			header.add_child(SrpgUi.icon(title_icon))
-		var caption := SrpgUi.label(title, ComponentThemeScript.SRPG_TITLE, true)
-		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		header.add_child(caption)
-		if _cancel_on_b:
-			var close_button := SrpgUi.button("✕", "", ComponentThemeScript.SRPG_TAB)
-			close_button.tooltip_text = "关闭"
-			close_button.pressed.connect(close.bind("cancel"))
-			header.add_child(close_button)
-		content.add_child(header)
-		content.add_child(SrpgUi.divider("divider_02.png"))
-		slot = content
+		layout.get_node("%Trim").visible = bool(presentation.get("ornate", false))
+		layout.get_node("%ModalTitle").text = title
+		var icon := layout.get_node("%ModalIcon") as TextureRect
+		icon.texture = SrpgAssets.ui_texture(str(presentation.get("icon", "")))
+		icon.visible = icon.texture != null
+		var close_button := layout.get_node("%CloseButton") as Button
+		close_button.visible = _cancel_on_b
+		close_button.pressed.connect(close.bind("cancel"))
 	else:
-		var panel := PixelPanelScene.instantiate() as PanelContainer
-		panel.name = "ModalPanel"
-		panel.set("title", title)
-		panel.custom_minimum_size.x = ComponentThemeScript.SPACE_LG * 15
-		center.add_child(panel)
-		slot = panel.call("get_content_slot") as Container
-	var body := PixelVBoxScript.new()
-	slot.add_child(body)
-
-	if message != "":
-		var message_label := SrpgUi.label(message) if srpg_style else UIFactoryScript.label(message, ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN)
-		message_label.name = "ModalMessage"
-		message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		body.add_child(message_label)
-
+		layout.get_node("%ModalPanel").title = title
+	var body := layout.get_node("%ModalBody") as VBoxContainer
+	var message_label := layout.get_node("%ModalMessage") as Label
+	message_label.text = message
+	message_label.visible = not message.is_empty()
+	var edit := layout.get_node("%ModalInput") as LineEdit
+	edit.visible = want_input
 	if want_input:
-		_input_edit = UIFactoryScript.line_edit(input_placeholder)
-		_input_edit.name = "ModalInput"
-		_input_edit.text = input_default
-		body.add_child(_input_edit)
+		_input_edit = edit
+		edit.placeholder_text = input_placeholder
+		edit.text = input_default
 
 	# 难度选择组（可选）：UIFactory.button(styled=false) 走 PixelButton 组件
 	# 语义变体；toggle_mode + ButtonGroup 互斥，选中 id 挂按钮 meta。
@@ -158,10 +110,8 @@ func build(
 	var supplemental := presentation.get("body") as Control
 	if supplemental != null:
 		body.add_child(supplemental)
-	var row := PixelHBoxScript.new()
-	row.name = "ModalActions"
-	row.alignment = BoxContainer.ALIGNMENT_END
-	body.add_child(row)
+	var row := layout.get_node("%ModalActions") as HBoxContainer
+	body.move_child(row, -1)
 
 	for action: Variant in actions:
 		var spec: Dictionary = action

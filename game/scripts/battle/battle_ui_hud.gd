@@ -26,18 +26,13 @@ class_name BattleUiHud
 extends RefCounted
 
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
-const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const BattleAdapter = preload("res://scripts/battle/srpg_battle_adapter.gd")
 const Widgets = preload("res://scripts/battle/battle_ui_status_widgets.gd")
 const Tokens = preload("res://ui/theme/component_theme.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
-const Assets = preload("res://ui/srpg/srpg_assets.gd")
-const PixelTabsScript = preload("res://ui/components/pixel_tabs.gd")
-const SettingsTab = preload("res://scripts/battle/battle_settings_tab.gd")
-const SRPG_TAB_ICONS := {
-	"swords": "icon_swords.png", "info": "icon_scroll.png", "gears": "icon_vortex.png",
-	"settings": "icon_settings.png", "file_terminal": "icon_mail.png", "arrow_counterclockwise": "icon_hourglass.png",
-}
+const IntelScene = preload("res://ui/layouts/battle_intel.tscn")
+const SidebarScene = preload("res://ui/layouts/battle_sidebar.tscn")
+
 var _force_bars: Dictionary = {}
 var _force_counters: Dictionary = {}
 var _objective_label: Label
@@ -94,146 +89,54 @@ func setup(p_ui) -> void:
 ## （battle.gd 的 set_host_btn_callback / battle_ui 自身的沉浸开关处理）。
 func build(end_turn_cb: Callable, toggle_hosting_cb: Callable, open_pref_cb: Callable,
 		host_btn_cb: Callable, immersive_toggled_cb: Callable) -> void:
-	var sv := _build_shell()
-	var tabs: TabContainer
+	sidebar = (IntelScene if _ui.srpg_ui else SidebarScene).instantiate()
+	sidebar.theme = Tokens.create()
+	var settings := sidebar.get_node("%BattleSettingsCard")
+	settings.srpg_ui = _ui.srpg_ui
+	immersive_toggle = settings.get_node("%ImmersivePresentationToggle")
+	immersive_toggle.button_pressed = Settings.battle_immersive_presentation
+	if immersive_toggled_cb.is_valid():
+		immersive_toggle.toggled.connect(immersive_toggled_cb)
 	if _ui.srpg_ui:
-		tabs = TabContainer.new()
-		tabs.theme_type_variation = Tokens.SRPG_INTEL_TABS
-	else:
-		tabs = PixelTabsScript.new()
-	tabs.name = "InfoTabs"
-	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	tabs.use_hidden_tabs_for_min_size = false
-	sv.add_child(tabs)
-
-	var turn_tab := _add_tab(tabs, "回合", "swords")
-	var hud := _card(turn_tab, "战场态势", "BattleHudCard")
-	phase_label = _label("第 1 轮 · 我方行动")
-	phase_label.name = "BattleHudPhase"
-	hud.add_child(phase_label)
-	_objective_label = _label("", false, ACCENT)
-	_objective_label.name = "BattleHudObjective"
-	hud.add_child(_objective_label)
-	_add_turn_status_rows(hud)
-	end_turn_btn = _button("结束回合", end_turn_cb, true)
-	turn_tab.add_child(end_turn_btn)
-	turn_tab.add_child(_label("全部行动后自动结束回合。", true, TEXT_DIM))
-
-	var info_tab := _add_tab(tabs, "情报", "info")
-	var info := _card(info_tab, "单位与地形", "BattleInfoCard")
-	var info_hint := "显示打开面板前指向的单位或地形。" if _ui.srpg_ui else "鼠标悬停单位或地形查看详情。"
-	info_label = _label(info_hint, false, TEXT_DIM)
-	info.add_child(info_label)
+		sidebar.hide()
+		modal_close_button = sidebar.get_node("%BattleIntelClose")
+		modal_close_button.pressed.connect(func() -> void: _ui.set_sidebar_visible(false))
+		_forecast_summary = sidebar.get_node("%BattleIntelForecast")
+		sidebar.resized.connect(_fit_intel)
+	_ui.add_child(sidebar)
 	if _ui.srpg_ui:
-		_forecast_summary = _label("", false)
-		_forecast_summary.name = "BattleIntelForecast"
-		_forecast_summary.hide()
-		info_tab.add_child(_forecast_summary)
-	else:
-		info_tab.add_child(_label("右键单位打开完整详情；方向键移动光标同样刷新。", true, TEXT_DIM))
-
-	host_tab = _add_tab(tabs, "托管", "gears")
-	var host_btn := _button("", toggle_hosting_cb)
-	host_tab.add_child(host_btn)
+		_fit_intel()
+	phase_label = sidebar.get_node("%BattleHudPhase")
+	_objective_label = sidebar.get_node("%BattleHudObjective")
+	_add_turn_status_rows(phase_label.get_parent())
+	end_turn_btn = sidebar.get_node("%EndTurn")
+	if end_turn_cb.is_valid():
+		end_turn_btn.pressed.connect(end_turn_cb)
+	info_label = sidebar.get_node("%BattleInfoText")
+	host_tab = sidebar.get_node("%托管Tab")
+	var host_btn := sidebar.get_node("%HostButton") as Button
+	host_btn.text = ""
+	if toggle_hosting_cb.is_valid():
+		host_btn.pressed.connect(toggle_hosting_cb)
 	if host_btn_cb.is_valid():
 		host_btn_cb.call(host_btn)
-	var open_preferences := func() -> void:
+	sidebar.get_node("%Preferences").pressed.connect(func() -> void:
 		if open_pref_cb.is_valid():
 			if _ui.srpg_ui:
 				_ui.set_sidebar_visible(false)
 			open_pref_cb.call()
-	host_tab.add_child(_button("托管偏好", open_preferences))
-	host_tab.add_child(_label("托管自动代打本场战斗；偏好按单位配置目标与策略。", true, TEXT_DIM))
-
-	var settings_tab := _add_tab(tabs, "设置", "settings")
-	immersive_toggle = SettingsTab.populate(settings_tab, Settings.battle_immersive_presentation,
-		immersive_toggled_cb, _ui.srpg_ui)
-
-	var log_tab := _add_tab(tabs, "日志", "file_terminal")
-	var toolbar := Widgets.Row.new()
-	toolbar.gap = Tokens.SPACE_SM
-	log_tab.add_child(toolbar)
-	toolbar.add_child(_button("清空", _clear_log))
-	toolbar.add_child(_label("引擎日志", true, TEXT_DIM))
-	log_label = UIFactoryScript.log_label()
-	log_label.add_theme_font_size_override("normal_font_size", Tokens.FONT_CAPTION)
-	log_label.scroll_active = true
-	log_label.context_menu_enabled = true
-	log_label.shortcut_keys_enabled = true
-	log_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log_label.custom_minimum_size.y = Tokens.SPACE_LG * 8
-	if _ui.srpg_ui:
-		log_label.add_theme_color_override("default_color", UIThemeScript.SRPG_PARCHMENT)
-		log_label.custom_minimum_size.y = Tokens.SPACE_LG * 14
-	log_tab.add_child(log_label)
+	)
+	sidebar.get_node("%ClearLog").pressed.connect(_clear_log)
+	log_label = sidebar.get_node("%LogLabel")
+	history_list = sidebar.get_node("%ActionHistoryList")
 	_attach_panku_logger()
 
-	var history_tab := _add_tab(tabs, "记录", "arrow_counterclockwise")
-	history_tab.add_child(_label("本次战斗行动记录", false, ACCENT))
-	history_list = Widgets.Column.new()
-	history_list.name = "ActionHistoryList"
-	history_list.gap = Tokens.SPACE_SM
-	history_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	history_tab.add_child(history_list)
-	history_list.add_child(_label("暂无已结算行动。", true, TEXT_DIM))
-	var cancel_hint := "Esc / I 关闭" if _ui.srpg_ui else "Esc 撤回"
-	sv.add_child(_label("Z/X 左右旋转 · R 复位 · V 切换视角 · 中键平移 · " + cancel_hint, true, TEXT_DIM))
-	sv.add_child(_label("T 固定当前敌人范围 · G 全体危险范围", true, TEXT_DIM))
-	sv.add_child(_label("蓝 移动 · 红 攻击 · 绿 辅助 · 紫 危险\n连线：红 普通 · 黄 高必杀/克制", true, TEXT_DIM))
 
-
-func _build_shell() -> VBoxContainer:
-	if not _ui.srpg_ui:
-		var panel := PanelContainer.new()
-		panel.name = "BattleSidePanel"
-		panel.theme = Tokens.create()
-		panel.theme_type_variation = Tokens.PANEL_VARIATION
-		panel.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
-		panel.offset_left = -_ui.SIDEBAR_WIDTH
-		panel.mouse_filter = Control.MOUSE_FILTER_STOP
-		sidebar = panel
-		_ui.add_child(panel)
-		var column := Ui.vbox()
-		column.name = "SideVBox"
-		panel.add_child(column)
-		column.add_child(_label("战场情报", false, ACCENT))
-		return column
-
-	var scrim := ColorRect.new()
-	scrim.name = "BattleIntelModal"
-	scrim.color = Color(UIThemeScript.SRPG_DEEP_INK, 0.74)
-	scrim.mouse_filter = Control.MOUSE_FILTER_STOP
-	scrim.mouse_force_pass_scroll_events = false
-	scrim.hide()
-	sidebar = scrim
-	_ui.add_child(Ui.full_rect(scrim))
-	var frame := Ui.frame(Tokens.SRPG_PICKER_PANEL, Tokens.SRPG_PANEL_BG, Tokens.SPACE_LG)
-	frame.name = "BattleIntelPanel"
-	scrim.add_child(frame)
-	var fit := func() -> void:
-		var available := scrim.size - Vector2.ONE * (2 * Tokens.SRPG_SCREEN_MARGIN)
-		frame.size = available.clamp(Vector2.ZERO, Vector2(760, 620))
-		frame.position = (scrim.size - frame.size) * 0.5
-	scrim.resized.connect(fit)
-	fit.call()
-	var column := frame.get_content_slot()
-	var header := Ui.hbox()
-	column.add_child(header)
-	header.add_child(Ui.icon("icon_scroll.png"))
-	var title := Ui.label("战场情报", Tokens.SRPG_TITLE)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(title)
-	modal_close_button = Ui.button("", "icon_close.png", Tokens.SRPG_ICON_BUTTON)
-	modal_close_button.name = "BattleIntelClose"
-	modal_close_button.tooltip_text = "关闭战场情报"
-	modal_close_button.hover_sfx_enabled = false
-	modal_close_button.click_sfx_enabled = false
-	modal_close_button.custom_minimum_size.x = Tokens.SRPG_PLAQUE_HEIGHT
-	modal_close_button.pressed.connect(func() -> void: _ui.set_sidebar_visible(false))
-	header.add_child(modal_close_button)
-	column.add_child(Ui.divider())
-	return column
+func _fit_intel() -> void:
+	var frame := sidebar.get_node("%BattleIntelPanel") as Control
+	var available := sidebar.size - Vector2.ONE * (2 * Tokens.SRPG_SCREEN_MARGIN)
+	frame.size = available.clamp(Vector2.ZERO, Vector2(760, 620))
+	frame.position = (sidebar.size - frame.size) * 0.5
 
 
 func _label(text: String, caption := false, color := TEXT_MAIN) -> Label:
@@ -272,22 +175,6 @@ func _button(text: String, callback: Callable, primary := false) -> Button:
 	if callback.is_valid():
 		button.pressed.connect(callback)
 	return button
-
-
-## 各页只纵向滚动。
-func _add_tab(tabs: TabContainer, title: String, icon_name: String) -> VBoxContainer:
-	var scroll := Widgets.Scroll.new()
-	scroll.name = title + "Scroll"
-	tabs.add_child(scroll)
-	tabs.set_tab_title(tabs.get_tab_count() - 1, title)
-	var icon := Assets.ui_texture(SRPG_TAB_ICONS[icon_name]) if _ui.srpg_ui else UIThemeScript.icon(icon_name)
-	tabs.set_tab_icon(tabs.get_tab_count() - 1, icon)
-	var column := Widgets.Column.new()
-	column.name = title + "Tab"
-	column.gap = Tokens.SPACE_SM
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(column)
-	return column
 
 
 ## 【记录】Tab 重渲染：battle.gd 在行动记录变化时推送 labels。

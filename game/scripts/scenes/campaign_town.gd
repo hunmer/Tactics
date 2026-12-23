@@ -18,10 +18,6 @@ const FACILITIES := {
 	"crates": ["物资箱 · 背包", "inventory"],
 }
 
-const SHORTCUTS := {
-	"units": ["队员", "heart"], "deploy": ["整备", "helmet"], "skilltree": ["星盘", "crystal"],
-	"shop": ["商店", "potion"], "inventory": ["背包", "scroll"], "exit": ["出城", "flags"],
-}
 const TRACKS := {
 	"bgm_prep_camp": "营地", "bgm_story_bond": "羁绊", "bgm_menu_chapter_select": "旅途",
 	"": "地图原曲",
@@ -60,7 +56,7 @@ var _roofs := {}
 var _highest_roof := 0
 var nearby := {}
 var _facilities: Array[Dictionary] = []
-var _hint := Label.new()
+var _hint: Label
 var _track_index := -1
 var _bubbles: Node
 
@@ -146,12 +142,9 @@ func _ready() -> void:
 				var service: Array = FACILITIES[tag]
 				_facilities.append({"cells": Layout.occupied_cells(entry, assets), "label": service[0], "action": service[1]})
 				break
-	var panel := PanelContainer.new()
-	panel.position = Vector2(20, 18)
+	var panel := preload("res://ui/layouts/town_hint.tscn").instantiate()
 	add_child(panel)
-	panel.add_child(_hint)
-	_hint.add_theme_font_size_override("font_size", 18)
-	_hint.add_theme_color_override("font_color", Color("#ffe3a0"))
+	_hint = panel.get_node("Hint")
 	_update_hint()
 	_setup_environment_controls()
 	if not studio_preview:
@@ -159,75 +152,25 @@ func _ready() -> void:
 
 
 func _setup_environment_controls() -> void:
-	var panel := PanelContainer.new()
-	panel.name = "EnvironmentControls"
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#132036ed")
-	style.border_color = Color("#b29560")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(9)
-	style.set_content_margin_all(10)
-	panel.add_theme_stylebox_override("panel", style)
+	var panel := preload("res://ui/layouts/town_environment.tscn").instantiate() as PanelContainer
 	add_child(panel)
-	var rows := VBoxContainer.new()
-	rows.name = "Rows"
-	panel.add_child(rows)
-	var row := HBoxContainer.new()
-	row.name = "Row"
-	row.add_theme_constant_override("separation", 10)
-	rows.add_child(row)
-	var group := ButtonGroup.new()
-	var selected := StyleBoxFlat.new()
-	selected.bg_color = Color("#ffe3a0")
-	selected.set_corner_radius_all(5)
-	var choices := {"clear": "晴天", "rain": "雨天", "snow": "雪天"}
-	for mode: String in choices:
-		var button := Button.new()
-		button.name = mode
-		button.text = choices[mode]
-		button.focus_mode = Control.FOCUS_NONE
-		button.custom_minimum_size = Vector2(62, 34)
-		button.toggle_mode = true
-		button.button_group = group
+	var row := panel.get_node("Rows/Row")
+	for mode: String in ["clear", "rain", "snow"]:
+		var button := row.get_node(mode) as Button
 		button.button_pressed = renderer.atmosphere.weather == mode
-		button.add_theme_stylebox_override("pressed", selected)
-		button.add_theme_stylebox_override("hover_pressed", selected)
-		button.add_theme_color_override("font_pressed_color", Color("#132036"))
-		button.add_theme_color_override("font_hover_pressed_color", Color("#132036"))
 		button.pressed.connect(renderer.atmosphere.set_weather.bind(mode))
-		row.add_child(button)
-	row.add_child(VSeparator.new())
-	var clock := Label.new()
-	clock.name = "Clock"
-	clock.add_theme_color_override("font_color", Color("#ffe3a0"))
-	clock.custom_minimum_size.x = 90
-	row.add_child(clock)
-	var slider := HSlider.new()
-	slider.name = "Time"
-	slider.focus_mode = Control.FOCUS_NONE
-	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	slider.custom_minimum_size.x = 220
-	slider.max_value = 1439
+	var clock := row.get_node("Clock") as Label
+	var slider := row.get_node("Time") as HSlider
 	slider.value = roundi(_lighting_progress * 1440.0)
-	slider.tick_count = 5
-	row.add_child(slider)
-	row.add_child(VSeparator.new())
-	var fade := CheckButton.new()
-	fade.name = "BuildingFade"
-	fade.text = "建筑半透明"
-	fade.tooltip_text = "建筑遮挡主角时自动淡化。关闭后可贴近观察灯光。"
-	fade.focus_mode = Control.FOCUS_NONE
+	var fade := row.get_node("BuildingFade") as CheckButton
 	fade.button_pressed = renderer.building_fade_enabled
 	fade.toggled.connect(func(enabled: bool): renderer.building_fade_enabled = enabled)
-	row.add_child(fade)
 	var update_clock := func(minutes: float) -> void:
 		clock.text = "时间  %02d:%02d" % [floori(minutes / 60.0), int(minutes) % 60]
 		set_lighting_cycle_progress(minutes / 1440.0)
 	slider.value_changed.connect(update_clock)
 	update_clock.call(slider.value)
-	rows.add_child(HSeparator.new())
-	_add_lantern_controls(rows)
+	_bind_lantern_controls(panel.get_node("Rows/Lantern"))
 	var layout := func() -> void:
 		var viewport_size := get_viewport_rect().size
 		panel.position = Vector2((viewport_size.x - panel.size.x) * 0.5, viewport_size.y - panel.size.y - 18).round()
@@ -237,60 +180,31 @@ func _setup_environment_controls() -> void:
 	layout.call()
 
 
-func _add_lantern_controls(rows: VBoxContainer) -> void:
-	var row := HBoxContainer.new()
-	row.name = "Lantern"
-	row.add_theme_constant_override("separation", 10)
-	rows.add_child(row)
-	var title := Label.new()
-	title.text = "夜间随身灯"
-	title.add_theme_color_override("font_color", Color("#ffe3a0"))
-	row.add_child(title)
-	var color := ColorPickerButton.new()
-	color.name = "Color"
-	color.tooltip_text = "灯光颜色"
-	color.edit_alpha = false
+func _bind_lantern_controls(row: HBoxContainer) -> void:
+	var color := row.get_node("Color") as ColorPickerButton
 	color.color = _lantern.light_color
-	color.focus_mode = Control.FOCUS_NONE
-	color.custom_minimum_size = Vector2(36, 28)
 	color.color_changed.connect(func(value: Color): _lantern.light_color = value)
-	row.add_child(color)
-	var energy := _light_slider(row, "Energy", "亮度", 0.0, 6.0, _lantern_energy)
+	var energy := _light_slider(row, "Energy", _lantern_energy)
 	energy.value_changed.connect(func(value: float):
 		_lantern_energy = value
 		_sync_lantern())
-	var radius := _light_slider(row, "Range", "范围", 0.5, 12.0, _lantern.omni_range)
+	var radius := _light_slider(row, "Range", _lantern.omni_range)
 	radius.value_changed.connect(func(value: float): _lantern.omni_range = value)
-	var reset := Button.new()
-	reset.name = "Reset"
-	reset.text = "重置"
-	reset.tooltip_text = "恢复随身灯默认参数"
-	reset.focus_mode = Control.FOCUS_NONE
-	reset.pressed.connect(func():
+	row.get_node("Reset").pressed.connect(func():
 		energy.value = Torch.DEFAULT_LIGHT_ENERGY
 		radius.value = Torch.DEFAULT_LIGHT_RANGE
 		color.color = Torch.DEFAULT_LIGHT_COLOR
 		_lantern.light_color = color.color)
-	row.add_child(reset)
 
 
-func _light_slider(row: HBoxContainer, key: String, caption: String, minimum: float, maximum: float, initial: float) -> HSlider:
-	var label := Label.new()
-	label.custom_minimum_size.x = 72
-	row.add_child(label)
-	var slider := HSlider.new()
-	slider.name = key
-	slider.focus_mode = Control.FOCUS_NONE
-	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	slider.custom_minimum_size.x = 90
-	slider.min_value = minimum
-	slider.max_value = maximum
-	slider.step = 0.1
+func _light_slider(row: HBoxContainer, key: String, initial: float) -> HSlider:
+	var label := row.get_node(key + "Label") as Label
+	var caption := label.text
+	var slider := row.get_node(key) as HSlider
 	slider.value = initial
 	var update := func(value: float): label.text = "%s %.1f" % [caption, value]
 	slider.value_changed.connect(update)
 	update.call(initial)
-	row.add_child(slider)
 	return slider
 
 
@@ -400,63 +314,29 @@ func _setup_shortcuts() -> void:
 	var available := {}
 	for facility in _facilities:
 		available[facility.action] = facility.label
-	for right in [false, true]:
-		var column := VBoxContainer.new()
-		column.name = "RightShortcuts" if right else "LeftShortcuts"
-		column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		column.alignment = BoxContainer.ALIGNMENT_CENTER
-		column.add_theme_constant_override("separation", 10)
+	# 城镇是 Node2D，保留左右栏的直属路径并用视口尺寸适配锚点。
+	var layout := preload("res://ui/layouts/town_shortcuts.tscn").instantiate()
+	for column: VBoxContainer in layout.get_children():
+		var anchor := column.anchor_left
+		var inset := column.offset_left
+		layout.remove_child(column)
 		add_child(column)
-		for action in SHORTCUTS:
-			if not available.has(action) or right != (action in ["shop", "inventory", "exit"]):
-				continue
-			var info: Array = SHORTCUTS[action]
-			var icon := SrpgAssets.ui_texture("icon_%s.png" % info[1])
-			var button := _shortcut_button(action, info[0], icon)
-			button.tooltip_text = available[action]
-			button.pressed.connect(_use_shortcut.bind(action))
-			column.add_child(button)
-		if right:
-			var music := _shortcut_button("music", "切换音乐", preload("res://addons/at-icons/control/note_double.svg"))
-			music.tooltip_text = "点击切换背景音乐"
-			music.pressed.connect(_cycle_music.bind(music))
-			column.add_child(music)
-	_layout_shortcuts()
-	get_viewport().size_changed.connect(_layout_shortcuts)
-
-
-func _layout_shortcuts() -> void:
-	# Town 是 Node2D，子控件的锚点没有可用的父控件尺寸。
-	var viewport_size := get_viewport_rect().size
-	$LeftShortcuts.size = Vector2(84, viewport_size.y)
-	$RightShortcuts.size = $LeftShortcuts.size
-	$LeftShortcuts.position.x = 20
-	$RightShortcuts.position.x = viewport_size.x - 104
-
-
-func _shortcut_button(id: String, label: String, icon: Texture2D) -> Button:
-	var button := Button.new()
-	button.name = id
-	button.text = label
-	button.icon = icon
-	button.expand_icon = true
-	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-	button.custom_minimum_size = Vector2(84, 76)
-	button.focus_mode = Control.FOCUS_NONE
-	button.mouse_filter = Control.MOUSE_FILTER_STOP
-	button.add_theme_constant_override("icon_max_width", 36)
-	button.add_theme_font_size_override("font_size", 16)
-	button.add_theme_color_override("font_color", Color("#ffe3a0"))
-	for state in ["normal", "hover", "pressed"]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = {"normal": Color("#132036ed"), "hover": Color("#304662"), "pressed": Color("#473524")}[state]
-		style.border_color = Color("#b29560") if state == "normal" else Color("#ffe3a0")
-		style.set_border_width_all(1)
-		style.set_corner_radius_all(9)
-		style.set_content_margin_all(6)
-		button.add_theme_stylebox_override(state, style)
-	return button
+		var fit := func() -> void:
+			var viewport_size := get_viewport_rect().size
+			column.position.x = viewport_size.x * anchor + inset
+			column.size.y = viewport_size.y
+		fit.call()
+		get_viewport().size_changed.connect(fit)
+		for button: Button in column.get_children():
+			var action := str(button.name)
+			if action == "music":
+				button.pressed.connect(_cycle_music.bind(button))
+			elif available.has(action):
+				button.tooltip_text = available[action]
+				button.pressed.connect(_use_shortcut.bind(action))
+			else:
+				button.free()
+	layout.free()
 
 
 func _use_shortcut(action: String) -> void:

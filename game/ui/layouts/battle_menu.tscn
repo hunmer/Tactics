@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="margin"]
+[ext_resource type="Script" path="res://ui/components/pixel_center.gd" id="center"]
+[ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="panel"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+
+[node name="BattleMenuShell" type="MarginContainer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("margin")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("center")
+
+[node name="BattleMenuCard" parent="Center" instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "行动菜单"
+
+[node name="BattleMenuScroll" type="ScrollContainer" parent="Center/BattleMenuCard/VBox/ContentSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("scroll")
+custom_minimum_size = Vector2(432, 180)
+
+[node name="BattleMenuList" type="VBoxContainer" parent="Center/BattleMenuCard/VBox/ContentSlot/BattleMenuScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 8
+size_flags_horizontal = 3
+
+[editable path="Center/BattleMenuCard"]

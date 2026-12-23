@@ -39,9 +39,7 @@
 ##      （解除存档休眠/接管音频/挂新监听基线）→ 旧控制器退役自毁。
 extends Node
 
-const SrpgUiScript = preload("res://ui/srpg/srpg_ui.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
-const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const CampaignBattleBridge = preload("res://scripts/battle/campaign_battle_bridge.gd")
 
 ## 战场空闲探测轮询间隔（秒）：忙→闲自动弹提示。
@@ -50,18 +48,11 @@ const PROMPT_POLL_INTERVAL := 0.25
 ## battle.gd 的 Mode.IDLE（枚举序：IDLE 在首位；battle.gd 勿重排）。
 const BATTLE_MODE_IDLE := 0
 
-## 弹窗/角标固定节点名（契约测试按名查询）。
-const NODE_PROMPT := "BattleHotReloadPrompt"
-const NODE_CORNER := "BattleHotReloadCorner"
-
 ## 提示文案（与 docs/plans/godot_content_sdk.md P2 口径一致）。
 const TEXT_TITLE_RELOAD := "本关有更新"
 const TEXT_TITLE_REENTER := "战役配置已变化"
 const TEXT_BODY_RELOAD := "应用后本场回合、站位、血量与未结算掉落将重置，从出征前状态重新部署；游戏进程与冒险档案保持运行。"
 const TEXT_BODY_REENTER := "战役结构已调整，战场内无法直接应用；请稍后返回选关，重新载入档案后再继续。"
-const TEXT_APPLY := "应用并重开本关"
-const TEXT_DEFER := "稍后"
-const TEXT_ACK := "知道了"
 
 ## 战场节点（duck 访问：mode/_battle_ended/turn_director/turn/campaign_token）。
 var _battle: Node = null
@@ -321,29 +312,13 @@ func _battle_idle() -> bool:
 func _build_corner() -> void:
 	if _ui == null or not is_instance_valid(_ui) or _corner != null:
 		return
-	_corner = VBoxContainer.new()
-	_corner.name = NODE_CORNER
-	# 避开右上角回合面板，角标与 HUD 保持同一右边距。
-	_corner.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, ComponentThemeScript.SRPG_SCREEN_MARGIN)
-	_corner.offset_top += ComponentThemeScript.SRPG_TURN_BAR_HEIGHT
-	_corner.offset_bottom += ComponentThemeScript.SRPG_TURN_BAR_HEIGHT
-	_corner.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_corner.grow_vertical = Control.GROW_DIRECTION_END
-	_corner.add_theme_constant_override("separation", ComponentThemeScript.SPACE_SM)
-	_corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_corner = preload("res://ui/layouts/reload_corner.tscn").instantiate()
 	_ui.add_child(_corner)
-	_status_label = SrpgUiScript.label("监听中 · %s" % _level_label(), ComponentThemeScript.SRPG_CAPTION)
-	_status_label.name = "BattleHotReloadStatus"
-	_status_label.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_corner.add_child(_status_label)
-	_badge = SrpgUiScript.button("战场有更新", "icon_hourglass.png", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	_badge.name = "BattleHotReloadBadge"
-	_badge.custom_minimum_size.x = ComponentThemeScript.SRPG_MAP_NODE_WIDTH + ComponentThemeScript.SRPG_CORNER_SIZE
-	_badge.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_badge.tooltip_text = "查看战场内容变化"
-	_badge.visible = false
+	_status_label = _corner.get_node("BattleHotReloadStatus")
+	_status_label.text = "监听中 · %s" % _level_label()
+	_badge = _corner.get_node("BattleHotReloadBadge")
+	_badge.hide()
 	_badge.pressed.connect(_on_badge_pressed)
-	_corner.add_child(_badge)
 
 
 func _level_label() -> String:
@@ -401,74 +376,37 @@ func _open_prompt() -> void:
 	var reenter := String(result.get("status", "")) == "reenter"
 	_prompt_fingerprint = String(result.get("fingerprint", ""))
 
-	var layer := ColorRect.new()
-	layer.name = NODE_PROMPT
-	layer.color = Color(UIThemeScript.SRPG_DEEP_INK, 0.74)
-	layer.mouse_filter = Control.MOUSE_FILTER_STOP
-	layer.mouse_force_pass_scroll_events = false
-	_ui.add_child(SrpgUiScript.full_rect(layer))
+	var layer := preload("res://ui/layouts/reload_prompt.tscn").instantiate() as ColorRect
+	var frame := layer.get_node("%BattleHotReloadPromptFrame") as SrpgFrame
+	var bounds := frame.size
+	_ui.add_child(layer)
 	layer.gui_input.connect(_on_prompt_layer_input)
 	_prompt_layer = layer
-
-	var frame = SrpgUiScript.frame(
-		ComponentThemeScript.SRPG_PICKER_PANEL, ComponentThemeScript.SRPG_PANEL_BG, ComponentThemeScript.SPACE_MD
-	)
-	frame.name = "BattleHotReloadPromptFrame"
-	layer.add_child(frame)
 	var fit := func() -> void:
 		var available := layer.size - Vector2.ONE * (2.0 * ComponentThemeScript.SRPG_SCREEN_MARGIN)
-		frame.size = available.clamp(Vector2.ZERO, Vector2(ComponentThemeScript.SRPG_BUST_WIDTH, ComponentThemeScript.SRPG_DIALOG_HEIGHT))
+		frame.size = available.clamp(Vector2.ZERO, bounds)
 		frame.position = (layer.size - frame.size) * 0.5
 	layer.resized.connect(fit)
 	fit.call()
 
-	var content := frame.get_content_slot()
-	var header := SrpgUiScript.hbox(ComponentThemeScript.SPACE_SM)
-	content.add_child(header)
-	header.add_child(SrpgUiScript.icon("icon_hourglass.png"))
-	var title := SrpgUiScript.label(TEXT_TITLE_REENTER if reenter else TEXT_TITLE_RELOAD, ComponentThemeScript.SRPG_GOLD)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	header.add_child(title)
-	var close := SrpgUiScript.button("", "icon_close.png", ComponentThemeScript.SRPG_ICON_BUTTON)
-	close.name = "BattleHotReloadClose"
-	close.custom_minimum_size.x = ComponentThemeScript.SRPG_PLAQUE_HEIGHT
-	close.tooltip_text = "稍后处理"
-	close.pressed.connect(func() -> void: _close_prompt("defer"))
-	header.add_child(close)
-
-	var summary := SrpgUiScript.label(_prompt_summary_text(), ComponentThemeScript.SRPG_CAPTION, true)
-	summary.name = "BattleHotReloadSummary"
-	content.add_child(summary)
-	content.add_child(SrpgUiScript.divider())
-	var body := SrpgUiScript.label(TEXT_BODY_REENTER if reenter else TEXT_BODY_RELOAD, ComponentThemeScript.SRPG_TEXT, true)
-	body.name = "BattleHotReloadBody"
-	content.add_child(body)
-	var error_label := SrpgUiScript.label("", ComponentThemeScript.SRPG_RED, true)
-	error_label.name = "BattleHotReloadError"
-	error_label.visible = false
-	content.add_child(error_label)
-
-	var buttons := SrpgUiScript.hbox(ComponentThemeScript.SPACE_MD)
-	buttons.alignment = BoxContainer.ALIGNMENT_END
-	content.add_child(buttons)
-	var primary: Button
+	layer.get_node("%Heading").text = TEXT_TITLE_REENTER if reenter else TEXT_TITLE_RELOAD
+	layer.get_node("%BattleHotReloadClose").pressed.connect(_close_prompt.bind("defer"))
+	layer.get_node("%BattleHotReloadSummary").text = _prompt_summary_text()
+	layer.get_node("%BattleHotReloadBody").text = TEXT_BODY_REENTER if reenter else TEXT_BODY_RELOAD
+	var ack := layer.get_node("%BattleHotReloadAck") as Button
+	var defer := layer.get_node("%BattleHotReloadDefer") as Button
+	var apply := layer.get_node("%BattleHotReloadApply") as Button
 	if reenter:
-		primary = SrpgUiScript.button(TEXT_ACK, "", ComponentThemeScript.SRPG_PLAQUE_BUTTON)
-		primary.name = "BattleHotReloadAck"
-		primary.pressed.connect(func() -> void: _close_prompt("defer"))
+		defer.free()
+		apply.free()
+		ack.show()
+		ack.pressed.connect(_close_prompt.bind("defer"))
+		ack.grab_focus()
 	else:
-		var defer := SrpgUiScript.button(TEXT_DEFER, "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-		defer.name = "BattleHotReloadDefer"
-		defer.custom_minimum_size.x = ComponentThemeScript.SRPG_MAP_NODE_WIDTH
-		defer.pressed.connect(func() -> void: _close_prompt("defer"))
-		buttons.add_child(defer)
-		primary = SrpgUiScript.button(TEXT_APPLY, "icon_vortex.png", ComponentThemeScript.SRPG_PLAQUE_BUTTON)
-		primary.name = "BattleHotReloadApply"
-		primary.pressed.connect(_on_apply_pressed)
-	primary.custom_minimum_size.x = ComponentThemeScript.SRPG_ROSTER_WIDTH
-	buttons.add_child(primary)
-	primary.grab_focus()
+		ack.free()
+		defer.pressed.connect(_close_prompt.bind("defer"))
+		apply.pressed.connect(_on_apply_pressed)
+		apply.grab_focus()
 
 
 func _on_prompt_layer_input(event: InputEvent) -> void:

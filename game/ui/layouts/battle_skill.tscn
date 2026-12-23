@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/frame.tscn" id="panel"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="divider_01"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
+
+[node name="SkillDetails" type="Control"]
+layout_mode = 3
+offset_right = 340.0
+offset_bottom = 240.0
+
+[node name="Frame" parent="." instance=ExtResource("panel")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Border" parent="Frame" index="1"]
+theme_type_variation = &"SrpgPickerPanel"
+
+[node name="Heading" type="Label" parent="Frame/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "战技"
+
+[node name="Divider" type="TextureRect" parent="Frame/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(12, 12)
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.78824, 0.63529, 0.15294, 1)
+texture = ExtResource("divider_01")
+size_flags_horizontal = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Frame/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("scroll")
+
+[node name="SkillDescription" type="Label" parent="Frame/Margin/Content/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "技能说明"
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[editable path="Frame"]

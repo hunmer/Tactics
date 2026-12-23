@@ -1,0 +1,201 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_heart.png" id="heart"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_helmet.png" id="helmet"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crystal.png" id="crystal"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_potion.png" id="potion"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_scroll.png" id="scroll"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="flags"]
+[ext_resource type="Texture2D" path="res://addons/at-icons/control/note_double.svg" id="music"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0.07451, 0.12549, 0.211765, 0.929412)
+border_color = Color(0.698039, 0.584314, 0.376471, 1)
+content_margin_left = 6.0
+border_width_left = 1
+content_margin_top = 6.0
+border_width_top = 1
+content_margin_right = 6.0
+border_width_right = 1
+content_margin_bottom = 6.0
+border_width_bottom = 1
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.188235, 0.27451, 0.384314, 1)
+border_color = Color(1, 0.890196, 0.627451, 1)
+content_margin_left = 6.0
+border_width_left = 1
+content_margin_top = 6.0
+border_width_top = 1
+content_margin_right = 6.0
+border_width_right = 1
+content_margin_bottom = 6.0
+border_width_bottom = 1
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+bg_color = Color(0.278431, 0.207843, 0.141176, 1)
+border_color = Color(1, 0.890196, 0.627451, 1)
+content_margin_left = 6.0
+border_width_left = 1
+content_margin_top = 6.0
+border_width_top = 1
+content_margin_right = 6.0
+border_width_right = 1
+content_margin_bottom = 6.0
+border_width_bottom = 1
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="TownShortcuts" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftShortcuts" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = 104.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="units" type="Button" parent="LeftShortcuts"]
+layout_mode = 2
+text = "队员"
+icon = ExtResource("heart")
+expand_icon = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+custom_minimum_size = Vector2(84, 76)
+focus_mode = 0
+theme_override_constants/icon_max_width = 36
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.890196, 0.627451, 1)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+
+[node name="deploy" type="Button" parent="LeftShortcuts"]
+layout_mode = 2
+text = "整备"
+icon = ExtResource("helmet")
+expand_icon = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+custom_minimum_size = Vector2(84, 76)
+focus_mode = 0
+theme_override_constants/icon_max_width = 36
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.890196, 0.627451, 1)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+
+[node name="skilltree" type="Button" parent="LeftShortcuts"]
+layout_mode = 2
+text = "星盘"
+icon = ExtResource("crystal")
+expand_icon = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+custom_minimum_size = Vector2(84, 76)
+focus_mode = 0
+theme_override_constants/icon_max_width = 36
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.890196, 0.627451, 1)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+
+[node name="RightShortcuts" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_right = -20.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="shop" type="Button" parent="RightShortcuts"]
+layout_mode = 2
+text = "商店"
+icon = ExtResource("potion")
+expand_icon = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+custom_minimum_size = Vector2(84, 76)
+focus_mode = 0
+theme_override_constants/icon_max_width = 36
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.890196, 0.627451, 1)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+
+[node name="inventory" type="Button" parent="RightShortcuts"]
+layout_mode = 2
+text = "背包"
+icon = ExtResource("scroll")
+expand_icon = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+custom_minimum_size = Vector2(84, 76)
+focus_mode = 0
+theme_override_constants/icon_max_width = 36
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.890196, 0.627451, 1)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+
+[node name="exit" type="Button" parent="RightShortcuts"]
+layout_mode = 2
+text = "出城"
+icon = ExtResource("flags")
+expand_icon = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+custom_minimum_size = Vector2(84, 76)
+focus_mode = 0
+theme_override_constants/icon_max_width = 36
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.890196, 0.627451, 1)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+
+[node name="music" type="Button" parent="RightShortcuts"]
+layout_mode = 2
+text = "切换音乐"
+icon = ExtResource("music")
+expand_icon = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+custom_minimum_size = Vector2(84, 76)
+focus_mode = 0
+theme_override_constants/icon_max_width = 36
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.890196, 0.627451, 1)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+tooltip_text = "点击切换背景音乐"

@@ -9,12 +9,6 @@ extends Control
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
-const PixelPanelScene = preload("res://ui/components/pixel_panel.tscn")
-const PixelProgressBarScript = preload("res://ui/components/pixel_progress_bar.gd")
-const PixelMarginScript = preload("res://ui/components/pixel_margin.gd")
-const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
-const PixelHBoxScript = preload("res://ui/components/pixel_h_box.gd")
-const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
 const CampaignFormatScript = preload("res://scripts/scenes/campaign_format.gd")
 const EquipmentPanelScript = preload("res://scripts/scenes/campaign_equipment.gd")
 
@@ -45,165 +39,26 @@ func _ready() -> void:
 
 func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var page := PixelMarginScript.new()
-	page.name = "PageMargin"
-	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(page)
-
-	var box := PixelVBoxScript.new()
-	box.name = "PageBox"
-	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(box)
-
-	var header := PixelHBoxScript.new()
-	header.name = "HeaderRow"
-	box.add_child(header)
-
-	_profile_title = UIFactoryScript.label(
-		"", ComponentThemeScript.FONT_TITLE, UIThemeScript.TEXT_MAIN
-	)
-	_profile_title.name = "ProfileTitle"
-	_profile_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_profile_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	header.add_child(_profile_title)
-
-	_gold_label = UIFactoryScript.label(
-		"", ComponentThemeScript.FONT_BODY, UIThemeScript.TOAST_COLOR
-	)
-	_gold_label.name = "GoldLabel"
-	_gold_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	header.add_child(_gold_label)
-
-	var columns := PixelHBoxScript.new()
-	columns.name = "DataColumns"
-	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(columns)
-
-	# 左列：角色队伍 + 随身物品（可滚动，条目多时不塌陷）。
-	var left := PixelVBoxScript.new()
-	left.name = "LeftColumn"
-	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	columns.add_child(left)
-
-	left.add_child(_make_section_header("角色队伍", "RosterHeader"))
-	var roster_panel: PanelContainer = PixelPanelScene.instantiate() as PanelContainer
-	roster_panel.name = "RosterPanel"
-	roster_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	roster_panel.set("title", "跨关队伍")
-	left.add_child(roster_panel)
-	var roster_scroll := PixelScrollScript.new()
-	roster_scroll.name = "RosterScroll"
-	roster_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	roster_panel.call("get_content_slot").add_child(roster_scroll)
-	_roster_list = PixelVBoxScript.new()
-	_roster_list.name = "RosterList"
-	roster_scroll.add_child(_roster_list)
-
-	left.add_child(_make_section_header("随身物品", "InventoryHeader"))
-	var inventory_panel: PanelContainer = PixelPanelScene.instantiate() as PanelContainer
-	inventory_panel.name = "InventoryPanel"
-	inventory_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	inventory_panel.set("title", "公共库存 · 自动发放")
-	left.add_child(inventory_panel)
-	var inventory_scroll := PixelScrollScript.new()
-	inventory_scroll.name = "InventoryScroll"
-	inventory_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	inventory_panel.call("get_content_slot").add_child(inventory_scroll)
-	_inventory_list = PixelVBoxScript.new()
-	_inventory_list.name = "InventoryList"
-	inventory_scroll.add_child(_inventory_list)
-
-	# 右列：金币卡 + 关卡进度卡（PixelProgressBar 直 preload，仅按钮被禁）。
-	var right := PixelVBoxScript.new()
-	right.name = "RightColumn"
-	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	columns.add_child(right)
-
-	var gold_panel: PanelContainer = PixelPanelScene.instantiate() as PanelContainer
-	gold_panel.name = "GoldPanel"
-	gold_panel.set("title", "金币")
-	right.add_child(gold_panel)
-	var gold_slot: Container = gold_panel.call("get_content_slot") as Container
-	_gold_value = UIFactoryScript.label(
-		"", ComponentThemeScript.FONT_TITLE, UIThemeScript.TOAST_COLOR
-	)
-	_gold_value.name = "GoldValue"
-	gold_slot.add_child(_gold_value)
-	_gold_caption = UIFactoryScript.label(
-		"", ComponentThemeScript.FONT_CAPTION, UIThemeScript.TEXT_DIM
-	)
-	_gold_caption.name = "GoldCaption"
-	gold_slot.add_child(_gold_caption)
-
-	var progress_panel: PanelContainer = PixelPanelScene.instantiate() as PanelContainer
-	progress_panel.name = "ProgressPanel"
-	progress_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	progress_panel.set("title", "关卡进度")
-	right.add_child(progress_panel)
-	var progress_slot: Container = progress_panel.call("get_content_slot") as Container
-	var progress_body := PixelVBoxScript.new()
-	progress_slot.add_child(progress_body)
-	_progress_label = UIFactoryScript.label(
-		"", ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN
-	)
-	_progress_label.name = "ProgressLabel"
-	progress_body.add_child(_progress_label)
-	_progress_fill = PixelProgressBarScript.new() as Range
-	_progress_fill.name = "ProgressFill"
-	_progress_fill.custom_minimum_size = Vector2(
-		ComponentThemeScript.SPACE_LG * 10, ComponentThemeScript.SPACE_SM * 2
-	)
-	_progress_fill.set("show_percentage", false)
-	progress_body.add_child(_progress_fill)
-
-	var footer := PixelHBoxScript.new()
-	footer.name = "FooterRow"
-	box.add_child(footer)
-
-	_save_btn = _make_action_button("立即保存", 0, _on_save_now)
-	_save_btn.name = "SaveNowBtn"
-	footer.add_child(_save_btn)
-
-	_continue_btn = _make_action_button("继续上次战斗", 0, _on_continue_last)
-	_continue_btn.name = "ContinueLastBtn"
-	_continue_btn.disabled = true
-	footer.add_child(_continue_btn)
-
-	_map_btn = _make_action_button("世界地图", 0, _on_open_map)
-	_map_btn.name = "MapBtn"
-	footer.add_child(_map_btn)
-
-	_shop_btn = _make_action_button("营地商店", 0, _on_open_shop)
-	_shop_btn.name = "ShopBtn"
-	footer.add_child(_shop_btn)
-
-	_switch_btn = _make_action_button("切换存档", 1, _on_switch_profile)
-	_switch_btn.name = "SwitchProfileBtn"
-	footer.add_child(_switch_btn)
-
-	var hint: Label = UIFactoryScript.label(
-		"ESC：商店 / 世界地图中返回基地 / 基地中回到存档选择",
-		ComponentThemeScript.FONT_CAPTION, UIThemeScript.TEXT_DIM
-	)
-	hint.name = "EscHint"
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(hint)
-
-
-func _make_section_header(text: String, node_name: String) -> Label:
-	var label: Label = UIFactoryScript.label(
-		text, ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN
-	)
-	label.name = node_name
-	return label
-
-
-func _make_action_button(text: String, semantic: int, handler: Callable) -> Button:
-	var button: Button = UIFactoryScript.button(text, Callable(), "", false)
-	button.set("semantic", clampi(semantic, 0, 2))
-	button.pressed.connect(handler)
-	return button
+	var layout := preload("res://ui/layouts/campaign_hub.tscn").instantiate()
+	add_child(layout)
+	_profile_title = layout.get_node("%ProfileTitle")
+	_gold_label = layout.get_node("%GoldLabel")
+	_roster_list = layout.get_node("%RosterList")
+	_inventory_list = layout.get_node("%InventoryList")
+	_gold_value = layout.get_node("%GoldValue")
+	_gold_caption = layout.get_node("%GoldCaption")
+	_progress_label = layout.get_node("%ProgressLabel")
+	_progress_fill = layout.get_node("%ProgressFill")
+	_save_btn = layout.get_node("%SaveNowBtn")
+	_continue_btn = layout.get_node("%ContinueLastBtn")
+	_map_btn = layout.get_node("%MapBtn")
+	_shop_btn = layout.get_node("%ShopBtn")
+	_switch_btn = layout.get_node("%SwitchProfileBtn")
+	_save_btn.pressed.connect(_on_save_now)
+	_continue_btn.pressed.connect(_on_continue_last)
+	_map_btn.pressed.connect(_on_open_map)
+	_shop_btn.pressed.connect(_on_open_shop)
+	_switch_btn.pressed.connect(_on_switch_profile)
 
 
 func on_shown() -> void:

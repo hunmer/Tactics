@@ -43,16 +43,10 @@ const _STAT_ORDER: Array[StringName] = [
 	&"hp", &"mp", &"str", &"mag", &"skl", &"spd", &"luk", &"def", &"res",
 ]
 
-const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
-const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 
-## 弹窗最小宽度：300 = SPACE_LG*12 + SPACE_XS*3（DESIGN 禁裸数字，token 显式换算）。
-const _PANEL_MIN_WIDTH: int = ComponentThemeScript.SPACE_LG * 12 + ComponentThemeScript.SPACE_XS * 3
 ## 标题字号 18 = FONT_BODY(16) + SPACE_XS/2（正文上沿，中间档 token 换算）。
 const _TITLE_FONT_SIZE: int = ComponentThemeScript.FONT_BODY + ComponentThemeScript.SPACE_XS / 2
-## 正文字号 14 = FONT_CAPTION(12) + SPACE_XS/2（辅助上沿，中间档 token 换算）。
-const _BODY_FONT_SIZE: int = ComponentThemeScript.FONT_CAPTION + ComponentThemeScript.SPACE_XS / 2
 
 var _phase_label: Label
 var _generation := 0
@@ -141,48 +135,14 @@ func _input(event: InputEvent) -> void:
 func _ensure_widgets() -> void:
 	if is_instance_valid(_center):
 		return
-	_center = PixelCenter.new()
-	_center.name = "Center"
-	_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_center = preload("res://ui/layouts/level_up.tscn").instantiate()
+	_title_label = _center.get_node("%LevelTitle")
+	_level_label = _center.get_node("%LevelRange")
+	_gains_scroll = _center.get_node("%GainsScroll")
+	_gains_label = _center.get_node("%GainsText")
+	_center.get_node("%ContinueButton").pressed.connect(skip)
+	_center.hide()
 	add_child(_center)
-	var panel := PanelContainer.new()
-	panel.name = "LevelUpPanel"
-	panel.add_theme_stylebox_override("panel", UIThemeScript.menu_panel_style())
-	panel.custom_minimum_size = Vector2(float(_PANEL_MIN_WIDTH), 0.0)
-	_center.add_child(panel)
-	var vbox := PixelVBox.new()
-	vbox.name = "LevelUpVBox"
-	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vbox.gap = ComponentThemeScript.SPACE_SM  # 原 6 收敛到最近间距 token
-	panel.add_child(vbox)
-	_title_label = UIFactoryScript.outline_label("", _TITLE_FONT_SIZE, UIThemeScript.ACCENT)
-	_title_label.name = "LevelTitle"
-	# 长中文名在面板宽度内任意断行（CJK 无空格，WORD_SMART 不生效）。
-	_title_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
-	vbox.add_child(_title_label)
-	_level_label = UIFactoryScript.outline_label("", _BODY_FONT_SIZE, UIThemeScript.TEXT_MAIN)
-	_level_label.name = "LevelRange"
-	vbox.add_child(_level_label)
-	# 成长行超出高度上限时纵向滚动（PixelScroll 横向禁用，按钮始终可见）。
-	_gains_scroll = PixelScroll.new()
-	_gains_scroll.name = "GainsScroll"
-	_gains_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	vbox.add_child(_gains_scroll)
-	# 组件库惯例（campaign_hub / campaign_levels / save_select 等 5 处）：
-	# ScrollContainer 子级必须是 PixelVBox 容器承载内容，不用裸 Label 直挂
-	# （实测裸 Label 直挂时区域渲染为空——修复 1024x640 黑屏）。
-	var gains_list := PixelVBox.new()
-	gains_list.name = "GainsList"
-	gains_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_gains_scroll.add_child(gains_list)
-	_gains_label = UIFactoryScript.outline_label("", _BODY_FONT_SIZE, UIThemeScript.TEXT_MAIN)
-	_gains_label.name = "GainsText"
-	gains_list.add_child(_gains_label)
-	var continue_btn := UIFactoryScript.button("继续 (Space)", skip)
-	continue_btn.name = "ContinueButton"
-	vbox.add_child(continue_btn)
-	_center.visible = false
 
 
 func _show(unit: Dictionary, levels: Array) -> void:

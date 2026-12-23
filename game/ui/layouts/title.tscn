@@ -1,0 +1,211 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_jkkq8"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_01.png" id="2_wig78"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_magic_circle.gd" id="3_w74h8"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_02.png" id="4_kfoxw"]
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="5_ld7i0"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="6_xf7dv"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="7_mb6e3"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="8_0cun6"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_swords.png" id="9_rma4h"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="10_yjtf8"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="11_vte2v"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="12_ebxjj"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_helmet.png" id="13_bh6su"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_settings.png" id="14_outnn"]
+
+[node name="TitleLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_jkkq8")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogBg"
+
+[node name="Circle" type="TextureRect" parent="."]
+unique_name_in_owner = true
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 0.48)
+custom_minimum_size = Vector2(560, 560)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -280.0
+offset_bottom = 280.0
+pivot_offset = Vector2(280, 280)
+texture = ExtResource("2_wig78")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("3_w74h8")
+
+[node name="Circle2" type="TextureRect" parent="."]
+unique_name_in_owner = true
+self_modulate = Color(0.2509804, 0.54901963, 1, 0.36)
+custom_minimum_size = Vector2(560, 560)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -280.0
+offset_bottom = 280.0
+pivot_offset = Vector2(280, 280)
+texture = ExtResource("4_kfoxw")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("3_w74h8")
+clockwise = false
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+script = ExtResource("5_ld7i0")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+script = ExtResource("6_xf7dv")
+gap = 24
+
+[node name="TitleMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+script = ExtResource("7_mb6e3")
+gap = 8
+
+[node name="Eyebrow" type="Label" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "A GOTHIC TACTICAL RPG"
+
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgDisplay"
+text = "SRPG"
+autowrap_mode = 3
+
+[node name="Subtitle" type="Label" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgMuted"
+text = "等待战役数据接入"
+autowrap_mode = 3
+
+[node name="Divider01" type="TextureRect" parent="MarginContainer/HBoxContainer/TitleMenu"]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("8_0cun6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartButton" type="Button" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+theme_override_constants/icon_max_width = 18
+text = "开始征程"
+icon = ExtResource("9_rma4h")
+alignment = 0
+script = ExtResource("10_yjtf8")
+skin = &"SrpgBladeButton"
+
+[node name="ContinueButton" type="Button" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+tooltip_text = "没有可继续的档案"
+theme_type_variation = &"SrpgBladeButton"
+theme_override_constants/icon_max_width = 18
+disabled = true
+text = "继续征程"
+icon = ExtResource("11_vte2v")
+alignment = 0
+script = ExtResource("10_yjtf8")
+skin = &"SrpgBladeButton"
+
+[node name="TitleSavesButton" type="Button" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+theme_override_constants/icon_max_width = 18
+text = "读取存档"
+icon = ExtResource("12_ebxjj")
+alignment = 0
+script = ExtResource("10_yjtf8")
+skin = &"SrpgBladeButton"
+
+[node name="TitleStudioProjectsButton" type="Button" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+theme_override_constants/icon_max_width = 18
+text = "工作室项目"
+icon = ExtResource("12_ebxjj")
+alignment = 0
+script = ExtResource("10_yjtf8")
+skin = &"SrpgBladeButton"
+
+[node name="TitleCharactersButton" type="Button" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+theme_override_constants/icon_max_width = 18
+text = "角色图鉴"
+icon = ExtResource("13_bh6su")
+alignment = 0
+script = ExtResource("10_yjtf8")
+skin = &"SrpgBladeButton"
+
+[node name="TitleSettingsButton" type="Button" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+theme_override_constants/icon_max_width = 18
+text = "设置"
+icon = ExtResource("14_outnn")
+alignment = 0
+script = ExtResource("10_yjtf8")
+skin = &"SrpgBladeButton"
+
+[node name="Status" type="Label" parent="MarginContainer/HBoxContainer/TitleMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "存档与章节由会话系统提供"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2

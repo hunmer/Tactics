@@ -30,64 +30,16 @@ func _init() -> void:
 	offset_bottom = 0
 	custom_minimum_size.y = ComponentThemeScript.SRPG_FORECAST_HEIGHT
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var backdrop := Panel.new()
-	backdrop.theme_type_variation = ComponentThemeScript.SRPG_DIALOG_BG
-	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(backdrop)
-	_left_circle = Ui.magic_circle("magic_circle_02.png", UIThemeScript.SRPG_LEY_BLUE, ComponentThemeScript.SRPG_FORECAST_CIRCLE, true)
-	_left_circle.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	_left_circle.offset_left = 0
-	_left_circle.offset_right = ComponentThemeScript.SRPG_FORECAST_CIRCLE
-	_left_circle.offset_top = -ComponentThemeScript.SRPG_FORECAST_CIRCLE
-	_left_circle.offset_bottom = 0
-	add_child(_left_circle)
-	_right_circle = Ui.magic_circle("magic_circle_01.png", UIThemeScript.SRPG_BLOOD_RED, ComponentThemeScript.SRPG_FORECAST_CIRCLE, false)
-	_right_circle.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_right_circle.offset_left = -ComponentThemeScript.SRPG_FORECAST_CIRCLE
-	_right_circle.offset_right = 0
-	_right_circle.offset_top = -ComponentThemeScript.SRPG_FORECAST_CIRCLE
-	_right_circle.offset_bottom = 0
-	add_child(_right_circle)
-	_left_portrait = Ui.portrait("", true, "left", false, Vector2(ComponentThemeScript.SRPG_FORECAST_BUST_WIDTH, ComponentThemeScript.SRPG_FORECAST_BUST))
-	_left_portrait.name = "ForecastPortraitLeft"
-	_left_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_left_portrait.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	_left_portrait.offset_left = 0
-	_left_portrait.offset_right = ComponentThemeScript.SRPG_FORECAST_BUST_WIDTH
-	_left_portrait.offset_top = -ComponentThemeScript.SRPG_FORECAST_BUST
-	_left_portrait.offset_bottom = 0
-	add_child(_left_portrait)
-	_right_portrait = Ui.portrait("", true, "right", false, Vector2(ComponentThemeScript.SRPG_FORECAST_BUST_WIDTH, ComponentThemeScript.SRPG_FORECAST_BUST))
-	_right_portrait.name = "ForecastPortraitRight"
-	_right_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_right_portrait.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_right_portrait.offset_left = -ComponentThemeScript.SRPG_FORECAST_BUST_WIDTH
-	_right_portrait.offset_right = 0
-	_right_portrait.offset_top = -ComponentThemeScript.SRPG_FORECAST_BUST
-	_right_portrait.offset_bottom = 0
-	add_child(_right_portrait)
-	_content = PixelMargin.new()
-	_content.name = "ForecastContent"
-	_content.set_margin_all(ComponentThemeScript.SPACE_MD)
-	_content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_content)
-	var row := Ui.hbox(ComponentThemeScript.SPACE_LG)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_content.add_child(row)
-	_left_wing = Ui.vbox(ComponentThemeScript.SPACE_XS)
-	_left_wing.custom_minimum_size.x = ComponentThemeScript.SRPG_ROSTER_WIDTH
-	_left_wing.size_flags_vertical = Control.SIZE_SHRINK_END
-	row.add_child(_left_wing)
-	_center = Ui.vbox(ComponentThemeScript.SPACE_XS)
-	_center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_center.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(_center)
-	_right_wing = Ui.vbox(ComponentThemeScript.SPACE_XS)
-	_right_wing.custom_minimum_size.x = ComponentThemeScript.SRPG_ROSTER_WIDTH
-	_right_wing.size_flags_vertical = Control.SIZE_SHRINK_END
-	row.add_child(_right_wing)
+	var layout := preload("res://ui/layouts/forecast.tscn").instantiate()
+	add_child(layout)
+	_left_circle = layout.get_node("%LeftCircle")
+	_right_circle = layout.get_node("%RightCircle")
+	_left_portrait = layout.get_node("%ForecastPortraitLeft")
+	_right_portrait = layout.get_node("%ForecastPortraitRight")
+	_content = layout.get_node("%ForecastContent")
+	_left_wing = layout.get_node("%LeftWing")
+	_center = layout.get_node("%Center")
+	_right_wing = layout.get_node("%RightWing")
 	visible = false
 
 

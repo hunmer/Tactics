@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_m4661"]
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_tp0t6"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_yx7vo"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_7ofh2"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="5_h21ib"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="6_ojdlb"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="7_ohqyl"]
+[ext_resource type="Script" path="res://ui/components/pixel_grid.gd" id="8_axsih"]
+
+[node name="UikitLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_m4661")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+script = ExtResource("2_tp0t6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("3_yx7vo")
+gap = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("4_7ofh2")
+gap = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"SrpgTitle"
+text = "SRPG UI Kit"
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_constants/icon_max_width = 18
+text = "返回"
+script = ExtResource("5_h21ib")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("6_ojdlb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+script = ExtResource("4_7ofh2")
+
+[node name="Frame" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Background" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPanelBg"
+
+[node name="Border" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPanel"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("2_tp0t6")
+margin_left_v = 16
+margin_top_v = 16
+margin_right_v = 16
+margin_bottom_v = 16
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame/MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+script = ExtResource("3_yx7vo")
+gap = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame/MarginContainer2/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("7_ohqyl")
+
+[node name="Settings" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame/MarginContainer2/VBoxContainer2/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("3_yx7vo")
+gap = 8
+
+[node name="Frame2" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Background2" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPanelBg"
+
+[node name="Border2" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPanel"
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("2_tp0t6")
+margin_left_v = 16
+margin_top_v = 16
+margin_right_v = 16
+margin_bottom_v = 16
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+script = ExtResource("3_yx7vo")
+gap = 8
+
+[node name="Filters" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/VBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("4_7ofh2")
+gap = 4
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/VBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("7_ohqyl")
+
+[node name="Gallery" type="GridContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/VBoxContainer3/ScrollContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+script = ExtResource("8_axsih")
+h_gap = 8
+v_gap = 8

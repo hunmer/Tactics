@@ -4,11 +4,6 @@ extends SrpgView
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
-const TABS: Array[Dictionary] = [
-	{"id": "deploy", "label": "编队配置", "icon": "icon_flags.png"},
-	{"id": "units", "label": "单位", "icon": "icon_shield.png"},
-	{"id": "inventory", "label": "背包", "icon": "icon_potion.png"},
-]
 const STAT_LABELS := {
 	"hp": "生命", "mp": "法力", "str": "力量", "mag": "魔力", "skl": "技巧",
 	"spd": "速度", "luk": "幸运", "def": "防御", "res": "抗性", "mov": "移动",
@@ -25,9 +20,6 @@ const SKILL_TYPE_ICONS := {
 const INVENTORY_CELL_WIDTH := 168
 const INVENTORY_CELL_HEIGHT := 76
 const INVENTORY_MAX_COLUMNS := 6
-const EQUIP_PICKER_WIDTH := 380.0
-const EQUIP_PICKER_MAX_HEIGHT := 640.0
-const EQUIP_PICKER_LIST_HEIGHT := 260
 
 var _chapter: Label
 var _deployment: Label
@@ -48,38 +40,24 @@ var _picker_opener: Control
 func _init() -> void:
 	super._init()
 	screen_id = "prep"
-	var margin := Ui.campaign_page_margin()
-	margin.margin_top_v = 16
-	margin.margin_bottom_v = 16
-	add_child(margin)
-	var page := Ui.vbox(12)
-	margin.add_child(page)
-	var header_panel := Ui.frame(ComponentThemeScript.SRPG_PREP_HEADER, ComponentThemeScript.SRPG_PANEL_BG, 12)
-	header_panel.custom_minimum_size.y = 76
-	page.add_child(header_panel)
-	var header := Ui.hbox(12)
-	header.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	header_panel.get_content_slot().add_child(header)
-	header.add_child(Ui.icon("banner_04.png", UIThemeScript.SRPG_DARK_GOLD, 34))
-	var titles := Ui.vbox(4)
-	titles.alignment = BoxContainer.ALIGNMENT_CENTER
-	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(titles)
-	titles.add_child(Ui.label("战前整备", ComponentThemeScript.SRPG_GOLD))
-	_chapter = Ui.label("", ComponentThemeScript.SRPG_TITLE, true)
-	titles.add_child(_chapter)
-	_back = Ui.button("返回沙盘", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	_back.pressed.connect(func() -> void: emit_action("prep.back"))
-	header.add_child(_back)
-	var skilltree := Ui.button("星盘", "icon_crystal.png", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	skilltree.pressed.connect(func() -> void: emit_action("prep.skilltree", {"unit_id": str(model.get("selected_unit_id", ""))}))
-	header.add_child(skilltree)
-	var shop := Ui.button("商店", "icon_potion.png", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	shop.pressed.connect(func() -> void: emit_action("prep.shop", {"chapter_id": str(model.get("chapter", {}).get("id", ""))}))
-	header.add_child(shop)
-	_launch = Ui.button("开始出征", "icon_swords.png")
-	_launch.name = "PrepLaunchButton"
-	_launch.custom_minimum_size = Vector2(180, 52)
+	var layout := preload("res://ui/layouts/prep.tscn").instantiate()
+	add_child(layout)
+	_chapter = layout.get_node("%Chapter")
+	_back = layout.get_node("%Back")
+	_launch = layout.get_node("%PrepLaunchButton")
+	_deployment = layout.get_node("%Deployment")
+	_roster = layout.get_node("%Roster")
+	_tabs = layout.get_node("%Tabs")
+	for button: SrpgButton in _tabs.get_children():
+		button.pressed.connect(_select_tab.bind(str(button.name)))
+	_tab_content = layout.get_node("%TabContent")
+	_inspector = layout.get_node("%Inspector")
+	_party_mp = layout.get_node("%PartyMp")
+	var skilltree := layout.get_node("%SkillTreeButton") as Button
+	var shop := layout.get_node("%ShopButton") as Button
+	var roster_frame := layout.get_node("%PrepRoster") as Control
+	var inspector_frame := layout.get_node("%PrepInspector") as Control
+	var content := roster_frame.get_parent() as HBoxContainer
 	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled"]:
 		var plaque := _launch.theme.get_stylebox(state, _launch.skin).duplicate() as StyleBoxTexture
 		plaque.content_margin_left = plaque.texture_margin_left
@@ -89,68 +67,14 @@ func _init() -> void:
 		"chapter_id": str(model.get("chapter", {}).get("id", "")),
 		"unit_ids": _deployed_ids(),
 	}))
-	header.add_child(_launch)
-	var content := Ui.hbox(16)
-	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(content)
-	var roster_frame := Ui.frame(ComponentThemeScript.SRPG_PREP_ROSTER, ComponentThemeScript.SRPG_PANEL_BG, 18)
-	roster_frame.name = "PrepRoster"
-	roster_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(roster_frame)
-	var roster_heading := Ui.hbox()
-	roster_frame.get_content_slot().add_child(roster_heading)
-	roster_heading.add_child(Ui.icon("icon_helmet.png"))
-	roster_heading.add_child(Ui.label("出击名册", ComponentThemeScript.SRPG_GOLD))
-	roster_heading.add_child(Ui.spacer(false))
-	_deployment = Ui.label("", ComponentThemeScript.SRPG_CAPTION)
-	roster_heading.add_child(_deployment)
-	roster_frame.get_content_slot().add_child(Ui.divider())
-	var roster_scroll := Ui.scroll()
-	roster_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	roster_frame.get_content_slot().add_child(roster_scroll)
-	_roster = Ui.vbox()
-	_roster.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	roster_scroll.add_child(_roster)
-	var center_frame := Ui.frame(ComponentThemeScript.SRPG_PREP_WORKBENCH, ComponentThemeScript.SRPG_PANEL_BG, 18)
-	center_frame.name = "PrepDetail"
-	center_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(center_frame)
-	_tabs = HFlowContainer.new()
-	_tabs.add_theme_constant_override("h_separation", 8)
-	_tabs.add_theme_constant_override("v_separation", 8)
-	center_frame.get_content_slot().add_child(_tabs)
-	center_frame.get_content_slot().add_child(Ui.divider("divider_02.png"))
-	var tab_scroll := Ui.scroll()
-	tab_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	center_frame.get_content_slot().add_child(tab_scroll)
-	_tab_content = Ui.vbox()
-	_tab_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_tab_content.resized.connect(_update_inventory_columns)
-	tab_scroll.add_child(_tab_content)
-	var inspector_frame := Ui.frame(ComponentThemeScript.SRPG_PREP_INSPECTOR, ComponentThemeScript.SRPG_PANEL_BG, 18)
-	inspector_frame.name = "PrepInspector"
-	inspector_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(inspector_frame)
 	content.resized.connect(func() -> void:
 		roster_frame.custom_minimum_size.x = clampf(content.size.x * 0.214, 208.0, 265.0)
 		inspector_frame.custom_minimum_size.x = clampf(content.size.x * 0.276, 244.0, 340.0)
 	)
-	var inspector_scroll := Ui.scroll()
-	inspector_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	inspector_frame.get_content_slot().add_child(inspector_scroll)
-	_inspector = Ui.vbox()
-	_inspector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inspector_scroll.add_child(_inspector)
-	var footer := Ui.info_card(Color(UIThemeScript.SRPG_LEY_BLUE, 0.35), 1)
-	footer.name = "PrepPartyMp"
-	page.add_child(footer)
-	var footer_content := Ui.hbox(12)
-	footer.add_child(footer_content)
-	footer_content.add_child(Ui.icon("icon_crystal.png", UIThemeScript.SRPG_LEY_BLUE))
-	footer_content.add_child(Ui.label("出击小队法力池", ComponentThemeScript.SRPG_TEXT))
-	_party_mp = Ui.label("", ComponentThemeScript.SRPG_BLUE)
-	footer_content.add_child(_party_mp)
+	_back.pressed.connect(func() -> void: emit_action("prep.back"))
+	skilltree.pressed.connect(func() -> void: emit_action("prep.skilltree", {"unit_id": str(model.get("selected_unit_id", ""))}))
+	shop.pressed.connect(func() -> void: emit_action("prep.shop", {"chapter_id": str(model.get("chapter", {}).get("id", ""))}))
+	_tab_content.resized.connect(_update_inventory_columns)
 
 
 func animate_in() -> void:
@@ -286,38 +210,25 @@ func _select_unit(unit_id: String) -> void:
 			refresh_content(next, reduce_motion)
 
 
+func _select_tab(tab_id: String) -> void:
+	if tab_id == str(model.get("active_tab", "units")):
+		return
+	var previous := model
+	emit_action("prep.tab", {"tab_id": tab_id})
+	if is_same(model, previous):
+		var next := model.duplicate()
+		next["active_tab"] = tab_id
+		refresh_content(next, reduce_motion)
+
+
 func _rebuild_tabs() -> void:
-	Ui.clear_children(_tabs)
 	Ui.clear_children(_tab_content)
 	_inventory_grid = null
 	var active := str(model.get("active_tab", "units"))
-	for tab: Dictionary in TABS:
-		var tab_id := str(tab["id"])
-		var skin := ComponentThemeScript.SRPG_TAB_ACTIVE if tab_id == active else ComponentThemeScript.SRPG_TAB
-		var button := Ui.button(str(tab["label"]), str(tab["icon"]), skin)
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.pressed.connect(func() -> void:
-			if tab_id == str(model.get("active_tab", "units")):
-				return
-			var previous := model
-			emit_action("prep.tab", {"tab_id": tab_id})
-			if is_same(model, previous):
-				var next := model.duplicate()
-				next["active_tab"] = tab_id
-				refresh_content(next, reduce_motion)
-		)
-		_tabs.add_child(button)
-		if tab_id == active:
-			var underline := ColorRect.new()
-			underline.color = UIThemeScript.SRPG_DARK_GOLD
-			underline.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			button.add_child(underline)
-			underline.anchor_left = 0.22
-			underline.anchor_right = 0.78
-			underline.anchor_top = 1.0
-			underline.anchor_bottom = 1.0
-			underline.offset_top = -5
-			underline.offset_bottom = -3
+	for button: SrpgButton in _tabs.get_children():
+		var selected := button.name == active
+		button.skin = ComponentThemeScript.SRPG_TAB_ACTIVE if selected else ComponentThemeScript.SRPG_TAB
+		button.get_node("Underline").visible = selected
 	var unit := _selected_unit()
 	if unit.is_empty():
 		_tab_content.add_child(Ui.placeholder("从名册选择单位"))
@@ -722,34 +633,13 @@ func _skill_caption(skill: Dictionary) -> String:
 
 
 func _open_promotions(unit: Dictionary, opener: Control) -> void:
-	var frame := _picker_panel("PromotionPicker", Vector2(960, 536), opener)
-	var content := frame.get_content_slot()
-	var header := Ui.hbox(10)
-	content.add_child(header)
-	header.add_child(Ui.icon("icon_crown.png"))
-	var heading := Ui.label("职业进化树 · " + str(unit.name), ComponentThemeScript.SRPG_TITLE)
-	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	header.add_child(heading)
-	var close := Ui.button("", "icon_close.png", ComponentThemeScript.SRPG_ICON_BUTTON)
-	close.name = "PromotionClose"
-	close.tooltip_text = "关闭进化树"
-	close.pressed.connect(_close_picker)
-	header.add_child(close)
-	content.add_child(Ui.divider())
-	var scroll := ScrollContainer.new()
-	scroll.follow_focus = true
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(scroll)
-	var body := Ui.hbox(0)
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(body)
-	var root_card := Ui.info_card(UIThemeScript.SRPG_DARK_GOLD, 3, 12)
-	root_card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	body.add_child(root_card)
-	var source := Ui.vbox(8)
-	root_card.add_child(source)
+	var layer := _picker_panel(preload("res://ui/layouts/prep_promotion.tscn"), opener)
+	layer.get_node("%Heading").text = "职业进化树 · " + str(unit.name)
+	layer.get_node("%PromotionClose").pressed.connect(_close_picker)
+	var source := layer.get_node("%Source") as VBoxContainer
+	var links := layer.get_node("%Links") as Control
+	var branches := layer.get_node("%PromotionBranches") as VBoxContainer
+	var detail := layer.get_node("%Detail") as VBoxContainer
 	var options: Array = unit.promotions
 	var first: Dictionary = options.front()
 	var preview := Ui.unit_preview(unit, Vector2(88, 88))
@@ -759,23 +649,6 @@ func _open_promotions(unit: Dictionary, opener: Control) -> void:
 	current.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	source.add_child(current)
 	source.add_child(Ui.label("%s熟练度 %d/%d" % [WeaponData.TYPE_NAMES[first.kind], first.points, WeaponData.MAX_MASTERY], ComponentThemeScript.SRPG_CAPTION))
-	var links := Control.new()
-	links.custom_minimum_size.x = 46
-	body.add_child(links)
-	var branches := Ui.vbox(10)
-	branches.name = "PromotionBranches"
-	branches.alignment = BoxContainer.ALIGNMENT_CENTER
-	branches.custom_minimum_size.x = 258
-	body.add_child(branches)
-	var gap := Control.new()
-	gap.custom_minimum_size.x = 20
-	body.add_child(gap)
-	var card := Ui.info_card(UIThemeScript.SRPG_DARK_GOLD, 2, 16)
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.custom_minimum_size.x = 350
-	body.add_child(card)
-	var detail := Ui.vbox(10)
-	card.add_child(detail)
 	var group := ButtonGroup.new()
 	var selected := 0
 	for index in options.size():
@@ -856,20 +729,15 @@ func _show_promotion(detail: VBoxContainer, unit: Dictionary, option: Dictionary
 
 
 ## 装备和进化树共用居中面板、遮罩及焦点恢复。
-func _picker_panel(picker_name: String, bounds: Vector2, opener: Control) -> SrpgFrame:
+func _picker_panel(scene: PackedScene, opener: Control) -> ColorRect:
 	_close_picker()
-	var layer := ColorRect.new()
-	layer.name = picker_name
-	layer.color = Color(UIThemeScript.SRPG_DEEP_INK, 0.74)
-	layer.mouse_filter = Control.MOUSE_FILTER_STOP
-	layer.mouse_force_pass_scroll_events = false
-	add_child(Ui.full_rect(layer))
+	var layer := scene.instantiate() as ColorRect
+	var frame := layer.get_child(0) as SrpgFrame
+	var bounds := frame.size
+	add_child(layer)
 	layer.gui_input.connect(_on_picker_layer_input)
 	_picker_layer = layer
 	_picker_opener = opener if opener != null and is_instance_valid(opener) else null
-	var frame := Ui.frame(ComponentThemeScript.SRPG_PICKER_PANEL, ComponentThemeScript.SRPG_PANEL_BG, ComponentThemeScript.SPACE_MD)
-	frame.name = picker_name + "Panel"
-	layer.add_child(frame)
 	_picker_frame = frame
 	var fit := func() -> void:
 		var available := layer.size - Vector2.ONE * (2.0 * ComponentThemeScript.SRPG_SCREEN_MARGIN)
@@ -877,7 +745,7 @@ func _picker_panel(picker_name: String, bounds: Vector2, opener: Control) -> Srp
 		frame.position = (layer.size - frame.size) * 0.5
 	layer.resized.connect(fit)
 	fit.call()
-	return frame
+	return layer
 
 
 func _open_equipment_picker(slot: String, unit: Dictionary, opener: Control = null) -> void:
@@ -891,30 +759,13 @@ func _open_equipment_picker(slot: String, unit: Dictionary, opener: Control = nu
 	var current_name := str(current.get("name", ""))
 	if current_name.is_empty() or current_name == "（未装备）":
 		current_name = "空槽"
-	var frame := _picker_panel("PrepEquipPicker", Vector2(EQUIP_PICKER_WIDTH, EQUIP_PICKER_MAX_HEIGHT), opener)
-	var content := frame.get_content_slot()
-	var header := Ui.hbox(8)
-	content.add_child(header)
-	header.add_child(Ui.icon(str(SLOT_ICONS.get(slot, "icon_scroll.png"))))
-	var title := Ui.label("%s · 替换装备" % slot_label, ComponentThemeScript.SRPG_GOLD)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	header.add_child(title)
-	var close := Ui.button("", "icon_close.png", ComponentThemeScript.SRPG_ICON_BUTTON)
-	close.name = "PrepPickerClose"
-	close.custom_minimum_size.x = ComponentThemeScript.SRPG_PLAQUE_HEIGHT
-	close.tooltip_text = "关闭装备选择"
+	var layer := _picker_panel(preload("res://ui/layouts/prep_equipment.tscn"), opener)
+	layer.get_node("%Icon").texture = Assets.ui_texture(str(SLOT_ICONS.get(slot, "icon_scroll.png")))
+	layer.get_node("%Heading").text = "%s · 替换装备" % slot_label
+	layer.get_node("%Current").text = "%s · 当前：%s" % [str(unit.get("name", "未命名")), current_name]
+	var close := layer.get_node("%PrepPickerClose") as Button
 	close.pressed.connect(_close_picker)
-	header.add_child(close)
-	content.add_child(Ui.label("%s · 当前：%s" % [str(unit.get("name", "未命名")), current_name], ComponentThemeScript.SRPG_CAPTION, true))
-	content.add_child(Ui.divider())
-	var scroll := Ui.scroll()
-	scroll.name = "PrepPickerScroll"
-	scroll.custom_minimum_size.y = EQUIP_PICKER_LIST_HEIGHT
-	content.add_child(scroll)
-	var list := Ui.vbox()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	var list := layer.get_node("%Options") as VBoxContainer
 	if not current_id.is_empty():
 		var unequip := Ui.button("卸下当前装备", "", ComponentThemeScript.SRPG_PLAQUE_DANGER)
 		unequip.name = "PrepPickerUnequip"

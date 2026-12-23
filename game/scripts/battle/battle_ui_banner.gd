@@ -25,13 +25,8 @@ func setup(p_ui) -> void:
 ## 显示结果横幅 + 禁用结束回合按钮。5 秒后切场景由根节点 battle.gd 负责
 ## （子 CanvasLayer 可能在 timer 触发时已 free，直接 get_tree() 会拿到 null）。
 func show_result_banner(text: String, color: Color) -> void:
-	var banner := Label.new()
+	var banner := preload("res://ui/layouts/battle_banner.tscn").instantiate() as Label
 	banner.text = text
-	banner.add_theme_font_size_override("font_size", 64)
 	banner.add_theme_color_override("font_color", color)
-	banner.add_theme_color_override("font_outline_color", Color.BLACK)
-	banner.add_theme_constant_override("outline_size", 8)
-	banner.set_anchors_preset(Control.PRESET_CENTER)
-	banner.position -= Vector2(100, 40)
 	_ui.add_child(banner)
 	_ui.end_turn_btn.disabled = true

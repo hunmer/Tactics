@@ -49,30 +49,14 @@ func open() -> void:
 		else:
 			enemy_units.append(u)
 
-	# 居中面板
-	var viewport_size := get_viewport().get_visible_rect().size
-	var panel := Panel.new()
-	panel.size = Vector2(440, 60 + player_units.size() * 34)
-	panel.position = (viewport_size - panel.size) / 2.0
+	var panel := preload("res://ui/layouts/battle_preferences.tscn").instantiate() as Panel
+	var height := 60.0 + player_units.size() * 34.0
+	panel.offset_top = -height * 0.5
+	panel.offset_bottom = height * 0.5
 	panel.add_theme_stylebox_override("panel", UIThemeScript.menu_panel_style())
 	container.add_child(panel)
-
-	var vbox := VBoxContainer.new()
-	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vbox.offset_left = 10; vbox.offset_top = 8; vbox.offset_right = -10; vbox.offset_bottom = -8
-	panel.add_child(vbox)
-
-	var title := UIFactoryScript.label("托管偏好（仅本场战斗有效）", 14, UIThemeScript.TEXT_MAIN)
-	vbox.add_child(title)
-
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(0, 0)
-	vbox.add_child(scroll)
-
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	var list := panel.get_node("%List") as VBoxContainer
+	panel.get_node("%Close").pressed.connect(close)
 
 	# 策略下拉选项
 	var strat_ids: Array = []
@@ -121,9 +105,6 @@ func open() -> void:
 		strat_opt.custom_minimum_size = Vector2(120, 0)
 		strat_opt.item_selected.connect(_on_strategy_changed.bind(u.id, strat_opt, strat_ids))
 		row.add_child(strat_opt)
-
-	var close_btn := UIFactoryScript.button("关闭", close)
-	vbox.add_child(close_btn)
 
 	container.visible = true
 

@@ -16,17 +16,13 @@ var _focused_control := ""
 func _init() -> void:
 	super._init()
 	screen_id = "settings"
-	var page := Ui.menu_page(self, "系统设置", "OPTIONS", Palette.SRPG_DARK_GOLD)
-	var tabs := Ui.hbox(12)
-	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
-	page.add_child(tabs)
-	var group := ButtonGroup.new()
+	var layout := preload("res://ui/layouts/settings.tscn").instantiate()
+	add_child(layout)
+	_rows = layout.get_node("%Rows")
+	_description = layout.get_node("%Description")
+	_reset = layout.get_node("%ResetSettingsButton")
 	for id: String in TABS:
-		var tab := Ui.button("◇  " + TABS[id], "", ComponentThemeScript.SRPG_TAB)
-		tab.name = "SettingsTab_" + id
-		tab.custom_minimum_size.x = 150
-		tab.toggle_mode = true
-		tab.button_group = group
+		var tab := layout.get_node("%SettingsTab_" + id) as Button
 		tab.pressed.connect(_select_tab.bind(id))
 		tab.gui_input.connect(func(event: InputEvent) -> void:
 			var direction := _horizontal_direction(event)
@@ -38,34 +34,9 @@ func _init() -> void:
 			_select_tab(next)
 			(_tabs[next] as Button).grab_focus()
 		)
-		tabs.add_child(tab)
 		_tabs[id] = tab
-	var board := Ui.frame()
-	board.name = "SettingsBoard"
-	board.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(board)
-	var scroll := Ui.scroll()
-	scroll.follow_focus = true
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	board.get_content_slot().add_child(scroll)
-	_rows = Ui.vbox(8)
-	_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_rows)
-
-	var footer := Ui.hbox()
-	page.add_child(footer)
-	var description_box := Ui.info_card(Color(Palette.SRPG_DARK_GOLD, 0.5), 3, 12)
-	description_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_description = Ui.label("", ComponentThemeScript.SRPG_TEXT, true)
-	description_box.add_child(_description)
-	footer.add_child(description_box)
-	_reset = Ui.button("恢复默认", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	_reset.name = "ResetSettingsButton"
 	_reset.pressed.connect(func() -> void: emit_action("settings.reset"))
-	footer.add_child(_reset)
-	var back := Ui.button("返回", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	back.pressed.connect(func() -> void: emit_action("settings.back"))
-	footer.add_child(back)
+	layout.get_node("%BackButton").pressed.connect(func() -> void: emit_action("settings.back"))
 
 
 func _rebuild() -> void:

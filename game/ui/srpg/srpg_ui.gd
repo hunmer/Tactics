@@ -8,7 +8,7 @@ const Riding = preload("res://scripts/characters/riding_frames.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const ButtonScript = preload("res://ui/srpg/srpg_button.gd")
 const ProgressScript = preload("res://ui/srpg/srpg_progress_bar.gd")
-const FrameScript = preload("res://ui/srpg/srpg_frame.gd")
+const FrameScene = preload("res://ui/layouts/frame.tscn")
 const CircleScript = preload("res://ui/srpg/srpg_magic_circle.gd")
 const PortraitShader = preload("res://ui/srpg/srpg_portrait.gdshader")
 
@@ -154,7 +154,7 @@ static func frame(
 	background: StringName = ComponentThemeScript.SRPG_PANEL_BG,
 	margin: int = ComponentThemeScript.SPACE_MD
 ) -> SrpgFrame:
-	var frame: SrpgFrame = FrameScript.new()
+	var frame: SrpgFrame = FrameScene.instantiate()
 	frame.panel_variation = variation
 	frame.background_variation = background
 	frame.content_margin = margin

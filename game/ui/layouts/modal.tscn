@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_slsvj"]
+[ext_resource type="Script" path="res://ui/components/pixel_center.gd" id="2_o4npa"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_5t50p"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_b3fn2"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_scroll.png" id="5_pe70m"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="6_dkcje"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_02.png" id="7_6k7u7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pb5hu"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.101960786, 0.101960786, 0.14117648, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7882353, 0.63529414, 0.15294118, 1)
+
+[node name="ModalLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_slsvj")
+
+[node name="Scrim" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.101960786, 0.101960786, 0.14117648, 0.74)
+
+[node name="ModalCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("2_o4npa")
+
+[node name="SrpgModalPanel" type="PanelContainer" parent="ModalCenter"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pb5hu")
+
+[node name="Trim" type="Control" parent="ModalCenter/SrpgModalPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="OrnateBorder" type="Panel" parent="ModalCenter/SrpgModalPanel/Trim"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ModalCenter/SrpgModalPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("3_5t50p")
+gap = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ModalCenter/SrpgModalPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("4_b3fn2")
+gap = 8
+
+[node name="ModalIcon" type="TextureRect" parent="ModalCenter/SrpgModalPanel/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_pe70m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ModalTitle" type="Label" parent="ModalCenter/SrpgModalPanel/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgTitle"
+text = "确认"
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="ModalCenter/SrpgModalPanel/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+tooltip_text = "关闭"
+theme_type_variation = &"SrpgTab"
+theme_override_constants/icon_max_width = 18
+text = "✕"
+script = ExtResource("6_dkcje")
+skin = &"SrpgTab"
+
+[node name="Divider02" type="TextureRect" parent="ModalCenter/SrpgModalPanel/VBoxContainer"]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("7_6k7u7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ModalBody" type="VBoxContainer" parent="ModalCenter/SrpgModalPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+script = ExtResource("3_5t50p")
+
+[node name="ModalMessage" type="Label" parent="ModalCenter/SrpgModalPanel/VBoxContainer/ModalBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "提示内容"
+autowrap_mode = 3
+
+[node name="ModalInput" type="LineEdit" parent="ModalCenter/SrpgModalPanel/VBoxContainer/ModalBody"]
+unique_name_in_owner = true
+layout_mode = 2
+clear_button_enabled = true
+
+[node name="ModalActions" type="HBoxContainer" parent="ModalCenter/SrpgModalPanel/VBoxContainer/ModalBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 2
+script = ExtResource("4_b3fn2")

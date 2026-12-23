@@ -14,45 +14,13 @@ var _filter: String = "all"
 func _init() -> void:
 	super._init()
 	screen_id = "uikit"
-	var margin := PixelMargin.new()
-	margin.set_margin_all(ComponentThemeScript.SRPG_SCREEN_MARGIN)
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(margin)
-	var page := Ui.vbox(ComponentThemeScript.SPACE_SM)
-	margin.add_child(page)
-	var header := Ui.hbox()
-	page.add_child(header)
-	header.add_child(Ui.label("SRPG UI Kit", ComponentThemeScript.SRPG_TITLE))
-	header.add_child(Ui.spacer(false))
-	var back := Ui.button("返回", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
+	var layout := preload("res://ui/layouts/uikit.tscn").instantiate()
+	add_child(layout)
+	_settings = layout.get_node("%Settings")
+	_filters = layout.get_node("%Filters")
+	_gallery = layout.get_node("%Gallery")
+	var back := layout.get_node("%BackButton") as Button
 	back.pressed.connect(func() -> void: emit_action(str(model.get("back_action", "uikit.back"))))
-	header.add_child(back)
-	page.add_child(Ui.divider())
-	var content := Ui.hbox(ComponentThemeScript.SPACE_MD)
-	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(content)
-	var settings_frame := Ui.frame()
-	settings_frame.custom_minimum_size.x = ComponentThemeScript.SRPG_SIDEBAR_WIDTH
-	settings_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(settings_frame)
-	var settings_scroll := Ui.scroll()
-	settings_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	settings_frame.get_content_slot().add_child(settings_scroll)
-	_settings = Ui.vbox()
-	_settings.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	settings_scroll.add_child(_settings)
-	var gallery_frame := Ui.frame()
-	gallery_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	gallery_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(gallery_frame)
-	_filters = Ui.hbox(ComponentThemeScript.SPACE_XS)
-	gallery_frame.get_content_slot().add_child(_filters)
-	var scroll := Ui.scroll()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	gallery_frame.get_content_slot().add_child(scroll)
-	_gallery = Ui.grid(5)
-	_gallery.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_gallery)
 
 
 func _rebuild() -> void:

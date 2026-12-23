@@ -1,0 +1,404 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_qirli"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_05.png" id="2_h1dwp"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_magic_circle.gd" id="3_0kaet"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_02.png" id="4_xsyyx"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/corner_02.png" id="5_gpk8o"]
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="6_q4gh4"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="7_egt5x"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="8_nchd2"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_04.png" id="9_gl42b"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="10_d214d"]
+
+[sub_resource type="Gradient" id="Gradient_7m12o"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.21568628, 0.1882353, 0.20392157, 1, 0.1254902, 0.1254902, 0.17254902, 1, 0.101960786, 0.101960786, 0.14117648, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_k0i4k"]
+gradient = SubResource("Gradient_7m12o")
+fill = 1
+fill_from = Vector2(0.5, 0.26)
+fill_to = Vector2(1, 0.72)
+
+[sub_resource type="SystemFont" id="SystemFont_ssfyv"]
+font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
+
+[sub_resource type="Theme" id="Theme_rvkff"]
+default_font = SubResource("SystemFont_ssfyv")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnu2t"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9490196, 0.9137255, 0.8392157, 1)
+border_color = Color(0.9490196, 0.9137255, 0.8392157, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7fqec"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9490196, 0.9137255, 0.8392157, 1)
+border_color = Color(0.9490196, 0.9137255, 0.8392157, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ls2jb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9490196, 0.9137255, 0.8392157, 1)
+border_color = Color(0.9490196, 0.9137255, 0.8392157, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+[node name="NewAdventureLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_qirli")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.101960786, 0.101960786, 0.14117648, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_k0i4k")
+expand_mode = 1
+
+[node name="Circle" type="TextureRect" parent="."]
+unique_name_in_owner = true
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 0.16)
+custom_minimum_size = Vector2(670, 670)
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -670.0
+offset_top = -670.0
+pivot_offset = Vector2(335, 335)
+texture = ExtResource("2_h1dwp")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("3_0kaet")
+seconds_per_turn = 110.0
+
+[node name="Circle2" type="TextureRect" parent="."]
+unique_name_in_owner = true
+self_modulate = Color(0.37254903, 0.7137255, 0.9098039, 0.12)
+custom_minimum_size = Vector2(460, 460)
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -460.0
+pivot_offset = Vector2(230, 230)
+texture = ExtResource("4_xsyyx")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("3_0kaet")
+seconds_per_turn = 70.0
+clockwise = false
+
+[node name="Corner02" type="TextureRect" parent="."]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("5_gpk8o")
+expand_mode = 1
+stretch_mode = 5
+flip_v = true
+
+[node name="Corner022" type="TextureRect" parent="."]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("5_gpk8o")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+flip_v = true
+
+[node name="Corner023" type="TextureRect" parent="."]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+offset_right = 64.0
+mouse_filter = 2
+texture = ExtResource("5_gpk8o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Corner024" type="TextureRect" parent="."]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -64.0
+mouse_filter = 2
+texture = ExtResource("5_gpk8o")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("Theme_rvkff")
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 16
+script = ExtResource("6_q4gh4")
+margin_left_v = 40
+margin_top_v = 20
+margin_right_v = 40
+margin_bottom_v = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_egt5x")
+gap = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("8_nchd2")
+gap = 18
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"SrpgDisplay"
+text = "难度选择"
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "DIFFICULTY"
+vertical_alignment = 1
+
+[node name="Divider04" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("9_gl42b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"SrpgMuted"
+text = "选择你的征战强度 · Select your challenge."
+
+[node name="AdventureDifficultyCards" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.4
+theme_override_constants/separation = 14
+script = ExtResource("8_nchd2")
+gap = 14
+
+[node name="DifficultyDetails" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 188)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Detail" type="HBoxContainer" parent="MarginContainer/VBoxContainer/DifficultyDetails"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+script = ExtResource("8_nchd2")
+gap = 24
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("8_nchd2")
+gap = 12
+
+[node name="Label4" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "◀  ▶   切换难度"
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CreateAdventureButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 36)
+layout_mode = 2
+tooltip_text = "确认"
+theme_type_variation = &"SrpgTab"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("10_d214d")
+skin = &"SrpgTab"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/CreateAdventureButton"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+script = ExtResource("8_nchd2")
+gap = 7
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/CreateAdventureButton/HBoxContainer3"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/CreateAdventureButton/HBoxContainer3/CenterContainer"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fnu2t")
+
+[node name="Label5" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/CreateAdventureButton/HBoxContainer3/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/CreateAdventureButton/HBoxContainer3"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "确认"
+vertical_alignment = 1
+
+[node name="CustomDifficultyButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(146, 36)
+layout_mode = 2
+tooltip_text = "自定义规则"
+theme_type_variation = &"SrpgTab"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("10_d214d")
+skin = &"SrpgTab"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/CustomDifficultyButton"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+script = ExtResource("8_nchd2")
+gap = 7
+
+[node name="CenterContainer2" type="CenterContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/CustomDifficultyButton/HBoxContainer4"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/CustomDifficultyButton/HBoxContainer4/CenterContainer2"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7fqec")
+
+[node name="Label7" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/CustomDifficultyButton/HBoxContainer4/CenterContainer2/PanelContainer2"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label8" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/CustomDifficultyButton/HBoxContainer4"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "自定义规则"
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 36)
+layout_mode = 2
+tooltip_text = "返回"
+theme_type_variation = &"SrpgTab"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("10_d214d")
+skin = &"SrpgTab"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/BackButton"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+script = ExtResource("8_nchd2")
+gap = 7
+
+[node name="CenterContainer3" type="CenterContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/BackButton/HBoxContainer5"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PanelContainer3" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/BackButton/HBoxContainer5/CenterContainer3"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ls2jb")
+
+[node name="Label9" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/BackButton/HBoxContainer5/CenterContainer3/PanelContainer3"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label10" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/BackButton/HBoxContainer5"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "返回"
+vertical_alignment = 1

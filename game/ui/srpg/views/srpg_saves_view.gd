@@ -23,39 +23,23 @@ var _group: ButtonGroup
 func _init() -> void:
 	super._init()
 	screen_id = "saves"
-	var page := Ui.menu_page(self, "战地编年史", "SELECT A SAVE FILE", Palette.SRPG_DARK_GOLD)
-	_scroll = Ui.scroll()
-	_scroll.name = "SaveSlotsScroll"
-	_scroll.follow_focus = true
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(_scroll)
-	_list = Ui.vbox(12)
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(_list)
-	var strip := Ui.info_card(Color(VIOLET, 0.42), 3, 12)
-	_summary = Ui.label("", ComponentThemeScript.SRPG_TEXT, true)
-	strip.add_child(_summary)
-	page.add_child(strip)
-	var footer := Ui.hbox()
-	page.add_child(footer)
-	_back = _action(footer, "返回", "saves.back")
-	_new = _action(footer, "新建冒险", "saves.new")
-	_new.name = "NewSaveButton"
-	footer.add_child(Ui.spacer(false))
-	_rename = _action(footer, "重命名", "saves.rename")
-	_copy = _action(footer, "复制", "saves.copy")
-	_copy.name = "CopySaveButton"
-	_delete = _action(footer, "删除", "saves.delete")
-	_delete.name = "DeleteSaveButton"
-	_read = _action(footer, "读取存档", "saves.load", ComponentThemeScript.SRPG_PLAQUE_BUTTON)
-	_read.name = "LoadSaveButton"
-
-
-func _action(row: Container, caption: String, action: String, skin := ComponentThemeScript.SRPG_PLAQUE_SECONDARY) -> Button:
-	var button := Ui.button(caption, "", skin)
-	button.pressed.connect(func() -> void: emit_action(action, {"profile_id": _selected_id}))
-	row.add_child(button)
-	return button
+	var layout := preload("res://ui/layouts/saves.tscn").instantiate()
+	add_child(layout)
+	_scroll = layout.get_node("%SaveSlotsScroll")
+	_list = layout.get_node("%List")
+	_summary = layout.get_node("%Summary")
+	_back = layout.get_node("%Back")
+	_new = layout.get_node("%NewSaveButton")
+	_rename = layout.get_node("%Rename")
+	_copy = layout.get_node("%CopySaveButton")
+	_delete = layout.get_node("%DeleteSaveButton")
+	_read = layout.get_node("%LoadSaveButton")
+	_back.pressed.connect(func() -> void: emit_action("saves.back", {"profile_id": _selected_id}))
+	_new.pressed.connect(func() -> void: emit_action("saves.new", {"profile_id": _selected_id}))
+	_rename.pressed.connect(func() -> void: emit_action("saves.rename", {"profile_id": _selected_id}))
+	_copy.pressed.connect(func() -> void: emit_action("saves.copy", {"profile_id": _selected_id}))
+	_delete.pressed.connect(func() -> void: emit_action("saves.delete", {"profile_id": _selected_id}))
+	_read.pressed.connect(func() -> void: emit_action("saves.load", {"profile_id": _selected_id}))
 
 
 func _rebuild() -> void:

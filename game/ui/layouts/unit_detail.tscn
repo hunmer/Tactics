@@ -1,0 +1,258 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="margin"]
+[ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="panel"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+[ext_resource type="Script" path="res://ui/components/pixel_progress_bar.gd" id="progress_bar"]
+[ext_resource type="Script" path="res://ui/components/pixel_grid.gd" id="grid"]
+[ext_resource type="Script" path="res://ui/components/pixel_button.gd" id="button"]
+
+[node name="UnitDetailPanel" type="MarginContainer"]
+layout_mode = 3
+anchor_left = 0.25
+anchor_right = 0.75
+anchor_top = 0.08
+anchor_bottom = 0.92
+mouse_filter = 2
+script = ExtResource("margin")
+
+[node name="UnitDetailCard" parent="." instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+size_flags_horizontal = 3
+mouse_filter = 0
+
+[node name="UnitDetailTitle" type="Label" parent="UnitDetailCard/VBox/ContentSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "阵营 · 单位名称"
+
+[node name="Summary" type="Label" parent="UnitDetailCard/VBox/ContentSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+text = "职业 · 等级 · 行动状态"
+
+[node name="UnitDetailScroll" type="ScrollContainer" parent="UnitDetailCard/VBox/ContentSlot"]
+layout_mode = 2
+script = ExtResource("scroll")
+
+[node name="UnitDetailContent" type="VBoxContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 8
+size_flags_horizontal = 3
+
+[node name="UnitResourcesCard" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent" instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+size_flags_horizontal = 3
+texture_filter = 1
+title = "状态"
+
+[node name="Hp" type="VBoxContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="HpText" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Hp"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "HP —/—"
+
+[node name="UnitDetailHp" type="ProgressBar" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Hp"]
+unique_name_in_owner = true
+layout_mode = 2
+show_percentage = false
+custom_minimum_size = Vector2(0, 8)
+size_flags_horizontal = 3
+script = ExtResource("progress_bar")
+
+[node name="Mp" type="VBoxContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="MpText" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Mp"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "MP —/—"
+
+[node name="UnitDetailMp" type="ProgressBar" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Mp"]
+unique_name_in_owner = true
+layout_mode = 2
+show_percentage = false
+custom_minimum_size = Vector2(0, 8)
+size_flags_horizontal = 3
+script = ExtResource("progress_bar")
+
+[node name="Exp" type="VBoxContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="ExpText" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Exp"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "EXP —/—"
+
+[node name="UnitDetailExp" type="ProgressBar" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Exp"]
+unique_name_in_owner = true
+layout_mode = 2
+show_percentage = false
+custom_minimum_size = Vector2(0, 8)
+size_flags_horizontal = 3
+script = ExtResource("progress_bar")
+
+[node name="UnitDetailStats" type="GridContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3
+script = ExtResource("grid")
+h_gap = 8
+v_gap = 8
+
+[node name="str" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "力 —"
+
+[node name="mag" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "魔 —"
+
+[node name="skl" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "技 —"
+
+[node name="spd" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "速 —"
+
+[node name="def" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "防 —"
+
+[node name="res" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "魔防 —"
+
+[node name="luk" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "运 —"
+
+[node name="mov" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "移动 —"
+
+[node name="AttackRange" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "攻击射程 —"
+
+[node name="UnitWeaponsCard" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent" instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+size_flags_horizontal = 3
+texture_filter = 1
+title = "武器背包"
+
+[node name="UnitSkillsCard" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent" instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+size_flags_horizontal = 3
+texture_filter = 1
+title = "技能"
+
+[node name="BattleBagCard" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent" instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+size_flags_horizontal = 3
+texture_filter = 1
+title = "背包"
+
+[node name="Close" type="Button" parent="UnitDetailCard/VBox/ContentSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "关闭 (ESC)"
+script = ExtResource("button")
+semantic = 1
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[editable path="UnitDetailCard"]
+[editable path="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard"]
+[editable path="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitWeaponsCard"]
+[editable path="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitSkillsCard"]
+[editable path="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/BattleBagCard"]

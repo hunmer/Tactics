@@ -69,7 +69,6 @@ const BattleUiUnitMenuScript = preload("res://scripts/battle/battle_ui_unit_menu
 const BattleUiUnitDetailScript = preload("res://scripts/battle/battle_ui_unit_detail.gd")
 const BattleUiBannerScript = preload("res://scripts/battle/battle_ui_banner.gd")
 const BattleUiPreviewScript = preload("res://scripts/battle/battle_ui_preview.gd")
-const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const SrpgBattleHudScene = preload("res://scenes/BattleHud.tscn")
@@ -282,15 +281,8 @@ func set_exit_callback(cb: Callable) -> void:
 func show_toast(text: String) -> void:
 	if _toast != null and is_instance_valid(_toast):
 		_toast.queue_free()
-	_toast = UIFactoryScript.outline_label(text, 13, UIThemeScript.TOAST_COLOR, 4)
-	_toast.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_toast.offset_left = -280.0
-	_toast.offset_right = 280.0
-	_toast.offset_top = 12.0
-	_toast.offset_bottom = 52.0
-	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_toast = preload("res://ui/layouts/battle_toast.tscn").instantiate()
+	_toast.text = text
 	add_child(_toast)
 	var tw := _toast.create_tween()
 	tw.tween_interval(3.0)

@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/frame.tscn" id="panel"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crystal.png" id="icon_crystal"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+
+[node name="TradeDialog" type="ColorRect"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="TradeDialogPanel" parent="." instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420
+offset_top = -250
+offset_right = 420
+offset_bottom = 250
+
+[node name="Border" parent="TradeDialogPanel" index="1"]
+theme_type_variation = &"SrpgPickerPanel"
+
+[node name="Header" type="HBoxContainer" parent="TradeDialogPanel/Margin/Content"]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 8
+
+[node name="Icon" type="TextureRect" parent="TradeDialogPanel/Margin/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.78824, 0.63529, 0.15294, 1)
+texture = ExtResource("icon_crystal")
+
+[node name="Title" type="Label" parent="TradeDialogPanel/Margin/Content/Header"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "背包交换"
+
+[node name="Hint" type="Label" parent="TradeDialogPanel/Margin/Content/Header"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "点击物品转给对方 · 不消耗行动"
+
+[node name="Columns" type="HBoxContainer" parent="TradeDialogPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 16
+size_flags_vertical = 3
+
+[node name="Back" type="Button" parent="TradeDialogPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "返回"
+theme_type_variation = &"SrpgPickerRow"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("button")
+skin = &"SrpgPickerRow"
+size_flags_horizontal = 3
+autowrap_mode = 3
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[editable path="TradeDialogPanel"]

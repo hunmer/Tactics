@@ -11,10 +11,8 @@ const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const PixelPanelScene = preload("res://ui/components/pixel_panel.tscn")
-const PixelMarginScript = preload("res://ui/components/pixel_margin.gd")
 const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
 const PixelHBoxScript = preload("res://ui/components/pixel_h_box.gd")
-const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
 const CampaignFormatScript = preload("res://scripts/scenes/campaign_format.gd")
 const AIDifficultyScript = preload("res://scripts/systems/ai_difficulty.gd")
 
@@ -43,74 +41,20 @@ func _ready() -> void:
 
 func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var page := PixelMarginScript.new()
-	page.name = "PageMargin"
-	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(page)
-
-	var box := PixelVBoxScript.new()
-	box.name = "PageBox"
-	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(box)
-
-	var title: Label = UIFactoryScript.label(
-		"冒险存档", ComponentThemeScript.FONT_TITLE, UIThemeScript.TEXT_MAIN
-	)
-	title.name = "PageTitle"
-	box.add_child(title)
-
-	var caption: Label = UIFactoryScript.label(
-		"每段存档是一次独立冒险：金币、物品、角色与关卡进度互相隔离。",
-		ComponentThemeScript.FONT_CAPTION, UIThemeScript.TEXT_DIM
-	)
-	caption.name = "PageCaption"
-	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(caption)
-
-	_notice = UIFactoryScript.label(
-		"", ComponentThemeScript.FONT_BODY, UIThemeScript.ERROR
-	)
-	_notice.name = "SessionNotice"
-	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_notice.visible = false
-	box.add_child(_notice)
-
-	var scroll := PixelScrollScript.new()
-	scroll.name = "ListScroll"
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(scroll)
-
-	_save_list = PixelVBoxScript.new()
-	_save_list.name = "SaveList"
-	scroll.add_child(_save_list)
-
-	_empty_card = PixelPanelScene.instantiate() as PanelContainer
-	_empty_card.name = "EmptyCard"
-	_empty_card.set("title", "还没有冒险存档")
-	_empty_card.set("description", "点击下方「新建冒险」开始第一段旅程。")
-	_empty_card.visible = false
-	box.add_child(_empty_card)
-
-	var footer := PixelHBoxScript.new()
-	footer.name = "FooterRow"
-	box.add_child(footer)
-
-	_new_btn = _make_action_button("新建冒险", 0, _on_new)
-	_new_btn.name = "NewBtn"
-	footer.add_child(_new_btn)
-
-	_refresh_btn = _make_action_button("刷新", 1, _on_refresh)
-	_refresh_btn.name = "RefreshBtn"
-	footer.add_child(_refresh_btn)
-
-	# 发行构建隐藏开发入口（编辑器 / 调试构建保留，含 headless 契约测试）。
-	if OS.is_debug_build():
-		_dev_btn = _make_action_button("开发入口 · Game.tscn", 1, _on_dev_entry)
-		_dev_btn.name = "DevEntryBtn"
-		footer.add_child(_dev_btn)
+	var layout := preload("res://ui/layouts/campaign_save_select.tscn").instantiate()
+	add_child(layout)
+	_notice = layout.get_node("%SessionNotice")
+	_save_list = layout.get_node("%SaveList")
+	_empty_card = layout.get_node("%EmptyCard")
+	_new_btn = layout.get_node("%NewBtn")
+	_refresh_btn = layout.get_node("%RefreshBtn")
+	_dev_btn = layout.get_node("%DevEntryBtn")
+	_new_btn.pressed.connect(_on_new)
+	_refresh_btn.pressed.connect(_on_refresh)
+	_dev_btn.pressed.connect(_on_dev_entry)
+	_dev_btn.visible = OS.is_debug_build()
 
 
-## 语义按钮统一入口：styled=false 走 PixelButton 组件变体（视觉一致）。
 func _make_action_button(text: String, semantic: int, handler: Callable) -> Button:
 	var button: Button = UIFactoryScript.button(text, Callable(), "", false)
 	button.set("semantic", clampi(semantic, 0, 2))

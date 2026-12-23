@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="theme"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+
+[sub_resource type="StyleBoxFlat" id="Victory"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.10196, 0.10196, 0.14118, 0.72)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78824, 0.63529, 0.15294, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="Defeat"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.10196, 0.10196, 0.14118, 0.72)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.45, 0.42, 0.6)
+
+[node name="Objectives" type="VBoxContainer"]
+layout_mode = 3
+script = ExtResource("theme")
+theme_override_constants/separation = 12
+
+[node name="Victory" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Victory")
+
+[node name="Content" type="VBoxContainer" parent="Victory"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="Heading" type="Label" parent="Victory/Content"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "胜利条件"
+theme_override_colors/font_color = Color(0.78824, 0.63529, 0.15294, 1)
+
+[node name="VictoryCondition" type="Label" parent="Victory/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "—"
+autowrap_mode = 3
+
+[node name="Defeat" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Defeat")
+
+[node name="Content" type="VBoxContainer" parent="Defeat"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="Heading" type="Label" parent="Defeat/Content"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "失败条件"
+theme_override_colors/font_color = Color(1, 0.45, 0.42, 1)
+
+[node name="DefeatCondition" type="Label" parent="Defeat/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "—"
+autowrap_mode = 3

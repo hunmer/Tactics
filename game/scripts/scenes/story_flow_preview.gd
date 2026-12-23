@@ -4,10 +4,6 @@ extends Control
 const FlowData := preload("res://scripts/story/story_flow_preview_data.gd")
 const Overlay := preload("res://scripts/battle/story_captions_overlay.gd")
 const DialogueView := preload("res://ui/srpg/views/srpg_dialogue_view.gd")
-const Ui := preload("res://ui/srpg/srpg_ui.gd")
-const Palette := preload("res://scripts/ui/ui_theme.gd")
-const ThemeTokens := preload("res://ui/theme/component_theme.gd")
-
 signal completed(success: bool)
 signal first_group_finished
 
@@ -31,29 +27,12 @@ var _dialogue_choice := ""
 
 
 func _ready() -> void:
-	var backdrop := ColorRect.new()
-	backdrop.color = Palette.SRPG_DEEP_INK
-	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(Ui.full_rect(backdrop))
-	_video_frame = AspectRatioContainer.new()
-	_video_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(Ui.full_rect(_video_frame))
-	_video = VideoStreamPlayer.new()
-	_video.name = "PreviewVideo"
-	_video.expand = true
-	_video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_video_frame = $VideoFrame
+	_video = $VideoFrame/PreviewVideo
 	_video.finished.connect(_complete_step)
-	_video_frame.add_child(_video)
 	_video_frame.hide()
-	var margin := Ui.campaign_page_margin()
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(margin)
-	_video_toolbar = margin
-	var skip := Ui.button("跳过视频", "", ThemeTokens.SRPG_PLAQUE_SECONDARY)
-	skip.size_flags_horizontal = Control.SIZE_SHRINK_END
-	skip.size_flags_vertical = Control.SIZE_SHRINK_END
-	skip.pressed.connect(_complete_step)
-	margin.add_child(skip)
+	_video_toolbar = $VideoToolbar
+	$VideoToolbar/Skip.pressed.connect(_complete_step)
 	_video_toolbar.hide()
 	_panel = DialogueView.new()
 	_panel.name = "PreviewStatus"

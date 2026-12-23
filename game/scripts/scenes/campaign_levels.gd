@@ -9,11 +9,8 @@ const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const PixelPanelScene = preload("res://ui/components/pixel_panel.tscn")
-const PixelMarginScript = preload("res://ui/components/pixel_margin.gd")
 const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
 const PixelHBoxScript = preload("res://ui/components/pixel_h_box.gd")
-const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
-const PixelGridScript = preload("res://ui/components/pixel_grid.gd")
 const CampaignFormatScript = preload("res://scripts/scenes/campaign_format.gd")
 
 var _main: Control
@@ -35,57 +32,12 @@ func _ready() -> void:
 
 func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var page := PixelMarginScript.new()
-	page.name = "PageMargin"
-	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(page)
-
-	var box := PixelVBoxScript.new()
-	box.name = "PageBox"
-	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(box)
-
-	var header := PixelHBoxScript.new()
-	header.name = "HeaderRow"
-	box.add_child(header)
-
-	_back_btn = _make_action_button("← 返回基地", 1, _on_back)
-	_back_btn.name = "BackBtn"
-	header.add_child(_back_btn)
-
-	var title: Label = UIFactoryScript.label(
-		"世界地图 · 顺序挑战", ComponentThemeScript.FONT_TITLE, UIThemeScript.TEXT_MAIN
-	)
-	title.name = "PageTitle"
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	box.add_child(title)
-
-	var caption: Label = UIFactoryScript.label(
-		"按顺序解锁：通关前一关即开放下一关，已通关的关卡可重复挑战获取重复奖励。",
-		ComponentThemeScript.FONT_CAPTION, UIThemeScript.TEXT_DIM
-	)
-	caption.name = "PageCaption"
-	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(caption)
-
-	_notice = UIFactoryScript.label(
-		"", ComponentThemeScript.FONT_BODY, UIThemeScript.ERROR
-	)
-	_notice.name = "SessionNotice"
-	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_notice.visible = false
-	box.add_child(_notice)
-
-	var scroll := PixelScrollScript.new()
-	scroll.name = "LevelScroll"
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(scroll)
-
-	_grid = PixelGridScript.new()
-	_grid.name = "LevelGrid"
-	_grid.columns = 2
-	scroll.add_child(_grid)
+	var layout := preload("res://ui/layouts/campaign_levels.tscn").instantiate()
+	add_child(layout)
+	_back_btn = layout.get_node("%BackBtn")
+	_notice = layout.get_node("%SessionNotice")
+	_grid = layout.get_node("%LevelGrid")
+	_back_btn.pressed.connect(_on_back)
 
 
 func _make_action_button(text: String, semantic: int, handler: Callable) -> Button:

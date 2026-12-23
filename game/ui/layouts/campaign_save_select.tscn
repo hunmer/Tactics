@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_0cx6f"]
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_bhhho"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_vnvtx"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="4_k1q4l"]
+[ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="5_i011r"]
+[ext_resource type="Script" path="res://ui/components/pixel_panel.gd" id="6_ts7yq"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="7_gv42h"]
+[ext_resource type="Script" path="res://ui/components/pixel_button.gd" id="8_kcm1g"]
+
+[node name="CampaignSaveSelectLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_0cx6f")
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+script = ExtResource("2_bhhho")
+
+[node name="PageBox" type="VBoxContainer" parent="PageMargin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+script = ExtResource("3_vnvtx")
+
+[node name="PageTitle" type="Label" parent="PageMargin/PageBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "冒险存档"
+
+[node name="PageCaption" type="Label" parent="PageMargin/PageBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+text = "每段存档是一次独立冒险：金币、物品、角色与关卡进度互相隔离。"
+autowrap_mode = 3
+
+[node name="SessionNotice" type="Label" parent="PageMargin/PageBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.42, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="ListScroll" type="ScrollContainer" parent="PageMargin/PageBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("4_k1q4l")
+
+[node name="SaveList" type="VBoxContainer" parent="PageMargin/PageBox/ListScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+script = ExtResource("3_vnvtx")
+
+[node name="EmptyCard" parent="PageMargin/PageBox" instance=ExtResource("5_i011r")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_type_variation = &"PixelPanel"
+script = ExtResource("6_ts7yq")
+title = "还没有冒险存档"
+description = "点击下方「新建冒险」开始第一段旅程。"
+
+[node name="VBox" parent="PageMargin/PageBox/EmptyCard" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" parent="PageMargin/PageBox/EmptyCard/VBox" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" parent="PageMargin/PageBox/EmptyCard/VBox/Header" index="0"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" parent="PageMargin/PageBox/EmptyCard/VBox/Header" index="1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" parent="PageMargin/PageBox/EmptyCard/VBox/Header/TitleBox" index="0"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "还没有冒险存档"
+
+[node name="Description" parent="PageMargin/PageBox/EmptyCard/VBox/Header/TitleBox" index="1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+text = "点击下方「新建冒险」开始第一段旅程。"
+autowrap_mode = 3
+
+[node name="ContentSlot" parent="PageMargin/PageBox/EmptyCard/VBox" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="FooterRow" type="HBoxContainer" parent="PageMargin/PageBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+script = ExtResource("7_gv42h")
+
+[node name="NewBtn" type="Button" parent="PageMargin/PageBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PixelButtonPrimary"
+theme_override_constants/icon_max_width = 18
+text = "新建冒险"
+script = ExtResource("8_kcm1g")
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="RefreshBtn" type="Button" parent="PageMargin/PageBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PixelButtonSecondary"
+theme_override_constants/icon_max_width = 18
+text = "刷新"
+script = ExtResource("8_kcm1g")
+semantic = 1
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="DevEntryBtn" type="Button" parent="PageMargin/PageBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PixelButtonSecondary"
+theme_override_constants/icon_max_width = 18
+text = "开发入口 · Game.tscn"
+script = ExtResource("8_kcm1g")
+semantic = 1
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[editable path="PageMargin/PageBox/EmptyCard"]

@@ -72,18 +72,12 @@ func play(captions: Dictionary, scene: Dictionary, end_label: String = "继续",
 
 
 func _build_background() -> void:
-	_previous = TextureRect.new()
-	_background = TextureRect.new()
-	_veil = ColorRect.new()
-	_veil.hide()
-	for rect: TextureRect in [_previous, _background]:
-		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	for node: Control in [_veil, _background, _previous]:
-		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_view.add_child(node)
-		_view.move_child(node, 0)
-		node.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var layer_view := preload("res://ui/layouts/story_background.tscn").instantiate()
+	_view.add_child(layer_view)
+	_view.move_child(layer_view, 0)
+	_previous = layer_view.get_node("Previous")
+	_background = layer_view.get_node("Background")
+	_veil = layer_view.get_node("Veil")
 
 
 ## 手动收尾（外部不再等待时安全调用；幂等）。

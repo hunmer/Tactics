@@ -8,19 +8,9 @@ extends CanvasLayer
 signal finished
 
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
-const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
-const PixelPanelScene: PackedScene = preload("res://ui/components/pixel_panel.tscn")
-const PixelButtonScript = preload("res://ui/components/pixel_button.gd")
-const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
-const PixelHBoxScript = preload("res://ui/components/pixel_h_box.gd")
-const PixelMarginScript = preload("res://ui/components/pixel_margin.gd")
-const PixelCenterScript = preload("res://ui/components/pixel_center.gd")
-const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
 
 ## 战斗 HUD（battle_ui.gd）在 layer 101，本教学卡置于其上并模态拦截输入。
 const TUTORIAL_LAYER: int = 102
-
-const REPLAY_HINT: String = "我方空闲时按 F1 重看 · Esc 跳过"
 
 ## 页面文案依据 battle_ui_unit_menu.gd / battle_ui.gd / battle.gd 现有流程撰写，不写死数值。
 const PAGES_BY_CHAPTER: Dictionary = {
@@ -41,7 +31,7 @@ const PAGES_BY_CHAPTER: Dictionary = {
 			},
 			{
 				"title": "4. 发动攻击",
-				"body": "核对预测后，点击目标或按 Enter 直接攻击。这回合还打不到敌人，可以选「待机」。",
+				"body": "确认预测后，点击目标或按 Enter 直接攻击。这回合还打不到敌人，可以选「待机」。",
 			},
 			{
 				"title": "5. 结束回合",
@@ -77,7 +67,6 @@ var _page_title: Label = null
 var _body_label: Label = null
 var _scroll: ScrollContainer = null
 var _page_label: Label = null
-var _hint_label: Label = null
 var _prev_btn: Button = null
 var _next_btn: Button = null
 var _finish_btn: Button = null
@@ -175,99 +164,22 @@ func _go_next() -> void:
 func _ensure_built() -> void:
 	if _root != null and is_instance_valid(_root):
 		return
-	_root = Control.new()
-	_root.name = "TutorialRoot"
-	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_root.mouse_filter = Control.MOUSE_FILTER_STOP
+	_root = preload("res://ui/layouts/tutorial.tscn").instantiate()
 	_root.theme = ComponentThemeScript.create()
 	add_child(_root)
-
-	var margin := PixelMarginScript.new()
-	margin.name = "TutorialMargin"
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.call("set_margin_all", ComponentThemeScript.SPACE_LG)
-	_root.add_child(margin)
-
-	var center := PixelCenterScript.new() as CenterContainer
-	center.name = "TutorialCenter"
-	margin.add_child(center)
-
-	_panel = PixelPanelScene.instantiate() as PanelContainer
-	_panel.name = "TutorialPanel"
-	_panel.custom_minimum_size = Vector2(ComponentThemeScript.SRPG_RESULTS_WIDTH, 0)
-	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	center.add_child(_panel)
-
-	var slot := _panel.call("get_content_slot") as Container
-	var body_box := PixelVBoxScript.new()
-	body_box.name = "TutorialBodyBox"
-	body_box.gap = ComponentThemeScript.SPACE_MD
-	body_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	slot.add_child(body_box)
-
-	_page_title = _make_label("TutorialPageTitle", ComponentThemeScript.FONT_BODY, UIThemeScript.ACCENT)
-	body_box.add_child(_page_title)
-
-	_scroll = PixelScrollScript.new() as ScrollContainer
-	_scroll.name = "TutorialScroll"
-	_scroll.custom_minimum_size = Vector2(0, ComponentThemeScript.SRPG_DIALOG_HEIGHT)
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body_box.add_child(_scroll)
-
-	_body_label = _make_label("TutorialBody", ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN)
-	_body_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(_body_label)
-
-	var info_row := PixelHBoxScript.new() as HBoxContainer
-	info_row.name = "TutorialInfoRow"
-	info_row.gap = ComponentThemeScript.SPACE_MD
-	body_box.add_child(info_row)
-
-	_page_label = _make_label("TutorialPageLabel", ComponentThemeScript.FONT_CAPTION, UIThemeScript.TEXT_DIM)
-	_page_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info_row.add_child(_page_label)
-
-	_hint_label = _make_label("TutorialHintLabel", ComponentThemeScript.FONT_CAPTION, UIThemeScript.TEXT_DIM)
-	_hint_label.text = REPLAY_HINT
-	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	info_row.add_child(_hint_label)
-
-	var nav_row := PixelHBoxScript.new() as HBoxContainer
-	nav_row.name = "TutorialNavRow"
-	nav_row.gap = ComponentThemeScript.SPACE_MD
-	nav_row.alignment = BoxContainer.ALIGNMENT_END
-	body_box.add_child(nav_row)
-
-	_prev_btn = _make_button("TutorialPrevButton", "上页", 1, _go_prev)
-	nav_row.add_child(_prev_btn)
-	_next_btn = _make_button("TutorialNextButton", "下页", 0, _go_next)
-	nav_row.add_child(_next_btn)
-	_finish_btn = _make_button("TutorialFinishButton", "完成", 0, _close)
-	nav_row.add_child(_finish_btn)
-	_skip_btn = _make_button("TutorialSkipButton", "跳过", 1, _close)
-	nav_row.add_child(_skip_btn)
-
-
-func _make_label(node_name: String, font_size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.name = node_name
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", color)
-	return label
-
-
-func _make_button(node_name: String, text: String, semantic: int, handler: Callable) -> Button:
-	var btn := PixelButtonScript.new()
-	btn.name = node_name
-	btn.text = text
-	btn.semantic = semantic
-	btn.focus_mode = Control.FOCUS_ALL
-	btn.pressed.connect(handler)
-	return btn
+	_panel = _root.get_node("%TutorialPanel")
+	_page_title = _root.get_node("%TutorialPageTitle")
+	_scroll = _root.get_node("%TutorialScroll")
+	_body_label = _root.get_node("%TutorialBody")
+	_page_label = _root.get_node("%TutorialPageLabel")
+	_prev_btn = _root.get_node("%TutorialPrevButton")
+	_next_btn = _root.get_node("%TutorialNextButton")
+	_finish_btn = _root.get_node("%TutorialFinishButton")
+	_skip_btn = _root.get_node("%TutorialSkipButton")
+	_prev_btn.pressed.connect(_go_prev)
+	_next_btn.pressed.connect(_go_next)
+	_finish_btn.pressed.connect(_close)
+	_skip_btn.pressed.connect(_close)
 
 
 func _refresh_page() -> void:

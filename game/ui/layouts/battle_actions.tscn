@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
+[ext_resource type="Shader" path="res://ui/srpg/srpg_portrait.gdshader" id="circle"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
+
+[sub_resource type="ShaderMaterial" id="Circle"]
+shader = ExtResource("circle")
+
+[node name="SrpgBattleActionMenu" type="VBoxContainer"]
+layout_mode = 3
+offset_left = 24.0
+offset_top = 120.0
+offset_right = 264.0
+offset_bottom = 440.0
+mouse_filter = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="Header" type="HBoxContainer" parent="."]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 8
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "行动指令"
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+
+[node name="ActiveUnitPortrait" type="TextureRect" parent="Header"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(40, 40)
+material = SubResource("Circle")
+
+[node name="Description" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "单位状态"
+
+[node name="BattleActionScroll" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("scroll")
+mouse_filter = 1
+
+[node name="BattleMenuList" type="VBoxContainer" parent="BattleActionScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+size_flags_horizontal = 3

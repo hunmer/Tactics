@@ -27,17 +27,11 @@ const Riding = preload("res://scripts/characters/riding_frames.gd")
 
 const ACTION_MENU_WIDTH := 384.0
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
-const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const SrpgUiScript = preload("res://ui/srpg/srpg_ui.gd")
 const SrpgBattleHudScript = preload("res://ui/srpg/srpg_battle_hud.gd")
 const SrpgBattleAdapterScript = preload("res://scripts/battle/srpg_battle_adapter.gd")
-const PixelPanelScene = preload("res://ui/components/pixel_panel.tscn")
 const PixelButtonScript = preload("res://ui/components/pixel_button.gd")
-const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
-const PixelMarginScript = preload("res://ui/components/pixel_margin.gd")
-const PixelCenterScript = preload("res://ui/components/pixel_center.gd")
-const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
 # 用预加载脚本作类型，避免干净 headless 尚未生成 global class cache 时无法解析。
 const TradeSystemScript = preload("res://scripts/systems/trade_system.gd")
 
@@ -197,22 +191,16 @@ func handle_action_shortcut(key: Key) -> bool:
 
 func _action_list(title: String, description: String, unit: Dictionary) -> VBoxContainer:
 	var host: Control = _ui.menu_container
-	var menu := SrpgUiScript.vbox(ComponentThemeScript.SPACE_XS)
-	menu.name = "SrpgBattleActionMenu"
+	var menu := preload("res://ui/layouts/battle_actions.tscn").instantiate() as VBoxContainer
 	menu.theme = ComponentThemeScript.create()
-	menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host.add_child(menu)
-	var portrait := SrpgBattleAdapterScript.portrait_for(unit)
-	menu.add_child(SrpgBattleHudScript.action_heading(title, portrait["portrait"]))
-	menu.add_child(SrpgUiScript.label(description, ComponentThemeScript.SRPG_CAPTION))
-	var scroll := SrpgUiScript.scroll()
-	scroll.name = "BattleActionScroll"
-	scroll.mouse_filter = Control.MOUSE_FILTER_PASS
-	menu.add_child(scroll)
-	var list := SrpgUiScript.vbox(ComponentThemeScript.SPACE_XS)
-	list.name = "BattleMenuList"
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	var portrait := String(SrpgBattleAdapterScript.portrait_for(unit)["portrait"])
+	var avatar := menu.get_node("%ActiveUnitPortrait") as TextureRect
+	avatar.texture = SrpgAssets.portrait(portrait, false)
+	avatar.flip_h = SrpgAssets.should_flip(portrait, "left")
+	menu.get_node("%Heading").text = title
+	menu.get_node("%Description").text = description
+	var list := menu.get_node("%BattleMenuList") as VBoxContainer
 	var fit := func() -> void:
 		var margin := float(ComponentThemeScript.SRPG_SCREEN_MARGIN)
 		var top := margin
@@ -296,19 +284,11 @@ func has_usable_skill(u: Dictionary) -> bool:
 
 
 func _skill_details() -> Callable:
-	var panel := SrpgUiScript.frame(ComponentThemeScript.SRPG_PICKER_PANEL)
-	panel.name = "SkillDetails"
+	var panel := preload("res://ui/layouts/battle_skill.tscn").instantiate()
 	_ui.menu_container.add_child(panel)
-	var content := panel.get_content_slot()
-	var heading := SrpgUiScript.label("", ComponentThemeScript.SRPG_GOLD)
-	content.add_child(heading)
-	content.add_child(SrpgUiScript.divider())
-	var scroll := SrpgUiScript.scroll()
-	content.add_child(scroll)
-	var body := SrpgUiScript.label("", ComponentThemeScript.SRPG_TEXT, true)
-	body.name = "SkillDescription"
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(body)
+	var heading := panel.get_node("%Heading") as Label
+	var scroll := panel.get_node("%Scroll") as ScrollContainer
+	var body := panel.get_node("%SkillDescription") as Label
 	return func(skill: Dictionary) -> void:
 		heading.text = skill.name
 		body.text = skill.desc
@@ -670,34 +650,24 @@ func _open_trade_item_picker(u: Dictionary, ally: Dictionary, back := Callable()
 	_ui.on_set_mode.call(MODE_MENU)
 	submenu_open = true
 	_submenu_back = back if back.is_valid() else _reopen_unit_menu.bind(u)
-	var shade := ColorRect.new()
-	shade.name = "TradeDialog"
-	shade.color = Color(0, 0, 0, 0.55)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var shade := preload("res://ui/layouts/battle_trade.tscn").instantiate() as ColorRect
+	var panel := shade.get_node("%TradeDialogPanel") as SrpgFrame
+	var bounds := panel.size
 	_ui.menu_container.add_child(shade)
-	var panel := SrpgUiScript.frame(ComponentThemeScript.SRPG_PICKER_PANEL)
-	shade.add_child(panel)
 	var fit := func() -> void:
-		panel.size = Vector2(840, 500).min(shade.size * 0.9)
+		panel.size = bounds.min(shade.size * 0.9)
 		panel.position = (shade.size - panel.size) * 0.5
 	shade.resized.connect(fit)
 	fit.call()
 
 	var content := panel.get_content_slot()
-	var header := SrpgUiScript.hbox()
-	content.add_child(header)
-	header.add_child(SrpgUiScript.icon("icon_crystal.png"))
-	header.add_child(SrpgUiScript.label("背包交换", ComponentThemeScript.SRPG_GOLD))
-	header.add_child(SrpgUiScript.label("点击物品转给对方 · 不消耗行动", ComponentThemeScript.SRPG_CAPTION))
-	var columns := SrpgUiScript.hbox(ComponentThemeScript.SPACE_MD)
-	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_child(columns)
+	var columns := shade.get_node("%Columns") as HBoxContainer
 	_fill_trade_columns(columns, u, ally)
-	var close := _picker_button()
-	close.text = "返回"
-	close.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var close := shade.get_node("%Back") as SrpgButton
+	if not _ui.srpg_ui:
+		close.semantic = ComponentThemeScript.ButtonSemantic.SECONDARY
+		close.theme_type_variation = &"PixelButton"
 	close.pressed.connect(go_back)
-	content.add_child(close)
 	_active_list = content
 	_focus_first_enabled.call_deferred(content)
 
@@ -853,27 +823,13 @@ func submit_plan() -> void:
 ## 自适应菜单：卡片内容由容器排布，长列表只纵向滚动，不按条目数撑出屏幕。
 func _menu_list(title: String, description: String, item_count: int) -> VBoxContainer:
 	_ui.on_set_mode.call(MODE_MENU)
-	var margin := PixelMarginScript.new()
-	margin.name = "BattleMenuShell"
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var margin := preload("res://ui/layouts/battle_menu.tscn").instantiate()
 	_ui.menu_container.add_child(margin)
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var center := PixelCenterScript.new()
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_child(center)
-	var card = PixelPanelScene.instantiate()
-	card.name = "BattleMenuCard"
+	var card := margin.get_node("%BattleMenuCard") as PixelPanel
 	card.title = title
 	card.description = description
-	center.add_child(card)
-	var scroll := PixelScrollScript.new()
-	scroll.name = "BattleMenuScroll"
-	card.get_content_slot().add_child(scroll)
-	var list := PixelVBoxScript.new()
-	list.name = "BattleMenuList"
-	list.gap = ComponentThemeScript.SPACE_SM
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	var scroll := margin.get_node("%BattleMenuScroll") as ScrollContainer
+	var list := margin.get_node("%BattleMenuList") as VBoxContainer
 	# viewport 改变时重算可用空间，尺寸只决定滚动窗口，条目最小高度交给主题。
 	var fit := func():
 		var viewport: Vector2 = _ui.get_viewport().get_visible_rect().size
@@ -939,23 +895,13 @@ func _picker_list(title: String, description: String, item_count: int, icon_file
 	var panel := SrpgUiScript.frame(ComponentThemeScript.SRPG_PICKER_PANEL, ComponentThemeScript.SRPG_PANEL_BG, inset)
 	panel.name = "WeaponPicker" if section == 2 else "SrpgBattlePicker"
 	host.add_child(panel)
-	var content := panel.get_content_slot()
-	var header := SrpgUiScript.hbox()
-	content.add_child(header)
-	header.add_child(SrpgUiScript.icon(icon_file))
-	var heading := SrpgUiScript.label(title, ComponentThemeScript.SRPG_GOLD)
-	heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(heading)
-	content.add_child(SrpgUiScript.label(description, ComponentThemeScript.SRPG_CAPTION))
-	content.add_child(SrpgUiScript.divider())
-	var scroll := SrpgUiScript.scroll()
-	scroll.name = "BattleMenuScroll"
-	content.add_child(scroll)
-	var list := SrpgUiScript.vbox()
-	list.name = "BattleMenuList"
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	var content := preload("res://ui/layouts/battle_picker.tscn").instantiate() as VBoxContainer
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.get_content_slot().add_child(content)
+	content.get_node("%Icon").texture = SrpgAssets.ui_texture(icon_file)
+	content.get_node("%Heading").text = title
+	content.get_node("%Description").text = description
+	var list := content.get_node("%BattleMenuList") as VBoxContainer
 	var fit := func() -> void:
 		var margin := float(ComponentThemeScript.SRPG_SCREEN_MARGIN)
 		var top := margin

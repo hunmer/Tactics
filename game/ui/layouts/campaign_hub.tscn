@@ -1,0 +1,407 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_be60a"]
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_dsidd"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_ks5ll"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_87gar"]
+[ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="5_ufoca"]
+[ext_resource type="Script" path="res://ui/components/pixel_panel.gd" id="6_2msu7"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="7_tosga"]
+[ext_resource type="Script" path="res://ui/components/pixel_progress_bar.gd" id="8_l2omg"]
+[ext_resource type="Script" path="res://ui/components/pixel_button.gd" id="9_degsb"]
+
+[node name="CampaignHubLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_be60a")
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+script = ExtResource("2_dsidd")
+
+[node name="PageBox" type="VBoxContainer" parent="PageMargin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+script = ExtResource("3_ks5ll")
+
+[node name="HeaderRow" type="HBoxContainer" parent="PageMargin/PageBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+script = ExtResource("4_87gar")
+
+[node name="ProfileTitle" type="Label" parent="PageMargin/PageBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text_overrun_behavior = 3
+text = "冒险档案"
+
+[node name="GoldLabel" type="Label" parent="PageMargin/PageBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+text = "难度 — · 金币 —"
+
+[node name="DataColumns" type="HBoxContainer" parent="PageMargin/PageBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+script = ExtResource("4_87gar")
+
+[node name="LeftColumn" type="VBoxContainer" parent="PageMargin/PageBox/DataColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+script = ExtResource("3_ks5ll")
+
+[node name="RosterHeader" type="Label" parent="PageMargin/PageBox/DataColumns/LeftColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "角色队伍"
+
+[node name="RosterPanel" parent="PageMargin/PageBox/DataColumns/LeftColumn" instance=ExtResource("5_ufoca")]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PixelPanel"
+script = ExtResource("6_2msu7")
+title = "跨关队伍"
+
+[node name="VBox" parent="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" parent="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel/VBox" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" parent="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel/VBox/Header" index="0"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" parent="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel/VBox/Header" index="1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" parent="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel/VBox/Header/TitleBox" index="0"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "跨关队伍"
+
+[node name="Description" parent="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel/VBox/Header/TitleBox" index="1"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ContentSlot" parent="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel/VBox" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="RosterScroll" type="ScrollContainer" parent="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel/VBox/ContentSlot" index="0"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("7_tosga")
+
+[node name="RosterList" type="VBoxContainer" parent="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel/VBox/ContentSlot/RosterScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+script = ExtResource("3_ks5ll")
+
+[node name="InventoryHeader" type="Label" parent="PageMargin/PageBox/DataColumns/LeftColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "随身物品"
+
+[node name="InventoryPanel" parent="PageMargin/PageBox/DataColumns/LeftColumn" instance=ExtResource("5_ufoca")]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PixelPanel"
+script = ExtResource("6_2msu7")
+title = "公共库存 · 自动发放"
+
+[node name="VBox" parent="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" parent="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel/VBox" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" parent="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel/VBox/Header" index="0"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" parent="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel/VBox/Header" index="1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" parent="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel/VBox/Header/TitleBox" index="0"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "公共库存 · 自动发放"
+
+[node name="Description" parent="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel/VBox/Header/TitleBox" index="1"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ContentSlot" parent="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel/VBox" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="InventoryScroll" type="ScrollContainer" parent="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel/VBox/ContentSlot" index="0"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("7_tosga")
+
+[node name="InventoryList" type="VBoxContainer" parent="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel/VBox/ContentSlot/InventoryScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+script = ExtResource("3_ks5ll")
+
+[node name="RightColumn" type="VBoxContainer" parent="PageMargin/PageBox/DataColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+script = ExtResource("3_ks5ll")
+
+[node name="GoldPanel" parent="PageMargin/PageBox/DataColumns/RightColumn" instance=ExtResource("5_ufoca")]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_type_variation = &"PixelPanel"
+script = ExtResource("6_2msu7")
+title = "金币"
+
+[node name="VBox" parent="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" parent="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel/VBox" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" parent="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel/VBox/Header" index="0"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" parent="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel/VBox/Header" index="1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" parent="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel/VBox/Header/TitleBox" index="0"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "金币"
+
+[node name="Description" parent="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel/VBox/Header/TitleBox" index="1"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ContentSlot" parent="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel/VBox" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="GoldValue" type="Label" parent="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel/VBox/ContentSlot" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "—"
+
+[node name="GoldCaption" type="Label" parent="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel/VBox/ContentSlot" index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+text = "首胜/重复奖励见世界地图"
+
+[node name="ProgressPanel" parent="PageMargin/PageBox/DataColumns/RightColumn" instance=ExtResource("5_ufoca")]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PixelPanel"
+script = ExtResource("6_2msu7")
+title = "关卡进度"
+
+[node name="VBox" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel/VBox" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel/VBox/Header" index="0"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel/VBox/Header" index="1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel/VBox/Header/TitleBox" index="0"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "关卡进度"
+
+[node name="Description" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel/VBox/Header/TitleBox" index="1"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ContentSlot" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel/VBox" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel/VBox/ContentSlot" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 16
+script = ExtResource("3_ks5ll")
+
+[node name="ProgressLabel" type="Label" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel/VBox/ContentSlot/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "已通关 — / —"
+
+[node name="ProgressFill" type="ProgressBar" parent="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel/VBox/ContentSlot/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 16)
+layout_mode = 2
+theme_type_variation = &"PixelProgressBar"
+show_percentage = false
+script = ExtResource("8_l2omg")
+
+[node name="FooterRow" type="HBoxContainer" parent="PageMargin/PageBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+script = ExtResource("4_87gar")
+
+[node name="SaveNowBtn" type="Button" parent="PageMargin/PageBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PixelButtonPrimary"
+theme_override_constants/icon_max_width = 18
+text = "立即保存"
+script = ExtResource("9_degsb")
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="ContinueLastBtn" type="Button" parent="PageMargin/PageBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PixelButtonPrimary"
+theme_override_constants/icon_max_width = 18
+disabled = true
+text = "继续上次战斗"
+script = ExtResource("9_degsb")
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="MapBtn" type="Button" parent="PageMargin/PageBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PixelButtonPrimary"
+theme_override_constants/icon_max_width = 18
+text = "世界地图"
+script = ExtResource("9_degsb")
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="ShopBtn" type="Button" parent="PageMargin/PageBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PixelButtonPrimary"
+theme_override_constants/icon_max_width = 18
+text = "营地商店"
+script = ExtResource("9_degsb")
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="SwitchProfileBtn" type="Button" parent="PageMargin/PageBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PixelButtonSecondary"
+theme_override_constants/icon_max_width = 18
+text = "切换存档"
+script = ExtResource("9_degsb")
+semantic = 1
+hover_sfx_enabled = false
+click_sfx_enabled = false
+
+[node name="EscHint" type="Label" parent="PageMargin/PageBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+text = "ESC：商店 / 世界地图中返回基地 / 基地中回到存档选择"
+autowrap_mode = 3
+
+[editable path="PageMargin/PageBox/DataColumns/LeftColumn/RosterPanel"]
+[editable path="PageMargin/PageBox/DataColumns/LeftColumn/InventoryPanel"]
+[editable path="PageMargin/PageBox/DataColumns/RightColumn/GoldPanel"]
+[editable path="PageMargin/PageBox/DataColumns/RightColumn/ProgressPanel"]

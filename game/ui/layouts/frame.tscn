@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_frame.gd" id="frame"]
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="margin"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+
+[node name="Frame" type="Control"]
+layout_mode = 3
+offset_right = 360.0
+offset_bottom = 240.0
+script = ExtResource("frame")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"SrpgPanelBg"
+
+[node name="Border" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"SrpgPanel"
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("margin")
+margin_left_v = 16
+margin_right_v = 16
+margin_top_v = 16
+margin_bottom_v = 16
+
+[node name="Content" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 8
+size_flags_horizontal = 3
+size_flags_vertical = 3

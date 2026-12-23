@@ -20,6 +20,7 @@ var _list: VBoxContainer
 func _ready() -> void:
 	# 场景树仍在装配 _ready 链，change_scene 必须推迟到帧末，否则引擎报
 	# "Parent node is busy adding/removing children"。
+	$Battlefields.hide()
 	call_deferred("_start")
 
 
@@ -72,36 +73,16 @@ func _enter_battle(entry: Dictionary) -> void:
 
 func _build_list(notice: String) -> void:
 	SceneArgs.startup_config.record_scene(GAME_SCENE)
-	var bg := ColorRect.new()
-	bg.color = Color(0.07, 0.08, 0.11)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-
-	var title := UIFactoryScript.label("战旗 · 选择战场", 26, UIThemeScript.TEXT_MAIN)
-	title.position = Vector2(24, 16)
-	add_child(title)
-
-	if notice != "":
-		_notice_label = UIFactoryScript.label(
-			notice.strip_edges(), 13, UIThemeScript.TOAST_COLOR)
-		_notice_label.position = Vector2(24, 58)
-		_notice_label.size = Vector2(760, 44)
-		_notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		add_child(_notice_label)
-
-	var scroll := ScrollContainer.new()
-	scroll.position = Vector2(24, 108)
-	scroll.size = Vector2(560, 470)
-	add_child(scroll)
-	_list = VBoxContainer.new()
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 8)
-	scroll.add_child(_list)
-
+	$Battlefields.show()
+	_notice_label = %Notice
+	_notice_label.text = notice.strip_edges()
+	_notice_label.visible = notice != ""
+	_list = %BattlefieldList
+	for row in _list.get_children():
+		_list.remove_child(row)
+		row.queue_free()
 	for item in GameSession.list_battlefields_checked():
 		_add_row(item)
-
-	_add_side_buttons()
 
 
 func _add_row(item: Dictionary) -> void:
@@ -145,15 +126,6 @@ func _save_summary(save: Dictionary) -> String:
 	return "第 %d 轮 · %s" % [int(save.get("turn_number", 1)), phase]
 
 
-func _add_side_buttons() -> void:
-	var box := VBoxContainer.new()
-	box.position = Vector2(620, 108)
-	box.add_theme_constant_override("separation", 12)
-	add_child(box)
-
-	var latest := UIFactoryScript.button("↻ 继续最近战旗", _on_continue_latest)
-	box.add_child(latest)
-
 # ============================================================
 # 按钮
 # ============================================================
@@ -185,6 +157,4 @@ func _on_reset(item: Dictionary) -> void:
 
 
 func _refresh(notice: String) -> void:
-	for c in get_children():
-		c.queue_free()
 	_build_list(notice)

@@ -7,7 +7,6 @@ const Difficulty = preload("res://scripts/campaign/campaign_difficulty.gd")
 const INK := Color("1a1a24")
 const KEYCAP := Color("f2e9d6")
 const RIBBON_HEIGHT := 38
-const DETAIL_MIN_HEIGHT := 188
 const DETAIL_FRAME_SCALE := 3
 const DETAIL_FRAME_PATCH := 28
 
@@ -30,106 +29,18 @@ var _circles: Array[SrpgMagicCircle] = []
 func _init() -> void:
 	super._init()
 	screen_id = "new_adventure"
-	_add_backdrop()
-	var margin := Ui.campaign_page_margin()
-	margin.set_margin_all(40)
-	margin.margin_top_v = 20
-	margin.margin_bottom_v = 16
-	add_child(margin)
-	var page := Ui.vbox(12)
-	margin.add_child(page)
-	var title := Ui.hbox(18)
-	title.add_child(Ui.label("难度选择", ComponentThemeScript.SRPG_DISPLAY))
-	var english := Ui.label("DIFFICULTY", ComponentThemeScript.SRPG_GOLD)
-	english.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.add_child(english)
-	page.add_child(title)
-	page.add_child(Ui.divider("divider_04.png"))
-	page.add_child(Ui.label("选择你的征战强度 · Select your challenge.", ComponentThemeScript.SRPG_MUTED))
-	_cards = Ui.hbox(14)
-	_cards.name = "AdventureDifficultyCards"
-	_cards.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_cards.size_flags_stretch_ratio = 2.4
+	var layout := preload("res://ui/layouts/new_adventure.tscn").instantiate()
+	add_child(layout)
+	_cards = layout.get_node("%AdventureDifficultyCards")
+	_detail_panel = layout.get_node("%DifficultyDetails")
+	_detail = layout.get_node("%Detail")
+	_confirm = layout.get_node("%CreateAdventureButton")
+	_custom = layout.get_node("%CustomDifficultyButton")
+	_circles.assign([layout.get_node("%Circle"), layout.get_node("%Circle2")])
 	_cards.mouse_exited.connect(_preview_selected)
-	page.add_child(_cards)
-	_detail_panel = PanelContainer.new()
-	_detail_panel.name = "DifficultyDetails"
-	_detail_panel.custom_minimum_size.y = DETAIL_MIN_HEIGHT
-	_detail_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(_detail_panel)
-	_detail = Ui.hbox(24)
-	_detail_panel.add_child(_detail)
-	var footer := Ui.hbox(12)
-	page.add_child(footer)
-	footer.add_child(Ui.label("◀  ▶   切换难度", ComponentThemeScript.SRPG_CAPTION))
-	footer.add_child(Ui.spacer(false))
-	_confirm = _footer_button(footer, "A", "确认", _request_confirmation)
-	_confirm.name = "CreateAdventureButton"
-	_custom = _footer_button(footer, "X", "自定义规则", _request_customization)
-	_custom.name = "CustomDifficultyButton"
-	_footer_button(footer, "B", "返回", func() -> void: emit_action("new_adventure.back"))
-
-
-func _add_backdrop() -> void:
-	var solid := ColorRect.new()
-	solid.color = INK
-	solid.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(Ui.full_rect(solid))
-	var gradient := Gradient.new()
-	gradient.colors = PackedColorArray([Color("373034"), Color("20202c"), INK])
-	gradient.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
-	var texture := GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.fill = GradientTexture2D.FILL_RADIAL
-	texture.fill_from = Vector2(0.5, 0.26)
-	texture.fill_to = Vector2(1.0, 0.72)
-	var glow := TextureRect.new()
-	glow.texture = texture
-	glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(Ui.full_rect(glow))
-	_add_wheel("magic_circle_05.png", Color(Color("c9a227"), 0.16), 670, 110.0, true)
-	_add_wheel("magic_circle_02.png", Color(Color("5fb6e8"), 0.12), 460, 70.0, false)
-	for edge in ["tl", "tr", "bl", "br"]:
-		Ui.corner(self, edge, Palette.SRPG_DARK_GOLD, "corner_02.png")
-
-
-func _add_wheel(file_name: String, tint: Color, diameter: int, seconds: float, clockwise: bool) -> void:
-	var wheel := Ui.magic_circle(file_name, tint, diameter, clockwise)
-	wheel.seconds_per_turn = seconds
-	add_child(wheel)
-	wheel.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_KEEP_SIZE)
-	wheel.position -= wheel.size / 2.0
-	_circles.append(wheel)
-
-
-func _footer_button(parent: Container, key_text: String, caption: String, handler: Callable) -> Button:
-	var button := Ui.button("", "", ComponentThemeScript.SRPG_TAB)
-	button.custom_minimum_size = Vector2(102 if caption.length() <= 2 else 146, 36)
-	button.tooltip_text = caption
-	button.pressed.connect(handler)
-	parent.add_child(button)
-	var content := Ui.hbox(7)
-	content.alignment = BoxContainer.ALIGNMENT_CENTER
-	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(Ui.full_rect(content))
-	var key_container := CenterContainer.new()
-	key_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	content.add_child(key_container)
-	var cap := PanelContainer.new()
-	cap.custom_minimum_size = Vector2(22, 22)
-	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cap.add_theme_stylebox_override("panel", Palette.flat_style(KEYCAP, KEYCAP, 0, 11, 0.0))
-	key_container.add_child(cap)
-	var glyph := Ui.label(key_text, ComponentThemeScript.SRPG_CAPTION)
-	glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	glyph.add_theme_color_override("font_color", INK)
-	cap.add_child(glyph)
-	var text := Ui.label(caption)
-	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	content.add_child(text)
-	return button
+	_confirm.pressed.connect(_request_confirmation)
+	_custom.pressed.connect(_request_customization)
+	layout.get_node("%BackButton").pressed.connect(func() -> void: emit_action("new_adventure.back"))
 
 
 func _rebuild() -> void:

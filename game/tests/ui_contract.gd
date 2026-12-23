@@ -47,7 +47,35 @@ func _check_source(path: String, must_have: Array, must_not_have: Array) -> void
 		_expect(not text.contains(needle), "%s 不应再包含 %s" % [path, needle])
 
 
+# 固定布局单独打开时必须可实例化，关键节点在入树及注入数据前就存在。
+func _check_layouts() -> void:
+	var required := {
+		"title": "%StartButton", "prep": "%PrepLaunchButton", "dialogue": "%DialogueAdvance",
+		"prep_equipment": "%PrepPickerClose", "prep_promotion": "%PromotionBranches",
+		"battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
+		"unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel",
+		"town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
+	}
+	var directory := "res://ui/layouts/"
+	for file in DirAccess.get_files_at(directory):
+		if not file.ends_with(".tscn"):
+			continue
+		var packed := load(directory + file) as PackedScene
+		_expect(packed != null, file + " 可以直接加载")
+		if packed == null:
+			continue
+		var layout := packed.instantiate()
+		_expect(layout is Control, file + " 根节点为 Control")
+		var key := file.get_basename()
+		if required.has(key):
+			_expect(layout.has_node(required[key]), file + " 缺少固定控件 " + required[key])
+			required.erase(key)
+		layout.free()
+	_expect(required.is_empty(), "缺少固定布局 %s" % [required.keys()])
+
+
 func _run() -> void:
+	_check_layouts()
 	# ---- 1. UITheme ----
 	_expect(UIThemeScript.BG is Color and UIThemeScript.BG.a < 1.0,
 		"BG 为半透明色")

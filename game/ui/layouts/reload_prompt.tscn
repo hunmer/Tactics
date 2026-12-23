@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/frame.tscn" id="panel"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_hourglass.png" id="icon_hourglass"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_close.png" id="icon_close"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="divider_01"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_vortex.png" id="icon_vortex"]
+
+[node name="BattleHotReloadPrompt" type="ColorRect"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+color = Color(0.10196, 0.10196, 0.14118, 0.74)
+
+[node name="BattleHotReloadPromptFrame" parent="." instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255
+offset_top = -124
+offset_right = 255
+offset_bottom = 124
+
+[node name="Border" parent="BattleHotReloadPromptFrame" index="1"]
+theme_type_variation = &"SrpgPickerPanel"
+
+[node name="Header" type="HBoxContainer" parent="BattleHotReloadPromptFrame/Margin/Content"]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 8
+
+[node name="Icon" type="TextureRect" parent="BattleHotReloadPromptFrame/Margin/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.78824, 0.63529, 0.15294, 1)
+texture = ExtResource("icon_hourglass")
+
+[node name="Heading" type="Label" parent="BattleHotReloadPromptFrame/Margin/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "本关有更新"
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+
+[node name="BattleHotReloadClose" type="Button" parent="BattleHotReloadPromptFrame/Margin/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(44, 44)
+text = ""
+theme_type_variation = &"SrpgIconButton"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("button")
+skin = &"SrpgIconButton"
+icon = ExtResource("icon_close")
+tooltip_text = "稍后处理"
+
+[node name="BattleHotReloadSummary" type="Label" parent="BattleHotReloadPromptFrame/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "更新摘要"
+autowrap_mode = 3
+
+[node name="Divider" type="TextureRect" parent="BattleHotReloadPromptFrame/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(12, 12)
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.78824, 0.63529, 0.15294, 1)
+texture = ExtResource("divider_01")
+size_flags_horizontal = 3
+
+[node name="BattleHotReloadBody" type="Label" parent="BattleHotReloadPromptFrame/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "重新部署"
+autowrap_mode = 3
+
+[node name="BattleHotReloadError" type="Label" parent="BattleHotReloadPromptFrame/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgRed"
+text = ""
+visible = false
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="BattleHotReloadPromptFrame/Margin/Content"]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 16
+alignment = 2
+
+[node name="BattleHotReloadDefer" type="Button" parent="BattleHotReloadPromptFrame/Margin/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(96, 44)
+text = "稍后"
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("button")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="BattleHotReloadApply" type="Button" parent="BattleHotReloadPromptFrame/Margin/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(240, 44)
+text = "应用并重开本关"
+theme_type_variation = &"SrpgPlaqueButton"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("button")
+skin = &"SrpgPlaqueButton"
+icon = ExtResource("icon_vortex")
+
+[node name="BattleHotReloadAck" type="Button" parent="BattleHotReloadPromptFrame/Margin/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(240, 44)
+text = "知道了"
+theme_type_variation = &"SrpgPlaqueButton"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("button")
+skin = &"SrpgPlaqueButton"
+visible = false
+
+[editable path="BattleHotReloadPromptFrame"]

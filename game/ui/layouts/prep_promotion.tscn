@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/frame.tscn" id="panel"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crown.png" id="icon_crown"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_close.png" id="icon_close"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="divider_01"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+
+[sub_resource type="StyleBoxFlat" id="Current"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.10196, 0.10196, 0.14118, 0.72)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78824, 0.63529, 0.15294, 1)
+
+[sub_resource type="StyleBoxFlat" id="Target"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.10196, 0.10196, 0.14118, 0.72)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78824, 0.63529, 0.15294, 1)
+
+[node name="PromotionPicker" type="ColorRect"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+color = Color(0.10196, 0.10196, 0.14118, 0.74)
+
+[node name="PromotionPickerPanel" parent="." instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480
+offset_top = -268
+offset_right = 480
+offset_bottom = 268
+
+[node name="Border" parent="PromotionPickerPanel" index="1"]
+theme_type_variation = &"SrpgPickerPanel"
+
+[node name="Header" type="HBoxContainer" parent="PromotionPickerPanel/Margin/Content"]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 10
+
+[node name="Icon" type="TextureRect" parent="PromotionPickerPanel/Margin/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.78824, 0.63529, 0.15294, 1)
+texture = ExtResource("icon_crown")
+
+[node name="Heading" type="Label" parent="PromotionPickerPanel/Margin/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgTitle"
+text = "职业进化树"
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+
+[node name="PromotionClose" type="Button" parent="PromotionPickerPanel/Margin/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = ""
+theme_type_variation = &"SrpgIconButton"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("button")
+skin = &"SrpgIconButton"
+icon = ExtResource("icon_close")
+tooltip_text = "关闭进化树"
+
+[node name="Divider" type="TextureRect" parent="PromotionPickerPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(12, 12)
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.78824, 0.63529, 0.15294, 1)
+texture = ExtResource("divider_01")
+size_flags_horizontal = 3
+
+[node name="Scroll" type="ScrollContainer" parent="PromotionPickerPanel/Margin/Content"]
+layout_mode = 2
+follow_focus = true
+size_flags_vertical = 3
+
+[node name="Body" type="HBoxContainer" parent="PromotionPickerPanel/Margin/Content/Scroll"]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Current" type="PanelContainer" parent="PromotionPickerPanel/Margin/Content/Scroll/Body"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Current")
+size_flags_vertical = 4
+
+[node name="Source" type="VBoxContainer" parent="PromotionPickerPanel/Margin/Content/Scroll/Body/Current"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 8
+
+[node name="Links" type="Control" parent="PromotionPickerPanel/Margin/Content/Scroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(46, 0)
+
+[node name="PromotionBranches" type="VBoxContainer" parent="PromotionPickerPanel/Margin/Content/Scroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 10
+alignment = 1
+custom_minimum_size = Vector2(258, 0)
+
+[node name="Gap" type="Control" parent="PromotionPickerPanel/Margin/Content/Scroll/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(20, 0)
+
+[node name="Target" type="PanelContainer" parent="PromotionPickerPanel/Margin/Content/Scroll/Body"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Target")
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(350, 0)
+
+[node name="Detail" type="VBoxContainer" parent="PromotionPickerPanel/Margin/Content/Scroll/Body/Target"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 10
+
+[editable path="PromotionPickerPanel"]

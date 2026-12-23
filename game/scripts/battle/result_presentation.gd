@@ -86,9 +86,10 @@ func is_showing_objectives() -> bool:
 func play_opening(victory: String, defeat: String, background: Node = null) -> void:
 	var run_id := _begin(&"opening")
 	_skip_button.hide()
-	var conditions := SrpgUiScript.vbox(12)
-	_add_condition(conditions, "VictoryCondition", "胜利条件", victory, UIThemeScript.SRPG_DARK_GOLD)
-	_add_condition(conditions, "DefeatCondition", "失败条件", defeat, UIThemeScript.ERROR)
+	var conditions := preload("res://ui/layouts/battle_objectives.tscn").instantiate()
+	conditions.get_node("%VictoryCondition").text = victory
+	conditions.get_node("%DefeatCondition").text = defeat
+
 	_opening_modal = CampaignModal.new()
 	_opening_modal.srpg_style = true
 	_opening_modal.build("战斗目标", "", [
@@ -103,19 +104,6 @@ func play_opening(victory: String, defeat: String, background: Node = null) -> v
 func confirm_opening() -> void:
 	if is_showing_objectives():
 		_opening_modal.close("start")
-
-
-func _add_condition(parent: Container, node_name: String, heading: String, text: String, color: Color) -> void:
-	var card := SrpgUiScript.info_card(Color(color, 0.60), 3, 10)
-	var row := SrpgUiScript.vbox(4)
-	var caption := SrpgUiScript.label(heading, ComponentThemeScript.SRPG_GOLD)
-	caption.add_theme_color_override("font_color", color)
-	row.add_child(caption)
-	var description := SrpgUiScript.label(text, ComponentThemeScript.SRPG_TEXT, true)
-	description.name = node_name
-	row.add_child(description)
-	card.add_child(row)
-	parent.add_child(card)
 
 
 ## result 接受现有战斗的 win/lose（也兼容 victory/defeat）。

@@ -27,90 +27,26 @@ var _skip: SrpgButton
 func _init() -> void:
 	super._init()
 	screen_id = "dialogue"
+	var layout := preload("res://ui/layouts/dialogue.tscn").instantiate()
+	add_child(layout)
+	_stage = layout.get_node("%Stage")
+	_left = layout.get_node("%DialogueLeftPortrait")
+	_right = layout.get_node("%DialogueRightPortrait")
+	_title = layout.get_node("%Title")
+	_heading = layout.get_node("%DialogueHeading")
+	_back = layout.get_node("%Back")
+	_text_scroll = layout.get_node("%DialogueTextScroll")
+	_text = layout.get_node("%DialogueText")
+	_choices = layout.get_node("%Choices")
+	_hint = layout.get_node("%DialogueHint")
+	_advance = layout.get_node("%DialogueAdvance")
+	_skip = layout.get_node("%Skip")
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var margin := Ui.campaign_page_margin()
-	margin.margin_bottom_v = 16
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(margin)
-	var page := Ui.vbox(0)
-	page.alignment = BoxContainer.ALIGNMENT_END
-	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_child(page)
-	_stage = Control.new()
-	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(_stage)
-	_left = Ui.portrait("", true)
-	_left.name = "DialogueLeftPortrait"
-	_left.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_stage.add_child(_left)
-	_right = Ui.portrait("", true, "right")
-	_right.name = "DialogueRightPortrait"
-	_right.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_stage.add_child(_right)
 	_stage.resized.connect(_layout_portraits)
-
-	var frame := Ui.frame(ComponentThemeScript.SRPG_DIALOG_PANEL, ComponentThemeScript.SRPG_DIALOG_BG, 24)
-	frame.name = "DialoguePanel"
-	frame.custom_minimum_size.y = ComponentThemeScript.SRPG_DIALOG_HEIGHT
-	frame.mouse_filter = Control.MOUSE_FILTER_PASS
-	page.add_child(frame)
-	var dialog := frame.get_content_slot()
-	var header := Ui.hbox()
-	dialog.add_child(header)
-	var titles := Ui.vbox(2)
-	titles.alignment = BoxContainer.ALIGNMENT_CENTER
-	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(titles)
-	_title = Ui.label("", ComponentThemeScript.SRPG_GOLD)
-	_title.add_theme_font_size_override("font_size", 13)
-	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	titles.add_child(_title)
-	_heading = Ui.label("")
-	_heading.name = "DialogueHeading"
-	_heading.add_theme_font_size_override("font_size", 18)
-	_heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	titles.add_child(_heading)
-	_back = Ui.button("返回", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	_back.custom_minimum_size.x = 76
 	_back.pressed.connect(_request.bind("dialogue.back"))
-	header.add_child(_back)
-
-	_text_scroll = Ui.scroll()
-	_text_scroll.name = "DialogueTextScroll"
-	_text_scroll.custom_minimum_size.y = 80
-	_text_scroll.focus_mode = Control.FOCUS_ALL
 	_text_scroll.gui_input.connect(_on_text_input)
-	dialog.add_child(_text_scroll)
-	var body := Ui.vbox()
-	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_text_scroll.add_child(body)
-	_text = Ui.label("", ComponentThemeScript.SRPG_TEXT, true)
-	_text.name = "DialogueText"
-	_text.add_theme_font_size_override("font_size", 14)
-	body.add_child(_text)
-	_choices = HFlowContainer.new()
-	_choices.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.add_child(_choices)
-
-	var controls := Ui.hbox()
-	controls.name = "DialogueControls"
-	dialog.add_child(controls)
-	_hint = Ui.label("", ComponentThemeScript.SRPG_CAPTION, true)
-	_hint.name = "DialogueHint"
-	_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	controls.add_child(_hint)
-	_advance = Ui.button("继续")
-	_advance.name = "DialogueAdvance"
-	_advance.custom_minimum_size.x = 120
 	_advance.pressed.connect(_request.bind("dialogue.advance"))
-	controls.add_child(_advance)
-	_skip = Ui.button("跳过", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	_skip.custom_minimum_size.x = 76
 	_skip.pressed.connect(_request.bind("dialogue.skip"))
-	controls.add_child(_skip)
 
 
 func _layout_portraits() -> void:

@@ -4,7 +4,6 @@ extends SrpgView
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Palette = preload("res://scripts/ui/ui_theme.gd")
 const INK := Color("1a1a24")
-const PARCHMENT := Color("f2ede0")
 const CATEGORIES := {
 	"items": ["道具", "ITEMS", "哦，你好呀。", "进来看看吧，旅人。药剂刚补过货。"],
 	"weapons": ["武器", "WEAPONS", "哦，想找件趁手的兵器？", "想找件趁手的兵器？试试右边那几件。"],
@@ -35,200 +34,34 @@ var _astrolabe: SrpgMagicCircle
 func _init() -> void:
 	super._init()
 	screen_id = "shop"
-	_build_backdrop()
-	var margin := Ui.campaign_page_margin()
-	margin.set_margin_all(40)
-	margin.margin_top_v = 18
-	margin.margin_bottom_v = 14
-	add_child(margin)
-	var page := Ui.vbox(12)
-	margin.add_child(page)
-	_build_header(page)
-	var body := Ui.hbox(18)
-	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(body)
-	_build_keeper(body)
-	_build_board(body)
-	var inspector := Ui.frame(ComponentThemeScript.SRPG_SHOP_FRAME, ComponentThemeScript.SRPG_PANEL_BG, 12)
-	inspector.name = "ShopDetails"
-	inspector.custom_minimum_size.y = 112
-	page.add_child(inspector)
-	_detail = Ui.hbox(16)
-	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	inspector.get_content_slot().add_child(_detail)
-	var footer := Ui.hbox(10)
-	page.add_child(footer)
-	_footer = Ui.label("", ComponentThemeScript.SRPG_CAPTION, true)
-	_footer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	footer.add_child(_footer)
-	for hint in [["↑↓", "选择"], ["←→", "分类"], ["A", "确认"], ["X", "卖出"], ["B", "返回"]]:
-		_add_hint(footer, hint[0], hint[1])
-	_notice_timer = Timer.new()
-	_notice_timer.one_shot = true
-	_notice_timer.wait_time = 1.8
-	_notice_timer.timeout.connect(_update_greeting)
-	add_child(_notice_timer)
-
-
-func _build_backdrop() -> void:
-	var gradient := Gradient.new()
-	gradient.colors = PackedColorArray([Color("353039"), Color("20202c"), INK])
-	gradient.offsets = PackedFloat32Array([0.0, 0.60, 1.0])
-	var texture := GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.fill = GradientTexture2D.FILL_RADIAL
-	texture.fill_from = Vector2(0.28, 0.58)
-	texture.fill_to = Vector2(0.95, 0.95)
-	var background := TextureRect.new()
-	background.texture = texture
-	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(Ui.full_rect(background))
-	_astrolabe = Ui.magic_circle("magic_circle_05.png", Color(Palette.SRPG_DARK_GOLD, 0.10), 620)
-	_astrolabe.seconds_per_turn = 110.0
-	add_child(_astrolabe)
-	_astrolabe.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_KEEP_SIZE)
-	_astrolabe.position -= _astrolabe.size / 2.0
-	for edge in ["tl", "tr", "bl", "br"]:
-		Ui.corner(self, edge, Palette.SRPG_DARK_GOLD, "corner_02.png")
-
-
-func _build_header(page: Container) -> void:
-	var header := Ui.hbox(14)
-	page.add_child(header)
-	header.add_child(Ui.label("杂货铺", ComponentThemeScript.SRPG_DISPLAY))
-	var english := Ui.label("SHOP", ComponentThemeScript.SRPG_GOLD)
-	english.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	header.add_child(english)
-	header.add_child(Ui.spacer(false))
-	var funds_panel := _parchment_panel(Palette.SRPG_PARCHMENT, 12)
-	funds_panel.custom_minimum_size.x = 250
-	funds_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	header.add_child(funds_panel)
-	var bar := Ui.hbox(12)
-	funds_panel.add_child(bar)
-	bar.add_child(Ui.icon("icon_trophy.png", Color("8d7138"), 22))
-	var caption := Ui.label("资金  FUNDS", ComponentThemeScript.SRPG_CAPTION)
-	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	caption.add_theme_color_override("font_color", INK)
-	bar.add_child(caption)
-	bar.add_child(Ui.spacer(false))
-	_funds = Ui.label("", ComponentThemeScript.SRPG_TITLE)
-	_funds.name = "ShopFunds"
-	_funds.add_theme_color_override("font_color", INK)
-	bar.add_child(_funds)
-
-
-func _build_keeper(body: Container) -> void:
-	var column := Ui.vbox(4)
-	column.custom_minimum_size.x = 258
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.size_flags_stretch_ratio = 0.56
-	body.add_child(column)
-	var bubble := _parchment_panel(PARCHMENT, 12)
-	bubble.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	bubble.custom_minimum_size = Vector2(228, 48)
-	_bubble = Ui.label("", ComponentThemeScript.SRPG_TEXT, true)
-	_bubble.name = "ShopFeedback"
-	_bubble.add_theme_color_override("font_color", INK)
-	bubble.add_child(_bubble)
-	var tail := Polygon2D.new()
-	tail.polygon = PackedVector2Array([Vector2.ZERO, Vector2(20, 0), Vector2(3, 12)])
-	tail.color = PARCHMENT
-	bubble.add_child(tail)
+	var layout := preload("res://ui/layouts/shop.tscn").instantiate()
+	add_child(layout)
+	_astrolabe = layout.get_node("%Astrolabe")
+	_funds = layout.get_node("%ShopFunds")
+	_bubble = layout.get_node("%ShopFeedback")
+	_buy = layout.get_node("%ShopBuy")
+	_sell = layout.get_node("%ShopSell")
+	_back = layout.get_node("%ShopBack")
+	_board_title = layout.get_node("%BoardTitle")
+	_scroll = layout.get_node("%ShopShelfScroll")
+	_catalog = layout.get_node("%Catalog")
+	_detail = layout.get_node("%Detail")
+	_footer = layout.get_node("%Footer")
+	_notice_timer = layout.get_node("%NoticeTimer")
+	var bubble := _bubble.get_parent() as PanelContainer
+	var tail := layout.get_node("%BubbleTail") as Polygon2D
 	bubble.resized.connect(func() -> void: tail.position = Vector2(38, bubble.size.y - 1))
-	var figure := Control.new()
-	figure.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	figure.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(figure)
-	var keeper := Ui.portrait("hilde", true)
-	keeper.name = "ShopKeeper"
-	keeper.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	figure.add_child(Ui.full_rect(keeper))
-	keeper.offset_top = -8
-	keeper.offset_bottom = 24
-	column.add_child(bubble)
-	column.move_child(bubble, 0)
-	bubble.z_index = 1
-	var commands := Ui.vbox(4)
-	commands.name = "ShopCommands"
-	commands.custom_minimum_size.x = 226
-	commands.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	column.add_child(commands)
-	_buy = _command(commands, "ShopBuy", "购买  BUY", "icon_check.png", "shop.buy")
-	_sell = _command(commands, "ShopSell", "卖出  SELL", "icon_crystal.png", "shop.sell")
-	_back = _command(commands, "ShopBack", "离开  EXIT", "icon_close.png", "shop.back")
-
-
-func _build_board(body: Container) -> void:
-	var shelf := Ui.frame(ComponentThemeScript.SRPG_SHOP_FRAME, ComponentThemeScript.SRPG_PANEL_BG, 18)
-	shelf.name = "ShopCatalog"
-	shelf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	shelf.size_flags_stretch_ratio = 1.44
-	body.add_child(shelf)
-	var content := shelf.get_content_slot()
-	var header := Ui.hbox(10)
-	content.add_child(header)
-	header.add_child(Ui.icon("icon_mail.png", Palette.SRPG_DARK_GOLD, 26))
-	_board_title = Ui.label("", ComponentThemeScript.SRPG_TITLE)
-	header.add_child(_board_title)
-	header.add_child(Ui.spacer(false))
-	var owned := Ui.label("持有  OWNED", ComponentThemeScript.SRPG_CAPTION)
-	owned.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	header.add_child(owned)
-	content.add_child(Ui.divider("divider_02.png"))
-	var tabs := Ui.hbox(8)
-	tabs.name = "ShopTabs"
-	content.add_child(tabs)
-	var group := ButtonGroup.new()
+	_notice_timer.timeout.connect(_update_greeting)
+	_buy.pressed.connect(_request.bind("shop.buy"))
+	_sell.pressed.connect(_request.bind("shop.sell"))
+	_back.pressed.connect(_request.bind("shop.back"))
+	for button: Button in [_buy, _sell, _back]:
+		button.gui_input.connect(_on_navigation.bind(button, false))
 	for category: String in CATEGORIES:
-		var spec: Array = CATEGORIES[category]
-		var tab := Ui.button(str(spec[0]), "", ComponentThemeScript.SRPG_TAB)
-		tab.name = "ShopTab_" + category
-		tab.custom_minimum_size.x = 78
-		tab.toggle_mode = true
-		tab.button_group = group
+		var tab := layout.get_node("%ShopTab_" + category) as Button
 		tab.pressed.connect(_change_category.bind(category, false))
 		tab.gui_input.connect(_on_navigation.bind(tab, false))
-		tabs.add_child(tab)
 		_tabs[category] = tab
-	_scroll = Ui.scroll()
-	_scroll.name = "ShopShelfScroll"
-	content.add_child(_scroll)
-	_catalog = Ui.vbox(4)
-	_catalog.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(_catalog)
-
-
-func _command(parent: Container, node_name: String, caption: String, icon: String, action: String) -> Button:
-	var button := Ui.button(caption, icon, ComponentThemeScript.SRPG_BLADE_BUTTON)
-	button.name = node_name
-	button.custom_minimum_size.y = 39
-	button.pressed.connect(_request.bind(action))
-	button.gui_input.connect(_on_navigation.bind(button, false))
-	parent.add_child(button)
-	return button
-
-
-func _parchment_panel(fill: Color, padding: int) -> PanelContainer:
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", Palette.flat_style(fill, Color("a68b53"), 1, 2, padding))
-	return panel
-
-
-func _add_hint(parent: Container, key: String, caption: String) -> void:
-	var cap := PanelContainer.new()
-	cap.custom_minimum_size = Vector2(24, 24)
-	cap.add_theme_stylebox_override("panel", Palette.flat_style(PARCHMENT, PARCHMENT, 0, 12, 0))
-	parent.add_child(cap)
-	var glyph := Ui.label(key, ComponentThemeScript.SRPG_CAPTION)
-	glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	glyph.add_theme_color_override("font_color", INK)
-	cap.add_child(glyph)
-	var label := Ui.label(caption, ComponentThemeScript.SRPG_CAPTION)
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	parent.add_child(label)
 
 
 func _rebuild() -> void:

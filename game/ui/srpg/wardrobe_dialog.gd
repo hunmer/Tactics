@@ -6,20 +6,25 @@ var members: Array = []
 var studio_preview := false
 var require_flight := false
 var _ride_look: StringName
-var roles := OptionButton.new()
-var mounts := OptionButton.new()
-var _previous_mount := Button.new()
-var _next_mount := Button.new()
-var _dismount := Button.new()
-var _ride_timer := Timer.new()
+var _body := preload("res://ui/layouts/wardrobe.tscn").instantiate()
+var roles := _body.get_node("%Roles") as OptionButton
+var mounts := _body.get_node("%Mount") as OptionButton
+var _previous_mount := _body.get_node("%PreviousMount") as Button
+var _next_mount := _body.get_node("%NextMount") as Button
+var _dismount := _body.get_node("%Dismount") as Button
+var _ride_timer := _body.get_node("%RideTimer") as Timer
 var _ride_frame := 0
-var outfits := ItemList.new()
-var follow := CheckButton.new()
-var leader := CheckButton.new()
-var summary := Label.new()
-var preview := TextureRect.new()
+var outfits := _body.get_node("%Outfits") as ItemList
+var follow := _body.get_node("%Follow") as CheckButton
+var leader := _body.get_node("%Leader") as CheckButton
+var summary := _body.get_node("%Summary") as Label
+var preview := _body.get_node("%Preview") as TextureRect
 var _followers: Array = []
 var _slots: Array[Button] = []
+
+
+func _init() -> void:
+	add_child(_body)
 
 
 func open(roster: Array, selected_id: String, current_leader: String, apply: Callable) -> void:
@@ -45,26 +50,7 @@ func open(roster: Array, selected_id: String, current_leader: String, apply: Cal
 		roles.add_item(unit.name)
 		if String(unit.id) == selected_id:
 			roles.select(i)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
-	add_child(box)
-	box.add_child(roles)
-	var row := HBoxContainer.new()
-	box.add_child(row)
-	preview.custom_minimum_size = Vector2(160, 160)
-	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	row.add_child(preview)
-	outfits.custom_minimum_size = Vector2(260, 240)
-	outfits.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(outfits)
-	var column := VBoxContainer.new()
-	column.custom_minimum_size.x = 196
-	row.add_child(column)
-	var hint := Label.new()
-	hint.text = "拖动队员调整顺序"
-	column.add_child(hint)
+	var column := _body.get_node("%Followers") as VBoxContainer
 	for i in PARTY_LIMIT - 1:
 		var slot := Button.new()
 		slot.name = "Follower%d" % (i + 1)
@@ -75,34 +61,13 @@ func open(roster: Array, selected_id: String, current_leader: String, apply: Cal
 		slot.set_drag_forwarding(_start_drag.bind(i), _can_drop.bind(i), _drop.bind(i))
 		column.add_child(slot)
 		_slots.append(slot)
-	follow.text = "参与跟随"
-	leader.text = "设为队长"
-	var mount_row := HBoxContainer.new()
-	box.add_child(mount_row)
-	var mount_label := Label.new()
-	mount_label.text = "坐骑"
-	mount_row.add_child(mount_label)
-	_previous_mount.text = "上一个"
 	_previous_mount.pressed.connect(_cycle_mount.bind(-1))
-	mount_row.add_child(_previous_mount)
-	mounts.name = "Mount"
-	mounts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for id in Riding.MOUNTS:
 		mounts.add_item(Riding.LABELS[id])
-	mounts.tooltip_text = "骑乘时保留所选服装，战斗动作沿用徒步姿势"
 	mounts.item_selected.connect(_select_mount)
-	mount_row.add_child(mounts)
-	_next_mount.text = "下一个"
 	_next_mount.pressed.connect(_cycle_mount.bind(1))
-	mount_row.add_child(_next_mount)
-	_dismount.text = "卸下"
 	_dismount.pressed.connect(_select_mount.bind(0))
-	mount_row.add_child(_dismount)
-	preview.add_child(_ride_timer)
 	_ride_timer.timeout.connect(_advance_ride)
-	box.add_child(follow)
-	box.add_child(leader)
-	box.add_child(summary)
 	roles.item_selected.connect(_select_role)
 	outfits.item_selected.connect(_dress)
 	follow.toggled.connect(func(on: bool):

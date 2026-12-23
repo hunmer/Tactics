@@ -21,11 +21,7 @@ const CampaignFormatScript = preload("res://scripts/scenes/campaign_format.gd")
 const EquipmentDataScript = preload("res://scripts/core/equipment.gd")
 const EquipmentIconsScript = preload("res://scripts/core/equipment_icons.gd")
 const ProfessionDataScript = preload("res://scripts/core/professions.gd")
-const PixelPanelScene = preload("res://ui/components/pixel_panel.tscn")
-const PixelCenterScript = preload("res://ui/components/pixel_center.gd")
-const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
 const PixelHBoxScript = preload("res://ui/components/pixel_h_box.gd")
-const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
 
 ## 槽位显示名：数据槽位 id（EquipmentData.SLOTS）是契约，中文标签只在 UI 层。
 const SLOT_LABELS := {
@@ -59,63 +55,14 @@ func build(roster_id: String, main_ref: Control, scope_focus: Control) -> void:
 	# 整层拦截鼠标，屏蔽下方屏幕的点击（子内容在其上正常接收）。
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
-	var scrim := ColorRect.new()
-	scrim.name = "Scrim"
-	scrim.color = UIThemeScript.BG
-	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(scrim)
-
-	var center := PixelCenterScript.new()
-	center.name = "EquipCenter"
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-
-	var panel: PanelContainer = PixelPanelScene.instantiate() as PanelContainer
-	panel.name = "EquipPanel"
-	# 最小宽 360 = SPACE_LG(24) * 15（与 campaign_modal 同口径，DESIGN.md §7）。
-	panel.custom_minimum_size = Vector2(ComponentThemeScript.SPACE_LG * 15, 0.0)
-	var unit := _find_unit()
-	panel.set("title", "装备 · %s" % _unit_title(unit))
-	center.add_child(panel)
-
-	var body := PixelVBoxScript.new()
-	body.name = "EquipBody"
-	(panel.call("get_content_slot") as Container).add_child(body)
-
-	_summary = UIFactoryScript.label("", ComponentThemeScript.FONT_CAPTION, UIThemeScript.TEXT_DIM)
-	_summary.name = "EquipSummary"
-	_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(_summary)
-
-	# 内容区滚动：最小高 288 = SPACE_LG * 12，条目多时纵向滚动，窄屏不溢出。
-	var scroll := PixelScrollScript.new()
-	scroll.name = "EquipScroll"
-	scroll.custom_minimum_size = Vector2(
-		ComponentThemeScript.SPACE_LG * 13, ComponentThemeScript.SPACE_LG * 12
-	)
-	body.add_child(scroll)
-
-	_content = PixelVBoxScript.new()
-	_content.name = "EquipContent"
-	scroll.add_child(_content)
-
-	_error_label = UIFactoryScript.label("", ComponentThemeScript.FONT_CAPTION, UIThemeScript.ERROR)
-	_error_label.name = "EquipError"
-	_error_label.visible = false
-	_error_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(_error_label)
-
-	var actions := PixelHBoxScript.new()
-	actions.name = "EquipActions"
-	actions.alignment = BoxContainer.ALIGNMENT_END
-	body.add_child(actions)
-
-	_close_btn = UIFactoryScript.button("关闭", Callable(), "", false)
-	_close_btn.set("semantic", 0)
-	_close_btn.name = "EquipCloseBtn"
+	var layout := preload("res://ui/layouts/campaign_equipment.tscn").instantiate()
+	add_child(layout)
+	_summary = layout.get_node("%EquipSummary")
+	_content = layout.get_node("%EquipContent")
+	_error_label = layout.get_node("%EquipError")
+	_close_btn = layout.get_node("%EquipCloseBtn")
+	layout.get_node("EquipCenter/EquipPanel").title = "装备 · %s" % _unit_title(_find_unit())
 	_close_btn.pressed.connect(close)
-	actions.add_child(_close_btn)
 
 
 ## 进入场景树后调用：启用焦点陷阱、抓默认焦点并订阅会话刷新。

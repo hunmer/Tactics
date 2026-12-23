@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+
+
+[node name="TownHint" type="PanelContainer"]
+layout_mode = 3
+offset_left = 20.0
+offset_top = 18.0
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.89, 0.627, 1)
+text = "城镇 · 移动与交互提示"

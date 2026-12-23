@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_hourglass.png" id="icon_hourglass"]
+
+[node name="BattleHotReloadCorner" type="VBoxContainer"]
+layout_mode = 3
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_right = -24.0
+offset_top = 128.0
+offset_bottom = 128.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BattleHotReloadStatus" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "监听中"
+size_flags_horizontal = 8
+
+[node name="BattleHotReloadBadge" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(160, 44)
+text = "战场有更新"
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_constants/icon_max_width = 18
+script = ExtResource("button")
+skin = &"SrpgPlaqueSecondary"
+icon = ExtResource("icon_hourglass")
+size_flags_horizontal = 8
+tooltip_text = "查看战场内容变化"

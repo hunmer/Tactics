@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_nsb3m"]
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_prwg8"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="3_igyrv"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="4_032vq"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="5_4aums"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="6_16t03"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_07.png" id="7_ypjlu"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_hourglass.png" id="8_tckog"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="9_fsq85"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="10_py6xq"]
+
+[node name="ResultsLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_nsb3m")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+script = ExtResource("2_prwg8")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("3_igyrv")
+gap = 8
+
+[node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ResultsPanel" type="Control" parent="MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(720, 415)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Background" type="Panel" parent="MarginContainer/HBoxContainer/ResultsPanel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPanelBg"
+
+[node name="PanelBorder" type="Panel" parent="MarginContainer/HBoxContainer/ResultsPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPanel"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer/ResultsPanel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("2_prwg8")
+margin_left_v = 16
+margin_top_v = 16
+margin_right_v = 16
+margin_bottom_v = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+script = ExtResource("4_032vq")
+gap = 8
+
+[node name="ResultsScroll" type="ScrollContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("5_4aums")
+
+[node name="Content" type="VBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("4_032vq")
+gap = 8
+
+[node name="ResultTitle" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgResultTitle"
+text = "战斗结束"
+
+[node name="Summary" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "等待战斗结算结果"
+autowrap_mode = 3
+
+[node name="Persistence" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "结果状态 · unknown · 未确认持久化"
+
+[node name="Divider01" type="TextureRect" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("6_16t03")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "奖励"
+
+[node name="Rewards" type="VBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("4_032vq")
+gap = 8
+
+[node name="Divider07" type="TextureRect" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("7_ypjlu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "单位成长"
+
+[node name="Growth" type="VBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("4_032vq")
+gap = 8
+
+[node name="ResultsControls" type="HBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("3_igyrv")
+gap = 8
+
+[node name="RetryButton" type="Button" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content/ResultsControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_constants/icon_max_width = 18
+disabled = true
+text = "重新挑战"
+icon = ExtResource("8_tckog")
+script = ExtResource("9_fsq85")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="Spacer2" type="Control" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content/ResultsControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ContinueButton" type="Button" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content/ResultsControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+theme_override_constants/icon_max_width = 18
+disabled = true
+text = "继续征程"
+icon = ExtResource("10_py6xq")
+alignment = 0
+script = ExtResource("9_fsq85")
+skin = &"SrpgBladeButton"
+
+[node name="Spacer3" type="Control" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2

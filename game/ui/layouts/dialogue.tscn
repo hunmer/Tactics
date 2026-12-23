@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_frame.gd" id="frame"]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_7j1g8"]
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_qtwps"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_5sxb6"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_86syl"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="5_lygbu"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="6_8fje5"]
+
+[sub_resource type="SystemFont" id="SystemFont_gd4cc"]
+font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
+
+[sub_resource type="Theme" id="Theme_42nfg"]
+default_font = SubResource("SystemFont_gd4cc")
+
+[node name="DialogueLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_7j1g8")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = SubResource("Theme_42nfg")
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+script = ExtResource("2_qtwps")
+margin_bottom_v = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 2
+script = ExtResource("3_5sxb6")
+gap = 0
+
+[node name="Stage" type="Control" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="DialogueLeftPortrait" type="TextureRect" parent="MarginContainer/VBoxContainer/Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="DialogueRightPortrait" type="TextureRect" parent="MarginContainer/VBoxContainer/Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialoguePanel" type="Control" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 248)
+layout_mode = 2
+mouse_filter = 1
+script = ExtResource("frame")
+
+[node name="Background" type="Panel" parent="MarginContainer/VBoxContainer/DialoguePanel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogBg"
+
+[node name="Border" type="Panel" parent="MarginContainer/VBoxContainer/DialoguePanel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogPanel"
+
+[node name="Margin" type="MarginContainer" parent="MarginContainer/VBoxContainer/DialoguePanel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+script = ExtResource("2_qtwps")
+
+[node name="Content" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+script = ExtResource("3_5sxb6")
+gap = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("4_86syl")
+gap = 8
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 1
+script = ExtResource("3_5sxb6")
+gap = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/HBoxContainer/VBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+theme_override_font_sizes/font_size = 13
+text_overrun_behavior = 3
+text = "剧情"
+
+[node name="DialogueHeading" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/HBoxContainer/VBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 18
+text_overrun_behavior = 3
+text = "角色 · 身份"
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_constants/icon_max_width = 18
+text = "返回"
+script = ExtResource("5_lygbu")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="DialogueTextScroll" type="ScrollContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("6_8fje5")
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueTextScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+script = ExtResource("3_5sxb6")
+gap = 8
+
+[node name="DialogueText" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueTextScroll/VBoxContainer4"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "对话内容"
+
+[node name="Choices" type="HFlowContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueTextScroll/VBoxContainer4"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DialogueControls" type="HBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("4_86syl")
+gap = 8
+
+[node name="DialogueHint" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+vertical_alignment = 1
+autowrap_mode = 3
+text = "按空格继续"
+
+[node name="DialogueAdvance" type="Button" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgPlaqueButton"
+theme_override_constants/icon_max_width = 18
+text = "继续"
+script = ExtResource("5_lygbu")
+
+[node name="Skip" type="Button" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_constants/icon_max_width = 18
+text = "跳过"
+script = ExtResource("5_lygbu")
+skin = &"SrpgPlaqueSecondary"

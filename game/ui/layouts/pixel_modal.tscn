@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_n71nk"]
+[ext_resource type="Script" path="res://ui/components/pixel_center.gd" id="2_cyywo"]
+[ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="3_8m7bn"]
+[ext_resource type="Script" path="res://ui/components/pixel_panel.gd" id="4_bc0aa"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="5_pef4u"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="6_nna1c"]
+
+[node name="ModalLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_n71nk")
+
+[node name="Scrim" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.05, 0.07, 0.1, 0.97)
+
+[node name="ModalCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("2_cyywo")
+
+[node name="ModalPanel" parent="ModalCenter" instance=ExtResource("3_8m7bn")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_type_variation = &"PixelPanel"
+script = ExtResource("4_bc0aa")
+title = "确认"
+
+[node name="VBox" parent="ModalCenter/ModalPanel" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" parent="ModalCenter/ModalPanel/VBox" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" parent="ModalCenter/ModalPanel/VBox/Header" index="0"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" parent="ModalCenter/ModalPanel/VBox/Header" index="1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" parent="ModalCenter/ModalPanel/VBox/Header/TitleBox" index="0"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "确认"
+
+[node name="Description" parent="ModalCenter/ModalPanel/VBox/Header/TitleBox" index="1"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ContentSlot" parent="ModalCenter/ModalPanel/VBox" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ModalBody" type="VBoxContainer" parent="ModalCenter/ModalPanel/VBox/ContentSlot" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+script = ExtResource("5_pef4u")
+
+[node name="ModalMessage" type="Label" parent="ModalCenter/ModalPanel/VBox/ContentSlot/ModalBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "提示内容"
+autowrap_mode = 3
+
+[node name="ModalInput" type="LineEdit" parent="ModalCenter/ModalPanel/VBox/ContentSlot/ModalBody"]
+unique_name_in_owner = true
+layout_mode = 2
+clear_button_enabled = true
+
+[node name="ModalActions" type="HBoxContainer" parent="ModalCenter/ModalPanel/VBox/ContentSlot/ModalBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 2
+script = ExtResource("6_nna1c")
+
+[editable path="ModalCenter/ModalPanel"]
