@@ -468,6 +468,8 @@ func align_town_portraits(origins: Dictionary) -> void:
 func set_building_models(mapping: Dictionary) -> void:
 	var affected := _model_origins.values()
 	_building_models.mapping = mapping.duplicate(true)
+	if stream != null and _terrain_3d != null:
+		_terrain_3d.clear_modelled()
 	set_building_visuals(_building_visuals, false)
 	if grid == null:
 		return
@@ -475,6 +477,10 @@ func set_building_models(mapping: Dictionary) -> void:
 	var origins := {}
 	for cell in affected + _model_origins.values():
 		origins[cell] = true
+	if stream != null and _terrain_3d != null:
+		# 大地图整屏切换，只替换建筑块。
+		_swap_building_blocks(origins)
+		return
 	_refresh_cells(origins, false)
 	if not origins.is_empty() and atmosphere != null:
 		atmosphere.refresh_reflections(self)
@@ -562,6 +568,7 @@ func _remove_stream_buildings(expired: Dictionary) -> void:
 		for cell in BuildingLayout.occupied_cells(placement, {entry.asset_id: {"render": entry.visual}}):
 			_building_ground.erase(cell)
 			_model_origins.erase(cell)
+			_terrain_3d.set_modelled(cell, false)
 	if previous_size != _interior_cells.size():
 		_interior_dirty = true
 	_terrain_3d.set_building_ground(_building_ground)
@@ -593,8 +600,15 @@ func set_camera_quadrant(quadrant: int) -> void:
 	if _terrain_3d == null:
 		_refresh_cells(affected, false)
 		return
-	# 保留原柱的地形、水位和植物，只替换随相机换向的块。
-	for cell: Vector2i in affected:
+	_swap_building_blocks(affected)
+
+
+## 保留原柱的地形、水位和植物，只替换建筑与火把块。
+func _swap_building_blocks(affected: Dictionary) -> void:
+	for cell: Vector2i in affected.keys():
+		if not _columns.has(cell):
+			affected.erase(cell)
+			continue
 		var blocks: Array[Dictionary] = _columns[cell]._blocks
 		for i in range(blocks.size() - 1, -1, -1):
 			if blocks[i].get("building", false) or blocks[i].get("torch", false):
@@ -1200,7 +1214,11 @@ func _append_building_blocks(cell: Vector2i, blocks: Array[Dictionary]) -> void:
 		if _building_models.mapping.has(entry.get("instance_id", "")):
 			var placed := _building_models.update(_terrain_3d, entry, cell, _model_surface)
 			# 模型与原图只保留一套投影，地形变动触发回退时也同步恢复。
-			if atmosphere != null and _terrain_3d != null and not front.has("alpha_shadow") \
+			if stream != null and _terrain_3d != null:
+				for ground: Vector2i in _model_origins:
+					if _model_origins[ground] == cell:
+						_terrain_3d.set_modelled(ground, placed)
+			elif atmosphere != null and _terrain_3d != null and not front.has("alpha_shadow") \
 					and not front.has("tree_root") and _building_ground.has(cell) == placed:
 				_building_ground = _building_ground.duplicate()
 				for ground: Vector2i in _model_origins:

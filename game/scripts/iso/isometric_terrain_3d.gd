@@ -33,6 +33,8 @@ class TerrainChunk extends Node3D:
 var cull_buried := false
 var _cells: Dictionary = {}
 var _building_ground: Dictionary = {}
+## 已由实景模型自行投影的地基格，只关掉代理投影，保留接触阴影，不重建地形块。
+var _modelled: Dictionary = {}
 var _building_frame_bounds := {}
 var _foundation_box := BoxMesh.new()
 var _override_top_uv := _override_face_uv(0)
@@ -81,6 +83,24 @@ func set_building_ground(cells: Dictionary) -> void:
 					if neighbor != cell and cells.has(neighbor) and _cells.has(neighbor):
 						_mark_chunk_dirty(neighbor)
 	_building_ground = cells
+
+
+func set_modelled(cell: Vector2i, on: bool) -> void:
+	if _modelled.has(cell) == on:
+		return
+	if on:
+		_modelled[cell] = true
+	else:
+		_modelled.erase(cell)
+	var chunk: Node3D = _chunks.get(_chunk_coord(cell))
+	var caster := chunk.get_node_or_null("FoundationCaster_%d_%d" % [cell.x, cell.y]) as Node3D if chunk != null else null
+	if caster != null:
+		caster.visible = not on
+
+
+func clear_modelled() -> void:
+	for cell: Vector2i in _modelled.keys():
+		set_modelled(cell, false)
 
 
 func set_cell(cell: Vector2i, blocks: Array, stand_level: float = 0.0) -> void:
@@ -542,6 +562,7 @@ func _rebuild_chunk(chunk_coord: Vector2i) -> void:
 				var step := IsoProjection.GRID_STEP
 				caster.scale = Vector3(step, step * 1.5, step)
 				caster.position = IsoProjection.grid_to_world(cell, _visible_surface_level(cell)) + Vector3.UP * caster.scale.y * 0.5
+				caster.visible = not _modelled.has(cell)
 				chunk.add_child(caster)
 			var blocks: Array = _cells[cell]["blocks"]
 			var side_levels := PackedFloat64Array()

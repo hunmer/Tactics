@@ -407,6 +407,7 @@ function tintTileData(data, hex) {
  * 覆盖支持：单独染色（乘算）、替换单张纹理（最近邻缩放到 64/128）。
  */
 async function applyPartOverrides(baseTiles, baseKey) {
+	if (isCity()) return TB.AmberCity.tiles();
 	var roles = Object.keys(state.partOverrides).filter(function (role) {
 		var part = state.partOverrides[role];
 		return part && (part.tint || part.texture);
@@ -487,6 +488,7 @@ function normalizeConfig(raw) {
 			throw new Error("杉木屋配方缺少四向标记");
 		cfg.calibration = clone(raw.calibration);
 	}
+	if (cfg.params.template === TB.AmberCity.template) TB.AmberCity.build(cfg.params.kind, cfg.params.building);
 	return cfg;
 }
 
@@ -644,7 +646,8 @@ async function renderPreview() {
 		if (!state.mesh || state.meshKey !== key) {
 			setStatus("正在重建建筑几何…");
 			await nextFrame();
-			state.mesh = isCedar() ? TB.Cedar.build(state.cfg.params) : TB.buildBuilding(buildProfile());
+			state.mesh = isCity() ? TB.AmberCity.build(state.cfg.params.kind, state.cfg.params.building) :
+				isCedar() ? TB.Cedar.build(state.cfg.params) : TB.buildBuilding(buildProfile());
 			state.meshKey = key;
 		}
 		if (token !== state.renderToken) return;
@@ -682,8 +685,8 @@ async function renderPreview() {
 			" · 几何 " + state.mesh.triangles / 3 + " 三角面" + partText);
 		updateChips();
 		$("#statTris").textContent = (state.mesh.triangles / 3).toLocaleString();
-		$("#statStyle").textContent = isCedar() ? "杉木屋" : style.name;
-		$("#statType").textContent = TB.Catalog.title(buildProfile().typeId, style.id);
+		$("#statStyle").textContent = isCity() ? "双钟河市" : isCedar() ? "杉木屋" : style.name;
+		$("#statType").textContent = isCity() ? TB.AmberCity.names[state.cfg.params.kind] : TB.Catalog.title(buildProfile().typeId, style.id);
 		$("#statTime").textContent = Math.round(performance.now() - started) + " ms";
 		$("#previewEmpty").hidden = true;
 		refreshFieldVisibility();
@@ -885,7 +888,7 @@ function pickPartAt(clientX, clientY) {
 		}
 		id = best;
 	}
-	selectPart(id === 255 ? null : id);
+	selectPart(id === 255 || isCity() ? null : id);
 }
 
 function partOverrideChanged() {
@@ -1249,7 +1252,7 @@ function syncControls() {
 	$("#categorySelect").value = state.cfg.categoryId;
 	$("#typeSelect").value = state.cfg.typeId;
 	$("#lookSelect").value = String(state.cfg.look);
-	$("#styleBadge").textContent = isCedar() ? "松风村 · 杉木屋" : activeStyle().name;
+	$("#styleBadge").textContent = isCity() ? "双钟河市 · " + TB.AmberCity.names[state.cfg.params.kind] : isCedar() ? "松风村 · 杉木屋" : activeStyle().name;
 	if (isCedar()) $("#cedarPrimary").value = state.cfg.calibration.primary;
 	var styleNote = activeStyle().substituteAtlas
 		? "缺少 castle_medieval 风格包，保留原几何，使用内置哥特图集"
@@ -1257,6 +1260,7 @@ function syncControls() {
 	$("#styleNote").textContent = activeStyle().builtin
 		? (activeStyle().note ? styleNote + " — " + activeStyle().note : styleNote)
 		: "自定义风格 · " + geometryLabel(activeStyle().geometry) + " 几何 · 自定义材质";
+	fillCity();
 	refreshFieldVisibility();
 }
 
@@ -1269,10 +1273,11 @@ function geometryLabel(geometry) {
 }
 
 function refreshFieldVisibility() {
-	const cedar = isCedar();
+	const cedar = isCedar(), city = isCity();
+	$("#cityPanel").hidden = !city;
 	$("#cedarPanel").hidden = $("#cedarFields").hidden = !cedar;
-	$("#buildingSource").hidden = $("#buildingSeeds").hidden = cedar;
-	var fields = cedar ? ["width","depth","pitch","eave"] : TB.Catalog.fields(state.cfg.typeId);
+	$("#buildingSource").hidden = $("#buildingSeeds").hidden = cedar || city;
+	var fields = city ? [] : cedar ? ["width","depth","pitch","eave"] : TB.Catalog.fields(state.cfg.typeId);
 	$$("[data-field]").forEach(function (node) { node.hidden = fields.indexOf(node.dataset.field) < 0; });
 	var balcony = document.querySelector('[data-scope="params"][data-key="balcony"]');
 	if (balcony) balcony.disabled = Number(state.cfg.params.floors) < 2 || activeGeometry() === "desert";
@@ -1343,6 +1348,7 @@ async function framePngBytes(frame) {
 }
 
 function currentIdentity() {
+	if (isCity()) return "ac_" + state.cfg.params.kind;
 	return TB.recipeIdentity(buildProfile());
 }
 
@@ -1372,7 +1378,7 @@ async function exportGlb() {
 		const recipe = recipeDocument();
 		const bytes = await TB.exportGlb(state.mesh, state.tiles, tile =>
 			canvasPngBytes(frameToCanvas({ width: tile.w, height: tile.h, data: tile.data })),
-			{ profile: recipe.profile, style: recipe.style, calibration: state.cfg.calibration });
+			isCity() ? { assetId: name, params: state.cfg.params.building } : { profile: recipe.profile, style: recipe.style, calibration: state.cfg.calibration });
 		downloadBytes(bytes, name + ".glb", "model/gltf-binary");
 		toast("已导出三维模型 · " + recipe.style.name);
 	} catch (err) {
@@ -2319,9 +2325,83 @@ function bindCedar() {
 	};
 }
 
+function isCity() { return state.cfg.params.template === TB.AmberCity.template; }
+let cityRecipe = null;
+async function cityDefaults() {
+	if (!cityRecipe) {
+		const response = await fetch("samples/amber_city/recipe.json");
+		if (!response.ok) throw new Error("读不到 samples/amber_city/recipe.json");
+		cityRecipe = await response.json();
+	}
+	return cityRecipe;
+}
+/** 数值直接编辑，门窗清单等数组按 JSON 编辑。建模失败时保留上一次有效的建筑。 */
+function fillCity() {
+	if (!isCity()) return;
+	const { kind, building } = state.cfg.params;
+	const select = $("#cityKind");
+	select.replaceChildren(...TB.AmberCity.order.map(id => new Option(TB.AmberCity.names[id], id)));
+	select.value = kind;
+	$("#cityFields").replaceChildren(...Object.entries(building).filter(([key]) => !["type","size","entrance"].includes(key)).map(([key, value]) => {
+		const row = document.createElement("label"), title = document.createElement("span");
+		const numeric = typeof value === "number", text = typeof value === "string";
+		const input = document.createElement(numeric || text ? "input" : "textarea");
+		row.className = numeric || text ? "row" : "field";
+		title.textContent = TB.AmberCity.labels[key] || key;
+		if (numeric) { input.type = "number"; input.step = "0.05"; }
+		if (text) input.type = "text";
+		if (!numeric && !text) input.rows = 6;
+		input.value = numeric || text ? value : JSON.stringify(value).replaceAll("],[", "],\n[");
+		input.onchange = function () {
+			try {
+				const next = numeric ? Number(this.value) : text ? this.value : JSON.parse(this.value);
+				if (numeric && !(this.value !== "" && Number.isFinite(next))) throw new Error("请输入数字");
+				const edited = Object.assign({}, state.cfg.params.building, { [key]: next });
+				TB.AmberCity.build(kind, edited);
+				state.cfg.params.building = edited;
+				saveConfigSoon();
+				scheduleRender(0);
+			} catch (error) { toast((TB.AmberCity.labels[key] || key) + "：" + error.message, "err"); }
+		};
+		row.append(title, input);
+		return row;
+	}));
+}
+async function loadCity(kind) {
+	try {
+		const recipe = await cityDefaults();
+		state.cfg = normalizeConfig({
+			styleId: state.cfg.styleId,
+			params: { template: TB.AmberCity.template, kind, building: clone(recipe.buildings[kind]) },
+			view: { pitch: 30, baseYaw: 45, directions: 2, projection: 0, pixelSize: 3, scaleMode: 0, reverse: true },
+			render: { outlineInner: 0, outlineOuter: 0, outlineSilhouette: 0 },
+		});
+		state.partOverrides = {};
+		state.partRev++;
+		state.mesh = null;
+		resetCalibration();
+		selectPart(null);
+		syncControls();
+		saveConfigSoon();
+		scheduleRender(0);
+	} catch (error) { toast(error.message, "err"); }
+}
+function bindCity() {
+	$("#btnCity").onclick = () => loadCity("wine");
+	$("#cityKind").onchange = function () { loadCity(this.value); };
+	$("#cityReset").onclick = () => loadCity(state.cfg.params.kind);
+	$("#citySave").onclick = async () => {
+		const recipe = clone(await cityDefaults());
+		recipe.buildings[state.cfg.params.kind] = state.cfg.params.building;
+		downloadBytes(new TextEncoder().encode(JSON.stringify(recipe, null, 2)), "recipe.json", "application/json");
+	};
+	$("#cityExit").onclick = $("#cedarExit").onclick;
+}
+
 function bindEvents() {
 	bindControls();
 	bindCedar();
+	bindCity();
 
 	$("#styleSelect").addEventListener("change", function () {
 		state.cfg.styleId = this.value;
@@ -2400,6 +2480,7 @@ function bindEvents() {
 
 	$("#btnReset").addEventListener("click", function () {
 		if (isCedar()) return loadCedar();
+		if (isCity()) return loadCity(state.cfg.params.kind);
 		var styleId = state.cfg.styleId;
 		state.cfg = normalizeConfig(null);
 		state.cfg.styleId = styleId;

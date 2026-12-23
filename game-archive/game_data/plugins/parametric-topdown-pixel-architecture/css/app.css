@@ -180,7 +180,7 @@ a { color: var(--accent-2); }
 
 .row[hidden] { display: none; }
 
-input[type="number"], input[type="text"], select {
+input[type="number"], input[type="text"], select, textarea {
 	width: 100%;
 	background: var(--panel);
 	border: 1px solid var(--line);
@@ -188,7 +188,7 @@ input[type="number"], input[type="text"], select {
 	padding: 5px 7px;
 	outline: none;
 }
-input[type="number"]:focus, input[type="text"]:focus, select:focus {
+input[type="number"]:focus, input[type="text"]:focus, select:focus, textarea:focus {
 	border-color: var(--accent);
 	box-shadow: 0 0 0 2px var(--accent-soft);
 }
@@ -764,3 +764,4 @@ details.advanced[open] summary { color: var(--accent-2); margin-bottom: 4px; }
 #cedarPanel input[type=range] { width: 100%; accent-color: var(--accent); }
 #cedarScore { color: var(--text); margin: 8px 0; }
 #cedarFit { margin-top: 6px; }
+#cityFields textarea { width: 100%; height: auto; padding: 6px; resize: vertical; line-height: 1.5; }

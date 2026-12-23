@@ -16,6 +16,7 @@
 		</div>
 		<span class="badge" id="styleBadge">江南古镇</span>
 		<button class="btn primary" id="btnCedar">杉木屋反推</button>
+		<button class="btn" id="btnCity">双钟河市建筑</button>
 		<button class="btn" id="btnWorkshop">风格工坊</button>
 		<button class="btn ghost" id="btnHelp">贴图规范</button>
 	</header>
@@ -43,6 +44,17 @@
 					<div class="row"><label for="cedarPoint">选择标记后点击画面修正</label><select id="cedarPoint"></select></div>
 					<div class="row"><label for="cedarPrimary">门窗定位主视图</label><select id="cedarPrimary"><option value="0">方向 0</option><option value="3">方向 3</option></select></div>
 					<button class="btn small" id="cedarFit">按标记重新拟合尺寸与视角</button>
+				</div>
+				<div class="section" id="cityPanel" hidden>
+					<h2>双钟河市 · 参数化建筑</h2>
+					<div class="field"><label for="cityKind">建筑</label><select id="cityKind"></select></div>
+					<div class="seed-actions" style="margin-top:8px">
+						<button class="btn small" id="cityReset">恢复默认参数</button>
+						<button class="btn small" id="citySave" title="替换 samples/amber_city/recipe.json 后运行 node scripts/export-amber.mjs amber_city">导出河市配方</button>
+						<button class="btn small ghost" id="cityExit">退出模板</button>
+					</div>
+					<p class="note">单位为格。门窗每项依次为类型、横向位置、中心高、宽、高。</p>
+					<div id="cityFields"></div>
 				</div>
 				<div class="section" id="buildingSource">
 					<h2>建筑来源</h2>
@@ -538,6 +550,8 @@
 <script src="js/materials.js"></script>
 <script src="js/geometry.js"></script>
 <script src="js/cedar.js"></script>
+<script src="js/amber.js"></script>
+<script src="js/amber-city.js"></script>
 <script src="js/view.js"></script>
 <script src="js/renderer.js"></script>
 <script src="js/godot.js"></script>

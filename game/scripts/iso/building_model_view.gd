@@ -18,7 +18,11 @@ var _walkable := false
 var _cutaways := PackedVector4Array()
 
 
-func _init(mesh: MeshInstance3D, atmosphere: Node3D, walkable := false) -> void:
+## 不透明时全城共用的材质，按表面顺序排列。空数组表示始终使用本实例材质。
+var _shared: Array[ShaderMaterial] = []
+
+
+func _init(mesh: MeshInstance3D, atmosphere: Node3D, walkable := false, pool = null) -> void:
 	part = mesh
 	_walkable = walkable
 	if not walkable:
@@ -27,18 +31,62 @@ func _init(mesh: MeshInstance3D, atmosphere: Node3D, walkable := false) -> void:
 		var source := part.get_active_material(index) as BaseMaterial3D
 		if source == null or source.albedo_texture == null:
 			continue
-		var material := ShaderMaterial.new()
-		material.shader = Shader3D
-		material.set_shader_parameter("facade", source.albedo_texture)
-		material.set_shader_parameter("pixel_grid", PIXEL_GRID.get(source.resource_name, Vector2(32, 32)))
-		material.set_shader_parameter("shingles", source.resource_name == "roof")
-		material.set_shader_parameter("panel", source.resource_name in ["door", "window", "stone", "wall"])
-		material.set_shader_parameter("edge", source.resource_name == "roof_edge")
-		material.set_shader_parameter("roof", source.resource_name in ["roof", "roof_edge", "accent"])
-		material.set_shader_parameter("window_pane", source.resource_name == "window")
-		atmosphere.air.bind(material)
+		var material: ShaderMaterial
+		if pool != null:
+			material = _pooled(source, atmosphere, pool)
+			_shared.append(material)
+		else:
+			material = _create(source, atmosphere)
+			materials.append(material)
 		part.set_surface_override_material(index, material)
-		materials.append(material)
+
+
+static func _create(source: BaseMaterial3D, atmosphere: Node3D) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = Shader3D
+	material.set_shader_parameter("facade", source.albedo_texture)
+	material.set_shader_parameter("pixel_grid", PIXEL_GRID.get(source.resource_name, Vector2(32, 32)))
+	material.set_shader_parameter("shingles", source.resource_name == "roof")
+	material.set_shader_parameter("panel", source.resource_name in ["door", "window", "stone", "wall"])
+	material.set_shader_parameter("edge", source.resource_name == "roof_edge")
+	material.set_shader_parameter("roof", source.resource_name in ["roof", "roof_edge", "accent"])
+	material.set_shader_parameter("window_pane", source.resource_name == "window")
+	atmosphere.air.bind(material)
+	return material
+
+
+## 各栋的同名颜料像素相同，按名称和像素合并，逐帧参数只需更新几十份材质。
+static func _pooled(source: BaseMaterial3D, atmosphere: Node3D, pool: Dictionary) -> ShaderMaterial:
+	if not pool.has(source):
+		var key := "%s:%d" % [source.resource_name, hash(source.albedo_texture.get_image().get_data())]
+		if not pool.has(key):
+			pool[key] = _create(source, atmosphere)
+		pool[source] = pool[key]
+	return pool[source]
+
+
+## 天气、昼夜参数。遮挡淡化由各实例另外写入。
+static func sync(material: ShaderMaterial, atmosphere: Node3D) -> void:
+	atmosphere.air.sync(material)
+	material.set_shader_parameter("night", atmosphere.night)
+	material.set_shader_parameter("snow_cover", atmosphere.snow_cover)
+
+
+## 遮挡角色时换成本实例的副本单独淡化，恢复后归还共用材质。
+func _use_own(own: bool) -> void:
+	if own == not materials.is_empty():
+		return
+	materials.clear()
+	var next := 0
+	for index in part.mesh.get_surface_count():
+		if not part.get_surface_override_material(index) is ShaderMaterial:
+			continue
+		var material := _shared[next]
+		next += 1
+		if own:
+			material = material.duplicate()
+			materials.append(material)
+		part.set_surface_override_material(index, material)
 
 
 func advance(delta: float, camera: Camera3D, targets: Array[Sprite3D], atmosphere: Node3D) -> void:
@@ -54,10 +102,10 @@ func advance(delta: float, camera: Camera3D, targets: Array[Sprite3D], atmospher
 	opacity = lerpf(opacity, alpha, 1.0 - exp(-rate * delta))
 	if absf(opacity - alpha) <= Terrain.PROP_FADE_SETTLE:
 		opacity = alpha
+	if not _shared.is_empty():
+		_use_own(opacity < 1.0 or count > 0)
 	for material in materials:
-		atmosphere.air.sync(material)
-		material.set_shader_parameter("night", atmosphere.night)
-		material.set_shader_parameter("snow_cover", atmosphere.snow_cover)
+		sync(material, atmosphere)
 		material.set_shader_parameter("opacity", (0.06 if count else 1.0) if street else opacity)
 		material.set_shader_parameter("cutaway_count", count)
 		if count:

@@ -182,6 +182,16 @@
    "evidence": "松风村真实地图加载、北屋单实例、南屋四向图、双投影和原位切换"
   },
   {
+   "name": "amber_city",
+   "path": "tests/amber_city_contract.gd",
+   "group": "user-assets",
+   "tags": ["scene", "render"],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "双钟河市 380 处建筑全部登记，正交用原画、透视换模型，流式区块、墙段拼缝、水面与单栋淡化"
+  },
+  {
    "name": "amber_walk",
    "path": "tests/amber_walk_contract.gd",
    "group": "user-assets",

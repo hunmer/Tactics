@@ -6,7 +6,7 @@ import { createHash } from "node:crypto"
 import { BUILTIN_CONTENT_ROOT, GAME_ROOT } from "../game-paths.mjs"
 
 const plugin = new URL("../game_data/plugins/parametric-topdown-pixel-architecture/", import.meta.url)
-for (const name of ["util", "catalog", "materials", "geometry", "glb"]) {
+for (const name of ["util", "catalog", "materials", "geometry", "glb", "amber", "amber-city"]) {
 	await import(new URL("js/" + name + ".js", plugin))
 }
 const { TB } = globalThis
@@ -152,4 +152,37 @@ test("松风村五种新模型与地图原图一致，石板屋门在山墙、�
 			assert.ok(["door","window"].every(role=>doc.materials.some(m=>m.name===role)))
 		}
 	}
+})
+
+test("双钟河市 24 种模型与配方、地图原图一致，参数可编辑", async () => {
+	const recipe = JSON.parse(await readFile(new URL("samples/amber_city/recipe.json",plugin)))
+	const tiles = TB.AmberCity.tiles()
+	assert.deepEqual(Object.keys(recipe.buildings).sort(),[...TB.AmberCity.order].sort())
+	for (const [kind,params] of Object.entries(recipe.buildings)) {
+		const id = "ac_"+kind, mesh = TB.AmberCity.build(kind,params)
+		const {doc,read} = parse(await readFile(join(GAME_ROOT,"assets/buildings",id,"model.glb")))
+		const {extras,primitives} = doc.meshes[0]
+		const sheet = await readFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"sheet.png"))
+		assert.equal(extras.sheetSha256,createHash("sha256").update(sheet).digest("hex"),id)
+		assert.equal(extras.assetId,id)
+		assert.deepEqual(extras.params,params,id+" 需重新导出")
+		assert.deepEqual(extras.footprint,params.size)
+		assert.equal(primitives.length,Object.keys(mesh.roles).length)
+		for (const p of primitives) {
+			const role = doc.materials[p.material].name
+			assert.ok(tiles[role],role)
+			assert.deepEqual(read(p.attributes.POSITION),mesh.roles[role].pos,id+" 需重新导出")
+			assert.ok(mesh.roles[role].pos.every(Number.isFinite))
+		}
+	}
+	const {wine,wall,gate} = recipe.buildings
+	const width = w => TB.AmberCity.build("wall",{...wall,width:w}).bounds.size[0]
+	assert.ok(Math.abs(width(8)-8)<1e-5 && Math.abs(width(10)-10)<1e-5,"墙长跟随参数，拼缝不外凸")
+	assert.ok(TB.AmberCity.build("wine",{...wine,rise:5}).bounds.max[1]>TB.AmberCity.build("wine",wine).bounds.max[1])
+	assert.equal(TB.AmberCity.build("wine",{...wine,openings:{}}).roles.glass,undefined)
+	assert.throws(()=>TB.AmberCity.build("missing",wine))
+	// 城门中间四列、角色身高内保持通畅。
+	const {roles} = TB.AmberCity.build("gate",gate)
+	for (const {pos} of Object.values(roles)) for (let i=0;i<pos.length;i+=3)
+		assert.ok(Math.abs(pos[i])>1.7 || pos[i+1]>3,"城门通道被挡")
 })

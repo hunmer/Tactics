@@ -121,6 +121,8 @@ var board: IsoBoard
 ## B2 等距方块地形层（复用世界渲染管线：ColumnBatch + TerrainMaterialRegistry）
 var renderer: Node2D = null
 var _building_pilot := {}
+## 城市地图的模型跟随透视视角启停，切回正交恢复四向原画。
+var _perspective_models := false
 
 ## 纯表现时钟：不写战斗回合、地图、存档或随机种子。
 const LIGHTING_CYCLE_SECONDS := 180.0
@@ -918,6 +920,9 @@ func _setup_b2_render() -> void:
 	_building_pilot = BuildingModels.PILOTS.get(String(chapter.get("id", "")), {})
 	if not _building_pilot.is_empty():
 		renderer.set_building_models(_building_pilot)
+	else:
+		_building_pilot = BuildingModels.city_mapping(chapter)
+		_perspective_models = not _building_pilot.is_empty()
 	if grid.width * grid.height >= BattlefieldStream.MIN_AREA:
 		var focus := Vector2i(grid.width, grid.height) / 2
 		for unit: Dictionary in chapter.playerUnits + chapter.enemyUnits:
@@ -1706,6 +1711,8 @@ func _toggle_map_projection() -> void:
 		var cell: Vector2i = selected_unit.get("position", Vector2i(7, 6))
 		focus = IsoProjection.grid_to_world(cell, renderer.stand_level(cell.x, cell.y)) + Vector3.UP * 0.68
 	board.camera.toggle_map_projection(focus)
+	if _perspective_models:
+		renderer.set_building_models(_building_pilot if board.camera.map_perspective else {})
 	_sync_building_view()
 	get_viewport().set_input_as_handled()
 

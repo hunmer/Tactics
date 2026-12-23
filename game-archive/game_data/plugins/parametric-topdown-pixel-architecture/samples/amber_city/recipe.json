@@ -1,0 +1,45 @@
+{
+  "id": "amber_city",
+  "unit": "grid",
+  "buildings": {
+    "wine": {"type":"house", "size":[7,8], "fit":0.89, "width":6.1, "depth":6.95, "floor":3.7, "wall":7.05, "rise":3.0, "jetty":0, "over":0.4, "ridge":"z", "roof":"wine", "frame":"plain", "chimney":[-1.5,1.15,9.95,1.1,"brick"], "openings":{
+      "+z":[["awning",0,3.35,5.9,0.65],["door",-1.35,1.25,1.1,2.4],["shop",1.05,1.45,2.2,1.2],["shutter",-1.2,5.2,0.9,1.4],["shutter",1.2,5.2,0.9,1.4],["window",0,7.75,0.6,1.0]],
+      "+x":[["door",-1.6,1.25,1.1,2.4],["shop",1.25,1.5,2.5,1.2],["planks",1.25,3.0,3.0,0.4],["planks",-1.6,2.95,1.4,0.2],["shutter",-1.6,5.0,0.9,1.4],["shutter",1.5,5.0,0.9,1.4]],
+      "-z":[["window",1.5,1.7,0.8,1.1],["window",-1.3,5.1,0.9,1.4],["window",1.3,5.1,0.9,1.4],["window",0,7.75,0.6,1.0]],
+      "-x":[["door",-1.4,1.25,1.1,2.4],["window",-1.5,5.1,0.9,1.4],["window",1.6,5.1,0.9,1.4]]}},
+    "twins": {"type":"house", "size":[8,8], "fit":0.94, "width":9.43, "depth":5.13, "floor":3.2, "wall":5.9, "rise":2.31, "jetty":0.25, "over":0.35, "ridge":"x", "roof":"terracotta", "frame":"full", "chimney":[2.85,-0.6,8.9,1.05,"brick"], "dormers":[[-1,-2.2],[-1,2.5]], "openings":{
+      "+z":[["window",-3.3,1.75,1.2,1.2],["door",-1.4,1.25,1.05,2.3],["door",1.5,1.25,1.05,2.3],["window",3.4,1.75,1.2,1.2],["window",-3.2,4.5,0.75,1.3],["window",-1.55,4.5,0.75,1.3],["window",1.55,4.5,0.75,1.3],["window",3.2,4.5,0.75,1.3]],
+      "+x":[["window",-1.1,1.75,0.85,1.2],["window",1.15,1.75,0.85,1.2],["window",-1.3,4.5,0.75,1.3],["window",1.3,4.5,0.75,1.3],["window",0,6.55,0.6,0.85]],
+      "-z":[["window",-3.2,1.75,0.85,1.2],["window",3.2,1.75,0.85,1.2],["window",-1.55,4.5,0.75,1.3],["window",1.55,4.5,0.75,1.3]],
+      "-x":[["window",1.1,1.75,0.85,1.2],["window",0,6.55,0.6,0.85]]}},
+    "clay": {"type":"house", "size":[7,8], "fit":0.97, "width":5.3, "depth":6.85, "floor":3.75, "wall":6.33, "rise":2.57, "jetty":0, "over":0.35, "ridge":"z", "roof":"terracotta", "frame":"full", "chimney":[1.3,-1.8,8.7,1.05,"brick"], "openings":{
+      "+z":[["arch",0.1,0,1.4,2.6],["window",-1.6,1.8,0.5,1.0],["shutter",0,5.0,0.95,1.35],["window",0,7.2,0.5,0.8]],
+      "+x":[["window",-1.5,1.75,0.8,1.2],["window",1.4,1.85,0.8,1.2],["shutter",-1.55,5.0,0.85,1.35],["shutter",1.55,5.0,0.85,1.35]],
+      "-z":[], "-x":[["window",-1.4,1.8,0.8,1.2],["shutter",1.5,5.0,0.85,1.35]]}},
+    "slate": {"type":"house", "size":[8,8], "fit":0.93, "width":5.33, "depth":8.43, "floor":3.3, "wall":6.15, "rise":3.0, "jetty":0.35, "over":0.35, "ridge":"z", "roof":"slate", "frame":"full", "entrance":"+X", "chimney":[-0.5,2.5,9.4,1.15,"granite"], "dormers":[[1,2.3],[1,-2.3]], "openings":{
+      "+z":[["window",-1.1,1.7,0.8,1.3],["window",1.1,1.7,0.8,1.3],["window",0,4.75,1.6,1.45]],
+      "+x":[["arch",-0.1,0,1.35,2.55],["window",-2.5,1.75,1.2,1.3],["window",2.3,1.75,1.2,1.3],["window",-2.3,4.75,0.9,1.4],["window",2.7,4.75,0.9,1.4]],
+      "-z":[["window",-1.1,1.7,0.8,1.3],["window",1.1,1.7,0.8,1.3],["window",0,4.75,1.6,1.45]],
+      "-x":[["window",-2.4,1.7,0.9,1.3],["window",-2.3,4.75,0.9,1.4],["window",2.3,4.75,0.9,1.4]]}},
+    "fish": {"size":[7,6], "fit":0.92, "width":4.55, "depth":5.85, "wall":3.4, "rise":1.45, "roof":"slate", "entrance":"+X"},
+    "tower": {"size":[5,5], "fit":0.98, "width":4.95, "wall":7.9, "gallery":2.8, "rise":4.1, "roof":"slate", "entrance":"+X"},
+    "bastion": {"size":[4,4], "grain":1.4, "width":4.4, "wall":8.8, "rise":2.8, "roof":"slate"},
+    "gate": {"size":[8,5], "grain":1.4, "width":8, "depth":5, "tower":2, "passage":4, "spring":3.9, "wall":9.6, "rise":3.8, "roof":"slate"},
+    "wall": {"size":[8,1], "grain":1.9, "width":8, "depth":1.08, "wall":3.5, "slits":[-3,-1.5,0,1.5,3]},
+    "flagwall": {"type":"wall", "size":[8,1], "grain":1.9, "width":8, "depth":1.08, "wall":3.5, "slits":[-3.2,3.2], "buttress":[-2,2], "banner":1.1},
+    "sluice": {"type":"wall", "size":[8,1], "grain":2.6, "width":8, "depth":0.75, "wall":2.34, "slits":[-3.35,3.35], "opening":5.6, "spring":0.55, "flat":0.45, "bars":0.6},
+    "booth": {"size":[5,4], "grain":1.6, "fit":0.98, "width":1.5, "depth":2.4, "wall":1.65, "rise":0.65, "stripes":8, "entrance":"+X"},
+    "fountain": {"size":[6,6], "grain":1.3, "fit":1.06, "radius":3.05, "wall":1.1, "bowl":1.35},
+    "well": {"size":[3,3], "grain":2.4, "fit":0.98, "radius":1.0, "wall":0.95, "post":2.4, "rise":0.65, "roof":"terracotta"},
+    "lamp": {"size":[1,1], "grain":2, "wall":2.8},
+    "guide": {"size":[2,2], "grain":2.5, "fit":0.92, "wall":2.55},
+    "bench": {"size":[2,6], "grain":1.8, "fit":0.95, "width":0.62, "depth":2.2, "seat":0.5, "wall":1.1, "entrance":"+X"},
+    "wagon": {"size":[6,4], "grain":1.4, "fit":0.94, "width":3.0, "depth":1.6, "wheel":0.95, "side":0.95, "shaft":1.4, "entrance":"+X"},
+    "cargo": {"size":[4,4], "grain":1.6, "fit":0.94, "crate":0.85},
+    "crane": {"size":[5,4], "width":3.5, "depth":2.9, "mast":3.9, "reach":3.3, "tip":5.2, "load":1.9, "entrance":"+X"},
+    "rail": {"size":[4,1], "grain":2.4, "width":4, "wall":1.05, "balusters":8},
+    "arch": {"size":[8,8], "grain":1.3, "width":8, "depth":8, "deck":0.255, "wall":1.25},
+    "pier": {"size":[4,8], "fit":1.05, "width":4.1, "depth":8.8, "deck":0.7, "planks":18},
+    "boat": {"size":[8,3], "fit":1.05, "width":9.6, "depth":3.9, "wall":1.3, "rise":0.8, "entrance":"+X"}
+  }
+}
