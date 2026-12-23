@@ -185,9 +185,9 @@ func _run() -> void:
 	_check_source("res://scripts/battle/battle_pref_panel.gd",
 		["UIFactoryScript.option_button(", "UIThemeScript.menu_panel_style("],
 		["func _make_panel_style("])
-	_check_source("res://scripts/battle/result_presentation.gd",
-		["UIFactoryScript.button("],
-		[])
+	var result_page := preload("res://scenes/BattleResult.tscn").instantiate()
+	_expect(result_page.get_node("SkipButton") is PixelButtonScript, "跳过演出使用场景预置像素按钮")
+	result_page.free()
 	# 入树前即有可编辑节点，避免布局退回到 _ready 动态创建。
 	var home := preload("res://scenes/HomeEntry.tscn").instantiate()
 	var title := preload("res://scenes/Title.tscn").instantiate()

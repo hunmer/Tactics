@@ -37,7 +37,8 @@ func _flush_frames() -> void:
 
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
-	var presentation := PresentationScript.new()
+	var presentation := preload("res://scenes/BattleResult.tscn").instantiate() as PresentationScript
+	_expect(presentation.has_node("%ResultPanel") and presentation.has_node("%ExpValue"), "结算面板和奖励栏预置")
 	_expect(presentation != null, "ResultPresentation 可实例化")
 	if presentation == null:
 		_finish(presentation)
@@ -50,6 +51,14 @@ func _run() -> void:
 	await _test_victory_natural(presentation)
 	await _test_chapter_skip(presentation)
 	await _test_defeat_key_skip(presentation)
+	presentation.play_result(&"win")
+	presentation.skip()
+	_expect(not presentation.get_node("%LootTitle").visible and presentation.get_node("%LootList").get_child_count() == 0,
+		"再次结算不残留上一场掉落")
+	_expect(not presentation._chapter_card.visible and not presentation.get_node("%ReturnHint").visible,
+		"普通胜利隐藏章节卡和败北提示")
+	_expect(_label(presentation, "ExpValue").text == "0" and _label(presentation, "GoldValue").text == "0",
+		"再次结算重置奖励计数")
 	await _test_battle_ui_wrapper()
 	await _test_restore_after_release()
 

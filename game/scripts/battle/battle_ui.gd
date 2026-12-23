@@ -61,6 +61,7 @@
 class_name BattleUI
 extends CanvasLayer
 
+const ResultScene = preload("res://scenes/BattleResult.tscn")
 const ResultPresentationScript = preload("res://scripts/battle/result_presentation.gd")
 # 用预加载脚本作类型，避免干净 headless 尚未生成 global class cache 时无法解析。
 const BattleUiHudScript = preload("res://scripts/battle/battle_ui_hud.gd")
@@ -71,7 +72,7 @@ const BattleUiPreviewScript = preload("res://scripts/battle/battle_ui_preview.gd
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
-const SrpgBattleHudScript = preload("res://ui/srpg/srpg_battle_hud.gd")
+const SrpgBattleHudScene = preload("res://scenes/BattleHud.tscn")
 const SrpgUiScript = preload("res://ui/srpg/srpg_ui.gd")
 const SrpgBattleAdapterScript = preload("res://scripts/battle/srpg_battle_adapter.gd")
 
@@ -207,7 +208,7 @@ func build(end_turn_cb: Callable, toggle_hosting_cb: Callable, open_pref_cb: Cal
 	_turn_status_labels = _hud.turn_status_labels
 	_host_tab = _hud.host_tab
 	if srpg_ui:
-		srpg_hud = SrpgBattleHudScript.new()
+		srpg_hud = SrpgBattleHudScene.instantiate()
 		srpg_hud.name = "SrpgHud"
 		srpg_hud.connect("action_requested", Callable(self, "_on_srpg_hud_action"))
 		add_child(srpg_hud)
@@ -720,7 +721,7 @@ func preview_engagement_pair() -> Dictionary:
 func _ensure_result_presentation() -> ResultPresentationScript:
 	if is_instance_valid(result_presentation):
 		return result_presentation
-	result_presentation = ResultPresentationScript.new()
+	result_presentation = ResultScene.instantiate()
 	result_presentation.name = "ResultPresentation"
 	add_child(result_presentation)
 	result_presentation.loot_shown.connect(func(entry: Dictionary, index: int): loot_shown.emit(entry, index))

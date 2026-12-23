@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_settings_tab.gd" id="settings"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+[ext_resource type="Script" path="res://ui/components/pixel_check_button.gd" id="check_button"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.10196, 0.10196, 0.14118, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9098, 0.851, 0.69, 0.18)
+
+[node name="BattleSettingsCard" type="PanelContainer"]
+layout_mode = 3
+offset_right = 360.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Card")
+script = ExtResource("settings")
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 8
+
+[node name="Heading" type="Label" parent="Body"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "交战镜头"
+autowrap_mode = 3
+
+[node name="ImmersivePresentationToggle" type="CheckButton" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+tooltip_text = "关闭会在当前完整动作结束后恢复战术镜头。"
+text = "沉浸式演出"
+script = ExtResource("check_button")
+
+[node name="Description" type="Label" parent="Body"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "开启后，攻击与技能使用近平视交战镜头；反击、多段与范围目标完整演出后恢复原视角。"
+size_flags_horizontal = 3
+autowrap_mode = 3

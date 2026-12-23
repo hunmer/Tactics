@@ -1,4 +1,5 @@
 ## srpg_battle_hud.gd — 底部行动序（与小地图同一行）、单位指令、角落信息与底部预测
+@tool
 class_name SrpgBattleHud
 extends Control
 
@@ -9,16 +10,12 @@ const Palette = preload("res://scripts/ui/ui_theme.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const RingScript = preload("res://ui/srpg/srpg_ring_avatar.gd")
-const MinimapScript = preload("res://ui/srpg/srpg_minimap.gd")
-const ForecastScript = preload("res://ui/srpg/srpg_combat_forecast.gd")
-const HOVER_CARD_RESERVE := 88.0
 
 var model: Dictionary = {}
 var forecast: SrpgCombatForecast
 var _turn_order: PixelHBox
 var _turn_order_bar: Control
 var _commands: PixelVBox
-var _side: PixelVBox
 var _minimap: SrpgMinimap
 var _side_frame: PanelContainer
 var _minimap_frame: PanelContainer
@@ -35,72 +32,40 @@ var _last_turn_selected_id: String = ""
 
 func _init() -> void:
 	theme = ComponentThemeScript.create()
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# 行动序条：底部与小地图同一行；位置与宽度由 _layout_corners() 手动排布。
-	_turn_order_bar = Ui.frame(ComponentThemeScript.SRPG_HUD_PANEL, ComponentThemeScript.SRPG_DIALOG_BG, ComponentThemeScript.SPACE_SM)
-	_turn_order_bar.name = "BattleTurnOrderBar"
-	_turn_order_bar.mouse_filter = Control.MOUSE_FILTER_PASS
+
+
+func _validate_property(property: Dictionary) -> void:
+	# 主题由组件库构建，保存预览时不把整套主题写进场景。
+	if property.name == "theme":
+		property.usage = PROPERTY_USAGE_NONE
+
+
+## 支持宿主在入树前注入模型。
+func _bind_layout() -> void:
+	_turn_order_bar = $BattleTurnOrderBar
+	_turn_order = %BattleTurnOrder
+	_commands = $BattleCommands
+	_side_frame = $BattleTurnControls
+	_minimap_frame = $BattleMinimap
+	_minimap = $BattleMinimap/Map
+	_hover_card = $BattleHoverUnit
+	_hover_portrait = %Portrait
+	_hover_name = %HoverUnitName
+	_hover_class = %HoverUnitClass
+	_hover_stats = %HoverUnitStats
+	_hover_card.hide()
+	forecast = $BattleForecast
 	_turn_order_bar.resized.connect(_queue_turn_order_rebuild)
-	add_child(_turn_order_bar)
-	_turn_order = Ui.hbox(ComponentThemeScript.SPACE_XS)
-	_turn_order.name = "BattleTurnOrder"
-	_turn_order.alignment = BoxContainer.ALIGNMENT_CENTER
-	_turn_order.clip_contents = true
-	_turn_order.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_turn_order_bar.get_content_slot().add_child(_turn_order)
-
-	_commands = Ui.vbox(ComponentThemeScript.SPACE_XS)
-	_commands.name = "BattleCommands"
-	_commands.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	_commands.offset_left = ComponentThemeScript.SRPG_SCREEN_MARGIN
-	_commands.offset_top = ComponentThemeScript.SRPG_SCREEN_MARGIN
-	_commands.custom_minimum_size.x = ComponentThemeScript.SRPG_ROSTER_WIDTH
-	_commands.mouse_filter = Control.MOUSE_FILTER_PASS
-	add_child(_commands)
-
-	_side_frame = Ui.info_card(Palette.SRPG_DARK_GOLD, 1, ComponentThemeScript.SPACE_SM)
-	_side_frame.name = "BattleTurnControls"
-	_side_frame.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(_side_frame)
-	_side = Ui.vbox(ComponentThemeScript.SPACE_XS)
-	_side_frame.add_child(_side)
 	_side_frame.minimum_size_changed.connect(_layout_corners)
-
-	_minimap = MinimapScript.new()
 	_minimap.preview_changed.connect(func(cell: Vector2i) -> void:
 		action_requested.emit("battle.minimap_preview", {"cell": cell})
 	)
-	_minimap_frame = Ui.info_card(Palette.SRPG_DARK_GOLD, 1, ComponentThemeScript.SPACE_SM)
-	_minimap_frame.name = "BattleMinimap"
-	_minimap_frame.mouse_filter = Control.MOUSE_FILTER_STOP
-	_minimap_frame.add_child(_minimap)
-	add_child(_minimap_frame)
-
-	_hover_card = Ui.info_card(Palette.SRPG_DARK_GOLD, 2, ComponentThemeScript.SPACE_SM)
-	_hover_card.name = "BattleHoverUnit"
-	_hover_card.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
-	add_child(_hover_card)
-	var hover_row := Ui.hbox(ComponentThemeScript.SPACE_SM)
-	_hover_card.add_child(hover_row)
-	_hover_portrait = Ui.portrait("", false, "left", true, Vector2.ONE * 48.0)
-	hover_row.add_child(_hover_portrait)
-	var hover_text := Ui.vbox(0)
-	hover_row.add_child(hover_text)
-	_hover_name = Ui.label("", ComponentThemeScript.SRPG_GOLD)
-	_hover_name.name = "HoverUnitName"
-	hover_text.add_child(_hover_name)
-	_hover_class = Ui.label("", ComponentThemeScript.SRPG_CAPTION)
-	hover_text.add_child(_hover_class)
-	_hover_stats = Ui.label("", ComponentThemeScript.SRPG_CAPTION)
-	_hover_stats.name = "HoverUnitStats"
-	hover_text.add_child(_hover_stats)
-	_hover_card.hide()
-
-	forecast = ForecastScript.new()
-	forecast.name = "BattleForecast"
-	forecast.action_requested.connect(func(action: String, payload: Dictionary) -> void: action_requested.emit(action, payload))
-	add_child(forecast)
+	forecast.action_requested.connect(action_requested.emit)
+	%EndTurnButton.pressed.connect(func() -> void: action_requested.emit("battle.end_turn", {"screen_id": "battle"}))
+	%UndoButton.pressed.connect(func() -> void: action_requested.emit("battle.undo", {"screen_id": "battle"}))
+	%HostButton.pressed.connect(func() -> void:
+		action_requested.emit("battle.host", {"screen_id": "battle", "enabled": not bool(model.get("hosting", false))})
+	)
 
 
 func set_model(value: Dictionary) -> void:
@@ -136,7 +101,11 @@ func set_hovered_unit(unit: Dictionary) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_RESIZED:
+	if Engine.is_editor_hint():
+		return
+	if what == NOTIFICATION_SCENE_INSTANTIATED:
+		_bind_layout()
+	elif what == NOTIFICATION_RESIZED:
 		_layout_corners()
 		_queue_turn_order_rebuild()
 
@@ -153,8 +122,6 @@ func _layout_corners() -> void:
 		return
 	var margin := float(ComponentThemeScript.SRPG_SCREEN_MARGIN)
 	_commands.reset_size()
-	_side_frame.reset_size()
-	_side_frame.position = Vector2(size.x - margin - _side_frame.size.x, margin)
 	var bottom_limit := size.y - margin
 	if forecast.visible:
 		bottom_limit -= ComponentThemeScript.SRPG_FORECAST_HEIGHT + ComponentThemeScript.SPACE_SM
@@ -168,8 +135,9 @@ func _layout_corners() -> void:
 	var bar_right := size.x - margin
 	if _minimap_frame.visible:
 		bar_right = minf(bar_right, _minimap_frame.position.x - float(ComponentThemeScript.SPACE_SM))
-	_turn_order_bar.position = Vector2(margin, bottom_limit - bar_height)
-	_turn_order_bar.size = Vector2(maxf(bar_right - margin, 0.0), bar_height)
+	_turn_order_bar.offset_top = bottom_limit - size.y - bar_height
+	_turn_order_bar.offset_bottom = bottom_limit - size.y
+	_turn_order_bar.offset_right = maxf(bar_right, margin) - size.x
 	var command_limit := _turn_order_bar.position.y - ComponentThemeScript.SPACE_SM - _commands.size.y
 	_commands.position.y = maxf(margin, minf((size.y - _commands.size.y) * 0.5, command_limit))
 	# 悬停情报卡退到行动序行上方，避免遮住头像按钮。
@@ -211,34 +179,12 @@ func _rebuild() -> void:
 		_commands.add_child(button)
 
 	_minimap.set_model(model.get("minimap", {}))
-	Ui.clear_children(_side)
-	var phase := Ui.label("回合 %s · %s" % [str(model.get("turn", "—")), str(model.get("phase", "未接入"))], ComponentThemeScript.SRPG_GOLD)
-	phase.name = "BattleSidePhase"
-	phase.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_side.add_child(phase)
-	var objective := Ui.label(str(model.get("objective", "胜利条件未接入")), ComponentThemeScript.SRPG_CAPTION)
-	objective.name = "BattleSideObjective"
-	objective.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	objective.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	objective.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_side.add_child(objective)
-	var buttons := Ui.vbox(ComponentThemeScript.SPACE_XS)
-	buttons.custom_minimum_size.x = 200
-	buttons.name = "BattleTurnButtons"
-	_side.add_child(buttons)
-	var end_turn := Ui.button("结束回合", "icon_flags.png", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	end_turn.name = "EndTurnButton"
-	end_turn.disabled = not bool(model.get("can_end_turn", false))
-	end_turn.pressed.connect(func() -> void: action_requested.emit("battle.end_turn", {"screen_id": "battle"}))
-	buttons.add_child(end_turn)
-	var undo := Ui.button("行动回溯", "icon_hourglass.png", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	undo.disabled = not bool(model.get("can_undo", false))
-	undo.pressed.connect(func() -> void: action_requested.emit("battle.undo", {"screen_id": "battle"}))
-	buttons.add_child(undo)
-	var host := Ui.button("取消托管" if bool(model.get("hosting", false)) else "托管战斗", "icon_shield.png", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	host.disabled = not bool(model.get("can_host", false))
-	host.pressed.connect(func() -> void: action_requested.emit("battle.host", {"screen_id": "battle", "enabled": not bool(model.get("hosting", false))}))
-	buttons.add_child(host)
+	%BattleSidePhase.text = "回合 %s · %s" % [str(model.get("turn", "—")), str(model.get("phase", "未接入"))]
+	%BattleSideObjective.text = str(model.get("objective", "胜利条件未接入"))
+	%EndTurnButton.disabled = not bool(model.get("can_end_turn", false))
+	%UndoButton.disabled = not bool(model.get("can_undo", false))
+	%HostButton.disabled = not bool(model.get("can_host", false))
+	%HostButton.text = "取消托管" if bool(model.get("hosting", false)) else "托管战斗"
 	_layout_corners()
 
 
@@ -280,7 +226,8 @@ func _rebuild_turn_order() -> void:
 	if units.is_empty():
 		_turn_order.add_child(Ui.placeholder("行动顺序 · 等待战斗单位"))
 		return
-	# 无横向滚动：按可用宽度分页。仅外部选中变化时跳页，用户翻页浏览不被拉回。
+	# 无横向滚动：按可用宽度分页。选中或分页容量变化时跳页，用户翻页浏览不被拉回。
+	var previous_page_size := _turn_page_size
 	_turn_page_size = maxi(1, int(floor(maxf(1.0, _turn_order.size.x - 96.0) / float(ComponentThemeScript.SRPG_RING_HEAD_ACTIVE + ComponentThemeScript.SPACE_XS))))
 	var max_page := maxi(0, int(ceil(float(units.size()) / _turn_page_size)) - 1)
 	_turn_page = clampi(_turn_page, 0, max_page)
@@ -290,7 +237,7 @@ func _rebuild_turn_order() -> void:
 		if str(units[index].get("id", "")) == selected_id:
 			selected_index = index
 			break
-	if selected_id != _last_turn_selected_id:
+	if selected_id != _last_turn_selected_id or previous_page_size != _turn_page_size:
 		_last_turn_selected_id = selected_id
 		if selected_index >= 0:
 			_turn_page = selected_index / _turn_page_size

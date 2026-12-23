@@ -48,11 +48,13 @@ func _run() -> void:
 	var audio_connected := sfx != null and node_added.is_connected(button_audio)
 	if audio_connected:
 		node_added.disconnect(button_audio)
+	_test_static_layouts()
 	BattleUIScript = load("res://scripts/battle/battle_ui.gd")
 	var swordsman := ProfessionData.get_profession(&"swordsman")
 	var player := UnitScript.create_random_unit(&"ui_player", "组件测试我方", &"player", 3, Vector2i(1, 1), swordsman)
 	var enemy := UnitScript.create_random_unit(&"ui_enemy", "组件测试敌方", &"enemy", 3, Vector2i(2, 1), swordsman)
 	player.characterId = &"hero"
+	var hero_bust := String(FreeCharacterSheet.character_entry(&"hero")["bust"])
 	player.skills = [&"fireball", &"smite"]
 	player.skillCooldowns = {&"smite": 2}
 	player.mp = 0
@@ -89,7 +91,7 @@ func _run() -> void:
 	_expect(_text(ui.menu_container).contains(player.name), "行动菜单显示真实单位")
 	var menu_portrait := menu.find_child("ActiveUnitPortrait", true, false) as TextureRect
 	_expect(menu_portrait != null and menu_portrait.texture != null, "行动指令右侧显示角色头像")
-	_expect(menu_portrait.texture.resource_path == "res://assets/characters/busts/hero.png", "行动指令应使用角色专属半身像")
+	_expect(menu_portrait.texture.resource_path == hero_bust, "行动指令应使用角色专属半身像")
 	for button in _buttons(ui.menu_container):
 		var hint := button.get_child(-1) as Label
 		_expect(button.autowrap_mode == TextServer.AUTOWRAP_OFF
@@ -225,7 +227,7 @@ func _run() -> void:
 	ui.srpg_hud.set_model(hud_model)
 	var avatar := ui.srpg_hud.find_child("TurnUnit_ui_player", true, false) as SrpgRingAvatar
 	_expect(avatar != null and avatar._portrait.texture != null
-		and avatar._portrait.texture.resource_path == "res://assets/characters/busts/hero.png",
+		and avatar._portrait.texture.resource_path == hero_bust,
 		"行动序应优先显示绑定角色图，不能使用职业或阵营占位图")
 	for viewport in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1640, 800)]:
 		root.content_scale_size = viewport
@@ -316,6 +318,29 @@ func _run() -> void:
 	if failures == 0:
 		print("BATTLE_UI_COMPONENTS_CONTRACT_OK")
 	quit(0 if failures == 0 else 1)
+
+
+func _test_static_layouts() -> void:
+	var hud := preload("res://scenes/BattleHud.tscn").instantiate() as SrpgBattleHud
+	var host := hud.get_node("%HostButton") as Button
+	var actions: Array = []
+	hud.action_requested.connect(func(action: String, payload: Dictionary): actions.append([action, payload]))
+	root.add_child(hud)
+	hud.set_model({"can_host": true})
+	hud.set_model({"can_host": true, "hosting": true})
+	_expect(host == hud.get_node("%HostButton") and host.text == "取消托管", "HUD 刷新复用托管按钮")
+	host.pressed.emit()
+	_expect(actions == [["battle.host", {"screen_id": "battle", "enabled": false}]], "托管按钮只发送一次最新状态")
+	hud.free()
+	var tab := VBoxContainer.new()
+	root.add_child(tab)
+	var changes: Array[bool] = []
+	var toggle := preload("res://scripts/battle/battle_settings_tab.gd").populate(
+		tab, true, func(value: bool): changes.append(value))
+	_expect(toggle.button_pressed and changes.is_empty(), "初始化设置不应回写偏好")
+	toggle.button_pressed = false
+	_expect(changes == [false], "设置开关只发送一次用户修改")
+	tab.free()
 
 
 func _expect_hud_corners(ui: Node, viewport: Vector2i, hovered_name: String) -> void:

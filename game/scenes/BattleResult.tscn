@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/result_presentation.gd" id="controller"]
+[ext_resource type="Shader" path="res://scripts/battle/defeat_fade.gdshader" id="fade"]
+[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="margin"]
+[ext_resource type="Script" path="res://ui/components/pixel_center.gd" id="center"]
+[ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="panel"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
+[ext_resource type="Script" path="res://scripts/ui/menu_button.gd" id="skip"]
+
+[sub_resource type="ShaderMaterial" id="Fade"]
+resource_local_to_scene = true
+shader = ExtResource("fade")
+
+[node name="ResultPresentation" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("controller")
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Result" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VictoryDim" type="ColorRect" parent="Result"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.07, 0.1, 0.64)
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="Result"]
+visible = false
+copy_mode = 2
+
+[node name="DefeatFade" type="ColorRect" parent="Result"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+material = SubResource("Fade")
+
+[node name="Margin" type="MarginContainer" parent="Result"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("margin")
+
+[node name="Center" type="CenterContainer" parent="Result/Margin"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("center")
+
+[node name="ResultPanel" parent="Result/Margin/Center" instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(528, 0)
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 8
+
+[node name="ResultTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.4, 1)
+theme_override_font_sizes/font_size = 36
+text = "胜利！"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ReturnHint" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "战斗结束 · 返回战场…"
+horizontal_alignment = 1
+autowrap_mode = 3
+visible = false
+
+[node name="ResultScroll" type="ScrollContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("scroll")
+custom_minimum_size = Vector2(480, 260)
+
+[node name="ResultRewards" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 8
+size_flags_horizontal = 3
+
+[node name="LootTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.86, 0.76, 1)
+theme_override_font_sizes/font_size = 16
+text = "战利品"
+
+[node name="LootList" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="Stats" type="HBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 24
+alignment = 1
+
+[node name="Exp" type="HBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/Stats"]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 8
+
+[node name="Caption" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/Stats/Exp"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "EXP"
+
+[node name="ExpValue" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/Stats/Exp"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "0"
+custom_minimum_size = Vector2(72, 0)
+
+[node name="Gold" type="HBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/Stats"]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 8
+
+[node name="Caption" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/Stats/Gold"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "金币"
+
+[node name="GoldValue" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/Stats/Gold"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "0"
+custom_minimum_size = Vector2(72, 0)
+
+[node name="GrowthTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.86, 0.76, 1)
+theme_override_font_sizes/font_size = 16
+text = "成长"
+
+[node name="GrowthList" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="ChapterCard" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards" instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Chapter" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="ChapterTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot/Chapter"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "章节完成"
+horizontal_alignment = 1
+
+[node name="ChapterName" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot/Chapter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "章节名称"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SkipButton" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -186.0
+offset_top = -58.0
+offset_right = -18.0
+offset_bottom = -18.0
+text = "跳过演出 (Space)"
+script = ExtResource("skip")
+
+[connection signal="pressed" from="SkipButton" to="." method="skip"]
+[editable path="Result/Margin/Center/ResultPanel"]
+[editable path="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard"]

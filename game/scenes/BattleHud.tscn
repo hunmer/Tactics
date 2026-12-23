@@ -1,0 +1,258 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_battle_hud.gd" id="hud"]
+[ext_resource type="Shader" path="res://ui/srpg/srpg_portrait.gdshader" id="portrait"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="flags"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_hourglass.png" id="hourglass"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_minimap.gd" id="map"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_combat_forecast.gd" id="forecast"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.10196, 0.10196, 0.14118, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78824, 0.63529, 0.15294, 1)
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.10196, 0.10196, 0.14118, 0.72)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78824, 0.63529, 0.15294, 1)
+
+[sub_resource type="ShaderMaterial" id="Portrait"]
+shader = ExtResource("portrait")
+
+[node name="SrpgHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("hud")
+
+[node name="BattleTurnOrderBar" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = -128.0
+offset_right = -208.0
+offset_bottom = -24.0
+mouse_filter = 1
+
+[node name="Background" type="Panel" parent="BattleTurnOrderBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogBg"
+
+[node name="Frame" type="Panel" parent="BattleTurnOrderBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"SrpgHudPanel"
+
+[node name="BattleTurnOrder" type="HBoxContainer" parent="BattleTurnOrderBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 8.0
+offset_right = -8.0
+offset_top = 8.0
+clip_contents = true
+alignment = 1
+script = ExtResource("h_box")
+gap = 4
+
+[node name="Placeholder" type="Label" parent="BattleTurnOrderBar/BattleTurnOrder"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "行动顺序 · 等待战斗单位"
+
+[node name="BattleCommands" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_right = 264.0
+grow_vertical = 2
+custom_minimum_size = Vector2(240, 0)
+mouse_filter = 1
+script = ExtResource("v_box")
+gap = 4
+
+[node name="Placeholder" type="Label" parent="BattleCommands"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "选择单位后显示指令"
+
+[node name="BattleTurnControls" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 24.0
+offset_left = -24.0
+offset_right = -24.0
+offset_bottom = 24.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Body" type="VBoxContainer" parent="BattleTurnControls"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+
+[node name="BattleSidePhase" type="Label" parent="BattleTurnControls/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "回合 1 · 我方行动"
+horizontal_alignment = 1
+
+[node name="BattleSideObjective" type="Label" parent="BattleTurnControls/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "胜利条件"
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="BattleTurnButtons" type="VBoxContainer" parent="BattleTurnControls/Body"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 4
+custom_minimum_size = Vector2(200, 0)
+
+[node name="EndTurnButton" type="Button" parent="BattleTurnControls/Body/BattleTurnButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"SrpgPlaqueSecondary"
+text = "结束回合"
+icon = ExtResource("flags")
+script = ExtResource("button")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="UndoButton" type="Button" parent="BattleTurnControls/Body/BattleTurnButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"SrpgPlaqueSecondary"
+text = "行动回溯"
+icon = ExtResource("hourglass")
+script = ExtResource("button")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="HostButton" type="Button" parent="BattleTurnControls/Body/BattleTurnButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"SrpgPlaqueSecondary"
+text = "托管战斗"
+icon = ExtResource("shield")
+script = ExtResource("button")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="BattleMinimap" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_right = -24.0
+offset_top = -180.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Map" type="Control" parent="BattleMinimap"]
+layout_mode = 2
+script = ExtResource("map")
+
+[node name="BattleHoverUnit" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -212.0
+offset_bottom = -136.0
+grow_vertical = 0
+mouse_behavior_recursive = 1
+theme_override_styles/panel = SubResource("Hover")
+
+[node name="Row" type="HBoxContainer" parent="BattleHoverUnit"]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 8
+
+[node name="Portrait" type="TextureRect" parent="BattleHoverUnit/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+material = SubResource("Portrait")
+custom_minimum_size = Vector2(48, 48)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Info" type="VBoxContainer" parent="BattleHoverUnit/Row"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 0
+
+[node name="HoverUnitName" type="Label" parent="BattleHoverUnit/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "单位名称"
+
+[node name="HoverUnitClass" type="Label" parent="BattleHoverUnit/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "职业 · Lv.1"
+
+[node name="HoverUnitStats" type="Label" parent="BattleHoverUnit/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "HP —/— · MP —/—"
+
+[node name="BattleForecast" type="Control" parent="."]
+layout_mode = 1
+visible = false
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -222.0
+mouse_filter = 2
+script = ExtResource("forecast")

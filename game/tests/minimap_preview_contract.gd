@@ -22,7 +22,7 @@ func _run() -> void:
 	root.size = Vector2i(1280, 800)
 	root.content_scale_size = root.size
 	var ui: Node = load("res://scripts/battle/battle_ui.gd").new()
-	var hud := SrpgBattleHud.new()
+	var hud := preload("res://scenes/BattleHud.tscn").instantiate() as SrpgBattleHud
 	ui.srpg_hud = hud
 	ui.add_child(hud)
 	hud.action_requested.connect(ui._on_srpg_hud_action)

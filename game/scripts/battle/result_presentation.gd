@@ -25,36 +25,19 @@ const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const PixelPanelScene = preload("res://ui/components/pixel_panel.tscn")
-const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
-const PixelHBoxScript = preload("res://ui/components/pixel_h_box.gd")
-const PixelMarginScript = preload("res://ui/components/pixel_margin.gd")
-const PixelCenterScript = preload("res://ui/components/pixel_center.gd")
-const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
 const CampaignModal = preload("res://scripts/scenes/campaign_modal.gd")
 const SrpgUiScript = preload("res://ui/srpg/srpg_ui.gd")
 const CampaignFormatScript = preload("res://scripts/scenes/campaign_format.gd")
 
-const _DEFEAT_SHADER_CODE := """
-shader_type canvas_item;
-uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
-uniform float fade_amount = 0.0;
-void fragment() {
-	vec4 source = texture(screen_texture, SCREEN_UV);
-	float grey = dot(source.rgb, vec3(0.299, 0.587, 0.114));
-	vec3 faded = mix(source.rgb, vec3(grey) * 0.55, fade_amount);
-	COLOR = vec4(faded, fade_amount);
-}
-"""
-
 var _generation := 0
 var _active_kind: StringName = &""
-var _stage: Control
-var _skip_button: Button
+@onready var _stage: Control = $Stage
+@onready var _skip_button: Button = $SkipButton
 var _tweens: Array[Tween] = []
 
 var _opening_modal: CampaignModal
 
-var _result_root: Control
+@onready var _result_root: Control = $Result
 var _result_data: Dictionary = {}
 var _survivors: Array = []
 var _defeated: Array = []
@@ -63,35 +46,17 @@ var _collapse_sent: Array[bool] = []
 var _loot_entries: Array[Dictionary] = []
 var _loot_rows: Array[PanelContainer] = []
 var _loot_sent: Array[bool] = []
-var _exp_value: Label
-var _gold_value: Label
-var _chapter_card: PanelContainer
-var _fade_material: ShaderMaterial
+@onready var _exp_value: Label = %ExpValue
+@onready var _gold_value: Label = %GoldValue
+@onready var _chapter_card: PanelContainer = %ChapterCard
+@onready var _fade_material: ShaderMaterial = $Result/DefeatFade.material
 
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ensure_widgets()
-
-
-func _ensure_widgets() -> void:
-	if is_instance_valid(_stage):
-		return
-	_stage = Control.new()
-	_stage.name = "Stage"
-	_stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_stage)
-	_skip_button = UIFactoryScript.button("跳过演出 (Space)", skip)
-	_skip_button.name = "SkipButton"
-	_skip_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_skip_button.offset_left = -186.0
-	_skip_button.offset_top = -58.0
-	_skip_button.offset_right = -18.0
-	_skip_button.offset_bottom = -18.0
-	add_child(_skip_button)
+	_result_root.hide()
 	_skip_button.hide()
+	resized.connect(_fit_result_layout)
+	%ResultRewards.minimum_size_changed.connect(_fit_result_layout)
 
 
 func is_playing() -> bool:
@@ -119,7 +84,6 @@ func is_showing_objectives() -> bool:
 
 ## 战前确认由按钮或键盘焦点处理，遮罩点击不结束开场。
 func play_opening(victory: String, defeat: String, background: Node = null) -> void:
-	_ensure_widgets()
 	var run_id := _begin(&"opening")
 	_skip_button.hide()
 	var conditions := SrpgUiScript.vbox(12)
@@ -159,7 +123,6 @@ func _add_condition(parent: Container, node_name: String, heading: String, text:
 ##         title:String, return_hint:String, level_ups:Array }；仅读取，
 ## 不改写逻辑数据。loot/level_ups 空时对应分节整体省略，不渲染占位行。
 func play_result(result: StringName, data: Dictionary = {}, survivors: Array = [], defeated: Array = []) -> void:
-	_ensure_widgets()
 	var normalized := _normalize_result(result)
 	_result_data = data.duplicate(true)
 	_survivors = survivors.duplicate()
@@ -235,6 +198,9 @@ func _finish(run_id: int, skipped: bool) -> void:
 
 
 func _clear_stage() -> void:
+	_result_root.hide()
+	SrpgUiScript.clear_children(%LootList)
+	SrpgUiScript.clear_children(%GrowthList)
 	for child in _stage.get_children():
 		(child as Control).hide()
 		# 立即脱离当前舞台，避免新演出同帧找到/显示上一轮的节点。
@@ -262,188 +228,74 @@ func _build_result(kind: StringName) -> void:
 	_loot_sent.clear()
 	_cheer_sent.clear()
 	_collapse_sent.clear()
-	_exp_value = null
-	_gold_value = null
-	_chapter_card = null
-	_fade_material = null
 	for _unit in _survivors:
 		_cheer_sent.append(false)
 	for _unit in _defeated:
 		_collapse_sent.append(false)
 
-	_result_root = Control.new()
-	_result_root.name = "Result"
-	_result_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_result_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stage.add_child(_result_root)
-
-	var fade := ColorRect.new()
-	fade.name = "DefeatFade" if kind == RESULT_LOSE else "VictoryDim"
-	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_result_root.add_child(fade)
-	if kind == RESULT_LOSE:
-		var back_buffer := BackBufferCopy.new()
-		back_buffer.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
-		_result_root.add_child(back_buffer)
-		_result_root.move_child(back_buffer, 0)
-		var shader := Shader.new()
-		shader.code = _DEFEAT_SHADER_CODE
-		_fade_material = ShaderMaterial.new()
-		_fade_material.shader = shader
-		_fade_material.set_shader_parameter("fade_amount", 0.0)
-		fade.material = _fade_material
+	var won := kind == RESULT_WIN
+	$Result/VictoryDim.visible = won
+	$Result/BackBufferCopy.visible = not won
+	$Result/DefeatFade.visible = not won
+	_set_defeat_fade(0.0)
+	%ResultTitle.text = String(_result_data.get(&"title", "胜利！" if won else "败北…"))
+	%ResultTitle.add_theme_color_override("font_color", UIThemeScript.TOAST_COLOR if won else UIThemeScript.ERROR)
+	%ReturnHint.visible = not won
+	%ResultScroll.visible = won
+	_chapter_card.hide()
+	if won:
+		_build_victory_widgets()
+		%ResultScroll.scroll_vertical = 0
 	else:
-		fade.color = Color(UIThemeScript.BG, 0.64)
-
-	var margin := PixelMarginScript.new()
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_result_root.add_child(margin)
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var center := PixelCenterScript.new()
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_child(center)
-	var panel = PixelPanelScene.instantiate()
-	panel.name = "ResultPanel"
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.add_child(panel)
-	var box := PixelVBoxScript.new()
-	box.gap = ComponentThemeScript.SPACE_SM
-	panel.get_content_slot().add_child(box)
-
-	var title := UIFactoryScript.label(
-		String(_result_data.get(&"title", "胜利！" if kind == RESULT_WIN else "败北…")), ComponentThemeScript.FONT_DISPLAY,
-		UIThemeScript.TOAST_COLOR if kind == RESULT_WIN else UIThemeScript.ERROR)
-	title.name = "ResultTitle"
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(title)
-
-	if kind == RESULT_WIN:
-		var scroll := PixelScrollScript.new()
-		scroll.name = "ResultScroll"
-		box.add_child(scroll)
-		var rewards := PixelVBoxScript.new()
-		rewards.name = "ResultRewards"
-		rewards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		rewards.gap = ComponentThemeScript.SPACE_SM
-		scroll.add_child(rewards)
-		_build_victory_widgets(rewards)
-		_fit_result_layout(panel, scroll, rewards)
-	else:
-		var hint := UIFactoryScript.label(
-			String(_result_data.get(&"return_hint", "战斗结束 · 返回战场…")), ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN)
-		hint.name = "ReturnHint"
-		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		box.add_child(hint)
-		_fit_result_layout(panel)
+		%ReturnHint.text = String(_result_data.get(&"return_hint", "战斗结束 · 返回战场…"))
+	_result_root.show()
+	_fit_result_layout()
 
 
-## 结果卡宽度随视口变化；奖励列表按内容取高，并将上限限制在视口内。
-func _fit_result_layout(panel: Control, scroll: ScrollContainer = null, rewards: Control = null) -> void:
-	var fit := func():
-		if not is_instance_valid(panel) or not panel.is_inside_tree():
-			return
-		var viewport := get_viewport().get_visible_rect().size
-		var width := minf(ComponentThemeScript.SPACE_LG * 22.0, viewport.x - ComponentThemeScript.SPACE_LG * 4.0)
-		panel.custom_minimum_size.x = maxf(width, 0.0)
-		if scroll != null:
-			var available := maxf(ComponentThemeScript.SPACE_LG * 3.0, viewport.y - ComponentThemeScript.SPACE_LG * 10.0)
-			scroll.custom_minimum_size = Vector2(maxf(width - ComponentThemeScript.CARD_MARGIN * 4.0, 0.0), minf(maxf(rewards.get_combined_minimum_size().y, ComponentThemeScript.SPACE_LG * 3.0), available))
-	fit.call_deferred()
-	get_viewport().size_changed.connect(fit)
-	if rewards != null:
-		rewards.minimum_size_changed.connect(fit)
-	panel.tree_exiting.connect(func():
-		if get_viewport().size_changed.is_connected(fit):
-			get_viewport().size_changed.disconnect(fit)
-	)
+## 结果卡随视口缩放，长奖励列表在卡片内滚动。
+func _fit_result_layout() -> void:
+	if not _result_root.visible:
+		return
+	var space := ComponentThemeScript.SPACE_LG
+	var width := clampf(size.x - space * 4.0, 0.0, space * 22.0)
+	%ResultPanel.custom_minimum_size.x = width
+	var available := maxf(space * 3.0, size.y - space * 10.0)
+	%ResultScroll.custom_minimum_size = Vector2(
+		maxf(width - ComponentThemeScript.CARD_MARGIN * 4.0, 0.0),
+		clampf(%ResultRewards.get_combined_minimum_size().y, space * 3.0, available))
 
 
-func _build_victory_widgets(box: VBoxContainer) -> void:
-	# 掉落空则整节省略（标题+列表都不渲染，不显示「（无）」占位）。
-	_loot_entries = _normalized_loot()
-	if not _loot_entries.is_empty():
-		var loot_title := UIFactoryScript.label("战利品", ComponentThemeScript.FONT_BODY, UIThemeScript.ACCENT)
-		box.add_child(loot_title)
-		var loot_list := PixelVBoxScript.new()
-		loot_list.gap = ComponentThemeScript.SPACE_XS
-		loot_list.name = "LootList"
-		box.add_child(loot_list)
-		for index in range(_loot_entries.size()):
-			var row = PixelPanelScene.instantiate()
-			row.name = "Loot%d" % index
-			row.visible = false
-			row.modulate.a = 0.0
-			row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			loot_list.add_child(row)
-			var label := UIFactoryScript.label(_loot_text(_loot_entries[index]), ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN)
-			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			row.get_content_slot().add_child(label)
-			_loot_rows.append(row)
-			_loot_sent.append(false)
-
-	var stats := PixelHBoxScript.new()
-	stats.alignment = BoxContainer.ALIGNMENT_CENTER
-	stats.gap = ComponentThemeScript.SPACE_LG
-	box.add_child(stats)
-	_exp_value = _add_reward_counter(stats, "EXP", "ExpValue")
-	_gold_value = _add_reward_counter(stats, "金币", "GoldValue")
+func _build_victory_widgets() -> void:
 	_exp_value.text = "0"
 	_gold_value.text = "0"
+	%ChapterName.text = String(_result_data.get(&"chapter_title", ""))
+	_loot_entries = _normalized_loot()
+	%LootTitle.visible = not _loot_entries.is_empty()
+	%LootList.visible = %LootTitle.visible
+	for index in range(_loot_entries.size()):
+		var row := _add_reward_row(%LootList, "Loot%d" % index, _loot_text(_loot_entries[index]))
+		row.hide()
+		row.modulate.a = 0.0
+		_loot_rows.append(row)
+		_loot_sent.append(false)
 
-	# 成长分节：level_ups 非空才渲染（真实 receipt 差分，非 campaign 为空数组
-	# 不虚构）；行静态可见（不走掉落逐行 reveal 时间轴），文案复用
-	# CampaignFormat.level_up_lines 与 Hub 收据一致。
+	# 成长差分来自真实收据，和 Hub 使用同一文案。
 	var growth_lines := CampaignFormatScript.level_up_lines(_result_data.get(&"level_ups", []))
-	if not growth_lines.is_empty():
-		var growth_title := UIFactoryScript.label("成长", ComponentThemeScript.FONT_BODY, UIThemeScript.ACCENT)
-		growth_title.name = "GrowthTitle"
-		box.add_child(growth_title)
-		var growth_list := PixelVBoxScript.new()
-		growth_list.gap = ComponentThemeScript.SPACE_XS
-		growth_list.name = "GrowthList"
-		box.add_child(growth_list)
-		for index in range(growth_lines.size()):
-			var grow_row = PixelPanelScene.instantiate()
-			grow_row.name = "LevelUp_%d" % index
-			grow_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			growth_list.add_child(grow_row)
-			var grow_label := UIFactoryScript.label(String(growth_lines[index]), ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN)
-			grow_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			grow_row.get_content_slot().add_child(grow_label)
-
-	_chapter_card = PixelPanelScene.instantiate()
-	_chapter_card.name = "ChapterCard"
-	_chapter_card.visible = false
-	box.add_child(_chapter_card)
-	var chapter_box := PixelVBoxScript.new()
-	chapter_box.gap = ComponentThemeScript.SPACE_XS
-	(_chapter_card.call("get_content_slot") as Container).add_child(chapter_box)
-	var chapter_title := UIFactoryScript.label("章节完成", ComponentThemeScript.FONT_TITLE, UIThemeScript.TOAST_COLOR)
-	chapter_title.name = "ChapterTitle"
-	chapter_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	chapter_box.add_child(chapter_title)
-	var chapter_name := UIFactoryScript.label(
-		String(_result_data.get(&"chapter_title", "")), ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN)
-	chapter_name.name = "ChapterName"
-	chapter_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	chapter_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	chapter_box.add_child(chapter_name)
+	%GrowthTitle.visible = not growth_lines.is_empty()
+	%GrowthList.visible = %GrowthTitle.visible
+	for index in range(growth_lines.size()):
+		_add_reward_row(%GrowthList, "LevelUp_%d" % index, String(growth_lines[index]))
 
 
-func _add_reward_counter(parent: HBoxContainer, caption: String, value_name: String) -> Label:
-	var pair := PixelHBoxScript.new()
-	pair.gap = ComponentThemeScript.SPACE_SM
-	parent.add_child(pair)
-	var caption_label := UIFactoryScript.label(caption, ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN)
-	pair.add_child(caption_label)
-	var value := UIFactoryScript.label("", ComponentThemeScript.FONT_TITLE, UIThemeScript.TOAST_COLOR)
-	value.name = value_name
-	value.custom_minimum_size = Vector2(ComponentThemeScript.SPACE_LG * 3.0, 0)
-	pair.add_child(value)
-	return value
+func _add_reward_row(parent: Container, row_name: String, text: String) -> PanelContainer:
+	var row := PixelPanelScene.instantiate() as PixelPanel
+	row.name = row_name
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(row)
+	var label := UIFactoryScript.label(text, ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.get_content_slot().add_child(label)
+	return row
 
 
 func _play_victory(run_id: int) -> void:

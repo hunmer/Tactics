@@ -33,7 +33,7 @@ const Tokens = preload("res://ui/theme/component_theme.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const PixelTabsScript = preload("res://ui/components/pixel_tabs.gd")
-const PixelCheckButtonScript = preload("res://ui/components/pixel_check_button.gd")
+const SettingsTab = preload("res://scripts/battle/battle_settings_tab.gd")
 const SRPG_TAB_ICONS := {
 	"swords": "icon_swords.png", "info": "icon_scroll.png", "gears": "icon_vortex.png",
 	"settings": "icon_settings.png", "file_terminal": "icon_mail.png", "arrow_counterclockwise": "icon_hourglass.png",
@@ -147,23 +147,8 @@ func build(end_turn_cb: Callable, toggle_hosting_cb: Callable, open_pref_cb: Cal
 	host_tab.add_child(_label("托管自动代打本场战斗；偏好按单位配置目标与策略。", true, TEXT_DIM))
 
 	var settings_tab := _add_tab(tabs, "设置", "settings")
-	var settings := _card(settings_tab, "交战镜头", "BattleSettingsCard")
-	immersive_toggle = PixelCheckButtonScript.new()
-	immersive_toggle.name = "ImmersivePresentationToggle"
-	immersive_toggle.text = "沉浸式演出"
-	immersive_toggle.button_pressed = Settings.battle_immersive_presentation
-	immersive_toggle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	immersive_toggle.tooltip_text = "关闭会在当前完整动作结束后恢复战术镜头。"
-	if _ui.srpg_ui:
-		immersive_toggle.custom_minimum_size.y = Tokens.SRPG_PLAQUE_HEIGHT
-		for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled", &"focus"]:
-			immersive_toggle.add_theme_stylebox_override(state, immersive_toggle.theme.get_stylebox(state, Tokens.SRPG_PICKER_ROW))
-		for color: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_focus_color", &"font_disabled_color"]:
-			immersive_toggle.add_theme_color_override(color, immersive_toggle.theme.get_color(color, Tokens.SRPG_PICKER_ROW))
-	settings.add_child(immersive_toggle)
-	if immersive_toggled_cb.is_valid():
-		immersive_toggle.toggled.connect(immersive_toggled_cb)
-	settings.add_child(_label("开启后，攻击与技能使用近平视交战镜头；反击、多段与范围目标完整演出后恢复原视角。", true, TEXT_DIM))
+	immersive_toggle = SettingsTab.populate(settings_tab, Settings.battle_immersive_presentation,
+		immersive_toggled_cb, _ui.srpg_ui)
 
 	var log_tab := _add_tab(tabs, "日志", "file_terminal")
 	var toolbar := Widgets.Row.new()

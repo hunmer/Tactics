@@ -1,4 +1,5 @@
 ## srpg_minimap.gd — 长按预览战场缩略图；地形格与单位点由注入 model 驱动
+@tool
 class_name SrpgMinimap
 extends Control
 
@@ -24,6 +25,8 @@ func _init() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_pointer = event.position
