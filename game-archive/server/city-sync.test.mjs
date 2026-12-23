@@ -4,6 +4,7 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promi
 import { join } from "node:path"
 import { tmpdir } from "node:os"
 import { syncCity } from "./city-sync.mjs"
+import { ensureModelImports } from "./godot-preview.mjs"
 
 test("河市单栋同步仅修改指定建筑，拒绝非法参数，导入失败恢复原文件", async t => {
   const gameRoot = await mkdtemp(join(tmpdir(), "city-test-"))
@@ -32,4 +33,10 @@ test("河市单栋同步仅修改指定建筑，拒绝非法参数，导入失�
   const bytes = await readFile(model)
   assert.equal(bytes.toString("ascii", 0, 4), "glTF")
   assert.ok(bytes.includes(Buffer.from('"width":' + building.width)))
+  // 命中缓存时不应启动 Godot。保留 .import、删除本机缓存，模拟新检出的工作区。
+  await ensureModelImports(gameRoot, options.godotBin, [model])
+  await rm(join(gameRoot, ".godot"), { recursive: true })
+  await assert.rejects(ensureModelImports(gameRoot, options.godotBin, [model]), { code: "ENOENT" })
+  await ensureModelImports(gameRoot, process.env.GODOT_BIN, [model])
+  await ensureModelImports(gameRoot, options.godotBin, [model])
 })

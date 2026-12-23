@@ -1,13 +1,12 @@
 import express from "express"
 import { execFile } from "node:child_process"
-import { createHash } from "node:crypto"
-import { access, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { isDeepStrictEqual, promisify } from "node:util"
 import { FIXED_PROJECT_ID, GAME_ROOT } from "../game-paths.mjs"
-import { resolveGodotBinary } from "./godot-preview.mjs"
+import { ensureModelImports } from "./godot-preview.mjs"
 
 const run = promisify(execFile)
 const plugins = fileURLToPath(new URL("../game_data/plugins", import.meta.url))
@@ -31,20 +30,6 @@ function validEdit(original, edit) {
   })
 }
 
-async function importModel(root, godotBin, model, bytes) {
-  await run(resolveGodotBinary(godotBin), ["--headless", "--path", root, "--import"],
-    { windowsHide: true, timeout: 300000, maxBuffer: 16 << 20 })
-  // Godot 单项导入失败也可能返回 0，核对源文件摘要和场景。
-  const meta = await readFile(model + ".import", "utf8")
-  const scene = meta.match(/^path="res:\/\/(\.godot\/imported\/model\.glb-\w+\.scn)"/m)?.[1]
-  if (!scene) throw new Error("未生成模型场景")
-  await access(join(root, scene))
-  const digest = await readFile(join(root, scene.replace(/\.scn$/, ".md5")), "utf8")
-  if (!digest.includes('source_md5="' + createHash("md5").update(bytes).digest("hex") + '"')) {
-    throw new Error("模型导入缓存未更新")
-  }
-}
-
 export async function syncCity({ kind, building }, { gameRoot, godotBin, recipeFile = recipePath }) {
   const before = await readFile(recipeFile, "utf8")
   const recipe = JSON.parse(before)
@@ -66,7 +51,7 @@ export async function syncCity({ kind, building }, { gameRoot, godotBin, recipeF
     try {
       await writeFile(model, bytes)
       step = "Godot 导入"
-      await importModel(gameRoot, godotBin, model, bytes)
+      await ensureModelImports(gameRoot, godotBin, [model])
       step = "保存配方"
       await writeFile(recipeFile, after)
     } catch (error) {

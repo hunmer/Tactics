@@ -105,7 +105,11 @@ func _run() -> void:
 	check(camera.projection == Camera3D.PROJECTION_PERSPECTIVE, "进入透视")
 	var seen := {}
 	var dump := {}
-	for stop in stops:
+	var pending := stops.duplicate()
+	# 固定停靠点只能覆盖素材种类。再依次移到未巡检实例，验证流式加载后的实际替换。
+	var remaining: Array = doc.buildings.duplicate()
+	while not pending.is_empty():
+		var stop: Vector2i = pending.pop_front()
 		await _settle(r, stop)
 		check(not r._building_visuals.is_empty(), "%s 附近有建筑" % stop)
 		var missing := r._building_visuals.filter(func(e): return not models.instances.has(e.instance_id)) \
@@ -134,6 +138,15 @@ func _run() -> void:
 		for i in 20:
 			models.advance(0.016, camera, [] as Array[Sprite3D], r.atmosphere)
 		print("CITY %s models=%d advance=%.2f ms" % [stop, models.instances.size(), (Time.get_ticks_usec() - began) / 20000.0])
+		if pending.is_empty() and stops.size() == STOPS.size():
+			while not remaining.is_empty():
+				var next: Dictionary = remaining.pop_back()
+				if not dump.has(next.instance_id):
+					pending.append(Vector2i(next.x, next.y))
+					break
+	if stops.size() == STOPS.size():
+		check(dump.size() == mapping.size(), "实际替换 %d/%d" % [dump.size(), mapping.size()])
+		print("CITY GLB %d/%d" % [dump.size(), mapping.size()])
 	# 单栋淡化只换自己的材质，恢复后归还共用材质。
 	var ids: Array = models._views.keys()
 	var view = models._views[ids[0]][0]
