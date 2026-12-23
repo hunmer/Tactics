@@ -1,6 +1,6 @@
 ## ui_gallery/ui_gallery_battle_page.gd — 画廊战棋页（从 ui_component_gallery.gd 拆出）
 ##
-## 职责：第 12 页「战棋」——story/10_ui_ux.md 布局还原：顶部 HUD / 行动菜单 / 技能面板 /
+## 职责：第 9 页「战棋」——story/10_ui_ux.md 布局还原：顶部 HUD / 行动菜单 / 技能面板 /
 ## 战斗预测 / 单位详情 / 战前整备 / 胜负结算 / 设置 / 背包容器。story 专属色板以
 ## UITheme 常量近似，不引入新颜色。骨架 PixelMargin→PixelVBox→PixelHBox，
 ## 溢出滚动由 add_pixel_tab 统一的「战棋Scroll」外壳承担，页内不再套第二层滚动容器。

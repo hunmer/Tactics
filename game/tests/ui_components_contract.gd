@@ -57,7 +57,7 @@ const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
 const BattleTutorialScript = preload("res://scripts/battle/battle_tutorial.gd")
 
 ## 画廊页签标题的期望值（与脚本内 DEMO_TAB_TITLES 保持一致，改名时必须同步）。
-const EXPECTED_TAB_TITLES: Array[String] = ["按钮", "卡片", "输入", "数值", "媒体", "菜单", "布局", "鼠标", "边框", "名牌", "头像", "战棋"]
+const EXPECTED_TAB_TITLES: Array[String] = ["按钮", "卡片", "输入", "数值", "媒体", "菜单", "布局", "鼠标", "战棋"]
 
 var _failures: Array[String] = []
 var _checks: int = 0
@@ -1259,7 +1259,7 @@ func _test_gallery() -> void:
 	)
 
 	# 战棋页：story/10_ui_ux.md 布局还原——HUD / 菜单 / 技能 / 预测 / 详情 / 整备 / 胜负 / 设置。
-	tabs.current_tab = 11
+	tabs.current_tab = EXPECTED_TAB_TITLES.find("战棋")
 	await process_frame
 	await process_frame
 	var battle_scroll: ScrollContainer = tabs.get_node("战棋Scroll") as ScrollContainer
@@ -1395,7 +1395,7 @@ func _test_gallery() -> void:
 			layout_center.size.y >= 64.0 and layout_center_child.size.x > 0.0,
 			"居中容器在 %dx%d 有有效尺寸" % [target.x, target.y]
 		)
-		tabs.current_tab = 11
+		tabs.current_tab = EXPECTED_TAB_TITLES.find("战棋")
 		await process_frame
 		await process_frame
 		_expect(

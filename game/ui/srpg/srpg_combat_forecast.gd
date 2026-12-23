@@ -142,6 +142,8 @@ func _rebuild_skills(box: PixelVBox, unit: Dictionary, attacker: bool) -> void:
 		var skill_id := str(skill.get("id", ""))
 		var icon: Variant = skill.get("icon_texture", skill.get("icon", ""))
 		var slot := Ui.button(str(skill.get("name", "未命名战技")), icon, ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
+		slot.clip_text = true
+		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		slot.name = "ForecastSkill_%s_%s" % [side, skill_id]
 		var usable := bool(skill.get("usable", true))
 		var selectable := bool(skill.get("selectable", false))
@@ -154,7 +156,24 @@ func _rebuild_skills(box: PixelVBox, unit: Dictionary, attacker: bool) -> void:
 			slot.pressed.connect(func() -> void:
 				action_requested.emit("battle.select_skill", {"screen_id": "battle", "unit_id": str(unit.get("id", "")), "skill_id": skill_id})
 			)
-		list.add_child(slot)
+		var row := Ui.hbox(ComponentThemeScript.SPACE_XS)
+		list.add_child(row)
+		row.add_child(slot)
+		var cost := "MP %d" % int(skill.get("mp_cost", 0))
+		var detail := Ui.label(cost, ComponentThemeScript.SRPG_GOLD)
+		detail.name = "SkillCost"
+		detail.custom_minimum_size.x = 80
+		detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if not usable:
+			var remaining := int(skill.get("cooldown_left", 0))
+			var reason := "冷却 %d" % remaining if remaining > 0 else disabled_reason.get_slice("（", 0)
+			detail.text = cost + "\n" + (reason if not reason.is_empty() else "不可用")
+			detail.theme_type_variation = ComponentThemeScript.SRPG_CAPTION
+			detail.add_theme_color_override("font_color", Color("f1a48b"))
+			detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		detail.tooltip_text = slot.tooltip_text
+		detail.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.add_child(detail)
 
 
 func _rebuild_center(attacker: Dictionary, defender: Dictionary, left_color: Color, right_color: Color) -> void:

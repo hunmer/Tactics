@@ -235,6 +235,9 @@ func _run() -> void:
 		ui.show_hovered_unit(enemy)
 		await _settle()
 		_expect_hud_corners(ui, viewport, enemy.name)
+		_expect(ui.srpg_hud.get_node("%SelectedName").text == player.name, "悬停敌人时保留选中单位名称")
+		_expect(ui.srpg_hud.get_node("%HoverHp").value == enemy.hp
+			and ui.srpg_hud.get_node("%HoverMp").value == enemy.mp, "悬停卡显示目标生命和魔力")
 		ui.show_hovered_unit({})
 		ui.toggle_sidebar()
 		await _settle()
@@ -301,6 +304,7 @@ func _run() -> void:
 		_expect(_text(ui.preview_container).contains("剩余 0/"), "详情显示耗尽物品")
 		ui.close_unit_detail()
 		await _settle()
+		ui.result_presentation.show()
 		ui.result_presentation.play_result(&"win", {loot = long_loot, exp = 90, gold = 30})
 		ui.result_presentation.skip()
 		await _settle()
@@ -310,6 +314,8 @@ func _run() -> void:
 			_expect(rect.position.x >= 0 and rect.position.y >= 0 and rect.end.x <= viewport.x + 1 and rect.end.y <= viewport.y + 1, "长奖励结算卡越界 %s：%s" % [viewport, rect])
 		var result_scroll: ScrollContainer = ui.result_presentation.find_child("ResultScroll", true, false)
 		_expect(result_scroll != null and result_scroll.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "长奖励列表必须只纵向滚动")
+		# 结算面板会保留到场景退出，不能覆盖下一档视口的战场点击测试。
+		ui.result_presentation.hide()
 	ui.queue_free()
 	turn.queue_free()
 	await process_frame
@@ -347,6 +353,10 @@ func _expect_hud_corners(ui: Node, viewport: Vector2i, hovered_name: String) -> 
 	var hud: Control = ui.srpg_hud
 	var map := hud.get_node("BattleMinimap") as Control
 	var turn_bar := hud.get_node("BattleTurnOrderBar") as Control
+	var order := turn_bar.get_node("BattleTurnOrder") as Control
+	_expect(order.get_rect().get_center().is_equal_approx(turn_bar.size * 0.5)
+		and order.position.y >= 20 and order.size.y >= 88,
+		"行动列表垂直居中并为金边和选中头像留足空间 %s" % viewport)
 	var buttons := hud.find_child("BattleTurnButtons", true, false) as VBoxContainer
 	var card := hud.get_node("BattleHoverUnit") as Control
 	var name_label := card.find_child("HoverUnitName", true, false) as Label

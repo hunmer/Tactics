@@ -16,7 +16,7 @@
 | 冒险 UI | `scripts/scenes/campaign_*.gd` | 9 屏 | save_select/hub/levels/shop/equipment/main/modal + campaign_format（共享取值/格式化，纯静态）；小镇 Hub 为 `scripts/scenes/campaign_town.gd` + `scripts/scenes/town_*.gd`（居民/条件气泡对话）；世界地图旅行 `world_map.gd`/`world_map_travel.gd`（WorldMap.tscn） |
 | Studio 客户端 | `scripts/studio/` | 15 .gd | studio_client（REST 下载）/studio_installer（同步安装）/studio_package/manifest/release_assets/seed_content_resolver(+pack)/local_sync/blob_cache/archive_paths/studio_dialogue/studio_unit_visual + live 回路（studio_live_diff 有效变化识别/studio_live_watcher 清单代次/battle_hot_reload 空闲确认换场）+ pixel_effect_library（内置特效库独立读取） |
 | 内容 SDK | `addons/game_content_sdk/` | 14 .gd | 自研通用内容分发 SDK（零业务依赖）：content_sdk 门面/manifest v2 协议/downloader/store/transport/http_client/zip_package/installer/blob_cache/local_source/manifest_watcher（代次监听）/signature_verifier（RSA 纯 GDScript）；本地读取见 `docs/content_sdk_acceptance.md` |
-| 场景脚本 | `scripts/scenes/` | 35 .gd | battle + campaign 9 屏 + campaign_town/town_* + world_map(+_travel) 世界地图 + building_sample 参数化建筑样板间 + title/game_entry（Game.tscn 战旗会话路由）/home_entry（入场页）/studio_projects(+_view)（工作室项目）/character_compendium（角色图鉴）/dialogue_demo/skill_list/immersive_stage_preview/story_flow_preview/isometric_3d_test/lighting_test/scene_args/game_session/startup_config |
+| 场景脚本 | `scripts/scenes/` | 30 .gd | battle + campaign 9 屏 + campaign_town/town_* + world_map(+_travel) 世界地图 + building_sample 参数化建筑样板间 + title/game_entry（Game.tscn 战旗会话路由）/studio_projects(+_view)（工作室项目）/skill_list/immersive_stage_preview/story_flow_preview/scene_args/game_session/startup_config |
 | UI 库 | `ui/` | 27 组件 + srpg/ + theme/ | Pixel* 组件；`ui/srpg/` SRPG 子库 27 .gd（views/ 并入，story_captions_overlay 复用其对话视图；+wardrobe_dialog 衣橱换装预览）；`ui/theme/component_theme.gd` token 唯一实现 |
 | 骑乘/换装 | `scripts/characters/` | 4 .gd | FreeCharacterSheet/character_animator + **riding_frames 骑乘帧表**（与工坊共用 128px 坐标，每方向三行=坐骑/前景/远腿遮罩，`data/riding_frames.json`）+ **outfit_frames 换装图层合成**（外观键只用于渲染，`data/outfit_frames.json`；18 职业 338 帧）；导入工具 `tools/import_riding*.py`/`import_outfits.py`/`import_workshop_outfits.py`/`job_outfits.py` |
 | 资产服务 | `scripts/assets/` | 5 .gd | user_asset_service（HTTP 源 blob 导入 + sha 去重）/user_asset_visual_adapter + 内置建筑素材 |
@@ -70,7 +70,6 @@ project.godot 主场景 Campaign.tscn
   ├─ config/startup.cfg 可重定向（F5 直跳最近场景，startup_config.gd 消费）
   ├─ Game.tscn（game_entry.gd）：战旗会话路由——固定战场列表/继续/重置，
   │   战斗入口由 GameSession 准备参数（开发入口）
-  ├─ HomeEntry.tscn（home_entry.gd）：入场页（全屏奇幻背景 + 纵向菜单，不叠标题文字）
   ├─ StudioProjects.tscn：工作室项目（下载/本地同步/离线安装/战斗转场）
   └─ Title.tscn：标题（背景/音乐经 seed_content_resolver 解析）
 ```

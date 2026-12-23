@@ -5,28 +5,24 @@ extends SrpgButton
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
-const HP_HEIGHT := ComponentThemeScript.SPACE_SM
-const HP_INSET := ComponentThemeScript.SPACE_SM
-const ART_INSET := ComponentThemeScript.SPACE_XS
-const ART_BOTTOM := HP_HEIGHT + HP_INSET + ART_INSET
+const INSET := ComponentThemeScript.SPACE_XS
+const ARROW_SPACE := 20
 
 var unit_id: String = ""
+var _ring: SrpgArtwork
 var _portrait: TextureRect
 var _marker: Polygon2D
-var _hp: SrpgProgressBar
+var _status: SrpgPortraitStatus
 
 
 func _init() -> void:
 	skin = ComponentThemeScript.SRPG_ICON_BUTTON
 	text = ""
 	tooltip_text = "选择单位"
-	_portrait = Ui.portrait("", false)
-	_portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_portrait.offset_left = ART_INSET
-	_portrait.offset_top = 18
-	_portrait.offset_right = -ART_INSET
-	_portrait.offset_bottom = -(ART_BOTTOM + ART_INSET)
-	add_child(_portrait)
+	_ring = Ui.node_portrait("", "ring_04.png", Color.WHITE, 0)
+	_portrait = _ring.get_node("Portrait")
+	_status = _ring.get_node("Status")
+	add_child(_ring)
 	_marker = Polygon2D.new()
 	_marker.name = "SelectionArrow"
 	_marker.color = Color(1.0, 0.82, 0.2)
@@ -36,14 +32,19 @@ func _init() -> void:
 	])
 	_marker.hide()
 	add_child(_marker)
-	resized.connect(func() -> void: _marker.position = Vector2(roundf(size.x * 0.5), 4))
-	_hp = Ui.progress(0.0, 1.0, ComponentThemeScript.SRPG_HP_BAR, HP_HEIGHT)
-	_hp.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_hp.offset_left = HP_INSET
-	_hp.offset_right = -HP_INSET
-	_hp.offset_top = -(HP_INSET + HP_HEIGHT)
-	_hp.offset_bottom = -HP_INSET
-	add_child(_hp)
+	resized.connect(_layout_avatar)
+
+
+func _ready() -> void:
+	super._ready()
+	_layout_avatar()
+
+
+func _layout_avatar() -> void:
+	_marker.position = Vector2(size.x * 0.5, 4)
+	var diameter := maxf(0, minf(size.x - INSET * 2, size.y - ARROW_SPACE - INSET))
+	_ring.size = Vector2.ONE * diameter
+	_ring.position = Vector2((size.x - diameter) * 0.5, ARROW_SPACE)
 
 
 func set_unit(unit: Dictionary, active: bool = false) -> void:
@@ -52,13 +53,18 @@ func set_unit(unit: Dictionary, active: bool = false) -> void:
 	_portrait.texture = Assets.portrait(portrait_value, false)
 	_portrait.flip_h = Assets.should_flip(portrait_value, "left")
 	var diameter := ComponentThemeScript.SRPG_RING_HEAD_ACTIVE if active else ComponentThemeScript.SRPG_RING_HEAD
-	custom_minimum_size = Vector2(diameter, diameter + ART_BOTTOM + ART_INSET)
+	custom_minimum_size = Vector2(diameter, diameter + ARROW_SPACE + INSET)
 	var team := str(unit.get("team", "ally"))
 	_marker.visible = active
+	var acted := bool(unit.get("acted", false))
+	_portrait.self_modulate = Color("909090") if acted else Color.WHITE
 	var fallback := UIThemeScript.SRPG_BLOOD_RED if team == "enemy" else UIThemeScript.SRPG_LEY_BLUE
 	var color: Color = unit.get("hp_color", fallback)
-	_hp.add_theme_stylebox_override("fill", UIThemeScript.flat_style(color, Color.TRANSPARENT, 0, 2, 0.0))
-	_hp.max_value = maxf(1.0, float(unit.get("max_hp", 1)))
-	_hp.value = clampf(float(unit.get("hp", 0)), 0.0, _hp.max_value)
-	disabled = unit_id.is_empty() or float(unit.get("hp", 0)) <= 0.0
-	tooltip_text = "%s · HP %d/%d" % [str(unit.get("name", "未命名单位")), int(_hp.value), int(_hp.max_value)]
+	var maximum := maxf(1.0, float(unit.get("max_hp", 1)))
+	var hp := clampf(float(unit.get("hp", 0)), 0.0, maximum)
+	_ring.self_modulate = color
+	_status.set_status(color, hp, maximum, active)
+	disabled = unit_id.is_empty() or hp <= 0.0 or unit.get("dead", false)
+	tooltip_text = "%s · HP %d/%d" % [str(unit.get("name", "未命名单位")), int(hp), int(maximum)]
+	if acted:
+		tooltip_text += " · 已行动"

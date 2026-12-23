@@ -1,12 +1,13 @@
 import { randomUUID } from "node:crypto"
-import { readdirSync } from "node:fs"
+import { existsSync, readdirSync } from "node:fs"
 import { deleteMapEnvelope, mapPath, readMapEnvelope, saveMapEnvelope } from "./map-storage.mjs"
-import { dirname, join } from "node:path"
+import { dirname, join, resolve } from "node:path"
 import express from "express"
 import { BattlefieldError, inspectBattlefield } from "../shared/battlefield.mjs"
 import { collectReferencedAssetIds, readLibrary } from "./assets.mjs"
 import { stripRetiredMapMetadata } from "./legacy-map-document.mjs"
 import { compileLevel, listLevelEnvelopes } from "./levels.mjs"
+import { createMapPhotoQueue } from "./map-photo.mjs"
 import { renderMapThumbnail } from "./mapThumbnail.mjs"
 import { revealInFileExplorer } from "./reveal.mjs"
 
@@ -158,6 +159,32 @@ export function registerMapRoutes(app, { mapsRoot, assetsRoot, launchMapPreview,
       }))
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || (a.id < b.id ? -1 : 1))
     response.json({ maps })
+  })
+
+  app.get("/api/v1/projects/:projectId/maps/:mapId/4k.webp", (request, response) => {
+    const { projectId, mapId } = request.params
+    if (!requireProject(request, response) || !authorize.preview(request, response, projectId)) return
+    if (!isUUID(mapId)) return response.sendStatus(404)
+    const file = resolve(mapsRoot, projectId, "maps", mapId, "4k.webp")
+    if (!existsSync(file)) return response.sendStatus(404)
+    response.set("Cache-Control", "private, no-cache").sendFile(file)
+  })
+
+  const mapPhoto = createMapPhotoQueue(mapsRoot, assetsRoot)
+  app.get("/api/v1/projects/:projectId/maps/:mapId/thumbnail", async (request, response) => {
+    const { projectId, mapId } = request.params
+    if (!requireProject(request, response) || !authorize.preview(request, response, projectId)) return
+    if (!isUUID(mapId)) return response.sendStatus(404)
+    const revision = Number(request.query.revision)
+    if (!Number.isSafeInteger(revision) || revision < 1) return response.sendStatus(400)
+    try {
+      const file = await mapPhoto(projectId, mapId, revision)
+      if (!file) return response.sendStatus(404)
+      response.set("Cache-Control", "private, no-cache").sendFile(resolve(file))
+    } catch (error) {
+      console.warn("地图缩略图渲染失败", mapId, error.message)
+      response.sendStatus(503)
+    }
   })
 
   app.post("/api/v1/projects/:projectId/maps", parseMapBody, (request, response) => {

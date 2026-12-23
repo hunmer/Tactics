@@ -503,7 +503,7 @@ func _refresh_srpg() -> void:
 		return
 	if _srpg_screen_id in ["shop", "new_adventure"] and modal_open():
 		return
-	_srpg.call("show_screen", _srpg_screen_id, _build_srpg_model(_srpg_screen_id), _srpg_screen_id in ["prep", "shop"])
+	_srpg.call("show_screen", _srpg_screen_id, _build_srpg_model(_srpg_screen_id), _srpg_screen_id in ["prep", "shop", "settings"])
 
 
 ## 屏 id → 真实模型（全部来自 SrpgCampaignAdapter，不含原型示例值）。
@@ -593,8 +593,6 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 		"title.settings", "title.uikit":
 			_srpg_state.settings_return = "title"
 			show_srpg("settings" if action == "title.settings" else "uikit")
-		"title.characters":
-			get_tree().change_scene_to_file("res://scenes/CharacterCompendium.tscn")
 		"title.quit":
 			_confirm_quit()
 		"map.select", "worldmap.select":
@@ -699,12 +697,14 @@ func _confirm_shop_trade(sess: Node, item_id: String, selling: bool) -> void:
 		var gold := int(shop["gold"])
 		var category := str(entry.get("category", "items"))
 		var verb := str({"repairs": "维修", "forge": "强化"}.get(category, "卖出" if selling else "购买"))
-		var payment := "获得" if selling else "花费"
-		var balance := gold + price if selling else gold - price
-		var modal := open_modal(verb + "确认", "%s %s ×1，%s %d 金币。\n交易后持有 %d 金币。" % [verb, entry["name"], payment, price, balance], [
+		var change := price if selling else -price
+		var subject := str(entry["name"]) + ("" if category in ["repairs", "forge"] else " ×1")
+		var message := "%s\n%s  %+d G\n余额  %d G → %d G" % [subject, verb, change, gold, gold + change]
+		var icon := "icon_swords.png" if category in ["weapons", "repairs", "forge"] else "icon_crystal.png"
+		var modal := open_modal(verb + "确认", message, [
 			{"text": verb, "semantic": 0, "id": "confirm", "focus": true},
 			{"text": "取消", "semantic": 1, "id": "cancel"},
-		])
+		], false, "", "", true, [], "", {"ornate": true, "icon": icon})
 		modal.connect("chosen", _on_shop_trade_chosen.bind(item_id, str(entry["name"]), selling, category))
 		return
 	_refresh_srpg()

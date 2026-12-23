@@ -29,6 +29,8 @@ var _tab_content: PixelVBox
 var _inspector: PixelVBox
 var _back: SrpgButton
 var _launch: SrpgButton
+var _party_mp_bar: ProgressBar
+var _item_detail: PanelContainer
 var _party_mp: Label
 var _content_transition: Tween
 var _inventory_grid: PixelGrid
@@ -53,6 +55,8 @@ func _init() -> void:
 	_tab_content = layout.get_node("%TabContent")
 	_inspector = layout.get_node("%Inspector")
 	_party_mp = layout.get_node("%PartyMp")
+	_party_mp_bar = layout.get_node("%PartyMpBar")
+	_item_detail = layout.get_node("%ItemDetail")
 	var skilltree := layout.get_node("%SkillTreeButton") as Button
 	var shop := layout.get_node("%ShopButton") as Button
 	var roster_frame := layout.get_node("%PrepRoster") as Control
@@ -126,6 +130,8 @@ func _rebuild() -> void:
 		if value is Dictionary and bool(value.get("deployed", false)):
 			current_mp += int(value.get("mp", 0))
 			maximum_mp += int(value.get("max_mp", 0))
+	_party_mp_bar.max_value = maxi(1, maximum_mp)
+	_party_mp_bar.value = current_mp
 	_party_mp.text = "可用 MP %d / %d" % [current_mp, maximum_mp]
 
 
@@ -175,7 +181,7 @@ func _rebuild_roster() -> void:
 		row.offset_right = -8
 		var deployed := bool(unit.get("deployed", false))
 		var tint := UIThemeScript.SRPG_DARK_GOLD if deployed else Color(UIThemeScript.SRPG_PARCHMENT, 0.45)
-		var ring := Ui.icon("ring_04.png", tint, 42)
+		var ring := Ui.icon("ring_04.png", UIThemeScript.SRPG_BONE if selected else tint, 46)
 		ring.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(ring)
 		var head := Ui.unit_preview(unit)
@@ -192,10 +198,11 @@ func _rebuild_roster() -> void:
 		labels.alignment = BoxContainer.ALIGNMENT_CENTER
 		labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(labels)
-		var unit_name := Ui.label("%s Lv.%s" % [str(unit.get("name", "未命名")), str(unit.get("level", "—"))])
+		var unit_name := Ui.label(str(unit.get("name", "未命名")),
+			ComponentThemeScript.SRPG_GOLD if selected else ComponentThemeScript.SRPG_TEXT)
 		unit_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		labels.add_child(unit_name)
-		var profession := Ui.label(str(unit.get("class_name", "—")), ComponentThemeScript.SRPG_GOLD)
+		var profession := Ui.label("Lv.%s · %s" % [unit.get("level", "—"), unit.get("class_name", "—")], ComponentThemeScript.SRPG_CAPTION)
 		profession.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		labels.add_child(profession)
 
@@ -224,6 +231,7 @@ func _select_tab(tab_id: String) -> void:
 func _rebuild_tabs() -> void:
 	Ui.clear_children(_tab_content)
 	_inventory_grid = null
+	_item_detail.hide()
 	var active := str(model.get("active_tab", "units"))
 	for button: SrpgButton in _tabs.get_children():
 		var selected := button.name == active
@@ -243,12 +251,13 @@ func _rebuild_tabs() -> void:
 
 
 func _rebuild_stats(unit: Dictionary) -> void:
-	_tab_content.add_child(Ui.label("基础属性", ComponentThemeScript.SRPG_GOLD))
+	_tab_content.add_child(Ui.label("%s · 角色属性" % unit.get("name", ""), ComponentThemeScript.SRPG_GOLD))
+	_tab_content.add_child(Ui.label("基础值 + 装备加成", ComponentThemeScript.SRPG_CAPTION))
 	var stats: Variant = unit.get("stats", {})
 	if not stats is Dictionary or stats.is_empty():
 		_tab_content.add_child(Ui.placeholder("属性数据未接入"))
 		return
-	_add_stat_grid(_tab_content, stats)
+	_add_stat_grid(_tab_content, stats, unit.get("stat_bonuses", {}))
 	var description := str(unit.get("description", ""))
 	if not description.is_empty():
 		_tab_content.add_child(Ui.label(description, ComponentThemeScript.SRPG_TEXT, true))
@@ -258,8 +267,15 @@ func _rebuild_stats(unit: Dictionary) -> void:
 func _rebuild_inventory(unit: Dictionary) -> void:
 	var items: Variant = model.get("inventory", [])
 	if not items is Array or items.is_empty():
-		_tab_content.add_child(Ui.placeholder("背包数据未接入"))
+		_tab_content.add_child(Ui.placeholder("背包为空"))
 		return
+	_item_detail.show()
+	var heading := _item_detail.get_node("Body/Heading") as Label
+	var description := _item_detail.get_node("Body/Description") as Label
+	heading.text = "共享背包 · %d 种物品" % items.size()
+	heading.tooltip_text = ""
+	description.text = "选择物品查看效果"
+	description.tooltip_text = ""
 	_inventory_grid = Ui.grid(1)
 	_inventory_grid.name = "PrepInventoryGrid"
 	_inventory_grid.h_gap = ComponentThemeScript.SPACE_MD
@@ -268,9 +284,15 @@ func _rebuild_inventory(unit: Dictionary) -> void:
 	for value: Variant in items:
 		if not value is Dictionary:
 			continue
-		_inventory_grid.add_child(_make_inventory_cell(value, unit))
+		var cell := _make_inventory_cell(value, unit)
+		_inventory_grid.add_child(cell)
+		if value.get("id") == model.get("selected_entry_id", ""):
+			cell.skin = ComponentThemeScript.SRPG_ROSTER_SELECTED
+			heading.text = "%s · %s" % [value.get("name", ""), _inventory_caption(value)]
+			heading.tooltip_text = heading.text
+			description.text = str(value.get("description", value.get("desc", "")))
+			description.tooltip_text = description.text
 	_update_inventory_columns()
-	_tab_content.add_child(Ui.label("选择仅发出查询请求；使用由战斗流程确认后落盘。", ComponentThemeScript.SRPG_CAPTION, true))
 
 
 func _update_inventory_columns() -> void:
@@ -286,11 +308,12 @@ func _update_inventory_columns() -> void:
 		_inventory_grid.columns = columns
 
 
-func _make_inventory_cell(entry: Dictionary, unit: Dictionary) -> Control:
+func _make_inventory_cell(entry: Dictionary, unit: Dictionary) -> SrpgButton:
 	var entry_id := str(entry.get("id", ""))
 	var button := Ui.button("", "", ComponentThemeScript.SRPG_PICKER_ROW)
 	button.name = "SelectEntry_%s" % entry_id
 	button.custom_minimum_size = Vector2(INVENTORY_CELL_WIDTH, INVENTORY_CELL_HEIGHT)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.tooltip_text = str(entry.get("description", entry.get("desc", "")))
 	if button.tooltip_text.is_empty():
 		button.tooltip_text = str(entry.get("name", entry_id))
@@ -298,12 +321,14 @@ func _make_inventory_cell(entry: Dictionary, unit: Dictionary) -> Control:
 		emit_action("prep.select_entry", {"unit_id": str(unit.get("id", "")), "entry_id": entry_id}))
 	var margin := PixelMargin.new()
 	margin.set_margin_all(8)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	button.add_child(Ui.full_rect(margin))
 	var line := Ui.hbox(8)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(line)
-	line.add_child(_entry_icon(entry, "icon_potion.png", 40))
+	var art := _entry_icon(entry, "icon_potion.png", 40)
+	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(art)
 	var captions := Ui.vbox(2)
 	captions.alignment = BoxContainer.ALIGNMENT_CENTER
 	captions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -311,21 +336,27 @@ func _make_inventory_cell(entry: Dictionary, unit: Dictionary) -> Control:
 	var name_label := Ui.label(str(entry.get("name", entry_id)))
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	captions.add_child(name_label)
-	captions.add_child(Ui.label(_inventory_caption(entry), ComponentThemeScript.SRPG_CAPTION))
+	var amount := Ui.label(_inventory_caption(entry), ComponentThemeScript.SRPG_CAPTION)
+	amount.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	captions.add_child(amount)
+	var capacity := int(entry.get("max_uses", 0)) * int(entry.get("count", 1))
+	if capacity > 0:
+		var remaining := int(entry.get("total_uses", entry.get("uses", 0)))
+		var bar := Ui.progress(remaining, capacity, ComponentThemeScript.SRPG_EXP_BAR, 6)
+		bar.name = "RemainingUses"
+		captions.add_child(bar)
+		if remaining <= 0:
+			amount.theme_type_variation = ComponentThemeScript.SRPG_RED
 	return button
 
 
 func _inventory_caption(entry: Dictionary) -> String:
-	var parts: Array[String] = []
 	var count := int(entry.get("count", 1))
-	if count > 1:
-		parts.append("持有 ×%d" % count)
-	var max_uses := int(entry.get("max_uses", -1))
-	if max_uses > 0:
-		parts.append("耐久 %d/%d" % [maxi(int(entry.get("uses", 0)), 0), max_uses])
-	if parts.is_empty():
-		parts.append(str(entry.get("type", "物品")))
-	return " · ".join(parts)
+	var capacity := int(entry.get("max_uses", 0)) * count
+	if capacity <= 0:
+		return "持有 ×%d" % count
+	var remaining := int(entry.get("total_uses", entry.get("uses", 0)))
+	return "×%d · %d/%d 次" % [count, remaining, capacity]
 
 
 func _entry_icon(entry: Dictionary, fallback_file: String, extent: int) -> TextureRect:
@@ -377,13 +408,15 @@ func _rebuild_deploy() -> void:
 		_tab_content.add_child(Ui.label(notice, ComponentThemeScript.SRPG_CAPTION, true))
 
 
-func _add_stat_grid(parent: PixelVBox, stats: Dictionary, columns: int = 4) -> void:
+func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary, columns: int = 3) -> void:
 	var grid := Ui.grid(columns)
 	grid.h_gap = 6
 	grid.v_gap = 6
 	parent.add_child(grid)
 	for key: Variant in stats:
-		var cell := Ui.info_card(Color(UIThemeScript.SRPG_PARCHMENT, 0.12), 1, 6)
+		var bonus := int(bonuses.get(key, 0))
+		var edge := Color(UIThemeScript.SRPG_DARK_GOLD, 0.6) if bonus else Color(UIThemeScript.SRPG_PARCHMENT, 0.16)
+		var cell := Ui.info_card(edge, 3 if bonus else 1, 6)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(cell)
 		var values := Ui.hbox(4)
@@ -391,7 +424,12 @@ func _add_stat_grid(parent: PixelVBox, stats: Dictionary, columns: int = 4) -> v
 		var caption := Ui.label(str(STAT_LABELS.get(str(key).to_lower(), key)), ComponentThemeScript.SRPG_CAPTION, true)
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		values.add_child(caption)
-		values.add_child(Ui.label(str(stats[key]), ComponentThemeScript.SRPG_TEXT))
+		if columns == 2:
+			values.add_child(Ui.label(str(int(stats[key]) + bonus), ComponentThemeScript.SRPG_GOLD if bonus else ComponentThemeScript.SRPG_TEXT))
+		else:
+			values.add_child(Ui.label(str(stats[key])))
+			if bonus:
+				values.add_child(Ui.label("%+d" % bonus, ComponentThemeScript.SRPG_GREEN if bonus > 0 else ComponentThemeScript.SRPG_RED))
 
 
 func _rebuild_inspector(unit: Dictionary) -> void:
@@ -441,7 +479,7 @@ func _rebuild_inspector(unit: Dictionary) -> void:
 	_add_meter("MP 法力", unit.get("mp", 0), unit.get("max_mp", 0), ComponentThemeScript.SRPG_MP_BAR)
 	var stats: Variant = unit.get("stats", {})
 	if stats is Dictionary and not stats.is_empty():
-		_add_stat_grid(_inspector, stats, 2)
+		_add_stat_grid(_inspector, stats, unit.get("stat_bonuses", {}), 2)
 	_inspector.add_child(Ui.divider("divider_08.png"))
 	_add_equipment_section(unit)
 	_inspector.add_child(Ui.divider("divider_08.png"))
@@ -513,8 +551,7 @@ func _add_equipment_section(unit: Dictionary) -> void:
 	if not equipment is Dictionary or equipment.is_empty():
 		_inspector.add_child(Ui.placeholder("装备数据未接入"))
 		return
-	var row := Ui.hbox(8)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var row := Ui.grid(2)
 	_inspector.add_child(row)
 	for slot: String in _equipment_slots(equipment):
 		var entry: Variant = equipment.get(slot, {})
@@ -537,11 +574,12 @@ func _equipment_slots(equipment: Dictionary) -> Array[String]:
 
 func _make_slot_stack(slot: String, entry: Dictionary, unit: Dictionary) -> Control:
 	var stack := Ui.vbox(4)
-	stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var slot_label := str(entry.get("slot_label", slot))
 	var button := Ui.button("", "", ComponentThemeScript.SRPG_ICON_BUTTON)
 	button.name = "PrepSlot_%s" % slot
-	button.custom_minimum_size = Vector2(48, 48)
+	button.custom_minimum_size = Vector2(52, 52)
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var equipped_id := str(entry.get("id", ""))
 	var current_name := str(entry.get("name", ""))
 	if current_name.is_empty() or current_name == "（未装备）":
@@ -559,9 +597,13 @@ func _make_slot_stack(slot: String, entry: Dictionary, unit: Dictionary) -> Cont
 	button.add_child(Ui.full_rect(margin))
 	margin.add_child(art)
 	stack.add_child(button)
-	var caption := Ui.label(slot_label, ComponentThemeScript.SRPG_CAPTION)
+	var caption := Ui.label(slot_label, ComponentThemeScript.SRPG_GOLD)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stack.add_child(caption)
+	var item := Ui.label(current_name, ComponentThemeScript.SRPG_MUTED if equipped_id.is_empty() else ComponentThemeScript.SRPG_TEXT)
+	item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	item.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	stack.add_child(item)
 	return stack
 
 
@@ -785,14 +827,23 @@ func _open_equipment_picker(slot: String, unit: Dictionary, opener: Control = nu
 			var entry_slot := str(entry.get("slot", ""))
 			if not entry_slot.is_empty() and entry_slot != slot:
 				continue
-			list.add_child(_make_picker_row(entry, unit_id))
+			list.add_child(_make_picker_row(entry, unit_id, current))
 			shown += 1
 	if shown == 0 and current_id.is_empty():
 		list.add_child(Ui.placeholder("该槽位暂无可选装备"))
 	close.call_deferred("grab_focus")
 
 
-func _make_picker_row(entry: Dictionary, unit_id: String) -> Control:
+func _equipment_changes(current: Dictionary, candidate: Dictionary) -> String:
+	var changes: Array[String] = []
+	for key: String in STAT_LABELS:
+		var diff := int(candidate.get(key, 0)) - int(current.get(key, 0))
+		if diff != 0:
+			changes.append("%s %+d" % [STAT_LABELS[key], diff])
+	return "  ".join(changes)
+
+
+func _make_picker_row(entry: Dictionary, unit_id: String, current: Dictionary) -> Control:
 	var entry_id := str(entry.get("id", ""))
 	var equipped := bool(entry.get("equipped", false))
 	var can_equip := bool(entry.get("can_equip", false))
@@ -818,7 +869,7 @@ func _make_picker_row(entry: Dictionary, unit_id: String) -> Control:
 		emit_action("prep.equip", {"unit_id": unit_id, "entry_id": id, "replace_broken": replace_broken}))
 	var margin := PixelMargin.new()
 	margin.set_margin_all(8)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	button.add_child(Ui.full_rect(margin))
 	var line := Ui.hbox(8)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -832,7 +883,19 @@ func _make_picker_row(entry: Dictionary, unit_id: String) -> Control:
 		button.tooltip_text = "耐久 " + durability + (" · " + note if not note.is_empty() else "")
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	line.add_child(name_label)
+	var body := Ui.vbox(2)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(body)
+	body.add_child(name_label)
+	if not equipped and not replace_broken and entry.has("stats"):
+		var changes := _equipment_changes(current.get("stats", {}), entry["stats"])
+		if not changes.is_empty():
+			var delta := Ui.label(changes, ComponentThemeScript.SRPG_CAPTION, true)
+			delta.name = "EquipmentChanges"
+			body.add_child(delta)
+			button.custom_minimum_size.y = 16 + body.get_combined_minimum_size().y
+			body.minimum_size_changed.connect(func():
+				button.custom_minimum_size.y = maxf(48, 16 + body.get_combined_minimum_size().y))
 	var status := Ui.label(status_text, status_variation)
 	status.custom_minimum_size.x = 68
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

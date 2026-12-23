@@ -800,18 +800,6 @@
    "evidence": "2026-11-19 原字节 SHA-256、20 角色全行有效/空白帧、四向镜像、8fps 循环、单次 preview 回 idle；FREE_CHARACTER_SHEET_CONTRACT_OK checks=1677"
   },
   {
-   "name": "celestial_display",
-   "path": "tests/celestial_display_contract.gd",
-   "group": "world-3d",
-   "tags": [
-    "scene"
-   ],
-   "known_status": "pass",
-   "parallel_safe": true,
-   "fast_flag_safe": true,
-   "evidence": "LightingTest.tscn 日月节点按时刻切换（非画面验收）：正午太阳可见 48×48、进度 0.5→0.35 太阳左移、0.0 月亮可见太阳隐、0.75 双隐；无帧等待/user://。2026-12-13 headless 单跑 exit=0（celestial_display_contract: PASS）；--disable-render-loop --fixed-fps 60 加速跑同过；并行实测过"
-  },
-  {
    "name": "project_content_context",
    "path": "tests/project_content_context_contract.gd",
    "group": "campaign",
@@ -848,18 +836,6 @@
    "parallel_safe": false,
    "fast_flag_safe": false,
    "evidence": "2026-12-15 headless BATTLE_STATUS_COMPAT_CONTRACT_OK checks=33（HOME=/tmp/dsh_godot_home /Applications/Godot.app/Contents/MacOS/Godot --headless --path game --script res://tests/battle_status_compat_contract.gd）；覆盖火伤20遇50%/100%火抗/满抗+免疫灼烧实扣10/0/0与灼烧挂载、沉默仅禁技能（行动标志不锁、物品仍可用）、全员眩晕自动结束回合不软锁、持续扣血击杀末敌移网格并 win 结算、旧存档保留 fireball/heal 技能ID与冷却（补齐计划205/206/207/209缺口）"
-  },
-  {
-   "name": "dialogue_demo",
-   "path": "tests/dialogue_demo_contract.gd",
-   "group": "dialogue",
-   "tags": [
-    "scene"
-   ],
-   "known_status": "pass",
-   "parallel_safe": true,
-   "fast_flag_safe": false,
-   "evidence": "tests/dialogue_demo_contract.gd L52 tscn; L83 frame｜加速不安全（初始保守，待 A/B）：对话场景帧 L52"
   },
   {
    "name": "story_captions",

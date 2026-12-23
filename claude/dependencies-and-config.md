@@ -48,7 +48,6 @@
 | `skills.json` / `items.json` / `equipment.json` / `shop.json` | 技能（8 内置）/物品/装备四槽/商店 |
 | **`outfit_frames.json`** | 换装帧表（2026-12：18 职业 338 帧；外观键只用于渲染） |
 | **`riding_frames.json`** | 骑乘帧表（2026-12-21：与工坊共用 128px 图集坐标，每方向三行=坐骑/前景/远腿遮罩） |
-| `dialogue/` | 对话数据（demo_intro.json，起步） |
 | `battlefields/` | 仅 README——内置 JSON 战场已退役，战场内容走 game-archive/studio 安装链路 |
 
 > **内置 `campaign.json` 已退役**：战役配置由 studio 安装链路注入（campaign_config.gd `set_context`）；未安装战役时 `load_config` 返回「冒险配置缺失」，裸运行引导用户先安装工作台发布的战役（`docs/chapter_registry.md`、`docs/launch_scope.md`）。

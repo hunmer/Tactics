@@ -69,7 +69,7 @@ Godot 编辑器脚本缓存坑：`dbg_restart` 不会重新编译脚本。改代
 game-archive 编辑保存 → **发布 release**（StudioProjects 屏下载/安装）或本地同步 → `load_installed_chapter` 进战斗；开发期可用 live 热重载直连（见 Q26）。战场 JSON 也可放 `user://battlefields/` 由 `--battlefield` 参数 / Game.tscn 列表进入。REST 契约出处 `plans/game-archive-execution-plan.md` §4。
 
 ### Q23：角色立绘从哪来？
-LibTV CLI 生成流水线（`docs/character_portraits.md`）：立绘 PNG 走 game-archive 媒体库 → studio release → `scripts/studio/unit_visual.gd` 在战斗单位上呈现；对话系统（`data/dialogue/` + `battle/studio_dialogue_overlay.gd` + DialogueDemo 场景）消费同一来源。
+LibTV CLI 生成流水线（`docs/character_portraits.md`）：立绘 PNG 走 game-archive 媒体库 → studio release → `scripts/studio/unit_visual.gd` 在战斗单位上呈现；对话系统（`battle/studio_dialogue_overlay.gd` 与 `battle/story_captions_overlay.gd`）消费同一来源。
 
 ### Q24：runner 告警"盘上存在但 manifest 缺少"是怎么回事？
 `tools/run_contracts.py` diff `tests/*_contract.gd` 与 manifest `contracts[]` 名字集合。当前 manifest 126 契约 + 5 探针；旧契约已随子系统删除清理，新契约随 SDK/live/剧情/小镇/环境演出/骑乘大量新增。若出现缺录项 = 不进默认跑也不进 `--changed` 闭包，建议补录 manifest（init-project 只写文档不动 manifest）。

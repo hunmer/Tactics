@@ -3,7 +3,7 @@ extends SrpgView
 
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Palette = preload("res://scripts/ui/ui_theme.gd")
-const VIOLET := Color("ba91ef")
+const GOLD := Color("dfba69")
 
 var _list: PixelVBox
 var _scroll: PixelScroll
@@ -72,9 +72,10 @@ func _add_slot(profile: Dictionary) -> Button:
 	slot.custom_minimum_size.y = 105
 	slot.toggle_mode = true
 	slot.button_group = _group
-	slot.add_theme_stylebox_override("normal", Palette.flat_style(Color("272331"), Color("716451"), 1, 0, 0.0))
-	slot.add_theme_stylebox_override("hover", Palette.flat_style(Color("363041"), VIOLET.darkened(0.3), 1, 0, 0.0))
-	var selected := Palette.flat_style(Color("3c2c49"), VIOLET, 2, 0, 0.0)
+	slot.add_theme_stylebox_override("normal", Palette.flat_style(Color("241d19"), Color("716451"), 1, 0, 0.0))
+	slot.add_theme_stylebox_override("hover", Palette.flat_style(Color("382c22"), GOLD.darkened(0.3), 1, 0, 0.0))
+	var selected := Palette.flat_style(Color("41301e"), GOLD, 2, 0, 0.0)
+	selected.border_width_left = 5
 	slot.add_theme_stylebox_override("pressed", selected)
 	slot.add_theme_stylebox_override("hover_pressed", selected)
 	slot.pressed.connect(select_profile.bind(id))
@@ -89,21 +90,28 @@ func _add_slot(profile: Dictionary) -> Button:
 	)
 	_list.add_child(slot)
 	var margin := PixelMargin.new()
-	margin.set_margin_all(14)
+	margin.set_margin_all(10)
+	margin.margin_left_v = 20
+	margin.margin_right_v = 20
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slot.add_child(Ui.full_rect(margin))
 	var row := Ui.hbox(16)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(row)
-	row.add_child(Ui.icon("icon_flags.png", Palette.SRPG_PARCHMENT, 43))
+	var recent := bool(profile.get("is_recent", false))
+	row.add_child(Ui.icon("icon_crown.png" if recent else "icon_flags.png", GOLD if recent else Palette.SRPG_PARCHMENT, 40))
 	var chapter := str(profile.get("chapter_name", ""))
-	_slot_column(row, "最近游玩" if bool(profile.get("is_recent", false)) else "冒险存档",
+	_slot_column(row, "最近游玩" if recent else "冒险存档",
 		str(profile.get("name", "")), chapter if not chapter.is_empty() else "—")
 	_slot_column(row, "进度", "通关 %s / %s" % [profile.get("completed_count", 0), profile.get("level_count", 0)],
 		"金币 %s" % profile.get("gold", 0))
 	_slot_column(row, "保存于", str(profile.get("saved_at_text", "—")), "")
 	var readable := bool(profile.get("loadable", false))
 	var tag := Ui.label(str(profile.get("difficulty_label", "")) if readable else "无法读取", ComponentThemeScript.SRPG_GOLD)
+	tag.custom_minimum_size.x = 88
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if not readable:
+		tag.theme_type_variation = ComponentThemeScript.SRPG_RED
 	tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(tag)
 	return slot
@@ -111,6 +119,7 @@ func _add_slot(profile: Dictionary) -> Button:
 
 func _slot_column(row: Container, caption: String, value: String, extra: String) -> void:
 	var column := Ui.vbox(2)
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(column)

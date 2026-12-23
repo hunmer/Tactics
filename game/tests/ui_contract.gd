@@ -217,30 +217,18 @@ func _run() -> void:
 	_expect(result_page.get_node("SkipButton") is PixelButtonScript, "跳过演出使用场景预置像素按钮")
 	result_page.free()
 	# 入树前即有可编辑节点，避免布局退回到 _ready 动态创建。
-	var home := preload("res://scenes/HomeEntry.tscn").instantiate()
 	var title := preload("res://scenes/Title.tscn").instantiate()
-	_expect(home.get_node("MenuCenter/MenuList").get_child_count() == 4, "入场菜单预置四个按钮")
 	_expect(title.has_node("Heading") and title.has_node("Footer"), "标题和页脚预置")
-	for page in [home, title]:
-		var bg := page.get_node("Background") as TextureRect
-		_expect(bg != null and bg.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "背景等比居中")
-		root.add_child(page)
-		_expect(bg.texture != null, "菜单背景可解析")
+	var bg := title.get_node("Background") as TextureRect
+	_expect(bg != null and bg.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "背景等比居中")
+	root.add_child(title)
+	_expect(bg.texture != null, "菜单背景可解析")
 	await process_frame
 	await process_frame
-	var menu_list := home.get_node("MenuCenter/MenuList") as VBoxContainer
-	_expect(menu_list.get_global_rect().get_center().distance_to(home.size * Vector2(0.5, 0.6)) < 2.0, "菜单在山谷留白处居中")
-	_expect(menu_list.get_child(0).get_theme_font_size("font_size") == 20, "入场按钮保留场景字号")
-	_expect(title.get_node("Menu/StartButton").get_theme_font_size("font_size") == 24, "标题按钮保留场景字号")
-	for menu_button in [home.get_node("MenuCenter/MenuList/BtnStart"), title.get_node("Menu/StartButton")]:
-		_expect(menu_button is PixelButtonScript and menu_button.has_theme_stylebox_override("focus"), "菜单沿用像素按钮和焦点样式")
-		_expect(not menu_button.hover_sfx_enabled and not menu_button.click_sfx_enabled, "菜单按钮音效由全局处理")
-	home.get_node("MenuCenter/MenuList/BtnSettings").pressed.emit()
-	var toast := home.get_node("Toast") as Label
-	_expect(toast.visible and toast.text.contains("设置"), "设置按钮触发占位提示")
-	await create_timer(home.TOAST_SECONDS + 0.1).timeout
-	_expect(not toast.visible, "提示自动消失")
-	home.free()
+	var menu_button := title.get_node("Menu/StartButton") as Button
+	_expect(menu_button.get_theme_font_size("font_size") == 24, "标题按钮保留场景字号")
+	_expect(menu_button is PixelButtonScript and menu_button.has_theme_stylebox_override("focus"), "菜单沿用像素按钮和焦点样式")
+	_expect(not menu_button.hover_sfx_enabled and not menu_button.click_sfx_enabled, "菜单按钮音效由全局处理")
 	title.free()
 	_check_source("res://scripts/scenes/game_entry.gd",
 		["UIFactoryScript.button("], [])
@@ -250,14 +238,12 @@ func _run() -> void:
 		"res://scripts/scenes/battle.gd",
 		"res://scripts/scenes/title.gd",
 		"res://scripts/scenes/game_entry.gd",
-		"res://scripts/scenes/home_entry.gd",
-		"res://scripts/scenes/dialogue_demo.gd",
+		"res://ui/srpg/views/srpg_dialogue_view.gd",
 		"res://scripts/scenes/ui_component_gallery.gd",
 		"res://scripts/ui_gallery/ui_gallery_widgets.gd",
 		"res://scripts/ui_gallery/ui_gallery_basic_pages.gd",
 		"res://scripts/ui_gallery/ui_gallery_layout_page.gd",
 		"res://scripts/ui_gallery/ui_gallery_cursor_page.gd",
-		"res://scripts/ui_gallery/ui_gallery_frame_pages.gd",
 		"res://scripts/ui_gallery/ui_gallery_battle_page.gd",
 		"res://scripts/battle/battle_ui.gd",
 		"res://scripts/battle/battle_settings_tab.gd",
@@ -267,7 +253,159 @@ func _run() -> void:
 	]:
 		_check_source(path, [], ["Button.new(", "CheckButton.new(", "OptionButton.new("])
 
+	await _check_game_ui_gallery()
 	_finish()
+
+
+func _check_circle_centers(samples: Node) -> void:
+	var count := 0
+	var portraits := 0
+	for card in samples.get_children():
+		var head := card.preview.get_node_or_null("Portrait") as TextureRect
+		if head != null:
+			portraits += 1
+			var ring := card.preview as SrpgArtwork
+			_expect(head.texture != null and ring.texture != null and head.material is ShaderMaterial
+				and head.show_behind_parent, "光环覆盖圆形头像")
+			_expect(head.get_rect().get_center().is_equal_approx(ring.size * 0.5)
+				and head.size.x > 0 and head.size.x < ring.size.x, "头像缩放后与光环同心")
+			_expect(head.self_modulate == Color.WHITE, "光环换色不影响头像")
+		var circle := card.preview as SrpgMagicCircle
+		if circle == null:
+			continue
+		count += 1
+		var center := circle.size * 0.5
+		var expected := circle.position + center
+		var angle := circle.rotation
+		circle.rotation += PI / 2.0
+		var actual := circle.get_transform() * center
+		circle.rotation = angle
+		_expect(actual.is_equal_approx(expected), "%s 旋转后中心应为 %s，实际 %s" % [circle.texture.resource_path.get_file(), expected, actual])
+	_expect(portraits == 3, "三种节点光环头像")
+	_expect(count == 4, "检查四个旋转法阵")
+
+
+func _check_game_ui_gallery() -> void:
+	var gallery := preload("res://scenes/gameuicomponentgallery.tscn").instantiate()
+	var tabs := gallery.get_node("%Tabs") as TabContainer
+	var toggle := gallery.get_node("%DisableSamples") as Button
+	_expect(tabs.get_tab_count() == 8, "游戏 UI 画廊预置八个分类")
+	root.add_child(gallery)
+	for page: String in ["按钮", "面板", "图标", "分隔与装饰", "星盘与法阵", "纸张装饰", "技能与物品", "资源与状态"]:
+		var samples := tabs.get_node(page + "/Samples") as HFlowContainer
+		_expect(samples.get_child_count() > 0, page + "包含实际组件")
+		for card in samples.get_children():
+			var file := (card.get_node("Body/File") as Label).tooltip_text
+			_expect(ResourceLoader.exists(file) or StatusIcons.Resolver.exists(file), "画廊素材存在 " + file)
+	var buttons := tabs.get_node("按钮").find_children("*", "Button", true, false)
+	_expect(not buttons.is_empty(), "画廊包含示例按钮")
+	for disabled in [true, false]:
+		toggle.button_pressed = disabled
+		for button: Button in buttons:
+			_expect(button.disabled == disabled, "画廊按钮禁用状态同步")
+	for index in range(tabs.get_tab_count()):
+		tabs.current_tab = index
+		await process_frame
+		await process_frame
+		var scroll := tabs.get_current_tab_control() as ScrollContainer
+		if scroll.name == "星盘与法阵":
+			_check_circle_centers(scroll.get_node("Samples"))
+		_expect(scroll.size.y > 0 and scroll.get_child(0).size.x <= scroll.size.x, "画廊分类宽度适配 " + scroll.name)
+	tabs.current_tab = 0
+	await process_frame
+	await process_frame
+	for sample in tabs.get_node("按钮/Samples").get_children():
+		var control: SrpgButton = sample.preview
+		if control.skin == ComponentTheme.SRPG_ICON_BUTTON:
+			_expect(control.icon != null and control.icon_alignment == HORIZONTAL_ALIGNMENT_CENTER
+				and control.vertical_icon_alignment == VERTICAL_ALIGNMENT_CENTER, "纯图标按钮双轴居中")
+		var layer := control.get_node("ButtonPaper") as Control
+		var paper := layer.get_node("Surface") as Polygon2D
+		_expect(paper != null and paper.visible and layer.show_behind_parent
+			and layer.mouse_filter == Control.MOUSE_FILTER_IGNORE
+			and paper.texture == ComponentTheme.KRAFT_PAPER, "按钮底纹 " + control.skin)
+		if paper != null:
+			_expect(paper.uv == paper.polygon and Geometry2D.triangulate_polygon(paper.polygon).size() > 0,
+				"按钮底纹轮廓可绘制 " + control.skin)
+	tabs.current_tab = tabs.get_node("纸张装饰").get_index()
+	var button: SrpgButton = tabs.get_node("按钮/Samples").get_child(0).preview
+	var frame: SrpgFrame = tabs.get_node("面板/Samples").get_child(0).preview
+	var icon: SrpgArtwork = tabs.get_node("图标/Samples").get_child(0).preview
+	var status := tabs.get_node("星盘与法阵/Samples").get_child(0).preview.get_node("Status") as SrpgPortraitStatus
+	_expect(status.selected and status.hp_ratio == 1.0, "首个头像默认选中且满血")
+	var circle: SrpgMagicCircle = tabs.get_node("星盘与法阵/Samples").get_child(-1).preview
+	var slots := tabs.get_node("技能与物品/Samples")
+	var skill: SrpgActionSlot = slots.get_child(0).preview
+	var item: SrpgActionSlot = slots.get_child(4).preview
+	_expect(not skill.disabled and not item.disabled, "技能和物品默认可用")
+	skill.click_sfx_enabled = false
+	item.click_sfx_enabled = false
+	skill.pressed.emit()
+	item.pressed.emit()
+	_expect(skill.disabled and item.disabled and item.get_node("Reason").text == "耗尽", "点击触发冷却和耗尽")
+	var preset := gallery.get_node("%BattleStateChoice") as OptionButton
+	var rows := tabs.get_node("资源与状态/Samples")
+	var meter: SrpgResourceMeter = rows.get_child(0).preview
+	var objective: SrpgInfoRow = rows.get_child(5).preview
+	preset.select(1)
+	preset.item_selected.emit(1)
+	_expect(not skill.disabled and not item.disabled and meter.get_node("Body/Bar").ratio == 1.0, "开局恢复资源")
+	preset.select(2)
+	preset.item_selected.emit(2)
+	_expect(skill.disabled and item.disabled and objective.get_node("Detail").text == "已完成", "后期预设完成目标")
+	var paper_cards := tabs.get_node("纸张装饰/Samples")
+	_expect(paper_cards.get_child_count() == 6, "三种组合与三种单层纸面")
+	var decorated: SrpgFrame = paper_cards.get_child(0).preview
+	var decor: SrpgPaperDecor = decorated.get_node("PaperDecor")
+	_expect(decor.visible and not decorated.get_node("Border").visible, "纸面装饰替换原边框")
+	_expect(decor.mouse_filter == Control.MOUSE_FILTER_IGNORE, "装饰不拦截输入")
+	for layer: Texture2D in [SrpgPaperDecor.FLORAL, SrpgPaperDecor.GOLD, SrpgPaperDecor.SHADOW]:
+		_expect(layer.get_image().detect_alpha() == Image.ALPHA_BLEND, "装饰含半透明像素 " + layer.resource_path)
+	var paper_image := ComponentTheme.KRAFT_PAPER.get_image()
+	_expect(paper_image.detect_alpha() == Image.ALPHA_BLEND, "导入的牛皮纸含半透明像素")
+	for skin: StringName in [&"SrpgPanelBg", &"SrpgDialogBg"]:
+		var paper := frame.theme.get_stylebox("panel", skin) as StyleBoxTexture
+		_expect(paper != null and paper.texture == ComponentTheme.KRAFT_PAPER, "默认背景使用透明牛皮纸 " + skin)
+		_expect(paper != null and paper.axis_stretch_horizontal == StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+			and paper.axis_stretch_vertical == StyleBoxTexture.AXIS_STRETCH_MODE_TILE, "牛皮纸双轴平铺 " + skin)
+	var original := button.get_theme_stylebox("normal") as StyleBoxTexture
+	var original_color := original.modulate_color
+	var choices := {"ScaleChoice": 3, "TintChoice": 3, "OpacityChoice": 2, "AlignChoice": 3,
+		"BackgroundChoice": 3, "MirrorChoice": 3, "MotionChoice": 4, "FactionChoice": 3, "HealthChoice": 4, "SelectedChoice": 2, "FloralChoice": 1, "GoldChoice": 4, "ShadowChoice": 3}
+	for key: String in choices:
+		var option := gallery.get_node("%" + key) as OptionButton
+		option.select(choices[key])
+		_expect(option.item_selected.is_connected(gallery._apply_variants), "参数接线 " + key)
+	gallery._apply_variants()
+	await process_frame
+	await process_frame
+	_expect(icon.custom_minimum_size == Vector2(72, 72) and icon.flip_h and icon.flip_v, "图标缩放和翻转")
+	_expect(icon.modulate.a == 0.5 and icon.self_modulate == UIThemeScript.SRPG_LEY_BLUE, "透明度与色调独立")
+	_expect(button.alignment == HORIZONTAL_ALIGNMENT_RIGHT, "按钮文字对齐")
+	_expect(button.get_theme_stylebox("normal") != original and original.modulate_color == original_color, "换色隔离共享主题")
+	_expect(frame.get_node("Background").theme_type_variation == &"SrpgClearBg", "切换面板透明底")
+	_expect(decor.size == decorated.size and decor.size.x > 320, "放大后纸面装饰覆盖整个面板")
+	# 隐藏页的容器延迟排版，显示法阵页后再验证旋转中心。
+	tabs.current_tab = tabs.get_node("星盘与法阵").get_index()
+	await process_frame
+	await process_frame
+	_check_circle_centers(tabs.get_node("星盘与法阵/Samples"))
+	_expect(not status.selected and status.hp_ratio == 0.25
+		and status.faction_color == UnitSprite3D.FACTION_COLOR.enemy, "敌方四分之一血量，关闭选中环")
+	_expect(not circle.clockwise and circle.seconds_per_turn == 12.0 and circle.pivot_offset == circle.size / 2, "法阵转速、方向和轴心")
+	_expect(decor.floral_opacity == 0 and decor.gold_corner == 48 and is_equal_approx(decor.shadow_opacity, 0.6), "独立设置纸面三层")
+	_expect(gallery.get_node("%Reset").pressed.is_connected(gallery._reset_variants), "重置接线")
+	gallery._reset_variants()
+	_expect(not skill.disabled and not item.disabled and meter.get_node("Body/Bar").value == 72
+		and objective.get_node("Detail").text == "1 / 3", "恢复战斗数据")
+	_expect(status.selected and status.hp_ratio == 1.0 and status.faction_color == UnitSprite3D.FACTION_COLOR.player, "重置头像状态")
+	_expect(is_equal_approx(decor.floral_opacity, 0.45) and decor.gold_corner == 32 and is_equal_approx(decor.shadow_opacity, 0.65), "恢复纸面预设")
+	decorated.set_paper_decor(false)
+	_expect(not decor.visible and decorated.get_node("Border").visible, "恢复主题边框")
+	_expect(icon.custom_minimum_size == Vector2(48, 48) and not icon.flip_h and not icon.flip_v, "恢复图标尺寸和方向")
+	_expect(button.get_theme_stylebox("normal") == original and button.alignment == HORIZONTAL_ALIGNMENT_LEFT, "恢复按钮主题")
+	_expect(frame.background_variation == &"SrpgPanelBg" and circle.clockwise and circle.seconds_per_turn == 24.0, "恢复面板和法阵")
+	gallery.free()
 
 
 func _finish() -> void:

@@ -322,6 +322,23 @@ func _group_e_parse_tolerance() -> void:
 # F. overlay 播放链（真实幕、仓库无立绘/BGM 资产 → 降级不阻断）
 # ---------------------------------------------------------------------------
 
+func _check_speaker_plaque(view: Control, right: bool) -> void:
+	await process_frame
+	await process_frame
+	var panel := view.find_child("DialoguePanel", true, false) as Control
+	var heading := view.find_child("DialogueHeading", true, false) as Label
+	var plaque := view.find_child("SpeakerPlaque", true, false) as Button
+	var bounds := panel.get_global_rect()
+	var rect := plaque.get_global_rect()
+	var inset := bounds.end.x - rect.end.x if right else rect.position.x - bounds.position.x
+	_expect(plaque.is_visible_in_tree() and is_equal_approx(inset, 30.0)
+		and rect.position.y < bounds.position.y and rect.end.y > bounds.position.y, "名牌贴合发言人一侧的上沿")
+	_expect(plaque.get_theme_stylebox("normal") is StyleBoxTexture and plaque.mouse_filter == Control.MOUSE_FILTER_IGNORE
+		and plaque.focus_mode == Control.FOCUS_NONE, "名牌金边不拦截输入")
+	_expect(heading.get_theme_constant("outline_size") == 5 and heading.get_theme_color("font_outline_color").get_luminance() < 0.1
+		and heading.get_global_rect().get_center().distance_to(rect.get_center()) <= 0.75, "发言名居中并带深色描边")
+
+
 func _group_f_overlay_flow() -> void:
 	if _captions.is_empty():
 		_expect(false, "F0 前置：A 组解析失败，跳过 F 组")
@@ -355,11 +372,13 @@ func _group_f_overlay_flow() -> void:
 		overlay._on_action("dialogue.advance", {})
 	model = view.model
 	_expect(str(model.get("active_side", "")) == "left", "F5 hero 行 active_side=left")
+	await _check_speaker_plaque(view, false)
 	_expect(model.has("left_texture") and model["left_texture"] is Texture2D, "F6 hero 立绘经 seed 内容通道解析出 left_texture")
 	while overlay._index < right_index and not done[0]:
 		overlay._on_action("dialogue.advance", {})
 	model = view.model
 	_expect(str(model.get("active_side", "")) == "right", "F7 右侧说话人 active_side=right")
+	await _check_speaker_plaque(view, true)
 	_expect(not model.has("right_texture"), "F8 无立绘声明不产生 right_texture（降级）")
 	while overlay._index < lines.size() - 1 and not done[0]:
 		overlay._on_action("dialogue.advance", {})
@@ -368,6 +387,18 @@ func _group_f_overlay_flow() -> void:
 	overlay._on_action("dialogue.advance", {})
 	await process_frame
 	_expect(done[0], "F10 播完最后一行发 finished（BGM 缺失不阻断）")
+	# 战斗中不显示立绘，但保留左右站位，换句时不能沿用上一行的方向。
+	var battle := OverlayScript.new()
+	battle.battle_mode = true
+	root.add_child(battle)
+	battle.play(_captions, {"lines": [lines[right_index], lines[hero_index]]})
+	await _check_speaker_plaque(battle._view, true)
+	battle._on_action("dialogue.advance", {})
+	await _check_speaker_plaque(battle._view, false)
+	_expect(not battle._view.model.has("left_texture") and not battle._view.find_child("Stage", true, false).visible,
+		"战斗对话保留名牌且不加载立绘")
+	battle._on_action("dialogue.skip", {})
+	await process_frame
 	# 跳过：另开一幕直接 skip 也到 finished
 	var scene2: Dictionary = (_captions.get("scenes", []) as Array)[3]
 	var overlay2: CanvasLayer = OverlayScript.new()

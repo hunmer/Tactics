@@ -992,7 +992,6 @@ NEGATIVE: photorealistic, oil painting, impasto brush strokes, soft airbrush gra
 | 特效 | `res://assets/vfx/<type>-<name>.png` | `vfx-fire-cast.png`、`vfx-gray-tide.png` | ❌ 待产出（新目录） |
 | 背景 | `res://assets/bg/<scene>.png` | `bg-elsath.png`、`bg-blackiron.png` | ❌ 仅 home-background |
 | 按钮 | `res://assets/ui/buttons/button-<state>.png` | `button-normal.png`、`button-hover.png` | ✅ 9 张 |
-| 边框 | `res://assets/ui/frames/frame-<type>.png` | `frame-panel.png`、`frame-dialogue.png` | ✅ 6 张 |
 | 光标 | `res://assets/ui/cursors/cursor-<type>.png` | `cursor-normal.png`、`cursor-attack.png` | ✅ 9 张 |
 | 字体 | `res://assets/fonts/<name>.ttf` | `source-han-serif-heavy.ttf`、`cinzel-black.ttf` | ❌ 待配置 |
 | 主题 | `res://assets/ui/theme/main.theme` | — | ❌ 待产出 |

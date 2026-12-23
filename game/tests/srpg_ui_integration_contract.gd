@@ -839,6 +839,7 @@ func _test_settings(campaign: Control) -> void:
 	_settings.set_volume("music_volume", 100)
 	campaign.call("_refresh_srpg")
 	(view.find_child("Setting_music_volume_previous", true, false) as Button).pressed.emit()
+	_expect(is_equal_approx(view.modulate.a, 1.0), "同页刷新不能重新淡入 Setting_music_volume_previous")
 	await process_frame
 	_expect(_settings.get_volume("music_volume") == 95, "音量调节应写入真实设置")
 	var bus := AudioServer.get_bus_index("Music")
@@ -848,6 +849,7 @@ func _test_settings(campaign: Control) -> void:
 	(view.find_child("SettingsTab_game", true, false) as Button).pressed.emit()
 	var before := bool(_settings.get("battle_immersive_presentation"))
 	(view.find_child("Setting_battle_immersive_presentation_next", true, false) as Button).pressed.emit()
+	_expect(is_equal_approx(view.modulate.a, 1.0), "同页刷新不能重新淡入 Setting_battle_immersive_presentation_next")
 	await process_frame
 	_expect(bool(_settings.get("battle_immersive_presentation")) != before, "游戏页签应能切换沉浸式演出")
 	(view.find_child("SettingsTab_general", true, false) as Button).pressed.emit()
@@ -856,6 +858,7 @@ func _test_settings(campaign: Control) -> void:
 	await process_frame
 	_expect(bool(_settings.get("fullscreen")) != was_fullscreen, "通用页签应切换显示模式")
 	(view.find_child("ResetSettingsButton", true, false) as Button).pressed.emit()
+	_expect(is_equal_approx(view.modulate.a, 1.0), "同页刷新不能重新淡入 ResetSettingsButton")
 	await process_frame
 	_expect(_settings.get_volume("music_volume") == 100 and not _settings.battle_immersive_presentation and not _settings.fullscreen,
 		"恢复默认应覆盖全部设置页签")
@@ -925,6 +928,10 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 	item_tab.gui_input.emit(next_category)
 	_expect(weapon_tab.button_pressed and shop.find_child("ShopItem_mpPotion", true, false) == null and not buy.disabled,
 		"右键切到武器页，首位队员可购买铁剑")
+	var frames := shop.find_children("ShopStockFrame", "TextureRect", true, false)
+	_expect(frames.size() >= 3 and frames[0].self_modulate != frames[1].self_modulate
+		and frames[1].self_modulate != frames[2].self_modulate, "武器前三档品质边框应有区别")
+	_expect(not shop.find_child("SellHint", true, false).visible, "武器页隐藏卖出快捷键")
 	buy.pressed.emit()
 	var weapon_modal := campaign.find_child("CampaignModal", true, false)
 	(weapon_modal.find_child("Action_cancel", true, false) as Button).pressed.emit()
@@ -937,6 +944,9 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 	var icon := potion.find_child("ShopStockIcon", true, false) as TextureRect
 	_expect(icon != null and icon.texture == ItemData.item_icon(&"mpPotion"), "货架显示真实商品图标")
 	potion.mouse_entered.emit()
+	var buy_balance := shop.find_child("ShopBuyBalance", true, false) as Label
+	var sell_balance := shop.find_child("ShopSellBalance", true, false) as Label
+	_expect(buy_balance.text == "余额  30 G", "购买前显示扣除药剂价格后的余额")
 	_expect(not buy.disabled, "余额充足且未售罄时可以购买")
 	var before: Array = session.get_profile()["inventory"]
 	buy.pressed.emit()
@@ -945,6 +955,7 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 		"购买确认使用 SRPG 弹窗")
 	if confirm_modal == null:
 		return
+	_expect(confirm_modal.find_child("ModalMessage", true, false).text.contains("150 G → 30 G"), "确认框和购买预览一致")
 	(confirm_modal.find_child("Action_cancel", true, false) as Button).pressed.emit()
 	_expect(int(session.get_profile()["gold"]) == 150 and session.get_profile()["inventory"] == before,
 		"取消购买不扣款、不入库")
@@ -960,6 +971,7 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 	var bought: Dictionary = stock.filter(func(entry: Dictionary) -> bool: return entry["id"] == "mpPotion").front()
 	_expect(int(shop_model["gold"]) == 30 and int(bought["remaining"]) == 1 and buy.disabled,
 		"购买后刷新余额、限购数和按钮状态")
+	_expect(buy_balance.text == "还差 90 G" and sell_balance.text == "余额  90 G", "购买后更新缺口和卖出预览")
 	var sell := shop.find_child("ShopSell", true, false) as Button
 	_expect(sell != null and not sell.disabled, "拥有商品后应可卖出")
 	if sell == null or sell.disabled:

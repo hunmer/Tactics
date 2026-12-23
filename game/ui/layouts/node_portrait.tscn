@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_artwork.gd" id="art"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/ring_01.png" id="ring"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/portraits/kyle_head.png" id="head"]
+[ext_resource type="Shader" path="res://ui/srpg/srpg_portrait.gdshader" id="mask"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_portrait_status.gd" id="status"]
+
+[sub_resource type="ShaderMaterial" id="circle"]
+shader = ExtResource("mask")
+
+[node name="NodePortrait" type="TextureRect"]
+custom_minimum_size = Vector2(144, 144)
+offset_right = 144.0
+offset_bottom = 144.0
+mouse_filter = 2
+texture = ExtResource("ring")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("art")
+
+[node name="Portrait" type="TextureRect" parent="."]
+show_behind_parent = true
+material = SubResource("circle")
+layout_mode = 1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+mouse_filter = 2
+texture = ExtResource("head")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Status" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("status")

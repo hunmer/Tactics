@@ -10,7 +10,44 @@ const ButtonScript = preload("res://ui/srpg/srpg_button.gd")
 const ProgressScript = preload("res://ui/srpg/srpg_progress_bar.gd")
 const FrameScene = preload("res://ui/layouts/frame.tscn")
 const CircleScript = preload("res://ui/srpg/srpg_magic_circle.gd")
+const NodePortraitScene = preload("res://ui/layouts/node_portrait.tscn")
 const PortraitShader = preload("res://ui/srpg/srpg_portrait.gdshader")
+
+const ActionSlotScene = preload("res://ui/layouts/action_slot.tscn")
+const ResourceMeterScene = preload("res://ui/layouts/resource_meter.tscn")
+const InfoRowScene = preload("res://ui/layouts/info_row.tscn")
+
+
+static func skill_slot(image: Texture2D, mp: int, cooldown: int = 0) -> SrpgActionSlot:
+	var slot: SrpgActionSlot = ActionSlotScene.instantiate()
+	slot.set_skill(image, mp, cooldown)
+	return slot
+
+
+static func item_slot(image: Texture2D, quantity: int) -> SrpgActionSlot:
+	var slot: SrpgActionSlot = ActionSlotScene.instantiate()
+	slot.set_item(image, quantity)
+	return slot
+
+
+static func resource_meter(title: String, image: Texture2D, skin: StringName, current: int, capacity: int) -> SrpgResourceMeter:
+	var meter: SrpgResourceMeter = ResourceMeterScene.instantiate()
+	meter.configure(title, image, skin)
+	meter.set_amount(current, capacity)
+	return meter
+
+
+static func status_badge(title: String, image: Texture2D, turns: int, beneficial: bool) -> SrpgInfoRow:
+	var row: SrpgInfoRow = InfoRowScene.instantiate()
+	row.set_status(title, image, turns, beneficial)
+	return row
+
+
+static func objective(title: String, progress: int, target: int) -> SrpgInfoRow:
+	var row: SrpgInfoRow = InfoRowScene.instantiate()
+	row.set_objective(title, progress, target)
+	return row
+
 
 static func campaign_page_margin() -> PixelMargin:
 	var margin := PixelMargin.new()
@@ -113,24 +150,28 @@ static func button(
 	return button
 
 
+static func artwork(
+	file: String, extent: Vector2, tint: Color = UIThemeScript.SRPG_DARK_GOLD,
+	mirror_x := false, mirror_y := false
+) -> SrpgArtwork:
+	var art := SrpgArtwork.new()
+	art.configure(file, extent, tint, mirror_x, mirror_y)
+	return art
+
+
 static func icon(
 	file_or_path: String, tint: Color = UIThemeScript.SRPG_DARK_GOLD,
 	icon_size: int = ComponentThemeScript.SRPG_ICON_SIZE
-) -> TextureRect:
-	var rect := TextureRect.new()
-	rect.texture = Assets.ui_texture(file_or_path)
-	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	rect.custom_minimum_size = Vector2(icon_size, icon_size)
-	rect.self_modulate = tint
-	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return rect
+) -> SrpgArtwork:
+	return artwork(file_or_path, Vector2.ONE * icon_size, tint)
 
 
-static func divider(file_name: String = "divider_01.png", tint: Color = UIThemeScript.SRPG_DARK_GOLD) -> TextureRect:
-	var rect := icon(file_name, tint, ComponentThemeScript.SRPG_DIVIDER_HEIGHT)
+static func divider(
+	file_name: String = "divider_01.png", tint: Color = UIThemeScript.SRPG_DARK_GOLD,
+	extent := Vector2.ONE * ComponentThemeScript.SRPG_DIVIDER_HEIGHT
+) -> SrpgArtwork:
+	var rect := artwork(file_name, extent, tint)
 	rect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	return rect
 
 
@@ -218,18 +259,26 @@ static func portrait(
 	return rect
 
 
+## 仅给外圈着色，头像保留原色并随光环等比缩放。
+static func node_portrait(
+	character: String, ring := "ring_01.png", tint := UIThemeScript.SRPG_DARK_GOLD, diameter := 144
+) -> SrpgArtwork:
+	var node: SrpgArtwork = NodePortraitScene.instantiate()
+	node.configure(ring, Vector2.ONE * diameter, tint)
+	node.size = node.custom_minimum_size
+	var head := node.get_node("Portrait") as TextureRect
+	head.texture = Assets.portrait(character)
+	return node
+
+
 static func magic_circle(
-	file_name: String, tint: Color, diameter: int, clockwise: bool = true
+	file_name: String, tint: Color, diameter: int, clockwise: bool = true,
+	seconds_per_turn: float = ComponentThemeScript.SRPG_ROTATION_SECONDS
 ) -> SrpgMagicCircle:
 	var circle: SrpgMagicCircle = CircleScript.new()
-	circle.texture = Assets.ui_texture(file_name)
-	circle.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	circle.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	circle.custom_minimum_size = Vector2(diameter, diameter)
-	circle.size = Vector2(diameter, diameter)
-	circle.pivot_offset = Vector2(diameter, diameter) * 0.5
-	circle.self_modulate = tint
-	circle.clockwise = clockwise
+	circle.configure(file_name, Vector2.ONE * diameter, tint)
+	circle.size = circle.custom_minimum_size
+	circle.set_motion(seconds_per_turn, clockwise)
 	return circle
 
 

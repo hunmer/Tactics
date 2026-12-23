@@ -49,7 +49,8 @@ func _select_tab(id: String) -> void:
 		_focused_control = ""
 	_active_tab = id
 	for key: String in _tabs:
-		var tab: Button = _tabs[key]
+		var tab: SrpgButton = _tabs[key]
+		tab.skin = ComponentThemeScript.SRPG_TAB_ACTIVE if key == id else ComponentThemeScript.SRPG_TAB
 		tab.set_pressed_no_signal(key == id)
 		tab.text = ("◆  " if key == id else "◇  ") + TABS[key]
 	Ui.clear_children(_rows)
@@ -67,15 +68,23 @@ func _add_row(entry: Dictionary) -> void:
 	var index := options.find_custom(func(option: Dictionary) -> bool: return option["id"] == entry["value"])
 	index = maxi(0, index)
 	var description := str(entry["description"])
-	var panel := Ui.info_card(Color(Palette.SRPG_DARK_GOLD, 0.28), 1, 10)
+	var panel := Ui.info_card(Color(Palette.SRPG_DARK_GOLD, 0.42), 3, 10)
 	_rows.add_child(panel)
 	var row := Ui.hbox(8)
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	panel.add_child(row)
 	var label := Ui.label(entry["label"], ComponentThemeScript.SRPG_TITLE)
+	label.add_theme_font_size_override("font_size", 20)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(label)
+	if entry["kind"] == "volume":
+		var meter := Ui.progress(float(entry["value"]), 100, ComponentThemeScript.SRPG_MP_BAR, 10)
+		meter.name = "Volume_" + id
+		meter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		meter.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		meter.size_flags_stretch_ratio = 2.0
+		row.add_child(meter)
 	var value := Ui.label(options[index]["label"], ComponentThemeScript.SRPG_GOLD)
 	value.custom_minimum_size.x = 136
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

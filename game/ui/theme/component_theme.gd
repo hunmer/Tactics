@@ -49,6 +49,9 @@ const SRPG_SHOP_FRAME: StringName = &"SrpgShopFrame"
 const SRPG_PICKER_PANEL: StringName = &"SrpgPickerPanel"
 const SRPG_PANEL_BG: StringName = &"SrpgPanelBg"
 const SRPG_DIALOG_BG: StringName = &"SrpgDialogBg"
+const SRPG_GRADIENT_BG: StringName = &"SrpgGradientBg"
+const SRPG_SOLID_BG: StringName = &"SrpgSolidBg"
+const KRAFT_PAPER := preload("res://assets/ui/backgrounds/kraft_paper.png")
 const SRPG_CLEAR_BG: StringName = &"SrpgClearBg"
 const SRPG_BLADE_BUTTON: StringName = &"SrpgBladeButton"
 const SRPG_PLAQUE_BUTTON: StringName = &"SrpgPlaqueButton"
@@ -86,7 +89,7 @@ const SRPG_ENEMY_GAUGE: StringName = &"SrpgEnemyGauge"
 const SRPG_ASSET_DIR: String = "res://srpg-ui-prototype/assets/ui/"
 const SRPG_BLADE_HEIGHT: int = 44
 const SRPG_PLAQUE_HEIGHT: int = 44
-const SRPG_TURN_BAR_HEIGHT: int = 104
+const SRPG_TURN_BAR_HEIGHT: int = 128
 const SRPG_FORECAST_HEIGHT: int = 222
 const SRPG_FORECAST_SKILLS_HEIGHT: int = 48
 const SRPG_DIALOG_HEIGHT: int = 248
@@ -643,11 +646,21 @@ static func _define_srpg(theme: Theme) -> void:
 			spec[0], spec[3], slice, slice, slice, slice, SPACE_LG,
 			Vector2.ONE * float(border) / float(slice)
 		))
-	for variation: StringName in [SRPG_PANEL_BG, SRPG_DIALOG_BG, SRPG_CLEAR_BG]:
+	# 同一张透明纸纹按原像素平铺，对话框压暗一档，边框仍独立绘制。
+	for variation: StringName in [SRPG_PANEL_BG, SRPG_DIALOG_BG]:
+		var paper := StyleBoxTexture.new()
+		paper.texture = KRAFT_PAPER
+		paper.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+		paper.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+		paper.modulate_color = Color("574f54") if variation == SRPG_PANEL_BG else Color("413d45")
+		theme.set_type_variation(variation, &"Panel")
+		theme.set_stylebox("panel", variation, paper)
+
+	for variation: StringName in [SRPG_GRADIENT_BG, SRPG_SOLID_BG, SRPG_CLEAR_BG]:
 		theme.set_type_variation(variation, &"Panel")
 		var bg: Color = Color(ink, 0.0 if variation == SRPG_CLEAR_BG else 0.94)
 		var style: StyleBox = UIThemeScript.flat_style(bg, Color.TRANSPARENT, 0, 0, -1.0)
-		if variation == SRPG_PANEL_BG:
+		if variation == SRPG_GRADIENT_BG:
 			var gradient := Gradient.new()
 			gradient.colors = [Color(UIThemeScript.SRPG_IRON_GRAY, 0.94), Color(ink, 0.95)]
 			var texture := GradientTexture2D.new()

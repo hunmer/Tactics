@@ -23,7 +23,6 @@ var _hover_card: PanelContainer
 var _hover_portrait: TextureRect
 var _hover_name: Label
 var _hover_class: Label
-var _hover_stats: Label
 var _turn_page: int = 0
 var _turn_page_size: int = 1
 var _turn_rebuild_queued: bool = false
@@ -52,7 +51,6 @@ func _bind_layout() -> void:
 	_hover_portrait = %Portrait
 	_hover_name = %HoverUnitName
 	_hover_class = %HoverUnitClass
-	_hover_stats = %HoverUnitStats
 	_hover_card.hide()
 	forecast = $BattleForecast
 	_turn_order_bar.resized.connect(_queue_turn_order_rebuild)
@@ -96,8 +94,15 @@ func set_hovered_unit(unit: Dictionary) -> void:
 	_hover_portrait.flip_h = Assets.should_flip(portrait_value, "left")
 	_hover_name.text = str(unit["name"])
 	_hover_class.text = "%s · Lv.%d" % [unit["class_name"], unit["level"]]
-	_hover_stats.text = "HP %d/%d · MP %d/%d" % [unit["hp"], unit["max_hp"], unit["mp"], unit["max_mp"]]
+	_set_hover_meter(%HoverHp, %HoverHpValue, unit["hp"], unit["max_hp"])
+	_set_hover_meter(%HoverMp, %HoverMpValue, unit["mp"], unit["max_mp"])
 	_layout_corners()
+
+
+func _set_hover_meter(bar: ProgressBar, label: Label, current: int, capacity: int) -> void:
+	bar.max_value = maxi(capacity, 1)
+	bar.value = current if capacity > 0 else 0
+	label.text = "%d / %d" % [current, capacity]
 
 
 func _notification(what: int) -> void:
@@ -181,6 +186,7 @@ func _rebuild() -> void:
 	_minimap.set_model(model.get("minimap", {}))
 	%BattleSidePhase.text = "回合 %s · %s" % [str(model.get("turn", "—")), str(model.get("phase", "未接入"))]
 	%BattleSideObjective.text = str(model.get("objective", "胜利条件未接入"))
+	%BattleSideObjective.tooltip_text = %BattleSideObjective.text
 	%EndTurnButton.disabled = not bool(model.get("can_end_turn", false))
 	%UndoButton.disabled = not bool(model.get("can_undo", false))
 	%HostButton.disabled = not bool(model.get("can_host", false))
@@ -223,12 +229,21 @@ static func action_heading(title: String, portrait_value: String) -> HBoxContain
 func _rebuild_turn_order() -> void:
 	Ui.clear_children(_turn_order)
 	var units := _ordered_units()
+	%SelectedName.text = "未选择"
+	%SelectedName.tooltip_text = ""
 	if units.is_empty():
-		_turn_order.add_child(Ui.placeholder("行动顺序 · 等待战斗单位"))
+		%TurnPage.text = "— / —"
+		_last_turn_selected_id = ""
+		_turn_page = 0
+		_turn_order.add_child(Ui.placeholder("等待战斗单位"))
 		return
 	# 无横向滚动：按可用宽度分页。选中或分页容量变化时跳页，用户翻页浏览不被拉回。
 	var previous_page_size := _turn_page_size
-	_turn_page_size = maxi(1, int(floor(maxf(1.0, _turn_order.size.x - 96.0) / float(ComponentThemeScript.SRPG_RING_HEAD_ACTIVE + ComponentThemeScript.SPACE_XS))))
+	var stride := float(ComponentThemeScript.SRPG_RING_HEAD_ACTIVE + ComponentThemeScript.SPACE_XS)
+	var available := _turn_order.size.x
+	if units.size() * stride > available:
+		available -= 144.0 # 翻页按钮及两侧间距。
+	_turn_page_size = maxi(1, floori(available / stride))
 	var max_page := maxi(0, int(ceil(float(units.size()) / _turn_page_size)) - 1)
 	_turn_page = clampi(_turn_page, 0, max_page)
 	var selected_id := str(model.get("selected_unit_id", ""))
@@ -236,15 +251,19 @@ func _rebuild_turn_order() -> void:
 	for index: int in range(units.size()):
 		if str(units[index].get("id", "")) == selected_id:
 			selected_index = index
+			%SelectedName.text = str(units[index].get("name", "未命名单位"))
+			%SelectedName.tooltip_text = %SelectedName.text
 			break
 	if selected_id != _last_turn_selected_id or previous_page_size != _turn_page_size:
 		_last_turn_selected_id = selected_id
 		if selected_index >= 0:
 			_turn_page = selected_index / _turn_page_size
+	%TurnPage.text = "%d / %d" % [_turn_page + 1, max_page + 1]
 	var first := _turn_page * _turn_page_size
 	var last := mini(units.size(), first + _turn_page_size)
 	if units.size() > _turn_page_size:
 		var previous := Ui.button("‹", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
+		previous.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		previous.name = "TurnOrderPrevious"
 		previous.disabled = _turn_page == 0
 		previous.tooltip_text = "上一页行动顺序"
@@ -265,6 +284,7 @@ func _rebuild_turn_order() -> void:
 		_turn_order.add_child(avatar)
 	if units.size() > _turn_page_size:
 		var next := Ui.button("›", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
+		next.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		next.name = "TurnOrderNext"
 		next.disabled = _turn_page == max_page
 		next.tooltip_text = "下一页行动顺序（%d/%d）" % [_turn_page + 1, max_page + 1]

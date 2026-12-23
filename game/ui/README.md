@@ -27,6 +27,55 @@
 > PixelTabsVertical 垂直页签（地图编辑器右侧栏首个使用者，契约扩至 1073 checks +
 > MCP 运行态断言通过）。
 
+## 游戏透明 PNG 组件
+
+在 `scenes/gameuicomponentgallery.tscn` 按 F6 可预览。尺寸、色调和不透明度对全部示例生效，分类参数在切换页签时保留。重置会还原所有分类。
+
+| 组件 | 创建入口 | 可调参数 |
+| --- | --- | --- |
+| 技能槽 | `SrpgUi.skill_slot(image, mp, cooldown)` | 用 `set_skill` 更新魔力消耗和剩余冷却回合 |
+| 物品格 | `SrpgUi.item_slot(image, quantity)` | 用 `set_item` 更新数量，耗尽后禁用 |
+| 资源条 | `SrpgUi.resource_meter(title, image, skin, current, capacity)` | 用 `set_amount(current, capacity)` 更新数值，支持生命、魔力、经验皮肤 |
+| 状态徽章 | `SrpgUi.status_badge(title, image, turns, beneficial)` | 用 `set_status` 更新图标、回合数和增减益颜色 |
+| 任务目标 | `SrpgUi.objective(title, progress, target)` | 用 `set_objective` 更新进度，完成后显示勾选图标 |
+| SrpgButton | `SrpgUi.button(text, icon, skin)` | 对齐、禁用、边框色 |
+| SrpgFrame | `SrpgUi.frame(skin, background, margin)` | 底色、边框色、内容边距 |
+| SrpgArtwork | `SrpgUi.icon(file, tint, size)`、`SrpgUi.divider(file, tint, extent)` | 图标尺寸、分隔线宽高、颜色 |
+| SrpgArtwork | `SrpgUi.artwork(file, extent, tint, mirror_x, mirror_y)` | 角饰、横幅、光环的尺寸与翻转 |
+| 节点光环头像 | `SrpgUi.node_portrait("liya", "ring_03.png")` | 角色、光环素材、光环颜色、直径 |
+| SrpgMagicCircle | `SrpgUi.magic_circle(file, tint, diameter, clockwise, seconds_per_turn)` | 用 `set_motion(周期秒数, 顺时针, 暂停)` 更新旋转 |
+
+技能槽和物品格共用 `SrpgActionSlot`，通过原生 `pressed` 信号通知调用方。传入的 `image` 是 Texture2D。画廊的消耗、冷却和战斗预设仅更新示例，正式界面由调用方传入实际数值。
+
+按钮和面板用 `set_border_color(color)` 调整实例边框，传入 `Color.TRANSPARENT` 恢复主题色。尺寸用 `custom_minimum_size`，整体不透明度用 `modulate.a`。
+
+### 光环头像状态
+
+「星盘与法阵」页可调整阵营、血量和选中状态。行动序列使用单位的 `hp_color`，从正上方顺时针显示剩余血量，选中时显示金色外圈和箭头。单独使用头像时，状态层默认隐藏。
+
+```gdscript
+var color: Color = UnitSprite3D.FACTION_COLOR.ally
+var portrait := SrpgUi.node_portrait("liya", "ring_03.png", color)
+var status := portrait.get_node("Status") as SrpgPortraitStatus
+status.set_status(color, 30, 40, true)
+```
+
+### 纸张装饰
+
+画廊「纸张装饰」页提供古卷、手札、王室和三种单层示例。三个选择框分别覆盖每张卡片的预设值，选回「预设」可单独恢复该层。金边使用通用色调选项。
+
+```gdscript
+var frame := SrpgUi.frame()
+var decor := frame.set_paper_decor(true)
+decor.floral_opacity = 0.45
+decor.floral_scale = 0.86
+decor.gold_corner = 32.0
+decor.shadow_opacity = 0.65
+decor.shadow_depth = 40.0
+```
+
+`SrpgPaperDecor` 也可单独挂到铺满父级的 Control。金边角宽和阴影深度按像素设置，设为 0 可关闭该层。调用 `frame.set_paper_decor(false)` 恢复原主题边框。
+
 ## 1. ComponentTheme — 集中主题
 
 `class_name ComponentTheme extends RefCounted`，纯静态工厂，**每次 `create()` 都新建独立 `Theme`**，
@@ -300,45 +349,7 @@ add_child(popup)
 popup.call("open_for", some_button)   # 关闭后焦点自动回 some_button
 ```
 
-## 7. 装饰框与名牌
-
-自绘「固定段 + 弹性段」面板底：角饰/徽章/端饰为固定保护区永不变形，拉伸量由弹性段
-等比分担；`@tool` 下编辑器内即所见即所得。共 3 个脚本：
-
-| 组件 | 基类 | 素材 | 导出/成员 | 说明 |
-| --- | --- | --- | --- | --- |
-| `PixelNinePatchFrame` | `PanelContainer` | —（基类） | `frame_key: String`、`get_content_slot()` | 分段九宫格基类，子类提供素材/固定段/标签表 |
-| `PixelFrame` | `PixelNinePatchFrame` | `assets/ui/frames/`（6 张） | `FRAME_TEXTURES`、`FRAME_LABELS`、`FRAME_FIXED_BANDS` | 装饰框：垂直中带拉伸，内容决定框体尺寸 |
-| `PixelNameplate` | `PixelNinePatchFrame` | `assets/ui/nameplates/`（3 张） | `NAMEPLATE_TEXTURES`、`NAMEPLATE_LABELS`、`NAMEPLATE_FIXED_BANDS`、`NOMINAL_SCALE`(0.4) | 名牌：高度锁定随高等比缩放，宽度随内容拉宽 |
-| `PixelAvatarFrame` | `PixelNinePatchFrame` | `assets/ui/timeline_frames/`（3 张） | `AVATAR_TEXTURES`、`AVATAR_LABELS`、`AVATAR_FIXED_BANDS`(全宽单段)、`NOMINAL_SCALE`(0.25) | 头像框：凸饰居四边中点，整图完全等比缩放（不拉宽不拉高），内容空心区留白 `CONTENT_INSET_SRC` |
-
-要点：
-
-- `frame_key` 未赋值/未知值回落到素材表首键；同值幂等不重绘。
-- 固定段表 `[起点, 终点)` 为源像素坐标，来自素材实测（角饰/徽章翼展/垂旗/名牌端饰）。
-- `PixelFrame` 最小尺寸 = 固定段和 + `CONTENT_PADDING`(48)×2；`PixelNameplate` 高锁定
-  `素材高 × NOMINAL_SCALE`(0.4)，内容边距左右避开徽章与端饰（装饰宽 × scale + 14）。
-- 名牌内容（如名字 Label）放 `get_content_slot()`（即组件自身），对齐方式自行居中。
-
-```gdscript
-const PixelFrameScript = preload("res://ui/components/pixel_frame.gd")
-const PixelNameplateScript = preload("res://ui/components/pixel_nameplate.gd")
-
-var frame: Control = PixelFrameScript.new()
-frame.set("frame_key", "dialogue")
-frame.add_child(some_content_label)
-
-var plate: Control = PixelNameplateScript.new()
-plate.set("frame_key", "silver")
-var name_label: Label = UIFactoryScript.label("勇者 · Lv.12", 13, Color.WHITE)
-name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-plate.add_child(name_label)
-```
-
-画廊「边框 / 名牌」页展示两个组件的自适应演示与素材图鉴。
-
-## 8. 布局容器（六个）
+## 7. 布局容器（六个）
 
 六个 `@tool` 薄容器（`ui/components/pixel_*.gd`）：只提供 8/16/24 间距体系的默认值与
 滚动行为约定，不隐式添加子节点、不遮蔽原生属性；间距/边距 setter 非负夹紧且幂等。
@@ -374,7 +385,7 @@ body.add_child(my_row)                             # 行内用 PixelHBox（gap 1
 add_child(page)
 ```
 
-## 9. 与 UIFactory 的关系
+## 8. 与 UIFactory 的关系
 
 `PixelButton` 是「语义变体 + 图标尺寸」的封装；`UIFactory.button()` 是原生主题按钮工厂，
 两者可混用。`PixelTabs.add_pixel_tab` 直接复用 `UIFactory.add_tab`，节点命名/滚动容器
@@ -392,7 +403,7 @@ add_child(page)
 | `UIFactory.log_label()` | `RichTextLabel` | 名字固定 `LogLabel`，bbcode + 滚动跟随 |
 | `UIFactory.button(text, cb, icon_name)` | `Button` | 三态主题按钮 |
 
-## 10. 主题接入方式
+## 9. 主题接入方式
 
 组件默认在自身 `theme == null` 时创建一个 `ComponentTheme` 实例（实例隔离，互不影响）。
 如果希望整个界面共用一份主题：
@@ -405,7 +416,7 @@ $Root.theme = shared_theme   # 子控件继承；此时组件的 theme 非 null�
 注意：不要在多个界面之间共享同一个可变 `Theme` 并做 `set_*` 原地修改，否则会串样式；
 需要定制时新建一份。
 
-## 11. 已知限制
+## 10. 已知限制
 
 - 音效依赖音频设备；`--headless` 下 `AudioStreamPlayer` 不实际出声，契约用
   `hover_play_count` / `click_play_count` 与播放器配置断言，不等价于听感验收。

@@ -28,7 +28,7 @@
         {
           "id": "boot.entry",
           "name": "入口与会话路由",
-          "desc": "Game.tscn 默认主场景：战旗会话路由（GameSession autoload）冷启动自动续玩最近战旗；SceneArgs 场景传参；startup.cfg 支持 F5 直跳；Title/HomeEntry 为入口页。",
+          "desc": "Game.tscn 默认主场景：战旗会话路由（GameSession autoload）冷启动自动续玩最近战旗；SceneArgs 场景传参；startup.cfg 支持 F5 直跳；Title 为标题页。",
           "files": [
             {
               "path": "game/scripts/scenes/game_entry.gd",
@@ -67,12 +67,6 @@
               "role": "标题界面（对应 src/scenes/TitleScene.ts）"
             },
             {
-              "path": "game/scripts/scenes/home_entry.gd",
-              "type": "gd",
-              "lines": 145,
-              "role": "游戏入场页（全屏奇幻背景 + 屏幕中央纵向占位菜单）"
-            },
-            {
               "path": "game/scenes/Game.tscn",
               "type": "tscn",
               "role": "默认主场景（战旗会话入口）",
@@ -83,12 +77,6 @@
               "type": "tscn",
               "role": "标题场景",
               "lines": 8
-            },
-            {
-              "path": "game/scenes/HomeEntry.tscn",
-              "type": "tscn",
-              "role": "入场页场景",
-              "lines": 10
             },
             {
               "path": "game/config/startup.cfg",
@@ -689,30 +677,6 @@
               "role": null
             },
             {
-              "path": "game/scripts/scenes/lighting_test.gd",
-              "type": "gd",
-              "lines": 138,
-              "role": null
-            },
-            {
-              "path": "game/tests/lighting_test_screenshot.gd",
-              "type": "gd",
-              "lines": 34,
-              "role": null
-            },
-            {
-              "path": "game/scenes/LightingTest.tscn",
-              "type": "tscn",
-              "lines": 6,
-              "role": "LightingTest.tscn"
-            },
-            {
-              "path": "game/scenes/Isometric3DTest.tscn",
-              "type": "tscn",
-              "lines": 6,
-              "role": "Isometric3DTest.tscn"
-            },
-            {
               "path": "game/scripts/iso/iso_projection_3d.gd",
               "type": "gd",
               "lines": 129,
@@ -758,12 +722,6 @@
               "path": "game/scripts/isometric_view.gd",
               "type": "gd",
               "lines": 120,
-              "role": null
-            },
-            {
-              "path": "game/scripts/scenes/isometric_3d_test.gd",
-              "type": "gd",
-              "lines": 36,
               "role": null
             },
             {
@@ -1162,12 +1120,6 @@
               "type": "tscn",
               "lines": 8,
               "role": "沉浸舞台 SubViewport 场景（own_world_3d）"
-            },
-            {
-              "path": "game/scenes/FlowerMeadowBattleTest.tscn",
-              "type": "tscn",
-              "lines": 42,
-              "role": "FlowerMeadowBattleTest.tscn"
             },
             {
               "path": "game/scripts/battle/battle_backdrop.gd",
@@ -3204,39 +3156,8 @@
       "id": "dialogue",
       "name": "对话系统",
       "icon": "💬",
-      "desc": "独立演示（未接正式流程，roadmap P2-11）：上方立绘 + 名称牌、下方逐字台词。",
+      "desc": "正式剧情和战斗对话共用名牌与台词布局。",
       "children": [
-        {
-          "id": "dialogue.demo",
-          "name": "对话演示场景",
-          "desc": "DialogueDemo 场景 + demo_intro.json；按 story/15_onboarding.md 接入引导是 roadmap P2-11。",
-          "files": [
-            {
-              "path": "game/scripts/scenes/dialogue_demo.gd",
-              "type": "gd",
-              "lines": 158,
-              "role": "独立对话演示，负责台词顺序、逐字推进与重播。"
-            },
-            {
-              "path": "game/scenes/DialogueDemo.tscn",
-              "type": "tscn",
-              "role": "对话演示场景",
-              "lines": 8
-            },
-            {
-              "path": "game/data/dialogue/demo_intro.json",
-              "type": "data",
-              "role": "演示对话数据",
-              "lines": 32
-            }
-          ],
-          "tests": [
-            {
-              "path": "game/tests/dialogue_demo_contract.gd",
-              "note": "演示行为"
-            }
-          ]
-        },
         {
           "id": "dialogue.story",
           "name": "章回剧情幕（story/captions 通道）",
@@ -4036,19 +3957,13 @@
         {
           "id": "campaign.town",
           "name": "小镇 Hub（自由漫步/居民/气泡）",
-          "desc": "营地升级为可自由漫步的小镇棋盘：campaign_town 只装配不开战斗；town_bubbles 按 level/map 条件调度 NPC 对白气泡（数据=角色素材【对话】组）；town_residents 按素材身份打招呼；celestial_display 日月贴图装饰。",
+          "desc": "营地升级为可自由漫步的小镇棋盘：campaign_town 只装配不开战斗；town_bubbles 按 level/map 条件调度 NPC 对白气泡（数据=角色素材【对话】组）；town_residents 按素材身份打招呼。",
           "files": [
             {
               "path": "game/scripts/scenes/campaign_town.gd",
               "type": "gd",
               "lines": 927,
               "role": "场景只装配棋盘和角色，不启动战斗回合、敌方 AI 或结算。"
-            },
-            {
-              "path": "game/scripts/scenes/celestial_display.gd",
-              "type": "gd",
-              "lines": 53,
-              "role": "celestial_display.gd — 等距光照调试场景的日月贴图，不参与场景受光。"
             },
             {
               "path": "game/scripts/scenes/town_bubble.gd",
@@ -4088,11 +4003,6 @@
             },
             {
               "path": "game/tests/campaign_town_npc_contract.gd",
-              "type": "gd",
-              "note": "新增契约/测试"
-            },
-            {
-              "path": "game/tests/celestial_display_contract.gd",
               "type": "gd",
               "note": "新增契约/测试"
             }
@@ -4485,25 +4395,13 @@
         {
           "id": "studio.screen",
           "name": "studio 内容浏览屏",
-          "desc": "StudioProjects/CharacterCompendium 场景与脚本",
+          "desc": "StudioProjects 场景与脚本",
           "files": [
-            {
-              "path": "game/scenes/CharacterCompendium.tscn",
-              "type": "tscn",
-              "lines": 12,
-              "role": "CharacterCompendium.tscn"
-            },
             {
               "path": "game/scenes/StudioProjects.tscn",
               "type": "tscn",
               "lines": 12,
               "role": "StudioProjects.tscn"
-            },
-            {
-              "path": "game/scripts/scenes/character_compendium.gd",
-              "type": "gd",
-              "lines": 592,
-              "role": "角色图鉴：按登记表浏览立绘、职业路线、精灵图动作与语音。"
             },
             {
               "path": "game/scripts/scenes/studio_projects.gd",

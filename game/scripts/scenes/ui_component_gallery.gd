@@ -3,14 +3,13 @@
 ## 只展示真实组件、短名称、必要操作标签与真实值；API、继承、资源路径与用法
 ## 说明全部放 ui/README.md，界面不写教学文字、帮助页、描述段落或说明 tooltip。
 ##
-## 页签：按钮 / 卡片 / 输入 / 数值 / 媒体 / 菜单 / 布局 / 鼠标 / 边框 / 名牌 / 头像 / 战棋。
+## 页签：按钮 / 卡片 / 输入 / 数值 / 媒体 / 菜单 / 布局 / 鼠标 / 战棋。
 ## 本文件只负责装配与公共设施：标题行、页签容器、右侧反馈卡片、状态/日志公开面、
 ## GameCursor 运行时解析、PixelButton 音效全局开关与重置协调；各页签内容拆分到
 ## scripts/ui_gallery/ 能力模块（RefCounted，setup() 注入本画廊作 duck-typed 宿主）：
 ##   - UiGalleryBasicPages：基础六页（按钮/卡片/输入/数值/媒体/菜单）+ 演示回调；
 ##   - UiGalleryLayoutPage：六个 Pixel 布局容器真实摆位；
 ##   - UiGalleryCursorPage：GameCursor 指针库 + 箭头三色风格；
-##   - UiGalleryFramePages：边框/名牌/头像三页（框体系组件）；
 ##   - UiGalleryBattlePage：战棋界面（story/10_ui_ux.md 还原）。
 ## 共享卡片/按钮工具在 UiGalleryWidgets。F6 独立运行，不依赖战斗参数，不修改默认启动；ESC 退出。
 extends Control
@@ -41,7 +40,6 @@ var _game_cursor: Node = null
 var _basic_pages := UiGalleryBasicPages.new()
 var _layout_page := UiGalleryLayoutPage.new()
 var _cursor_page := UiGalleryCursorPage.new()
-var _frame_pages := UiGalleryFramePages.new()
 var _battle_page := UiGalleryBattlePage.new()
 
 
@@ -88,12 +86,10 @@ func _build_ui() -> void:
 	_basic_pages.setup(self)
 	_layout_page.setup(self)
 	_cursor_page.setup(self)
-	_frame_pages.setup(self)
 	_battle_page.setup(self)
 	_basic_pages.build()
 	_layout_page.build()
 	_cursor_page.build()
-	_frame_pages.build()
 	_battle_page.build()
 
 	var feedback_card := UiGalleryWidgets.make_card("反馈", "")
@@ -203,7 +199,6 @@ func _reset_demo() -> void:
 	_basic_pages.reset()
 	apply_sfx_enabled(true)
 	_cursor_page.reset()
-	_frame_pages.reset()
 	_battle_page.reset()
 	_tabs.current_tab = 0
 	_status_label.text = "已重置"

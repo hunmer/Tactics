@@ -673,6 +673,7 @@ static func shop_model(session: Node) -> Dictionary:
 			var w: Dictionary = WeaponDataScript.WEAPONS[offer.weapon_id]
 			var title := "%s · %s" % [unit.name, w.name]
 			var detail := ""
+			var quality := int(offer.get("quality", 0))
 			if offer.category == "weapons":
 				title += " · " + WeaponDataScript.QUALITIES[offer.quality]
 				detail = "威力 %d · 命中 %d · 耐久 %d" % [w.might + offer.quality, w.hit, w.uses]
@@ -680,6 +681,7 @@ static func shop_model(session: Node) -> Dictionary:
 					detail += " · 仅限%s使用" % unit.name
 			else:
 				var entry: Dictionary = unit.weaponBag[offer.slot]
+				quality = int(entry.get("quality", 0))
 				title = "%s #%d · %s" % [unit.name, offer.slot + 1, WeaponDataScript.display_name(entry)]
 				if offer.category == "repairs":
 					detail = "耐久 %s → %d/%d" % [WeaponDataScript.durability_text(entry), w.uses, w.uses]
@@ -687,7 +689,7 @@ static func shop_model(session: Node) -> Dictionary:
 					var might := int(w.might) + WeaponDataScript.bonus(entry)
 					detail = "强化至 +%d · 威力 %d → %d · 伤害战技和治疗量 +1" % [entry.get("upgrade", 0) + 1, might, might + 1]
 			stock.append({
-				"id": offer.id, "name": title, "category": offer.category,
+				"id": offer.id, "name": title, "category": offer.category, "quality": quality,
 				"description": detail, "price": offer.price, "remaining": -1,
 				"owned": WeaponDataScript.stock(unit, w.id).copies.size(), "can_buy": gold >= offer.price,
 				"reason": "" if gold >= offer.price else "金币不足", "sell_price": 0, "can_sell": false,
@@ -719,11 +721,13 @@ static func _inventory_model(raw: Variant) -> Array:
 				"count": 0,
 				"uses": CampaignFormatScript.as_int((entry as Dictionary).get("uses", 0), 0),
 				"max_uses": int(def.get(&"uses", 0)),
+				"total_uses": 0,
 				"icon_id": String(def.get(&"iconId", "")),
 				"icon": ItemDataScript.item_icon(StringName(iid)),
 			}
 			order.append(iid)
 		merged[iid]["count"] = int(merged[iid]["count"]) + 1
+		merged[iid]["total_uses"] += maxi(0, CampaignFormatScript.as_int(entry.get("uses", 0), 0))
 	for iid: Variant in order:
 		out.append(merged[iid])
 	return out

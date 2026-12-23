@@ -24,11 +24,23 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var scene = load("res://scenes/Isometric3DTest.tscn").instantiate()
+	var scene := Node3D.new()
 	root.add_child(scene)
+	var camera := CameraScript.new()
+	camera.zoom = 1.0
+	camera.focus_position = IsoProjection.grid_to_world(Vector2i.ZERO, 1.0)
+	scene.add_child(camera)
+	var terrain := TerrainScript.new()
+	scene.add_child(terrain)
+	var image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	image.fill(Color.WHITE)
+	var texture := ImageTexture.create_from_image(image)
+	terrain.set_cell(Vector2i.ZERO, [{
+		"level": 1, "texture": texture, "modulate": Color.WHITE,
+		"occluder_class": &"terrain", "render_offset": Vector2.ZERO,
+	}], 1.0)
+	terrain.flush()
 	await process_frame
-	var camera: Camera3D = scene.camera
-	var terrain = scene.terrain
 	assert(camera.projection == Camera3D.PROJECTION_ORTHOGONAL)
 	assert(terrain.mesh_instance_count() > 0)
 	var center := root.get_visible_rect().size * 0.5
@@ -103,9 +115,6 @@ func _run() -> void:
 	_expect(resized_cell.distance_to(resized_center+Vector2(16,8)*resize_camera.zoom)<0.01,"resize actual=%s center=%s zoom=%s size=%s" % [resized_cell,resized_center,resize_camera.zoom,resize_camera.size])
 	resize_viewport.queue_free()
 
-	var image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
-	image.fill(Color.WHITE)
-	var texture := ImageTexture.create_from_image(image)
 	for index in range(1, 18):
 		terrain.set_cell(Vector2i(index, 0), [{
 			"level": 0, "texture": texture, "modulate": Color.WHITE,

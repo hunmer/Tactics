@@ -16,7 +16,7 @@ script = ExtResource("margin")
 margin_left_v = 16
 margin_top_v = 16
 margin_right_v = 328
-margin_bottom_v = 366
+margin_bottom_v = 390
 
 [node name="Row" type="HBoxContainer" parent="."]
 layout_mode = 2

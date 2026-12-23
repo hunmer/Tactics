@@ -5,7 +5,6 @@ const Screen = preload("res://ui/srpg/srpg_screen.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Difficulty = preload("res://scripts/campaign/campaign_difficulty.gd")
-const CharacterCompendiumScene = preload("res://scenes/CharacterCompendium.tscn")
 
 var _failures: Array[String] = []
 var _characters: Array[String] = ["elwin", "kyle", "liya", "hilde", "seran", "morgan", "enemy_axe", "enemy_lancer", "boss_general"]
@@ -27,6 +26,9 @@ func _run() -> void:
 	var sfx := root.get_node_or_null("Sfx")
 	if sfx != null and node_added.is_connected(Callable(sfx, "_on_node_added")):
 		node_added.disconnect(Callable(sfx, "_on_node_added"))
+	var items := preload("res://scripts/campaign/srpg_campaign_adapter.gd")._inventory_model([
+		{"id": "hpPotion", "uses": 1}, {"id": "hpPotion", "uses": 2}])
+	_check(items.size() == 1 and items[0].total_uses == 3 and items[0].count == 2, "同名物品合并时逐件累加剩余次数")
 	_assert_world_map()
 	var assets: Array = Assets.list_ui_assets()
 	_check(assets.size() == 137, "SRPG UI asset count = %d, expected 137" % assets.size())
@@ -71,7 +73,6 @@ func _run() -> void:
 		_stop_audio(screen)
 		screen.queue_free()
 		await process_frame
-		await _assert_character_compendium(Rect2(Vector2.ZERO, Vector2(viewport)))
 	_actions.clear()
 	var routing_screen := Screen.new()
 	root.add_child(routing_screen)
@@ -180,144 +181,9 @@ func _assert_world_map() -> void:
 	DirAccess.remove_absolute(path)
 
 
-func _assert_character_compendium(bounds: Rect2) -> void:
-	var scene := CharacterCompendiumScene.instantiate() as Control
-	for slot in ["RegisteredCharacterGrid", "CharacterArtwork", "CharacterVoiceOptions", "BackButton"]:
-		_check(scene.has_node("%" + slot), "角色图鉴入树前缺少固定控件 " + slot)
-	var back := scene.get_node("%BackButton") as Button
-	_check(back.pressed.is_connected(Callable(scene, "_return_to_menu")), "角色图鉴返回按钮接线")
-	scene.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	scene.size = bounds.size
-	root.add_child(scene)
-	await process_frame
-	await process_frame
-	var label := "CharacterCompendium @ %s" % str(bounds.size)
-	var grid := _assert_inside(scene, "RegisteredCharacterGrid", bounds, label)
-	var portrait := _assert_inside(scene, "CharacterArtwork", bounds, label) as TextureRect
-	var voices := _assert_inside(scene, "CharacterVoiceOptions", bounds, label) as OptionButton
-	var actions := _assert_inside(scene, "CharacterActionOptions", bounds, label) as OptionButton
-	var directions := _assert_inside(scene, "CharacterActionDirections", bounds, label) as OptionButton
-	var registry: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/character_art_registry.json"))
-	var characters: Dictionary = registry["characters"]
-	_check(grid != null and grid.get_child_count() == characters.size(), "Character roster must include every registered entry")
-	for id: String in characters:
-		var card := scene.find_child("Character_" + id, true, false) as Button
-		_check(card != null, "Character card missing: " + id)
-		if card == null:
-			continue
-		card.grab_focus()
-		var selected := scene.find_child("CharacterRegistryId", true, false) as Label
-		_check(selected.text == id and card.button_pressed, "Character selection does not update: " + id)
-		var entry: Dictionary = characters[id]
-		var path := String(entry.get("bust", ""))
-		var expected := load(path) as Texture2D if not path.is_empty() else FreeCharacterSheet.frame_texture(StringName(id), 10, 0)
-		_check(portrait != null and portrait.texture == expected, "Character artwork missing: " + id)
-		_check(voices != null and (voices.item_count > 0) == entry.has("voice_id"), "Character voice availability mismatch: " + id)
-	var toggle := scene.find_child("CharacterArtworkMode", true, false) as Button
-	var turnaround := scene.find_child("CharacterTurnaroundMode", true, false) as Button
-	scene.select_character("mystery_merchant")
-	_check(not actions.disabled and actions.item_count == 20,
-		"Merchant must offer layered diagonal and cardinal actions")
-	var merchant_sheet := _find_sheet_item(actions, 0)
-	_check(merchant_sheet > 0, "Merchant sprite sheet action row missing")
-	if merchant_sheet > 0:
-		actions.item_selected.emit(merchant_sheet)
-		var merchant_frame: Texture2D = portrait.texture
-		scene._process(0.13)
-		_check(merchant_frame != null and portrait.texture != merchant_frame,
-			"Merchant sprite sheet action must advance atlas frames")
-	var merchant: Dictionary = characters["mystery_merchant"]
-	turnaround.button_pressed = true
-	_check(portrait.texture == load(merchant["turnaround"]), "Merchant turnaround should use the supplied artwork")
-	toggle.button_pressed = true
-	_check(portrait.texture == load(merchant["expressions"]) and not turnaround.button_pressed,
-		"Merchant expression mode should replace the turnaround")
-
-	scene.select_character("hero")
-	toggle.button_pressed = true
-	_check(portrait != null and portrait.texture == load(characters["hero"]["expressions"]),
-		"Expression toggle should show the original full sheet")
-	_check(actions.item_count == 20 and directions.item_count == 4,
-		"Portrait, four poses, ten sheet actions, four runs and one separator must be listed")
-	for action in range(1, 5):
-		actions.item_selected.emit(action)
-		var start: AtlasTexture = portrait.texture
-		scene._process(0.18)
-		_check(start != null and portrait.texture != start, "Action preview must advance frames")
-		directions.select(3)
-		directions.item_selected.emit(3)
-		var expected := CharacterSheet.diagonal_clip(actions.get_item_metadata(action), Vector2(-1, -1))
-		_check(portrait.texture == CharacterSheet.diagonal_frame(&"hero", expected.x) and portrait.flip_h,
-			"Upper-left action preview must mirror the upper-right animation")
-		directions.select(0)
-	var sheet_action := _find_sheet_item(actions, 1)
-	_check(sheet_action > 0, "Sprite sheet action row missing")
-	if sheet_action > 0:
-		actions.item_selected.emit(sheet_action)
-		var sheet_frame: Texture2D = portrait.texture
-		scene._process(0.13)
-		_check(sheet_frame != null and portrait.texture != sheet_frame,
-			"Sprite sheet action preview must advance frames")
-		var held := FreeCharacterSheet.atlas_cell(&"hero", 1, 5)
-		scene._process(1.0)
-		_check(portrait.texture == held,
-			"Sheet preview must hold the last frame for two seconds")
-		scene._process(1.7)
-		_check(portrait.texture == FreeCharacterSheet.atlas_cell(&"hero", 1, 0),
-			"Sheet preview must restart after the two-second hold")
-	var run_right := _find_sheet_item(actions, FreeCharacterSheet.RUN_LEFT_ROW, true)
-	_check(run_right > 0, "Mirrored sheet run missing")
-	if run_right > 0:
-		actions.item_selected.emit(run_right)
-		_check(portrait.flip_h and scene.is_processing(),
-			"Rightward sheet run must mirror the left-facing art")
-	var gallery := scene.find_child("CharacterSheetGalleryMode", true, false) as Button
-	_check(gallery != null and not gallery.disabled, "Sheet gallery toggle must be available")
-	if gallery != null:
-		gallery.button_pressed = true
-		var gallery_view := scene.find_child("CharacterSheetGallery", true, false) as Control
-		var gallery_grid := scene.find_child("CharacterSheetGalleryGrid", true, false) as GridContainer
-		_check(not portrait.visible and gallery_view != null and gallery_view.is_visible_in_tree(),
-			"Gallery mode must replace the portrait view")
-		_check(gallery_grid != null and gallery_grid.get_child_count() == 13,
-			"Gallery must list every row of the base sprite sheet")
-		if gallery_grid != null and gallery_grid.get_child_count() > 0:
-			var first_cell := _gallery_cell_texture(gallery_grid.get_child(0))
-			scene._process(0.13)
-			_check(first_cell != null and _gallery_cell_texture(gallery_grid.get_child(0)) != first_cell,
-				"Gallery cells must animate together")
-			scene._process(1.0)
-			_check(_gallery_cell_texture(gallery_grid.get_child(0)) == FreeCharacterSheet.atlas_cell(&"hero", 0, 5),
-				"Gallery cells must hold the last frame for two seconds")
-		await process_frame
-		await process_frame
-		if gallery_grid != null and gallery_view != null:
-			var grid_rect: Rect2 = gallery_grid.get_global_rect()
-			var view_rect: Rect2 = gallery_view.get_global_rect()
-			_check(grid_rect.size.x >= view_rect.size.x - 12.0,
-				"Gallery grid must fill the viewport width: grid=%s view=%s" % [grid_rect, view_rect])
-			_check(gallery_grid.columns >= 3 and gallery_grid.columns <= 7,
-				"Gallery columns must stay within the adaptive range: %d" % gallery_grid.columns)
-			if bounds.size.x >= 1280.0:
-				_check(grid_rect.size.y >= view_rect.size.y - 2.0,
-					"Gallery grid must fill the viewport height: grid=%s view=%s" % [grid_rect, view_rect])
-		gallery.button_pressed = false
-		_check(portrait.visible and not scene.is_processing(), "Leaving gallery must restore the portrait")
-	scene.select_character("mystery_merchant")
-	_check(not scene.is_processing() and not portrait.flip_h and portrait.texture == load(merchant["bust"]),
-		"Switching to the merchant should stop the preview and restore artwork")
-	gallery.button_pressed = true
-	var merchant_grid := scene.find_child("CharacterSheetGalleryGrid", true, false) as GridContainer
-	_check(merchant_grid != null and merchant_grid.get_child_count() == 13,
-		"Merchant gallery must list sheet rows without the diagonal atlas")
-	gallery.button_pressed = false
-	scene.queue_free()
-	await process_frame
-
-
 func _finish() -> void:
 	if _failures.is_empty():
-		print("SRPG_UI_CONTRACT PASS: %d screens × 4 sizes; named bounds; scrolling; 16-unit browse/selection paging; forecast skill slots; 137 UI + 18 portraits; prep.equip/action routing; sheet action + gallery previews; sheet matrix overview; two-second replay hold" % Screen.SCREEN_IDS.size())
+		print("SRPG_UI_CONTRACT PASS: %d screens × 4 sizes; named bounds; scrolling; 16-unit browse/selection paging; forecast skill slots; 137 UI + 18 portraits; prep.equip/action routing" % Screen.SCREEN_IDS.size())
 		quit(0)
 	else:
 		print("SRPG_UI_CONTRACT FAIL: %d failures" % _failures.size())
@@ -328,10 +194,19 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 	var label := "%s @ %s" % [id, viewport]
 	match id:
 		"title":
+			var menu := _assert_inside(view, "MenuPanel", bounds, label)
+			var dial := _assert_inside(view, "Astrolabe", bounds, label)
+			var crest := _assert_inside(view, "Crest", bounds, label)
+			if menu and dial and crest:
+				_check(not menu.get_global_rect().intersects(dial.get_global_rect()), "主菜单与星盘分栏 " + label)
+				for circle_name in ["Circle", "Circle2"]:
+					var circle := dial.get_node(circle_name) as TextureRect
+					var center := circle.get_global_transform() * circle.pivot_offset
+					_check(center.distance_to(crest.get_global_rect().get_center()) < 2, "星盘与徽记同心 " + label)
 			_assert_inside(view, "TitleMenu", bounds, label)
 			_assert_inside(view, "StartButton", bounds, label)
 			_assert_inside(view, "ContinueButton", bounds, label)
-			_assert_inside(view, "TitleCharactersButton", bounds, label)
+			_assert_inside(view, "TitleSettingsButton", bounds, label)
 		"new_adventure":
 			var cards := _assert_inside(view, "AdventureDifficultyCards", bounds, label)
 			var detail := _assert_inside(view, "DifficultyDetails", bounds, label)
@@ -361,7 +236,9 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_assert_inside(view, "LoadSaveButton", bounds, label)
 		"settings":
 			_assert_inside(view, "SettingsBoard", bounds, label)
-			_assert_inside(view, "SettingsTab_sound", bounds, label)
+			var tab := _assert_inside(view, "SettingsTab_sound", bounds, label) as SrpgButton
+			_check(tab != null and tab.skin == &"SrpgTabActive", "设置高亮当前页签 " + label)
+			_assert_inside(view, "Volume_music_volume", bounds, label)
 			_assert_inside(view, "Setting_music_volume_next", bounds, label)
 		"worldmap":
 			var detail := _assert_inside(view, "ChapterDetail", bounds, label)
@@ -385,6 +262,9 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				_assert_inside(view, "ShopBuy", commands.get_global_rect(), label)
 				_assert_inside(view, "ShopSell", commands.get_global_rect(), label)
 				_assert_inside(view, "ShopItemIcon", inspector.get_global_rect(), label)
+				_assert_inside(view, "ShopBuyBalance", inspector.get_global_rect(), label)
+				_assert_inside(view, "ShopSellBalance", inspector.get_global_rect(), label)
+				_assert_inside(view, "ShopTabs", catalog.get_global_rect(), label)
 			await _scroll_to_end(catalog)
 			_assert_inside(view, "ShopItem_item_15", _scroll_rect(catalog), label)
 		"prep":
@@ -400,6 +280,12 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var detail := _assert_inside(view, "PrepDetail", bounds, label)
 			var inspector := _assert_inside(view, "PrepInspector", bounds, label)
 			_assert_inside(view, "PrepPartyMp", bounds, label)
+			var pool := _assert_inside(view, "PartyMpBar", bounds, label) as ProgressBar
+			_check(pool != null and pool.value == 32 and pool.max_value == 32, "法力池仅统计出征单位")
+			var item_detail := _assert_inside(view, "ItemDetail", detail.get_global_rect(), label)
+			_check(item_detail.get_node("Body/Heading").text.contains("3/6 次"), "物品详情显示合计次数")
+			var uses := view.find_child("RemainingUses", true, false) as ProgressBar
+			_check(uses != null and uses.value == 3 and uses.max_value == 6, "背包剩余次数进度条")
 			var portrait := _assert_inside(view, "PrepInspectorPortrait", _scroll_rect(inspector), label) as TextureRect
 			_check(portrait != null and portrait.texture == Assets.portrait("elwin", true), "Prep inspector portrait missing: " + label)
 			var portrait_window := view.find_child("PrepInspectorPortraitWindow", true, false) as Control
@@ -461,6 +347,8 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					var panel := _assert_inside(view, "PrepEquipPickerPanel", bounds, label)
 					_assert_inside(view, "PrepPickerScroll", panel.get_global_rect() if panel != null else bounds, label)
 					var pick := view.find_child("PrepPick_eq_long", true, false) as Button
+					var change := pick.find_child("EquipmentChanges", true, false) as Label
+					_check(change != null and change.text.contains("力量 +3") and change.text.contains("防御 -2"), "换装同时预览新增与失去的属性")
 					_check(pick != null and not pick.disabled, "Weapon picker must offer the equippable entry: " + label)
 					if pick != null:
 						var picker_scroll := view.find_child("PrepPickerScroll", true, false) as ScrollContainer
@@ -518,6 +406,21 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				var bar := scroll.get_v_scroll_bar()
 				_check(absf(bar.value - (bar.max_value - bar.page)) < 1.0, "Dialogue could not reach last text: " + label)
 				_check(controls.get_global_rect() == footer_rect, "Dialogue footer shifted during scrolling: " + label)
+			var plaque := view.find_child("SpeakerPlaque", true, false) as Button
+			var short_width := plaque.size.x
+			for side in ["left", "right"]:
+				view.set_model({"speaker": "守卫", "speaker_title": "王都近卫骑士团团长".repeat(16),
+					"active_side": side, "battle_mode": side == "right", "text": "测试台词"})
+				await process_frame
+				await process_frame
+				var rect := plaque.get_global_rect()
+				_check(rect.position.x >= panel_bounds.position.x + 29 and rect.end.x <= panel_bounds.end.x - 29
+					and rect.size.x > short_width and rect.end.y < scroll.get_global_rect().position.y,
+					"长称号应留在面板两侧金饰之间 " + label)
+			view.set_model(_model(id))
+			await process_frame
+			await process_frame
+			_check(is_equal_approx(plaque.size.x, short_width), "切回短姓名时名牌应收窄 " + label)
 		"results":
 			var panel := _assert_inside(view, "ResultsPanel", bounds, label)
 			var scroll := _assert_inside(view, "ResultsScroll", panel.get_global_rect() if panel != null else bounds, label)
@@ -576,6 +479,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					next.emit_signal("pressed")
 					await process_frame
 					await process_frame
+					_check(hud.get_node("%TurnPage").text.begins_with("2 / "), "翻页后页码跟随更新")
 					_check(int(view.get("_turn_page")) == 1, "Manual next page jumped back to selected unit")
 					_check(view.find_child("TurnUnit_u0", true, false) == null, "Manual next page still shows first-page selection")
 				var changed: Dictionary = view.get("model").duplicate(true)
@@ -593,18 +497,18 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					if avatar == null:
 						continue
 					var avatar_rect := avatar.get_global_rect()
-					var hp_rect := avatar._hp.get_global_rect()
+					var hp_rect := avatar._status.get_global_rect()
 					_check(avatar_rect.grow(-4.0).encloses(hp_rect) and turn_order.get_global_rect().encloses(hp_rect),
-						"Turn-order HP bar needs clearance inside both frames: " + label)
-					_check(avatar._portrait.get_global_rect().end.y < hp_rect.position.y,
-						"Turn-order portrait overlaps HP bar: " + label)
+						"行动序血环需留在按钮与行动栏内 " + label)
+					_check(hp_rect.size.x > 0 and hp_rect.size.x == hp_rect.size.y
+						and avatar._portrait.get_global_rect().get_center().is_equal_approx(hp_rect.get_center()),
+						"行动序头像和血环应同心 " + label)
 					var active := avatar.unit_id == "u15"
 					var enemy := avatar.unit_id.trim_prefix("u").to_int() % 2 == 1
-					var fill := avatar._hp.get_theme_stylebox("fill") as StyleBoxFlat
-					_check(fill.bg_color == (Color("b22222") if enemy else Color("408cff")),
-						"行动序血条颜色应区分敌我 " + label)
-					_check(avatar._marker.visible == active and avatar._portrait.material == null,
-						"仅选中角色显示箭头，头像不使用圆形遮罩 " + label)
+					_check(avatar._status.faction_color == (Color("b22222") if enemy else Color("408cff"))
+						and avatar._status.hp_ratio == 1.0, "行动序满血环颜色应区分敌我 " + label)
+					_check(avatar._marker.visible == active and avatar._status.selected == active
+						and avatar._portrait.material is ShaderMaterial, "选中金环与箭头同步，头像使用圆形遮罩 " + label)
 					if active:
 						var tip := avatar._marker.global_position + Vector2(0, 12)
 						_check(is_equal_approx(tip.x, avatar_rect.get_center().x)
@@ -614,10 +518,13 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var skills := _assert_inside(view, "ForecastSkills_attacker", forecast.get_global_rect() if forecast != null else bounds, label)
 			var skill := _assert_inside(view, "ForecastSkill_attacker_flame", _scroll_rect(skills), label) as PixelButton
 			if skill != null:
+				_check(skill.get_node("../SkillCost").text == "MP 3", "战技预览显示魔力消耗")
 				_check(skill.disabled, "Preview skill slot must not fake selection")
 				_check(skill.tooltip_text.contains("左侧战技菜单"), "Preview skill slot missing navigation hint")
 			var cooling := view.find_child("ForecastSkill_attacker_crystal", true, false) as PixelButton
 			_check(cooling != null and cooling.disabled and cooling.tooltip_text == "冷却 1 回合", "Cooldown skill state/hint mismatch: " + label)
+			if cooling:
+				_check(cooling.get_node("../SkillCost").text == "MP 6\n冷却 1", "冷却和消耗同时可见")
 			var defender_skills := _assert_inside(view, "ForecastSkills_defender", forecast.get_global_rect() if forecast != null else bounds, label)
 			_assert_inside(view, "ForecastSkillsEmpty_defender", _scroll_rect(defender_skills), label)
 
@@ -697,9 +604,12 @@ func _model(id: String) -> Dictionary:
 			for index: int in range(12):
 				units.append({"id": "u%d" % index, "name": "契约兵%02d" % index, "class_name": "重装近卫", "level": 8, "hp": 20, "max_hp": 20, "mp": 8, "max_mp": 8, "deployed": index < 4, "portrait": _characters[index % _characters.size()], "description": _long("角色描述"), "stats": {"力量": 12, "防御": 11, "速度": 8, "魔力": 6}, "equipment": _equipment(), "catalog": catalog, "skills": skills if index == 0 else []})
 				catalog.append({"id": "eq_long" if index == 0 else "eq_%d" % index, "name": "契约装备·%02d" % index, "description": _long("装备说明"), "can_equip": index == 0})
+			inventory[0].merge({"max_uses": 3, "total_uses": 3})
+			catalog[0]["stats"] = {"str": 3}
 			var selected: Dictionary = units[0].duplicate(true)
+			selected["equipment"]["weapon"]["stats"] = {"def": 2}
 			selected["catalog"] = catalog
-			return {"chapter": {"id": "b1", "name": "契约关"}, "units": units, "selected_unit_id": "u0", "selected_unit": selected, "active_tab": "inventory", "can_launch": true, "deployment_limit": 4, "inventory": inventory}
+			return {"chapter": {"id": "b1", "name": "契约关"}, "units": units, "selected_unit_id": "u0", "selected_unit": selected, "active_tab": "inventory", "selected_entry_id": "item_0", "can_launch": true, "deployment_limit": 4, "inventory": inventory}
 		"skilltree":
 			return {"unit_id": "u0", "unit_name": "契约兵", "nodes": [{"id": "n0", "name": "中心", "state": "unlocked", "r": 0.1, "deg": 90.0}, {"id": "n1", "name": "左支", "state": "available", "r": 0.6, "deg": 150.0}, {"id": "n2", "name": "右支", "state": "locked", "r": 0.6, "deg": 30.0}], "links": [{"from": "n0", "to": "n1", "kind": "line"}, {"from": "n1", "to": "n2", "kind": "arc"}], "selected_node_id": "n1", "can_unlock": true}
 		"battle":
@@ -768,21 +678,3 @@ func _assert_vertical_scroll_only(node: Node, id: String) -> void:
 		_check(node.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "Horizontal scroll in %s" % id)
 	for child: Node in node.get_children():
 		_assert_vertical_scroll_only(child, id)
-
-
-## 精灵图动作条目以 Dictionary 元数据 {row, flip} 标记；返回其下拉索引，未找到返回 -1。
-func _find_sheet_item(options: OptionButton, row: int, flip := false) -> int:
-	for index in range(options.item_count):
-		var meta: Variant = options.get_item_metadata(index)
-		if meta is Dictionary and int((meta as Dictionary).get("row", -1)) == row \
-				and bool((meta as Dictionary).get("flip", false)) == flip:
-			return index
-	return -1
-
-
-## 画廊格子的动画纹理（VBox 首子节点为 TextureRect）。
-func _gallery_cell_texture(cell: Node) -> Texture2D:
-	var box := cell as Container
-	if box == null or box.get_child_count() == 0:
-		return null
-	return (box.get_child(0) as TextureRect).texture

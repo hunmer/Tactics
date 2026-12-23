@@ -69,6 +69,23 @@ function mapsPath(projectId: string, mapId?: string): string {
   return mapId ? `${base}/${encodeURIComponent(mapId)}` : base
 }
 
+// 服务端串行渲染，前端也只占一个连接，避免大列表阻塞编辑器请求。
+let photoQueue = Promise.resolve()
+
+export function getMapPhoto(projectId: string, id: string, revision: number, signal: AbortSignal): Promise<Blob> {
+  const job = photoQueue.then(async () => {
+    signal.throwIfAborted()
+    const response = await request(`${mapsPath(projectId, id)}/thumbnail?revision=${revision}`, { signal })
+    return response.blob()
+  })
+  photoQueue = job.then(() => {}, () => {})
+  return job
+}
+
+export function mapOriginalUrl(projectId: string, mapId: string): string {
+  return `${mapsPath(projectId, mapId)}/4k.webp`
+}
+
 export async function listMaps(projectId: string): Promise<MapMeta[]> {
   const result = await requestJson<{ maps: MapMeta[] }>(mapsPath(projectId))
   return result?.maps ?? []

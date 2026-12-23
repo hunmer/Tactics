@@ -11,12 +11,16 @@
 [ext_resource type="Script" path="res://ui/srpg/srpg_minimap.gd" id="map"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_combat_forecast.gd" id="forecast"]
 
+[ext_resource type="Script" path="res://ui/srpg/srpg_progress_bar.gd" id="meter"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_04.png" id="divider"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_paper_decor.gd" id="paper"]
+
 [sub_resource type="StyleBoxFlat" id="Card"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
-bg_color = Color(0.10196, 0.10196, 0.14118, 0.72)
+bg_color = Color(0.105, 0.077, 0.06, 0.93)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -28,8 +32,8 @@ content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
-bg_color = Color(0.10196, 0.10196, 0.14118, 0.72)
-border_width_left = 2
+bg_color = Color(0.105, 0.077, 0.06, 0.93)
+border_width_left = 3
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
@@ -54,7 +58,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 anchor_right = 1.0
 offset_left = 24.0
-offset_top = -128.0
+offset_top = -152.0
 offset_right = -208.0
 offset_bottom = -24.0
 mouse_filter = 1
@@ -69,23 +73,73 @@ grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"SrpgDialogBg"
 
-[node name="Frame" type="Panel" parent="BattleTurnOrderBar"]
+[node name="PaperTrim" type="Control" parent="BattleTurnOrderBar"]
 layout_mode = 1
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
-theme_type_variation = &"SrpgHudPanel"
+script = ExtResource("paper")
+floral_opacity = 0.2
+shadow_depth = 22.0
+gold_corner = 24.0
+
+[node name="Selection" type="VBoxContainer" parent="BattleTurnOrderBar"]
+layout_mode = 1
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = 120.0
+mouse_filter = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="BattleTurnOrderBar/Selection"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "选中单位"
+horizontal_alignment = 1
+
+[node name="SelectedName" type="Label" parent="BattleTurnOrderBar/Selection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "未选择"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Pagination" type="VBoxContainer" parent="BattleTurnOrderBar"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_right = -20.0
+mouse_filter = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="BattleTurnOrderBar/Pagination"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "行动顺序"
+horizontal_alignment = 1
+
+[node name="TurnPage" type="Label" parent="BattleTurnOrderBar/Pagination"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "— / —"
+horizontal_alignment = 1
 
 [node name="BattleTurnOrder" type="HBoxContainer" parent="BattleTurnOrderBar"]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = 8.0
-offset_right = -8.0
-offset_top = 8.0
+anchor_bottom = 1.0
+offset_left = 128.0
+offset_top = 20.0
+offset_right = -128.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
 clip_contents = true
 alignment = 1
 script = ExtResource("h_box")
@@ -94,7 +148,7 @@ gap = 4
 [node name="Placeholder" type="Label" parent="BattleTurnOrderBar/BattleTurnOrder"]
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
-text = "行动顺序 · 等待战斗单位"
+text = "等待战斗单位"
 
 [node name="BattleCommands" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -136,6 +190,15 @@ theme_type_variation = &"SrpgGold"
 text = "回合 1 · 我方行动"
 horizontal_alignment = 1
 
+[node name="Divider" type="TextureRect" parent="BattleTurnControls/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 8)
+self_modulate = Color(0.87, 0.69, 0.29, 0.9)
+mouse_filter = 2
+texture = ExtResource("divider")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="BattleSideObjective" type="Label" parent="BattleTurnControls/Body"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -155,11 +218,11 @@ custom_minimum_size = Vector2(200, 0)
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
-theme_type_variation = &"SrpgPlaqueSecondary"
+theme_type_variation = &"SrpgPlaqueButton"
 text = "结束回合"
 icon = ExtResource("flags")
 script = ExtResource("button")
-skin = &"SrpgPlaqueSecondary"
+skin = &"SrpgPlaqueButton"
 
 [node name="UndoButton" type="Button" parent="BattleTurnControls/Body/BattleTurnButtons"]
 unique_name_in_owner = true
@@ -204,8 +267,8 @@ layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = -212.0
-offset_bottom = -136.0
+offset_top = -236.0
+offset_bottom = -160.0
 grow_vertical = 0
 mouse_behavior_recursive = 1
 theme_override_styles/panel = SubResource("Hover")
@@ -219,7 +282,7 @@ gap = 8
 unique_name_in_owner = true
 layout_mode = 2
 material = SubResource("Portrait")
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(72, 72)
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
@@ -227,25 +290,86 @@ mouse_filter = 2
 [node name="Info" type="VBoxContainer" parent="BattleHoverUnit/Row"]
 layout_mode = 2
 script = ExtResource("v_box")
-gap = 0
+gap = 2
 
-[node name="HoverUnitName" type="Label" parent="BattleHoverUnit/Row/Info"]
+[node name="Identity" type="HBoxContainer" parent="BattleHoverUnit/Row/Info"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HoverUnitName" type="Label" parent="BattleHoverUnit/Row/Info/Identity"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
+size_flags_horizontal = 3
+text_overrun_behavior = 3
 text = "单位名称"
 
-[node name="HoverUnitClass" type="Label" parent="BattleHoverUnit/Row/Info"]
+[node name="HoverUnitClass" type="Label" parent="BattleHoverUnit/Row/Info/Identity"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+horizontal_alignment = 2
 text = "职业 · Lv.1"
 
-[node name="HoverUnitStats" type="Label" parent="BattleHoverUnit/Row/Info"]
+[node name="Hp" type="HBoxContainer" parent="BattleHoverUnit/Row/Info"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="BattleHoverUnit/Row/Info/Hp"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+theme_type_variation = &"SrpgCaption"
+text = "HP"
+
+[node name="HoverHp" type="ProgressBar" parent="BattleHoverUnit/Row/Info/Hp"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 9)
+layout_mode = 2
+size_flags_vertical = 4
+value = 72.0
+show_percentage = false
+mouse_filter = 2
+script = ExtResource("meter")
+skin = &"SrpgHpBar"
+
+[node name="HoverHpValue" type="Label" parent="BattleHoverUnit/Row/Info/Hp"]
 unique_name_in_owner = true
 layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+theme_type_variation = &"SrpgText"
+text = "72 / 100"
+horizontal_alignment = 2
+
+[node name="Mp" type="HBoxContainer" parent="BattleHoverUnit/Row/Info"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="BattleHoverUnit/Row/Info/Mp"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
 theme_type_variation = &"SrpgCaption"
-text = "HP —/— · MP —/—"
+text = "MP"
+
+[node name="HoverMp" type="ProgressBar" parent="BattleHoverUnit/Row/Info/Mp"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 9)
+layout_mode = 2
+size_flags_vertical = 4
+value = 36.0
+show_percentage = false
+mouse_filter = 2
+script = ExtResource("meter")
+skin = &"SrpgMpBar"
+
+[node name="HoverMpValue" type="Label" parent="BattleHoverUnit/Row/Info/Mp"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+theme_type_variation = &"SrpgText"
+text = "36 / 100"
+horizontal_alignment = 2
 
 [node name="BattleForecast" type="Control" parent="."]
 layout_mode = 1

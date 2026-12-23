@@ -15,6 +15,7 @@ var _left: TextureRect
 var _right: TextureRect
 var _title: Label
 var _heading: Label
+var _speaker_row: HBoxContainer
 var _back: SrpgButton
 var _text_scroll: PixelScroll
 var _text: Label
@@ -34,6 +35,8 @@ func _init() -> void:
 	_right = layout.get_node("%DialogueRightPortrait")
 	_title = layout.get_node("%Title")
 	_heading = layout.get_node("%DialogueHeading")
+	_speaker_row = layout.get_node("%SpeakerRow")
+	_speaker_row.get_parent().resized.connect(_fit_speaker_name)
 	_back = layout.get_node("%Back")
 	_text_scroll = layout.get_node("%DialogueTextScroll")
 	_text = layout.get_node("%DialogueText")
@@ -47,6 +50,18 @@ func _init() -> void:
 	_text_scroll.gui_input.connect(_on_text_input)
 	_advance.pressed.connect(_request.bind("dialogue.advance"))
 	_skip.pressed.connect(_request.bind("dialogue.skip"))
+
+
+## 以面板宽度为准，避免长名牌撑大容器后无法跟随窗口缩小。
+func _fit_speaker_name() -> void:
+	var panel := _speaker_row.get_parent_control()
+	var padding := _heading.get_parent_control()
+	var available := panel.size.x + _speaker_row.offset_right - _speaker_row.offset_left
+	available -= padding.get_theme_constant("margin_left") + padding.get_theme_constant("margin_right")
+	var font := _heading.get_theme_font("font")
+	var font_size := _heading.get_theme_font_size("font_size")
+	var width := font.get_string_size(_heading.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	_heading.custom_minimum_size.x = clampf(ceilf(width), 0.0, maxf(0.0, available))
 
 
 func _layout_portraits() -> void:
@@ -112,14 +127,18 @@ func _rebuild_portraits() -> void:
 
 func _rebuild() -> void:
 	var battle_mode := bool(model.get("battle_mode", false))
+	# 战斗中隐藏立绘，名牌仍按发言人站位换边。
+	_speaker_row.alignment = BoxContainer.ALIGNMENT_END if model.get("active_side") == "right" else BoxContainer.ALIGNMENT_BEGIN
 	_stage.visible = not battle_mode
 	_title.visible = not battle_mode
 	if not battle_mode:
 		_rebuild_portraits()
 	_title.text = str(model.get("chapter_title", "剧情"))
-	var speaker := str(model.get("speaker", "未知"))
-	var speaker_title := str(model.get("speaker_title", ""))
+	var speaker := str(model.get("speaker", "未知")).strip_edges().replace("\n", " ")
+	var speaker_title := str(model.get("speaker_title", "")).strip_edges().replace("\n", " ")
 	_heading.text = speaker if speaker_title.is_empty() else "%s · %s" % [speaker, speaker_title]
+	_speaker_row.visible = not speaker.is_empty()
+	_fit_speaker_name()
 	var color: Variant = model.get("speaker_color")
 	if color is Color:
 		_heading.add_theme_color_override("font_color", color)

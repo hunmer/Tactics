@@ -124,7 +124,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
   const [showLevel, setShowLevel] = useState(false)
   const [showHelp, setShowHelp] = useState(false)
   const [confirm, setConfirm] = useState<ConfirmConfig | null>(null)
-  const [editorTab, setEditorTab] = useState("units")
+  const [editorTab, setEditorTab] = useState("map")
   const [pendingShape, setPendingShape] = useState<{
     id: string
     params: ShapePresetParams
@@ -766,6 +766,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
   // —— 装配层自身的瞬态重置 / 清理 ——
   // 打开的地图变化时重置选择/放置等瞬态状态（区域/素材摆放部分在各自 hook 内重置）。
   useEffect(() => {
+    setEditorTab("map")
     setSelection(null)
     setSelectedMapItem(null)
     setSeizePicking(false)
@@ -1149,6 +1150,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
         )}
 
         <MapEditorPanels
+          mapId={editor.record.id}
           difficulty={editor.difficulty}
           onDifficultyChange={(key) => {
             setSelection(null)

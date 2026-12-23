@@ -17,6 +17,17 @@
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="flags"]
 
+[ext_resource type="Script" path="res://ui/srpg/srpg_progress_bar.gd" id="meter"]
+
+[sub_resource type="StyleBoxFlat" id="item_detail"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.095, 0.067, 0.046, 0.88)
+border_width_left = 3
+border_color = Color(0.82, 0.65, 0.28, 0.9)
+
 [sub_resource type="SystemFont" id="SystemFont_j1pr1"]
 font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
 
@@ -433,6 +444,30 @@ theme_override_constants/separation = 8
 script = ExtResource("3_0a2gy")
 gap = 8
 
+[node name="ItemDetail" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("item_detail")
+
+[node name="Body" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Body"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "共享背包"
+text_overrun_behavior = 3
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Body"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "选择物品查看效果"
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+mouse_filter = 1
+
 [node name="PrepInspector" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(285, 0)
@@ -514,6 +549,17 @@ stretch_mode = 5
 layout_mode = 2
 theme_type_variation = &"SrpgText"
 text = "出击小队法力池"
+
+[node name="PartyMpBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/PrepPartyMp/HBoxContainer4"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+custom_minimum_size = Vector2(0, 12)
+mouse_filter = 2
+show_percentage = false
+script = ExtResource("meter")
+skin = &"SrpgMpBar"
 
 [node name="PartyMp" type="Label" parent="MarginContainer/VBoxContainer/PrepPartyMp/HBoxContainer4"]
 unique_name_in_owner = true

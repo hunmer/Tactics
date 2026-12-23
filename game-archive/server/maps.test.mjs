@@ -9,7 +9,8 @@ import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { test } from "node:test"
 import { createApp } from "./app.mjs"
-import { mapPath, readMapEnvelope } from "./map-storage.mjs"
+import { createMapPhotoQueue } from "./map-photo.mjs"
+import { mapPath, readMapEnvelope, saveMapEnvelope } from "./map-storage.mjs"
 import { compileLevel } from "./levels.mjs"
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
@@ -638,6 +639,76 @@ test("reveal 端点：只放行已存在草稿（未知地图/非 UUID/未知项
       `${mapsPath(randomUUID(), `/${randomUUID()}`)}/reveal`,
     )
     assert.equal(unknownProject.status, 404)
+  } finally {
+    await studio.cleanup()
+  }
+})
+
+test("Map3DView 照片落盘并按修订失效", { skip: !process.env.CHROME_BIN }, async () => {
+  const studio = await startStudio()
+  try {
+    const projectId = await createProject(studio.base)
+    const { id, revision } = await createMap(studio.base, projectId, rowsDocument)
+    const url = mapsPath(projectId, `/${id}/thumbnail?revision=${revision}`)
+    const file = join(studio.directory, "projects", projectId, "maps", id, "thumbnail.png")
+    const response = await request(studio.base, "GET", url)
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get("content-type"), "image/png")
+    const png = Buffer.from(await response.arrayBuffer())
+    assert.equal(png.readUInt32BE(16), 512)
+    assert.equal(png.readUInt32BE(20), 384)
+    assert.deepEqual(await readFile(file), png)
+    const cached = await request(studio.base, "GET", url)
+    assert.deepEqual(Buffer.from(await cached.arrayBuffer()), png)
+    const updated = await request(studio.base, "PUT", mapsPath(projectId, "/" + id), { revision, document: matrixDocument })
+    assert.equal(updated.status, 200)
+    await assert.rejects(readFile(file), { code: "ENOENT" })
+    assert.equal((await request(studio.base, "GET", url)).status, 404)
+  } finally {
+    await studio.cleanup()
+  }
+})
+
+test("同一地图修订只渲染一次，渲染期间保存新修订不会写入旧图", async () => {
+  const root = await mkdtemp(join(tmpdir(), "map-photo-"))
+  try {
+    const project = randomUUID()
+    const id = randomUUID()
+    const path = mapPath(root, project, id)
+    const save = revision => saveMapEnvelope(path, { id, revision, document: rowsDocument })
+    save(1)
+    let calls = 0
+    const photo = createMapPhotoQueue(root, root, async () => async () => {
+      if (++calls === 1) save(2)
+      return { png: Buffer.from("test") }
+    })
+    const first = photo(project, id, 1)
+    assert.equal(photo(project, id, 1), first)
+    assert.equal(await first, null)
+    const file = await photo(project, id, 2)
+    assert.equal(await photo(project, id, 2), file)
+    assert.equal(calls, 2)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test("地图原图按草稿目录读取，保存新修订仍保留原图", async () => {
+  const studio = await startStudio()
+  try {
+    const projectId = await createProject(studio.base)
+    const { id, revision } = await createMap(studio.base, projectId, rowsDocument)
+    const path = mapsPath(projectId, "/" + id)
+    const url = path + "/4k.webp"
+    assert.equal((await request(studio.base, "GET", url)).status, 404)
+    const original = Buffer.from("RIFF0000WEBP")
+    await writeFile(join(studio.directory, "projects", projectId, "maps", id, "4k.webp"), original)
+    const saved = await request(studio.base, "PUT", path, { revision, document: matrixDocument })
+    assert.equal(saved.status, 200)
+    const response = await request(studio.base, "GET", url)
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get("content-type"), "image/webp")
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), original)
   } finally {
     await studio.cleanup()
   }

@@ -31,3 +31,15 @@ func get_content_slot() -> PixelVBox:
 
 func set_background_color(color: Color) -> void:
 	$Background.self_modulate = color
+
+
+func set_border_color(color: Color) -> void:
+	SrpgSkin.tint($Border, &"panel", color)
+	$PaperDecor.gold_tint = Color.WHITE if color == Color.TRANSPARENT else color
+
+
+## 使用纸面装饰时替换原边框，关闭后完整恢复主题皮肤。
+func set_paper_decor(enabled: bool) -> SrpgPaperDecor:
+	$Border.visible = not enabled
+	$PaperDecor.visible = enabled
+	return $PaperDecor

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_info_row.gd" id="1"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="2"]
+
+[node name="InfoRow" type="HBoxContainer"]
+custom_minimum_size = Vector2(272, 48)
+theme_override_constants/separation = 10
+script = ExtResource("1")
+
+[node name="Accent" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgText"
+text = "占领据点"
+text_overrun_behavior = 3
+
+[node name="Detail" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "1 / 3"

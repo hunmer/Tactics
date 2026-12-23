@@ -1,0 +1,438 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/game_ui_component_gallery.gd" id="1"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="2"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="3"]
+
+[ext_resource type="Script" path="res://ui/components/pixel_option_button.gd" id="4"]
+
+[node name="GameUIComponentGallery" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.045, 0.053, 0.076, 1)
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Body/Header"]
+layout_mode = 2
+theme_type_variation = &"SrpgTitle"
+text = "游戏 UI 组件库"
+
+[node name="Divider" type="TextureRect" parent="Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+self_modulate = Color(0.788, 0.635, 0.153, 1)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DisableSamples" type="Button" parent="Body/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(160, 44)
+toggle_mode = true
+text = "禁用示例按钮"
+theme_type_variation = &"SrpgPlaqueSecondary"
+script = ExtResource("2")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="Reset" type="Button" parent="Body/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 44)
+layout_mode = 2
+text = "重置"
+theme_type_variation = &"SrpgPlaqueSecondary"
+script = ExtResource("2")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="Parameters" type="HFlowContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+
+[node name="ScaleChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(148, 38)
+item_count = 4
+selected = 0
+popup/item_0/text = "原始尺寸"
+popup/item_0/id = 0
+popup/item_1/text = "紧凑  80%"
+popup/item_1/id = 1
+popup/item_2/text = "放大  120%"
+popup/item_2/id = 2
+popup/item_3/text = "特大  150%"
+popup/item_3/id = 3
+script = ExtResource("4")
+
+[node name="TintChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(148, 38)
+item_count = 6
+selected = 0
+popup/item_0/text = "主题原色"
+popup/item_0/id = 0
+popup/item_1/text = "古金"
+popup/item_1/id = 1
+popup/item_2/text = "月白"
+popup/item_2/id = 2
+popup/item_3/text = "冰蓝"
+popup/item_3/id = 3
+popup/item_4/text = "绯红"
+popup/item_4/id = 4
+popup/item_5/text = "翡翠"
+popup/item_5/id = 5
+script = ExtResource("4")
+
+[node name="OpacityChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(148, 38)
+item_count = 4
+selected = 0
+popup/item_0/text = "不透明度  100%"
+popup/item_0/id = 0
+popup/item_1/text = "不透明度  75%"
+popup/item_1/id = 1
+popup/item_2/text = "不透明度  50%"
+popup/item_2/id = 2
+popup/item_3/text = "不透明度  25%"
+popup/item_3/id = 3
+script = ExtResource("4")
+
+[node name="AlignChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(148, 38)
+item_count = 4
+selected = 0
+popup/item_0/text = "默认对齐"
+popup/item_0/id = 0
+popup/item_1/text = "文字居左"
+popup/item_1/id = 1
+popup/item_2/text = "文字居中"
+popup/item_2/id = 2
+popup/item_3/text = "文字居右"
+popup/item_3/id = 3
+script = ExtResource("4")
+
+[node name="BackgroundChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(148, 38)
+item_count = 6
+selected = 0
+popup/item_0/text = "默认牛皮纸"
+popup/item_0/id = 0
+popup/item_1/text = "渐变底"
+popup/item_1/id = 1
+popup/item_2/text = "深色底"
+popup/item_2/id = 2
+popup/item_3/text = "透明底"
+popup/item_3/id = 3
+popup/item_4/text = "牛皮纸"
+popup/item_4/id = 4
+popup/item_5/text = "深色牛皮纸"
+popup/item_5/id = 5
+script = ExtResource("4")
+
+[node name="MirrorChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(148, 38)
+item_count = 4
+selected = 0
+popup/item_0/text = "不翻转"
+popup/item_0/id = 0
+popup/item_1/text = "水平翻转"
+popup/item_1/id = 1
+popup/item_2/text = "垂直翻转"
+popup/item_2/id = 2
+popup/item_3/text = "双向翻转"
+popup/item_3/id = 3
+script = ExtResource("4")
+
+[node name="FactionChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(144, 38)
+item_count = 5
+selected = 0
+popup/item_0/text = "阵营 · 预设"
+popup/item_0/id = 0
+popup/item_1/text = "我方 · 蓝"
+popup/item_1/id = 1
+popup/item_2/text = "友军 · 绿"
+popup/item_2/id = 2
+popup/item_3/text = "敌方 · 红"
+popup/item_3/id = 3
+popup/item_4/text = "中立 · 黄"
+popup/item_4/id = 4
+script = ExtResource("4")
+
+[node name="HealthChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(144, 38)
+item_count = 7
+selected = 0
+popup/item_0/text = "血量 · 预设"
+popup/item_0/id = 0
+popup/item_1/text = "满血  100%"
+popup/item_1/id = 1
+popup/item_2/text = "血量  75%"
+popup/item_2/id = 2
+popup/item_3/text = "血量  50%"
+popup/item_3/id = 3
+popup/item_4/text = "血量  25%"
+popup/item_4/id = 4
+popup/item_5/text = "血量  0%"
+popup/item_5/id = 5
+popup/item_6/text = "隐藏血环"
+popup/item_6/id = 6
+script = ExtResource("4")
+
+[node name="SelectedChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(144, 38)
+item_count = 3
+selected = 0
+popup/item_0/text = "选中 · 预设"
+popup/item_0/id = 0
+popup/item_1/text = "全部选中"
+popup/item_1/id = 1
+popup/item_2/text = "取消选中"
+popup/item_2/id = 2
+script = ExtResource("4")
+
+[node name="MotionChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(148, 38)
+item_count = 6
+selected = 0
+popup/item_0/text = "顺时针  24 秒"
+popup/item_0/id = 0
+popup/item_1/text = "顺时针  12 秒"
+popup/item_1/id = 1
+popup/item_2/text = "顺时针  48 秒"
+popup/item_2/id = 2
+popup/item_3/text = "逆时针  24 秒"
+popup/item_3/id = 3
+popup/item_4/text = "逆时针  12 秒"
+popup/item_4/id = 4
+popup/item_5/text = "静止"
+popup/item_5/id = 5
+script = ExtResource("4")
+
+[node name="FloralChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(144, 38)
+item_count = 5
+selected = 0
+popup/item_0/text = "暗纹 · 预设"
+popup/item_0/id = 0
+popup/item_1/text = "关闭暗纹"
+popup/item_1/id = 1
+popup/item_2/text = "暗纹  25%"
+popup/item_2/id = 2
+popup/item_3/text = "暗纹  55%"
+popup/item_3/id = 3
+popup/item_4/text = "暗纹  90%"
+popup/item_4/id = 4
+script = ExtResource("4")
+
+[node name="GoldChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(144, 38)
+item_count = 5
+selected = 0
+popup/item_0/text = "金边 · 预设"
+popup/item_0/id = 0
+popup/item_1/text = "关闭金边"
+popup/item_1/id = 1
+popup/item_2/text = "细金边"
+popup/item_2/id = 2
+popup/item_3/text = "标准金边"
+popup/item_3/id = 3
+popup/item_4/text = "宽金边"
+popup/item_4/id = 4
+script = ExtResource("4")
+
+[node name="ShadowChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(144, 38)
+item_count = 5
+selected = 0
+popup/item_0/text = "纸影 · 预设"
+popup/item_0/id = 0
+popup/item_1/text = "关闭纸影"
+popup/item_1/id = 1
+popup/item_2/text = "浅影  30%"
+popup/item_2/id = 2
+popup/item_3/text = "中影  60%"
+popup/item_3/id = 3
+popup/item_4/text = "深影  95%"
+popup/item_4/id = 4
+script = ExtResource("4")
+
+[node name="BattleStateChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(144, 38)
+item_count = 3
+selected = 0
+popup/item_0/text = "战斗 · 示例"
+popup/item_0/id = 0
+popup/item_1/text = "战斗 · 开局"
+popup/item_1/id = 1
+popup/item_2/text = "战斗 · 后期"
+popup/item_2/id = 2
+script = ExtResource("4")
+
+[node name="Tabs" type="TabContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"SrpgIntelTabs"
+
+[node name="按钮" type="ScrollContainer" parent="Body/Tabs"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Samples" type="HFlowContainer" parent="Body/Tabs/按钮"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="面板" type="ScrollContainer" parent="Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Samples" type="HFlowContainer" parent="Body/Tabs/面板"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="图标" type="ScrollContainer" parent="Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Samples" type="HFlowContainer" parent="Body/Tabs/图标"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="分隔与装饰" type="ScrollContainer" parent="Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Samples" type="HFlowContainer" parent="Body/Tabs/分隔与装饰"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="星盘与法阵" type="ScrollContainer" parent="Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Samples" type="HFlowContainer" parent="Body/Tabs/星盘与法阵"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="纸张装饰" type="ScrollContainer" parent="Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Samples" type="HFlowContainer" parent="Body/Tabs/纸张装饰"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="技能与物品" type="ScrollContainer" parent="Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Samples" type="HFlowContainer" parent="Body/Tabs/技能与物品"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="资源与状态" type="ScrollContainer" parent="Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Samples" type="HFlowContainer" parent="Body/Tabs/资源与状态"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="Status" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgMuted"
+text = "悬停或按下按钮查看状态"

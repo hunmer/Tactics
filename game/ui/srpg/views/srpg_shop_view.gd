@@ -4,6 +4,7 @@ extends SrpgView
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Palette = preload("res://scripts/ui/ui_theme.gd")
 const INK := Color("1a1a24")
+const QUALITY_COLORS := {0: Color("c8bfa9"), 1: Color("68bfdf"), 2: Color("ce98fa")}
 const CATEGORIES := {
 	"items": ["道具", "ITEMS", "哦，你好呀。", "进来看看吧，旅人。药剂刚补过货。"],
 	"weapons": ["武器", "WEAPONS", "哦，想找件趁手的兵器？", "想找件趁手的兵器？试试右边那几件。"],
@@ -97,6 +98,9 @@ func _rebuild_rows() -> void:
 	if _rows.is_empty():
 		_catalog.add_child(Ui.placeholder(str(model.get("error", {"repairs": "所有武器耐久已满", "forge": "暂无可强化武器"}.get(_active_category, "此分类暂无商品")))))
 	_board_title.text = "货架 · %s" % CATEGORIES[_active_category][1]
+	for key: String in _tabs:
+		var tab := _tabs[key] as SrpgButton
+		tab.skin = ComponentThemeScript.SRPG_TAB_ACTIVE if key == _active_category else ComponentThemeScript.SRPG_TAB
 	_tabs[_active_category].set_pressed_no_signal(true)
 	var category: Array = CATEGORIES[_active_category]
 	_footer.text = "%s暂未到货。" % category[0] if _rows.is_empty() and _active_category not in ["repairs", "forge"] else str(category[3])
@@ -112,35 +116,53 @@ func _make_row(entry: Dictionary) -> Button:
 	button.name = "ShopItem_" + id
 	button.set_meta("shop_item_id", id)
 	button.tooltip_text = str(entry["name"]) + "\n" + str(entry.get("description", ""))
-	button.custom_minimum_size.y = 48
+	button.custom_minimum_size.y = 62
 	button.pressed.connect(_select.bind(id))
 	button.focus_entered.connect(_select.bind(id))
 	button.mouse_entered.connect(_select.bind(id))
 	button.gui_input.connect(_on_navigation.bind(button, true))
 	var margin := PixelMargin.new()
 	margin.set_margin_all(8)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	button.add_child(Ui.full_rect(margin))
 	var line := Ui.hbox(10)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(line)
-	var art := _item_icon(entry, 30)
+	var frame := Ui.icon("square_frame_04.png", _frame_color(entry), 46)
+	frame.name = "ShopStockFrame"
+	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(frame)
+	var art := TextureRect.new()
 	art.name = "ShopStockIcon"
-	line.add_child(art)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_set_icon(art, entry)
+	frame.add_child(art)
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	art.offset_left = 6
+	art.offset_top = 6
+	art.offset_right = -6
+	art.offset_bottom = -6
 	var title := _row_label(str(entry["name"]))
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(title)
-	var dots := _row_label("····························", ComponentThemeScript.SRPG_MUTED)
-	dots.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	dots.visible = _active_category not in ["weapons", "repairs", "forge"]
-	dots.text_overrun_behavior = TextServer.OVERRUN_TRIM_CHAR
-	line.add_child(dots)
-	var sold_out := int(entry.get("remaining", -1)) == 0
-	var price := _row_label("售罄" if sold_out else "%d G" % entry["price"], ComponentThemeScript.SRPG_MUTED if sold_out else ComponentThemeScript.SRPG_GOLD)
-	price.custom_minimum_size.x = 70
-	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	line.add_child(price)
+	var remaining := int(entry.get("remaining", -1))
+	if remaining > 0:
+		line.add_child(_row_label("余 %d" % remaining, ComponentThemeScript.SRPG_CAPTION))
+	var price_color := ComponentThemeScript.SRPG_GOLD
+	if remaining == 0:
+		price_color = ComponentThemeScript.SRPG_MUTED
+	elif int(entry["price"]) > int(model.get("gold", 0)):
+		price_color = ComponentThemeScript.SRPG_RED
+	var tag := Ui.info_card(Color(_frame_color(entry), 0.55), 2, 5)
+	tag.custom_minimum_size.x = 90
+	tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(tag)
+	var price := _row_label("售罄" if remaining == 0 else "%d G" % entry["price"], price_color)
+	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.add_child(price)
 	var owned := _row_label("持有  %d" % entry.get("owned", 0), ComponentThemeScript.SRPG_CAPTION)
 	owned.custom_minimum_size.x = 68
 	owned.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -154,13 +176,16 @@ func _row_label(caption: String, variation := ComponentThemeScript.SRPG_TEXT) ->
 	return label
 
 
-func _item_icon(entry: Dictionary, extent: int) -> TextureRect:
-	var art := Ui.icon("icon_potion.png", Palette.SRPG_DARK_GOLD, extent)
-	if entry.get("icon") is Texture2D:
-		art.texture = entry["icon"]
-		art.self_modulate = Color.WHITE
-		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	return art
+func _frame_color(entry: Dictionary) -> Color:
+	return QUALITY_COLORS.get(entry.get("quality", -1), Palette.SRPG_DARK_GOLD)
+
+
+func _set_icon(art: TextureRect, entry: Dictionary) -> void:
+	art.texture = entry.get("icon") as Texture2D
+	art.self_modulate = Color.WHITE
+	if art.texture == null:
+		art.texture = SrpgAssets.ui_texture("icon_potion.png")
+		art.self_modulate = Palette.SRPG_DARK_GOLD
 
 
 func restore_trade_selection(id: String) -> void:
@@ -177,53 +202,64 @@ func _select(id: String) -> void:
 
 
 func _update_selection() -> void:
-	Ui.clear_children(_detail)
 	var entry: Dictionary = _stock.get(_selected_id, {})
 	_buy.text = {"repairs": "维修  REPAIR", "forge": "强化  FORGE"}.get(_active_category, "购买  BUY")
 	_sell.visible = _active_category not in ["weapons", "repairs", "forge"]
 	_buy.disabled = not bool(entry.get("can_buy", false))
 	_sell.disabled = not bool(entry.get("can_sell", false))
+	_detail.get_node("%SellShortcut").visible = _sell.visible
+	_detail.get_node("%SellHint").visible = _sell.visible
+	var title := _detail.get_node("Info/Name") as Label
+	var description := _detail.get_node("Info/Description") as Label
+	var status := _detail.get_node("Info/Status") as Label
+	var frame := _detail.get_node("ItemFrame") as TextureRect
+	frame.visible = not entry.is_empty()
+	description.visible = frame.visible
+	status.visible = frame.visible
+	_detail.get_node("BuyQuote").visible = frame.visible
+	_detail.get_node("SellQuote").visible = frame.visible and _sell.visible
+	title.text = str(entry.get("name", "暂无商品详情"))
+	title.tooltip_text = title.text
 	if entry.is_empty():
-		_detail.add_child(Ui.placeholder("暂无商品详情"))
 		return
 	_rows[_selected_id].set_pressed_no_signal(true)
-	var icon := _item_icon(entry, 52)
-	icon.name = "ShopItemIcon"
-	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_detail.add_child(icon)
-	var info := Ui.vbox(2)
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_detail.add_child(info)
-	info.add_child(Ui.label(str(entry["name"]), ComponentThemeScript.SRPG_TITLE))
-	var description := Ui.label(str(entry.get("description", "")), ComponentThemeScript.SRPG_MUTED, true)
-	description.max_lines_visible = 2
-	description.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	frame.self_modulate = _frame_color(entry)
+	_set_icon(frame.get_node("ShopItemIcon"), entry)
+	description.text = str(entry.get("description", ""))
 	description.tooltip_text = description.text
-	info.add_child(description)
 	var limit := int(entry.get("remaining", -1))
-	var status := str(entry.get("reason", ""))
+	status.text = "持有 %d 件" % entry.get("owned", 0)
 	if limit > 0:
-		status = ("本周期剩 %d 件" % limit) + (" · " + status if not status.is_empty() else "")
-	if not status.is_empty():
-		info.add_child(Ui.label(status, ComponentThemeScript.SRPG_CAPTION))
-	_add_number({"repairs": "维修", "forge": "强化"}.get(_active_category, "买入"), "%d G" % entry["price"] if limit != 0 else "—")
+		status.text += "   ·   本周期剩 %d 件" % limit
+	if not str(entry.get("reason", "")).is_empty():
+		status.text += "   ·   " + str(entry["reason"])
+	status.tooltip_text = status.text
+	var verb := str({"repairs": "维修", "forge": "强化"}.get(_active_category, "买入"))
+	_update_quote(false, verb, int(entry["price"]), not _buy.disabled, limit == 0)
 	if _sell.visible:
-		_add_number("卖出", "%d G" % entry.get("sell_price", 0) if bool(entry.get("can_sell", false)) else "—")
-	_add_number("持有", str(entry.get("owned", 0)))
+		_update_quote(true, "卖出", int(entry.get("sell_price", 0)), not _sell.disabled, false)
 
 
-func _add_number(caption: String, value: String) -> void:
-	var box := Ui.vbox(2)
-	box.custom_minimum_size.x = 66
-	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_detail.add_child(box)
-	var number := Ui.label(value, ComponentThemeScript.SRPG_GOLD)
-	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	box.add_child(number)
-	var label := Ui.label(caption, ComponentThemeScript.SRPG_CAPTION)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	box.add_child(label)
+func _update_quote(selling: bool, verb: String, price: int, available: bool, sold_out: bool) -> void:
+	var side := "Sell" if selling else "Buy"
+	var body := _detail.get_node(side + "Quote/Body")
+	var amount := body.get_node("Price") as Label
+	var balance := body.get_node("Shop" + side + "Balance") as Label
+	var gold := int(model.get("gold", 0))
+	var change := price if selling else -price
+	amount.text = "%s  %+d G" % [verb, change] if available else verb + "  —"
+	amount.theme_type_variation = ComponentThemeScript.SRPG_MUTED
+	balance.theme_type_variation = ComponentThemeScript.SRPG_CAPTION
+	if available:
+		amount.theme_type_variation = ComponentThemeScript.SRPG_GREEN if selling else ComponentThemeScript.SRPG_GOLD
+		balance.text = "余额  %d G" % (gold + change)
+	elif sold_out:
+		balance.text = "本周期售罄"
+	elif not selling and price > gold:
+		balance.text = "还差 %d G" % (price - gold)
+		balance.theme_type_variation = ComponentThemeScript.SRPG_RED
+	else:
+		balance.text = "暂不可" + verb
 
 
 func _change_category(category: String, focus_rows: bool) -> void:

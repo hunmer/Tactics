@@ -17,6 +17,18 @@
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_02.png" id="15_ntumi"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="16_futtq"]
 
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/square_frame_04.png" id="item_frame"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_potion.png" id="potion"]
+
+[sub_resource type="StyleBoxFlat" id="quote"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.075, 0.05, 0.035, 0.74)
+border_width_left = 2
+border_color = Color(0.82, 0.65, 0.28, 0.72)
+
 [sub_resource type="Gradient" id="Gradient_2lyne"]
 offsets = PackedFloat32Array(0, 0.6, 1)
 colors = PackedColorArray(0.20784314, 0.1882353, 0.22352941, 1, 0.1254902, 0.1254902, 0.17254902, 1, 0.101960786, 0.101960786, 0.14117648, 1)
@@ -468,7 +480,7 @@ mouse_filter = 2
 [node name="Label4" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3/ShopCatalog/MarginContainer2/VBoxContainer3/HBoxContainer4"]
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
-text = "持有  OWNED"
+text = "价格  /  持有"
 vertical_alignment = 1
 
 [node name="Divider02" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer3/ShopCatalog/MarginContainer2/VBoxContainer3"]
@@ -491,6 +503,7 @@ gap = 8
 unique_name_in_owner = true
 custom_minimum_size = Vector2(78, 44)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"SrpgTab"
 theme_override_constants/icon_max_width = 18
 toggle_mode = true
@@ -503,6 +516,7 @@ skin = &"SrpgTab"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(78, 44)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"SrpgTab"
 theme_override_constants/icon_max_width = 18
 toggle_mode = true
@@ -515,6 +529,7 @@ skin = &"SrpgTab"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(78, 44)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"SrpgTab"
 theme_override_constants/icon_max_width = 18
 toggle_mode = true
@@ -527,6 +542,7 @@ skin = &"SrpgTab"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(78, 44)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"SrpgTab"
 theme_override_constants/icon_max_width = 18
 toggle_mode = true
@@ -539,6 +555,7 @@ skin = &"SrpgTab"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(78, 44)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"SrpgTab"
 theme_override_constants/icon_max_width = 18
 toggle_mode = true
@@ -565,7 +582,7 @@ script = ExtResource("6_hb6p4")
 gap = 4
 
 [node name="ShopDetails" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 112)
+custom_minimum_size = Vector2(0, 132)
 layout_mode = 2
 
 [node name="Background2" type="Panel" parent="MarginContainer/VBoxContainer/ShopDetails"]
@@ -610,6 +627,100 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 script = ExtResource("7_pjake")
+
+[node name="ItemFrame" type="TextureRect" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("item_frame")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.88, 0.7, 0.32, 1)
+
+[node name="ShopItemIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/ItemFrame"]
+layout_mode = 1
+anchor_left = 0.14
+anchor_top = 0.14
+anchor_right = 0.86
+anchor_bottom = 0.86
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("potion")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/Info"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+theme_override_font_sizes/font_size = 21
+text = "商品名称"
+text_overrun_behavior = 3
+mouse_filter = 1
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/Info"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "商品说明"
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+mouse_filter = 1
+
+[node name="Status" type="Label" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/Info"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "持有 0 件"
+text_overrun_behavior = 3
+mouse_filter = 1
+
+[node name="BuyQuote" type="PanelContainer" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail"]
+layout_mode = 2
+custom_minimum_size = Vector2(158, 0)
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("quote")
+
+[node name="Body" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/BuyQuote"]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/BuyQuote/Body"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "买入  —"
+horizontal_alignment = 2
+
+[node name="ShopBuyBalance" type="Label" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/BuyQuote/Body"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "余额  —"
+horizontal_alignment = 2
+
+[node name="SellQuote" type="PanelContainer" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail"]
+layout_mode = 2
+custom_minimum_size = Vector2(158, 0)
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("quote")
+
+[node name="Body" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/SellQuote"]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/SellQuote/Body"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "卖出  —"
+horizontal_alignment = 2
+
+[node name="ShopSellBalance" type="Label" parent="MarginContainer/VBoxContainer/ShopDetails/MarginContainer3/VBoxContainer4/Detail/SellQuote/Body"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "余额  —"
+horizontal_alignment = 2
 
 [node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -682,12 +793,13 @@ theme_type_variation = &"SrpgCaption"
 text = "确认"
 vertical_alignment = 1
 
-[node name="PanelContainer6" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
+[node name="SellShortcut" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
 custom_minimum_size = Vector2(24, 24)
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nljmr")
 
-[node name="Label11" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/PanelContainer6"]
+[node name="Label11" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/SellShortcut"]
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
 theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
@@ -695,7 +807,8 @@ text = "X"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label12" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
+[node name="SellHint" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
 text = "卖出"

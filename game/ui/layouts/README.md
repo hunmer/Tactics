@@ -13,9 +13,17 @@
 | 行动、选择列表、兼容菜单、背包交换 | battle_actions、battle_picker、battle_menu、battle_trade |
 | 单位详情、战技说明、底部预测、预测详情 | unit_detail、battle_skill、forecast、battle_preview |
 | 教学、胜负条件、升级、结果横幅、提示 | tutorial、battle_objectives、level_up、battle_banner、battle_toast |
+| 节点光环头像 | node_portrait |
+| 游戏按钮牛皮纸底纹 | button_paper |
+| 技能槽、物品格 | action_slot |
+| 生命、魔力、经验条 | resource_meter |
+| 状态徽章、任务目标 | info_row |
+| 游戏 UI 画廊示例卡片 | game_ui_sample |
 | 工作室、热更新 | studio、reload_corner、reload_prompt |
 | 兼容战役页 | campaign_save_select、campaign_hub、campaign_levels、campaign_shop、campaign_equipment |
 | 通用弹窗、边框、帧率、组件展示 | modal、pixel_modal、frame、fps、uikit |
+
+游戏 UI 组件画廊入口为 `res://scenes/gameuicomponentgallery.tscn`，按 F6 查看游戏主题下的透明 PNG 控件。
 
 战场列表和剧情视频控件分别在 `res://scenes/Game.tscn`、`res://scenes/StoryFlowPreview.tscn`。战斗 HUD、设置和结算外层在同目录的 `BattleHud.tscn`、`BattleSettings.tscn`、`BattleResult.tscn`。
 

@@ -117,8 +117,8 @@ func _show_line() -> void:
 	var color: Variant = speaker.get("color", null)
 	if color is Color:
 		model["speaker_color"] = color
-	var side := "center" if battle_mode else str(speaker.get("side", "center"))
-	var portrait := _resolve_speaker_portrait(speaker, line.get("emotion", "neutral")) if side != "center" else null
+	var side := str(speaker.get("side", "center"))
+	var portrait := _resolve_speaker_portrait(speaker, line.get("emotion", "neutral")) if not battle_mode and side != "center" else null
 	if side == "left":
 		if portrait != null:
 			model["left_texture"] = portrait

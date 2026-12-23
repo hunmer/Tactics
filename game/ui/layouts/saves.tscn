@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="8_vsfl5"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="9_la0i6"]
 
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_scroll.png" id="heading"]
+
 [sub_resource type="SystemFont" id="SystemFont_2jdef"]
 font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
 
@@ -26,7 +28,7 @@ border_width_left = 3
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.7294118, 0.5686275, 0.9372549, 0.42)
+border_color = Color(0.788, 0.635, 0.153, 0.5)
 
 [node name="SavesLayout" type="Control"]
 layout_mode = 3
@@ -112,7 +114,10 @@ flip_h = true
 [node name="MarginContainer" type="MarginContainer" parent="."]
 texture_filter = 2
 layout_mode = 1
-anchor_right = 1.0
+anchor_left = 0.18
+anchor_right = 0.82
+offset_left = -160.0
+offset_right = 160.0
 anchor_bottom = 1.0
 theme = SubResource("Theme_jug5i")
 theme_override_constants/margin_left = 24
@@ -123,8 +128,9 @@ script = ExtResource("4_4fx84")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 12
 script = ExtResource("5_vpqqr")
+gap = 12
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -132,8 +138,18 @@ theme_override_constants/separation = 8
 script = ExtResource("6_n04ay")
 gap = 8
 
+[node name="HeadingIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(40, 40)
+self_modulate = Color(0.87, 0.69, 0.29, 1)
+mouse_filter = 2
+texture = ExtResource("heading")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"SrpgDisplay"
 text = "战地编年史"
 
@@ -235,15 +251,20 @@ skin = &"SrpgPlaqueSecondary"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
+theme_type_variation = &"SrpgPlaqueDanger"
 theme_override_constants/icon_max_width = 18
 text = "删除"
 script = ExtResource("9_la0i6")
-skin = &"SrpgPlaqueSecondary"
+skin = &"SrpgPlaqueDanger"
+
+[node name="ActionGap" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+mouse_filter = 2
 
 [node name="LoadSaveButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(172, 48)
 layout_mode = 2
 theme_type_variation = &"SrpgPlaqueButton"
 theme_override_constants/icon_max_width = 18

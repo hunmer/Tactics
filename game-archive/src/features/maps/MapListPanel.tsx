@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react"
 import { FolderOpen, LayoutGrid, List, Map as MapIcon, Pencil } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { revealMap } from "./api"
+import { getMapPhoto, revealMap } from "./api"
 import type { LevelSummary } from "../campaigns/api"
 import type { MapMeta } from "./types"
 
@@ -72,44 +72,43 @@ function PublishBadge({ level }: { level: LevelSummary | null | undefined }) {
   )
 }
 
-// 缩略图：data URI 直渲；缺失或解码失败回退占位图标。
-// row = 列表行内小方图；tile = 网格卡片大图（悬停轻微放大）。
-function MapThumbnail({ map, variant }: { map: MapMeta; variant: "row" | "tile" }) {
-  const [failed, setFailed] = useState(false)
-  if (!map.thumbnail || failed) {
-    return (
-      <div
-        aria-hidden
-        className={
-          variant === "tile"
-            ? "grid aspect-[4/3] w-full place-items-center bg-muted/40"
-            : "grid size-10 shrink-0 place-items-center rounded-sm bg-muted/40"
-        }
-      >
-        <MapIcon className={variant === "tile" ? "size-8 text-muted-foreground/40" : "size-4 text-muted-foreground/40"} />
-      </div>
-    )
-  }
+// PNG 解码完成前保留色块图，切换修订时立即回退占位。
+function MapThumbnail({ projectId, map, variant }: { projectId: string; map: MapMeta; variant: "row" | "tile" }) {
+  const { id, revision } = map
+  const [photo, setPhoto] = useState<string>()
+  useEffect(() => {
+    const controller = new AbortController()
+    let url: string | undefined
+    void getMapPhoto(projectId, id, revision, controller.signal).then(blob => {
+      if (controller.signal.aborted) return
+      url = URL.createObjectURL(blob)
+      setPhoto(url)
+    }).catch(() => {
+      // 离屏渲染不可用时继续显示色块图。
+    })
+    return () => {
+      controller.abort()
+      if (url) URL.revokeObjectURL(url)
+    }
+  }, [projectId, id, revision])
+  const [loaded, setLoaded] = useState<string>()
+  const [failed, setFailed] = useState<string>()
+  const tile = variant === "tile"
+  const imageClass = "col-start-1 row-start-1 max-h-full max-w-full object-contain"
   return (
-    <div
-      className={
-        variant === "tile"
-          ? "grid aspect-[4/3] w-full place-items-center overflow-hidden bg-muted/30 p-2"
-          : "grid size-10 shrink-0 place-items-center overflow-hidden rounded-sm bg-muted/30 p-0.5"
-      }
-    >
-      <img
-        src={map.thumbnail}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        onError={() => setFailed(true)}
-        className={
-          variant === "tile"
-            ? "max-h-full max-w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
-            : "max-h-full max-w-full object-contain"
-        }
-      />
+    <div aria-hidden className={`grid grid-cols-1 grid-rows-1 place-items-center overflow-hidden bg-muted/30 ${
+      tile ? "aspect-[4/3] w-full p-2" : "size-10 shrink-0 rounded-sm p-0.5"
+    }`}>
+      {(!photo || loaded !== photo) && (
+        map.thumbnail && failed !== map.thumbnail
+          ? <img src={map.thumbnail} alt="" className={imageClass} onError={() => setFailed(map.thumbnail ?? undefined)} />
+          : <MapIcon className={`col-start-1 row-start-1 text-muted-foreground/40 ${tile ? "size-8" : "size-4"}`} />
+      )}
+      {photo && <img
+        key={photo} src={photo} alt="" loading="lazy" decoding="async"
+        onLoad={() => setLoaded(photo)}
+        className={`${imageClass} ${loaded === photo ? "" : "opacity-0"} ${tile ? "transition-transform duration-200 group-hover:scale-[1.03]" : ""}`}
+      />}
     </div>
   )
 }
@@ -280,7 +279,7 @@ export function MapListPanel({ projectId, maps, mapsError, onRefresh, onOpen, on
                   onClick={() => onOpen(map.id)}
                   className="flex w-full items-center gap-3 rounded-md px-2 py-2 pr-10 text-left transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                 >
-                  <MapThumbnail map={map} variant="row" />
+                  <MapThumbnail key={`${projectId}:${map.id}:${map.revision}`} projectId={projectId} map={map} variant="row" />
                   <span className="min-w-0 flex-1">
                     <span className="flex min-w-0 items-center gap-2">
                       <span className="min-w-0 truncate text-sm font-medium" title={map.name}>{map.name}</span>
@@ -307,7 +306,7 @@ export function MapListPanel({ projectId, maps, mapsError, onRefresh, onOpen, on
                   onClick={() => onOpen(map.id)}
                   className="group flex w-full flex-col overflow-hidden rounded-lg border bg-card text-left transition-colors hover:border-ring hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  <MapThumbnail map={map} variant="tile" />
+                  <MapThumbnail key={`${projectId}:${map.id}:${map.revision}`} projectId={projectId} map={map} variant="tile" />
                   <span className="flex min-w-0 flex-col gap-0.5 border-t p-2.5">
                     <span className="flex min-w-0 items-center gap-2">
                       <span className="min-w-0 truncate text-sm font-medium" title={map.name}>{map.name}</span>

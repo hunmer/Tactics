@@ -1,11 +1,14 @@
 import type { Difficulty } from "./unitDifficulty"
-// MapEditorPanels.tsx — 编辑态右栏 Tabs 装配：单位 / 区域（方块替换 + 区域
-// 五件套与预设 + 批量指令）/ 预设（参数化方块高度场）/ 素材 / 选中五页签。
+// MapEditorPanels.tsx — 编辑态右栏 Tabs 装配：地图 / 单位 / 区域（方块替换 + 区域
+// 五件套与预设 + 批量指令）/ 预设（参数化方块高度场）/ 素材 / 实体 / 选中。
 // 各页签的具体实现已有独立面板组件（UnitsPanel/ReplacePanel/RegionPanel/
 // PresetPanel/BatchPanel/AssetBrushPanel），这里只做装配与
 // applyEdit 包装（整笔撤销）。切离「区域」页签时退出吸管模式（保留 brush 取色）。
 // 胜利条件已移至 menubar「地图 → 胜利条件…」对话框（VictoryDialog）。
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
+import { useAssetImage } from "../assets/useAssetImage"
+import { mapOriginalUrl } from "./api"
+import { documentName } from "./documentView"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { applyTerrainStroke, rectCellKeys } from "./regionOps.mjs"
 import type { BuildingBatchAction, Rect, RegionSnapshot } from "./regionOps.mjs"
@@ -30,6 +33,7 @@ import type { UnitSelection, UnitSide, UnitView } from "./types"
 import type { UnitPortraits } from "./unitPortraits"
 
 export interface MapEditorPanelsProps {
+  mapId: string
   difficulty: Difficulty
   onDifficultyChange: (key: Difficulty) => void
   editorTab: string
@@ -114,6 +118,43 @@ export interface MapEditorPanelsProps {
   onRemoveBuilding: (instanceId: string) => void
   /** 地皮覆盖明细（cellKey → asset_id），「已使用」页签的聚合数据源。 */
   docTileOverrides: Map<string, string>
+}
+
+function MapInfoPanel({ projectId, mapId, document, grid, revision, units, docBuildings, docProps }: MapEditorPanelsProps) {
+  const original = useAssetImage(mapOriginalUrl(projectId, mapId))
+  const [failed, setFailed] = useState(false)
+  const meta = document as { id?: string; mapType?: string }
+  return (
+    <div className="grid min-w-0 gap-4 text-sm">
+      <div className="grid gap-1">
+        <h3 className="break-words font-semibold">{documentName(document)}</h3>
+        <span className="break-all font-mono text-xs text-muted-foreground">{meta.id || mapId}</span>
+      </div>
+      <dl className="grid grid-cols-2 gap-3 rounded-lg border p-3 tabular-nums">
+        {[
+          ["类型", meta.mapType === "scene" ? "场景" : "战场"],
+          ["尺寸", `${grid[0]?.length ?? 0} × ${grid.length}`],
+          ["建筑", docBuildings.length], ["植物", docProps.length],
+          ["单位", units.length], ["修订版本", revision],
+        ].map(([label, value]) => (
+          <div key={label} className="flex justify-between gap-1">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <section className="grid gap-2">
+        <h3 className="font-medium">地图原图</h3>
+        {original && !failed ? (
+          <a href={original} target="_blank" rel="noopener noreferrer" title="在新标签页查看原图" className="cursor-zoom-in">
+            <img src={original} alt={`${documentName(document)}原图`} className="w-full rounded-lg border" onError={() => setFailed(true)} />
+          </a>
+        ) : (
+          <p className="rounded-lg border border-dashed p-4 text-center text-muted-foreground">暂无地图原图</p>
+        )}
+      </section>
+    </div>
+  )
 }
 
 export function MapEditorPanels(props: MapEditorPanelsProps) {
@@ -208,7 +249,8 @@ export function MapEditorPanels(props: MapEditorPanelsProps) {
 
   return (
     <Tabs value={editorTab} onValueChange={onTabChange} className="min-h-0 lg:flex-1">
-      <TabsList className="grid w-full shrink-0 auto-cols-fr grid-flow-col" aria-label="编辑面板">
+      <TabsList className="grid w-full shrink-0 auto-cols-fr grid-flow-col [&>button]:px-0 [&>button]:text-xs" aria-label="编辑面板">
+        <TabsTrigger value="map">地图</TabsTrigger>
         <TabsTrigger value="units">单位</TabsTrigger>
         <TabsTrigger value="region">区域</TabsTrigger>
         <TabsTrigger value="preset">预设</TabsTrigger>
@@ -216,6 +258,9 @@ export function MapEditorPanels(props: MapEditorPanelsProps) {
         <TabsTrigger value="entities">实体</TabsTrigger>
         <TabsTrigger value="selected">选中</TabsTrigger>
       </TabsList>
+      <TabsContent value="map" className="min-w-0 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
+        <MapInfoPanel key={props.mapId} {...props} />
+      </TabsContent>
       <TabsContent value="units" className="grid content-start gap-4 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
       <UnitsPanel
         isScene={(document as { mapType?: string }).mapType === "scene"}

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/srpg/srpg_paper_decor.gd" id="paper"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_frame.gd" id="frame"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="margin"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
@@ -19,6 +20,18 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"SrpgPanelBg"
+
+[node name="PaperDecor" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 2
+script = ExtResource("paper")
 
 [node name="Border" type="Panel" parent="."]
 layout_mode = 1

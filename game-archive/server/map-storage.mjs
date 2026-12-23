@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
 import { basename, dirname, join } from "node:path"
 
 const INFO = "info.json"
@@ -55,6 +55,9 @@ export function saveMapEnvelope(path, { thumbnail, document, ...metadata }) {
   try {
     writeJson(INFO, { ...metadata, document: info })
     writeJson(BLOCKS, grid)
+    // 原图随地图保留，和每次保存后失效的渲染图分开处理。
+    const original = join(dir, "4k.webp")
+    if (existsSync(original)) copyFileSync(original, join(stage, "4k.webp"))
     if (thumbnail) {
       if (!thumbnail.startsWith(SVG_PREFIX)) throw new Error("地图缩略图格式错误")
       writeFileSync(join(stage, THUMBNAIL), Buffer.from(thumbnail.slice(SVG_PREFIX.length), "base64"), { mode: 0o600 })

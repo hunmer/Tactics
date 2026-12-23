@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/backgrounds/kraft_paper.png" id="paper"]
+
+[node name="ButtonPaper" type="Control"]
+show_behind_parent = true
+mouse_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Surface" type="Polygon2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("paper")
+color = Color(0.49, 0.44, 0.42, 1)
+polygon = PackedVector2Array(0, 0, 200, 0, 200, 44, 0, 44)

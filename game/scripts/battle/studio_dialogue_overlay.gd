@@ -115,8 +115,8 @@ func _show_node(id: String) -> void:
 		model["left_texture"] = left_texture
 	if right_texture != null:
 		model["right_texture"] = right_texture
-	# 立绘侧即说话人侧：仅右侧立绘时右栏高亮，否则左栏（默认）。
-	if left_texture == null and right_texture != null:
+	# 按声明的站位放置名牌，即使战斗中隐藏立绘或贴图缺失。
+	if left_id.is_empty() and not right_id.is_empty():
 		model["active_side"] = "right"
 	_view.set_model(model)
 	_view.focus_first()

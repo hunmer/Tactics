@@ -51,7 +51,7 @@ graph LR
 - **技能扩容（前端）** ✅：game-archive 侧 A20（20 技能）+ B32（平衡扩展 32）两批落地；**运行时池仍 8**（见 P2-7）。
 - **campaign.json 退役** ✅：战役配置改由 studio 安装链路注入（`campaign_config.gd set_context`，未安装时引导安装；`docs/chapter_registry.md`、`docs/launch_scope.md`）。
 - **职业扩 8→12** ✅（2026-12-15 实测 `data/professions.json` = 12 职业；story 目标 13，见 P2-6）。
-- **测试基线**：manifest 83→**118 契约 + 5 探针**；2026-12-15 Windows 全量 pass 105 / fail 10 / env-skip 3（旧 3 fail asset_entity_migration/dialogue_demo/ui_components 已转 pass；新 10 fail 见 P0-1）。
+- **测试基线**：manifest 83→**118 契约 + 5 探针**；2026-12-15 Windows 全量 pass 105 / fail 10 / env-skip 3（旧 3 fail asset_entity_migration/ui_components 已转 pass；新 10 fail 见 P0-1）。
 
 ---
 
@@ -113,7 +113,7 @@ graph LR
 
 ### 9. 新手引导对话接入
 
-- **做什么**：按 `story/15_onboarding.md` 把首章开场对话接到 **Campaign 小镇/首关入口**。对话系统双格式已就绪（graph + captions），章回剧情幕的 pre_battle 钩子是现成挂点；`DialogueDemo.tscn` 仍为孤立演示，可降级为测试台。
+- **做什么**：按 `story/15_onboarding.md` 把首章开场对话接到 **Campaign 小镇/首关入口**。对话系统双格式已就绪（graph + captions），章回剧情幕的 pre_battle 钩子是现成挂点。
 - **前置**：3（引导文案依 story）；建议 8 先行（接首章即可）。**验收**：新开档可见引导对话且可跳过；无对话死路。**规模**：中。
 
 ### 10. 用户素材 render.mode 四向展开
@@ -162,7 +162,7 @@ graph LR
 ## 已知但暂不立项（记录在案）
 
 - `plans/` 目录定位（开发计划存档 vs 本 roadmap 的关系，可日后合并）。
-- `scenes/HomeEntry.tscn` / `Isometric3DTest.tscn` / `FlowerMeadowBattleTest.tscn` 等占位/探针场景的去留。
+- 已移除入场占位菜单、等距 3D 样例和花海测试场景。等距投影与地形验证由 `isometric_3d` 契约直接创建测试节点。
 - `ai_difficulty` 评分系统与托管（autoplay）策略的进一步调参。
 - 章回剧情幕内容扩容（`story_bindings.json` 绑定覆盖面）——等 P2-8 战役章节扩容时一并推进。
 - ~~沉浸演出在 B1 模式下的完整验证~~（B1 已随世界引擎删除，条目失效）。

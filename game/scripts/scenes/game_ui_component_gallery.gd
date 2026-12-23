@@ -1,0 +1,295 @@
+@tool
+extends "res://ui/srpg/screen_layout.gd"
+
+const Ui := preload("res://ui/srpg/srpg_ui.gd")
+const Palette := preload("res://scripts/ui/ui_theme.gd")
+const Sample := preload("res://ui/layouts/game_ui_sample.tscn")
+const SCALES := [1.0, 0.8, 1.2, 1.5]
+const TINTS := [Color.TRANSPARENT, Palette.SRPG_DARK_GOLD, Palette.SRPG_BONE,
+	Palette.SRPG_LEY_BLUE, Palette.SRPG_BLOOD_RED, Palette.SRPG_EMERALD]
+const BACKGROUNDS := [
+	&"", Tokens.SRPG_GRADIENT_BG, Tokens.SRPG_SOLID_BG, Tokens.SRPG_CLEAR_BG,
+	Tokens.SRPG_PANEL_BG, Tokens.SRPG_DIALOG_BG,
+]
+const PERIODS := [24.0, 12.0, 48.0, -24.0, -12.0, 0.0]
+# 花饰不透明度、金边角饰宽度、纸影不透明度。
+const PAPER_PRESETS := {
+	"古卷 · 标准": Vector3(0.45, 32, 0.65),
+	"手札 · 轻饰": Vector3(0.24, 20, 0.35),
+	"王室 · 重金": Vector3(0.68, 48, 0.90),
+	"暗纹花饰": Vector3(0.90, 0, 0),
+	"磨损金边": Vector3(0, 40, 0),
+	"纸缘阴影": Vector3(0, 0, 0.95),
+}
+const FLORAL_VALUES := [0.0, 0.0, 0.25, 0.55, 0.90]
+const GOLD_VALUES := [0.0, 0.0, 20.0, 32.0, 48.0]
+const SHADOW_VALUES := [0.0, 0.0, 0.30, 0.60, 0.95]
+const PORTRAITS := [
+	["01", "kyle", "凯尔", "player", 100, true],
+	["03", "liya", "莉雅", "ally", 75, false],
+	["04", "hilde", "希尔德", "enemy", 25, false],
+]
+const FACTIONS := ["", "player", "ally", "enemy", "other"]
+const HEALTH := [0, 100, 75, 50, 25, 0, -1]
+const BUTTONS := {
+	Tokens.SRPG_BLADE_BUTTON: ["剑形菜单", "开始冒险", "02"],
+	Tokens.SRPG_PLAQUE_BUTTON: ["主要操作", "出击", "09"],
+	Tokens.SRPG_PLAQUE_SECONDARY: ["次要操作", "返回", "13"],
+	Tokens.SRPG_PLAQUE_DANGER: ["危险操作", "放弃战斗", "09"],
+	Tokens.SRPG_TAB: ["普通页签", "装备", "20"],
+	Tokens.SRPG_TAB_ACTIVE: ["选中页签", "技能", "20"],
+	Tokens.SRPG_ICON_BUTTON: ["图标按钮", "", "18"],
+	Tokens.SRPG_DIFFICULTY_CARD: ["难度卡片", "困难", "04"],
+}
+const FRAMES := {
+	Tokens.SRPG_PANEL: ["通用面板", "01"],
+	Tokens.SRPG_DIALOG_PANEL: ["对话框", "01"],
+	Tokens.SRPG_HUD_PANEL: ["战场信息", "01"],
+	Tokens.SRPG_PANEL_RED: ["警告面板", "01"],
+	Tokens.SRPG_MAP_BOARD: ["世界地图", "04"],
+	Tokens.SRPG_PREP_HEADER: ["整备标题", "07"],
+	Tokens.SRPG_PREP_ROSTER: ["队伍列表", "04"],
+	Tokens.SRPG_PREP_WORKBENCH: ["整备工作台", "02"],
+	Tokens.SRPG_PREP_INSPECTOR: ["单位详情", "08"],
+	Tokens.SRPG_PICKER_PANEL: ["选择列表", "02"],
+	Tokens.SRPG_SHOP_FRAME: ["商店", "05"],
+}
+const ICONS := {
+	"swords": "攻击", "shield": "防御", "helmet": "整备", "heart": "生命",
+	"potion": "药剂", "crystal": "水晶", "scroll": "卷轴", "flame": "火焰",
+	"flags": "旗帜", "crown": "王冠", "trophy": "胜利", "hourglass": "时间",
+	"skull": "骷髅", "skull_emblem": "首领", "vortex": "漩涡", "mail": "信件",
+	"check": "确认", "close": "关闭", "lock": "锁定", "settings": "设置",
+}
+
+var _battle_presets: Array[Callable] = []
+var _buttons: Array[Button] = []
+var _samples: Array[PanelContainer] = []
+var _portraits: Array[SrpgArtwork] = []
+var _paper_samples: Dictionary[SrpgPaperDecor, Vector3] = {}
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	if theme == null:
+		theme = Tokens.create()
+	for skin: StringName in BUTTONS:
+		var spec: Array = BUTTONS[skin]
+		var icon := "icon_settings.png" if skin == Tokens.SRPG_ICON_BUTTON else ""
+		var button := Ui.button(spec[1], icon, skin)
+		button.custom_minimum_size.x = 56 if icon else 240
+		if skin == Tokens.SRPG_DIFFICULTY_CARD:
+			button.custom_minimum_size.y = 104
+		button.pressed.connect(_on_pressed.bind(spec[0], skin))
+		_buttons.append(button)
+		var prefix := "frame_" if skin == Tokens.SRPG_DIFFICULTY_CARD else "button_"
+		_sample("按钮", spec[0], prefix + spec[2] + ".png", button, 288, 120)
+	%DisableSamples.toggled.connect(_toggle_buttons)
+	%Tabs.tab_changed.connect(_on_tab_changed)
+
+	for skin: StringName in FRAMES:
+		var spec: Array = FRAMES[skin]
+		var bg := Tokens.SRPG_DIALOG_BG if skin == Tokens.SRPG_DIALOG_PANEL else Tokens.SRPG_PANEL_BG
+		var frame := Ui.frame(skin, bg, 32)
+		frame.custom_minimum_size = Vector2(272, 144)
+		var label := Ui.label(skin, Tokens.SRPG_TEXT)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		frame.get_content_slot().add_child(label)
+		_sample("面板", spec[0], "frame_" + spec[1] + ".png", frame, 304, 160)
+
+	for key: String in ICONS:
+		var file := "icon_%s.png" % key
+		_sample("图标", ICONS[key], file, Ui.icon(file, Palette.SRPG_DARK_GOLD, 48), 192, 72)
+	for id in ["01", "02", "03", "04", "05", "07", "08"]:
+		var file := "divider_%s.png" % id
+		var divider := Ui.divider(file, Palette.SRPG_DARK_GOLD, Vector2(288, 32))
+		_sample("分隔与装饰", "分隔线", file, divider, 320, 80)
+	for file: String in ["corner_02.png", "corner_04.png", "banner_04.png", "sparkle_02.png"]:
+		var extent := Vector2(280, 72) if file.begins_with("banner") else Vector2(72, 72)
+		var art := Ui.artwork(file, extent)
+		_sample("分隔与装饰", "装饰", file, art, 320, 80)
+	for entry in PORTRAITS:
+		var file := "ring_%s.png" % entry[0]
+		var portrait := Ui.node_portrait(entry[1], file, UnitSprite3D.FACTION_COLOR[entry[3]])
+		_portraits.append(portrait)
+		_sample("星盘与法阵", "光环头像 · " + entry[2], file, portrait, 240, 192)
+	_apply_portrait_variants()
+	for id in ["01", "03", "04"]:
+		var file := "ring_%s.png" % id
+		var tint := Palette.SRPG_LEY_BLUE if id == "01" else Palette.SRPG_DARK_GOLD
+		_sample("星盘与法阵", "节点光环", file, Ui.icon(file, tint, 96), 240, 192)
+	for id in ["01", "02", "04", "05"]:
+		var file := "magic_circle_%s.png" % id
+		_sample("星盘与法阵", "旋转法阵", file, Ui.magic_circle(file, Palette.SRPG_DARK_GOLD, 152), 240, 192)
+
+	for title: String in PAPER_PRESETS:
+		var frame := Ui.frame()
+		frame.custom_minimum_size = Vector2(320, 192)
+		var decor := frame.set_paper_decor(true)
+		var preset: Vector3 = PAPER_PRESETS[title]
+		_paper_samples[decor] = preset
+		var file := Tokens.KRAFT_PAPER.resource_path
+		if preset.x == 0 and preset.y == 0:
+			file = decor.SHADOW.resource_path
+		elif preset.x == 0:
+			file = decor.GOLD.resource_path
+		elif preset.y == 0:
+			file = decor.FLORAL.resource_path
+		_sample("纸张装饰", title, file, frame, 328, 200)
+	_apply_paper_variants()
+
+	_build_battle_samples()
+	%BattleStateChoice.item_selected.connect(_apply_battle_preset)
+	for choice: OptionButton in $Body/Parameters.get_children():
+		choice.item_selected.connect(_apply_variants)
+	%Reset.pressed.connect(_reset_variants)
+
+
+func _build_battle_samples() -> void:
+	for spec in [["火球术", &"11", 6, 0], ["重击", &"37", 4, 1], ["治疗术", &"32", 5, 0]]:
+		var image := SkillIcons.get_texture(spec[1])
+		var slot := Ui.skill_slot(image, spec[2], spec[3])
+		slot.pressed.connect(slot.set_skill.bind(image, spec[2], 1))
+		_battle_presets.append(func(i: int): slot.set_skill(image, spec[2], [spec[3], 0, 2][i]))
+		_sample("技能与物品", "技能 · " + spec[0], "square_frame_04.png", slot, 216, 148)
+	for spec in [["生命药剂", &"01", 3, 3], ["法力药剂", &"02", 2, 1], ["解毒药", &"03", 2, 0]]:
+		var image := ItemIcons.get_texture(spec[1])
+		var slot := Ui.item_slot(image, spec[3])
+		var stock := {"count": spec[3]}
+		slot.pressed.connect(func():
+			stock.count = maxi(0, stock.count - 1)
+			slot.set_item(image, stock.count)
+		)
+		_battle_presets.append(func(i: int):
+			stock.count = [spec[3], spec[2], 0][i]
+			slot.set_item(image, stock.count)
+		)
+		_sample("技能与物品", "物品 · " + spec[0], "square_frame_04.png", slot, 216, 148)
+	for spec in [["生命", "icon_heart.png", Tokens.SRPG_HP_BAR, 100, [72, 100, 12]],
+			["魔力", "icon_crystal.png", Tokens.SRPG_MP_BAR, 40, [16, 40, 0]],
+			["经验", "icon_crown.png", Tokens.SRPG_EXP_BAR, 100, [48, 0, 96]]]:
+		var meter := Ui.resource_meter(spec[0], Ui.Assets.ui_texture(spec[1]), spec[2], spec[4][0], spec[3])
+		_battle_presets.append(func(i: int): meter.set_amount(spec[4][i], spec[3]))
+		_sample("资源与状态", "资源 · " + spec[0], spec[1], meter, 296, 92)
+	for spec in [["力量提升", &"power_up", true, 3], ["防御降低", &"defense_down", false, 2]]:
+		var image := StatusIcons.get_texture(spec[1])
+		var row := Ui.status_badge(spec[0], image, spec[3], spec[2])
+		_battle_presets.append(func(i: int): row.set_status(spec[0], image, [spec[3], 4, 1][i], spec[2]))
+		_sample("资源与状态", "增益" if spec[2] else "减益", StatusIcons.icon_path(spec[1]), row, 296, 92)
+	for spec in [["占领据点", 1, 3], ["护送村民", 2, 2]]:
+		var row := Ui.objective(spec[0], spec[1], spec[2])
+		_battle_presets.append(func(i: int): row.set_objective(spec[0], [spec[1], 0, spec[2]][i], spec[2]))
+		_sample("资源与状态", "任务目标", "icon_flags.png", row, 296, 92)
+
+
+func _apply_battle_preset(index: int) -> void:
+	for apply in _battle_presets:
+		apply.call(index)
+
+
+func _sample(page: String, title: String, file: String, preview: Control, width: int, height: int) -> void:
+	var card := Sample.instantiate()
+	card.setup(title, file, preview, Vector2(width, height))
+	%Tabs.get_node(page + "/Samples").add_child(card)
+	_samples.append(card)
+
+
+func _apply_variants(_index: int = 0) -> void:
+	_apply_paper_variants()
+	var period: float = PERIODS[%MotionChoice.selected]
+	var mirror: int = %MirrorChoice.selected
+	for card in _samples:
+		card.apply_style(SCALES[%ScaleChoice.selected], TINTS[%TintChoice.selected], 1.0 - %OpacityChoice.selected * 0.25)
+		var preview: Control = card.preview
+		if preview is SrpgButton:
+			card.set_alignment_variant(%AlignChoice.selected)
+		elif preview is SrpgFrame:
+			card.set_background_variant(BACKGROUNDS[%BackgroundChoice.selected])
+		elif preview is SrpgArtwork:
+			preview.flip_h = mirror in [1, 3]
+			preview.flip_v = mirror in [2, 3]
+			if preview is SrpgMagicCircle:
+				preview.set_motion(absf(period), period >= 0, period == 0)
+	_apply_portrait_variants()
+
+
+func _apply_portrait_variants() -> void:
+	for index in _portraits.size():
+		var entry: Array = PORTRAITS[index]
+		var portrait := _portraits[index]
+		var faction: String = entry[3] if %FactionChoice.selected == 0 else FACTIONS[%FactionChoice.selected]
+		var color: Color = UnitSprite3D.FACTION_COLOR[faction]
+		var hp: int = entry[4] if %HealthChoice.selected == 0 else HEALTH[%HealthChoice.selected]
+		var active: bool = entry[5] if %SelectedChoice.selected == 0 else %SelectedChoice.selected == 1
+		if %TintChoice.selected == 0:
+			portrait.self_modulate = color
+		var status := portrait.get_node("Status") as SrpgPortraitStatus
+		status.set_status(color, hp, 100 if hp >= 0 else 0, active)
+
+
+func _apply_paper_variants() -> void:
+	var floral: int = %FloralChoice.selected
+	var gold: int = %GoldChoice.selected
+	var shadow: int = %ShadowChoice.selected
+	for decor: SrpgPaperDecor in _paper_samples:
+		var preset := _paper_samples[decor]
+		decor.floral_opacity = preset.x if floral == 0 else FLORAL_VALUES[floral]
+		decor.gold_corner = preset.y if gold == 0 else GOLD_VALUES[gold]
+		decor.shadow_opacity = preset.z if shadow == 0 else SHADOW_VALUES[shadow]
+
+
+func _reset_variants() -> void:
+	for choice: OptionButton in $Body/Parameters.get_children():
+		choice.select(0)
+	_apply_battle_preset(0)
+	%DisableSamples.button_pressed = false
+	_apply_variants()
+	for card in _samples:
+		if card.preview is SrpgMagicCircle:
+			card.preview.rotation = 0.0
+	_on_tab_changed(%Tabs.current_tab)
+
+
+func _on_pressed(title: String, skin: StringName) -> void:
+	%Status.text = "已点击  %s  ·  %s" % [title, skin]
+
+
+func _toggle_buttons(disabled: bool) -> void:
+	for button in _buttons:
+		button.disabled = disabled
+	%DisableSamples.text = "启用示例按钮" if disabled else "禁用示例按钮"
+	_on_tab_changed(%Tabs.current_tab)
+
+
+func _on_tab_changed(index: int) -> void:
+	%DisableSamples.visible = index == 0
+	%AlignChoice.visible = index == 0
+	%BackgroundChoice.visible = index in [1, 5]
+	%MirrorChoice.visible = index in [2, 3, 4]
+	%MotionChoice.visible = index == 4
+	%FactionChoice.visible = index == 4
+	%HealthChoice.visible = index == 4
+	%SelectedChoice.visible = index == 4
+	%FloralChoice.visible = index == 5
+	%GoldChoice.visible = index == 5
+	%ShadowChoice.visible = index == 5
+	%BattleStateChoice.visible = index in [6, 7]
+	if index == 0:
+		%Status.text = "示例按钮已禁用" if %DisableSamples.button_pressed else "悬停或按下按钮查看状态"
+	elif index == 4:
+		%Status.text = "金色外圈表示选中，内圈显示剩余生命。自选色调只改变光环，血环保留阵营色。"
+	elif index == 5:
+		%Status.text = "调整任一层可对比全部样例，选择「预设」恢复该层原值。"
+	elif index == 6:
+		%Status.text = "点击技能进入冷却，点击物品消耗一次。切换战斗预设或重置可恢复。"
+	elif index == 7:
+		%Status.text = "切换战斗预设，对比资源余量、状态回合和任务进度。"
+	else:
+		%Status.text = Ui.Assets.UI_DIR
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not Engine.is_editor_hint() and event.is_action_pressed("ui_cancel") and get_tree().current_scene == self:
+		get_tree().quit()
