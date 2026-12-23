@@ -109,6 +109,7 @@
 ### 非战斗 / 营地 / 尾声场景
 
 - 详见 [non_battle_scenes.md](non_battle_scenes.md)（涵盖 `ch00` 序章纯白祭坛、`ch08` 碎月营火营地、`ch12a/b` 告别夜、`ch13a/b` 废墟寻人、`ch15b` 世界大树根下、`ch16` 四结局）。
+- 可自由行走场景（城镇/村落/据点，非战斗）候选与 NPC 候选见 [free_roam_scenes.md](free_roam_scenes.md)，概念图在 `free_roam/`。
 
 ---
 
