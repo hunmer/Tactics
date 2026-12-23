@@ -194,6 +194,16 @@ func _run() -> void:
 	_check(bd_visible_during.size() == 1 and bool(bd_visible_during[0]), "演出期间舞台层可见（背景显示）")
 	_check(backdrop_battle._stage_layer.visible == false, "演出结束舞台层恢复隐藏（背景不显示）")
 	await _check_stage_death(backdrop_battle, bd_caster, bd_defender)
+	_check(not is_instance_valid(backdrop_battle.battle_ui._toast), "敌军被击败不显示我方退场消息")
+	var fallen: Dictionary = backdrop_battle.chapter.playerUnits[1]
+	var enemy: Dictionary = backdrop_battle.chapter.enemyUnits[1]
+	var notices := []
+	backdrop_battle.battle_ui.child_entered_tree.connect(func(node: Node):
+		if node is Label and node.text.contains("退场"):
+			_check(not backdrop_battle._stage_layer.visible, "退场消息应在返回战棋地图后显示")
+			notices.append(node.text))
+	await _check_stage_death(backdrop_battle, enemy, fallen)
+	_check(notices.size() == 1 and notices[0].contains(fallen.name), "我方被击败应显示一次具名退场消息")
 	backdrop_battle.queue_free()
 	await process_frame
 	await process_frame

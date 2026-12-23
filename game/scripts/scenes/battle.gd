@@ -842,6 +842,7 @@ func _configure_action_modules() -> void:
 	_presentation = ActionPresentationScript.new()
 	_presentation.name = "BattleActionPresentation"
 	add_child(_presentation)
+	_presentation.player_defeated.connect(battle_ui.show_retreat)
 	_presentation.setup(_unit_sprites, action_anim, _immersive_stage, _fx, _result_stage,
 		_level_up, renderer, grid, _float_cell_to_screen)
 

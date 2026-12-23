@@ -277,6 +277,17 @@ func set_exit_callback(cb: Callable) -> void:
 		add_child(_exit_btn)
 
 
+## 范围攻击或持续伤害可能让多人同时退场，合并仍在显示的提示。
+func show_retreat(unit_name: String) -> void:
+	var names := PackedStringArray()
+	if is_instance_valid(_toast):
+		names = _toast.get_meta("retreat_names", names)
+	names.append(unit_name)
+	show_toast("我方 %s 被击败，已退场" % "、".join(names))
+	_toast.set_meta("retreat_names", names)
+	_toast.add_theme_font_size_override("font_size", 22)
+
+
 ## 顶部居中提示条（保存失败 / 续玩通知等），3 秒后自动淡出。
 func show_toast(text: String) -> void:
 	if _toast != null and is_instance_valid(_toast):

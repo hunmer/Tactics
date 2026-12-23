@@ -2,6 +2,8 @@
 ## 场景负责输入状态、剧情和胜负。演出期间先播事件，再刷新单位、移除死者并展示奖励。
 extends Node
 
+signal player_defeated(unit_name: String)
+
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 
 var _unit_sprites: Dictionary
@@ -198,7 +200,7 @@ func _finish_attack_deaths(deaths: Array, returned_from_stage: bool, options: Di
 			on_unit_death(victim)
 		return
 	for victim in deaths:
-		_grid.remove_unit(victim)
+		_remove_defeated(victim)
 		var sprite: UnitSprite3D = _unit_sprites.get(victim.id)
 		if is_instance_valid(sprite):
 			_result_stage.disintegrate(sprite, _death_atlas, float(options.get("anim_speed", 1.0)))
@@ -206,9 +208,16 @@ func _finish_attack_deaths(deaths: Array, returned_from_stage: bool, options: Di
 		await get_tree().process_frame
 
 
+## 舞台关闭后才移除地图单位，消散和普通淡出共用此处。
+func _remove_defeated(unit: Dictionary) -> void:
+	_grid.remove_unit(unit)
+	if unit.faction == &"player":
+		player_defeated.emit(String(unit.name))
+
+
 func on_unit_death(u: Dictionary) -> void:
 	var us: UnitSprite3D = _unit_sprites.get(u.id)
-	_grid.remove_unit(u)
+	_remove_defeated(u)
 	if us != null:
 		us.hold_death_visual = false
 		_result_stage.play_death_fade(StringName(u[&"id"]), us)
