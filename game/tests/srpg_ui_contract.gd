@@ -68,7 +68,7 @@ func _run() -> void:
 				continue
 			var bounds := Rect2(Vector2.ZERO, Vector2(viewport))
 			_check(bounds.grow(1.0).encloses(view.get_global_rect()), "Root view out of bounds: %s @ %s (%s)" % [id, viewport, view.get_global_rect()])
-			_assert_vertical_scroll_only(view, id)
+			_assert_scroll_direction(view, id)
 			await _assert_regions(view, id, viewport, bounds)
 		_stop_audio(screen)
 		screen.queue_free()
@@ -183,7 +183,7 @@ func _assert_world_map() -> void:
 
 func _finish() -> void:
 	if _failures.is_empty():
-		print("SRPG_UI_CONTRACT PASS: %d screens × 4 sizes; named bounds; scrolling; 16-unit browse/selection paging; forecast skill slots; 137 UI + 18 portraits; prep.equip/action routing" % Screen.SCREEN_IDS.size())
+		print("SRPG_UI_CONTRACT PASS: %d screens × 4 sizes; named bounds; scrolling; 16-unit horizontal scrolling; forecast skill slots; 137 UI + 18 portraits; prep.equip/action routing" % Screen.SCREEN_IDS.size())
 		quit(0)
 	else:
 		print("SRPG_UI_CONTRACT FAIL: %d failures" % _failures.size())
@@ -484,23 +484,25 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				_silence_buttons(view)
 				await process_frame
 				await process_frame
-				var next := view.find_child("TurnOrderNext", true, false) as PixelButton
-				_check(next != null and not next.disabled, "16-unit turn order cannot reach next page")
-				if next != null:
-					next.click_sfx_enabled = false
-					next.emit_signal("pressed")
-					await process_frame
-					await process_frame
-					_check(hud.get_node("%TurnPage").text.begins_with("2 / "), "翻页后页码跟随更新")
-					_check(int(view.get("_turn_page")) == 1, "Manual next page jumped back to selected unit")
-					_check(view.find_child("TurnUnit_u0", true, false) == null, "Manual next page still shows first-page selection")
+				var strip := hud.get_node("%TurnScroll") as ScrollContainer
+				_check(hud.get_node("%BattleTurnOrder").get_child_count() == 16 and strip.scroll_horizontal == 0, "行动序单行展示全部单位，选中首位回到开头")
+				var wheel := InputEventMouseButton.new()
+				wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+				wheel.pressed = true
+				strip.gui_input.emit(wheel)
+				var offset := strip.scroll_horizontal
+				_check(offset > 0, "滚轮向右浏览行动序")
+				hud.set_model(browsing)
+				await process_frame
+				await process_frame
+				_check(strip.scroll_horizontal == offset, "同一选中单位刷新保留滚动位置")
 				var changed: Dictionary = view.get("model").duplicate(true)
 				changed["selected_unit_id"] = "u15"
 				hud.set_model(changed)
 				_silence_buttons(view)
 				await process_frame
 				await process_frame
-				_check(int(view.get("_turn_page")) == 15 / int(view.get("_turn_page_size")), "External selected-unit change did not jump to its page")
+				_assert_inside(view, "TurnUnit_u15", strip.get_global_rect(), "切换至末位时卡片自动滚入视野")
 			_assert_inside(view, "TurnUnit_u15", turn_bar.get_global_rect() if turn_bar != null else bounds, label + " selected unit must stay visible")
 			var turn_order := view.find_child("BattleTurnOrder", true, false) as Control
 			if turn_order != null:
@@ -683,8 +685,12 @@ func _silence_buttons(node: Node) -> void:
 		_silence_buttons(child)
 
 
-func _assert_vertical_scroll_only(node: Node, id: String) -> void:
+func _assert_scroll_direction(node: Node, id: String) -> void:
 	if node is ScrollContainer:
-		_check(node.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "Horizontal scroll in %s" % id)
+		if id == "battle" and node.name == "TurnScroll":
+			_check(node.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_SHOW_NEVER
+				and node.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "行动序只横向滚动且隐藏滚动条")
+		else:
+			_check(node.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "Horizontal scroll in %s" % id)
 	for child: Node in node.get_children():
-		_assert_vertical_scroll_only(child, id)
+		_assert_scroll_direction(child, id)

@@ -43,6 +43,7 @@ var _area: Dictionary = {}
 var _area_hint: Label
 var _active_list: VBoxContainer
 var _submenu_back: Callable
+var _item_action: Button
 var submenu_open := false
 
 # battle.gd 的 Mode 枚举镜像（on_set_mode 传 int；与 battle.gd enum Mode 保持一致）
@@ -60,6 +61,8 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 	# 只在顶层行动菜单撤销移动，出发点由 battle.gd 维护。
 	var usable_items := ItemData.usable_items(u)
 	var has_items := not (u.get(&"items", []) as Array).is_empty()
+	if _ui.srpg_ui and not u.get(&"weaponBag", []).is_empty():
+		has_items = true
 	var trade_targets: Array = TradeSystemScript.adjacent_trade_targets(u, _ui.grid)
 	var title := ("行动指令 · " if _ui.srpg_ui else "行动菜单 · ") + String(u.name)
 	var summary := "HP %d/%d · MP %d/%d" % [int(u.hp), EquipmentData.capacity_hp(u),
@@ -78,9 +81,7 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 			"", true, _open_skill_picker.bind(u))
 	if _ui.srpg_ui or has_items:
 		_add_action(list, "Item", "随身物品", "icon_potion.png", KEY_3,
-			"%d 可用" % usable_items.size(), has_items, func() -> void:
-				_ui.close_menu()
-				_open_item_picker(u))
+			"%d 可用" % usable_items.size(), has_items, _open_item_picker.bind(u, true))
 	if not trade_targets.is_empty():
 		var trade := _add_action(list, "Trade", "交换", "icon_crystal.png", KEY_NONE,
 			"%d 友军" % trade_targets.size(), true, func() -> void:
@@ -375,6 +376,7 @@ func _open_weapons(u: Dictionary, skill: StringName) -> void:
 		var actor := _with_weapon(u, gear)
 		var w := WeaponData.unit_weapon(actor)
 		var b := _picker_button()
+		_set_weapon_icon(b, w.id)
 		b.name = "PlanWeapon_" + String(w.id)
 		if list.has_node(NodePath(b.name)):
 			b.name += "_%d" % gear
@@ -550,10 +552,17 @@ func clear_menu_state() -> void:
 	_plan = {}
 	_skill_target_action = Callable()
 	_submenu_back = Callable()
+	_item_action = null
 	submenu_open = false
 
 
 func go_back() -> bool:
+	if is_instance_valid(_item_action):
+		var button := _item_action
+		_clear_side_panels(_ui.menu_container.get_node("SrpgBattleActionMenu"))
+		_active_list = button.get_parent()
+		button.grab_focus()
+		return true
 	if not _submenu_back.is_valid():
 		return false
 	var back := _submenu_back
@@ -563,14 +572,37 @@ func go_back() -> bool:
 	return true
 
 
-## 物品选择菜单。
-func _open_item_picker(u: Dictionary) -> void:
+func _clear_side_panels(menu: Control) -> void:
+	_ui.cancel_action_preview()
+	clear_menu_state()
+	for panel in _ui.menu_container.get_children():
+		if panel != menu:
+			_ui.menu_container.remove_child(panel)
+			panel.queue_free()
+	menu.show()
+
+
+## 独立打开背包时保留原有布局，行动菜单入口则复用右侧选择器。
+func _open_item_picker(u: Dictionary, beside_menu := false) -> void:
 	var usable: Array = []
 	for entry in u.get(&"items", []):
 		usable.append({&"entry": entry, &"def": ItemData.get_item(entry.get(&"id", &""))})
-	if usable.is_empty():
+	var weapons: Array = u.get(&"weaponBag", []) if beside_menu and _ui.srpg_ui else []
+	var count := usable.size() + weapons.size()
+	if count == 0:
 		return
-	var vbox := _picker_list("物品 · " + String(u.name), "%d 件物品 · %d 项可使用" % [usable.size(), ItemData.usable_items(u).size()], usable.size(), "icon_potion.png")
+	if beside_menu and _ui.srpg_ui:
+		var menu := _ui.menu_container.get_node_or_null("SrpgBattleActionMenu") as Control
+		if menu == null:
+			open_unit_menu(u, u.position, u.position)
+			menu = _ui.menu_container.get_node("SrpgBattleActionMenu")
+		else:
+			_clear_side_panels(menu)
+		_item_action = menu.find_child("BattleActionItem", true, false)
+	elif beside_menu:
+		_ui.close_menu()
+	var vbox := _picker_list("物品 · " + String(u.name), "%d 件物品 · %d 项可使用" % [count, ItemData.usable_items(u).size()], count, "icon_potion.png",
+		Callable(), 1 if _item_action != null else 0)
 	for ie in usable:
 		var entry: Dictionary = ie[&"entry"]
 		var idef: Dictionary = ie[&"def"]
@@ -592,13 +624,28 @@ func _open_item_picker(u: Dictionary) -> void:
 		b.tooltip_text = String(idef[&"desc"])
 		b.pressed.connect(func():
 			_ui.close_menu()
-			_on_item_selected(u, idef[&"id"], entry)
+			_on_item_selected(u, idef[&"id"], entry, beside_menu)
 		)
+		vbox.add_child(b)
+	# 武器仅供查看，出击时仍从攻击菜单选择。
+	for entry: Dictionary in weapons:
+		var b := _picker_button()
+		_set_weapon_icon(b, entry.id)
+		b.text = "%s · 耐久 %s" % [WeaponData.display_name(entry), WeaponData.durability_text(entry)]
+		b.disabled = true
 		vbox.add_child(b)
 
 
+func _set_weapon_icon(button: Button, id: StringName) -> void:
+	var equipment := EquipmentData.get_entry(id)
+	button.icon = EquipmentIcons.get_texture(equipment.icon_id) if not equipment.is_empty() else SrpgUiScript.Assets.ui_texture("icon_swords.png")
+	button.expand_icon = true
+	button.set("icon_size", ComponentThemeScript.SPACE_LG + ComponentThemeScript.SPACE_SM)
+	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+
 ## 物品选中后列出合法目标，等待玩家确认。
-func _on_item_selected(u: Dictionary, item_id: StringName, entry: Dictionary) -> void:
+func _on_item_selected(u: Dictionary, item_id: StringName, entry: Dictionary, beside_menu := false) -> void:
 	var targets := ItemSystem.targets_for(u, item_id, _ui.grid)
 	if targets.is_empty():
 		# 没有合法目标（含 self 型恢复品自己已满血/满 MP），回退到等待
@@ -606,14 +653,14 @@ func _on_item_selected(u: Dictionary, item_id: StringName, entry: Dictionary) ->
 		_ui.on_clear_selection.call()
 		_ui.on_set_mode.call(MODE_IDLE)
 		return
-	_open_item_target_picker(u, targets, item_id, entry)
+	_open_item_target_picker(u, targets, item_id, entry, beside_menu)
 
 
 ## 物品目标选择。
-func _open_item_target_picker(u: Dictionary, targets: Array, item_id: StringName, entry: Dictionary) -> void:
+func _open_item_target_picker(u: Dictionary, targets: Array, item_id: StringName, entry: Dictionary, beside_menu := false) -> void:
 	var item_name := ItemData.item_name(item_id)
 	var vbox := _picker_list("物品目标 · " + item_name, "%d 个合法目标" % targets.size(), targets.size(), "icon_potion.png",
-		_open_item_picker.bind(u))
+		_open_item_picker.bind(u, beside_menu))
 	for t in targets:
 		var b := _picker_button()
 		b.text = _target_text(t)
@@ -706,8 +753,11 @@ func _fill_trade_columns(columns: HBoxContainer, u: Dictionary, ally: Dictionary
 func _add_trade_row(list: VBoxContainer, owner: Dictionary, receiver: Dictionary, entry: Dictionary,
 		weapon: bool, refresh: Callable) -> void:
 	var b := _picker_button()
-	b.icon = SrpgUiScript.Assets.ui_texture("icon_swords.png") if weapon else ItemData.item_icon(entry.id)
-	b.expand_icon = true
+	if weapon:
+		_set_weapon_icon(b, entry.id)
+	else:
+		b.icon = ItemData.item_icon(entry.id)
+		b.expand_icon = true
 	b.set("icon_size", 36)
 	b.custom_minimum_size.y = 56
 	var caption := WeaponData.display_name(entry) if weapon else ItemData.item_name(entry.id)
@@ -869,7 +919,9 @@ func _fit_attack_panels(host: Control, menu: Control) -> void:
 	if lower != null:
 		lower.position.y = upper.get_rect().end.y + gap
 	var details := host.get_node_or_null("SkillDetails") as Control
-	if details != null:
+	if details == null:
+		upper.position.x = menu.get_rect().end.x + ComponentThemeScript.SPACE_MD
+	else:
 		var inset := float(ComponentThemeScript.SPACE_MD)
 		var width := minf(340.0, host.size.x * 0.3)
 		var left := minf((host.size.x - upper.size.x) * 0.5, host.size.x - margin - width - inset - upper.size.x)
@@ -913,6 +965,8 @@ func _picker_list(title: String, description: String, item_count: int, icon_file
 		var available := host.size.y - top - margin - bottom
 		if section != 0:
 			width = minf(440.0, host.size.x - 2.0 * margin - inset - minf(340.0, host.size.x * 0.3))
+			if _item_action != null:
+				width = minf(440.0, host.size.x - 2.0 * margin - ACTION_MENU_WIDTH - inset)
 			panel.set_meta("desired_height", header_height + rows_height)
 			panel.size.x = maxf(width, 0.0)
 			_fit_attack_panels(host, host.get_node("SrpgBattleActionMenu"))

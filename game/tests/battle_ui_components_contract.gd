@@ -119,6 +119,30 @@ func _run() -> void:
 		_expect(button.icon != null and button.icon == SkillData.skill_icon(player.skills[index]), "技能按钮必须显示对应技能图标")
 		_expect(button.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "技能图标保持最近邻采样")
 	_expect(_text(ui.menu_container).contains("冷却 2 回合"), "冷却原因必须来自单位状态")
+	var actions := ui.menu_container.get_node("SrpgBattleActionMenu") as Control
+	var item_action := actions.find_child("BattleActionItem", true, false) as Button
+	WeaponData.add_weapon(player, &"ironLance")
+	item_action.pressed.emit()
+	await _settle()
+	var items_panel := ui.menu_container.get_node("SrpgBattlePicker") as Control
+	_expect(actions.is_visible_in_tree() and items_panel.position.x >= actions.get_rect().end.x
+		and not ui.menu_container.has_node("SkillDetails"), "随身物品应保留行动菜单，在右侧替换战技面板")
+	var bag_rows := _buttons(items_panel)
+	_expect(bag_rows.size() == 4 and bag_rows[2].disabled and bag_rows[3].disabled
+		and bag_rows[2].icon == EquipmentIcons.get_texture(&"01")
+		and bag_rows[3].icon == EquipmentIcons.get_texture(&"03")
+		and bag_rows[2].icon != bag_rows[3].icon, "随身物品应分别显示铁剑和铁枪的真实装备图标")
+	player.weaponBag.pop_back()
+	_expect(_buttons(items_panel)[0].has_focus(), "打开背包后应聚焦可用物品")
+	_expect(ui.go_back_in_action_menu() and item_action.has_focus() and not ui.has_action_submenu(),
+		"返回应仅收起物品列表并聚焦随身物品")
+	ui.handle_action_menu_shortcut(KEY_3)
+	await _settle()
+	_buttons(ui.menu_container.get_node("SrpgBattlePicker"))[0].pressed.emit()
+	_expect(ui.go_back_in_action_menu(), "物品目标应可返回背包")
+	await _settle()
+	_expect(ui.menu_container.has_node("SrpgBattleActionMenu") and ui.menu_container.has_node("SrpgBattlePicker"),
+		"从物品目标返回时恢复双栏菜单")
 	ui.close_menu()
 	ui.open_item_picker(player)
 	await _settle()
@@ -353,8 +377,8 @@ func _expect_hud_corners(ui: Node, viewport: Vector2i, hovered_name: String) -> 
 	var hud: Control = ui.srpg_hud
 	var map := hud.get_node("BattleMinimap") as Control
 	var turn_bar := hud.get_node("BattleTurnOrderBar") as Control
-	var order := turn_bar.get_node("BattleTurnOrder") as Control
-	_expect(order.get_rect().get_center().is_equal_approx(turn_bar.size * 0.5)
+	var order := turn_bar.get_node("TurnScroll") as Control
+	_expect(is_equal_approx(order.get_rect().get_center().y, turn_bar.size.y * 0.5)
 		and order.position.y >= 20 and order.size.y >= 88,
 		"行动列表垂直居中并为金边和选中头像留足空间 %s" % viewport)
 	var buttons := hud.find_child("BattleTurnButtons", true, false) as VBoxContainer

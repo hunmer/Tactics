@@ -23,9 +23,9 @@ var _hover_card: PanelContainer
 var _hover_portrait: TextureRect
 var _hover_name: Label
 var _hover_class: Label
-var _turn_page: int = 0
-var _turn_page_size: int = 1
-var _turn_rebuild_queued: bool = false
+var _turn_scroll: ScrollContainer
+var _selected_card: SrpgRingAvatar
+var _reveal_selection := false
 var _last_turn_selected_id: String = ""
 
 
@@ -53,7 +53,13 @@ func _bind_layout() -> void:
 	_hover_class = %HoverUnitClass
 	_hover_card.hide()
 	forecast = $BattleForecast
-	_turn_order_bar.resized.connect(_queue_turn_order_rebuild)
+	_turn_scroll = %TurnScroll
+	_turn_scroll.gui_input.connect(_on_turn_scroll_input)
+	_turn_scroll.resized.connect(func():
+		_reveal_selection = true
+		_turn_order.queue_sort()
+	)
+	_turn_order.sort_children.connect(_reveal_turn_card, CONNECT_DEFERRED)
 	_side_frame.minimum_size_changed.connect(_layout_corners)
 	_minimap.preview_changed.connect(func(cell: Vector2i) -> void:
 		action_requested.emit("battle.minimap_preview", {"cell": cell})
@@ -112,14 +118,22 @@ func _notification(what: int) -> void:
 		_bind_layout()
 	elif what == NOTIFICATION_RESIZED:
 		_layout_corners()
-		_queue_turn_order_rebuild()
 
 
-func _queue_turn_order_rebuild() -> void:
-	if _turn_order == null or _turn_rebuild_queued:
-		return
-	_turn_rebuild_queued = true
-	call_deferred("_rebuild_turn_order_deferred")
+func _on_turn_scroll_input(event: InputEvent) -> void:
+	# 横向触控板和触屏拖动交给 ScrollContainer，普通滚轮按卡片宽度移动。
+	if event is InputEventMouseButton and event.pressed and not event.shift_pressed:
+		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			var direction := 1 if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1
+			var stride := ComponentThemeScript.SRPG_TURN_CARD_WIDTH + _turn_order.gap
+			_turn_scroll.scroll_horizontal += direction * maxi(1, roundi(stride * event.factor))
+			_turn_scroll.accept_event()
+
+
+func _reveal_turn_card() -> void:
+	if _reveal_selection and is_instance_valid(_selected_card):
+		_turn_scroll.ensure_control_visible(_selected_card)
+	_reveal_selection = false
 
 
 func _layout_corners() -> void:
@@ -150,12 +164,6 @@ func _layout_corners() -> void:
 	_hover_card.position = Vector2(margin, bottom_limit - bar_height - ComponentThemeScript.SPACE_SM - _hover_card.size.y)
 	if _commands.visible and _commands.get_rect().intersects(_hover_card.get_rect()):
 		_hover_card.position.x = _commands.get_rect().end.x + ComponentThemeScript.SPACE_SM
-
-
-func _rebuild_turn_order_deferred() -> void:
-	_turn_rebuild_queued = false
-	if is_instance_valid(_turn_order):
-		_rebuild_turn_order()
 
 
 func _rebuild() -> void:
@@ -229,51 +237,18 @@ static func action_heading(title: String, portrait_value: String) -> HBoxContain
 func _rebuild_turn_order() -> void:
 	Ui.clear_children(_turn_order)
 	var units := _ordered_units()
+	_selected_card = null
 	%SelectedName.text = "未选择"
 	%SelectedName.tooltip_text = ""
 	if units.is_empty():
-		%TurnPage.text = "— / —"
 		_last_turn_selected_id = ""
-		_turn_page = 0
 		_turn_order.add_child(Ui.placeholder("等待战斗单位"))
 		return
-	# 无横向滚动：按可用宽度分页。选中或分页容量变化时跳页，用户翻页浏览不被拉回。
-	var previous_page_size := _turn_page_size
-	var stride := float(ComponentThemeScript.SRPG_TURN_CARD_WIDTH + ComponentThemeScript.SPACE_XS)
-	var available := _turn_order.size.x
-	if units.size() * stride > available:
-		available -= 144.0 # 翻页按钮及两侧间距。
-	_turn_page_size = maxi(1, floori(available / stride))
-	var max_page := maxi(0, int(ceil(float(units.size()) / _turn_page_size)) - 1)
-	_turn_page = clampi(_turn_page, 0, max_page)
 	var selected_id := str(model.get("selected_unit_id", ""))
-	var selected_index := -1
-	for index: int in range(units.size()):
-		if str(units[index].get("id", "")) == selected_id:
-			selected_index = index
-			%SelectedName.text = str(units[index].get("name", "未命名单位"))
-			%SelectedName.tooltip_text = %SelectedName.text
-			break
-	if selected_id != _last_turn_selected_id or previous_page_size != _turn_page_size:
+	if selected_id != _last_turn_selected_id:
+		_reveal_selection = true
 		_last_turn_selected_id = selected_id
-		if selected_index >= 0:
-			_turn_page = selected_index / _turn_page_size
-	%TurnPage.text = "%d / %d" % [_turn_page + 1, max_page + 1]
-	var first := _turn_page * _turn_page_size
-	var last := mini(units.size(), first + _turn_page_size)
-	if units.size() > _turn_page_size:
-		var previous := Ui.button("‹", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-		previous.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		previous.name = "TurnOrderPrevious"
-		previous.disabled = _turn_page == 0
-		previous.tooltip_text = "上一页行动顺序"
-		previous.pressed.connect(func() -> void:
-			_turn_page = maxi(0, _turn_page - 1)
-			_rebuild_turn_order()
-		)
-		_turn_order.add_child(previous)
-	for index: int in range(first, last):
-		var unit: Dictionary = units[index]
+	for unit: Dictionary in units:
 		var unit_id := str(unit.get("id", ""))
 		var avatar: SrpgRingAvatar = TurnCard.instantiate()
 		avatar.custom_minimum_size.x = ComponentThemeScript.SRPG_TURN_CARD_WIDTH
@@ -283,17 +258,10 @@ func _rebuild_turn_order() -> void:
 			action_requested.emit("battle.select_unit", {"screen_id": "battle", "unit_id": unit_id})
 		)
 		_turn_order.add_child(avatar)
-	if units.size() > _turn_page_size:
-		var next := Ui.button("›", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-		next.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		next.name = "TurnOrderNext"
-		next.disabled = _turn_page == max_page
-		next.tooltip_text = "下一页行动顺序（%d/%d）" % [_turn_page + 1, max_page + 1]
-		next.pressed.connect(func() -> void:
-			_turn_page = mini(max_page, _turn_page + 1)
-			_rebuild_turn_order()
-		)
-		_turn_order.add_child(next)
+		if unit_id == selected_id:
+			_selected_card = avatar
+			%SelectedName.text = str(unit.get("name", "未命名单位"))
+			%SelectedName.tooltip_text = %SelectedName.text
 
 
 func _ordered_units() -> Array:

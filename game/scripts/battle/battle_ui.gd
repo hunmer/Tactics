@@ -495,6 +495,9 @@ func is_over_ui(screen_pos: Vector2) -> bool:
 func _hit_ui(node: Node, screen_pos: Vector2) -> bool:
 	if node is Control and node.mouse_behavior_recursive == Control.MOUSE_BEHAVIOR_DISABLED:
 		return false
+	# 滚动区外的卡片已被裁切，不能拦截战场输入。
+	if node is ScrollContainer and not node.get_global_rect().has_point(screen_pos):
+		return false
 	var interactive := node is Button or node is OptionButton or node is ItemList \
 		or node is ScrollContainer or node is Slider or node is SpinBox \
 		or node is LineEdit or node is TextEdit or node is Panel \

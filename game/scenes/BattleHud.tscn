@@ -94,7 +94,7 @@ alignment = 1
 [node name="Caption" type="Label" parent="BattleTurnOrderBar/Selection"]
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
-text = "选中单位"
+text = "行动顺序"
 horizontal_alignment = 1
 
 [node name="SelectedName" type="Label" parent="BattleTurnOrderBar/Selection"]
@@ -105,47 +105,30 @@ text = "未选择"
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
-[node name="Pagination" type="VBoxContainer" parent="BattleTurnOrderBar"]
-layout_mode = 1
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -120.0
-offset_right = -20.0
-mouse_filter = 2
-alignment = 1
-
-[node name="Caption" type="Label" parent="BattleTurnOrderBar/Pagination"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-text = "行动顺序"
-horizontal_alignment = 1
-
-[node name="TurnPage" type="Label" parent="BattleTurnOrderBar/Pagination"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgGold"
-text = "— / —"
-horizontal_alignment = 1
-
-[node name="BattleTurnOrder" type="HBoxContainer" parent="BattleTurnOrderBar"]
+[node name="TurnScroll" type="ScrollContainer" parent="BattleTurnOrderBar"]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 128.0
 offset_top = 20.0
-offset_right = -128.0
+offset_right = -20.0
 offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 2
-clip_contents = true
+follow_focus = true
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+scroll_deadzone = 6
+
+[node name="BattleTurnOrder" type="HBoxContainer" parent="BattleTurnOrderBar/TurnScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 alignment = 1
 script = ExtResource("h_box")
 gap = 4
 
-[node name="Placeholder" type="Label" parent="BattleTurnOrderBar/BattleTurnOrder"]
+[node name="Placeholder" type="Label" parent="BattleTurnOrderBar/TurnScroll/BattleTurnOrder"]
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
 text = "等待战斗单位"
