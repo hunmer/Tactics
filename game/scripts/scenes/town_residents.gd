@@ -2,6 +2,14 @@
 extends RefCounted
 
 const GREETINGS := {
+	"npc_creditor": "井墙倒了七年。你问我欠多少？先去看看那口井吧。",
+	"npc_inn_hostess": "灰石关来的信都搁在柜上。要是有我儿子的，劳烦叫我一声。",
+	"npc_painter": "想画张合像？先把人叫齐。谁站在你身边，得由你来挑。",
+	"npc_aman": "灰石关叫阿满的有好几个。你找的是卖豆腐的那个？那就是我了。",
+	"npc_lantern_elder": "河水往碎月湾流。灯放在这儿，也能漂到他从前打鱼的地方。",
+	"npc_orphan": "我认得河谷的每条小巷。你要找人，拿面包来换消息吧。",
+	"npc_basket_weaver": "嫌这筐不结实？把你的行囊放进去，提起来试试。",
+	"npc_dike_keeper": "看见堤边那排木桩了吗？二十年前，你父亲也在那儿扛过沙袋。",
 	"npc_traveling_peddler": "要翻过山口？来双厚袜子吧，夜里脚底可凉得很。",
 	"npc_appraiser": "您瞧这枚印记。它的来头，可比银子本身值钱多了。",
 	"npc_merchant": "听说桥塌了。下一批货，得等到什么时候才能到呢？",
