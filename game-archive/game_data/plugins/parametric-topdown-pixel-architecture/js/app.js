@@ -2348,7 +2348,7 @@ function fillCity() {
 		const input = document.createElement(numeric || text ? "input" : "textarea");
 		row.className = numeric || text ? "row" : "field";
 		title.textContent = TB.AmberCity.labels[key] || key;
-		if (numeric) { input.type = "number"; input.step = "0.05"; }
+		if (numeric) { input.type = "number"; input.step = "any"; }
 		if (text) input.type = "text";
 		if (!numeric && !text) input.rows = 6;
 		input.value = numeric || text ? value : JSON.stringify(value).replaceAll("],[", "],\n[");
@@ -2358,10 +2358,12 @@ function fillCity() {
 				if (numeric && !(this.value !== "" && Number.isFinite(next))) throw new Error("请输入数字");
 				const edited = Object.assign({}, state.cfg.params.building, { [key]: next });
 				TB.AmberCity.build(kind, edited);
+				this.setCustomValidity("");
+				$("#cityStatus").textContent = "";
 				state.cfg.params.building = edited;
 				saveConfigSoon();
 				scheduleRender(0);
-			} catch (error) { toast((TB.AmberCity.labels[key] || key) + "：" + error.message, "err"); }
+			} catch (error) { this.setCustomValidity(error.message); toast((TB.AmberCity.labels[key] || key) + "：" + error.message, "err"); }
 		};
 		row.append(title, input);
 		return row;
@@ -2370,6 +2372,7 @@ function fillCity() {
 async function loadCity(kind) {
 	try {
 		const recipe = await cityDefaults();
+		if (!$("#citySync").disabled) $("#cityStatus").textContent = "";
 		state.cfg = normalizeConfig({
 			styleId: state.cfg.styleId,
 			params: { template: TB.AmberCity.template, kind, building: clone(recipe.buildings[kind]) },
@@ -2386,7 +2389,44 @@ async function loadCity(kind) {
 		scheduleRender(0);
 	} catch (error) { toast(error.message, "err"); }
 }
+async function syncCity() {
+	const status = $("#cityStatus"), button = $("#citySync");
+	const invalid = $("#cityFields :invalid");
+	if (invalid) { invalid.reportValidity(); return; }
+	if (window.parent === window || !location.pathname.startsWith("/api/v1/editor-plugins/parametric-topdown-pixel-architecture/files/")) {
+		status.textContent = "请在工作室的公共「参数化建筑编辑器」中更新游戏。";
+		return;
+	}
+	const { kind, building } = state.cfg.params;
+	const name = TB.AmberCity.names[kind];
+	button.disabled = true;
+	status.textContent = name + " · 正在生成模型并导入 Godot…";
+	const channel = new MessageChannel();
+	let timer;
+	try {
+		const result = await new Promise((resolve, reject) => {
+			timer = setTimeout(() => reject(new Error("工作室未返回同步结果，请检查服务日志。")), 370000);
+			channel.port1.onmessage = event => resolve(event.data);
+			window.parent.postMessage({ type: "amber-city:sync", kind, building }, location.origin, [channel.port2]);
+		});
+		if (result.error) throw new Error(result.error);
+		cityRecipe = result.recipe;
+		status.textContent = name + " · 游戏模型已更新";
+		if (isCity() && kind === state.cfg.params.kind && building !== state.cfg.params.building) {
+			status.textContent += "，后续修改尚未同步";
+		}
+		toast(status.textContent);
+	} catch (error) {
+		status.textContent = name + " · " + error.message;
+		toast(error.message, "err");
+	} finally {
+		clearTimeout(timer);
+		channel.port1.close();
+		button.disabled = false;
+	}
+}
 function bindCity() {
+	$("#citySync").onclick = syncCity;
 	$("#btnCity").onclick = () => loadCity("wine");
 	$("#cityKind").onchange = function () { loadCity(this.value); };
 	$("#cityReset").onclick = () => loadCity(state.cfg.params.kind);

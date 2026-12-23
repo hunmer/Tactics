@@ -3,6 +3,8 @@
 // 退出守卫流程全部沿用既有行为。外部 iframe 只追加 projectId / pluginId 查询参数，
 // 绝不携带访问 token（token 只出现在同站 /api/v1 请求头里，不进 iframe URL）；
 // sandbox 与服务端 CSP 一致（allow-scripts allow-downloads，无 allow-same-origin）。
+import { useEffect, useRef } from "react"
+import { studioFetch } from "../studioFetch.mjs"
 import { Puzzle } from "lucide-react"
 import type { Project } from "@/features/projects/types"
 import { usePluginRegistry } from "./registry"
@@ -26,7 +28,34 @@ interface PluginWorkspaceProps {
 
 export function PluginWorkspace({ project, pluginId, mapId, onExit, onExitTo, registerExitGuard, onMapTitle }: PluginWorkspaceProps) {
   const { status, error, reload, resolve, iframeSrc } = usePluginRegistry()
+  const frame = useRef<HTMLIFrameElement>(null)
   const descriptor = pluginId !== null ? resolve(pluginId) : null
+
+  // 只为随仓库分发的公共插件转发单一操作。项目上传的同名插件没有写入通道。
+  useEffect(() => {
+    if (descriptor?.entryUrl !== "/api/v1/editor-plugins/parametric-topdown-pixel-architecture/files/index.html") return
+    async function sync(event: MessageEvent) {
+      const port = event.ports[0]
+      if (!port || !frame.current || event.source !== frame.current.contentWindow ||
+          event.origin !== "null" || event.data?.type !== "amber-city:sync") return
+      try {
+        const { kind, building } = event.data
+        const response = await studioFetch("/api/v1/editor-plugins/amber-city/sync", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kind, building }),
+        })
+        const result = await response.json().catch(() => null)
+        if (!response.ok || !result?.buildings) throw new Error(result?.error || "同步失败（HTTP " + response.status + "）")
+        port.postMessage({ recipe: result })
+      } catch (error) {
+        port.postMessage({ error: error instanceof Error ? error.message : "工作室同步失败" })
+      } finally {
+        port.close()
+      }
+    }
+    window.addEventListener("message", sync)
+    return () => window.removeEventListener("message", sync)
+  }, [descriptor?.entryUrl])
 
   // 内置插件：进程内装配（srpg-map → MapWorkspace 窄接口适配，行为与直接渲染一致）。
   if (descriptor !== null && descriptor.kind === "builtin" && descriptor.Component) {
@@ -52,7 +81,8 @@ export function PluginWorkspace({ project, pluginId, mapId, onExit, onExitTo, re
       return (
         <div className="flex min-h-0 flex-1 flex-col">
           <iframe
-            key={descriptor.id}
+            ref={frame}
+            key={src}
             src={src}
             title={descriptor.label}
             sandbox="allow-scripts allow-downloads"

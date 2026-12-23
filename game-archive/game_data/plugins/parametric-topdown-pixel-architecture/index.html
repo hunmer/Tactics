@@ -50,10 +50,12 @@
 					<div class="field"><label for="cityKind">建筑</label><select id="cityKind"></select></div>
 					<div class="seed-actions" style="margin-top:8px">
 						<button class="btn small" id="cityReset">恢复默认参数</button>
-						<button class="btn small" id="citySave" title="替换 samples/amber_city/recipe.json 后运行 node scripts/export-amber.mjs amber_city">导出河市配方</button>
+						<button class="btn small" id="citySave">导出河市配方</button>
 						<button class="btn small ghost" id="cityExit">退出模板</button>
 					</div>
 					<p class="note">单位为格。门窗每项依次为类型、横向位置、中心高、宽、高。</p>
+					<button class="btn primary" id="citySync" title="保存当前建筑的配方、生成 GLB 并让 Godot 重新导入">一键更新游戏</button>
+					<p class="note" id="cityStatus" role="status"></p>
 					<div id="cityFields"></div>
 				</div>
 				<div class="section" id="buildingSource">

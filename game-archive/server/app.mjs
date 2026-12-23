@@ -15,6 +15,7 @@ import { defaultAssetsRoot, registerAssetRoutes } from "./assets.mjs"
 import { registerStageRoutes } from "./stages.mjs"
 import { registerMediaRoutes } from "./media-library.mjs"
 import { defaultResourcesRoot, registerResourceTreeRoutes } from "./resource-tree.mjs"
+import { registerCitySync } from "./city-sync.mjs"
 import { defaultPluginsRoot, registerEditorPluginRoutes } from "./editor-plugins.mjs"
 import { createLocalGenerator, registerGenerationRoutes } from "./generations.mjs"
 import { createLiveSync } from "./live-sync.mjs"
@@ -116,6 +117,7 @@ export function createApp({
   })
 
   registerEditorPluginRoutes(app, { pluginsRoot: pluginsDirectory, projectExists, authorize })
+  registerCitySync(app, { pluginsRoot: pluginsDirectory, gameRoot, godotBin, projectExists, authorize })
 
   // 地图草稿路由必须先于 /api/v1 的 16KB 解析器注册：地图负载走独立上限（见 maps.mjs）。
   registerBalanceRoutes(app, { mapsRoot: mapsDirectory, assetsRoot: assetsDirectory, projectExists, authorize })

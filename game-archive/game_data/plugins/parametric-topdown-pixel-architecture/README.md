@@ -261,7 +261,7 @@ python tools/build_assets.py --addon "<插件>\addons\hd2d_scene_tools"
 
 - 顶部「双钟河市建筑」可选择 24 种建筑，编辑尺寸、屋脊、烟囱、老虎窗和四面门窗，并导出 GLB。
 - 民居模板在 `js/amber-city.js`，与暖石阶镇共用 `js/amber.js` 的零件和像素颜料，参数在 `samples/amber_city/recipe.json`。
-- 批量更新游戏模型：点「导出河市配方」替换上述文件，在 `game-archive` 运行 `node scripts/export-amber.mjs amber_city [建筑...]`，再让 Godot 重新导入。旅店、礼拜堂、面包房、陶器店、货棚、布篷摊和水槽与暖石阶镇同一原画，直接复用 `amber_*` 模型。
+- 在工作室公共插件中点「一键更新游戏」，保存当前建筑配方、生成对应 GLB 并调用 Godot 重新导入。每栋改完后先同步再切换。需要内置档案写权限、ffmpeg 和 Godot（可在工作室 .env 配置 GODOT_BIN）。「导出河市配方」仍可单独下载 JSON。旅店、礼拜堂、面包房、陶器店、货棚、布篷摊和水槽与暖石阶镇同一原画，直接复用 `amber_*` 模型。
 - 游戏内按 V 进入透视时换成模型，回到正交恢复四向原画。
 
 ### v1.2（2026-10-31）

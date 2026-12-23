@@ -18,10 +18,13 @@ function texture(role,palette) {
   return cache.get(key)
 }
 
-const [only,...kinds] = process.argv.slice(2)
+// 工作室先在临时目录生成单栋模型，再替换游戏文件。
+const args = process.argv.slice(2)
+const stage = args[0] === "--stage" ? args.splice(0,2)[1] : null
+const [only,...kinds] = args
 for (const town of ["amber_steps_town","amber_city"]) {
   if (only && only!==town) continue
-  const recipe = JSON.parse(await readFile(new URL(`samples/${town}/recipe.json`,plugin)))
+  const recipe = JSON.parse(await readFile(stage ? join(stage,"recipe.json") : new URL(`samples/${town}/recipe.json`,plugin)))
   const city = town==="amber_city", prefix = city ? "ac_" : "amber_"
   for (const [kind,params] of Object.entries(recipe.buildings)) {
     if (kinds.length && !kinds.includes(kind)) continue
@@ -33,7 +36,7 @@ for (const town of ["amber_steps_town","amber_city"]) {
     const mesh = city ? TB.AmberCity.build(kind,params) : TB.Amber.build(kind,params)
     const tiles = Object.fromEntries(Object.keys(mesh.roles).map(role=>[role,role]))
     const glb = await TB.exportGlb(mesh,tiles,role=>texture(role,(city ? TB.AmberCity : TB.Amber).paint),{assetId:id,params,sheetSha256:createHash("sha256").update(source).digest("hex")})
-    const dir = join(GAME_ROOT,"assets/buildings",id)
+    const dir = join(stage || GAME_ROOT,"assets/buildings",id)
     await mkdir(dir,{recursive:true})
     await writeFile(join(dir,"model.glb"),glb)
     console.log(id,mesh.triangles/3,Object.keys(mesh.roles).length,mesh.footprint,mesh.bounds.size.map(n=>+n.toFixed(2)))
