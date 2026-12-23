@@ -1,0 +1,167 @@
+{
+  "model": "General Image 3",
+  "modelKey": "nebula-3",
+  "tile": [
+    64,
+    64
+  ],
+  "characters": [
+    "npc_10_lantern_trader",
+    "npc_11_creditor",
+    "npc_12_innkeeper",
+    "npc_13_painter",
+    "npc_14_aman",
+    "npc_15_lantern_elder",
+    "npc_16_orphan",
+    "npc_17_weaver",
+    "npc_18_dike_keeper"
+  ],
+  "clips": {
+    "idle": [
+      {
+        "id": "stand_front",
+        "fps": 6,
+        "frames": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "stand_back",
+        "fps": 6,
+        "frames": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "idle_breath",
+        "fps": 8,
+        "frames": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "id": "diag_se_idle",
+        "fps": 6,
+        "frames": [
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      {
+        "id": "diag_ne_idle",
+        "fps": 6,
+        "frames": [
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    ],
+    "walk_run": [
+      {
+        "id": "walk_down",
+        "fps": 8,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "walk_left",
+        "fps": 8,
+        "frames": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "id": "walk_up",
+        "fps": 8,
+        "frames": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "id": "run_down",
+        "fps": 10,
+        "frames": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "id": "run_left",
+        "fps": 10,
+        "frames": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      },
+      {
+        "id": "run_up",
+        "fps": 10,
+        "frames": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ]
+      }
+    ]
+  },
+  "tasks": {
+    "npc_10_lantern_trader/idle": "20261223183103959902737",
+    "npc_10_lantern_trader/walk_run": "20261223183103387192737",
+    "npc_11_creditor/idle": "20261223183003649272737",
+    "npc_11_creditor/walk_run": "20261223182803811122737",
+    "npc_12_innkeeper/idle": "20261223183103139042737",
+    "npc_12_innkeeper/walk_run": "20261223183003078762737",
+    "npc_13_painter/idle": "20261223183103558312737",
+    "npc_13_painter/walk_run": "20261223182903097642737",
+    "npc_14_aman/idle": "20261223183203486742737",
+    "npc_14_aman/walk_run": "20261223183103939892737",
+    "npc_15_lantern_elder/idle": "20261223183103039042737",
+    "npc_15_lantern_elder/walk_run": "20261223183203486082737",
+    "npc_16_orphan/idle": "20261223183003606442737",
+    "npc_16_orphan/walk_run": "20261223183203623692737",
+    "npc_17_weaver/idle": "20261223183203488312737",
+    "npc_17_weaver/walk_run": "20261223183003231122737",
+    "npc_18_dike_keeper/idle": "20261223183203716402737",
+    "npc_18_dike_keeper/walk_run": "20261223183103506022737"
+  }
+}
