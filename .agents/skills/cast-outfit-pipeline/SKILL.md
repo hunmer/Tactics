@@ -1,11 +1,13 @@
 ---
 name: cast-outfit-pipeline
-description: 为 Tactics 的 story_cast 角色复用 64px 三头身素体换装流程。用于从旧精灵图提取正侧背三视图、用 Flow 或 Gemini 批量生成五向待机和 01–07 动作、补披风或续跑缺批、拆头发与整套服装、校验并接入 outfit-preview。可单独执行任一阶段。
+description: 为 Tactics 的 story_cast 角色复用 64px 三头身素体换装流程。用于直接接收人物设定图，用 Flow 或 Gemini 批量生成五向待机和 01–07 动作、补披风或续跑缺批、拆头发与整套服装、校验并接入 outfit-preview。可单独执行任一阶段。
 ---
 
 # 角色动作换装
 
-先确定角色 ID、批次、已有输入及用户要停在哪一步。只做五向待机用 `idle`，只做动作用 `01,02,03,04,05,06,07`，两者全做用 `all`。只生成时交付归一化图，不自动拆层或发布。只拆层时优先复用已确认的原图。内置 `best_friend` 是共享基准，脚本拒绝写入该角色。修改素体动作本身走同级 `sprite-action-studio`。
+需要完整角色、发型或拆层时用本流程。只给现有动作换装备并试穿，见 [双图换装](../outfit-atlas-transfer/SKILL.md)。
+
+先确定角色 ID、批次、已有输入及用户要停在哪一步。只做五向待机用 `idle`，只做动作用 `01,02,03,04,05,06,07`，两者全做用 `all`。只生成时交付归一化图，不自动拆层或发布。只拆层时优先复用已确认的原图。内置 `best_friend` 是共享基准，脚本拒绝写入该角色。
 
 ## 准备
 
@@ -20,14 +22,15 @@ $env:NODE_PATH = (Resolve-Path "$deps/node_modules").Path
 $id = 'hero'  # 替换为目标角色
 $batch = 'idle'
 $run = '--work=gen/mannequin/outfit_runs/v1'
-node $cli prepare $id $batch $run
+$reference = 'gen/hero_design.png'  # 替换为人物设定图路径
+node $cli prepare $id $batch $run "--reference=$reference"
 ```
 
-模板缺失先按 [模板和生成操作](references/generation.md) 恢复。工作目录默认 `gen/mannequin/outfit_runs/<id>`，指定 --work 后为 `<work>/<id>`。同一轮保持参数一致，换参考图或新版本改用新目录。重复 prepare 会刷新三视图、引导图、提示词和 jobs.json，保留下载及成品。多角色逐个执行，检查每次退出码，失败时记录角色和批次，继续其他独立任务。
+模板缺失先按 [模板和生成操作](references/generation.md) 恢复。工作目录默认 `gen/mannequin/outfit_runs/<id>`，指定 --work 后为 `<work>/<id>`。同一轮保持参数一致，换参考图或新版本改用新目录。重复 prepare 会刷新设定图副本、引导图、提示词和 jobs.json，保留下载及成品。多角色逐个执行，检查每次退出码，失败时记录角色和批次，继续其他独立任务。
 
 ## 生成和续跑
 
-1. 逐张目检 `<id>_views.png` 的正侧背。默认读项目 `content/characters/story_cast/<id>.webp` 的六列 64px 格，零基帧 60、66、72。其他 64px 布局用 `--sprite=路径 --frames=正,侧,背`，已有三视图用 `--views=路径.png`。
+1. 直接提供单张人物设定图（PNG、JPEG 或 WebP），优先选发型和全套服装清晰的全身图，也可用多视图设定稿。无需旧精灵图或预制三视图。检查 `<id>_views.png` 是否完整保留原图构图，确认未展示的背部细节如何处理。兼容旧参数 `--views`，与 `--reference` 二选一。
 2. 按 [生成操作](references/generation.md) 处理 jobs.json。每项以 guide、views 顺序和 prompt 文件正文提交，下载到 raw 指定路径。已有合格原图直接复用。已有对齐的每格 256px 透明 PNG 可直接放到 original 路径，跳过 normalize。
 3. 逐批执行以下命令，每步退出码非零时先排查，禁止用旧输出继续发布。复跑只传需要修复的批次。检查 quality.json 的 bad 缺帧、extra 多帧、edge 触边及 sizes 尺寸。触边提示用原图对照查看。核对脚底、朝向、空格、跨帧一致性和披风，再进入拆层。
 

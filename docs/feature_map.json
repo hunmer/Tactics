@@ -6002,26 +6002,6 @@
           "tests": []
         },
         {
-          "id": "agent_skills.grid_guided_character_sheet",
-          "name": "grid-guided-character-sheet",
-          "desc": "项目内 agent 素材生成 skill（.agents/skills 脚本）",
-          "files": [
-            {
-              "path": ".agents/skills/grid-guided-character-sheet/scripts/make_grid_template.py",
-              "type": "py",
-              "lines": 191,
-              "role": "make_grid_template.py"
-            },
-            {
-              "path": ".agents/skills/grid-guided-character-sheet/scripts/slice_borderless_3x3.py",
-              "type": "py",
-              "lines": 90,
-              "role": "slice_borderless_3x3.py"
-            }
-          ],
-          "tests": []
-        },
-        {
           "id": "agent_skills.hd2d_battle_scene",
           "name": "hd2d-battle-scene",
           "desc": "项目内 agent 素材生成 skill（.agents/skills 脚本）",

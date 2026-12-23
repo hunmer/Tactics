@@ -24,10 +24,9 @@
 
 | 技能 | 用途 |
 | --- | --- |
-| [grid-guided-character-sheet](grid-guided-character-sheet/SKILL.md) | 用网格和关节标记对齐角色三视图，制作不同头身比的角色设定图。 |
 | [sprite-style-transfer](sprite-style-transfer/SKILL.md) | 将角色插画转成与现有 NPC 图集比例、描边和配色一致的透明精灵。 |
-| [cast-outfit-pipeline](cast-outfit-pipeline/SKILL.md) | 从剧情角色旧精灵图提取三视图，生成五向待机和动作，拆分头发与服装并接入换装预览。支持分阶段补做。 |
-| [outfit-atlas-transfer](outfit-atlas-transfer/SKILL.md) | 将定稿装备三视图套到已有无头服装动作层，生成 16 色图集，试穿检查领口和手臂遮罩。 |
+| [cast-outfit-pipeline](cast-outfit-pipeline/SKILL.md) | **做完整角色**。直接用人物设定图生成五向待机和动作（42 个动作、284 帧），拆出头发和服装，可接入换装插件。 |
+| [outfit-atlas-transfer](outfit-atlas-transfer/SKILL.md) | **只换装备**。用无头装备三视图复用已有动作（36 个动作、338 帧），输出两张 16 色服装图集和试穿预览。 |
 | [character-action-loop-3x3](character-action-loop-3x3/SKILL.md) | 从单张角色图生成九宫格循环视频，同时展示待机、奔跑、攻击、受击等九种战斗动作。 |
 | [weapon-equip-system](weapon-equip-system/SKILL.md) | 制作透明像素武器，结合角色图集或默认素体生成持械挥击动画。 |
 

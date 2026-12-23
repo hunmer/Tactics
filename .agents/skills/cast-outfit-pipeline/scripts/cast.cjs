@@ -13,7 +13,7 @@ assert(
 )
 const opts = {}
 for (const arg of args) {
-  const m = /^--(project|work|frames|views|sprite|hair|name)=(.+)$/.exec(arg)
+  const m = /^--(project|work|reference|views|hair|name)=(.+)$/.exec(arg)
   if (arg === '--replace') opts.replace = true
   else {
     assert(m, arg)
@@ -54,38 +54,13 @@ const list = selection === 'all' ? keys : selection.split(',')
 assert(list.every((k) => keys.includes(k)) && new Set(list).size === list.length)
 const views = join(work, id + '_views.png')
 async function reference() {
-  fs.mkdirSync(work, { recursive: true })
-  if (opts.views) {
-    fs.copyFileSync(opts.views, views)
-    read(views)
-    return
-  }
+  const source = opts.reference || opts.views
+  assert(source && !(opts.reference && opts.views), 'prepare 需要一张人物设定图：--reference=路径')
   const { createCanvas, loadImage } = require('@napi-rs/canvas')
-  const src = await loadImage(
-    fs.readFileSync(
-      opts.sprite || join(base, 'projects', project, 'content/characters/story_cast', id + '.webp'),
-    ),
-  )
-  assert(
-    src.width % 64 === 0 &&
-      src.height % 64 === 0 &&
-      (opts.frames || (src.width === 384 && [832, 1600].includes(src.height))),
-    '请指定 --frames 或 --views',
-  )
-  const frames = (opts.frames || '60,66,72').split(',').map(Number),
-    cols = src.width / 64
-  assert(new Set(frames).size === 3 && frames.length === 3)
-  const cv = createCanvas(1152, 384),
-    ctx = cv.getContext('2d')
-  ctx.imageSmoothingEnabled = false
-  frames.forEach((f, i) => {
-    assert(Number.isInteger(f) && f >= 0 && f < (cols * src.height) / 64)
-    ctx.drawImage(src, (f % cols) * 64, Math.floor(f / cols) * 64, 64, 64, i * 384, 0, 384, 384)
-    assert(
-      ctx.getImageData(i * 384, 0, 384, 384).data.some((v, j) => j % 4 === 3 && v > 128),
-      '空帧 ' + f,
-    )
-  })
+  const src = await loadImage(fs.readFileSync(source))
+  const cv = createCanvas(src.width, src.height)
+  cv.getContext('2d').drawImage(src, 0, 0)
+  fs.mkdirSync(work, { recursive: true })
   fs.writeFileSync(views, cv.toBuffer('image/png'))
 }
 function check(a, C, R, frames, maps) {
@@ -165,7 +140,7 @@ function batch(key) {
       prompt,
       [
         name +
-          '。图一仅决定动作，图二决定人物造型。逐帧保留发型、全套服装及参考图中已有的披风，抬手时也不能丢失。',
+          '。按图一的格位、动作、朝向和三头身比例绘制像素角色。图二是人物设定图，仅参考人物造型和配色，不复制姿势、背景或文字。逐帧保留发型、全套服装及参考图中已有的披风，抬手时也不能丢失。',
         C +
           '列×' +
           R +

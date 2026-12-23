@@ -1,3 +1,3 @@
 interface:
   display_name: "角色动作换装流水线"
-  short_description: "从三视图批量生成角色待机与战斗动作，拆分头发和套装并接入换装预览"
+  short_description: "从人物设定图批量生成角色待机与战斗动作，拆分头发和套装并接入换装预览"
