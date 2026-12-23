@@ -34,6 +34,32 @@ const VENDORS := [
 ]
 
 
+## 交谈台词：NPC 固定对话组 dialogueId 在同素材 profile.dialogues 里有配对的
+## 「<dialogueId>.talk」组时，按交谈次数 count 轮播该组本人（senderId 空串）
+## 的台词；缺组 / 无可用台词回落素材招呼语。气泡只播固定组本身，不播 .talk。
+static func talk_line(chapter: Dictionary, npc: Dictionary, count: int) -> String:
+	var asset_id := str(npc.get("assetId", ""))
+	var fixed_id := str(npc.get(&"dialogueId", ""))
+	var assets: Variant = chapter.get("user_assets", {})
+	var asset: Variant = (assets as Dictionary).get(asset_id, null) if assets is Dictionary else null
+	var profile: Variant = (asset as Dictionary).get("profile", null) if asset is Dictionary else null
+	var groups: Variant = (profile as Dictionary).get("dialogues", null) if profile is Dictionary else null
+	if not fixed_id.is_empty() and groups is Array:
+		for group: Variant in groups:
+			if not (group is Dictionary) or str((group as Dictionary).get("id", "")) != fixed_id + ".talk":
+				continue
+			var lines := PackedStringArray()
+			var messages: Variant = (group as Dictionary).get("messages", [])
+			for message: Variant in (messages if messages is Array else []):
+				if message is Dictionary and str((message as Dictionary).get("senderId", "")).is_empty():
+					var text := str((message as Dictionary).get("text", "")).strip_edges()
+					if not text.is_empty():
+						lines.append(text)
+			if not lines.is_empty():
+				return lines[posmod(count, lines.size())]
+	return str(GREETINGS.get(asset_id, "队长，路上小心。"))
+
+
 static func greeting_audio(chapter: Dictionary, asset_id: String) -> AudioStream:
 	var asset: Dictionary = chapter.get("user_assets", {}).get(asset_id, {})
 	var sample: Dictionary = asset.get("profile", {}).get("voices", {}).get("sample", {})

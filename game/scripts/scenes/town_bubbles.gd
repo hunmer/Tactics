@@ -11,6 +11,8 @@
 ## - 组内消息按序播放：senderId 空串 = 组所属 NPC 本人（优先），其余按
 ##   角色素材 asset_id 匹配（本人 → 地图上的队长 → 场上首个存活 NPC），缺席
 ##   跳过该条；素材无 dialogues / 无候选静默不显示（旧档零气泡）。
+## - id 以「.talk」结尾的组是交谈窗台词（与固定组「<dialogueId>.talk」配对，
+##   见 town_residents.talk_line），不参与气泡候选。
 ## 计时全部走 tick(delta)：campaign 模式由 campaign_main 轮询 town.poll_movement、
 ## studio 预览由 town._process 驱动——共用同一入口，不另挂计时器（勿双计时）。
 ## 交谈（_talking）或输入被挡（模态）时冻结时序；画面可见性由 town_bubble
@@ -232,8 +234,9 @@ func _select_group(npc: Dictionary) -> Dictionary:
 				return entry
 	var candidates: Array = []
 	for entry in dialogues:
-		if entry is Dictionary and _group_matches(entry as Dictionary) \
-				and _has_playable(entry as Dictionary):
+		# 「<组 id>.talk」是交谈窗台词（town_residents.talk_line），不进气泡候选。
+		if entry is Dictionary and not String((entry as Dictionary).get("id", "")).ends_with(".talk") \
+				and _group_matches(entry as Dictionary) and _has_playable(entry as Dictionary):
 			candidates.append(entry)
 	if candidates.is_empty():
 		return {}

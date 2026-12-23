@@ -1,0 +1,1383 @@
+{
+	"id": "d4d35c80-4afa-4359-9e30-0d0f74e5cd88",
+	"name": "灰石关驿站",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:35.557Z",
+	"document": {
+		"id": "fr_greystone_pass_inn",
+		"name": "灰石关驿站",
+		"description": "中立国关口：关内驿站议事厅与马厩，锁死吊桥外是泥泞商道与难民棚。第 2 章开放。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "fr_greystone_pass_inn_pass_inn_1",
+				"asset_id": "fr_greystone_pass_inn_pass_inn",
+				"x": 3,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_stable_2",
+				"asset_id": "fr_greystone_pass_inn_stable",
+				"x": 16,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_crates_3",
+				"asset_id": "fr_greystone_pass_inn_crates",
+				"x": 11,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_crates_4",
+				"asset_id": "fr_greystone_pass_inn_crates",
+				"x": 22,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_gatehouse_5",
+				"asset_id": "fr_greystone_pass_inn_gatehouse",
+				"x": 12,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_6",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 0,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_7",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 1,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_8",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 2,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_9",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 3,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_10",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 4,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_11",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 6,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_12",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 7,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_13",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 8,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_14",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 9,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_15",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 10,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_16",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 11,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_17",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 15,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_18",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 16,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_19",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 17,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_20",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 18,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_21",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 19,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_22",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 20,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_23",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 21,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_24",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 24,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_25",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 25,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_26",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 26,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wall_27",
+				"asset_id": "fr_greystone_pass_inn_wall",
+				"x": 27,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_watch_tower_28",
+				"asset_id": "fr_greystone_pass_inn_watch_tower",
+				"x": 22,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_refugee_stable_29",
+				"asset_id": "fr_greystone_pass_inn_refugee_stable",
+				"x": 1,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_booth_30",
+				"asset_id": "fr_greystone_pass_inn_booth",
+				"x": 8,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_booth_31",
+				"asset_id": "fr_greystone_pass_inn_booth",
+				"x": 18,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_booth_32",
+				"asset_id": "fr_greystone_pass_inn_booth",
+				"x": 8,
+				"y": 23,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_cart_33",
+				"asset_id": "fr_greystone_pass_inn_cart",
+				"x": 17,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_wagon_34",
+				"asset_id": "fr_greystone_pass_inn_wagon",
+				"x": 3,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_sign_35",
+				"asset_id": "fr_greystone_pass_inn_sign",
+				"x": 15,
+				"y": 26,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_campfire_36",
+				"asset_id": "fr_greystone_pass_inn_campfire",
+				"x": 9,
+				"y": 19,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_campfire_37",
+				"asset_id": "fr_greystone_pass_inn_campfire",
+				"x": 21,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_haystack_38",
+				"asset_id": "fr_greystone_pass_inn_haystack",
+				"x": 1,
+				"y": 24,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_greystone_pass_inn_haystack_39",
+				"asset_id": "fr_greystone_pass_inn_haystack",
+				"x": 24,
+				"y": 24,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 13,
+				"y": 7
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"fr_greystone_pass_inn_pass_inn": {
+				"id": "fr_greystone_pass_inn_pass_inn",
+				"name": "驿站议事厅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_pass_inn_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1045847,
+				"sha256": "6d40ab6fa856ac64e0fdb1f489878d25114d4a87897e8baca76e3c931abaecc9",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 6,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								5,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								5,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								5,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								5,
+								3
+							]
+						]
+					},
+					"ground_width_px": 397.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6895
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_gatehouse": {
+				"id": "fr_greystone_pass_inn_gatehouse",
+				"name": "灰石关门楼",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_gatehouse_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1090000,
+				"sha256": "66bc2e9d67e57c2d56b3d0039727c838be0bf1cf8be9162ed4f5d4d76f41492e",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 423.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7383
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_watch_tower": {
+				"id": "fr_greystone_pass_inn_watch_tower",
+				"name": "关墙瞭望塔",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_watch_tower_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 687821,
+				"sha256": "261274f9f70bf20c29267d23e6d1401aaa3e1a4f94bfc029fb97773213b34686",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 253,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8047
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_refugee_stable": {
+				"id": "fr_greystone_pass_inn_refugee_stable",
+				"name": "难民马厩",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_refugee_stable_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 800547,
+				"sha256": "54bebe3e3101b5cfd6c19fb71fa6c74fc7e7174af528ed1a023ec2bc83b8fadc",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							]
+						]
+					},
+					"ground_width_px": 394.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7266
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_wall": {
+				"id": "fr_greystone_pass_inn_wall",
+				"name": "关墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 19008,
+				"sha256": "d8b518b731b2144bd8198be800f91ebf869f11eb94fca2f051e16cee4f269157",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 448,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.75
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_stable": {
+				"id": "fr_greystone_pass_inn_stable",
+				"name": "驿站马厩",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_stable_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 738837,
+				"sha256": "a91b546706bdc12259ceabcbc25803e93ae4dc53648539983a4fad7550d2fef9",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 381.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7383
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_cart": {
+				"id": "fr_greystone_pass_inn_cart",
+				"name": "难民板车",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_cart_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 681650,
+				"sha256": "56ce74cd6ae92f894e90f205e035f96f1f3796e758172254385a0540e09246f5",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 411.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7188
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				}
+			},
+			"fr_greystone_pass_inn_booth": {
+				"id": "fr_greystone_pass_inn_booth",
+				"name": "关外布棚",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_booth_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 645730,
+				"sha256": "a167ab48ffdbe44cb3e874ce2fcf5870e7b0b0ec04314ad5958428954ced8684",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 328,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7969
+					},
+					"pivot_space": "frame",
+					"scale": 0.95
+				}
+			},
+			"fr_greystone_pass_inn_crates": {
+				"id": "fr_greystone_pass_inn_crates",
+				"name": "驿站货堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 588988,
+				"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 461.44,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.71484375
+					},
+					"pivot_space": "frame",
+					"scale": 0.8
+				}
+			},
+			"fr_greystone_pass_inn_sign": {
+				"id": "fr_greystone_pass_inn_sign",
+				"name": "路牌",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_sign_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 121345,
+				"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 53,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8945
+					},
+					"pivot_space": "frame",
+					"scale": 0.21
+				}
+			},
+			"fr_greystone_pass_inn_wagon": {
+				"id": "fr_greystone_pass_inn_wagon",
+				"name": "破损商队车",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_wagon_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 525944,
+				"sha256": "38abca09b3eb352f79134433a0f60f401c6432b778db407339c2b85665fcf825",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"handcart"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6992
+					},
+					"pivot_space": "frame",
+					"scale": 0.85
+				}
+			},
+			"fr_greystone_pass_inn_campfire": {
+				"id": "fr_greystone_pass_inn_campfire",
+				"name": "难民篝火",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_campfire_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 516486,
+				"sha256": "5f4722350e4426369d881343273b8788384b25ce185178cef5e3b2ee9857c326",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 341.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7695
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_haystack": {
+				"id": "fr_greystone_pass_inn_haystack",
+				"name": "干草垛",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_haystack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 669088,
+				"sha256": "6754d334642d44de78fefe1628e5ab881e195a74e71038ae3cd4bedbccaf88ac",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 432,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7559
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_dcob": {
+				"id": "fr_greystone_pass_inn_dcob",
+				"name": "深灰卵石",
+				"kind": "terrain",
+				"image": "tiles/fr_greystone_pass_inn_dcob.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10708,
+				"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_rock": {
+				"id": "fr_greystone_pass_inn_rock",
+				"name": "灰岩",
+				"kind": "terrain",
+				"image": "tiles/fr_greystone_pass_inn_rock.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10241,
+				"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_rut": {
+				"id": "fr_greystone_pass_inn_rut",
+				"name": "车辙泥地",
+				"kind": "terrain",
+				"image": "tiles/fr_greystone_pass_inn_rut.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10141,
+				"sha256": "102509aca5316c301c3d4faafc4e0115245246467979fb9c05338653c7ab5b2e",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_plank": {
+				"id": "fr_greystone_pass_inn_plank",
+				"name": "木栈板",
+				"kind": "terrain",
+				"image": "tiles/fr_greystone_pass_inn_plank.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9682,
+				"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_stream": {
+				"id": "fr_greystone_pass_inn_stream",
+				"name": "溪水",
+				"kind": "terrain",
+				"image": "tiles/fr_greystone_pass_inn_stream.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8209,
+				"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_dry": {
+				"id": "fr_greystone_pass_inn_dry",
+				"name": "干土",
+				"kind": "terrain",
+				"image": "tiles/fr_greystone_pass_inn_dry.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9789,
+				"sha256": "f2fe5eb5a2c27d2326951afaac1364eeaf420ae6858e1a7d6bff1cb8d24e30d6",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_mud": {
+				"id": "fr_greystone_pass_inn_mud",
+				"name": "泥泞商道",
+				"kind": "terrain",
+				"image": "tiles/fr_greystone_pass_inn_mud.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 7188,
+				"sha256": "90dead7eb2df8e378cdc4b845db922a675ab4acd2ad0fe2d342e8b72460d4554",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_greystone_pass_inn_gravel": {
+				"id": "fr_greystone_pass_inn_gravel",
+				"name": "碎石路",
+				"kind": "terrain",
+				"image": "tiles/fr_greystone_pass_inn_gravel.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10447,
+				"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_innkeeper",
+				"name": "驿站长",
+				"x": 9,
+				"y": 7,
+				"dialogue_id": "fr_greystone_pass_inn.stationmaster"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "守关小队长",
+				"x": 13,
+				"y": 8,
+				"dialogue_id": "fr_greystone_pass_inn.captain"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_coachman",
+				"name": "马夫老汉",
+				"x": 18,
+				"y": 7,
+				"dialogue_id": "fr_greystone_pass_inn.groom"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "难民大娘",
+				"x": 6,
+				"y": 16,
+				"dialogue_id": "fr_greystone_pass_inn.aunt"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "抱孩子的妇人",
+				"x": 11,
+				"y": 17,
+				"dialogue_id": "fr_greystone_pass_inn.mother"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_noble",
+				"name": "主和派议员",
+				"x": 7,
+				"y": 8,
+				"dialogue_id": "fr_greystone_pass_inn.councilor"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_traveling_peddler",
+				"name": "关外行脚商",
+				"x": 16,
+				"y": 17,
+				"dialogue_id": "fr_greystone_pass_inn.peddler"
+			}
+		],
+		"mapType": "scene"
+	}
+}

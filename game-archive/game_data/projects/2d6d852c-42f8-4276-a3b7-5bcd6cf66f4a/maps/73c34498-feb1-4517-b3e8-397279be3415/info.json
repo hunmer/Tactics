@@ -1,0 +1,1474 @@
+{
+	"id": "73c34498-feb1-4517-b3e8-397279be3415",
+	"name": "圣城艾尔萨 · 下城区",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:36.060Z",
+	"document": {
+		"id": "fr_elsath_lower_city",
+		"name": "圣城艾尔萨 · 下城区",
+		"description": "神权国圣都下城（潜入，不可开战）：白石城墙后是大教堂，广场中央是净世祭高台，东侧施粥棚，西侧礼拜堂与钟塔。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "fr_elsath_lower_city_cathedral_1",
+				"asset_id": "fr_elsath_lower_city_cathedral",
+				"x": 11,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_bell_2",
+				"asset_id": "fr_elsath_lower_city_bell",
+				"x": 5,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_bell_3",
+				"asset_id": "fr_elsath_lower_city_bell",
+				"x": 20,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_4",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 1,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_5",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 8,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_6",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 17,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_7",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 24,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_8",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 0,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_9",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 1,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_10",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 2,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_11",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 3,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_12",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 4,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_13",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 5,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_14",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 6,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_15",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 7,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_16",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 8,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_17",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 9,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_18",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 10,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_19",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 11,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_20",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 12,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_21",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 16,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_22",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 17,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_23",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 18,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_24",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 19,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_25",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 20,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_26",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 21,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_27",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 22,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_28",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 23,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_29",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 24,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_30",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 25,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_31",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 26,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_wall_32",
+				"asset_id": "fr_elsath_lower_city_wall",
+				"x": 27,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_gatehouse_33",
+				"asset_id": "fr_elsath_lower_city_gatehouse",
+				"x": 13,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_purge_dais_34",
+				"asset_id": "fr_elsath_lower_city_purge_dais",
+				"x": 11,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_chapel_35",
+				"asset_id": "fr_elsath_lower_city_chapel",
+				"x": 1,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_bell_36",
+				"asset_id": "fr_elsath_lower_city_bell",
+				"x": 1,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_37",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 5,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_38",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 19,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_39",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 23,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_40",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 1,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_41",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 5,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_42",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 17,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_43",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 21,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_44",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 24,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_45",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 5,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_white_house_46",
+				"asset_id": "fr_elsath_lower_city_white_house",
+				"x": 8,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_soup_shed_47",
+				"asset_id": "fr_elsath_lower_city_soup_shed",
+				"x": 21,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_rail_48",
+				"asset_id": "fr_elsath_lower_city_rail",
+				"x": 20,
+				"y": 17,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_rail_49",
+				"asset_id": "fr_elsath_lower_city_rail",
+				"x": 22,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_well_50",
+				"asset_id": "fr_elsath_lower_city_well",
+				"x": 9,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_gate_51",
+				"asset_id": "fr_elsath_lower_city_gate",
+				"x": 11,
+				"y": 24,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_lamp_52",
+				"asset_id": "fr_elsath_lower_city_lamp",
+				"x": 10,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_lamp_53",
+				"asset_id": "fr_elsath_lower_city_lamp",
+				"x": 17,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_lamp_54",
+				"asset_id": "fr_elsath_lower_city_lamp",
+				"x": 10,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elsath_lower_city_lamp_55",
+				"asset_id": "fr_elsath_lower_city_lamp",
+				"x": 17,
+				"y": 21,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 13,
+				"y": 22
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"fr_elsath_lower_city_cathedral": {
+				"id": "fr_elsath_lower_city_cathedral",
+				"name": "白石大教堂",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_cathedral_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 698337,
+				"sha256": "aae0cbbb4608707116698eed832a6b8f4dd34d441692a44417cbc551a28de0fe",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 6,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								5,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								5,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								5,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								5,
+								3
+							]
+						]
+					},
+					"ground_width_px": 304,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7891
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elsath_lower_city_chapel": {
+				"id": "fr_elsath_lower_city_chapel",
+				"name": "下城礼拜堂",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_chapel_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 522079,
+				"sha256": "3c4d820ae9812f550af44a3ace9928d8443c4080e99a52af69b76783f252d9db",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						]
+					},
+					"ground_width_px": 287.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7891
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elsath_lower_city_white_house": {
+				"id": "fr_elsath_lower_city_white_house",
+				"name": "白灰石民居",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_white_house_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 855598,
+				"sha256": "1619e5b4064e58251d3049120c4dc03961cb77d9aa2724e4d83d9ed566e6f8ca",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 415.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7012
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elsath_lower_city_purge_dais": {
+				"id": "fr_elsath_lower_city_purge_dais",
+				"name": "净世祭高台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_purge_dais_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 894131,
+				"sha256": "3e30365e7eaf9724f4a19ed3be3d3fe59fd4bbbf9dcb45f6d247982c2f788b88",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								0,
+								4
+							],
+							[
+								1,
+								4
+							],
+							[
+								2,
+								4
+							],
+							[
+								3,
+								4
+							],
+							[
+								4,
+								4
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elsath_lower_city_soup_shed": {
+				"id": "fr_elsath_lower_city_soup_shed",
+				"name": "施粥棚",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_soup_shed_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 785704,
+				"sha256": "8c5f2f2bd05f51eb286bf029344ecbd49ca607d35be45989d3f6d87ec58747d6",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"shop"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 399,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7227
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elsath_lower_city_wall": {
+				"id": "fr_elsath_lower_city_wall",
+				"name": "上城白墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 19008,
+				"sha256": "d8b518b731b2144bd8198be800f91ebf869f11eb94fca2f051e16cee4f269157",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 448,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.75
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elsath_lower_city_gatehouse": {
+				"id": "fr_elsath_lower_city_gatehouse",
+				"name": "上城哨亭拱门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_gatehouse_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1009820,
+				"sha256": "ef0808bbb1f66c89519943aaa8c3c4528953dd6074fbdbd90542ed8611063167",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 402.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7266
+					},
+					"pivot_space": "frame",
+					"scale": 0.96
+				}
+			},
+			"fr_elsath_lower_city_bell": {
+				"id": "fr_elsath_lower_city_bell",
+				"name": "钟塔",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_bell_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 698761,
+				"sha256": "5924204858e5bbd0ce490af6a3fa04eff685db87f63a3acddd2d3aa4f7e4a4df",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 297,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.793
+					},
+					"pivot_space": "frame",
+					"scale": 0.81
+				}
+			},
+			"fr_elsath_lower_city_rail": {
+				"id": "fr_elsath_lower_city_rail",
+				"name": "朝圣者木栏",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_rail_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 375885,
+				"sha256": "2248b3c00eea374b31d8b48a3a6dbebda80423de270283e13ec9f5e8ce43bdb3",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 390,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.726
+					},
+					"pivot_space": "frame",
+					"scale": 0.5
+				}
+			},
+			"fr_elsath_lower_city_well": {
+				"id": "fr_elsath_lower_city_well",
+				"name": "水井",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_well_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 611592,
+				"sha256": "70f38ddb29d7697f5b6ff7517c018e5415ca61e955125525be76c5b34463a568",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 257,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8047
+					},
+					"pivot_space": "frame",
+					"scale": 0.62
+				}
+			},
+			"fr_elsath_lower_city_lamp": {
+				"id": "fr_elsath_lower_city_lamp",
+				"name": "街灯",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_lamp_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 153255,
+				"sha256": "b5d24981d3554d2d8c5255544c273ced25ce2ad096f5999c88c9270c3264f72e",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 56.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8984
+					},
+					"pivot_space": "frame",
+					"scale": 0.235
+				}
+			},
+			"fr_elsath_lower_city_gate": {
+				"id": "fr_elsath_lower_city_gate",
+				"name": "南城门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elsath_lower_city_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 868456,
+				"sha256": "7878e30ca8b303320d3783179f6883459224a60d6ceba22145aa7734d4cbf2fb",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 6,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								5,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								5,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								5,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								5,
+								3
+							]
+						]
+					},
+					"ground_width_px": 345,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7539
+					},
+					"pivot_space": "frame",
+					"scale": 0.75
+				}
+			},
+			"fr_elsath_lower_city_marble": {
+				"id": "fr_elsath_lower_city_marble",
+				"name": "白石",
+				"kind": "terrain",
+				"image": "tiles/fr_elsath_lower_city_marble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4833,
+				"sha256": "32ffe1d41f8b963f8526093a257fc4bcf4a3a3e398b0f6f0a81db176937398fb",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elsath_lower_city_stair": {
+				"id": "fr_elsath_lower_city_stair",
+				"name": "石阶",
+				"kind": "terrain",
+				"image": "tiles/fr_elsath_lower_city_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8806,
+				"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elsath_lower_city_wslab": {
+				"id": "fr_elsath_lower_city_wslab",
+				"name": "白灰石板",
+				"kind": "terrain",
+				"image": "tiles/fr_elsath_lower_city_wslab.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8390,
+				"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elsath_lower_city_road": {
+				"id": "fr_elsath_lower_city_road",
+				"name": "石板路",
+				"kind": "terrain",
+				"image": "tiles/fr_elsath_lower_city_road.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10378,
+				"sha256": "40a5133340a667f1a3601ed75ffa23f3c9de2302f01b89e4a52e4f598c210807",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_nun",
+				"name": "施粥修女",
+				"x": 22,
+				"y": 16,
+				"dialogue_id": "fr_elsath_lower_city.nun"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "朝圣者老夫妇",
+				"x": 26,
+				"y": 18,
+				"dialogue_id": "fr_elsath_lower_city.pilgrims"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "上城哨兵",
+				"x": 16,
+				"y": 8,
+				"dialogue_id": "fr_elsath_lower_city.sentinel"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_healer",
+				"name": "告解神父",
+				"x": 4,
+				"y": 13,
+				"dialogue_id": "fr_elsath_lower_city.confessor"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_merchant",
+				"name": "圣物小贩",
+				"x": 9,
+				"y": 16,
+				"dialogue_id": "fr_elsath_lower_city.relics"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_scholar",
+				"name": "抄经学徒",
+				"x": 18,
+				"y": 13,
+				"dialogue_id": "fr_elsath_lower_city.scribe"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "下城洗衣妇",
+				"x": 12,
+				"y": 20,
+				"dialogue_id": "fr_elsath_lower_city.washer"
+			}
+		],
+		"mapType": "scene"
+	}
+}

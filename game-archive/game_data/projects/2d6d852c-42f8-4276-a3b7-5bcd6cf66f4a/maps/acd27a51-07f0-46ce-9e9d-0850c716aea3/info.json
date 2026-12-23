@@ -1,0 +1,1295 @@
+{
+	"id": "acd27a51-07f0-46ce-9e9d-0850c716aea3",
+	"name": "松风村 · 重建",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:35.635Z",
+	"document": {
+		"id": "fr_pinewind_village",
+		"name": "松风村 · 重建",
+		"description": "第 3 章战后的村庄：五户农舍两户在修，石井晒谷场、溪边水车磨坊、鸡舍菜园与焦土残墙。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "fr_pinewind_village_cedar_1",
+				"asset_id": "fr_pinewind_village_cedar",
+				"x": 7,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_slate_2",
+				"asset_id": "fr_pinewind_village_slate",
+				"x": 17,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_scaffold_house_3",
+				"asset_id": "fr_pinewind_village_scaffold_house",
+				"x": 16,
+				"y": 17,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_scaffold_house_4",
+				"asset_id": "fr_pinewind_village_scaffold_house",
+				"x": 6,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_cedar_5",
+				"asset_id": "fr_pinewind_village_cedar",
+				"x": 17,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_mill_6",
+				"asset_id": "fr_pinewind_village_mill",
+				"x": 24,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_well_7",
+				"asset_id": "fr_pinewind_village_well",
+				"x": 12,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_hen_8",
+				"asset_id": "fr_pinewind_village_hen",
+				"x": 4,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_ruin_9",
+				"asset_id": "fr_pinewind_village_ruin",
+				"x": 1,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_halfwall_10",
+				"asset_id": "fr_pinewind_village_halfwall",
+				"x": 1,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_grain_11",
+				"asset_id": "fr_pinewind_village_grain",
+				"x": 15,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_village_gate_12",
+				"asset_id": "fr_pinewind_village_village_gate",
+				"x": 12,
+				"y": 26,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_log_pile_13",
+				"asset_id": "fr_pinewind_village_log_pile",
+				"x": 9,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_log_pile_14",
+				"asset_id": "fr_pinewind_village_log_pile",
+				"x": 9,
+				"y": 23,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_haystack_15",
+				"asset_id": "fr_pinewind_village_haystack",
+				"x": 21,
+				"y": 25,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_haystack_16",
+				"asset_id": "fr_pinewind_village_haystack",
+				"x": 3,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_17",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 0,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_18",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 2,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_19",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 19,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_20",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 26,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_21",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 26,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_22",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 0,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_23",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 21,
+				"y": 1,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 13,
+				"y": 13
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"fr_pinewind_village_scaffold_house": {
+				"id": "fr_pinewind_village_scaffold_house",
+				"name": "修缮中的农舍",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_scaffold_house_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 931925,
+				"sha256": "ee0ad97324a7a280a521bf4a16037d63bcca8aaae520a96818781ed89eec053a",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 431.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7246
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_village_gate": {
+				"id": "fr_pinewind_village_village_gate",
+				"name": "村口木牌坊",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_village_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 401445,
+				"sha256": "64efd75ad6e0cdc1feff22e305ff8825abbc524cc94937b3ba1f12b805795f48",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 327,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7695
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_log_pile": {
+				"id": "fr_pinewind_village_log_pile",
+				"name": "新砍原木堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_log_pile_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 532726,
+				"sha256": "31f8d3a69bf673f01b26fdcb17b0adc7873fd6ec29f6006128b3a8743e4b14f7",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 441.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6992
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_haystack": {
+				"id": "fr_pinewind_village_haystack",
+				"name": "干草垛",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_haystack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 669088,
+				"sha256": "6754d334642d44de78fefe1628e5ab881e195a74e71038ae3cd4bedbccaf88ac",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 432,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7559
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_cedar": {
+				"id": "fr_pinewind_village_cedar",
+				"name": "灰杉木屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_cedar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 803751,
+				"sha256": "8a81e83bab300559dce95e7f3549b5c51ec98930149b0a15dff39acd8e7f474e",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 425,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 0.96
+				}
+			},
+			"fr_pinewind_village_slate": {
+				"id": "fr_pinewind_village_slate",
+				"name": "青石瓦民宅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_slate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 807361,
+				"sha256": "39253f8ef434a5d12ebae3a48c6974bbf033b5438a70cb4d34aeba1fa98982bb",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 420.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7148
+					},
+					"pivot_space": "frame",
+					"scale": 0.96
+				}
+			},
+			"fr_pinewind_village_mill": {
+				"id": "fr_pinewind_village_mill",
+				"name": "水车磨坊",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_mill_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 923373,
+				"sha256": "018d65943ea7dd8e7d23397c7eedf53fbdba080e1cdbcd7140e08e19328152f9",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"shop"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 415.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6973
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_well": {
+				"id": "fr_pinewind_village_well",
+				"name": "带棚石井",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_well_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 611592,
+				"sha256": "70f38ddb29d7697f5b6ff7517c018e5415ca61e955125525be76c5b34463a568",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 257,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8047
+					},
+					"pivot_space": "frame",
+					"scale": 0.62
+				}
+			},
+			"fr_pinewind_village_hen": {
+				"id": "fr_pinewind_village_hen",
+				"name": "木板鸡舍",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_hen_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 745930,
+				"sha256": "4229497fd3fd446e390782eff96f57e0734f7325cb807d73f4da8b45605cfafb",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 429,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7148
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_ruin": {
+				"id": "fr_pinewind_village_ruin",
+				"name": "焚毁民房",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_ruin_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 879609,
+				"sha256": "525952a32053ad2170828b20ce9e3fb8a155528395aaa8a215a94d6d02c483df",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 450.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_halfwall": {
+				"id": "fr_pinewind_village_halfwall",
+				"name": "焦土残墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_halfwall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 357932,
+				"sha256": "417e96344d6904ce18bfec1cbb84399b5f94a7da04277626f4c9a99b451449de",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 348.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7773
+					},
+					"pivot_space": "frame",
+					"scale": 0.92
+				}
+			},
+			"fr_pinewind_village_grain": {
+				"id": "fr_pinewind_village_grain",
+				"name": "粮堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_grain_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 581959,
+				"sha256": "305f17bc90d6626b2a4ae6c39c3b6f72d1f3cec43f9e7cb542d5dd78c9630899",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 437,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 0.82
+				}
+			},
+			"fr_pinewind_village_pine": {
+				"id": "fr_pinewind_village_pine",
+				"name": "松树",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_pine_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 368582,
+				"sha256": "4fa2e5095a21e92355064415883464568aad4ba1a388fa0b36cf590f85a78787",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 252.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.88
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_grass": {
+				"id": "fr_pinewind_village_grass",
+				"name": "青草地",
+				"kind": "terrain",
+				"image": "tiles/fr_pinewind_village_grass.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9373,
+				"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_dirt": {
+				"id": "fr_pinewind_village_dirt",
+				"name": "夯土路",
+				"kind": "terrain",
+				"image": "tiles/fr_pinewind_village_dirt.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6075,
+				"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_stream": {
+				"id": "fr_pinewind_village_stream",
+				"name": "溪水",
+				"kind": "terrain",
+				"image": "tiles/fr_pinewind_village_stream.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8209,
+				"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_furrow": {
+				"id": "fr_pinewind_village_furrow",
+				"name": "新翻田垄",
+				"kind": "terrain",
+				"image": "tiles/fr_pinewind_village_furrow.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10953,
+				"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_rammed": {
+				"id": "fr_pinewind_village_rammed",
+				"name": "晒谷场",
+				"kind": "terrain",
+				"image": "tiles/fr_pinewind_village_rammed.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 7715,
+				"sha256": "4932923a073a6240fc8d4c34fc298b85beff65984b9b522a3372617cecfacbc5",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_plank": {
+				"id": "fr_pinewind_village_plank",
+				"name": "木栈板",
+				"kind": "terrain",
+				"image": "tiles/fr_pinewind_village_plank.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9682,
+				"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_scorch": {
+				"id": "fr_pinewind_village_scorch",
+				"name": "焦黑草皮",
+				"kind": "terrain",
+				"image": "tiles/fr_pinewind_village_scorch.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8346,
+				"sha256": "17b8e25844f3eb3a2a7b8ddd330cfed878402548e4881fdc0c8861dc56b40c52",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "村长寡妇",
+				"x": 15,
+				"y": 12,
+				"dialogue_id": "fr_pinewind_village.headwoman"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "磨坊主",
+				"x": 22,
+				"y": 5,
+				"dialogue_id": "fr_pinewind_village.miller"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_leatherworker",
+				"name": "木匠学徒",
+				"x": 10,
+				"y": 20,
+				"dialogue_id": "fr_pinewind_village.apprentice"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_elder",
+				"name": "放河灯的老人",
+				"x": 22,
+				"y": 14,
+				"dialogue_id": "fr_pinewind_village.elder"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_camp_cook",
+				"name": "养鸡大婶",
+				"x": 6,
+				"y": 9,
+				"dialogue_id": "fr_pinewind_village.henwife"
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_traveling_peddler",
+				"name": "村口货郎",
+				"x": 14,
+				"y": 24,
+				"dialogue_id": "fr_pinewind_village.peddler"
+			}
+		],
+		"mapType": "scene"
+	}
+}
