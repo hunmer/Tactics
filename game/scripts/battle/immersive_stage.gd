@@ -77,7 +77,7 @@ var _backdrop_config: Dictionary = {}
 var _ui_layer: CanvasLayer = null
 var _float_container: Control = null
 var _fade_rect: ColorRect = null
-var _anim: Node = null
+var _anim: ActionAnim = null
 var _fx: Node = null
 
 ## 演出状态（真实单位引用仅只读：武器/职业查询）。
@@ -199,7 +199,7 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 		return
 	# 出手序列：严格原 impacts 顺序；每个 impact 一次完整出手循环。
 	var impacts: Array = event.get(&"impacts", [])
-	if _anim.prepare_event(event, _speed, skipped):
+	if await _anim.prepare_event(event, _speed, skipped):
 		for i in range(impacts.size()):
 			var impact: Dictionary = impacts[i]
 			if _skip_requested:
@@ -263,7 +263,7 @@ func request_skip() -> void:
 	_skip_requested = true
 	if is_instance_valid(_fx_player):
 		_fx_player.clear()
-	if _anim != null and _anim.is_playing():
+	if is_instance_valid(_anim):
 		_anim.skip()
 
 
@@ -360,7 +360,7 @@ func _ensure_nodes() -> void:
 	_backdrop.setup(stage_environment.environment)
 	_ui_layer = CanvasLayer.new()
 	_ui_layer.name = "StageUI"
-	_ui_layer.layer = 10
+	_ui_layer.layer = 11  # 舞台转场覆盖受击数字。
 	add_child(_ui_layer)
 	_float_container = Control.new()
 	_float_container.name = "StageFloats"
@@ -387,6 +387,8 @@ func _ensure_nodes() -> void:
 
 
 func _teardown_dynamic() -> void:
+	if is_instance_valid(_anim):
+		_anim.hit_feedback.clear()
 	for tween in _death_tweens:
 		if tween != null and tween.is_valid():
 			tween.kill()

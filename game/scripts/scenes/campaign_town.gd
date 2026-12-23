@@ -61,6 +61,11 @@ var _highest_roof := 0
 var nearby := {}
 var _facilities: Array[Dictionary] = []
 var _hint: Label
+var _tracker: PanelContainer
+var _cinematic := false
+var _letterbox: Control
+var _bars_tween: Tween
+var _hidden_hud: Array[CanvasItem] = []
 var _track_index := -1
 var _bubbles: TownBubblesScript
 var _markers := preload("res://scripts/scenes/town_markers.gd").new()
@@ -157,14 +162,71 @@ func _ready() -> void:
 	_hint = panel.get_node("Hint")
 	_update_hint()
 	_setup_environment_controls()
+	_letterbox = preload("res://ui/layouts/town_letterbox.tscn").instantiate()
+	add_child(_letterbox)
+	var fit_bars := func() -> void: _letterbox.size = get_viewport_rect().size
+	get_viewport().size_changed.connect(fit_bars)
+	fit_bars.call()
+	_letterbox.get_node("Top").anchor_bottom = 0.0
+	_letterbox.get_node("Bottom").anchor_top = 1.0
+	_letterbox.hide()
 	if not studio_preview:
 		_setup_shortcuts()
+		_tracker = preload("res://ui/layouts/town_tracker.tscn").instantiate()
+		add_child(_tracker)
+		get_node("/root/CampaignSession").changed.connect(_refresh_tracker)
+		_refresh_tracker("loaded")
+
+
+func _set_cinematic(enabled: bool) -> void:
+	if enabled == _cinematic:
+		return
+	_cinematic = enabled
+	if enabled:
+		for item in [_hint.get_parent(), $EnvironmentControls, _bubbles, _markers,
+				get_node_or_null("LeftShortcuts"), get_node_or_null("RightShortcuts")]:
+			if item != null and item.visible:
+				_hidden_hud.append(item)
+				item.hide()
+		if _tracker != null:
+			_tracker.hide()
+	else:
+		for item in _hidden_hud:
+			item.show()
+		_hidden_hud.clear()
+		if _tracker != null:
+			_refresh_tracker("loaded")
+	_draw_route()
+	if _bars_tween:
+		_bars_tween.kill()
+	_letterbox.show()
+	_bars_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_bars_tween.tween_property(_letterbox.get_node("Top"), "anchor_bottom", 0.16 if enabled else 0.0, 0.28)
+	_bars_tween.tween_property(_letterbox.get_node("Bottom"), "anchor_top", 0.84 if enabled else 1.0, 0.28)
+	if not enabled:
+		_bars_tween.chain().tween_callback(_letterbox.hide)
+
+
+func _refresh_tracker(reason: String) -> void:
+	if reason not in ["sidequest", "loaded", "created", "left"]:
+		return
+	var context: Dictionary = get_node("/root/CampaignSession").town_quest_context()
+	var id: String = context.get("tracked_quest", "")
+	_tracker.visible = not _cinematic and not id.is_empty()
+	if id.is_empty():
+		return
+	var quest: Dictionary = Sidequests.QUESTS[id]
+	_tracker.get_node("%Title").text = "◆ " + quest.title
+	_tracker.get_node("%Goal").text = quest.goal
+	_tracker.get_node("%Progress").text = Sidequests.progress(id, context.records[id], true)
+	_tracker.size.y = 0
 
 
 func _setup_environment_controls() -> void:
 	var panel := preload("res://ui/layouts/town_environment.tscn").instantiate() as PanelContainer
 	add_child(panel)
 	var row := panel.get_node("Rows/Row")
+	row.get_node("Cinematic").pressed.connect(_set_cinematic.bind(true))
 	for mode: String in ["clear", "rain", "snow"]:
 		var button := row.get_node(mode) as Button
 		button.button_pressed = renderer.atmosphere.weather == mode
@@ -232,6 +294,14 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or _talking or (input_blocked.is_valid() and input_blocked.call()):
 		_reset_pan()
 		return
+	if event is InputEventKey and event.pressed and not event.echo and not has_node("Wardrobe") \
+			and not event.is_command_or_control_pressed() and not event.alt_pressed:
+		if event.keycode == KEY_H or (_cinematic and event.keycode == KEY_ESCAPE):
+			_set_cinematic(not _cinematic)
+			get_viewport().set_input_as_handled()
+			return
+		if _cinematic and event.keycode in [KEY_J, KEY_M, KEY_P]:
+			_set_cinematic(false)
 	if event is InputEventGesture or (event is InputEventMouseButton and event.ctrl_pressed \
 			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]):
 		# 环境滑条和快捷按钮优先接收各自的滚动输入。
@@ -321,7 +391,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _setup_shortcuts() -> void:
-	var available := {}
+	var available := {"journal": "任务日志（J）"}
 	for facility in _facilities:
 		available[facility.action] = facility.label
 	# 城镇是 Node2D，保留左右栏的直属路径并用视口尺寸适配锚点。
@@ -350,6 +420,7 @@ func _setup_shortcuts() -> void:
 
 
 func _use_shortcut(action: String) -> void:
+	_set_cinematic(false)
 	cancel_route()
 	facility_requested.emit(action)
 
@@ -509,12 +580,13 @@ func _approach(npc: Dictionary) -> void:
 		_hint.text += "  ·  无法靠近"
 		return
 	_target_npc = npc
-	range_overlay.show_path(_route, Color("#78dfff"))
+	_draw_route()
 
 
 func _talk(npc: Dictionary) -> void:
 	if moving or _talking or GridSystem.distance(hero.position, npc.position) != 1:
 		return
+	_set_cinematic(false)
 	cancel_route()
 	_talking = true
 	_bubbles.interrupt()
@@ -592,11 +664,20 @@ func _conversation(speaker: String, text: String, trade_label := "", options := 
 	return dialog
 
 
+func _draw_route() -> void:
+	if _cinematic or _route.is_empty():
+		range_overlay.clear_path()
+		range_overlay.update_cursor_particles(0, 0, false)
+		return
+	var goal: Vector2i = _route.back()
+	range_overlay.update_cursor_particles(goal.x, goal.y, _target_npc.is_empty())
+	range_overlay.show_path(_route, Color("#78dfff"))
+
+
 func cancel_route() -> void:
 	_target_npc = {}
 	_route.clear()
-	range_overlay.clear_path()
-	range_overlay.update_cursor_particles(0, 0, false)
+	_draw_route()
 
 
 func walk_to_screen(screen_pos: Vector2) -> void:
@@ -623,8 +704,7 @@ func walk_to_screen(screen_pos: Vector2) -> void:
 	if _route.is_empty():
 		_hint.text += "  ·  这里无法到达"
 		return
-	range_overlay.update_cursor_particles(goal.x, goal.y, true)
-	range_overlay.show_path(_route, Color("#78dfff"))
+	_draw_route()
 
 
 func step(direction: Vector2i, sprint := false) -> bool:
@@ -802,7 +882,7 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 			if not target_npc.is_empty():
 				_talk(target_npc)
 		elif not _route.is_empty():
-			range_overlay.show_path(_route, Color("#78dfff"))
+			_draw_route()
 		_update_hint()
 	, Callable() if flying else _play_step, true, speed)
 	return true

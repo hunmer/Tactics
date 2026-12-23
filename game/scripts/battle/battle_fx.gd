@@ -1,8 +1,7 @@
-## battle/battle_fx.gd — 战斗演出特效（飘字 / 抖动）
+## battle/battle_fx.gd — 战斗演出特效（通用飘字）
 ##
 ## 职责：
-##   - 通用飘字（伤害红 / 治疗绿 / buff 黄 / 回 MP 蓝，ActionAnim 与物品路径共用）
-##   - 单位受击抖动（相机右方向 4 美术像素）
+##   - 通用飘字（治疗绿 / buff 黄 / 回 MP 蓝，ActionAnim 与物品路径共用）
 ##
 ## 设计：从 scenes/battle.gd 抽出的 Node（create_tween/await 需要 Node）。
 ## 不持有父场景引用：grid / unit_sprites 由 battle.gd 在 setup() 注入；
@@ -13,7 +12,6 @@
 ##   setup(grid, unit_sprites, cell_screen_fn, float_container_fn)
 ##   spawn_action_float_text(unit_id, text, color, font_size)  # ActionAnim 飘字回调
 ##   spawn_float_text(u, text, color, font_size)
-##   shake_sprite(us)
 
 class_name BattleFx
 extends Node
@@ -52,7 +50,7 @@ func spawn_action_float_text(unit_id: StringName, text: String, color: Color, fo
 	spawn_float_text(unit, text, color, font_size)
 
 
-## 通用飘字（ActionAnim/物品用：伤害红、治疗绿、buff 黄、回 MP 蓝）。
+## 通用飘字（ActionAnim/物品用：治疗绿、buff 黄、回 MP 蓝）。
 func spawn_float_text(u: Dictionary, text: String, color: Color, font_size: int = 18) -> void:
 	var lbl := UIFactoryScript.outline_label(text, font_size, color, 4)
 	# 单位脚点由注入的坐标适配投影到屏幕，再抬升 50px。
@@ -63,14 +61,3 @@ func spawn_float_text(u: Dictionary, text: String, color: Color, font_size: int 
 	tw.tween_property(lbl, "position:y", lbl.position.y - 30, 0.7)
 	tw.parallel().tween_property(lbl, "modulate:a", 0.0, 0.7)
 	tw.tween_callback(lbl.queue_free)
-
-
-func shake_sprite(us: Node3D) -> void:
-	# 在相机右方向水平抖动 4 个美术像素。
-	var orig: Vector3 = us.global_position
-	var camera := get_viewport().get_camera_3d()
-	var right := camera.global_basis.x if camera != null else Vector3.RIGHT
-	var tw := create_tween()
-	for i in range(4):
-		tw.tween_property(us, "global_position", orig + right * (4.0 / 32.0) * (1.0 if i % 2 == 0 else -1.0), 0.04)
-	tw.tween_property(us, "global_position", orig, 0.04)

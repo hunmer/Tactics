@@ -54,7 +54,7 @@ func _check_layouts() -> void:
 		"prep_equipment": "%PrepPickerClose", "prep_promotion": "%PromotionBranches",
 		"battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
 		"unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel",
-		"town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
+		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
 	}
 	var directory := "res://ui/layouts/"
 	for file in DirAccess.get_files_at(directory):

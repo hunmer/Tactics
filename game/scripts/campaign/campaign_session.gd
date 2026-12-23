@@ -272,6 +272,7 @@ func get_profile() -> Dictionary:
 		"inventory": _state.inventory.duplicate(true),
 		"completed_levels": _state.completed_levels.duplicate(true),
 		"sidequests": _state.get("sidequests", {}).duplicate(true),
+		"tracked_quest": Sidequests.tracked_id(_state),
 		"saved_at": float(_state.saved_at),
 		"last_opened_level": str(_state.get("last_opened_level", "")),
 		"difficulty": StringName(str(_state.get("difficulty", AIDifficultyScript.DEFAULT))),
@@ -689,7 +690,18 @@ func save_current() -> Dictionary:
 func town_quest_context() -> Dictionary:
 	if _state.is_empty():
 		return {}
-	return {"chapter": _state.completed_levels.size() + 1, "records": _state.get("sidequests", {}).duplicate(true)}
+	return {"chapter": _state.completed_levels.size() + 1, "records": _state.get("sidequests", {}).duplicate(true),
+		"tracked_quest": Sidequests.tracked_id(_state)}
+
+
+func track_town_quest(id: String) -> bool:
+	if _state.is_empty() or not _attempt.is_empty():
+		return false
+	var staged := _state.duplicate()
+	staged["tracked_quest"] = id
+	if Sidequests.tracked_id(staged) != id:
+		return false
+	return _save_quests(staged).ok
 
 
 func town_quest_action(npc: String, id: String, action: String) -> String:
@@ -701,13 +713,18 @@ func town_quest_action(npc: String, id: String, action: String) -> String:
 		return "委托状态已改变，请重新交谈。"
 	var staged := _state.duplicate()
 	staged["sidequests"] = context.records
+	staged["tracked_quest"] = Sidequests.tracked_id(staged)
+	var result := _save_quests(staged)
+	return message if result.ok else "无法保存委托进度，请重试。%s" % result.error
+
+
+func _save_quests(staged: Dictionary) -> Dictionary:
 	staged["saved_at"] = Time.get_unix_time_from_system()
 	var result := _persist(staged)
-	if not result.ok:
-		return "无法保存委托进度，请重试。%s" % result.error
-	_state = staged
-	_emit_changed("sidequest")
-	return message
+	if result.ok:
+		_state = staged
+		_emit_changed("sidequest")
+	return result
 
 
 ## 退出当前档案（只清内存，不删盘）。

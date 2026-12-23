@@ -109,6 +109,12 @@ focus_mode = 0
 tooltip_text = "建筑遮挡主角时自动淡化。关闭后可贴近观察灯光。"
 text = "建筑半透明"
 
+[node name="Cinematic" type="Button" parent="Rows/Row"]
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "隐藏界面，保留漫步和镜头控制。按 H 或 Esc 退出。"
+text = "演绎  H"
+
 [node name="Separator" type="HSeparator" parent="Rows"]
 layout_mode = 2
 

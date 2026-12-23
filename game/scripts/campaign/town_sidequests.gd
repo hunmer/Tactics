@@ -115,6 +115,25 @@ static func journal(records: Dictionary) -> String:
 	return "\n".join(lines)
 
 
+static func tracked_id(profile: Dictionary) -> String:
+	var id := str(profile.get("tracked_quest", ""))
+	return id if profile.get("sidequests", {}).get(id, {}).get("state") == "active" else ""
+
+
+static func progress(id: String, entry: Dictionary, compact := false) -> String:
+	if id != "13":
+		return "已登记委托，任务场景尚未开放。"
+	var todo := missing(entry)
+	var count := "已收集材料  %d / 3" % (3 - todo.size())
+	if todo.is_empty():
+		return count + "\n返回河灯老人身边，" + ("选择题字的人。" if entry.has("sheltered") else "选择放灯地点。")
+	if compact:
+		for i in todo.size():
+			todo[i] = todo[i].get_slice("（", 0)
+		return count + "　还缺" + "、".join(todo)
+	return count + "\n还需收集\n• " + "\n• ".join(todo)
+
+
 static func missing(lamp: Dictionary) -> Array[String]:
 	var todo: Array[String] = []
 	if not lamp.has("paper"):
@@ -122,7 +141,7 @@ static func missing(lamp: Dictionary) -> Array[String]:
 	if not lamp.has("oil"):
 		todo.append("灯油（背包行脚商贩）")
 	if not lamp.has("pen"):
-		todo.append("笔（流动画师）")
+		todo.append("画笔（流动画师）")
 	return todo
 
 

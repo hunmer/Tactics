@@ -32,6 +32,7 @@ func _sprite(unit: Dictionary, at: Vector3) -> UnitSprite3D:
 	sprite.unit = unit
 	var portrait := Sprite3D.new()
 	portrait.name = "Portrait"
+	portrait.texture = GradientTexture2D.new()
 	sprite.portrait = portrait
 	sprite.add_child(portrait)
 	root.add_child(sprite)
@@ -106,7 +107,21 @@ func _run() -> void:
 
 	var normal := _event(&"slash")
 	_expect(anim.duration_seconds(normal) <= 1.2, "普攻完整时间轴不超过 1.2s")
+	var old_floats := []
+	anim.set_float_text_handler(func(_id, text, _color, _size): old_floats.append(text))
+	anim.impact_presented.connect(func(_hit):
+		var labels: Array = anim.hit_feedback.get_children()
+		_expect(labels.size() == 1 and labels[0].text == "-6" and old_floats.is_empty(),
+			"战棋命中只显示共享伤害数字，不能重复飘字")
+		_expect(target.portrait.material_overlay != null and attacker.portrait.material_overlay == null,
+			"战棋只闪白受击者")
+		await create_timer(0.04).timeout
+		_expect(not is_zero_approx(camera.h_offset) or not is_zero_approx(camera.v_offset), "战棋镜头应短暂抖动")
+	, CONNECT_ONE_SHOT)
 	await anim.play(normal)
+	anim.set_float_text_handler(Callable())
+	_expect(target.portrait.material_overlay == null and is_zero_approx(camera.h_offset)
+		and is_zero_approx(camera.v_offset), "战棋命中后恢复镜头和材质")
 	_expect(phases == [&"windup", &"step", &"strike", &"hit", &"hitstop", &"return"], "蓄力→踏步→斩击→受击→顿帧→返回顺序")
 	_expect(hit_camera_sizes.size() == 1 and is_equal_approx(float(hit_camera_sizes[0]), camera_size / ActionAnimScript.CAMERA_EFFECTIVE_ZOOM_SCALE), "克制命中时镜头推近更强")
 	_expect(
@@ -135,6 +150,9 @@ func _run() -> void:
 	anim.play(normal, 1.0, true)
 	_expect(not anim.is_playing() and finishes.size() == finish_count + 1, "skipped=true 同步完成并发出 finished")
 	_expect(finishes.back()[&"skipped"], "finished 标记立即跳过")
+	_expect(target.portrait.material_overlay == null and is_zero_approx(camera.h_offset)
+		and is_zero_approx(camera.v_offset) and not anim.hit_feedback.is_processing(),
+		"整体跳过应清除上次倍速命中残留的闪白和镜头抖动")
 	_expect(attacker.global_position.is_equal_approx(attacker_position) and camera.size == camera_size, "立即跳过不留下显示/镜头偏移")
 
 	finish_count = finishes.size()

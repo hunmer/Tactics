@@ -340,7 +340,14 @@ func _test_approach() -> void:
 			var slot := IsoProjection.grid_to_world(actor.unit.position)
 			_expect(is_equal_approx(actor.global_position.distance_to(slot),
 				IsoProjection.GRID_STEP * 0.5), "弓箭反击应保留半格踏步"))
+	stage.impact_presented.connect(func(hit):
+		var body: Sprite3D = stage._sprites[hit.target_id].portrait
+		_expect(body.material_overlay != null and body.material_overlay.emission_enabled, "受击者命中帧闪白")
+		var numbers: Array = stage._anim.hit_feedback.get_children()
+		_expect(numbers.size() == 1 and numbers[0].text == "-%d" % hit.damage, "每击显示一次真实伤害"))
 	await stage.present_units(_fixture_event(), units, 4.0)
+	_expect(is_zero_approx(stage._camera.h_offset) and is_zero_approx(stage._camera.v_offset)
+		and stage._anim.hit_feedback.get_child_count() == 0, "演出结束清除伤害数字并恢复镜头")
 	_expect(strikes == [&"slash", &"projectile:arrow", &"slash"], "应覆盖近战、远程反击和近战追击")
 	stage.queue_free()
 

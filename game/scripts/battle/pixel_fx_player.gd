@@ -184,6 +184,9 @@ func _text_cue(impact: Dictionary, atlas: Dictionary, show_text: Callable) -> Ca
 		var portion := amount / count + (1 if ordinal <= amount % count else 0)
 		if portion > 0:
 			var part := impact.merged({field: portion}, true)
+			if kind == "damage" and count > 1:
+				part.damage_index = ordinal
+				part.damage_count = mini(amount, count)
 			if ordinal > 1:
 				part.erase("condition_label")
 			if ordinal > 1 and kind == "damage":

@@ -177,6 +177,11 @@ func _use_facility(action: String) -> void:
 	if _srpg_screen_id != "town" or modal_open():
 		return
 	match action:
+		"journal":
+			_town.cancel_route()
+			var journal = preload("res://ui/layouts/town_journal.tscn").instantiate()
+			mount_overlay(journal)
+			journal.present(session().town_quest_context().get("records", {}), _town.chapter.get("npcUnits", []))
 		"wardrobe":
 			_open_wardrobe(_town.hero.get("rosterId", ""))
 		"outfit":
@@ -1202,6 +1207,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _town != null and _town.visible and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode in [KEY_E, KEY_ENTER]:
 			_town.interact()
+		elif event.keycode == KEY_J and not event.is_command_or_control_pressed() and not event.alt_pressed:
+			_use_facility("journal")
 		elif event.keycode in [KEY_ESCAPE, KEY_M]:
 			_town_menu()
 		elif _town.CURSOR_KEY_DIRECTIONS.has(event.keycode):

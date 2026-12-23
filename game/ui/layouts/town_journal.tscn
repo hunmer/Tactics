@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/town_journal.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 26.0
+bg_color = Color(0.065, 0.105, 0.17, 0.99)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7, 0.58, 0.38, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_size = 12
+
+[node name="TownJournal" type="ColorRect"]
+z_index = 60
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.025, 0.06, 0.68)
+script = ExtResource("script")
+
+[node name="Frame" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14
+anchor_top = 0.16
+anchor_right = 0.86
+anchor_bottom = 0.84
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("frame")
+
+[node name="Rows" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Frame/Rows"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Frame/Rows/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
+theme_override_font_sizes/font_size = 28
+text = "任务日志"
+
+[node name="Close" type="Button" parent="Frame/Rows/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 38)
+layout_mode = 2
+text = "关闭  Esc"
+
+[node name="Tabs" type="TabBar" parent="Frame/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+tab_count = 2
+tabs/0/title = "进行中"
+tabs/1/title = "已完成"
+
+[node name="Body" type="HBoxContainer" parent="Frame/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="QuestList" type="ItemList" parent="Frame/Rows/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/v_separation = 12
+theme_override_constants/item_margin = 10
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_selected_color = Color(1, 0.89, 0.63, 1)
+allow_reselect = true
+
+[node name="Details" type="VBoxContainer" parent="Frame/Rows/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.2
+theme_override_constants/separation = 12
+
+[node name="QuestTitle" type="Label" parent="Frame/Rows/Body/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
+theme_override_font_sizes/font_size = 24
+text = "补一盏河灯"
+
+[node name="Giver" type="Label" parent="Frame/Rows/Body/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 16
+text = "委托人　河灯老人"
+autowrap_mode = 3
+
+[node name="Rule" type="HSeparator" parent="Frame/Rows/Body/Details"]
+layout_mode = 2
+
+[node name="Description" type="RichTextLabel" parent="Frame/Rows/Body/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 18
+theme_override_constants/line_separation = 6
+bbcode_enabled = true
+text = "[color=#ffdb91]任务目标[/color]\n帮老人找齐灯纸、灯油和画笔。\n\n[color=#ffdb91]当前进度[/color]\n已收集材料  0 / 3"
+
+[node name="Empty" type="Label" parent="Frame/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 19
+text = "暂无进行中的任务"
+
+[node name="TrackError" type="Label" parent="Frame/Rows/Body/Details"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.65, 0.55, 1)
+text = "追踪状态保存失败，请重试。"
+
+[node name="Track" type="Button" parent="Frame/Rows/Body/Details"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
+text = "追踪任务"

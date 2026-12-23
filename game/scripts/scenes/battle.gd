@@ -10,7 +10,7 @@
 ##   - BattleUI    (CanvasLayer)  屏幕空间 UI 装配层（信号/注入面/共用容器/预览面板/演出包装；
 ##     HUD/单位菜单/单位详情/结果横幅再拆为 battle_ui_{hud,unit_menu,unit_detail,banner}.gd 子模块）
 ##   - BattleActionPresentation (Node) 地图与舞台行动演出、死亡收尾和奖励展示
-##   - BattleFx    (Node)         飘字/抖动
+##   - BattleFx    (Node)         通用飘字
 ##   - BattleSfx   (Node)         出手/受击/结算演出音效（含程序化回退波形）
 ##   - BattleResultStage (Node)   结算演出视觉（欢呼/倒地/死亡淡出 + 姿态捕获恢复）
 ##   - BattlePrefPanel (Node)     托管偏好面板（优先目标 + 策略）
@@ -772,7 +772,7 @@ func _configure_action_modules() -> void:
 
 	# B2 headless 无相机时 renderer._terrain_3d 为 null，遮挡自然停用。
 	_immersive_camera.setup_occlusion(renderer._terrain_3d)
-	# 演出特效模块（飘字/抖动；坐标经适配方法注入）
+	# 演出特效模块（通用飘字；坐标经适配方法注入）
 	_fx = BattleFxScript.new()
 	_fx.name = "BattleFx"
 	add_child(_fx)
@@ -802,7 +802,7 @@ func _configure_action_modules() -> void:
 	)
 	action_anim.phase_started.connect(_camera_kick.on_phase_started)
 	action_anim.finished.connect(_camera_kick.on_anim_finished)
-	# 命中时播放音效与实际伤害数字。
+	# 命中时播放音效与环境反馈。
 	action_anim.impact_presented.connect(_on_impact_presented)
 
 	# 开关跟随沉浸设置，旧沉浸相机从此不再被驱动（模块保留，契约另测）。
@@ -2525,7 +2525,7 @@ func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
 # ============================================================
 # 战斗音效（BattleSfx 模块；battle.gd 只留 impact 委托）
 # ============================================================
-## impact 呈现回调：受击音（伤害飘字由 ActionAnim 的 float_text 链路直达 BattleFx）。
+## impact 呈现回调：受击音（受击表现由 ActionAnim 统一处理）。
 func _on_impact_presented(impact: Dictionary) -> void:
 	_sfx.play_impact(impact)
 	if renderer != null and renderer.atmosphere != null:

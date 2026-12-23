@@ -32,7 +32,6 @@ const REACTION_NORMAL := 0.20
 const REACTION_SKILL := 0.28
 const RETURN_NORMAL := 0.16
 const RETURN_SKILL := 0.20
-const WHITE_FLASH_SECONDS := 0.08
 const FLOAT_FONT_SIZE := 18
 const CRIT_FONT_SIZE := 24
 const CAMERA_ZOOM_SCALE := 1.12
@@ -66,6 +65,8 @@ const ELEMENT_LABELS := {
 var _unit_sprites: Dictionary = {}
 var _camera: Camera3D = null
 var pixel_player: PixelFxPlayerScript
+const HitFeedback = preload("res://scripts/battle/hit_feedback.gd")
+var hit_feedback: HitFeedback
 var _float_text_handler: Callable = Callable()
 var _layer: CanvasLayer = null
 var _effect_root: Control = null
@@ -84,6 +85,8 @@ var _camera_state: Dictionary = {}
 
 func _ready() -> void:
 	_build_effect_layer()
+	hit_feedback = HitFeedback.new()
+	add_child(hit_feedback)
 
 
 ## unit_sprites 是 battle.gd 持有的 { unitId -> UnitSprite3D } 原 Dictionary（引用共享）。
@@ -168,6 +171,7 @@ func prepare_event(event: Dictionary, anim_speed: float = 1.0, skipped: bool = f
 		_camera = get_viewport().get_camera_3d()
 	_capture_visual_states(event)
 	if skipped:
+		hit_feedback.clear()
 		finish_event()
 		return false
 	return true
@@ -283,6 +287,7 @@ func is_skip_requested() -> bool:
 
 ## 立即完成当前演出；强制推进活动 Tween，保证 await play() 一定返回。
 func skip() -> void:
+	hit_feedback.clear()
 	if not _playing:
 		return
 	_skip_requested = true
@@ -597,10 +602,22 @@ func _present_float_text(impact: Dictionary) -> void:
 	if impact.has("condition_label"):
 		text += " · " + impact.condition_label
 	float_text_requested.emit(unit_id, text, color, font_size)
+	if impact.get("hit", true) and impact.get("damage", 0) > 0 and impact.get("healing", 0) <= 0:
+		if _skip_requested or play_damage(impact, text):
+			return
 	if _float_text_handler.is_valid():
 		_float_text_handler.call(unit_id, text, color, font_size)
 	else:
 		_spawn_float_text(unit_id, text, color, font_size)
+
+
+## 伤害道具没有出手时间轴，直接复用普通攻击和技能的命中表现。
+func play_damage(impact: Dictionary, text: String) -> bool:
+	var target := _sprite(impact.target_id)
+	if target == null or not is_instance_valid(_camera):
+		return false
+	hit_feedback.play(_camera, target, impact, text)
+	return true
 
 
 ## 未接场景飘字 handler 时使用内置弹跳标签；接入 handler 后由场景完全接管。
@@ -631,10 +648,6 @@ func _react_to_impact(impact: Dictionary) -> void:
 	var sprite := _sprite(unit_id)
 	if sprite == null:
 		return
-	var state: Dictionary = _visual_states.get(unit_id, {})
-	var original_modulate: Color = state.get(&"modulate", Color.WHITE)
-	if sprite.portrait != null:
-		sprite.portrait.modulate = Color(2.0, 2.0, 2.0, original_modulate.a)
 	var start := sprite.global_position
 	var direction: Vector3 = _impact_world_direction(impact)
 	# hurt 单帧朝左：把朝向设为攻击来源方向，镜像后即为"面朝攻击者后仰"。
@@ -650,8 +663,6 @@ func _react_to_impact(impact: Dictionary) -> void:
 	else:
 		tween.tween_property(sprite, "global_position", start - direction * 0.10, 0.07)
 		tween.tween_property(sprite, "global_position", start + direction * 0.16, 0.11)
-	if sprite.portrait != null:
-		tween.parallel().tween_property(sprite.portrait, "modulate", original_modulate, WHITE_FLASH_SECONDS)
 
 
 func _impact_world_direction(impact: Dictionary) -> Vector3:

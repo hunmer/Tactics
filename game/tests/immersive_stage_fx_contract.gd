@@ -183,6 +183,39 @@ func _atlas_error(effect: Dictionary, label: String) -> void:
 # B. 真独立场景（ImmersiveStagePreview + 夹具库）
 # ============================================================
 
+func _check_damage_feedback() -> void:
+	var id: StringName = stage._sprites.keys()[0]
+	var body: Sprite3D = stage._sprites[id].portrait
+	var original := body.material_overlay
+	var feedback := stage._anim.hit_feedback
+	var camera := stage._camera
+	var rest := Vector2(camera.h_offset, camera.v_offset)
+	stage._anim._present_float_text({target_id = id, hit = false, damage = 5})
+	stage._anim._present_float_text({target_id = id, healing = 3})
+	_expect(feedback.get_child_count() == 0 and body.material_overlay == original
+		and Vector2(camera.h_offset, camera.v_offset) == rest, "未命中和治疗不触发打击反馈")
+	var impact := {target_id = id, hit = true, damage = 5}
+	var cues := {events = [{type = "damage"}, {type = "damage"}]}
+	var player := preload("res://scripts/battle/pixel_fx_player.gd").new()
+	var show: Callable = player._text_cue(impact, cues, stage._anim._present_float_text)
+	show.call("damage", 1)
+	show.call("damage", 2)
+	player.free()
+	var numbers := feedback.get_children()
+	_expect(numbers.size() == 2 and numbers[0].text == "-3" and numbers[1].text == "-2"
+		and numbers[1].get_theme_font_size("font_size") > numbers[0].get_theme_font_size("font_size")
+		and impact.damage == 5, "多段伤害保留总值、末段放大")
+	await create_timer(0.04).timeout
+	_expect(Vector2(camera.h_offset, camera.v_offset) != rest, "命中时舞台镜头短暂抖动")
+	await create_timer(0.20).timeout
+	_expect(body.material_overlay == original and Vector2(camera.h_offset, camera.v_offset) == rest,
+		"命中后自动恢复材质和镜头")
+	_expect(numbers.size() == 2 and numbers[0].position.x < numbers[1].position.x, "多段数字向两侧散开")
+	stage.request_skip()
+	await process_frame
+	_expect(feedback.get_child_count() == 0, "跳过后立即清除数字")
+
+
 func _run_scene_checks() -> void:
 	preview = load("res://scenes/ImmersiveStagePreview.tscn").instantiate()
 	preview.effect_library_path = FIXTURE_LIBRARY
@@ -190,6 +223,7 @@ func _run_scene_checks() -> void:
 	await process_frame
 	await process_frame
 	stage = preview.stage
+	await _check_damage_feedback()
 
 	# ① 选择器：无特效 + 3 个夹具技能，默认未选。
 	var selector := preview.find_child("SkillEffectSelector", true, false) as OptionButton

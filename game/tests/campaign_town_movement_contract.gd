@@ -40,6 +40,10 @@ func _run() -> void:
 	main._show_town()
 	await process_frame
 	await process_frame
+	if not await _check_cinematic(town, main):
+		push_error("演绎模式应隐藏界面，铺满等高黑边，并由 Esc 无菜单退出")
+		quit(1)
+		return
 	var high := Vector2i(0, 0)
 	var stairs := [Vector2i(0, 1), Vector2i(1, 1), Vector2i(1, 0), high]
 	if town.step(Vector2i.UP) or town._can_cross(high, town.hero.position) \
@@ -51,6 +55,17 @@ func _run() -> void:
 	var original := bgm.stream
 	var shortcuts_ok := _check_shortcuts(town, main, bgm)
 	town.facility_requested.connect(main._use_facility)
+	town.get_node("LeftShortcuts/journal").pressed.emit()
+	if not main.modal_open() or not main._modal_layer.get_child(0).get_node("%Empty").visible:
+		push_error("任务入口应打开空日志")
+		quit(1)
+		return
+	var close_journal := InputEventKey.new()
+	close_journal.keycode = KEY_ESCAPE
+	close_journal.pressed = true
+	root.push_input(close_journal, true)
+	await process_frame
+	shortcuts_ok = shortcuts_ok and not main.modal_open()
 	shortcuts_ok = shortcuts_ok and _check_outfit(town, session)
 	var outfit := InputEventKey.new()
 	outfit.keycode = KEY_C
@@ -421,6 +436,46 @@ func _check_outfit(town: Node, session: Node) -> bool:
 	return town.actor.portrait.texture == original and "C 换职业皮" in town._hint.text and not session.get_profile().roster[0].jobOutfit
 
 
+func _check_cinematic(town: Node, main: Node) -> bool:
+	var hud := [town.get_node("TownHint"), town.get_node("EnvironmentControls"),
+		town.get_node("LeftShortcuts"), town.get_node("RightShortcuts"), town._markers, town._bubbles]
+	town.get_node("EnvironmentControls/Rows/Row/Cinematic").pressed.emit()
+	if not town._cinematic or hud.any(func(item): return item.is_visible_in_tree()):
+		return false
+	await town._bars_tween.finished
+	var viewport := root.get_visible_rect().size
+	var top: Rect2 = town.get_node("TownLetterbox/Top").get_global_rect()
+	var bottom: Rect2 = town.get_node("TownLetterbox/Bottom").get_global_rect()
+	if not top.is_equal_approx(Rect2(Vector2.ZERO, Vector2(viewport.x, viewport.y * 0.16))) \
+			or not bottom.size.is_equal_approx(top.size) or not bottom.end.is_equal_approx(viewport):
+		printerr([viewport, top, bottom])
+		return false
+	var original_size := root.size
+	root.size = Vector2i(1152, 720)
+	await process_frame
+	var resized := root.get_visible_rect().size
+	var resized_top: Rect2 = town.get_node("TownLetterbox/Top").get_global_rect()
+	var resized_bottom: Rect2 = town.get_node("TownLetterbox/Bottom").get_global_rect()
+	root.size = original_size
+	await process_frame
+	if not resized_top.size.is_equal_approx(Vector2(resized.x, resized.y * 0.16)) \
+			or not resized_bottom.size.is_equal_approx(resized_top.size) or not resized_bottom.end.is_equal_approx(resized):
+		return false
+	var key := InputEventKey.new()
+	key.pressed = true
+	key.keycode = KEY_ESCAPE
+	root.push_input(key, true)
+	if town._cinematic or main.modal_open() or not hud.all(func(item): return item.is_visible_in_tree()):
+		return false
+	key.keycode = KEY_H
+	root.push_input(key, true)
+	if not town._cinematic:
+		return false
+	root.push_input(key, true)
+	await town._bars_tween.finished
+	return not town._letterbox.visible and not town._tracker.visible
+
+
 func _check_shortcuts(town: Node, main: Node, bgm: AudioStreamPlayer) -> bool:
 	var left := town.get_node("LeftShortcuts")
 	var right := town.get_node("RightShortcuts")
@@ -444,7 +499,7 @@ func _check_shortcuts(town: Node, main: Node, bgm: AudioStreamPlayer) -> bool:
 	_click_at(music.get_global_rect().get_center())
 	var switched: bool = first != bgm.stream and bgm.playing and bgm.stream.loop
 	print("快捷入口=%s 点击穿透=%s 切歌=%s" % [actions, map_clicks, switched])
-	return actions == ["units", "units", "deploy", "skilltree", "shop", "inventory", "exit"] \
+	return actions == ["units", "units", "deploy", "skilltree", "journal", "shop", "inventory", "exit"] \
 			and map_clicks.is_empty() and town._route.is_empty() and switched
 
 

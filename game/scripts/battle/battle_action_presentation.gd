@@ -167,9 +167,7 @@ func present_item(user: Dictionary, outcome: Dictionary, options: Dictionary = {
 			if delta > 0:
 				_fx.spawn_float_text(t, "+%d" % delta, Color(0.29, 0.87, 0.50))
 			elif delta < 0:
-				_fx.spawn_float_text(t, "-%d" % -delta, Color(0.95, 0.30, 0.30))
-				if _unit_sprites.get(t.id) != null:
-					_fx.shake_sprite(_unit_sprites[t.id])
+				_anim.play_damage({target_id = t.id, damage = -delta}, "-%d" % -delta)
 		# MP 恢复飘字（蓝）
 		for h in result.get(&"mp_deltas", []):
 			var t: Dictionary = h[&"unit"]
