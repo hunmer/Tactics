@@ -503,7 +503,7 @@ func _refresh_srpg() -> void:
 		return
 	if _srpg_screen_id in ["shop", "new_adventure"] and modal_open():
 		return
-	_srpg.call("show_screen", _srpg_screen_id, _build_srpg_model(_srpg_screen_id), _srpg_screen_id in ["prep", "shop", "settings"])
+	_srpg.call("show_screen", _srpg_screen_id, _build_srpg_model(_srpg_screen_id), _srpg_screen_id in ["prep", "shop", "settings", "skilltree"])
 
 
 ## 屏 id → 真实模型（全部来自 SrpgCampaignAdapter，不含原型示例值）。

@@ -55,11 +55,11 @@ func show_screen(id: String, screen_model: Dictionary = {}, refresh: bool = fals
 		return
 	_models[id] = screen_model.duplicate(true)
 	var view := _ensure_view(id)
-	if refresh and id == _current_screen and (view is ShopView or view is SettingsView):
+	if refresh and id == _current_screen and (view is ShopView or view is SettingsView or view is SkilltreeView):
 		view.set_model(screen_model)
-		if view is SettingsView:
-			# 连续调值时结束尚未完成的淡入，重建选项后恢复焦点。
+		if view is SettingsView or view is SkilltreeView:
 			view.finish_entry_transition()
+		if view is SettingsView:
 			view.call_deferred("focus_first")
 		screen_changed.emit(id)
 		return

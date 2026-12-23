@@ -136,6 +136,7 @@ func _test_chapter_skip(presentation: PresentationScript) -> void:
 	presentation.result_finished.connect(func(result: StringName, skipped: bool): finished.append([result, skipped]))
 	var data := {
 		&"loot": [{&"item_id": &"iron_sword", &"quantity": 2}, {&"item_name": "水晶", &"amount": 1}],
+		&"level_ups": [{"name": "艾琳", "from_level": 2, "to_level": 3, "stat_deltas": {"str": 1, "spd": 2}}],
 		&"exp": 120,
 		&"gold": 45,
 		&"chapter_title": "第二章 · 风止之谷",
@@ -149,6 +150,8 @@ func _test_chapter_skip(presentation: PresentationScript) -> void:
 	_expect(_label(presentation, "ExpValue").text == "120" and _label(presentation, "GoldValue").text == "45", "跳过滚动直接落 EXP/金币最终值")
 	for row in presentation._loot_rows:
 		_expect(row.visible and is_equal_approx(row.modulate.a, 1.0), "跳过战利品落最终可见状态")
+	_expect(presentation.get_node("%GrowthList").find_child("StatChanges", true, false).text == "力+1   速+2", "跳过后保留属性成长")
+	_expect(presentation.get_node("%Stats").visible and not presentation.get_node("%ResultScroll").is_ancestor_of(presentation.get_node("%Stats")), "经验和金币固定在奖励列表上方")
 	_expect(presentation._chapter_card.visible, "章节末标题卡跳过也显示")
 	_expect(_label(presentation, "ChapterName").text == "第二章 · 风止之谷", "章节标题卡使用传入章节名")
 	_expect(not presentation.get_node("SkipButton").visible, "完成后隐藏跳过按钮")
@@ -175,6 +178,7 @@ func _test_defeat_key_skip(presentation: PresentationScript) -> void:
 	_expect(collapsed == ["p1", "p2"], "失败为每个指定单位发倒地钩子")
 	_expect(finished == [[&"lose", true]], "Space 可跳过失败且只完成一次")
 	_expect(is_equal_approx(float(presentation._fade_material.get_shader_parameter("fade_amount")), 1.0), "失败跳过直接落完全褪色")
+	_expect(not presentation.get_node("%Stats").visible and not presentation.get_node("%ResultScroll").visible, "失败时不展示胜利奖励")
 	_expect(_label(presentation, "ReturnHint").text == "返回世界地图", "失败显示传入返回提示")
 	await create_timer(0.70).timeout
 	_expect(finished.size() == 1, "失败褪色旧协程不重复完成")

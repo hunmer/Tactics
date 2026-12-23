@@ -830,7 +830,8 @@ static func skilltree_model(session: Node, unit_id: String, selected_node_id := 
 					"kind": "skill",
 					"branch": branch_id,
 					"tier": tier + 1,
-					"mp_cost": int(sk.get(&"mpCost", 0)),
+					"mp_cost": SkillDataScript.mp_cost(unit, sk),
+					"range": sk.get(&"range", []),
 					"cooldown": int(sk.get(&"cooldown", 0)),
 					"placeholder": false,
 				}
@@ -915,14 +916,14 @@ static func results_model(session: Node) -> Dictionary:
 		for raw: Variant in receipt.get("items", []):
 			if raw is Dictionary:
 				rewards.append({
-					"kind": "item", "label": "道具",
+					"kind": "item", "label": "道具", "id": str(raw.get("id", "")),
 					"name": String((raw as Dictionary).get("name", (raw as Dictionary).get("id", ""))),
 					"count": CampaignFormatScript.as_int((raw as Dictionary).get("count", 0), 0),
 				})
 		for raw: Variant in receipt.get("loot", []):
 			if raw is Dictionary:
 				rewards.append({
-					"kind": "loot", "label": "掉落",
+					"kind": "loot", "label": "掉落", "id": str(raw.get("id", "")),
 					"name": String((raw as Dictionary).get("name", (raw as Dictionary).get("id", ""))),
 					"count": CampaignFormatScript.as_int((raw as Dictionary).get("count", 0), 0),
 				})
@@ -936,7 +937,7 @@ static func results_model(session: Node) -> Dictionary:
 				"level_after": CampaignFormatScript.as_int((raw as Dictionary).get("to_level", 0), 0),
 				"level_up": true,
 				"stat_deltas": (raw as Dictionary).get("stat_deltas", {}),
-				"stat_deltas_text": String(CampaignFormatScript.level_up_lines([raw])[0]).trim_prefix("升级：").get_slice("（", 1).trim_suffix("）") if CampaignFormatScript.level_up_lines([raw])[0].contains("（") else "",
+				"stat_deltas_text": "   ".join(CampaignFormatScript.stat_growth_labels(raw.get("stat_deltas", {}))),
 			})
 	var summary := ""
 	match outcome:

@@ -378,6 +378,13 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					_check(Rect2(Vector2.ZERO, graph.size).has_point(point), "Skill node center out of graph: " + label)
 				var endpoints := graph.get_link_endpoints({"from": "n1", "to": "n2", "kind": "arc"})
 				_check(endpoints.size() == 2 and endpoints[0] == left and endpoints[1] == right, "Arc endpoints differ from node centers: " + label)
+				var button := graph.get_node("SkillNode_n2") as SrpgButton
+				button.click_sfx_enabled = false
+				button.pressed.emit()
+				await process_frame
+				_check(graph._path.has("n0") and graph._path.has("n1") and graph._path.has("n2"), "选中路径覆盖直线与弧线")
+				_check(view.find_child("SkillState", true, false).text == "未解锁", "节点状态中文显示")
+				_assert_inside(view, "SkillTitle", bounds, label)
 		"dialogue":
 			var panel := _assert_inside(view, "DialoguePanel", bounds, label)
 			_assert_inside(view, "DialogueLeftPortrait", bounds, label)
@@ -424,8 +431,13 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 		"results":
 			var panel := _assert_inside(view, "ResultsPanel", bounds, label)
 			var scroll := _assert_inside(view, "ResultsScroll", panel.get_global_rect() if panel != null else bounds, label)
+			var controls := _assert_inside(view, "ResultsControls", panel.get_global_rect(), label)
+			var position := controls.global_position
 			await _scroll_to_end(scroll)
-			_assert_inside(view, "ResultsControls", _scroll_rect(scroll), label)
+			_check(scroll.scroll_vertical > 0 and controls.global_position == position
+				and controls.global_position.y >= scroll.get_global_rect().end.y, "长结算滚动时底部操作保持可见")
+			_check(view.find_child("EntryName", true, false).text == "权威奖励·00", "奖励显示实际名称")
+			_check(view.find_child("StatChanges", true, false) != null, "显示角色成长明细")
 		"battle":
 			var turn_bar := _assert_inside(view, "BattleTurnOrderBar", bounds, label)
 			var commands := _assert_inside(view, "BattleCommands", bounds, label)
@@ -497,22 +509,20 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					if avatar == null:
 						continue
 					var avatar_rect := avatar.get_global_rect()
-					var hp_rect := avatar._status.get_global_rect()
-					_check(avatar_rect.grow(-4.0).encloses(hp_rect) and turn_order.get_global_rect().encloses(hp_rect),
-						"行动序血环需留在按钮与行动栏内 " + label)
-					_check(hp_rect.size.x > 0 and hp_rect.size.x == hp_rect.size.y
-						and avatar._portrait.get_global_rect().get_center().is_equal_approx(hp_rect.get_center()),
-						"行动序头像和血环应同心 " + label)
+					var portrait := avatar.get_node("Window/Portrait") as TextureRect
+					var window := avatar.get_node("Window") as Control
+					var fill := avatar.get_node("Window/Health/Fill") as ColorRect
 					var active := avatar.unit_id == "u15"
 					var enemy := avatar.unit_id.trim_prefix("u").to_int() % 2 == 1
-					_check(avatar._status.faction_color == (Color("b22222") if enemy else Color("408cff"))
-						and avatar._status.hp_ratio == 1.0, "行动序满血环颜色应区分敌我 " + label)
-					_check(avatar._marker.visible == active and avatar._status.selected == active
-						and avatar._portrait.material is ShaderMaterial, "选中金环与箭头同步，头像使用圆形遮罩 " + label)
-					if active:
-						var tip := avatar._marker.global_position + Vector2(0, 12)
-						_check(is_equal_approx(tip.x, avatar_rect.get_center().x)
-							and tip.y < avatar._portrait.get_global_rect().position.y, "选中箭头应在头像正上方 " + label)
+					var faction := Color("b22222") if enemy else Color("408cff")
+					_check(turn_order.get_global_rect().encloses(avatar_rect) and avatar_rect.size.y == turn_order.size.y,
+						"行动卡完整占满列表高度 " + label)
+					_check(portrait.material == null and window.clip_contents and portrait.size.y == window.size.y
+						and portrait.size.x >= window.size.x and absf(portrait.get_rect().get_center().x - window.size.x / 2) < 1,
+						"半身立绘等高居中，无圆形遮罩 " + label)
+					_check(avatar.get_theme_stylebox("normal").border_color == faction and fill.color == faction
+						and fill.anchor_right == 1.0, "阵营色外框与底部血条一致 " + label)
+					_check(avatar.get_node("SelectionArrow").visible == active, "选中箭头跟随单位 " + label)
 			var end_turn := _assert_inside(view, "EndTurnButton", side.get_global_rect() if side != null else bounds, label) as Button
 			_check(end_turn != null and end_turn.alignment == HORIZONTAL_ALIGNMENT_CENTER, "End turn text is not centered: " + label)
 			var skills := _assert_inside(view, "ForecastSkills_attacker", forecast.get_global_rect() if forecast != null else bounds, label)
@@ -627,7 +637,7 @@ func _model(id: String) -> Dictionary:
 			var rewards: Array = []
 			var gains: Array = []
 			for index: int in range(18):
-				rewards.append({"name": "权威奖励·%02d" % index, "amount": index + 1})
+				rewards.append({"name": "权威奖励·%02d" % index, "label": "道具", "amount": index + 1})
 				gains.append({"name": "单位成长·%02d" % index, "level_before": 1, "level_after": 2, "level_up": true, "stat_deltas_text": _long("属性差分")})
 			return {"outcome": "victory", "title": "胜利", "summary": _long("结算摘要"), "rewards": rewards, "unit_gains": gains, "persisted": true, "can_continue": true, "can_retry": true}
 		"uikit":

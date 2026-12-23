@@ -12,6 +12,7 @@ var nodes: Array = []
 var links: Array = []
 var selected_node_id: String = ""
 var _entries: Dictionary = {}
+var _path: Dictionary = {}
 
 
 func _init() -> void:
@@ -39,21 +40,68 @@ func set_model(value: Dictionary) -> void:
 				skin = ComponentThemeScript.SRPG_NODE_UNLOCKED
 			"available":
 				skin = ComponentThemeScript.SRPG_NODE_AVAILABLE
-		var button := Ui.button("", str(node.get("icon", "")), skin)
-		button.custom_minimum_size = Vector2.ONE * ComponentThemeScript.SRPG_NODE_SIZE
-		button.tooltip_text = "%s\n%s" % [str(node.get("name", node_id)), str(node.get("description", ""))]
+		var button := Ui.button("", "", skin)
+		button.custom_minimum_size = Vector2.ZERO
+		button.name = "SkillNode_" + node_id
+		button.tooltip_text = "预留位置" if node.get("placeholder", false) else "%s\n%s" % [node.get("name", node_id), node.get("description", "")]
 		button.pressed.connect(func() -> void: node_selected.emit(node_id))
 		add_child(button)
-		if state == "available":
-			var double_ring := Ui.icon("ring_01.png", UIThemeScript.SRPG_LEY_BLUE, ComponentThemeScript.SRPG_NODE_SIZE)
-			double_ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			button.add_child(double_ring)
+		var art := Ui.artwork("", Vector2.ZERO, Color.WHITE)
+		art.name = "Art"
+		art.texture = node_texture(node)
+		art.material = ShaderMaterial.new()
+		art.material.shader = Ui.PortraitShader
+		if state == "locked":
+			art.self_modulate = Color(UIThemeScript.SRPG_PARCHMENT, 0.55)
+		elif not node.get("icon_texture") and state == "unlocked":
+			art.self_modulate = UIThemeScript.SRPG_DEEP_INK
+		button.add_child(art)
+		art.anchor_left = 0.14
+		art.anchor_top = 0.14
+		art.anchor_right = 0.86
+		art.anchor_bottom = 0.86
+		var tint := UIThemeScript.SRPG_LEY_BLUE if state == "available" else UIThemeScript.SRPG_DARK_GOLD
+		if state == "locked":
+			tint = Color(UIThemeScript.SRPG_PARCHMENT, 0.35)
+		var halo := Ui.icon("ring_01.png", tint, 0)
+		button.add_child(Ui.full_rect(halo))
 		if node_id == selected_node_id:
-			var selected_ring := Ui.icon("ring_03.png", UIThemeScript.SRPG_DARK_GOLD, ComponentThemeScript.SRPG_NODE_SIZE)
-			selected_ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			button.add_child(selected_ring)
+			var selected_ring := Ui.icon("ring_03.png", Color("ffda73"), 0)
+			selected_ring.name = "Selection"
+			button.add_child(Ui.full_rect(selected_ring))
+			selected_ring.offset_left = -4
+			selected_ring.offset_top = -4
+			selected_ring.offset_right = 4
+			selected_ring.offset_bottom = 4
 		_entries[node_id] = {"button": button, "node": node}
+	_trace_selection()
 	_layout_nodes()
+
+
+static func node_texture(node: Dictionary) -> Texture2D:
+	var image: Variant = node.get("icon_texture")
+	if image is Texture2D:
+		return image
+	if node.get("kind") == "root" and image is String and not image.is_empty():
+		var portrait := SrpgAssets.portrait(image)
+		if portrait != null:
+			return portrait
+	var fallback := "icon_lock.png" if node.get("state", "locked") == "locked" else "icon_crystal.png"
+	var file := str(node.get("icon", ""))
+	return SrpgAssets.ui_texture(file if not file.is_empty() else fallback)
+
+
+func _trace_selection() -> void:
+	_path.clear()
+	var pending := [selected_node_id]
+	while not pending.is_empty():
+		var id: String = pending.pop_back()
+		if _path.has(id) or not _entries.has(id):
+			continue
+		_path[id] = true
+		for link in links:
+			if link is Dictionary and link.get("to") == id:
+				pending.append(str(link.get("from", "")))
 
 
 func _center_pixel() -> Vector2:
@@ -87,10 +135,12 @@ func get_node_center(node_id: String) -> Vector2:
 
 
 func _layout_nodes() -> void:
+	# 相邻层间距为短边的 15%，窄窗口给选中环留出空间。
+	var diameter := minf(ComponentThemeScript.SRPG_NODE_SIZE, floorf(minf(size.x, size.y) * 0.13))
 	for entry: Dictionary in _entries.values():
 		var button: SrpgButton = entry["button"]
-		button.position = _node_position(entry["node"]) - Vector2.ONE * ComponentThemeScript.SRPG_NODE_SIZE * 0.5
-		button.size = Vector2.ONE * ComponentThemeScript.SRPG_NODE_SIZE
+		button.position = _node_position(entry["node"]) - Vector2.ONE * diameter * 0.5
+		button.size = Vector2.ONE * diameter
 	queue_redraw()
 
 
@@ -104,6 +154,14 @@ func get_link_endpoints(link: Dictionary) -> PackedVector2Array:
 
 func _draw() -> void:
 	var center := _center_pixel()
+	var tiers := {}
+	for entry: Dictionary in _entries.values():
+		var tier := int(entry.node.get("tier", 0))
+		if tier > 0 and not tiers.has(tier):
+			tiers[tier] = true
+			var distance := center.distance_to(_node_position(entry.node))
+			if distance > 1.0:
+				draw_arc(center, distance, PI * 1.07, PI * 1.93, 96, Color(UIThemeScript.SRPG_DARK_GOLD, 0.26), 1.0, true)
 	for value: Variant in links:
 		if not value is Dictionary:
 			continue
@@ -118,6 +176,10 @@ func _draw() -> void:
 			color = UIThemeScript.SRPG_BONE
 		elif str(to_node.get("state", "locked")) == "available":
 			color = UIThemeScript.SRPG_LEY_BLUE
+		var highlighted := _path.has(str(value.get("from", ""))) and _path.has(str(value.get("to", "")))
+		if highlighted:
+			color = Color("ffda73")
+		var width := 3.5 if highlighted else 2.0
 		if str(value.get("kind", "line")) == "arc":
 			var radius := center.distance_to(from_point)
 			var start := (from_point - center).angle()
@@ -127,6 +189,8 @@ func _draw() -> void:
 			while end - start < -PI:
 				end += TAU
 			if radius > 1.0:
-				draw_arc(center, radius, start, end, 32, color, 2.0, true)
+				draw_arc(center, radius, start, end, 32, color, width, true)
 		else:
-			draw_line(from_point, to_point, color, 2.0, true)
+			if highlighted:
+				draw_line(from_point, to_point, Color(color, 0.2), 9.0, true)
+			draw_line(from_point, to_point, color, width, true)

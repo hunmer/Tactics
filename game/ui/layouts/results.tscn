@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="9_fsq85"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="10_py6xq"]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/result_banner.tscn" id="banner"]
+
 [node name="ResultsLayout" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -44,7 +46,7 @@ mouse_filter = 2
 
 [node name="ResultsPanel" type="Control" parent="MarginContainer/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(720, 415)
+custom_minimum_size = Vector2(780, 488)
 layout_mode = 2
 size_flags_vertical = 4
 
@@ -85,7 +87,20 @@ theme_override_constants/separation = 8
 script = ExtResource("4_032vq")
 gap = 8
 
+[node name="ResultBanner" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer" instance=ExtResource("banner")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ResultTitle" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+text = "战斗结束"
+
 [node name="ResultsScroll" type="ScrollContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -101,12 +116,6 @@ theme_override_constants/separation = 8
 script = ExtResource("4_032vq")
 gap = 8
 
-[node name="ResultTitle" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgResultTitle"
-text = "战斗结束"
-
 [node name="Summary" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -118,11 +127,12 @@ autowrap_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
-text = "结果状态 · unknown · 未确认持久化"
+text = "尚无结算记录"
 
 [node name="Divider01" type="TextureRect" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
 self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
 custom_minimum_size = Vector2(12, 12)
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -130,10 +140,11 @@ texture = ExtResource("6_16t03")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+[node name="RewardsHeading" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
-text = "奖励"
+text = "战斗奖励"
 
 [node name="Rewards" type="VBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
 unique_name_in_owner = true
@@ -145,6 +156,7 @@ gap = 8
 [node name="Divider07" type="TextureRect" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
 self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
 custom_minimum_size = Vector2(12, 12)
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -152,7 +164,8 @@ texture = ExtResource("7_ypjlu")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+[node name="GrowthHeading" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
 text = "单位成长"
@@ -164,15 +177,15 @@ theme_override_constants/separation = 8
 script = ExtResource("4_032vq")
 gap = 8
 
-[node name="ResultsControls" type="HBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content"]
+[node name="ResultsControls" type="HBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 8
 script = ExtResource("3_igyrv")
 gap = 8
 
-[node name="RetryButton" type="Button" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content/ResultsControls"]
+[node name="RetryButton" type="Button" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(176, 48)
 layout_mode = 2
 theme_type_variation = &"SrpgPlaqueSecondary"
 theme_override_constants/icon_max_width = 18
@@ -182,23 +195,22 @@ icon = ExtResource("8_tckog")
 script = ExtResource("9_fsq85")
 skin = &"SrpgPlaqueSecondary"
 
-[node name="Spacer2" type="Control" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content/ResultsControls"]
+[node name="Spacer2" type="Control" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="ContinueButton" type="Button" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsScroll/Content/ResultsControls"]
+[node name="ContinueButton" type="Button" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(176, 48)
 layout_mode = 2
-theme_type_variation = &"SrpgBladeButton"
+theme_type_variation = &"SrpgPlaqueButton"
 theme_override_constants/icon_max_width = 18
 disabled = true
 text = "继续征程"
 icon = ExtResource("10_py6xq")
-alignment = 0
 script = ExtResource("9_fsq85")
-skin = &"SrpgBladeButton"
+skin = &"SrpgPlaqueButton"
 
 [node name="Spacer3" type="Control" parent="MarginContainer/HBoxContainer"]
 layout_mode = 2

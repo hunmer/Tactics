@@ -9,7 +9,7 @@ const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const Palette = preload("res://scripts/ui/ui_theme.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
-const RingScript = preload("res://ui/srpg/srpg_ring_avatar.gd")
+const TurnCard = preload("res://ui/layouts/turn_card.tscn")
 
 var model: Dictionary = {}
 var forecast: SrpgCombatForecast
@@ -239,7 +239,7 @@ func _rebuild_turn_order() -> void:
 		return
 	# 无横向滚动：按可用宽度分页。选中或分页容量变化时跳页，用户翻页浏览不被拉回。
 	var previous_page_size := _turn_page_size
-	var stride := float(ComponentThemeScript.SRPG_RING_HEAD_ACTIVE + ComponentThemeScript.SPACE_XS)
+	var stride := float(ComponentThemeScript.SRPG_TURN_CARD_WIDTH + ComponentThemeScript.SPACE_XS)
 	var available := _turn_order.size.x
 	if units.size() * stride > available:
 		available -= 144.0 # 翻页按钮及两侧间距。
@@ -275,7 +275,8 @@ func _rebuild_turn_order() -> void:
 	for index: int in range(first, last):
 		var unit: Dictionary = units[index]
 		var unit_id := str(unit.get("id", ""))
-		var avatar: SrpgRingAvatar = RingScript.new()
+		var avatar: SrpgRingAvatar = TurnCard.instantiate()
+		avatar.custom_minimum_size.x = ComponentThemeScript.SRPG_TURN_CARD_WIDTH
 		avatar.name = "TurnUnit_%s" % unit_id
 		avatar.set_unit(unit, unit_id == selected_id)
 		avatar.pressed.connect(func() -> void:

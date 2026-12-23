@@ -1,6 +1,7 @@
 ## srpg_results_view.gd — 胜利/失败权威结果展示；UI 不生成奖励、成长或持久化状态
 extends SrpgView
 
+const Rows = preload("res://ui/srpg/srpg_result_rows.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 
 var _layout: Control
@@ -25,31 +26,32 @@ func _rebuild() -> void:
 	var outcome := str(model.get("outcome", "unknown"))
 	var defeat := outcome in ["defeat", "lose", "failure"]
 	_layout.get_node("%PanelBorder").theme_type_variation = ComponentThemeScript.SRPG_PANEL_RED if defeat else ComponentThemeScript.SRPG_PANEL
-	_layout.get_node("%ResultTitle").text = str(model.get("title", "战斗结束"))
+	_layout.get_node("%ResultBanner").show_outcome(outcome)
+	_layout.get_node("%ResultsScroll").scroll_vertical = 0
+	var title := _layout.get_node("%ResultTitle") as Label
+	title.text = str(model.get("title", ""))
+	title.visible = not title.text.is_empty() and title.text not in ["胜利", "失败", "战斗结束"]
+	title.tooltip_text = title.text
 	_layout.get_node("%Summary").text = str(model.get("summary", model.get("placeholder_notice", "等待战斗结算结果")))
-	_layout.get_node("%Persistence").text = "结果状态 · %s · %s" % [outcome, "已持久化" if bool(model.get("persisted", false)) else "未确认持久化"]
+	var saved := _layout.get_node("%Persistence") as Label
+	saved.visible = model.has("persisted")
+	saved.text = "进度已保存" if model.get("persisted", false) else "进度尚未保存"
+	saved.theme_type_variation = ComponentThemeScript.SRPG_CAPTION if model.get("persisted", false) else ComponentThemeScript.SRPG_RED
+	if outcome in ["win", "victory"] and model.has("gold_before") and model.has("gold_after"):
+		saved.text = "资金  %d G → %d G    ·    %s" % [model.gold_before, model.gold_after, saved.text]
 	_layout.get_node("%RetryButton").disabled = not bool(model.get("can_retry", false))
 	_layout.get_node("%ContinueButton").disabled = not bool(model.get("can_continue", false))
-	var rewards: Array = model.get("rewards", [])
-	if rewards.is_empty():
-		reward_list.add_child(Ui.placeholder("无奖励数据"))
-	for value: Variant in rewards:
-		if value is Dictionary:
-			var label := str(value.get("label", value.get("name", value.get("kind", "奖励"))))
-			if value.has("amount"):
-				label += " ×%s" % str(value["amount"])
-			elif value.has("count"):
-				label += " ×%s" % str(value["count"])
-			reward_list.add_child(Ui.label(label, ComponentThemeScript.SRPG_TEXT))
+	for entry in model.get("rewards", []):
+		if entry is Dictionary:
+			reward_list.add_child(Rows.reward(entry))
 		else:
-			reward_list.add_child(Ui.label(str(value), ComponentThemeScript.SRPG_TEXT))
-	var gains: Array = model.get("unit_gains", [])
-	if gains.is_empty():
-		growth_list.add_child(Ui.placeholder("无成长数据"))
-	for value: Variant in gains:
-		if not value is Dictionary:
-			continue
-		var gain: Dictionary = value
-		var line := "%s · Lv.%s → Lv.%s" % [str(gain.get("name", gain.get("id", "单位"))), str(gain.get("level_before", "—")), str(gain.get("level_after", "—"))]
-		growth_list.add_child(Ui.label(line, ComponentThemeScript.SRPG_BLUE if bool(gain.get("level_up", false)) else ComponentThemeScript.SRPG_TEXT))
-		growth_list.add_child(Ui.label(str(gain.get("stat_deltas_text", gain.get("stat_deltas", ""))), ComponentThemeScript.SRPG_CAPTION, true))
+			reward_list.add_child(Ui.label(str(entry), ComponentThemeScript.SRPG_TEXT, true))
+	for entry in model.get("unit_gains", []):
+		if entry is Dictionary:
+			growth_list.add_child(Rows.growth(entry))
+	reward_list.visible = reward_list.get_child_count() > 0
+	growth_list.visible = growth_list.get_child_count() > 0
+	_layout.get_node("%RewardsHeading").visible = reward_list.visible
+	_layout.get_node("%Divider01").visible = reward_list.visible
+	_layout.get_node("%GrowthHeading").visible = growth_list.visible
+	_layout.get_node("%Divider07").visible = growth_list.visible

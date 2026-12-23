@@ -226,8 +226,8 @@ func _run() -> void:
 	hud_model["minimap"] = {"columns": 21, "rows": 21}
 	ui.srpg_hud.set_model(hud_model)
 	var avatar := ui.srpg_hud.find_child("TurnUnit_ui_player", true, false) as SrpgRingAvatar
-	_expect(avatar != null and avatar._portrait.texture != null
-		and avatar._portrait.texture.resource_path == hero_bust,
+	_expect(avatar != null and avatar.get_node("Window/Portrait").texture != null
+		and avatar.get_node("Window/Portrait").texture.resource_path == hero_bust,
 		"行动序应优先显示绑定角色图，不能使用职业或阵营占位图")
 	for viewport in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1640, 800)]:
 		root.content_scale_size = viewport

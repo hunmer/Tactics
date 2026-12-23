@@ -8,12 +8,13 @@
 | 世界地图、整备、技能星盘、商店 | worldmap、prep、skilltree、shop |
 | 装备替换、进化树 | prep_equipment、prep_promotion |
 | 城镇快捷栏、交互提示、环境、换装 | town_shortcuts、town_hint、town_environment、wardrobe |
-| 剧情、背景、结算 | dialogue、story_background、results |
+| 剧情、背景、结算、胜负横幅 | dialogue、story_background、results、result_banner |
 | 战场情报、兼容侧栏、托管偏好 | battle_intel、battle_sidebar、battle_preferences |
 | 行动、选择列表、兼容菜单、背包交换 | battle_actions、battle_picker、battle_menu、battle_trade |
 | 单位详情、战技说明、底部预测、预测详情 | unit_detail、battle_skill、forecast、battle_preview |
 | 教学、胜负条件、升级、结果横幅、提示 | tutorial、battle_objectives、level_up、battle_banner、battle_toast |
 | 节点光环头像 | node_portrait |
+| 战斗行动序半身卡片 | turn_card |
 | 游戏按钮牛皮纸底纹 | button_paper |
 | 技能槽、物品格 | action_slot |
 | 生命、魔力、经验条 | resource_meter |

@@ -21,13 +21,10 @@ const DEFEAT_FADE_DURATION := 0.55
 const RESULT_WIN := &"win"
 const RESULT_LOSE := &"lose"
 
-const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
-const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
+const Rows = preload("res://ui/srpg/srpg_result_rows.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
-const PixelPanelScene = preload("res://ui/components/pixel_panel.tscn")
 const CampaignModal = preload("res://scripts/scenes/campaign_modal.gd")
 const SrpgUiScript = preload("res://ui/srpg/srpg_ui.gd")
-const CampaignFormatScript = preload("res://scripts/scenes/campaign_format.gd")
 
 var _generation := 0
 var _active_kind: StringName = &""
@@ -226,13 +223,14 @@ func _build_result(kind: StringName) -> void:
 	$Result/BackBufferCopy.visible = not won
 	$Result/DefeatFade.visible = not won
 	_set_defeat_fade(0.0)
-	%ResultTitle.text = String(_result_data.get(&"title", "胜利！" if won else "败北…"))
-	%ResultTitle.add_theme_color_override("font_color", UIThemeScript.TOAST_COLOR if won else UIThemeScript.ERROR)
+	%ResultBanner.show_outcome(String(kind), str(_result_data.get(&"title", "")))
+	%Stats.visible = won
 	%ReturnHint.visible = not won
 	%ResultScroll.visible = won
 	_chapter_card.hide()
 	if won:
 		_build_victory_widgets()
+		%ResultScroll.visible = %LootList.visible or %GrowthList.visible or bool(_result_data.get(&"chapter_end", false))
 		%ResultScroll.scroll_vertical = 0
 	else:
 		%ReturnHint.text = String(_result_data.get(&"return_hint", "战斗结束 · 返回战场…"))
@@ -245,11 +243,11 @@ func _fit_result_layout() -> void:
 	if not _result_root.visible:
 		return
 	var space := ComponentThemeScript.SPACE_LG
-	var width := clampf(size.x - space * 4.0, 0.0, space * 22.0)
+	var width := clampf(size.x - space * 4.0, 0.0, space * 24.0)
 	%ResultPanel.custom_minimum_size.x = width
 	var available := maxf(space * 3.0, size.y - space * 10.0)
 	%ResultScroll.custom_minimum_size = Vector2(
-		maxf(width - ComponentThemeScript.CARD_MARGIN * 4.0, 0.0),
+		maxf(width - 44.0, 0.0),
 		clampf(%ResultRewards.get_combined_minimum_size().y, space * 3.0, available))
 
 
@@ -261,29 +259,23 @@ func _build_victory_widgets() -> void:
 	%LootTitle.visible = not _loot_entries.is_empty()
 	%LootList.visible = %LootTitle.visible
 	for index in range(_loot_entries.size()):
-		var row := _add_reward_row(%LootList, "Loot%d" % index, _loot_text(_loot_entries[index]))
+		var row := Rows.reward(_loot_entries[index])
+		row.name = "Loot%d" % index
+		%LootList.add_child(row)
 		row.hide()
 		row.modulate.a = 0.0
 		_loot_rows.append(row)
 		_loot_sent.append(false)
 
-	# 成长差分来自真实收据，和 Hub 使用同一文案。
-	var growth_lines := CampaignFormatScript.level_up_lines(_result_data.get(&"level_ups", []))
-	%GrowthTitle.visible = not growth_lines.is_empty()
+	var gains: Variant = _result_data.get(&"level_ups", [])
+	if gains is Array:
+		for entry in gains:
+			if entry is Dictionary:
+				var row := Rows.growth(entry)
+				row.name = "LevelUp_%d" % %GrowthList.get_child_count()
+				%GrowthList.add_child(row)
+	%GrowthTitle.visible = %GrowthList.get_child_count() > 0
 	%GrowthList.visible = %GrowthTitle.visible
-	for index in range(growth_lines.size()):
-		_add_reward_row(%GrowthList, "LevelUp_%d" % index, String(growth_lines[index]))
-
-
-func _add_reward_row(parent: Container, row_name: String, text: String) -> PanelContainer:
-	var row := PixelPanelScene.instantiate() as PixelPanel
-	row.name = row_name
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(row)
-	var label := UIFactoryScript.label(text, ComponentThemeScript.FONT_BODY, UIThemeScript.TEXT_MAIN)
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	row.get_content_slot().add_child(label)
-	return row
 
 
 func _play_victory(run_id: int) -> void:
@@ -434,9 +426,3 @@ func _normalized_loot() -> Array[Dictionary]:
 		else:
 			result.append({&"name": String(raw), &"count": 1})
 	return result
-
-
-func _loot_text(entry: Dictionary) -> String:
-	var item_name := String(entry.get(&"name", entry.get(&"item_name", entry.get(&"id", entry.get(&"item_id", "战利品")))))
-	var count := int(entry.get(&"count", entry.get(&"quantity", entry.get(&"amount", 1))))
-	return "%s ×%d" % [item_name, count]

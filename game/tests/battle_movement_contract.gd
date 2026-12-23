@@ -121,6 +121,18 @@ func _test_move_overlay() -> void:
 	}, "描边应沿可达区域外沿，避开与外围相连的占用格")
 	overlay.clear_range_highlight()
 	_expect(not is_instance_valid(ground), "清除移动高亮时应同时移除色块和描边")
+	grid.remove_unit(ally)
+	grid.remove_unit(enemy)
+	grid.apply_buildings([{"asset_id": "wall", "instance_id": "wall_a", "x": 1, "y": 1}], {})
+	moves = grid.compute_move_range(0, 0, &"foot", 8, &"player")
+	overlay.highlight_range(moves, {"1,1": true}, player)
+	var wall_colors: PackedColorArray = overlay._range_mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	var fill_count := 0
+	for i in range(0, wall_colors.size(), 6):
+		if wall_colors[i].a < 1.0:
+			fill_count += 1
+	_expect(fill_count == 7, "中心建筑在武器射程内也不应铺色，保留其余七个移动色块")
+	_expect(wall_colors.size() == (fill_count + 12 + 4) * 6, "除外围十二条边外，中心建筑四周也应描边")
 	parent.free()
 
 

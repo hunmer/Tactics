@@ -8,6 +8,11 @@
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="6_2g26h"]
 [ext_resource type="Script" path="res://ui/srpg/views/srpg_skill_graph.gd" id="7_3hw7v"]
 
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/ring_03.png" id="ring"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_helmet.png" id="helmet"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_04.png" id="dial"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_paper_decor.gd" id="trim"]
+
 [node name="SkilltreeLayout" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -66,11 +71,11 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
-text = "可用技能点 —"
+text = "已学技能 —"
 
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(128, 44)
 layout_mode = 2
 theme_type_variation = &"SrpgPlaqueSecondary"
 theme_override_constants/icon_max_width = 18
@@ -104,14 +109,60 @@ layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_type_variation = &"SrpgClearBg"
+theme_type_variation = &"SrpgDialogBg"
 
-[node name="Border" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame"]
+[node name="Dial" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame"]
+self_modulate = Color(0.96, 0.79, 0.47, 0.11)
+layout_mode = 1
+anchor_left = 0.04
+anchor_top = 0.04
+anchor_right = 0.96
+anchor_bottom = 0.96
+mouse_filter = 2
+texture = ExtResource("dial")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Trim" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_type_variation = &"SrpgPanel"
+script = ExtResource("trim")
+floral_opacity = 0.0
+gold_corner = 34.0
+
+[node name="Overview" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame"]
+layout_mode = 1
+anchor_left = 0.06
+anchor_top = 0.08
+anchor_right = 0.94
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BranchSummary" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame/Overview"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+theme_override_font_sizes/font_size = 20
+text = "辅助　　　核心　　　攻击"
+horizontal_alignment = 1
+
+[node name="Line" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame/Overview"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+self_modulate = Color(0.84, 0.66, 0.28, 0.85)
+mouse_filter = 2
+texture = ExtResource("6_2g26h")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Guide" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame/Overview"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "分支示意 · 选择节点查看详情"
+horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame"]
 layout_mode = 1
@@ -144,7 +195,7 @@ mouse_filter = 2
 script = ExtResource("7_3hw7v")
 
 [node name="Frame2" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(306, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -176,11 +227,95 @@ margin_top_v = 16
 margin_right_v = 16
 margin_bottom_v = 16
 
-[node name="Details" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3"]
-unique_name_in_owner = true
+[node name="DetailScroll" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+horizontal_scroll_mode = 0
+
+[node name="Details" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
 script = ExtResource("3_r0hyw")
-gap = 8
+gap = 12
+
+[node name="Halo" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 110)
+size_flags_horizontal = 4
+self_modulate = Color(0.85, 0.68, 0.31, 1)
+texture = ExtResource("ring")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details/Halo"]
+layout_mode = 1
+anchor_left = 0.19
+anchor_top = 0.19
+anchor_right = 0.81
+anchor_bottom = 0.81
+texture = ExtResource("helmet")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="SkillTitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+layout_mode = 2
+theme_type_variation = &"SrpgTitle"
+text = "技能名称"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SkillState" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "已学会"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Branch" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "攻击 · 第 1 层"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Divider" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 14)
+self_modulate = Color(0.84, 0.66, 0.28, 1)
+texture = ExtResource("6_2g26h")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Cost" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+layout_mode = 2
+theme_type_variation = &"SrpgBlue"
+text = "法力消耗  —"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Cooldown" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "冷却  —"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "射程  —"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "选择技能查看说明"
+horizontal_alignment = 1
+autowrap_mode = 3

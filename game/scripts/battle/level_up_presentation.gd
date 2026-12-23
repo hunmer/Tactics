@@ -156,11 +156,12 @@ func _show(unit: Dictionary, levels: Array) -> void:
 	var needed: int = int(_gains_label.get_combined_minimum_size().y)
 	var viewport_h := int(get_viewport_rect().size.y)
 	var cap: int = maxi(
-		viewport_h - ComponentThemeScript.SPACE_LG * 4,
+		viewport_h - ComponentThemeScript.SPACE_LG * 10,
 		ComponentThemeScript.FONT_TITLE)
 	var want: int = mini(needed + ComponentThemeScript.SPACE_XS, cap)
 	# 4.7 实测：custom_maximum_size 的 0 分量会被当作真实上限把宽度钳成 0
 	# （运行态 dump 实证 scroll size.x=0 → 内容全裁 → 黑屏）。横向须显式 INF。
+	_gains_scroll.scroll_vertical = 0
 	_gains_scroll.custom_minimum_size = Vector2(0.0, float(want))
 	_gains_scroll.custom_maximum_size = Vector2(INF, float(cap))
 	_center.visible = true

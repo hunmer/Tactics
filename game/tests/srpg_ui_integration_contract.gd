@@ -574,6 +574,16 @@ func _test_campaign_to_battle(session: Node) -> void:
 		var st: Dictionary = campaign.call("_build_srpg_model", "skilltree")
 		_expect(bool(st.get("placeholder", false)) and not bool(st.get("can_unlock", true)) and not bool(st.get("can_reset", true)),
 			"技能树应为占位（不可解锁/重置）")
+		var stars := campaign._srpg.get_view("skilltree") as Control
+		var graph := stars.find_child("SkillGraph", true, false) as SrpgSkillGraph
+		for node: Dictionary in st.nodes:
+			if node.kind == "skill":
+				var button := graph.get_node("SkillNode_" + node.id) as SrpgButton
+				button.click_sfx_enabled = false
+				button.pressed.emit()
+				_expect(stars.modulate.a == 1.0 and graph.selected_node_id == node.id, "选择星盘节点不重复淡入")
+				_expect(stars.find_child("Cost", true, false).text.contains(str(node.mp_cost)), "星盘详情显示法力消耗")
+				break
 		campaign.call("_on_srpg_action", "skilltree.unlock", {"screen_id": "skilltree", "node_id": String((st.get("nodes", [{}]) as Array)[0].get("id", "")) if not (st.get("nodes", []) as Array).is_empty() else "", "unit_id": unit_id})
 		await process_frame
 		var warn: Control = campaign.find_child("CampaignModal", true, false)
@@ -1233,6 +1243,10 @@ func _test_skilltree_geometry(session: Node) -> void:
 			var node: Dictionary = node_value
 			# 视图公开坐标函数：按钮中心 == get_node_center；连线端点 == 两端节点中心。
 			var node_center: Vector2 = graph.call("get_node_center", String(node.get("id", "")))
+			var button := graph.get_node("SkillNode_" + str(node.id)) as Button
+			_expect(Rect2(Vector2.ZERO, size_value).encloses(button.get_rect()), "星盘按钮完整可见")
+			if node.kind == "skill":
+				_expect(button.get_node("Art").texture == node.icon_texture, "星盘使用已学技能的真实图标")
 			for link_value: Variant in model.get("links", []):
 				var link: Dictionary = link_value
 				if String(link.get("to", "")) != String(node.get("id", "")):

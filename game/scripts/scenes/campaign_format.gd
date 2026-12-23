@@ -222,7 +222,7 @@ static func level_up_lines(level_ups: Variant) -> Array[String]:
 		var unit_name := as_text(dict.get("name", dict.get("id", null)), "未知单位")
 		var from_level := as_int(dict.get("from_level", 0), 0)
 		var to_level := as_int(dict.get("to_level", 0), 0)
-		var growths: Array[String] = _stat_growth_labels(dict.get("stat_deltas", {}))
+		var growths: Array[String] = stat_growth_labels(dict.get("stat_deltas", {}))
 		if growths.is_empty():
 			lines.append("升级：%s %d→%d" % [unit_name, from_level, to_level])
 		else:
@@ -232,7 +232,7 @@ static func level_up_lines(level_ups: Variant) -> Array[String]:
 
 ## stat_deltas → 「力+1」标签列表：九属性按 STAT_ORDER 固定序（不依赖输入
 ## 字典插入顺序），未知键按字典序稳定追加；零差分不显示。
-static func _stat_growth_labels(deltas: Variant) -> Array[String]:
+static func stat_growth_labels(deltas: Variant) -> Array[String]:
 	var labels: Array[String] = []
 	if deltas is not Dictionary:
 		return labels

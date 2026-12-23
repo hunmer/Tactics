@@ -189,7 +189,7 @@ func highlight_range(move_range: Dictionary, attack_tiles: Dictionary, selected_
 	for raw_key: Variant in attack_tiles:
 		if not move_range.has(raw_key):
 			var cell := _cell_from_key(String(raw_key))
-			if cell != selected_cell and _has_visible_cell(cell.x, cell.y):
+			if cell != selected_cell and _has_visible_cell(cell.x, cell.y) and not grid.is_building_cell(cell.x, cell.y):
 				_add_range_cell(surface, cell, _RANGE_COLOR_ATTACK, selected_unit)
 				has_attack_fill = true
 	var move_cells: Dictionary = {}
@@ -253,7 +253,7 @@ func _add_move_border(surface: SurfaceTool, move_cells: Dictionary) -> void:
 	for cell: Vector2i in move_cells:
 		bounds = bounds.merge(Rect2i(cell, Vector2i.ONE))
 	bounds = bounds.grow(1)
-	# 从包围框外圈探索空格，内部孔洞和共用边都不描边。
+	# 从包围框外圈探索空格，封闭的孔洞只沿建筑阻挡格描边。
 	var outside: Dictionary = {bounds.position: true}
 	var queue: Array[Vector2i] = [bounds.position]
 	var head := 0
@@ -269,7 +269,8 @@ func _add_move_border(surface: SurfaceTool, move_cells: Dictionary) -> void:
 		var corners := _range_ground_corners(cell)
 		for edge in _EDGE_NEIGHBORS.size():
 			var direction: Vector2i = _EDGE_NEIGHBORS[edge]
-			if not outside.has(cell + direction):
+			var neighbor := cell + direction
+			if not outside.has(neighbor) and (move_cells.has(neighbor) or not grid.is_building_cell(neighbor.x, neighbor.y)):
 				continue
 			var inward := Vector3(-direction.x, 0, -direction.y) * _MOVE_BORDER_WIDTH
 			var a := corners[edge]
