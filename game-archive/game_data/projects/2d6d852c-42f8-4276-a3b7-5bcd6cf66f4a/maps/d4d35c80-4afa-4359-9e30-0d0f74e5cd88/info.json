@@ -1,8 +1,8 @@
 {
 	"id": "d4d35c80-4afa-4359-9e30-0d0f74e5cd88",
 	"name": "灰石关驿站",
-	"revision": 1,
-	"updatedAt": "2026-12-23T10:04:07.155Z",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:35.557Z",
 	"document": {
 		"id": "fr_greystone_pass_inn",
 		"name": "灰石关驿站",
@@ -1326,49 +1326,56 @@
 				"asset_id": "npc_innkeeper",
 				"name": "驿站长",
 				"x": 9,
-				"y": 7
+				"y": 7,
+				"dialogue_id": "fr_greystone_pass_inn.stationmaster"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_guard",
 				"name": "守关小队长",
 				"x": 13,
-				"y": 8
+				"y": 8,
+				"dialogue_id": "fr_greystone_pass_inn.captain"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_coachman",
 				"name": "马夫老汉",
 				"x": 18,
-				"y": 7
+				"y": 7,
+				"dialogue_id": "fr_greystone_pass_inn.groom"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_refugee",
 				"name": "难民大娘",
 				"x": 6,
-				"y": 16
+				"y": 16,
+				"dialogue_id": "fr_greystone_pass_inn.aunt"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_refugee",
 				"name": "抱孩子的妇人",
 				"x": 11,
-				"y": 17
+				"y": 17,
+				"dialogue_id": "fr_greystone_pass_inn.mother"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_noble",
 				"name": "主和派议员",
 				"x": 7,
-				"y": 8
+				"y": 8,
+				"dialogue_id": "fr_greystone_pass_inn.councilor"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_traveling_peddler",
 				"name": "关外行脚商",
 				"x": 16,
-				"y": 17
+				"y": 17,
+				"dialogue_id": "fr_greystone_pass_inn.peddler"
 			}
 		],
 		"mapType": "scene"

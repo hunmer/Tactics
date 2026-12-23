@@ -1,8 +1,8 @@
 {
 	"id": "69fceee2-3471-45a4-b578-4cfd2f873113",
 	"name": "碎月湾高地营地 · 营火之夜",
-	"revision": 1,
-	"updatedAt": "2026-12-23T10:11:31.586Z",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:36.409Z",
 	"document": {
 		"id": "fr_shattered_moon_camp",
 		"name": "碎月湾高地营地 · 营火之夜",
@@ -918,42 +918,48 @@
 				"asset_id": "npc_healer",
 				"name": "伤兵营军医",
 				"x": 15,
-				"y": 15
+				"y": 15,
+				"dialogue_id": "fr_shattered_moon_camp.medic"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_camp_cook",
 				"name": "汤锅旁的伙夫",
 				"x": 12,
-				"y": 12
+				"y": 12,
+				"dialogue_id": "fr_shattered_moon_camp.cook"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_quartermaster",
 				"name": "补给官",
 				"x": 4,
-				"y": 16
+				"y": 16,
+				"dialogue_id": "fr_shattered_moon_camp.supply"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_guard",
 				"name": "夜哨",
 				"x": 13,
-				"y": 25
+				"y": 25,
+				"dialogue_id": "fr_shattered_moon_camp.watch"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_messenger",
 				"name": "前线传令兵",
 				"x": 22,
-				"y": 18
+				"y": 18,
+				"dialogue_id": "fr_shattered_moon_camp.runner"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_refugee",
 				"name": "伤兵",
 				"x": 10,
-				"y": 13
+				"y": 13,
+				"dialogue_id": "fr_shattered_moon_camp.wounded"
 			}
 		],
 		"mapType": "scene"

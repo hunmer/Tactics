@@ -1,8 +1,8 @@
 {
 	"id": "1480b3df-c13d-42c7-96cb-7a2201ba69cd",
 	"name": "精灵流亡者隐村",
-	"revision": 1,
-	"updatedAt": "2026-12-23T10:08:28.779Z",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:35.869Z",
 	"document": {
 		"id": "fr_elf_hidden_village",
 		"name": "精灵流亡者隐村",
@@ -1040,42 +1040,48 @@
 				"asset_id": "npc_alchemist",
 				"name": "精灵草药师",
 				"x": 2,
-				"y": 14
+				"y": 14,
+				"dialogue_id": "fr_elf_hidden_village.herbalist"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_refugee",
 				"name": "失去额晶的精灵",
 				"x": 20,
-				"y": 12
+				"y": 12,
+				"dialogue_id": "fr_elf_hidden_village.scarred"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_fletcher",
 				"name": "守入口的少年",
 				"x": 11,
-				"y": 21
+				"y": 21,
+				"dialogue_id": "fr_elf_hidden_village.sentry"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_astromancer",
 				"name": "观星老者",
 				"x": 13,
-				"y": 16
+				"y": 16,
+				"dialogue_id": "fr_elf_hidden_village.stargazer"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_herbalist",
 				"name": "采药少女",
 				"x": 6,
-				"y": 12
+				"y": 12,
+				"dialogue_id": "fr_elf_hidden_village.picker"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_villager",
 				"name": "织布的精灵",
 				"x": 18,
-				"y": 5
+				"y": 5,
+				"dialogue_id": "fr_elf_hidden_village.weaver"
 			}
 		],
 		"mapType": "scene"

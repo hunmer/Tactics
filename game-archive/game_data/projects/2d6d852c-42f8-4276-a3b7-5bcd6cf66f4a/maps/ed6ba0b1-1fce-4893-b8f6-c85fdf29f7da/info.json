@@ -1,8 +1,8 @@
 {
 	"id": "ed6ba0b1-1fce-4893-b8f6-c85fdf29f7da",
 	"name": "碎月自由港",
-	"revision": 1,
-	"updatedAt": "2026-12-23T10:02:45.259Z",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:35.414Z",
 	"document": {
 		"id": "fr_moonbay_freeport",
 		"name": "碎月自由港",
@@ -1526,56 +1526,64 @@
 				"asset_id": "npc_merchant",
 				"name": "商会书记官",
 				"x": 10,
-				"y": 5
+				"y": 5,
+				"dialogue_id": "fr_moonbay_freeport.clerk"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_quartermaster",
 				"name": "码头搬运工头",
 				"x": 7,
-				"y": 18
+				"y": 18,
+				"dialogue_id": "fr_moonbay_freeport.foreman"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_villager",
 				"name": "卖鱼寡妇",
 				"x": 13,
-				"y": 17
+				"y": 17,
+				"dialogue_id": "fr_moonbay_freeport.widow"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_noble",
 				"name": "剧团班主",
 				"x": 8,
-				"y": 13
+				"y": 13,
+				"dialogue_id": "fr_moonbay_freeport.troupe"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_innkeeper",
 				"name": "酒馆老板",
 				"x": 21,
-				"y": 8
+				"y": 8,
+				"dialogue_id": "fr_moonbay_freeport.tavern"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_mystic_shopkeeper",
 				"name": "后巷提灯人",
 				"x": 4,
-				"y": 1
+				"y": 1,
+				"dialogue_id": "fr_moonbay_freeport.lantern"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_guard",
 				"name": "城门卫兵",
 				"x": 24,
-				"y": 11
+				"y": 11,
+				"dialogue_id": "fr_moonbay_freeport.gate"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_appraiser",
 				"name": "货栈估价人",
 				"x": 17,
-				"y": 17
+				"y": 17,
+				"dialogue_id": "fr_moonbay_freeport.appraiser"
 			}
 		],
 		"mapType": "scene"

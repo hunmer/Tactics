@@ -1,8 +1,8 @@
 {
 	"id": "80ef250e-af28-4688-98a7-1bf577e1f708",
 	"name": "烬民游群聚落",
-	"revision": 1,
-	"updatedAt": "2026-12-23T10:13:51.769Z",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:35.787Z",
 	"document": {
 		"id": "fr_ashfolk_camp",
 		"name": "烬民游群聚落",
@@ -917,42 +917,48 @@
 				"asset_id": "npc_elder",
 				"name": "灰母",
 				"x": 13,
-				"y": 11
+				"y": 11,
+				"dialogue_id": "fr_ashfolk_camp.greymother"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_traveling_peddler",
 				"name": "以物易物的老妪",
 				"x": 12,
-				"y": 5
+				"y": 5,
+				"dialogue_id": "fr_ashfolk_camp.crone"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_refugee",
 				"name": "种田的孩子",
 				"x": 3,
-				"y": 12
+				"y": 12,
+				"dialogue_id": "fr_ashfolk_camp.farmchild"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_villager",
 				"name": "半石化的诗人",
 				"x": 20,
-				"y": 11
+				"y": 11,
+				"dialogue_id": "fr_ashfolk_camp.poet"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_refugee",
 				"name": "守火塘的少年",
 				"x": 16,
-				"y": 14
+				"y": 14,
+				"dialogue_id": "fr_ashfolk_camp.fireboy"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_merchant",
 				"name": "游群驼队首领",
 				"x": 18,
-				"y": 6
+				"y": 6,
+				"dialogue_id": "fr_ashfolk_camp.caravan"
 			}
 		],
 		"mapType": "scene"

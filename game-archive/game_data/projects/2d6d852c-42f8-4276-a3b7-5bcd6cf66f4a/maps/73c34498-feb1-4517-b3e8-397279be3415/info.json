@@ -1,8 +1,8 @@
 {
 	"id": "73c34498-feb1-4517-b3e8-397279be3415",
 	"name": "圣城艾尔萨 · 下城区",
-	"revision": 1,
-	"updatedAt": "2026-12-23T10:09:29.506Z",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:36.060Z",
 	"document": {
 		"id": "fr_elsath_lower_city",
 		"name": "圣城艾尔萨 · 下城区",
@@ -1417,49 +1417,56 @@
 				"asset_id": "npc_nun",
 				"name": "施粥修女",
 				"x": 22,
-				"y": 16
+				"y": 16,
+				"dialogue_id": "fr_elsath_lower_city.nun"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_refugee",
 				"name": "朝圣者老夫妇",
 				"x": 26,
-				"y": 18
+				"y": 18,
+				"dialogue_id": "fr_elsath_lower_city.pilgrims"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_guard",
 				"name": "上城哨兵",
 				"x": 16,
-				"y": 8
+				"y": 8,
+				"dialogue_id": "fr_elsath_lower_city.sentinel"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_healer",
 				"name": "告解神父",
 				"x": 4,
-				"y": 13
+				"y": 13,
+				"dialogue_id": "fr_elsath_lower_city.confessor"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_merchant",
 				"name": "圣物小贩",
 				"x": 9,
-				"y": 16
+				"y": 16,
+				"dialogue_id": "fr_elsath_lower_city.relics"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_scholar",
 				"name": "抄经学徒",
 				"x": 18,
-				"y": 13
+				"y": 13,
+				"dialogue_id": "fr_elsath_lower_city.scribe"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_villager",
 				"name": "下城洗衣妇",
 				"x": 12,
-				"y": 20
+				"y": 20,
+				"dialogue_id": "fr_elsath_lower_city.washer"
 			}
 		],
 		"mapType": "scene"

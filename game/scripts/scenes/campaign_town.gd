@@ -41,6 +41,8 @@ var _homes := {}
 var _portrait_origins := {}
 var _waits := {}
 var _target_npc := {}
+## 每名居民已交谈次数：轮播其 .talk 组台词。
+var _talk_counts := {}
 var _talking := false
 var _greeting := AudioStreamPlayer.new()
 var _wander_rng := RandomNumberGenerator.new()
@@ -512,7 +514,9 @@ func _talk(npc: Dictionary) -> void:
 	var trade_label := ""
 	if asset_id in Residents.VENDORS:
 		trade_label = "查看货架" if studio_preview else "买卖物品"
-	var text := str(Residents.GREETINGS.get(asset_id, "队长，路上小心。"))
+	var npc_id: Variant = npc.get("id")
+	var text := Residents.talk_line(chapter, npc, int(_talk_counts.get(npc_id, 0)))
+	_talk_counts[npc_id] = int(_talk_counts.get(npc_id, 0)) + 1
 	_greeting.stream = Residents.greeting_audio(chapter, asset_id)
 	if _greeting.stream != null:
 		_greeting.play()

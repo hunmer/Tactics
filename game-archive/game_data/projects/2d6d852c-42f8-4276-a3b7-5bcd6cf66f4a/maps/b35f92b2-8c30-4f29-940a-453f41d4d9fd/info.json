@@ -1,8 +1,8 @@
 {
 	"id": "b35f92b2-8c30-4f29-940a-453f41d4d9fd",
 	"name": "回声深渊 · 岩族故都",
-	"revision": 1,
-	"updatedAt": "2026-12-23T10:13:35.225Z",
+	"revision": 2,
+	"updatedAt": "2026-12-23T10:27:35.707Z",
 	"document": {
 		"id": "fr_stoneborn_deep_city",
 		"name": "回声深渊 · 岩族故都",
@@ -959,42 +959,48 @@
 				"asset_id": "npc_elder",
 				"name": "岩族长老",
 				"x": 7,
-				"y": 7
+				"y": 7,
+				"dialogue_id": "fr_stoneborn_deep_city.elder"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_blacksmith",
 				"name": "锻炉大师",
 				"x": 20,
-				"y": 14
+				"y": 14,
+				"dialogue_id": "fr_stoneborn_deep_city.smith"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_scholar",
 				"name": "壁画守者",
 				"x": 6,
-				"y": 12
+				"y": 12,
+				"dialogue_id": "fr_stoneborn_deep_city.muralist"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_villager",
 				"name": "叛首遗孀",
 				"x": 21,
-				"y": 5
+				"y": 5,
+				"dialogue_id": "fr_stoneborn_deep_city.widow"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_alchemist",
 				"name": "熔岩矿商",
 				"x": 12,
-				"y": 16
+				"y": 16,
+				"dialogue_id": "fr_stoneborn_deep_city.ore"
 			},
 			{
 				"class": "soldier",
 				"asset_id": "npc_guard",
 				"name": "岩族守门人",
 				"x": 12,
-				"y": 23
+				"y": 23,
+				"dialogue_id": "fr_stoneborn_deep_city.gatekeeper"
 			}
 		],
 		"mapType": "scene"

@@ -308,6 +308,16 @@
    "evidence": "行营居民避障、相邻交谈、自动走近商人、进入商店与原地返回。"
   },
   {
+   "name": "town_talk_lines",
+   "path": "tests/town_talk_lines_contract.gd",
+   "group": "campaign",
+   "tags": [],
+   "known_status": "pass",
+   "parallel_safe": true,
+   "fast_flag_safe": true,
+   "evidence": "居民交谈台词：固定对话组配对的 <id>.talk 组按交谈次数轮播本人台词、跳过他人与空白句、缺组/坏数据回落素材招呼语；气泡随机候选排除 .talk 组。纯静态无场景依赖。2026-12-23 新增，编写环境无 Godot，尚待首次运行确认。"
+  },
+  {
    "name": "campaign_town_movement",
    "path": "tests/campaign_town_movement_contract.gd",
    "group": "campaign",
