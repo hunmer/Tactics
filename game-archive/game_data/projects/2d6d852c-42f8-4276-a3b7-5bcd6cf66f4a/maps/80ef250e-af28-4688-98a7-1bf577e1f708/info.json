@@ -1,0 +1,960 @@
+{
+	"id": "80ef250e-af28-4688-98a7-1bf577e1f708",
+	"name": "烬民游群聚落",
+	"revision": 1,
+	"updatedAt": "2026-12-23T10:13:51.769Z",
+	"document": {
+		"id": "fr_ashfolk_camp",
+		"name": "烬民游群聚落",
+		"description": "烬海边缘：皮帐围着火塘，西侧新开垦的灰田与旧堤水闸，东侧石化人像，北边以物易物棚。第 9 章后开放。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "fr_ashfolk_camp_exit_1",
+				"asset_id": "fr_ashfolk_camp_exit",
+				"x": 14,
+				"y": 26,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_campfire_2",
+				"asset_id": "fr_ashfolk_camp_campfire",
+				"x": 13,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_hide_tent_3",
+				"asset_id": "fr_ashfolk_camp_hide_tent",
+				"x": 9,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_hide_tent_4",
+				"asset_id": "fr_ashfolk_camp_hide_tent",
+				"x": 15,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_hide_tent_5",
+				"asset_id": "fr_ashfolk_camp_hide_tent",
+				"x": 9,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_hide_tent_6",
+				"asset_id": "fr_ashfolk_camp_hide_tent",
+				"x": 15,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_hut_7",
+				"asset_id": "fr_ashfolk_camp_hut",
+				"x": 12,
+				"y": 20,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_barter_stall_8",
+				"asset_id": "fr_ashfolk_camp_barter_stall",
+				"x": 10,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_barter_stall_9",
+				"asset_id": "fr_ashfolk_camp_barter_stall",
+				"x": 15,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_crates_10",
+				"asset_id": "fr_ashfolk_camp_crates",
+				"x": 19,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_sluice_11",
+				"asset_id": "fr_ashfolk_camp_sluice",
+				"x": 5,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_dike_12",
+				"asset_id": "fr_ashfolk_camp_dike",
+				"x": 7,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_dike_13",
+				"asset_id": "fr_ashfolk_camp_dike",
+				"x": 7,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_dike_14",
+				"asset_id": "fr_ashfolk_camp_dike",
+				"x": 7,
+				"y": 19,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_sand_pillar_15",
+				"asset_id": "fr_ashfolk_camp_sand_pillar",
+				"x": 2,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_sand_pillar_16",
+				"asset_id": "fr_ashfolk_camp_sand_pillar",
+				"x": 24,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_sand_pillar_17",
+				"asset_id": "fr_ashfolk_camp_sand_pillar",
+				"x": 25,
+				"y": 24,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_petri_statue_18",
+				"asset_id": "fr_ashfolk_camp_petri_statue",
+				"x": 21,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_petri_statue_19",
+				"asset_id": "fr_ashfolk_camp_petri_statue",
+				"x": 24,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_petri_statue_20",
+				"asset_id": "fr_ashfolk_camp_petri_statue",
+				"x": 22,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_petri_statue_21",
+				"asset_id": "fr_ashfolk_camp_petri_statue",
+				"x": 25,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_petri_statue_22",
+				"asset_id": "fr_ashfolk_camp_petri_statue",
+				"x": 21,
+				"y": 18,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 12,
+				"y": 15
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"fr_ashfolk_camp_hide_tent": {
+				"id": "fr_ashfolk_camp_hide_tent",
+				"name": "烬民皮帐",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_hide_tent_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 528147,
+				"sha256": "76074ebe8b092242837aef68f9dccba66cf77246ffef57266903571e58d32beb",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"tent"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6699
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_barter_stall": {
+				"id": "fr_ashfolk_camp_barter_stall",
+				"name": "以物易物棚",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_barter_stall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 647250,
+				"sha256": "27644be4f177f9a04f2fb4a08e39897f04700e6bece88a0f618b26625c11b8c6",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"shop"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 326,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.793
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_sand_pillar": {
+				"id": "fr_ashfolk_camp_sand_pillar",
+				"name": "风蚀砂岩柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_sand_pillar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 681132,
+				"sha256": "33d6eb62a45852d8467c93fc23b07fd15fdf85e674d15c8b1fdbd0804958c6f4",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 395,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.75
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_campfire": {
+				"id": "fr_ashfolk_camp_campfire",
+				"name": "火塘",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_campfire_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 516486,
+				"sha256": "5f4722350e4426369d881343273b8788384b25ce185178cef5e3b2ee9857c326",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"fire"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 341.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7695
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_hut": {
+				"id": "fr_ashfolk_camp_hut",
+				"name": "兽皮棚屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_hut_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 738020,
+				"sha256": "eed7487db4c9e4f92b11af012b8ff5fec6e1fa8e08f7a55fc8474f0e6210a329",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 448.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7461
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_sluice": {
+				"id": "fr_ashfolk_camp_sluice",
+				"name": "旧木水闸",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_sluice_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 619888,
+				"sha256": "c6183904bf9841ee3c14ab61b92e6b041724e422dbec9000b34928f89ba0f6e9",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 374,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7383
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_dike": {
+				"id": "fr_ashfolk_camp_dike",
+				"name": "旧土堤",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_dike_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 629251,
+				"sha256": "e4325d73778504f89fe9572aab47eb8dd7358c8f3ca0a6f2676d04f47f7ba26a",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							]
+						]
+					},
+					"ground_width_px": 373.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7383
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_petri_statue": {
+				"id": "fr_ashfolk_camp_petri_statue",
+				"name": "石化人像",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_petri_statue_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 419205,
+				"sha256": "b5887df7086491fb5e948a621bd07decd5d0f02361a6fd5e339494429698bd84",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 203,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8516
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_crates": {
+				"id": "fr_ashfolk_camp_crates",
+				"name": "交换货堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 637611,
+				"sha256": "93134a99146a63d7637a095d4f332e266f927a378c27663ae2aab818f1835162",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 415,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7617
+					},
+					"pivot_space": "frame",
+					"scale": 0.82
+				}
+			},
+			"fr_ashfolk_camp_exit": {
+				"id": "fr_ashfolk_camp_exit",
+				"name": "南出口路标",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_exit_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 121345,
+				"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 53,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8945
+					},
+					"pivot_space": "frame",
+					"scale": 0.21
+				}
+			},
+			"fr_ashfolk_camp_dune": {
+				"id": "fr_ashfolk_camp_dune",
+				"name": "沙丘",
+				"kind": "terrain",
+				"image": "tiles/fr_ashfolk_camp_dune.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9260,
+				"sha256": "4a94e93bf4bf76b166fa8ef8f3d4c582073790b849bc70de43341425e9efaae9",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_sand": {
+				"id": "fr_ashfolk_camp_sand",
+				"name": "细沙",
+				"kind": "terrain",
+				"image": "tiles/fr_ashfolk_camp_sand.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8130,
+				"sha256": "cd54ee3c5f26016fb02d61efbd6ffc12412e6405deac99851f0f5979f6bd1256",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_ash": {
+				"id": "fr_ashfolk_camp_ash",
+				"name": "灰潮硬壳",
+				"kind": "terrain",
+				"image": "tiles/fr_ashfolk_camp_ash.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8680,
+				"sha256": "1ca9233a2a1440b5316d7f7a460f250c4c8cf567421608919565a88ef6c85c7d",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_petri": {
+				"id": "fr_ashfolk_camp_petri",
+				"name": "石化碎石",
+				"kind": "terrain",
+				"image": "tiles/fr_ashfolk_camp_petri.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9303,
+				"sha256": "4258118db0187038b858fb6c100c1419356adeb17620a8cb9253bc83eca7c183",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_shallow": {
+				"id": "fr_ashfolk_camp_shallow",
+				"name": "浅溪",
+				"kind": "terrain",
+				"image": "tiles/fr_ashfolk_camp_shallow.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 11213,
+				"sha256": "4161fed09d58dd4635d4ae474fd68d0f88226c55d850f699eefb172cca8b5973",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_furrow": {
+				"id": "fr_ashfolk_camp_furrow",
+				"name": "新翻田垄",
+				"kind": "terrain",
+				"image": "tiles/fr_ashfolk_camp_furrow.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10953,
+				"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_dry": {
+				"id": "fr_ashfolk_camp_dry",
+				"name": "干土",
+				"kind": "terrain",
+				"image": "tiles/fr_ashfolk_camp_dry.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9789,
+				"sha256": "f2fe5eb5a2c27d2326951afaac1364eeaf420ae6858e1a7d6bff1cb8d24e30d6",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_ashfolk_camp_plank": {
+				"id": "fr_ashfolk_camp_plank",
+				"name": "木栈板",
+				"kind": "terrain",
+				"image": "tiles/fr_ashfolk_camp_plank.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9682,
+				"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_elder",
+				"name": "灰母",
+				"x": 13,
+				"y": 11
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_traveling_peddler",
+				"name": "以物易物的老妪",
+				"x": 12,
+				"y": 5
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "种田的孩子",
+				"x": 3,
+				"y": 12
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "半石化的诗人",
+				"x": 20,
+				"y": 11
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "守火塘的少年",
+				"x": 16,
+				"y": 14
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_merchant",
+				"name": "游群驼队首领",
+				"x": 18,
+				"y": 6
+			}
+		],
+		"mapType": "scene"
+	}
+}

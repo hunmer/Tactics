@@ -1,0 +1,961 @@
+{
+	"id": "69fceee2-3471-45a4-b578-4cfd2f873113",
+	"name": "碎月湾高地营地 · 营火之夜",
+	"revision": 1,
+	"updatedAt": "2026-12-23T10:11:31.586Z",
+	"document": {
+		"id": "fr_shattered_moon_camp",
+		"name": "碎月湾高地营地 · 营火之夜",
+		"description": "第 8 章碎月营火：伤兵篝火、东南断墙石垛、北坡孤岩、补给马车阴影四处幕次的一夜限定营地。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "fr_shattered_moon_camp_campfire_1",
+				"asset_id": "fr_shattered_moon_camp_campfire",
+				"x": 13,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_tent_2",
+				"asset_id": "fr_shattered_moon_camp_tent",
+				"x": 9,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_tent_3",
+				"asset_id": "fr_shattered_moon_camp_tent",
+				"x": 16,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_tent_4",
+				"asset_id": "fr_shattered_moon_camp_tent",
+				"x": 9,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_medic_5",
+				"asset_id": "fr_shattered_moon_camp_medic",
+				"x": 16,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_tent_6",
+				"asset_id": "fr_shattered_moon_camp_tent",
+				"x": 20,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_lone_boulder_7",
+				"asset_id": "fr_shattered_moon_camp_lone_boulder",
+				"x": 3,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_covered_wagon_8",
+				"asset_id": "fr_shattered_moon_camp_covered_wagon",
+				"x": 2,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_stores_9",
+				"asset_id": "fr_shattered_moon_camp_stores",
+				"x": 5,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_crates_10",
+				"asset_id": "fr_shattered_moon_camp_crates",
+				"x": 2,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_ruined_wall_11",
+				"asset_id": "fr_shattered_moon_camp_ruined_wall",
+				"x": 24,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_ruined_wall_12",
+				"asset_id": "fr_shattered_moon_camp_ruined_wall",
+				"x": 21,
+				"y": 21,
+				"rotation": 1
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_13",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 10,
+				"y": 0,
+				"rotation": 1
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_14",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 13,
+				"y": 0,
+				"rotation": 1
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_15",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 16,
+				"y": 0,
+				"rotation": 1
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_16",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 19,
+				"y": 0,
+				"rotation": 1
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_17",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 22,
+				"y": 0,
+				"rotation": 1
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_18",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 25,
+				"y": 0,
+				"rotation": 1
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_19",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 0,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_20",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 0,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_21",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 0,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_22",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 0,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_23",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 0,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_palisade_24",
+				"asset_id": "fr_shattered_moon_camp_palisade",
+				"x": 0,
+				"y": 24,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_gate_25",
+				"asset_id": "fr_shattered_moon_camp_gate",
+				"x": 12,
+				"y": 26,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_tent_26",
+				"asset_id": "fr_shattered_moon_camp_tent",
+				"x": 20,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_tent_27",
+				"asset_id": "fr_shattered_moon_camp_tent",
+				"x": 5,
+				"y": 20,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_crates_28",
+				"asset_id": "fr_shattered_moon_camp_crates",
+				"x": 17,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_stores_29",
+				"asset_id": "fr_shattered_moon_camp_stores",
+				"x": 11,
+				"y": 19,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_shattered_moon_camp_crates_30",
+				"asset_id": "fr_shattered_moon_camp_crates",
+				"x": 22,
+				"y": 8,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 14,
+				"y": 18
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"fr_shattered_moon_camp_lone_boulder": {
+				"id": "fr_shattered_moon_camp_lone_boulder",
+				"name": "北坡孤岩",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_lone_boulder_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 516909,
+				"sha256": "4124f407b8e6ab8cc2aa7ac3d4bce305ccb2e1a6a8878665f008c3595cf3a6a3",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 372.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.748
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_shattered_moon_camp_covered_wagon": {
+				"id": "fr_shattered_moon_camp_covered_wagon",
+				"name": "补给马车",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_covered_wagon_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 841982,
+				"sha256": "b51ea2c129a32d8a9d4df04fbdefec03aff8510450ede3f7429a70ee2798b793",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"handcart"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 448.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7637
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_shattered_moon_camp_campfire": {
+				"id": "fr_shattered_moon_camp_campfire",
+				"name": "伤兵篝火",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_campfire_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 516486,
+				"sha256": "5f4722350e4426369d881343273b8788384b25ce185178cef5e3b2ee9857c326",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"fire"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 341.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7695
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_shattered_moon_camp_ruined_wall": {
+				"id": "fr_shattered_moon_camp_ruined_wall",
+				"name": "断墙石垛",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_ruined_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1019822,
+				"sha256": "2d398b2e1c260781152a824e574656d6f8af55fd8701c9e2f5b137212454988d",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								0,
+								4
+							]
+						]
+					},
+					"ground_width_px": 450.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7188
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_shattered_moon_camp_tent": {
+				"id": "fr_shattered_moon_camp_tent",
+				"name": "伤兵营帐",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_tent_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 438698,
+				"sha256": "b80a7d8585ca1b0381e596304690df47fa13c5d8e03ad30dd8388fa4925c6536",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"tent"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 564.06,
+					"pivot": {
+						"x": 0.50390625,
+						"y": 0.69921875
+					},
+					"pivot_space": "frame",
+					"scale": 1.19
+				}
+			},
+			"fr_shattered_moon_camp_medic": {
+				"id": "fr_shattered_moon_camp_medic",
+				"name": "医务帐",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_medic_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 384747,
+				"sha256": "1a6eacefa1837756c13669213d4423eb671af9cfbb3556b4d74840856ca0f1be",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"medic"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6895
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				}
+			},
+			"fr_shattered_moon_camp_palisade": {
+				"id": "fr_shattered_moon_camp_palisade",
+				"name": "木栅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_palisade_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 521903,
+				"sha256": "8c913a95398b4e8f5b0fe8e487414ae9b6c9ad880b329c05705ac6da0381fb17",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 592,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.693359375
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_shattered_moon_camp_gate": {
+				"id": "fr_shattered_moon_camp_gate",
+				"name": "营门望塔",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 517825,
+				"sha256": "5e823b072b4324cf64599345efd587d2b0226d4d3dc038c21f9e0d3e005ce3fd",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 223.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8203
+					},
+					"pivot_space": "frame",
+					"scale": 0.85
+				}
+			},
+			"fr_shattered_moon_camp_stores": {
+				"id": "fr_shattered_moon_camp_stores",
+				"name": "营地补给",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_stores_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 588988,
+				"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 461.44,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.71484375
+					},
+					"pivot_space": "frame",
+					"scale": 1.03
+				}
+			},
+			"fr_shattered_moon_camp_crates": {
+				"id": "fr_shattered_moon_camp_crates",
+				"name": "木箱堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 537840,
+				"sha256": "a9f7f271f5b692e9cb67bc2e1ae11cba7593128213f6739b0b5b53ec45c2158a",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6777
+					},
+					"pivot_space": "frame",
+					"scale": 1.03
+				}
+			},
+			"fr_shattered_moon_camp_rock": {
+				"id": "fr_shattered_moon_camp_rock",
+				"name": "灰岩",
+				"kind": "terrain",
+				"image": "tiles/fr_shattered_moon_camp_rock.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10241,
+				"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_shattered_moon_camp_camp": {
+				"id": "fr_shattered_moon_camp_camp",
+				"name": "营地碎石",
+				"kind": "terrain",
+				"image": "tiles/fr_shattered_moon_camp_camp.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8346,
+				"sha256": "380a7473a2c27cd7ca47dbaf3a074c8a5bb4d7a34691b510f6e521b1fc0f3953",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_shattered_moon_camp_stair": {
+				"id": "fr_shattered_moon_camp_stair",
+				"name": "石阶",
+				"kind": "terrain",
+				"image": "tiles/fr_shattered_moon_camp_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8806,
+				"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_shattered_moon_camp_dirt": {
+				"id": "fr_shattered_moon_camp_dirt",
+				"name": "夯土路",
+				"kind": "terrain",
+				"image": "tiles/fr_shattered_moon_camp_dirt.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6075,
+				"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_shattered_moon_camp_gravel": {
+				"id": "fr_shattered_moon_camp_gravel",
+				"name": "碎石路",
+				"kind": "terrain",
+				"image": "tiles/fr_shattered_moon_camp_gravel.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10447,
+				"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_healer",
+				"name": "伤兵营军医",
+				"x": 15,
+				"y": 15
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_camp_cook",
+				"name": "汤锅旁的伙夫",
+				"x": 12,
+				"y": 12
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_quartermaster",
+				"name": "补给官",
+				"x": 4,
+				"y": 16
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "夜哨",
+				"x": 13,
+				"y": 25
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_messenger",
+				"name": "前线传令兵",
+				"x": 22,
+				"y": 18
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "伤兵",
+				"x": 10,
+				"y": 13
+			}
+		],
+		"mapType": "scene"
+	}
+}

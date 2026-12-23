@@ -1,0 +1,1083 @@
+{
+	"id": "1480b3df-c13d-42c7-96cb-7a2201ba69cd",
+	"name": "精灵流亡者隐村",
+	"revision": 1,
+	"updatedAt": "2026-12-23T10:08:28.779Z",
+	"document": {
+		"id": "fr_elf_hidden_village",
+		"name": "精灵流亡者隐村",
+		"description": "苍脊北麓秘境：古树根部的木屋、白石观星台、只在夜里开的月见花圃、溪边草药架，南侧岩缝是唯一入口。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "fr_elf_hidden_village_tree_house_1",
+				"asset_id": "fr_elf_hidden_village_tree_house",
+				"x": 2,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_elder_tree_2",
+				"asset_id": "fr_elf_hidden_village_elder_tree",
+				"x": 11,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_tree_house_3",
+				"asset_id": "fr_elf_hidden_village_tree_house",
+				"x": 21,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_star_platform_4",
+				"asset_id": "fr_elf_hidden_village_star_platform",
+				"x": 11,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_herb_rack_5",
+				"asset_id": "fr_elf_hidden_village_herb_rack",
+				"x": 0,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_herb_rack_6",
+				"asset_id": "fr_elf_hidden_village_herb_rack",
+				"x": 0,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_moonbed_7",
+				"asset_id": "fr_elf_hidden_village_moonbed",
+				"x": 21,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_moonbed_8",
+				"asset_id": "fr_elf_hidden_village_moonbed",
+				"x": 24,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_9",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 0,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_10",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 1,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_11",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 6,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_12",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 19,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_13",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 26,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_14",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 27,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_15",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 25,
+				"y": 20,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_16",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 17,
+				"y": 20,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_17",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 9,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_18",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 0,
+				"y": 20,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_19",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 2,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_20",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 21,
+				"y": 19,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_pine_21",
+				"asset_id": "fr_elf_hidden_village_pine",
+				"x": 7,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_arch_22",
+				"asset_id": "fr_elf_hidden_village_arch",
+				"x": 14,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_stone_23",
+				"asset_id": "fr_elf_hidden_village_stone",
+				"x": 7,
+				"y": 19,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_elf_hidden_village_stone_24",
+				"asset_id": "fr_elf_hidden_village_stone",
+				"x": 19,
+				"y": 19,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 13,
+				"y": 19
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"fr_elf_hidden_village_tree_house": {
+				"id": "fr_elf_hidden_village_tree_house",
+				"name": "古树小屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elf_hidden_village_tree_house_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1007416,
+				"sha256": "b5f98e674f54d6ab73a3e38f2aef623f34e3a3a74027215cc6272318e38e0649",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 393.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7617
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_elder_tree": {
+				"id": "fr_elf_hidden_village_elder_tree",
+				"name": "长老古树",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elf_hidden_village_elder_tree_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 939912,
+				"sha256": "3425bd4613f2674692bb1141f1e414072b585b30085b0c092723aee31245a4f1",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								0,
+								4
+							],
+							[
+								1,
+								4
+							],
+							[
+								2,
+								4
+							],
+							[
+								3,
+								4
+							],
+							[
+								4,
+								4
+							]
+						]
+					},
+					"ground_width_px": 342,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7441
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_star_platform": {
+				"id": "fr_elf_hidden_village_star_platform",
+				"name": "白石观星台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elf_hidden_village_star_platform_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1012084,
+				"sha256": "37a0dcc31a49e0eb3a738a59ec6ebe0903b6e012fc5b0b62eb2f180a1e56b8a6",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7461
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_herb_rack": {
+				"id": "fr_elf_hidden_village_herb_rack",
+				"name": "草药晾晒架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elf_hidden_village_herb_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 564983,
+				"sha256": "2e267d44faf69bfe8ece60abcb1771602053299313caeb841ccda03b2a53a9af",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"shop"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 406,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7305
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_moonbed": {
+				"id": "fr_elf_hidden_village_moonbed",
+				"name": "月见花圃",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elf_hidden_village_moonbed_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 675273,
+				"sha256": "90ec8c29f30ca7ed762c9bc8428ba58c058b9c142c6e28fec4eb667759c0bc2d",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 448.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7051
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_arch": {
+				"id": "fr_elf_hidden_village_arch",
+				"name": "古精灵残拱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elf_hidden_village_arch_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 493706,
+				"sha256": "0636a6eca6dc66ee261351ca01015c3318a4035f8afa5152b343d71676b76679",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								0,
+								4
+							]
+						]
+					},
+					"ground_width_px": 347,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7578
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_stone": {
+				"id": "fr_elf_hidden_village_stone",
+				"name": "观测石",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elf_hidden_village_stone_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 508198,
+				"sha256": "f0cad2c49b21b3c3eec0597cd04fbd6155d1cd26f07af18a6ea8f6f0ae568026",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 444.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_pine": {
+				"id": "fr_elf_hidden_village_pine",
+				"name": "林缘黑松",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_elf_hidden_village_pine_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 397694,
+				"sha256": "c06ea7bca0f21ba315c0abdbb52fafe14d8cea3c41284474ec441a22ff788c67",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 262.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7695
+					},
+					"pivot_space": "frame",
+					"scale": 0.82
+				}
+			},
+			"fr_elf_hidden_village_night": {
+				"id": "fr_elf_hidden_village_night",
+				"name": "林地",
+				"kind": "terrain",
+				"image": "tiles/fr_elf_hidden_village_night.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8249,
+				"sha256": "b789e2df6ec77443a6ebbc8ff5f6ec27fb72c792ef693ba1270b1f558bd06011",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_grass": {
+				"id": "fr_elf_hidden_village_grass",
+				"name": "青草地",
+				"kind": "terrain",
+				"image": "tiles/fr_elf_hidden_village_grass.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9373,
+				"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_stair": {
+				"id": "fr_elf_hidden_village_stair",
+				"name": "石阶",
+				"kind": "terrain",
+				"image": "tiles/fr_elf_hidden_village_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8806,
+				"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_stream": {
+				"id": "fr_elf_hidden_village_stream",
+				"name": "溪水",
+				"kind": "terrain",
+				"image": "tiles/fr_elf_hidden_village_stream.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8209,
+				"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_dirt": {
+				"id": "fr_elf_hidden_village_dirt",
+				"name": "夯土路",
+				"kind": "terrain",
+				"image": "tiles/fr_elf_hidden_village_dirt.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6075,
+				"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_wslab": {
+				"id": "fr_elf_hidden_village_wslab",
+				"name": "白灰石板",
+				"kind": "terrain",
+				"image": "tiles/fr_elf_hidden_village_wslab.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8390,
+				"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_plank": {
+				"id": "fr_elf_hidden_village_plank",
+				"name": "木栈板",
+				"kind": "terrain",
+				"image": "tiles/fr_elf_hidden_village_plank.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9682,
+				"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_rock": {
+				"id": "fr_elf_hidden_village_rock",
+				"name": "灰岩",
+				"kind": "terrain",
+				"image": "tiles/fr_elf_hidden_village_rock.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10241,
+				"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_elf_hidden_village_gravel": {
+				"id": "fr_elf_hidden_village_gravel",
+				"name": "碎石路",
+				"kind": "terrain",
+				"image": "tiles/fr_elf_hidden_village_gravel.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10447,
+				"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_alchemist",
+				"name": "精灵草药师",
+				"x": 2,
+				"y": 14
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "失去额晶的精灵",
+				"x": 20,
+				"y": 12
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_fletcher",
+				"name": "守入口的少年",
+				"x": 11,
+				"y": 21
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_astromancer",
+				"name": "观星老者",
+				"x": 13,
+				"y": 16
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_herbalist",
+				"name": "采药少女",
+				"x": 6,
+				"y": 12
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "织布的精灵",
+				"x": 18,
+				"y": 5
+			}
+		],
+		"mapType": "scene"
+	}
+}

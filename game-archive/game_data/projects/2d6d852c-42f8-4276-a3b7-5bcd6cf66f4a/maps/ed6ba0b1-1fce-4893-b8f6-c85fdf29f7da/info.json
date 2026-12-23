@@ -1,0 +1,1583 @@
+{
+	"id": "ed6ba0b1-1fce-4893-b8f6-c85fdf29f7da",
+	"name": "碎月自由港",
+	"revision": 1,
+	"updatedAt": "2026-12-23T10:02:45.259Z",
+	"document": {
+		"id": "fr_moonbay_freeport",
+		"name": "碎月自由港",
+		"description": "中立国贸易母港：商会交易所、栈桥码头、广场戏台与喷泉、街角酒馆、通往黑市的下沉后巷。第 7 章起开放，第 13 章「旧账」舞台。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "fr_moonbay_freeport_guild_hall_1",
+				"asset_id": "fr_moonbay_freeport_guild_hall",
+				"x": 6,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_town_house_2",
+				"asset_id": "fr_moonbay_freeport_town_house",
+				"x": 14,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_town_house_3",
+				"asset_id": "fr_moonbay_freeport_town_house",
+				"x": 19,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_tavern_4",
+				"asset_id": "fr_moonbay_freeport_tavern",
+				"x": 23,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_town_house_5",
+				"asset_id": "fr_moonbay_freeport_town_house",
+				"x": 0,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_warehouse_6",
+				"asset_id": "fr_moonbay_freeport_warehouse",
+				"x": 0,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_stage_7",
+				"asset_id": "fr_moonbay_freeport_stage",
+				"x": 6,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_fountain_8",
+				"asset_id": "fr_moonbay_freeport_fountain",
+				"x": 12,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_harbor_hall_9",
+				"asset_id": "fr_moonbay_freeport_harbor_hall",
+				"x": 18,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_town_house_10",
+				"asset_id": "fr_moonbay_freeport_town_house",
+				"x": 23,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_booth_11",
+				"asset_id": "fr_moonbay_freeport_booth",
+				"x": 10,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_booth_12",
+				"asset_id": "fr_moonbay_freeport_booth",
+				"x": 15,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_crates_13",
+				"asset_id": "fr_moonbay_freeport_crates",
+				"x": 8,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_crates_14",
+				"asset_id": "fr_moonbay_freeport_crates",
+				"x": 20,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_dock_crane_15",
+				"asset_id": "fr_moonbay_freeport_dock_crane",
+				"x": 2,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_sailing_ship_16",
+				"asset_id": "fr_moonbay_freeport_sailing_ship",
+				"x": 8,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_sailing_ship_17",
+				"asset_id": "fr_moonbay_freeport_sailing_ship",
+				"x": 17,
+				"y": 23,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_gate_18",
+				"asset_id": "fr_moonbay_freeport_gate",
+				"x": 25,
+				"y": 9,
+				"rotation": 1
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_cage_19",
+				"asset_id": "fr_moonbay_freeport_cage",
+				"x": 2,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_lamp_20",
+				"asset_id": "fr_moonbay_freeport_lamp",
+				"x": 11,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_lamp_21",
+				"asset_id": "fr_moonbay_freeport_lamp",
+				"x": 17,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_lamp_22",
+				"asset_id": "fr_moonbay_freeport_lamp",
+				"x": 12,
+				"y": 17,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_lamp_23",
+				"asset_id": "fr_moonbay_freeport_lamp",
+				"x": 21,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_moonbay_freeport_lamp_24",
+				"asset_id": "fr_moonbay_freeport_lamp",
+				"x": 5,
+				"y": 7,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 16,
+				"y": 13
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"fr_moonbay_freeport_guild_hall": {
+				"id": "fr_moonbay_freeport_guild_hall",
+				"name": "商会交易所",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_guild_hall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 932807,
+				"sha256": "89d08e1d969b74df5d3ffb32bc98521ff3916c3256c4b4608ece072dbcd6ddfb",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"shop"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 305.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7441
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_harbor_hall": {
+				"id": "fr_moonbay_freeport_harbor_hall",
+				"name": "港口商馆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_harbor_hall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1288344,
+				"sha256": "87ab67117c528fbbfd417aa151f6628ba3522e9b3e1d1520e31b46703ef44139",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							]
+						]
+					},
+					"ground_width_px": 428.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7227
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_sailing_ship": {
+				"id": "fr_moonbay_freeport_sailing_ship",
+				"name": "双桅帆船",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_sailing_ship_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 911893,
+				"sha256": "c8d1d25a6ef3060a0df39005b04b493179c9a6d293c3413baf2acc508a7110b8",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							]
+						]
+					},
+					"ground_width_px": 398.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6992
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_dock_crane": {
+				"id": "fr_moonbay_freeport_dock_crane",
+				"name": "码头吊杆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_dock_crane_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 386616,
+				"sha256": "caa2404b96dea05b59dac66506cab1b0cd11fdf4c827307a4d164132fe89cf9f",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 259.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7812
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_fountain": {
+				"id": "fr_moonbay_freeport_fountain",
+				"name": "广场喷泉",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_fountain_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 868743,
+				"sha256": "38246cda4204260f933c74a2be44754a31cfd67f6cc8762daf8515158fe96ab9",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 459,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7227
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_town_house": {
+				"id": "fr_moonbay_freeport_town_house",
+				"name": "两层镇屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_town_house_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1046297,
+				"sha256": "c4e2e259691e0560628a0181d6a1da5dcdda0a012d7be93d24c318fb3c43a376",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 374,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_tavern": {
+				"id": "fr_moonbay_freeport_tavern",
+				"name": "街角老酒馆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_tavern_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1207497,
+				"sha256": "c27799d6877c5867b26b64347599cb9945b66b956b83896087be9fcb3eb31ee0",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								0,
+								4
+							],
+							[
+								1,
+								4
+							],
+							[
+								2,
+								4
+							],
+							[
+								3,
+								4
+							],
+							[
+								4,
+								4
+							]
+						]
+					},
+					"ground_width_px": 435.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_warehouse": {
+				"id": "fr_moonbay_freeport_warehouse",
+				"name": "码头货仓",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_warehouse_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 978307,
+				"sha256": "f12f9f4fe977e3bd245381404a569a77b8934d5f04cd19f1cbacab15aed5e3a0",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 6,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								5,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								5,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								5,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								5,
+								3
+							],
+							[
+								0,
+								4
+							],
+							[
+								1,
+								4
+							],
+							[
+								2,
+								4
+							],
+							[
+								3,
+								4
+							],
+							[
+								4,
+								4
+							],
+							[
+								5,
+								4
+							]
+						]
+					},
+					"ground_width_px": 442.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_stage": {
+				"id": "fr_moonbay_freeport_stage",
+				"name": "广场戏台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_stage_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1004646,
+				"sha256": "4fd1d2390b95b8d1e064f0c94817daf9266dd44676cc07b87b32609b4c0faa59",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							]
+						]
+					},
+					"ground_width_px": 444,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7031
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_booth": {
+				"id": "fr_moonbay_freeport_booth",
+				"name": "条纹布摊",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_booth_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 645730,
+				"sha256": "a167ab48ffdbe44cb3e874ce2fcf5870e7b0b0ec04314ad5958428954ced8684",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 328,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7969
+					},
+					"pivot_space": "frame",
+					"scale": 0.95
+				}
+			},
+			"fr_moonbay_freeport_crates": {
+				"id": "fr_moonbay_freeport_crates",
+				"name": "码头货箱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 581959,
+				"sha256": "305f17bc90d6626b2a4ae6c39c3b6f72d1f3cec43f9e7cb542d5dd78c9630899",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"crates"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 437,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 0.82
+				}
+			},
+			"fr_moonbay_freeport_lamp": {
+				"id": "fr_moonbay_freeport_lamp",
+				"name": "街灯",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_lamp_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 153255,
+				"sha256": "b5d24981d3554d2d8c5255544c273ced25ce2ad096f5999c88c9270c3264f72e",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 56.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8984
+					},
+					"pivot_space": "frame",
+					"scale": 0.235
+				}
+			},
+			"fr_moonbay_freeport_gate": {
+				"id": "fr_moonbay_freeport_gate",
+				"name": "东城门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1009820,
+				"sha256": "ef0808bbb1f66c89519943aaa8c3c4528953dd6074fbdbd90542ed8611063167",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 402.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7266
+					},
+					"pivot_space": "frame",
+					"scale": 0.96
+				}
+			},
+			"fr_moonbay_freeport_cage": {
+				"id": "fr_moonbay_freeport_cage",
+				"name": "后巷铁笼",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_moonbay_freeport_cage_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1247564,
+				"sha256": "e2ea2c62757238e0ee13f5c193717f2d13d3995bf5413a66bbf7c9f62317dc7f",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 453.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7012
+					},
+					"pivot_space": "frame",
+					"scale": 0.94
+				}
+			},
+			"fr_moonbay_freeport_flag": {
+				"id": "fr_moonbay_freeport_flag",
+				"name": "暖灰石板",
+				"kind": "terrain",
+				"image": "tiles/fr_moonbay_freeport_flag.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10239,
+				"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_dcob": {
+				"id": "fr_moonbay_freeport_dcob",
+				"name": "深灰卵石",
+				"kind": "terrain",
+				"image": "tiles/fr_moonbay_freeport_dcob.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10708,
+				"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_road": {
+				"id": "fr_moonbay_freeport_road",
+				"name": "石板路",
+				"kind": "terrain",
+				"image": "tiles/fr_moonbay_freeport_road.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10378,
+				"sha256": "40a5133340a667f1a3601ed75ffa23f3c9de2302f01b89e4a52e4f598c210807",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_stair": {
+				"id": "fr_moonbay_freeport_stair",
+				"name": "石阶",
+				"kind": "terrain",
+				"image": "tiles/fr_moonbay_freeport_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8806,
+				"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_quay": {
+				"id": "fr_moonbay_freeport_quay",
+				"name": "码头石岸",
+				"kind": "terrain",
+				"image": "tiles/fr_moonbay_freeport_quay.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10124,
+				"sha256": "2fd2cbc1326ba4119c4ebad35896a82b418ec544ae93524fbba6c47eda35a6c0",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_sea": {
+				"id": "fr_moonbay_freeport_sea",
+				"name": "海湾",
+				"kind": "terrain",
+				"image": "tiles/fr_moonbay_freeport_sea.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9897,
+				"sha256": "f7dad008cac1dedaf7e085153e53b2ff3d827f91f36180961bd3ef554e0f277e",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"fr_moonbay_freeport_plank": {
+				"id": "fr_moonbay_freeport_plank",
+				"name": "木栈板",
+				"kind": "terrain",
+				"image": "tiles/fr_moonbay_freeport_plank.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9682,
+				"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_merchant",
+				"name": "商会书记官",
+				"x": 10,
+				"y": 5
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_quartermaster",
+				"name": "码头搬运工头",
+				"x": 7,
+				"y": 18
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "卖鱼寡妇",
+				"x": 13,
+				"y": 17
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_noble",
+				"name": "剧团班主",
+				"x": 8,
+				"y": 13
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_innkeeper",
+				"name": "酒馆老板",
+				"x": 21,
+				"y": 8
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_mystic_shopkeeper",
+				"name": "后巷提灯人",
+				"x": 4,
+				"y": 1
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "城门卫兵",
+				"x": 24,
+				"y": 11
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_appraiser",
+				"name": "货栈估价人",
+				"x": 17,
+				"y": 17
+			}
+		],
+		"mapType": "scene"
+	}
+}

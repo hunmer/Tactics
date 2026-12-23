@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"updated_ms": 1797965058324,
+	"updated_ms": 1798020825319,
 	"settings": {},
 	"assets": [
 		{
@@ -49418,6 +49418,8570 @@
 				"scale": 1
 			},
 			"source_file": "terrain/sq_horse_ranch_penfloor.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_guild_hall",
+			"name": "商会交易所",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_guild_hall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 932807,
+			"sha256": "89d08e1d969b74df5d3ffb32bc98521ff3916c3256c4b4608ece072dbcd6ddfb",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"shop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 305.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7441
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_guild_hall/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_harbor_hall",
+			"name": "港口商馆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_harbor_hall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1288344,
+			"sha256": "87ab67117c528fbbfd417aa151f6628ba3522e9b3e1d1520e31b46703ef44139",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						]
+					]
+				},
+				"ground_width_px": 428.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7227
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_harbor_hall/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_sailing_ship",
+			"name": "双桅帆船",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_sailing_ship_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 911893,
+			"sha256": "c8d1d25a6ef3060a0df39005b04b493179c9a6d293c3413baf2acc508a7110b8",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						]
+					]
+				},
+				"ground_width_px": 398.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_sailing_ship/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_dock_crane",
+			"name": "码头吊杆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_dock_crane_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 386616,
+			"sha256": "caa2404b96dea05b59dac66506cab1b0cd11fdf4c827307a4d164132fe89cf9f",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 259.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7812
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_dock_crane/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_fountain",
+			"name": "广场喷泉",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_fountain_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 868743,
+			"sha256": "38246cda4204260f933c74a2be44754a31cfd67f6cc8762daf8515158fe96ab9",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 459,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7227
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_fountain/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_town_house",
+			"name": "两层镇屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_town_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1046297,
+			"sha256": "c4e2e259691e0560628a0181d6a1da5dcdda0a012d7be93d24c318fb3c43a376",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 374,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_town_house/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_tavern",
+			"name": "街角老酒馆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_tavern_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1207497,
+			"sha256": "c27799d6877c5867b26b64347599cb9945b66b956b83896087be9fcb3eb31ee0",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"ground_width_px": 435.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_tavern/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_warehouse",
+			"name": "码头货仓",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_warehouse_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 978307,
+			"sha256": "f12f9f4fe977e3bd245381404a569a77b8934d5f04cd19f1cbacab15aed5e3a0",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							5,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						]
+					]
+				},
+				"ground_width_px": 442.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_warehouse/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_stage",
+			"name": "广场戏台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_stage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1004646,
+			"sha256": "4fd1d2390b95b8d1e064f0c94817daf9266dd44676cc07b87b32609b4c0faa59",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						]
+					]
+				},
+				"ground_width_px": 444,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_stage/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_booth",
+			"name": "条纹布摊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_booth_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 645730,
+			"sha256": "a167ab48ffdbe44cb3e874ce2fcf5870e7b0b0ec04314ad5958428954ced8684",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 328,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 0.95
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_booth/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_crates",
+			"name": "码头货箱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 581959,
+			"sha256": "305f17bc90d6626b2a4ae6c39c3b6f72d1f3cec43f9e7cb542d5dd78c9630899",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"crates"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 437,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_crates/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_lamp",
+			"name": "街灯",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_lamp_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 153255,
+			"sha256": "b5d24981d3554d2d8c5255544c273ced25ce2ad096f5999c88c9270c3264f72e",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 56.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8984
+				},
+				"pivot_space": "frame",
+				"scale": 0.235
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_lamp/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_gate",
+			"name": "东城门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1009820,
+			"sha256": "ef0808bbb1f66c89519943aaa8c3c4528953dd6074fbdbd90542ed8611063167",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 402.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7266
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_gate/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_cage",
+			"name": "后巷铁笼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_moonbay_freeport_cage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1247564,
+			"sha256": "e2ea2c62757238e0ee13f5c193717f2d13d3995bf5413a66bbf7c9f62317dc7f",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 453.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 0.94
+			},
+			"source_file": "content/buildings/fr_moonbay_freeport_cage/sheet.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_flag",
+			"name": "暖灰石板",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_flag.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_moonbay_freeport_flag.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_dcob",
+			"name": "深灰卵石",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_dcob.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10708,
+			"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_moonbay_freeport_dcob.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_road",
+			"name": "石板路",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10378,
+			"sha256": "40a5133340a667f1a3601ed75ffa23f3c9de2302f01b89e4a52e4f598c210807",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_moonbay_freeport_road.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_moonbay_freeport_stair.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_quay",
+			"name": "码头石岸",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_quay.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10124,
+			"sha256": "2fd2cbc1326ba4119c4ebad35896a82b418ec544ae93524fbba6c47eda35a6c0",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_moonbay_freeport_quay.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_sea",
+			"name": "海湾",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_sea.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9897,
+			"sha256": "f7dad008cac1dedaf7e085153e53b2ff3d827f91f36180961bd3ef554e0f277e",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_moonbay_freeport_sea.png"
+		},
+		{
+			"id": "fr_moonbay_freeport_plank",
+			"name": "木栈板",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_moonbay_freeport_plank.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_pass_inn",
+			"name": "驿站议事厅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_pass_inn_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1045847,
+			"sha256": "6d40ab6fa856ac64e0fdb1f489878d25114d4a87897e8baca76e3c931abaecc9",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							5,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						]
+					]
+				},
+				"ground_width_px": 397.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6895
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_pass_inn/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_gatehouse",
+			"name": "灰石关门楼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_gatehouse_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1090000,
+			"sha256": "66bc2e9d67e57c2d56b3d0039727c838be0bf1cf8be9162ed4f5d4d76f41492e",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 423.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_gatehouse/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_watch_tower",
+			"name": "关墙瞭望塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_watch_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 687821,
+			"sha256": "261274f9f70bf20c29267d23e6d1401aaa3e1a4f94bfc029fb97773213b34686",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 253,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8047
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_watch_tower/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_refugee_stable",
+			"name": "难民马厩",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_refugee_stable_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 800547,
+			"sha256": "54bebe3e3101b5cfd6c19fb71fa6c74fc7e7174af528ed1a023ec2bc83b8fadc",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						]
+					]
+				},
+				"ground_width_px": 394.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7266
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_refugee_stable/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_wall",
+			"name": "关墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 19008,
+			"sha256": "d8b518b731b2144bd8198be800f91ebf869f11eb94fca2f051e16cee4f269157",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 448,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.75
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_wall/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_stable",
+			"name": "驿站马厩",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_stable_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 738837,
+			"sha256": "a91b546706bdc12259ceabcbc25803e93ae4dc53648539983a4fad7550d2fef9",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 381.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_stable/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_cart",
+			"name": "难民板车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_cart_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 681650,
+			"sha256": "56ce74cd6ae92f894e90f205e035f96f1f3796e758172254385a0540e09246f5",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 411.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_cart/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_booth",
+			"name": "关外布棚",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_booth_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 645730,
+			"sha256": "a167ab48ffdbe44cb3e874ce2fcf5870e7b0b0ec04314ad5958428954ced8684",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 328,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 0.95
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_booth/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_crates",
+			"name": "驿站货堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 588988,
+			"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 461.44,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.71484375
+				},
+				"pivot_space": "frame",
+				"scale": 0.8
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_crates/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_sign",
+			"name": "路牌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_sign_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 121345,
+			"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 53,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8945
+				},
+				"pivot_space": "frame",
+				"scale": 0.21
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_sign/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_wagon",
+			"name": "破损商队车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 525944,
+			"sha256": "38abca09b3eb352f79134433a0f60f401c6432b778db407339c2b85665fcf825",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"handcart"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_wagon/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_campfire",
+			"name": "难民篝火",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_campfire_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 516486,
+			"sha256": "5f4722350e4426369d881343273b8788384b25ce185178cef5e3b2ee9857c326",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 341.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_campfire/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_haystack",
+			"name": "干草垛",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_haystack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 669088,
+			"sha256": "6754d334642d44de78fefe1628e5ab881e195a74e71038ae3cd4bedbccaf88ac",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 432,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7559
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_greystone_pass_inn_haystack/sheet.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_dcob",
+			"name": "深灰卵石",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_dcob.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10708,
+			"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_greystone_pass_inn_dcob.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_rock",
+			"name": "灰岩",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_rock.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10241,
+			"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_greystone_pass_inn_rock.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_rut",
+			"name": "车辙泥地",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_rut.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10141,
+			"sha256": "102509aca5316c301c3d4faafc4e0115245246467979fb9c05338653c7ab5b2e",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_greystone_pass_inn_rut.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_plank",
+			"name": "木栈板",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_greystone_pass_inn_plank.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_stream",
+			"name": "溪水",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_stream.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_greystone_pass_inn_stream.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_dry",
+			"name": "干土",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_dry.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9789,
+			"sha256": "f2fe5eb5a2c27d2326951afaac1364eeaf420ae6858e1a7d6bff1cb8d24e30d6",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_greystone_pass_inn_dry.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_mud",
+			"name": "泥泞商道",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_mud.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7188,
+			"sha256": "90dead7eb2df8e378cdc4b845db922a675ab4acd2ad0fe2d342e8b72460d4554",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_greystone_pass_inn_mud.png"
+		},
+		{
+			"id": "fr_greystone_pass_inn_gravel",
+			"name": "碎石路",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_greystone_pass_inn_gravel.png"
+		},
+		{
+			"id": "fr_pinewind_village_scaffold_house",
+			"name": "修缮中的农舍",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_scaffold_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 931925,
+			"sha256": "ee0ad97324a7a280a521bf4a16037d63bcca8aaae520a96818781ed89eec053a",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 431.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7246
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_pinewind_village_scaffold_house/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_village_gate",
+			"name": "村口木牌坊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_village_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 401445,
+			"sha256": "64efd75ad6e0cdc1feff22e305ff8825abbc524cc94937b3ba1f12b805795f48",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 327,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_pinewind_village_village_gate/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_log_pile",
+			"name": "新砍原木堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_log_pile_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 532726,
+			"sha256": "31f8d3a69bf673f01b26fdcb17b0adc7873fd6ec29f6006128b3a8743e4b14f7",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 441.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_pinewind_village_log_pile/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_haystack",
+			"name": "干草垛",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_haystack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 669088,
+			"sha256": "6754d334642d44de78fefe1628e5ab881e195a74e71038ae3cd4bedbccaf88ac",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 432,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7559
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_pinewind_village_haystack/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_cedar",
+			"name": "灰杉木屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_cedar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 803751,
+			"sha256": "8a81e83bab300559dce95e7f3549b5c51ec98930149b0a15dff39acd8e7f474e",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 425,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			},
+			"source_file": "content/buildings/fr_pinewind_village_cedar/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_slate",
+			"name": "青石瓦民宅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_slate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 807361,
+			"sha256": "39253f8ef434a5d12ebae3a48c6974bbf033b5438a70cb4d34aeba1fa98982bb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 420.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			},
+			"source_file": "content/buildings/fr_pinewind_village_slate/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_mill",
+			"name": "水车磨坊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_mill_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 923373,
+			"sha256": "018d65943ea7dd8e7d23397c7eedf53fbdba080e1cdbcd7140e08e19328152f9",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"shop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 415.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6973
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_pinewind_village_mill/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_well",
+			"name": "带棚石井",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_well_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 611592,
+			"sha256": "70f38ddb29d7697f5b6ff7517c018e5415ca61e955125525be76c5b34463a568",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 257,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8047
+				},
+				"pivot_space": "frame",
+				"scale": 0.62
+			},
+			"source_file": "content/buildings/fr_pinewind_village_well/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_hen",
+			"name": "木板鸡舍",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_hen_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 745930,
+			"sha256": "4229497fd3fd446e390782eff96f57e0734f7325cb807d73f4da8b45605cfafb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 429,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_pinewind_village_hen/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_ruin",
+			"name": "焚毁民房",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_ruin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 879609,
+			"sha256": "525952a32053ad2170828b20ce9e3fb8a155528395aaa8a215a94d6d02c483df",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 450.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_pinewind_village_ruin/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_halfwall",
+			"name": "焦土残墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_halfwall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 357932,
+			"sha256": "417e96344d6904ce18bfec1cbb84399b5f94a7da04277626f4c9a99b451449de",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 348.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7773
+				},
+				"pivot_space": "frame",
+				"scale": 0.92
+			},
+			"source_file": "content/buildings/fr_pinewind_village_halfwall/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_grain",
+			"name": "粮堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_grain_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 581959,
+			"sha256": "305f17bc90d6626b2a4ae6c39c3b6f72d1f3cec43f9e7cb542d5dd78c9630899",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 437,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/fr_pinewind_village_grain/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_pine",
+			"name": "松树",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_pine_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 368582,
+			"sha256": "4fa2e5095a21e92355064415883464568aad4ba1a388fa0b36cf590f85a78787",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 252.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.88
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_pinewind_village_pine/sheet.png"
+		},
+		{
+			"id": "fr_pinewind_village_grass",
+			"name": "青草地",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_pinewind_village_grass.png"
+		},
+		{
+			"id": "fr_pinewind_village_dirt",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_dirt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_pinewind_village_dirt.png"
+		},
+		{
+			"id": "fr_pinewind_village_stream",
+			"name": "溪水",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_stream.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_pinewind_village_stream.png"
+		},
+		{
+			"id": "fr_pinewind_village_furrow",
+			"name": "新翻田垄",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_furrow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10953,
+			"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_pinewind_village_furrow.png"
+		},
+		{
+			"id": "fr_pinewind_village_rammed",
+			"name": "晒谷场",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_rammed.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7715,
+			"sha256": "4932923a073a6240fc8d4c34fc298b85beff65984b9b522a3372617cecfacbc5",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_pinewind_village_rammed.png"
+		},
+		{
+			"id": "fr_pinewind_village_plank",
+			"name": "木栈板",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_pinewind_village_plank.png"
+		},
+		{
+			"id": "fr_pinewind_village_scorch",
+			"name": "焦黑草皮",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_scorch.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "17b8e25844f3eb3a2a7b8ddd330cfed878402548e4881fdc0c8861dc56b40c52",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_pinewind_village_scorch.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_elder_hall",
+			"name": "岩族长老石厅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_elder_hall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 842617,
+			"sha256": "6b697ff0bed55836a012340f9e7e50a6b84207758529f4f8a8ffe6ac9f7a2522",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						]
+					]
+				},
+				"ground_width_px": 439.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_elder_hall/sheet.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_great_forge",
+			"name": "岩族大锻炉",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_great_forge_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 746794,
+			"sha256": "5c6d180564c2d6d32aade41645b1be111f83aadfae0217753e5faac8459f5f36",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"forge"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						]
+					]
+				},
+				"ground_width_px": 431,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7402
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_great_forge/sheet.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_rock_house",
+			"name": "凿岩石屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_rock_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 636474,
+			"sha256": "2c02744f2e1af120673eb12dca26c16723ecbea5fa54d8f98d1b2baa08a827a2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 458,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_rock_house/sheet.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_mural_wall",
+			"name": "壁画墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_mural_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 797079,
+			"sha256": "3404d6181b21b1a86b89a61dc4ef488eaeae083d3f5e37d01f0029807364eceb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 439.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_mural_wall/sheet.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_statue",
+			"name": "古代守护者石像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_statue_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 457004,
+			"sha256": "831bd73ab31b724fe14df4a573f28d1b8ddd415b65573b5f96e35b6e9f550ace",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 240.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8066
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_statue/sheet.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_pillar",
+			"name": "石柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_pillar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 319723,
+			"sha256": "8060f2b540cab473b7d1a5307e05594ea586c63a90a50e98fc89d1e8a7794b54",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 168,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8379
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_pillar/sheet.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_stele",
+			"name": "祭坛石碑",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_stele_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 594118,
+			"sha256": "6a32b8d1933ed72670ee2efaa3d7a1e6ad2df578621823b120f2b2414d459878",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 381.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7363
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_stele/sheet.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_crates",
+			"name": "矿石与补给",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 588988,
+			"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 461.44,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.71484375
+				},
+				"pivot_space": "frame",
+				"scale": 1.03
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_crates/sheet.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_anvil",
+			"name": "热石堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_anvil_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 725622,
+			"sha256": "1da5c5587c48d7cc366e426ceac3d9bcc7ddc54eaf234b21e696e28ebfa2e964",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 441.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_anvil/sheet.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_slate",
+			"name": "洞壁岩",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_slate.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7750,
+			"sha256": "8993209661e9584635051707e91e40ccb95a4e78346fccb4633f987fc746bc7c",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_stoneborn_deep_city_slate.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_cave",
+			"name": "岩城石板",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_cave.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8799,
+			"sha256": "4a402cf8fd82c6c5cef6e92789438d7df890b3610195af7f81a85e1556610562",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_stoneborn_deep_city_cave.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_lava",
+			"name": "熔岩",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_lava.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 21136,
+			"sha256": "986cad4e9fa75113f2dc0ce4be05a51cfe33d2b91f5448441a3ca341ea7fc384",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_stoneborn_deep_city_lava.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_basalt",
+			"name": "玄武岩",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_basalt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8204,
+			"sha256": "b8a716086537d08e1ba1a755b7864f5780eba2a77eb171ffb0e61995f3eef15e",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_stoneborn_deep_city_basalt.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_stoneborn_deep_city_stair.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_marble",
+			"name": "白石",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_marble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4833,
+			"sha256": "32ffe1d41f8b963f8526093a257fc4bcf4a3a3e398b0f6f0a81db176937398fb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_stoneborn_deep_city_marble.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_hide_tent",
+			"name": "烬民皮帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_hide_tent_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 528147,
+			"sha256": "76074ebe8b092242837aef68f9dccba66cf77246ffef57266903571e58d32beb",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"tent"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6699
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_hide_tent/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_barter_stall",
+			"name": "以物易物棚",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_barter_stall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 647250,
+			"sha256": "27644be4f177f9a04f2fb4a08e39897f04700e6bece88a0f618b26625c11b8c6",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"shop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 326,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.793
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_barter_stall/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_sand_pillar",
+			"name": "风蚀砂岩柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_sand_pillar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 681132,
+			"sha256": "33d6eb62a45852d8467c93fc23b07fd15fdf85e674d15c8b1fdbd0804958c6f4",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 395,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.75
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_sand_pillar/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_campfire",
+			"name": "火塘",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_campfire_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 516486,
+			"sha256": "5f4722350e4426369d881343273b8788384b25ce185178cef5e3b2ee9857c326",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"fire"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 341.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_campfire/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_hut",
+			"name": "兽皮棚屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_hut_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 738020,
+			"sha256": "eed7487db4c9e4f92b11af012b8ff5fec6e1fa8e08f7a55fc8474f0e6210a329",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 448.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7461
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_hut/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_sluice",
+			"name": "旧木水闸",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_sluice_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 619888,
+			"sha256": "c6183904bf9841ee3c14ab61b92e6b041724e422dbec9000b34928f89ba0f6e9",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 374,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_sluice/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_dike",
+			"name": "旧土堤",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_dike_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 629251,
+			"sha256": "e4325d73778504f89fe9572aab47eb8dd7358c8f3ca0a6f2676d04f47f7ba26a",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						]
+					]
+				},
+				"ground_width_px": 373.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_dike/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_petri_statue",
+			"name": "石化人像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_petri_statue_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 419205,
+			"sha256": "b5887df7086491fb5e948a621bd07decd5d0f02361a6fd5e339494429698bd84",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 203,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8516
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_petri_statue/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_crates",
+			"name": "交换货堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 637611,
+			"sha256": "93134a99146a63d7637a095d4f332e266f927a378c27663ae2aab818f1835162",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 415,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7617
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_crates/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_dune",
+			"name": "沙丘",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_dune.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9260,
+			"sha256": "4a94e93bf4bf76b166fa8ef8f3d4c582073790b849bc70de43341425e9efaae9",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_ashfolk_camp_dune.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_sand",
+			"name": "细沙",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_sand.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8130,
+			"sha256": "cd54ee3c5f26016fb02d61efbd6ffc12412e6405deac99851f0f5979f6bd1256",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_ashfolk_camp_sand.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_ash",
+			"name": "灰潮硬壳",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_ash.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8680,
+			"sha256": "1ca9233a2a1440b5316d7f7a460f250c4c8cf567421608919565a88ef6c85c7d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_ashfolk_camp_ash.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_petri",
+			"name": "石化碎石",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_petri.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9303,
+			"sha256": "4258118db0187038b858fb6c100c1419356adeb17620a8cb9253bc83eca7c183",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_ashfolk_camp_petri.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_shallow",
+			"name": "浅溪",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_shallow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 11213,
+			"sha256": "4161fed09d58dd4635d4ae474fd68d0f88226c55d850f699eefb172cca8b5973",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_ashfolk_camp_shallow.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_furrow",
+			"name": "新翻田垄",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_furrow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10953,
+			"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_ashfolk_camp_furrow.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_dry",
+			"name": "干土",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_dry.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9789,
+			"sha256": "f2fe5eb5a2c27d2326951afaac1364eeaf420ae6858e1a7d6bff1cb8d24e30d6",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_ashfolk_camp_dry.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_plank",
+			"name": "木栈板",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_ashfolk_camp_plank.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_tree_house",
+			"name": "古树小屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elf_hidden_village_tree_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1007416,
+			"sha256": "b5f98e674f54d6ab73a3e38f2aef623f34e3a3a74027215cc6272318e38e0649",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 393.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7617
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elf_hidden_village_tree_house/sheet.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_elder_tree",
+			"name": "长老古树",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elf_hidden_village_elder_tree_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 939912,
+			"sha256": "3425bd4613f2674692bb1141f1e414072b585b30085b0c092723aee31245a4f1",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"ground_width_px": 342,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7441
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elf_hidden_village_elder_tree/sheet.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_star_platform",
+			"name": "白石观星台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elf_hidden_village_star_platform_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1012084,
+			"sha256": "37a0dcc31a49e0eb3a738a59ec6ebe0903b6e012fc5b0b62eb2f180a1e56b8a6",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7461
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elf_hidden_village_star_platform/sheet.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_herb_rack",
+			"name": "草药晾晒架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elf_hidden_village_herb_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 564983,
+			"sha256": "2e267d44faf69bfe8ece60abcb1771602053299313caeb841ccda03b2a53a9af",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"shop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 406,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7305
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elf_hidden_village_herb_rack/sheet.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_moonbed",
+			"name": "月见花圃",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elf_hidden_village_moonbed_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 675273,
+			"sha256": "90ec8c29f30ca7ed762c9bc8428ba58c058b9c142c6e28fec4eb667759c0bc2d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 448.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7051
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elf_hidden_village_moonbed/sheet.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_arch",
+			"name": "古精灵残拱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elf_hidden_village_arch_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 493706,
+			"sha256": "0636a6eca6dc66ee261351ca01015c3318a4035f8afa5152b343d71676b76679",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							0,
+							4
+						]
+					]
+				},
+				"ground_width_px": 347,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7578
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elf_hidden_village_arch/sheet.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_stone",
+			"name": "观测石",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elf_hidden_village_stone_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 508198,
+			"sha256": "f0cad2c49b21b3c3eec0597cd04fbd6155d1cd26f07af18a6ea8f6f0ae568026",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 444.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elf_hidden_village_stone/sheet.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_pine",
+			"name": "林缘黑松",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elf_hidden_village_pine_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 397694,
+			"sha256": "c06ea7bca0f21ba315c0abdbb52fafe14d8cea3c41284474ec441a22ff788c67",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 262.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/fr_elf_hidden_village_pine/sheet.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_night",
+			"name": "林地",
+			"kind": "terrain",
+			"image": "tiles/fr_elf_hidden_village_night.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8249,
+			"sha256": "b789e2df6ec77443a6ebbc8ff5f6ec27fb72c792ef693ba1270b1f558bd06011",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elf_hidden_village_night.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_grass",
+			"name": "青草地",
+			"kind": "terrain",
+			"image": "tiles/fr_elf_hidden_village_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elf_hidden_village_grass.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_elf_hidden_village_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elf_hidden_village_stair.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_stream",
+			"name": "溪水",
+			"kind": "terrain",
+			"image": "tiles/fr_elf_hidden_village_stream.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elf_hidden_village_stream.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_dirt",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/fr_elf_hidden_village_dirt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elf_hidden_village_dirt.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_wslab",
+			"name": "白灰石板",
+			"kind": "terrain",
+			"image": "tiles/fr_elf_hidden_village_wslab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8390,
+			"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elf_hidden_village_wslab.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_plank",
+			"name": "木栈板",
+			"kind": "terrain",
+			"image": "tiles/fr_elf_hidden_village_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elf_hidden_village_plank.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_rock",
+			"name": "灰岩",
+			"kind": "terrain",
+			"image": "tiles/fr_elf_hidden_village_rock.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10241,
+			"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elf_hidden_village_rock.png"
+		},
+		{
+			"id": "fr_elf_hidden_village_gravel",
+			"name": "碎石路",
+			"kind": "terrain",
+			"image": "tiles/fr_elf_hidden_village_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elf_hidden_village_gravel.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_cathedral",
+			"name": "白石大教堂",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_cathedral_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 698337,
+			"sha256": "aae0cbbb4608707116698eed832a6b8f4dd34d441692a44417cbc551a28de0fe",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							5,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						]
+					]
+				},
+				"ground_width_px": 304,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7891
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_cathedral/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_chapel",
+			"name": "下城礼拜堂",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_chapel_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 522079,
+			"sha256": "3c4d820ae9812f550af44a3ace9928d8443c4080e99a52af69b76783f252d9db",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						]
+					]
+				},
+				"ground_width_px": 287.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7891
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_chapel/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_white_house",
+			"name": "白灰石民居",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_white_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 855598,
+			"sha256": "1619e5b4064e58251d3049120c4dc03961cb77d9aa2724e4d83d9ed566e6f8ca",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 415.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_white_house/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_purge_dais",
+			"name": "净世祭高台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_purge_dais_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 894131,
+			"sha256": "3e30365e7eaf9724f4a19ed3be3d3fe59fd4bbbf9dcb45f6d247982c2f788b88",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_purge_dais/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_soup_shed",
+			"name": "施粥棚",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_soup_shed_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 785704,
+			"sha256": "8c5f2f2bd05f51eb286bf029344ecbd49ca607d35be45989d3f6d87ec58747d6",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"shop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 399,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7227
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_soup_shed/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_wall",
+			"name": "上城白墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 19008,
+			"sha256": "d8b518b731b2144bd8198be800f91ebf869f11eb94fca2f051e16cee4f269157",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 448,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.75
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_wall/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_gatehouse",
+			"name": "上城哨亭拱门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_gatehouse_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1009820,
+			"sha256": "ef0808bbb1f66c89519943aaa8c3c4528953dd6074fbdbd90542ed8611063167",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 402.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7266
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_gatehouse/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_bell",
+			"name": "钟塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_bell_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 698761,
+			"sha256": "5924204858e5bbd0ce490af6a3fa04eff685db87f63a3acddd2d3aa4f7e4a4df",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 297,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.793
+				},
+				"pivot_space": "frame",
+				"scale": 0.81
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_bell/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_rail",
+			"name": "朝圣者木栏",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_rail_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 375885,
+			"sha256": "2248b3c00eea374b31d8b48a3a6dbebda80423de270283e13ec9f5e8ce43bdb3",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 390,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.726
+				},
+				"pivot_space": "frame",
+				"scale": 0.5
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_rail/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_well",
+			"name": "水井",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_well_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 611592,
+			"sha256": "70f38ddb29d7697f5b6ff7517c018e5415ca61e955125525be76c5b34463a568",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 257,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8047
+				},
+				"pivot_space": "frame",
+				"scale": 0.62
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_well/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_lamp",
+			"name": "街灯",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_lamp_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 153255,
+			"sha256": "b5d24981d3554d2d8c5255544c273ced25ce2ad096f5999c88c9270c3264f72e",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 56.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8984
+				},
+				"pivot_space": "frame",
+				"scale": 0.235
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_lamp/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_gate",
+			"name": "南城门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_elsath_lower_city_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 868456,
+			"sha256": "7878e30ca8b303320d3783179f6883459224a60d6ceba22145aa7734d4cbf2fb",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							5,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						]
+					]
+				},
+				"ground_width_px": 345,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7539
+				},
+				"pivot_space": "frame",
+				"scale": 0.75
+			},
+			"source_file": "content/buildings/fr_elsath_lower_city_gate/sheet.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_marble",
+			"name": "白石",
+			"kind": "terrain",
+			"image": "tiles/fr_elsath_lower_city_marble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4833,
+			"sha256": "32ffe1d41f8b963f8526093a257fc4bcf4a3a3e398b0f6f0a81db176937398fb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elsath_lower_city_marble.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_elsath_lower_city_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elsath_lower_city_stair.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_wslab",
+			"name": "白灰石板",
+			"kind": "terrain",
+			"image": "tiles/fr_elsath_lower_city_wslab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8390,
+			"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elsath_lower_city_wslab.png"
+		},
+		{
+			"id": "fr_elsath_lower_city_road",
+			"name": "石板路",
+			"kind": "terrain",
+			"image": "tiles/fr_elsath_lower_city_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10378,
+			"sha256": "40a5133340a667f1a3601ed75ffa23f3c9de2302f01b89e4a52e4f598c210807",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_elsath_lower_city_road.png"
+		},
+		{
+			"id": "fr_imperial_border_town_dark_house",
+			"name": "黑瓦石屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_dark_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 993435,
+			"sha256": "6a3e4f3f1084dedcae44faec74c2b39c181fbe87a74bca7bc550504f560b6367",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 441,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.709
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_dark_house/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_smithy",
+			"name": "帝国铁匠铺",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_smithy_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 801825,
+			"sha256": "186f5149bce829a296f808c2b673cfe7502bf7b7f04718c2bce0d775cdb476fe",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"forge"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						]
+					]
+				},
+				"ground_width_px": 436,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6895
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_smithy/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_town_gate",
+			"name": "镇门与拒马",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_town_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 800587,
+			"sha256": "550e5ce4b5fb41747e4ee5fb112f12ff045d7b3b5e630c3d2c4d1d47db89b18f",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						]
+					]
+				},
+				"ground_width_px": 377.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_town_gate/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_drill",
+			"name": "校场靶场",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_drill_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385424,
+			"sha256": "1ea1dba8cfe7e412da8379cf26153db6984a4a9a53a13954cf139598d17c8a53",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"drill"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						]
+					]
+				},
+				"ground_width_px": 552,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.623046875
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_drill/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_wall",
+			"name": "征兵告示墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 438528,
+			"sha256": "2ef7380eb5abef8d7ff04f5b0180379816073e44b8224608ab36fc60056ca7a7",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						]
+					]
+				},
+				"ground_width_px": 325.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7617
+				},
+				"pivot_space": "frame",
+				"scale": 0.88
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_wall/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_granary",
+			"name": "军需粮仓",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_granary_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 869932,
+			"sha256": "db6846d6500f37aa19e39a3b8cead465186edefcac7fb6018073f9ae8fb7f85c",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 434,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_granary/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_tavern",
+			"name": "边镇小酒馆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_tavern_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 925880,
+			"sha256": "e13b3cefdded0ab176ff977169235fbfb7e3d5fcdc2a810504df8b690e2b3f00",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"ground_width_px": 422.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7168
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_tavern/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_well",
+			"name": "水井",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_well_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 611592,
+			"sha256": "70f38ddb29d7697f5b6ff7517c018e5415ca61e955125525be76c5b34463a568",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 257,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8047
+				},
+				"pivot_space": "frame",
+				"scale": 0.62
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_well/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_rack",
+			"name": "兵器晾架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 429940,
+			"sha256": "a1eb2771724b7667783c0ebdf63c09fad5df2e6c964da036548102b91d0284c1",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 391,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7676
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_rack/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_barricade",
+			"name": "拒马",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_barricade_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 424472,
+			"sha256": "5eba9f712efe6c18759036626f5afa1d9a1f56733b3b5551bb589bfcd0948dc7",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 342.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7598
+				},
+				"pivot_space": "frame",
+				"scale": 0.75
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_barricade/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_sign",
+			"name": "告示木牌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_sign_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 121345,
+			"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 53,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8945
+				},
+				"pivot_space": "frame",
+				"scale": 0.21
+			},
+			"source_file": "content/buildings/fr_imperial_border_town_sign/sheet.png"
+		},
+		{
+			"id": "fr_imperial_border_town_rock",
+			"name": "灰岩",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_rock.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10241,
+			"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_imperial_border_town_rock.png"
+		},
+		{
+			"id": "fr_imperial_border_town_dslab",
+			"name": "军镇石板",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_dslab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8390,
+			"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_imperial_border_town_dslab.png"
+		},
+		{
+			"id": "fr_imperial_border_town_camp",
+			"name": "营地碎石",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_camp.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "380a7473a2c27cd7ca47dbaf3a074c8a5bb4d7a34691b510f6e521b1fc0f3953",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_imperial_border_town_camp.png"
+		},
+		{
+			"id": "fr_imperial_border_town_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_imperial_border_town_stair.png"
+		},
+		{
+			"id": "fr_imperial_border_town_dcob",
+			"name": "深灰卵石",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_dcob.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10708,
+			"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_imperial_border_town_dcob.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_lone_boulder",
+			"name": "北坡孤岩",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_lone_boulder_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 516909,
+			"sha256": "4124f407b8e6ab8cc2aa7ac3d4bce305ccb2e1a6a8878665f008c3595cf3a6a3",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 372.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.748
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_lone_boulder/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_covered_wagon",
+			"name": "补给马车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_covered_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 841982,
+			"sha256": "b51ea2c129a32d8a9d4df04fbdefec03aff8510450ede3f7429a70ee2798b793",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"handcart"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 448.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7637
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_covered_wagon/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_campfire",
+			"name": "伤兵篝火",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_campfire_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 516486,
+			"sha256": "5f4722350e4426369d881343273b8788384b25ce185178cef5e3b2ee9857c326",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"fire"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 341.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_campfire/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_ruined_wall",
+			"name": "断墙石垛",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_ruined_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1019822,
+			"sha256": "2d398b2e1c260781152a824e574656d6f8af55fd8701c9e2f5b137212454988d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							0,
+							4
+						]
+					]
+				},
+				"ground_width_px": 450.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_ruined_wall/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_tent",
+			"name": "伤兵营帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_tent_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 438698,
+			"sha256": "b80a7d8585ca1b0381e596304690df47fa13c5d8e03ad30dd8388fa4925c6536",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"tent"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 564.06,
+				"pivot": {
+					"x": 0.50390625,
+					"y": 0.69921875
+				},
+				"pivot_space": "frame",
+				"scale": 1.19
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_tent/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_medic",
+			"name": "医务帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_medic_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 384747,
+			"sha256": "1a6eacefa1837756c13669213d4423eb671af9cfbb3556b4d74840856ca0f1be",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"medic"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6895
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_medic/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_palisade",
+			"name": "木栅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_palisade_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 521903,
+			"sha256": "8c913a95398b4e8f5b0fe8e487414ae9b6c9ad880b329c05705ac6da0381fb17",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 592,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.693359375
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_palisade/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_gate",
+			"name": "营门望塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 517825,
+			"sha256": "5e823b072b4324cf64599345efd587d2b0226d4d3dc038c21f9e0d3e005ce3fd",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 223.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8203
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_gate/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_stores",
+			"name": "营地补给",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_stores_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 588988,
+			"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 461.44,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.71484375
+				},
+				"pivot_space": "frame",
+				"scale": 1.03
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_stores/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_crates",
+			"name": "木箱堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_shattered_moon_camp_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 537840,
+			"sha256": "a9f7f271f5b692e9cb67bc2e1ae11cba7593128213f6739b0b5b53ec45c2158a",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6777
+				},
+				"pivot_space": "frame",
+				"scale": 1.03
+			},
+			"source_file": "content/buildings/fr_shattered_moon_camp_crates/sheet.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_rock",
+			"name": "灰岩",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_rock.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10241,
+			"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_shattered_moon_camp_rock.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_camp",
+			"name": "营地碎石",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_camp.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "380a7473a2c27cd7ca47dbaf3a074c8a5bb4d7a34691b510f6e521b1fc0f3953",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_shattered_moon_camp_camp.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_shattered_moon_camp_stair.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_dirt",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_dirt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_shattered_moon_camp_dirt.png"
+		},
+		{
+			"id": "fr_shattered_moon_camp_gravel",
+			"name": "碎石路",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/fr_shattered_moon_camp_gravel.png"
+		},
+		{
+			"id": "fr_stoneborn_deep_city_exit",
+			"name": "通往地表的石门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_stoneborn_deep_city_exit_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1009820,
+			"sha256": "ef0808bbb1f66c89519943aaa8c3c4528953dd6074fbdbd90542ed8611063167",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 402.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7266
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			},
+			"source_file": "content/buildings/fr_stoneborn_deep_city_exit/sheet.png"
+		},
+		{
+			"id": "fr_ashfolk_camp_exit",
+			"name": "南出口路标",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_exit_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 121345,
+			"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 53,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8945
+				},
+				"pivot_space": "frame",
+				"scale": 0.21
+			},
+			"source_file": "content/buildings/fr_ashfolk_camp_exit/sheet.png"
 		}
 	]
 }
