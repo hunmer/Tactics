@@ -13,6 +13,7 @@ class_name CampaignProfileCodec
 extends RefCounted
 
 const VERSION := 1
+const Sidequests := preload("res://scripts/campaign/town_sidequests.gd")
 
 const BattleSaveCodecScript := preload("res://scripts/core/battle_save_codec.gd")
 const ItemDataScript := preload("res://scripts/core/items.gd")
@@ -56,6 +57,8 @@ static func capture(state: Dictionary) -> Dictionary:
 	err = _normalize_templates(state.carry_templates)
 	if err != "":
 		return {"ok": false, "error": "携带方案校验失败：%s" % err}
+	if not Sidequests.valid(state.get("sidequests", {})):
+		return {"ok": false, "error": "支线记录非法"}
 	var purchases: Dictionary = _normalize_purchases(state.get("shop_purchases", null))
 	if not purchases.get("ok", false):
 		return {"ok": false, "error": "限购记录校验失败：%s" % str(purchases.error)}
@@ -82,6 +85,7 @@ static func capture(state: Dictionary) -> Dictionary:
 		"roster": state.roster.duplicate(true),
 		"inventory": state.inventory.duplicate(true),
 		"completed_levels": state.completed_levels.duplicate(true),
+		"sidequests": state.get("sidequests", {}).duplicate(true),
 		"carry_templates": state.carry_templates.duplicate(true),
 		"shop_purchases": (purchases.value as Dictionary).duplicate(true),
 		"created_at": float(state.get("created_at", 0.0)),
@@ -148,6 +152,8 @@ static func restore(record: Variant) -> Dictionary:
 		err = _validate_attempt(attempt)
 		if err != "":
 			return {"ok": false, "newer": false, "error": err}
+	if not Sidequests.valid(data.get("sidequests", {})):
+		return {"ok": false, "newer": false, "error": "支线记录非法"}
 	var purchases: Dictionary = _normalize_purchases(data.get("shop_purchases", null))
 	if not purchases.get("ok", false):
 		return {"ok": false, "newer": false, "error": "限购记录校验失败：%s" % str(purchases.error)}
@@ -164,6 +170,7 @@ static func restore(record: Variant) -> Dictionary:
 			"roster": roster,
 			"inventory": inventory,
 			"completed_levels": completed_out,
+			"sidequests": data.get("sidequests", {}).duplicate(true),
 			"carry_templates": templates,
 			"shop_purchases": purchases.value,
 			"created_at": float(data.get("created_at", 0.0)),

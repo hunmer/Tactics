@@ -3,12 +3,13 @@ extends "res://ui/srpg/views/srpg_dialogue_view.gd"
 signal chosen(choice: String)
 
 
-func present(title: String, speaker: String, text: String, trade_label: String) -> void:
+func present(title: String, speaker: String, text: String, trade_label: String, options := []) -> void:
 	name = "TownDialogue"
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var choices := []
 	if not trade_label.is_empty():
 		choices.append({"id": "shop", "label": trade_label})
+	choices.append_array(options)
 	set_model({
 		"chapter_title": title, "speaker": speaker, "text": text,
 		"show_back": false, "show_skip": false, "choices": choices,

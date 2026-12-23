@@ -32,6 +32,7 @@ const ShopCatalogScript := preload("res://scripts/campaign/shop_catalog.gd")
 const CampaignDifficultyScript := preload("res://scripts/campaign/campaign_difficulty.gd")
 const AIDifficultyScript := preload("res://scripts/systems/ai_difficulty.gd")
 const EquipmentDataScript := preload("res://scripts/core/equipment.gd")
+const Sidequests := preload("res://scripts/campaign/town_sidequests.gd")
 const StoryProgressScript := preload("res://scripts/story/story_progress.gd")
 const StudioLocalSyncScript := preload("res://scripts/studio/studio_local_sync.gd")
 
@@ -270,6 +271,7 @@ func get_profile() -> Dictionary:
 		"roster": _state.roster.duplicate(true),
 		"inventory": _state.inventory.duplicate(true),
 		"completed_levels": _state.completed_levels.duplicate(true),
+		"sidequests": _state.get("sidequests", {}).duplicate(true),
 		"saved_at": float(_state.saved_at),
 		"last_opened_level": str(_state.get("last_opened_level", "")),
 		"difficulty": StringName(str(_state.get("difficulty", AIDifficultyScript.DEFAULT))),
@@ -681,6 +683,31 @@ func save_current() -> Dictionary:
 		return {"ok": false, "error": "保存失败：%s" % str(persisted.error)}
 	_emit_changed("saved")
 	return {"ok": true, "error": "", "saved_at": float(_state.saved_at)}
+
+
+## 营地沿用商店的首通进度。首关出征前为第 1 章。
+func town_quest_context() -> Dictionary:
+	if _state.is_empty():
+		return {}
+	return {"chapter": _state.completed_levels.size() + 1, "records": _state.get("sidequests", {}).duplicate(true)}
+
+
+func town_quest_action(npc: String, id: String, action: String) -> String:
+	if _state.is_empty() or not _attempt.is_empty():
+		return "请先返回当前冒险的营地。"
+	var context := town_quest_context()
+	var message := Sidequests.apply(context.records, context.chapter, npc, id, action)
+	if message.is_empty():
+		return "委托状态已改变，请重新交谈。"
+	var staged := _state.duplicate()
+	staged["sidequests"] = context.records
+	staged["saved_at"] = Time.get_unix_time_from_system()
+	var result := _persist(staged)
+	if not result.ok:
+		return "无法保存委托进度，请重试。%s" % result.error
+	_state = staged
+	_emit_changed("sidequest")
+	return message
 
 
 ## 退出当前档案（只清内存，不删盘）。

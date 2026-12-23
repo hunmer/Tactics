@@ -1,0 +1,103 @@
+extends SceneTree
+
+const Quests = preload("res://scripts/campaign/town_sidequests.gd")
+const Codec = preload("res://scripts/campaign/campaign_profile_codec.gd")
+var failed := false
+
+
+func _check(ok: bool, label: String) -> void:
+	if not ok:
+		printerr(label)
+		failed = true
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var session := root.get_node("CampaignSession")
+	session.configure_store_dir("user://town_sidequests_contract")
+	if not preload("res://tests/fixtures/campaign_fixture.gd").setup().ok or not session.create_profile("河灯").ok:
+		quit(1)
+		return
+	var profile_id: String = session.get_profile().id
+	var old: Dictionary = session._state.duplicate(true)
+	old.erase("sidequests")
+	var saved: Dictionary = Codec.capture(old).record
+	saved.erase("sidequests")
+	_check(Codec.restore(saved).state.sidequests.is_empty(), "旧档默认无支线")
+	_check(not Quests.valid({"13": {"state": "active", "paper": "npc_painter"}}), "拒绝错误材料")
+	_check(not Quests.available("21", {"03": {"state": "A"}}, 6), "旧债 A 不开放修井")
+	_check(Quests.available("21", {"03": {"state": "B"}}, 6), "旧债 B 开放修井")
+	_check(not Quests.available("07", {}, 4) and Quests.available("07", {}, 5), "章回下限")
+	_check(not Quests.available("03", {}, 13), "过期委托不再开放")
+	_check(not Quests.available("45", {"07": {"state": "active"}}, 8), "接取不等于完成")
+	_check(Quests.available("45", {"07": {"state": "A"}}, 8), "蓝灯连续任务")
+	var elder := "npc_lantern_elder"
+	session.town_quest_action(elder, "13", "accept")
+	_check(session.get_profile().sidequests.is_empty(), "未到章节不可绕过按钮接取")
+	session._state.completed_levels = ["plains_skirmish"]
+	var town = load("res://scripts/scenes/campaign_town.gd").new()
+	var loaded := BattlefieldLoader.load_battlefield_inline({
+		"id": "pinebrook_camp_56", "mapType": "scene", "rows": ["....", "....", "...."],
+		"playerUnits": [{"class": "soldier", "x": 0, "y": 1}],
+		"npcUnits": [
+			{"class": "soldier", "name": "河灯老人", "asset_id": elder, "x": 0, "y": 0},
+			{"class": "soldier", "name": "行脚商贩", "asset_id": "npc_traveling_peddler", "x": 1, "y": 1},
+		],
+	})
+	town.chapter = loaded.chapter
+	var layer := CanvasLayer.new()
+	root.add_child(layer)
+	town.dialogue_mount = layer.add_child
+	root.add_child(town)
+	await process_frame
+	town.interact()
+	var modal = layer.get_child(0)
+	_check(modal.model.choices[0].id == "13", "河灯选项")
+	modal._choices.get_child(0).pressed.emit()
+	layer.get_child(0).close("cancel")
+	_check(not town._talking and session.get_profile().sidequests.is_empty(), "取消不接取")
+	town.interact()
+	layer.get_child(0)._choices.get_child(0).pressed.emit()
+	layer.get_child(0)._choices.get_child(0).pressed.emit()
+	layer.get_child(0).close("cancel")
+	_check(session.get_profile().sidequests["13"].state == "active", "对话接取")
+	session.town_quest_action(elder, "13", "A")
+	_check(session.get_profile().sidequests["13"].state == "active", "材料不齐不能结算")
+	session.town_quest_action("npc_nun", "supply", "collect")
+	session.town_quest_action("npc_merchant", "supply", "collect")
+	session.leave_profile()
+	_check(session.load_profile(profile_id).ok, "重读档案")
+	_check(session.get_profile().sidequests["13"].paper == "npc_nun", "纸张三选一，重读保留")
+	session.town_quest_action("npc_painter", "supply", "collect")
+	town._talk(town.chapter.npcUnits[1])
+	modal = layer.get_child(0)
+	_check(modal.model.choices[0].id == "shop" and modal.model.choices[1].id == "supply", "商店与取灯油并存")
+	modal._choices.get_child(1).pressed.emit()
+	layer.get_child(0).close("cancel")
+	_check("河灯老人" in Quests.journal(session.get_profile().sidequests), "委托簿指向交付人")
+	session.town_quest_action(elder, "13", "wind")
+	_check(not session.get_profile().sidequests["13"].has("sheltered"), "迎风不消耗灯纸")
+	town._talk(town.chapter.npcUnits[0])
+	layer.get_child(0)._choices.get_child(0).pressed.emit()
+	layer.get_child(0)._choices.get_child(1).pressed.emit()
+	layer.get_child(0)._choices.get_child(1).pressed.emit()
+	_check("祷词" in layer.get_child(0).model.text, "灯纸来源影响结局旁白")
+	layer.get_child(0).close("cancel")
+	session.town_quest_action(elder, "13", "A")
+	session.leave_profile()
+	_check(session.load_profile(profile_id).ok and session.get_profile().sidequests["13"].state == "B", "结局唯一且持久")
+	town.studio_preview = true
+	_check(town._quest_context().records.is_empty(), "预览不读正式进度")
+	town._talk(town.chapter.npcUnits[0])
+	layer.get_child(0)._choices.get_child(0).pressed.emit()
+	layer.get_child(0)._choices.get_child(0).pressed.emit()
+	layer.get_child(0).close("cancel")
+	_check(town._preview_quests["13"].state == "active" and session.get_profile().sidequests["13"].state == "B", "预览接取不覆盖存档")
+	town.queue_free()
+	layer.queue_free()
+	session.delete_profile(profile_id)
+	await process_frame
+	quit(1 if failed else 0)

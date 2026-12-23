@@ -5,6 +5,7 @@ signal facility_requested(action: String)
 
 const Torch = preload("res://scripts/iso/torch_block.gd")
 const Residents = preload("res://scripts/scenes/town_residents.gd")
+const Sidequests = preload("res://scripts/campaign/town_sidequests.gd")
 const TownBubblesScript = preload("res://scripts/scenes/town_bubbles.gd")
 const ADJACENT := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const Layout = preload("res://scripts/core/building_layout.gd")
@@ -44,6 +45,7 @@ var _target_npc := {}
 ## 每名居民已交谈次数：轮播其 .talk 组台词。
 var _talk_counts := {}
 var _talking := false
+var _preview_quests := {}
 var _greeting := AudioStreamPlayer.new()
 var _wander_rng := RandomNumberGenerator.new()
 var hero: Dictionary
@@ -520,17 +522,53 @@ func _talk(npc: Dictionary) -> void:
 	_greeting.stream = Residents.greeting_audio(chapter, asset_id)
 	if _greeting.stream != null:
 		_greeting.play()
-	var dialog = _conversation(npc.name, text, trade_label)
+	var context := _quest_context()
+	var options := []
+	if not context.is_empty():
+		options = Sidequests.options(asset_id, context.records, context.chapter)
+	var dialog = _conversation(npc.name, text, trade_label, options)
 	var choice: String = await dialog.chosen
 	_greeting.stop()
 	if choice == "shop" and studio_preview:
 		await _conversation("营地商店", Residents.preview_stock()).chosen
+	elif choice == "journal":
+		await _conversation("委托簿", Sidequests.journal(context.records)).chosen
+	elif choice in Sidequests.QUESTS or choice == "supply":
+		await _quest_dialogue(npc.name, asset_id, choice, context)
 	_talking = false
 	if choice == "shop" and not studio_preview:
 		facility_requested.emit("shop")
 
 
-func _conversation(speaker: String, text: String, trade_label := ""):
+func _quest_context() -> Dictionary:
+	if str(chapter.id) != "pinebrook_camp_56":
+		return {}
+	if studio_preview:
+		return {"chapter": 0, "records": _preview_quests}
+	return get_node("/root/CampaignSession").town_quest_context()
+
+
+func _quest_dialogue(speaker: String, asset_id: String, id: String, context: Dictionary) -> void:
+	var action := "collect"
+	if id != "supply":
+		var detail := Sidequests.detail(id, context.records)
+		var title := "《%s》" % Sidequests.QUESTS[id].title
+		action = await _conversation(title, detail.text, "", detail.choices).chosen
+		if action == "cancel":
+			return
+	var text: String
+	if studio_preview:
+		text = Sidequests.apply(_preview_quests, 0, asset_id, id, action)
+		text += "\n（地图预览，不写入冒险档案）"
+	else:
+		text = get_node("/root/CampaignSession").town_quest_action(asset_id, id, action)
+	if action == "shelter" and _quest_context().records[id].get("sheltered", false):
+		await _quest_dialogue(speaker, asset_id, id, _quest_context())
+	else:
+		await _conversation(speaker, text).chosen
+
+
+func _conversation(speaker: String, text: String, trade_label := "", options := []):
 	var dialog := preload("res://scripts/scenes/town_dialogue.gd").new()
 	if dialogue_mount.is_valid():
 		dialogue_mount.call(dialog)
@@ -539,7 +577,7 @@ func _conversation(speaker: String, text: String, trade_label := ""):
 		add_child(layer)
 		layer.add_child(dialog)
 		dialog.chosen.connect(func(_choice): layer.queue_free())
-	dialog.present(chapter.name, speaker, text, trade_label)
+	dialog.present(chapter.name, speaker, text, trade_label, options)
 	return dialog
 
 
