@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"updated_ms": 1797965040461,
+	"updated_ms": 1797965058324,
 	"settings": {},
 	"assets": [
 		{
@@ -42332,6 +42332,7092 @@
 				"scale": 1
 			},
 			"source_file": "terrain/ac_q.png"
+		},
+		{
+			"id": "sq_millbrook_watermill",
+			"name": "溪畔水车磨坊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_millbrook_watermill_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 923373,
+			"sha256": "018d65943ea7dd8e7d23397c7eedf53fbdba080e1cdbcd7140e08e19328152f9",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 415.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6973
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_millbrook_watermill/sheet.png"
+		},
+		{
+			"id": "sq_millbrook_red_barn",
+			"name": "红木板谷仓",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_millbrook_red_barn_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 869932,
+			"sha256": "db6846d6500f37aa19e39a3b8cead465186edefcac7fb6018073f9ae8fb7f85c",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 434,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_millbrook_red_barn/sheet.png"
+		},
+		{
+			"id": "sq_millbrook_hen_house",
+			"name": "木板鸡舍",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_millbrook_hen_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 745930,
+			"sha256": "4229497fd3fd446e390782eff96f57e0734f7325cb807d73f4da8b45605cfafb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 429,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_millbrook_hen_house/sheet.png"
+		},
+		{
+			"id": "sq_millbrook_roofed_well",
+			"name": "带棚石井",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_millbrook_roofed_well_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 611592,
+			"sha256": "70f38ddb29d7697f5b6ff7517c018e5415ca61e955125525be76c5b34463a568",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 257,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8047
+				},
+				"pivot_space": "frame",
+				"scale": 0.62
+			},
+			"source_file": "content/buildings/sq_millbrook_roofed_well/sheet.png"
+		},
+		{
+			"id": "sq_millbrook_cedar_cottage",
+			"name": "灰杉木屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_millbrook_cedar_cottage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 803751,
+			"sha256": "8a81e83bab300559dce95e7f3549b5c51ec98930149b0a15dff39acd8e7f474e",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 425,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			},
+			"source_file": "content/buildings/sq_millbrook_cedar_cottage/sheet.png"
+		},
+		{
+			"id": "sq_millbrook_slate_cottage",
+			"name": "青石瓦民宅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_millbrook_slate_cottage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 807361,
+			"sha256": "39253f8ef434a5d12ebae3a48c6974bbf033b5438a70cb4d34aeba1fa98982bb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 420.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			},
+			"source_file": "content/buildings/sq_millbrook_slate_cottage/sheet.png"
+		},
+		{
+			"id": "sq_millbrook_half_wall",
+			"name": "半截井墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_millbrook_half_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 357932,
+			"sha256": "417e96344d6904ce18bfec1cbb84399b5f94a7da04277626f4c9a99b451449de",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 348.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7773
+				},
+				"pivot_space": "frame",
+				"scale": 0.92
+			},
+			"source_file": "content/buildings/sq_millbrook_half_wall/sheet.png"
+		},
+		{
+			"id": "sq_millbrook_stone_bridge",
+			"name": "村口石拱桥",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_millbrook_stone_bridge_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 535049,
+			"sha256": "c2495228b3c5534a9043b115243e2c8705f6914c868db78c23bad0a5ece3000d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4
+				},
+				"ground_width_px": 415,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 0.92,
+				"interior": {
+					"enabled": true,
+					"rows": [
+						"#####",
+						"D...D",
+						"D...D",
+						"#####"
+					],
+					"reveal_zoom": 3.9,
+					"hide_zoom": 3.8,
+					"bridge_deck": true
+				}
+			},
+			"source_file": "content/buildings/sq_millbrook_stone_bridge/sheet.png"
+		},
+		{
+			"id": "sq_millbrook_grass",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_millbrook_grass.png"
+		},
+		{
+			"id": "sq_millbrook_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_millbrook_water.png"
+		},
+		{
+			"id": "sq_millbrook_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_millbrook_road.png"
+		},
+		{
+			"id": "sq_millbrook_rut",
+			"name": "车辙泥路",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_rut.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7188,
+			"sha256": "90dead7eb2df8e378cdc4b845db922a675ab4acd2ad0fe2d342e8b72460d4554",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_millbrook_rut.png"
+		},
+		{
+			"id": "sq_millbrook_furrow",
+			"name": "新翻田垄",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_furrow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10953,
+			"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_millbrook_furrow.png"
+		},
+		{
+			"id": "sq_ash_field_ashfolk_hut",
+			"name": "烬民兽皮棚屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_ashfolk_hut_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 738020,
+			"sha256": "eed7487db4c9e4f92b11af012b8ff5fec6e1fa8e08f7a55fc8474f0e6210a329",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 448.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7461
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_ash_field_ashfolk_hut/sheet.png"
+		},
+		{
+			"id": "sq_ash_field_sluice_gate",
+			"name": "石化水闸",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_sluice_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 619888,
+			"sha256": "c6183904bf9841ee3c14ab61b92e6b041724e422dbec9000b34928f89ba0f6e9",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 374,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_ash_field_sluice_gate/sheet.png"
+		},
+		{
+			"id": "sq_ash_field_stone_guard",
+			"name": "石化守军像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_stone_guard_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 457004,
+			"sha256": "831bd73ab31b724fe14df4a573f28d1b8ddd415b65573b5f96e35b6e9f550ace",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 240.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8066
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_ash_field_stone_guard/sheet.png"
+		},
+		{
+			"id": "sq_ash_field_sentry_tower",
+			"name": "旧防线哨塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_sentry_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 874036,
+			"sha256": "ea60834b62edb7adeca6fdb960b10e6bf83b4051b82d2468606da190c785c16b",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 338.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7598
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_ash_field_sentry_tower/sheet.png"
+		},
+		{
+			"id": "sq_ash_field_dike_wall",
+			"name": "残破石堤",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_dike_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 629251,
+			"sha256": "e4325d73778504f89fe9572aab47eb8dd7358c8f3ca0a6f2676d04f47f7ba26a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						]
+					]
+				},
+				"ground_width_px": 373.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_ash_field_dike_wall/sheet.png"
+		},
+		{
+			"id": "sq_ash_field_cracked",
+			"name": "龟裂灰土",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_cracked.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 11489,
+			"sha256": "c5855c5e6dc2618a4327029ae35f84660265d77a354abaf27afde1f37f53474a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ash_field_cracked.png"
+		},
+		{
+			"id": "sq_ash_field_canal",
+			"name": "旧渠石底",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_canal.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ash_field_canal.png"
+		},
+		{
+			"id": "sq_ash_field_ash",
+			"name": "灰潮硬壳",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_ash.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8680,
+			"sha256": "1ca9233a2a1440b5316d7f7a460f250c4c8cf567421608919565a88ef6c85c7d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ash_field_ash.png"
+		},
+		{
+			"id": "sq_ash_field_dust",
+			"name": "灰潮浮尘",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_dust.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 5807,
+			"sha256": "d63db13243bf90d7d85eea8ab17c337cb3790ae7ce2abb0650569cfff2396985",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ash_field_dust.png"
+		},
+		{
+			"id": "sq_ash_field_furrow",
+			"name": "新翻田垄",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_furrow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10953,
+			"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ash_field_furrow.png"
+		},
+		{
+			"id": "sq_ash_field_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ash_field_gravel.png"
+		},
+		{
+			"id": "sq_ash_field_dstone",
+			"name": "石化碎堤",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_dstone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9303,
+			"sha256": "4258118db0187038b858fb6c100c1419356adeb17620a8cb9253bc83eca7c183",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ash_field_dstone.png"
+		},
+		{
+			"id": "sq_belltower_bell_tower",
+			"name": "铜钟石塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_bell_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 569571,
+			"sha256": "807ff161e83e3f46c587e7e7fdd7a0bfff3be9da58e4c8132a891325a54902cd",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 215,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8203
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_belltower_bell_tower/sheet.png"
+		},
+		{
+			"id": "sq_belltower_burnt_ruin_a",
+			"name": "焚毁民房甲",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_burnt_ruin_a_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 879609,
+			"sha256": "525952a32053ad2170828b20ce9e3fb8a155528395aaa8a215a94d6d02c483df",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 450.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_belltower_burnt_ruin_a/sheet.png"
+		},
+		{
+			"id": "sq_belltower_burnt_ruin_b",
+			"name": "焚毁民房乙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_burnt_ruin_b_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 934639,
+			"sha256": "f1b3e17c45613d4fa8e8236cffe1f5512bb0bf9f13145b2e383bab4bc150293a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 459.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_belltower_burnt_ruin_b/sheet.png"
+		},
+		{
+			"id": "sq_belltower_lantern_wagon",
+			"name": "蓝灯行商篷车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_lantern_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 794044,
+			"sha256": "a04d7becaea0425b4af6e5baebf21bfcbfae40af8dd0a5aa7744dfa58aa6a9d5",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						]
+					]
+				},
+				"ground_width_px": 459.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_belltower_lantern_wagon/sheet.png"
+		},
+		{
+			"id": "sq_belltower_dry_fountain",
+			"name": "干涸石池",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_dry_fountain_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 759189,
+			"sha256": "f17736381d8d88cde54f18114a1feb803b59fbc629769229b98a8cf508ca755f",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7324
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_belltower_dry_fountain/sheet.png"
+		},
+		{
+			"id": "sq_belltower_flag",
+			"name": "广场石板",
+			"kind": "terrain",
+			"image": "tiles/sq_belltower_flag.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9467,
+			"sha256": "77554311e7b533e69e1580792ebd216bdad03a9eaef79485928bb55ae8ab8784",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_belltower_flag.png"
+		},
+		{
+			"id": "sq_belltower_brick",
+			"name": "台地石砖",
+			"kind": "terrain",
+			"image": "tiles/sq_belltower_brick.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_belltower_brick.png"
+		},
+		{
+			"id": "sq_belltower_scorch",
+			"name": "焦黑草皮",
+			"kind": "terrain",
+			"image": "tiles/sq_belltower_scorch.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "17b8e25844f3eb3a2a7b8ddd330cfed878402548e4881fdc0c8861dc56b40c52",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_belltower_scorch.png"
+		},
+		{
+			"id": "sq_belltower_mud",
+			"name": "灰烬碎石地",
+			"kind": "terrain",
+			"image": "tiles/sq_belltower_mud.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "380a7473a2c27cd7ca47dbaf3a074c8a5bb4d7a34691b510f6e521b1fc0f3953",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_belltower_mud.png"
+		},
+		{
+			"id": "sq_belltower_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_belltower_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_belltower_stair.png"
+		},
+		{
+			"id": "sq_old_post_outpost_hut",
+			"name": "破旧哨所小屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_post_outpost_hut_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 925929,
+			"sha256": "92b6bea7265d4d51d0b01f2dc0975d0da0c071d5960410d8ab5695c2e3614232",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						]
+					]
+				},
+				"ground_width_px": 426.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7207
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_post_outpost_hut/sheet.png"
+		},
+		{
+			"id": "sq_old_post_log_cabin",
+			"name": "猎户原木小屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_post_log_cabin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1021969,
+			"sha256": "071268c0456eb14f91fa08b8e98b019662739bd99cefa64fcda2e94fa01f4d0a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 413.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7461
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_post_log_cabin/sheet.png"
+		},
+		{
+			"id": "sq_old_post_hot_stones",
+			"name": "温泉热石堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_post_hot_stones_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 725622,
+			"sha256": "1da5c5587c48d7cc366e426ceac3d9bcc7ddc54eaf234b21e696e28ebfa2e964",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 441.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_post_hot_stones/sheet.png"
+		},
+		{
+			"id": "sq_old_post_hide_rack",
+			"name": "晾皮木架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_post_hide_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 429940,
+			"sha256": "a1eb2771724b7667783c0ebdf63c09fad5df2e6c964da036548102b91d0284c1",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 391,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7676
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_post_hide_rack/sheet.png"
+		},
+		{
+			"id": "sq_old_post_broken_palisade",
+			"name": "残破木栅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_post_broken_palisade_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 555678,
+			"sha256": "23cb64497689376aaa0aa46f767cc6446807c490a452c7355673a46f3797b8e3",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 422,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/sq_old_post_broken_palisade/sheet.png"
+		},
+		{
+			"id": "sq_old_post_slab",
+			"name": "哨所石台",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_slab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_post_slab.png"
+		},
+		{
+			"id": "sq_old_post_grass",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_post_grass.png"
+		},
+		{
+			"id": "sq_old_post_cliff",
+			"name": "灰岩崖壁",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_cliff.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10241,
+			"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_post_cliff.png"
+		},
+		{
+			"id": "sq_old_post_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_post_stair.png"
+		},
+		{
+			"id": "sq_old_post_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_post_road.png"
+		},
+		{
+			"id": "sq_old_post_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_post_gravel.png"
+		},
+		{
+			"id": "sq_volunteer_camp_open_stable",
+			"name": "茅顶马厩",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_volunteer_camp_open_stable_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 738837,
+			"sha256": "a91b546706bdc12259ceabcbc25803e93ae4dc53648539983a4fad7550d2fef9",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 381.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_volunteer_camp_open_stable/sheet.png"
+		},
+		{
+			"id": "sq_volunteer_camp_cook_shed",
+			"name": "炊事棚",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_volunteer_camp_cook_shed_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 803130,
+			"sha256": "62a8498b68cdbe755671033109ef827a3bd56978a86ec05bcd553cdd5ef1eacd",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						]
+					]
+				},
+				"ground_width_px": 413.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7266
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_volunteer_camp_cook_shed/sheet.png"
+		},
+		{
+			"id": "sq_volunteer_camp_bathhouse",
+			"name": "溪边澡堂",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_volunteer_camp_bathhouse_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 999843,
+			"sha256": "30e686c678d5031f3dc04b91a8120bbe555d2bc69491b96a4c4bdeafd5c1a72b",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 430,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_volunteer_camp_bathhouse/sheet.png"
+		},
+		{
+			"id": "sq_volunteer_camp_wicker_fence",
+			"name": "柳条矮篱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_volunteer_camp_wicker_fence_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 348850,
+			"sha256": "9d7c0367080b94e499b9a48d5f9fb85d30ecd015042803a4c34320e45512c3b8",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						]
+					]
+				},
+				"ground_width_px": 459,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_volunteer_camp_wicker_fence/sheet.png"
+		},
+		{
+			"id": "sq_volunteer_camp_tent",
+			"name": "营帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_volunteer_camp_tent_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 438698,
+			"sha256": "b80a7d8585ca1b0381e596304690df47fa13c5d8e03ad30dd8388fa4925c6536",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 564.06,
+				"pivot": {
+					"x": 0.50390625,
+					"y": 0.69921875
+				},
+				"pivot_space": "frame",
+				"scale": 1.19
+			},
+			"source_file": "content/buildings/sq_volunteer_camp_tent/sheet.png"
+		},
+		{
+			"id": "sq_volunteer_camp_drill",
+			"name": "操练靶场",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_volunteer_camp_drill_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385424,
+			"sha256": "1ea1dba8cfe7e412da8379cf26153db6984a4a9a53a13954cf139598d17c8a53",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						]
+					]
+				},
+				"ground_width_px": 552,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.623046875
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_volunteer_camp_drill/sheet.png"
+		},
+		{
+			"id": "sq_volunteer_camp_palisade",
+			"name": "营地木栅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_volunteer_camp_palisade_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 548823,
+			"sha256": "37b588f1e8b31ace95d2c0d1fa1073fdc5801360edd2884e771d3b697c4c28c7",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/sq_volunteer_camp_palisade/sheet.png"
+		},
+		{
+			"id": "sq_volunteer_camp_gate_tower",
+			"name": "营门望塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_volunteer_camp_gate_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 517825,
+			"sha256": "5e823b072b4324cf64599345efd587d2b0226d4d3dc038c21f9e0d3e005ce3fd",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 223.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8203
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/sq_volunteer_camp_gate_tower/sheet.png"
+		},
+		{
+			"id": "sq_volunteer_camp_grass",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "tiles/sq_volunteer_camp_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_volunteer_camp_grass.png"
+		},
+		{
+			"id": "sq_volunteer_camp_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_volunteer_camp_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_volunteer_camp_water.png"
+		},
+		{
+			"id": "sq_volunteer_camp_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_volunteer_camp_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_volunteer_camp_road.png"
+		},
+		{
+			"id": "sq_volunteer_camp_shallow",
+			"name": "溪水浅滩",
+			"kind": "terrain",
+			"image": "tiles/sq_volunteer_camp_shallow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 11213,
+			"sha256": "4161fed09d58dd4635d4ae474fd68d0f88226c55d850f699eefb172cca8b5973",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_volunteer_camp_shallow.png"
+		},
+		{
+			"id": "sq_volunteer_camp_furrow",
+			"name": "新翻田垄",
+			"kind": "terrain",
+			"image": "tiles/sq_volunteer_camp_furrow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10953,
+			"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_volunteer_camp_furrow.png"
+		},
+		{
+			"id": "sq_moonbay_market_opera_stage",
+			"name": "露天木戏台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moonbay_market_opera_stage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1004646,
+			"sha256": "4fd1d2390b95b8d1e064f0c94817daf9266dd44676cc07b87b32609b4c0faa59",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						]
+					]
+				},
+				"ground_width_px": 444,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_moonbay_market_opera_stage/sheet.png"
+		},
+		{
+			"id": "sq_moonbay_market_town_house",
+			"name": "两层镇屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moonbay_market_town_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1046297,
+			"sha256": "c4e2e259691e0560628a0181d6a1da5dcdda0a012d7be93d24c318fb3c43a376",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 374,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_moonbay_market_town_house/sheet.png"
+		},
+		{
+			"id": "sq_moonbay_market_clinic_tent",
+			"name": "义诊布棚",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moonbay_market_clinic_tent_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 546976,
+			"sha256": "4b59f138d7a780383030372f81c8caf50b5859f60ece6e7b35f252fbfb1a3f87",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 455.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_moonbay_market_clinic_tent/sheet.png"
+		},
+		{
+			"id": "sq_moonbay_market_booth",
+			"name": "条纹布摊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moonbay_market_booth_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 645730,
+			"sha256": "a167ab48ffdbe44cb3e874ce2fcf5870e7b0b0ec04314ad5958428954ced8684",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 328,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 0.95
+			},
+			"source_file": "content/buildings/sq_moonbay_market_booth/sheet.png"
+		},
+		{
+			"id": "sq_moonbay_market_stall",
+			"name": "紫棚货摊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moonbay_market_stall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 646718,
+			"sha256": "2fd75c3b568ee1e73156074c64042d4c05c93ee65fb87538befd12e4f22ea270",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 429.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1.5
+			},
+			"source_file": "content/buildings/sq_moonbay_market_stall/sheet.png"
+		},
+		{
+			"id": "sq_moonbay_market_boat",
+			"name": "河灯小船",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moonbay_market_boat_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 168612,
+			"sha256": "73e9976a68ffbe209a69cf9f70ba4f2014a69f94cac16240aebd2458274b1143",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 182.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8359
+				},
+				"pivot_space": "frame",
+				"scale": 1.06
+			},
+			"source_file": "content/buildings/sq_moonbay_market_boat/sheet.png"
+		},
+		{
+			"id": "sq_moonbay_market_lamp",
+			"name": "街灯",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moonbay_market_lamp_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 153255,
+			"sha256": "b5d24981d3554d2d8c5255544c273ced25ce2ad096f5999c88c9270c3264f72e",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 56.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8984
+				},
+				"pivot_space": "frame",
+				"scale": 0.235
+			},
+			"source_file": "content/buildings/sq_moonbay_market_lamp/sheet.png"
+		},
+		{
+			"id": "sq_moonbay_market_crates",
+			"name": "米袋木箱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moonbay_market_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 581959,
+			"sha256": "305f17bc90d6626b2a4ae6c39c3b6f72d1f3cec43f9e7cb542d5dd78c9630899",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 437,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/sq_moonbay_market_crates/sheet.png"
+		},
+		{
+			"id": "sq_moonbay_market_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moonbay_market_gravel.png"
+		},
+		{
+			"id": "sq_moonbay_market_cobble",
+			"name": "卵石桥头",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_cobble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10708,
+			"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moonbay_market_cobble.png"
+		},
+		{
+			"id": "sq_moonbay_market_quay",
+			"name": "码头石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_quay.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moonbay_market_quay.png"
+		},
+		{
+			"id": "sq_moonbay_market_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moonbay_market_water.png"
+		},
+		{
+			"id": "sq_moonbay_market_flag",
+			"name": "广场石板",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_flag.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9467,
+			"sha256": "77554311e7b533e69e1580792ebd216bdad03a9eaef79485928bb55ae8ab8784",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moonbay_market_flag.png"
+		},
+		{
+			"id": "sq_moonbay_market_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moonbay_market_stair.png"
+		},
+		{
+			"id": "sq_moonbay_market_plank",
+			"name": "码头木板",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moonbay_market_plank.png"
+		},
+		{
+			"id": "sq_old_manor_mansion",
+			"name": "旧宅主楼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_manor_mansion_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1155787,
+			"sha256": "da539dfec28e3e74ac144614d391c4c5ce68e73b216e9ce45fdab931bd631244",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						]
+					]
+				},
+				"ground_width_px": 449.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7051
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_manor_mansion/sheet.png"
+		},
+		{
+			"id": "sq_old_manor_gazebo",
+			"name": "石柱凉亭",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_manor_gazebo_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 941401,
+			"sha256": "01d88c3d7baf500d686deb7e84378e5f211a621057146b14906e36fb0ec0906d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 386,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7344
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_manor_gazebo/sheet.png"
+		},
+		{
+			"id": "sq_old_manor_account_house",
+			"name": "账房石屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_manor_account_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 982578,
+			"sha256": "8aacec618d91546fff143202cf7aa82e9860c8af4db650abf4e9c60a4856b530",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 404,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7266
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_manor_account_house/sheet.png"
+		},
+		{
+			"id": "sq_old_manor_iron_gate",
+			"name": "铁艺庭门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_manor_iron_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 724631,
+			"sha256": "6c34f87958d53fe87edde22a35fc5f807e48797716e90e0c1260412c5506dcbd",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 446.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_manor_iron_gate/sheet.png"
+		},
+		{
+			"id": "sq_old_manor_court_wall",
+			"name": "庭院石墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_manor_court_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 655386,
+			"sha256": "92bfeba1619b59f696b9584c1b4acfb2fa49d05e34ce6b0a82c039892ea04b87",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						]
+					]
+				},
+				"ground_width_px": 409,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7207
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_manor_court_wall/sheet.png"
+		},
+		{
+			"id": "sq_old_manor_stone_pool",
+			"name": "方形水景池",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_old_manor_stone_pool_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 493644,
+			"sha256": "8d3fae8e1ea733489538e14ec3061b850fba9eb1705b9fa0fe1f0dc937d939c1",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 447.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_old_manor_stone_pool/sheet.png"
+		},
+		{
+			"id": "sq_old_manor_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_manor_road.png"
+		},
+		{
+			"id": "sq_old_manor_wallstone",
+			"name": "围墙石",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_wallstone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9467,
+			"sha256": "77554311e7b533e69e1580792ebd216bdad03a9eaef79485928bb55ae8ab8784",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_manor_wallstone.png"
+		},
+		{
+			"id": "sq_old_manor_slab",
+			"name": "哨所石台",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_slab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_manor_slab.png"
+		},
+		{
+			"id": "sq_old_manor_olive",
+			"name": "枯黄草地",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_olive.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9935,
+			"sha256": "284ce0b87108fb0a5a1002212a63c9bf96d254e6323e503fc5b71c91c51a96ef",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_manor_olive.png"
+		},
+		{
+			"id": "sq_old_manor_flag",
+			"name": "广场石板",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_flag.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9467,
+			"sha256": "77554311e7b533e69e1580792ebd216bdad03a9eaef79485928bb55ae8ab8784",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_manor_flag.png"
+		},
+		{
+			"id": "sq_old_manor_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_manor_stair.png"
+		},
+		{
+			"id": "sq_old_manor_rubble",
+			"name": "坍塌碎石",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_rubble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9303,
+			"sha256": "4258118db0187038b858fb6c100c1419356adeb17620a8cb9253bc83eca7c183",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_old_manor_rubble.png"
+		},
+		{
+			"id": "sq_ferry_inn_post_inn",
+			"name": "官道驿站",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_post_inn_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 925880,
+			"sha256": "e13b3cefdded0ab176ff977169235fbfb7e3d5fcdc2a810504df8b690e2b3f00",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"ground_width_px": 422.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7168
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_ferry_inn_post_inn/sheet.png"
+		},
+		{
+			"id": "sq_ferry_inn_troupe_wagon",
+			"name": "戏班道具车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_troupe_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 730730,
+			"sha256": "453a2cae503fa2fad7d33de9494af2f0b88262b7a0af21f2d27f7b4e402943a9",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 433.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.709
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_ferry_inn_troupe_wagon/sheet.png"
+		},
+		{
+			"id": "sq_ferry_inn_boat",
+			"name": "平底渡船",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_boat_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 168612,
+			"sha256": "73e9976a68ffbe209a69cf9f70ba4f2014a69f94cac16240aebd2458274b1143",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 182.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8359
+				},
+				"pivot_space": "frame",
+				"scale": 1.06
+			},
+			"source_file": "content/buildings/sq_ferry_inn_boat/sheet.png"
+		},
+		{
+			"id": "sq_ferry_inn_signpost",
+			"name": "路口木牌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_signpost_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 121345,
+			"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 53,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8945
+				},
+				"pivot_space": "frame",
+				"scale": 0.21
+			},
+			"source_file": "content/buildings/sq_ferry_inn_signpost/sheet.png"
+		},
+		{
+			"id": "sq_ferry_inn_cart",
+			"name": "难民板车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_cart_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 681650,
+			"sha256": "56ce74cd6ae92f894e90f205e035f96f1f3796e758172254385a0540e09246f5",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 411.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/sq_ferry_inn_cart/sheet.png"
+		},
+		{
+			"id": "sq_ferry_inn_crates",
+			"name": "酒桶货堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 588988,
+			"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 461.44,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.71484375
+				},
+				"pivot_space": "frame",
+				"scale": 0.8
+			},
+			"source_file": "content/buildings/sq_ferry_inn_crates/sheet.png"
+		},
+		{
+			"id": "sq_ferry_inn_boulder_pile",
+			"name": "岩堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_boulder_pile_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 477907,
+			"sha256": "636d998f5e961bab6b8b537c59aa2b362ae7075fe71b9986e109790cf1c074b0",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 389.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/sq_ferry_inn_boulder_pile/sheet.png"
+		},
+		{
+			"id": "sq_ferry_inn_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_ferry_inn_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ferry_inn_water.png"
+		},
+		{
+			"id": "sq_ferry_inn_plank",
+			"name": "码头木板",
+			"kind": "terrain",
+			"image": "tiles/sq_ferry_inn_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ferry_inn_plank.png"
+		},
+		{
+			"id": "sq_ferry_inn_grass",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "tiles/sq_ferry_inn_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ferry_inn_grass.png"
+		},
+		{
+			"id": "sq_ferry_inn_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_ferry_inn_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ferry_inn_road.png"
+		},
+		{
+			"id": "sq_ferry_inn_rut",
+			"name": "车辙泥路",
+			"kind": "terrain",
+			"image": "tiles/sq_ferry_inn_rut.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7188,
+			"sha256": "90dead7eb2df8e378cdc4b845db922a675ab4acd2ad0fe2d342e8b72460d4554",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ferry_inn_rut.png"
+		},
+		{
+			"id": "sq_ferry_inn_rockwall",
+			"name": "灰岩",
+			"kind": "terrain",
+			"image": "tiles/sq_ferry_inn_rockwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10241,
+			"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_ferry_inn_rockwall.png"
+		},
+		{
+			"id": "sq_moon_grove_observatory_ring",
+			"name": "环形观星遗迹",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moon_grove_observatory_ring_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1050803,
+			"sha256": "935bc7e50a1a8c76423d72b4a1ff7573b81bd4a021bdc2724a4d04e4ea28993a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 459.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7422
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_moon_grove_observatory_ring/sheet.png"
+		},
+		{
+			"id": "sq_moon_grove_watch_stone",
+			"name": "观测石",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moon_grove_watch_stone_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 508198,
+			"sha256": "f0cad2c49b21b3c3eec0597cd04fbd6155d1cd26f07af18a6ea8f6f0ae568026",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 444.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_moon_grove_watch_stone/sheet.png"
+		},
+		{
+			"id": "sq_moon_grove_moonflower_bed",
+			"name": "月见花圃",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moon_grove_moonflower_bed_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 675273,
+			"sha256": "90ec8c29f30ca7ed762c9bc8428ba58c058b9c142c6e28fec4eb667759c0bc2d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 448.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7051
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_moon_grove_moonflower_bed/sheet.png"
+		},
+		{
+			"id": "sq_moon_grove_elven_arch",
+			"name": "古精灵残拱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moon_grove_elven_arch_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 493706,
+			"sha256": "0636a6eca6dc66ee261351ca01015c3318a4035f8afa5152b343d71676b76679",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							4
+						]
+					]
+				},
+				"ground_width_px": 347,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7578
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_moon_grove_elven_arch/sheet.png"
+		},
+		{
+			"id": "sq_moon_grove_black_pine",
+			"name": "黑松",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_moon_grove_black_pine_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 397694,
+			"sha256": "c06ea7bca0f21ba315c0abdbb52fafe14d8cea3c41284474ec441a22ff788c67",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 262.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/sq_moon_grove_black_pine/sheet.png"
+		},
+		{
+			"id": "sq_moon_grove_bluestone",
+			"name": "观星石台",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_bluestone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8390,
+			"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moon_grove_bluestone.png"
+		},
+		{
+			"id": "sq_moon_grove_night",
+			"name": "月夜林地",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_night.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8249,
+			"sha256": "b789e2df6ec77443a6ebbc8ff5f6ec27fb72c792ef693ba1270b1f558bd06011",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moon_grove_night.png"
+		},
+		{
+			"id": "sq_moon_grove_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moon_grove_stair.png"
+		},
+		{
+			"id": "sq_moon_grove_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moon_grove_gravel.png"
+		},
+		{
+			"id": "sq_moon_grove_nightsoil",
+			"name": "深色林土",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_nightsoil.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9021,
+			"sha256": "84f256d56eb31b9b0095434869dfc5e3d1feeecf3718c2ac9df639e5b9cab24a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_moon_grove_nightsoil.png"
+		},
+		{
+			"id": "sq_toll_bridge_timber_bridge",
+			"name": "粗绳大木桥",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_toll_bridge_timber_bridge_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 551464,
+			"sha256": "cf9f1749f9c6515d0235b20605ee11db5f6e489e0dbd8b508364e21deb5afee8",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 4
+				},
+				"ground_width_px": 433,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1,
+				"interior": {
+					"enabled": true,
+					"rows": [
+						"######",
+						"D....D",
+						"D....D",
+						"######"
+					],
+					"reveal_zoom": 3.9,
+					"hide_zoom": 3.8,
+					"bridge_deck": true
+				}
+			},
+			"source_file": "content/buildings/sq_toll_bridge_timber_bridge/sheet.png"
+		},
+		{
+			"id": "sq_toll_bridge_bridge_shrine",
+			"name": "桥神石祭坛",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_toll_bridge_bridge_shrine_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 621803,
+			"sha256": "ed2c9c8f43fbb15a60308f4d1663c45c081cda5db245e377246d1b772c4ba765",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 371.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7402
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_toll_bridge_bridge_shrine/sheet.png"
+		},
+		{
+			"id": "sq_toll_bridge_toll_hut",
+			"name": "收费木棚",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_toll_bridge_toll_hut_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 719661,
+			"sha256": "12c75596c89be400787aa073b582e4793bfb317196cafc8da6007fbce44d01e4",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 346.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7676
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_toll_bridge_toll_hut/sheet.png"
+		},
+		{
+			"id": "sq_toll_bridge_toll_bar",
+			"name": "拦路木杆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_toll_bridge_toll_bar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 317310,
+			"sha256": "95ca8d2b653ba42d01f8b4e8a4e01e5572c18ea962d07d9fa25646d237f07bf6",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 454,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/sq_toll_bridge_toll_bar/sheet.png"
+		},
+		{
+			"id": "sq_toll_bridge_boulder_pile",
+			"name": "灰岩堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_toll_bridge_boulder_pile_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 477907,
+			"sha256": "636d998f5e961bab6b8b537c59aa2b362ae7075fe71b9986e109790cf1c074b0",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 389.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 0.8
+			},
+			"source_file": "content/buildings/sq_toll_bridge_boulder_pile/sheet.png"
+		},
+		{
+			"id": "sq_toll_bridge_cedar_cottage",
+			"name": "灰杉木屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_toll_bridge_cedar_cottage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 803751,
+			"sha256": "8a81e83bab300559dce95e7f3549b5c51ec98930149b0a15dff39acd8e7f474e",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 425,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			},
+			"source_file": "content/buildings/sq_toll_bridge_cedar_cottage/sheet.png"
+		},
+		{
+			"id": "sq_toll_bridge_slate_cottage",
+			"name": "青石瓦民宅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_toll_bridge_slate_cottage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 807361,
+			"sha256": "39253f8ef434a5d12ebae3a48c6974bbf033b5438a70cb4d34aeba1fa98982bb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 420.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			},
+			"source_file": "content/buildings/sq_toll_bridge_slate_cottage/sheet.png"
+		},
+		{
+			"id": "sq_toll_bridge_grass",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_toll_bridge_grass.png"
+		},
+		{
+			"id": "sq_toll_bridge_gorge",
+			"name": "峡谷岩壁",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_gorge.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9293,
+			"sha256": "04496de5912f4b9ac886828fcef407f9bcd3b4a5d4121cb006a9ff226c5caedf",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_toll_bridge_gorge.png"
+		},
+		{
+			"id": "sq_toll_bridge_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_toll_bridge_water.png"
+		},
+		{
+			"id": "sq_toll_bridge_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_toll_bridge_gravel.png"
+		},
+		{
+			"id": "sq_toll_bridge_slab",
+			"name": "哨所石台",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_slab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_toll_bridge_slab.png"
+		},
+		{
+			"id": "sq_toll_bridge_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_toll_bridge_stair.png"
+		},
+		{
+			"id": "sq_black_market_warehouse",
+			"name": "大型木石货仓",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_black_market_warehouse_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 978307,
+			"sha256": "f12f9f4fe977e3bd245381404a569a77b8934d5f04cd19f1cbacab15aed5e3a0",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							5,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						]
+					]
+				},
+				"ground_width_px": 442.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_black_market_warehouse/sheet.png"
+		},
+		{
+			"id": "sq_black_market_old_tavern",
+			"name": "老酒馆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_black_market_old_tavern_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1207497,
+			"sha256": "c27799d6877c5867b26b64347599cb9945b66b956b83896087be9fcb3eb31ee0",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"ground_width_px": 435.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_black_market_old_tavern/sheet.png"
+		},
+		{
+			"id": "sq_black_market_oil_cabinet",
+			"name": "蓝灯灯油柜",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_black_market_oil_cabinet_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 522036,
+			"sha256": "951ff5c2430a89908a565ae81222ae2ca224590b01edd0ef4f1881cb26fa2caf",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 258.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7891
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_black_market_oil_cabinet/sheet.png"
+		},
+		{
+			"id": "sq_black_market_brick_wall",
+			"name": "残破红砖墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_black_market_brick_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 756122,
+			"sha256": "2e8744c57a66265b7c7220431a866eb138f65221768224ddb2455759aa6eeb4b",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						]
+					]
+				},
+				"ground_width_px": 427,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7168
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_black_market_brick_wall/sheet.png"
+		},
+		{
+			"id": "sq_black_market_crates",
+			"name": "木箱货堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_black_market_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 537840,
+			"sha256": "a9f7f271f5b692e9cb67bc2e1ae11cba7593128213f6739b0b5b53ec45c2158a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6777
+				},
+				"pivot_space": "frame",
+				"scale": 1.03
+			},
+			"source_file": "content/buildings/sq_black_market_crates/sheet.png"
+		},
+		{
+			"id": "sq_black_market_stores",
+			"name": "酒桶货堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_black_market_stores_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 588988,
+			"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 461.44,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.71484375
+				},
+				"pivot_space": "frame",
+				"scale": 0.8
+			},
+			"source_file": "content/buildings/sq_black_market_stores/sheet.png"
+		},
+		{
+			"id": "sq_black_market_grain",
+			"name": "米袋木箱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_black_market_grain_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 581959,
+			"sha256": "305f17bc90d6626b2a4ae6c39c3b6f72d1f3cec43f9e7cb542d5dd78c9630899",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 437,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/sq_black_market_grain/sheet.png"
+		},
+		{
+			"id": "sq_black_market_cage",
+			"name": "双锁铁笼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_black_market_cage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1247564,
+			"sha256": "e2ea2c62757238e0ee13f5c193717f2d13d3995bf5413a66bbf7c9f62317dc7f",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 453.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 0.94
+			},
+			"source_file": "content/buildings/sq_black_market_cage/sheet.png"
+		},
+		{
+			"id": "sq_black_market_boat",
+			"name": "走私小船",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_black_market_boat_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 168612,
+			"sha256": "73e9976a68ffbe209a69cf9f70ba4f2014a69f94cac16240aebd2458274b1143",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 182.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8359
+				},
+				"pivot_space": "frame",
+				"scale": 1.06
+			},
+			"source_file": "content/buildings/sq_black_market_boat/sheet.png"
+		},
+		{
+			"id": "sq_black_market_wetcobble",
+			"name": "湿润石路",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_wetcobble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10016,
+			"sha256": "0a5acca07315f0d89c0ed0accaab5f85b95b2a015b3a45a93d96e921319c043d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_black_market_wetcobble.png"
+		},
+		{
+			"id": "sq_black_market_wetmud",
+			"name": "后街泥地",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_wetmud.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "380a7473a2c27cd7ca47dbaf3a074c8a5bb4d7a34691b510f6e521b1fc0f3953",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_black_market_wetmud.png"
+		},
+		{
+			"id": "sq_black_market_store",
+			"name": "货仓石板",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_store.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8390,
+			"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_black_market_store.png"
+		},
+		{
+			"id": "sq_black_market_quay",
+			"name": "码头石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_quay.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_black_market_quay.png"
+		},
+		{
+			"id": "sq_black_market_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_black_market_water.png"
+		},
+		{
+			"id": "sq_horse_ranch_burnt_stable",
+			"name": "半毁长马厩",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_horse_ranch_burnt_stable_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 739169,
+			"sha256": "23aa3903331830277366273c2f5d9507c42ad8a847a270184cf63865ffcbfe81",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							5,
+							0
+						],
+						[
+							6,
+							0
+						],
+						[
+							7,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							6,
+							1
+						],
+						[
+							7,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							6,
+							2
+						],
+						[
+							7,
+							2
+						]
+					]
+				},
+				"ground_width_px": 399.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6973
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_horse_ranch_burnt_stable/sheet.png"
+		},
+		{
+			"id": "sq_horse_ranch_wind_tower",
+			"name": "风车水塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_horse_ranch_wind_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 623659,
+			"sha256": "2f2219df0e7164f1858854de5ebc1f598cc0c87e698d37560108b4438dd796c7",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 217.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8184
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_horse_ranch_wind_tower/sheet.png"
+		},
+		{
+			"id": "sq_horse_ranch_hay_shed",
+			"name": "草料棚",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_horse_ranch_hay_shed_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 816421,
+			"sha256": "99f76ec96fc6cc256bcad05d15cdc35ec4e1b7e96b08950c1e4e56ac3588bb37",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						]
+					]
+				},
+				"ground_width_px": 443.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_horse_ranch_hay_shed/sheet.png"
+		},
+		{
+			"id": "sq_horse_ranch_ranch_fence",
+			"name": "牧场木围栏",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_horse_ranch_ranch_fence_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 252129,
+			"sha256": "74a6f3d8b5a8ffa3efdcd9c5418ef1ba85c35e0a691db21aa200e607725a12d0",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 459,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6953
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_horse_ranch_ranch_fence/sheet.png"
+		},
+		{
+			"id": "sq_horse_ranch_pen_gate",
+			"name": "围场木门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_horse_ranch_pen_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 504080,
+			"sha256": "a987a55d675761dd438b248defd5ff108802dfae5cf84bdee8a2e0294ed93c04",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 305,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7773
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/sq_horse_ranch_pen_gate/sheet.png"
+		},
+		{
+			"id": "sq_horse_ranch_olive",
+			"name": "枯黄草地",
+			"kind": "terrain",
+			"image": "tiles/sq_horse_ranch_olive.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9935,
+			"sha256": "284ce0b87108fb0a5a1002212a63c9bf96d254e6323e503fc5b71c91c51a96ef",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_horse_ranch_olive.png"
+		},
+		{
+			"id": "sq_horse_ranch_burnt",
+			"name": "焦黑草皮",
+			"kind": "terrain",
+			"image": "tiles/sq_horse_ranch_burnt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "17b8e25844f3eb3a2a7b8ddd330cfed878402548e4881fdc0c8861dc56b40c52",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_horse_ranch_burnt.png"
+		},
+		{
+			"id": "sq_horse_ranch_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_horse_ranch_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_horse_ranch_road.png"
+		},
+		{
+			"id": "sq_horse_ranch_penfloor",
+			"name": "驯马沙地",
+			"kind": "terrain",
+			"image": "tiles/sq_horse_ranch_penfloor.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/sq_horse_ranch_penfloor.png"
 		}
 	]
 }

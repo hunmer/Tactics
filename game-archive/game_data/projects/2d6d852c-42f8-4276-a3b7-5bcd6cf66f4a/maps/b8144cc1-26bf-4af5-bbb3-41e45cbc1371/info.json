@@ -1,0 +1,658 @@
+{
+	"id": "b8144cc1-26bf-4af5-bbb3-41e45cbc1371",
+	"name": "支线 · 烬海新田与旧堤",
+	"revision": 1,
+	"updatedAt": "2026-12-22T17:59:41.371Z",
+	"document": {
+		"id": "sq_ash_field",
+		"name": "支线 · 烬海新田与旧堤",
+		"description": "20×16 烬海边缘：三块新田、石化旧渠与水闸、残破石堤、灰潮沉积地。供支线 12、20、37、57–60 复用。",
+		"hosting": false,
+		"victory": {
+			"type": "defend_turns",
+			"turns": 7
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "sq_ash_field_ashfolk_hut_1",
+				"asset_id": "sq_ash_field_ashfolk_hut",
+				"x": 0,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_ash_field_sluice_gate_2",
+				"asset_id": "sq_ash_field_sluice_gate",
+				"x": 2,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_ash_field_sentry_tower_3",
+				"asset_id": "sq_ash_field_sentry_tower",
+				"x": 9,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_ash_field_dike_wall_4",
+				"asset_id": "sq_ash_field_dike_wall",
+				"x": 12,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_ash_field_dike_wall_5",
+				"asset_id": "sq_ash_field_dike_wall",
+				"x": 13,
+				"y": 8,
+				"rotation": 3
+			},
+			{
+				"instance_id": "sq_ash_field_stone_guard_6",
+				"asset_id": "sq_ash_field_stone_guard",
+				"x": 13,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_ash_field_stone_guard_7",
+				"asset_id": "sq_ash_field_stone_guard",
+				"x": 17,
+				"y": 10,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "berserker",
+				"name": "烬民狂战士",
+				"level": 9,
+				"x": 7,
+				"y": 6
+			},
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 9,
+				"x": 8,
+				"y": 6
+			},
+			{
+				"class": "knight",
+				"name": "老将盾卫",
+				"level": 9,
+				"x": 11,
+				"y": 7
+			},
+			{
+				"class": "priest",
+				"name": "随军司祭",
+				"level": 8,
+				"x": 2,
+				"y": 9
+			},
+			{
+				"class": "bishop",
+				"name": "灰母",
+				"level": 9,
+				"x": 1,
+				"y": 10
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "berserker",
+				"name": "灰潮石皮兽",
+				"level": 9,
+				"x": 15,
+				"y": 2
+			},
+			{
+				"class": "berserker",
+				"name": "灰潮石皮兽",
+				"level": 9,
+				"x": 16,
+				"y": 4
+			},
+			{
+				"class": "assassin",
+				"name": "灰潮掠食者",
+				"level": 8,
+				"x": 14,
+				"y": 5
+			},
+			{
+				"class": "assassin",
+				"name": "灰潮掠食者",
+				"level": 8,
+				"x": 17,
+				"y": 6
+			},
+			{
+				"class": "mage",
+				"name": "灰潮怨影",
+				"level": 9,
+				"x": 18,
+				"y": 3
+			}
+		],
+		"user_assets": {
+			"sq_ash_field_ashfolk_hut": {
+				"id": "sq_ash_field_ashfolk_hut",
+				"name": "烬民兽皮棚屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_ash_field_ashfolk_hut_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 738020,
+				"sha256": "eed7487db4c9e4f92b11af012b8ff5fec6e1fa8e08f7a55fc8474f0e6210a329",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 448.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7461
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_ash_field_sluice_gate": {
+				"id": "sq_ash_field_sluice_gate",
+				"name": "石化水闸",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_ash_field_sluice_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 619888,
+				"sha256": "c6183904bf9841ee3c14ab61b92e6b041724e422dbec9000b34928f89ba0f6e9",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 374,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7383
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_ash_field_stone_guard": {
+				"id": "sq_ash_field_stone_guard",
+				"name": "石化守军像",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_ash_field_stone_guard_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 457004,
+				"sha256": "831bd73ab31b724fe14df4a573f28d1b8ddd415b65573b5f96e35b6e9f550ace",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 240.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8066
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_ash_field_sentry_tower": {
+				"id": "sq_ash_field_sentry_tower",
+				"name": "旧防线哨塔",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_ash_field_sentry_tower_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 874036,
+				"sha256": "ea60834b62edb7adeca6fdb960b10e6bf83b4051b82d2468606da190c785c16b",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 338.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7598
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_ash_field_dike_wall": {
+				"id": "sq_ash_field_dike_wall",
+				"name": "残破石堤",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_ash_field_dike_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 629251,
+				"sha256": "e4325d73778504f89fe9572aab47eb8dd7358c8f3ca0a6f2676d04f47f7ba26a",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							]
+						]
+					},
+					"ground_width_px": 373.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7383
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_ash_field_cracked": {
+				"id": "sq_ash_field_cracked",
+				"name": "龟裂灰土",
+				"kind": "terrain",
+				"image": "tiles/sq_ash_field_cracked.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 11489,
+				"sha256": "c5855c5e6dc2618a4327029ae35f84660265d77a354abaf27afde1f37f53474a",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_ash_field_canal": {
+				"id": "sq_ash_field_canal",
+				"name": "旧渠石底",
+				"kind": "terrain",
+				"image": "tiles/sq_ash_field_canal.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10239,
+				"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_ash_field_ash": {
+				"id": "sq_ash_field_ash",
+				"name": "灰潮硬壳",
+				"kind": "terrain",
+				"image": "tiles/sq_ash_field_ash.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8680,
+				"sha256": "1ca9233a2a1440b5316d7f7a460f250c4c8cf567421608919565a88ef6c85c7d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_ash_field_dust": {
+				"id": "sq_ash_field_dust",
+				"name": "灰潮浮尘",
+				"kind": "terrain",
+				"image": "tiles/sq_ash_field_dust.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 5807,
+				"sha256": "d63db13243bf90d7d85eea8ab17c337cb3790ae7ce2abb0650569cfff2396985",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_ash_field_furrow": {
+				"id": "sq_ash_field_furrow",
+				"name": "新翻田垄",
+				"kind": "terrain",
+				"image": "tiles/sq_ash_field_furrow.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10953,
+				"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_ash_field_gravel": {
+				"id": "sq_ash_field_gravel",
+				"name": "碎石小路",
+				"kind": "terrain",
+				"image": "tiles/sq_ash_field_gravel.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10447,
+				"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_ash_field_dstone": {
+				"id": "sq_ash_field_dstone",
+				"name": "石化碎堤",
+				"kind": "terrain",
+				"image": "tiles/sq_ash_field_dstone.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9303,
+				"sha256": "4258118db0187038b858fb6c100c1419356adeb17620a8cb9253bc83eca7c183",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"reinforcements": [
+			{
+				"turn": 3,
+				"units": [
+					{
+						"class": "berserker",
+						"name": "灰潮石皮兽",
+						"level": 8
+					},
+					{
+						"class": "assassin",
+						"name": "灰潮掠食者",
+						"level": 8
+					}
+				],
+				"positions": [
+					{
+						"x": 19,
+						"y": 1
+					},
+					{
+						"x": 19,
+						"y": 4
+					}
+				]
+			},
+			{
+				"turn": 5,
+				"units": [
+					{
+						"class": "berserker",
+						"name": "灰潮石皮兽",
+						"level": 9
+					},
+					{
+						"class": "mage",
+						"name": "灰潮怨影",
+						"level": 8
+					}
+				],
+				"positions": [
+					{
+						"x": 19,
+						"y": 2
+					},
+					{
+						"x": 19,
+						"y": 5
+					}
+				]
+			}
+		]
+	}
+}

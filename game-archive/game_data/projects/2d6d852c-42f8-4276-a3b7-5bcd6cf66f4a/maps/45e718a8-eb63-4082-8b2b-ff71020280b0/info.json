@@ -1,0 +1,711 @@
+{
+	"id": "45e718a8-eb63-4082-8b2b-ff71020280b0",
+	"name": "支线 · 月见花林与观星台",
+	"revision": 1,
+	"updatedAt": "2026-12-22T18:42:12.751Z",
+	"document": {
+		"id": "sq_moon_grove",
+		"name": "支线 · 月见花林与观星台",
+		"description": "20×16 月夜林地：北角观星台、东西两座观测丘、中央月见花圃与精灵残拱。供支线 11、34 复用。",
+		"hosting": false,
+		"victory": {
+			"type": "seize",
+			"cell": [
+				11,
+				10
+			]
+		},
+		"defeat": {
+			"type": "all_players_dead",
+			"turn_limit": 8
+		},
+		"buildings": [
+			{
+				"instance_id": "sq_moon_grove_observatory_ring_1",
+				"asset_id": "sq_moon_grove_observatory_ring",
+				"x": 0,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_watch_stone_2",
+				"asset_id": "sq_moon_grove_watch_stone",
+				"x": 1,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_watch_stone_3",
+				"asset_id": "sq_moon_grove_watch_stone",
+				"x": 17,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_moonflower_bed_4",
+				"asset_id": "sq_moon_grove_moonflower_bed",
+				"x": 10,
+				"y": 7,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_moon_grove_elven_arch_5",
+				"asset_id": "sq_moon_grove_elven_arch",
+				"x": 16,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_6",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 8,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_7",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 10,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_8",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 12,
+				"y": 0,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_9",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 14,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_10",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 15,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_11",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 18,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_12",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 19,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_13",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 18,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_14",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 1,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_15",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 0,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_16",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 3,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_17",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 5,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_18",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 7,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_19",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 9,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_20",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 6,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_moon_grove_black_pine_21",
+				"asset_id": "sq_moon_grove_black_pine",
+				"x": 13,
+				"y": 4,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "mage",
+				"name": "精灵同伴",
+				"level": 9,
+				"x": 18,
+				"y": 14
+			},
+			{
+				"class": "priest",
+				"name": "随军司祭",
+				"level": 9,
+				"x": 18,
+				"y": 15
+			},
+			{
+				"class": "knight",
+				"name": "骑士团副官",
+				"level": 9,
+				"x": 17,
+				"y": 14
+			},
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 9,
+				"x": 19,
+				"y": 14
+			},
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 9,
+				"x": 17,
+				"y": 15
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "archer",
+				"name": "水晶猎人",
+				"level": 9,
+				"x": 4,
+				"y": 4
+			},
+			{
+				"class": "archer",
+				"name": "水晶猎人",
+				"level": 9,
+				"x": 16,
+				"y": 4
+			},
+			{
+				"class": "assassin",
+				"name": "水晶猎人",
+				"level": 9,
+				"x": 7,
+				"y": 9
+			},
+			{
+				"class": "knight",
+				"name": "神权国猎队长",
+				"level": 10,
+				"x": 9,
+				"y": 8
+			},
+			{
+				"class": "soldier",
+				"name": "神权国猎兵",
+				"level": 8,
+				"x": 14,
+				"y": 8
+			},
+			{
+				"class": "soldier",
+				"name": "神权国猎兵",
+				"level": 8,
+				"x": 8,
+				"y": 12
+			}
+		],
+		"user_assets": {
+			"sq_moon_grove_observatory_ring": {
+				"id": "sq_moon_grove_observatory_ring",
+				"name": "环形观星遗迹",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_moon_grove_observatory_ring_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1050803,
+				"sha256": "935bc7e50a1a8c76423d72b4a1ff7573b81bd4a021bdc2724a4d04e4ea28993a",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 459.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7422
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_moon_grove_watch_stone": {
+				"id": "sq_moon_grove_watch_stone",
+				"name": "观测石",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_moon_grove_watch_stone_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 508198,
+				"sha256": "f0cad2c49b21b3c3eec0597cd04fbd6155d1cd26f07af18a6ea8f6f0ae568026",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 444.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_moon_grove_moonflower_bed": {
+				"id": "sq_moon_grove_moonflower_bed",
+				"name": "月见花圃",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_moon_grove_moonflower_bed_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 675273,
+				"sha256": "90ec8c29f30ca7ed762c9bc8428ba58c058b9c142c6e28fec4eb667759c0bc2d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 448.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7051
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_moon_grove_elven_arch": {
+				"id": "sq_moon_grove_elven_arch",
+				"name": "古精灵残拱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_moon_grove_elven_arch_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 493706,
+				"sha256": "0636a6eca6dc66ee261351ca01015c3318a4035f8afa5152b343d71676b76679",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								4
+							]
+						]
+					},
+					"ground_width_px": 347,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7578
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_moon_grove_black_pine": {
+				"id": "sq_moon_grove_black_pine",
+				"name": "黑松",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_moon_grove_black_pine_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 397694,
+				"sha256": "c06ea7bca0f21ba315c0abdbb52fafe14d8cea3c41284474ec441a22ff788c67",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 262.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7695
+					},
+					"pivot_space": "frame",
+					"scale": 0.82
+				}
+			},
+			"sq_moon_grove_bluestone": {
+				"id": "sq_moon_grove_bluestone",
+				"name": "观星石台",
+				"kind": "terrain",
+				"image": "tiles/sq_moon_grove_bluestone.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8390,
+				"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_moon_grove_night": {
+				"id": "sq_moon_grove_night",
+				"name": "月夜林地",
+				"kind": "terrain",
+				"image": "tiles/sq_moon_grove_night.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8249,
+				"sha256": "b789e2df6ec77443a6ebbc8ff5f6ec27fb72c792ef693ba1270b1f558bd06011",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_moon_grove_stair": {
+				"id": "sq_moon_grove_stair",
+				"name": "石阶",
+				"kind": "terrain",
+				"image": "tiles/sq_moon_grove_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8806,
+				"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_moon_grove_gravel": {
+				"id": "sq_moon_grove_gravel",
+				"name": "碎石小路",
+				"kind": "terrain",
+				"image": "tiles/sq_moon_grove_gravel.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10447,
+				"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_moon_grove_nightsoil": {
+				"id": "sq_moon_grove_nightsoil",
+				"name": "深色林土",
+				"kind": "terrain",
+				"image": "tiles/sq_moon_grove_nightsoil.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9021,
+				"sha256": "84f256d56eb31b9b0095434869dfc5e3d1feeecf3718c2ac9df639e5b9cab24a",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"reinforcements": [
+			{
+				"turn": 4,
+				"units": [
+					{
+						"class": "archer",
+						"name": "神权国追兵",
+						"level": 9
+					},
+					{
+						"class": "assassin",
+						"name": "水晶猎人",
+						"level": 9
+					}
+				],
+				"positions": [
+					{
+						"x": 0,
+						"y": 11
+					},
+					{
+						"x": 1,
+						"y": 11
+					}
+				]
+			}
+		],
+		"time_of_day": 22
+	}
+}

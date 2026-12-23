@@ -1,0 +1,669 @@
+{
+	"id": "dab07b70-6d76-4e24-ad56-6fb21cc32571",
+	"name": "支线 · 苍脊旧哨所",
+	"revision": 1,
+	"updatedAt": "2026-12-22T18:01:18.631Z",
+	"document": {
+		"id": "sq_old_post",
+		"name": "支线 · 苍脊旧哨所",
+		"description": "18×18 山脊旧哨所：一格宽隘口石阶、残破木栅、猎户木屋与温泉热石堆。供支线 02、16、18、42、45 复用。",
+		"hosting": false,
+		"victory": {
+			"type": "defend_turns",
+			"turns": 4
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "sq_old_post_outpost_hut_1",
+				"asset_id": "sq_old_post_outpost_hut",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_post_log_cabin_2",
+				"asset_id": "sq_old_post_log_cabin",
+				"x": 0,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_post_hide_rack_3",
+				"asset_id": "sq_old_post_hide_rack",
+				"x": 4,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_post_hot_stones_4",
+				"asset_id": "sq_old_post_hot_stones",
+				"x": 12,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_post_broken_palisade_5",
+				"asset_id": "sq_old_post_broken_palisade",
+				"x": 8,
+				"y": 1,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_old_post_broken_palisade_6",
+				"asset_id": "sq_old_post_broken_palisade",
+				"x": 8,
+				"y": 6,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_old_post_broken_palisade_7",
+				"asset_id": "sq_old_post_broken_palisade",
+				"x": 5,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_post_broken_palisade_8",
+				"asset_id": "sq_old_post_broken_palisade",
+				"x": 1,
+				"y": 9,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "knight",
+				"name": "老将盾卫",
+				"level": 6,
+				"x": 7,
+				"y": 5
+			},
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 5,
+				"x": 13,
+				"y": 16
+			},
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 5,
+				"x": 14,
+				"y": 17
+			},
+			{
+				"class": "pegasusKnight",
+				"name": "天马斥候",
+				"level": 5,
+				"x": 13,
+				"y": 17
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "berserker",
+				"name": "马匪头目",
+				"level": 6,
+				"x": 11,
+				"y": 6
+			},
+			{
+				"class": "soldier",
+				"name": "马匪甲",
+				"level": 5,
+				"x": 10,
+				"y": 5
+			},
+			{
+				"class": "soldier",
+				"name": "马匪乙",
+				"level": 5,
+				"x": 10,
+				"y": 6
+			},
+			{
+				"class": "archer",
+				"name": "马匪弓手",
+				"level": 5,
+				"x": 12,
+				"y": 7
+			},
+			{
+				"class": "lancer",
+				"name": "马匪骑手",
+				"level": 5,
+				"x": 13,
+				"y": 9
+			}
+		],
+		"user_assets": {
+			"sq_old_post_outpost_hut": {
+				"id": "sq_old_post_outpost_hut",
+				"name": "破旧哨所小屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_post_outpost_hut_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 925929,
+				"sha256": "92b6bea7265d4d51d0b01f2dc0975d0da0c071d5960410d8ab5695c2e3614232",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							]
+						]
+					},
+					"ground_width_px": 426.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7207
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_post_log_cabin": {
+				"id": "sq_old_post_log_cabin",
+				"name": "猎户原木小屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_post_log_cabin_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1021969,
+				"sha256": "071268c0456eb14f91fa08b8e98b019662739bd99cefa64fcda2e94fa01f4d0a",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 413.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7461
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_post_hot_stones": {
+				"id": "sq_old_post_hot_stones",
+				"name": "温泉热石堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_post_hot_stones_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 725622,
+				"sha256": "1da5c5587c48d7cc366e426ceac3d9bcc7ddc54eaf234b21e696e28ebfa2e964",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 441.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_post_hide_rack": {
+				"id": "sq_old_post_hide_rack",
+				"name": "晾皮木架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_post_hide_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 429940,
+				"sha256": "a1eb2771724b7667783c0ebdf63c09fad5df2e6c964da036548102b91d0284c1",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 391,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7676
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_post_broken_palisade": {
+				"id": "sq_old_post_broken_palisade",
+				"name": "残破木栅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_post_broken_palisade_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 555678,
+				"sha256": "23cb64497689376aaa0aa46f767cc6446807c490a452c7355673a46f3797b8e3",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 422,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7148
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				}
+			},
+			"sq_old_post_slab": {
+				"id": "sq_old_post_slab",
+				"name": "哨所石台",
+				"kind": "terrain",
+				"image": "tiles/sq_old_post_slab.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10239,
+				"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_post_grass": {
+				"id": "sq_old_post_grass",
+				"name": "青草坡土",
+				"kind": "terrain",
+				"image": "tiles/sq_old_post_grass.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9373,
+				"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_post_cliff": {
+				"id": "sq_old_post_cliff",
+				"name": "灰岩崖壁",
+				"kind": "terrain",
+				"image": "tiles/sq_old_post_cliff.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10241,
+				"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_post_stair": {
+				"id": "sq_old_post_stair",
+				"name": "石阶",
+				"kind": "terrain",
+				"image": "tiles/sq_old_post_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8806,
+				"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_post_road": {
+				"id": "sq_old_post_road",
+				"name": "夯土路",
+				"kind": "terrain",
+				"image": "tiles/sq_old_post_road.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6075,
+				"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_post_gravel": {
+				"id": "sq_old_post_gravel",
+				"name": "碎石小路",
+				"kind": "terrain",
+				"image": "tiles/sq_old_post_gravel.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10447,
+				"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"reinforcements": [
+			{
+				"turn": 2,
+				"units": [
+					{
+						"class": "soldier",
+						"name": "马匪增援",
+						"level": 5
+					},
+					{
+						"class": "soldier",
+						"name": "马匪增援",
+						"level": 5
+					}
+				],
+				"positions": [
+					{
+						"x": 17,
+						"y": 8
+					},
+					{
+						"x": 17,
+						"y": 9
+					}
+				]
+			}
+		]
+	}
+}

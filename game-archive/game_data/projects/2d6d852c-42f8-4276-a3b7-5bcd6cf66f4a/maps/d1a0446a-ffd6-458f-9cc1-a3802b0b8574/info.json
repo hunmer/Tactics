@@ -1,0 +1,850 @@
+{
+	"id": "d1a0446a-ffd6-458f-9cc1-a3802b0b8574",
+	"name": "支线 · 旧宅庄园",
+	"revision": 1,
+	"updatedAt": "2026-12-22T18:39:12.395Z",
+	"document": {
+		"id": "sq_old_manor",
+		"name": "支线 · 旧宅庄园",
+		"description": "20×16 高墙围合的没落旧宅：主楼石台、独立账房、水景池、凉亭，南墙留有坍塌暗门。供支线 23、32 复用。",
+		"hosting": false,
+		"victory": {
+			"type": "seize",
+			"cell": [
+				14,
+				4
+			]
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "sq_old_manor_mansion_1",
+				"asset_id": "sq_old_manor_mansion",
+				"x": 3,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_manor_gazebo_2",
+				"asset_id": "sq_old_manor_gazebo",
+				"x": 3,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_manor_account_house_3",
+				"asset_id": "sq_old_manor_account_house",
+				"x": 13,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_manor_stone_pool_4",
+				"asset_id": "sq_old_manor_stone_pool",
+				"x": 9,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_manor_iron_gate_5",
+				"asset_id": "sq_old_manor_iron_gate",
+				"x": 16,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_6",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_7",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 1,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_8",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 1,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_9",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 2,
+				"y": 13,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_10",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 6,
+				"y": 0,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_11",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 10,
+				"y": 0,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_12",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 2,
+				"y": 0,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_13",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 10,
+				"y": 13,
+				"rotation": 1
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_14",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 16,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "sq_old_manor_court_wall_15",
+				"asset_id": "sq_old_manor_court_wall",
+				"x": 16,
+				"y": 8,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 12,
+				"x": 7,
+				"y": 15
+			},
+			{
+				"class": "lancer",
+				"name": "主角兄长",
+				"level": 12,
+				"x": 8,
+				"y": 15
+			},
+			{
+				"class": "assassin",
+				"name": "黑市窃贼",
+				"level": 11,
+				"x": 6,
+				"y": 15
+			},
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 11,
+				"x": 9,
+				"y": 15
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "knight",
+				"name": "帝国巡逻队长",
+				"level": 12,
+				"x": 14,
+				"y": 6
+			},
+			{
+				"class": "soldier",
+				"name": "帝国巡逻兵",
+				"level": 11,
+				"x": 12,
+				"y": 10
+			},
+			{
+				"class": "soldier",
+				"name": "帝国巡逻兵",
+				"level": 11,
+				"x": 8,
+				"y": 5
+			},
+			{
+				"class": "lancer",
+				"name": "帝国轻骑",
+				"level": 11,
+				"x": 18,
+				"y": 6
+			},
+			{
+				"class": "archer",
+				"name": "帝国弩手",
+				"level": 11,
+				"x": 8,
+				"y": 3
+			}
+		],
+		"user_assets": {
+			"sq_old_manor_mansion": {
+				"id": "sq_old_manor_mansion",
+				"name": "旧宅主楼",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_manor_mansion_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 1155787,
+				"sha256": "da539dfec28e3e74ac144614d391c4c5ce68e73b216e9ce45fdab931bd631244",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								0,
+								4
+							],
+							[
+								1,
+								4
+							],
+							[
+								2,
+								4
+							],
+							[
+								3,
+								4
+							]
+						]
+					},
+					"ground_width_px": 449.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7051
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_manor_gazebo": {
+				"id": "sq_old_manor_gazebo",
+				"name": "石柱凉亭",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_manor_gazebo_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 941401,
+				"sha256": "01d88c3d7baf500d686deb7e84378e5f211a621057146b14906e36fb0ec0906d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 386,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7344
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_manor_account_house": {
+				"id": "sq_old_manor_account_house",
+				"name": "账房石屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_manor_account_house_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 982578,
+				"sha256": "8aacec618d91546fff143202cf7aa82e9860c8af4db650abf4e9c60a4856b530",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 404,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7266
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_manor_iron_gate": {
+				"id": "sq_old_manor_iron_gate",
+				"name": "铁艺庭门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_manor_iron_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 724631,
+				"sha256": "6c34f87958d53fe87edde22a35fc5f807e48797716e90e0c1260412c5506dcbd",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 446.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7031
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_manor_court_wall": {
+				"id": "sq_old_manor_court_wall",
+				"name": "庭院石墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_manor_court_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 655386,
+				"sha256": "92bfeba1619b59f696b9584c1b4acfb2fa49d05e34ce6b0a82c039892ea04b87",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							]
+						]
+					},
+					"ground_width_px": 409,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7207
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_manor_stone_pool": {
+				"id": "sq_old_manor_stone_pool",
+				"name": "方形水景池",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/sq_old_manor_stone_pool_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 493644,
+				"sha256": "8d3fae8e1ea733489538e14ec3061b850fba9eb1705b9fa0fe1f0dc937d939c1",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 447.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7012
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"sq_old_manor_road": {
+				"id": "sq_old_manor_road",
+				"name": "夯土路",
+				"kind": "terrain",
+				"image": "tiles/sq_old_manor_road.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6075,
+				"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_manor_wallstone": {
+				"id": "sq_old_manor_wallstone",
+				"name": "围墙石",
+				"kind": "terrain",
+				"image": "tiles/sq_old_manor_wallstone.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9467,
+				"sha256": "77554311e7b533e69e1580792ebd216bdad03a9eaef79485928bb55ae8ab8784",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_manor_slab": {
+				"id": "sq_old_manor_slab",
+				"name": "哨所石台",
+				"kind": "terrain",
+				"image": "tiles/sq_old_manor_slab.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10239,
+				"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_manor_olive": {
+				"id": "sq_old_manor_olive",
+				"name": "枯黄草地",
+				"kind": "terrain",
+				"image": "tiles/sq_old_manor_olive.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9935,
+				"sha256": "284ce0b87108fb0a5a1002212a63c9bf96d254e6323e503fc5b71c91c51a96ef",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_manor_flag": {
+				"id": "sq_old_manor_flag",
+				"name": "广场石板",
+				"kind": "terrain",
+				"image": "tiles/sq_old_manor_flag.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9467,
+				"sha256": "77554311e7b533e69e1580792ebd216bdad03a9eaef79485928bb55ae8ab8784",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_manor_stair": {
+				"id": "sq_old_manor_stair",
+				"name": "石阶",
+				"kind": "terrain",
+				"image": "tiles/sq_old_manor_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8806,
+				"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"sq_old_manor_rubble": {
+				"id": "sq_old_manor_rubble",
+				"name": "坍塌碎石",
+				"kind": "terrain",
+				"image": "tiles/sq_old_manor_rubble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9303,
+				"sha256": "4258118db0187038b858fb6c100c1419356adeb17620a8cb9253bc83eca7c183",
+				"saved": true,
+				"tags": [
+					"sidequest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"reinforcements": [
+			{
+				"turn": 2,
+				"units": [
+					{
+						"class": "soldier",
+						"name": "帝国巡逻增援",
+						"level": 11
+					},
+					{
+						"class": "soldier",
+						"name": "帝国巡逻增援",
+						"level": 11
+					}
+				],
+				"positions": [
+					{
+						"x": 19,
+						"y": 6
+					},
+					{
+						"x": 19,
+						"y": 7
+					}
+				]
+			},
+			{
+				"turn": 4,
+				"units": [
+					{
+						"class": "lancer",
+						"name": "帝国巡逻增援",
+						"level": 11
+					},
+					{
+						"class": "archer",
+						"name": "帝国巡逻增援",
+						"level": 11
+					}
+				],
+				"positions": [
+					{
+						"x": 18,
+						"y": 5
+					},
+					{
+						"x": 19,
+						"y": 5
+					}
+				]
+			}
+		]
+	}
+}
