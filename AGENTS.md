@@ -41,6 +41,8 @@
 
 ## 文档索引
 
+- @rules/ui-layout.md — 固定 UI 在 `.tscn` 中排版并支持编辑器直接预览，动态子项按数据生成
+
 - @claude/overview.md — 架构总览；@claude/conventions.md — 命令 / 规范 / 禁忌
 - @rules/godot-tools-map.md — godot 工具分类地图 + **按会话激活配方**（全集 295，旧口径 298；`BREAKPOINT_TOOLSETS=runtime,dap,knowledge` 决定哪 49 个可激活）
 - skill `godot-debug` — 运行态 / 画面 / 断点验证前必读：按会话激活步骤、可激活工具清单、场景表、断言阶梯、坑
