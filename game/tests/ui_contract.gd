@@ -188,8 +188,32 @@ func _run() -> void:
 	_check_source("res://scripts/battle/result_presentation.gd",
 		["UIFactoryScript.button("],
 		[])
-	_check_source("res://scripts/scenes/title.gd",
-		["UIFactoryScript.button("], [])
+	# 入树前即有可编辑节点，避免布局退回到 _ready 动态创建。
+	var home := preload("res://scenes/HomeEntry.tscn").instantiate()
+	var title := preload("res://scenes/Title.tscn").instantiate()
+	_expect(home.get_node("MenuCenter/MenuList").get_child_count() == 4, "入场菜单预置四个按钮")
+	_expect(title.has_node("Heading") and title.has_node("Footer"), "标题和页脚预置")
+	for page in [home, title]:
+		var bg := page.get_node("Background") as TextureRect
+		_expect(bg != null and bg.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "背景等比居中")
+		root.add_child(page)
+		_expect(bg.texture != null, "菜单背景可解析")
+	await process_frame
+	await process_frame
+	var menu_list := home.get_node("MenuCenter/MenuList") as VBoxContainer
+	_expect(menu_list.get_global_rect().get_center().distance_to(home.size * Vector2(0.5, 0.6)) < 2.0, "菜单在山谷留白处居中")
+	_expect(menu_list.get_child(0).get_theme_font_size("font_size") == 20, "入场按钮保留场景字号")
+	_expect(title.get_node("Menu/StartButton").get_theme_font_size("font_size") == 24, "标题按钮保留场景字号")
+	for menu_button in [home.get_node("MenuCenter/MenuList/BtnStart"), title.get_node("Menu/StartButton")]:
+		_expect(menu_button is PixelButtonScript and menu_button.has_theme_stylebox_override("focus"), "菜单沿用像素按钮和焦点样式")
+		_expect(not menu_button.hover_sfx_enabled and not menu_button.click_sfx_enabled, "菜单按钮音效由全局处理")
+	home.get_node("MenuCenter/MenuList/BtnSettings").pressed.emit()
+	var toast := home.get_node("Toast") as Label
+	_expect(toast.visible and toast.text.contains("设置"), "设置按钮触发占位提示")
+	await create_timer(home.TOAST_SECONDS + 0.1).timeout
+	_expect(not toast.visible, "提示自动消失")
+	home.free()
+	title.free()
 	_check_source("res://scripts/scenes/game_entry.gd",
 		["UIFactoryScript.button("], [])
 	# 一方源码不再裸创建按钮：按钮族一律经 ui/components 组件 / UIFactory
