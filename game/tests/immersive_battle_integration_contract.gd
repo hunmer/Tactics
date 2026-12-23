@@ -181,7 +181,21 @@ func _run() -> void:
 	var bd_defender: Dictionary = backdrop_battle.chapter.enemyUnits[0]
 	_reset_unit(bd_caster, 999)
 	_reset_unit(bd_defender, 999)
+	var action_voice: AudioStreamPlayer = backdrop_battle._sfx._action_voice
+	var order := []
+	var voice_done := func(): order.append("voice")
+	var check_phase := func(phase, _event):
+		if phase == &"windup":
+			order.append("windup")
+		if phase in [&"windup", &"strike"]:
+			_check(not action_voice.playing, "起手前应播完语音，出手时不重复播放")
+	action_voice.finished.connect(voice_done)
+	backdrop_stage.strike_scheduled.connect(func(_event):
+		backdrop_stage._anim.phase_started.connect(check_phase), CONNECT_ONE_SHOT)
 	await backdrop_battle._resolve_combat_async(bd_caster, bd_defender)
+	action_voice.finished.disconnect(voice_done)
+	backdrop_stage._anim.phase_started.disconnect(check_phase)
+	_check(order.slice(0, 2) == ["voice", "windup"], "先播完出手语音，再执行攻击动作")
 	_check(backdrop_battle._sfx._action_voice.stream != null, "沉浸对战播放出手语音")
 	_check(backdrop_battle._sfx._reaction_voice.stream != null, "沉浸对战播放目标反应")
 	_check(bd_finished.size() == 1, "背景舞台演出恰完成一次")
@@ -194,22 +208,28 @@ func _run() -> void:
 	_check(bd_visible_during.size() == 1 and bool(bd_visible_during[0]), "演出期间舞台层可见（背景显示）")
 	_check(backdrop_battle._stage_layer.visible == false, "演出结束舞台层恢复隐藏（背景不显示）")
 	await _check_stage_death(backdrop_battle, bd_caster, bd_defender)
-	_check(not is_instance_valid(backdrop_battle.battle_ui._toast), "敌军被击败不显示我方退场消息")
+	var story = backdrop_battle._story_flow
+	_check(story.retreat_view == null and not story.has_retreats(), "敌军被击败不显示我方退场对话")
 	var fallen: Dictionary = backdrop_battle.chapter.playerUnits[1]
 	var enemy: Dictionary = backdrop_battle.chapter.enemyUnits[1]
 	var notices := []
-	backdrop_battle.battle_ui.child_entered_tree.connect(func(node: Node):
-		if node is Label and node.text.contains("退场"):
-			_check(not backdrop_battle._stage_layer.visible, "退场消息应在返回战棋地图后显示")
-			notices.append(node.text))
+	story.child_entered_tree.connect(func(node: Node):
+		if node.name == &"RetreatDialogue":
+			_confirm_retreat.call_deferred(backdrop_battle, fallen, notices))
+	var reaction: AudioStreamPlayer = backdrop_battle._sfx._reaction_voice
+	reaction.stop()
+	backdrop_stage.impact_presented.connect(func(hit):
+		_check(hit.died and not reaction.playing, "沉浸式致死命中时不提前播放我方退场语音"), CONNECT_ONE_SHOT)
 	await _check_stage_death(backdrop_battle, enemy, fallen)
-	_check(notices.size() == 1 and notices[0].contains(fallen.name), "我方被击败应显示一次具名退场消息")
+	_check(notices == [fallen.name] and story.retreat_view == null and backdrop_battle.battle_ui.visible,
+		"点击确认后关闭对话、恢复 HUD 并继续战斗")
 	backdrop_battle.queue_free()
 	await process_frame
 	await process_frame
 
 	await _check_area_picker(battle, caster)
 	await _check_board_death(battle, caster, battle.chapter.enemyUnits[2])
+	await _check_victory_dialogue(battle)
 	settings.call("set_battle_immersive_presentation", old_setting)
 	scene_args.set("battle_args", {})
 	battle.queue_free()
@@ -293,8 +313,9 @@ func _check_board_fx(battle, caster: Dictionary, defender: Dictionary) -> void:
 	_check(action.playing and action.stream.resource_path.ends_with("/char_hero/critical.ogg"), "暴击替代普通出手")
 	battle._sfx.play_impact({target_id = caster.id, hit = false, has_pixel_audio = true})
 	_check(reaction.playing and reaction.stream.resource_path.ends_with("/char_hero/dodge.ogg"), "图集音效不屏蔽闪避")
+	reaction.stop()
 	battle._sfx.play_impact({target_id = caster.id, hit = true, died = true, damage = 9, has_pixel_audio = true})
-	_check(reaction.playing and reaction.stream.resource_path.ends_with("/char_hero/death.ogg"), "阵亡优先于受伤")
+	_check(not reaction.playing, "地图致死命中不提前播放我方退场语音")
 	anim.pixel_player.cue_reached.disconnect(on_cue)
 	anim.pixel_player.fx_spawned.disconnect(check_scale)
 	_check(seen == [true, false], "范围命中每目标一份图集，只播放一次音轨")
@@ -374,6 +395,63 @@ func _check_area_picker(battle, caster: Dictionary) -> void:
 	_check(enemies[0].hp < 999 and enemies[1].hp < 999 and enemies[2].hp == 999 and ally.hp == 999, "只命中覆盖区域内敌军")
 	_check(caster.mp == 18 and caster.weaponBag[0].uses == uses - 1 and caster.skillCooldowns.blizzard == 2, "群体技能只消耗一次 MP、冷却及耐久")
 	_check(anim.pixel_player.active_count() == 0 and battle.range_overlay._area_markers.is_empty(), "演出后清理图集与选格")
+
+
+func _confirm_retreat(battle, fallen: Dictionary, notices: Array) -> void:
+	await process_frame
+	await process_frame
+	var view = battle._story_flow.retreat_view
+	var voice: AudioStreamPlayer = battle._sfx._reaction_voice
+	_check(voice.playing and voice.stream.resource_path.ends_with("/char_knight_officer/death.ogg"),
+		"退场对话出现时播放对应语音")
+	_check(not battle._stage_layer.visible and not battle.battle_ui.visible
+		and battle.mode == battle.Mode.ANIMATING, "回到地图后锁定战斗并隐藏 HUD")
+	_check(view._left.texture != null and view._left.is_visible_in_tree()
+		and view._heading.text == fallen.name and view._text.text == "接下来……就交给你们了……",
+		"使用退场角色立绘、姓名和对应中文台词")
+	await create_timer(0.25).timeout
+	_check(view.is_visible_in_tree() and battle.mode == battle.Mode.ANIMATING,
+		"未点击前不能自行继续")
+	notices.append(view._heading.text)
+	_click_dialogue(view._advance)
+	await process_frame
+	if is_instance_valid(battle) and battle._story_flow.retreat_view != null:
+		_check(false, "继续战斗按钮应能收到鼠标点击")
+		view._advance.pressed.emit()
+
+
+func _click_dialogue(button: Button) -> void:
+	for pressed in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.position = button.get_global_rect().get_center()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = pressed
+		root.push_input(click, true)
+
+
+func _check_victory_dialogue(battle) -> void:
+	var flow = battle._story_flow
+	flow._session_override = battle
+	flow._captions = {"scenes": [{"id": "test_win", "trigger": "post_battle", "lines": [
+		{"speaker": "narrator", "text": "胜利了！"},
+		{"speaker": "narrator", "text": "我们回去吧。"},
+		{"speaker": "narrator", "text": "好。"},
+	]}]}
+	flow._scheduler = StoryActScheduler.new(flow._captions)
+	battle.mode = battle.Mode.ANIMATING
+	flow.post_battle_act()
+	await process_frame
+	await process_frame
+	if not flow.dialogue_active():
+		_check(false, "战后剧情应打开")
+		return
+	var view = flow.get_child(-1)._view
+	_click_dialogue(view._advance)
+	await process_frame
+	_check(view._text.text == "我们回去吧。", "战后点击继续进入下一句")
+	_click_dialogue(view._skip)
+	await process_frame
+	_check(not flow.dialogue_active() and battle.battle_ui.visible, "战后点击退出对话恢复战斗界面")
 
 
 func _check_stage_death(battle, caster: Dictionary, target: Dictionary) -> void:

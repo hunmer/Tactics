@@ -180,7 +180,7 @@ func prepare_event(event: Dictionary, anim_speed: float = 1.0, skipped: bool = f
 ## 单次出手循环（windup→step→strike→hit→return），作用于 strike_event 的
 ## attacker_id / primary_target / impacts；结束不自动收尾，由调用方决定
 ## 继续下一次出手或 finish_event（快照恢复以 prepare_event 捕获值为准）。
-func run_strike(strike_event: Dictionary, approach_target := false) -> void:
+func run_strike(strike_event: Dictionary, approach_target := false, hold_position := false) -> void:
 	var attacker_id := StringName(strike_event.get(&"attacker_id", &""))
 	var target_id := AttackEventScript.primary_target_id(strike_event)
 	var attacker := _sprite(attacker_id)
@@ -218,7 +218,7 @@ func run_strike(strike_event: Dictionary, approach_target := false) -> void:
 				await _main_property(attacker, "global_position", start + direction * travel, seconds)
 			else:
 				attacker.set_pose(CharacterSheet.POSE_IDLE, direction)
-		elif mounted:
+		elif mounted or hold_position:
 			attacker.set_pose(CharacterSheet.POSE_IDLE, direction)
 			await _wait(STEP_SKILL if skill else STEP_NORMAL)
 		else:

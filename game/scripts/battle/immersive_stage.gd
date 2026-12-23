@@ -22,6 +22,8 @@ const PixelFxPlayerScript = preload("res://scripts/battle/pixel_fx_player.gd")
 
 var _fx_player: Node
 var _fx_waiting := false
+var strike_voice: Callable
+var _voice: AudioStreamPlayer
 
 signal presentation_started(event: Dictionary)
 signal presentation_finished(event: Dictionary, skipped: bool)
@@ -218,10 +220,24 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 					pseudo[&"weapon_audio"] = true
 			_hud.show_pair(_stage_units, impact)
 			strike_scheduled.emit(pseudo)
-			var melee := ActionAnimScript.template_for(pseudo) == &"slash"
-			if not melee:
+			if not _skip_requested and strike_voice.is_valid():
+				_voice = strike_voice.call(pseudo)
+				# stop() 不会发出 finished，逐帧检查以支持跳过和退出。
+				while is_instance_valid(_voice) and _voice.playing and not _skip_requested:
+					await get_tree().process_frame
+				_voice = null
+			if _cancelled:
+				return
+			if _skip_requested:
+				_apply_impact_state(impact)
+				continue
+			# 物理技能可共用斩击特效，远程施放者仍留在自己的站位。
+			var slash := ActionAnimScript.template_for(pseudo) == &"slash"
+			var hold_position: bool = pseudo.kind == &"skill" and is_instance_valid(striker) \
+				and WeaponData.unit_weapon(striker.unit).get(&"type") in [&"bow", &"anima", &"dark", &"staff"]
+			if not slash:
 				strike_audio.emit(pseudo)
-			await _anim.run_strike(pseudo, melee)
+			await _anim.run_strike(pseudo, slash and not hold_position, hold_position)
 			_current_impact_index = -1
 			if not is_inside_tree():
 				_teardown()
@@ -263,6 +279,8 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 
 ## 整体跳过请求（宿主 skip 输入）：当前出手立即收尾，剩余 impact 只推进状态不再演出。
 func request_skip() -> void:
+	if is_instance_valid(_voice):
+		_voice.stop()
 	if is_instance_valid(_hud):
 		_hud.reset()
 	_skip_requested = true
@@ -418,6 +436,9 @@ func _teardown_dynamic() -> void:
 
 
 func _teardown() -> void:
+	if is_instance_valid(_voice):
+		_voice.stop()
+		_voice = null
 	if is_instance_valid(_fx_player):
 		_fx_player.clear()
 	_teardown_dynamic()

@@ -2,7 +2,7 @@
 ## 场景负责输入状态、剧情和胜负。演出期间先播事件，再刷新单位、移除死者并展示奖励。
 extends Node
 
-signal player_defeated(unit_name: String)
+signal player_defeated(unit: Dictionary)
 
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 
@@ -212,7 +212,7 @@ func _finish_attack_deaths(deaths: Array, returned_from_stage: bool, options: Di
 func _remove_defeated(unit: Dictionary) -> void:
 	_grid.remove_unit(unit)
 	if unit.faction == &"player":
-		player_defeated.emit(String(unit.name))
+		player_defeated.emit(unit)
 
 
 func on_unit_death(u: Dictionary) -> void:

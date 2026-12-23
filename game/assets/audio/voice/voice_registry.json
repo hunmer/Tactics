@@ -44,6 +44,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_hero/death.ogg",
           "line_ja": "みんな、すまない……",
+          "line_zh": "大家……对不起……",
           "duration_s": 2.12
         },
         "victory": {
@@ -143,6 +144,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_best_friend/death.ogg",
           "line_ja": "先に行けよ……",
+          "line_zh": "你们先走吧……",
           "duration_s": 1.49
         },
         "victory": {
@@ -242,6 +244,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_elf_companion/death.ogg",
           "line_ja": "森へ、帰りたい……",
+          "line_zh": "好想……回到森林里去……",
           "duration_s": 2.27
         },
         "victory": {
@@ -341,6 +344,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_knight_officer/death.ogg",
           "line_ja": "あとは、任せた……",
+          "line_zh": "接下来……就交给你们了……",
           "duration_s": 2.03
         },
         "victory": {
@@ -440,6 +444,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_mercenary/death.ogg",
           "line_ja": "ついてねえな……",
+          "line_zh": "啧……真倒霉啊……",
           "duration_s": 3.16
         },
         "victory": {
@@ -539,6 +544,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_pegasus/death.ogg",
           "line_ja": "もう、飛べない……",
+          "line_zh": "我已经……飞不动了……",
           "duration_s": 3.1
         },
         "victory": {
@@ -638,6 +644,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_priest/death.ogg",
           "line_ja": "どうか、許しを……",
+          "line_zh": "请……宽恕我……",
           "duration_s": 2.06
         },
         "victory": {
@@ -737,6 +744,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_hierarch/death.ogg",
           "line_ja": "光が、消える……",
+          "line_zh": "光……要消失了……",
           "duration_s": 4.52
         },
         "victory": {
@@ -836,6 +844,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_emperor/death.ogg",
           "line_ja": "我が夢も、ここまでか……",
+          "line_zh": "朕的宏愿……就到此为止了吗……",
           "duration_s": 3.3
         },
         "victory": {
@@ -935,6 +944,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_ash_berserker/death.ogg",
           "line_ja": "腕が、重い……",
+          "line_zh": "胳膊……好沉……",
           "duration_s": 3.57
         },
         "victory": {
@@ -1034,6 +1044,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_young_crusader/death.ogg",
           "line_ja": "私は、間違って……",
+          "line_zh": "难道……是我错了……",
           "duration_s": 3.17
         },
         "victory": {
@@ -1133,6 +1144,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_thief/death.ogg",
           "line_ja": "逃げ損ねたな……",
+          "line_zh": "这回……没能逃掉啊……",
           "duration_s": 2.07
         },
         "victory": {
@@ -1232,6 +1244,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_imperial_friend/death.ogg",
           "line_ja": "また、三人で……",
+          "line_zh": "还想再和你们两个……一起……",
           "duration_s": 4.12
         },
         "victory": {
@@ -1331,6 +1344,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_veteran_shieldbearer/death.ogg",
           "line_ja": "ここは、通さん……",
+          "line_zh": "休想……从这里过去……",
           "duration_s": 2.23
         },
         "victory": {
@@ -1430,6 +1444,7 @@
         "death": {
           "path": "res://assets/audio/voice/char_hero_brother/death.ogg",
           "line_ja": "弟を、頼む……",
+          "line_zh": "我弟弟……就拜托你们了……",
           "duration_s": 2.32
         },
         "victory": {

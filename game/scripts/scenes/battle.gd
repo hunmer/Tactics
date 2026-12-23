@@ -835,14 +835,17 @@ func _configure_action_modules() -> void:
 	if _standalone_debug:
 		battle_ui.immersive_toggle.set_pressed_no_signal(true)
 	battle_ui.immersive_presentation_changed.connect(_immersive_stage.set_enabled)
-	_immersive_stage.strike_audio.connect(_sfx.play_strike)
+	_immersive_stage.strike_voice = _sfx.play_strike_voice
+	_immersive_stage.strike_audio.connect(_sfx.play_weapon_sound)
 	_immersive_stage.impact_presented.connect(_sfx.play_impact)
 	_immersive_stage.presentation_started.connect(_on_immersive_stage_started)
 	_immersive_stage.presentation_finished.connect(_on_immersive_stage_finished)
 	_presentation = ActionPresentationScript.new()
 	_presentation.name = "BattleActionPresentation"
 	add_child(_presentation)
-	_presentation.player_defeated.connect(battle_ui.show_retreat)
+	_story_flow.retreat_started.connect(_sfx.play_retreat)
+	_presentation.player_defeated.connect(func(unit: Dictionary):
+		_story_flow.queue_retreat(unit, _sfx.retreat_line(unit)))
 	_presentation.setup(_unit_sprites, action_anim, _immersive_stage, _fx, _result_stage,
 		_level_up, renderer, grid, _float_cell_to_screen)
 
@@ -1250,11 +1253,16 @@ func _on_condition_tick(unit: Dictionary, delta: int) -> void:
 	_fx.spawn_float_text(unit, "%+d" % delta, Color.LIGHT_GREEN if delta > 0 else Color.SALMON)
 	if unit.isDead:
 		_on_unit_death(unit)
-		_check_battle_end()
+		if not _story_flow.has_retreats():
+			_check_battle_end()
 
 
 func _on_player_phase(turn_num: int) -> void:
 	_handoff.cancel()
+	if _story_flow.has_retreats():
+		await _story_flow.play_retreats()
+		if not is_inside_tree() or _check_battle_end():
+			return
 	if _battle_ended:
 		return  # 战斗已分胜负，丢弃后续回合信号
 	# L1 埋点：回合切换（按 AGENTS.md 调试埋点强制原则）
@@ -1288,6 +1296,10 @@ func _on_player_phase(turn_num: int) -> void:
 
 func _on_enemy_phase(turn_num: int) -> void:
 	_handoff.cancel()
+	if _story_flow.has_retreats():
+		await _story_flow.play_retreats()
+		if not is_inside_tree() or _check_battle_end():
+			return
 	if _battle_ended:
 		return  # 战斗已分胜负，丢弃后续回合信号
 	# L1 埋点：回合切换
@@ -1519,6 +1531,8 @@ func _restore_battle_side_columns() -> void:
 ## 战场 UI（结束回合按钮 / 菜单面板）命中时让出缩放手势，避免误触。
 
 func _input(event: InputEvent) -> void:
+	if _story_flow != null and _story_flow.dialogue_active():
+		return  # 让剧情视图收到点击，不走 ANIMATING 的跳过逻辑。
 	if _rewind_preview.playing:
 		get_viewport().set_input_as_handled()
 		return
@@ -1602,6 +1616,9 @@ var _key_handlers: Dictionary = {}
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _story_flow != null and _story_flow.dialogue_active():
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.keycode == KEY_V and (event.is_command_or_control_pressed() or event.alt_pressed):
 		return
 	if event is InputEventKey and event.keycode == KEY_B and event.get_modifiers_mask() != 0:
@@ -2525,6 +2542,7 @@ func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
 	])
 	_log_pincer_result("combat", result)
 	await _presentation.present_attack(attacker, defender, outcome, options)
+	await _story_flow.play_retreats()
 	if not is_inside_tree():
 		return
 	# 双方任一为 boss 都算接战。奖励演出结束后再触发剧情。
@@ -2566,6 +2584,7 @@ func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, ce
 	])
 	_log_pincer_result("skill", result)
 	await _presentation.present_skill(caster, targets, skill_id, center, outcome, options)
+	await _story_flow.play_retreats()
 	if not is_inside_tree():
 		return true
 	mode = Mode.IDLE
@@ -2588,6 +2607,7 @@ func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> 
 	# 演出与奖励共用同一次采样（普攻/技能同款：只影响表现，不动结算）。
 	var options := turn_director.get_action_anim_options(user.id)
 	await _presentation.present_item(user, outcome, options)
+	await _story_flow.play_retreats()
 	if not is_inside_tree():
 		return true
 	await _presentation.present_rewards(user, outcome, options)

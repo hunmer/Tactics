@@ -10,6 +10,8 @@
 ## 不持有本场景（battle.gd）引用；scheduler 管触发与幂等，本模块管遮挡与播放。
 extends Node
 
+signal retreat_started(unit: Dictionary)
+
 const StoryBindingsScript = preload("res://scripts/story/story_bindings.gd")
 const StoryCaptionsLoaderScript = preload("res://scripts/story/story_captions_loader.gd")
 const StoryActSchedulerScript = preload("res://scripts/battle/story_act_scheduler.gd")
@@ -26,6 +28,9 @@ var _mode_now: Callable
 var _set_mode: Callable
 var _animating_mode := -1
 var _enemies: Array = []
+var _retreats: Array[Dictionary] = []
+var retreat_view: SrpgView
+var _active_act: StoryCaptionsOverlayScript
 
 
 ## CampaignSession 查找（测试可经 _session_override 注入替身）。
@@ -77,6 +82,53 @@ func setup_presentation(hud: CanvasLayer, mode_now: Callable, set_mode: Callable
 	_mode_now = mode_now
 	_set_mode = set_mode
 	_animating_mode = animating_mode
+
+
+## 先收齐同一行动的退场者。舞台和地图死亡演出共用此队列。
+func queue_retreat(unit: Dictionary, line: String) -> void:
+	_retreats.append({unit = unit, line = line})
+
+
+func dialogue_active() -> bool:
+	return is_instance_valid(retreat_view) or is_instance_valid(_active_act)
+
+
+func has_retreats() -> bool:
+	return not _retreats.is_empty()
+
+
+func play_retreats() -> void:
+	if _retreats.is_empty() or not is_inside_tree():
+		return
+	var hud_visible := _battle_ui.visible
+	var previous_mode: int = _mode_now.call()
+	_set_mode.call(_animating_mode)
+	_battle_ui.hide()
+	var overlay := CanvasLayer.new()
+	overlay.name = "RetreatDialogue"
+	overlay.layer = 120
+	add_child(overlay)
+	retreat_view = preload("res://ui/srpg/views/srpg_dialogue_view.gd").new()
+	overlay.add_child(retreat_view)
+	while not _retreats.is_empty():
+		var entry: Dictionary = _retreats.pop_front()
+		var unit: Dictionary = entry.unit
+		retreat_view.set_model({
+			"chapter_title": "我方退场", "speaker": unit.name, "text": entry.line,
+			"left_portrait": SrpgBattleAdapter.portrait_for(unit).portrait,
+			"show_back": false, "show_skip": false, "advance_on_text_click": true,
+			"advance_text": "继续战斗" if _retreats.is_empty() else "继续",
+		})
+		retreat_started.emit(unit)
+		retreat_view.focus_first()
+		await retreat_view.action_requested
+		if not is_inside_tree():
+			return
+	overlay.hide()
+	overlay.queue_free()
+	retreat_view = null
+	_battle_ui.visible = hud_visible
+	_set_mode.call(previous_mode)
 
 
 func pre_battle_act() -> void:
@@ -246,12 +298,14 @@ func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 	var previous_mode: int = _mode_now.call()
 	_set_mode.call(_animating_mode)
 	var overlay := StoryCaptionsOverlayScript.new()
+	_active_act = overlay
 	overlay.battle_mode = true
 	add_child(overlay)
 	var picked: Array = [""]
 	overlay.choice_selected.connect(func(choice_id: String) -> void: picked[0] = choice_id)
 	overlay.play(_captions, scene, end_label)
 	await overlay.finished
+	_active_act = null
 	if not is_inside_tree():
 		return
 	_battle_ui.visible = hud_visible

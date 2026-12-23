@@ -62,15 +62,26 @@ func _voice_id(unit: Dictionary) -> String:
 	return str(entry.get("voice_id", character))
 
 
-func _play_voice(player: AudioStreamPlayer, voice_id: String, slot: String) -> void:
+func retreat_line(unit: Dictionary) -> String:
+	var clip: Dictionary = _voices.get(_voice_id(unit), {}).get("voices", {}).get("death", {})
+	return clip.get("line_zh", "我得先撤了……剩下的就拜托大家了。")
+
+
+func play_retreat(unit: Dictionary) -> void:
+	_play_voice(_reaction_voice, _voice_id(unit), "death")
+
+
+func _play_voice(player: AudioStreamPlayer, voice_id: String, slot: String) -> AudioStreamPlayer:
 	var path := str(_voices.get(voice_id, {}).get("voices", {}).get(slot, {}).get("path", ""))
 	if path.is_empty():
-		return
+		return null
 	if not _voice_cache.has(path):
 		_voice_cache[path] = Resolver.load_audio(path)
 	if _voice_cache[path] != null:
 		player.stream = _voice_cache[path]
 		player.play()
+		return player
+	return null
 
 
 func play_selection(unit: Dictionary) -> void:
@@ -80,8 +91,13 @@ func play_selection(unit: Dictionary) -> void:
 	_next_selection[voice_id] = "select_2" if slot == "select" else "select"
 
 
-## 出手音：按事件动画/武器类型选拨剑/挥斧/突刺/放箭；法系由受击音覆盖。
+## 地图演出仍在出手帧同时触发语音和武器音效。
 func play_strike(event: Dictionary) -> void:
+	play_strike_voice(event)
+	play_weapon_sound(event)
+
+
+func play_strike_voice(event: Dictionary) -> AudioStreamPlayer:
 	var attacker_id := StringName(event.get(&"attacker_id", &""))
 	var attacker: Dictionary = grid.units.get(attacker_id, {})
 	# 地图模式一次出手包含反击；只按当前出手者判定暴击，跳过治疗和增益。
@@ -94,8 +110,12 @@ func play_strike(event: Dictionary) -> void:
 			break
 		if not impact.get(&"hit", false) or impact.get(&"damage", 0) > 0 or event.get(&"kind") == &"normal":
 			slot = "attack"
-	if not slot.is_empty():
-		_play_voice(_action_voice, _voice_id(attacker), slot)
+	if slot.is_empty():
+		return null
+	return _play_voice(_action_voice, _voice_id(attacker), slot)
+
+
+func play_weapon_sound(event: Dictionary) -> void:
 	if event.get(&"weapon_audio", false):
 		return
 	var anim := String(event.get(&"anim", &"slash"))
@@ -103,6 +123,7 @@ func play_strike(event: Dictionary) -> void:
 	if anim == "projectile:arrow":
 		cue = &"bow_release"
 	elif anim == "slash":
+		var attacker: Dictionary = grid.units.get(event.get(&"attacker_id", &""), {})
 		var weapon_type := StringName(WeaponData.unit_weapon(attacker).get(&"type", &"sword"))
 		match weapon_type:
 			&"axe":
@@ -120,7 +141,9 @@ func play_impact(impact: Dictionary) -> void:
 	# 图集只接管音效，角色语音仍按结算结果播放。
 	var target: Dictionary = grid.units.get(StringName(impact.get(&"target_id", &"")), {})
 	if impact.get(&"died", false):
-		_play_voice(_reaction_voice, _voice_id(target), "death")
+		# 我方退场台词跟随地图对话，其他阵营仍在致死帧播放。
+		if target.get(&"faction") != &"player":
+			play_retreat(target)
 	elif not impact.get(&"hit", false) and impact.get(&"healing", 0) == 0:
 		_play_voice(_reaction_voice, _voice_id(target), "dodge")
 	elif impact.get(&"damage", 0) > 0:
