@@ -472,3 +472,49 @@ theme_type_variation = &"SrpgCaption"
 text = "蓝 移动 · 红 攻击 · 绿 辅助 · 紫 危险
 连线：红 普通 · 黄 高必杀/克制"
 autowrap_mode = 3
+
+[node name="RewindBar" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_right = 320.0
+offset_top = -106.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_type_variation = &"SrpgPanelBg"
+
+[node name="Row" type="HBoxContainer" parent="RewindBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RewindTarget" type="Label" parent="RewindBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgGold"
+text = "预览 · 第 1 回合 · 战斗开始"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RewindBack" type="Button" parent="RewindBar/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(116, 48)
+layout_mode = 2
+size_flags_vertical = 4
+text = "重新选择"
+script = ExtResource("6_v0vri")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="RewindConfirm" type="Button" parent="RewindBar/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(136, 48)
+layout_mode = 2
+size_flags_vertical = 4
+text = "确认回溯"
+script = ExtResource("6_v0vri")
+skin = &"SrpgPlaqueButton"

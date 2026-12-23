@@ -76,6 +76,7 @@ var _backdrop_scene := 0
 var _backdrop_config: Dictionary = {}
 var _ui_layer: CanvasLayer = null
 var _float_container: Control = null
+var _hud: Control
 var _fade_rect: ColorRect = null
 var _anim: ActionAnim = null
 var _fx: Node = null
@@ -188,6 +189,8 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 	_real_units = units
 	presentation_started.emit(event)
 	_build_stage(event)
+	if not event.get("impacts", []).is_empty():
+		_hud.show_pair(_stage_units, event.impacts[0])
 	if not skipped and event.has(&"pixel_fx") and not event[&"pixel_fx"].is_empty():
 		_anim.pixel_player = _ensure_fx_player()
 	await get_tree().process_frame
@@ -213,8 +216,8 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 				striker.set_hovered(true)
 				if striker.has_weapon_audio():
 					pseudo[&"weapon_audio"] = true
+			_hud.show_pair(_stage_units, impact)
 			strike_scheduled.emit(pseudo)
-			_announce_label(pseudo)
 			var melee := ActionAnimScript.template_for(pseudo) == &"slash"
 			if not melee:
 				strike_audio.emit(pseudo)
@@ -260,6 +263,8 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 
 ## 整体跳过请求（宿主 skip 输入）：当前出手立即收尾，剩余 impact 只推进状态不再演出。
 func request_skip() -> void:
+	if is_instance_valid(_hud):
+		_hud.reset()
 	_skip_requested = true
 	if is_instance_valid(_fx_player):
 		_fx_player.clear()
@@ -362,6 +367,8 @@ func _ensure_nodes() -> void:
 	_ui_layer.name = "StageUI"
 	_ui_layer.layer = 11  # 舞台转场覆盖受击数字。
 	add_child(_ui_layer)
+	_hud = preload("res://ui/layouts/immersive_hud.tscn").instantiate()
+	_ui_layer.add_child(_hud)
 	_float_container = Control.new()
 	_float_container.name = "StageFloats"
 	_float_container.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -378,8 +385,10 @@ func _ensure_nodes() -> void:
 	add_child(_anim)
 	_anim.setup(_sprites, _camera, Callable(self, "_on_float_text"))
 	_anim.phase_started.connect(func(phase, strike):
-		if phase == ActionAnimScript.PHASE_STRIKE and ActionAnimScript.template_for(strike) == &"slash":
-			strike_audio.emit(strike))
+		if phase == ActionAnimScript.PHASE_STRIKE:
+			_hud.announce(strike)
+			if ActionAnimScript.template_for(strike) == &"slash":
+				strike_audio.emit(strike))
 	_anim.impact_presented.connect(_on_impact_presented)
 	_fx = BattleFxScript.new()
 	_fx.name = "StageBattleFx"
@@ -387,6 +396,8 @@ func _ensure_nodes() -> void:
 
 
 func _teardown_dynamic() -> void:
+	if is_instance_valid(_hud):
+		_hud.reset()
 	if is_instance_valid(_anim):
 		_anim.hit_feedback.clear()
 	for tween in _death_tweens:
@@ -466,6 +477,8 @@ func _build_strike_event(event: Dictionary, impact: Dictionary, index: int) -> D
 	var pseudo := {
 		&"version": 1,
 		&"kind": StringName(event.get(&"kind", &"normal")),
+		&"skill_id": event.get(&"skill_id", &""),
+		&"skill_name": event.get(&"skill_name", ""),
 		&"attacker_id": source_id,
 		&"primary_target_id": StringName(impact.get(&"target_id", &"")),
 		&"anim": ImmersiveStageLayoutScript.strike_anim_for(event, source),
@@ -480,17 +493,6 @@ func _build_strike_event(event: Dictionary, impact: Dictionary, index: int) -> D
 	if label != "":
 		pseudo[&"_stage_label"] = label
 	return pseudo
-
-
-## 出手循环开始前由 sequencer 主动调用（strike_scheduled 之后）：打出标签飘字。
-func _announce_label(pseudo: Dictionary) -> void:
-	var label := String(pseudo.get(&"_stage_label", ""))
-	if label == "":
-		return
-	var source_id := StringName(pseudo.get(&"attacker_id", &""))
-	if not _stage_units.has(source_id):
-		return
-	_fx.spawn_float_text(_stage_units[source_id], label, Color(1.0, 0.85, 0.35), 22)
 
 
 ## 逐 impact 状态推进：HP/死亡以 impact 权威值回写代理（命中帧或 skip 兜底各一次）。
@@ -564,6 +566,7 @@ func _on_float_text(unit_id: StringName, text: String, color: Color, font_size: 
 func _on_impact_presented(impact: Dictionary) -> void:
 	if _current_impact_index >= 0 and not _impact_applied:
 		_apply_impact_state(impact)
+		_hud.show_pair(_stage_units, impact)
 		_impact_applied = true
 	impact_presented.emit(impact)
 

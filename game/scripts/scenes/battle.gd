@@ -89,6 +89,7 @@ var _action_history = BattleActionHistoryScript.new()
 var _camera_kick: BattleCameraKick = null
 ## 记录/回退接线簇（数据本体仍在本文件的 _action_history，模块只做接线与快照回写）。
 var _history_flow = null
+var _rewind_preview := preload("res://scripts/battle/battle_rewind_preview.gd").new()
 # 契约测试别名（指向模块实例/模块内部字典，勿重赋值）
 var _presentation_audio: AudioStreamPlayer = null
 var _presentation_sound_cache: Dictionary = {}
@@ -1070,6 +1071,9 @@ func _build_ui() -> void:
 	battle_ui.presentation_sound_requested.connect(_on_presentation_sound)
 	_inject_battle_ui_callables()
 	battle_ui.build(_on_end_turn, _toggle_hosting, _open_pref_panel)
+	if srpg_ui:
+		_rewind_preview.setup(self)
+		battle_ui.on_rewind_action = _rewind_preview.preview
 	# 升级薄演出：挂 battle_ui 顶层（build 后加入 → 绘制序在菜单/预览/结算演出之上），
 	# 音效信号复用结算演出的真实素材链（_on_presentation_sound → BattleSfx）。
 	_level_up = LevelUpPresentationScript.new()
@@ -1486,6 +1490,8 @@ func _on_immersive_stage_finished(_event: Dictionary, _skipped: bool) -> void:
 func _battle_side_column_nodes() -> Array:
 	var nodes: Array = []
 	if battle_ui != null and is_instance_valid(battle_ui):
+		if is_instance_valid(battle_ui.srpg_hud):
+			nodes.append(battle_ui.srpg_hud)
 		var sidebar: Control = battle_ui.get_sidebar()
 		if sidebar != null:
 			nodes.append(sidebar)
@@ -1512,6 +1518,9 @@ func _restore_battle_side_columns() -> void:
 ## 战场 UI（结束回合按钮 / 菜单面板）命中时让出缩放手势，避免误触。
 
 func _input(event: InputEvent) -> void:
+	if _rewind_preview.playing:
+		get_viewport().set_input_as_handled()
+		return
 	# B2 遭遇转场期间锁死平移、缩放与旋转。
 	if mode == Mode.ANIMATING:
 		if battle_ui != null and battle_ui.is_presentation_active() and _is_presentation_skip_event(event):
@@ -2692,14 +2701,14 @@ func _refresh_action_history_ui() -> void:
 ## 点【记录】Tab 第 index 条（0-based）→ 恢复到该行动开始之前。
 ## 仅玩家回合、非托管、非演出中可回退；第 1 条回退到战斗开始（baseline）。
 ## 支持跨回合回退（整场战斗累积历史）。
+func _can_rewind() -> bool:
+	return not _battle_ended and turn.phase == &"player" and mode not in [Mode.ENEMY_TURN, Mode.ANIMATING] \
+		and (turn_director == null or not turn_director.is_hosting()) and _history_flow != null \
+		and _action_history.rewinds_remaining != 0
+
+
 func _rewind_player_action(index: int) -> void:
-	if _battle_ended or turn.phase != &"player":
-		return
-	if mode == Mode.ENEMY_TURN or mode == Mode.ANIMATING:
-		return
-	if turn_director != null and turn_director.is_hosting():
-		return
-	if _history_flow == null:
+	if not _can_rewind():
 		return
 	_history_flow.rewind(index)
 

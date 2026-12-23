@@ -326,11 +326,24 @@ func _test_approach() -> void:
 		unit.classId = &"swordsman"
 		unit.characterId = &"hero"
 		unit.stats = {&"hp": unit.hp}
+	units.e1.buffs = [{stat = "poison", turns = 2, value = -1}]
 	stage._anim.phase_started.connect(func(phase, event):
 		if phase != &"strike":
 			return
 		var actor = stage._sprites[event.attacker_id]
 		var target = stage._sprites[event.primary_target_id]
+		var hud: Control = stage._hud
+		var left: TextureRect = hud.get_node("Left/Portrait")
+		var right: TextureRect = hud.get_node("Right/Portrait")
+		_expect(hud.visible and left.texture != null and right.texture != null and left.flip_h != right.flip_h,
+			"相同原画的左右头像应相向显示")
+		_expect(hud.get_node("Left/Name").text == ("a1" if strikes.size() == 2 else "p1")
+			and hud.get_node("Right/Name").text == "e1", "反击不换边，追击替换我方角色")
+		_expect(hud.get_node("Right/Status").text.contains("中毒"), "显示目标状态")
+		var banner: Control = hud.get_node("SkillBanner")
+		_expect(banner.visible and banner.get_rect().get_center().is_equal_approx(hud.size * 0.5)
+			and hud.get_node("%SkillName").text == ["普通攻击", "反击", "追击"][strikes.size()],
+			"出招时应在画面中央显示本次行动名")
 		strikes.append(event.anim)
 		_expect(actor.get_pose() == &"attack", "出手时应进入攻击姿态")
 		if event.anim == &"slash":
@@ -341,6 +354,10 @@ func _test_approach() -> void:
 			_expect(is_equal_approx(actor.global_position.distance_to(slot),
 				IsoProjection.GRID_STEP * 0.5), "弓箭反击应保留半格踏步"))
 	stage.impact_presented.connect(func(hit):
+		var card := "Left" if hit.target_id == &"p1" else "Right"
+		_expect(stage._hud.get_node(card + "/Health").value == hit.hp_after
+			and stage._hud.get_node(card + "/Hp").text.contains("%d/" % hit.hp_after),
+			"命中时更新角色卡血量和数字")
 		var body: Sprite3D = stage._sprites[hit.target_id].portrait
 		_expect(body.material_overlay != null and body.material_overlay.emission_enabled, "受击者命中帧闪白")
 		var numbers: Array = stage._anim.hit_feedback.get_children()
@@ -387,7 +404,8 @@ func _run_b2_arena(settings: Node) -> void:
 	_expect(sidebar != null, "battle_ui 应提供右侧战斗侧栏（get_sidebar）")
 	var sidebar_during := {}
 	battle._immersive_stage.presentation_started.connect(func(_event):
-		sidebar_during["visible"] = sidebar.visible)
+		sidebar_during["visible"] = sidebar.visible
+		_expect(not battle.battle_ui.srpg_hud.visible, "演出中隐藏地图 HUD"))
 
 	var attacker := _pick(battle, &"player")
 	var defender := _pick(battle, &"enemy")
@@ -436,7 +454,7 @@ func _run_b2_arena(settings: Node) -> void:
 	_expect(cam_before == cam_after, "舞台演出不得写入真实相机")
 	_expect(not battle._stage_layer.visible, "演出结束后舞台层应隐藏（不遮真实战场）")
 	_expect(not bool(sidebar_during.get("visible", true)), "①演出中右侧战斗侧栏应隐藏")
-	_expect(sidebar.visible, "①演出结束右侧战斗侧栏应恢复可见")
+	_expect(sidebar.visible and battle.battle_ui.srpg_hud.visible, "①演出结束恢复地图 HUD 和侧栏")
 	_expect(battle._stage_hidden_columns.is_empty(), "①恢复后侧栏隐藏记录应清空")
 
 	# ② 敌方先手（序列级）：花海舞台仍按阵营左右分立。
@@ -572,6 +590,11 @@ func _run_b2_plains() -> void:
 	ally[&"position"] = (caster[&"position"] as Vector2i) + Vector2i(1, 0)
 	var heal_watcher := StageWatcher.new()
 	heal_watcher.attach(battle._immersive_stage, battle.action_anim)
+	battle._immersive_stage.impact_presented.connect(func(hit):
+		var hud: Control = battle._immersive_stage._hud
+		_expect(hud.get_node("%SkillName").text == SkillData.skill_name(&"heal")
+			and hud.get_node("Right/Health").value == hit.hp_after, "治疗使用实际技能名并更新友军血量")
+	, CONNECT_ONE_SHOT)
 	var heal_handled: bool = await battle._resolve_skill(caster, [ally], &"heal")
 	_expect(heal_handled, "heal 技能应可施放")
 	var heal_event := _assert_sequenced(heal_watcher, "⑧治疗")

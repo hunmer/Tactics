@@ -202,7 +202,7 @@ func refresh_action_history(labels: Array, remaining := -1) -> void:
 		row.disabled = remaining == 0
 		history_list.add_child(row)
 	if remaining != 0:
-		history_list.add_child(_label("选择时间点后，之后的行动记录将被清除。", true, TEXT_DIM))
+		history_list.add_child(_label("选择时间点预览战场，确认回溯后清除后续记录。", true, TEXT_DIM))
 
 
 func set_forecast_summary(forecast: Dictionary) -> void:

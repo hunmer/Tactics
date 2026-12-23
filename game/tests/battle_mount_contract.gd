@@ -82,6 +82,8 @@ func _run() -> void:
 	battle._open_menu_in_place()
 	_button(battle).pressed.emit()
 	battle._record_player_action("下马")
+	battle.grid.place_unit(rider, 1, 1)
+	sprite.update_state()
 	battle._record_player_action("等待")
 	var ui: Node = battle.battle_ui
 	var undo: Button = ui.srpg_hud.get_node("%UndoButton")
@@ -92,6 +94,19 @@ func _run() -> void:
 	_expect(not ui.is_intel_modal_open() and battle._action_history.entries.size() == 2, "取消回溯保留记录")
 	undo.pressed.emit()
 	history.get_node("RewindPoint0").pressed.emit()
+	var modal: Control = ui.get_sidebar()
+	var ghost: UnitSprite3D = battle._rewind_preview._sprites[rider.id]
+	_expect(ghost._mount == "horse" and ghost.unit.position == Vector2i.ZERO and not sprite.visible, "预览显示开场位置和坐骑")
+	_expect(rider.moveType == &"foot" and battle.grid.unit_at(1, 1) == rider and battle._action_history.entries.size() == 2, "预览不修改战场")
+	modal.get_node("%RewindBack").pressed.emit()
+	_expect(sprite.visible and history.is_visible_in_tree() and rider.position == Vector2i(1, 1), "重新选择恢复当前显示")
+	history.get_node("RewindPoint0").pressed.emit()
+	modal.get_node("%RewindConfirm").pressed.emit()
+	_expect(battle._rewind_preview.playing and rider.moveType == &"foot", "确认后先倒放")
+	ghost = battle._rewind_preview._sprites[rider.id]
+	await create_timer(0.12).timeout
+	_expect(not ghost.global_position.is_equal_approx(sprite.global_position) and rider.position == Vector2i(1, 1), "倒放移动临时角色，真实位置不变")
+	await create_timer(0.9).timeout
 	_expect(not ui.is_intel_modal_open() and battle._action_history.entries.is_empty(), "选择战斗开始可跨多条记录回溯")
 	_expect(rider.moveType == &"cavalry" and sprite._mount == "horse" and sprite._character_id == &"hero", "行动回退同步开场坐骑与原装")
 	var anim: ActionAnim = battle.action_anim

@@ -800,6 +800,9 @@ func _test_campaign_to_battle(session: Node) -> void:
 	_expect(ui.is_intel_modal_open() and player.hasActed and battle._action_history.rewinds_remaining == 3,
 		"打开回溯菜单不改变行动状态或消耗次数")
 	ui._hud.history_list.get_node("RewindLatest").pressed.emit()
+	_expect(player.hasActed and battle._action_history.rewinds_remaining == 3, "预览不扣次数")
+	ui.get_sidebar().get_node("%RewindConfirm").pressed.emit()
+	await create_timer(0.65).timeout
 	_expect(not bool(player.get(&"hasActed", false)) and int(battle.get("_action_history").rewinds_remaining) == 2,
 		"战场 HUD 悔棋应恢复行动并从真实次数扣减")
 	# 放弃出征：幂等结算 → 回冒险结算屏（真实 Campaign.tscn 重进）。

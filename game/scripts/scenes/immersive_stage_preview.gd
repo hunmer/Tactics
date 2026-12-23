@@ -329,6 +329,7 @@ func _start_battle() -> void:
 			impacts.append(_preview_hit(enemies[i], allies[i % allies.size()], hp))
 	var event := {
 		&"kind": &"preview",
+		&"skill_name": _skill_fx.get("name", ""),
 		&"pixel_fx": _skill_fx.get("fx", {}),
 		&"attacker_id": allies[0].id,
 		&"primary_target_id": enemies[0].id,

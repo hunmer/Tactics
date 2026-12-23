@@ -10,6 +10,7 @@
 | 城镇快捷栏、任务日志、任务追踪、交互提示、环境、电影黑边、换装 | town_shortcuts、town_journal、town_tracker、town_hint、town_environment、town_letterbox、wardrobe |
 | 剧情、背景、结算、胜负横幅 | dialogue、story_background、results、result_banner |
 | 战场情报、兼容侧栏、托管偏好 | battle_intel、battle_sidebar、battle_preferences |
+| 沉浸战斗双方角色卡与出招名 | immersive_hud |
 | 行动、选择列表、兼容菜单、背包交换 | battle_actions、battle_picker、battle_menu、battle_trade |
 | 单位详情、战技说明、底部预测、预测详情 | unit_detail、battle_skill、forecast、battle_preview |
 | 教学、胜负条件、升级、结果横幅、提示 | tutorial、battle_objectives、level_up、battle_banner、battle_toast |
