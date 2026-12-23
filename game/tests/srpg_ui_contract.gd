@@ -268,7 +268,13 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			await _scroll_to_end(catalog)
 			_assert_inside(view, "ShopItem_item_15", _scroll_rect(catalog), label)
 		"prep":
-			var launch := _assert_inside(view, "PrepLaunchButton", bounds, label) as Button
+			var header := view.find_child("Frame", true, false) as Control
+			var inner := header.get_global_rect().grow(-12)
+			_assert_inside(view, "Chapter", inner, label)
+			for button_name in ["Back", "SkillTreeButton", "ShopButton", "PrepLaunchButton"]:
+				var action := _assert_inside(view, button_name, inner, label)
+				_check(action.size.y <= 48, "备战页顶部按钮过高：" + button_name)
+			var launch := view.find_child("PrepLaunchButton", true, false) as Button
 			if launch != null:
 				_check(launch.icon != null, "Prep launch icon missing: " + label)
 				for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled"]:
@@ -279,9 +285,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var roster := _assert_inside(view, "PrepRoster", bounds, label)
 			var detail := _assert_inside(view, "PrepDetail", bounds, label)
 			var inspector := _assert_inside(view, "PrepInspector", bounds, label)
-			_assert_inside(view, "PrepPartyMp", bounds, label)
-			var pool := _assert_inside(view, "PartyMpBar", bounds, label) as ProgressBar
-			_check(pool != null and pool.value == 32 and pool.max_value == 32, "法力池仅统计出征单位")
+			_check(view.find_child("PrepPartyMp", true, false) == null, "备战页不显示小队法力池")
 			var item_detail := _assert_inside(view, "ItemDetail", detail.get_global_rect(), label)
 			_check(item_detail.get_node("Body/Heading").text.contains("3/6 次"), "物品详情显示合计次数")
 			var uses := view.find_child("RemainingUses", true, false) as ProgressBar

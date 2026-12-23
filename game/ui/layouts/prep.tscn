@@ -17,8 +17,6 @@
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="flags"]
 
-[ext_resource type="Script" path="res://ui/srpg/srpg_progress_bar.gd" id="meter"]
-
 [sub_resource type="StyleBoxFlat" id="item_detail"]
 content_margin_left = 14.0
 content_margin_top = 8.0
@@ -33,18 +31,6 @@ font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
 
 [sub_resource type="Theme" id="Theme_tw6ie"]
 default_font = SubResource("SystemFont_j1pr1")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3xin"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.101960786, 0.101960786, 0.14117648, 0.72)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.2509804, 0.54901963, 1, 0.35)
 
 [node name="PrepLayout" type="Control"]
 layout_mode = 3
@@ -76,28 +62,22 @@ theme_override_constants/separation = 12
 script = ExtResource("3_0a2gy")
 gap = 12
 
-[node name="Frame" type="Control" parent="MarginContainer/VBoxContainer"]
+[node name="Frame" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
 
 [node name="Background" type="Panel" parent="MarginContainer/VBoxContainer/Frame"]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
+layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"SrpgPanelBg"
 
 [node name="Border" type="Panel" parent="MarginContainer/VBoxContainer/Frame"]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
+layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"SrpgPrepHeader"
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Frame"]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
+layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
@@ -154,8 +134,9 @@ text = "章节名称"
 
 [node name="Back" type="Button" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+size_flags_vertical = 4
 theme_type_variation = &"SrpgPlaqueSecondary"
 theme_override_constants/icon_max_width = 18
 text = "返回沙盘"
@@ -164,8 +145,9 @@ skin = &"SrpgPlaqueSecondary"
 
 [node name="SkillTreeButton" type="Button" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+size_flags_vertical = 4
 theme_type_variation = &"SrpgPlaqueSecondary"
 theme_override_constants/icon_max_width = 18
 text = "星盘"
@@ -175,8 +157,9 @@ skin = &"SrpgPlaqueSecondary"
 
 [node name="ShopButton" type="Button" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+size_flags_vertical = 4
 theme_type_variation = &"SrpgPlaqueSecondary"
 theme_override_constants/icon_max_width = 18
 text = "商店"
@@ -186,8 +169,9 @@ skin = &"SrpgPlaqueSecondary"
 
 [node name="PrepLaunchButton" type="Button" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(180, 52)
+custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
+size_flags_vertical = 4
 theme_type_variation = &"SrpgPlaqueButton"
 theme_override_constants/icon_max_width = 18
 text = "开始出征"
@@ -525,44 +509,3 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 script = ExtResource("3_0a2gy")
 gap = 8
-
-[node name="PrepPartyMp" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_j3xin")
-
-[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PrepPartyMp"]
-layout_mode = 2
-theme_override_constants/separation = 12
-script = ExtResource("4_vtntb")
-gap = 12
-
-[node name="IconCrystal" type="TextureRect" parent="MarginContainer/VBoxContainer/PrepPartyMp/HBoxContainer4"]
-self_modulate = Color(0.2509804, 0.54901963, 1, 1)
-custom_minimum_size = Vector2(20, 20)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("7_hvtg0")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/PrepPartyMp/HBoxContainer4"]
-layout_mode = 2
-theme_type_variation = &"SrpgText"
-text = "出击小队法力池"
-
-[node name="PartyMpBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/PrepPartyMp/HBoxContainer4"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-custom_minimum_size = Vector2(0, 12)
-mouse_filter = 2
-show_percentage = false
-script = ExtResource("meter")
-skin = &"SrpgMpBar"
-
-[node name="PartyMp" type="Label" parent="MarginContainer/VBoxContainer/PrepPartyMp/HBoxContainer4"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgBlue"
-text = "可用 MP — / —"

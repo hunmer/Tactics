@@ -71,10 +71,16 @@ func _run() -> void:
 	var enemy_sprite: UnitSprite3D = battle._unit_sprites[enemy.id]
 	var camera: Camera3D = battle.board.camera
 	var initial_focus: Vector3 = camera.focus_position
-	battle.turn_director._tween_move(enemy_sprite, [Vector2i(2, 3), enemy.position])
+	battle.turn_director.move_unit(enemy_sprite, [enemy.position, Vector2i(2, 3), Vector2i(1, 3), Vector2i(2, 3), enemy.position])
 	await create_timer(0.40).timeout
 	_expect(camera.focus_position.is_equal_approx(enemy_sprite.global_position), "敌军逐格移动时镜头跟随")
-	await create_timer(0.35).timeout
+	_expect(enemy_sprite.get_pose() == CharacterSheet.POSE_RUN, "敌军移动时应播放跑步动画")
+	var first_frame := enemy_sprite.portrait.texture
+	await create_timer(0.14).timeout
+	_expect(enemy_sprite.get_pose() == CharacterSheet.POSE_RUN and enemy_sprite.portrait.texture != first_frame,
+		"敌军同向连续移动时应切换跑步帧")
+	await create_timer(0.55).timeout
+	_expect(enemy_sprite.get_pose() == CharacterSheet.POSE_IDLE, "敌军到达后应恢复待机")
 	_expect(camera.focus_position.is_equal_approx(enemy_sprite.global_position), "敌军到达后镜头停在落点")
 	battle.cursor_pos = Vector2i(1, 1)
 	_tap_key(KEY_D)

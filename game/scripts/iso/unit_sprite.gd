@@ -698,10 +698,20 @@ func face_movement(target: Vector3) -> void:
 
 func move_along_path(path: Array, on_done: Callable, on_step := Callable(),
 		continuous := false, speed_scale := 1.0) -> void:
-	_stair_camera_offset_y = 0.0
 	if path.is_empty():
+		_stair_camera_offset_y = 0.0
 		on_done.call()
 		return
+	var tween := create_tween().set_speed_scale(speed_scale)
+	append_path(tween, path, on_step, continuous)
+	tween.tween_callback(update_state)
+	tween.tween_callback(on_done)
+
+
+## 只编排移动表现。战斗在落位后刷新状态，避免按旧逻辑坐标回跳。
+func append_path(tween: Tween, path: Array, on_step: Callable, continuous := false,
+		camera: Camera3D = null, step_seconds := STEP_SECONDS) -> void:
+	_stair_camera_offset_y = 0.0
 	# 移动时按屏幕朝向播放循环，结束切回站姿。
 	# 自定义 studio 帧同样进入（有 actions 声明时 run 轮播，否则静态）。
 	if (_animator != null or not _studio_frame.is_empty()) and not bool(unit.get(&"isDead", false)):
@@ -709,26 +719,25 @@ func move_along_path(path: Array, on_done: Callable, on_step := Callable(),
 			_run_sample = global_position
 		if not continuous or _pose != CharacterSheet.POSE_RUN:
 			set_pose(CharacterSheet.POSE_RUN)
-	var tween := create_tween().set_speed_scale(speed_scale)
 	var previous := IsoProjection.world_to_grid(global_position)
 	for cell in path:
 		var target := _b2_cell_world(cell)
 		tween.tween_callback(func(): face_movement(target))
-		var duration := 0.65 if strolling else STEP_SECONDS
+		var duration := 0.65 if strolling else step_seconds
 		var profile: Dictionary = stair_profiles.get(previous, {})
 		if (profile.get("down", false) and cell - previous == profile.axis) \
 				or (profile.get("up", false) and previous - cell == profile.axis):
 			tween.tween_method(_walk_stairs.bind(_b2_cell_world(previous), target), 0.0, 1.0, duration)
 		else:
 			tween.tween_property(self, "global_position", target, duration)
+		if camera != null:
+			tween.parallel().tween_property(camera, "focus_position", target, duration)
 		previous = cell
 		if on_step.is_valid():
 			tween.tween_callback(on_step.bind(cell))
 	tween.tween_callback(func():
 		if not continuous and (_animator != null or not _studio_frame.is_empty()):
 			set_pose(CharacterSheet.POSE_IDLE)
-		update_state()
-		on_done.call()
 	)
 
 func _walk_stairs(t: float, start: Vector3, end: Vector3) -> void:

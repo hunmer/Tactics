@@ -29,9 +29,7 @@ var _tab_content: PixelVBox
 var _inspector: PixelVBox
 var _back: SrpgButton
 var _launch: SrpgButton
-var _party_mp_bar: ProgressBar
 var _item_detail: PanelContainer
-var _party_mp: Label
 var _content_transition: Tween
 var _inventory_grid: PixelGrid
 var _picker_layer: ColorRect
@@ -54,8 +52,6 @@ func _init() -> void:
 		button.pressed.connect(_select_tab.bind(str(button.name)))
 	_tab_content = layout.get_node("%TabContent")
 	_inspector = layout.get_node("%Inspector")
-	_party_mp = layout.get_node("%PartyMp")
-	_party_mp_bar = layout.get_node("%PartyMpBar")
 	_item_detail = layout.get_node("%ItemDetail")
 	var skilltree := layout.get_node("%SkillTreeButton") as Button
 	var shop := layout.get_node("%ShopButton") as Button
@@ -124,15 +120,6 @@ func _rebuild() -> void:
 	_rebuild_tabs()
 	_rebuild_inspector(selected)
 	_deployment.text = "出征 %d / %d" % [model.get("deployed_count", 0), model.get("deployment_limit", 0)]
-	var current_mp := 0
-	var maximum_mp := 0
-	for value: Variant in model.get("units", []):
-		if value is Dictionary and bool(value.get("deployed", false)):
-			current_mp += int(value.get("mp", 0))
-			maximum_mp += int(value.get("max_mp", 0))
-	_party_mp_bar.max_value = maxi(1, maximum_mp)
-	_party_mp_bar.value = current_mp
-	_party_mp.text = "可用 MP %d / %d" % [current_mp, maximum_mp]
 
 
 func _selected_unit() -> Dictionary:

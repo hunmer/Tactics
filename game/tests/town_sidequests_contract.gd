@@ -53,6 +53,10 @@ func _run() -> void:
 	town.dialogue_mount = layer.add_child
 	root.add_child(town)
 	await process_frame
+	var markers = town._markers
+	var giver = town._unit_sprites[town.chapter.npcUnits[0].id]
+	var vendor = town._unit_sprites[town.chapter.npcUnits[1].id]
+	_check(markers.icons.get(giver) == markers.QUEST and markers.icons.get(vendor) == markers.SHOP, "可接委托与商店标记")
 	town.interact()
 	var modal = layer.get_child(0)
 	_check(modal.model.choices[0].id == "13", "河灯选项")
@@ -64,6 +68,7 @@ func _run() -> void:
 	layer.get_child(0)._choices.get_child(0).pressed.emit()
 	layer.get_child(0).close("cancel")
 	_check(session.get_profile().sidequests["13"].state == "active", "对话接取")
+	_check(markers.icons.get(vendor) == (markers.SHOP | markers.QUEST), "取灯油与商店双标记")
 	session.town_quest_action(elder, "13", "A")
 	_check(session.get_profile().sidequests["13"].state == "active", "材料不齐不能结算")
 	session.town_quest_action("npc_nun", "supply", "collect")
@@ -77,6 +82,7 @@ func _run() -> void:
 	_check(modal.model.choices[0].id == "shop" and modal.model.choices[1].id == "supply", "商店与取灯油并存")
 	modal._choices.get_child(1).pressed.emit()
 	layer.get_child(0).close("cancel")
+	_check(markers.icons.get(vendor) == markers.SHOP and markers.icons.get(giver) == markers.QUEST, "取油后仅保留商店，老人仍有任务")
 	_check("河灯老人" in Quests.journal(session.get_profile().sidequests), "委托簿指向交付人")
 	session.town_quest_action(elder, "13", "wind")
 	_check(not session.get_profile().sidequests["13"].has("sheltered"), "迎风不消耗灯纸")
@@ -86,6 +92,7 @@ func _run() -> void:
 	layer.get_child(0)._choices.get_child(1).pressed.emit()
 	_check("祷词" in layer.get_child(0).model.text, "灯纸来源影响结局旁白")
 	layer.get_child(0).close("cancel")
+	_check(not markers.icons.has(giver), "完成后回顾不显示任务标记")
 	session.town_quest_action(elder, "13", "A")
 	session.leave_profile()
 	_check(session.load_profile(profile_id).ok and session.get_profile().sidequests["13"].state == "B", "结局唯一且持久")

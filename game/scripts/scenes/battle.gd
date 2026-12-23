@@ -2457,20 +2457,10 @@ func _perform_move(u: Dictionary, target: Vector2i) -> void:
 	# 取消行动菜单时恢复移动前的位置和朝向。
 	_pending_move_undo = { &"unit": u, &"from": from_pos, &"facing": FacingRules.get_facing(u) }
 	var us: UnitSprite3D = _unit_sprites[u.id]
-	var play_footstep := func(cell: Vector2i) -> void:
-		Sfx.play_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")))
-	var finish_move := func() -> void:
-		grid.place_unit(u, target.x, target.y)
-		# 逻辑朝向与逐格动画一致，采用最后一步方向。
-		FacingRules.face_move(u, path[path.size() - 2], path[path.size() - 1])
-		u.hasMoved = true
-		us.update_state()
-		battle_ui.open_unit_menu(u, target, from_pos)
-		_update_attack_preview_targets(target)
-		_update_threat_arrows(target)
-	# 手动移动节奏走 director 选项（倍速压缩时间轴；手动玩家永不 skip）。
-	var move_anim := turn_director.get_action_anim_options(u.id)
-	us.move_along_path(path.slice(1), finish_move, play_footstep, false, float(move_anim[&"anim_speed"]))
+	await turn_director.move_unit(us, path, true)
+	battle_ui.open_unit_menu(u, target, from_pos)
+	_update_attack_preview_targets(target)
+	_update_threat_arrows(target)
 
 
 # ============================================================

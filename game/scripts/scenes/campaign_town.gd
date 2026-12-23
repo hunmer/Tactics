@@ -62,7 +62,8 @@ var nearby := {}
 var _facilities: Array[Dictionary] = []
 var _hint: Label
 var _track_index := -1
-var _bubbles: Node
+var _bubbles: TownBubblesScript
+var _markers := preload("res://scripts/scenes/town_markers.gd").new()
 
 
 func set_lighting_cycle_progress(progress: float) -> void:
@@ -138,6 +139,11 @@ func _ready() -> void:
 	_bubbles.name = "TownBubbles"
 	_bubbles.setup(self)
 	add_child(_bubbles)
+	_markers.camera = board.camera
+	_markers.bubble = _bubbles._bubble
+	_markers.z_index = 49
+	add_child(_markers)
+	_refresh_markers()
 	var assets: Dictionary = chapter.get("user_assets", {})
 	for entry: Dictionary in chapter.get("buildings", []):
 		var descriptor: Dictionary = assets.get(entry.asset_id, {})
@@ -535,13 +541,18 @@ func _talk(npc: Dictionary) -> void:
 		await _conversation("委托簿", Sidequests.journal(context.records)).chosen
 	elif choice in Sidequests.QUESTS or choice == "supply":
 		await _quest_dialogue(npc.name, asset_id, choice, context)
+		_refresh_markers()
 	_talking = false
 	if choice == "shop" and not studio_preview:
 		facility_requested.emit("shop")
 
 
+func _refresh_markers() -> void:
+	_markers.refresh(_unit_sprites, chapter.get("npcUnits", []), _quest_context())
+
+
 func _quest_context() -> Dictionary:
-	if str(chapter.id) != "pinebrook_camp_56":
+	if str(chapter.get("id", "")) != "pinebrook_camp_56":
 		return {}
 	if studio_preview:
 		return {"chapter": 0, "records": _preview_quests}
@@ -676,6 +687,7 @@ func _apply_look(target: Dictionary, member: Dictionary) -> void:
 
 
 func refresh_party(roster: Array, rebuild := false) -> void:
+	_refresh_markers()
 	if rebuild:
 		_trim_followers(0)
 		party_roster = CampaignRoster.town_followers(roster)
@@ -839,6 +851,7 @@ func _process(delta: float) -> void:
 	if _follow_actor:
 		_follow_camera(delta)
 	renderer.align_town_portraits(_portrait_origins)
+	_markers.queue_redraw()
 
 
 func poll_movement(delta := 0.0) -> void:

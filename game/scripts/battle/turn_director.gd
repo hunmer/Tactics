@@ -4,7 +4,7 @@
 ##   - 敌方回合串行驱动每个 enemy 单位（_run_enemy_phase / _enemy_act）
 ##   - 玩家方托管：整方统一开关，自动移动+攻击+技能+物品（_run_player_auto_phase / _player_auto_act）
 ##   - 托管偏好数据 hosting_active / _auto_prefs / _hosting_running
-##   - 单位沿路径 tween 移动（_tween_move）
+##   - 手动与自动单位共用战场移动（move_unit）
 ##
 ## 设计：从 battle.gd 抽出的 Node（仿 TurnManager 是 Node 的先例 —— async 编排器需要
 ## get_tree() / create_tween()，所以必须是 Node 而非 RefCounted）。不持有父场景引用；
@@ -265,14 +265,7 @@ func _player_auto_act(u: Dictionary) -> void:
 	if move_target != null and (move_target as Vector2i) != u.position:
 		var path := grid.find_path(u.position, move_target, u.moveType, u.stats.mov)
 		if not path.is_empty():
-			await _tween_move(us, path.slice(1))
-			grid.place_unit(u, (move_target as Vector2i).x, (move_target as Vector2i).y)
-			# 逻辑朝向与 tween 视觉（_tween_move 逐格 face_movement）对齐：取路径末段方向，
-			# 而非 place_unit 的净位移兜底（L 形路径两者不同）。
-			if path.size() >= 2:
-				FacingRules.face_move(u, path[path.size() - 2], path[path.size() - 1])
-			u.hasMoved = true
-			us.update_state()
+			await move_unit(us, path)
 			await _action_delay(u.id, 0.2)
 	# 按 action.type 分发：普攻 / 技能 / 物品
 	var act: Dictionary = decision.get(&"action", { &"type": &"normal" })
@@ -347,12 +340,7 @@ func _enemy_act(enemy: Dictionary) -> void:
 	if move_target != null and (move_target as Vector2i) != enemy.position:
 		var path := grid.find_path(enemy.position, move_target, enemy.moveType, enemy.stats.mov)
 		if not path.is_empty():
-			await _tween_move(us, path.slice(1))
-			grid.place_unit(enemy, (move_target as Vector2i).x, (move_target as Vector2i).y)
-			# 同 _player_auto_act：末段路径朝向（与 tween 视觉一致），覆盖净位移兜底。
-			if path.size() >= 2:
-				FacingRules.face_move(enemy, path[path.size() - 2], path[path.size() - 1])
-			us.update_state()
+			await move_unit(us, path)
 			await _action_delay(enemy.id, 0.2)
 	# 按 action.type 分发：普攻 / 技能 / 物品
 	var act: Dictionary = decision.get(&"action", { &"type": &"normal" })
@@ -375,38 +363,35 @@ func _enemy_act(enemy: Dictionary) -> void:
 			await _action_delay(enemy.id, 0.9)
 
 
-# ============================================================
-# 单位沿路径 tween 移动（共享 Camera3D 世界坐标）
-# ============================================================
-## UnitSprite3D 继承 Node3D；B1/B2 都返回真实地形表面的 Vector3。
-## 演出节奏走 get_action_anim_options：倍速压缩转场与逐格时间；skip 时相机与单位
-## 直接落位、不逐步等待也不播脚步声（纯表现层；place_unit/朝向结算仍在调用方）。
-## Shift 在每格之间重新采样：中途松开只影响后续格。
-func _tween_move(us: UnitSprite3D, path: Array) -> void:
-	var unit_id := StringName(us.unit.get(&"id", &""))
-	var options := get_action_anim_options(unit_id)
-	var speed := float(options[&"anim_speed"])
-	var skipped := bool(options[&"skip"])
-	var camera := us._active_camera() if us.unit.faction == &"enemy" else null
-	if camera != null and not skipped:
-		var focus := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		focus.tween_property(camera, "focus_position", us.global_position, 0.32 / speed)
-		await focus.finished
-	for cell in path:
-		var target := us._b2_cell_world(cell)
-		us.face_movement(target)
-		if skipped:
-			us.global_position = target
-			continue
-		# 每格重新采样（响应 Shift 临时倍速；档位/pref 不变时与首格一致）。
-		options = get_action_anim_options(unit_id)
-		speed = float(options[&"anim_speed"])
-		var tw := create_tween()
-		tw.tween_property(us, "global_position", target, 0.15 / speed)
+## 手动、托管和敌军共用含起点的完整路径。手动移动始终播放，自动移动可跳过。
+func move_unit(us: UnitSprite3D, path: Array, manual := false) -> void:
+	if path.size() < 2:
+		return
+	var unit := us.unit
+	var target: Vector2i = path[-1]
+	var previous: Vector2i = path[-2]
+	var options := get_action_anim_options(unit.id)
+	var camera := us._active_camera() if unit.faction == &"enemy" else null
+	if not manual and options.skip:
+		var end := us._b2_cell_world(target)
+		us.set_facing_world(end - us._b2_cell_world(previous))
 		if camera != null:
-			tw.parallel().tween_property(camera, "focus_position", target, 0.15 / speed)
-		await tw.finished
-		Sfx.play_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")))
-	if camera != null and skipped:
-		# 跳过时相机直接落位移动终点，不做转场等待。
-		camera.set("focus_position", us.global_position)
+			camera.set("focus_position", end)
+	else:
+		if camera != null:
+			var focus := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			focus.tween_property(camera, "focus_position", us.global_position, 0.32 / float(options.anim_speed))
+			await focus.finished
+		var tween := us.create_tween().set_speed_scale(get_action_anim_options(unit.id).anim_speed)
+		var on_step := func(cell: Vector2i) -> void:
+			Sfx.play_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")))
+			# 每格重新采样 Shift 倍速。
+			tween.set_speed_scale(get_action_anim_options(unit.id).anim_speed)
+		us.append_path(tween, path.slice(1), on_step, false, camera, UnitSprite3D.STEP_SECONDS if manual else 0.15)
+		await tween.finished
+	grid.place_unit(unit, target.x, target.y)
+	# 转弯时以最后一步为准，覆盖 place_unit 的净位移朝向。
+	FacingRules.face_move(unit, previous, target)
+	if unit.faction == &"player":
+		unit.hasMoved = true
+	us.update_state()
