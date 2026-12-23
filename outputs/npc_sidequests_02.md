@@ -1,6 +1,10 @@
 # 支线 NPC 选角 · 第二批
 
-![第二批九宫格](npc_sidequests_02.png)
+![左列为现有居民，右侧为第二批九人](npc_sidequests_02/comparison.png)
+
+[初稿九宫格](npc_sidequests_02.png) · [独立透明站姿图](npc_sidequests_02/)
+
+以现有居民的待机帧为参照。每位候选一张 64×64 透明 PNG，底部留 1 像素，暂未制作动作序列。
 
 按从左至右、从上至下编号。以下为对话入口提案，尚未接入游戏。
 
