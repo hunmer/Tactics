@@ -40,16 +40,16 @@ var _voices := {}
 var _selected_id := ""
 var _buttons := {}
 var _group := ButtonGroup.new()
-var _grid: PixelGrid
-var _selected_name: Label
-var _route: Label
-var _asset_name: Label
-var _asset_info: Label
-var _portrait: TextureRect
-var _full_sheet: Button
-var _turnaround: Button
-var _action_options: OptionButton
-var _direction_options: OptionButton
+@onready var _grid: PixelGrid = %RegisteredCharacterGrid
+@onready var _selected_name: Label = %SelectedCharacterName
+@onready var _route: Label = %CharacterRoute
+@onready var _asset_name: Label = %CharacterRegistryId
+@onready var _asset_info: Label = %CharacterAssetInfo
+@onready var _portrait: TextureRect = %CharacterArtwork
+@onready var _full_sheet: Button = %CharacterArtworkMode
+@onready var _turnaround: Button = %CharacterTurnaroundMode
+@onready var _action_options: OptionButton = %CharacterActionOptions
+@onready var _direction_options: OptionButton = %CharacterActionDirections
 var _preview_clip := Vector3i.ZERO
 var _preview_elapsed := 0.0
 var _preview_frame := -1
@@ -58,15 +58,15 @@ var _sheet_row := -1
 var _sheet_frames: Array[int] = []
 var _sheet_fps := 8.0
 var _sheet_flip := false
-var _sheet_gallery: Button
-var _gallery: ScrollContainer
-var _gallery_grid: GridContainer
+@onready var _sheet_gallery: Button = %CharacterSheetGalleryMode
+@onready var _gallery: ScrollContainer = %CharacterSheetGallery
+@onready var _gallery_grid: GridContainer = %CharacterSheetGalleryGrid
 var _gallery_cells: Array[Dictionary] = []
 var _gallery_active := false
-var _voice_options: OptionButton
-var _voice_line: Label
-var _play_voice: Button
-var _audio: AudioStreamPlayer
+@onready var _voice_options: OptionButton = %CharacterVoiceOptions
+@onready var _voice_line: Label = %VoiceLine
+@onready var _play_voice: Button = %PlayCharacterVoice
+@onready var _audio: AudioStreamPlayer = $Audio
 
 
 func _ready() -> void:
@@ -75,7 +75,16 @@ func _ready() -> void:
 	_characters = _as_dict(registry.get("characters"))
 	var companion := str(_as_dict(registry.get("meta")).get("companion", ""))
 	_voices = _as_dict(_read_registry(companion).get("characters"))
-	_build_page()
+	%RegisteredCharacterCount.text = "已登记角色  %d" % _characters.size()
+	_gallery.resized.connect(_on_gallery_resized)
+	for button: Button in [_full_sheet, _turnaround, _sheet_gallery]:
+		button.toggled.connect(_select_artwork.bind(button))
+	_turnaround.hide()
+	for label: String in DIRECTIONS:
+		_direction_options.add_item(label)
+		_direction_options.set_item_metadata(_direction_options.item_count - 1, DIRECTIONS[label])
+	_direction_options.select(0)
+	_direction_options.item_selected.connect(func(_index: int) -> void: _select_action(_action_options.selected))
 	for id: String in _characters:
 		_add_character(id)
 	if _buttons.is_empty():
@@ -91,152 +100,6 @@ func _ready() -> void:
 	var first: String = _buttons.keys()[0]
 	select_character(first)
 	(_buttons[first] as Button).grab_focus.call_deferred()
-
-
-func _build_page() -> void:
-	var page := Ui.menu_page(self, "角色图鉴", "CHARACTERS", Palette.SRPG_LEY_BLUE)
-	var content := Ui.hbox(18)
-	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(content)
-	_build_roster(content)
-	_build_figure(content)
-	_build_details(content)
-	var footer := Ui.hbox()
-	page.add_child(footer)
-	var back := Ui.button("返回主菜单", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	back.pressed.connect(_return_to_menu)
-	footer.add_child(back)
-	footer.add_child(Ui.spacer(false))
-	footer.add_child(Ui.label("方向键切换角色  ·  Esc 返回", ComponentThemeScript.SRPG_CAPTION))
-	_audio = AudioStreamPlayer.new()
-	_audio.bus = &"Effects"
-	add_child(_audio)
-
-
-func _build_roster(content: Container) -> void:
-	var panel := Ui.frame()
-	panel.custom_minimum_size.x = 298
-	content.add_child(panel)
-	var body := panel.get_content_slot()
-	var label := Ui.label("已登记角色  %d" % _characters.size(), ComponentThemeScript.SRPG_GOLD)
-	label.name = "RegisteredCharacterCount"
-	body.add_child(label)
-	_selected_name = Ui.label("", ComponentThemeScript.SRPG_TITLE, true)
-	_selected_name.name = "SelectedCharacterName"
-	body.add_child(_selected_name)
-	body.add_child(Ui.divider("divider_03.png"))
-	var scroll := Ui.scroll()
-	scroll.follow_focus = true
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_child(scroll)
-	_grid = Ui.grid(4)
-	_grid.name = "RegisteredCharacterGrid"
-	_grid.h_gap = 5
-	_grid.v_gap = 8
-	scroll.add_child(_grid)
-
-
-func _build_figure(content: Container) -> void:
-	var panel := Ui.frame()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	content.add_child(panel)
-	var body := panel.get_content_slot()
-	_portrait = Ui.icon("", Color.WHITE, 0)
-	_portrait.name = "CharacterArtwork"
-	_portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	body.add_child(_portrait)
-	_gallery = Ui.scroll()
-	_gallery.name = "CharacterSheetGallery"
-	_gallery.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_gallery.visible = false
-	body.add_child(_gallery)
-	_gallery_grid = Ui.grid(GALLERY_COLUMNS)
-	_gallery_grid.name = "CharacterSheetGalleryGrid"
-	_gallery_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_gallery_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_gallery.add_child(_gallery_grid)
-	_gallery.resized.connect(_on_gallery_resized)
-	var footer := Ui.hbox()
-	footer.alignment = BoxContainer.ALIGNMENT_CENTER
-	body.add_child(footer)
-	_full_sheet = Ui.button("查看表情", "", ComponentThemeScript.SRPG_TAB)
-	_full_sheet.name = "CharacterArtworkMode"
-	_full_sheet.toggle_mode = true
-	_full_sheet.toggled.connect(_select_artwork.bind(_full_sheet))
-	footer.add_child(_full_sheet)
-	_turnaround = Ui.button("查看三视图", "", ComponentThemeScript.SRPG_TAB)
-	_turnaround.name = "CharacterTurnaroundMode"
-	_turnaround.toggle_mode = true
-	_turnaround.hide()
-	_turnaround.toggled.connect(_select_artwork.bind(_turnaround))
-	footer.add_child(_turnaround)
-	_sheet_gallery = Ui.button("查看精灵图", "", ComponentThemeScript.SRPG_TAB)
-	_sheet_gallery.name = "CharacterSheetGalleryMode"
-	_sheet_gallery.toggle_mode = true
-	_sheet_gallery.toggled.connect(_select_artwork.bind(_sheet_gallery))
-	footer.add_child(_sheet_gallery)
-
-	var actions := Ui.hbox(6)
-	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	body.add_child(actions)
-	_action_options = OptionButton.new()
-	_action_options.name = "CharacterActionOptions"
-	_action_options.item_selected.connect(_select_action)
-	actions.add_child(_action_options)
-	_direction_options = OptionButton.new()
-	_direction_options.name = "CharacterActionDirections"
-	for label: String in DIRECTIONS:
-		_direction_options.add_item(label)
-		_direction_options.set_item_metadata(_direction_options.item_count - 1, DIRECTIONS[label])
-	_direction_options.select(0)
-	_direction_options.item_selected.connect(func(_index: int) -> void: _select_action(_action_options.selected))
-	actions.add_child(_direction_options)
-
-
-func _build_details(content: Container) -> void:
-	var panel := Ui.frame()
-	panel.custom_minimum_size.x = 274
-	content.add_child(panel)
-	var scroll := Ui.scroll()
-	scroll.follow_focus = true
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	panel.get_content_slot().add_child(scroll)
-	var body := Ui.vbox(10)
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(body)
-	var role := _section(body, "职业路线", "icon_helmet.png")
-	_route = Ui.label("", ComponentThemeScript.SRPG_TITLE, true)
-	role.add_child(_route)
-	var art := _section(body, "美术登记", "icon_crystal.png")
-	_asset_name = Ui.label("", ComponentThemeScript.SRPG_TEXT, true)
-	_asset_name.name = "CharacterRegistryId"
-	art.add_child(_asset_name)
-	_asset_info = Ui.label("", ComponentThemeScript.SRPG_CAPTION, true)
-	art.add_child(_asset_info)
-	var voice := _section(body, "语音试听", "icon_swords.png")
-	_voice_options = OptionButton.new()
-	_voice_options.name = "CharacterVoiceOptions"
-	_voice_options.item_selected.connect(_update_voice_line)
-	voice.add_child(_voice_options)
-	_voice_line = Ui.label("", ComponentThemeScript.SRPG_TEXT, true)
-	voice.add_child(_voice_line)
-	_play_voice = Ui.button("播放语音", "", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	_play_voice.name = "PlayCharacterVoice"
-	_play_voice.pressed.connect(_play_selected_voice)
-	voice.add_child(_play_voice)
-
-
-func _section(parent: Container, title: String, icon: String) -> PixelVBox:
-	var card := Ui.info_card(Color(Palette.SRPG_DARK_GOLD, 0.35), 2, 10)
-	parent.add_child(card)
-	var box := Ui.vbox(6)
-	card.add_child(box)
-	var header := Ui.hbox()
-	box.add_child(header)
-	header.add_child(Ui.icon(icon, Palette.SRPG_DARK_GOLD, 20))
-	header.add_child(Ui.label(title, ComponentThemeScript.SRPG_GOLD))
-	return box
 
 
 func _add_character(id: String) -> void:

@@ -182,6 +182,10 @@ func _assert_world_map() -> void:
 
 func _assert_character_compendium(bounds: Rect2) -> void:
 	var scene := CharacterCompendiumScene.instantiate() as Control
+	for slot in ["RegisteredCharacterGrid", "CharacterArtwork", "CharacterVoiceOptions", "BackButton"]:
+		_check(scene.has_node("%" + slot), "角色图鉴入树前缺少固定控件 " + slot)
+	var back := scene.get_node("%BackButton") as Button
+	_check(back.pressed.is_connected(Callable(scene, "_return_to_menu")), "角色图鉴返回按钮接线")
 	scene.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	scene.size = bounds.size
 	root.add_child(scene)

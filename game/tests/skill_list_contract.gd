@@ -31,6 +31,8 @@ func _run() -> void:
 		viewport.size = dimensions
 		root.add_child(viewport)
 		var page := SkillListScene.instantiate() as Control
+		_expect(page.has_node("%SkillButtons") and page.has_node("%SkillName"), "入树前已有技能列表和详情")
+		_expect(page.get_node("%Stats").get_child_count() == 8, "四项通用属性已在场景中排版")
 		viewport.add_child(page)
 		await _settle()
 		_expect(page.size.is_equal_approx(Vector2(dimensions)), "场景铺满视口 %s" % dimensions)
