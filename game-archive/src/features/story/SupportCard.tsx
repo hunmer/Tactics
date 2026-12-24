@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from "react"
+import { createContext, useContext, useState, type CSSProperties } from "react"
+import { Badge } from "@/components/ui/badge"
 import { BaseEdge, EdgeLabelRenderer, Handle, Position, type EdgeProps, type Node, type NodeProps } from "@xyflow/react"
 import { useAssetImage } from "@/features/assets/useAssetImage"
 import { builtinMediaThumbnailUrl } from "@/features/assets/mediaApi.mjs"
@@ -40,6 +41,19 @@ function SupportEdge({ id, data, style, label }: EdgeProps) {
 
 export const supportEdgeTypes = { support: SupportEdge }
 
+function FactionBadge({ faction }: { faction?: string }) {
+  const name = faction?.trim().normalize("NFC")
+  // 仅由名称决定色相，保证排序、增删角色和刷新后配色稳定。
+  let hash = 0
+  for (const char of name ?? "") hash = (Math.imul(hash, 239) + char.codePointAt(0)!) >>> 0
+  return <Badge variant="secondary" title={name || "阵营待定"}
+    style={{ "--faction-hue": hash % 360 } as CSSProperties}
+    className={cn("max-w-16 rounded px-1 py-0 text-[11px]", name &&
+      "bg-[oklch(94%_0.045_var(--faction-hue))] text-[oklch(37%_0.12_var(--faction-hue))] dark:bg-[oklch(30%_0.065_var(--faction-hue))] dark:text-[oklch(88%_0.09_var(--faction-hue))]")}>
+    <span className="truncate">{name || "阵营待定"}</span>
+  </Badge>
+}
+
 type Card = Node<{ name: string; faction?: string; title?: string; group: string; color: string; active: boolean; dim: boolean; count: number }>
 
 function SupportCard({ id, data }: NodeProps<Card>) {
@@ -51,7 +65,7 @@ function SupportCard({ id, data }: NodeProps<Card>) {
       <div className="truncate text-sm font-semibold" title={data.name}>{data.name}</div>
       <div className="mt-1 truncate text-xs text-muted-foreground" title={data.title}>{data.title || id}</div>
       <div className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
-        <span className="max-w-16 truncate rounded bg-indigo-500/10 px-1 font-medium text-indigo-600 dark:text-indigo-300" title={data.faction}>{data.faction || "阵营待定"}</span>
+        <FactionBadge faction={data.faction} />
         {data.group && <span className="size-2 shrink-0 rounded-full" style={{ background: data.color }} />}
         <span className="truncate">{data.group}</span>
         <span className="shrink-0">{data.count} 组</span>
