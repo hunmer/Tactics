@@ -14,6 +14,9 @@
 # 自行播放的场景，按时长录制
 python tools/record_game.py .tmp/title.mp4 --scene res://scenes/Title.tscn --seconds 5
 
+# 沉浸式战斗，战场切入、火球术命中、受击和经验结算
+python tools/record_game.py .tmp/fireball.mp4 --driver res://tools/record_battle.gd --arg fireball
+
 # 灰石关驿站，按剧场结束信号自动收尾
 python tools/record_cutscene.py .tmp/inn.mp4
 
@@ -29,6 +32,12 @@ ffmpeg -v error -n -ss 2 -i .tmp/muster.mp4 -frames:v 1 .tmp/muster-2s.png
 ~~~
 
 - 回复中内嵌本地 MP4 并给出链接，标明关键时间点、时长、无声及镜头或速度调整。失败时说明原因和未覆盖项，截图或合成预览须标明来源。
+
+## 沉浸式战斗
+
+record_battle.gd 使用 Battle.tscn 和 building_demo 测试战场，临时配置主角的魔法武器、技能和属性，固定两格距离，自动确认战斗目标。通过 _resolve_skill 执行单次技能，检查沉浸舞台命中、特效自然播完、HP 和 MP 下降，再交给通用工具编码。日志中的命中帧除以帧率可定位命中时间。
+
+默认技能为 fireball。替换 --arg 时仅适用于有特效、消耗 MP、能对两格外单个敌人造成伤害的技能。选格范围技、治疗、菜单操作或整回合托管需另配驱动和断言。
 
 ## 需要操作才能展示的场景
 
