@@ -45,5 +45,11 @@ static func portrait_exists(class_id: StringName) -> bool:
 
 
 static func unit_portrait_path(unit: Dictionary) -> String:
+	# 战斗 NPC 共用职业，但各自拥有立绘。不要用剧情角色替换其战场图集。
+	var asset := String(unit.get("assetId", ""))
+	if asset.begins_with("unit_") and asset.is_valid_ascii_identifier():
+		var bust := "res://assets/characters/busts/%s.webp" % asset
+		if SeedResolver.exists(bust):
+			return bust
 	var path := String(Sheet.character_entry(Sheet.character_for_unit(unit)).get("bust", ""))
 	return path if SeedResolver.exists(path) else ""

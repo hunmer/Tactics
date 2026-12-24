@@ -1533,6 +1533,18 @@
    "evidence": "战前对话的左右立绘、角色素材解析和缺失素材回退"
   },
   {
+   "name": "wyvern_portrait",
+   "path": "tests/wyvern_portrait_contract.gd",
+   "group": "game-archive",
+   "tags": [
+    "render"
+   ],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "飞龙骑兵行动卡、独立头像、地图档案与十二种对话表情"
+  },
+  {
    "name": "stage_backdrop",
    "path": "tests/stage_backdrop_contract.gd",
    "group": "game-archive",

@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"updated_ms": 1798023494338,
+	"updated_ms": 1798078378322,
 	"settings": {},
 	"assets": [
 		{
@@ -34308,14 +34308,126 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"description": "银盔骑手驾驭青鳞飞龙，落地收翼，移动时振翅飞行。",
+			"description": "暗红盔缨、深蓝板甲的骑手驾驭青鳞飞龙，落地收翼，移动时振翅飞行。",
 			"profile": {
 				"avatar": {
-					"sha256": "53b16fa7dee6d66729306feaa54fac1f8a67098e250aa09ddbe59e6673c57f6d",
-					"bytes": 5678,
-					"width": 128,
-					"height": 128,
+					"sha256": "ae6986bf3c72584164cb68fea2a9c8a3e38f30e0405591430234edbe831f14a3",
+					"bytes": 49284,
+					"width": 512,
+					"height": 512,
 					"source_file": "content/characters/unit_wyvern_rider/avatar.webp"
+				},
+				"turnaround": {
+					"sha256": "e602522ae7d19cde645170860f6295695503ca289b993b0fb71b025ce3b94f3b",
+					"bytes": 572844,
+					"width": 3136,
+					"height": 1344,
+					"source_file": "content/characters/turnarounds/unit_wyvern_rider.webp"
+				},
+				"expressions": {
+					"neutral": {
+						"sha256": "54a786913062108505eecf7c139f856e8f27d10c734e3720bc2251484c759f9e",
+						"bytes": 55978,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/neutral.webp",
+						"label": "平静"
+					},
+					"smile": {
+						"sha256": "df4e31ec887bd3e96d577a2c8f5e0979f97cf4764e9f9b76814b126d8683a963",
+						"bytes": 55804,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/smile.webp",
+						"label": "微笑"
+					},
+					"happy": {
+						"sha256": "50cdced666f284820f9132b4b3d1b54aedcabe988de4587bef2637b3192bb1a9",
+						"bytes": 57314,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/happy.webp",
+						"label": "大笑"
+					},
+					"smirk": {
+						"sha256": "7a5ab694cc1edf9bac595945170db77d787e9134035473455dbc4093196a9e0d",
+						"bytes": 57494,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/smirk.webp",
+						"label": "自信"
+					},
+					"sad": {
+						"sha256": "a824bafce0a8f20619b68478067831890604903cee81240df5d84b53e194d7ac",
+						"bytes": 58514,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/sad.webp",
+						"label": "低落"
+					},
+					"cry": {
+						"sha256": "124cbd8003b998e5baff6ecbb8fdbd1ed5f65ecf45e62de8f06ba8d6763c872d",
+						"bytes": 57616,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/cry.webp",
+						"label": "痛苦"
+					},
+					"angry": {
+						"sha256": "865d509a2c57efc2494403ea0145bd08f15fdfffe7aec7c5509b95b171bf05cb",
+						"bytes": 59674,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/angry.webp",
+						"label": "愤怒"
+					},
+					"stern": {
+						"sha256": "dbf905adccd88be61776a9f039aed488bf1ddd804acfaa0bc59b2c4b4e6e6e35",
+						"bytes": 58588,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/stern.webp",
+						"label": "坚定"
+					},
+					"shock": {
+						"sha256": "ef178aec7bd5e55115433299853021d736d0c322748c4161c658c6c6f32e22ca",
+						"bytes": 57392,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/shock.webp",
+						"label": "震惊"
+					},
+					"alert": {
+						"sha256": "99084c0ac7a360b1611c94ae77b3d536a3c83b80cf4e236e283601c23239d0df",
+						"bytes": 56816,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/alert.webp",
+						"label": "警觉"
+					},
+					"shy": {
+						"sha256": "ff738fbfd24d0f792c9973c952e99ec5f4b6f9572d51f5faa29f7901c4129826",
+						"bytes": 56654,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/shy.webp",
+						"label": "害羞"
+					},
+					"flustered": {
+						"sha256": "d71d0d140ae130ab10890df7a12cc46bf65aaa72420352e5522e4565e71bdab9",
+						"bytes": 59472,
+						"width": 512,
+						"height": 512,
+						"source_file": "content/characters/unit_wyvern_rider/expressions/flustered.webp",
+						"label": "慌张"
+					},
+					"sheet": {
+						"sha256": "3994c6c18d5d475f596af08095a01162506e2bea9a9d11c9dd8b2428c18e5c46",
+						"bytes": 687020,
+						"width": 2048,
+						"height": 1536,
+						"source_file": "content/characters/expressions/unit_wyvern_rider.webp"
+					}
 				}
 			},
 			"sha256": "90f97b0cbca0d26f5b4186d0388e10fdc452bbf7398b9dbc33a614e44c4b27b4",

@@ -30,6 +30,10 @@ static func portrait_path(value: String, bust: bool = false) -> String:
 	if value.is_empty():
 		return ""
 	if value.begins_with("res://"):
+		if not bust and value.begins_with("res://assets/characters/busts/unit_"):
+			var avatar := "res://assets/characters/%s/avatar.webp" % value.get_file().get_basename()
+			if SeedResolver.exists(avatar):
+				return avatar
 		return value
 	var key := value.get_file().get_basename()
 	key = key.trim_suffix("_head").trim_suffix("_bust")
