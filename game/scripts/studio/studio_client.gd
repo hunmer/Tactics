@@ -15,9 +15,35 @@ func _init() -> void:
 	installer = InstallerScript.new()
 
 
-func ensure_opening(base_url: String, installed: Dictionary) -> Dictionary:
+## 按进入的流程收集视频和对白背景。未选分支及后续章节的媒体不提前下载。
+func ensure_opening(base_url: String, installed: Dictionary, flow_id: String) -> Dictionary:
 	_begin()
-	var files: Array = installed.manifest.files.filter(InstallerScript.is_opening_file)
+	var opening: Dictionary = installed.campaign_document.get("opening", {})
+	var paths := {}
+	var scenes := {}
+	for group: Dictionary in [opening.get("flow", {})] + opening.get("nextFlows", []):
+		if group.get("id") != flow_id:
+			continue
+		for node: Dictionary in group.get("nodes", []):
+			if node.kind == "video":
+				paths[opening.get("videos", {}).get(node.refId, "")] = true
+			elif node.kind == "scene":
+				scenes[node.refId] = true
+	for chapter: Dictionary in opening.get("chapters", []):
+		for scene: Dictionary in chapter.get("scenes", []):
+			if not scenes.has(scene.id):
+				continue
+			for line: Dictionary in scene.get("lines", []):
+				if line.has("background"):
+					paths[opening.get("backgrounds", {}).get(line.background, "")] = true
+	var files: Array = installed.manifest.files.filter(func(file): return paths.has(file.path) and InstallerScript.is_opening_file(file))
+	if installed.has("story_reader"):
+		for i in files.size():
+			if not await _checkpoint("检查剧情素材", i, files.size()):
+				return _err_cancelled()
+			if not installed.story_reader.verify_story_file(files[i]):
+				return _err("本机剧情素材缺失或损坏：%s" % files[i].path)
+		return {ok = true}
 	return await _prepare_files(_normalize_base_url(base_url), files, {}, installed.version_dir)
 
 

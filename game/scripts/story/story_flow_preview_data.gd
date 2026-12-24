@@ -141,6 +141,16 @@ func scene_info(ref_id: String) -> Dictionary:
 		"trigger": str(entry.scene.get("trigger", ""))}
 
 
+## 界面选择的是目标节点，存档需要原始选项 ID，跨章出口还要核对本组连线。
+func choice_for(from: String, to: String) -> Dictionary:
+	var source: Dictionary = _scenes.get(steps.get(from, {}).get("refId"), {})
+	for choice: Dictionary in source.get("scene", {}).get("choices", []):
+		if choice.get("next_scene") == steps[to].get("refId"):
+			return {"chapter": source.chapter.chapter_id, "id": choice.id,
+				"next": choice.get("effects", {}).get("next_chapter", "")}
+	return {}
+
+
 func dialogue(ref_id: String) -> Dictionary:
 	if not _scenes.has(ref_id):
 		return {"ok": false, "error": "找不到对话：%s" % ref_id}

@@ -85,21 +85,21 @@ func _show_transfer(stage: String, current: int, total: int) -> void:
 ## 只有按需安装需要异步准备。离线包、本地同步和内置关卡保持原有同步路径。
 func _ensure_content(level_id: String, kind := "battle") -> String:
 	var sess := session()
-	var installed := CampaignFormatScript.call_raw_dict(sess, "studio_download_source")
+	var installed := CampaignFormatScript.call_raw_dict(sess, "studio_download_source", [kind == "opening"])
 	if installed.is_empty():
 		return ""
 	if _level_client != null:
 		return "正在准备关卡。"
 	var level := CampaignConfig.get_level(level_id)
 	if kind == "opening":
-		level = {"name": "序章"}
+		level = {"name": "剧情"}
 	elif kind == "scene":
 		level = sess.scene_map_entry(level_id)
 	if level.is_empty():
 		return "找不到关卡：%s" % level_id
 	var prefs := ConfigFile.new()
 	prefs.load(studio_preferences_path)
-	var url := StudioClientScript.source_url(prefs, installed.server_id)
+	var url := "" if installed.get("local", false) else StudioClientScript.source_url(prefs, installed.server_id)
 	_level_client = StudioClientScript.new()
 	if studio_installer != null:
 		_level_client.installer = studio_installer
@@ -110,7 +110,7 @@ func _ensure_content(level_id: String, kind := "battle") -> String:
 		_loading_screen.show_loading("正在检查关卡…", true)
 	var result: Dictionary
 	if kind == "opening":
-		result = await _level_client.ensure_opening(url, installed)
+		result = await _level_client.ensure_opening(url, installed, level_id)
 	else:
 		var roster: Array = sess.get_profile().get("roster", [])
 		result = await _level_client.ensure_level(url, installed, level.source, roster, kind == "roster")
@@ -730,8 +730,7 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 		"skilltree.back":
 			show_srpg("prep")
 		"results.continue", "results.back":
-			CampaignFormatScript.call_void(sess, "clear_last_result")
-			_home_or_map()
+			_continue_results(sess)
 		"results.retry":
 			_enter_chapter(sess, String(payload.get("chapter_id", payload.get("level_id", _srpg_state.chapter_id))))
 		"results.settings":
@@ -824,6 +823,9 @@ func _title_continue(sess: Node) -> void:
 	if CampaignFormatScript.call_raw_dict(sess, "get_profile").is_empty():
 		_load_profile(sess, _recent_profile_id(sess))
 		return
+	if not CampaignFormatScript.call_raw_dict(sess, "story_position").is_empty():
+		await _enter_adventure(sess, sess.campaign_opening())
+		return
 	if await _enter_home():
 		return
 	var continue_level: Dictionary = CampaignFormatScript.call_raw_dict(sess, "get_last_opened_level")
@@ -859,65 +861,118 @@ func _load_profile(sess: Node, profile_id: String) -> bool:
 	return true
 
 
+func _continue_results(sess: Node) -> void:
+	var result := CampaignFormatScript.call_raw_dict(sess, "get_last_result")
+	CampaignFormatScript.call_void(sess, "clear_last_result")
+	var position := CampaignFormatScript.call_raw_dict(sess, "story_position")
+	if result.get("result") == "win" and position.get("stage") == "after":
+		await _enter_adventure(sess, sess.campaign_opening())
+	elif position.has("error"):
+		show_srpg("worldmap")
+		open_error("剧情未发布", position.error)
+	else:
+		_home_or_map()
+
+
+func _prepare_story_group(flow: String, new_branch: bool) -> String:
+	if not new_branch:
+		var failure: String = session().save_story_position(flow, "play")
+		if not failure.is_empty():
+			return failure
+	return await _ensure_content(flow, "opening")
+
+
+## 首战有分支时先播放到选定地图，再用该关名册建档。此前逐幕记录暂存在本次播放中。
+func _play_story(sess: Node, opening: Dictionary, new_branch := false) -> Dictionary:
+	_playing_opening = true
+	_screens.hide()
+	var player := (load("res://scenes/StoryFlowPreview.tscn") as PackedScene).instantiate()
+	player.set("embedded", true)
+	player.set("prepare_group", _prepare_story_group.bind(new_branch))
+	var seen := []
+	var choices := []
+	if new_branch:
+		player.connect("scene_finished", func(chapter: String, scene: String): seen.append([chapter, scene]))
+		player.connect("choice_made", func(chapter: String, choice: String): choices.append([chapter, choice]))
+	else:
+		player.set("save_step", sess.save_story_position)
+		player.connect("first_group_finished", sess.mark_story_scene_seen.bind("@opening", "done"))
+		player.connect("scene_finished", sess.mark_story_scene_seen)
+		player.connect("choice_made", sess.record_story_choice)
+	mount_overlay(player)
+	var bgm := get_node_or_null("/root/Bgm") as AudioStreamPlayer
+	var resume_music := bgm != null and bgm.playing and not bgm.stream_paused
+	if resume_music:
+		bgm.stream_paused = true
+	player.call("start_preview", opening)
+	var success: bool = await player.completed
+	if resume_music:
+		bgm.stream_paused = false
+	var result := {"ok": success, "flow": player.current_group, "map": player.destination_map,
+		"name": player.chapter_name, "seen": seen, "choices": choices, "next": player.next_group}
+	_modal_layer.remove_child(player)
+	player.queue_free()
+	_screens.show()
+	_playing_opening = false
+	return result
+
+
 func _enter_adventure(sess: Node, opening: Dictionary, notice := "", created := false) -> void:
-	if not opening.is_empty():
+	var position := CampaignFormatScript.call_raw_dict(sess, "story_position")
+	if not position.is_empty():
+		if not notice.is_empty() or position.stage == "end":
+			opening = {}
+		if notice.is_empty():
+			if position.has("error"):
+				show_srpg("worldmap")
+				open_error("剧情未发布", position.error)
+				return
+			if position.stage == "battle":
+				show_srpg("worldmap")
+				await _enter_chapter(sess, position.level_id)
+				return
+			if not opening.is_empty():
+				var route := CampaignConfig.story_route()
+				opening.nextFlows = route.groups.values()
+				opening.flow = route.groups[position.flow]
+				opening.resume_step = position.get("step", "")
+				opening.resume_next = position.get("next", "")
+				if position.stage == "after":
+					# 只执行已胜利章节的出口，保留多个出口的选择，不重播该章。
+					opening.flow = {"id": "", "nodes": [], "transitions": opening.flow.transitions}
+					opening.skipFirst = true
+	elif not opening.is_empty():
 		var seen: Array = sess.story_seen_scenes("@opening")
-		# 旧包的 done 只代表首组播完，沿原连线接续，避免重放序章。
 		var chained: bool = not opening.get("nextFlows", []).is_empty()
 		if "done" in seen and chained and "chain_done" not in seen and notice.is_empty():
 			opening.skipFirst = true
 		elif "done" in seen or "chain_done" in seen:
-			var pending := str(sess.pending_opening_level()) if notice.is_empty() else ""
-			if not pending.is_empty():
-				show_srpg("worldmap")
-				await _enter_chapter(sess, pending)
-				return
 			opening = {}
 	if not opening.is_empty():
-		var failure := await _ensure_content("", "opening")
-		if not failure.is_empty():
-			sess.leave_profile()
-			show_srpg("title")
-			open_error("序章加载失败", failure)
-			return
-		_playing_opening = true
-		_screens.hide()
-		var player := (load("res://scenes/StoryFlowPreview.tscn") as PackedScene).instantiate()
-		player.set("embedded", true)
-		player.connect("first_group_finished", sess.mark_story_scene_seen.bind("@opening", "done"))
-		player.connect("scene_finished", sess.mark_story_scene_seen)
-		mount_overlay(player)
-		var bgm := get_node_or_null("/root/Bgm") as AudioStreamPlayer
-		var resume_music := bgm != null and bgm.playing and not bgm.stream_paused
-		if resume_music:
-			bgm.stream_paused = true
-		player.call("start_preview", opening)
-		var success: bool = await player.completed
-		if resume_music:
-			bgm.stream_paused = false
-		var map_id := str(player.destination_map)
-		var chapter_name := str(player.chapter_name)
-		if success:
-			var marker := "done" if opening.get("nextFlows", []).is_empty() else "chain_done"
-			sess.mark_story_scene_seen("@opening", marker)
-		_modal_layer.remove_child(player)
-		player.queue_free()
-		_screens.show()
-		_playing_opening = false
-		if not success:
+		var played := await _play_story(sess, opening)
+		if not played.ok:
 			sess.leave_profile()
 			show_srpg("title")
 			return
-		if not map_id.is_empty():
-			var target: Dictionary = sess.story_map_target(map_id)
-			if target.is_empty():
+		var target: Dictionary = sess.story_map_target(played.map) if not played.map.is_empty() else {}
+		if not played.map.is_empty() and target.is_empty():
+			show_srpg("worldmap")
+			open_error("章节地图未发布", "《%s》关联的地图未包含在当前战役版本中。" % played.name)
+			return
+		var battle: bool = not target.is_empty() and target.get("mapType") != "scene"
+		if not position.is_empty():
+			var failure: String = sess.save_story_position(played.flow, "battle" if battle else "end", "", played.next)
+			if not failure.is_empty():
 				show_srpg("worldmap")
-				open_error("章节地图未发布", "《%s》关联的地图未包含在当前战役版本中。" % chapter_name)
-			elif target.get("mapType") == "scene":
-				await _enter_home(target.id)
-			else:
-				show_srpg("worldmap")
-				await _enter_chapter(sess, target.id)
+				open_error("剧情保存失败", failure)
+				return
+		sess.mark_story_scene_seen("@opening", "done" if opening.get("nextFlows", []).is_empty() else "chain_done")
+		if battle:
+			show_srpg("worldmap")
+			await _enter_chapter(sess, target.id)
+			return
+		if not target.is_empty():
+			await _enter_home(target.id)
 			return
 	if not await _enter_home():
 		if created and not str(_srpg_state.chapter_id).is_empty() and not modal_open():
@@ -1045,16 +1100,30 @@ func _customize_adventure(id: String) -> void:
 
 
 func _create_adventure(sess: Node, difficulty: String, overrides: Dictionary) -> void:
+	var first_level := CampaignConfig.first_level_id()
+	var route := CampaignConfig.story_route()
+	var branch := {}
+	if not route.is_empty() and first_level.is_empty():
+		branch = await _play_story(sess, sess.campaign_opening(), true)
+		if not branch.ok:
+			return
+		first_level = route.first.get(branch.flow, "")
+		if first_level.is_empty():
+			open_error("章节地图未发布", "当前路线找不到已发布的首战地图。")
+			return
 	_creating_adventure = true
 	_loading_screen.show_loading("正在创建冒险…", true)
 	_loading_screen.set_loading_progress(0.0)
 	var reveal_at := Time.get_ticks_msec() + ADVENTURE_LOADING_MIN_MSEC
-	var failure := await _ensure_content(CampaignConfig.first_level_id(), "roster")
+	var failure := await _ensure_content(first_level, "roster")
 	if not failure.is_empty():
 		_finish_adventure_loading()
 		open_error("初始队伍加载失败", failure)
 		return
-	var created := CampaignFormatScript.call_dict(sess, "create_profile", [_next_adventure_name(sess), difficulty, overrides])
+	var args := [_next_adventure_name(sess), difficulty, overrides]
+	if not branch.is_empty():
+		args.append(branch.flow)
+	var created := CampaignFormatScript.call_dict(sess, "create_profile", args)
 	if not bool(created.get("ok", false)):
 		_finish_adventure_loading()
 		open_error(
@@ -1063,6 +1132,12 @@ func _create_adventure(sess: Node, difficulty: String, overrides: Dictionary) ->
 			% CampaignFormatScript.as_text(created.get("error", ""), "未知错误")
 		)
 		return
+	if not branch.is_empty():
+		for marker: Array in branch.seen:
+			sess.mark_story_scene_seen(marker[0], marker[1])
+		for marker: Array in branch.choices:
+			sess.record_story_choice(marker[0], marker[1])
+		sess.mark_story_scene_seen("@opening", "chain_done")
 	var new_id := str(created.get("profile_id", created.get("id", "")))
 	var current := CampaignFormatScript.call_raw_dict(sess, "get_profile")
 	if not new_id.is_empty() and str(current.get("id", "")) != new_id:
@@ -1148,6 +1223,10 @@ func _enter_chapter(sess: Node, chapter_id: String) -> void:
 	if chapter_id == "":
 		open_error("无法出征", "未选择关卡。")
 		return
+	var position := CampaignFormatScript.call_raw_dict(sess, "story_position")
+	if position.get("level_id") == chapter_id and position.get("stage") in ["play", "after"]:
+		await _enter_adventure(sess, sess.campaign_opening())
+		return
 	var chapter: Dictionary = SrpgAdapter.chapter_model(sess, chapter_id, true)
 	if chapter.is_empty():
 		open_error("无法出征", "关卡不存在：%s" % chapter_id)
@@ -1160,6 +1239,8 @@ func _enter_chapter(sess: Node, chapter_id: String) -> void:
 		open_error("无法出征", "该关卡尚未解锁。")
 		return
 	var failure := await _ensure_content(chapter_id)
+	if failure.is_empty() and sess.has_method("complete_pending_recruit"):
+		failure = sess.complete_pending_recruit(chapter_id)
 	if not failure.is_empty():
 		show_srpg("worldmap")
 		open_error("关卡加载失败", failure)
@@ -1396,8 +1477,7 @@ func _srpg_back() -> void:
 		"skilltree":
 			show_srpg("prep")
 		"results":
-			CampaignFormatScript.call_void(session(), "clear_last_result")
-			_home_or_map()
+			_continue_results(session())
 		"uikit", "settings":
 			show_srpg(String(_srpg_state.settings_return))
 		_:

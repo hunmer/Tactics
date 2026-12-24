@@ -116,16 +116,20 @@ async function createProject(base) {
   return project.id
 }
 
-test("序章沿连线收集第一章，遇地图停止，不按分组数组顺序串播", async t => {
+test("发布按连线收集战场之后的分支，忽略数组顺序和未连接分组", async t => {
   const { base, mapsRoot, resourcesRoot } = await startStudio(t)
   const projectId = await createProject(base)
   await seedStorySource(mapsRoot, projectId)
   const intro = { id: "intro", nodes: [{ kind: "scene", refId: "ch01_pre_battle" }], transitions: [{ to: "first" }] }
   const first = { id: "first", nodes: [{ kind: "scene", refId: "ch02_pre_battle" }, { kind: "map", refId: "map" }], transitions: [{ to: "later" }] }
-  const later = { id: "later", nodes: [{ kind: "scene", refId: "unused" }] }
-  await writeFile(join(mapsRoot, projectId, "story.json"), JSON.stringify({ document: { flows: [intro, later, first] } }))
+  const later = { id: "later", nodes: [{ kind: "map", refId: "second" }], transitions: [{ to: "first" }] }
+  const other = { id: "branch", nodes: [{ kind: "map", refId: "other" }] }
+  const unused = { id: "unused", nodes: [{ kind: "scene", refId: "missing" }] }
+  first.transitions.push({ to: "branch", label: "支线" })
+  await writeFile(join(mapsRoot, projectId, "story.json"), JSON.stringify({ document: { flows: [later, first, intro, unused, other] } }))
   const { opening } = campaignOpening(mapsRoot, resourcesRoot, projectId)
-  assert.deepEqual(opening.nextFlows, [first])
+  assert.deepEqual(opening.flow, intro)
+  assert.deepEqual(opening.nextFlows, [first, later, other])
   assert.deepEqual(opening.chapters.map(c => c.chapter_id), ["ch01", "ch02"])
 })
 

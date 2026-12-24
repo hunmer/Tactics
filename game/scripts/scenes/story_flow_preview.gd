@@ -7,8 +7,13 @@ const DialogueView := preload("res://ui/srpg/views/srpg_dialogue_view.gd")
 signal completed(success: bool)
 signal first_group_finished
 signal scene_finished(chapter_id: String, scene_id: String)
+signal choice_made(chapter_id: String, choice_id: String)
 
 var embedded := false
+var prepare_group: Callable
+var save_step: Callable
+var current_group := ""
+var next_group := ""
 var state := "idle"
 var current_step := ""
 var destination_map := ""
@@ -73,10 +78,19 @@ func _start_group(group: Dictionary, skip := false) -> void:
 	chapter_name = str(group.get("name", ""))
 	if embedded:
 		var id := str(group.get("id", ""))
+		current_group = id
+		current_step = ""
+		next_group = str(_payload.get("resume_next", "")) if _visited.is_empty() else ""
 		if _visited.has(id):
 			_fail("章节连线形成循环：%s" % chapter_name)
 			return
 		_visited[id] = true
+		if not skip and prepare_group.is_valid():
+			state = "transition"
+			var failure: String = await prepare_group.call(id)
+			if not failure.is_empty():
+				_fail(failure)
+				return
 		var playable := false
 		for node: Dictionary in group.get("nodes", []):
 			if node.kind in FlowData.PLAYABLE:
@@ -101,6 +115,8 @@ func _start_group(group: Dictionary, skip := false) -> void:
 		bgm.stop()
 	if not _flow.error.is_empty():
 		_fail(_flow.error)
+	elif embedded and _visited.size() == 1 and _flow.steps.has(_payload.get("resume_step")):
+		_play(_payload.resume_step)
 	elif _flow.starts.size() == 1:
 		_play(_flow.starts[0])
 	else:
@@ -115,13 +131,18 @@ func _play(id: String) -> void:
 	current_step = id
 	var step: Dictionary = _flow.steps[id]
 	var ref_id := str(step.get("refId", ""))
+	if save_step.is_valid():
+		var failure: String = save_step.call(current_group, "play", id, next_group)
+		if not failure.is_empty():
+			_fail(failure)
+			return
 	if step["kind"] == "video":
 		_play_video(ref_id)
 		return
 	# 序章没有战场，按原连线播完。战斗章节只播战前幕，其余交给战斗事件。
 	if embedded and _payload.get("battle_maps", {}).has(destination_map):
 		var trigger := str(_flow.scene_info(ref_id).get("trigger", ""))
-		if not trigger.is_empty() and trigger not in StoryActScheduler.PRE_TRIGGERS:
+		if not trigger.is_empty() and trigger not in StoryActScheduler.PRE_TRIGGERS and not trigger.begins_with("choice_"):
 			state = "transition"
 			_finish_group.call_deferred()
 			return
@@ -189,7 +210,7 @@ func _follow_route() -> void:
 	if not _dialogue_choice.is_empty():
 		var choice := _dialogue_choice
 		_dialogue_choice = ""
-		_play(choice)
+		_follow_choice(choice)
 	elif options.is_empty():
 		state = "finished"
 		if embedded:
@@ -208,6 +229,8 @@ func _finish_group() -> void:
 	if _group_options.is_empty():
 		state = "finished"
 		completed.emit(true)
+	elif not next_group.is_empty():
+		_next_group(next_group)
 	elif _group_options.size() == 1:
 		_next_group(_group_options[0].id)
 	else:
@@ -224,6 +247,18 @@ func _next_group(id: String) -> void:
 
 func _on_dialogue_choice(id: String) -> void:
 	_dialogue_choice = id
+
+
+func _follow_choice(id: String) -> void:
+	if embedded and not current_step.is_empty():
+		var choice := _flow.choice_for(current_step, id)
+		if not choice.is_empty():
+			choice_made.emit(choice.chapter, choice.id)
+			for edge: Dictionary in _payload.flow.get("transitions", []):
+				if edge.to == choice.next:
+					next_group = edge.to
+					break
+	_play(id)
 
 
 func _show_picker(heading: String, description: String, choices: Array[Dictionary]) -> void:
@@ -259,7 +294,7 @@ func _on_panel_action(action: String, payload: Dictionary) -> void:
 			if state == "chapter_choice":
 				_next_group(id)
 			else:
-				_play(id)
+				_follow_choice(id)
 	elif action == "dialogue.back" or (action == "dialogue.advance" and state not in ["choice", "chapter_choice"]):
 		_exit_preview()
 

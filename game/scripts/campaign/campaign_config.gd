@@ -137,7 +137,7 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 	if levels.is_empty():
 		return fail.call("战役缺少可出征的战斗地图")
 	var battle_maps := _battle_maps(levels, opts.get("manifest_levels", []))
-	var opening_level := _order_story_levels(levels, data, battle_maps)
+	var route := preload("res://scripts/campaign/campaign_route.gd").build(data, battle_maps)
 	var raw_rewards: Variant = data.get("rewards", {})
 	if raw_rewards is not Dictionary:
 		return fail.call("rewards 必须是对象")
@@ -152,7 +152,7 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 			"version": version,
 			"levels": levels,
 			"battle_maps": battle_maps,
-			"opening_level": opening_level,
+			"route": route,
 			"scenes": scenes,
 			"home": home,
 			"rewards": reward_check.rewards,
@@ -173,54 +173,8 @@ static func _battle_maps(levels: Array, records: Array) -> Dictionary:
 	return by_map
 
 
-## 发布列表可能按编辑时间排序。只在开场有唯一战斗出口时，以该地图为首关，
-## 沿世界地图已发布的章节标记排主线。其余关卡保持发布顺序，场景不参加解锁。
-static func _order_story_levels(levels: Array, data: Dictionary, by_map: Dictionary) -> String:
-	if by_map.is_empty() or data.get("opening") is not Dictionary:
-		return ""
-	var opening: Dictionary = data.opening
-	var group: Dictionary = opening.get("flow", {})
-	var groups := {}
-	for next: Dictionary in opening.get("nextFlows", []):
-		groups[next.id] = next
-	var first_map := ""
-	while not group.is_empty():
-		for node: Dictionary in group.get("nodes", []):
-			if node.get("kind") == "map":
-				first_map = str(node.get("refId", ""))
-				break
-		if not first_map.is_empty():
-			break
-		var exits: Array = group.get("transitions", [])
-		if exits.size() != 1:
-			return ""
-		var id := str(exits[0].get("to", ""))
-		group = groups.get(id, {})
-		groups.erase(id)
-	if not by_map.has(first_map):
-		return ""
-	var first: Dictionary = by_map[first_map]
-	if first.index == 0:
-		return first.id
-	var ordered := [first]
-	var on_route := false
-	var world: Variant = data.get("worldMap")
-	var points: Array = world.points if world is Dictionary and world.get("points") is Array else []
-	for point: Variant in points:
-		if point is not Dictionary:
-			continue
-		var id := str(point.get("mapId", ""))
-		if id == first_map:
-			on_route = true
-		elif on_route and not str(point.get("flowId", "")).is_empty() and by_map.has(id) and not ordered.has(by_map[id]):
-			ordered.append(by_map[id])
-	for level: Dictionary in levels:
-		if not ordered.has(level):
-			ordered.append(level)
-	levels.assign(ordered)
-	for i in levels.size():
-		levels[i].index = i
-	return first.id
+static func story_route() -> Dictionary:
+	return load_config().get("config", {}).get("route", {})
 
 
 ## 关卡列表（已校验、含 index）。配置无效时为空数组。
@@ -254,6 +208,9 @@ static func level_index(level_id: String) -> int:
 
 ## 第一关 id；配置无效返回 ""。
 static func first_level_id() -> String:
+	var route := story_route()
+	if not route.is_empty():
+		return preload("res://scripts/campaign/campaign_route.gd").target(route, {})
 	var all := levels()
 	if all.is_empty():
 		return ""

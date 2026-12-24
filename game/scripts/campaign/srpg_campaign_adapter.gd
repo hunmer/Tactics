@@ -161,7 +161,8 @@ static func worldmap_model(session: Node, current_chapter_id := "") -> Dictionar
 		if next_id == "" and chapter.unlocked and not chapter.completed:
 			next_id = String(chapter.id)
 	if current_chapter_id == "" or not _has_chapter(chapters, current_chapter_id):
-		current_chapter_id = next_id if next_id != "" else _first_available_id(chapters)
+		var target := str(CampaignFormatScript.call_raw_dict(session, "story_position").get("level_id", ""))
+		current_chapter_id = target if not target.is_empty() else (next_id if next_id != "" else _first_available_id(chapters))
 	return {
 		"travel_look": FreeCharacterSheet.look_for_unit(profile.roster[0]) if not profile.get("roster", []).is_empty() else &"hero",
 		"chapters": chapters,
