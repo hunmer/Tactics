@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>战棋 NPC · 攻击声试听</title>
+<style>
+*{box-sizing:border-box}body{background:#171b20;color:#eee8da;max-width:880px;margin:7vh auto;padding:0 20px;font:16px/1.6 system-ui}
+header{color:#c0a780;letter-spacing:.15em;font-size:13px}h1{font:600 32px serif;margin:12px 0}p{color:#adb4bc}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}section{min-width:0}
+button{background:#242b31;border:1px solid #394148;color:inherit;font:inherit;cursor:pointer;width:100%;padding:15px;border-radius:8px;display:flex;align-items:center;gap:14px;margin-bottom:10px;text-align:left}
+b{color:#d7b98a;font-size:14px}small{margin-left:auto;color:#bec6cc;font-variant-numeric:tabular-nums}
+button:hover,button:focus-visible,button.playing{background:#373429;border-color:#d7b98a}button.playing b{color:#ffdea0}
+h2{font-size:19px}h2 button{font-size:14px;display:inline-block;width:auto;margin:0 0 0 16px;padding:5px 13px}
+@media(max-width:650px){main{grid-template-columns:1fr;gap:0}}
+</style>
+<header>TACTICS　/　SEED AUDIO 1.5</header>
+<h1>NPC 攻击发力声</h1>
+<p>点击单条试听，或按顺序比较。按空格键停止。当前版直接读取游戏素材。</p>
+<main></main>
+<script>
+const groups={
+ "男声": [
+  [
+   "M0",
+   "游戏当前版",
+   "../../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/audio/voice/unit_male/attack.ogg",
+   "0.40"
+  ],
+  [
+   "M1",
+   "短促鼻哼",
+   "M1.ogg",
+   "0.42"
+  ],
+  [
+   "M2",
+   "低声收力",
+   "M2.ogg",
+   "0.44"
+  ],
+  [
+   "M3",
+   "咬牙蓄力",
+   "M3.ogg",
+   "0.64"
+  ],
+  [
+   "M4",
+   "胸腔短喝",
+   "M4.ogg",
+   "0.40"
+  ]
+ ],
+ "女声": [
+  [
+   "F0",
+   "游戏当前版",
+   "../../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/audio/voice/unit_female/attack.ogg",
+   "0.43"
+  ],
+  [
+   "F1",
+   "短促轻哼",
+   "F1.ogg",
+   "0.31"
+  ],
+  [
+   "F2",
+   "收腹发力",
+   "F2.ogg",
+   "0.35"
+  ],
+  [
+   "F3",
+   "开口短喝",
+   "F3.ogg",
+   "0.48"
+  ],
+  [
+   "F4",
+   "强力吐气",
+   "F4.ogg",
+   "0.48"
+  ]
+ ]
+};
+let player,seq=0;
+function stop(){
+ seq++;if(player)player.pause();
+ document.querySelectorAll('.playing').forEach(b=>b.classList.remove('playing'))
+}
+function play(rows){
+ stop();const id=seq;
+ function next(){
+  if(seq!==id||!rows.length)return;
+  const [button,path]=rows.shift();
+  button.classList.add('playing');
+  player=new Audio(path);
+  player.onended=()=>{button.classList.remove('playing');setTimeout(next,580)};
+  player.play().catch(()=>{if(seq===id){stop();button.querySelector('small').textContent='无法加载'}});
+ }
+ next()
+}
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();stop()}});
+for(const [title,items] of Object.entries(groups)){
+ const s=document.createElement('section'),rows=[];
+ s.innerHTML='<h2>'+title+'<button>▶ 顺序试听</button></h2>';
+ s.querySelector('button').onclick=()=>play(rows.slice());
+ for(const [key,label,path,time] of items){
+  const b=document.createElement('button');
+  b.innerHTML='<b>▶ '+key+'</b>'+label+'<small>'+time+' s</small>';
+  rows.push([b,path]);b.onclick=()=>play([[b,path]]);s.append(b)
+ }
+ document.querySelector('main').append(s)
+}
+</script>
+</html>
