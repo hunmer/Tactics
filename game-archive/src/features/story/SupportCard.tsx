@@ -1,9 +1,10 @@
 import { createContext, useContext, useState } from "react"
-import { Handle, Position, type Node, type NodeProps, type XYPosition } from "@xyflow/react"
+import { BaseEdge, EdgeLabelRenderer, Handle, Position, type EdgeProps, type Node, type NodeProps } from "@xyflow/react"
 import { useAssetImage } from "@/features/assets/useAssetImage"
 import { builtinMediaThumbnailUrl } from "@/features/assets/mediaApi.mjs"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { cardHeight, cardWidth, blocked, horizontal } from "../../../shared/supportLayout.mjs"
+import { cardHeight, cardWidth } from "../../../shared/supportLayout.mjs"
 import { BUILTIN_PROJECT_ID } from "./SpeakerAvatar"
 
 export const Portraits = createContext(new Map<string, string>())
@@ -20,20 +21,27 @@ export function Avatar({ id, name, className }: { id: string; name: string; clas
   </span>
 }
 
-export function ports(a: XYPosition, b: XYPosition, positions: Map<string, XYPosition>) {
-  for (const point of positions.values()) {
-    if (point === a || point === b || !blocked(a, b, point)) continue
-    const port = horizontal(a, b) ? "bottom" : "left"
-    return { sourceHandle: port, targetHandle: port, type: "smoothstep", pathOptions: { offset: 36, borderRadius: 16 } }
+function SupportEdge({ id, data, style, label }: EdgeProps) {
+  const { path, x, y, points, active, dim, open } = data as {
+    path: string; x: number; y: number; points: number; active: boolean; dim: boolean; open: () => void
   }
-  const dx = b.x - a.x, dy = b.y - a.y
-  const [sourceHandle, targetHandle] = horizontal(a, b)
-    ? dx > 0 ? ["right", "left"] : ["left", "right"]
-    : dy > 0 ? ["bottom", "top"] : ["top", "bottom"]
-  return { sourceHandle, targetHandle, type: "straight" }
+  return <>
+    <BaseEdge id={id} path={path} style={style} interactionWidth={20} />
+    <EdgeLabelRenderer>
+      <Button variant="outline" size="sm" onClick={open}
+        style={{ transform: "translate(-50%, -50%) translate(" + x + "px," + y + "px)" }}
+        className={cn("nodrag nopan pointer-events-auto absolute h-7 max-w-[122px] gap-1 rounded-full bg-card px-2 text-xs text-card-foreground dark:bg-card",
+          active && "z-10 border-indigo-500 text-indigo-600 dark:text-indigo-300", dim && "opacity-40 hover:opacity-100")}
+        title={String(label) + " · 初始亲密度 " + points}>
+        <span className="truncate">{label}</span><span className="shrink-0 text-rose-500">♥ {points}</span>
+      </Button>
+    </EdgeLabelRenderer>
+  </>
 }
 
-type Card = Node<{ name: string; group: string; color: string; active: boolean; dim: boolean; count: number }>
+export const supportEdgeTypes = { support: SupportEdge }
+
+type Card = Node<{ name: string; faction?: string; title?: string; group: string; color: string; active: boolean; dim: boolean; count: number }>
 
 function SupportCard({ id, data }: NodeProps<Card>) {
   return <div className={cn("relative flex items-center gap-2.5 rounded-2xl border bg-card px-3 text-card-foreground shadow-sm transition-shadow hover:shadow-md",
@@ -42,10 +50,12 @@ function SupportCard({ id, data }: NodeProps<Card>) {
     <Avatar id={id} name={data.name} className="size-12" />
     <div className="min-w-0 flex-1">
       <div className="truncate text-sm font-semibold" title={data.name}>{data.name}</div>
+      <div className="mt-1 truncate text-xs text-muted-foreground" title={data.title}>{data.title || id}</div>
       <div className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
+        <span className="max-w-16 truncate rounded bg-indigo-500/10 px-1 font-medium text-indigo-600 dark:text-indigo-300" title={data.faction}>{data.faction || "阵营待定"}</span>
         {data.group && <span className="size-2 shrink-0 rounded-full" style={{ background: data.color }} />}
-        <span className="truncate">{data.group || "未分组"}</span>
-        <span className="shrink-0">· {data.count} 组</span>
+        <span className="truncate">{data.group}</span>
+        <span className="shrink-0">{data.count} 组</span>
       </div>
     </div>
     {Object.values(Position).map(position => <Handle key={position} id={position} type="source" position={position}

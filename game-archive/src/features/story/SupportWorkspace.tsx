@@ -14,16 +14,17 @@ import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { listAssets, profileBlobUrl } from "@/features/assets/api"
 import { supportLayout, cardWidth, cardHeight } from "../../../shared/supportLayout.mjs"
-import { Avatar, ports, Portraits, supportNodeTypes } from "./SupportCard"
+import { Avatar, supportEdgeTypes, Portraits, supportNodeTypes } from "./SupportCard"
+import { curveRoutes } from "../../../shared/supportCurves.mjs"
 import { studioFetch } from "../../studioFetch.mjs"
 
-type Role = { id: string; name: string; battleName?: string; group: string; x: number; y: number }
+type Role = { id: string; name: string; battleName?: string; faction?: string; title?: string; group: string; x: number; y: number }
 type Scene = {
   id: string; title: string
   support: { rank: string; required_points: number; min_chapter: number; max_chapter: number; requires_scene: string | null; pair: string[]; requires?: { route?: string; choice?: string } }
   lines: { speaker: string; text: string }[]
 }
-type Link = { source: string; target: string; initial: number; scenes: Scene[] }
+type Link = { stage_name?: string; source: string; target: string; initial: number; scenes: Scene[] }
 type Graph = { nodes: Role[]; edges: Link[] }
 type Props = {
   projectId: string
@@ -130,7 +131,7 @@ export function SupportWorkspace({ projectId, registerExitGuard, onExitTo }: Pro
     select(id)
     setId("")
   }
-  const positions = new Map(nodes.map(n => [n.id, n.position]))
+  const routes = useMemo(() => curveRoutes(nodes, graph.edges), [nodes, graph.edges])
   const relations = useMemo(() => {
     const byId = new Map(graph.nodes.map(n => [n.id, [] as Link[]]))
     for (const e of graph.edges) {
@@ -168,25 +169,24 @@ export function SupportWorkspace({ projectId, registerExitGuard, onExitTo }: Pro
       <div className="flex min-h-0 flex-1" inert={saving}>
         <div className="min-w-0 flex-1 bg-muted/30">
           <ReactFlow onInit={setFlow} fitView fitViewOptions={{ padding: 32, maxZoom: 1.15 }}
-            nodeTypes={supportNodeTypes} connectionMode={ConnectionMode.Loose} minZoom={0.1}
+            nodeTypes={supportNodeTypes} edgeTypes={supportEdgeTypes} connectionMode={ConnectionMode.Loose} minZoom={0.1}
             deleteKeyCode={null} onNodesChange={onNodesChange}
             nodes={nodes.map(n => {
               const r = graph.nodes.find(item => item.id === n.id)!
               return { ...n, type: "support", width: cardWidth, height: cardHeight, data: {
-                name: r.name, group: r.group, color: colorOf(r.group), count: relations.get(n.id)!.length,
+                name: r.name, faction: r.faction, title: r.title, group: r.group, color: colorOf(r.group), count: relations.get(n.id)!.length,
                 active: selected === n.id || Boolean(link && highlight.has(n.id)),
                 dim: Boolean(selected && n.id !== selected && !highlight.has(n.id)),
               } }
             })}
-            edges={graph.edges.map(e => {
+            edges={graph.edges.map((e, i) => {
               const key = pairKey(e)
               const active = key === selected || e.source === selected || e.target === selected
               return {
                 id: key, source: e.source, target: e.target,
-                ...ports(positions.get(e.source)!, positions.get(e.target)!, positions),
-                label: active || (!selected && e.initial > 0) ? "♥ " + e.initial : undefined,
-                labelBgStyle: { fill: "var(--card)" }, labelBgBorderRadius: 8,
-                labelStyle: { fill: "#e11d48", fontWeight: 600 }, interactionWidth: 22,
+                ...routes[i], type: "support", zIndex: active ? 1 : 0,
+                label: e.stage_name?.trim() || (e.scenes.length ? e.scenes.length + " 段会话" : "支援"),
+                data: { ...routes[i].data, points: e.initial, open: () => select(key), active, dim: Boolean(selected && !active) },
                 style: { stroke: active ? "#6366f1" : "#94a3b8", opacity: active ? 1 : selected ? 0.2 : 0.72, strokeWidth: active ? 3 : 1.6 },
               }
             })}
@@ -218,9 +218,9 @@ export function SupportWorkspace({ projectId, registerExitGuard, onExitTo }: Pro
                   <p className="truncate text-xs text-muted-foreground">{role.id}</p>
                 </div>
               </div>
-              {(["name", "group"] as const).map(key => <div key={key} className="space-y-2">
-                <Label htmlFor={key}>{key === "name" ? "显示名称" : "角色分组"}</Label>
-                <Input id={key} list={key === "group" ? "support-groups" : undefined} value={role[key]}
+              {(["name", "faction", "title", "group"] as const).map(key => <div key={key} className="space-y-2">
+                <Label htmlFor={key}>{{ name: "显示名称", faction: "所属阵营", title: "身份 / 职业", group: "角色分组" }[key]}</Label>
+                <Input id={key} list={key === "group" ? "support-groups" : undefined} value={role[key] ?? ""}
                   placeholder={key === "group" ? "新建或选择分组" : ""}
                   onChange={e => edit(g => { g.nodes.find(n => n.id === selected)![key] = e.target.value })} />
               </div>)}
@@ -249,6 +249,11 @@ export function SupportWorkspace({ projectId, registerExitGuard, onExitTo }: Pro
                   <Avatar id={key} name={name(key)} className="size-14" /><span className="max-w-full truncate">{name(key)}</span>
                 </Button>)}
                 <Heart className="col-start-2 row-start-1 size-5 fill-rose-100 text-rose-500" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="theme">连线标注</Label>
+                <Input id="theme" placeholder="支援主题或关系名称" value={link.stage_name ?? ""}
+                  onChange={e => updateLink(l => { l.stage_name = e.target.value })} />
               </div>
               <div className="flex items-center justify-between">
                 <Label htmlFor="initial">初始亲密度</Label>

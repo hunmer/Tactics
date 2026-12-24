@@ -1,8 +1,8 @@
 // 先分组占位，再在组内交换位置，优先避免连线穿过角色，其次减少交叉和总长度。
-export const cardWidth = 176
-export const cardHeight = 76
-const stepX = 280
-const stepY = 158
+export const cardWidth = 208
+export const cardHeight = 96
+const stepX = 336
+const stepY = 200
 
 function slots(count) {
   const cols = Math.ceil(Math.sqrt(count))

@@ -7,6 +7,7 @@ export function validateSupports(graph) {
   const nodes = new Set()
   for (const n of graph.nodes) {
     if (!id(n?.id) || n.id === "narrator" || nodes.has(n.id) || !label(n.name) || typeof n.group !== "string"
+      || [n.faction, n.title].some(value => value !== undefined && typeof value !== "string")
       || (n.battleName !== undefined && !label(n.battleName)) || !Number.isFinite(n.x) || !Number.isFinite(n.y)) return "角色 ID 重复或资料无效"
     nodes.add(n.id)
   }
@@ -14,7 +15,7 @@ export function validateSupports(graph) {
   const scenes = new Set()
   for (const e of graph.edges) {
     if (!nodes.has(e?.source) || !nodes.has(e.target) || e.source === e.target || !points(e.initial)
-      || !Array.isArray(e.scenes)) return "关系端点或初始亲密度无效"
+      || (e.stage_name !== undefined && typeof e.stage_name !== "string") || !Array.isArray(e.scenes)) return "关系端点或初始亲密度无效"
     const key = JSON.stringify([e.source, e.target].sort())
     if (pairs.has(key)) return "同一对角色只能连线一次"
     pairs.add(key)

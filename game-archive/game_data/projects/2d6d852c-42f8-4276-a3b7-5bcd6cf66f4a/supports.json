@@ -7,80 +7,100 @@
 				"name": "天马斥候",
 				"battleName": "天马斥候",
 				"group": "",
-				"x": 560,
-				"y": -79
+				"x": 504,
+				"y": 100,
+				"faction": "中立国",
+				"title": "边境天马骑士"
 			},
 			{
 				"id": "hero",
 				"name": "主角",
 				"battleName": "主角",
 				"group": "",
-				"x": 280,
-				"y": -79
+				"x": 168,
+				"y": 100,
+				"faction": "中立国",
+				"title": "见习骑士"
 			},
 			{
 				"id": "elf_companion",
 				"name": "精灵同伴",
 				"battleName": "精灵同伴",
 				"group": "",
-				"x": 420,
-				"y": 79
+				"x": 672,
+				"y": -100,
+				"faction": "精灵族",
+				"title": "神秘的银发精灵"
 			},
 			{
 				"id": "best_friend",
 				"name": "主角挚友",
 				"battleName": "主角挚友",
 				"group": "",
-				"x": 0,
-				"y": -79
+				"x": 336,
+				"y": -100,
+				"faction": "中立国",
+				"title": "名门剑士"
 			},
 			{
 				"id": "knight_officer",
 				"name": "骑士团副官",
 				"battleName": "骑士团副官",
 				"group": "",
-				"x": 420,
-				"y": -237
+				"x": 336,
+				"y": 300,
+				"faction": "中立国",
+				"title": "正规军副官"
 			},
 			{
 				"id": "mercenary",
 				"name": "佣兵弓手",
 				"battleName": "佣兵弓手",
 				"group": "",
-				"x": 140,
-				"y": -237
+				"x": 840,
+				"y": 100,
+				"faction": "无国籍",
+				"title": "自由佣兵"
 			},
 			{
 				"id": "priest",
 				"name": "随军司祭",
 				"battleName": "随军司祭",
 				"group": "",
-				"x": 700,
-				"y": 79
+				"x": 168,
+				"y": -300,
+				"faction": "中立国",
+				"title": "学院随军司祭"
 			},
 			{
 				"id": "veteran_shieldbearer",
 				"name": "老将盾卫",
 				"battleName": "老将盾卫",
 				"group": "",
-				"x": 700,
-				"y": -237
+				"x": 672,
+				"y": 300,
+				"faction": "中立国",
+				"title": "边防巨盾老兵"
 			},
 			{
 				"id": "ash_berserker",
 				"name": "烬民狂战士",
 				"battleName": "烬民狂战士",
 				"group": "",
-				"x": 840,
-				"y": 237
+				"x": 504,
+				"y": -300,
+				"faction": "烬民游群",
+				"title": "烬民重斧护卫"
 			},
 			{
 				"id": "thief",
 				"name": "黑市窃贼",
 				"battleName": "黑市窃贼",
 				"group": "",
-				"x": 140,
-				"y": 79
+				"x": 840,
+				"y": -300,
+				"faction": "中立国",
+				"title": "黑市盗贼"
 			},
 			{
 				"id": "imperial_friend",
@@ -88,23 +108,29 @@
 				"battleName": "帝国旧友",
 				"group": "",
 				"x": 0,
-				"y": 237
+				"y": -100,
+				"faction": "帝国",
+				"title": "帝国骑兵将领"
 			},
 			{
 				"id": "hero_brother",
 				"name": "主角兄长",
 				"battleName": "主角兄长",
 				"group": "",
-				"x": 280,
-				"y": 237
+				"x": 0,
+				"y": 300,
+				"faction": "中立国",
+				"title": "贵族骑士"
 			},
 			{
 				"id": "young_crusader",
 				"name": "年轻圣裁骑士",
 				"battleName": "年轻圣裁骑士",
 				"group": "",
-				"x": 560,
-				"y": 237
+				"x": 1008,
+				"y": 300,
+				"faction": "神权国",
+				"title": "圣裁军官"
 			}
 		],
 		"edges": [
