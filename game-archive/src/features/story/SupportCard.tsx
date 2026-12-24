@@ -22,16 +22,15 @@ export function Avatar({ id, name, className }: { id: string; name: string; clas
 }
 
 function SupportEdge({ id, data, style, label }: EdgeProps) {
-  const { path, x, y, points, active, dim, open } = data as {
-    path: string; x: number; y: number; points: number; active: boolean; dim: boolean; open: () => void
+  const { path, x, y, points, open } = data as {
+    path: string; x: number; y: number; points: number; open: () => void
   }
   return <>
     <BaseEdge id={id} path={path} style={style} interactionWidth={20} />
     <EdgeLabelRenderer>
       <Button variant="outline" size="sm" onClick={open}
         style={{ transform: "translate(-50%, -50%) translate(" + x + "px," + y + "px)" }}
-        className={cn("nodrag nopan pointer-events-auto absolute h-7 max-w-[122px] gap-1 rounded-full bg-card px-2 text-xs text-card-foreground dark:bg-card",
-          active && "z-10 border-indigo-500 text-indigo-600 dark:text-indigo-300", dim && "opacity-40 hover:opacity-100")}
+        className="nodrag nopan pointer-events-auto absolute z-10 h-7 max-w-[122px] gap-1 rounded-full border-indigo-500 bg-card px-2 text-xs text-indigo-600 dark:bg-card dark:text-indigo-300"
         title={String(label) + " · 初始亲密度 " + points}>
         <span className="truncate">{label}</span><span className="shrink-0 text-rose-500">♥ {points}</span>
       </Button>

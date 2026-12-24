@@ -131,7 +131,6 @@ export function SupportWorkspace({ projectId, registerExitGuard, onExitTo }: Pro
     select(id)
     setId("")
   }
-  const routes = useMemo(() => curveRoutes(nodes, graph.edges), [nodes, graph.edges])
   const relations = useMemo(() => {
     const byId = new Map(graph.nodes.map(n => [n.id, [] as Link[]]))
     for (const e of graph.edges) {
@@ -141,7 +140,9 @@ export function SupportWorkspace({ projectId, registerExitGuard, onExitTo }: Pro
     return byId
   }, [graph])
   const related = relations.get(selected) ?? []
-  const highlight = new Set((link ? [link] : related).flatMap(e => [e.source, e.target]))
+  const visibleEdges = link ? [link] : related
+  const routes = curveRoutes(nodes, visibleEdges)
+  const highlight = new Set(visibleEdges.flatMap(e => [e.source, e.target]))
   const visible = graph.nodes.filter(n => (n.name + " " + n.id).toLowerCase().includes(search.trim().toLowerCase()))
     .sort((a, b) => relations.get(b.id)!.length - relations.get(a.id)!.length || a.name.localeCompare(b.name, "zh"))
   const colorOf = (group: string) => colors[groups.indexOf(group) % colors.length]
@@ -179,15 +180,14 @@ export function SupportWorkspace({ projectId, registerExitGuard, onExitTo }: Pro
                 dim: Boolean(selected && n.id !== selected && !highlight.has(n.id)),
               } }
             })}
-            edges={graph.edges.map((e, i) => {
+            edges={visibleEdges.map((e, i) => {
               const key = pairKey(e)
-              const active = key === selected || e.source === selected || e.target === selected
               return {
                 id: key, source: e.source, target: e.target,
-                ...routes[i], type: "support", zIndex: active ? 1 : 0,
+                ...routes[i], type: "support", zIndex: 1,
                 label: e.stage_name?.trim() || (e.scenes.length ? e.scenes.length + " 段会话" : "支援"),
-                data: { ...routes[i].data, points: e.initial, open: () => select(key), active, dim: Boolean(selected && !active) },
-                style: { stroke: active ? "#6366f1" : "#94a3b8", opacity: active ? 1 : selected ? 0.2 : 0.72, strokeWidth: active ? 3 : 1.6 },
+                data: { ...routes[i].data, points: e.initial, open: () => select(key) },
+                style: { stroke: "#6366f1", strokeWidth: 3 },
               }
             })}
             onNodeClick={(_, n) => select(n.id)} onEdgeClick={(_, e) => select(e.id)} onPaneClick={() => select("")}
@@ -339,7 +339,7 @@ export function SupportWorkspace({ projectId, registerExitGuard, onExitTo }: Pro
               })}
             </>}
           </div>
-          {!selected && <p className="border-t px-4 py-3 text-xs leading-5 text-muted-foreground">拖动卡片边缘的圆点连接角色。点击角色编辑分组，点击连线编辑亲密度与会话。</p>}
+          {!selected && <p className="border-t px-4 py-3 text-xs leading-5 text-muted-foreground">选中角色查看关联连线，点击空白处隐藏。拖动卡片边缘的圆点连接角色。</p>}
         </aside>
       </div>
     </div>
