@@ -48,11 +48,16 @@ func _run() -> void:
 		var player := sfx.get_node(pair[0]) as AudioStreamPlayer
 		_check(player.playing and player.stream.resource_path == pair[1], pair[0])
 		player.stop()
-	_check(registry.get("units", {}).has("unit_wyvern_rider"), "飞龙骑兵语音入库")
+	_check(registry.units.has_all(["unit_male", "unit_female"]), "男女共用语音入库")
+	_check(registry.unit_voice_ids.get("unit_wyvern_rider") == "unit_male", "飞龙骑兵男声")
+	_check(registry.unit_voice_ids.get("unit_elf_archer") == "unit_female", "精灵弓手女声")
+	for asset in registry.unit_voice_ids:
+		_check(sfx._voice_id({"assetId": StringName(asset)}) == registry.unit_voice_ids[asset], asset)
 	for id in registry.get("units", {}):
 		var voices: Dictionary = registry.units[id].voices
 		_check(voices.has_all(["attack", "hurt", "death"]), id)
-		grid.units[&"a"] = {"assetId": StringName(id), "classId": &"pegasusKnight", "faction": &"enemy"}
+		var rider := &"unit_elf_archer" if id == "unit_female" else &"unit_wyvern_rider"
+		grid.units[&"a"] = {"assetId": rider, "classId": &"pegasusKnight", "faction": &"enemy"}
 		impact.target_id = &"a"
 		for slot in ["attack", "critical", "hurt", "death"]:
 			var key: String = "attack" if slot == "critical" else slot

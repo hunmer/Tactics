@@ -2154,7 +2154,29 @@
 				"bytes": 19234,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_traveling_peddler/sheet.webp"
+				"source_file": "content/characters/npc_traveling_peddler/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_appraiser": {
 				"id": "npc_appraiser",
@@ -2315,7 +2337,29 @@
 				"bytes": 14552,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_appraiser/sheet.webp"
+				"source_file": "content/characters/npc_appraiser/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_merchant": {
 				"id": "npc_merchant",
@@ -2476,7 +2520,29 @@
 				"bytes": 15668,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_merchant/sheet.webp"
+				"source_file": "content/characters/npc_merchant/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_mystic_shopkeeper": {
 				"id": "npc_mystic_shopkeeper",
@@ -2690,7 +2756,29 @@
 				"bytes": 11212,
 				"width": 384,
 				"height": 704,
-				"source_file": "content/characters/npc_mystic_shopkeeper/sheet.webp"
+				"source_file": "content/characters/npc_mystic_shopkeeper/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+							"bytes": 7499,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_coachman": {
 				"id": "npc_coachman",
@@ -2851,7 +2939,29 @@
 				"bytes": 16732,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_coachman/sheet.webp"
+				"source_file": "content/characters/npc_coachman/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_blacksmith": {
 				"id": "npc_blacksmith",
@@ -3012,7 +3122,29 @@
 				"bytes": 17764,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_blacksmith/sheet.webp"
+				"source_file": "content/characters/npc_blacksmith/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_fletcher": {
 				"id": "npc_fletcher",
@@ -3173,7 +3305,29 @@
 				"bytes": 15424,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_fletcher/sheet.webp"
+				"source_file": "content/characters/npc_fletcher/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_leatherworker": {
 				"id": "npc_leatherworker",
@@ -3334,7 +3488,29 @@
 				"bytes": 16370,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_leatherworker/sheet.webp"
+				"source_file": "content/characters/npc_leatherworker/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_quartermaster": {
 				"id": "npc_quartermaster",
@@ -3495,7 +3671,29 @@
 				"bytes": 12798,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_quartermaster/sheet.webp"
+				"source_file": "content/characters/npc_quartermaster/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_camp_cook": {
 				"id": "npc_camp_cook",
@@ -3656,7 +3854,29 @@
 				"bytes": 18090,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_camp_cook/sheet.webp"
+				"source_file": "content/characters/npc_camp_cook/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_guard": {
 				"id": "npc_guard",
@@ -3817,7 +4037,29 @@
 				"bytes": 17436,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_guard/sheet.webp"
+				"source_file": "content/characters/npc_guard/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_messenger": {
 				"id": "npc_messenger",
@@ -3978,7 +4220,29 @@
 				"bytes": 15772,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_messenger/sheet.webp"
+				"source_file": "content/characters/npc_messenger/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_healer": {
 				"id": "npc_healer",
@@ -4139,7 +4403,29 @@
 				"bytes": 16122,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_healer/sheet.webp"
+				"source_file": "content/characters/npc_healer/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+							"bytes": 7499,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_alchemist": {
 				"id": "npc_alchemist",
@@ -4300,7 +4586,29 @@
 				"bytes": 14206,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_alchemist/sheet.webp"
+				"source_file": "content/characters/npc_alchemist/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+							"bytes": 7499,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_herbalist": {
 				"id": "npc_herbalist",
@@ -4461,7 +4769,29 @@
 				"bytes": 15666,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_herbalist/sheet.webp"
+				"source_file": "content/characters/npc_herbalist/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+							"bytes": 7499,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_nun": {
 				"id": "npc_nun",
@@ -4622,7 +4952,29 @@
 				"bytes": 12994,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_nun/sheet.webp"
+				"source_file": "content/characters/npc_nun/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+							"bytes": 7499,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_astromancer": {
 				"id": "npc_astromancer",
@@ -4783,7 +5135,29 @@
 				"bytes": 14438,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_astromancer/sheet.webp"
+				"source_file": "content/characters/npc_astromancer/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+							"bytes": 7499,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_drill_instructor": {
 				"id": "npc_drill_instructor",
@@ -4944,7 +5318,29 @@
 				"bytes": 14254,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_drill_instructor/sheet.webp"
+				"source_file": "content/characters/npc_drill_instructor/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_scholar": {
 				"id": "npc_scholar",
@@ -5105,7 +5501,29 @@
 				"bytes": 14644,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_scholar/sheet.webp"
+				"source_file": "content/characters/npc_scholar/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_innkeeper": {
 				"id": "npc_innkeeper",
@@ -5266,7 +5684,29 @@
 				"bytes": 16560,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_innkeeper/sheet.webp"
+				"source_file": "content/characters/npc_innkeeper/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_elder": {
 				"id": "npc_elder",
@@ -5427,7 +5867,29 @@
 				"bytes": 13246,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_elder/sheet.webp"
+				"source_file": "content/characters/npc_elder/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_noble": {
 				"id": "npc_noble",
@@ -5588,7 +6050,29 @@
 				"bytes": 17746,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_noble/sheet.webp"
+				"source_file": "content/characters/npc_noble/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_villager": {
 				"id": "npc_villager",
@@ -5749,7 +6233,29 @@
 				"bytes": 15728,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_villager/sheet.webp"
+				"source_file": "content/characters/npc_villager/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_refugee": {
 				"id": "npc_refugee",
@@ -5910,7 +6416,29 @@
 				"bytes": 14948,
 				"width": 384,
 				"height": 576,
-				"source_file": "content/characters/npc_refugee/sheet.webp"
+				"source_file": "content/characters/npc_refugee/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_creditor": {
 				"id": "npc_creditor",
@@ -6124,7 +6652,29 @@
 				"bytes": 13926,
 				"width": 384,
 				"height": 704,
-				"source_file": "content/characters/npc_creditor/sheet.webp"
+				"source_file": "content/characters/npc_creditor/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_inn_hostess": {
 				"id": "npc_inn_hostess",
@@ -6338,7 +6888,29 @@
 				"bytes": 11766,
 				"width": 384,
 				"height": 704,
-				"source_file": "content/characters/npc_inn_hostess/sheet.webp"
+				"source_file": "content/characters/npc_inn_hostess/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+							"bytes": 7499,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_painter": {
 				"id": "npc_painter",
@@ -6552,7 +7124,29 @@
 				"bytes": 11060,
 				"width": 384,
 				"height": 704,
-				"source_file": "content/characters/npc_painter/sheet.webp"
+				"source_file": "content/characters/npc_painter/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_aman": {
 				"id": "npc_aman",
@@ -6766,7 +7360,29 @@
 				"bytes": 12558,
 				"width": 384,
 				"height": 704,
-				"source_file": "content/characters/npc_aman/sheet.webp"
+				"source_file": "content/characters/npc_aman/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_lantern_elder": {
 				"id": "npc_lantern_elder",
@@ -6980,7 +7596,29 @@
 				"bytes": 14080,
 				"width": 384,
 				"height": 704,
-				"source_file": "content/characters/npc_lantern_elder/sheet.webp"
+				"source_file": "content/characters/npc_lantern_elder/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_orphan": {
 				"id": "npc_orphan",
@@ -7194,7 +7832,29 @@
 				"bytes": 12424,
 				"width": 384,
 				"height": 704,
-				"source_file": "content/characters/npc_orphan/sheet.webp"
+				"source_file": "content/characters/npc_orphan/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_basket_weaver": {
 				"id": "npc_basket_weaver",
@@ -7408,7 +8068,29 @@
 				"bytes": 14454,
 				"width": 384,
 				"height": 704,
-				"source_file": "content/characters/npc_basket_weaver/sheet.webp"
+				"source_file": "content/characters/npc_basket_weaver/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			},
 			"npc_dike_keeper": {
 				"id": "npc_dike_keeper",
@@ -7622,7 +8304,29 @@
 				"bytes": 15790,
 				"width": 384,
 				"height": 704,
-				"source_file": "content/characters/npc_dike_keeper/sheet.webp"
+				"source_file": "content/characters/npc_dike_keeper/sheet.webp",
+				"profile": {
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				}
 			}
 		},
 		"mapType": "scene",

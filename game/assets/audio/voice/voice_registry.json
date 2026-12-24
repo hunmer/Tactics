@@ -1526,21 +1526,81 @@
     }
   },
   "units": {
-    "unit_wyvern_rider": {
+    "unit_male": {
       "voices": {
         "attack": {
-          "path": "res://assets/audio/voice/unit_wyvern_rider/attack.ogg",
+          "path": "res://assets/audio/voice/unit_male/attack.ogg",
           "duration_s": 0.53
         },
         "hurt": {
-          "path": "res://assets/audio/voice/unit_wyvern_rider/hurt.ogg",
+          "path": "res://assets/audio/voice/unit_male/hurt.ogg",
           "duration_s": 0.73
         },
         "death": {
-          "path": "res://assets/audio/voice/unit_wyvern_rider/death.ogg",
+          "path": "res://assets/audio/voice/unit_male/death.ogg",
           "duration_s": 1.03
         }
       }
+    },
+    "unit_female": {
+      "voices": {
+        "attack": {
+          "path": "res://assets/audio/voice/unit_female/attack.ogg",
+          "duration_s": 0.48
+        },
+        "hurt": {
+          "path": "res://assets/audio/voice/unit_female/hurt.ogg",
+          "duration_s": 0.49
+        },
+        "death": {
+          "path": "res://assets/audio/voice/unit_female/death.ogg",
+          "duration_s": 1.55
+        }
+      }
     }
+  },
+  "unit_voice_ids": {
+    "npc_traveling_peddler": "unit_male",
+    "npc_appraiser": "unit_male",
+    "npc_merchant": "unit_male",
+    "npc_mystic_shopkeeper": "unit_female",
+    "npc_coachman": "unit_male",
+    "npc_blacksmith": "unit_male",
+    "npc_fletcher": "unit_male",
+    "npc_leatherworker": "unit_male",
+    "npc_quartermaster": "unit_male",
+    "npc_camp_cook": "unit_male",
+    "npc_guard": "unit_male",
+    "npc_messenger": "unit_male",
+    "npc_healer": "unit_female",
+    "npc_alchemist": "unit_female",
+    "npc_herbalist": "unit_female",
+    "npc_nun": "unit_female",
+    "npc_astromancer": "unit_female",
+    "npc_drill_instructor": "unit_male",
+    "npc_scholar": "unit_male",
+    "npc_innkeeper": "unit_male",
+    "npc_elder": "unit_male",
+    "npc_noble": "unit_male",
+    "npc_villager": "unit_male",
+    "npc_refugee": "unit_male",
+    "unit_imperial_cavalry": "unit_male",
+    "unit_theocracy_lancer": "unit_male",
+    "unit_elf_archer": "unit_female",
+    "unit_bandit_raider": "unit_male",
+    "unit_crossbowman": "unit_male",
+    "unit_heavy_knight": "unit_male",
+    "unit_imperial_halberdier": "unit_male",
+    "unit_imperial_soldier": "unit_male",
+    "unit_theocracy_cleric": "unit_male",
+    "unit_wyvern_rider": "unit_male",
+    "npc_creditor": "unit_male",
+    "npc_inn_hostess": "unit_female",
+    "npc_painter": "unit_male",
+    "npc_aman": "unit_male",
+    "npc_lantern_elder": "unit_male",
+    "npc_orphan": "unit_male",
+    "npc_basket_weaver": "unit_male",
+    "npc_dike_keeper": "unit_male"
   }
 }

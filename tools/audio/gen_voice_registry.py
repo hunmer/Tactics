@@ -14,9 +14,7 @@ LINES = ROOT / "gen/audio/battle_ja/lines.tsv"
 def unit_voices(voice):
     """普通战斗单位只有无词短声，不参与剧情角色台词表校验。"""
     units = {}
-    for folder in sorted(voice.glob("unit_*")):
-        if not (folder / "attack.ogg").is_file():
-            continue
+    for folder in (voice / "unit_male", voice / "unit_female"):
         clips = {}
         for slot in ("attack", "hurt", "death"):
             path = folder / (slot + ".ogg")
@@ -29,6 +27,22 @@ def unit_voices(voice):
             }
         units[folder.name] = {"voices": clips}
     return units
+
+
+def unit_voice_ids(project):
+    """按素材库的实际引用分配共用声线，避免再维护一份性别表。"""
+    library = ROOT / "game-archive/game_data/assets" / project / "library.json"
+    result = {}
+    for asset in json.loads(library.read_text(encoding="utf-8"))["assets"]:
+        if not asset["id"].startswith(("unit_", "npc_")) or asset["kind"] != "character":
+            continue
+        voices = asset["profile"]["voices"]
+        bank = Path(voices["attack"]["source_file"]).parent.name
+        for slot in ("attack", "hurt", "death"):
+            if bank not in ("unit_male", "unit_female") or voices[slot]["source_file"] != f"content/audio/voice/{bank}/{slot}.ogg":
+                raise ValueError(f"{asset['id']} 的 {slot} 未引用共用战斗语音")
+        result[asset["id"]] = bank
+    return result
 
 
 def main():
@@ -83,10 +97,11 @@ def main():
         "meta": {"language": "ja", "model": "seed-audio-1.5", "emo_order": order},
         "characters": entries,
         "units": unit_voices(voice),
+        "unit_voice_ids": unit_voice_ids(samples["project"]),
     }
     target = ASSETS / "audio/voice/voice_registry.json"
     target.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(entries)} characters, {len(registry['units'])} units, "
+    print(f"{len(entries)} characters, {len(registry['unit_voice_ids'])} NPCs, "
           f"{len(entries) * len(order) + 3 * len(registry['units'])} clips")
 
 

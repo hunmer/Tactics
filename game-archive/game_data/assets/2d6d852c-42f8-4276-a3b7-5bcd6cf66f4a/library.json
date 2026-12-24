@@ -19948,6 +19948,24 @@
 						"bytes": 72255,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_traveling_peddler/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -20284,6 +20302,24 @@
 						"bytes": 60595,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_appraiser/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -20540,6 +20576,24 @@
 						"bytes": 60529,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_merchant/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -20913,6 +20967,24 @@
 						"bytes": 50561,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_mystic_shopkeeper/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+						"bytes": 7499,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+						"bytes": 7442,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/hurt.ogg"
+					},
+					"death": {
+						"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+						"bytes": 15177,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -21149,6 +21221,24 @@
 						"bytes": 63874,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_coachman/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -21405,6 +21495,24 @@
 						"bytes": 53915,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_blacksmith/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -21705,6 +21813,24 @@
 						"bytes": 52208,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_fletcher/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -21961,6 +22087,24 @@
 						"bytes": 66843,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_leatherworker/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -22201,6 +22345,24 @@
 						"bytes": 53457,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_quartermaster/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -22541,6 +22703,24 @@
 						"bytes": 58332,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_camp_cook/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -22841,6 +23021,24 @@
 						"bytes": 60373,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_guard/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -23305,6 +23503,24 @@
 						"bytes": 58080,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_messenger/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -23541,6 +23757,24 @@
 						"bytes": 59031,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_healer/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+						"bytes": 7499,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+						"bytes": 7442,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/hurt.ogg"
+					},
+					"death": {
+						"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+						"bytes": 15177,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -23837,6 +24071,24 @@
 						"bytes": 58772,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_alchemist/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+						"bytes": 7499,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+						"bytes": 7442,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/hurt.ogg"
+					},
+					"death": {
+						"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+						"bytes": 15177,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -24133,6 +24385,24 @@
 						"bytes": 63610,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_herbalist/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+						"bytes": 7499,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+						"bytes": 7442,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/hurt.ogg"
+					},
+					"death": {
+						"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+						"bytes": 15177,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -24373,6 +24643,24 @@
 						"bytes": 62807,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_nun/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+						"bytes": 7499,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+						"bytes": 7442,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/hurt.ogg"
+					},
+					"death": {
+						"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+						"bytes": 15177,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -24609,6 +24897,24 @@
 						"bytes": 58974,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_astromancer/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+						"bytes": 7499,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+						"bytes": 7442,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/hurt.ogg"
+					},
+					"death": {
+						"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+						"bytes": 15177,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -24865,6 +25171,24 @@
 						"bytes": 58911,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_drill_instructor/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -25105,6 +25429,24 @@
 						"bytes": 47668,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_scholar/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -25381,6 +25723,24 @@
 						"bytes": 51847,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_innkeeper/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -25717,6 +26077,24 @@
 						"bytes": 77276,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_elder/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -26073,6 +26451,24 @@
 						"bytes": 53773,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_noble/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -26353,6 +26749,24 @@
 						"bytes": 46417,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_villager/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -26869,6 +27283,24 @@
 						"bytes": 62184,
 						"mime": "audio/ogg",
 						"source_file": "content/characters/npc_refugee/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				},
 				"dialogues": [
@@ -27487,6 +27919,26 @@
 					"width": 128,
 					"height": 128,
 					"source_file": "content/characters/unit_imperial_cavalry/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
 				}
 			},
 			"description": "银灰重甲骑兵跨深棕色战马，盔顶红缨，马披深红鞍毯。",
@@ -27742,6 +28194,26 @@
 					"width": 128,
 					"height": 128,
 					"source_file": "content/characters/unit_theocracy_lancer/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
 				}
 			},
 			"description": "白盔缀金饰的枪兵，蓝白铠甲配深蓝护腿。",
@@ -27997,6 +28469,26 @@
 					"width": 128,
 					"height": 128,
 					"source_file": "content/characters/unit_elf_archer/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+						"bytes": 7499,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+						"bytes": 7442,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/hurt.ogg"
+					},
+					"death": {
+						"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+						"bytes": 15177,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/death.ogg"
+					}
 				}
 			},
 			"description": "绿色尖帽的精灵弓手，绿衫棕靴的轻装打扮。",
@@ -28252,6 +28744,26 @@
 					"width": 128,
 					"height": 128,
 					"source_file": "content/characters/unit_bandit_raider/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
 				}
 			},
 			"description": "深红头巾的轻装斥候，棕褐皮甲配破旧布衣。",
@@ -28507,6 +29019,26 @@
 					"width": 128,
 					"height": 128,
 					"source_file": "content/characters/unit_crossbowman/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
 				}
 			},
 			"description": "棕发弓弩手，深浅棕皮甲的轻装束扮。",
@@ -28762,6 +29294,26 @@
 					"width": 128,
 					"height": 128,
 					"source_file": "content/characters/unit_heavy_knight/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
 				}
 			},
 			"description": "全身银灰重甲的卫士，封闭式全盔遮面。",
@@ -29017,6 +29569,26 @@
 					"width": 128,
 					"height": 128,
 					"source_file": "content/characters/unit_imperial_halberdier/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
 				}
 			},
 			"description": "黑铁重甲戟兵，黑色披风配宽缘铁盔。",
@@ -29272,6 +29844,26 @@
 					"width": 128,
 					"height": 128,
 					"source_file": "content/characters/unit_imperial_soldier/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
 				}
 			},
 			"description": "银灰盔甲步兵，颈间系红巾，配红棕腰带。",
@@ -29527,6 +30119,26 @@
 					"width": 128,
 					"height": 128,
 					"source_file": "content/characters/unit_theocracy_cleric/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
 				}
 			},
 			"description": "浅棕发的年轻司祭，素白长袍垂地。",
@@ -34434,19 +35046,19 @@
 						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
 						"bytes": 7357,
 						"mime": "audio/ogg",
-						"source_file": "content/audio/voice/unit_wyvern_rider/attack.ogg"
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
 					},
 					"hurt": {
 						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
 						"bytes": 9507,
 						"mime": "audio/ogg",
-						"source_file": "content/audio/voice/unit_wyvern_rider/hurt.ogg"
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
 					},
 					"death": {
 						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
 						"bytes": 11809,
 						"mime": "audio/ogg",
-						"source_file": "content/audio/voice/unit_wyvern_rider/death.ogg"
+						"source_file": "content/audio/voice/unit_male/death.ogg"
 					}
 				}
 			},
@@ -60794,7 +61406,27 @@
 							}
 						]
 					}
-				]
+				],
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
 			},
 			"description": "拄杖的老村长，腿上缠着绷带。"
 		},
@@ -61024,7 +61656,27 @@
 							}
 						]
 					}
-				]
+				],
+				"voices": {
+					"attack": {
+						"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+						"bytes": 7499,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+						"bytes": 7442,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/hurt.ogg"
+					},
+					"death": {
+						"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+						"bytes": 15177,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/death.ogg"
+					}
+				}
 			},
 			"description": "酒红长裙，系着浅色围裙。"
 		},
@@ -61254,7 +61906,27 @@
 							}
 						]
 					}
-				]
+				],
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
 			},
 			"description": "红色羽帽，随身带着画笔和调色板。"
 		},
@@ -61484,7 +62156,27 @@
 							}
 						]
 					}
-				]
+				],
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
 			},
 			"description": "戴蓝头巾的豆腐摊主。"
 		},
@@ -61714,7 +62406,27 @@
 							}
 						]
 					}
-				]
+				],
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
 			},
 			"description": "白发老人，手提河灯竹骨。"
 		},
@@ -61944,7 +62656,27 @@
 							}
 						]
 					}
-				]
+				],
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
 			},
 			"description": "黑发凌乱，穿着打补丁的短衣。"
 		},
@@ -62174,7 +62906,27 @@
 							}
 						]
 					}
-				]
+				],
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
 			},
 			"description": "白发披红褐色披肩，怀里抱着手编筐。"
 		},
@@ -62404,7 +63156,27 @@
 							}
 						]
 					}
-				]
+				],
+				"voices": {
+					"attack": {
+						"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+						"bytes": 7357,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
 			},
 			"description": "戴斗笠披蓑衣，带着铁铲和绳索。"
 		}

@@ -24,6 +24,7 @@ const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 const VOICE_REGISTRY := "res://assets/audio/voice/voice_registry.json"
 
 var _voices: Dictionary = {}
+var _unit_voice_ids: Dictionary = {}
 var _voice_cache: Dictionary = {}
 var _next_selection: Dictionary = {}
 var _action_voice: AudioStreamPlayer
@@ -47,6 +48,7 @@ func setup(p_grid: GridSystem) -> void:
 		if registry is Dictionary and registry.get("characters") is Dictionary:
 			_voices = registry["characters"]
 			_voices.merge(registry.get("units", {}))
+			_unit_voice_ids = registry.get("unit_voice_ids", {})
 
 
 func _voice_player(player_name: String) -> AudioStreamPlayer:
@@ -59,8 +61,8 @@ func _voice_player(player_name: String) -> AudioStreamPlayer:
 
 func _voice_id(unit: Dictionary) -> String:
 	var asset := String(unit.get(&"assetId", ""))
-	if asset.begins_with("unit_") and _voices.has(asset):
-		return asset
+	if asset.begins_with("unit_") or asset.begins_with("npc_"):
+		return _unit_voice_ids.get(asset, "unit_male")
 	var character := FreeCharacterSheet.character_for_unit(unit)
 	var entry := FreeCharacterSheet.character_entry(character)
 	return str(entry.get("voice_id", character))

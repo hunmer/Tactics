@@ -1183,6 +1183,26 @@
 						"width": 128,
 						"height": 128,
 						"source_file": "content/characters/unit_theocracy_lancer/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
 					}
 				},
 				"source_file": "content/characters/unit_theocracy_lancer/sheet.webp"
@@ -1437,6 +1457,26 @@
 						"width": 128,
 						"height": 128,
 						"source_file": "content/characters/unit_elf_archer/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "3b785ab9a30e1a76cd784c9d761d2fc28a5138592fdd273fad4559d2f803de52",
+							"bytes": 7499,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
 					}
 				},
 				"source_file": "content/characters/unit_elf_archer/sheet.webp"
@@ -1691,6 +1731,26 @@
 						"width": 128,
 						"height": 128,
 						"source_file": "content/characters/unit_theocracy_cleric/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
 					}
 				},
 				"source_file": "content/characters/unit_theocracy_cleric/sheet.webp"
@@ -1945,6 +2005,26 @@
 						"width": 128,
 						"height": 128,
 						"source_file": "content/characters/unit_crossbowman/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
 					}
 				},
 				"source_file": "content/characters/unit_crossbowman/sheet.webp"

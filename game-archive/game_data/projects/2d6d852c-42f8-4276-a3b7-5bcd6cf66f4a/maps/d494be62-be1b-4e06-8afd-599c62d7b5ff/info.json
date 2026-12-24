@@ -2137,6 +2137,26 @@
 						"width": 128,
 						"height": 128,
 						"source_file": "content/characters/unit_heavy_knight/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
 					}
 				},
 				"source_file": "content/characters/unit_heavy_knight/sheet.webp"
@@ -2391,6 +2411,26 @@
 						"width": 128,
 						"height": 128,
 						"source_file": "content/characters/unit_crossbowman/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
 					}
 				},
 				"source_file": "content/characters/unit_crossbowman/sheet.webp"
@@ -2645,6 +2685,26 @@
 						"width": 128,
 						"height": 128,
 						"source_file": "content/characters/unit_imperial_halberdier/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
 					}
 				},
 				"source_file": "content/characters/unit_imperial_halberdier/sheet.webp"
@@ -2957,6 +3017,26 @@
 						"width": 128,
 						"height": 128,
 						"source_file": "content/characters/unit_imperial_cavalry/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
 					}
 				},
 				"source_file": "content/characters/unit_imperial_cavalry/sheet.webp"
