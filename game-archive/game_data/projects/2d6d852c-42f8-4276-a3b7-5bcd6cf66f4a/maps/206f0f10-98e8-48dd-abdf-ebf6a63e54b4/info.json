@@ -983,8 +983,8 @@
 					},
 					"voices": {
 						"attack": {
-							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
-							"bytes": 7357,
+							"sha256": "efdde9890c5b9c3c4f76d82127d6cc7393ceaafc828e936f098563865d85a5a2",
+							"bytes": 6931,
 							"mime": "audio/ogg",
 							"source_file": "content/audio/voice/unit_male/attack.ogg"
 						},
@@ -1315,8 +1315,8 @@
 					},
 					"voices": {
 						"attack": {
-							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
-							"bytes": 7357,
+							"sha256": "efdde9890c5b9c3c4f76d82127d6cc7393ceaafc828e936f098563865d85a5a2",
+							"bytes": 6931,
 							"mime": "audio/ogg",
 							"source_file": "content/audio/voice/unit_male/attack.ogg"
 						},
@@ -1589,8 +1589,8 @@
 					},
 					"voices": {
 						"attack": {
-							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
-							"bytes": 7357,
+							"sha256": "efdde9890c5b9c3c4f76d82127d6cc7393ceaafc828e936f098563865d85a5a2",
+							"bytes": 6931,
 							"mime": "audio/ogg",
 							"source_file": "content/audio/voice/unit_male/attack.ogg"
 						},
@@ -1863,8 +1863,8 @@
 					},
 					"voices": {
 						"attack": {
-							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
-							"bytes": 7357,
+							"sha256": "efdde9890c5b9c3c4f76d82127d6cc7393ceaafc828e936f098563865d85a5a2",
+							"bytes": 6931,
 							"mime": "audio/ogg",
 							"source_file": "content/audio/voice/unit_male/attack.ogg"
 						},
