@@ -1,0 +1,6910 @@
+{
+	"revision": 1,
+	"document": {
+		"nodes": [
+			{
+				"id": "pegasus",
+				"name": "天马斥候",
+				"battleName": "天马斥候",
+				"group": "",
+				"x": 0,
+				"y": 0
+			},
+			{
+				"id": "hero",
+				"name": "主角",
+				"battleName": "主角",
+				"group": "",
+				"x": 250,
+				"y": 0
+			},
+			{
+				"id": "elf_companion",
+				"name": "精灵同伴",
+				"battleName": "精灵同伴",
+				"group": "",
+				"x": 705,
+				"y": 0
+			},
+			{
+				"id": "best_friend",
+				"name": "主角挚友",
+				"battleName": "主角挚友",
+				"group": "",
+				"x": 613,
+				"y": 211
+			},
+			{
+				"id": "knight_officer",
+				"name": "骑士团副官",
+				"battleName": "骑士团副官",
+				"group": "",
+				"x": 366,
+				"y": 355
+			},
+			{
+				"id": "mercenary",
+				"name": "佣兵弓手",
+				"battleName": "佣兵弓手",
+				"group": "",
+				"x": 42,
+				"y": 386
+			},
+			{
+				"id": "priest",
+				"name": "随军司祭",
+				"battleName": "随军司祭",
+				"group": "",
+				"x": -255,
+				"y": 295
+			},
+			{
+				"id": "veteran_shieldbearer",
+				"name": "老将盾卫",
+				"battleName": "老将盾卫",
+				"group": "",
+				"x": -432,
+				"y": 110
+			},
+			{
+				"id": "ash_berserker",
+				"name": "烬民狂战士",
+				"battleName": "烬民狂战士",
+				"group": "",
+				"x": -432,
+				"y": -110
+			},
+			{
+				"id": "thief",
+				"name": "黑市窃贼",
+				"battleName": "黑市窃贼",
+				"group": "",
+				"x": -255,
+				"y": -295
+			},
+			{
+				"id": "imperial_friend",
+				"name": "帝国旧友",
+				"battleName": "帝国旧友",
+				"group": "",
+				"x": 42,
+				"y": -386
+			},
+			{
+				"id": "hero_brother",
+				"name": "主角兄长",
+				"battleName": "主角兄长",
+				"group": "",
+				"x": 366,
+				"y": -355
+			},
+			{
+				"id": "young_crusader",
+				"name": "年轻圣裁骑士",
+				"battleName": "年轻圣裁骑士",
+				"group": "",
+				"x": 613,
+				"y": -211
+			}
+		],
+		"edges": [
+			{
+				"source": "knight_officer",
+				"target": "mercenary",
+				"initial": 0,
+				"chapter_id": "support_adjutant__merc",
+				"chapter_title": "支援对话 · [骑士团副官] × [佣兵弓手]",
+				"stage_name": "账本两本",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"knight_officer": {
+						"name": "[骑士团副官]",
+						"title": "正规军副官",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/knight_officer.png",
+						"expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+						"color": "#D4AF6A"
+					},
+					"mercenary": {
+						"name": "[佣兵弓手]",
+						"title": "自由佣兵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/mercenary.png",
+						"expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+						"color": "#C98F5B"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_adjutant__merc_c",
+						"title": "军费",
+						"trigger": "support_c",
+						"location": "指挥帐",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"knight_officer",
+								"mercenary"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 2,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "上月箭矢领用三百支，回收记录只有四十支。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "剩下的在帝国人身上。要不我去要回来？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "战后回收是规定。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "弯腰拔箭的时候挨一冷枪，抚恤金可比箭贵。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "……这一点我接受。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "这就接受了？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "账算得对，就接受。改成：确认安全后回收。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "谁来确认？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "我。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "行，长官替佣兵望风，这买卖划算。"
+							}
+						]
+					},
+					{
+						"id": "support_adjutant__merc_b",
+						"title": "好钱与坏钱",
+						"trigger": "support_b",
+						"location": "营地 · 哨塔下",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"knight_officer",
+								"mercenary"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 7,
+							"max_chapter": 15,
+							"requires_scene": "support_adjutant__merc_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "夜哨换班。佣兵靠着木桩，一枚金币在指间翻来翻去。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "军中不许赌。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "没赌。这是第一单挣的，花不出去。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "假币？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "真的。雇主是个村长，全村凑的。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "melancholy",
+								"text": "我守了三天，第四天对面开价更高，我走了。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "……村子呢？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "回头路过，只剩井还在。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "副官沉默良久。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "我不替你开脱。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "正好，我也不爱听。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "但渡口那天我也想过走。长官的马还有一匹。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "你？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "melancholy",
+								"text": "缰绳都握在手里了。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "……行啊铁板，你这秘密可比我这金币值钱。"
+							}
+						]
+					},
+					{
+						"id": "support_adjutant__merc_a",
+						"title": "换班",
+						"trigger": "support_a",
+						"location": "哨塔上 · 黎明前",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"knight_officer",
+								"mercenary"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 15,
+							"requires_scene": "support_adjutant__merc_b"
+						},
+						"lines": [
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "这不是你的班。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "睡不着，来陪陪缰绳握到一半的那位。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "小声。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "放心，没收封口费。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "surprised",
+								"text": "这不像你。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "人总有打折的时候。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "两人看着天边一点点发白，谁都没有觉得需要找话说。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "战后有什么打算。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "换个雇主。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "边防要重建，缺一个弓术教官。薪水很低。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "很低是多低？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "低到只有傻子肯干。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "那你找错人了。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "hesitant",
+								"text": "……管饭吗？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "smirk",
+								"text": "管。老将亲自掌勺。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "那更得加钱。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "knight_officer",
+				"target": "pegasus",
+				"initial": 0,
+				"chapter_id": "support_adjutant__pegasus",
+				"chapter_title": "支援对话 · [骑士团副官] × [天马斥候]",
+				"stage_name": "军纪课",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"knight_officer": {
+						"name": "[骑士团副官]",
+						"title": "正规军副官",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/knight_officer.png",
+						"expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+						"color": "#D4AF6A"
+					},
+					"pegasus": {
+						"name": "[天马斥候]",
+						"title": "边境天马骑士",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/pegasus.png",
+						"expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+						"color": "#7AC7FF"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_adjutant__pegasus_c",
+						"title": "禁闭",
+						"trigger": "support_c",
+						"location": "指挥帐外",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"knight_officer",
+								"pegasus"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 3,
+							"max_chapter": 7,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "未经下令，擅自俯冲。你可知错？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "我打中了他们的旗手！"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "你还让左翼空了整整一刻钟。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "……没出事啊。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "这次没有。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "flustered",
+								"text": "那要罚什么？关禁闭？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "抄军规。三遍。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "还不如关禁闭！"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "抄完去左翼，给昨天替你补位的人道谢。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sad",
+								"text": "……有人受伤了？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "两个。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她不吭声了，接过了纸笔。"
+							}
+						]
+					},
+					{
+						"id": "support_adjutant__pegasus_b",
+						"title": "愤怒的用处",
+						"trigger": "support_b",
+						"location": "营地 · 晾草场",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"knight_officer",
+								"pegasus"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 8,
+							"max_chapter": 13,
+							"requires_scene": "support_adjutant__pegasus_c"
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "neutral",
+								"text": "副官，你从来不生气吗？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "生气。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "看不出来。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "渡口那天，我气得握不住笔。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "那你怎么忍住的？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "没有忍。把它排进队列里，排在撤离百姓后面。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "calm",
+								"text": "排队……"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "gentle",
+								"text": "你的怒气没有错。只是它总想插队。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sad",
+								"text": "我一看见黑铁旗，就什么都顾不上了。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "下次看见，先报我一个数字。营火也好，敌人也好。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "团长教过我数营火。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "smirk",
+								"text": "他总算做对一件参谋的事。"
+							}
+						]
+					},
+					{
+						"id": "support_adjutant__pegasus_a",
+						"title": "左翼指挥",
+						"trigger": "support_a",
+						"location": "营地 · 指挥帐",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"knight_officer",
+								"pegasus"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 15,
+							"requires_scene": "support_adjutant__pegasus_b"
+						},
+						"lines": [
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "下一仗，左翼的空中编队由你指挥。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "我？你不怕我又冲下去？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "怕。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "那你还……"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "上个月你有三次想冲，三次都停住了。我记了。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "这也记？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "记录在案。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "他把一枚铜哨放在她手心。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "sincere",
+								"text": "吹响它的时候，后面的人是照你的判断在走。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "……好重。明明这么小。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "gentle",
+								"text": "知道它重，就可以交给你了。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "knight_officer",
+				"target": "veteran_shieldbearer",
+				"initial": 0,
+				"chapter_id": "support_adjutant__shield_veteran",
+				"chapter_title": "支援对话 · [骑士团副官] × [老将盾卫]",
+				"stage_name": "两代老兵",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"knight_officer": {
+						"name": "[骑士团副官]",
+						"title": "正规军副官",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/knight_officer.png",
+						"expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+						"color": "#D4AF6A"
+					},
+					"veteran_shieldbearer": {
+						"name": "[老将盾卫]",
+						"title": "边防巨盾老兵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/veteran_shieldbearer.png",
+						"expression_sheet": "res://assets/characters/expressions/veteran_shieldbearer.webp",
+						"color": "#D9A05B"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_adjutant__shield_veteran_c",
+						"title": "称呼",
+						"trigger": "support_c",
+						"location": "营地 · 盾架旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"knight_officer",
+								"veteran_shieldbearer"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 2,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "老前辈，明日布阵请您过目。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "别一口一个老前辈，听着像上坟。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "那该如何称呼？"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "confident",
+								"text": "叫老东西也行。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "不合军纪。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "老兵接过布阵图，拿远了看，又拿近了看。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "这条防线画得太直。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "直线便于传令。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "calm",
+								"text": "人累了会往后缩。中间先凸出去一点，缩完正好是直的。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "surprised",
+								"text": "……典籍上没有写。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "smirk",
+								"text": "写典籍的人没站过三个时辰。"
+							}
+						]
+					},
+					{
+						"id": "support_adjutant__shield_veteran_b",
+						"title": "弃阵的长官",
+						"trigger": "support_b",
+						"location": "营火旁 · 夜",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"knight_officer",
+								"veteran_shieldbearer"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 7,
+							"max_chapter": 13,
+							"requires_scene": "support_adjutant__shield_veteran_c"
+						},
+						"lines": [
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "听说你以前那个长官，跑得挺快。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "cold",
+								"text": "请不要拿这件事说笑。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "calm",
+								"text": "没说笑。老子见过跑掉的长官，三个。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "surprised",
+								"text": "三位？"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "第一个跑的时候，老子也跟着跑了。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "hesitant",
+								"text": "……您？"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "melancholy",
+								"text": "十九岁。跑出两里地，回头看见村子起烟。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "老兵拿布擦着盾面，擦得很慢。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "serious",
+								"text": "从那以后再没退过。不是胆子大，是忘不掉那股烟。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "多谢您告诉我。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "谢什么。别让手底下的娃娃觉得，怕是丢人的事。"
+							}
+						]
+					},
+					{
+						"id": "support_adjutant__shield_veteran_a",
+						"title": "传盾",
+						"trigger": "support_a",
+						"location": "营地 · 晨练场",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"knight_officer",
+								"veteran_shieldbearer"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 15,
+							"requires_scene": "support_adjutant__shield_veteran_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "老兵解下背上的鸢盾，立在[骑士团副官]面前。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "掂掂。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "surprised",
+								"text": "这是您的盾。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "calm",
+								"text": "老子膝盖不行了。哪天站不住，总得有人接着堵门。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "您还没到那一步。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "等到了那一步，就没工夫交代了。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "副官双手扶住盾沿，手臂微微一沉。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "很重。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "smirk",
+								"text": "废话。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "sincere",
+								"text": "我先替您保管每天的早操。盾还是您的。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "gentle",
+								"text": "滑头。……行，先练着。腰再低一寸。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "ash_berserker",
+				"target": "elf_companion",
+				"initial": 0,
+				"chapter_id": "support_berserker__elf",
+				"chapter_title": "支援对话 · [烬民狂战士] × [精灵同伴]",
+				"stage_name": "烬海的账",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"ash_berserker": {
+						"name": "[烬民狂战士]",
+						"title": "烬民重斧护卫",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/ash_berserker.png",
+						"expression_sheet": "res://assets/characters/expressions/ash_berserker.webp",
+						"color": "#D97A54"
+					},
+					"elf_companion": {
+						"name": "[精灵同伴]",
+						"title": "神秘的银发精灵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/elf_companion.png",
+						"expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+						"color": "#7EE8B8"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_berserker__elf_c",
+						"title": "同一片灰",
+						"trigger": "support_c",
+						"location": "营地 · 外沿",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"ash_berserker",
+								"elf_companion"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 9,
+							"max_chapter": 11,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "ash_berserker",
+								"emotion": "cold",
+								"text": "精灵。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "有事？"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "serious",
+								"text": "是你爹把那玩意抢走，灰潮才炸开的？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "serious",
+								"text": "是他打断了仪式。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "angry",
+								"text": "老子这条胳膊，算不算他的账？"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她看着那条灰白的手臂，没有躲开视线。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "他不打断，你连恨的机会都没有。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "但胳膊是真的。疼也是真的。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "……倒没赖。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "赖有用吗？"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "没用。滚去睡吧。"
+							}
+						]
+					},
+					{
+						"id": "support_berserker__elf_b",
+						"title": "石化的地方",
+						"trigger": "support_b",
+						"location": "医疗帐",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"ash_berserker",
+								"elf_companion"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 9,
+							"max_chapter": 12,
+							"requires_scene": "support_berserker__elf_c"
+						},
+						"lines": [
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "别动。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "angry",
+								"text": "干什么？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "石化的边缘在扩。我试着拦一拦。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "surprised",
+								"text": "治得好？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "serious",
+								"text": "治不好。能慢一点。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "淡绿的微光沿着裂纹游走，她的额角渗出了汗。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "serious",
+								"text": "停。你脸白得跟纸一样。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "多嘴。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "老子这胳膊不值你半条命。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "不会用掉半条。我的命……要省着用。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "surprised",
+								"text": "这话听着怪。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "手放平。"
+							}
+						]
+					},
+					{
+						"id": "support_berserker__elf_a",
+						"title": "带路的歌",
+						"trigger": "support_a",
+						"location": "烬海方向的高地 · 夜",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"ash_berserker",
+								"elf_companion"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 13,
+							"requires_scene": "support_berserker__elf_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "狂战士哼着一段不成调的曲子，左手在膝头打着拍。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "这调子，你从哪学的？"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "老婆子哼的。说是当年有个精灵教给烬民的，在灰里走夜路用。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "hesitant",
+								"text": "……第三句你哼错了。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她轻声唱了一遍。声音很细，风一吹就散。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "gentle",
+								"text": "比老子的好听。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "是我母亲哄我睡觉的歌。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "calm",
+								"text": "那就没哼错地方。灰里走夜路的，都是找不着家的。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "再来一遍。这次跟紧我。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "老子嗓子粗。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "smirk",
+								"text": "听出来了。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "ash_berserker",
+				"target": "priest",
+				"initial": 0,
+				"chapter_id": "support_berserker__priest",
+				"chapter_title": "支援对话 · [烬民狂战士] × [随军司祭]",
+				"stage_name": "石臂与白发",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"ash_berserker": {
+						"name": "[烬民狂战士]",
+						"title": "烬民重斧护卫",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/ash_berserker.png",
+						"expression_sheet": "res://assets/characters/expressions/ash_berserker.webp",
+						"color": "#D97A54"
+					},
+					"priest": {
+						"name": "[随军司祭]",
+						"title": "学院随军司祭",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/priest.png",
+						"expression_sheet": "res://assets/characters/expressions/priest.webp",
+						"color": "#9CC8B8"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_berserker__priest_c",
+						"title": "不许碰",
+						"trigger": "support_c",
+						"location": "医疗帐外",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"ash_berserker",
+								"priest"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 9,
+							"max_chapter": 10,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "石化的边缘在渗血，让老朽看看。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "angry",
+								"text": "离远点，白袍子。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "老朽现在穿的是学院的灰袍。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "angry",
+								"text": "皮换了，骨头换了没有？"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "司祭没有争辩，把药膏和布条放在地上，退开两步。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "neutral",
+								"text": "那就自己敷。先清创，再上药，别缠太紧。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "cold",
+								"text": "你们当年也这么好心？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "melancholy",
+								"text": "当年没有。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "狂战士盯了他很久，弯腰捡起药膏。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "……单手缠不了。滚过来。"
+							}
+						]
+					},
+					{
+						"id": "support_berserker__priest_b",
+						"title": "名字",
+						"trigger": "support_b",
+						"location": "营火旁 · 深夜",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"ash_berserker",
+								"priest"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 9,
+							"max_chapter": 12,
+							"requires_scene": "support_berserker__priest_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "狂战士用斧刃在木板上刻着什么，一个字刻错了好几回。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "这是名字？"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "石碑上的。老婆子念，老子记。怕她哪天走了，没人念得全。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "老朽可以替你写。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "angry",
+								"text": "不要你写。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "那老朽念，你刻。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "surprised",
+								"text": "你念？你知道几个？"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "司祭闭上眼睛，一个接一个念了下去。火堆矮了半截，他还没有停。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "hesitant",
+								"text": "……够了。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "melancholy",
+								"text": "还有很多。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "serious",
+								"text": "你背了二十年？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "每晚一遍。不敢漏。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "明晚接着念。慢点，老子刻字慢。"
+							}
+						]
+					},
+					{
+						"id": "support_berserker__priest_a",
+						"title": "扳手腕",
+						"trigger": "support_a",
+						"location": "营地 · 木桩旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"ash_berserker",
+								"priest"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 13,
+							"max_chapter": 13,
+							"requires_scene": "support_berserker__priest_b"
+						},
+						"lines": [
+							{
+								"speaker": "ash_berserker",
+								"emotion": "confident",
+								"text": "老头，来扳手腕。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "surprised",
+								"text": "老朽这把年纪？"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "用左手。石头那只。没知觉，欺负不了你。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "司祭挽起袖子，握住那只冰凉粗糙的手。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "比上个月暖了些。药起作用了。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "少扯。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "serious",
+								"text": "营里那些纸，老子看不懂几个字，别人念给我听了。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "那你该用右手，用斧头。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "serious",
+								"text": "想过。想了一宿。"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "neutral",
+								"text": "砍了你，谁念名字？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "sad",
+								"text": "……"
+							},
+							{
+								"speaker": "ash_berserker",
+								"emotion": "cold",
+								"text": "没说原谅你。名字念完之前，不许死。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "sincere",
+								"text": "好。老朽念得慢一些。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "best_friend",
+				"target": "knight_officer",
+				"initial": 0,
+				"chapter_id": "support_best_friend__adjutant",
+				"chapter_title": "支援对话 · [主角挚友] × [骑士团副官]",
+				"stage_name": "毒舌与铁板",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"best_friend": {
+						"name": "[主角挚友]",
+						"title": "名门剑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/best_friend.png",
+						"expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+						"color": "#5CA8FF"
+					},
+					"knight_officer": {
+						"name": "[骑士团副官]",
+						"title": "正规军副官",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/knight_officer.png",
+						"expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+						"color": "#D4AF6A"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_best_friend__adjutant_c",
+						"title": "晾衣绳之争",
+						"trigger": "support_c",
+						"location": "营地 · 晾衣绳旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"knight_officer"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 2,
+							"max_chapter": 15,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "你的斗篷占了整整三个人的位置。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "这叫舒展。皱了不好看。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "营规第七条，个人衣物不得超过一臂宽。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "surprised",
+								"text": "还有第七条？谁定的？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "我。昨天。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "那我明天定第八条：禁止穿着板甲吃早饭。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "你无权立规。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "confident",
+								"text": "打一场，赢的人有权。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "幼稚。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "一刻钟后，两人各拿一根晾衣杆，在泥地里打得有来有回。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "……下盘不错。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "你也是，铁罐头。斗篷我收一半。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__adjutant_b",
+						"title": "棋盘",
+						"trigger": "support_b",
+						"location": "营帐 · 雨天",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"knight_officer"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 6,
+							"max_chapter": 15,
+							"requires_scene": "support_best_friend__adjutant_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "大雨封路。[骑士团副官]用石子摆了一副战棋，对面的位置空着。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "一个人下棋？真够寂寞的。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "复盘昨天的阵型。坐下，你执敌军。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "敌军是吧。我全军从左边冲。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "平原冲阵，半数折损。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "confident",
+								"text": "剩下半数已经砍到你弓手脸上了。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "surprised",
+								"text": "……"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "副官盯着石子看了很久，从怀里掏出本子记了两笔。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "surprised",
+								"text": "喂，你记什么？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "左侧的缺口。要是敌将像你一样不要命，我们守不住。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "你这人还挺听得进话。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "我反对的是莽撞，不是你。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "flustered",
+								"text": "……下雨天说这种话，肉麻不肉麻。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "再来一局。这次你不许悔棋。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__adjutant_a",
+						"title": "后背",
+						"trigger": "support_a",
+						"location": "营地 · 伤兵帐外",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"knight_officer"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 12,
+							"requires_scene": "support_best_friend__adjutant_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "一场苦战过后，两人并排坐着，各自缠着绷带。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "下午那一下，你不该替我挡。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "顺手。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "你左肋开了道口子，这叫顺手？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "你倒了，正面那条线就没了。那个笨蛋就在线后面。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "……所以是为了他。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "hesitant",
+								"text": "也有点是因为你这人死了，没人记营规了。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "smirk",
+								"text": "你背得出几条？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "第七条。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "gentle",
+								"text": "足够了。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "下次出阵，我守正面，你的后背不用回头看。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "surprised",
+								"text": "这么大方？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "sincere",
+								"text": "换一个条件。哪天他钻了牛角尖，你去揪他，军阵交给我。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "成交。打人这种活，本来就没打算让给你。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "best_friend",
+				"target": "elf_companion",
+				"initial": 0,
+				"chapter_id": "support_best_friend__elf",
+				"chapter_title": "支援对话 · [主角挚友] × [精灵同伴]",
+				"stage_name": "安静的人",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"best_friend": {
+						"name": "[主角挚友]",
+						"title": "名门剑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/best_friend.png",
+						"expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+						"color": "#5CA8FF"
+					},
+					"elf_companion": {
+						"name": "[精灵同伴]",
+						"title": "神秘的银发精灵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/elf_companion.png",
+						"expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+						"color": "#7EE8B8"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_best_friend__elf_c",
+						"title": "别出声",
+						"trigger": "support_c",
+						"location": "营地外 · 林间",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"elf_companion"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 4,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[精灵同伴]在林中采药，身后一直跟着不远不近的脚步声。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "监视我？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "护卫。那家伙让我来的。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "监视换个好听的说法。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "本来是监视。走了半个时辰，发现你除了挖草什么都不干。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "失望了？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "困了。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "他往树根上一躺，帽檐一盖。过了片刻，又掀开一角。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "右边灌木后面有野猪。别往那边走。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "你不是困了吗。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "困归困，活儿归活儿。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__elf_b",
+						"title": "磨药与磨剑",
+						"trigger": "support_b",
+						"location": "营火旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"elf_companion"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 8,
+							"max_chapter": 13,
+							"requires_scene": "support_best_friend__elf_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "一个磨药，一个磨剑。整整一刻钟，只有石头的声音。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "你平时话很多。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "对那个笨蛋话多。不说他就自己闷出病来。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "对我呢？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "你闷着挺舒服的样子，我凑什么热闹。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "……是很舒服。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "又过了很久。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "就问一句。你瞒着的事，会不会害死他？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "serious",
+								"text": "我不会让它害死任何人。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "「任何人」里面，算不算你自己？"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "石臼里的声音停了一下，又继续响起来。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "你说过只问一句。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "……行。那这句先记着。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__elf_a",
+						"title": "剑穗",
+						"trigger": "support_a",
+						"location": "营地 · 清晨",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"elf_companion"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 13,
+							"requires_scene": "support_best_friend__elf_b"
+						},
+						"lines": [
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "喂，兜帽。手伸出来。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "做什么。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "一根蓝丝线编的细绳落在她掌心，编得歪歪扭扭。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "flustered",
+								"text": "剑穗上拆下来的线。挡一挡手腕上那道疤。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "……你编的？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "flustered",
+								"text": "嫌丑就扔。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "很丑。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "喂。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她单手打结打不上，把手腕递了过去。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "系紧一点。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "他低头系绳结，动作出乎意料地轻。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "队伍里的人，少一个都不行。那家伙受不了，我也嫌麻烦。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "你总是用麻烦当借口。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "彼此彼此。你总是用「与你无关」。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "……这次算有关。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "best_friend",
+				"target": "imperial_friend",
+				"initial": 0,
+				"chapter_id": "support_best_friend__imperial_friend",
+				"chapter_title": "支援对话 · [主角挚友] × [帝国旧友]",
+				"stage_name": "碎月湾旧识",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"best_friend": {
+						"name": "[主角挚友]",
+						"title": "名门剑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/best_friend.png",
+						"expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+						"color": "#5CA8FF"
+					},
+					"imperial_friend": {
+						"name": "[帝国旧友]",
+						"title": "帝国骑兵将领",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/imperial_friend.png",
+						"expression_sheet": "res://assets/characters/expressions/imperial_friend.webp",
+						"color": "#E05A5A"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_best_friend__imperial_friend_c",
+						"title": "不喝这碗",
+						"trigger": "support_c",
+						"location": "营地 · 外沿",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"imperial_friend"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 11,
+							"max_chapter": 13,
+							"requires_scene": null,
+							"requires": {
+								"choice": "allow_convoy"
+							}
+						},
+						"lines": [
+							{
+								"speaker": "imperial_friend",
+								"emotion": "neutral",
+								"text": "三年前那家酒馆的酒，我还记得。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "cold",
+								"text": "我忘了。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "calm",
+								"text": "你当时欠了酒钱。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "angry",
+								"text": "青石边镇欠的东西，谁来还？"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "对方举着酒碗的手停在半空。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "serious",
+								"text": "我还不起。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "cold",
+								"text": "那就别摆出叙旧的脸。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "neutral",
+								"text": "明白。阵图上有两处要改，看完你再走。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "hesitant",
+								"text": "……拿来。只看图。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__imperial_friend_b",
+						"title": "那一夜",
+						"trigger": "support_b",
+						"location": "哨塔下",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"imperial_friend"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 13,
+							"max_chapter": 15,
+							"requires_scene": "support_best_friend__imperial_friend_c",
+							"requires": {
+								"choice": "allow_convoy"
+							}
+						},
+						"lines": [
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "那天押车的时候，你知道车里要去干什么。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "calm",
+								"text": "知道。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "angry",
+								"text": "回答得真痛快。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "melancholy",
+								"text": "装不知道，我做不到。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "serious",
+								"text": "我算过，两国互吞的军情能救下更多人。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "cold",
+								"text": "算过。你们都很会算。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "sad",
+								"text": "可钟声不在算式里。我每晚都听见。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "两人很久没有出声。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "那家伙也听见了。他点的头，他背着。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "neutral",
+								"text": "你呢？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "我站在他旁边。顺便盯着你们两个，别再算出第二次。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__imperial_friend_a",
+						"title": "欠着的酒钱",
+						"trigger": "support_a",
+						"location": "营地 · 雨夜",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"imperial_friend"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 14,
+							"max_chapter": 15,
+							"requires_scene": "support_best_friend__imperial_friend_b",
+							"requires": {
+								"choice": "allow_convoy"
+							}
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "雨很大。[主角挚友]把两只碗搁在木箱上，先倒了其中一只。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "surprised",
+								"text": "给我的？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "别多想。酒要酸了。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "calm",
+								"text": "仗打完，我打算去青石边镇。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "去干什么？"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "serious",
+								"text": "盖房子。报上名字，任他们处置。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "会被打死。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "neutral",
+								"text": "也许。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "雨声里，[主角挚友]把自己那碗喝干了。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "先活到打完。到时候我押你去，免得你半路怂了。"
+							},
+							{
+								"speaker": "imperial_friend",
+								"emotion": "gentle",
+								"text": "三年前你也这么爱管闲事。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "三年前的酒钱，记你账上。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "best_friend",
+				"target": "mercenary",
+				"initial": 0,
+				"chapter_id": "support_best_friend__merc",
+				"chapter_title": "支援对话 · [主角挚友] × [佣兵弓手]",
+				"stage_name": "毒舌对毒舌",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"best_friend": {
+						"name": "[主角挚友]",
+						"title": "名门剑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/best_friend.png",
+						"expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+						"color": "#5CA8FF"
+					},
+					"mercenary": {
+						"name": "[佣兵弓手]",
+						"title": "自由佣兵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/mercenary.png",
+						"expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+						"color": "#C98F5B"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_best_friend__merc_c",
+						"title": "贵少爷的剑法",
+						"trigger": "support_c",
+						"location": "营地 · 靶场边",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"mercenary"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 2,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "名门剑术，起手式真漂亮。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "羡慕？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "羡慕。敌人也很羡慕，有那么长时间看你摆姿势。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "angry",
+								"text": "要不要试试是你的箭快，还是我近身快？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "不试。没人付钱。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "怕了。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "对，怕赔本。你伤了，我得替你顶前排。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "剑光一闪，佣兵指间的干饼被削成了两半。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "……"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "confident",
+								"text": "一人一半，不收钱。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "那这剑法还有点用。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__merc_b",
+						"title": "逃兵的忠告",
+						"trigger": "support_b",
+						"location": "哨位 · 深夜",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"mercenary"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 7,
+							"max_chapter": 13,
+							"requires_scene": "support_best_friend__merc_c"
+						},
+						"lines": [
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "你这种人，一般死得早。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "你这种人一般怎么死？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "老死。因为该跑就跑。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "那家伙在前面，我往哪儿跑。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "serious",
+								"text": "问题就在这儿。你把命拴在一个人身上，他一犯傻，你跟着赔。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "所以我负责让他少犯傻。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "要是拦不住呢？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "hesitant",
+								"text": "……那就赔。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "melancholy",
+								"text": "啧。没得救。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "你也没跑啊，佣兵。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "hesitant",
+								"text": "账没结清。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "嗯，你就接着这么骗自己。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__merc_a",
+						"title": "两个人的约定",
+						"trigger": "support_a",
+						"location": "营地 · 酒桶旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"mercenary"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 12,
+							"requires_scene": "support_best_friend__merc_b"
+						},
+						"lines": [
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "喝。今天算我的。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "surprised",
+								"text": "太阳打西边出来了？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "serious",
+								"text": "有事跟你定一下。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "说。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "serious",
+								"text": "哪天非得有人断后，你别抢。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "angry",
+								"text": "凭什么？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "弓手能边退边打，拿剑的退不了。这是算术。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "你嘴里的算术，什么时候把自己算进去送死了？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "hesitant",
+								"text": "谁说送死。我跑得快。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "那就一起跑。我开路，你掩护，少一个都不算数。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "这买卖可没赚头。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "爱做不做。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "gentle",
+								"text": "……成交。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "best_friend",
+				"target": "pegasus",
+				"initial": 0,
+				"chapter_id": "support_best_friend__pegasus",
+				"chapter_title": "支援对话 · [主角挚友] × [天马斥候]",
+				"stage_name": "木枪与木剑",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"best_friend": {
+						"name": "[主角挚友]",
+						"title": "名门剑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/best_friend.png",
+						"expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+						"color": "#5CA8FF"
+					},
+					"pegasus": {
+						"name": "[天马斥候]",
+						"title": "边境天马骑士",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/pegasus.png",
+						"expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+						"color": "#7AC7FF"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_best_friend__pegasus_c",
+						"title": "陪练",
+						"trigger": "support_c",
+						"location": "营地 · 空地",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"pegasus"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 3,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "confident",
+								"text": "来打一场！我从小就练枪！"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "没空。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "你明明在打哈欠！"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "打哈欠很忙的。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "一刻钟后，她第五次坐在了地上。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "再来！"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "你出枪之前先吸一大口气，隔着半个营地都听得见。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "有那么响？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "还有，别老盯着我的剑。看肩膀。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "determined",
+								"text": "肩膀、不吸气……再来！"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "flustered",
+								"text": "还来？我就不该开口。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__pegasus_b",
+						"title": "护短的道理",
+						"trigger": "support_b",
+						"location": "营火旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"pegasus"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 8,
+							"max_chapter": 13,
+							"requires_scene": "support_best_friend__pegasus_c"
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "问你个事。你跟团长从小一起，他要是做错了，你帮谁？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "帮他。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "错了也帮？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "帮他改。按在地上改。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "那要是外人骂他呢？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "confident",
+								"text": "外人闭嘴。要骂也是我骂。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "calm",
+								"text": "……我懂了。我现在看那个精灵大概就是这样。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "看出来了。前阵子还凶巴巴的。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "flustered",
+								"text": "那是以前！"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "gentle",
+								"text": "认错挺快，比那家伙强。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "smirk",
+								"text": "你这算夸我？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "算。过时不候。"
+							}
+						]
+					},
+					{
+						"id": "support_best_friend__pegasus_a",
+						"title": "左边交给你",
+						"trigger": "support_a",
+						"location": "营地 · 木桩旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"best_friend",
+								"pegasus"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 15,
+							"requires_scene": "support_best_friend__pegasus_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "木枪和木剑撞在一起，这一回，先退的是[主角挚友]。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "我赢了？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "脚滑。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "confident",
+								"text": "地是干的！"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "flustered",
+								"text": "……行，算你一回。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "他把一块旧护臂扔过去，皮带上有修补过好几次的痕迹。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "我十五岁那年用的。你左臂老露空当。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "gentle",
+								"text": "给我了？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "借。战场上我的左边归你看，看丢了要赔。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "determined",
+								"text": "保证看住！"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "别保证那么响，敌人听见了。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "elf_companion",
+				"target": "priest",
+				"initial": 0,
+				"chapter_id": "support_elf__priest",
+				"chapter_title": "支援对话 · [精灵同伴] × [随军司祭]",
+				"stage_name": "安神药水",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"elf_companion": {
+						"name": "[精灵同伴]",
+						"title": "神秘的银发精灵",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/elf_companion.png",
+						"expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+						"color": "#7EE8B8"
+					},
+					"priest": {
+						"name": "[随军司祭]",
+						"title": "学院随军司祭",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/priest.png",
+						"expression_sheet": "res://assets/characters/expressions/priest.webp",
+						"color": "#9CC8B8"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_elf__priest_c",
+						"title": "药方",
+						"trigger": "support_c",
+						"location": "医疗帐",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"elf_companion",
+								"priest"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 4,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "药炉咕嘟作响。[随军司祭]把一只小瓶放在桌角，没有抬头。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "睡前敷在眉心。比上回那瓶温和些。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "你对母晶的药性，熟得过头了。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "老朽读过些旧书。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "哪本书会写「精灵幼时怕苦，须加蜜」？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "hesitant",
+								"text": "……"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "年纪大了，记岔了出处。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "是记岔了出处，还是不想说？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "melancholy",
+								"text": "孩子，老朽现在能给你的，只有药。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "……蜜加得太多了。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她还是把瓶子收进了怀里。"
+							}
+						]
+					},
+					{
+						"id": "support_elf__priest_b",
+						"title": "不问与不答",
+						"trigger": "support_b",
+						"location": "营地 · 药圃",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"elf_companion",
+								"priest"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 9,
+							"max_chapter": 12,
+							"requires_scene": "support_elf__priest_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "两人各蹲在一畦草药前，很久没有说话。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "那天在祭坛，你说你亲眼看见了。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "serious",
+								"text": "是。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "serious",
+								"text": "我父亲……是什么样子？"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "老人摘药的手停住了。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "浑身是血，一只眼睛已经睁不开。可走向阵眼时，一步都没有慢。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "melancholy",
+								"text": "他经过老朽身边，看了老朽一眼。不是恨。像是在问：你还要看到什么时候。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "sad",
+								"text": "……族里人只告诉我，他很了不起。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "他是。他腰上还系着一只小蜜罐，拼杀的时候都腾出手护了一下。大概是要带给谁。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "你连这个都——"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "hesitant",
+								"text": "老朽多嘴了。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "不。再说一点。什么都行。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "好。边摘边说，这株叫月见，你父亲认得它。"
+							}
+						]
+					},
+					{
+						"id": "support_elf__priest_a",
+						"title": "赎罪与放过",
+						"trigger": "support_a",
+						"location": "营地 · 晨祷处",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"elf_companion",
+								"priest"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 13,
+							"max_chapter": 13,
+							"requires_scene": "support_elf__priest_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "司祭跪在石头前，念珠一颗一颗地拨。[精灵同伴]在身后等他念完。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "那张纸上的事，你都听见了。往后不必再来领药，老朽托人送去。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "嫌我烦？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "melancholy",
+								"text": "嫌老朽的手脏。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "是脏的。二十年也洗不掉。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "是。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她在他身旁坐下，把一只小罐放在石头上。是蜜。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "死人的事，我没资格替他们原谅。活人的事，我可以自己决定。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "我决定，药还是我自己来取。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "sad",
+								"text": "孩子……"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "serious",
+								"text": "还有。别老想着用命还账。活着多救几个，账才会变少。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "hesitant",
+								"text": "这话，你自己也听得进去么？"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "晨风吹过。她很久没有回答。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "……蜜趁早吃，会结块。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "hero",
+				"target": "knight_officer",
+				"initial": 0,
+				"chapter_id": "support_hero__adjutant",
+				"chapter_title": "支援对话 · [主角] × [骑士团副官]",
+				"stage_name": "军纪与人情",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"hero": {
+						"name": "[主角]",
+						"title": "见习骑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/hero.png",
+						"expression_sheet": "res://assets/characters/expressions/hero.webp",
+						"color": "#66DBD8"
+					},
+					"knight_officer": {
+						"name": "[骑士团副官]",
+						"title": "正规军副官",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/knight_officer.png",
+						"expression_sheet": "res://assets/characters/expressions/knight_officer.webp",
+						"color": "#D4AF6A"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_hero__adjutant_c",
+						"title": "值夜表",
+						"trigger": "support_c",
+						"location": "营地 · 指挥帐",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"knight_officer"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 2,
+							"max_chapter": 15,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "长官，这是值夜表。请过目。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "辛苦了。……怎么没有我的名字？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "统帅不值夜。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "hesitant",
+								"text": "大家都累，我站一班不算什么。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "您站岗，哨兵会紧张得不敢打哈欠，也不敢喊人换班。这是添乱。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "……我没想过这个。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "想当个好士兵是好事。可您现在不是士兵。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "那我能做什么？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "睡足四个时辰。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "smirk",
+								"text": "这是军令？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "是军纪参谋的正式建议。不采纳的话，我会记录在案。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__adjutant_b",
+						"title": "抚恤名册",
+						"trigger": "support_b",
+						"location": "指挥帐 · 烛火将尽",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"knight_officer"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 7,
+							"max_chapter": 15,
+							"requires_scene": "support_hero__adjutant_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "蜡烛烧到了底。[骑士团副官]面前摊着一本名册，笔尖停在半空很久没动。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "还在写？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "阵亡者的家书。每一封都要写清时间和地点。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "serious",
+								"text": "这种事该我来。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "您签名。内容我写——您写的话，每一封都会写成自己的过错。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "melancholy",
+								"text": "……难道不是吗。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "渡口那天，我的长官跑了。那之后没有一个家属收到过信。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "melancholy",
+								"text": "有位母亲在营门口问了我三个月，她儿子是死了，还是逃了。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "你怎么回答的？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "我答不上来。所以从那以后，我只写确切的事。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[主角]拉过另一张凳子坐下，拿起一支秃笔。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "那你写经过，我在后面添一句他平时是什么样的人。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "surprised",
+								"text": "您记得？"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "calm",
+								"text": "这个爱把干粮分给马吃。我记得。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "gentle",
+								"text": "……很好。这一句，比军衔有用。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__adjutant_a",
+						"title": "议会的徽章",
+						"trigger": "support_a",
+						"location": "营地 · 晨练场",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"knight_officer"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 11,
+							"max_chapter": 15,
+							"requires_scene": "support_hero__adjutant_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "天刚亮。[骑士团副官]坐在磨刀架旁，拇指反复擦着一枚旧的金鹰徽。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "那枚徽章从没见你取下来过。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "授衔那天发的。背面刻着「效忠议会」。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "现在呢？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "议会弃了边境，弃了难民，最后连自己都弃了。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "我想了很久，当年发誓时，我心里想的究竟是哪一个。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "想出来了？"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "sincere",
+								"text": "是过桥的那些人。一直都是。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "他用刀尖把背面的刻字一点点划掉，划得很整齐。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "你连划字都要对齐。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "neutral",
+								"text": "做事要有样子。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "serious",
+								"text": "长官，有句话只说一次。哪天您的命令对不起这些人，我会抗命。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "我正需要这样的人。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "calm",
+								"text": "在那之前，任何脏活，我替您扛。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "一起扛。这也算正式建议。"
+							},
+							{
+								"speaker": "knight_officer",
+								"emotion": "smirk",
+								"text": "……记录在案。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "hero",
+				"target": "best_friend",
+				"initial": 0,
+				"chapter_id": "support_hero__best_friend",
+				"chapter_title": "支援对话 · [主角] × [主角挚友]",
+				"stage_name": "挚友之间",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"hero": {
+						"name": "[主角]",
+						"title": "见习骑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/hero.png",
+						"expression_sheet": "res://assets/characters/expressions/hero.webp",
+						"color": "#66DBD8"
+					},
+					"best_friend": {
+						"name": "[主角挚友]",
+						"title": "名门剑士",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/best_friend.png",
+						"expression_sheet": "res://assets/characters/expressions/best_friend.webp",
+						"color": "#5CA8FF"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_hero__best_friend_c",
+						"title": "旧账本与旧赌约",
+						"trigger": "support_c",
+						"location": "营地 · 辎重车旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"best_friend"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 2,
+							"max_chapter": 15,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "扎营后的第一个空当。[主角]蹲在辎重车边清点干粮，算到第三遍还是对不上数。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "别数了。少的那两块肉干在我肚子里。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "……我算了半个时辰。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "confident",
+								"text": "那你该谢我，帮你查明了军需亏空。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "从你下个月的份里扣。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "行啊。那你小时候欠我的那把木剑，什么时候还？"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "hesitant",
+								"text": "那把剑是你自己踩断的。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "angry",
+								"text": "是你绊的我！"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "smirk",
+								"text": "是你非要站在井沿上摆架势。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "……啧，记性倒好。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "他扔过来半块肉干，[主角]伸手接住。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "gentle",
+								"text": "吃吧。一看就知道你晚饭又让给难民小孩了。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__best_friend_b",
+						"title": "磨剑石",
+						"trigger": "support_b",
+						"location": "营火外沿 · 深夜",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"best_friend"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 6,
+							"max_chapter": 15,
+							"requires_scene": "support_hero__best_friend_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "营火快熄了。磨剑石的声音一下一下，[主角]循声找过去。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "这个时辰磨剑，明天手不酸？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "你这个时辰乱逛，明天脑子不糊？"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "睡不着。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "我就知道。剑拿来。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "hesitant",
+								"text": "这是父亲的剑。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "所以才给我。你那个磨法，再过两年它只剩一根铁签。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[主角]把剑递过去。对方接剑时双手一托，动作比平时郑重得多。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "小时候你爸教过我一次。刃口要顺着走，急不得。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "他教过你？我怎么不知道。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "那天你练输了，躲在马厩里哭。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "flustered",
+								"text": "……那段可以忘掉。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "gentle",
+								"text": "他说，「那小子心重，以后你多看着点」。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "melancholy",
+								"text": "……"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "别那副脸。我看着呢。去睡，磨好了放你枕头边。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__best_friend_a",
+						"title": "那杯欠着的酒",
+						"trigger": "support_a",
+						"location": "营地边缘 · 雨后",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"best_friend"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 12,
+							"requires_scene": "support_hero__best_friend_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "雨停了。[主角挚友]坐在倒扣的木桶上，脚边放着一小坛酒和两只缺口的碗。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "neutral",
+								"text": "过来。银泪河那天你欠我一顿酒。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "你从哪弄来的？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "跟那个提蓝灯的行商换的。别问价钱。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "你的剑穗呢？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "flustered",
+								"text": "……说了别问价钱。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "两只碗碰在一起，声音很闷。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "有件事我一直没问。那天撕掉撤退令回来，你后悔过吗？"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "calm",
+								"text": "后悔过。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "后悔没早点撕，还能少跑一段路。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "serious",
+								"text": "回卫队的话，你现在大概已经是队长了。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "serious",
+								"text": "队长手下管几百号人，可没有一个是小时候陪我掉进井里的。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "smirk",
+								"text": "掉进井里的是你，我是去捞你。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "gentle",
+								"text": "所以啊。轮到我捞你的时候，老实把手伸过来。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "……好。下一顿我请。"
+							},
+							{
+								"speaker": "best_friend",
+								"emotion": "smirk",
+								"text": "记账上了。敢死了赖账，我追到地底下去要。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "hero",
+				"target": "hero_brother",
+				"initial": 0,
+				"chapter_id": "support_hero__brother",
+				"chapter_title": "支援对话 · [主角] × [主角兄长]",
+				"stage_name": "一母所生",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"hero": {
+						"name": "[主角]",
+						"title": "见习骑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/hero.png",
+						"expression_sheet": "res://assets/characters/expressions/hero.webp",
+						"color": "#66DBD8"
+					},
+					"hero_brother": {
+						"name": "[主角兄长]",
+						"title": "贵族骑士",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/hero_brother.png",
+						"expression_sheet": "res://assets/characters/expressions/hero_brother.webp",
+						"color": "#C98A5B"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_hero__brother_c",
+						"title": "佩剑",
+						"trigger": "support_c",
+						"location": "营地 · 主帐",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"hero_brother"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 12,
+							"max_chapter": 13,
+							"requires_scene": null,
+							"requires": {
+								"route": "B"
+							}
+						},
+						"lines": [
+							{
+								"speaker": "hero_brother",
+								"emotion": "cold",
+								"text": "账目乱成这样，你就是这么带兵的？"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "嫌乱可以不看。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "neutral",
+								"text": "不看的话，你们下个月喝风。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "兄长把三页账纸重新誊了一遍，字迹工整得像家里的旧账房。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "你的字还和以前一样。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "calm",
+								"text": "父亲盯着练的。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "hesitant",
+								"text": "你那时候总偷跑出去练剑。抄写是我替你补的。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "……我以为是先生放过我了。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "neutral",
+								"text": "先生从不放过任何人。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "hesitant",
+								"text": "哥。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "cold",
+								"text": "别用那个语气。账还没算完。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__brother_b",
+						"title": "父亲那天",
+						"trigger": "support_b",
+						"location": "营火旁 · 深夜",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"hero_brother"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 13,
+							"max_chapter": 15,
+							"requires_scene": "support_hero__brother_c",
+							"requires": {
+								"route": "B"
+							}
+						},
+						"lines": [
+							{
+								"speaker": "hero_brother",
+								"emotion": "melancholy",
+								"text": "父亲出发那天，你几岁记得的事，大概不全。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "我记得他摸了我的头。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "calm",
+								"text": "他也叫住了我。说「家里交给你了」。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "兄长盯着火堆，许久没有眨眼。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "serious",
+								"text": "我那时想，他要我守住家业，一样都不能丢。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "melancholy",
+								"text": "所以你主张议和。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "sad",
+								"text": "田地、商路、宅子。我守得很好，除了人。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "他跟我说的是，护着眼前的人。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "surprised",
+								"text": "……"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "melancholy",
+								"text": "一个父亲，给两个儿子留了两句话。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "calm",
+								"text": "也许是一句话，我们各听了一半。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__brother_a",
+						"title": "还给你",
+						"trigger": "support_a",
+						"location": "营地 · 清晨",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"hero_brother"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 14,
+							"max_chapter": 15,
+							"requires_scene": "support_hero__brother_b",
+							"requires": {
+								"route": "B"
+							}
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "兄长递来一只磨得发亮的皮剑鞘。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "这是父亲那柄剑的原鞘。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "neutral",
+								"text": "家里烧之前，我带走的。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "你投神权国的时候也带着？"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "hesitant",
+								"text": "……带着。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "serious",
+								"text": "剑归你。当年我嫌它没用，没资格再碰。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "鞘是你保住的。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "calm",
+								"text": "所以呢？"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "所以我带剑，你跟着鞘。别走太远。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "flustered",
+								"text": "胡搅蛮缠。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "他转身要走，又停下来，替[主角]把歪掉的肩甲扣正了。"
+							},
+							{
+								"speaker": "hero_brother",
+								"emotion": "gentle",
+								"text": "扣好。你小时候就扣不好。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "hero",
+				"target": "elf_companion",
+				"initial": 0,
+				"chapter_id": "support_hero__elf",
+				"chapter_title": "支援对话 · [主角] × [精灵同伴]",
+				"stage_name": "兜帽与汤勺",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"hero": {
+						"name": "[主角]",
+						"title": "见习骑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/hero.png",
+						"expression_sheet": "res://assets/characters/expressions/hero.webp",
+						"color": "#66DBD8"
+					},
+					"elf_companion": {
+						"name": "[精灵同伴]",
+						"title": "神秘的银发精灵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/elf_companion.png",
+						"expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+						"color": "#7EE8B8"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_hero__elf_c",
+						"title": "多出来的一碗",
+						"trigger": "support_c",
+						"location": "营地 · 炊事火堆",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"elf_companion"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 4,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "开饭时间过了很久，锅边还坐着一个戴兜帽的身影，手里没有碗。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "怎么不吃？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "排队的时候，后面的人一直盯着我的额头。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "serious",
+								"text": "我去跟他们说。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "然后让所有人都知道，统帅在替精灵撑腰？省省吧。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[主角]没有接话，盛了两碗汤，在隔着三步远的木桩上坐下。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "……你这是做什么。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "我也还没吃。你说过别靠太近，三步够不够？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "你还真记着。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "再不喝就凉了。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "hesitant",
+								"text": "……盐放多了。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "relieved",
+								"text": "是老将盾卫煮的。当面千万别提。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "碗我会自己洗。下次……也不用特意等。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__elf_b",
+						"title": "人类的字",
+						"trigger": "support_b",
+						"location": "营帐 · 油灯下",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"elf_companion"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 8,
+							"max_chapter": 11,
+							"requires_scene": "support_hero__elf_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "帐里亮着灯。[精灵同伴]对着一张药材清单皱眉，看见[主角]进来，立刻把纸翻了过去。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "需要帮忙？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "不需要。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "那张纸拿反了。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "flustered",
+								"text": "……你们人类的字，笔画多得毫无道理。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "我一直以为你看得懂。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "会说，是在笼子外偷听来的。没人教过我写。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[主角]拖过一只弹药箱当桌子，蘸墨写下几个字。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "从常用的开始。这是「水」，这是「药」。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "那个呢。最长的那个。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "我的名字。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "……我没问这个。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "smirk",
+								"text": "以后军令上总得认出来吧。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她照着描了三遍，第三遍已经很像样了。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "作为交换，我教你一个精灵语的词。晚安时用的。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "什么意思？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "「明天还在」。跟着念，别念错。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__elf_a",
+						"title": "不落灰雪的地方",
+						"trigger": "support_a",
+						"location": "营地外 · 溪边",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"elf_companion"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 11,
+							"requires_scene": "support_hero__elf_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "午后难得放晴。[精灵同伴]摘了兜帽，在溪边洗头发，额上的母晶映着水光。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "flustered",
+								"text": "抱歉，我不知道你在这——"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "站着吧。又不是第一次看见它了。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "以前你睡觉都不摘兜帽。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "以前身边都是会为它杀人的人。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她把湿发拢到一侧，往旁边让了让。不是三步，是一个手掌的距离。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "坐。你一直站着，挡太阳。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "等仗打完，你想做什么？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "……很少有人这么问我。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "那我问了。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "想看看海。族里老人说，西边的海是蓝的，没有灰。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "碎月湾就是。我小时候住过一个夏天。到时候带你去。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "hesitant",
+								"text": "不要随便许诺。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "不是随便。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "……那就说给我听吧。海是什么声音，什么味道。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[主角]讲了很久。她一直闭着眼睛，像是要把每一句都记牢。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "hero",
+				"target": "mercenary",
+				"initial": 0,
+				"chapter_id": "support_hero__merc",
+				"chapter_title": "支援对话 · [主角] × [佣兵弓手]",
+				"stage_name": "雇主与佣兵",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"hero": {
+						"name": "[主角]",
+						"title": "见习骑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/hero.png",
+						"expression_sheet": "res://assets/characters/expressions/hero.webp",
+						"color": "#66DBD8"
+					},
+					"mercenary": {
+						"name": "[佣兵弓手]",
+						"title": "自由佣兵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/mercenary.png",
+						"expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+						"color": "#C98F5B"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_hero__merc_c",
+						"title": "赊账",
+						"trigger": "support_c",
+						"location": "营地 · 辎重车旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"mercenary"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 2,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "雇主，聊聊钱。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "hesitant",
+								"text": "我知道欠着。下个月……"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "下个月你拿什么给？地契烧了，家产花了。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "剑还值一点。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "你爹的剑？你还真敢说。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "serious",
+								"text": "答应付的钱，就得付。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "打住。剑押给我，我还得天天替你擦。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "佣兵掏出一本卷了边的账册，舔了舔炭笔。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "记着呢，三百枚。利息嘛，每打一仗请我喝一碗热汤。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "就这样？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "别高兴。汤得是热的。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__merc_b",
+						"title": "会算账的统帅",
+						"trigger": "support_b",
+						"location": "营火旁 · 夜",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"mercenary"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 7,
+							"max_chapter": 12,
+							"requires_scene": "support_hero__merc_c"
+						},
+						"lines": [
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "帮我看看这份粮草账。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "副官呢？"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "hesitant",
+								"text": "他睡了。两天没合眼。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "你也差不多。拿来。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "炭笔在纸上划了几道。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "serious",
+								"text": "你把自己那份口粮记成零了。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "省一点是一点。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "serious",
+								"text": "统帅饿晕了，全队跟着赔本。这不叫仁义，叫亏空。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "melancholy",
+								"text": "难民营里有人一天只喝一顿稀的。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "那就去找粮，别从自己肠子里抠。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "南边有个磨坊主欠我人情。明天带两个人跟我走。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "这个人情算多少钱？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "记账上。反正你也还不起了。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__merc_a",
+						"title": "账本最后一页",
+						"trigger": "support_a",
+						"location": "营地外 · 土坡",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"mercenary"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 12,
+							"requires_scene": "support_hero__merc_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "佣兵把那本旧账册丢到[主角]怀里，翻开的是最后一页。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "这些名字是……"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "以前的雇主。划掉的，是没活到结账的。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "几乎全划掉了。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "melancholy",
+								"text": "所以干这行的不记人，只记数。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "我的名字后面，怎么写的是「小少爷」，没写数目？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "hesitant",
+								"text": "……笔没墨了。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "smirk",
+								"text": "前面那行墨很浓。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "啰嗦。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "serious",
+								"text": "听好。我不想划这一行。往前冲之前，先看看退路。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "有你看着退路，我就敢看前面。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "这种话得加钱。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "gentle",
+								"text": "……这回先欠着吧。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "hero",
+				"target": "pegasus",
+				"initial": 0,
+				"chapter_id": "support_hero__pegasus",
+				"chapter_title": "支援对话 · [主角] × [天马斥候]",
+				"stage_name": "团长与斥候",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"hero": {
+						"name": "[主角]",
+						"title": "见习骑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/hero.png",
+						"expression_sheet": "res://assets/characters/expressions/hero.webp",
+						"color": "#66DBD8"
+					},
+					"pegasus": {
+						"name": "[天马斥候]",
+						"title": "边境天马骑士",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/pegasus.png",
+						"expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+						"color": "#7AC7FF"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_hero__pegasus_c",
+						"title": "侦察报告",
+						"trigger": "support_c",
+						"location": "指挥帐",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"pegasus"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 3,
+							"max_chapter": 7,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "confident",
+								"text": "报告团长！东边有敌人，很多！"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "很多是多少？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "就是……很多很多。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "骑兵还是步兵？有没有攻城器械？朝哪边走？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "flustered",
+								"text": "我一看见那面旗，就想冲下去了……"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "serious",
+								"text": "冲下去的话，谁把消息带回来？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sad",
+								"text": "……"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[主角]在地上画了三个圈，递给她一根树枝。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "calm",
+								"text": "数人头太慢。数营火，一堆火算十个人。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "原来可以这样。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "再飞一趟。这次只看，不打。回来的才是好斥候。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "determined",
+								"text": "明白！只看不打！……最多瞪他们几眼。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__pegasus_b",
+						"title": "马场的方向",
+						"trigger": "support_b",
+						"location": "高坡 · 傍晚",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"pegasus"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 8,
+							"max_chapter": 11,
+							"requires_scene": "support_hero__pegasus_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[天马斥候]坐在坡顶，脸朝着西边，天马在一旁啃草。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "你家在那个方向？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "calm",
+								"text": "嗯。飞半天就到。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "侦察的时候，没绕过去看看？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sad",
+								"text": "绕过一次。到了边上，又折回来了。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "melancholy",
+								"text": "我怕看见它什么都不剩。更怕它还好好的，只是没有人。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "melancholy",
+								"text": "我也没敢回头看封地。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "团长也会怕这个？"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "calm",
+								"text": "会。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "两人看着太阳一点点沉下去。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sincere",
+								"text": "打完仗，陪我飞一趟吧。一个人我不敢落地。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "好。不过我恐高。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "smirk",
+								"text": "那你抱紧一点，别抓马毛。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__pegasus_a",
+						"title": "敢说不的斥候",
+						"trigger": "support_a",
+						"location": "营地 · 马厩",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"pegasus"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 11,
+							"requires_scene": "support_hero__pegasus_b"
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "团长，我有话要说。说完你可以罚我。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "说。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "我以前觉得，听你的就行了。你说打谁，我就打谁。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "calm",
+								"text": "现在不这么想了。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "determined",
+								"text": "哪天你的命令要拿无辜的人去换胜利，我不飞。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "calm",
+								"text": "好。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "……就「好」？不生气？"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "我自己未必每次都看得清。需要有人从高处喊我一声。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sincere",
+								"text": "那我喊得很大声。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "这一点我从没怀疑过。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "flustered",
+								"text": "喂！"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "gentle",
+								"text": "说好了。你喊我，我一定到；我喊你，你得停下来听。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "hero",
+				"target": "priest",
+				"initial": 0,
+				"chapter_id": "support_hero__priest",
+				"chapter_title": "支援对话 · [主角] × [随军司祭]",
+				"stage_name": "棋局与忠告",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"hero": {
+						"name": "[主角]",
+						"title": "见习骑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/hero.png",
+						"expression_sheet": "res://assets/characters/expressions/hero.webp",
+						"color": "#66DBD8"
+					},
+					"priest": {
+						"name": "[随军司祭]",
+						"title": "学院随军司祭",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/priest.png",
+						"expression_sheet": "res://assets/characters/expressions/priest.webp",
+						"color": "#9CC8B8"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_hero__priest_c",
+						"title": "药茶",
+						"trigger": "support_c",
+						"location": "医疗帐",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"priest"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 2,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "大人请坐。伸手。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "我没受伤。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "失眠不见血，也是伤。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "一碗颜色可疑的药茶推到面前。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "hesitant",
+								"text": "……很苦。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "苦就对了。苦得让人暂时想不起别的事。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "先生常喝？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "melancholy",
+								"text": "喝了许多年。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "也是睡不好？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "老朽这把年纪，觉本就少。大人不一样。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "neutral",
+								"text": "喝完躺下。天塌下来，老朽叫您。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__priest_b",
+						"title": "两害",
+						"trigger": "support_b",
+						"location": "营帐 · 棋盘前",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"priest"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 9,
+							"max_chapter": 12,
+							"requires_scene": "support_hero__priest_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "一盘棋下到中局，[主角]捏着一枚棋子迟迟不落。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "serious",
+								"text": "不管走哪步，都要丢子。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "那就丢。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "melancholy",
+								"text": "棋子可以。人呢？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "serious",
+								"text": "大人想问的是，怎样选才能问心无愧。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "有这种选法吗？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "melancholy",
+								"text": "老朽年轻时认为有，而且认定自己找到了。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "serious",
+								"text": "一个人确信自己毫无愧疚的时候，什么事都做得出来。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "surprised",
+								"text": "……"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "所以睡不着不是坏事。哪天您睡得太香了，老朽才要担心。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "smirk",
+								"text": "先生刚才还给我灌安神茶。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "smirk",
+								"text": "医者和说教的，老朽是两份差事。"
+							}
+						]
+					},
+					{
+						"id": "support_hero__priest_a",
+						"title": "旧账之后",
+						"trigger": "support_a",
+						"location": "营地 · 晨祷处",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"hero",
+								"priest"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 14,
+							"max_chapter": 15,
+							"requires_scene": "support_hero__priest_b"
+						},
+						"lines": [
+							{
+								"speaker": "priest",
+								"emotion": "calm",
+								"text": "大人，老朽有一事相托。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "老人递来一卷纸，系得很紧。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "neutral",
+								"text": "这是什么？"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "serious",
+								"text": "二十年前经老朽手的城镇和名字。能记起来的，都在上面。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "melancholy",
+								"text": "若老朽回不来，请交给还活着的人。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "serious",
+								"text": "我不收。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "surprised",
+								"text": "大人？"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "calm",
+								"text": "仗打完，您自己去送。一家一家地走。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "sad",
+								"text": "他们会朝老朽扔石头。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "sincere",
+								"text": "也许会。我陪您去，您挨着，我不挡。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "老人握着纸卷，很久没有说话。"
+							},
+							{
+								"speaker": "priest",
+								"emotion": "gentle",
+								"text": "……这可比一死难多了。"
+							},
+							{
+								"speaker": "hero",
+								"emotion": "gentle",
+								"text": "所以才要您活着办。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "mercenary",
+				"target": "pegasus",
+				"initial": 0,
+				"chapter_id": "support_merc__pegasus",
+				"chapter_title": "支援对话 · [佣兵弓手] × [天马斥候]",
+				"stage_name": "佣兵课堂",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"mercenary": {
+						"name": "[佣兵弓手]",
+						"title": "自由佣兵",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/mercenary.png",
+						"expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+						"color": "#C98F5B"
+					},
+					"pegasus": {
+						"name": "[天马斥候]",
+						"title": "边境天马骑士",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/pegasus.png",
+						"expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+						"color": "#7AC7FF"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_merc__pegasus_c",
+						"title": "欠条",
+						"trigger": "support_c",
+						"location": "营地 · 补给摊",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"mercenary",
+								"pegasus"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 3,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "三支箭，两个铜板。承惠。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "是你自己射出去救我的！"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "对啊，救你另算。箭是成本价。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "你这人眼里只有钱吗？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "眼里还有风向。今天逆风，你俯冲慢了半拍，记得吗？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "……你看见了？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "不看见，你现在就是个刺猬。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "谢、谢谢。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "谢字不收。铜板收。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "flustered",
+								"text": "先赊着！"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "行。写欠条，按手印，利息按天算。"
+							}
+						]
+					},
+					{
+						"id": "support_merc__pegasus_b",
+						"title": "弓手的眼睛",
+						"trigger": "support_b",
+						"location": "靶场 · 午后",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"mercenary",
+								"pegasus"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 7,
+							"max_chapter": 15,
+							"requires_scene": "support_merc__pegasus_c"
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "教我。弓箭手到底怎么瞄飞行单位的？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "哟，打听怎么打自己？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "determined",
+								"text": "知道了才躲得开。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "有长进。学费三个铜板。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "铜板拍在箭筒上。佣兵看了一眼，没有收。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "弓手瞄的不是你现在的位置，是你下一口气要去的地方。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "那我怎么办？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "别飞得那么诚实。想往左，先让肩膀往右。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "可那样多绕一段，下面的人可能就撑不住了。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "serious",
+								"text": "你摔下来，下面的人就永远等不到了。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她沉默了一会儿。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "……你以前见过有人这样摔下来？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "melancholy",
+								"text": "见过。跟你差不多大，嗓门也差不多大。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "行了，下课。铜板拿走，看着碍眼。"
+							}
+						]
+					},
+					{
+						"id": "support_merc__pegasus_a",
+						"title": "还清了",
+						"trigger": "support_a",
+						"location": "营火旁 · 夜",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"mercenary",
+								"pegasus"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 15,
+							"requires_scene": "support_merc__pegasus_b"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[天马斥候]把一个沉甸甸的布袋扔到佣兵膝上。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "confident",
+								"text": "箭钱、利息、学费，全在里面。两清！"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "……你还真一笔一笔攒了。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "confident",
+								"text": "我记得比你清楚。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "两清啊。那以后你掉下来，可没人顺手捞了。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "哎？等等，还能这样？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "干我们这行，账清人散。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她一把将布袋抢了回来，数出一枚铜板，又扔回给他。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "determined",
+								"text": "那我欠你一枚。永远欠着。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "……"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "小丫头，从哪学的这种耍赖手法。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "smirk",
+								"text": "一个很抠门的老师。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "gentle",
+								"text": "啧。行吧，这枚我收着。想还的时候，得活着来还。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "pegasus",
+				"target": "elf_companion",
+				"initial": 0,
+				"chapter_id": "support_pegasus__elf",
+				"chapter_title": "支援对话 · [天马斥候] × [精灵同伴]",
+				"stage_name": "从敌视到护卫",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"pegasus": {
+						"name": "[天马斥候]",
+						"title": "边境天马骑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/pegasus.png",
+						"expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+						"color": "#7AC7FF"
+					},
+					"elf_companion": {
+						"name": "[精灵同伴]",
+						"title": "神秘的银发精灵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/elf_companion.png",
+						"expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+						"color": "#7EE8B8"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_pegasus__elf_c",
+						"title": "马厩里的不速之客",
+						"trigger": "support_c",
+						"location": "营地 · 马厩",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"pegasus",
+								"elf_companion"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 4,
+							"max_chapter": 7,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[天马斥候]提着草料走进马厩，看见自己的天马正把脑袋往[精灵同伴]怀里拱。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "你对它做了什么？！"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "站着。是它自己过来的。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "它从来不让生人碰。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "那你该问它，不是问我。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "天马打了个响鼻，又蹭了蹭精灵的袖口。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "flustered",
+								"text": "喂！叛徒，草料在我这儿！"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "它右前蹄里嵌了块碎石。走路时偏了半拍。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "……哪只？"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她蹲下翻起马蹄，果然抠出一粒尖石子。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "别以为这样我就信你了。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "我不需要。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "……它爱吃苹果干。我是说，它让我告诉你的。"
+							}
+						]
+					},
+					{
+						"id": "support_pegasus__elf_b",
+						"title": "羽毛与针线",
+						"trigger": "support_b",
+						"location": "营地 · 树荫下",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"pegasus",
+								"elf_companion"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 8,
+							"max_chapter": 13,
+							"requires_scene": "support_pegasus__elf_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "[天马斥候]跟一件扯破的斗篷搏斗了半天，手指上扎了好几个眼。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "你在缝衣服，还是在行刑？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "不许笑！"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "没笑。给我。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "你会这个？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "逃亡的人，衣服破了没处换。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "针线在她手里走得又快又密。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "这斗篷是我娘缝的。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "……那我不该乱动。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sincere",
+								"text": "不，你缝。总比烂在我手里强。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "过了一会儿，精灵在补丁边上多绣了一小片羽毛。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "这是什么？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "族里给远行者的记号。意思是「回得来」。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sincere",
+								"text": "……教我。下次我给你绣一个。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "smirk",
+								"text": "先学会不扎自己。"
+							}
+						]
+					},
+					{
+						"id": "support_pegasus__elf_a",
+						"title": "低空练习",
+						"trigger": "support_a",
+						"location": "高坡 · 黄昏",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"pegasus",
+								"elf_companion"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 13,
+							"requires_scene": "support_pegasus__elf_b"
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "confident",
+								"text": "上来！我保证这次飞稳。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "hesitant",
+								"text": "你上次也这么说。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "flustered",
+								"text": "上次是风的问题！"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "天马腾空而起。精灵一开始死死抓着鞍带，过了很久才松开一只手。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "……原来灰潮从上面看，是有边的。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "calm",
+								"text": "嗯。边这一头，全是还活着的地方。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "我很久没从高处看过什么了。笼子没有高处。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sad",
+								"text": "以后想看就说，我随叫随到。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "你不是统帅的斥候吗。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "determined",
+								"text": "也是你的。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "风很大，精灵的回答几乎被吹散。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "我有过族人，没有过朋友。不知道该怎么做。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sincere",
+								"text": "简单。明天一起吃早饭，后天也是，一直这样就行。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "……一直啊。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "怎么了？"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "没什么。明天早饭，帮我留个位置。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "pegasus",
+				"target": "young_crusader",
+				"initial": 0,
+				"chapter_id": "support_pegasus__young_paladin",
+				"chapter_title": "支援对话 · [天马斥候] × [年轻圣裁骑士]",
+				"stage_name": "信过同一本书",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"pegasus": {
+						"name": "[天马斥候]",
+						"title": "边境天马骑士",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/pegasus.png",
+						"expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+						"color": "#7AC7FF"
+					},
+					"young_crusader": {
+						"name": "[年轻圣裁骑士]",
+						"title": "圣裁军官",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/young_crusader.png",
+						"expression_sheet": "res://assets/characters/expressions/young_crusader.webp",
+						"color": "#F5E2A8"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_pegasus__young_paladin_c",
+						"title": "别跟着我",
+						"trigger": "support_c",
+						"location": "营地 · 马厩",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"pegasus",
+								"young_crusader"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 12,
+							"max_chapter": 13,
+							"requires_scene": null,
+							"requires": {
+								"route": "B"
+							}
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "你站那儿干嘛？"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "neutral",
+								"text": "马料分派。我负责这一排。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "cold",
+								"text": "我的天马不吃你喂的东西。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "calm",
+								"text": "它已经吃了两天。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "叛徒！"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "天马嚼得很香，头也没抬。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "hesitant",
+								"text": "松风村的事，我欠一句话。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "cold",
+								"text": "欠着吧。我不收。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "neutral",
+								"text": "好。草料放在左边。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "……右边。它习惯右边。"
+							}
+						]
+					},
+					{
+						"id": "support_pegasus__young_paladin_b",
+						"title": "布道书",
+						"trigger": "support_b",
+						"location": "营火旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"pegasus",
+								"young_crusader"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 13,
+							"max_chapter": 15,
+							"requires_scene": "support_pegasus__young_paladin_c",
+							"requires": {
+								"route": "B"
+							}
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "年轻骑士手里摊着一本翻旧的《新世典》，离火很近。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "要烧？"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "melancholy",
+								"text": "想了很多次。下不了手。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "angry",
+								"text": "那上面全是骗人的！"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "calm",
+								"text": "第三章说，应当分面包给饥饿的人。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "……那句倒没错。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "serious",
+								"text": "我分不清哪些是他们塞进去的，哪些是本来就好的。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "calm",
+								"text": "我小时候也信。信到看见精灵就想躲。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "surprised",
+								"text": "你？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "neutral",
+								"text": "后来我就不看书了，看人。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "gentle",
+								"text": "看人。……比背经难。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "smirk",
+								"text": "难多了。先从看我的马开始，它饿了。"
+							}
+						]
+					},
+					{
+						"id": "support_pegasus__young_paladin_a",
+						"title": "并肩",
+						"trigger": "support_a",
+						"location": "营地 · 哨位",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"pegasus",
+								"young_crusader"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 14,
+							"max_chapter": 15,
+							"requires_scene": "support_pegasus__young_paladin_b",
+							"requires": {
+								"route": "B"
+							}
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "neutral",
+								"text": "喂。今天那一枪挡得不错。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "surprised",
+								"text": "这是在夸我？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "flustered",
+								"text": "只夸那一枪。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "calm",
+								"text": "在圣城，没人这样跟我说话。说的都是「愿神嘉许你」。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "neutral",
+								"text": "那听着挺没劲。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "gentle",
+								"text": "现在想想，确实。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "你还恨你自己吗？"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "melancholy",
+								"text": "有时候。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "calm",
+								"text": "我也是。恨着也能放哨。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她把半块干饼掰给他。"
+							},
+							{
+								"speaker": "young_crusader",
+								"emotion": "sincere",
+								"text": "下一班我来。你睡吧。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sincere",
+								"text": "嗯。信你一回。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "veteran_shieldbearer",
+				"target": "pegasus",
+				"initial": 0,
+				"chapter_id": "support_shield_veteran__pegasus",
+				"chapter_title": "支援对话 · [老将盾卫] × [天马斥候]",
+				"stage_name": "老兵的灶台",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"veteran_shieldbearer": {
+						"name": "[老将盾卫]",
+						"title": "边防巨盾老兵",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/veteran_shieldbearer.png",
+						"expression_sheet": "res://assets/characters/expressions/veteran_shieldbearer.webp",
+						"color": "#D9A05B"
+					},
+					"pegasus": {
+						"name": "[天马斥候]",
+						"title": "边境天马骑士",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/pegasus.png",
+						"expression_sheet": "res://assets/characters/expressions/pegasus.webp",
+						"color": "#7AC7FF"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_shield_veteran__pegasus_c",
+						"title": "挑食",
+						"trigger": "support_c",
+						"location": "营地 · 灶台",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"veteran_shieldbearer",
+								"pegasus"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 3,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "confident",
+								"text": "丫头，吃！豆子炖萝卜，管饱！"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "我把萝卜给天马吃行吗？"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "马不挑，你挑？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "flustered",
+								"text": "我家从来不这么煮萝卜。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "surprised",
+								"text": "那怎么煮？"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "neutral",
+								"text": "我娘会先用……算了。没什么。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "老兵看了看她，没有追问，拿勺把萝卜一块块捞回自己碗里。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "gentle",
+								"text": "行，今天老子替你扛萝卜。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "盾卫连这个也扛？"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "confident",
+								"text": "扛盾三十年，不差这几块。"
+							}
+						]
+					},
+					{
+						"id": "support_shield_veteran__pegasus_b",
+						"title": "家里的做法",
+						"trigger": "support_b",
+						"location": "营地 · 灶台",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"veteran_shieldbearer",
+								"pegasus"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 7,
+							"max_chapter": 15,
+							"requires_scene": "support_shield_veteran__pegasus_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "老兵系着一条过小的围裙，把锅铲塞到她手里。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "你娘那个萝卜，今天你来煮。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "hesitant",
+								"text": "我只看过，没做过。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "confident",
+								"text": "错了算老子的。反正没人敢当面说难吃。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "油下锅，她手忙脚乱，老兵在一旁稳稳扶着锅沿。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "surprised",
+								"text": "然后放一点蜂蜜。对，是蜂蜜。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "菜里放蜜？怪。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "尝了一口，她握着勺子半天没动。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sad",
+								"text": "……就是这个味道。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "gentle",
+								"text": "哭吧，烟大，没人看得出来。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sad",
+								"text": "我怕哪天我忘了。忘了味道，忘了他们的脸。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "calm",
+								"text": "所以多做几回。吃的人多了，记着的人也就多了。"
+							}
+						]
+					},
+					{
+						"id": "support_shield_veteran__pegasus_a",
+						"title": "盾后面",
+						"trigger": "support_a",
+						"location": "营地 · 修盾架旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"veteran_shieldbearer",
+								"pegasus"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 15,
+							"requires_scene": "support_shield_veteran__pegasus_b"
+						},
+						"lines": [
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "盾上又多了道裂口。下午那支弩箭，本来是冲我来的。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "盾就是干这个的。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "serious",
+								"text": "您膝盖也是干这个的？走路都瘸了。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "surprised",
+								"text": "……眼睛挺尖。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "determined",
+								"text": "下回我从上面清弩手，您不许硬顶。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "confident",
+								"text": "小丫头还管起老子来了。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "sincere",
+								"text": "我已经没有家人可以管了。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "老兵敲铆钉的锤子停在半空。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "calm",
+								"text": "……老子三十年守边，没成过家。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "gentle",
+								"text": "行。你管吧。先说好，酒不能管。"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "smirk",
+								"text": "酒也管。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "angry",
+								"text": "反了天了！"
+							},
+							{
+								"speaker": "pegasus",
+								"emotion": "gentle",
+								"text": "一天一碗。我给您煮下酒菜。"
+							},
+							{
+								"speaker": "veteran_shieldbearer",
+								"emotion": "neutral",
+								"text": "……放蜜的那个？"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "thief",
+				"target": "elf_companion",
+				"initial": 0,
+				"chapter_id": "support_thief__elf",
+				"chapter_title": "支援对话 · [黑市窃贼] × [精灵同伴]",
+				"stage_name": "锁与疤",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"thief": {
+						"name": "[黑市窃贼]",
+						"title": "黑市盗贼",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/thief.png",
+						"expression_sheet": "res://assets/characters/expressions/thief.webp",
+						"color": "#C48F65"
+					},
+					"elf_companion": {
+						"name": "[精灵同伴]",
+						"title": "神秘的银发精灵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/elf_companion.png",
+						"expression_sheet": "res://assets/characters/expressions/elf_companion.webp",
+						"color": "#7EE8B8"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_thief__elf_c",
+						"title": "手别伸过来",
+						"trigger": "support_c",
+						"location": "营地 · 帐篷间",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"thief",
+								"elf_companion"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 6,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "再靠近一步，我烧了你的手。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "surprised",
+								"text": "别别别，吃饭的家伙！"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "cold",
+								"text": "你盯着我额头看很久了。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "hesitant",
+								"text": "职业病，看见亮的就估价。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "angry",
+								"text": "多少钱？"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "窃贼的笑僵在脸上。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "serious",
+								"text": "说啊。神权国给得起价。你卖不卖？"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "serious",
+								"text": "……我被人当货卖过。不干这个。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "嘴上说的。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "neutral",
+								"text": "那你把水壶看好。刚才那个伙夫往这边瞄了三回。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "……"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "smirk",
+								"text": "看，我这种眼睛还是有用的。"
+							}
+						]
+					},
+					{
+						"id": "support_thief__elf_b",
+						"title": "开锁课",
+						"trigger": "support_b",
+						"location": "营火旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"thief",
+								"elf_companion"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 8,
+							"max_chapter": 12,
+							"requires_scene": "support_thief__elf_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "窃贼摆出一排生锈的锁，嘴里叼着一根细铁丝。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "镣铐上的锁，是哪一种？"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "surprised",
+								"text": "……最左边那个。便宜货。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "melancholy",
+								"text": "便宜货。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "hesitant",
+								"text": "我不是那个意思。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "calm",
+								"text": "教我。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "铁丝断了两根，第三根进去时，锁簧轻轻一响。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "confident",
+								"text": "成了！手挺稳啊。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "serious",
+								"text": "要是早点会，族里那几个孩子……"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "calm",
+								"text": "别往回算。往回算的账，没有算得平的。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "你倒会安慰人。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "neutral",
+								"text": "安慰免费，铁丝两个铜板。"
+							}
+						]
+					},
+					{
+						"id": "support_thief__elf_a",
+						"title": "一根细铁丝",
+						"trigger": "support_a",
+						"location": "营地 · 清晨",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"thief",
+								"elf_companion"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 13,
+							"requires_scene": "support_thief__elf_b"
+						},
+						"lines": [
+							{
+								"speaker": "thief",
+								"emotion": "neutral",
+								"text": "拿着。发簪。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "neutral",
+								"text": "我不戴首饰。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "smirk",
+								"text": "掰直了是开锁的。弯回去是发簪。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "surprised",
+								"text": "……你做的？"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "hesitant",
+								"text": "打得糙了点。银的，花的正经钱。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "smirk",
+								"text": "正经钱？"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "flustered",
+								"text": "大部分是！"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "她把发簪插进银发，对着水盆看了看。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "这样，以后没有人能把我关住了。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "sincere",
+								"text": "关住了也不怕。敲三下，我来。"
+							},
+							{
+								"speaker": "elf_companion",
+								"emotion": "gentle",
+								"text": "敲三下。记住了，可别睡死。"
+							}
+						]
+					}
+				]
+			},
+			{
+				"source": "thief",
+				"target": "mercenary",
+				"initial": 0,
+				"chapter_id": "support_thief__merc",
+				"chapter_title": "支援对话 · [黑市窃贼] × [佣兵弓手]",
+				"stage_name": "同行",
+				"speakers": {
+					"narrator": {
+						"name": "",
+						"title": "",
+						"side": "center",
+						"portrait": "",
+						"color": "#B8C4D4"
+					},
+					"thief": {
+						"name": "[黑市窃贼]",
+						"title": "黑市盗贼",
+						"side": "left",
+						"portrait": "res://assets/characters/busts/thief.png",
+						"expression_sheet": "res://assets/characters/expressions/thief.webp",
+						"color": "#C48F65"
+					},
+					"mercenary": {
+						"name": "[佣兵弓手]",
+						"title": "自由佣兵",
+						"side": "right",
+						"portrait": "res://assets/characters/busts/mercenary.png",
+						"expression_sheet": "res://assets/characters/expressions/mercenary.webp",
+						"color": "#C98F5B"
+					}
+				},
+				"scenes": [
+					{
+						"id": "support_thief__merc_c",
+						"title": "钱袋",
+						"trigger": "support_c",
+						"location": "营地 · 帐篷之间",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"thief",
+								"mercenary"
+							],
+							"rank": "C",
+							"required_points": 20,
+							"min_chapter": 6,
+							"max_chapter": 8,
+							"requires_scene": null
+						},
+						"lines": [
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "把我的钱袋放下。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "surprised",
+								"text": "哎呀，这是您的？我看它掉在地上。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "掉在我怀里的地上？"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "smirk",
+								"text": "手艺嘛，三天不练就生。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "钱袋抛了回来。佣兵掂了掂，脸色一变。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "angry",
+								"text": "分量不对。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "neutral",
+								"text": "服务费。帮您验了一下成色。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "那你摸摸你自己的靴子。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "surprised",
+								"text": "……我藏的银币呢？！"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "confident",
+								"text": "服务费。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "neutral",
+								"text": "老哥，我认栽。咱俩要不联手吧，专赢别人的。"
+							}
+						]
+					},
+					{
+						"id": "support_thief__merc_b",
+						"title": "第一口饭",
+						"trigger": "support_b",
+						"location": "营火旁",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"thief",
+								"mercenary"
+							],
+							"rank": "B",
+							"required_points": 50,
+							"min_chapter": 8,
+							"max_chapter": 15,
+							"requires_scene": "support_thief__merc_c"
+						},
+						"lines": [
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "窃贼往怀里塞了第三块干饼，被佣兵看个正着。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "营里又没断粮。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "hesitant",
+								"text": "习惯了。河谷那边，今天有不代表明天有。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "扣了你两年半工钱那位？"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "angry",
+								"text": "别提那老肥猪。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "neutral",
+								"text": "不过他第一天给过我一碗热饭。就为那一碗，我卖了三年命。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "melancholy",
+								"text": "便宜。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "smirk",
+								"text": "您贵？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "我？当年半块黑面包。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "两个人对着火堆笑了一会儿，笑得都不太好看。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "serious",
+								"text": "听着。下回谁给你一碗饭就要你卖命，先问工钱。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "neutral",
+								"text": "那这边呢？这边也给饭。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "这边的傻子雇主，把自己那份让给你了。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "surprised",
+								"text": "……"
+							}
+						]
+					},
+					{
+						"id": "support_thief__merc_a",
+						"title": "合伙买卖",
+						"trigger": "support_a",
+						"location": "碎月湾外 · 土坡",
+						"bgm": "bgm_story_bond",
+						"support": {
+							"pair": [
+								"thief",
+								"mercenary"
+							],
+							"rank": "A",
+							"required_points": 90,
+							"min_chapter": 9,
+							"max_chapter": 15,
+							"requires_scene": "support_thief__merc_b"
+						},
+						"lines": [
+							{
+								"speaker": "thief",
+								"emotion": "confident",
+								"text": "老哥，我想好了。打完仗开个铺子，专卖开锁器具。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "第一天就被抓。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "neutral",
+								"text": "那改卖锁。什么锁能撬，没人比我清楚。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "surprised",
+								"text": "这倒是个正经主意。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "hesitant",
+								"text": "就是缺个本钱。还缺个镇场子的。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "拐弯抹角半天，在这儿等着我呢。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "sincere",
+								"text": "账对半分。我不偷您的。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "neutral",
+								"text": "发誓。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "neutral",
+								"text": "我发誓，不偷超过一成。"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "smirk",
+								"text": "成。诚实得让人放心。"
+							},
+							{
+								"speaker": "narrator",
+								"emotion": "neutral",
+								"text": "佣兵从怀里摸出钱袋，抛过去，没有数。"
+							},
+							{
+								"speaker": "thief",
+								"emotion": "surprised",
+								"text": "您不点一点？"
+							},
+							{
+								"speaker": "mercenary",
+								"emotion": "calm",
+								"text": "合伙人之间，点什么点。……回头我自己会查靴子。"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

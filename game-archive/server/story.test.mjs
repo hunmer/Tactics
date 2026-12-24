@@ -6,6 +6,7 @@ import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test } from "node:test"
+import { convertSupports } from "../scripts/import-supports.mjs"
 import { campaignOpening } from "./story.mjs"
 import { createApp } from "./app.mjs"
 
@@ -50,6 +51,32 @@ const chaptersFixture = [
     scenes: [{ id: "ch03_pre_battle", title: "第一幕 · 归途", trigger: "pre_battle", lines: [] }],
   },
 ]
+
+test("关系图谱：角色映射、项目隔离、双向去重、修订锁和战役打包", async t => {
+  const { base, mapsRoot, resourcesRoot } = await startStudio(t)
+  const id = await createProject(base)
+  const api = "/api/v1/projects/" + id + "/supports"
+  const raw = JSON.parse(await readFile(new URL("../../story/supports/hero__elf.json", import.meta.url)))
+  const document = convertSupports([raw])
+  const edge = document.edges[0]
+  assert.equal(edge.target, "elf_companion")
+  assert.deepEqual(edge.scenes.map(s => s.support.required_points), [20, 50, 90])
+  assert.ok(edge.scenes.flatMap(s => s.lines).every(line => edge.speakers[line.speaker]))
+  assert.equal((await (await request(base, "GET", api)).json()).revision, 0)
+  document.nodes[0].group = "先锋"
+  const saved = await request(base, "PUT", api, { revision: 0, document })
+  assert.equal(saved.status, 200)
+  assert.equal((await request(base, "PUT", api, { revision: 0, document })).status, 409)
+  assert.deepEqual((await (await request(base, "GET", api)).json()).document, document)
+  assert.deepEqual(campaignOpening(mapsRoot, resourcesRoot, id).supports, document)
+  const other = await createProject(base)
+  assert.equal(campaignOpening(mapsRoot, resourcesRoot, other).supports, undefined)
+  document.edges.push({ source: edge.target, target: edge.source, initial: 0, scenes: [] })
+  assert.equal((await request(base, "PUT", api, { revision: 1, document })).status, 400)
+  document.edges.pop()
+  edge.scenes[1].support.required_points = 1
+  assert.equal((await request(base, "PUT", api, { revision: 1, document })).status, 400)
+})
 
 async function startStudio(t, launchStoryPreview, launchWorldMapPreview) {
   const directory = await mkdtemp(join(tmpdir(), "game-archive-story-"))

@@ -15,7 +15,7 @@
 // asset 仅在 asset-editor 视图保留、path 仅在 assets 视图保留、plugin 仅在 plugin
 // 视图保留；overview 为默认视图，序列化时省略 view 参数。
 
-export const ROUTE_VIEWS = ["overview", "maps", "assets", "story", "balance", "asset-editor", "plugin"]
+export const ROUTE_VIEWS = ["overview", "maps", "assets", "story", "supports", "balance", "asset-editor", "plugin"]
 export const DEFAULT_VIEW = "overview"
 
 // 历史视图别名：老深链/收藏夹里的 view 值 → 现行视图（关卡工作台已并入地图工作区）。

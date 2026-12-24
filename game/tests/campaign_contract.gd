@@ -62,6 +62,7 @@ func _run() -> void:
 	_test_prepare()
 	_test_deploy_full_roster_error()
 	_test_difficulty_formation()
+	_test_supports()
 	_test_settle_win_first()
 	_test_settle_win_repeat_and_idempotent()
 	_test_settle_win_level_ups()
@@ -767,6 +768,63 @@ func _test_deploy_full_roster_error() -> void:
 # ============================================================
 # 胜利结算
 # ============================================================
+
+func _test_supports() -> void:
+	const Graph := preload("res://scripts/campaign/support_graph.gd")
+	var graph := Graph.read({})
+	_expect(not graph.get("edges", []).is_empty(), "读取项目支援图谱")
+	var pair := [{"characterId": "hero"}, {"characterId": "best_friend"}]
+	var legacy := [{"name": "主角", "supportGains": {"主角挚友": 20}}, {"name": "主角挚友"}]
+	var legacy_progress := Graph.settle(graph, {}, legacy)
+	_expect(Graph.available(graph, legacy_progress, 2, legacy).size() == 1, "旧地图姓名识别")
+	var conditional := {"points": {"best_friend:imperial_friend": 20}}
+	var friends := [pair[1], {"characterId": "imperial_friend"}]
+	_expect(Graph.available(graph, conditional, 12, friends).is_empty(), "未放行车队不解锁")
+	_expect(Graph.available(graph, conditional, 12, friends, ["allow_convoy"]).size() == 1, "放行车队解锁")
+	_expect(Graph.available(graph, conditional, 12, [pair[1]], ["allow_convoy"]).is_empty(), "离队不解锁")
+	var session := _begin("supports")
+	session.create_profile("支援队")
+	session._state.roster[0].characterId = "hero"
+	session._state.roster[1].characterId = "best_friend"
+	var prepared: Dictionary = session.prepare_battle(L0)
+	var units: Array = prepared.chapter.playerUnits
+	var actor: Dictionary = units[0]
+	var ally: Dictionary = units[1]
+	actor.characterId = "hero"
+	ally.characterId = "best_friend"
+	actor.position = Vector2i.ZERO
+	ally.position = Vector2i.RIGHT
+	ally.hp = 1
+	ResolverScript.resolve_skill(actor, [ally], &"heal")
+	_expect(actor.get("supportGains", {}).get("best_friend") == 5, "成功治疗友军加 5")
+	Graph.fight(ally, [actor, ally, {position = Vector2i.ONE, faction = &"enemy", characterId = "pegasus"}])
+	_expect(ally.supportGains == {"hero": 2}, "相邻攻击只计友军")
+	actor.position = Vector2i(2, 1)
+	Graph.fight(ally, [actor])
+	_expect(ally.supportGains.hero == 2, "斜角不计入")
+	actor.supportGains = {"best_friend": 18}
+	var first: Dictionary = session.settle_battle(prepared.token, "win", prepared.chapter)
+	_expect(first.ok, "支援结算")
+	session.settle_battle(prepared.token, "win", prepared.chapter)
+	var fresh := _mk_session()
+	_expect(fresh.load_profile(session.get_profile().id).ok, "支援读档")
+	var progress: Dictionary = fresh.get_profile().supports
+	_expect(progress.points.get("best_friend:hero") == 20, "双向合并、重复结算幂等")
+	_expect(Graph.available(graph, progress, 1, pair).is_empty(), "未到开放章")
+	var available := fresh.available_supports()
+	_expect(available.size() == 1 and available[0].lines.size() > 0, "第 2 章解锁 C 会话")
+	if available.is_empty():
+		return
+	var id: String = available[0].id
+	_expect(fresh.finish_support(id) and not fresh.finish_support(id), "只能读完一次")
+	var reload := _mk_session()
+	_expect(reload.load_profile(session.get_profile().id).ok and reload.available_supports().is_empty(), "已读状态持久化")
+	progress.points["best_friend:hero"] = 90
+	_expect(Graph.available(graph, progress, 9, pair).size() == 1, "未读 C 时锁定 B/A")
+	progress.seen = [id]
+	var next := Graph.available(graph, progress, 9, pair)
+	_expect(next.size() == 1 and next[0].id.ends_with("_b"), "依次解锁 B")
+
 
 func _test_settle_win_first() -> void:
 	var session := _begin("win_first")

@@ -54,6 +54,22 @@ func _run() -> void:
 	town.poll_movement(10.0)
 	_check(town._waits == before and not town.step(Vector2i.DOWN), "对话暂停移动")
 	modal._advance.pressed.emit()
+	session._state.roster = [{"characterId": "hero"}, {"characterId": "best_friend"}]
+	session._state.completed_levels = ["ch01"]
+	session._state.supports = {"points": {"best_friend:hero": 20}}
+	town.interact()
+	modal = main._modal_layer.get_child(0)
+	_check(modal.model.choices.any(func(c): return c.id == "supports"), "达标后显示支援会话")
+	modal.close("supports")
+	main._modal_layer.get_child(0).close("play")
+	modal = main._modal_layer.get_child(0)
+	_check(modal.model.advance_text == "继续" and not modal.model.text.is_empty(), "支援会话首句")
+	modal._advance.pressed.emit()
+	main._modal_layer.get_child(0).close("cancel")
+	_check(not main.modal_open() and session.available_supports().size() == 1, "中途退出不标已读")
+	session._state.roster = []
+	session._state.completed_levels = []
+	session._state.supports = {}
 	var trader: Dictionary = town.chapter.npcUnits[1]
 	var messenger: Dictionary = town.chapter.npcUnits[2]
 	town.grid.building_cells["5,2"] = "tent"
@@ -94,5 +110,6 @@ func _run() -> void:
 	if main.modal_open():
 		main._modal_layer.get_child(0).close("cancel")
 	main.queue_free()
-	await process_frame
+	# 等待音频线程释放最后一次交谈和移动的播放实例。
+	await create_timer(0.25).timeout
 	quit(1 if failed else 0)

@@ -1,3 +1,4 @@
+import { validateSupports } from "./supports.mjs"
 import { validWorldPoints } from "../shared/worldMap.mjs"
 import { isDeepStrictEqual } from "node:util"
 import { createHash } from "node:crypto"
@@ -135,7 +136,15 @@ function resolveStorySteps(mapsRoot, resourcesRoot, projectId, steps, assetsRoot
 export function campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot = join(mapsRoot, "..", "assets")) {
   const flows = readStoryEnvelope(storyPath(mapsRoot, projectId))?.document?.flows ?? []
   const story = packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flows)
-  if (story.error || !resourcesRoot) return story
+  if (story.error) return story
+  const supports = readStoryEnvelope(join(mapsRoot, projectId, "supports.json"))?.document
+  if (supports) {
+    const error = validateSupports(supports)
+    if (error) return { error }
+    story.supports = supports
+    story.fingerprint = createHash("sha256").update(story.fingerprint).update(JSON.stringify(supports)).digest("hex")
+  }
+  if (!resourcesRoot) return story
   const dir = join(resourcesRoot, projectId, "world_map")
   if (!existsSync(join(dir, "map.png"))) return story
   const path = join(dir, "points.json")
@@ -244,6 +253,29 @@ export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, 
     const { chapters, derivedEdges, fingerprint } = loadSource(sourceRoot)
     return { root: sourceRoot, chapters, derivedEdges, fingerprint }
   }
+
+  const supportsRoute = "/api/v1/projects/:projectId/supports"
+  app.get(supportsRoute, (request, response) => {
+    const { projectId } = request.params
+    if (!requireProject(request, response) || !authorize.preview(request, response, projectId)) return
+    response.json(readStoryEnvelope(join(mapsRoot, projectId, "supports.json"))
+      ?? { revision: 0, document: { nodes: [], edges: [] } })
+  })
+
+  app.put(supportsRoute, parseStoryBody, (request, response) => {
+    const { projectId } = request.params
+    if (!requireProject(request, response) || !authorize.write(request, response, projectId)) return
+    const { revision, document } = request.body ?? {}
+    const error = validateSupports(document)
+    if (error) return response.status(400).json({ error })
+    const path = join(mapsRoot, projectId, "supports.json")
+    if (revision !== (readStoryEnvelope(path)?.revision ?? 0))
+      return response.status(409).json({ error: "关系图谱已更新，请刷新后重新编辑" })
+    const next = { revision: revision + 1, document }
+    saveStoryEnvelope(path, next)
+    live?.rebuild(projectId)
+    response.json(next)
+  })
 
   app.get("/api/v1/projects/:projectId/story", (request, response) => {
     if (!requireProject(request, response)) return

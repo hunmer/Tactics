@@ -2,8 +2,11 @@ extends "res://ui/srpg/views/srpg_dialogue_view.gd"
 
 signal chosen(choice: String)
 
+var _reading := false
 
-func present(title: String, speaker: String, text: String, trade_label: String, options := []) -> void:
+
+func present(title: String, speaker: String, text: String, trade_label: String, options := [], reading := false) -> void:
+	_reading = reading
 	name = "TownDialogue"
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var choices := []
@@ -13,7 +16,7 @@ func present(title: String, speaker: String, text: String, trade_label: String, 
 	set_model({
 		"chapter_title": title, "speaker": speaker, "text": text,
 		"show_back": false, "show_skip": false, "choices": choices,
-		"can_advance": true, "advance_text": "告辞", "advance_on_text_click": true,
+		"can_advance": true, "advance_text": "继续" if reading else "告辞", "advance_on_text_click": true,
 	})
 	action_requested.connect(_on_dialogue_action)
 	_first_focusable(self).grab_focus()
@@ -23,13 +26,13 @@ func _on_dialogue_action(action: String, payload: Dictionary) -> void:
 	if action == "dialogue.choice":
 		close(payload.choice_id)
 	elif action == "dialogue.advance":
-		close("cancel")
+		close("advance" if _reading else "cancel")
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E):
 		get_viewport().set_input_as_handled()
-		close("cancel")
+		close("advance" if _reading and not event.is_action_pressed("ui_cancel") else "cancel")
 
 
 func close(choice: String) -> void:

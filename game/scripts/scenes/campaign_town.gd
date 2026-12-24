@@ -607,11 +607,16 @@ func _talk(npc: Dictionary) -> void:
 	var options := []
 	if not context.is_empty():
 		options = Sidequests.options(asset_id, context.records, context.chapter)
+	var supports: Array = [] if studio_preview else get_node("/root/CampaignSession").available_supports()
+	if not supports.is_empty():
+		options.append({"id": "supports", "label": "支援会话（%d）" % supports.size()})
 	var dialog = _conversation(npc.name, text, trade_label, options)
 	var choice: String = await dialog.chosen
 	_greeting.stop()
 	if choice == "shop" and studio_preview:
 		await _conversation("营地商店", Residents.preview_stock()).chosen
+	elif choice == "supports":
+		await _support_dialogue(supports)
 	elif choice == "journal":
 		await _conversation("委托簿", Sidequests.journal(context.records)).chosen
 	elif choice in Sidequests.QUESTS or choice == "supply":
@@ -620,6 +625,27 @@ func _talk(npc: Dictionary) -> void:
 	_talking = false
 	if choice == "shop" and not studio_preview:
 		facility_requested.emit("shop")
+
+
+func _support_dialogue(supports: Array) -> void:
+	var index := 0
+	while true:
+		var scene: Dictionary = supports[index]
+		var choices := [{"id": "play", "label": "开始会话"}]
+		if supports.size() > 1:
+			choices.append({"id": "next", "label": "下一组"})
+		var choice: String = await _conversation("支援会话", scene.label, "", choices).chosen
+		if choice == "next":
+			index = (index + 1) % supports.size()
+			continue
+		if choice != "play":
+			return
+		for line: Dictionary in scene.lines:
+			if await _conversation(scene.names[line.speaker], line.text, "", [], true).chosen != "advance":
+				return
+		if not get_node("/root/CampaignSession").finish_support(scene.id):
+			await _conversation("支援会话", "进度保存失败，请重试。").chosen
+		return
 
 
 func _refresh_markers() -> void:
@@ -654,7 +680,7 @@ func _quest_dialogue(speaker: String, asset_id: String, id: String, context: Dic
 		await _conversation(speaker, text).chosen
 
 
-func _conversation(speaker: String, text: String, trade_label := "", options := []):
+func _conversation(speaker: String, text: String, trade_label := "", options := [], reading := false):
 	var dialog := preload("res://scripts/scenes/town_dialogue.gd").new()
 	if dialogue_mount.is_valid():
 		dialogue_mount.call(dialog)
@@ -663,7 +689,7 @@ func _conversation(speaker: String, text: String, trade_label := "", options := 
 		add_child(layer)
 		layer.add_child(dialog)
 		dialog.chosen.connect(func(_choice): layer.queue_free())
-	dialog.present(chapter.name, speaker, text, trade_label, options)
+	dialog.present(chapter.name, speaker, text, trade_label, options, reading)
 	return dialog
 
 

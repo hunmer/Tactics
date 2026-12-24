@@ -3,7 +3,7 @@
 营地日常事件对话，按角色两两之间的好感分 C → B → A 三级解锁。共 24 组、72 段、898 条台词。
 角色设定依据 [04_characters.md](../04_characters.md)，时间线依据 [05_story_branches.md](../05_story_branches.md) 与 [captions/](../captions/)。
 
-> 游戏目前**还没有支援／好感系统**，本目录只是剧本数据，尚不会在游戏里出现。
+> 本目录是导入源。Studio「关系图谱」编辑项目目录的 `supports.json`，随实时战役和正式版本发布。仓库根目录运行 `node game-archive/scripts/import-supports.mjs` 可首次生成内置项目图谱。已有文件默认拒绝覆盖，`--replace` 会丢弃图谱手工修改。
 
 ## 目录
 
@@ -54,8 +54,8 @@
 | B | 50 | 看过 C |
 | A | 90 | 看过 B |
 
-好感来源建议：同场出击 +2；回合结束时相邻 +1（单场上限 5）；治疗对方 +2（单场上限 4）。
-任一方阵亡、离队后，该组合未看的对话永久关闭。
+有效治疗或增益每名友军 +5。主动普攻或伤害技能每次为正交相邻的存活友军各 +2。仅胜利结算入档。
+双方在队、章节及分支符合时，与营地居民交谈可选择「支援会话」。按 E 继续，Esc 中断，读完才记为已读。
 
 ## 章节范围的理由（防剧透）
 
@@ -74,7 +74,6 @@
  "min_chapter": 8, "max_chapter": 11, "requires_scene": "support_hero__elf_c"}
 ```
 
-`trigger` 为 `support_c` / `support_b` / `support_a`。现有的 `StoryCaptions.trigger_is_valid` 不认识它们，
-接入引擎时需要扩展该校验并补契约测试。
+`trigger` 为 `support_c` / `support_b` / `support_a`。营地按支援条件单独调度，使用角色立绘文件名作为战场 ID，保留旧地图的姓名匹配。
 
 角色 id 统一为 `merc`、`shield_veteran`（captions 各章里混用了 `merc_archer`／`mercenary`、`veteran_shield`／`shield_vet`）。

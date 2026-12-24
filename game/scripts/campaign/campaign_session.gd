@@ -32,6 +32,7 @@ const ShopCatalogScript := preload("res://scripts/campaign/shop_catalog.gd")
 const CampaignDifficultyScript := preload("res://scripts/campaign/campaign_difficulty.gd")
 const AIDifficultyScript := preload("res://scripts/systems/ai_difficulty.gd")
 const EquipmentDataScript := preload("res://scripts/core/equipment.gd")
+const Supports := preload("res://scripts/campaign/support_graph.gd")
 const Sidequests := preload("res://scripts/campaign/town_sidequests.gd")
 const StoryProgressScript := preload("res://scripts/story/story_progress.gd")
 const StudioLocalSyncScript := preload("res://scripts/studio/studio_local_sync.gd")
@@ -272,6 +273,7 @@ func get_profile() -> Dictionary:
 		"inventory": _state.inventory.duplicate(true),
 		"completed_levels": _state.completed_levels.duplicate(true),
 		"sidequests": _state.get("sidequests", {}).duplicate(true),
+		"supports": _state.get("supports", {}).duplicate(true),
 		"tracked_quest": Sidequests.tracked_id(_state),
 		"saved_at": float(_state.saved_at),
 		"last_opened_level": str(_state.get("last_opened_level", "")),
@@ -687,6 +689,27 @@ func save_current() -> Dictionary:
 
 
 ## 营地沿用商店的首通进度。首关出征前为第 1 章。
+func available_supports() -> Array:
+	if _state.is_empty() or not _attempt.is_empty():
+		return []
+	return Supports.available(Supports.read(_studio_source), _state.get("supports", {}),
+		_state.completed_levels.size() + 1, _state.roster, story_choices("ch10") + story_choices("ch11"))
+
+
+func finish_support(id: String) -> bool:
+	if not available_supports().any(func(scene): return scene.id == id):
+		return false
+	var staged := _state.duplicate(true)
+	var progress: Dictionary = staged.get_or_add("supports", {})
+	progress.get_or_add("seen", []).append(id)
+	staged.saved_at = Time.get_unix_time_from_system()
+	if not _persist(staged).ok:
+		return false
+	_state = staged
+	_emit_changed("support")
+	return true
+
+
 func town_quest_context() -> Dictionary:
 	if _state.is_empty():
 		return {}
@@ -1502,6 +1525,7 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 		"roster": roster_final,
 		"inventory": inventory_new,
 		"completed_levels": completed_new,
+		"supports": Supports.settle(Supports.read(_studio_source), _state.get("supports", {}), units),
 		"carry_templates": templates_final,
 		"saved_at": Time.get_unix_time_from_system(),
 	}, true)

@@ -42,6 +42,8 @@ export function buildWorkspaceBreadcrumbs(
       return [home, { label: "素材" }]
     case "balance":
       return [home, { label: "数值表" }]
+    case "supports":
+      return [home, { label: "关系图谱" }]
     case "story":
       return [home, { label: "故事分支" }]
     default:

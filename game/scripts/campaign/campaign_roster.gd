@@ -386,6 +386,7 @@ static func _absorb_final(unit: Dictionary, final_unit: Dictionary) -> void:
 ## Hub 归一化（对传入单位原地生效，调用方负责传副本）：
 ## 满 HP/MP（容量=base+装备）、复活、清行动标记/增益/技能冷却。
 static func _normalize_hub_unit(unit: Dictionary) -> void:
+	unit.erase("supportGains")
 	var stats: Dictionary = unit.get("stats", {})
 	unit["hp"] = EquipmentDataScript.capacity_hp(unit) if int(stats.get("hp", 0)) > 0 else int(unit.get("hp", 1))
 	unit["mp"] = EquipmentDataScript.capacity_mp(unit) if int(stats.get("mp", 0)) > 0 else int(unit.get("mp", 0))

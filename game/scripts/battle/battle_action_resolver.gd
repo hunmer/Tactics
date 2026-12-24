@@ -102,6 +102,7 @@ static func resolve_attack(
 			amount += _strike_exp(player, foe, impact.hit, impact.died)
 		if pincer.died and attacker.faction == &"player":
 			amount += WeaponData.exp_for_kill(foe.level) - WeaponData.exp_for_hit(foe.level, player.level)
+	preload("res://scripts/campaign/support_graph.gd").fight(attacker, grid.units.values())
 	var exp := gain_exp(player, amount)
 	_settle_drop_loot(deaths, drop_ctx)
 	return { combat = result, deaths = deaths, exp = exp, exp_unit = player }
@@ -171,6 +172,7 @@ static func resolve_skill(
 		for miss: Dictionary in result.missed:
 			if miss.unit.faction == &"enemy" and not miss.unit.get(&"reinforcement", false):
 				amount += 1
+	preload("res://scripts/campaign/support_graph.gd").skill(caster, result, grid)
 	var exp := gain_exp(caster, amount)
 	_settle_drop_loot(deaths, drop_ctx)
 	return { skill = result, deaths = deaths, exp = exp }

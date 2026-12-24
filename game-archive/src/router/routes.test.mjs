@@ -190,6 +190,7 @@ test("解析 ↔ 序列化往返稳定（含历史、插件与非法输入）", 
     "?plugin=tile-painter",
     "?project=p1&view=asset-editor&asset=a1",
     "?project=p1&view=story",
+    "?project=p1&view=supports",
     "?project=p1&view=plugin&plugin=tile-painter",
     "?project=p1&view=bogus&map=m1",
     "?project=p1&view=bogus&asset=a1",
@@ -229,7 +230,7 @@ test("switchesWorkspace：视图或档案变化才需守卫；仅地图/素材/�
 })
 
 test("ROUTE_VIEWS 与 DEFAULT_VIEW 契约", () => {
-  assert.deepEqual(ROUTE_VIEWS, ["overview", "maps", "assets", "story", "balance", "asset-editor", "plugin"])
+  assert.deepEqual(ROUTE_VIEWS, ["overview", "maps", "assets", "story", "supports", "balance", "asset-editor", "plugin"])
   assert.equal(DEFAULT_VIEW, "overview")
 })
 

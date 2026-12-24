@@ -57,6 +57,8 @@ static func capture(state: Dictionary) -> Dictionary:
 	err = _normalize_templates(state.carry_templates)
 	if err != "":
 		return {"ok": false, "error": "携带方案校验失败：%s" % err}
+	if not preload("res://scripts/campaign/support_graph.gd").valid(state.get("supports", {})):
+		return {"ok": false, "newer": false, "error": "支援记录非法"}
 	if not Sidequests.valid(state.get("sidequests", {})):
 		return {"ok": false, "error": "支线记录非法"}
 	var purchases: Dictionary = _normalize_purchases(state.get("shop_purchases", null))
@@ -86,6 +88,7 @@ static func capture(state: Dictionary) -> Dictionary:
 		"inventory": state.inventory.duplicate(true),
 		"completed_levels": state.completed_levels.duplicate(true),
 		"sidequests": state.get("sidequests", {}).duplicate(true),
+		"supports": state.get("supports", {}).duplicate(true),
 		"tracked_quest": Sidequests.tracked_id(state),
 		"carry_templates": state.carry_templates.duplicate(true),
 		"shop_purchases": (purchases.value as Dictionary).duplicate(true),
@@ -153,6 +156,8 @@ static func restore(record: Variant) -> Dictionary:
 		err = _validate_attempt(attempt)
 		if err != "":
 			return {"ok": false, "newer": false, "error": err}
+	if not preload("res://scripts/campaign/support_graph.gd").valid(data.get("supports", {})):
+		return {"ok": false, "newer": false, "error": "支援记录非法"}
 	if not Sidequests.valid(data.get("sidequests", {})):
 		return {"ok": false, "newer": false, "error": "支线记录非法"}
 	var purchases: Dictionary = _normalize_purchases(data.get("shop_purchases", null))
@@ -172,6 +177,7 @@ static func restore(record: Variant) -> Dictionary:
 			"inventory": inventory,
 			"completed_levels": completed_out,
 			"sidequests": data.get("sidequests", {}).duplicate(true),
+			"supports": data.get("supports", {}).duplicate(true),
 			"tracked_quest": Sidequests.tracked_id(data),
 			"carry_templates": templates,
 			"shop_purchases": purchases.value,

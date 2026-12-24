@@ -118,6 +118,27 @@ function campaignSha(manifest) {
   return manifest.files.find((file) => file.path === "campaign/campaign.json").sha256
 }
 
+test("单独修改关系图谱会刷新实时战役，已发布版本保留原始关系", async () => {
+  const studio = await startStudio()
+  try {
+    const projectId = await createProject(studio.base, "支援")
+    const map = await createMap(studio.base, projectId, rowsDocument)
+    const level = await createLevel(studio.base, projectId, { mapId: map.id, name: "序章" })
+    const api = "/api/v1/projects/" + projectId + "/supports"
+    const nodes = ["hero", "elf"].map((id, x) => ({ id, name: id, group: "", x, y: 0 }))
+    const document = { nodes, edges: [{ source: "hero", target: "elf", initial: 2, scenes: [] }] }
+    assert.equal((await request(studio.base, "PUT", api, { revision: 0, document })).status, 200)
+    await publishCampaign(studio.base, projectId, [level.id])
+    document.edges[0].initial = 5
+    assert.equal((await request(studio.base, "PUT", api, { revision: 1, document })).status, 200)
+    assert.deepEqual(readLiveCampaign(studio.releases, projectId).campaign.supports, document)
+    const sha = campaignSha(readReleaseManifest(studio.releases, projectId, "1"))
+    assert.equal(readJson(join(studio.releases, "blobs", sha)).supports.edges[0].initial, 2)
+  } finally {
+    await studio.cleanup()
+  }
+})
+
 test("普通保存即时进 live 且不产生新发布；草稿字节写 live 私有库", async () => {
   const studio = await startStudio()
   try {
