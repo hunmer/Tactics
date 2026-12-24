@@ -152,7 +152,19 @@ func setup_stage(p_unit: Dictionary, p_camera: Camera3D, visual_facing := Vector
 		if (portrait.texture.get_size() == Vector2(64, 64) or is_riding()):
 			_equip_weapon(chapter)
 			if _held != null:
-				_held.sync(portrait, _pose, 0)
+				_sync_held_weapon()
+
+
+func _sync_held_weapon() -> void:
+	if (_pose == CharacterSheet.POSE_IDLE and _ride_gait < 0 and _diagonal_clip.y > 0
+			and _animator != null and portrait.texture is AtlasTexture and Sheet.layered(_character_id)):
+		# 换装待机是独立的六帧横条，直接取身体当前列，避免沿用攻击帧或旧四帧周期。
+		var strip := portrait.texture as AtlasTexture
+		var column := int(strip.region.position.x / strip.region.size.x)
+		var action := "idle_ne" if _diagonal_clip.x == CharacterSheet.DIAGONAL_DIRECTION_FRAMES else "idle_se"
+		_held.sync(portrait, _pose, column, "", action)
+	else:
+		_held.sync(portrait, _pose, _attack_frame, _mount)
 
 
 func _equip_weapon(chapter: Dictionary) -> void:
@@ -469,7 +481,7 @@ func _process(delta: float) -> void:
 			tint.b *= pulse
 		portrait.modulate = tint
 	if _held != null:
-		_held.sync(portrait, _pose, _attack_frame, _mount)
+		_sync_held_weapon()
 	if _hover_marker != null and _hover_marker.visible:
 		_hover_phase += delta * TAU
 		# 指针跳动基准锚在有状态图标时抬到状态行上方，指针不遮挡图标/数字。
@@ -802,6 +814,8 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		_studio_loop_elapsed = 0.0
 	_pose = pose
 	_refresh_pose_texture()
+	if _held != null and pose == CharacterSheet.POSE_IDLE:
+		_sync_held_weapon()
 
 func get_pose() -> StringName:
 	return _pose

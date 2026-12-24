@@ -30,6 +30,7 @@ func _run() -> void:
 		return
 	var chapter: Dictionary = result.chapter
 	_check_grips(chapter.user_assets)
+	_check_idle_mask()
 	var camera := Camera3D.new()
 	root.add_child(camera)
 	camera.position.z = 5
@@ -60,6 +61,18 @@ func _run() -> void:
 			map_sprite.free()
 			continue
 		_check(sprite._held.equipment.get("action") == spec.get("action"), "Live action for " + id)
+		sprite.set_pose(&"idle")
+		var first := layer.texture
+		if not sprite.is_riding():
+			for i in 7:
+				sprite._pose_elapsed = (i + 0.1) / sprite._diagonal_clip.z
+				sprite._process(0.0)
+				var image := layer.texture.get_image()
+				_check(actor.texture == Sheet.Outfits.frame(Sheet.look_for_unit(unit), "idle_se", i), "待机身体 %s %d" % [id, i])
+				if i in [2, 4]:
+					_check(image.get_data() != first.get_image().get_data(), "待机武器随动 %s %d" % [id, i])
+				if i == 6:
+					_check(first == layer.texture, "待机循环 " + id)
 		var original := actor.pixel_size
 		sprite.set_pose(&"attack")
 		for i in 16:
@@ -75,6 +88,8 @@ func _run() -> void:
 		sprite.set_attack_frame(6)
 		_check(actor.flip_h and layer.flip_h, "left-facing attack")
 		sprite.set_pose(&"idle")
+		if not sprite.is_riding():
+			_check(actor.flip_h and layer.flip_h and layer.texture == first, "镜像收招 " + id)
 		_check(is_equal_approx(actor.pixel_size, original) and actor.offset == Vector2.ZERO, "reset attack pose")
 		sprite.free()
 		_check(not map_sprite.portrait.has_node("HeldWeapon"), "%s after stage" % prof.id)
@@ -116,6 +131,17 @@ func _run() -> void:
 
 ## 握点附近必须存在角色像素，防止换装动作替换后武器悬空。
 func _check_grips(assets: Dictionary) -> void:
+	var looks: Array = Sheet.Outfits.JOBS.keys().map(func(job): return "hero@" + job)
+	for actor in Sheet.registry().characters:
+		looks.append(actor)
+	for look in looks:
+		for action in ["idle_se", "idle_ne"]:
+			for i in 6:
+				var body := Sheet.Outfits.frame(look, action, i).get_image()
+				for far in [false, true]:
+					var pos := Vector2i(Visual.idle_grip(look, action == "idle_ne", far, i))
+					var patch := body.get_region(Rect2i(pos - Vector2i.ONE, Vector2i(2, 2)))
+					_check(patch.get_used_rect().has_area(), "%s %s %d %s 握点悬空" % [look, action, i, pos])
 	for actor in Sheet.registry().characters:
 		for asset: Dictionary in assets.values():
 			if asset.get("kind") != "weapon" or not asset.has("weapon"):
@@ -128,3 +154,20 @@ func _check_grips(assets: Dictionary) -> void:
 				var hand := Rect2i(int(pose.x) - 2, int(pose.y) - 2, 4, 4)
 				var patch := tile.get_image().get_region(hand)
 				_check(patch.get_used_rect().has_area(), "%s %s F%d 握点悬空" % [actor, asset.id, i])
+
+
+func _check_idle_mask() -> void:
+	var body := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	body.fill(Color.WHITE)
+	var blade := Image.create(12, 12, false, Image.FORMAT_RGBA8)
+	blade.fill(Color.RED)
+	var pose := {"x": 26, "y": 49, "rot": 0, "scale": 1, "flipX": false, "flipY": false, "zOrder": "front"}
+	var data := {"image": blade, "pivot": Vector2(6, 6), "look": "hero",
+		"track": {"bakedFrames": [pose], "masks": {"0": [[26, 49]]}}}
+	# 第 4 帧握点 (26,50)，只遮住配置的像素，旧握点仍绘制武器。
+	var front := Visual.render_layer(data, body, 4, false, Vector2.ZERO, "idle_se")
+	_check(front.get_pixel(58, 82).a == 0 and front.get_pixel(58, 81) == Color.RED, "待机握点遮罩")
+	pose.zOrder = "behind"
+	body.set_pixel(26, 49, Color.TRANSPARENT)
+	var back := Visual.render_layer(data, body, 4, false, Vector2.ZERO, "idle_se")
+	_check(back.get_used_rect() == Rect2i(58, 81, 1, 1), "后层武器只透过角色透明像素")

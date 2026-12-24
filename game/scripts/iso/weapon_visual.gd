@@ -64,10 +64,11 @@ static func resolve(unit: Dictionary, chapter: Dictionary) -> Dictionary:
 			return {}
 	var spec: Dictionary = descriptor.get("weapon", {})
 	var action := String(spec.get("action", ""))
-	var track := attack_track(spec, FreeCharacterSheet.look_for_unit(unit))
+	var look := FreeCharacterSheet.look_for_unit(unit)
+	var track := attack_track(spec, look)
 	if track.get("bakedFrames", []).size() != 16 or spec.get("pivot", []).size() != 2:
 		return {}
-	return {"id": id, "action": action, "image": image, "track": track,
+	return {"id": id, "action": action, "image": image, "track": track, "look": String(look),
 		"cue": spec.get("cue", _defaults.get(id, {}).get("weapon", {}).get("cue", {})),
 		"pivot": Vector2(spec.pivot[0], spec.pivot[1])}
 
@@ -93,7 +94,7 @@ func setup(data: Dictionary, actor: Sprite3D) -> void:
 	actor.add_child(self)
 
 
-func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
+func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := "") -> void:
 	if pose != &"attack":
 		_last_frame = -1
 		if _fx != null:
@@ -114,7 +115,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
 	if attacking and not equipment.cue.is_empty():
 		_sync_cue(frame, mount if mounted else "")
 	var region := (actor.texture as AtlasTexture).region if actor.texture is AtlasTexture else Rect2()
-	var key := "%s:%d:%s:%d" % [pose, frame if attacking else 0, region.position, actor.texture.get_instance_id()]
+	var key := "%s:%s:%d:%s:%d" % [pose, idle, frame if attacking or not idle.is_empty() else 0, region.position, actor.texture.get_instance_id()]
 	if key == _last_key:
 		return
 	_last_key = key
@@ -129,35 +130,79 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "") -> void:
 		if mounted:
 			body.flip_x()
 			grip = _mounted_grip(frame, mount)
-		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame if attacking else 0, attacking, grip))
+		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame, attacking, grip, idle))
 	texture = _cache[key]
+
+
+# 64px 待机图中左右两只手的中心。职业装共用主角骨架，原装角色有独立手位。
+const IDLE_HANDS := {
+	"hero": Vector4i(25, 49, 39, 48),
+	"best_friend": Vector4i(24, 49, 37, 49),
+	"elf_companion": Vector4i(28, 50, 40, 49),
+	"knight_officer": Vector4i(25, 49, 37, 48),
+	"mercenary": Vector4i(26, 51, 39, 49),
+	"pegasus": Vector4i(25, 50, 39, 48),
+	"priest": Vector4i(24, 50, 38, 49),
+	"hierarch": Vector4i(26, 49, 40, 48),
+	"emperor": Vector4i(26, 49, 39, 49),
+	"ash_berserker": Vector4i(24, 50, 39, 49),
+	"young_crusader": Vector4i(27, 50, 40, 48),
+	"thief": Vector4i(25, 50, 38, 49),
+	"imperial_friend": Vector4i(26, 49, 40, 49),
+	"mystery_merchant": Vector4i(26, 50, 38, 49),
+	"veteran_shieldbearer": Vector4i(24, 49, 39, 48),
+	"hero_brother": Vector4i(26, 49, 40, 48),
+}
+const IDLE_SWAY := [0, -1, -1, 0, 1, 0]
+
+
+static func idle_grip(look: String, back: bool, far: bool, frame: int) -> Vector2:
+	var hands: Vector4i = IDLE_HANDS.get(look, IDLE_HANDS.hero)
+	if look.contains("@"):
+		hands = Vector4i(25, 50, 39, 49)
+	if back:
+		hands = Vector4i(24, 49, 37, 51)
+	var point := Vector2(hands.z, hands.w) if far else Vector2(hands.x, hands.y)
+	var sway: int = IDLE_SWAY[frame % IDLE_SWAY.size()]
+	return point + Vector2(sway if not far and not back else 0, sway)
 
 
 ## Inverse nearest-neighbour sampling matches the editor's canvas transform.
 ## Mask only opaque actor pixels, so a glove never cuts a hole in empty space.
-static func render_layer(data: Dictionary, body: Image, frame: int, attacking: bool, grip := Vector2.ZERO) -> Image:
+static func render_layer(data: Dictionary, body: Image, frame: int, attacking: bool, grip := Vector2.ZERO, idle := "") -> Image:
 	# 角色仍按 64 像素采样，给越过角色格的枪尖和刀刃留出空间。
 	const PAD := 32
 	var layer := Image.create(64 + 2 * PAD, 64 + 2 * PAD, false, Image.FORMAT_RGBA8)
-	var tf: Dictionary = data.track.bakedFrames[frame]
+	var sample := frame if attacking else 0
+	var tf: Dictionary = data.track.bakedFrames[sample]
 	if not tf.get("visible", true):
 		return layer
 	var pos := Vector2(tf.x, tf.y)
 	var factor := float(tf.scale)
-	var mask := {}
-	for pair in data.track.get("masks", {}).get(str(frame), []):
-		mask[Vector2i(pair[0], pair[1])] = true
-	if grip != Vector2.ZERO:
+	var angle := float(tf.rot)
+	var behind: bool = tf.zOrder == "behind"
+	var tracked := not idle.is_empty()
+	if tracked:
+		var far := pos.x >= 32
+		pos = idle_grip(data.look, idle == "idle_ne", far, frame)
+		angle += IDLE_SWAY[frame % IDLE_SWAY.size()] * 3.0
+		behind = behind or (idle == "idle_ne" and not far)
+	elif grip != Vector2.ZERO:
 		pos = grip
 		factor *= 0.70
 	elif not attacking:
 		# Original idle/run sprites are shorter and stand at y=63 instead of y=60.
 		factor *= 0.86
 		pos = Vector2(32, 63) + (pos - Vector2(29, 60)) * 0.86
+	# 前端遮罩坐标是角色格绝对像素，待机时随握点平移，保持手指覆盖握柄。
+	var mask := {}
+	var shift := Vector2i(pos - Vector2(tf.x, tf.y)) if tracked else Vector2i.ZERO
+	for pair in data.track.get("masks", {}).get(str(sample), []):
+		mask[Vector2i(pair[0], pair[1]) + shift] = true
 	var axes := Vector2(-1 if tf.flipX else 1, -1 if tf.flipY else 1) * factor
 	if absf(factor) < 0.01:
 		return layer
-	var transform := Transform2D(deg_to_rad(tf.rot), axes, 0, pos).affine_inverse()
+	var transform := Transform2D(deg_to_rad(angle), axes, 0, pos).affine_inverse()
 	var source: Image = data.image
 	var bounds := Rect2i(Vector2i.ZERO, source.get_size())
 	var area := (transform.affine_inverse() * Rect2(-Vector2(data.pivot), source.get_size())).abs().grow(1)
@@ -168,8 +213,8 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 			var local := Vector2i((transform * Vector2(x + 0.5, y + 0.5) + Vector2(data.pivot)).floor())
 			if not bounds.has_point(local):
 				continue
-			var covered := mask.has(pixel) if attacking and grip == Vector2.ZERO else pos.distance_squared_to(Vector2(pixel)) <= 4.0
-			if (tf.zOrder == "behind" or covered) and body_bounds.has_point(pixel) and body.get_pixel(x, y).a > 0.5:
+			var covered := mask.has(pixel) if tracked or (attacking and grip == Vector2.ZERO) else pos.distance_squared_to(Vector2(pixel)) <= 4.0
+			if (behind or covered) and body_bounds.has_point(pixel) and body.get_pixel(x, y).a > 0.5:
 				continue
 			layer.set_pixel(x + PAD, y + PAD, source.get_pixelv(local))
 	return layer
