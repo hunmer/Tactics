@@ -94,6 +94,7 @@ func _run() -> void:
 	var finishes: Array = []
 	anim.phase_started.connect(func(phase: StringName, _event: Dictionary):
 		phases.append(phase)
+		_expect(attacker.scale.is_equal_approx(attacker_scale), "攻击阶段保持人物比例 " + String(phase))
 		if phase == &"hit":
 			hit_camera_sizes.append(camera.size)
 			hit_camera_positions.append(camera.global_position)
@@ -132,7 +133,7 @@ func _run() -> void:
 	_expect(floats.size() == 1 and String(floats[0][&"text"]).contains("克制"), "克制元素伤害飘字")
 	_expect(not anim.is_playing(), "完整演出结束释放播放状态")
 	_expect(attacker.global_position.is_equal_approx(attacker_position) and target.global_position.is_equal_approx(target_position), "显示位置恢复且击退不污染格位")
-	_expect(attacker.scale.is_equal_approx(attacker_scale) and target.portrait.modulate.is_equal_approx(target_modulate), "蓄力缩放与白闪 modulate 恢复")
+	_expect(attacker.scale.is_equal_approx(attacker_scale) and target.portrait.modulate.is_equal_approx(target_modulate), "人物比例不变且受击白闪恢复")
 	_expect(camera.size == camera_size and camera.global_position.is_equal_approx(camera_position), "推近镜头 size/位置恢复")
 	_expect(camera.global_basis.is_equal_approx(camera_basis), "打击镜头不改变4正交 yaw/elevation")
 	_expect(attacker_unit[&"position"] == Vector2i(0, 0) and target_unit[&"position"] == Vector2i(1, 0), "演出不写 unit.position")

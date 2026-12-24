@@ -190,12 +190,7 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 
 	var mounted := attacker != null and attacker.is_riding()
 	phase_started.emit(PHASE_WINDUP, strike_event)
-	if attacker != null and not mounted:
-		var start_scale: Vector3 = _visual_states[attacker_id][&"scale"]
-		var windup_scale := start_scale * Vector3(0.96, 1.08, 0.96)
-		await _main_property(attacker, "scale", windup_scale, WINDUP_SKILL if skill else WINDUP_NORMAL)
-	else:
-		await _wait(WINDUP_SKILL if skill else WINDUP_NORMAL)
+	await _wait(WINDUP_SKILL if skill else WINDUP_NORMAL)
 	if _skip_requested:
 		finish_event()
 		return
@@ -261,10 +256,8 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 	_camera_restore(RETURN_SKILL if skill else RETURN_NORMAL)
 	if attacker != null and (not mounted or approach_target):
 		var start: Vector3 = _visual_states[attacker_id][&"position"]
-		var start_scale: Vector3 = _visual_states[attacker_id][&"scale"]
 		var tween := _new_main_tween()
 		tween.tween_property(attacker, "global_position", start, RETURN_SKILL if skill else RETURN_NORMAL)
-		tween.parallel().tween_property(attacker, "scale", start_scale, RETURN_SKILL if skill else RETURN_NORMAL)
 		await tween.finished
 		if _active_tween == tween:
 			_active_tween = null

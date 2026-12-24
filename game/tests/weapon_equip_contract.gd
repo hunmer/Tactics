@@ -85,6 +85,8 @@ func _run() -> void:
 		sprite.set_pose(&"attack")
 		for i in 16:
 			sprite.set_attack_frame(i)
+			_check(is_equal_approx(actor.pixel_size, original) and is_equal_approx(layer.pixel_size, original)
+				and actor.offset == Vector2(0, -3) and layer.offset == actor.offset, "%s 攻击比例与脚底对齐 %d" % [id, i])
 			if i == sprite.attack_impact():
 				_check(sprite._held._fx != null and sprite._held._fx.visible and sprite._held._fx.frame == 2, "命中特效 " + id)
 				_check(sprite._held._audio != null and sprite._held._audio.stream != null, "出手音效 " + id)

@@ -890,8 +890,9 @@ func _apply_attack_frame() -> bool:
 		portrait.texture = tex
 	var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
 	portrait.flip_h = CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x < 0
-	portrait.pixel_size = _native_pixel_size * 0.86
-	portrait.offset.y = 28.0 - 31.0 / 0.86
+	portrait.pixel_size = _native_pixel_size
+	# 攻击图脚底在 y=60，待机在 y=63，仅下移三像素对齐。
+	portrait.offset.y = -3.0
 	if _held != null:
 		_held.sync(portrait, _pose, _attack_frame)
 	return true
