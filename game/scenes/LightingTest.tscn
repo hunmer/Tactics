@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://ccvo0px182la0"]
-
-[ext_resource type="Script" path="res://scripts/scenes/lighting_test.gd" id="1"]
-
-[node name="LightingTest" type="Node3D" unique_id=1398002405]
-script = ExtResource("1")

@@ -924,12 +924,10 @@ func _setup_b2_render() -> void:
 	var blob_root := String(chapter.get("studio_blob_root", ""))
 	var visual_adapter: RefCounted = UserAssetVisualAdapterScript.new() if asset_root.is_empty() else UserAssetVisualAdapterScript.new(asset_root, blob_root)
 	var snapshot: Dictionary = chapter.get("user_assets", {})
-	_building_pilot = BuildingModels.PILOTS.get(String(chapter.get("id", "")), {})
-	if not _building_pilot.is_empty():
+	_building_pilot = BuildingModels.discover(chapter)
+	_perspective_models = chapter.get("id", "") == "amber_city" and not _building_pilot.is_empty()
+	if not _perspective_models and not _building_pilot.is_empty():
 		renderer.set_building_models(_building_pilot)
-	else:
-		_building_pilot = BuildingModels.city_mapping(chapter)
-		_perspective_models = not _building_pilot.is_empty()
 	if grid.width * grid.height >= BattlefieldStream.MIN_AREA:
 		var focus := Vector2i(grid.width, grid.height) / 2
 		for unit: Dictionary in chapter.playerUnits + chapter.enemyUnits:

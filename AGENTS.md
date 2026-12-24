@@ -7,7 +7,7 @@
 - Godot 4.7（GL Compatibility）等距回合制战棋。主入口为 `res://scenes/Campaign.tscn`，运行 `godot --path game`。
 - 战场由 `BattlefieldLoader` 加载固定 JSON。群系生成只在归档前端 `game-archive/src/features/maps/biomes/`。
 - 运行态验证先确认已加载新代码；若出现编辑器旧脚本缓存问题，再清理 `.godot/editor` 并重启编辑器，纯 headless / 文档改动无需此步骤；tab 缩进，文件名 `snake_case.gd`。
-- 测试优先 `python3 tools/run_contracts.py --test <name>`，单契约可用 `godot --headless --path game --script res://tests/<name>_contract.gd`；`res://scenes/SkillTest.tscn` 为历史场景自测入口，自动验收限制见 `rules/skill-item-system.md`。
+- 测试优先 `python3 tools/run_contracts.py --test <name>`，单契约可用 `godot --headless --path game --script res://tests/<name>_contract.gd`；`res://scenes/test/SkillTest.tscn` 为历史场景自测入口，自动验收限制见 `rules/skill-item-system.md`。
 
 ## Godot MCP（按会话激活，不是常驻）
 
@@ -33,7 +33,7 @@
 | 改动 | `dbg_launch` 的 `scene` |
 | --- | --- |
 | 战棋（`scripts/scenes/battle.gd`、`scripts/battle/`、`scripts/systems/`、`scripts/core/`、`scripts/iso/`） | 无参运行 `res://scenes/Battle.tscn` 会打开单挑示例并启用沉浸式演出，可切换演出背景 |
-| 技能 / 物品系统 | `res://scenes/SkillTest.tscn` |
+| 技能 / 物品系统 | `res://scenes/test/SkillTest.tscn` |
 | 标题 / 主菜单 | `res://scenes/Campaign.tscn` |
 | 契约测试 | 不用 scene，headless 命令行跑 |
 | 会话 / 启动路由 | `res://scenes/Game.tscn` |

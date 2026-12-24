@@ -25,7 +25,7 @@
 | 兼容战役页 | campaign_save_select、campaign_hub、campaign_levels、campaign_shop、campaign_equipment |
 | 通用弹窗、边框、帧率、组件展示 | modal、pixel_modal、frame、fps、uikit |
 
-游戏 UI 组件画廊入口为 `res://scenes/gameuicomponentgallery.tscn`，按 F6 查看游戏主题下的透明 PNG 控件。
+游戏 UI 组件画廊入口为 `res://scenes/test/gameuicomponentgallery.tscn`，按 F6 查看游戏主题下的透明 PNG 控件。
 
 战场列表和剧情视频控件分别在 `res://scenes/Game.tscn`、`res://scenes/StoryFlowPreview.tscn`。战斗 HUD、设置和结算外层在同目录的 `BattleHud.tscn`、`BattleSettings.tscn`、`BattleResult.tscn`。
 

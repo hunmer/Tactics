@@ -6,7 +6,7 @@
 ##      夹具库技能列表（含草稿、坏素材、非 skill/effect 干扰条目）；
 ##      build_atlas 全字段校验（版本/帧边/帧数/列/fps/pivot 边界、声明 atlas 边与面积上限、
 ##      base64 缺失、PNG 魔数、解码尺寸严格匹配）；合法图集的帧元数据与纹理尺寸。
-##   B. 真独立场景（scenes/ImmersiveStagePreview.tscn 实例化 + 夹具库注入）：
+##   B. 真独立场景（scenes/test/ImmersiveStagePreview.tscn 实例化 + 夹具库注入）：
 ##      选择器含「无特效」+夹具技能；默认无特效开战零影响（无播放器、无特效层、演出正常）；
 ##      选技能开战：每个命中 impact 恰生成一次对准目标锚点的特效（pivot 对位）、按 fps 推帧、
 ##      命中后不早消失；演出结束/跳过后全量回收；可重复开战重复播放；
@@ -217,7 +217,7 @@ func _check_damage_feedback() -> void:
 
 
 func _run_scene_checks() -> void:
-	preview = load("res://scenes/ImmersiveStagePreview.tscn").instantiate()
+	preview = load("res://scenes/test/ImmersiveStagePreview.tscn").instantiate()
 	preview.effect_library_path = FIXTURE_LIBRARY
 	root.add_child(preview)
 	await process_frame

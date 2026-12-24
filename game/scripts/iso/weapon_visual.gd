@@ -94,7 +94,7 @@ func setup(data: Dictionary, actor: Sprite3D) -> void:
 	actor.add_child(self)
 
 
-func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := "", direction := 0) -> void:
+func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := "", direction := 0, face_left := false) -> void:
 	if pose != &"attack":
 		_last_frame = -1
 		if _fx != null:
@@ -117,7 +117,8 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 	if attacking and not equipment.cue.is_empty():
 		_sync_cue(frame, mount if mounted else "")
 	var region := (actor.texture as AtlasTexture).region if actor.texture is AtlasTexture else Rect2()
-	var key := "%s:%s:%d:%s:%d" % [pose, idle, frame if attacking or not idle.is_empty() else 0, region.position, actor.texture.get_instance_id()]
+	var use_far_hand := face_left and float(equipment.track.bakedFrames[0].x) < 32.0
+	var key := "%s:%s:%s:%d:%s:%d" % [pose, idle, use_far_hand, frame if attacking or not idle.is_empty() else 0, region.position, actor.texture.get_instance_id()]
 	if key == _last_key:
 		return
 	_last_key = key
@@ -135,7 +136,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 			grip = _mounted_grip(frame, mount)
 		elif idle == "ride":
 			grip = _rider_idle_grip(mount, direction, int(region.position.x / 128))
-		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame, attacking, grip, idle))
+		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame, attacking, grip, idle, use_far_hand))
 	texture = _cache[key]
 
 
@@ -187,7 +188,7 @@ static func idle_grip(look: String, back: bool, far: bool, frame: int) -> Vector
 
 ## Inverse nearest-neighbour sampling matches the editor's canvas transform.
 ## Mask only opaque actor pixels, so a glove never cuts a hole in empty space.
-static func render_layer(data: Dictionary, body: Image, frame: int, attacking: bool, grip := Vector2.ZERO, idle := "") -> Image:
+static func render_layer(data: Dictionary, body: Image, frame: int, attacking: bool, grip := Vector2.ZERO, idle := "", use_far_hand := false) -> Image:
 	# 角色仍按 64 像素采样，给越过角色格的枪尖和刀刃留出空间。
 	const PAD := 32
 	var layer := Image.create(64 + 2 * PAD, 64 + 2 * PAD, false, Image.FORMAT_RGBA8)
@@ -201,7 +202,7 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 	var behind: bool = tf.zOrder == "behind"
 	var tracked := not idle.is_empty()
 	if tracked:
-		var far := pos.x >= 32
+		var far := use_far_hand or pos.x >= 32
 		var sway: int = IDLE_SWAY[frame % IDLE_SWAY.size()]
 		match idle:
 			"ride":
@@ -223,12 +224,18 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 		# Original idle/run sprites are shorter and stand at y=63 instead of y=60.
 		factor *= 0.86
 		pos = Vector2(32, 63) + (pos - Vector2(29, 60)) * 0.86
+		if use_far_hand:
+			pos.x = 64.0 - pos.x
 	# 前端遮罩坐标是角色格绝对像素，待机时随握点平移，保持手指覆盖握柄。
 	var mask := {}
 	var shift := Vector2i(pos - Vector2(tf.x, tf.y)) if tracked else Vector2i.ZERO
 	for pair in data.track.get("masks", {}).get(str(sample), []):
 		mask[Vector2i(pair[0], pair[1]) + shift] = true
 	var axes := Vector2(-1 if tf.flipX else 1, -1 if tf.flipY else 1) * factor
+	# 换手后将朝外的武器绕握点水平翻转，保持手指遮罩和已朝前的长枪不变。
+	if use_far_hand and float(tf.rot) < 0.0:
+		angle = -angle
+		axes.x = -axes.x
 	if absf(factor) < 0.01:
 		return layer
 	var transform := Transform2D(deg_to_rad(angle), axes, 0, pos).affine_inverse()

@@ -117,7 +117,7 @@ export function createApp({
   })
 
   registerEditorPluginRoutes(app, { pluginsRoot: pluginsDirectory, projectExists, authorize })
-  registerCitySync(app, { pluginsRoot: pluginsDirectory, gameRoot, godotBin, projectExists, authorize })
+  registerCitySync(app, { pluginsRoot: pluginsDirectory, gameRoot, contentRoot: builtinContentRoot, projectExists, authorize })
 
   // 地图草稿路由必须先于 /api/v1 的 16KB 解析器注册：地图负载走独立上限（见 maps.mjs）。
   registerBalanceRoutes(app, { mapsRoot: mapsDirectory, assetsRoot: assetsDirectory, projectExists, authorize })

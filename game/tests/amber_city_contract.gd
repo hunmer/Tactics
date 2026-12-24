@@ -79,11 +79,13 @@ func _run() -> void:
 	index.close()
 	loaded.chapter.studio_asset_root = root_dir
 
-	var mapping := Models.city_mapping(loaded.chapter)
-	check(mapping.size() == doc.buildings.size(), "全部 %d 处建筑已登记，实际 %d" % [doc.buildings.size(), mapping.size()])
-	check(Models.city_mapping({"id": "other", "buildings": loaded.chapter.buildings}).is_empty(), "其他地图不启用")
-	for asset: String in Models.CITIES.amber_city:
-		check(Models.CITIES.amber_city[asset].sha256 == doc.user_assets[asset].sha256, "登记指纹 " + asset)
+	var mapping := Models.discover(loaded.chapter)
+	check(mapping.size() == doc.buildings.size(), "全部 %d 处建筑已识别，实际 %d" % [doc.buildings.size(), mapping.size()])
+	var other: Dictionary = loaded.chapter.duplicate()
+	other.id = "other"
+	check(Models.discover(other).keys() == mapping.keys(), "换地图仍按素材发现模型")
+	for entry: Dictionary in loaded.chapter.buildings:
+		check(mapping[entry.instance_id].sha256 == doc.user_assets[entry.asset_id].sha256, "原画指纹 " + entry.asset_id)
 
 	var battle = load("res://scenes/Battle.tscn").instantiate()
 	battle.prepare_prebuilt({"chapter": loaded.chapter})
@@ -156,7 +158,9 @@ func _run() -> void:
 	check(view.part.get_surface_override_material(0) != pooled and view.materials[0].get_shader_parameter("opacity") == 0.5, "遮挡时单栋淡化")
 	view.advance(10.0, camera, [] as Array[Sprite3D], r.atmosphere)
 	check(view.part.get_surface_override_material(0) == pooled and view.materials.is_empty(), "离开后归还共用材质")
-	for asset: String in Models.CITIES.amber_city:
+	for asset: String in doc.user_assets:
+		if doc.user_assets[asset].kind != "building":
+			continue
 		check(stops.size() < STOPS.size() or seen.has(asset), "巡检未覆盖 " + asset)
 	if stops.size() < STOPS.size():
 		print("CITY seen ", " ".join(seen.keys()))

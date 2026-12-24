@@ -782,6 +782,196 @@
       "bytes": 2045086
     },
     {
+      "path": "buildings/ac_arch/model.glb",
+      "sha256": "e4cd900bd4a83e01c27757e7b94b89b64b32fc541282df4781d135802e23e858",
+      "bytes": 155312
+    },
+    {
+      "path": "buildings/ac_bastion/model.glb",
+      "sha256": "2d5576f5e1fe014ad31103c9ef76cc3709e5e664a97c5779d6632fdeb80c0394",
+      "bytes": 156992
+    },
+    {
+      "path": "buildings/ac_bench/model.glb",
+      "sha256": "ef72451b6827e4c70c02f96d6e571a81d0229a3d7b779e18bd5973b66a274791",
+      "bytes": 27640
+    },
+    {
+      "path": "buildings/ac_boat/model.glb",
+      "sha256": "83397ce2179f9aca25147d9975b24bffb410df30aa57b77c74b7674e0983d6ee",
+      "bytes": 205564
+    },
+    {
+      "path": "buildings/ac_booth/model.glb",
+      "sha256": "287c56fd79ea83364ee70ba3fe12df9b0a5906af9fd5b5fc8d0aa1dfffc8db08",
+      "bytes": 116756
+    },
+    {
+      "path": "buildings/ac_cargo/model.glb",
+      "sha256": "8309d144f3511d7a9c24ccd2003eea01e3e5d96c04467f83a50ca411cfcfa94c",
+      "bytes": 190516
+    },
+    {
+      "path": "buildings/ac_clay/model.glb",
+      "sha256": "5b1ae90973bd3ce44b3e4fbcb9c992d84ea70801b98fbf2c648d27da35140c98",
+      "bytes": 283892
+    },
+    {
+      "path": "buildings/ac_crane/model.glb",
+      "sha256": "9e5a5bda59c09c163ac83586557575460b06831d4848bff61e84c4ef3011de8b",
+      "bytes": 192876
+    },
+    {
+      "path": "buildings/ac_fish/model.glb",
+      "sha256": "2d4fe3e2c327fa6f47fdc13f2667327e03d50fc899c416967f01d8f4482e79e0",
+      "bytes": 179196
+    },
+    {
+      "path": "buildings/ac_flagwall/model.glb",
+      "sha256": "49cf76e7ef7900ce923f211992459046317e33d7ea20a9051f537a85e20657f0",
+      "bytes": 145200
+    },
+    {
+      "path": "buildings/ac_fountain/model.glb",
+      "sha256": "b4e7114712c35ca8fbc1e3844da6946b3c5000f7049926fec2780afb64c84de4",
+      "bytes": 79568
+    },
+    {
+      "path": "buildings/ac_gate/model.glb",
+      "sha256": "5b7adb4a1cd2f9a3c04ae105c24bd3cf1918e9f571f27f1f47a2aeca440e1e6b",
+      "bytes": 211676
+    },
+    {
+      "path": "buildings/ac_guide/model.glb",
+      "sha256": "82031173889fc55be4b46c699852cf71775fa7ba5a0d5b85abc7633ab58497a3",
+      "bytes": 53556
+    },
+    {
+      "path": "buildings/ac_lamp/model.glb",
+      "sha256": "81842f1eaf30814ddd324a2cb8b5383f0d9c7849944bf69a1b7bc214862e050e",
+      "bytes": 38368
+    },
+    {
+      "path": "buildings/ac_pier/model.glb",
+      "sha256": "9ee8579167e0968eac4ff858dede33cb7f991d1aea76a0b24d6bd63bc320bd7e",
+      "bytes": 103972
+    },
+    {
+      "path": "buildings/ac_rail/model.glb",
+      "sha256": "3faba79ce133ade32072b58486740accf5fcf2e54bde34a75c7b64cadbe546c8",
+      "bytes": 59616
+    },
+    {
+      "path": "buildings/ac_slate/model.glb",
+      "sha256": "6f83e4e5a590aeac4eb7a61b223c693662ce1f923b58beca766298739b1bba84",
+      "bytes": 361616
+    },
+    {
+      "path": "buildings/ac_sluice/model.glb",
+      "sha256": "32d57ed2393029d722dff8e3db7d7f433bc54de2b10f01f194be9452de36daf1",
+      "bytes": 208988
+    },
+    {
+      "path": "buildings/ac_tower/model.glb",
+      "sha256": "1e2d2bdcabd3329f1bf7ec9aaffecfff742a4829146684c8ee67e44d5374107f",
+      "bytes": 233928
+    },
+    {
+      "path": "buildings/ac_twins/model.glb",
+      "sha256": "cccb8277e2d8f7cbb2fc91c64f7d9c15c10bb9b175c5a78b9380160b9e7fc229",
+      "bytes": 381020
+    },
+    {
+      "path": "buildings/ac_wagon/model.glb",
+      "sha256": "0d50147d72dea0bad9f4701e535e2ed56c55422fb4a555e06b22743845e8ddcf",
+      "bytes": 151356
+    },
+    {
+      "path": "buildings/ac_wall/model.glb",
+      "sha256": "938661be84c4413f3a2e5f555f46da6aee0517d8bedc819bc6f79547684a42f6",
+      "bytes": 129828
+    },
+    {
+      "path": "buildings/ac_well/model.glb",
+      "sha256": "a6fa4bfb20513c33091782e7d39a44ba16cedce4598e71cf88cdf466dfd03f3a",
+      "bytes": 64360
+    },
+    {
+      "path": "buildings/ac_wine/model.glb",
+      "sha256": "cdd5f5bc010bf0baf84fff043f34a8b609dd25f3bd62daa788d4e2159c43b0e0",
+      "bytes": 354440
+    },
+    {
+      "path": "buildings/amber_bakery/model.glb",
+      "sha256": "cec4c69d6a4d0c888a7fcee2fbfb2fd98daa4144aa17104c7f8de1c04ff16466",
+      "bytes": 104712
+    },
+    {
+      "path": "buildings/amber_chapel/model.glb",
+      "sha256": "219f4acea380185bfc0a5c1c214c2bd1f43041cddb83333b5705feb64631178e",
+      "bytes": 119596
+    },
+    {
+      "path": "buildings/amber_depot/model.glb",
+      "sha256": "ce7bfc39d988c46a88b2c3d8a050b52c2680370ef7516c182ccd4d49ca355853",
+      "bytes": 91784
+    },
+    {
+      "path": "buildings/amber_inn/model.glb",
+      "sha256": "408f61ff5b96d802fd7a37b88c4cd6feb70267aebf4956d047f5253560c5f7ef",
+      "bytes": 202692
+    },
+    {
+      "path": "buildings/amber_shop/model.glb",
+      "sha256": "7be49e99ff3dd6c368c7726a399496fe07748bad22385b9c977dcd305c5065bf",
+      "bytes": 149860
+    },
+    {
+      "path": "buildings/amber_stall/model.glb",
+      "sha256": "31df9a2ea89e6dec138bafb6f585234e91d576b3054ac67a78cbd200044b27f3",
+      "bytes": 97352
+    },
+    {
+      "path": "buildings/amber_trough/model.glb",
+      "sha256": "0deaa6e617ff51cec9bc907f213f9591660a4a7640143fd0b84158885ab989fa",
+      "bytes": 22692
+    },
+    {
+      "path": "buildings/ch03_cedar_cottage/model.glb",
+      "sha256": "465e80d6e5ed408c6f39070381f6610f1b8df981d9a505201972a2cbb01fd9a8",
+      "bytes": 373848
+    },
+    {
+      "path": "buildings/ch03_iron_cage_wagon/model.glb",
+      "sha256": "f744ee331c7cded1aa4d57f5044aab201a92bf628762e64affc3aeb65765acad",
+      "bytes": 202832
+    },
+    {
+      "path": "buildings/ch03_low_fieldstone_wall/model.glb",
+      "sha256": "449f2ba386bc93e1188302fa120e34f29bcfa7eaff0a9fd28e774818f3b1d7a7",
+      "bytes": 52464
+    },
+    {
+      "path": "buildings/ch03_plaza_grain_crates/model.glb",
+      "sha256": "8bbc27ed916260ee344f63afbf5963e987383be358577b1cee86e61d50da064d",
+      "bytes": 151852
+    },
+    {
+      "path": "buildings/ch03_slate_cottage/model.glb",
+      "sha256": "c050221112ea5074621eab5cb2988bb0bc36d027564832e01d99de994da13948",
+      "bytes": 207960
+    },
+    {
+      "path": "buildings/ch03_village_stone_bridge/model.glb",
+      "sha256": "ec3c62e9cd4b0b4336659558fd220ad4d6361407ad2b39692a1286e1a94a08ff",
+      "bytes": 209668
+    },
+    {
+      "path": "buildings/spacious_house/model.glb",
+      "sha256": "83945bafc53d9e7be5687b1d4ac914bd187ad2418f072f582d179b407d12b0a0",
+      "bytes": 488080
+    },
+    {
       "path": "buildings/medieval_watchtower/sheet.webp",
       "sha256": "b98bc46c377871d856f052c34c3234a0716a01680bcac3197948562efc83435e",
       "bytes": 503628

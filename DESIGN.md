@@ -1,7 +1,7 @@
 # Tactics · UI 设计规范（DESIGN.md）
 
 > 固定 UI 审美风格的单一事实来源。实现位于 `ui/theme/component_theme.gd`（token 与
-> StyleBox 工厂），组件位于 `ui/components/`，画廊 `scenes/UIComponentGallery.tscn`。
+> StyleBox 工厂），组件位于 `ui/components/`，画廊 `scenes/test/UIComponentGallery.tscn`。
 > 任何 AI / 人新增界面都必须遵守本文件；改动 token 前先改这里，再同步实现与契约。
 
 ## 1. 总则
@@ -234,7 +234,7 @@ func get_view(screen_id: String) -> Control
 # 期望输出：UI_COMPONENTS_CONTRACT_OK checks=N（N ≥ 1062）
 
 # 运行态目检：编辑器 F6 或调试器启动画廊（ESC 退出）
-# 场景 res://scenes/UIComponentGallery.tscn —— 第 7 页「布局」展示六个容器
+# 场景 res://scenes/test/UIComponentGallery.tscn —— 第 7 页「布局」展示六个容器
 ```
 
 验收要点：契约 0 失败；画廊七个页签齐全且原六页不回归；布局页六张卡（横排/竖排/

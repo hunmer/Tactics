@@ -178,6 +178,7 @@ func _refresh_map_weapon() -> void:
 
 
 func _sync_held_weapon() -> void:
+	var face_left := _stage_camera != null and _pose == CharacterSheet.POSE_IDLE and portrait.flip_h
 	if _board != null and (_pose == CharacterSheet.POSE_RUN or not _switch_mount.is_empty()):
 		_held.sync(portrait, &"hidden", 0)
 	elif _pose == CharacterSheet.POSE_IDLE and _ride_gait >= 0:
@@ -187,9 +188,9 @@ func _sync_held_weapon() -> void:
 		# 换装待机是独立的六帧横条，直接取身体当前列。
 		var strip := portrait.texture as AtlasTexture
 		var column := int(strip.region.position.x / strip.region.size.x)
-		_held.sync(portrait, _pose, column, "", _idle_action)
+		_held.sync(portrait, _pose, column, "", _idle_action, 0, face_left)
 	else:
-		_held.sync(portrait, _pose, _attack_frame, _mount)
+		_held.sync(portrait, _pose, _attack_frame, _mount, "", 0, face_left)
 
 
 func _equip_weapon(chapter: Dictionary) -> void:

@@ -34,7 +34,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME_ROOT = os.path.join(REPO, "game")
 SEED_CONTENT_DIR = os.path.join(REPO, "game-archive", "game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a", "content")
 MEDIA_MANIFEST = "media_manifest.json"
-MEDIA_EXTENSIONS = {".png", ".webp", ".jpg", ".jpeg", ".mp3", ".wav", ".ogg"}
+MEDIA_EXTENSIONS = {".glb", ".png", ".webp", ".jpg", ".jpeg", ".mp3", ".wav", ".ogg"}
 
 PROJECT_GODOT = """config_version=5
 
@@ -148,6 +148,12 @@ def read_media_manifest():
     manifest = json.loads((content / MEDIA_MANIFEST).read_text(encoding="utf-8"))
     if manifest.get("version") != 1 or not manifest.get("files"):
         raise ValueError("invalid seed media manifest")
+    # 新建筑只需提供同目录的 model.glb，沿用下方路径和内容校验。
+    listed = {row["path"] for row in manifest["files"]}
+    for model in sorted(content.glob("buildings/*/model.glb")):
+        name = model.relative_to(content).as_posix()
+        if name not in listed:
+            manifest["files"].append({"path": name})
     files = {}
     for row in manifest["files"]:
         name = row["path"]

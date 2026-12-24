@@ -58,7 +58,6 @@ export default defineConfig({
     fs: {
       allow: [
         fileURLToPath(new URL("../game/tiles/animals/", import.meta.url)),
-        fileURLToPath(new URL("../game/assets/buildings/", import.meta.url)),
         fileURLToPath(new URL("../tools/weapon_equip/assets/", import.meta.url)),
         fileURLToPath(new URL("../tools/weapon_equip/weapon_attach_data.json", import.meta.url)),
         fileURLToPath(new URL("./", import.meta.url)),

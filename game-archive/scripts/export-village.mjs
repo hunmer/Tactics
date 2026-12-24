@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
-import { BUILTIN_CONTENT_ROOT, GAME_ROOT } from "../game-paths.mjs"
+import { BUILTIN_CONTENT_ROOT } from "../game-paths.mjs"
 
 const plugin = new URL("../game_data/plugins/parametric-topdown-pixel-architecture/", import.meta.url)
 for (const name of ["util", "catalog", "materials", "geometry", "cedar", "glb"]) {
@@ -140,6 +140,6 @@ for (const [id, mesh] of Object.entries({
 		assetId:id, sheetSha256:createHash("sha256").update(source).digest("hex"),
 		...(id==="ch03_slate_cottage" ? {params:slate} : {}),
 	})
-	await writeFile(join(GAME_ROOT,"assets/buildings",id,"model.glb"),glb)
+	await writeFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"model.glb"),glb)
 	console.log(id,mesh.footprint,mesh.triangles/3,"triangles")
 }

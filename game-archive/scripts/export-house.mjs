@@ -31,5 +31,5 @@ const bytes = await TB.exportGlb(mesh, tiles, ({ data, w, h }) => convert(data, 
 	substituteAtlas: atlas.id, atlasSha256: hash(png),
 	geometrySha256: hash(await readFile(new URL("geometry.js", plugin)))
 })
-await writeFile(join(directory, "sample.glb"), bytes)
+await writeFile(join(BUILTIN_CONTENT_ROOT, "buildings/spacious_house/model.glb"), bytes)
 console.log("spacious_house", mesh.footprint, Object.keys(mesh.roles), hash(bytes))

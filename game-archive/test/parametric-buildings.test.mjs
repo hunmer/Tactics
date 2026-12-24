@@ -39,7 +39,7 @@ for (const [id, triangles, roles, side] of [["spacious_house", 768, 9, 8.24], ["
 		const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=", "base64")
 		const encode = m => TB.exportGlb(m, tiles, () => png)
 		const bytes = id === "spacious_house"
-			? await readFile(join(GAME_ROOT, "assets/buildings/spacious_house/sample.glb"))
+			? await readFile(join(BUILTIN_CONTENT_ROOT, "buildings/spacious_house/model.glb"))
 			: await encode(mesh)
 		const { doc, read } = parse(bytes)
 		const { extras, primitives } = doc.meshes[0]
@@ -100,7 +100,7 @@ test("杉木屋保留四向帧序、独立门窗、原图指纹与可编辑网�
 	const camera = TB.prepareView(mesh.bounds,view)
 	assert.deepEqual(camera.yaws,[45,-45,-135,135])
 	assert.equal(mesh.entrance,"+X")
-	const { doc,read } = parse(await readFile(join(dir,"cedar.glb")))
+	const { doc,read } = parse(await readFile(join(BUILTIN_CONTENT_ROOT,"buildings/ch03_cedar_cottage/model.glb")))
 	assert.equal(doc.meshes[0].extras.entrance,mesh.entrance)
 	assert.deepEqual(doc.meshes[0].extras.footprint,mesh.footprint)
 	assert.deepEqual(doc.meshes[0].extras.profile.params,params)
@@ -133,7 +133,7 @@ test("松风村五种新模型与地图原图一致，石板屋门在山墙、�
 		ch03_village_stone_bridge:[5,4], ch03_low_fieldstone_wall:[4,1],
 	}
 	for (const [id,size] of Object.entries(footprints)) {
-		const {doc,read} = parse(await readFile(join(GAME_ROOT,"assets/buildings",id,"model.glb")))
+		const {doc,read} = parse(await readFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"model.glb")))
 		const {extras,primitives} = doc.meshes[0]
 		const sheet = await readFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"sheet.webp"))
 		assert.equal(extras.sheetSha256,createHash("sha256").update(sheet).digest("hex"))
@@ -160,7 +160,7 @@ test("双钟河市 24 种模型与配方、地图原图一致，参数可编辑"
 	assert.deepEqual(Object.keys(recipe.buildings).sort(),[...TB.AmberCity.order].sort())
 	for (const [kind,params] of Object.entries(recipe.buildings)) {
 		const id = "ac_"+kind, mesh = TB.AmberCity.build(kind,params)
-		const {doc,read} = parse(await readFile(join(GAME_ROOT,"assets/buildings",id,"model.glb")))
+		const {doc,read} = parse(await readFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"model.glb")))
 		const {extras,primitives} = doc.meshes[0]
 		const sheet = await readFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"sheet.png"))
 		assert.equal(extras.sheetSha256,createHash("sha256").update(sheet).digest("hex"),id)

@@ -11,7 +11,7 @@
 extends SceneTree
 
 const ATTACK_EVENT_SCRIPT := preload("res://scripts/systems/attack_event.gd")
-const PREVIEW_SCENE := preload("res://scenes/ImmersiveStagePreview.tscn")
+const PREVIEW_SCENE := preload("res://scenes/test/ImmersiveStagePreview.tscn")
 const PIXEL_FX_LIBRARY := preload("res://scripts/studio/pixel_effect_library.gd")
 
 ## 六个 demo 技能与 library.json 声明的一致参数（帧数/fps/帧尺寸/列数/pivot）。

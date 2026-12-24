@@ -4,12 +4,8 @@ const House = preload("res://scripts/assets/builtin_house_assets.gd")
 const Adapter = preload("res://scripts/assets/user_asset_visual_adapter.gd")
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 const ORIGIN := Vector2i(5, 5)
-const SAMPLE := {
-	"house": {
-		"asset_id": "spacious_house_32ae0d2fd918", "sha256": House.SHEET_SHA256,
-		"path": "res://assets/buildings/spacious_house/sample.glb", "footprint": Vector2(8.24, 8.24),
-	}
-}
+const Models = preload("res://scripts/iso/building_models.gd")
+var sample_models := {}
 
 var camera := preload("res://scripts/iso/isometric_camera_3d.gd").new()
 var renderer := BattlefieldRenderer.new()
@@ -42,7 +38,10 @@ func _ready() -> void:
 	var grid := GridSystem.new(16, 16, tiles)
 	grid.apply_buildings(buildings, assets)
 	renderer.set_building_visuals(Adapter.new().visual_for_buildings(buildings, assets), false)
-	renderer.set_building_models(SAMPLE)
+	sample_models = Models.discover({"buildings": buildings, "user_assets": assets})
+	if sample_models.has("house"):
+		sample_models.house.footprint = Vector2(8.24, 8.24)
+	renderer.set_building_models(sample_models)
 	renderer.setup(grid)
 	_update_view()
 
@@ -64,7 +63,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_B:
-				renderer.toggle_building_models(SAMPLE)
+				renderer.toggle_building_models(sample_models)
 			KEY_V:
 				camera.toggle_map_projection()
 			KEY_SPACE:

@@ -1,11 +1,9 @@
 import { readLibrary } from "./assets.mjs"
 import { sourceEntries, sourcePath } from "./asset-files.mjs"
-import { createHash } from "node:crypto"
-import { promisify } from "node:util"
-import { execFile, spawn } from "node:child_process"
+import { spawn } from "node:child_process"
 import { once } from "node:events"
 import { existsSync } from "node:fs"
-import { access, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises"
+import { mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -13,44 +11,13 @@ import { fileURLToPath } from "node:url"
 const ARCHIVE_ROOT = fileURLToPath(new URL("../", import.meta.url))
 const BATTLE_SCENE = "res://scenes/Battle.tscn"
 const STORY_SCENE = "res://scenes/StoryFlowPreview.tscn"
-const EFFECT_SCENE = "res://scenes/ImmersiveStagePreview.tscn"
+const EFFECT_SCENE = "res://scenes/test/ImmersiveStagePreview.tscn"
 const MACOS_GODOT_APP = "/Applications/Godot.app/Contents/MacOS/Godot"
 
 export function resolveGodotProject(directory = "..") {
   const root = resolve(ARCHIVE_ROOT, directory || "..")
   const nested = join(root, "game")
   return !existsSync(join(root, "project.godot")) && existsSync(join(nested, "project.godot")) ? nested : root
-}
-
-// GLB 和 .import 由仓库提供，但 .godot/imported 下的场景是本机缓存。
-// Godot 单项导入失败也可能返回 0，必须确认场景存在且与当前 GLB 一致。
-async function modelReady(root, model) {
-  try {
-    const meta = await readFile(model + ".import", "utf8")
-    const scene = meta.match(/^path="res:\/\/(\.godot\/imported\/model\.glb-\w+\.scn)"/m)?.[1]
-    if (!scene) return false
-    await access(join(root, scene))
-    const digest = await readFile(join(root, scene.replace(/\.scn$/, ".md5")), "utf8")
-    const hash = createHash("md5").update(await readFile(model)).digest("hex")
-    return digest.includes('source_md5="' + hash + '"')
-  } catch (error) {
-    if (error.code === "ENOENT") return false
-    throw error
-  }
-}
-
-const imports = new Map()
-export async function ensureModelImports(root, godotBin, models) {
-  const pending = async () => (await Promise.all(models.map(async path => await modelReady(root, path) ? null : path))).filter(Boolean)
-  if (!(await pending()).length) return
-  if (!imports.has(root)) {
-    const job = promisify(execFile)(resolveGodotBinary(godotBin), ["--headless", "--path", root, "--import"],
-      { windowsHide: true, timeout: 300000, maxBuffer: 16 << 20 })
-    imports.set(root, job.finally(() => imports.delete(root)))
-  }
-  await imports.get(root)
-  const failed = await pending()
-  if (failed.length) throw new Error("模型导入缓存未更新：" + failed.join(", "))
 }
 
 export function createGodotPreview({ gameRoot, godotBin, assetsRoot, mapsRoot }) {
@@ -106,14 +73,6 @@ function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argume
   return async function launchPreview(document, projectId, { cutscene } = {}) {
     if (!existsSync(join(gameRoot, "project.godot")) || !existsSync(join(gameRoot, scene.slice("res://".length)))) {
       throw new Error("找不到 Godot 工程或预览场景，请检查 STUDIO_GAME_ROOT。")
-    }
-    if (scene === BATTLE_SCENE && document.id === "amber_city") {
-      // 长短墙共用基础模型，旅店等复用暖石阶镇模型，按实际模型目录检查。
-      const buildings = join(gameRoot, "assets/buildings")
-      const models = (await readdir(buildings, { withFileTypes: true }))
-        .filter(entry => entry.isDirectory() && /^(ac_|amber_)/.test(entry.name))
-        .map(entry => join(buildings, entry.name, "model.glb"))
-      await ensureModelImports(gameRoot, godotBin, models)
     }
     const directory = await mkdtemp(join(tmpdir(), "studio-godot-preview-"))
     const snapshot = join(directory, snapshotName)

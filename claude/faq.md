@@ -18,7 +18,7 @@ Godot 4.7 单体战棋游戏：**冒险模式**（营地/小镇/关卡/商店/�
 Godot 编辑器脚本缓存坑：`dbg_restart` 不会重新编译脚本。改代码后删 `game/.godot/editor` 并重启编辑器（纯 headless/文档改动无需）。详见 `conventions.md`。
 
 ### Q6：统一测试入口与当前基线？
-`python tools/run_contracts.py`（manifest **118 契约 + 5 探针**；`--test/--group/--changed/--all/--jobs/--godot/--backend`；Windows 需 `--godot` 显式传路径）。**2026-12-15 Windows 基线 pass 105 / fail 10 / env-skip 3**（fail 清单与摘要见 `testing-and-quality.md`）。单契约：`godot --headless --path game --script res://tests/<name>_contract.gd`（Windows godot 在 `D:/Godot/`，console 版 stdout 全缓冲，看退出码）。战棋自测 `scenes/SkillTest.tscn`。
+`python tools/run_contracts.py`（manifest **118 契约 + 5 探针**；`--test/--group/--changed/--all/--jobs/--godot/--backend`；Windows 需 `--godot` 显式传路径）。**2026-12-15 Windows 基线 pass 105 / fail 10 / env-skip 3**（fail 清单与摘要见 `testing-and-quality.md`）。单契约：`godot --headless --path game --script res://tests/<name>_contract.gd`（Windows godot 在 `D:/Godot/`，console 版 stdout 全缓冲，看退出码）。战棋自测 `scenes/test/SkillTest.tscn`。
 
 ### Q7：确定性 / 快照测试挂了，先查什么？
 是否动了确定性 RNG/哈希/量化逻辑，或重排了内容 manifest / 改了稳定 ID / 用文件路径当种子——这些是"存档/世界契约"。地形/素材类契约用固化 SHA-256 快照检测回归，改确定性必挂。详见 `conventions.md` + `data-model.md`。
@@ -33,7 +33,7 @@ Godot 编辑器脚本缓存坑：`dbg_restart` 不会重新编译脚本。改代
 战棋脚本顶部注释普遍标注对应 TS 源（迁移自 phaserjs），但 TS 源不在本仓库。本仓库游戏本体是纯 GDScript；game-archive 是 TypeScript/Node。
 
 ### Q11：UI 组件库有几套？新界面用哪套？
-三层：① `ui/components/` **27 个 Pixel\* 组件** + 6 薄容器 + `component_theme.gd`（token 唯一实现，规范 `DESIGN.md`）；② `ui/srpg/` 27 .gd SRPG 子库（全幅 HUD/预测/头像/魔法阵，`SrpgUi` 工厂装配，views 已并入；story_captions_overlay 复用其对话视图；+wardrobe_dialog 换装整备）；③ 老式 battle_ui 仍在迁移中。新界面一律走 ①②，禁裸数字样式/自建 StyleBox/绝对定位/横向滚动。画廊 F6（`scenes/UIComponentGallery.tscn`）。
+三层：① `ui/components/` **27 个 Pixel\* 组件** + 6 薄容器 + `component_theme.gd`（token 唯一实现，规范 `DESIGN.md`）；② `ui/srpg/` 27 .gd SRPG 子库（全幅 HUD/预测/头像/魔法阵，`SrpgUi` 工厂装配，views 已并入；story_captions_overlay 复用其对话视图；+wardrobe_dialog 换装整备）；③ 老式 battle_ui 仍在迁移中。新界面一律走 ①②，禁裸数字样式/自建 StyleBox/绝对定位/横向滚动。画廊 F6（`scenes/test/UIComponentGallery.tscn`）。
 
 ### Q12：为什么 F5 直接进了上次的场景？
 `game/config/startup.cfg`：`auto_open_last_scene=true` 时从 Game.tscn 直跳 `last_scene`（当前 `Campaign.tscn`，随最近运行漂移；SkillTest/UIComponentGallery 默认排除）。`--battlefield`/`--reset-battle` 命令行优先。详见 `docs/startup_config.md`。
