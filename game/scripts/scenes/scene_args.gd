@@ -43,4 +43,4 @@ var battle_args: Dictionary = {}
 var pending_level_id: String = ""
 
 ## LevelSelect 用：编辑器传回的来源场景
-var level_select_return_to: String = "res://scenes/Title.tscn"
+var level_select_return_to: String = "res://scenes/Campaign.tscn"

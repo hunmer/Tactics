@@ -15,7 +15,7 @@
 
 ~~~powershell
 # 自行播放的场景，按时长录制
-python tools/record_game.py .tmp/title.mp4 --scene res://scenes/Title.tscn --seconds 5
+python tools/record_game.py .tmp/campaign.mp4 --scene res://scenes/Campaign.tscn --seconds 5
 
 # 沉浸式战斗，战场切入、火球术命中、受击和经验结算
 python tools/record_game.py .tmp/fireball.mp4 --driver res://tools/record_battle.gd --arg fireball
@@ -65,5 +65,5 @@ func _record(args: PackedStringArray) -> void:
 将示例保存为 game/tools/record_demo.gd 后可运行以下命令。每个 --arg 依次传给 _record。采集循环要有上限，只有成功时调用 finish_recording()。
 
 ~~~powershell
-python tools/record_game.py .tmp/demo.mp4 --driver res://tools/record_demo.gd --arg res://scenes/Title.tscn
+python tools/record_game.py .tmp/demo.mp4 --driver res://tools/record_demo.gd --arg res://scenes/Campaign.tscn
 ~~~

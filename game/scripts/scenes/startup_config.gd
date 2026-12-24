@@ -5,7 +5,7 @@ const PROJECT_PATH := "res://config/startup.cfg"
 const USER_PATH := "user://startup.cfg"
 const GAME_SCENE := "res://scenes/Game.tscn"
 const BATTLE_SCENE := "res://scenes/Battle.tscn"
-const RETIRED_SCENES := ["res://main.tscn", "res://scenes/CharacterMovementTest.tscn"]
+const RETIRED_SCENES := ["res://scenes/Title.tscn", "res://main.tscn", "res://scenes/CharacterMovementTest.tscn"]
 const SECTION := "startup"
 
 var path: String

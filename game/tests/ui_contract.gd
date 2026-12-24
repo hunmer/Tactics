@@ -217,27 +217,12 @@ func _run() -> void:
 	var result_page := preload("res://scenes/BattleResult.tscn").instantiate()
 	_expect(result_page.get_node("SkipButton") is PixelButtonScript, "跳过演出使用场景预置像素按钮")
 	result_page.free()
-	# 入树前即有可编辑节点，避免布局退回到 _ready 动态创建。
-	var title := preload("res://scenes/Title.tscn").instantiate()
-	_expect(title.has_node("Heading") and title.has_node("Footer"), "标题和页脚预置")
-	var bg := title.get_node("Background") as TextureRect
-	_expect(bg != null and bg.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "背景等比居中")
-	root.add_child(title)
-	_expect(bg.texture != null, "菜单背景可解析")
-	await process_frame
-	await process_frame
-	var menu_button := title.get_node("Menu/StartButton") as Button
-	_expect(menu_button.get_theme_font_size("font_size") == 24, "标题按钮保留场景字号")
-	_expect(menu_button is PixelButtonScript and menu_button.has_theme_stylebox_override("focus"), "菜单沿用像素按钮和焦点样式")
-	_expect(not menu_button.hover_sfx_enabled and not menu_button.click_sfx_enabled, "菜单按钮音效由全局处理")
-	title.free()
 	_check_source("res://scripts/scenes/game_entry.gd",
 		["UIFactoryScript.button("], [])
 	# 一方源码不再裸创建按钮：按钮族一律经 ui/components 组件 / UIFactory
 	# 创建（tests 原生夹具与 addons 第三方不在其列）。
 	for path: String in [
 		"res://scripts/scenes/battle.gd",
-		"res://scripts/scenes/title.gd",
 		"res://scripts/scenes/game_entry.gd",
 		"res://ui/srpg/views/srpg_dialogue_view.gd",
 		"res://scripts/scenes/ui_component_gallery.gd",

@@ -84,31 +84,22 @@ func _run() -> void:
 			_expect((scroll as ScrollContainer).horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "禁止横向滚动")
 		viewport.queue_free()
 		await process_frame
-	# 同时加载标题场景，确认新增入口的真实按钮与接线。
-	var menu := load("res://scenes/Title.tscn").instantiate() as Control
-	root.add_child(menu)
-	await _settle()
-	var entry := menu.find_child("SkillListButton", true, false) as Button
-	_expect(entry != null and entry.pressed.is_connected(Callable(menu, "_on_skills")), "标题菜单已连接技能图鉴入口")
-	current_scene = menu
-	if entry != null:
-		entry.pressed.emit()
-		await _settle()
-		_expect(current_scene != null and current_scene.scene_file_path == "res://scenes/SkillList.tscn", "菜单进入技能图鉴")
-		if current_scene != null and current_scene.scene_file_path == "res://scenes/SkillList.tscn":
-			var back := current_scene.find_child("BackButton", true, false) as Button
-			back.pressed.emit()
-			await _settle()
-			_expect(current_scene.scene_file_path == "res://scenes/Title.tscn", "返回按钮回到菜单")
-			var reopen := current_scene.find_child("SkillListButton", true, false) as Button
-			reopen.pressed.emit()
-			await _settle()
+	for use_escape in [false, true]:
+		change_scene_to_packed(SkillListScene)
+		await scene_changed
+		# 未安装战役时 Campaign 随后会跳转至项目选择页，只检查首次返回目标。
+		var destinations := []
+		scene_changed.connect(func(): destinations.append(current_scene.scene_file_path), CONNECT_ONE_SHOT)
+		if use_escape:
 			var cancel := InputEventAction.new()
 			cancel.action = &"ui_cancel"
 			cancel.pressed = true
 			current_scene.call("_unhandled_input", cancel)
-			await _settle()
-			_expect(current_scene.scene_file_path == "res://scenes/Title.tscn", "ESC 操作回到菜单")
+		else:
+			current_scene.get_node("Margin/Page/Header/BackButton").pressed.emit()
+		await _settle()
+		_expect(destinations == ["res://scenes/Campaign.tscn"],
+			"ESC 回到主菜单" if use_escape else "返回按钮回到主菜单")
 	if current_scene != null:
 		current_scene.queue_free()
 		current_scene = null

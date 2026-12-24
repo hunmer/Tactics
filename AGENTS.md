@@ -34,7 +34,7 @@
 | --- | --- |
 | 战棋（`scripts/scenes/battle.gd`、`scripts/battle/`、`scripts/systems/`、`scripts/core/`、`scripts/iso/`） | 无参运行 `res://scenes/Battle.tscn` 会打开单挑示例并启用沉浸式演出，可切换演出背景 |
 | 技能 / 物品系统 | `res://scenes/SkillTest.tscn` |
-| 标题 / 主菜单 | `res://scenes/Title.tscn` |
+| 标题 / 主菜单 | `res://scenes/Campaign.tscn` |
 | 契约测试 | 不用 scene，headless 命令行跑 |
 | 会话 / 启动路由 | `res://scenes/Game.tscn` |
 | 拿不准 | 先明确验证目标，不默认启动游戏 |

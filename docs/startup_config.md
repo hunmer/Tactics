@@ -22,7 +22,7 @@ excluded_scenes=["res://scenes/SkillTest.tscn"]
 | 生态世界 | `res://main.tscn` |
 | 最近战斗 | `res://scenes/Battle.tscn` |
 | 战场选择列表 | `res://scenes/Game.tscn` |
-| 标题页 | `res://scenes/Title.tscn` |
+| 标题页 | `res://scenes/Campaign.tscn` |
 | 3D 测试场景 | `res://scenes/Isometric3DTest.tscn` |
 
 初始配置保持最近战斗入口。战斗不会裸启动 `Battle.tscn`，而是通过现有 `GameSession` 流程恢复最近战斗和所需参数。显式 `--battlefield` 或 `--reset-battle` 参数优先于此配置。

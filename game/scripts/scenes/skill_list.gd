@@ -117,4 +117,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _go_back() -> void:
-	get_tree().change_scene_to_file("res://scenes/Title.tscn")
+	get_tree().change_scene_to_file("res://scenes/Campaign.tscn")
