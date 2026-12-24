@@ -370,12 +370,12 @@ export function useMapEditor(projectId: string, initialMapId: string | null, onM
     }
   }
 
-  async function openGodotPreview(mapType?: "scene"): Promise<void> {
+  async function openGodotPreview(mapType?: "scene", cutscene?: string): Promise<void> {
     if (!record || !document || previewing) return
     setPreviewing(true)
     try {
-      await previewMapInGodot(projectId, record.id, difficultyView(document, difficulty), mapType)
-      feedback.notify("success", "已启动 Godot 地图测试。")
+      await previewMapInGodot(projectId, record.id, difficultyView(document, difficulty), mapType, cutscene)
+      feedback.notify("success", cutscene ? "已启动 Godot 剧场测试（点击推进，Esc 跳过）。" : "已启动 Godot 地图测试。")
     } catch (error) {
       notifyApiError("Godot 预览失败：", error)
     } finally {

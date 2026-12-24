@@ -526,6 +526,44 @@ test("Godot 预览按关卡类型区分场景 NPC 和战斗敌军", async () => 
   }
 })
 
+test("Godot 预览可指定剧场并内嵌其引用的 captions 章节", async () => {
+  const previews = []
+  const studio = await startStudio({ launchMapPreview: async (document, _projectId, options) => previews.push({ document, options }) })
+  try {
+    const projectId = await createProject(studio.base)
+    const map = await createMap(studio.base, projectId, rowsDocument)
+    const captionsRoot = join(studio.directory, "projects", projectId, "story", "captions")
+    await mkdir(captionsRoot, { recursive: true })
+    const chapter = { chapter_id: "ch02", scenes: [{ id: "s", lines: [{ speaker: "narrator", text: "旁白" }] }] }
+    await writeFile(join(captionsRoot, "ch02_x.json"), JSON.stringify(chapter))
+    await writeFile(join(captionsRoot, "broken.json"), "{")
+    const path = mapsPath(projectId, `/${map.id}/godot-preview`)
+    const cutscenes = [
+      { id: "talk", captions: { chapter: "ch02", scene: "s" }, steps: [{ op: "say", line: 0 }] },
+      { id: "plain", steps: [{ op: "wait", seconds: 0 }] },
+    ]
+    const scene = { ...rowsDocument, mapType: "scene", npcUnits: rowsDocument.enemyUnits, enemyUnits: [], cutscenes }
+    assert.equal((await request(studio.base, "POST", path, { document: scene, cutscene: "talk" })).status, 204)
+    assert.deepEqual(previews[0].options, { cutscene: "talk" })
+    assert.deepEqual(previews[0].document.cutscene_captions, { ch02: chapter })
+    assert.deepEqual(previews[0].document.cutscenes, cutscenes)
+    assert.equal((await request(studio.base, "POST", path, { document: { ...scene, cutscenes: [cutscenes[1]] } })).status, 204)
+    assert.deepEqual(previews[1].options, {})
+    assert.equal(previews[1].document.cutscene_captions, undefined, "未引用 captions 不内嵌")
+    const missing = await request(studio.base, "POST", path, { document: scene, cutscene: "nope" })
+    assert.equal(missing.status, 400)
+    assert.equal((await missing.json()).path, "cutscene")
+    const battle = await request(studio.base, "POST", path, { document: { ...rowsDocument, cutscenes }, cutscene: "plain" })
+    assert.equal(battle.status, 400, "战斗地图暂不支持剧场测试")
+    const invalid = await request(studio.base, "POST", path, { document: { ...scene, cutscenes: [{ id: "x", steps: [{ op: "fly" }] }] } })
+    assert.equal(invalid.status, 400)
+    assert.equal((await invalid.json()).path, "cutscenes[0].steps[0].op")
+    assert.equal(previews.length, 2)
+  } finally {
+    await studio.cleanup()
+  }
+})
+
 test("Godot 预览使用编辑快照并保留已保存草稿", async () => {
   const previews = []
   const studio = await startStudio({ launchMapPreview: async (document) => previews.push(document) })

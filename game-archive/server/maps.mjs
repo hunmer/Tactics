@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto"
-import { existsSync, readdirSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { deleteMapEnvelope, mapPath, readMapEnvelope, saveMapEnvelope } from "./map-storage.mjs"
 import { dirname, join, resolve } from "node:path"
 import express from "express"
@@ -20,6 +20,9 @@ import { revealInFileExplorer } from "./reveal.mjs"
 //   DELETE /api/v1/projects/:projectId/maps/:mapId      → 204 / 404
 //   GET  /api/v1/projects/:projectId/maps/:mapId/export → attachment，最近保存修订的原文档 JSON
 //   POST /api/v1/projects/:projectId/maps/:mapId/reveal → 204 / 404：在系统资源管理器中定位草稿 JSON
+//   POST /api/v1/projects/:projectId/maps/:mapId/godot-preview { document, mapType?, cutscene? } → 204
+//        cutscene：剧场 id（须在 document.cutscenes 里），Godot 场景测试载入后直接播放；
+//        剧场引用的 captions 章节内嵌进快照 cutscene_captions（不进发布产物）。
 // thumbnail 为等距缩略图 data URI（列表专用，保存时生成；旧信封列表时懒补全回写）。
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -308,13 +311,43 @@ export function registerMapRoutes(app, { mapsRoot, assetsRoot, launchMapPreview,
     const result = prepareMapPreview(draft, level, request.body.mapType, assetsRoot, projectId)
     if (result.error) return response.status(400).json(result)
     const { document } = result
+    const cutscene = request.body.cutscene
+    if (cutscene !== undefined) {
+      if (typeof cutscene !== "string" || !(document.cutscenes ?? []).some(({ id }) => id === cutscene)) {
+        return response.status(400).json({ error: "要测试的剧场不存在，请先保存剧场。", path: "cutscene" })
+      }
+      if (document.mapType !== "scene") {
+        return response.status(400).json({ error: "剧场目前只能在场景地图（自由移动）上测试。", path: "cutscene" })
+      }
+    }
+    const captions = cutsceneCaptions(document.cutscenes, join(mapsRoot, projectId, "story", "captions"))
+    if (Object.keys(captions).length) document.cutscene_captions = captions
     try {
-      await launchMapPreview(document, projectId)
+      await launchMapPreview(document, projectId, cutscene === undefined ? {} : { cutscene })
       response.status(204).end()
     } catch (error) {
       response.status(503).json({ error: error.message })
     }
   })
+}
+
+
+// 剧场引用的 captions 章节：项目 story/captions/*.json 里按 chapter_id 取原文（缺失/损坏跳过，
+// Godot 端随后按绑定表兜底读取，仍缺则跳过 say.line 步骤）。
+export function cutsceneCaptions(cutscenes, captionsRoot) {
+  const wanted = new Set((Array.isArray(cutscenes) ? cutscenes : [])
+    .map((cutscene) => cutscene?.captions?.chapter).filter((chapter) => typeof chapter === "string"))
+  const found = {}
+  if (!wanted.size || !existsSync(captionsRoot)) return found
+  for (const file of readdirSync(captionsRoot).filter((name) => name.endsWith(".json")).sort()) {
+    try {
+      const raw = JSON.parse(readFileSync(join(captionsRoot, file), "utf8"))
+      if (wanted.has(raw?.chapter_id) && !found[raw.chapter_id]) found[raw.chapter_id] = raw
+    } catch {
+      // 单个章节文件损坏不影响预览。
+    }
+  }
+  return found
 }
 
 

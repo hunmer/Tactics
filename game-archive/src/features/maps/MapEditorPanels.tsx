@@ -26,6 +26,7 @@ import { ReplacePanel, type ReplaceSlot } from "./ReplacePanel"
 import { readAnimals, setAnimal, type Species } from "./animals"
 import { UnitsPanel } from "./UnitsPanel"
 import { SelectedPanel, type SelectedMapItem } from "./SelectedPanel"
+import { CutscenePanel } from "./CutscenePanel"
 import type { ApplyEdit } from "./useMapEditor"
 import type { DocumentBuildingRef, DocumentPropRef } from "./useDocumentProjections"
 import type { BattlefieldDocument, BatchCommand } from "./shared"
@@ -37,6 +38,9 @@ export interface MapEditorPanelsProps {
   difficulty: Difficulty
   onDifficultyChange: (key: Difficulty) => void
   editorTab: string
+  /** 剧场面板「在 Godot 测试」：以当前编辑快照启动场景测试并播放该剧场。 */
+  onPreviewCutscene: (cutsceneId: string) => void
+  previewing: boolean
   footerActions: ReactNode
   onTabChange: (tab: string) => void
   applyEdit: ApplyEdit
@@ -257,6 +261,7 @@ export function MapEditorPanels(props: MapEditorPanelsProps) {
         <TabsTrigger value="asset">素材</TabsTrigger>
         <TabsTrigger value="entities">实体</TabsTrigger>
         <TabsTrigger value="selected">选中</TabsTrigger>
+        <TabsTrigger value="cutscene">剧场</TabsTrigger>
       </TabsList>
       <TabsContent value="map" className="min-w-0 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
         <MapInfoPanel key={props.mapId} {...props} />
@@ -400,6 +405,18 @@ export function MapEditorPanels(props: MapEditorPanelsProps) {
           onBuildingScaleChange={onSelectedBuildingScaleChange}
           onBuildingBatchAction={onSelectedBuildingBatchAction}
           onDelete={onDeleteSelected}
+        />
+      </TabsContent>
+      <TabsContent value="cutscene" className="grid content-start gap-4 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
+        <CutscenePanel
+          key={props.mapId}
+          projectId={projectId}
+          document={document}
+          applyEdit={applyEdit}
+          selectedCell={selectedMapItem?.kind === "cell" ? { x: selectedMapItem.x, y: selectedMapItem.y } : null}
+          isScene={(document as { mapType?: string }).mapType === "scene"}
+          previewing={props.previewing}
+          onPreview={props.onPreviewCutscene}
         />
       </TabsContent>
       <div role="group" aria-label="地图操作" className="flex shrink-0 flex-wrap gap-2 border-t pt-2">

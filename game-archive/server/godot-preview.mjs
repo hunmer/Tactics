@@ -103,7 +103,7 @@ export function resolveGodotBinary(godotBin) {
 }
 
 function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argument, assetsRoot, mapsRoot }) {
-  return async function launchPreview(document, projectId) {
+  return async function launchPreview(document, projectId, { cutscene } = {}) {
     if (!existsSync(join(gameRoot, "project.godot")) || !existsSync(join(gameRoot, scene.slice("res://".length)))) {
       throw new Error("找不到 Godot 工程或预览场景，请检查 STUDIO_GAME_ROOT。")
     }
@@ -120,6 +120,7 @@ function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argume
     const cleanup = () => rm(directory, { recursive: true, force: true })
     try {
       const extraArgs = []
+      if (typeof cutscene === "string" && cutscene) extraArgs.push("--cutscene=" + cutscene)
       if (mapsRoot && projectId) extraArgs.push("--studio-balance=" + resolve(mapsRoot, projectId, "balance.json"))
       if (assetsRoot && projectId) {
         const files = {}

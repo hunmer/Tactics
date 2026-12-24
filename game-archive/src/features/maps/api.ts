@@ -132,11 +132,12 @@ export async function revealMap(projectId: string, mapId: string): Promise<void>
   await requestJson<void>(`${mapsPath(projectId, mapId)}/reveal`, { method: "POST" })
 }
 
-export async function previewMapInGodot(projectId: string, mapId: string, document: BattlefieldDocument, mapType?: "scene"): Promise<void> {
+/** cutscene：剧场 id，场景测试载入后直接播放（仅场景地图）。 */
+export async function previewMapInGodot(projectId: string, mapId: string, document: BattlefieldDocument, mapType?: "scene", cutscene?: string): Promise<void> {
   await requestJson<void>(`${mapsPath(projectId, mapId)}/godot-preview`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ document, mapType }),
+    body: JSON.stringify({ document, mapType, cutscene }),
   })
 }
 

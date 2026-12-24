@@ -1158,6 +1158,8 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
             editor.setDifficulty(key)
           }}
           editorTab={editorTab}
+          onPreviewCutscene={(cutsceneId) => void editor.openGodotPreview("scene", cutsceneId)}
+          previewing={editor.previewing}
           footerActions={
             <>
               <Button size="sm" variant="outline" onClick={() => setShowGenerate(true)}>按群系生成…</Button>

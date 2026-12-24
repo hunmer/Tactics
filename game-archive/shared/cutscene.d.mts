@@ -1,0 +1,37 @@
+export type CutsceneCell = [number, number]
+export type CutsceneTarget = string | CutsceneCell
+export type CutsceneStep =
+  | { op: "cinematic"; on: boolean }
+  | { op: "camera"; focus: CutsceneTarget; seconds?: number }
+  | { op: "follow"; actor: string | null }
+  | { op: "move"; actor: string; to: CutsceneTarget; async?: boolean; run?: boolean }
+  | { op: "face"; actor: string; to: CutsceneTarget }
+  | { op: "say"; line?: number; text?: string; actor?: string; style?: "bubble" | "box" }
+  | { op: "wait"; seconds: number }
+  | { op: "join" }
+export type CutsceneOp = CutsceneStep["op"]
+export interface Cutscene {
+  id: string
+  title?: string
+  trigger?: "manual" | "on_enter"
+  captions?: { chapter: string; scene: string }
+  cast?: Record<string, string>
+  steps: CutsceneStep[]
+}
+export interface CutsceneProblem { message: string; path: string }
+export const CUTSCENE_OPS: readonly CutsceneOp[]
+export const CUTSCENE_TRIGGERS: readonly ("manual" | "on_enter")[]
+export const CUTSCENE_STYLES: readonly ("bubble" | "box")[]
+export const LEADER_REF: "@leader"
+export const MAX_CUTSCENES: number
+export const MAX_STEPS: number
+export const MAX_TEXT: number
+export const MAX_REF: number
+export const MAX_SECONDS: number
+export function cutscenesProblem(value: unknown): CutsceneProblem | null
+export function cutsceneProblem(cutscene: unknown): CutsceneProblem | null
+export function stepProblem(step: unknown, hasCaptions?: boolean): CutsceneProblem | null
+export function cutsceneActorKeys(cutscene: unknown): string[]
+export function matchCutsceneUnit<T>(units: T[], ref: string): T | null
+export function missingCutsceneActors(cutscene: unknown, document: unknown): string[]
+export function cutsceneTemplate(id: string, document: unknown): Cutscene
