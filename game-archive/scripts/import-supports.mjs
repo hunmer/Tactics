@@ -1,6 +1,7 @@
 // 从仓库根目录运行 node game-archive/scripts/import-supports.mjs，默认保护已编辑的图谱。
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { basename } from "node:path"
+import { supportLayout } from "../shared/supportLayout.mjs"
 import { validateSupports } from "../server/supports.mjs"
 
 export function convertSupports(chapters) {
@@ -22,14 +23,9 @@ export function convertSupports(chapters) {
       lines: scene.lines.map(line => ({ ...line, speaker: ids[line.speaker] ?? line.speaker })),
     })) }
   })
-  // 高连接度角色居中，其余沿椭圆排布。
-  const degree = n => edges.filter(e => e.source === n.id || e.target === n.id).length
-  const nodes = [...roles.values()].sort((a, b) => degree(b) - degree(a))
-  nodes.forEach((n, i) => {
-    const angle = 2 * Math.PI * (i - 2) / (nodes.length - 2)
-    n.x = i < 2 ? i * 250 : Math.round(125 + 580 * Math.cos(angle))
-    n.y = i < 2 ? 0 : Math.round(390 * Math.sin(angle))
-  })
+  const nodes = [...roles.values()]
+  const positions = supportLayout(nodes, edges)
+  for (const node of nodes) Object.assign(node, positions.get(node.id))
   const graph = { nodes, edges }
   const error = validateSupports(graph)
   if (error) throw new Error(error)
