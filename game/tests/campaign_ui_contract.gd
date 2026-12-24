@@ -1010,7 +1010,7 @@ class StubSession extends Node:
 			})
 		return result
 
-	func prepare_battle(level_id: String) -> Dictionary:
+	func prepare_battle(level_id: String, _plan: Array = []) -> Dictionary:
 		prepare_calls.append(level_id)
 		# 测试默认阻止真实出征（避免 change_scene 破坏测试树）。
 		return {"ok": false, "error": "测试桩：阻止真实进入战斗"}

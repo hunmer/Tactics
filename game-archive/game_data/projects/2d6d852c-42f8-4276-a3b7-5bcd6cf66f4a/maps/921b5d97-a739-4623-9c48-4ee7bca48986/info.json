@@ -1,8 +1,8 @@
 {
 	"id": "921b5d97-a739-4623-9c48-4ee7bca48986",
 	"name": "支线 · 河谷黑市后街",
-	"revision": 2,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T18:31:03.903Z",
 	"document": {
 		"id": "sq_black_market",
 		"name": "支线 · 河谷黑市后街",
@@ -974,7 +974,7 @@
 					{
 						"op": "camera",
 						"focus": "trafficker",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "say",
@@ -989,7 +989,7 @@
 					{
 						"op": "camera",
 						"focus": "hero",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "move",
@@ -1021,6 +1021,19 @@
 						"on": false
 					}
 				]
+			}
+		],
+		"portals": [
+			{
+				"id": "warehouse",
+				"label": "进入货仓",
+				"x": 7,
+				"y": 4,
+				"to": {
+					"map": "in_black_market_warehouse",
+					"x": 7,
+					"y": 13
+				}
 			}
 		]
 	}

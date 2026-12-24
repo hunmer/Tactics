@@ -81,6 +81,7 @@ function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argume
       const extraArgs = []
       if (typeof cutscene === "string" && cutscene) extraArgs.push("--cutscene=" + cutscene)
       if (mapsRoot && projectId) extraArgs.push("--studio-balance=" + resolve(mapsRoot, projectId, "balance.json"))
+      if (mapsRoot && projectId && scene === BATTLE_SCENE) extraArgs.push("--studio-maps=" + resolve(mapsRoot, projectId, "maps"))
       if (assetsRoot && projectId) {
         const files = {}
         for (const asset of readLibrary(assetsRoot, projectId).assets) {

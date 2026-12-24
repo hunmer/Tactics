@@ -1,0 +1,595 @@
+{
+	"id": "b22e3684-883d-40bc-91a9-93394c1d980b",
+	"name": "灰石关驿站 · 议事厅",
+	"revision": 3,
+	"updatedAt": "2026-12-24T18:33:32.718Z",
+	"document": {
+		"id": "in_greystone_council",
+		"name": "灰石关驿站 · 议事厅",
+		"description": "灰石关驿站室内：暖炉、长议事桌与卷宗书柜，橡木门外是关内商道。第 2 章「议会的算盘与决裂」舞台。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_greystone_council_fireplace_1",
+				"asset_id": "in_greystone_council_fireplace",
+				"x": 1,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_bookshelf_2",
+				"asset_id": "in_greystone_council_bookshelf",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_council_table_3",
+				"asset_id": "in_greystone_council_council_table",
+				"x": 5,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_supplies_4",
+				"asset_id": "in_greystone_council_supplies",
+				"x": 1,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_door_5",
+				"asset_id": "in_greystone_council_door",
+				"x": 15,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_chair_6",
+				"asset_id": "in_greystone_council_chair",
+				"x": 5,
+				"y": 4,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_greystone_council_chair_7",
+				"asset_id": "in_greystone_council_chair",
+				"x": 5,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_chair_8",
+				"asset_id": "in_greystone_council_chair",
+				"x": 6,
+				"y": 4,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_greystone_council_chair_9",
+				"asset_id": "in_greystone_council_chair",
+				"x": 6,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_chair_10",
+				"asset_id": "in_greystone_council_chair",
+				"x": 8,
+				"y": 4,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_greystone_council_chair_11",
+				"asset_id": "in_greystone_council_chair",
+				"x": 8,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_chair_12",
+				"asset_id": "in_greystone_council_chair",
+				"x": 9,
+				"y": 4,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_greystone_council_chair_13",
+				"asset_id": "in_greystone_council_chair",
+				"x": 9,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_candelabra_14",
+				"asset_id": "in_greystone_council_candelabra",
+				"x": 14,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_greystone_council_candelabra_15",
+				"asset_id": "in_greystone_council_candelabra",
+				"x": 14,
+				"y": 10,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 13,
+				"y": 6
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_greystone_council_fireplace": {
+				"id": "in_greystone_council_fireplace",
+				"name": "灰石大壁炉",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_greystone_council_fireplace_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 693519,
+				"sha256": "0a6ef9130c9addd36389d7c3228b21b9ea8cd2fb42b119a0ce8465520a16a876",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							]
+						]
+					},
+					"ground_width_px": 308.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7695
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_greystone_council_bookshelf": {
+				"id": "in_greystone_council_bookshelf",
+				"name": "卷宗书柜",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_greystone_council_bookshelf_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 691751,
+				"sha256": "1f59081ab63b94ac7b0622b0f9b2e777f97ba232b9fbed74976c6ba8adf24a17",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							]
+						]
+					},
+					"ground_width_px": 272,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7891
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_greystone_council_council_table": {
+				"id": "in_greystone_council_council_table",
+				"name": "长议事桌",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_greystone_council_council_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 545841,
+				"sha256": "fdc82abd30954f39a5263ecd73295f5ab857f4f2e1c4c5a8f939e0329fa97636",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							]
+						]
+					},
+					"ground_width_px": 458.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7188
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_greystone_council_chair": {
+				"id": "in_greystone_council_chair",
+				"name": "高背木椅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_greystone_council_chair_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 415863,
+				"sha256": "2cddcd20fc8f7167bdf3d9f360120de46bd3d7b34bb0bd5bab66d2825162fd75",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 265.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7871
+					},
+					"pivot_space": "frame",
+					"scale": 0.8027108774310266
+				}
+			},
+			"in_greystone_council_supplies": {
+				"id": "in_greystone_council_supplies",
+				"name": "角落物资堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_greystone_council_supplies_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 889606,
+				"sha256": "2eb2a743e9c058ce8f44a89e2839c8f2423777921109ea011fb39d697d91f439",
+				"saved": true,
+				"tags": [
+					"interior",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 429.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7012
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_greystone_council_candelabra": {
+				"id": "in_greystone_council_candelabra",
+				"name": "铁制落地烛台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_greystone_council_candelabra_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 222085,
+				"sha256": "4b2065fe6ed05e3d749b2496a4f8187608a90f9c4710fe63a504c6038eebfb5e",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 128.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8809
+					},
+					"pivot_space": "frame",
+					"scale": 0.5033486466495619
+				}
+			},
+			"in_greystone_council_door": {
+				"id": "in_greystone_council_door",
+				"name": "橡木门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_greystone_council_door_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 492164,
+				"sha256": "691f1a1c1b508220deae115780e0384e9d891b714cd9a42d280f4fb22e157681",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							]
+						]
+					},
+					"ground_width_px": 275,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.791
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_greystone_council_brickwall": {
+				"id": "in_greystone_council_brickwall",
+				"name": "灰石矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_greystone_council_brickwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10373,
+				"sha256": "2c214ba66bef248ac3b6579fc3f80a9caf2e018f30d835d97ee19c0b5118388b",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_greystone_council_oak": {
+				"id": "in_greystone_council_oak",
+				"name": "橡木地板",
+				"kind": "terrain",
+				"image": "tiles/in_greystone_council_oak.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10182,
+				"sha256": "8efce500218b745407a909f7e4ca2ab0de1c07c302c282006047f70c87c22d43",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_greystone_council_redcarpet": {
+				"id": "in_greystone_council_redcarpet",
+				"name": "暗红地毯",
+				"kind": "terrain",
+				"image": "tiles/in_greystone_council_redcarpet.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9907,
+				"sha256": "27a78727590d5571c0e09766010776989b2ee4e20270e92c7d23529bd917b6be",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_noble",
+				"name": "城邦议员",
+				"x": 4,
+				"y": 5
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_merchant",
+				"name": "碎月湾商会代表",
+				"x": 7,
+				"y": 3
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_scholar",
+				"name": "议会书记",
+				"x": 3,
+				"y": 2
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "厅门卫兵",
+				"x": 13,
+				"y": 4
+			}
+		],
+		"mapType": "scene",
+		"portals": [
+			{
+				"id": "exit",
+				"label": "回到驿站院子",
+				"x": 14,
+				"y": 5,
+				"to": {
+					"map": "fr_greystone_pass_inn",
+					"x": 8,
+					"y": 7
+				}
+			}
+		]
+	}
+}
