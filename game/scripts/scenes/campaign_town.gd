@@ -2,6 +2,8 @@
 extends "res://scripts/scenes/battle.gd"
 
 signal facility_requested(action: String)
+## 主角进入出入口；由冒险主界面或场景测试切换地图。
+signal portal_requested(portal: Dictionary)
 ## 地图剧场播完（含跳过）。
 signal cutscene_finished(id: String)
 
@@ -67,6 +69,13 @@ var _roofs := {}
 var _highest_roof := 0
 var nearby := {}
 var _facilities: Array[Dictionary] = []
+## 可用出入口（chapter.portals 中目标可达的部分）。portal_open(map_id) 由宿主注入；
+## 未注入或目标没有随战役发布时，该入口不显示。
+var portal_open: Callable
+## 从别的地图走进来时的落脚格；(-1, -1) 表示用地图自带的主角位置。
+var arrival_cell := Vector2i(-1, -1)
+var _portals: Array[Dictionary] = []
+var _target_portal := {}
 var _hint: Label
 var _tracker: SrpgFrame
 var _cinematic := false
@@ -126,6 +135,7 @@ func _ready() -> void:
 	_party_enabled = _party_enabled and not party_roster.is_empty()
 	chapter.playerUnits = [hero]
 	_configure_battle_grid()
+	_place_arrival()
 	_setup_b2_render()
 	_sprites.show_idle_weapons = false
 	# 漫步时从东侧看主街，向北上楼在屏幕上向右移动。仅启用街景的地图使用此角度。
@@ -163,6 +173,7 @@ func _ready() -> void:
 	_markers.bubble = _bubbles._bubble
 	_markers.z_index = 49
 	add_child(_markers)
+	_setup_portals()
 	_refresh_markers()
 	var assets: Dictionary = chapter.get("user_assets", {})
 	for entry: Dictionary in chapter.get("buildings", []):
@@ -195,7 +206,8 @@ func _ready() -> void:
 		_refresh_tracker("loaded")
 	if studio_preview:
 		var requested := CmdArgs.get_string("cutscene", "")
-		if not requested.is_empty():
+		# 经出入口换图后不重播启动参数指定的剧场。
+		if not requested.is_empty() and arrival_cell == Vector2i(-1, -1):
 			play_cutscene.call_deferred(requested)
 
 
@@ -511,6 +523,13 @@ func _update_hint() -> void:
 			var trade := " · 商店" if str(npc.get("assetId", "")) in Residents.VENDORS else ""
 			nearby = {"npc": npc, "label": "交谈 · %s%s" % [npc.name, trade]}
 			break
+	# 门口优先于附近设施；与居民相邻时，站到门口格上才优先进门。
+	for portal in _portals:
+		var gap := GridSystem.distance(hero.position, portal.cell)
+		if gap == 0 or (gap == 1 and not nearby.has("npc")):
+			nearby = {"portal": portal, "label": portal.label}
+			if gap == 0:
+				break
 	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
 	var view := "透视" if board.camera.map_perspective else "正交"
 	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
@@ -723,6 +742,7 @@ func _draw_route() -> void:
 
 func cancel_route() -> void:
 	_target_npc = {}
+	_target_portal = {}
 	_route.clear()
 	_draw_route()
 
@@ -739,7 +759,10 @@ func walk_to_screen(screen_pos: Vector2) -> void:
 		return
 	cancel_route()
 	_update_hint()
+	var portal := _portal_at(goal)
 	if goal == hero.position:
+		if not portal.is_empty() and not moving:
+			_enter_portal(portal)
 		return
 	var npc := grid.unit_at(goal.x, goal.y)
 	if npc.get("id") in _homes:
@@ -751,6 +774,7 @@ func walk_to_screen(screen_pos: Vector2) -> void:
 	if _route.is_empty():
 		_hint.text += "  ·  这里无法到达"
 		return
+	_target_portal = portal
 	_draw_route()
 
 
@@ -925,9 +949,12 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 		actor.set_flight_overlay(requires_flight())
 		if _route.size() <= 1:
 			var target_npc := _target_npc
+			var target_portal := _target_portal
 			cancel_route()
 			if not target_npc.is_empty():
 				_talk(target_npc)
+			elif target_portal.get("cell") == hero.position:
+				_enter_portal(target_portal)
 		elif not _route.is_empty():
 			_draw_route()
 		_update_hint()
@@ -945,8 +972,41 @@ func interact() -> void:
 	_update_hint()
 	if nearby.has("npc"):
 		_talk(nearby.npc)
+	elif nearby.has("portal"):
+		_enter_portal(nearby.portal)
 	elif nearby.has("action"):
 		_use_shortcut(nearby.action)
+
+
+func _place_arrival() -> void:
+	if arrival_cell == Vector2i(-1, -1) or arrival_cell == hero.position:
+		return
+	var taken: bool = chapter.get("npcUnits", []).any(func(npc): return npc.position == arrival_cell)
+	if taken or not grid.in_bounds(arrival_cell.x, arrival_cell.y) or not _free_cell(arrival_cell):
+		push_warning("[portal] %s 的到达格 %s 不可站立，改用默认位置" % [chapter.get("id", ""), arrival_cell])
+		return
+	grid.place_unit(hero, arrival_cell.x, arrival_cell.y)
+
+
+func _setup_portals() -> void:
+	for portal: Dictionary in chapter.get("portals", []):
+		if portal_open.is_valid() and portal_open.call(portal.map):
+			_portals.append(portal)
+			var cell: Vector2i = portal.cell
+			_markers.doors.append(IsoProjection.grid_to_world(cell, renderer.visual_top_level(cell.x, cell.y)))
+
+
+func _portal_at(cell: Vector2i) -> Dictionary:
+	for portal in _portals:
+		if portal.cell == cell:
+			return portal
+	return {}
+
+
+func _enter_portal(portal: Dictionary) -> void:
+	_set_cinematic(false)
+	cancel_route()
+	portal_requested.emit(portal)
 
 
 ## 临界阻尼跟随。跨格时保留速度，折返和停步时连续减速，楼梯沿平滑坡线取样。

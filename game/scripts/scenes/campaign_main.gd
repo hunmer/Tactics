@@ -72,7 +72,7 @@ var _town_prep := false
 var _loading_town := false
 
 
-func _enter_home(scene_id := "") -> bool:
+func _enter_home(scene_id := "", arrival := Vector2i(-1, -1), loading_text := "正在进入营地…") -> bool:
 	# 读档会先释放旧营地。界面返回则复用原地图、角色和镜头。
 	if _town != null and scene_id.is_empty():
 		_show_town()
@@ -85,15 +85,15 @@ func _enter_home(scene_id := "") -> bool:
 	# 无序章的新游戏已有建档遮罩，沿用它的进度与关闭时机。
 	if _creating_adventure:
 		_loading_screen.set_loading_text("正在进入营地…")
-		return _build_town(sess, scene_id)
+		return _build_town(sess, scene_id, arrival)
 	_loading_town = true
-	_loading_screen.show_loading("正在进入营地…", true)
+	_loading_screen.show_loading(loading_text, true)
 	_loading_screen.set_loading_progress(0.0)
 	# 先让遮罩上屏，再同步解析地图和创建 3D 场景。
 	await get_tree().create_timer(ADVENTURE_LOADING_INTRO_SECONDS, true, false, true).timeout
 	if not _loading_town:
 		return false
-	var entered := _build_town(sess, scene_id)
+	var entered := _build_town(sess, scene_id, arrival)
 	if entered:
 		_loading_screen.set_loading_progress(1.0)
 		await get_tree().process_frame
@@ -111,7 +111,7 @@ func _finish_town_loading() -> void:
 			_loading_screen.hide_loading()
 
 
-func _build_town(sess: Node, scene_id: String) -> bool:
+func _build_town(sess: Node, scene_id: String, arrival := Vector2i(-1, -1)) -> bool:
 	var loaded: Dictionary = sess.load_scene_map(scene_id)
 	if loaded.is_empty():
 		return false
@@ -124,6 +124,9 @@ func _build_town(sess: Node, scene_id: String) -> bool:
 	_town.chapter = loaded.chapter
 	_town.party_roster = sess.get_profile().get("roster", [])
 	_town.facility_requested.connect(_use_facility)
+	_town.arrival_cell = arrival
+	_town.portal_open = func(map_id: String) -> bool: return not sess.scene_for_map(map_id).is_empty()
+	_town.portal_requested.connect(_use_portal)
 	_town.dialogue_mount = mount_overlay
 	_town.input_blocked = func(): return _creating_adventure or _loading_town or modal_open()
 	_screens.add_child(_town)
@@ -205,6 +208,15 @@ func _use_facility(action: String) -> void:
 				go_skilltree(prep.selected_unit_id)
 			else:
 				show_srpg("prep")
+
+
+## 走进出入口：换到目标场景的指定格子。目标没有随战役发布时入口本就不显示。
+func _use_portal(portal: Dictionary) -> void:
+	if _srpg_screen_id != "town" or _loading_town or modal_open():
+		return
+	var target: Dictionary = session().scene_for_map(portal.map)
+	if not target.is_empty():
+		_enter_home(target.id, portal.arrival, "正在前往%s…" % target.name)
 
 
 func _on_town_click(event: InputEvent) -> void:

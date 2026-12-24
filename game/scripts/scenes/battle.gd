@@ -65,6 +65,7 @@ const ActionPresentationScript = preload("res://scripts/battle/battle_action_pre
 const BattleHistoryFlowScript = preload("res://scripts/battle/battle_history_flow.gd")
 const BattleSettlementFlowScript = preload("res://scripts/battle/battle_settlement_flow.gd")
 const BattleSpriteFlowScript = preload("res://scripts/battle/battle_sprite_flow.gd")
+const WorkspaceScenes = preload("res://scripts/studio/workspace_scenes.gd")
 
 var action_anim: Node = null
 var _presentation: ActionPresentationScript
@@ -242,12 +243,7 @@ func _ready() -> void:
 		set_process(false)
 		set_process_input(false)
 		set_process_unhandled_input(false)
-		var town = load("res://scripts/scenes/campaign_town.gd").new()
-		town.name = "Town"
-		town.chapter = chapter
-		town.studio_preview = true
-		add_child(town)
-		get_window().title = "场景测试 · %s" % chapter.name
+		_open_preview_town(chapter)
 		return
 	_configure_battle_grid()
 	if _studio_map_preview:
@@ -627,6 +623,29 @@ func _configure_scene_args() -> bool:
 	_campaign_level_id = String(args.get("campaign_level_id", "")) if not _campaign_token.is_empty() else ""
 	_tutorial_chapter = _story_flow.tutorial_chapter_for_level(_campaign_level_id)
 	return true
+
+
+## 场景测试：漫步当前地图；走进出入口时从工作区读取目标地图并换图。
+func _open_preview_town(target: Dictionary, arrival := Vector2i(-1, -1)) -> void:
+	var town = load("res://scripts/scenes/campaign_town.gd").new()
+	var maps_root := CmdArgs.get_string("studio-maps", "")
+	town.chapter = target
+	town.studio_preview = true
+	town.arrival_cell = arrival
+	town.portal_open = WorkspaceScenes.has.bind(maps_root)
+	town.portal_requested.connect(func(portal: Dictionary) -> void:
+		var loaded := WorkspaceScenes.load_scene(portal.map, maps_root)
+		if not loaded.ok:
+			push_error("场景切换失败：%s" % loaded.error)
+			return
+		loaded.chapter["studio_asset_root"] = target.get("studio_asset_root", "")
+		remove_child(town)
+		town.queue_free()
+		_open_preview_town(loaded.chapter, portal.arrival)
+	, CONNECT_DEFERRED)
+	town.name = "Town"
+	add_child(town)
+	get_window().title = "场景测试 · %s" % target.name
 
 
 ## _ready 拆分件②：网格 + 单位 + 回合 + 回合编排器 + 战旗持久化 + 托管接管。

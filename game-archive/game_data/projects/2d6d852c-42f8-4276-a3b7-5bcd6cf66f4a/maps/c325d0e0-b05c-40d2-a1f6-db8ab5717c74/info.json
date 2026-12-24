@@ -1,0 +1,773 @@
+{
+	"id": "c325d0e0-b05c-40d2-a1f6-db8ab5717c74",
+	"name": "圣城艾尔萨 · 白色大殿",
+	"revision": 4,
+	"updatedAt": "2026-12-24T18:33:33.019Z",
+	"document": {
+		"id": "in_elsath_sanctum",
+		"name": "圣城艾尔萨 · 白色大殿",
+		"description": "圣座大殿：金色长毯通向纯白祭坛，圣像已断，石柱倾倒，穹顶碎石落满殿内。第 15A 章终局决战与四卷归位之地。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_elsath_sanctum_crypt_stair_1",
+				"asset_id": "in_elsath_sanctum_crypt_stair",
+				"x": 17,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_broken_statue_2",
+				"asset_id": "in_elsath_sanctum_broken_statue",
+				"x": 9,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_altar_3",
+				"asset_id": "in_elsath_sanctum_altar",
+				"x": 9,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_fallen_statue_4",
+				"asset_id": "in_elsath_sanctum_fallen_statue",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_holy_gate_5",
+				"asset_id": "in_elsath_sanctum_holy_gate",
+				"x": 8,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_6",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 3,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_7",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 3,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_8",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 3,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_9",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 16,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_10",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 16,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_broken_column_11",
+				"asset_id": "in_elsath_sanctum_broken_column",
+				"x": 15,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_pew_12",
+				"asset_id": "in_elsath_sanctum_pew",
+				"x": 5,
+				"y": 8,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_elsath_sanctum_pew_13",
+				"asset_id": "in_elsath_sanctum_pew",
+				"x": 12,
+				"y": 8,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_elsath_sanctum_pew_14",
+				"asset_id": "in_elsath_sanctum_pew",
+				"x": 5,
+				"y": 10,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_elsath_sanctum_pew_15",
+				"asset_id": "in_elsath_sanctum_pew",
+				"x": 12,
+				"y": 10,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_elsath_sanctum_pew_16",
+				"asset_id": "in_elsath_sanctum_pew",
+				"x": 5,
+				"y": 12,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_elsath_sanctum_pew_17",
+				"asset_id": "in_elsath_sanctum_pew",
+				"x": 12,
+				"y": 12,
+				"rotation": 2
+			},
+			{
+				"instance_id": "in_elsath_sanctum_candelabrum_18",
+				"asset_id": "in_elsath_sanctum_candelabrum",
+				"x": 3,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_candelabrum_19",
+				"asset_id": "in_elsath_sanctum_candelabrum",
+				"x": 16,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_candelabrum_20",
+				"asset_id": "in_elsath_sanctum_candelabrum",
+				"x": 3,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_candelabrum_21",
+				"asset_id": "in_elsath_sanctum_candelabrum",
+				"x": 18,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_rubble_22",
+				"asset_id": "in_elsath_sanctum_rubble",
+				"x": 1,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_rubble_23",
+				"asset_id": "in_elsath_sanctum_rubble",
+				"x": 17,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_rubble_24",
+				"asset_id": "in_elsath_sanctum_rubble",
+				"x": 6,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_rubble_25",
+				"asset_id": "in_elsath_sanctum_rubble",
+				"x": 18,
+				"y": 8,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 9,
+				"y": 13
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_elsath_sanctum_altar": {
+				"id": "in_elsath_sanctum_altar",
+				"name": "白石祭坛",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_altar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 668768,
+				"sha256": "f954e8545dbf35544be731a1e1cf0be057939e4a6d0b9b016fa7d599fa5d5ecc",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6973
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_broken_statue": {
+				"id": "in_elsath_sanctum_broken_statue",
+				"name": "断裂圣像",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_broken_statue_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 369942,
+				"sha256": "be3bf8a6dd5fb790594c1bbbcc7e7d87a112cb8cb420821c36fffb98dd0c235a",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 202,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8223
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_fallen_statue": {
+				"id": "in_elsath_sanctum_fallen_statue",
+				"name": "圣像残骸",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_fallen_statue_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 413609,
+				"sha256": "5d87bcd06185ea3e48feb6ed6ebcc94b3ef76eaba39244205284519703747f82",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 392,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8027
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_column": {
+				"id": "in_elsath_sanctum_column",
+				"name": "白石圆柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_column_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 287154,
+				"sha256": "27e2f19876122400849b0696bf7d3ce21082784218ec361f765f1607c8d4db04",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 158.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8496
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_broken_column": {
+				"id": "in_elsath_sanctum_broken_column",
+				"name": "折断石柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_broken_column_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 571775,
+				"sha256": "e3689345849e229247a041a9240fbe8fa267f10fa567c6f4fed9561becff6982",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 382.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7402
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_pew": {
+				"id": "in_elsath_sanctum_pew",
+				"name": "长木祈祷椅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_pew_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 425347,
+				"sha256": "7094bd3175c5e578b8123296128677c8461faba80f4f461f57c25ca437af03c5",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 459,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7031
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_candelabrum": {
+				"id": "in_elsath_sanctum_candelabrum",
+				"name": "金色烛台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_candelabrum_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 234796,
+				"sha256": "6ae3990cd1a87fb2d9aa34be6b55dabba48b3cada687b35481e70ba2b7aa3f0b",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 123,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8984
+					},
+					"pivot_space": "frame",
+					"scale": 0.4896440823327616
+				}
+			},
+			"in_elsath_sanctum_rubble": {
+				"id": "in_elsath_sanctum_rubble",
+				"name": "白石碎块",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_rubble_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 305124,
+				"sha256": "0b284d1cd26b37c37e8ad408468e348bbb443549a65e2932a925af1caf885b74",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 389.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7422
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				}
+			},
+			"in_elsath_sanctum_holy_gate": {
+				"id": "in_elsath_sanctum_holy_gate",
+				"name": "圣门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_holy_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 658611,
+				"sha256": "5472f9265034bdcd8ec6453a70a4900c5e74f5ae5a0451794e8cd7277e96950c",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 308,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7949
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_crypt_stair": {
+				"id": "in_elsath_sanctum_crypt_stair",
+				"name": "地下石阶",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_crypt_stair_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 508436,
+				"sha256": "737587341382789e77aa4d9db692aa3ce1a5c76e51a62228c51b291a38b959a1",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 431.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7168
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_whitewall": {
+				"id": "in_elsath_sanctum_whitewall",
+				"name": "白石矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_elsath_sanctum_whitewall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10235,
+				"sha256": "6dce1ad529a04c7d7cee1e9ad42a8818782dc3e4724d99ffa2e90571e7db1635",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_imarble": {
+				"id": "in_elsath_sanctum_imarble",
+				"name": "殿内白石",
+				"kind": "terrain",
+				"image": "tiles/in_elsath_sanctum_imarble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8964,
+				"sha256": "ccbd1ed21844ab904cb31168bfc30a0357b0ce4fd77bd82611266828c4185441",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_goldcarpet": {
+				"id": "in_elsath_sanctum_goldcarpet",
+				"name": "淡金织毯",
+				"kind": "terrain",
+				"image": "tiles/in_elsath_sanctum_goldcarpet.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10636,
+				"sha256": "6fcf0a8b0194705de618dea0f3fdbded69cf5db3cd423310026643ede79062b9",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_nun",
+				"name": "留守修女",
+				"x": 7,
+				"y": 7
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_scholar",
+				"name": "抄经学者",
+				"x": 17,
+				"y": 4
+			}
+		],
+		"mapType": "scene",
+		"portals": [
+			{
+				"id": "exit",
+				"label": "回到下城区",
+				"x": 9,
+				"y": 15,
+				"to": {
+					"map": "fr_elsath_lower_city",
+					"x": 14,
+					"y": 9
+				}
+			},
+			{
+				"id": "crypt",
+				"label": "走下地下石阶",
+				"x": 17,
+				"y": 7,
+				"to": {
+					"map": "in_crystal_array",
+					"x": 8,
+					"y": 13
+				}
+			}
+		]
+	}
+}

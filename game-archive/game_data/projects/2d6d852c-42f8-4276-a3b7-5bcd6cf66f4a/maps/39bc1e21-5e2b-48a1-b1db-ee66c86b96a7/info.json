@@ -1,8 +1,8 @@
 {
 	"id": "39bc1e21-5e2b-48a1-b1db-ee66c86b96a7",
 	"name": "松溪行营",
-	"revision": 10,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 11,
+	"updatedAt": "2026-12-24T18:31:04.293Z",
 	"document": {
 		"id": "pinebrook_camp_56",
 		"name": "松溪行营",
@@ -8574,7 +8574,7 @@
 					{
 						"op": "camera",
 						"focus": "quartermaster",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "move",
@@ -8609,7 +8609,7 @@
 					{
 						"op": "camera",
 						"focus": "messenger",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "move",
@@ -8746,6 +8746,19 @@
 						"on": false
 					}
 				]
+			}
+		],
+		"portals": [
+			{
+				"id": "command_tent",
+				"label": "进入主帐",
+				"x": 16,
+				"y": 20,
+				"to": {
+					"map": "in_command_tent",
+					"x": 6,
+					"y": 9
+				}
 			}
 		]
 	}

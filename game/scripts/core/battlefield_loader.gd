@@ -57,6 +57,7 @@ extends RefCounted
 const BlockLayoutScript = preload("res://scripts/core/block_layout.gd")
 const BuildingLayoutScript = preload("res://scripts/core/building_layout.gd")
 const CutsceneScript = preload("res://scripts/story/cutscene_script.gd")
+const ScenePortals = preload("res://scripts/core/scene_portals.gd")
 const ItemDataScript = preload("res://scripts/core/items.gd")
 
 ## 战场 JSON 目录
@@ -257,6 +258,14 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 		for warning: String in cutscenes.warnings:
 			push_warning("[cutscene] %s" % warning)
 		chapter["cutscenes"] = cutscenes.cutscenes
+	# 6c) 场景出入口（可选 "portals"）：只对场景地图生效，战斗忽略。
+	if scene_map and d.has("portals"):
+		var portals := ScenePortals.parse(d["portals"], width, height)
+		if not bool(portals.ok):
+			return {"ok": false, "error": portals.error}
+		for warning: String in portals.warnings:
+			push_warning("[portal] %s" % warning)
+		chapter["portals"] = portals.portals
 	if d.get("cutscene_captions") is Dictionary:
 		chapter["cutscene_captions"] = d["cutscene_captions"]
 	if d.has("deploymentLimit"):

@@ -1,0 +1,757 @@
+{
+	"id": "afb3e186-7648-46f0-a1d3-d49f1ccc72fc",
+	"name": "河谷要塞 · 内堡密室",
+	"revision": 3,
+	"updatedAt": "2026-12-24T18:31:03.655Z",
+	"document": {
+		"id": "in_valley_keep",
+		"name": "河谷要塞 · 内堡密室",
+		"description": "碎月河谷要塞内堡：南侧大厅有圆石桌与军械架，过拱门上石阶是藏青铜长匣的密室。第 6 章夺卷、第 7 章守城共用。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_valley_keep_crypt_stair_1",
+				"asset_id": "in_valley_keep_crypt_stair",
+				"x": 12,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_arch_2",
+				"asset_id": "in_valley_keep_arch",
+				"x": 6,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_exit_arch_3",
+				"asset_id": "in_valley_keep_exit_arch",
+				"x": 8,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_relic_dais_4",
+				"asset_id": "in_valley_keep_relic_dais",
+				"x": 10,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_gold_chest_5",
+				"asset_id": "in_valley_keep_gold_chest",
+				"x": 1,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_gold_chest_6",
+				"asset_id": "in_valley_keep_gold_chest",
+				"x": 1,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_crates_7",
+				"asset_id": "in_valley_keep_crates",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_crates_8",
+				"asset_id": "in_valley_keep_crates",
+				"x": 5,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_spear_rack_9",
+				"asset_id": "in_valley_keep_spear_rack",
+				"x": 1,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_shield_rack_10",
+				"asset_id": "in_valley_keep_shield_rack",
+				"x": 3,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_shield_rack_11",
+				"asset_id": "in_valley_keep_shield_rack",
+				"x": 11,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_stone_table_12",
+				"asset_id": "in_valley_keep_stone_table",
+				"x": 5,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_brazier_13",
+				"asset_id": "in_valley_keep_brazier",
+				"x": 1,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_brazier_14",
+				"asset_id": "in_valley_keep_brazier",
+				"x": 14,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_valley_keep_brazier_15",
+				"asset_id": "in_valley_keep_brazier",
+				"x": 14,
+				"y": 8,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 9,
+				"y": 13
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_valley_keep_spear_rack": {
+				"id": "in_valley_keep_spear_rack",
+				"name": "长兵器架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_spear_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 536503,
+				"sha256": "0407d7a74f05fe6c8089ffb1ab82ded5c73f9f0de00162ca62de1176eec0fca2",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 406.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7363
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_valley_keep_shield_rack": {
+				"id": "in_valley_keep_shield_rack",
+				"name": "盾牌架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_shield_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 690369,
+				"sha256": "3ca962fd60f334572dd9a7d715c7ad6be135fc812e0c61eb16bdb49f7ab51fa5",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 416.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7344
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_valley_keep_stone_table": {
+				"id": "in_valley_keep_stone_table",
+				"name": "圆石桌与石凳",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_stone_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 628745,
+				"sha256": "d3097d36786163960615facf5fe594cc87035fc95201d8574d001d150c1fd527",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 438,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8652
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_valley_keep_brazier": {
+				"id": "in_valley_keep_brazier",
+				"name": "三足火盆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_brazier_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 593763,
+				"sha256": "68839bd69a8e4e4caf5e2184fbc1751ca93cbae9a6098c6372ebad075fe04a38",
+				"saved": true,
+				"tags": [
+					"interior",
+					"fire"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 366,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.75
+					},
+					"pivot_space": "frame",
+					"scale": 0.80560168997669
+				}
+			},
+			"in_valley_keep_arch": {
+				"id": "in_valley_keep_arch",
+				"name": "密室拱门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_arch_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 480135,
+				"sha256": "8da00ddd3cc22144fb869876a83b7054ea36269b2993a6b3167766cffc8f41f8",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 319,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.791
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_valley_keep_relic_dais": {
+				"id": "in_valley_keep_relic_dais",
+				"name": "青铜长匣石台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_relic_dais_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 634334,
+				"sha256": "4c3d73f015d5aaed0f2044c30de91f889af061b50b08ecadeb7ecc6bca6e8b09",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6992
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_valley_keep_gold_chest": {
+				"id": "in_valley_keep_gold_chest",
+				"name": "金银宝箱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_gold_chest_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 758496,
+				"sha256": "a37ce9908c5f70eb29d6414675b2e11574a1c306e40e7b78c9889887135e9ac1",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 359.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7324
+					},
+					"pivot_space": "frame",
+					"scale": 0.8265302276496308
+				}
+			},
+			"in_valley_keep_crates": {
+				"id": "in_valley_keep_crates",
+				"name": "军械木箱堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 708194,
+				"sha256": "ad7aa05f016980cb525b275b49c95352db83d56238381285cf129db84280b64a",
+				"saved": true,
+				"tags": [
+					"interior",
+					"crates"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 420,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7715
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_valley_keep_exit_arch": {
+				"id": "in_valley_keep_exit_arch",
+				"name": "内堡出口拱门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_exit_arch_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 480135,
+				"sha256": "8da00ddd3cc22144fb869876a83b7054ea36269b2993a6b3167766cffc8f41f8",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 319,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.791
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_valley_keep_crypt_stair": {
+				"id": "in_valley_keep_crypt_stair",
+				"name": "地牢石阶",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_valley_keep_crypt_stair_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 508436,
+				"sha256": "737587341382789e77aa4d9db692aa3ce1a5c76e51a62228c51b291a38b959a1",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 431.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7168
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_valley_keep_brickwall": {
+				"id": "in_valley_keep_brickwall",
+				"name": "灰石矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_valley_keep_brickwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10373,
+				"sha256": "2c214ba66bef248ac3b6579fc3f80a9caf2e018f30d835d97ee19c0b5118388b",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_valley_keep_flag": {
+				"id": "in_valley_keep_flag",
+				"name": "暖灰石板",
+				"kind": "terrain",
+				"image": "tiles/in_valley_keep_flag.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10239,
+				"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_valley_keep_stair": {
+				"id": "in_valley_keep_stair",
+				"name": "石阶",
+				"kind": "terrain",
+				"image": "tiles/in_valley_keep_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8806,
+				"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_valley_keep_islab": {
+				"id": "in_valley_keep_islab",
+				"name": "堡内石板",
+				"kind": "terrain",
+				"image": "tiles/in_valley_keep_islab.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10338,
+				"sha256": "1de2cedf6c136ff42f40d6c4220a776be1ecf7b66dda96811c54393c13e07351",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_quartermaster",
+				"name": "军械清点官",
+				"x": 3,
+				"y": 9
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "密室守卫",
+				"x": 9,
+				"y": 5
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_healer",
+				"name": "战地药师",
+				"x": 12,
+				"y": 13
+			}
+		],
+		"mapType": "scene",
+		"portals": [
+			{
+				"id": "dungeon",
+				"label": "走下地牢石阶",
+				"x": 11,
+				"y": 11,
+				"to": {
+					"map": "in_fortress_dungeon",
+					"x": 13,
+					"y": 6
+				}
+			}
+		]
+	}
+}

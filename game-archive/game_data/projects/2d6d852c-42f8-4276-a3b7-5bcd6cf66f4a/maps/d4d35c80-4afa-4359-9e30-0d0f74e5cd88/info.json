@@ -1,8 +1,8 @@
 {
 	"id": "d4d35c80-4afa-4359-9e30-0d0f74e5cd88",
 	"name": "灰石关驿站",
-	"revision": 3,
-	"updatedAt": "2026-12-24T08:17:23.242Z",
+	"revision": 4,
+	"updatedAt": "2026-12-24T18:31:02.693Z",
 	"document": {
 		"id": "fr_greystone_pass_inn",
 		"name": "灰石关驿站",
@@ -1553,6 +1553,19 @@
 						"on": false
 					}
 				]
+			}
+		],
+		"portals": [
+			{
+				"id": "council",
+				"label": "进入驿站议事厅",
+				"x": 8,
+				"y": 6,
+				"to": {
+					"map": "in_greystone_council",
+					"x": 13,
+					"y": 5
+				}
 			}
 		]
 	}

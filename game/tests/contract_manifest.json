@@ -1591,6 +1591,18 @@
    "parallel_safe": false,
    "fast_flag_safe": false,
    "evidence": "小镇场景地图剧场真实演出：灰石关驿站地图 → campaign_town 预览，旁白框、队长走到议员身旁且两人对面时气泡显示、驿站长异步走近、演出锁输入、结束解锁与镜头回队长、#1 引用 + Esc 跳过（预览不退出）、on_enter 只播一次且播放前落盘已看标记。2026-12-24 新增，Linux headless exit=0（TOWN_CUTSCENE_CONTRACT_OK，约 45s）"
+  },
+  {
+   "name": "scene_portals",
+   "path": "tests/scene_portals_contract.gd",
+   "group": "campaign",
+   "tags": [
+    "scene"
+   ],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "场景地图出入口：解析宽容规则、工作区每个入口的门口格可达 / 到达格可站立 / 能走回来、冒险模式点击进门与按 E 返回（目标未发布时不显示）、工作台场景测试跨图往返。2026-12-24 新增，Linux headless exit=0（SCENE_PORTALS_CONTRACT_OK）"
   }
  ],
  "probes": [

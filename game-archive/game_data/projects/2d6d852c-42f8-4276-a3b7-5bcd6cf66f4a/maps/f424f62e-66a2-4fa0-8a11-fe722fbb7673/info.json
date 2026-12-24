@@ -1,0 +1,608 @@
+{
+	"id": "f424f62e-66a2-4fa0-8a11-fe722fbb7673",
+	"name": "圣城地下 · 百晶定位阵",
+	"revision": 2,
+	"updatedAt": "2026-12-24T18:31:03.522Z",
+	"document": {
+		"id": "in_crystal_array",
+		"name": "圣城地下 · 百晶定位阵",
+		"description": "圣城地下的法阵大厅：青蓝符文石台托着巨大水晶，八根晶柱环绕，墙边堆着收割来的精灵水晶。第 12A 章「白日蚀」定位阵所在。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_crystal_array_array_crystal_1",
+				"asset_id": "in_crystal_array_array_crystal",
+				"x": 5,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_rune_console_2",
+				"asset_id": "in_crystal_array_rune_console",
+				"x": 10,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_restraint_table_3",
+				"asset_id": "in_crystal_array_restraint_table",
+				"x": 14,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_crates_4",
+				"asset_id": "in_crystal_array_crystal_crates",
+				"x": 1,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_holy_gate_5",
+				"asset_id": "in_crystal_array_holy_gate",
+				"x": 6,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_pillar_6",
+				"asset_id": "in_crystal_array_crystal_pillar",
+				"x": 4,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_pillar_7",
+				"asset_id": "in_crystal_array_crystal_pillar",
+				"x": 10,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_pillar_8",
+				"asset_id": "in_crystal_array_crystal_pillar",
+				"x": 4,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_pillar_9",
+				"asset_id": "in_crystal_array_crystal_pillar",
+				"x": 10,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_pillar_10",
+				"asset_id": "in_crystal_array_crystal_pillar",
+				"x": 7,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_pillar_11",
+				"asset_id": "in_crystal_array_crystal_pillar",
+				"x": 3,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_pillar_12",
+				"asset_id": "in_crystal_array_crystal_pillar",
+				"x": 11,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_pillar_13",
+				"asset_id": "in_crystal_array_crystal_pillar",
+				"x": 7,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_rack_14",
+				"asset_id": "in_crystal_array_crystal_rack",
+				"x": 1,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_rack_15",
+				"asset_id": "in_crystal_array_crystal_rack",
+				"x": 1,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_crystal_array_crystal_rack_16",
+				"asset_id": "in_crystal_array_crystal_rack",
+				"x": 1,
+				"y": 8,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 8,
+				"y": 13
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_crystal_array_array_crystal": {
+				"id": "in_crystal_array_array_crystal",
+				"name": "百晶定位阵石台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_crystal_array_array_crystal_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 885447,
+				"sha256": "80c8f76843dc30e59da3872ec14248044d622c3c754ff98e7a9804488ea29e1d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							],
+							[
+								4,
+								3
+							],
+							[
+								0,
+								4
+							],
+							[
+								1,
+								4
+							],
+							[
+								2,
+								4
+							],
+							[
+								3,
+								4
+							],
+							[
+								4,
+								4
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7344
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_crystal_array_crystal_pillar": {
+				"id": "in_crystal_array_crystal_pillar",
+				"name": "晶柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_crystal_array_crystal_pillar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 308988,
+				"sha256": "35247b14dc91db4c3bc74b4e689d2235d58403bda45af5f8b8e1175b4b88e9e3",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 142,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8555
+					},
+					"pivot_space": "frame",
+					"scale": 0.6633838383838384
+				}
+			},
+			"in_crystal_array_crystal_rack": {
+				"id": "in_crystal_array_crystal_rack",
+				"name": "水晶陈列架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_crystal_array_crystal_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 597012,
+				"sha256": "0a2c16d232951d758935d3e097110428a230e271b9bd1a7a92c602841abcedbe",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							]
+						]
+					},
+					"ground_width_px": 272,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7949
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_crystal_array_rune_console": {
+				"id": "in_crystal_array_rune_console",
+				"name": "符文控制台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_crystal_array_rune_console_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 599366,
+				"sha256": "16897ca4d754313187ea835387d10ad27847f943cd5b48dcad35524797476baa",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 445.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7031
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_crystal_array_restraint_table": {
+				"id": "in_crystal_array_restraint_table",
+				"name": "束缚石台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_crystal_array_restraint_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 757153,
+				"sha256": "ce5fc8b2cb05bd02bc40455f649c8c9a9cdeed67d59fa76f05993a5b7ac1e475",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							]
+						]
+					},
+					"ground_width_px": 442.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_crystal_array_crystal_crates": {
+				"id": "in_crystal_array_crystal_crates",
+				"name": "水晶木箱堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_crystal_array_crystal_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 705496,
+				"sha256": "98e09cb0981e77ede342f06142151c4b227abc1a6a22a19d0256ace0738a8a16",
+				"saved": true,
+				"tags": [
+					"interior",
+					"crates"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 422.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7344
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_crystal_array_holy_gate": {
+				"id": "in_crystal_array_holy_gate",
+				"name": "法阵大门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_crystal_array_holy_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 658611,
+				"sha256": "5472f9265034bdcd8ec6453a70a4900c5e74f5ae5a0451794e8cd7277e96950c",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 308,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7949
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_crystal_array_whitewall": {
+				"id": "in_crystal_array_whitewall",
+				"name": "白石矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_crystal_array_whitewall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10235,
+				"sha256": "6dce1ad529a04c7d7cee1e9ad42a8818782dc3e4724d99ffa2e90571e7db1635",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_crystal_array_imarble": {
+				"id": "in_crystal_array_imarble",
+				"name": "殿内白石",
+				"kind": "terrain",
+				"image": "tiles/in_crystal_array_imarble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8964,
+				"sha256": "ccbd1ed21844ab904cb31168bfc30a0357b0ce4fd77bd82611266828c4185441",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_scholar",
+				"name": "定位阵抄录员",
+				"x": 11,
+				"y": 3
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_nun",
+				"name": "不忍再看的修女",
+				"x": 12,
+				"y": 12
+			}
+		],
+		"mapType": "scene",
+		"portals": [
+			{
+				"id": "exit",
+				"label": "回到白色大殿",
+				"x": 8,
+				"y": 15,
+				"to": {
+					"map": "in_elsath_sanctum",
+					"x": 17,
+					"y": 8
+				}
+			}
+		]
+	}
+}

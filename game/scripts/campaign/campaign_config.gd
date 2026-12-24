@@ -113,6 +113,7 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 			"source": source,
 		}
 		if entry.get("mapType", "battle") == "scene":
+			level["map_id"] = str(chapter.get("id", ""))
 			scenes.append(level)
 			if entry.get("isDefault", false):
 				if not home.is_empty():

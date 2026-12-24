@@ -1,6 +1,7 @@
 import { conditionLabels, elementLabels } from "./battle_skill.mjs"
 import { scaledCells } from "./footprint.mjs"
 import { cutscenesProblem } from "./cutscene.mjs"
+import { portalsProblem } from "./portal.mjs"
 // battlefield.mjs — 战场 JSON 的共享纯函数（Node 与浏览器同构）。
 // 契约对齐 scripts/core/battlefield_loader.gd（Godot 端加载器）：Web 侧只判定
 // 能可靠判断的部分；建筑占地、增援波次、职业/物品存在性等深校验留给 Godot
@@ -205,6 +206,9 @@ export function inspectBattlefield(document, { allowEmptySides = false } = {}) {
   }
   inspectDefeat(document)
   const { warnings, terrainReadOnly } = inspectPreserved(document)
+  // 场景出入口（见 portal.mjs）：与 Godot scene_portals.gd 同一契约，Web 端严格。
+  const portal = portalsProblem(document.portals, terrain.width, terrain.height)
+  if (portal) throw fail(portal.message, portal.path)
   if (document.rows !== undefined && document.map !== undefined) {
     warnings.push("同时存在 \"rows\" 与 \"map\"：按 Godot 优先级使用 rows 编辑，\"map\" 原样保留")
   }

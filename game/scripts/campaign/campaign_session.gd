@@ -418,6 +418,14 @@ func scene_maps() -> Array:
 	return CampaignConfigScript.load_config().get("config", {}).get("scenes", [])
 
 
+## 出入口的目标场景：按地图文档 id 查本战役已发布的场景，没有则返回 {}。
+func scene_for_map(map_id: String) -> Dictionary:
+	for entry: Dictionary in scene_maps():
+		if entry.get("map_id", "") == map_id:
+			return entry
+	return {}
+
+
 func has_home_map() -> bool:
 	return not CampaignConfigScript.load_config().get("config", {}).get("home", {}).is_empty()
 

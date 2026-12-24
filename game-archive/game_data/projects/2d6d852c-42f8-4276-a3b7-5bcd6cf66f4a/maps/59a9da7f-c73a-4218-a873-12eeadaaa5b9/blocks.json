@@ -1,0 +1,1704 @@
+{
+	"legend": {
+		".": "plain",
+		"p": "plain",
+		"f": "forest",
+		"m": "mountain",
+		"w": "water",
+		"~": "water",
+		"F": "fort",
+		"v": "village",
+		"#": "wall",
+		"s": "sand",
+		"S": "snow",
+		"g": "grass",
+		"r": "rocky"
+	},
+	"rows": [
+		"################",
+		"#..............#",
+		"#..............#",
+		"#..............#",
+		"#####..........#",
+		"#..............#",
+		"#...............",
+		"#...............",
+		"#####..........#",
+		"#..............#",
+		"#..............#",
+		"#..............#",
+		"################"
+	],
+	"block_layout": {
+		"version": 1,
+		"default_z": 0,
+		"cells": [
+			{
+				"x": 0,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 3,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 4,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 5,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 6,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 7,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 8,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 9,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 10,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 11,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 2,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 3,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 4,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 5,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 1,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 2,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 3,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 4,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 5,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 2,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 2,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 3,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 4,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 5,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 3,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 3,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 4,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 5,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 4,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 2,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 3,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 4,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 5,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 5,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 6,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 2,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 3,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 4,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 5,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 6,
+				"z": 0
+			},
+			{
+				"x": 0,
+				"y": 7,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 2,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 3,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 4,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 5,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 7,
+				"z": 0
+			},
+			{
+				"x": 0,
+				"y": 8,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 8,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 8,
+				"z": 2
+			},
+			{
+				"x": 3,
+				"y": 8,
+				"z": 2
+			},
+			{
+				"x": 4,
+				"y": 8,
+				"z": 2
+			},
+			{
+				"x": 5,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 8,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 8,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 9,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 2,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 3,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 4,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 5,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 9,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 9,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 10,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 2,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 3,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 4,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 5,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 10,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 10,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 11,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 2,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 3,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 4,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 5,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 6,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 7,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 8,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 9,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 10,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 11,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 12,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 13,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 14,
+				"y": 11,
+				"z": 0
+			},
+			{
+				"x": 15,
+				"y": 11,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 3,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 4,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 5,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 6,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 7,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 8,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 9,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 10,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 11,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 12,
+				"z": 2
+			}
+		]
+	},
+	"tile_overrides": {
+		"0,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"2,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"3,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"4,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"5,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"6,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"7,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"8,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"9,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"10,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"11,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"12,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"13,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"14,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"15,0": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,1": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"2,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"3,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"4,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"5,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,1": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,1": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,2": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"2,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"3,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"4,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"5,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,2": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,2": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,3": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"2,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"3,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"4,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"5,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,3": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,3": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,4": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,4": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"2,4": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"3,4": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"4,4": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"5,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,4": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,4": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,5": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"2,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"3,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"4,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"5,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,5": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,5": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,6": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"2,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"3,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"4,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"5,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,6": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"0,7": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"2,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"3,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"4,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"5,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,7": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"0,8": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,8": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"2,8": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"3,8": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"4,8": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"5,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,8": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,8": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,9": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"2,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"3,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"4,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"5,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,9": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,9": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,10": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"2,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"3,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"4,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"5,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,10": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,10": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,11": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"2,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"3,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"4,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"5,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"6,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"7,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"8,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"9,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"10,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"11,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"12,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"13,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"14,11": {
+			"asset_id": "in_fortress_dungeon_islab"
+		},
+		"15,11": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"0,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"1,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"2,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"3,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"4,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"5,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"6,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"7,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"8,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"9,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"10,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"11,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"12,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"13,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"14,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		},
+		"15,12": {
+			"asset_id": "in_fortress_dungeon_darkwall"
+		}
+	}
+}

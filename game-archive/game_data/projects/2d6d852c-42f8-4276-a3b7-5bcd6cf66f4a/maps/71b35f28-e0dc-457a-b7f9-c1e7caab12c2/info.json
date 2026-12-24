@@ -1,0 +1,512 @@
+{
+	"id": "71b35f28-e0dc-457a-b7f9-c1e7caab12c2",
+	"name": "废村钟楼 · 顶层钟室",
+	"revision": 2,
+	"updatedAt": "2026-12-24T18:31:04.189Z",
+	"document": {
+		"id": "in_belltower",
+		"name": "废村钟楼 · 顶层钟室",
+		"description": "废弃钟楼的顶层：铜绿大钟悬在旧木架上，窄梯口是唯一的出入口，小桌上放着那只蓝色灯罩。支线「蓝灯的寻物单」目标地点。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_belltower_great_bell_1",
+				"asset_id": "in_belltower_great_bell",
+				"x": 5,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_gearworks_2",
+				"asset_id": "in_belltower_gearworks",
+				"x": 8,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_ladder_hatch_3",
+				"asset_id": "in_belltower_ladder_hatch",
+				"x": 1,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_lantern_table_4",
+				"asset_id": "in_belltower_lantern_table",
+				"x": 1,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_debris_beams_5",
+				"asset_id": "in_belltower_debris_beams",
+				"x": 8,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_wood_post_6",
+				"asset_id": "in_belltower_wood_post",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_wood_post_7",
+				"asset_id": "in_belltower_wood_post",
+				"x": 10,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_wood_post_8",
+				"asset_id": "in_belltower_wood_post",
+				"x": 1,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_wood_post_9",
+				"asset_id": "in_belltower_wood_post",
+				"x": 10,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_rubble_10",
+				"asset_id": "in_belltower_rubble",
+				"x": 4,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_belltower_rubble_11",
+				"asset_id": "in_belltower_rubble",
+				"x": 10,
+				"y": 6,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 4,
+				"y": 8
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_belltower_great_bell": {
+				"id": "in_belltower_great_bell",
+				"name": "铜绿大钟",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_belltower_great_bell_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 815710,
+				"sha256": "78773ec73c4c4dae0514efbe851d606f8dbccfc064725dc9743ae36315dd2a20",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 396,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7305
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_belltower_gearworks": {
+				"id": "in_belltower_gearworks",
+				"name": "生锈齿轮机",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_belltower_gearworks_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 992737,
+				"sha256": "fa7ee595a5e75feebf008f4320fa361a7d8dccc0c592105677efac3e02869346",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 445.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6973
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_belltower_ladder_hatch": {
+				"id": "in_belltower_ladder_hatch",
+				"name": "窄梯口",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_belltower_ladder_hatch_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 424677,
+				"sha256": "5536780561e7c3118b2cb97a6a7c63ac56c7629479160209ac54bcd02b041076",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 437,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7051
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_belltower_lantern_table": {
+				"id": "in_belltower_lantern_table",
+				"name": "蓝灯罩小桌",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_belltower_lantern_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 534834,
+				"sha256": "01a3d1fde401c125c7d5c5d5d5df0acc14271d01a32d231ce661abb596a11061",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							]
+						]
+					},
+					"ground_width_px": 399.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_belltower_debris_beams": {
+				"id": "in_belltower_debris_beams",
+				"name": "断梁堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_belltower_debris_beams_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 425571,
+				"sha256": "5a4c0393e01729d812743f5660d64dd3eaac30bbb590c29df4f0a1d227ff41b8",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 404.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7207
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_belltower_wood_post": {
+				"id": "in_belltower_wood_post",
+				"name": "粗木立柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_belltower_wood_post_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 411266,
+				"sha256": "7c97daa2c437a9002fddc2dde85524198e3c07e181b32f1f3b456358191f9dcb",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 322.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7988
+					},
+					"pivot_space": "frame",
+					"scale": 1.3774389579245696
+				}
+			},
+			"in_belltower_rubble": {
+				"id": "in_belltower_rubble",
+				"name": "碎石",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_belltower_rubble_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 305124,
+				"sha256": "0b284d1cd26b37c37e8ad408468e348bbb443549a65e2932a925af1caf885b74",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 389.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7422
+					},
+					"pivot_space": "frame",
+					"scale": 0.8
+				}
+			},
+			"in_belltower_brickwall": {
+				"id": "in_belltower_brickwall",
+				"name": "灰石矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_belltower_brickwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10373,
+				"sha256": "2c214ba66bef248ac3b6579fc3f80a9caf2e018f30d835d97ee19c0b5118388b",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_belltower_greyplank": {
+				"id": "in_belltower_greyplank",
+				"name": "风化旧木板",
+				"kind": "terrain",
+				"image": "tiles/in_belltower_greyplank.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10932,
+				"sha256": "2cf4d12df35a7510402a982af512971c33e8a2d3d334b8ed748560a724fc5694",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_lantern_elder",
+				"name": "守钟的老人",
+				"x": 6,
+				"y": 8
+			}
+		],
+		"mapType": "scene",
+		"portals": [
+			{
+				"id": "exit",
+				"label": "走下钟楼",
+				"x": 3,
+				"y": 8,
+				"to": {
+					"map": "sq_belltower",
+					"x": 2,
+					"y": 4
+				}
+			}
+		]
+	}
+}
