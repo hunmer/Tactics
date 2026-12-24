@@ -11,6 +11,26 @@ SAMPLES = ROOT / "gen/audio/character_samples/manifest.json"
 LINES = ROOT / "gen/audio/battle_ja/lines.tsv"
 
 
+def unit_voices(voice):
+    """普通战斗单位只有无词短声，不参与剧情角色台词表校验。"""
+    units = {}
+    for folder in sorted(voice.glob("unit_*")):
+        if not (folder / "attack.ogg").is_file():
+            continue
+        clips = {}
+        for slot in ("attack", "hurt", "death"):
+            path = folder / (slot + ".ogg")
+            duration = float(subprocess.check_output([
+                "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                "-of", "csv=p=0", path]))
+            clips[slot] = {
+                "path": f"res://assets/audio/voice/{folder.name}/{path.name}",
+                "duration_s": round(duration, 3),
+            }
+        units[folder.name] = {"voices": clips}
+    return units
+
+
 def main():
     samples = json.loads(SAMPLES.read_text(encoding="utf-8"))
     slots = {entry["id"]: entry["slot"] for entry in samples["voices"]}
@@ -62,10 +82,12 @@ def main():
     registry = {
         "meta": {"language": "ja", "model": "seed-audio-1.5", "emo_order": order},
         "characters": entries,
+        "units": unit_voices(voice),
     }
     target = ASSETS / "audio/voice/voice_registry.json"
     target.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(entries)} characters, {len(entries) * len(order)} clips")
+    print(f"{len(entries)} characters, {len(registry['units'])} units, "
+          f"{len(entries) * len(order) + 3 * len(registry['units'])} clips")
 
 
 if __name__ == "__main__":

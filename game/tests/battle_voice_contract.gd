@@ -48,8 +48,31 @@ func _run() -> void:
 		var player := sfx.get_node(pair[0]) as AudioStreamPlayer
 		_check(player.playing and player.stream.resource_path == pair[1], pair[0])
 		player.stop()
+	_check(registry.get("units", {}).has("unit_wyvern_rider"), "飞龙骑兵语音入库")
+	for id in registry.get("units", {}):
+		var voices: Dictionary = registry.units[id].voices
+		_check(voices.has_all(["attack", "hurt", "death"]), id)
+		grid.units[&"a"] = {"assetId": StringName(id), "classId": &"pegasusKnight", "faction": &"enemy"}
+		impact.target_id = &"a"
+		for slot in ["attack", "critical", "hurt", "death"]:
+			var key: String = "attack" if slot == "critical" else slot
+			var path := "res://assets/audio/voice/%s/%s.ogg" % [id, key]
+			if slot != "critical":
+				_check_clip(path)
+			var player: AudioStreamPlayer
+			if key == "attack":
+				impact.critical = slot == "critical"
+				player = sfx.play_strike_voice({"attacker_id": &"a", "impacts": [impact]})
+			else:
+				impact.died = slot == "death"
+				sfx.play_impact(impact)
+				player = sfx.get_node("ReactionVoice")
+			_check(player != null and player.playing and player.stream.resource_path == path, id + "/" + slot)
+			if player != null:
+				player.stop()
 	sfx.free()
-	await create_timer(0.1).timeout
+	# 等混音线程释放连续 stop 的播放实例后再退出。
+	await create_timer(0.4).timeout
 	if failures == 0:
 		print("BATTLE_VOICE_CONTRACT_OK clips=", clips.size())
 	quit(int(failures > 0))

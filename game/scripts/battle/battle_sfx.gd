@@ -46,6 +46,7 @@ func setup(p_grid: GridSystem) -> void:
 		var registry: Variant = JSON.parse_string(FileAccess.get_file_as_string(VOICE_REGISTRY))
 		if registry is Dictionary and registry.get("characters") is Dictionary:
 			_voices = registry["characters"]
+			_voices.merge(registry.get("units", {}))
 
 
 func _voice_player(player_name: String) -> AudioStreamPlayer:
@@ -57,6 +58,9 @@ func _voice_player(player_name: String) -> AudioStreamPlayer:
 
 
 func _voice_id(unit: Dictionary) -> String:
+	var asset := String(unit.get(&"assetId", ""))
+	if asset.begins_with("unit_") and _voices.has(asset):
+		return asset
 	var character := FreeCharacterSheet.character_for_unit(unit)
 	var entry := FreeCharacterSheet.character_entry(character)
 	return str(entry.get("voice_id", character))
@@ -123,7 +127,10 @@ func play_strike_voice(event: Dictionary) -> AudioStreamPlayer:
 			slot = "attack"
 	if slot.is_empty():
 		return null
-	return _play_voice(_action_voice, _voice_id(attacker), slot)
+	var voice_id := _voice_id(attacker)
+	if slot == "critical" and voice_id.begins_with("unit_"):
+		slot = "attack"
+	return _play_voice(_action_voice, voice_id, slot)
 
 
 func play_weapon_sound(event: Dictionary) -> void:

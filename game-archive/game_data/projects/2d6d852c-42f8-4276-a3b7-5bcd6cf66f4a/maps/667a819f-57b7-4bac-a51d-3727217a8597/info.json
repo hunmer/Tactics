@@ -648,6 +648,26 @@
 							"height": 1536,
 							"source_file": "content/characters/expressions/unit_wyvern_rider.webp"
 						}
+					},
+					"voices": {
+						"attack": {
+							"sha256": "db768d22db0589ffd1e746695638f2eb84573a2ecbe9f33c28669801880a8b9f",
+							"bytes": 7357,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_wyvern_rider/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_wyvern_rider/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_wyvern_rider/death.ogg"
+						}
 					}
 				},
 				"sha256": "90f97b0cbca0d26f5b4186d0388e10fdc452bbf7398b9dbc33a614e44c4b27b4",

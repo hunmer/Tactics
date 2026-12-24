@@ -1524,5 +1524,23 @@
         }
       }
     }
+  },
+  "units": {
+    "unit_wyvern_rider": {
+      "voices": {
+        "attack": {
+          "path": "res://assets/audio/voice/unit_wyvern_rider/attack.ogg",
+          "duration_s": 0.53
+        },
+        "hurt": {
+          "path": "res://assets/audio/voice/unit_wyvern_rider/hurt.ogg",
+          "duration_s": 0.73
+        },
+        "death": {
+          "path": "res://assets/audio/voice/unit_wyvern_rider/death.ogg",
+          "duration_s": 1.03
+        }
+      }
+    }
   }
 }
