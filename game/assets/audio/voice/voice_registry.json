@@ -1530,7 +1530,7 @@
       "voices": {
         "attack": {
           "path": "res://assets/audio/voice/unit_male/attack.ogg",
-          "duration_s": 0.4
+          "duration_s": 0.48
         },
         "hurt": {
           "path": "res://assets/audio/voice/unit_male/hurt.ogg",
@@ -1546,7 +1546,7 @@
       "voices": {
         "attack": {
           "path": "res://assets/audio/voice/unit_female/attack.ogg",
-          "duration_s": 0.43
+          "duration_s": 0.48
         },
         "hurt": {
           "path": "res://assets/audio/voice/unit_female/hurt.ogg",

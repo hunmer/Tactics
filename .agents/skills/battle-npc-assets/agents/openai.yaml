@@ -1,0 +1,4 @@
+interface:
+  display_name: "战棋 NPC 立绘与战斗语音"
+  short_description: "战棋 NPC 选稿、三视图、头像、表情、无词语音制作与 Godot 入库验收"
+  default_prompt: "使用 $battle-npc-assets 为指定战斗 NPC 制作立绘和无词语音，按当前项目规范入库并验证。"

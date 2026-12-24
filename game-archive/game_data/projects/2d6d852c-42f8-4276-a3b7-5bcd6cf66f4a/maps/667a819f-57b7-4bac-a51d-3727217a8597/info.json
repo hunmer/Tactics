@@ -651,8 +651,8 @@
 					},
 					"voices": {
 						"attack": {
-							"sha256": "efdde9890c5b9c3c4f76d82127d6cc7393ceaafc828e936f098563865d85a5a2",
-							"bytes": 6931,
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
 							"mime": "audio/ogg",
 							"source_file": "content/audio/voice/unit_male/attack.ogg"
 						},
