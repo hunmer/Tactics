@@ -6,6 +6,7 @@ const Overlay := preload("res://scripts/battle/story_captions_overlay.gd")
 const DialogueView := preload("res://ui/srpg/views/srpg_dialogue_view.gd")
 signal completed(success: bool)
 signal first_group_finished
+signal scene_finished(chapter_id: String, scene_id: String)
 
 var embedded := false
 var state := "idle"
@@ -117,6 +118,13 @@ func _play(id: String) -> void:
 	if step["kind"] == "video":
 		_play_video(ref_id)
 		return
+	# 序章没有战场，按原连线播完。战斗章节只播战前幕，其余交给战斗事件。
+	if embedded and _payload.get("battle_maps", {}).has(destination_map):
+		var trigger := str(_flow.scene_info(ref_id).get("trigger", ""))
+		if not trigger.is_empty() and trigger not in StoryActScheduler.PRE_TRIGGERS:
+			state = "transition"
+			_finish_group.call_deferred()
+			return
 	var result := _flow.dialogue(ref_id)
 	if not result.get("ok", false):
 		_fail(str(result.get("error")))
@@ -163,6 +171,9 @@ func _play_video(ref_id: String) -> void:
 func _complete_step() -> void:
 	if state not in ["video", "dialogue"]:
 		return
+	if embedded and state == "dialogue":
+		var scene := _flow.scene_info(_flow.steps[current_step].refId)
+		scene_finished.emit(scene.chapter_id, scene.id)
 	state = "transition"
 	_dialogue = null
 	# Let the player exit its native finished callback before releasing its stream.

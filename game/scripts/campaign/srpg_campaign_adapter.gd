@@ -54,6 +54,7 @@ const SETTINGS_KEYS := {
 	"enemy_ai_difficulty": {"label": "敌方 AI 难度", "kind": "option", "tab": "game", "description": "设置自由战斗的敌方 AI。冒险关卡使用档案记录的难度。"},
 	"host_ai_difficulty": {"label": "托管 AI 难度", "kind": "option", "tab": "game", "description": "设置自动战斗时玩家队伍的 AI 难度。"},
 	"fullscreen": {"label": "显示模式", "kind": "bool", "tab": "general", "description": "在窗口与全屏模式之间切换。"},
+	"tile_edge_blend": {"label": "方块融边", "kind": "bool", "tab": "general", "description": "让同高度的相邻地块自然过渡，保留高差和水岸轮廓。"},
 }
 
 
@@ -155,7 +156,7 @@ static func worldmap_model(session: Node, current_chapter_id := "") -> Dictionar
 		if raw is not Dictionary:
 			continue
 		var level: Dictionary = raw
-		var chapter := _chapter_model(level, chapters.size(), profile)
+		var chapter := _chapter_model(level, chapters.size(), profile, true)
 		chapters.append(chapter)
 		if next_id == "" and chapter.unlocked and not chapter.completed:
 			next_id = String(chapter.id)
@@ -200,7 +201,7 @@ static func _first_available_id(chapters: Array) -> String:
 
 
 ## 单关卡模型（worldmap 行项；prep 屏的 chapter 也复用）。
-static func chapter_model(session: Node, chapter_id: String) -> Dictionary:
+static func chapter_model(session: Node, chapter_id: String, preview := false) -> Dictionary:
 	var levels: Array = CampaignFormatScript.call_array(session, "list_levels")
 	var index := 0
 	for raw: Variant in levels:
@@ -209,12 +210,20 @@ static func chapter_model(session: Node, chapter_id: String) -> Dictionary:
 		var level: Dictionary = raw
 		if String(level.get("id", "")) == chapter_id:
 			var profile := CampaignFormatScript.call_raw_dict(session, "get_profile")
-			return _chapter_model(level, index, profile)
+			return _chapter_model(level, index, profile, preview)
 		index += 1
 	return {}
 
 
-static func _chapter_model(level: Dictionary, position_index: int, profile: Dictionary) -> Dictionary:
+static func _chapter_model(level: Dictionary, position_index: int, profile: Dictionary, preview: bool) -> Dictionary:
+	# 选图不逐关打开文件。未下载的关卡仍可按正常解锁规则进入整备。
+	if preview and level.get("on_demand", false):
+		var row := level.duplicate()
+		row["number"] = position_index + 1
+		row["position"] = _chapter_position(position_index, CampaignConfigScript.level_count())
+		row["status"] = "completed" if level.completed else ("available" if level.unlocked else "locked")
+		row["summary"] = "进入整备时自动检查并下载本关内容。"
+		return row
 	var level_id := String(level.get("id", ""))
 	var formation := Loader.select_formation(_load_chapter(level), str(profile.get("difficulty_preset", "")))
 	var chapter: Dictionary = formation.get("chapter", formation)
@@ -1088,6 +1097,8 @@ static func apply_setting(settings: Node, key: String, value: Variant) -> Dictio
 	match key:
 		"fullscreen":
 			settings.call("set_fullscreen", value)
+		"tile_edge_blend":
+			settings.call("set_tile_edge_blend", value)
 		"battle_immersive_presentation":
 			settings.call("set_battle_immersive_presentation", value)
 		"battle_anim_speed":

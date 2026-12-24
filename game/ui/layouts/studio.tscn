@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://ui/components/pixel_line_edit.gd" id="8_d5kk8"]
 [ext_resource type="Script" path="res://ui/components/pixel_check_button.gd" id="9_hg54d"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="10_knsu3"]
+[ext_resource type="Script" path="res://ui/components/pixel_progress_bar.gd" id="progress"]
 
 [node name="StudioLayout" type="Control"]
 layout_mode = 3
@@ -147,6 +148,16 @@ theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 max_lines_visible = 3
+
+[node name="InstallProgress" type="ProgressBar" parent="MarginContainer/VBoxContainer/PixelPanel/VBox/ContentSlot/VBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PixelProgressBar"
+value = 40.0
+show_percentage = false
+script = ExtResource("progress")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2

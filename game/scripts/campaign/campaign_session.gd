@@ -60,6 +60,13 @@ var _studio_source: Dictionary = {}
 var _builtin_store_dir := ""
 
 
+static func _set_campaign_context(installed: Dictionary, scope: String, loader: Callable) -> Dictionary:
+	var options := {"source_loader": loader, "manifest_levels": installed.get("manifest", {}).get("levels", [])}
+	if installed.has("deferred_sources"):
+		options["deferred_sources"] = installed.deferred_sources
+	return CampaignConfigScript.set_context(installed.campaign_document, scope, options)
+
+
 ## 先验证固定版本的关卡，再切换配置与档案根目录。
 func open_studio_campaign(installed: Dictionary, level_loader: Callable) -> Dictionary:
 	if not installed.get("ok", false) or installed.get("kind") != "campaign" or not level_loader.is_valid():
@@ -74,7 +81,7 @@ func open_studio_campaign(installed: Dictionary, level_loader: Callable) -> Dict
 		return migration
 	var snapshot: Dictionary = installed.get("content_snapshot", {})
 	var result := GameContentContext.with_snapshot(snapshot, scope, func() -> Dictionary:
-		return CampaignConfigScript.set_context(installed.campaign_document, scope, {"source_loader": level_loader})
+		return _set_campaign_context(installed, scope, level_loader)
 	, true)
 	if not result.get("ok", false):
 		return result
@@ -85,6 +92,11 @@ func open_studio_campaign(installed: Dictionary, level_loader: Callable) -> Dict
 	_studio_identity = identity
 	_studio_source = installed.duplicate()
 	return {"ok": true}
+
+
+## 仅按需安装的远程战役由界面在切换关卡前补齐文件。
+func studio_download_source() -> Dictionary:
+	return _studio_source if _studio_source.has("deferred_sources") else {}
 
 
 func studio_identity() -> Array:
@@ -113,7 +125,7 @@ func open_installed_campaign(installer: StudioInstaller, installed: Dictionary) 
 
 
 ## 只恢复用户选过的档案。来源失效时交还选择页，不从其他档案猜测。
-func restore_installed_campaign(installer: StudioInstaller = null, preferred: Array = [], local_root := "") -> void:
+func restore_installed_campaign(installer: StudioInstaller = null, preferred: Array = [], local_root := "", remote := false) -> void:
 	if is_studio_campaign() or has_campaign_content() or preferred.size() != 3 or not preferred.all(func(v: Variant) -> bool: return v is String and not v.is_empty()):
 		return
 	if not local_root.is_empty():
@@ -128,7 +140,7 @@ func restore_installed_campaign(installer: StudioInstaller = null, preferred: Ar
 		installer = StudioInstaller.new()
 	var cleaned := clean_installed_versions(installer, preferred[0], preferred[1])
 	if cleaned.ok:
-		open_installed_campaign(installer, installer.load_entry_chapter(preferred[0], preferred[1]))
+		open_installed_campaign(installer, installer.load_entry_chapter(preferred[0], preferred[1], "", remote))
 
 
 func clean_installed_versions(installer: StudioInstaller, server: String, project: String) -> Dictionary:
@@ -201,6 +213,7 @@ func campaign_opening() -> Dictionary:
 		for id in opening.backgrounds:
 			backgrounds[id] = paths.get(opening.backgrounds[id], "")
 	opening.backgrounds = backgrounds
+	opening["battle_maps"] = CampaignConfigScript.load_config().get("config", {}).get("battle_maps", {})
 	return opening
 
 
@@ -213,6 +226,14 @@ func story_map_target(map_id: String) -> Dictionary:
 			if level.source == entry.get("path"):
 				return level
 	return {}
+
+
+## 已看完开场、尚未出征的档案（含旧版被锁在选图页的档案）接回剧情首战。
+func pending_opening_level() -> String:
+	if _state.is_empty() or not _attempt.is_empty() or not _state.completed_levels.is_empty() \
+			or not str(_state.get("last_opened_level", "")).is_empty():
+		return ""
+	return str(CampaignConfigScript.load_config().get("config", {}).get("opening_level", ""))
 
 
 func has_campaign_content() -> bool:
@@ -422,15 +443,18 @@ func has_home_map() -> bool:
 	return not CampaignConfigScript.load_config().get("config", {}).get("home", {}).is_empty()
 
 
-func load_scene_map(scene_id := "") -> Dictionary:
+func scene_map_entry(scene_id := "") -> Dictionary:
 	var config: Dictionary = CampaignConfigScript.load_config().get("config", {})
-	var target: Dictionary = config.get("home", {})
-	if not scene_id.is_empty():
-		target = {}
-		for entry: Dictionary in scene_maps():
-			if entry.id == scene_id:
-				target = entry
-				break
+	if scene_id.is_empty():
+		return config.get("home", {})
+	for entry: Dictionary in config.get("scenes", []):
+		if entry.id == scene_id:
+			return entry
+	return {}
+
+
+func load_scene_map(scene_id := "") -> Dictionary:
+	var target := scene_map_entry(scene_id)
 	if target.is_empty() or _state.is_empty():
 		return {}
 	var loaded := CampaignConfigScript.load_level_source(target.source)
@@ -469,6 +493,7 @@ func list_levels() -> Array:
 			"name": str(level.name),
 			"source": str(level.source),
 			"unlocked": _level_unlocked(int(level.index), completed),
+			"on_demand": _studio_source.has("deferred_sources"),
 			"completed": completed.has(level_id),
 			"reward_gold": int(first_rewards.gold),
 			"reward_items": reward_items,
@@ -1371,7 +1396,7 @@ func commit_live_reload(token: String, prepared: Dictionary) -> Dictionary:
 	var old_source: Dictionary = _studio_source
 	var old_attempt: Dictionary = _attempt
 	var switched: Dictionary = GameContentContext.with_snapshot(installed.content_snapshot, scope, func() -> Dictionary:
-		return CampaignConfigScript.set_context(installed.campaign_document, scope, {"source_loader": new_loader})
+		return _set_campaign_context(installed, scope, new_loader)
 	, true)
 	if not bool(switched.get("ok", false)):
 		return {"ok": false, "error": "新代战役校验失败，原局继续（可重试）：%s" % str(switched.get("error", ""))}
@@ -1413,7 +1438,7 @@ func _studio_loader_for(installed: Dictionary) -> Callable:
 ## _studio_source（含旧 content_snapshot/campaign_document）。
 func _restore_live_context(old_source: Dictionary, scope: String, old_loader: Callable) -> Dictionary:
 	return GameContentContext.with_snapshot(old_source.get("content_snapshot", {}), scope, func() -> Dictionary:
-		return CampaignConfigScript.set_context(old_source.get("campaign_document", {}), scope, {"source_loader": old_loader})
+		return _set_campaign_context(old_source, scope, old_loader)
 	, true)
 
 

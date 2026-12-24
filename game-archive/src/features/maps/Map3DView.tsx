@@ -15,6 +15,7 @@ import { Sprite, SpriteMaterial, TextureLoader, NearestFilter, SRGBColorSpace, B
 import { Map3DCoordinateLayer } from "./map3d/Map3DCoordinateLayer"
 import { Map3DRegionHandles } from "./map3d/Map3DRegionHandles"
 import { Map3DStatusBar } from "./map3d/Map3DStatusBar"
+import lightSheet from "../../../../game/assets/props/map_lights.png"
 import { createTorchMarkers } from "./map3d/torchMarkers.mjs"
 import type { Map3DViewProps, SceneBundle } from "./map3d/types"
 import { useMap3DEntities, useMap3DSpriteAssets } from "./map3d/useMap3DEntities"
@@ -115,7 +116,7 @@ export function Map3DView({
   useEffect(() => {
     const world = bundleRef.current?.world
     if (!world || !hasGrid || !torches?.length) return
-    const markers = createTorchMarkers(torches, cols, rows, topListRef.current)
+    const markers = createTorchMarkers(torches, cols, rows, topListRef.current, () => new TextureLoader().load(lightSheet))
     if (!markers) return
     world.add(markers.group)
     return markers.dispose

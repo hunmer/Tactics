@@ -52,7 +52,7 @@ func _check_layouts() -> void:
 	var required := {
 		"title": "%StartButton", "prep": "%PrepLaunchButton", "dialogue": "%DialogueAdvance",
 		"prep_equipment": "%PrepPickerClose", "prep_promotion": "%PromotionBranches",
-		"immersive_hud": "%SkillName",
+		"immersive_hud": "%SkillName", "studio": "%InstallProgress",
 		"battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
 		"unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel",
 		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",

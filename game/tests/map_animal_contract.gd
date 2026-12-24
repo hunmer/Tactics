@@ -46,6 +46,8 @@ func _run() -> void:
 		check(animal.target == end and reserved.size() == 2, id + " 水陆与占位")
 		animal._process(0.25)
 		check(animal.position != animal._point(start), id + " 平滑移动")
+		if id == "rabbit":
+			check(animal.position.y > animal._point(start).y, "兔子跳跃离地")
 		animal._process(2.0)
 		check(animal.cell == end and reserved.size() == 1, id + " 到达")
 		reserved[start] = true
@@ -53,6 +55,70 @@ func _run() -> void:
 		check(animal.target == end, id + " 无路等待")
 		animal.free()
 	check(renderer.grid.units.is_empty(), "不占用战斗单位")
+	var camera := preload("res://scripts/iso/isometric_camera_3d.gd").new()
+	root.add_child(camera)
+	var cells := {}
+	var ambient := preload("res://scripts/iso/ambient_animals.gd").new(renderer, camera, cells)
+	root.add_child(ambient)
+	check("hedgehog" in ambient._species_at(Vector2i.ZERO), "草地出现刺猬")
+	var shore := ambient._species_at(Vector2i(1, 0))
+	check("duck" in shore and "egret" in shore and "boar" not in shore, "岸边出现水鸟")
+	check(ambient._species_at(Vector2i(2, 0)) == Animal.FISH, "水中只生成鱼")
+	ambient._rng.seed = 42
+	ambient._process(1.0)
+	check(ambient.get_child_count() == 1, "镜头附近随机生成")
+	if ambient.get_child_count() == 1:
+		var visitor := ambient.get_child(0) as Animal
+		visitor._wait = 1.0
+		check(visitor._lifetime >= 120.0 and visitor._lifetime <= 240.0, "随机动物停留 2～4 分钟")
+		check(visitor.modulate.a == 0.0, "初始透明")
+		visitor._process(0.6)
+		check(is_equal_approx(visitor.modulate.a, 0.5), "渐显")
+		visitor._process(1.4)
+		check(visitor.modulate.a == 1.0 and cells.size() == 2, "移动时完全可见")
+		var at := visitor.cell
+		var unit := {&"position": Vector2i(-1, -1), &"id": "test"}
+		renderer.grid.place_unit(unit, at.x, at.y)
+		check(renderer.grid.unit_at(at.x, at.y) == unit, "棋子可落在动物所在格")
+		visitor._process(visitor._lifetime - 2.6)
+		check(is_equal_approx(visitor.modulate.a, 0.5), "渐隐")
+		visitor._process(0.7)
+		check(visitor.is_queued_for_deletion() and cells.is_empty(), "消失后清理避让表")
+	renderer.grid = GridSystem.new(6, 1, [[&"forest", &"grass", &"plain", &"plain", &"plain", &"village"]])
+	var woods := ambient._species_at(Vector2i(1, 0))
+	check("boar" in woods and "raccoon" in woods and "duck" not in woods, "林缘出现野猪和浣熊")
+	check("calico_cat" in ambient._species_at(Vector2i(5, 0)), "村庄出现三花猫")
+	_test_flee(renderer)
+	ambient.free()
+	camera.free()
 	renderer.free()
 	print("MAP_ANIMAL_CONTRACT_", "OK" if not failures else "FAIL")
 	quit(0 if not failures else 1)
+
+
+func _test_flee(renderer: BattlefieldRenderer) -> void:
+	var animal := Animal.new()
+	root.add_child(animal)
+	var reserved := {}
+	check(animal.setup("raccoon", Vector2i(2, 0), renderer, reserved), "浣熊初始化")
+	animal._wait = 3.0
+	var unit := {&"position": Vector2i(-1, -1), &"id": "walker"}
+	renderer.grid.place_unit(unit, 0, 0)
+	animal._process(0.1)
+	check(animal.target == Vector2i(3, 0), "两格内打断等待并远离角色")
+	animal._process(0.3)
+	check(animal.cell == Vector2i(3, 0), "加速逃跑")
+	animal._process(0.2)
+	check(animal.target == animal.cell, "离开警戒范围后恢复等待")
+	renderer.grid.place_unit(unit, 2, 0)
+	reserved[Vector2i(4, 0)] = true
+	animal._process(0.2)
+	check(animal.target == animal.cell, "退路被堵时不穿过角色或其他动物")
+	reserved.erase(Vector2i(4, 0))
+	animal._process(0.2)
+	renderer.grid.place_unit(unit, 4, 0)
+	animal._process(0.16)
+	check(animal.target == Vector2i(3, 0), "角色进入目标格时途中调头")
+	animal._process(0.3)
+	check(reserved.size() == 1 and reserved.has(animal.cell), "调头后释放目标格")
+	animal.free()

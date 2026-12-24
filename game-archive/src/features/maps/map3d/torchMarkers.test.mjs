@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { Group, Matrix4, Vector3 } from "three"
-import { readMapTorches, setMapTorch, DEFAULT_TORCH_LIGHT } from "../torchBrush.mjs"
+import { Group, Texture, Matrix4, Vector3 } from "three"
+import { readMapTorches, setMapTorch, lightPreset, LIGHT_STYLES, DEFAULT_TORCH_LIGHT } from "../torchBrush.mjs"
 import { createTorchMarkers } from "./torchMarkers.mjs"
 
 test("火把标记位于对应地形柱顶，不因亮度为零而消失，移除后清理对象", () => {
@@ -23,4 +23,19 @@ test("火把标记位于对应地形柱顶，不因亮度为零而消失，移�
   markers.dispose()
   assert.equal(world.children.length, 0)
   assert.equal(createTorchMarkers(readMapTorches(setMapTorch(doc, 1, 0, null)), 2, 2, [0, 2, 0, 0]), null)
+})
+
+test("九款灯具保存再载入后按图集帧预览，三档照明逐级增强", () => {
+  let doc = {}
+  for (let i = 1; i <= 9; i++) doc = setMapTorch(doc, i - 1, 0, lightPreset(i))
+  const lamps = readMapTorches(JSON.parse(JSON.stringify(doc)))
+  assert.equal(LIGHT_STYLES.length, 10)
+  assert.deepEqual(lamps.map(lamp => lamp.light_energy), [0.8, 0.8, 0.8, 1.8, 1.8, 1.8, 3.2, 3.2, 3.2])
+  const markers = createTorchMarkers(lamps, 9, 1, Array(9).fill(2), () => new Texture())
+  assert.equal(markers.group.children.length, 9)
+  for (const [i, sprite] of markers.group.children.entries()) {
+    assert.equal(sprite.material.map.offset.x, (i + 1) / 10)
+    assert.equal(sprite.position.y, 2)
+  }
+  markers.dispose()
 })

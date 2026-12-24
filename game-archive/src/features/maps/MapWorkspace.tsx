@@ -1256,7 +1256,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
               setPasteArmed(false)
               setPasteCell(null)
             },
-            onRemoveTorch: (x, y) => applyEdit("删除火把", (doc) => setMapTorch(doc, x, y, null)),
+            onRemoveTorch: (x, y) => applyEdit("删除灯火", (doc) => setMapTorch(doc, x, y, null)),
             torchArmed: tool === "asset" && placement.assetKind === "light" && !pasteArmed && !seizePicking && picking === null,
           }}
           activeKind={placement.assetKind}

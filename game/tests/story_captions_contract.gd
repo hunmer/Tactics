@@ -370,7 +370,7 @@ func _test_typewriter() -> void:
 	view._process(1.0)
 	_expect(view._text.visible_characters == -1 and view._choices.visible and view._advance.disabled, "自然打完后等待选择")
 	for i in 32:
-		view.set_model({"speaker": "队长", "text": "第 %d 条消息" % i})
+		view.set_model({"speaker": "队长", "left_portrait": "elwin", "text": "第 %d 条消息" % i})
 	view._history_button.pressed.emit()
 	await process_frame
 	await process_frame
@@ -442,6 +442,10 @@ func _group_f_overlay_flow() -> void:
 	await _check_speaker_plaque(battle._view, false)
 	_expect(not battle._view.model.has("left_texture") and not battle._view.find_child("Stage", true, false).visible,
 		"战斗对话保留名牌且不加载立绘")
+	battle._view._open_history()
+	_expect(battle._view.history_lines[0].avatar == null and battle._view.history_lines[1].avatar != null,
+		"战场历史按发言人加载头像，缺图不继承上一位")
+	battle._view._close_history()
 	battle._on_action("dialogue.skip", {})
 	await process_frame
 	# 跳过：另开一幕直接 skip 也到 finished
@@ -590,6 +594,10 @@ func _expression_changes() -> void:
 	overlay._on_action("dialogue.advance", {})
 	view._portrait_fade.custom_step(0.2)
 	_expect(view._left.texture == null and view._right.texture == null, "旁白清空表情")
+	view._open_history()
+	_expect(view.history_lines[0].avatar == first and view.history_lines[1].avatar == angry
+		and view.history_lines.back().avatar == null, "历史保留发言时的表情，旁白不借用人物头像")
+	_expect(view._history_text.get_parsed_text().contains("angry"), "头像旁保留台词")
 	overlay.stop()
 	await process_frame
 

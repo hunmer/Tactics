@@ -5,6 +5,7 @@ const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 
 const CutscenePlayer := preload("res://scripts/story/cutscene_player.gd")
+const HISTORY_AVATAR_SIZE := 72
 const PORTRAIT_FADE_OUT := 0.10
 const PORTRAIT_FADE_IN := 0.15
 
@@ -168,7 +169,14 @@ func _rebuild() -> void:
 	_text.text = str(model.get("text", model.get("placeholder_notice", "对话数据未接入")))
 	_history_button.visible = model.get("show_history", true) and not _text.text.is_empty()
 	if _history_button.visible:
-		history_lines.append({"speaker": _heading.text if not speaker.is_empty() else "旁白", "text": _text.text})
+		# 按本句的发言侧记录，淡出中的立绘可能仍是上一位角色。
+		var side := str(model.get("active_side", "left"))
+		history_lines.append({
+			"speaker": _heading.text if not speaker.is_empty() else "旁白",
+			"text": _text.text,
+			"avatar": model.get(side + "_texture"),
+			"portrait": str(model.get("history_portrait", model.get(side + "_portrait", ""))),
+		})
 	_reveal_elapsed = 0.0
 	var typing := bool(model.get("typewriter", false)) and _text.text.length() > 1 and not model.has("visible_characters")
 	_text.visible_characters = 1 if typing else int(model.get("visible_characters", -1))
@@ -191,6 +199,21 @@ func _rebuild() -> void:
 	_sync_reveal_controls()
 
 
+func _history_avatar(line: Dictionary) -> Texture2D:
+	# 战场对话不显示立绘，等打开记录时才加载对应头像。
+	if line.avatar == null and not line.portrait.is_empty():
+		line.avatar = Assets.portrait(line.portrait)
+	var texture: Texture2D = line.avatar
+	if texture != null and texture.get_width() != texture.get_height():
+		# 竖版半身像取上方脸部，横图居中裁剪，避免压扁。
+		var size := mini(texture.get_width(), texture.get_height())
+		var head := AtlasTexture.new()
+		head.atlas = texture
+		head.region = Rect2((texture.get_width() - size) * 0.5, 0, size, size)
+		line.avatar = head
+	return line.avatar
+
+
 func _open_history() -> void:
 	if _history.visible or history_lines.is_empty():
 		return
@@ -202,6 +225,15 @@ func _open_history() -> void:
 		var line := history_lines[index]
 		if index > 0:
 			_history_text.add_text("\n\n")
+		var avatar := _history_avatar(line)
+		if avatar != null:
+			_history_text.push_table(2)
+			_history_text.set_table_column_expand(1, true)
+			_history_text.push_cell()
+			_history_text.set_cell_padding(Rect2(0, 0, 12, 0))
+			_history_text.add_image(avatar, HISTORY_AVATAR_SIZE, HISTORY_AVATAR_SIZE)
+			_history_text.pop()
+			_history_text.push_cell()
 		_history_text.push_color(_title.get_theme_color("font_color"))
 		_history_text.add_text(line.speaker + "\n")
 		_history_text.pop()
@@ -209,6 +241,9 @@ func _open_history() -> void:
 		if index == history_lines.size() - 1 and _text.visible_characters >= 0:
 			content = content.left(_text.visible_characters)
 		_history_text.add_text(content)
+		if avatar != null:
+			_history_text.pop()
+			_history_text.pop()
 	_history_text.scroll_to_line(_history_text.get_line_count() - 1)
 	_history_close.grab_focus()
 

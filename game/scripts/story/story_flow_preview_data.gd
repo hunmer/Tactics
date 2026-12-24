@@ -132,6 +132,15 @@ func _index_chapters(value: Variant) -> void:
 				_scenes[scene["id"]] = {"chapter": chapter, "scene": scene}
 
 
+## 开场交接给战斗调度器时要保留原触发时机，不能用预览时改写后的 trigger。
+func scene_info(ref_id: String) -> Dictionary:
+	var entry: Dictionary = _scenes.get(ref_id, {})
+	if entry.is_empty():
+		return {}
+	return {"chapter_id": str(entry.chapter.get("chapter_id", "")), "id": ref_id,
+		"trigger": str(entry.scene.get("trigger", ""))}
+
+
 func dialogue(ref_id: String) -> Dictionary:
 	if not _scenes.has(ref_id):
 		return {"ok": false, "error": "找不到对话：%s" % ref_id}

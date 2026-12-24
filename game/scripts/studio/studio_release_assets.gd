@@ -7,27 +7,76 @@ const AssetService = preload("res://scripts/assets/user_asset_service.gd")
 const LIBRARY_PATH := "assets/library.json"
 
 
-static func validate(manifest: Dictionary, chapter: Dictionary, read: Callable) -> String:
+## 整个战役共用一份素材库。原图只解码一次，每关仍须单独核对快照和引用。
+static func read_library(manifest: Dictionary, read: Callable) -> Dictionary:
 	var files := {}
 	for file: Dictionary in manifest["files"]:
 		files[file["path"]] = file
 	if not files.has(LIBRARY_PATH):
-		return "清单缺少 %s" % LIBRARY_PATH
+		return {"ok": false, "error": "清单缺少 %s" % LIBRARY_PATH}
 	var library_bytes: PackedByteArray = read.call(files[LIBRARY_PATH])
 	var library: Variant = JSON.parse_string(library_bytes.get_string_from_utf8())
 	if not library is Dictionary or library.get("version") != 1 or not library.get("assets") is Array:
-		return "素材库格式无效"
+		return {"ok": false, "error": "素材库格式无效"}
 	var descriptors := {}
 	for descriptor: Variant in library["assets"]:
 		if not descriptor is Dictionary or not descriptor.get("id") is String:
-			return "素材描述符缺少 ID"
+			return {"ok": false, "error": "素材描述符缺少 ID"}
 		var id: String = descriptor["id"]
 		if descriptors.has(id):
-			return "素材 ID 重复：%s" % id
-		var error := _validate_descriptor(descriptor, files, read)
+			return {"ok": false, "error": "素材 ID 重复：%s" % id}
+		descriptors[id] = descriptor
+	return {"ok": true, "descriptors": descriptors, "files": files}
+
+
+static func validate_assets(library: Dictionary, refs: Array, read: Callable, checkpoint: Callable) -> String:
+	for i in refs.size():
+		if checkpoint.is_valid() and not await checkpoint.call("校验素材", i, refs.size()):
+			return "已取消。"
+		var error := _validate_descriptor(library.descriptors[refs[i]], library.files, read)
 		if not error.is_empty():
 			return error
-		descriptors[id] = descriptor
+	return ""
+
+
+## 同一素材可以附带法线、立绘、表情和语音。按哈希去重，只接受当前版本清单里的文件。
+static func required_files(library: Dictionary, refs: Array) -> Dictionary:
+	var hashes := {}
+	for id: String in refs:
+		if not library.descriptors.has(id):
+			return {"ok": false, "error": "缺少素材：%s" % id}
+		var asset: Dictionary = library.descriptors[id]
+		if asset.get("kind") == "stage":
+			var stage: Variant = asset.get("stage")
+			if stage is not Dictionary or stage.get("textures", {}) is not Dictionary:
+				return {"ok": false, "error": "场景 %s 纹理配置无效" % id}
+			for sha in stage.get("textures", {}).values():
+				hashes[str(sha)] = true
+		else:
+			hashes[str(asset.get("sha256", ""))] = true
+			_collect_hashes(asset.get("normal_map"), hashes)
+			_collect_hashes(asset.get("profile"), hashes)
+	var files := []
+	for sha: String in hashes:
+		var file: Dictionary = library.files.get("blobs/%s/%s" % [sha.left(2), sha], {})
+		if file.get("sha256") != sha:
+			return {"ok": false, "error": "素材文件未登记：%s" % sha}
+		files.append(file)
+	return {"ok": true, "files": files}
+
+
+static func _collect_hashes(value: Variant, hashes: Dictionary) -> void:
+	if value is Dictionary:
+		if value.has("sha256") and not str(value.sha256).is_empty():
+			hashes[str(value.sha256)] = true
+		for child in value.values():
+			_collect_hashes(child, hashes)
+	elif value is Array:
+		for child in value:
+			_collect_hashes(child, hashes)
+
+
+static func validate_chapter(chapter: Dictionary, descriptors: Dictionary) -> String:
 	if descriptors != chapter.get("user_assets", {}):
 		return "战场素材快照与素材库不一致"
 	var entries := {

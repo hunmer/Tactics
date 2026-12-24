@@ -99,6 +99,7 @@ func _show_line() -> void:
 	var speaker: Dictionary = speakers.get(speaker_key, {}) if speakers.has(speaker_key) else {}
 	var model := {
 		"typewriter": true,
+		"history_portrait": speaker.get("portrait", ""),
 		"chapter_title": str(_scene.get("title", "")),
 		"speaker": Captions.speaker_display_name(speaker),
 		"speaker_title": str(speaker.get("title", "")),

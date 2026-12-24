@@ -92,20 +92,25 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 		seen_ids[level_id] = true
 		if level_name.strip_edges() == "":
 			return fail.call("关卡 %s 缺少 name" % level_id)
-		if not source_loader.is_valid():
-			if source == "" or not source.begins_with("res://"):
-				if not (allow_user_sources and source.begins_with("user://")):
-					var prefix_hint := "res:// 或 user://" if allow_user_sources else "res://"
-					return fail.call("关卡 %s source 必须是 %s 路径" % [level_id, prefix_hint])
-			if not FileAccess.file_exists(source):
-				return fail.call("关卡 %s source 文件不存在：%s" % [level_id, source])
-		var probe: Dictionary = source_loader.call(source) if source_loader.is_valid() \
-			else BattlefieldLoaderScript.load_battlefield(source)
-		if not probe.get("ok", false):
-			return fail.call("关卡 %s source 无法装载：%s" % [level_id, str(probe.get("error", ""))])
-		var chapter: Dictionary = probe.get("chapter", {})
-		if chapter.get("playerUnits", []).is_empty() and chapter.get("initialRoster", []).is_empty():
-			return fail.call("关卡 %s 没有玩家单位槽位，无法作为冒险关卡" % level_id)
+		# 按需安装时只核对清单内的 JSON 路径，实际内容在进入该关时校验。
+		if opts.has("deferred_sources"):
+			if not opts.deferred_sources.has(source):
+				return fail.call("关卡 %s 未登记为 JSON 文件：%s" % [level_id, source])
+		else:
+			if not source_loader.is_valid():
+				if source == "" or not source.begins_with("res://"):
+					if not (allow_user_sources and source.begins_with("user://")):
+						var prefix_hint := "res:// 或 user://" if allow_user_sources else "res://"
+						return fail.call("关卡 %s source 必须是 %s 路径" % [level_id, prefix_hint])
+				if not FileAccess.file_exists(source):
+					return fail.call("关卡 %s source 文件不存在：%s" % [level_id, source])
+			var probe: Dictionary = source_loader.call(source) if source_loader.is_valid() \
+				else BattlefieldLoaderScript.load_battlefield(source)
+			if not probe.get("ok", false):
+				return fail.call("关卡 %s source 无法装载：%s" % [level_id, str(probe.get("error", ""))])
+			var chapter: Dictionary = probe.get("chapter", {})
+			if chapter.get("playerUnits", []).is_empty() and chapter.get("initialRoster", []).is_empty():
+				return fail.call("关卡 %s 没有玩家单位槽位，无法作为冒险关卡" % level_id)
 		var level := {
 			"index": levels.size(),
 			"id": level_id,
@@ -131,6 +136,8 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 
 	if levels.is_empty():
 		return fail.call("战役缺少可出征的战斗地图")
+	var battle_maps := _battle_maps(levels, opts.get("manifest_levels", []))
+	var opening_level := _order_story_levels(levels, data, battle_maps)
 	var raw_rewards: Variant = data.get("rewards", {})
 	if raw_rewards is not Dictionary:
 		return fail.call("rewards 必须是对象")
@@ -144,11 +151,76 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 		"config": {
 			"version": version,
 			"levels": levels,
+			"battle_maps": battle_maps,
+			"opening_level": opening_level,
 			"scenes": scenes,
 			"home": home,
 			"rewards": reward_check.rewards,
 		},
 	}
+
+
+## 剧情使用 mapId，战役使用关卡 id。只通过清单路径关联已发布的战斗关卡。
+static func _battle_maps(levels: Array, records: Array) -> Dictionary:
+	var by_path := {}
+	for level: Dictionary in levels:
+		by_path[level.source] = level
+	var by_map := {}
+	for record: Dictionary in records:
+		var map_id := str(record.get("mapId", ""))
+		if not map_id.is_empty() and not by_map.has(map_id) and by_path.has(record.get("path")):
+			by_map[map_id] = by_path[record.path]
+	return by_map
+
+
+## 发布列表可能按编辑时间排序。只在开场有唯一战斗出口时，以该地图为首关，
+## 沿世界地图已发布的章节标记排主线。其余关卡保持发布顺序，场景不参加解锁。
+static func _order_story_levels(levels: Array, data: Dictionary, by_map: Dictionary) -> String:
+	if by_map.is_empty() or data.get("opening") is not Dictionary:
+		return ""
+	var opening: Dictionary = data.opening
+	var group: Dictionary = opening.get("flow", {})
+	var groups := {}
+	for next: Dictionary in opening.get("nextFlows", []):
+		groups[next.id] = next
+	var first_map := ""
+	while not group.is_empty():
+		for node: Dictionary in group.get("nodes", []):
+			if node.get("kind") == "map":
+				first_map = str(node.get("refId", ""))
+				break
+		if not first_map.is_empty():
+			break
+		var exits: Array = group.get("transitions", [])
+		if exits.size() != 1:
+			return ""
+		var id := str(exits[0].get("to", ""))
+		group = groups.get(id, {})
+		groups.erase(id)
+	if not by_map.has(first_map):
+		return ""
+	var first: Dictionary = by_map[first_map]
+	if first.index == 0:
+		return first.id
+	var ordered := [first]
+	var on_route := false
+	var world: Variant = data.get("worldMap")
+	var points: Array = world.points if world is Dictionary and world.get("points") is Array else []
+	for point: Variant in points:
+		if point is not Dictionary:
+			continue
+		var id := str(point.get("mapId", ""))
+		if id == first_map:
+			on_route = true
+		elif on_route and not str(point.get("flowId", "")).is_empty() and by_map.has(id) and not ordered.has(by_map[id]):
+			ordered.append(by_map[id])
+	for level: Dictionary in levels:
+		if not ordered.has(level):
+			ordered.append(level)
+	levels.assign(ordered)
+	for i in levels.size():
+		levels[i].index = i
+	return first.id
 
 
 ## 关卡列表（已校验、含 index）。配置无效时为空数组。

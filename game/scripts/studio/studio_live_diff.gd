@@ -123,8 +123,8 @@ static func check(applied: Dictionary) -> Dictionary:
 		candidate_refs = index_entry.get("refs", [])
 		index_used = true
 	else:
-		candidate_refs = _collect_refs(candidate_doc)
-	var applied_refs: Array = _collect_refs(applied_doc)
+		candidate_refs = collect_refs(candidate_doc)
+	var applied_refs: Array = collect_refs(applied_doc)
 
 	# ---- 依赖确认：本关引用必须能从各自快照的 user_assets 找到描述符（兼容限制明确提示）。
 	var applied_missing := _missing_refs(applied_doc, applied_refs)
@@ -317,7 +317,7 @@ static func _level_fingerprint_or_empty(sync: RefCounted, m: Dictionary, entry: 
 	var doc := _read_json_entry(sync, m, String(entry.get("source", "")))
 	if doc.is_empty():
 		return ""
-	return String(_level_fingerprint(doc, entry, _collect_refs(doc))["fingerprint"])
+	return String(_level_fingerprint(doc, entry, collect_refs(doc))["fingerprint"])
 
 
 # ============================================================
@@ -326,15 +326,8 @@ static func _level_fingerprint_or_empty(sync: RefCounted, m: Dictionary, entry: 
 
 ## 经字节校验读取清单内 JSON 文件（campaign 文档 / 本关文档）。失败返回 {}。
 static func _read_json_entry(sync: RefCounted, m: Dictionary, path: String) -> Dictionary:
-	var file: Dictionary = sync._file_entry(m, path)
-	if file.is_empty() or String(file.get("media_type", "")) != "application/json":
-		return {}
-	var verified: Dictionary = sync._verify_file(file)
-	if not bool(verified.get("ok", false)):
-		return {}
-	var bytes: PackedByteArray = sync._read_file_bytes(file)
-	var parsed: Variant = JSON.parse_string(bytes.get_string_from_utf8())
-	return parsed if parsed is Dictionary else {}
+	var result: Dictionary = sync.read_level_document({"ok": true, "manifest": m}, path)
+	return result.get("document", {})
 
 
 ## 服务器关卡引用索引：live/index/<清单字节哈希>.json。仅当索引自身完整、指向
@@ -382,7 +375,7 @@ static func _manifest_file_entry(m: Dictionary, path: String) -> Dictionary:
 
 ## 回退口径：本关正文引用（剥整库 user_assets 键）+ 全武器规则（战斗可装备任意
 ## 已登记武器，字节变化影响所有关卡）。与 live_level_index 的 refs 按构造一致。
-static func _collect_refs(document: Dictionary) -> Array:
+static func collect_refs(document: Dictionary) -> Array:
 	var refs := {}
 	var record := func(asset_id: String) -> void:
 		if not asset_id.is_empty():

@@ -12,6 +12,8 @@ const TOP_UV := [Vector2(16, 6), Vector2(32, 14), Vector2(16, 22), Vector2(0, 14
 const RIGHT_SIDE_UV := [Vector2(32, 14), Vector2(16, 22), Vector2(16, 32), Vector2(32, 24)]
 const LEFT_SIDE_UV := [Vector2(0, 14), Vector2(16, 22), Vector2(16, 32), Vector2(0, 24)]
 const TOP_EDGE_NEIGHBORS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+const CORNERS := [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.ONE, Vector2i.DOWN]
+const ARC_STEPS := 12 # 每边两端各 1/3 格，每个直角由两段各四等分的弧拼成。
 const SHADOW_STRENGTH := 0.28
 const SHADOW_INSET := 0.14
 const SHADOW_FEATHER := 0.50
@@ -43,6 +45,7 @@ var _override_left_uv := _override_face_uv(2, true)
 var _chunks: Dictionary = {}
 var _dirty_chunks: Dictionary = {}
 var _previous_surface_levels: Dictionary = {}
+var _rounded_corners := {}
 var atmosphere: Node3D
 var _materials: Dictionary = {}
 var _last_build_ms := 0.0
@@ -106,16 +109,19 @@ func clear_modelled() -> void:
 func set_cell(cell: Vector2i, blocks: Array, stand_level: float = 0.0) -> void:
 	var previous_top := _visible_surface_level(cell)
 	var top := -INF
+	var stair := false
 	for block: Dictionary in blocks:
 		if block.get("texture") == null or _is_prop(block):
 			continue
 		var water_part: StringName = block.get("water_part", &"")
 		if water_part == &"" or water_part == &"surface":
 			top = maxf(top, float(block.get("level", 0)))
+			stair = stair or block.has("stair")
 	_cells[cell] = {
 		"blocks": blocks.duplicate(true),
 		"stand_level": stand_level,
 		"surface_level": top,
+		"stair": stair,
 		"solid": cull_buried and not blocks.is_empty() and blocks[0].get("terrain_override_faces", false) and blocks[0].level == 0,
 	}
 	_mark_surface_dirty(cell, previous_top)
@@ -133,6 +139,10 @@ func remove_cell(cell: Vector2i) -> void:
 
 func clear() -> void:
 	_cells.clear()
+	_rounded_corners.clear()
+	if atmosphere != null and atmosphere.edge_blend != null:
+		atmosphere.edge_blend.cells.fill(Color(0, 0, 0, 0))
+		atmosphere.edge_blend.corners.fill(Color.BLACK)
 	_building_frame_bounds.clear()
 	_dirty_chunks.clear()
 	_previous_surface_levels.clear()
@@ -318,6 +328,8 @@ func flush() -> int:
 	_dirty_chunks.clear()
 	for chunk_value in chunks_to_build:
 		_rebuild_chunk(chunk_value as Vector2i)
+	if atmosphere != null and atmosphere.edge_blend != null:
+		atmosphere.edge_blend.flush()
 	_last_build_ms = float(Time.get_ticks_usec() - started) / 1000.0
 	return chunks_to_build.size()
 
@@ -500,15 +512,21 @@ func _visible_surface_level(cell: Vector2i) -> float:
 
 func _mark_surface_dirty(cell: Vector2i, previous_top: float) -> void:
 	_mark_chunk_dirty(cell)
-	if previous_top != _visible_surface_level(cell) and not _previous_surface_levels.has(cell):
+	if atmosphere != null and atmosphere.edge_blend != null:
+		atmosphere.edge_blend.write_cell(self, cell)
+	if not _previous_surface_levels.has(cell):
 		_previous_surface_levels[cell] = previous_top
 
 
 ## 同一批次内移除后重建同高地块时，邻格轮廓无需重建。
 func _mark_neighbor_edges_dirty() -> void:
+	var changed_corners := {}
 	for cell: Vector2i in _previous_surface_levels:
 		var previous_top: float = _previous_surface_levels[cell]
 		var top := _visible_surface_level(cell)
+		if atmosphere != null:
+			for offset: Vector2i in CORNERS:
+				changed_corners[cell + offset] = true
 		if previous_top == top:
 			continue
 		# 竖棱是否转折还取决于角对面的斜邻格。
@@ -519,6 +537,42 @@ func _mark_neighbor_edges_dirty() -> void:
 				if neighbor != cell and _visible_surface_level(neighbor) > lower_top:
 					_mark_chunk_dirty(neighbor)
 	_previous_surface_levels.clear()
+	for point: Vector2i in changed_corners:
+		_update_corner(point)
+
+
+## 交点向唯一凸出或凹入的格子收拢。河口的岸顶也高于水面和地图外侧。
+func _update_corner(point: Vector2i) -> void:
+	var nw := _visible_surface_level(point - Vector2i.ONE)
+	var ne := _visible_surface_level(point - Vector2i.DOWN)
+	var se := _visible_surface_level(point)
+	var sw := _visible_surface_level(point - Vector2i.RIGHT)
+	var highest := maxf(maxf(nw, ne), maxf(se, sw))
+	var mask := int(nw == highest) | (int(ne == highest) << 1) | (int(se == highest) << 2) | (int(sw == highest) << 3)
+	var direction := Vector2i.ZERO
+	# 一格最高为凸角，三格最高为凹角。直边和对角相接保持原状。
+	match mask:
+		1, 14: direction = Vector2i(-1, -1)
+		2, 13: direction = Vector2i(1, -1)
+		4, 11: direction = Vector2i(1, 1)
+		8, 7: direction = Vector2i(-1, 1)
+	# 三级踏面不是平顶，保持整组交点与踏步端头对齐。
+	if direction != Vector2i.ZERO:
+		for offset: Vector2i in CORNERS:
+			if _cells.get(point - offset, {}).get("stair", false):
+				direction = Vector2i.ZERO
+				break
+	if _rounded_corners.get(point, Vector2i.ZERO) == direction:
+		return
+	if direction == Vector2i.ZERO:
+		_rounded_corners.erase(point)
+	else:
+		_rounded_corners[point] = direction
+	if atmosphere.edge_blend != null:
+		atmosphere.edge_blend.write_corner(point, direction)
+	for offset: Vector2i in CORNERS:
+		if _cells.has(point - offset):
+			_mark_chunk_dirty(point - offset)
 
 
 func _is_prop(block: Dictionary) -> bool:
@@ -567,7 +621,10 @@ func _rebuild_chunk(chunk_coord: Vector2i) -> void:
 			var blocks: Array = _cells[cell]["blocks"]
 			var side_levels := PackedFloat64Array()
 			var corner_levels := PackedFloat64Array()
+			var rounded := 0
 			for edge in TOP_EDGE_NEIGHBORS.size():
+				if _rounded_corners.has(cell + CORNERS[edge]):
+					rounded |= 1 << edge
 				var direction: Vector2i = TOP_EDGE_NEIGHBORS[edge]
 				var next_direction: Vector2i = TOP_EDGE_NEIGHBORS[(edge + 1) % 4]
 				side_levels.append(_visible_surface_level(cell + direction))
@@ -586,7 +643,7 @@ func _rebuild_chunk(chunk_coord: Vector2i) -> void:
 					buried = minf(buried, side_levels[edge])
 			for block: Dictionary in blocks:
 				if not _is_prop(block) and float(block.get("level", 0)) >= buried:
-					_append_block(groups, cell, block, side_levels, corner_levels, solid_top)
+					_append_block(groups, cell, block, side_levels, corner_levels, solid_top, rounded)
 	for group_value in groups.values():
 		_commit_mesh_group(chunk, group_value)
 	chunk.ground_count = chunk.get_child_count()
@@ -627,7 +684,7 @@ func _rebuild_chunk_props(chunk: TerrainChunk, min_cell: Vector2i) -> void:
 
 func _append_block(
 	groups: Dictionary, cell: Vector2i, block: Dictionary,
-	side_levels: PackedFloat64Array, corner_levels: PackedFloat64Array, solid_top := -INF
+	side_levels: PackedFloat64Array, corner_levels: PackedFloat64Array, solid_top := -INF, rounded := 0
 ) -> void:
 	var texture: Texture2D = block.get("texture")
 	if texture == null:
@@ -646,7 +703,7 @@ func _append_block(
 			"uvs": [],
 			"colors": [],
 			"transparent": transparent,
-			"material": atmosphere.ground(atlas) if atmosphere != null and not transparent else _mesh_material(atlas, transparent),
+			"material": atmosphere.ground(atlas, transparent) if atmosphere != null else _mesh_material(atlas, transparent),
 		}
 	var group: Dictionary = groups[key]
 	var level := float(block.get("level", 0))
@@ -662,7 +719,7 @@ func _append_block(
 	]
 	var down := Vector3(0, -IsoProjection.LEVEL_HEIGHT, 0)
 	if water_part == &"surface":
-		_add_surface(group, cell, level, top, TOP_UV, texture, tint)
+		_add_surface(group, cell, level, top, TOP_UV, texture, tint, rounded)
 		return
 	if water_part != &"":
 		match water_part:
@@ -682,10 +739,13 @@ func _append_block(
 		return
 	var top_uv: Array = _override_top_uv if override_faces else TOP_UV
 	var edge_tint := tint.darkened(0.64)
+	# 不透明地形的顶边、竖棱用顶点 alpha=0 标记，着色器在圆角上只保留顶边。
+	if atmosphere != null:
+		edge_tint.a = 0.0
 	if level >= solid_top:
-		_add_surface(group, cell, level, top, top_uv, texture, tint)
+		_add_surface(group, cell, level, top, top_uv, texture, tint, rounded)
 	if not transparent and level == _visible_surface_level(cell):
-		_add_top_edges(group, side_levels, level, top, top_uv, texture, edge_tint)
+		_add_top_edges(group, side_levels, level, top, top_uv, texture, edge_tint, rounded)
 	for edge in TOP_EDGE_NEIGHBORS.size():
 		if solid_top != -INF and side_levels[edge] > level and _cells[cell + TOP_EDGE_NEIGHBORS[edge]].solid:
 			continue
@@ -694,7 +754,7 @@ func _append_block(
 		var uvs: Array = SIDE_UVS[edge]
 		if override_faces:
 			uvs = _override_left_uv if edge % 2 == 0 else _override_right_uv
-		_add_quad(group, side, uvs, texture, tint)
+		_add_strip(group, side, uvs, texture, tint, rounded, edge)
 		if transparent or side_levels[edge] >= level:
 			continue
 		var direction: Vector2i = TOP_EDGE_NEIGHBORS[edge]
@@ -741,9 +801,9 @@ func _add_stairs(group: Dictionary, center: Vector3, profile: Dictionary, textur
 
 ## 只给柱顶着色，沿地基外缘向内渐变。保留原纹理、透明度和光照，不叠加悬空面片。
 func _add_surface(group: Dictionary, cell: Vector2i, level: float, top: Array, uvs: Array,
-		texture: Texture2D, tint: Color) -> void:
+		texture: Texture2D, tint: Color, rounded: int) -> void:
 	if not _building_ground.has(cell) or level != _visible_surface_level(cell):
-		_add_quad(group, top, uvs, texture, tint)
+		_add_cap(group, top, uvs, texture, tint, rounded)
 		return
 	# 以整片地基的外轮廓为边界，内格保留单个四边形。
 	var gaps: Array[Rect2] = []
@@ -752,19 +812,24 @@ func _add_surface(group: Dictionary, cell: Vector2i, level: float, top: Array, u
 			if not _building_ground.has(cell + Vector2i(dx, dy)):
 				gaps.append(Rect2(dx, dy, 1, 1))
 	if gaps.is_empty():
-		_add_quad(group, top, uvs, texture, tint.darkened(SHADOW_STRENGTH))
+		_add_cap(group, top, uvs, texture, tint.darkened(SHADOW_STRENGTH), rounded)
 		return
 
 	# 同一条共享边在两侧采用相同的采样位置与距离，避免 L 形地基出现亮缝。
-	var stride := SHADOW_STEPS.size()
+	var steps := SHADOW_STEPS
+	if rounded != 0:
+		steps = []
+		for i in ARC_STEPS + 1:
+			steps.append(float(i) / ARC_STEPS)
+	var stride := steps.size()
 	var colors := PackedColorArray()
 	var positions := PackedVector3Array()
 	var coords := PackedVector2Array()
 	var uv0 := _atlas_uv(texture, uvs[0])
 	var du := _atlas_uv(texture, uvs[1]) - uv0
 	var dv := _atlas_uv(texture, uvs[3]) - uv0
-	for v: float in SHADOW_STEPS:
-		for u: float in SHADOW_STEPS:
+	for v: float in steps:
+		for u: float in steps:
 			colors.append(tint.darkened(_shadow_strength(Vector2(u, v), gaps)))
 			positions.append(top[0] + (top[1] - top[0]) * u + (top[3] - top[0]) * v)
 			coords.append(uv0 + du * u + dv * v)
@@ -816,7 +881,7 @@ func _add_vertical_edge(
 ## 沿较低邻格和空格的交界，在高处顶面内侧加窄边。沿用顶面纹理和光照。
 func _add_top_edges(
 	group: Dictionary, side_levels: PackedFloat64Array, level: float, top: Array, top_uv: Array,
-	texture: Texture2D, tint: Color
+	texture: Texture2D, tint: Color, rounded: int
 ) -> void:
 	for edge in TOP_EDGE_NEIGHBORS.size():
 		if side_levels[edge] >= level:
@@ -834,7 +899,51 @@ func _add_top_edges(
 			uv_end.lerp(top_uv[opposite], TOP_EDGE_WIDTH),
 			uv_start.lerp(top_uv[previous], TOP_EDGE_WIDTH),
 		]
-		_add_quad(group, [start, end, end + inward, start + inward], uvs, texture, tint)
+		_add_strip(group, [start, end, end + inward, start + inward], uvs, texture, tint, rounded, edge)
+
+
+## 只细分转角附近的边。顶面、描边、侧壁与水面共用采样位置，开关只改材质。
+static func _edge_steps(rounded: int, edge: int) -> int:
+	var ends := (1 << edge) | (1 << ((edge + 1) % 4))
+	return ARC_STEPS if (rounded & ends) != 0 else 1
+
+
+func _add_cap(group: Dictionary, top: Array, uvs: Array, texture: Texture2D, tint: Color, rounded: int) -> void:
+	if rounded == 0:
+		_add_quad(group, top, uvs, texture, tint)
+		return
+	var center: Vector3 = (top[0] + top[2]) * 0.5
+	var middle := _atlas_uv(texture, (uvs[0] + uvs[2]) * 0.5)
+	for edge in 4:
+		var next := (edge + 1) % 4
+		var steps := _edge_steps(rounded, edge)
+		var first := _atlas_uv(texture, uvs[edge])
+		var last := _atlas_uv(texture, uvs[next])
+		for i in steps:
+			var a := float(i) / steps
+			var b := float(i + 1) / steps
+			group.vertices.append_array([center, top[edge].lerp(top[next], a), top[edge].lerp(top[next], b)])
+			group.uvs.append_array([middle, first.lerp(last, a), first.lerp(last, b)])
+			group.normals.append_array([Vector3.UP, Vector3.UP, Vector3.UP])
+			group.colors.append_array([tint, tint, tint])
+
+
+func _add_strip(group: Dictionary, points: Array, uvs: Array, texture: Texture2D,
+		tint: Color, rounded: int, edge: int) -> void:
+	var steps := _edge_steps(rounded, edge)
+	if steps == 1:
+		_add_quad(group, points, uvs, texture, tint)
+		return
+	for i in steps:
+		var a := float(i) / steps
+		var b := float(i + 1) / steps
+		_add_quad(group, [
+			points[0].lerp(points[1], a), points[0].lerp(points[1], b),
+			points[3].lerp(points[2], b), points[3].lerp(points[2], a),
+		], [
+			uvs[0].lerp(uvs[1], a), uvs[0].lerp(uvs[1], b),
+			uvs[3].lerp(uvs[2], b), uvs[3].lerp(uvs[2], a),
+		], texture, tint)
 
 
 func _override_face_uv(face: int, flip := false) -> Array:
@@ -965,8 +1074,9 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 		and (relief_frame >= 0 or not block.has("alpha_shadow"))
 	if roof:
 		key += ":roof:%d" % relief_frame
-	if atmosphere != null and block.get("torch", false):
-		key += ":brazier"
+	var lamp_style := int(block.get("light_style", 0)) if block.get("lamp_active", false) else -1
+	if atmosphere != null and lamp_style >= 0:
+		key += ":lamp:%d" % lamp_style
 	if block.has("canopy"):
 		key += ":rooted_tree" if block.has("tree_root") else ":tree"
 	elif block.has("plant_wind"):
@@ -975,7 +1085,7 @@ func _append_prop(props: Dictionary, cell: Vector2i, block: Dictionary) -> void:
 		props[key] = {
 			"canopy": block.get("canopy", block.get("plant_wind")),
 			"casts_tree_shadow": block.has("canopy") and not block.has("tree_root"),
-			"torch": block.get("torch", false),
+			"lamp_style": lamp_style,
 			"roof": roof,
 			"relief_frame": relief_frame,
 			"atlas": atlas,
@@ -1051,7 +1161,9 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 		return
 	var quad := QuadMesh.new()
 	quad.size = (group["region"] as Rect2).size * float(group.get("display_scale", 1.0)) / IsoProjection.TILE_PIXELS
-	if group.roof:
+	if atmosphere != null and group.lamp_style >= 0:
+		quad.material = atmosphere.brazier if group.lamp_style == 0 else atmosphere.lamp_material(group.lamp_style, group.atlas)
+	elif group.roof:
 		quad.material = atmosphere.roof(group.metas[0].texture, group.normal_texture, false, group.depth_offset, group.relief_frame)
 	elif group.get("canopy") != null:
 		quad.material = group.canopy
@@ -1061,8 +1173,6 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 	if group.get("canopy") != null and group.canopy.get_shader_parameter("rig") != 0:
 		quad.subdivide_width = 15
 		quad.subdivide_depth = 15
-	if group.torch and atmosphere != null:
-		quad.material = atmosphere.brazier
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_colors = true

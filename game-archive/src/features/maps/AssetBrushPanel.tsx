@@ -17,7 +17,8 @@ import { listProfessions } from "./professions"
 import type { SceneAssetRenderMeta } from "./sceneBillboard.mjs"
 import type { UnitSide } from "./types"
 import type { AssetDialogue } from "../assets/descriptor.mjs"
-import type { MapTorch, TorchLightSettings } from "./torchBrush.mjs"
+import lightSheet from "../../../../game/assets/props/map_lights.png"
+import { LIGHT_STYLES, LIGHT_LEVELS, lightPreset, type MapTorch, type TorchLightSettings } from "./torchBrush.mjs"
 
 export function AssetThumbnail({ path, kind }: { path: string | null; kind?: string }) {
   const src = useAssetImage(path)
@@ -138,9 +139,34 @@ function TorchBrushControls({ torchLight, onTorchLightChange, torches, onArmTorc
   const [rangeDraft, setRangeDraft] = useState<string | null>(null)
   const { light_energy, light_color, light_range } = torchLight
   return (
-    <div className="grid min-h-0 gap-3 text-xs">
+    <div className="grid min-h-0 gap-3 overflow-y-auto text-xs">
       <fieldset className="grid gap-2 rounded-md border p-3">
-        <legend className="px-1 font-medium">火把光源</legend>
+        <legend className="px-1 font-medium">灯火道具</legend>
+        <div className="grid grid-cols-5 gap-1">
+          {LIGHT_STYLES.map(({ name }, style) => (
+            <button key={name} type="button" aria-pressed={(torchLight.light_style ?? 0) === style}
+              className="grid justify-items-center rounded border bg-muted/40 pb-1 text-[10px] hover:bg-muted aria-pressed:border-primary aria-pressed:bg-primary/10"
+              onClick={() => { setRangeDraft(null); onTorchLightChange(lightPreset(style)) }}>
+              <span aria-hidden="true" className="size-10" style={{
+                backgroundImage: `url(${lightSheet})`, backgroundSize: "auto 40px",
+                backgroundPosition: `${-style * 40}px 0`, imageRendering: "pixelated",
+              }} />
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-1">
+          发光等级
+          {LIGHT_LEVELS.map(({ label, light_energy: energy, light_range: range }) => (
+            <Button key={label} type="button" size="xs" className="flex-1"
+              aria-pressed={light_energy === energy && light_range === range}
+              variant={light_energy === energy && light_range === range ? "default" : "outline"}
+              onClick={() => {
+                setRangeDraft(null)
+                onTorchLightChange({ ...torchLight, light_energy: energy, light_range: range })
+              }}>{label}</Button>
+          ))}
+        </div>
         <label className="grid gap-1">
           <span>亮度 <span className="tabular-nums text-muted-foreground">{light_energy.toFixed(2)}</span></span>
           <input type="range" min={0} max={8} step={0.05} value={light_energy} className="w-full accent-primary"
@@ -166,15 +192,15 @@ function TorchBrushControls({ torchLight, onTorchLightChange, torches, onArmTorc
             onBlur={() => setRangeDraft(null)} />
         </label>
       </fieldset>
-      <Button type="button" variant={torchArmed ? "default" : "outline"} size="sm" aria-pressed={torchArmed} onClick={onArmTorch}>火把笔刷</Button>
-      <p className="text-muted-foreground">启用笔刷后点击地图放置；再点同一格可更新该火把。亮度为 0 时不照明。</p>
+      <Button type="button" variant={torchArmed ? "default" : "outline"} size="sm" aria-pressed={torchArmed} onClick={onArmTorch}>灯火笔刷</Button>
+      <p className="text-muted-foreground">点击地图放置，再点同格替换。战场入夜后亮灯，亮度为 0 时不照明。</p>
       {torches.length > 0 && (
-        <ul className="max-h-48 space-y-1 overflow-y-auto" aria-label="已摆放火把">
-          {torches.map(({ x, y, light_color: color }) => (
+        <ul className="max-h-48 space-y-1 overflow-y-auto" aria-label="已摆放灯火">
+          {torches.map(({ x, y, light_style = 0, light_color: color }) => (
             <li key={`${x},${y}`} className="flex items-center gap-2 rounded-md border px-2 py-1">
               <span aria-hidden="true" className="size-3 rounded-full border" style={{ backgroundColor: color }} />
-              <span className="flex-1">火把 ({x}, {y})</span>
-              <Button type="button" variant="ghost" size="xs" aria-label={`删除火把 (${x}, ${y})`} onClick={() => onRemoveTorch(x, y)}>删除</Button>
+              <span className="flex-1">{LIGHT_STYLES[light_style]?.name ?? "火把"} ({x}, {y})</span>
+              <Button type="button" variant="ghost" size="xs" aria-label={`删除灯火 (${x}, ${y})`} onClick={() => onRemoveTorch(x, y)}>删除</Button>
             </li>
           ))}
         </ul>

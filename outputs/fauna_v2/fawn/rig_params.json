@@ -1,0 +1,19 @@
+{
+  "basePreset": "fox_spirit",
+  "name": "fox_spirit",
+  "palette": "semantic",
+  "sliders": {
+    "headScale": 1.0,
+    "bodyLength": 1.0,
+    "bodyChub": 1.0,
+    "legLength": 1.28,
+    "muzzleScale": 1.0,
+    "earScale": 1.0,
+    "tailScale": 0.16
+  },
+  "boundaryClips": 0,
+  "nb3Grid2x4": [
+    200,
+    150
+  ]
+}

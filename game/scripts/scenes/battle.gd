@@ -957,6 +957,7 @@ func _setup_b2_render() -> void:
 			board.add_child(animal)
 		else:
 			animal.free()
+	board.add_child(preload("res://scripts/iso/ambient_animals.gd").new(renderer, board.camera, animal_cells))
 	if chapter.has("time_of_day"):
 		_lighting_progress = float(chapter["time_of_day"]) / 24.0
 	set_lighting_cycle_progress(_lighting_progress)

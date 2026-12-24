@@ -128,6 +128,7 @@ func _test_defaults_on_missing_file() -> void:
 	_expect(fresh.get("battle_anim_speed") == 1, "缺省演出速度 1×")
 	_expect(fresh.get("skip_enemy_anim") == false, "缺省跳过敌方演出关闭")
 	_expect(fresh.get("fullscreen") == false, "缺省窗口模式")
+	_expect(fresh.get("tile_edge_blend") == false, "缺省方块融边关闭")
 	for key in VOLUME_KEYS:
 		_expect(fresh.call("get_volume", key) == 100, "缺省音量 100: %s" % key)
 	fresh.free()
@@ -171,6 +172,7 @@ func _test_file_value_tolerance() -> void:
 	cfg.set_value("battle", "battle_anim_speed", 3)
 	cfg.set_value("battle", "skip_enemy_anim", "true")
 	cfg.set_value("display", "fullscreen", true)
+	cfg.set_value("display", "tile_edge_blend", "false")
 	cfg.save(SETTINGS_PATH)
 	var fresh := _new_settings()
 	fresh.call("_load")
@@ -183,6 +185,7 @@ func _test_file_value_tolerance() -> void:
 	_expect(fresh.get("battle_anim_speed") == 1, "非法倍速 3 回 1×")
 	_expect(fresh.get("skip_enemy_anim") == false, "非 bool 跳过敌方演出回 false")
 	_expect(fresh.get("fullscreen") == true, "fullscreen bool 保持")
+	_expect(fresh.get("tile_edge_blend") == false, "非布尔融边配置回退为关闭")
 	fresh.free()
 	var cfg_bad_types := ConfigFile.new()
 	cfg_bad_types.set_value("battle", "battle_anim_speed", "4")
@@ -306,6 +309,7 @@ func _test_reset_defaults() -> void:
 	instance.set("battle_anim_speed", 4)
 	instance.set("skip_enemy_anim", true)
 	instance.set("fullscreen", true)
+	instance.set("tile_edge_blend", true)
 	instance.call("set_volume", "music_volume", 12)
 	instance.call("reset_defaults")
 	_expect(instance.get("enemy_ai_difficulty") == "normal", "重置敌方难度")
@@ -313,6 +317,7 @@ func _test_reset_defaults() -> void:
 	_expect(instance.get("battle_immersive_presentation") == false, "重置沉浸演出")
 	_expect(instance.get("battle_anim_speed") == 1 and instance.get("skip_enemy_anim") == false, "重置倍速 1× 与跳过关闭")
 	_expect(instance.get("fullscreen") == false, "重置窗口模式")
+	_expect(not instance.tile_edge_blend, "重置关闭方块融边")
 	for key in VOLUME_KEYS:
 		_expect(instance.call("get_volume", key) == 100, "重置音量 100: %s" % key)
 	var loader := _new_settings()
@@ -412,10 +417,29 @@ func _test_adapter_and_settings_view() -> void:
 		skip_next.pressed.emit()
 		await process_frame
 		_expect(settings.get("skip_enemy_anim") == true, "点击跳过敌方演出切换为 true")
+	(view.find_child("SettingsTab_general", true, false) as Button).pressed.emit()
+	var blend_next := view.find_child("Setting_tile_edge_blend_next", true, false) as Button
+	_expect(blend_next != null and not settings.tile_edge_blend, "通用页方块融边默认关闭")
+	if blend_next != null:
+		blend_next.pressed.emit()
+		await process_frame
 	var reread := _new_settings()
 	reread.call("_load")
+	_expect(settings.tile_edge_blend and reread.tile_edge_blend, "切换方块融边后新实例读回一致")
 	_expect(reread.get("battle_anim_speed") == 1 and reread.get("skip_enemy_anim") == true,
 		"view 修改落盘后新实例读回一致")
+	var live := root.get_node("Settings")
+	var original: bool = live.tile_edge_blend
+	var card := preload("res://scenes/BattleSettings.tscn").instantiate()
+	var toggle := card.get_node("%TileEdgeBlendToggle") as CheckButton
+	root.add_child(card)
+	_expect(toggle.text == "方块融边" and toggle.button_pressed == original, "战场设置读取同一偏好")
+	toggle.button_pressed = not original
+	reread.call("_load")
+	_expect(live.tile_edge_blend != original and reread.tile_edge_blend != original, "战场开关即时更新并保存")
+	live.tile_edge_blend = original
+	_expect(toggle.button_pressed == original, "外部设置变动同步至战场开关")
+	card.free()
 	reread.free()
 	view.queue_free()
 	await process_frame

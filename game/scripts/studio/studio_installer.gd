@@ -32,17 +32,32 @@ func _init() -> void:
 	entry_validator = Callable(self, "validate_release_entry")
 
 
+## 关卡正文和内容寻址素材按需获取。入口、规则、素材索引和世界地图随版本安装。
+func installation_files(m: Dictionary) -> Array:
+	if not m.get("on_demand", false):
+		return m.files
+	var levels := {}
+	for level: Dictionary in m.levels:
+		levels[str(level.get("path", ""))] = true
+	return m.files.filter(func(file: Dictionary) -> bool:
+		var path: String = file.path
+		if path == m.entry.path:
+			return true
+		return not levels.has(path) and not path.begins_with("campaign/levels/") \
+			and not path.begins_with("blobs/") and not is_opening_file(file))
+
+
+static func is_opening_file(file: Dictionary) -> bool:
+	return file.path.begins_with("campaign/videos/") or file.path.begins_with("campaign/backgrounds/")
+
+
 # ============================================================
 # 入口解析（SDK entry_validator 宿主实现）
 # ============================================================
 
 ## 发布入口解析的公开包装（本地同步模式复用）：read 回调按 file 字典提供字节。
 ## 与远程安装共用战役及素材校验管线，不触碰缓存与安装目录。
-func validate_release_entry(m: Dictionary, document: Dictionary, read: Callable) -> Dictionary:
-	return _parse_entry(m, document, read)
-
-
-func _parse_entry(m: Dictionary, document: Dictionary, read: Callable) -> Dictionary:
+func validate_release_entry(m: Dictionary, document: Dictionary, read: Callable, checkpoint := Callable()) -> Dictionary:
 	var has_content: bool = "project_content.v1" in m["requires"]
 	var snapshot: Dictionary = {}
 	if has_content:
@@ -61,7 +76,22 @@ func _parse_entry(m: Dictionary, document: Dictionary, read: Callable) -> Dictio
 			return character_check
 	elif document.has("content"):
 		return {"ok": false, "error": "战役规则快照缺少能力声明"}
-	var parsed := GameContentContext.with_snapshot(snapshot, "studio-validation", _parse_campaign.bind(m, document, read))
+	var descriptors := {}
+	if m.get("on_demand", false):
+		if ASSETS_CAPABILITY in m.requires and _file_entry(m, AssetsScript.LIBRARY_PATH).is_empty():
+			return {"ok": false, "error": "清单缺少素材库"}
+	elif ASSETS_CAPABILITY in m["requires"]:
+		var library := AssetsScript.read_library(m, read)
+		if not library.ok:
+			return library
+		descriptors = library.descriptors
+		var error := await AssetsScript.validate_assets(library, descriptors.keys(), read, checkpoint)
+		if not error.is_empty():
+			return {"ok": false, "error": error}
+	# 切换全局规则后必须同步恢复，在此之前完成所有分帧操作。
+	if checkpoint.is_valid() and not await checkpoint.call("校验战役", 0, 0):
+		return {"ok": false, "error": "已取消。"}
+	var parsed := GameContentContext.with_snapshot(snapshot, "studio-validation", _parse_campaign.bind(m, document, read, descriptors))
 	if parsed.get("ok", false):
 		parsed["campaign_document"] = document
 		parsed["content_snapshot"] = snapshot
@@ -92,27 +122,36 @@ func _check_character_sources(m: Dictionary, snapshot: Dictionary) -> Dictionary
 	return {"ok": true}
 
 
-func _parse_campaign(m: Dictionary, document: Dictionary, read: Callable) -> Dictionary:
-	var parsed := CampaignConfigScript.parse_config(document, {"source_loader": func(source: String) -> Dictionary:
+func _parse_campaign(m: Dictionary, document: Dictionary, read: Callable, descriptors: Dictionary) -> Dictionary:
+	if m.get("on_demand", false):
+		var sources := {}
+		for file: Dictionary in m.files:
+			if file.media_type == ENTRY_MEDIA_TYPE and file.path != m.entry.path:
+				sources[file.path] = true
+		var checked := CampaignConfigScript.parse_config(document, {"deferred_sources": sources, "manifest_levels": m.levels})
+		if not checked.ok:
+			return checked
+		return {"ok": true, "campaign": checked.config, "deferred_sources": sources}
+	var parsed := CampaignConfigScript.parse_config(document, {"manifest_levels": m.get("levels", []), "source_loader": func(source: String) -> Dictionary:
 		var file := _file_entry(m, source)
 		if file.is_empty() or file["media_type"] != ENTRY_MEDIA_TYPE:
 			return {"ok": false, "error": "关卡未登记为 JSON 文件: %s" % source}
 		var data: Variant = JSON.parse_string((read.call(file) as PackedByteArray).get_string_from_utf8())
 		if data is not Dictionary:
 			return {"ok": false, "error": "关卡 JSON 无效: %s" % source}
-		return _parse_battlefield(m, data, source, read)
+		return _parse_battlefield(m, data, source, descriptors)
 	})
 	if not parsed.get("ok", false):
 		return parsed
 	return {"ok": true, "campaign": parsed["config"]}
 
 
-func _parse_battlefield(m: Dictionary, document: Dictionary, fallback_id: String, read: Callable) -> Dictionary:
+func _parse_battlefield(m: Dictionary, document: Dictionary, fallback_id: String, descriptors: Dictionary) -> Dictionary:
 	var lr := LoaderScript.load_battlefield_inline(document, fallback_id)
 	if not lr.get("ok", false):
 		return {"ok": false, "error": "BattlefieldLoader 拒绝入口战场: %s" % str(lr.get("error", ""))}
 	if ASSETS_CAPABILITY in m["requires"]:
-		var error := AssetsScript.validate(m, lr["chapter"], read)
+		var error := AssetsScript.validate_chapter(lr["chapter"], descriptors)
 		if not error.is_empty():
 			return {"ok": false, "error": error}
 	return lr
@@ -160,7 +199,7 @@ static func _safe_dir(name: String) -> String:
 # ============================================================
 
 ## 按已安装版本的清单解析一个战役关卡。出征时重新核对关卡文件哈希。
-func load_campaign_level(installed: Dictionary, source: String) -> Dictionary:
+func load_campaign_level(installed: Dictionary, source: String, include_document := false) -> Dictionary:
 	if installed.get("kind") != "campaign" or not installed.has("manifest"):
 		return {"ok": false, "error": "缺少已安装战役清单"}
 	var manifest: Dictionary = installed["manifest"]
@@ -178,8 +217,12 @@ func load_campaign_level(installed: Dictionary, source: String) -> Dictionary:
 	if document is not Dictionary:
 		return {"ok": false, "error": "关卡 JSON 无效"}
 	var loaded := LoaderScript.load_battlefield_inline(document, source)
+	if loaded.get("ok", false) and loaded.chapter.get("playerUnits", []).is_empty() and loaded.chapter.get("initialRoster", []).is_empty():
+		return {"ok": false, "error": "关卡没有玩家单位槽位"}
 	if loaded.get("ok", false) and ASSETS_CAPABILITY in manifest["requires"]:
 		loaded["chapter"]["studio_asset_root"] = dir
+	if loaded.get("ok", false) and include_document:
+		loaded["document"] = document
 	return loaded
 
 

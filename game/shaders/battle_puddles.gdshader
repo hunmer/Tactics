@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;
+#include "terrain_corner.gdshaderinc"
 
 uniform sampler2D scene_color : hint_screen_texture, repeat_disable, filter_linear;
 uniform sampler2D scene_depth : hint_depth_texture, repeat_disable, filter_nearest;
@@ -33,6 +34,9 @@ vec3 screen_point(vec4 clip, float far_z) {
 void vertex() {
 	VERTEX = VERTEX.xzy;
 	ground = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+	vec2 offset = corner_offset(ground);
+	VERTEX.xz += offset;
+	ground += offset;
 }
 
 void fragment() {

@@ -26,17 +26,29 @@ static func populate(tab: VBoxContainer, immersive_enabled: bool, on_changed: Ca
 
 
 func _ready() -> void:
-	var toggle: CheckButton = %ImmersivePresentationToggle
-	theme = toggle.theme
+	var blend: CheckButton = %TileEdgeBlendToggle
+	if not Engine.is_editor_hint():
+		var settings := get_node("/root/Settings")
+		blend.set_pressed_no_signal(settings.tile_edge_blend)
+		blend.toggled.connect(settings.set_tile_edge_blend)
+		settings.tile_edge_blend_changed.connect(blend.set_pressed_no_signal)
+	theme = %ImmersivePresentationToggle.theme
+	for toggle: CheckButton in [%ImmersivePresentationToggle, blend]:
+		_style_toggle(toggle)
 	if not srpg_ui:
 		remove_theme_stylebox_override("panel")
 		theme_type_variation = Tokens.PANEL_VARIATION
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		toggle.custom_minimum_size.y = 0
-		$Body/Heading.add_theme_font_size_override("font_size", Tokens.FONT_BODY)
-		$Body/Heading.add_theme_color_override("font_color", Palette.TEXT_MAIN)
+		for heading: Label in [$Body/Heading, $Body/TerrainHeading]:
+			heading.add_theme_font_size_override("font_size", Tokens.FONT_BODY)
+			heading.add_theme_color_override("font_color", Palette.TEXT_MAIN)
 		$Body/Description.add_theme_font_size_override("font_size", Tokens.FONT_CAPTION)
 		$Body/Description.add_theme_color_override("font_color", Palette.TEXT_DIM)
+
+
+func _style_toggle(toggle: CheckButton) -> void:
+	if not srpg_ui:
+		toggle.custom_minimum_size.y = 0
 		return
 	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled", &"focus"]:
 		toggle.add_theme_stylebox_override(state, theme.get_stylebox(state, Tokens.SRPG_PICKER_ROW))

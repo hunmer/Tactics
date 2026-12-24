@@ -199,6 +199,18 @@ func _run() -> void:
 	_expect(lights.size() == 2 and is_equal_approx(lights[0].light_energy, 0.75)
 		and is_zero_approx(sunlight.sun.light_energy), "午夜用火把配置亮度替代日光")
 	sunlight.free()
+	demo["torches"] = [{"x": 1, "y": 1, "light_style": 9, "light_energy": 3.2, "light_range": 5.2},
+		{"x": 2, "y": 2, "light_style": 99}]
+	loaded = preload("res://scripts/core/battlefield_loader.gd").load_battlefield_inline(demo)
+	renderer.set_torch_blocks(loaded.chapter.torches)
+	_expect(renderer._torch_blocks[1].texture_path.ends_with("torch_four_direction.png"), "未知灯具回退为火把")
+	var lamp_found := false
+	for lamp in renderer.cell_blocks_snapshot(Vector2i(1, 1)):
+		if lamp.get("torch", false):
+			var frame := lamp.texture as AtlasTexture
+			lamp_found = frame != null and frame.region == Rect2(576, 0, 64, 64) and frame.atlas.get_width() == 640
+	_expect(lamp_found and is_equal_approx(renderer._torch_lights[0].light_energy, 3.2)
+		and is_equal_approx(renderer._torch_lights[0].omni_range, 5.2), "日耀灯塔使用独立图集帧和强光参数")
 	var actor := UnitSprite3D.new()
 	actor.portrait_receives_battle_light = true
 	actor.set_studio_frame({"texture": ImageTexture.create_from_image(_solid_image(8, 8, Color.WHITE))})

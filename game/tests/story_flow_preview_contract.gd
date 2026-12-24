@@ -33,12 +33,19 @@ func _run() -> void:
 
 	var chain := {
 		"flow": {"id": "prologue", "nodes": [{"id": "a", "kind": "scene", "refId": "left"}], "edges": [], "transitions": [{"to": "first"}]},
-		"nextFlows": [{"id": "first", "name": "第一章", "nodes": [{"id": "b", "kind": "scene", "refId": "right"}, {"id": "m", "kind": "map", "refId": "ford"}], "edges": []}],
+		"nextFlows": [{"id": "first", "name": "第一章", "nodes": [
+			{"id": "b", "kind": "scene", "refId": "right"},
+			{"id": "m", "kind": "map", "refId": "ford"},
+			{"id": "battle", "kind": "scene", "refId": "dialogue"},
+		], "edges": []}],
+		"battle_maps": {"ford": true},
 		"chapters": payload.chapters,
 	}
 	for skip in [false, true]:
 		var run: Player = Preview.instantiate()
 		run.embedded = true
+		var seen := []
+		run.scene_finished.connect(func(chapter: String, scene: String): seen.append([chapter, scene]))
 		root.add_child(run)
 		chain.skipFirst = skip
 		run.start_preview(chain)
@@ -49,6 +56,11 @@ func _run() -> void:
 		await process_frame
 		_check(run.state == "dialogue" and run.chapter_name == "第一章" and run.current_step == "b", "序章结束或旧档接续后进入第一章")
 		_check(run.destination_map == "ford", "沿用第一章地图")
+		run._dialogue.get_child(0).emit_action("dialogue.skip" if skip else "dialogue.advance", {})
+		await process_frame
+		await process_frame
+		_check(run.state == "finished" and seen == ([["chapter", "right"]] if skip else [["chapter", "left"], ["chapter", "right"]]),
+			"正常播放和跳过均在战前结束，战中对白留给战斗调度器")
 		run.free()
 
 	# Use a process-specific external path as the archive endpoint does; don't load an imported resource.

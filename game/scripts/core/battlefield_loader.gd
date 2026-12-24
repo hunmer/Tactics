@@ -473,6 +473,9 @@ static func _parse_torches(raw: Variant, width: int, height: int) -> Array:
 		var energy: Variant = entry.get("light_energy")
 		var radius: Variant = entry.get("light_range")
 		var torch := {"x": int(x), "y": int(y)}
+		var style: Variant = entry.get("light_style")
+		if (style is int or style is float) and style > 0 and style < preload("res://scripts/iso/torch_block.gd").LIGHT_STYLE_COUNT and style == floorf(style):
+			torch["light_style"] = int(style)
 		if color is String and color.length() == 7 and color.begins_with("#") and Color.html_is_valid(color):
 			torch["light_color"] = color
 		if (energy is float or energy is int) and is_finite(energy) and energy >= 0.0:
