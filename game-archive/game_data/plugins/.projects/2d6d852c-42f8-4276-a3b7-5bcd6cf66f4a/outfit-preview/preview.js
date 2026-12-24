@@ -647,8 +647,8 @@ async function start() {
   const selection = new URLSearchParams(location.hash.slice(1))
   const actor = selection.get("actor")
   if (actors.some(item => item.id === actor)) character.value = actor
-  const motion = selection.get("motion")?.replace(/_left$/, "_right")
-  clip = sheets[0].clips.find(item => item.id === motion) ?? clip
+  const motion = selection.get("motion")?.replace(/_left$/, "_right").replace(/_w$/, "_e")
+  clip = clips.find(item => item.id === motion) ?? clip
   await refresh(true)
   $("#selection").hidden = false
   $("main").hidden = false
