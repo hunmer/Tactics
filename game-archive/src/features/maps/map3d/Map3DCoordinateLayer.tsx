@@ -1,4 +1,4 @@
-import type { RefObject } from "react"
+import { memo, type RefObject } from "react"
 import type { GridDimensions } from "./types"
 
 interface Map3DCoordinateLayerProps extends Pick<GridDimensions, "cols" | "rows"> {
@@ -6,7 +6,7 @@ interface Map3DCoordinateLayerProps extends Pick<GridDimensions, "cols" | "rows"
   showCoordinates: boolean
 }
 
-export function Map3DCoordinateLayer({ layerRef, showCoordinates, cols, rows }: Map3DCoordinateLayerProps) {
+export const Map3DCoordinateLayer = memo(function Map3DCoordinateLayer({ layerRef, showCoordinates, cols, rows }: Map3DCoordinateLayerProps) {
   return (
     <div
       ref={layerRef}
@@ -31,4 +31,4 @@ export function Map3DCoordinateLayer({ layerRef, showCoordinates, cols, rows }: 
       )}
     </div>
   )
-}
+})

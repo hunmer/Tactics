@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/footer_button.gd" id="1_button"]
+
+[sub_resource type="StyleBoxFlat" id="keycap"]
+bg_color = Color(0.949, 0.914, 0.839, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+[node name="FooterButton" type="Button"]
+custom_minimum_size = Vector2(102, 36)
+size_flags_vertical = 4
+theme_type_variation = &"SrpgTab"
+text = "确认"
+script = ExtResource("1_button")
+skin = &"SrpgTab"
+
+[node name="Keycap" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 12.0
+offset_top = -11.0
+offset_right = 34.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("keycap")
+
+[node name="Key" type="Label" parent="Keycap"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+theme_override_colors/font_color = Color(0.102, 0.102, 0.141, 1)
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1

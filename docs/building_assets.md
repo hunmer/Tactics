@@ -8,14 +8,15 @@
 
 普通模型根据包围盒居中、贴地并按占地等比缩放，建议使用 +Y 向上、+Z 朝前。已有建筑保留尺寸标定和桥面规则。共用模型的建筑优先使用自身目录的文件。模型缺失时回退四向图。发布时重新生成 `seed_content.pck`，构建脚本自动收录新增的 `model.glb`。
 
+共用的浮雕图 `building_relief.png` 和法线图 `cottage_normals.png` 位于档案的 `content/buildings/`，随边车包发布。房屋配方 `spacious_house/recipe.json` 仅供制作和测试使用。切图命令为 `python3 tools/pack_building_sheet.py "输入.png" "输出.png"`。
+
 ## 四向图输入格式
 
 建筑只接受 **4:1 横排精灵图**，由四个等大正方形帧组成，从左到右为方向 0、1、2、3。描述符必须声明 `render.direction_mode="four_directions"`，并使用 `mode="full"`、`crop=null`。单图、正背两张图片、单张方向图和裁切成单帧的输入均不符合建筑契约。旧石墙正背图不再自动注册成内置建筑，也不会复制帧冒充四向。
 
-工程内置“中世纪瞭望塔”的 sheet 实体由战棋工作室内置档案持有（`game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/buildings/medieval_watchtower/sheet.png`，见 `docs/asset_entity_migration.md`），尺寸2048×512，每帧512×512。它由 `parametric-topdown-pixel-architecture` CLI 基于原配方重新导出，yaw=45°、pitch=30°、正交、四方向；材质、参数、种子与抗锯齿设置保持原配方。`assets/buildings/medieval_watchtower/recipe.json` 保存本次导出配方（历史留档，运行时不读）。旧45°版本的用户库记录保留，但内置建筑分组隐藏它，使用新的30°版本。
+工程内置“中世纪瞭望塔”的 sheet 实体由战棋工作室内置档案持有（`game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/buildings/medieval_watchtower/sheet.webp`，见 `docs/asset_entity_migration.md`），尺寸2048×512，每帧512×512。它由 `parametric-topdown-pixel-architecture` CLI 基于原配方重新导出，yaw=45°、pitch=30°、正交、四方向；材质、参数、种子与抗锯齿设置保持原配方。旧45°版本的用户库记录保留，但内置建筑分组隐藏它，使用新的30°版本。
 
-- sheet SHA-256：`3a44869debc92e0d7bbdd3811320e1500611cb549021b355ca9eeee60cb5a377`
-- recipe SHA-256：`aab5f39cd0ea17159c47df0914b7c37502cc050ab9b107be2e88787d6e079fa4`
+前三章的 16 张建筑原稿保存在内置档案 `content/buildings/<建筑目录>/sheet.png`。工作室和战场沿用同目录的 `sheet.webp`，避免原稿改变已有地图的素材指纹。
 
 ## 导入与内置列表
 
@@ -68,7 +69,7 @@ var relative_direction := posmod(camera_quadrant - rotation, 4)
 工具仅接受一个可选格式：
 
 ```bash
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tools/prepare_building_demo.gd -- --sheet=res://game-archive/server/seed/content/buildings/medieval_watchtower/sheet.png
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tools/prepare_building_demo.gd -- --sheet=res://game-archive/server/seed/content/buildings/medieval_watchtower/sheet.webp
 ```
 
 旧 `--single`、`--back` 和其他参数会明确报错并退出。单帧或双帧图片即使扩展名为 sheet，也会被尺寸校验拒绝。

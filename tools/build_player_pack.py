@@ -34,7 +34,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME_ROOT = os.path.join(REPO, "game")
 SEED_CONTENT_DIR = os.path.join(REPO, "game-archive", "game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a", "content")
 MEDIA_MANIFEST = "media_manifest.json"
-MEDIA_EXTENSIONS = {".glb", ".png", ".webp", ".jpg", ".jpeg", ".mp3", ".wav", ".ogg"}
+MEDIA_EXTENSIONS = {".ogv", ".glb", ".png", ".webp", ".jpg", ".jpeg", ".mp3", ".wav", ".ogg"}
 
 PROJECT_GODOT = """config_version=5
 
@@ -143,8 +143,7 @@ def run(cmd, **kw):
     return subprocess.run(cmd, **kw)
 
 
-def read_media_manifest():
-    content = Path(SEED_CONTENT_DIR).resolve()
+def _media_catalog(content):
     manifest = json.loads((content / MEDIA_MANIFEST).read_text(encoding="utf-8"))
     if manifest.get("version") != 1 or not manifest.get("files"):
         raise ValueError("invalid seed media manifest")
@@ -154,6 +153,27 @@ def read_media_manifest():
         name = model.relative_to(content).as_posix()
         if name not in listed:
             manifest["files"].append({"path": name})
+    # 原生地块、装饰、植被和动物动作。工作室快照还会按指纹读取同名 WebP。
+    for tile in sorted((content / "tiles").glob("*/*")):
+        if tile.parent.name in {"terrain", "decorations", "plants", "trees"} and tile.suffix in {".png", ".webp"}:
+            name = tile.relative_to(content).as_posix()
+            if name not in listed:
+                manifest["files"].append({"path": name})
+    for pattern in ("tiles/animals/*/*.png", "tiles/heroes/*/static.png"):
+        for tile in sorted(content.glob(pattern)):
+            name = tile.relative_to(content).as_posix()
+            if name not in listed:
+                manifest["files"].append({"path": name})
+    # project/terrain 与 content 同级。只收录章节地形，排除地图参考图和其他工程文件。
+    for tile in sorted((content.parent / "terrain").glob("ch*")):
+        if re.fullmatch(r"ch[0-9]{2}[a-z]?_[a-z0-9_]+\.(?:webp|png)", tile.name):
+            manifest["files"].append({"path": "terrain/" + tile.name})
+    return manifest
+
+
+def read_media_manifest():
+    content = Path(SEED_CONTENT_DIR).resolve()
+    manifest = _media_catalog(content)
     files = {}
     for row in manifest["files"]:
         name = row["path"]
@@ -162,7 +182,8 @@ def read_media_manifest():
                 or any(part in {".", ".."} for part in name.split("/"))
                 or parts.suffix.lower() not in MEDIA_EXTENSIONS or name.lower() in files):
             raise ValueError("invalid or duplicate media path: " + name)
-        source = content.joinpath(*parts.parts)
+        base = content.parent if parts.parts[0] == "terrain" else content
+        source = base.joinpath(*parts.parts)
         if source.resolve() != source or not source.is_file():
             raise ValueError("invalid media source: " + name)
         row.update(bytes=source.stat().st_size, sha256=shasum(source))
@@ -252,7 +273,7 @@ def verify_seed_pack(godot: str, pck: str) -> None:
                 key, val = ln.split(" ", 1)
                 data[key] = val
         problems = []
-        expected_count = len(json.loads(Path(SEED_CONTENT_DIR, MEDIA_MANIFEST).read_text(encoding="utf-8"))["files"])
+        expected_count = len(_media_catalog(Path(SEED_CONTENT_DIR).resolve())["files"])
         if data.get("VERIFIED_MEDIA") != str(expected_count):
             problems.append("media SHA-256 coverage")
         if data.get("MOUNT") != "true":

@@ -1356,10 +1356,10 @@ func _water_tex(face: StringName) -> Texture2D:
 	return _shared_water.get(face, null)
 
 
-func _prop_texture(path: String) -> Texture2D:
+static func _prop_texture(path: String) -> Texture2D:
 	if _shared_props.has(path):
 		return _shared_props[path]
-	var tex: Texture2D = load(path)
+	var tex := preload("res://scripts/studio/seed_content_resolver.gd").load_texture(path)
 	_shared_props[path] = tex
 	return tex
 
@@ -1488,7 +1488,7 @@ static func _preview_prop(terrain: StringName, level: int) -> Dictionary:
 	var candidates: Array = TERRAIN_PROPS.get(terrain, [])
 	if candidates.is_empty():
 		return {}
-	var tex: Texture2D = load(String(candidates[0]))
+	var tex := _prop_texture(String(candidates[0]))
 	if tex == null:
 		return {}
 	var lift := (tex.get_size().y - TOP_TEXTURE_BASE) * 0.5

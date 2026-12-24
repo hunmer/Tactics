@@ -1,4 +1,4 @@
-## srpg_title_view.gd — 标题屏：左侧刀锋菜单与右侧双层旋转星盘
+## srpg_title_view.gd — 标题屏：标题、双层旋转星盘与底栏菜单
 extends SrpgView
 
 

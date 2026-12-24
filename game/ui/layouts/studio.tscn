@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_vjkgs"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_4mnef"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_e1tm7"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_o487y"]
-[ext_resource type="Script" path="res://ui/components/pixel_button.gd" id="5_v4qa6"]
 [ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="6_qv7rs"]
 [ext_resource type="Script" path="res://ui/components/pixel_panel.gd" id="7_12uuc"]
 [ext_resource type="Script" path="res://ui/components/pixel_line_edit.gd" id="8_d5kk8"]
@@ -55,15 +55,6 @@ theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
 theme_override_font_sizes/font_size = 36
 text = "工作室项目"
 autowrap_mode = 3
-
-[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"PixelButtonSecondary"
-theme_override_constants/icon_max_width = 18
-text = "返回"
-script = ExtResource("5_v4qa6")
-semantic = 1
 
 [node name="PixelPanel" parent="MarginContainer/VBoxContainer" instance=ExtResource("6_qv7rs")]
 custom_minimum_size = Vector2(280, 0)
@@ -130,49 +121,6 @@ layout_mode = 2
 theme_type_variation = &"PixelLineEdit"
 placeholder_text = "服务器网址或本地绝对路径"
 script = ExtResource("8_d5kk8")
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PixelPanel/VBox/ContentSlot/VBoxContainer2"]
-layout_mode = 2
-theme_override_constants/separation = 8
-script = ExtResource("4_o487y")
-gap = 8
-
-[node name="Refresh" type="Button" parent="MarginContainer/VBoxContainer/PixelPanel/VBox/ContentSlot/VBoxContainer2/HBoxContainer2"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"PixelButtonPrimary"
-theme_override_constants/icon_max_width = 18
-text = "读取目录"
-script = ExtResource("5_v4qa6")
-
-[node name="LocalSync" type="Button" parent="MarginContainer/VBoxContainer/PixelPanel/VBox/ContentSlot/VBoxContainer2/HBoxContainer2"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"PixelButtonSecondary"
-theme_override_constants/icon_max_width = 18
-text = "本地同步"
-script = ExtResource("5_v4qa6")
-semantic = 1
-
-[node name="ImportPackage" type="Button" parent="MarginContainer/VBoxContainer/PixelPanel/VBox/ContentSlot/VBoxContainer2/HBoxContainer2"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_type_variation = &"PixelButtonSecondary"
-theme_override_constants/icon_max_width = 18
-text = "导入离线包"
-script = ExtResource("5_v4qa6")
-semantic = 1
-
-[node name="Cancel" type="Button" parent="MarginContainer/VBoxContainer/PixelPanel/VBox/ContentSlot/VBoxContainer2/HBoxContainer2"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_type_variation = &"PixelButtonSecondary"
-theme_override_constants/icon_max_width = 18
-text = "取消"
-script = ExtResource("5_v4qa6")
-semantic = 1
 
 [node name="HotReload" type="CheckButton" parent="MarginContainer/VBoxContainer/PixelPanel/VBox/ContentSlot/VBoxContainer2"]
 unique_name_in_owner = true
@@ -373,6 +321,51 @@ layout_mode = 2
 theme_override_constants/separation = 8
 script = ExtResource("3_e1tm7")
 gap = 8
+
+[node name="ActionFooter" type="HBoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FooterDescription" type="Label" parent="MarginContainer/VBoxContainer/ActionFooter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "管理本地项目与服务器目录"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Refresh" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "读取目录"
+hotkey = "A"
+
+[node name="LocalSync" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "本地同步"
+hotkey = "S"
+
+[node name="ImportPackage" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "导入离线包"
+hotkey = "I"
+
+[node name="Cancel" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "取消"
+hotkey = "X"
+
+[node name="Back" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回"
+hotkey = "B"
 
 [node name="PackageDialog" type="FileDialog" parent="."]
 unique_name_in_owner = true

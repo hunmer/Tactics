@@ -16,6 +16,7 @@
 | 教学、胜负条件、升级、结果横幅、提示 | tutorial、battle_objectives、level_up、battle_banner、battle_toast |
 | 节点光环头像 | node_portrait |
 | 战斗行动序半身卡片 | turn_card |
+| 战役底栏快捷键按钮 | footer_button |
 | 游戏按钮牛皮纸底纹 | button_paper |
 | 技能槽、物品格 | action_slot |
 | 生命、魔力、经验条 | resource_meter |

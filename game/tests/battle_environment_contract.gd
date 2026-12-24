@@ -377,11 +377,10 @@ func _check_roof(renderer: Node) -> void:
 	var tower := Vector2i(3, 3)
 	var entry: Dictionary = terrain.get_prop_block_occlusion_data(tower)[0]
 	var roof: ShaderMaterial = entry.multimesh.mesh.material
-	var normal: Vector4 = roof.get_shader_parameter("normal_rect")
 	check(field._drips.has(tower) and field._drips[tower].a > 0.0, "瞭望塔两侧屋檐提供滴水源")
 	check(field._drips.values().any(func(source: Color) -> bool: return source.a < 0.0), "树冠提供独立叶尖滴水源")
 	check(field.weather_audio != null and field.roofs.size() == 1, "主战场接入天气声音和建筑材质")
-	check(roof.get_shader_parameter("lit") and normal.z == 0.25, "单独采样瞭望塔当前朝向法线")
+	check(not roof.get_shader_parameter("lit") and roof.get_shader_parameter("facade") is Texture2D, "瞭望塔直接使用四向立面")
 	field.set_weather("snow")
 	field.advance(15.0)
 	check(field._shelter.has(tower + Vector2i.RIGHT), "常风向下塔后形成背风积雪区")
@@ -859,6 +858,8 @@ func _run() -> void:
 	check(terrain.atmosphere.layers.Cliffs.multimesh.instance_count == 56, "林间渡口完整外缘")
 	_check_roof(terrain)
 	_check_sky(demo.battle)
+	var tower_before: Dictionary = terrain._terrain_3d.get_prop_block_occlusion_data(Vector2i(3, 3))[0]
+	var facade: Texture2D = tower_before.multimesh.mesh.material.get_shader_parameter("facade")
 	var original_grass: Node = terrain.atmosphere.layers.Grass
 	var river: ShaderMaterial = terrain.atmosphere.layers.Glints.material_override
 	var original_atlas: Texture2D = river.get_shader_parameter("bank_atlas")
@@ -866,7 +867,8 @@ func _run() -> void:
 	demo.battle._sync_building_view()
 	terrain._terrain_3d.flush()
 	var rotated: Dictionary = terrain._terrain_3d.get_prop_block_occlusion_data(Vector2i(3, 3))[0]
-	check(rotated.multimesh.mesh.material.get_shader_parameter("normal_rect").x != 0.0, "转向后屋顶法线切至对应帧")
+	var rotated_facade: Texture2D = rotated.multimesh.mesh.material.get_shader_parameter("facade")
+	check(rotated_facade != null and rotated_facade != facade, "转向后瞭望塔立面切至对应帧")
 	check(terrain.atmosphere.layers.Glints.material_override == river and river.get_shader_parameter("bank_atlas") != original_atlas,
 		"转向时更新建筑倒影，保留水面批次")
 	check(terrain.atmosphere.layers.Grass == original_grass, "转向只更新建筑，不重建草丛")

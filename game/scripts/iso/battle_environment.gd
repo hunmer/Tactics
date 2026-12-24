@@ -684,6 +684,7 @@ func batch(region: Region, label: String, points: Array[Vector3], size: Vector2,
 
 var grounds := {}
 var roofs := {}
+var _building_relief: Texture2D
 
 
 ## 四向建筑每帧共用一份材质。法线可能是整张图集中的一个方向。
@@ -697,11 +698,12 @@ func roof(frame: Texture2D, normal: Texture2D, fading := false, depth := Vector3
 		material.set_shader_parameter("facade", frame)
 		material.set_shader_parameter("snow_cover", snow_cover)
 		material.set_shader_parameter("night", night)
-		if relief_frame >= 0:
-			var relief := preload("res://assets/buildings/building_relief.png")
-			var row_height := 0.25 * relief.get_width() / relief.get_height()
+		if relief_frame >= 0 and _building_relief == null:
+			_building_relief = preload("res://scripts/studio/seed_content_resolver.gd").load_texture("buildings/building_relief.png")
+		if relief_frame >= 0 and _building_relief != null:
+			var row_height := 0.25 * _building_relief.get_width() / _building_relief.get_height()
 			var rect := Vector4((relief_frame % 4) * 0.25, floorf(relief_frame * 0.25) * row_height, 0.25, row_height)
-			material.set_shader_parameter("relief_map", relief)
+			material.set_shader_parameter("relief_map", _building_relief)
 			material.set_shader_parameter("relief_rect", rect)
 		if normal is AtlasTexture:
 			var size: Vector2 = normal.atlas.get_size()

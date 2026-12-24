@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_nsb3m"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_prwg8"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="3_igyrv"]
@@ -7,10 +8,6 @@
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="5_4aums"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="6_16t03"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_07.png" id="7_ypjlu"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_hourglass.png" id="8_tckog"]
-[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="9_fsq85"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="10_py6xq"]
-
 [ext_resource type="PackedScene" path="res://ui/layouts/result_banner.tscn" id="banner"]
 
 [node name="ResultsLayout" type="Control"]
@@ -177,40 +174,30 @@ theme_override_constants/separation = 8
 script = ExtResource("4_032vq")
 gap = 8
 
-[node name="ResultsControls" type="HBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer"]
+[node name="ResultsControls" type="HBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer" groups=["action_footer"]]
 layout_mode = 2
-theme_override_constants/separation = 8
-script = ExtResource("3_igyrv")
-gap = 8
+theme_override_constants/separation = 12
 
-[node name="RetryButton" type="Button" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls"]
+[node name="FooterDescription" type="Label" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(176, 48)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-disabled = true
-text = "重新挑战"
-icon = ExtResource("8_tckog")
-script = ExtResource("9_fsq85")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="Spacer2" type="Control" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls"]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
+theme_type_variation = &"SrpgCaption"
+text = "查看战斗奖励与队员成长"
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="ContinueButton" type="Button" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls"]
+[node name="ContinueButton" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls" instance=ExtResource("footer")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(176, 48)
 layout_mode = 2
-theme_type_variation = &"SrpgPlaqueButton"
-theme_override_constants/icon_max_width = 18
-disabled = true
 text = "继续征程"
-icon = ExtResource("10_py6xq")
-script = ExtResource("9_fsq85")
-skin = &"SrpgPlaqueButton"
+hotkey = "A"
+
+[node name="RetryButton" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "重新挑战"
+hotkey = "X"
 
 [node name="Spacer3" type="Control" parent="MarginContainer/HBoxContainer"]
 layout_mode = 2

@@ -36,6 +36,14 @@ static func profession_icon(class_id: StringName) -> Texture2D:
 	return _icons[file]
 
 
+## 只有职业静态图时使用，优先保留角色和工作室动画。
+static func static_texture(class_id: StringName) -> Texture2D:
+	var id := String(class_id)
+	if not id.is_valid_ascii_identifier():
+		return null
+	return SeedResolver.load_texture("res://tiles/heroes/%s/static.png" % id)
+
+
 static func portrait_path(class_id: StringName) -> String:
 	return String(Sheet.character_entry(Sheet.character_for_class(class_id)).get("bust", ""))
 

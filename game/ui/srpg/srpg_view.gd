@@ -55,9 +55,12 @@ func finish_entry_transition() -> void:
 
 
 func focus_first() -> void:
-	var target := _first_focusable(self)
-	if target != null:
-		target.call_deferred("grab_focus")
+	_focus_if_visible.call_deferred(_first_focusable(self))
+
+
+func _focus_if_visible(target: Control) -> void:
+	if is_instance_valid(target) and target.is_visible_in_tree():
+		target.grab_focus()
 
 
 func _first_focusable(node: Node) -> Control:

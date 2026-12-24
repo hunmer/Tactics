@@ -57,7 +57,6 @@ export default defineConfig({
   server: {
     fs: {
       allow: [
-        fileURLToPath(new URL("../game/tiles/animals/", import.meta.url)),
         fileURLToPath(new URL("../tools/weapon_equip/assets/", import.meta.url)),
         fileURLToPath(new URL("../tools/weapon_equip/weapon_attach_data.json", import.meta.url)),
         fileURLToPath(new URL("./", import.meta.url)),
@@ -65,7 +64,6 @@ export default defineConfig({
         fileURLToPath(new URL("../game/data/professions.json", import.meta.url)),
         fileURLToPath(new URL("../game/shaders/forest_stage_wind.gdshader", import.meta.url)),
         fileURLToPath(new URL("../game/shaders/flower_meadow_wind.gdshader", import.meta.url)),
-        fileURLToPath(new URL("../game/tiles/plants/grass_tuft_lush.png", import.meta.url)),
         fileURLToPath(new URL("../game/data/battle_stages.json", import.meta.url)),
         fileURLToPath(new URL("../game/data/skills.json", import.meta.url)),
       ],

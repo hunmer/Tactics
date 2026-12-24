@@ -380,6 +380,18 @@ func _build_visual() -> void:
 		portrait.shaded = portrait_receives_battle_light and _stage_camera == null
 		add_child(portrait)
 		_head_y = _visible_top_world() + _HP_BAR_GAP_PX / 32.0
+	else:
+		var texture := ProfessionVisual.static_texture(unit.get(&"classId", &""))
+		if texture != null:
+			portrait = Sprite3D.new()
+			portrait.texture = texture
+			portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / float(texture.get_height())
+			var bottom := texture.get_image().get_used_rect().end.y
+			portrait.position.y = (bottom - texture.get_height() * 0.5) * portrait.pixel_size
+			_configure_billboard(portrait)
+			portrait.shaded = portrait_receives_battle_light and _stage_camera == null
+			add_child(portrait)
+			_head_y = _visible_top_world() + _HP_BAR_GAP_PX / 32.0
 	if portrait != null:
 		_native_pixel_size = Sheet.pixel_size() if _ride_gait >= 0 else portrait.pixel_size
 	_hp_bar = Sprite3D.new()

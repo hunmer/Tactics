@@ -629,7 +629,7 @@ func _test_pixel_media_controls() -> void:
 	empty_audio.queue_free()
 
 	# PixelVideoPlayer：真实可播 ogv、播放/暂停/停止、空流安全、重复进树幂等。
-	var video_stream: VideoStream = load("res://assets/video/ui/ui_demo.ogv") as VideoStream
+	var video_stream: VideoStream = preload("res://scripts/studio/seed_content_resolver.gd").load_video("ui/video/ui_demo.ogv") as VideoStream
 	_expect(video_stream != null, "项目内 .ogv 视频样例可加载")
 	if video_stream == null:
 		video.queue_free()

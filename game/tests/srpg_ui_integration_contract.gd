@@ -235,7 +235,8 @@ func _test_campaign_to_battle(session: Node) -> void:
 	legend.mouse_entered.emit()
 	_expect(adventure_view.get("_preview_id") == "legend" and regular.button_pressed, "悬停预览不得修改档位选中态")
 	legend.mouse_exited.emit()
-	veteran.button_pressed = true
+	# 弹窗会归还焦点，按实际键盘操作切换档位。
+	veteran.grab_focus()
 	_expect(veteran.button_pressed and not regular.button_pressed, "显选老兵后选中态切换")
 	customize.pressed.emit()
 	var editor := campaign.find_child("CampaignModal", true, false)
@@ -944,7 +945,7 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 	var frames := shop.find_children("ShopStockFrame", "TextureRect", true, false)
 	_expect(frames.size() >= 3 and frames[0].self_modulate != frames[1].self_modulate
 		and frames[1].self_modulate != frames[2].self_modulate, "武器前三档品质边框应有区别")
-	_expect(not shop.find_child("SellHint", true, false).visible, "武器页隐藏卖出快捷键")
+	_expect(not shop.find_child("ShopSell", true, false).visible, "武器页隐藏卖出快捷键")
 	buy.pressed.emit()
 	var weapon_modal := campaign.find_child("CampaignModal", true, false)
 	(weapon_modal.find_child("Action_cancel", true, false) as Button).pressed.emit()

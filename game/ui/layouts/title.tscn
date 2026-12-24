@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_jkkq8"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_01.png" id="2_wig78"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_magic_circle.gd" id="3_w74h8"]
@@ -8,16 +9,8 @@
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="6_xf7dv"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="7_mb6e3"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="8_0cun6"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_swords.png" id="9_rma4h"]
-[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="10_yjtf8"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="11_vte2v"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="12_ebxjj"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_settings.png" id="14_outnn"]
-
 [ext_resource type="Script" path="res://ui/srpg/srpg_paper_decor.gd" id="decor"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crown.png" id="crest"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_scroll.png" id="scroll"]
-
 [sub_resource type="StyleBoxFlat" id="menu"]
 content_margin_left = 24.0
 content_margin_top = 22.0
@@ -68,18 +61,23 @@ theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 script = ExtResource("5_ld7i0")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/separation = 24
 script = ExtResource("6_xf7dv")
 gap = 24
 
-[node name="MenuPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer"]
+[node name="MenuPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("menu")
 
-[node name="TitleMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MenuPanel"]
+[node name="TitleMenu" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(352, 0)
 layout_mode = 2
@@ -88,13 +86,13 @@ theme_override_constants/separation = 8
 script = ExtResource("7_mb6e3")
 gap = 8
 
-[node name="Eyebrow" type="Label" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu"]
+[node name="Eyebrow" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel/TitleMenu"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
 text = "A GOTHIC TACTICAL RPG"
 
-[node name="Title" type="Label" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu"]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel/TitleMenu"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgDisplay"
@@ -104,14 +102,14 @@ theme_override_font_sizes/font_size = 42
 text = "SRPG"
 autowrap_mode = 3
 
-[node name="Subtitle" type="Label" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu"]
+[node name="Subtitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel/TitleMenu"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgMuted"
 text = "等待战役数据接入"
 autowrap_mode = 3
 
-[node name="Divider01" type="TextureRect" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu"]
+[node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel/TitleMenu"]
 self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
@@ -121,85 +119,12 @@ texture = ExtResource("8_0cun6")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StartButton" type="Button" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 54)
-layout_mode = 2
-theme_type_variation = &"SrpgBladeButton"
-theme_override_constants/icon_max_width = 18
-text = "开始征程"
-icon = ExtResource("9_rma4h")
-alignment = 0
-script = ExtResource("10_yjtf8")
-skin = &"SrpgBladeButton"
-
-[node name="ContinueButton" type="Button" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-tooltip_text = "没有可继续的档案"
-theme_type_variation = &"SrpgBladeButton"
-theme_override_constants/icon_max_width = 18
-disabled = true
-text = "继续征程"
-icon = ExtResource("11_vte2v")
-alignment = 0
-script = ExtResource("10_yjtf8")
-skin = &"SrpgBladeButton"
-
-[node name="TitleSavesButton" type="Button" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-theme_type_variation = &"SrpgBladeButton"
-theme_override_constants/icon_max_width = 18
-text = "读取存档"
-icon = ExtResource("12_ebxjj")
-alignment = 0
-script = ExtResource("10_yjtf8")
-skin = &"SrpgBladeButton"
-
-[node name="Tools" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="TitleStudioProjectsButton" type="Button" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu/Tools"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "工作室项目"
-icon = ExtResource("scroll")
-size_flags_horizontal = 3
-script = ExtResource("10_yjtf8")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="TitleSettingsButton" type="Button" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu/Tools"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "设置"
-icon = ExtResource("14_outnn")
-size_flags_horizontal = 3
-script = ExtResource("10_yjtf8")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="Status" type="Label" parent="MarginContainer/HBoxContainer/MenuPanel/TitleMenu"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-text = "存档与章节由会话系统提供"
-autowrap_mode = 3
-
-[node name="Astrolabe" type="Control" parent="MarginContainer/HBoxContainer"]
+[node name="Astrolabe" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="Circle" type="TextureRect" parent="MarginContainer/HBoxContainer/Astrolabe"]
+[node name="Circle" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Astrolabe"]
 unique_name_in_owner = true
 self_modulate = Color(0.85, 0.68, 0.27, 0.65)
 layout_mode = 1
@@ -213,7 +138,7 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("3_w74h8")
 
-[node name="Circle2" type="TextureRect" parent="MarginContainer/HBoxContainer/Astrolabe"]
+[node name="Circle2" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Astrolabe"]
 unique_name_in_owner = true
 self_modulate = Color(0.36, 0.67, 0.95, 0.48)
 layout_mode = 1
@@ -229,7 +154,7 @@ script = ExtResource("3_w74h8")
 clockwise = false
 seconds_per_turn = 48.0
 
-[node name="Crest" type="TextureRect" parent="MarginContainer/HBoxContainer/Astrolabe"]
+[node name="Crest" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Astrolabe"]
 unique_name_in_owner = true
 self_modulate = Color(0.96, 0.79, 0.45, 1)
 layout_mode = 1
@@ -241,3 +166,45 @@ mouse_filter = 2
 texture = ExtResource("crest")
 expand_mode = 1
 stretch_mode = 5
+[node name="ActionFooter" type="HBoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Status" type="Label" parent="MarginContainer/VBoxContainer/ActionFooter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "选择征程或管理存档"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="StartButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "开始征程"
+hotkey = "A"
+
+[node name="ContinueButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "继续征程"
+hotkey = "X"
+
+[node name="TitleSavesButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "读取存档"
+hotkey = "L"
+
+[node name="TitleStudioProjectsButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "工作室项目"
+hotkey = "P"
+
+[node name="TitleSettingsButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "设置"
+hotkey = "S"

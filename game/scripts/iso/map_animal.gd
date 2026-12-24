@@ -1,6 +1,7 @@
 ## 装饰动物只共享自己的占格表，不注册到战斗单位，也不消耗战斗随机数。
 extends Sprite3D
 
+const Resolver = preload("res://scripts/studio/seed_content_resolver.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const FISH := ["goldfish", "blue_goldfish", "calico_goldfish", "crucian_carp", "salmon"]
 const LAND := ["dog", "husky", "fox", "wolf", "pig", "bird", "frog"]
@@ -30,8 +31,8 @@ func setup(id: String, start: Vector2i, renderer: BattlefieldRenderer, reserved:
 		return false
 	var base := "res://tiles/animals/%s/" % id
 	var action := "swim" if _fish else ("jump" if id == "frog" else "walk")
-	_move = load(base + action + ".png")
-	_idle = _move if _fish or id == "bird" else load(base + "idle.png")
+	_move = Resolver.load_texture(base + action + ".png")
+	_idle = _move if _fish or id == "bird" else Resolver.load_texture(base + "idle.png")
 	if not _move or not _idle:
 		return false
 	_reserved[cell] = true

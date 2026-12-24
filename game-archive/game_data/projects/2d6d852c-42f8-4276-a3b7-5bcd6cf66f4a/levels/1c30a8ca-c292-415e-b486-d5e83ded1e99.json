@@ -1,10 +1,11 @@
 {
 	"id": "1c30a8ca-c292-415e-b486-d5e83ded1e99",
 	"name": "未命名关卡",
-	"revision": 2,
-	"updatedAt": "2026-12-18T15:19:27.475Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T15:35:12.882Z",
 	"document": {
 		"mapId": "86e0e023-6cde-4f50-81d9-b1de90179a4a",
-		"mapType": "scene"
+		"mapType": "scene",
+		"published": true
 	}
 }

@@ -782,6 +782,16 @@
       "bytes": 2045086
     },
     {
+      "path": "buildings/building_relief.png",
+      "sha256": "cf2e5641eef614aa60fcc051b97f2255b76f2ccba2b6f9829a1e4a19d0db4a4f",
+      "bytes": 1420703
+    },
+    {
+      "path": "buildings/cottage_normals.png",
+      "sha256": "e111ee62665b804c4ad6c9cfae9356678c512e962104227c7bdf6b509712ac8d",
+      "bytes": 1440227
+    },
+    {
       "path": "buildings/ac_arch/model.glb",
       "sha256": "e4cd900bd4a83e01c27757e7b94b89b64b32fc541282df4781d135802e23e858",
       "bytes": 155312
@@ -970,6 +980,86 @@
       "path": "buildings/spacious_house/model.glb",
       "sha256": "83945bafc53d9e7be5687b1d4ac914bd187ad2418f072f582d179b407d12b0a0",
       "bytes": 488080
+    },
+    {
+      "path": "buildings/ch01_bridgehead_palisade/sheet.webp",
+      "sha256": "62cf3f0d6ed1d79aa13eee9d2ce88b64e7b9b1667abd5eb3501f9e032c0bea5b",
+      "bytes": 343986
+    },
+    {
+      "path": "buildings/ch01_burned_granary_ruin/sheet.webp",
+      "sha256": "ea5c9afd4f2d78bd05176a26cccb31ea33f9f3752905f21e92e2ee483f00fd7c",
+      "bytes": 393444
+    },
+    {
+      "path": "buildings/ch01_iron_crate_barricade/sheet.webp",
+      "sha256": "ec7fcc5989ef6893399930826203f7da048abe8e295f2f00b2a18dfd58f8f253",
+      "bytes": 277568
+    },
+    {
+      "path": "buildings/ch01_rope_wooden_causeway/sheet.webp",
+      "sha256": "dc84ffc5aee67829e200b41cdab744ecc08533e75dc21feced65943593b8d397",
+      "bytes": 285732
+    },
+    {
+      "path": "buildings/ch01_stone_arch_bridge/sheet.webp",
+      "sha256": "a9f16eef18515631f3314c9f98bc62647da1fa5e71f3cbc6518bf59ed4614290",
+      "bytes": 347988
+    },
+    {
+      "path": "buildings/ch01_watchtower_ruin/sheet.webp",
+      "sha256": "a2ffc58f4981d0bcdc451a2d0726352ec90ca9306124cee0c66d2ac5eed2b070",
+      "bytes": 473422
+    },
+    {
+      "path": "buildings/ch02_broken_caravan_cart/sheet.webp",
+      "sha256": "7287cca427a5f8c6f899f1a8c1282ded238d92c8c17ec0cad4cb6e26c8c092dd",
+      "bytes": 361978
+    },
+    {
+      "path": "buildings/ch02_greystone_gate_ruin/sheet.webp",
+      "sha256": "cdff8be4bd138851abcf668543b2d0da59ffa074b6297dee3d11f433787094e0",
+      "bytes": 403648
+    },
+    {
+      "path": "buildings/ch02_stone_arch_bridge/sheet.webp",
+      "sha256": "38c710ece625fde908ab4de0b348a7eb72ed230de328f2a81ea492b9e55a100b",
+      "bytes": 220456
+    },
+    {
+      "path": "buildings/ch02_supply_crate_stack/sheet.webp",
+      "sha256": "5a44dcd36b77b3c09204d3de71386d8cdcaed3eef4c00f67c8cd516e56b77794",
+      "bytes": 429546
+    },
+    {
+      "path": "buildings/ch03_cedar_cottage/sheet.webp",
+      "sha256": "03cb5ffc02bc797cfd799835ddd3c815ad5807047f010d8056ec158d4fbb13f1",
+      "bytes": 543846
+    },
+    {
+      "path": "buildings/ch03_iron_cage_wagon/sheet.webp",
+      "sha256": "7a791a6ab75900f77e87e2d8deb7439cab18ac0ad991c28c7495cae0f7010ef6",
+      "bytes": 397522
+    },
+    {
+      "path": "buildings/ch03_low_fieldstone_wall/sheet.webp",
+      "sha256": "4c34dc36e009f54dbb7959d888a2adece3384a0de73ae3600ccb19183cb784d3",
+      "bytes": 232820
+    },
+    {
+      "path": "buildings/ch03_plaza_grain_crates/sheet.webp",
+      "sha256": "f869c666e484e6c7551ff2bba4e5ab5c3a0fa72f4d95a296e5fea7820a770260",
+      "bytes": 397228
+    },
+    {
+      "path": "buildings/ch03_slate_cottage/sheet.webp",
+      "sha256": "548fb7c587d24123a4c24e62492c630af15cc32888859f9483cb12b950a5f774",
+      "bytes": 548578
+    },
+    {
+      "path": "buildings/ch03_village_stone_bridge/sheet.webp",
+      "sha256": "03f265e0ffa9cf33be6f7f08ac5a52d7f5b04992df5ae202ff2bfed132752390",
+      "bytes": 348440
     },
     {
       "path": "buildings/medieval_watchtower/sheet.webp",
@@ -1360,6 +1450,106 @@
       "path": "characters/turnarounds/young_crusader.webp",
       "sha256": "adbe6c7d75e67376d0552ed6a0be777a188373f0dae3d1d95d6d76d6a6eab672",
       "bytes": 627850
+    },
+    {
+      "path": "ui/cursors/cursor_arrow_blue.png",
+      "sha256": "40f6c05ee1b172c3c9a0321bc37b8c95f3026fd45456598c9bedb5561208a473",
+      "bytes": 1794
+    },
+    {
+      "path": "ui/cursors/cursor_arrow_gold.png",
+      "sha256": "02c8c6bed55d2a0609c1e3bafba0971c0656b4531d12a80e996caa58b3a9d072",
+      "bytes": 2011
+    },
+    {
+      "path": "ui/cursors/cursor_arrow_white.png",
+      "sha256": "3fecc8930dd83a0c0c0ab4a65cf0e68327741ae0e67401fab6dd69fadf69c565",
+      "bytes": 1852
+    },
+    {
+      "path": "ui/cursors/cursor_banned.png",
+      "sha256": "0ca863978ad44cd35f63f5dac3e10ea7048704807360f207cdb72121c39d3cca",
+      "bytes": 2531
+    },
+    {
+      "path": "ui/cursors/cursor_beam.png",
+      "sha256": "58e9d89bd0d20ed0806f62e902eb90740657eb97d46f7ab1ef44651d54b49eb8",
+      "bytes": 1170
+    },
+    {
+      "path": "ui/cursors/cursor_crosshair_red.png",
+      "sha256": "a012fdbdbbd5d44226856d46ddd4dbb2646945c270af322a3d5c34e6aea0d1ab",
+      "bytes": 1723
+    },
+    {
+      "path": "ui/cursors/cursor_crosshair_white.png",
+      "sha256": "384e31b7273929cd63986c1d1469d5aa49d4c06273d49728419452b09f50406e",
+      "bytes": 1835
+    },
+    {
+      "path": "ui/cursors/cursor_grab_white.png",
+      "sha256": "ec43b5b8e71bc9b6fb9e6299f2657a97dc274ae7ed4959ece07f776ecc641c09",
+      "bytes": 1821
+    },
+    {
+      "path": "ui/cursors/cursor_hand_white.png",
+      "sha256": "ea0014255f7c65700d0a55a32a6def7a8fbd9204bfd55736b9d9f02fe0f5459f",
+      "bytes": 1954
+    },
+    {
+      "path": "ui/cursors/cursor_help.png",
+      "sha256": "2cab9631cf48884dd9f5321efc80b85bec3afa80744ec63957bb1ba9aee0e829",
+      "bytes": 2339
+    },
+    {
+      "path": "ui/cursors/cursor_link.png",
+      "sha256": "644cd8b78e70897e9d2cbb264348eaa7b24423df93cfa33f979a430df67df5a3",
+      "bytes": 1856
+    },
+    {
+      "path": "ui/cursors/cursor_move.png",
+      "sha256": "ff96354cf614c5eda67674c73fd8fa4940a85f7989c8bd31e4c54285f7edf04a",
+      "bytes": 1794
+    },
+    {
+      "path": "ui/cursors/cursor_paint.png",
+      "sha256": "bb95bad626c4345fffe91eb378619c52b7f7b706e0266ec0996aa2f1354fd559",
+      "bytes": 1071
+    },
+    {
+      "path": "ui/cursors/cursor_resize_diag.png",
+      "sha256": "f22786de2f199abad7725f2c782069494caa9091419fd0db2615151528fde193",
+      "bytes": 1833
+    },
+    {
+      "path": "ui/cursors/cursor_resize_h.png",
+      "sha256": "6050bf991c07694e5a258467f585541469e3bda6d63b552a439b83fbbb06fef3",
+      "bytes": 917
+    },
+    {
+      "path": "ui/cursors/cursor_resize_v.png",
+      "sha256": "27742ed618ca84650cd53bc745a59f828d5955a6723a0c89e1fb895810bacec9",
+      "bytes": 1052
+    },
+    {
+      "path": "ui/cursors/cursor_sword.png",
+      "sha256": "32c96e697d74b6c19ecaf40812399531bd3f513c0657407d566ae4565eefcf23",
+      "bytes": 1648
+    },
+    {
+      "path": "ui/cursors/cursor_talk.png",
+      "sha256": "5a731a931930769efdc931a3bf7bde810144a5533b480484c96b48f16a8c7125",
+      "bytes": 1740
+    },
+    {
+      "path": "ui/cursors/cursor_target.png",
+      "sha256": "9f62d11514195f257a06e2f7050ff2d2a06a4c1449cb831a504ce0fd5756a817",
+      "bytes": 2422
+    },
+    {
+      "path": "ui/video/ui_demo.ogv",
+      "sha256": "05aa8c66162ac9541c6ee5a236a7d8373768f3835bf97513f7d3459ee24b186d",
+      "bytes": 147114
     },
     {
       "path": "ui/equipment/01.webp",

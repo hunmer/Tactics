@@ -26,6 +26,7 @@ extends RefCounted
 ## also accepts a standalone material container, keyed definitions, an array of
 ## definitions, or one definition containing `surface_id`.
 
+const Resolver = preload("res://scripts/studio/seed_content_resolver.gd")
 const MaterialParser = preload("res://scripts/world/terrain_material_parser.gd")
 
 const CONTAINER_FIELDS: Array = MaterialParser.CONTAINER_FIELDS
@@ -417,7 +418,7 @@ func _load_texture(
 ) -> Texture2D:
 	if _raw_texture_cache.has(texture_path):
 		return _raw_texture_cache[texture_path]
-	if not ResourceLoader.exists(texture_path):
+	if not Resolver.exists(texture_path):
 		_report_once(
 			&"missing_texture_resource",
 			surface_id,
@@ -427,7 +428,7 @@ func _load_texture(
 			"missing_texture_resource:%s" % texture_path
 		)
 		return null
-	var resource := load(texture_path)
+	var resource := Resolver.load_texture(texture_path)
 	if not resource is Texture2D:
 		_report_once(
 			&"invalid_texture_resource",

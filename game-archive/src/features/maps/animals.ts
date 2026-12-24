@@ -21,12 +21,12 @@ export function setAnimal(doc: BattlefieldDocument, x: number, y: number, specie
   return next
 }
 
-const sheets = import.meta.glob<string>("../../../../game/tiles/animals/*/{idle,walk,swim}.png",
+const sheets = import.meta.glob<string>("../../../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/tiles/animals/*/{idle,walk,swim}.png",
   { eager: true, query: "?url", import: "default" })
 
 export function animalFrame(id: Species) {
   const action = isFish(id) ? "swim" : id === "bird" ? "walk" : "idle"
-  const src = sheets[`../../../../game/tiles/animals/${id}/${action}.png`]
+  const src = sheets[`../../../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/tiles/animals/${id}/${action}.png`]
   return { src, cols: action === "idle" ? 3 : 8, rows: action === "idle" ? 3 : 1 }
 }
 

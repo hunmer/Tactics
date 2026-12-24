@@ -3,7 +3,6 @@ import * as THREE from "three"
 import { LEVEL_HEIGHT_3D as LEVEL } from "../isoProjection.mjs"
 import { brushRect, type Rect } from "../regionOps.mjs"
 import { projectShapePreset } from "../shapePresets.mjs"
-import { cellKeyOf } from "./geometry"
 import type { Cell, GridDimensions, Map3DViewProps, SceneRef } from "./types"
 
 export function useMap3DRegionBox(
@@ -91,12 +90,13 @@ export function useMap3DOverlays(
     hasGrid, rows, cols }: OverlayOptions,
 ) {
   const previewRect = useMemo(() => {
-    if (!hovered || (!buildingBrush && !plantBrush)) return null
+    if (!hovered || buildingBrush?.offsets || (!buildingBrush && !plantBrush)) return null
     const width = buildingBrush?.w ?? 1
     const height = buildingBrush?.h ?? 1
     if (hovered.x + width > cols || hovered.y + height > rows) return null
     return { ...hovered, width, height }
   }, [hovered, buildingBrush, plantBrush, cols, rows])
+  const footprintOrigin = buildingBrush?.offsets ? hovered : null
 
   const brushPreview = useMemo(() => hovered && brushPreviewSize > 1
     ? brushRect(hovered.x, hovered.y, brushPreviewSize)
@@ -105,29 +105,25 @@ export function useMap3DOverlays(
   // —— 覆盖层（笔刷/框选/区域/粘贴/预览）——
   useEffect(() => {
     const bundle = bundleRef.current
-    if (!bundle || !bundle.overlay || !hasGrid) return
-    const overlay = bundle.overlay
-    const entries: Array<{ key: string; x: number; y: number; color: string }> = []
-    const seen = new Set<string>()
+    if (!bundle || !hasGrid) return
+    const entries = new Map<number, string>()
+    function add(x: number, y: number, color: string) {
+      if (y < 0 || y >= rows || x < 0 || x >= cols) return
+      const index = y * cols + x
+      if (!entries.has(index)) entries.set(index, color)
+    }
     const push = (rect: Rect | null | undefined, color: string) => {
       if (!rect) return
       for (let y = rect.y; y < rect.y + rect.height; y += 1) {
         for (let x = rect.x; x < rect.x + rect.width; x += 1) {
-          const key = cellKeyOf(x, y)
-          if (seen.has(key)) continue
-          if (y < 0 || y >= rows || x < 0 || x >= cols) continue
-          seen.add(key)
-          entries.push({ key, x, y, color })
+          add(x, y, color)
         }
       }
     }
     const pushKeys = (keys: Iterable<string> | null | undefined, color: string) => {
       for (const key of keys ?? []) {
-        if (seen.has(key)) continue
         const [x, y] = key.split(",").map(Number)
-        if (!Number.isFinite(x) || !Number.isFinite(y) || y < 0 || y >= rows || x < 0 || x >= cols) continue
-        seen.add(key)
-        entries.push({ key, x, y, color })
+        if (Number.isInteger(x) && Number.isInteger(y)) add(x, y, color)
       }
     }
     pushKeys(buildingMoveFootprint?.cells, buildingMoveFootprint?.valid === false ? "#a32b37" : "#057a55")
@@ -137,26 +133,46 @@ export function useMap3DOverlays(
     push(brushPreview, "#f5f2e8")
     push(regionRect, "#3b5b8c")
     push(pasteRect?.rect, pasteRect?.valid === false ? "#a32b37" : "#057a55")
-    if (hovered && buildingBrush?.offsets) {
-      pushKeys(buildingBrush.offsets.map(([x, y]) => cellKeyOf(hovered.x + x, hovered.y + y)), "#10b981")
+    if (footprintOrigin && buildingBrush?.offsets) {
+      for (const [x, y] of buildingBrush.offsets) add(footprintOrigin.x + x, footprintOrigin.y + y, "#10b981")
     } else push(previewRect, "#10b981")
 
-    const capacity = bundle.overlayCapacity
-    overlay.count = Math.min(entries.length, capacity)
-    const dummy = new THREE.Object3D()
-    const color = new THREE.Color()
-    for (let index = 0; index < overlay.count; index += 1) {
-      const entry = entries[index]
-      dummy.position.set(entry.x + 0.5 - cols / 2, topListRef.current[entry.y * cols + entry.x] + 0.02, entry.y + 0.5 - rows / 2)
-      dummy.scale.set(1, 1, 1)
-      dummy.rotation.set(0, 0, 0)
-      dummy.updateMatrix()
-      overlay.setMatrixAt(index, dummy.matrix)
-      overlay.setColorAt(index, color.set(entry.color))
+    if (!entries.size) {
+      if (bundle.overlay) bundle.overlay.visible = false
+      return
     }
-    overlay.instanceMatrix.needsUpdate = true
-    if (overlay.instanceColor) overlay.instanceColor.needsUpdate = true
-  }, [buildingBrush, hovered, strokeKeys, selectedSceneryCells, bandRect, regionRect, pasteRect, buildingMoveFootprint, previewRect, brushPreview, grid, blockLayout, hasGrid, rows, cols])
+    // 容量按实际选区增长。大框选切回小笔刷后也只上传有效实例。
+    if (!bundle.overlay || bundle.overlayCapacity < entries.size) {
+      const quad = bundle.overlay?.geometry ?? new THREE.PlaneGeometry(0.92, 0.92).rotateX(-Math.PI / 2)
+      bundle.overlay?.removeFromParent()
+      bundle.overlay?.dispose()
+      bundle.overlayCapacity = Math.min(rows * cols, Math.max(16, THREE.MathUtils.ceilPowerOfTwo(entries.size)))
+      const mesh = new THREE.InstancedMesh(quad, bundle.materials[1], bundle.overlayCapacity)
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+      mesh.frustumCulled = false
+      mesh.renderOrder = 1
+      bundle.overlay = mesh
+      bundle.world.add(mesh)
+    }
+    const overlay = bundle.overlay
+    overlay.visible = true
+    overlay.count = 0
+    const matrix = new THREE.Matrix4()
+    const color = new THREE.Color()
+    let lastTint: string | undefined
+    for (const [cell, tint] of entries) {
+      if (lastTint !== tint) color.set(tint)
+      lastTint = tint
+      matrix.setPosition(cell % cols + 0.5 - cols / 2, topListRef.current[cell] + 0.02, Math.floor(cell / cols) + 0.5 - rows / 2)
+      overlay.setMatrixAt(overlay.count, matrix)
+      overlay.setColorAt(overlay.count++, color)
+    }
+    for (const attribute of [overlay.instanceMatrix, overlay.instanceColor!]) {
+      attribute.clearUpdateRanges()
+      attribute.addUpdateRange(0, overlay.count * attribute.itemSize)
+      attribute.needsUpdate = true
+    }
+  }, [buildingBrush, footprintOrigin, strokeKeys, selectedSceneryCells, bandRect, regionRect, pasteRect, buildingMoveFootprint, previewRect, brushPreview, grid, blockLayout, hasGrid, rows, cols])
 }
 
 // 选中地基按真实柱顶投影。比建筑描边晚绘制，避免立面挡住脚下格子。

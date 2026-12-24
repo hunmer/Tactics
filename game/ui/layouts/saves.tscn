@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_k30ux"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_05.png" id="2_6lfdk"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/corner_04.png" id="3_6trgu"]
@@ -8,27 +9,7 @@
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="6_n04ay"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_04.png" id="7_unw2b"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="8_vsfl5"]
-[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="9_la0i6"]
-
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_scroll.png" id="heading"]
-
-[sub_resource type="SystemFont" id="SystemFont_2jdef"]
-font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
-
-[sub_resource type="Theme" id="Theme_jug5i"]
-default_font = SubResource("SystemFont_2jdef")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0h86"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
-bg_color = Color(0.101960786, 0.101960786, 0.14117648, 0.72)
-border_width_left = 3
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.788, 0.635, 0.153, 0.5)
 
 [node name="SavesLayout" type="Control"]
 layout_mode = 3
@@ -119,7 +100,6 @@ anchor_right = 0.82
 offset_left = -160.0
 offset_right = 160.0
 anchor_bottom = 1.0
-theme = SubResource("Theme_jug5i")
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
@@ -185,88 +165,54 @@ theme_override_constants/separation = 12
 script = ExtResource("5_vpqqr")
 gap = 12
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+[node name="ActionFooter" type="HBoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_a0h86")
+theme_override_constants/separation = 12
 
-[node name="Summary" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer"]
+[node name="Summary" type="Label" parent="MarginContainer/VBoxContainer/ActionFooter"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgText"
-autowrap_mode = 3
-text = "选择冒险档案"
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 8
-script = ExtResource("6_n04ay")
-gap = 8
-
-[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "返回"
-script = ExtResource("9_la0i6")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="NewSaveButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "新建冒险"
-script = ExtResource("9_la0i6")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
+theme_type_variation = &"SrpgCaption"
+text = "选择冒险档案"
+mouse_filter = 1
+max_lines_visible = 2
+text_overrun_behavior = 3
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="Rename" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="LoadSaveButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "重命名"
-script = ExtResource("9_la0i6")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="CopySaveButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "复制"
-script = ExtResource("9_la0i6")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="DeleteSaveButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueDanger"
-theme_override_constants/icon_max_width = 18
-text = "删除"
-script = ExtResource("9_la0i6")
-skin = &"SrpgPlaqueDanger"
-
-[node name="ActionGap" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(16, 0)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="LoadSaveButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(172, 48)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueButton"
-theme_override_constants/icon_max_width = 18
 text = "读取存档"
-script = ExtResource("9_la0i6")
+hotkey = "A"
+
+[node name="NewSaveButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "新建冒险"
+hotkey = "X"
+
+[node name="Rename" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "重命名"
+hotkey = "R"
+
+[node name="CopySaveButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "复制"
+hotkey = "C"
+
+[node name="DeleteSaveButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "删除"
+hotkey = "D"
+
+[node name="Back" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回"
+hotkey = "B"

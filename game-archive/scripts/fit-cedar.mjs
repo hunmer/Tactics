@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { readFile, writeFile, mkdir } from "node:fs/promises"
 import { join } from "node:path"
-import { GAME_ROOT, REPO_ROOT, BUILTIN_CONTENT_ROOT } from "../game-paths.mjs"
+import { REPO_ROOT, BUILTIN_CONTENT_ROOT } from "../game-paths.mjs"
 
 const plugin = new URL("../game_data/plugins/parametric-topdown-pixel-architecture/", import.meta.url)
 for (const name of ["util", "catalog", "materials", "geometry", "cedar", "view", "renderer", "glb"]) {
@@ -14,7 +14,7 @@ for (const name of ["util", "catalog", "materials", "geometry", "cedar", "view",
 const { TB } = globalThis
 const id = "ch03_cedar_cottage"
 const sample = new URL("samples/" + id + "/recipe.json", plugin)
-const folder = join(GAME_ROOT, "assets/buildings", id)
+const folder = join(BUILTIN_CONTENT_ROOT, "buildings", id)
 const out = join(REPO_ROOT, ".tmp/cedar")
 await mkdir(out, { recursive: true })
 const hash = data => createHash("sha256").update(data).digest("hex")

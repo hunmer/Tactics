@@ -56,11 +56,6 @@ func _init() -> void:
 	var shop := layout.get_node("%ShopButton") as Button
 	var roster_frame := layout.get_node("%PrepRoster") as Control
 	var content := roster_frame.get_parent() as HBoxContainer
-	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled"]:
-		var plaque := _launch.theme.get_stylebox(state, _launch.skin).duplicate() as StyleBoxTexture
-		plaque.content_margin_left = plaque.texture_margin_left
-		plaque.content_margin_right = plaque.texture_margin_right
-		_launch.add_theme_stylebox_override(state, plaque)
 	_launch.pressed.connect(func() -> void: emit_action("prep.launch", {
 		"chapter_id": str(model.get("chapter", {}).get("id", "")),
 		"unit_ids": _deployed_ids(),
@@ -779,7 +774,7 @@ func _open_equipment_picker(slot: String, unit: Dictionary, opener: Control = nu
 			shown += 1
 	if shown == 0 and current_id.is_empty():
 		list.add_child(Ui.placeholder("该槽位暂无可选装备"))
-	close.call_deferred("grab_focus")
+	_focus_if_visible.call_deferred(close)
 
 
 func _equipment_changes(current: Dictionary, candidate: Dictionary) -> String:
@@ -859,8 +854,8 @@ func _close_picker() -> void:
 		_picker_layer = null
 		_picker_frame = null
 		layer.queue_free()
-	if opener != null and is_instance_valid(opener) and opener.is_inside_tree():
-		opener.call_deferred("grab_focus")
+	if is_instance_valid(opener):
+		_focus_if_visible.call_deferred(opener)
 
 
 func _on_picker_layer_input(event: InputEvent) -> void:
@@ -870,6 +865,10 @@ func _on_picker_layer_input(event: InputEvent) -> void:
 		var click := event as InputEventMouseButton
 		if not _picker_frame.get_global_rect().has_point(click.global_position):
 			_close_picker()
+
+
+func blocks_footer_input(_button: Button) -> bool:
+	return _picker_layer != null
 
 
 func _unhandled_input(event: InputEvent) -> void:

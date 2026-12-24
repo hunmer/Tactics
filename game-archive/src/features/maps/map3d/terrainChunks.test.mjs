@@ -9,7 +9,7 @@ import { canEdgePan } from "./edgePan.mjs"
 const vite = await createServer({
   root: fileURLToPath(new URL("../../../../", import.meta.url)),
   configFile: false,
-  server: { middlewareMode: true, watch: null, hmr: false },
+  server: { middlewareMode: true, watch: null, hmr: false, ws: false },
   optimizeDeps: { noDiscovery: true },
 })
 const [geometry, chunks, preparation, loader] = await Promise.all(["geometry", "terrainChunks", "../mapPreparation", "../mapLoad"].map(name =>
@@ -154,6 +154,46 @@ test("仅剔除被遮挡的侧面，保留悬崖、外沿和空格相邻侧壁",
   for (const key of ["0,0", "15,16", "10,10", "11,10"]) assert.ok(faces(key) > 6)
   const ray = new Raycaster(new Vector3(-95.5, LEVEL_HEIGHT_3D / 2, -95.5), new Vector3(-1, 0, 0))
   assert.equal(chunks.terrainHitCell(ray.intersectObject(terrain, true)[0]).key, "15,16")
+})
+
+test("高度编辑只替换受影响的分块，跨块侧壁和台阶与整图重建一致", t => {
+  const material = new MeshBasicMaterial()
+  const grid = Array.from({ length: 16 }, () => Array(48).fill("plain"))
+  function build(layout, overrides, previous) {
+    return chunks.buildTerrain(16, 48, layout, overrides, preparation.indexTerrain(grid, layout), material, false, previous).terrain
+  }
+  const original = build({ default_z: 1 }, new Map())
+  const left = original.chunksAt(15, 5)
+  const right = original.chunksAt(16, 5)
+  const far = original.chunksAt(47, 5)
+  let disposed = false
+  far[0].geometry.addEventListener("dispose", () => { disposed = true })
+  const layout = { default_z: 1, cells: [{ x: 16, y: 5, z: 0 }] }
+  const edited = build(layout, new Map(), original)
+  original.dispose()
+  assert.notEqual(edited.chunksAt(15, 5), left)
+  assert.notEqual(edited.chunksAt(16, 5), right)
+  assert.equal(edited.chunksAt(47, 5), far)
+  const overrides = new Map([["15,5", "amber_stone_stair_x"]])
+  const stair = build(layout, overrides, edited)
+  edited.dispose()
+  const fresh = build(layout, overrides)
+  t.after(() => { stair.dispose(); fresh.dispose(); material.dispose() })
+  assert.equal(disposed, false)
+  assert.equal(stair.chunksAt(47, 5), far)
+  assert.deepEqual(stair.boundingBox, fresh.boundingBox)
+  assert.deepEqual(stair.children.map(c => c.cells), fresh.children.map(c => c.cells))
+  assert.deepEqual(stair.children.map(c => c.instanceMatrix.array), fresh.children.map(c => c.instanceMatrix.array))
+})
+
+test("编辑预览的高度索引沿用首个重复坐标，忽略越界项并保留水面和空格", () => {
+  const grid = [["plain", "water"], ["water", "plain"]]
+  const layout = { default_z: 2, cells: [
+    { x: 0, y: 1, z: 4, empty: true }, { x: 0, y: 1, z: 0 }, { x: 2, y: 0, z: 9 }, { x: -1, y: 1, z: 8 },
+  ] }
+  const { tops, empty } = preparation.indexTerrain(grid, layout)
+  assert.deepEqual([...tops], [2, 1.5, 3.5, 2].map(z => z * LEVEL_HEIGHT_3D))
+  assert.deepEqual([...empty], [0, 0, 1, 0])
 })
 
 test("后台解析复用首屏高度，布局替换后按新数据计算，保留水面下沉与空格", () => {

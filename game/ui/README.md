@@ -327,7 +327,7 @@ volume.value_changed.connect(_on_volume_changed)
   「播放/暂停/停止」三个 `PixelButton`；空 `stream` 的播放请求被安全忽略；编辑器
   `@tool` 不自动播放；`_process` 只在播放时刷新进度。
 - 视频格式：Godot 内置 `VideoStreamTheora`，使用 `.ogv`（Theora 编码）。仓库样例
-  `assets/video/ui/ui_demo.ogv` 由 ffmpeg（`testsrc2` + `libtheora`）合成，无第三方素材；
+  内置档案的 `content/ui/video/ui_demo.ogv` 由 ffmpeg（`testsrc2` + `libtheora`）合成，无第三方素材；
   `.mp4/.webm` 需额外插件，不在支持范围。
 - 音频容器沿用 `PixelButton` 的总线约定：默认 `Master`，业务侧可建 bus 后自行切换。
 

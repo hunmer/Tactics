@@ -53,6 +53,11 @@ static func readable_path(key: String) -> String:
 		return ""
 	ensure_mounted()
 	var source := source_dir()
+	# 章节地形与 content 同级，边车统一映射到 archive_content/terrain。
+	if key.begins_with("tiles/ch") and key.get_slice_count("/") == 3 and key.get_file().begins_with(key.get_slice("/", 1) + "_"):
+		key = "terrain/" + key.get_file()
+	if key.begins_with("terrain/ch") and key.get_base_dir() == "terrain" and not source.is_empty():
+		source = source.get_base_dir()
 	# 旧地图、音效表与历史身份路径继续使用原来的扩展名。
 	# 已发布档案仍使用原来的角色来源标识。
 	key = key.replace("characters/story_cast/", "characters/outfit_sheets/")

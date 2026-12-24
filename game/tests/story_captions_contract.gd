@@ -60,6 +60,7 @@ func _run() -> void:
 	_group_c_progress_sidecar()
 	_group_d_bindings()
 	_group_e_parse_tolerance()
+	await _test_typewriter()
 	await _group_f_overlay_flow()
 	await _background_changes()
 	await _expression_changes()
@@ -337,6 +338,50 @@ func _check_speaker_plaque(view: Control, right: bool) -> void:
 		and plaque.focus_mode == Control.FOCUS_NONE, "名牌金边不拦截输入")
 	_expect(heading.get_theme_constant("outline_size") == 5 and heading.get_theme_color("font_outline_color").get_luminance() < 0.1
 		and heading.get_global_rect().get_center().distance_to(rect.get_center()) <= 0.75, "发言名居中并带深色描边")
+
+
+func _test_typewriter() -> void:
+	var overlay := OverlayScript.new()
+	root.add_child(overlay)
+	overlay.play({}, {"lines": [{"text": "这一句台词应该逐字显示。"}, {"text": "第二句重新开始。"}],
+		"choices": [{"id": "yes", "label": "确定"}]})
+	var view = overlay._view
+	_expect(view._text.visible_characters == 1, "剧情首字立即显示")
+	view._process(0.1)
+	_expect(view._text.visible_characters == 5, "剧情每秒显示 40 字")
+	view._advance.pressed.emit()
+	_expect(overlay._index == 0 and view._text.visible_characters == -1 and not view.is_processing(), "首次继续只补全当前句")
+	view._advance.pressed.emit()
+	_expect(overlay._index == 1 and view._text.visible_characters == 1 and not view._choices.visible, "换句重置且不提前显示选项")
+	view._advance.grab_focus()
+	var key := InputEventKey.new()
+	key.keycode = KEY_H
+	key.pressed = true
+	root.push_input(key)
+	await process_frame
+	await process_frame
+	_expect(view._history.is_visible_in_tree() and view._history_close.has_focus(), "H 打开历史并聚焦返回")
+	_expect(view._history_text.get_parsed_text() == "旁白\n这一句台词应该逐字显示。\n\n旁白\n第", "历史按顺序记录，当前句不剧透")
+	view._process(1.0)
+	_expect(view._text.visible_characters == 1 and overlay._index == 1, "回看时暂停打字和推进")
+	key.keycode = KEY_ESCAPE
+	root.push_input(key)
+	_expect(not view._history.visible and view._advance.has_focus(), "Esc 返回对话并恢复原焦点")
+	view._process(1.0)
+	_expect(view._text.visible_characters == -1 and view._choices.visible and view._advance.disabled, "自然打完后等待选择")
+	for i in 32:
+		view.set_model({"speaker": "队长", "text": "第 %d 条消息" % i})
+	view._history_button.pressed.emit()
+	await process_frame
+	await process_frame
+	var bar: VScrollBar = view._history_text.get_v_scroll_bar()
+	_expect(bar.max_value > bar.page and is_equal_approx(bar.value, bar.max_value - bar.page), "长记录可滚动且定位到最新一句")
+	bar.value = 0
+	view._history_close.pressed.emit()
+	view._history_button.pressed.emit()
+	await process_frame
+	_expect(is_equal_approx(bar.value, bar.max_value - bar.page), "回看旧消息后重新打开仍定位到最新一句")
+	overlay.stop()
 
 
 func _group_f_overlay_flow() -> void:

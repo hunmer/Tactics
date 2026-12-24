@@ -1,7 +1,7 @@
 ## asset_entity_migration_contract.gd — 素材实体迁移布局契约
 ##
 ## 验证 docs/asset_entity_migration.md 的核心布局不变量：
-##   1. 游戏侧只保留「静态能力」资产（registry/manifest/recipe 等小型 JSON）；
+##   1. 游戏侧只保留「静态能力」资产（registry/manifest 等小型 JSON）；
 ##      图集与建筑 sheet 的位图实体由 game-archive 内置档案的 content/ 持有
 ##      （同仓库 game_data/projects/<内置档案ID>/content，在 Godot 工程之外）。
 ##   2. 消费入口全部原位读取（FileAccess/绝对路径），无客户端内容副本。
@@ -65,17 +65,89 @@ func _check_media_catalog() -> void:
 			"audio/sfx/combat/sfx_crit.ogg", "audio/voice/cut/voice_hero_attack.ogg",
 			"bg/home-background.webp", "bg/battle_pine_clearing.webp", "characters/busts/hero.webp",
 			"characters/expressions/hero.webp", "characters/outfit_sheets/hero.webp",
+			"buildings/building_relief.png", "buildings/cottage_normals.png",
 			"buildings/spacious_house/variants/sheet_brick.webp", "ui/items/01.webp", "ui/equipment/11.webp",
 			"ui/skills/01.webp", "ui/status/buff.webp"]:
 		_expect(paths.has(sample), "catalog includes: " + sample)
 
 
+func _check_chapter_terrain() -> void:
+	var folder := SeedPack.source_dir().get_base_dir().path_join("terrain")
+	var adapter := Adapter.new("user://empty_terrain_%d" % Time.get_ticks_usec())
+	var count := 0
+	for file in DirAccess.get_files_at(folder):
+		if not file.begins_with("ch") or not file.ends_with(".png"):
+			continue
+		var id := file.get_basename()
+		var legacy := "res://assets/tiles/%s/%s" % [id.get_slice("_", 0), file]
+		var png := folder.path_join(file)
+		_expect(Resolver.resolve(legacy) == png and not FileAccess.file_exists(legacy), "旧路径解析到地形原稿 " + id)
+		var tile := {"id": id, "kind": "terrain", "image": legacy, "render": {}, "sha256": FileAccess.get_sha256(png)}
+		_expect(not adapter.resolve_snapshot(tile).get("missing", false), "旧 PNG 指纹可加载 " + id)
+		var webp := folder.path_join(id + ".webp")
+		if FileAccess.file_exists(webp):
+			tile["source_file"] = "terrain/" + id + ".webp"
+			tile.sha256 = FileAccess.get_sha256(webp)
+			_expect(not adapter.resolve_snapshot(tile).get("missing", false), "工作室 WebP 指纹可加载 " + id)
+		count += 1
+	_expect(count >= 41, "章节地形原稿已迁入档案")
+	var sample := {"id": "ch01_ash_mud", "kind": "terrain", "render": {},
+		"sha256": FileAccess.get_sha256(folder.path_join("ch01_ash_mud.webp"))}
+	var assets := {sample.id: sample}
+	var tiles := {"0,0": {"asset_id": sample.id}}
+	var entries := adapter.visual_for_entries([], tiles, assets, false)
+	_expect(not entries[0].visual.get("missing", false), "空本地库仍按地形 ID 读取档案")
+	var chapter := {"width": 128, "height": 128, "user_assets": assets, "tile_overrides": tiles}
+	var stream := preload("res://scripts/iso/battlefield_stream.gd").new(chapter, adapter, null)
+	_expect(not stream.tile_at(Vector2i.ZERO).get("missing", false), "流式地图按需加载地形")
+	_expect(not adapter.resolve_tile(sample.id, {}, false).get("missing", false), "仅有地形 ID 也能加载")
+	_expect(adapter.resolve_tile("ch00_missing", {}, false).get("missing", false), "地形缺失保留占位")
+	sample.sha256 = "0".repeat(64)
+	_expect(adapter.resolve_snapshot(sample).get("missing", false), "不接受错误地形指纹")
+
+
+func _check_native_tiles() -> void:
+	var folder := SeedPack.source_dir().path_join("tiles")
+	var stack := [folder]
+	var count := 0
+	while not stack.is_empty():
+		var dir: String = stack.pop_back()
+		for sub in DirAccess.get_directories_at(dir):
+			stack.append(dir.path_join(sub))
+		for file in DirAccess.get_files_at(dir):
+			if not file.ends_with(".png"):
+				continue
+			var path := dir.path_join(file)
+			var legacy := "res://tiles/" + path.trim_prefix(folder + "/")
+			_expect(Resolver.resolve(legacy) == path and not FileAccess.file_exists(legacy), "原生贴图已迁移 " + file)
+			var texture := Resolver.load_texture(legacy)
+			_expect(texture != null and texture == Resolver.load_texture(legacy), "解码并复用 " + file)
+			count += 1
+	_expect(count >= 96, "地形、装饰、植物、树木及动物贴图完整")
+	var adapter := Adapter.new("user://empty_plants_%d" % Time.get_ticks_usec())
+	var id := "plant_trees_pine_tree"
+	var tree := {"id": id, "kind": "plant", "render": {}, "sha256": FileAccess.get_sha256(folder.path_join("trees/pine_tree.webp"))}
+	_expect(not adapter.resolve_prop(id, {}, false).get("missing", false), "只有 ID 的植被可从档案读取")
+	_expect(not adapter.resolve_prop(id, {id: tree}, true).get("missing", false), "已发布植被按指纹读取")
+	tree.sha256 = "0".repeat(64)
+	_expect(adapter.resolve_prop(id, {id: tree}, true).get("missing", false), "拒绝指纹不匹配的植被")
+
+
 func _run() -> void:
 	_check_media_catalog()
+	_check_native_tiles()
+	_check_chapter_terrain()
 	var png := "res://assets/ui/equipment/11.png"
 	var webp := "bg/battle_pine_clearing.webp"
 	var seed_root := SeedPack.source_dir()
 	_expect(Resolver.resolve(png) == seed_root.path_join("ui/equipment/11.webp"), "legacy icon resolves to the archive")
+	var cursor = preload("res://scripts/game_cursor.gd").new()
+	_expect(cursor.CURSOR_LIBRARY.size() == 19, "档案光标集完整")
+	for item: Dictionary in cursor.CURSOR_LIBRARY:
+		_expect(item.texture is Texture2D, "光标可解码 " + item.label)
+	cursor.free()
+	_expect(Adapter.seed_content_building_path("res://assets/buildings/ch03_cedar_cottage/sheet.png").ends_with("/sheet.webp"),
+		"杉木屋 PNG 原稿不覆盖已发布的 WebP")
 	_expect(Resolver.load_texture(png) != null, "migrated equipment WebP decodes")
 	_expect(Resolver.load_texture(webp) != null, "migrated background WebP decodes")
 	_expect(Resolver.load_audio("res://assets/audio/bgm/bgm_menu_title.mp3") is AudioStreamMP3,
@@ -120,7 +192,7 @@ func _run() -> void:
 	_expect(FreeCharacterSheet.sheet_texture(&"hero") != null,
 		"sheet_texture loads seed bytes end-to-end (external chain)")
 
-	# ---- 4. 内置建筑：实体在种子内容，旧路径只剩 recipe 留档 ----
+	# ---- 4. 内置建筑：实体在种子内容，游戏不保留本地副本 ----
 	var tower_src: String = BuiltinWatchtower.SHEET_PNG
 	_expect(tower_src.begins_with(SEED_ROOT),
 		"watchtower sheet source is seed content")

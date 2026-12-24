@@ -1,14 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_gp5r5"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_qmlw0"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_0a2gy"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_vtntb"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/banner_04.png" id="5_xxudf"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="6_rwtgy"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crystal.png" id="7_hvtg0"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_potion.png" id="8_0dfu1"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_swords.png" id="9_fc734"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_helmet.png" id="10_hdrk5"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="11_h1mvd"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="12_65k46"]
@@ -28,12 +27,6 @@ bg_color = Color(0.095, 0.067, 0.046, 0.88)
 border_width_left = 3
 border_color = Color(0.82, 0.65, 0.28, 0.9)
 
-[sub_resource type="SystemFont" id="SystemFont_j1pr1"]
-font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
-
-[sub_resource type="Theme" id="Theme_tw6ie"]
-default_font = SubResource("SystemFont_j1pr1")
-
 [node name="PrepLayout" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -49,7 +42,6 @@ texture_filter = 2
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme = SubResource("Theme_tw6ie")
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 24
@@ -133,52 +125,6 @@ layout_mode = 2
 theme_type_variation = &"SrpgTitle"
 autowrap_mode = 3
 text = "章节名称"
-
-[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-size_flags_vertical = 4
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "返回沙盘"
-script = ExtResource("6_rwtgy")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="SkillTreeButton" type="Button" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-size_flags_vertical = 4
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "星盘"
-icon = ExtResource("7_hvtg0")
-script = ExtResource("6_rwtgy")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="ShopButton" type="Button" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-size_flags_vertical = 4
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "商店"
-icon = ExtResource("8_0dfu1")
-script = ExtResource("6_rwtgy")
-skin = &"SrpgPlaqueSecondary"
-
-[node name="PrepLaunchButton" type="Button" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 44)
-layout_mode = 2
-size_flags_vertical = 4
-theme_type_variation = &"SrpgPlaqueButton"
-theme_override_constants/icon_max_width = 18
-text = "开始出征"
-icon = ExtResource("9_fc734")
-script = ExtResource("6_rwtgy")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -501,3 +447,39 @@ autowrap_mode = 3
 max_lines_visible = 2
 text_overrun_behavior = 3
 mouse_filter = 1
+[node name="ActionFooter" type="HBoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FooterDescription" type="Label" parent="MarginContainer/VBoxContainer/ActionFooter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "选择队员，调整编队与装备"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PrepLaunchButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "开始出征"
+hotkey = "A"
+
+[node name="SkillTreeButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "星盘"
+hotkey = "X"
+
+[node name="ShopButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "商店"
+hotkey = "S"
+
+[node name="Back" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回沙盘"
+hotkey = "B"

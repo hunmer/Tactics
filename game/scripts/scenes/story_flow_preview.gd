@@ -226,6 +226,7 @@ func _show_picker(heading: String, description: String, choices: Array[Dictionar
 func _show_panel(heading: String, description: String, choices: Array = []) -> void:
 	_panel.show()
 	_panel.set_model({
+		"show_history": false,
 		"chapter_title": _flow.title if _flow != null else "章回流程预览",
 		"speaker": heading,
 		"text": description,

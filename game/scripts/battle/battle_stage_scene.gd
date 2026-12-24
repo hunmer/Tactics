@@ -39,7 +39,7 @@ func configure(preset: Dictionary, config: Dictionary, chapter: Dictionary = {})
 	background.material = wind
 	if preset.id == "flower_meadow":
 		wind.shader = FLOWER
-		wind.set_shader_parameter("foreground_grass", preload("res://tiles/plants/grass_tuft_lush.png"))
+		wind.set_shader_parameter("foreground_grass", Resolver.load_texture("res://tiles/plants/grass_tuft_lush.png"))
 	else:
 		wind.shader = FOREST
 		for key in ["foreground_grass_mask", "canopy_mask"]:

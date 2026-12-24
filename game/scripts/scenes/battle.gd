@@ -939,7 +939,7 @@ func _setup_b2_render() -> void:
 	else:
 		renderer.set_custom_assets(visual_adapter.visual_for_entries(
 			chapter.get("props", []), chapter.get("tile_overrides", {}),
-			{} if asset_root.is_empty() else snapshot))
+			snapshot, not asset_root.is_empty()))
 		renderer.set_building_visuals(visual_adapter.visual_for_buildings(
 			chapter.get("buildings", []), snapshot, not asset_root.is_empty()), false)
 	renderer.set_block_layout(chapter.get("block_layout", {}))

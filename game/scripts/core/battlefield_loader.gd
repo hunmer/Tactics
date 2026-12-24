@@ -504,7 +504,7 @@ static func _parse_props(d: Dictionary, width: int, height: int) -> Array:
 		if tex.is_empty() or x < 0 or y < 0 or x >= width or y >= height:
 			push_warning("[battlefield_loader] 跳过非法植物条目: %s" % str(p))
 			continue
-		if not FileAccess.file_exists(tex):
+		if not preload("res://scripts/studio/seed_content_resolver.gd").exists(tex):
 			push_warning("[battlefield_loader] 植物贴图不存在，跳过: %s" % tex)
 			continue
 		out.append({ "x": x, "y": y, "texture": tex })

@@ -254,10 +254,10 @@ func _run() -> void:
 
 
 func _check_relief(renderer: Node, camera: Camera3D, unit: UnitSprite3D, adapter: RefCounted) -> void:
-	const PATH := "res://assets/buildings/ch03_cedar_cottage/sheet.png"
-	var source: Image = load(PATH).get_image()
+	var path := preload("res://scripts/studio/seed_content_pack.gd").readable_path("buildings/ch03_cedar_cottage/sheet.png")
+	var source := Image.load_from_file(path)
 	var descriptor := {
-		"id": "ch03_cedar_cottage", "kind": "building", "sha256": FileAccess.get_sha256(PATH),
+		"id": "ch03_cedar_cottage", "kind": "building", "sha256": FileAccess.get_sha256(path),
 		"width": source.get_width(), "height": source.get_height(),
 		"render": {"mode": "full", "direction_mode": "four_directions", "footprint": {"w": 3, "h": 3}},
 	}
@@ -280,6 +280,8 @@ func _check_relief(renderer: Node, camera: Camera3D, unit: UnitSprite3D, adapter
 		_expect(roof.shader.get_shader_uniform_list().any(func(u): return u.name == "relief_map"),
 			"建筑着色器可解析视差贴图参数")
 		_expect(roof.get_shader_parameter("lit") and entry.relief_frame == direction, "四向法线和深度选择一致")
+		var normal: Vector4 = roof.get_shader_parameter("normal_rect")
+		_expect(normal.x == direction * 0.25 and normal.z == 0.25, "杉木屋转向后法线切至对应帧")
 		var rect: Vector4 = roof.get_shader_parameter("relief_rect")
 		_expect(rect.x == 0.25 * direction and rect.z == 0.25, "视差不跨图集边界")
 		if direction == 0:

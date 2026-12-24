@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://d2unrqryvtrgp"]
-
-[ext_resource type="Script" uid="uid://b2sutyhurew0l" path="res://scripts/tests/test_skills.gd" id="1"]
-
-[node name="SkillTest" type="Node" unique_id=429822526]
-script = ExtResource("1")

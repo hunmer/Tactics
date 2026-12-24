@@ -658,8 +658,9 @@ func _support_dialogue(supports: Array) -> void:
 			continue
 		if choice != "play":
 			return
+		var history: Array[Dictionary] = []
 		for line: Dictionary in scene.lines:
-			if await _conversation(scene.names[line.speaker], line.text, "", [], true).chosen != "advance":
+			if await _conversation(scene.names[line.speaker], line.text, "", [], true, history).chosen != "advance":
 				return
 		if not get_node("/root/CampaignSession").finish_support(scene.id):
 			await _conversation("支援会话", "进度保存失败，请重试。").chosen
@@ -698,7 +699,7 @@ func _quest_dialogue(speaker: String, asset_id: String, id: String, context: Dic
 		await _conversation(speaker, text).chosen
 
 
-func _conversation(speaker: String, text: String, trade_label := "", options := [], reading := false):
+func _conversation(speaker: String, text: String, trade_label := "", options := [], reading := false, history: Array[Dictionary] = []):
 	var dialog := preload("res://scripts/scenes/town_dialogue.gd").new()
 	if dialogue_mount.is_valid():
 		dialogue_mount.call(dialog)
@@ -707,6 +708,7 @@ func _conversation(speaker: String, text: String, trade_label := "", options := 
 		add_child(layer)
 		layer.add_child(dialog)
 		dialog.chosen.connect(func(_choice): layer.queue_free())
+	dialog.history_lines = history
 	dialog.present(chapter.name, speaker, text, trade_label, options, reading)
 	return dialog
 

@@ -242,13 +242,17 @@ func _unload(renderer: Node, chunk: Vector2i) -> void:
 
 func _visual(id: String) -> Dictionary:
 	if not _visuals.has(id):
-		_visuals[id] = _adapter.resolve_snapshot(_assets[id]) if _pinned and _assets.has(id) else _adapter.resolve(id)
+		_visuals[id] = _adapter.resolve_prop(id, _assets, _pinned)
 	return _visuals[id]
 
 
 func tile_at(cell: Vector2i) -> Dictionary:
 	var id: String = _tiles.get("%d,%d" % [cell.x, cell.y], {}).get("asset_id", "")
-	return {} if id.is_empty() else _visual(id)
+	if id.is_empty():
+		return {}
+	if not _visuals.has(id):
+		_visuals[id] = _adapter.resolve_tile(id, _assets, _pinned)
+	return _visuals[id]
 
 
 func prepare_cell(cell: Vector2i, overrides: Dictionary) -> void:

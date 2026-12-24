@@ -69,11 +69,11 @@ func _run() -> void:
 	_expect(not bool(builtin_visual.get("missing", true)) and builtin_visual.get("directions", []).size() == 4,
 		"内置示例在空素材库中离线读取原图并拆成四方向")
 	var builtin_building_entries: Array = adapter.visual_for_buildings([{
-		"instance_id": "watchtower-normal-test", "asset_id": String(builtin.get("id", "")), "x": 1, "y": 1,
+		"instance_id": "watchtower-sheet-test", "asset_id": String(builtin.get("id", "")), "x": 1, "y": 1,
 	}], {String(builtin.get("id", "")): builtin})
 	var normal_directions: Array = builtin_building_entries[0]["visual"].get("directions", []) if not builtin_building_entries.is_empty() else []
-	_expect(normal_directions.size() == 4 and normal_directions[0].get("normal_texture") is Texture2D,
-		"瞭望塔生成法线图按四方向帧附着到建筑 visual")
+	_expect(normal_directions.size() == 4 and normal_directions.all(func(frame): return frame.get("normal_texture") == null),
+		"未配置法线的瞭望塔仅使用档案四向图")
 	_test_large_map_stream(adapter, builtin)
 	var builtin_frames: Array = builtin_visual.get("directions", [])
 	for direction: int in builtin_frames.size():

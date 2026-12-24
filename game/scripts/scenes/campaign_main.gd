@@ -1203,6 +1203,12 @@ func request_battle(level_id: String) -> void:
 		)
 
 
+func blocks_footer_input(button: Button) -> bool:
+	if modal_open():
+		return not _modal_layer.get_child(-1).is_ancestor_of(button)
+	return _playing_opening or _creating_adventure or _loading_town or _starting_campaign
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _starting_campaign and modal_open():
 		return

@@ -88,7 +88,8 @@ export function Map3DView({
   const hasGrid = rows > 0 && cols > 0
 
   const dimensions = { rows, cols, hasGrid }
-  const lazy = !onPreviewCapture && rows * cols >= 128 * 128
+  const interactive = !onPreviewCapture
+  const lazy = interactive && rows * cols >= 128 * 128
 
   const terrain = useMap3DTerrainState(bundleRef, { grid, tileOverrides, movementCosts, movementPath, flatColor })
   const { gridRef, topListRef, columnTop, surfaceTop, applyMovementColors } = terrain
@@ -157,7 +158,7 @@ export function Map3DView({
     }
   }, [animals, hasGrid, cols, rows, grid, blockLayout, surfaceTop, topListRef])
   useMap3DShapePresetPreview(bundleRef, topListRef, {
-    ...dimensions, grid, blockLayout, hovered, shapePresetPreview,
+    ...dimensions, grid, blockLayout, hovered: shapePresetPreview ? hovered : null, shapePresetPreview,
   })
   const { neededSpriteIds, spriteTick } = useMap3DSpriteAssets(bundleRef, { ...dimensions, lazy, topListRef, propsList, buildings, buildingBrush, assetSources })
   const occupied = useMemo(() => selectedBuildingIds && !buildingMoveFootprint
@@ -165,14 +166,16 @@ export function Map3DView({
     : [], [buildings, selectedBuildingIds, buildingMoveFootprint])
   useSelectedFootprint(bundleRef, topListRef, occupied, { ...dimensions, grid, blockLayout })
   useMap3DOverlays(bundleRef, topListRef, {
-    ...dimensions, hovered, buildingBrush, plantBrush, brushPreviewSize, strokeKeys,
+    ...dimensions, buildingBrush, plantBrush, brushPreviewSize, strokeKeys,
+    hovered: buildingBrush || plantBrush || brushPreviewSize > 1 ? hovered : null,
     bandRect: regionDrag ?? bandRect, regionRect: visibleRegionRect, pasteRect, grid, blockLayout, selectedSceneryCells,
     buildingMoveFootprint,
   })
+  const buildingDragPreview = useMemo(() => copyPreview ? [copyPreview] : buildingMovePreview, [copyPreview, buildingMovePreview])
   useMap3DEntities(bundleRef, interactionRef, {
     ...dimensions, grid, blockLayout, quadrant, propsList, buildings, buildingBrush, assetSources, units, portraits, selection,
-    targetCell, selectedBuildingIds, columnTop, flatColor, spriteTick, preserveRotationCenter: Boolean(onRotate), hovered,
-    buildingDragPreview: copyPreview ? [copyPreview] : buildingMovePreview,
+    targetCell, selectedBuildingIds, columnTop, flatColor, spriteTick, preserveRotationCenter: Boolean(onRotate),
+    interactive, buildingDragPreview, hovered: buildingBrush && !buildingDragPreview ? hovered : null,
   })
   useEffect(() => {
     const bundle = bundleRef.current

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_frame.gd" id="frame"]
 
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_7j1g8"]
@@ -8,12 +9,6 @@
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_86syl"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="5_lygbu"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="6_8fje5"]
-
-[sub_resource type="SystemFont" id="SystemFont_gd4cc"]
-font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
-
-[sub_resource type="Theme" id="Theme_42nfg"]
-default_font = SubResource("SystemFont_gd4cc")
 
 [node name="DialogueLayout" type="Control"]
 layout_mode = 3
@@ -31,7 +26,6 @@ layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme = SubResource("Theme_42nfg")
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
@@ -124,19 +118,9 @@ gap = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 18
 text_overrun_behavior = 3
 text = "剧情"
-
-[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/HBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(76, 44)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "返回"
-script = ExtResource("5_lygbu")
-skin = &"SrpgPlaqueSecondary"
 
 [node name="DialogueTextScroll" type="ScrollContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content"]
 unique_name_in_owner = true
@@ -160,8 +144,8 @@ gap = 8
 [node name="DialogueText" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueTextScroll/VBoxContainer4"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"SrpgText"
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"SrpgDialogueText"
+theme_override_constants/line_spacing = 5
 autowrap_mode = 3
 text = "对话内容"
 
@@ -170,39 +154,42 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="DialogueControls" type="HBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content"]
+[node name="DialogueControls" type="HBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content" groups=["action_footer"]]
 layout_mode = 2
-theme_override_constants/separation = 8
-script = ExtResource("4_86syl")
-gap = 8
+theme_override_constants/separation = 12
 
 [node name="DialogueHint" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"SrpgCaption"
+theme_type_variation = &"SrpgMuted"
+text = "按空格继续"
 vertical_alignment = 1
 autowrap_mode = 3
-text = "按空格继续"
 
-[node name="DialogueAdvance" type="Button" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls"]
+[node name="DialogueAdvance" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls" instance=ExtResource("footer")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(120, 44)
 layout_mode = 2
-theme_type_variation = &"SrpgPlaqueButton"
-theme_override_constants/icon_max_width = 18
 text = "继续"
-script = ExtResource("5_lygbu")
+hotkey = "A"
 
-[node name="Skip" type="Button" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls"]
+[node name="DialogueHistory" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls" instance=ExtResource("footer")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(76, 44)
 layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
+text = "历史对话"
+hotkey = "H"
+
+[node name="Skip" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
 text = "跳过"
-script = ExtResource("5_lygbu")
-skin = &"SrpgPlaqueSecondary"
+hotkey = "X"
+
+[node name="Back" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回"
+hotkey = "B"
 
 [node name="SpeakerRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel"]
 unique_name_in_owner = true
@@ -236,12 +223,83 @@ theme_override_constants/margin_right = 40
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_type_variation = &"SrpgText"
+theme_type_variation = &"SrpgDialogueText"
 theme_override_colors/font_outline_color = Color(0.063, 0.047, 0.039, 1)
 theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 18
 text = "角色 · 身份"
 text_overrun_behavior = 3
 max_lines_visible = 1
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HistoryOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.03, 0.06, 0.75)
+
+[node name="Page" type="Control" parent="HistoryOverlay"]
+layout_mode = 1
+anchor_left = 0.12
+anchor_top = 0.07
+anchor_right = 0.88
+anchor_bottom = 0.93
+
+[node name="Paper" type="Panel" parent="HistoryOverlay/Page"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogBg"
+
+[node name="Border" type="Panel" parent="HistoryOverlay/Page"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogPanel"
+
+[node name="Content" type="VBoxContainer" parent="HistoryOverlay/Page"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = -24.0
+theme_override_constants/separation = 16
+
+[node name="Heading" type="Label" parent="HistoryOverlay/Page/Content"]
+layout_mode = 2
+theme_type_variation = &"SrpgTitle"
+text = "历史对话"
+
+[node name="HistoryText" type="RichTextLabel" parent="HistoryOverlay/Page/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.95, 0.91, 0.84, 1)
+theme_override_font_sizes/normal_font_size = 24
+theme_override_constants/line_separation = 5
+scroll_following = true
+
+[node name="Footer" type="HBoxContainer" parent="HistoryOverlay/Page/Content"]
+layout_mode = 2
+
+[node name="Hint" type="Label" parent="HistoryOverlay/Page/Content/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgMuted"
+text = "滚轮翻阅　Esc 返回"
+
+[node name="CloseHistory" parent="HistoryOverlay/Page/Content/Footer" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回对话"
+hotkey = "H"

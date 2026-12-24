@@ -203,12 +203,11 @@ func _select(id: String) -> void:
 
 func _update_selection() -> void:
 	var entry: Dictionary = _stock.get(_selected_id, {})
-	_buy.text = {"repairs": "维修  REPAIR", "forge": "强化  FORGE"}.get(_active_category, "购买  BUY")
+	_buy.text = {"repairs": "维修", "forge": "强化"}.get(_active_category, "购买")
 	_sell.visible = _active_category not in ["weapons", "repairs", "forge"]
 	_buy.disabled = not bool(entry.get("can_buy", false))
 	_sell.disabled = not bool(entry.get("can_sell", false))
-	_detail.get_node("%SellShortcut").visible = _sell.visible
-	_detail.get_node("%SellHint").visible = _sell.visible
+
 	var title := _detail.get_node("Info/Name") as Label
 	var description := _detail.get_node("Info/Description") as Label
 	var status := _detail.get_node("Info/Status") as Label
@@ -289,28 +288,6 @@ func _on_navigation(event: InputEvent, source: Control, shelf_row: bool) -> void
 	elif shelf_row and (event.is_action_pressed("confirm") or event.is_action_pressed("ui_accept")):
 		source.accept_event()
 		_request("shop.buy")
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not is_visible_in_tree():
-		return
-	var focus := get_viewport().gui_get_focus_owner()
-	if focus != null and not is_ancestor_of(focus):
-		return
-	if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_X:
-		get_viewport().set_input_as_handled()
-		_request("shop.sell")
-	elif event is InputEventKey and event.pressed and not event.echo:
-		match event.keycode:
-			KEY_A:
-				_request("shop.buy")
-			KEY_X:
-				_request("shop.sell")
-			KEY_B:
-				_request("shop.back")
-			_:
-				return
-		get_viewport().set_input_as_handled()
 
 
 func _request(action: String) -> void:
