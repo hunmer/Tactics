@@ -39,8 +39,8 @@ func _run() -> void:
 	await battle.battle_ready
 	await process_frame
 	var flying: UnitSprite3D = battle._unit_sprites[pegasus.id]
-	_expect(pegasus.moveType == &"flying" and flying.is_riding() and flying._mount == "horse",
-		"天马骑士入场骑马并保留飞行移动")
+	_expect(pegasus.moveType == &"flying" and flying.is_riding() and flying._mount == "pegasus" and flying._ride_gait == 2,
+		"天马骑士入场悬停并保留飞行移动")
 	var cavalry: UnitSprite3D = battle._unit_sprites[enemy.id]
 	_expect(cavalry.is_riding() and cavalry.portrait.texture == Riding.frame(
 		FreeCharacterSheet.look_for_unit(enemy), 0, cavalry._ride_direction, 0, "horse"),
@@ -112,7 +112,7 @@ func _run() -> void:
 	var anim: ActionAnim = battle.action_anim
 	var origin := sprite.global_position
 	var event := {attacker_id = rider.id, primary_target_id = enemy.id, impacts = [], anim = &"slash"}
-	for mount in ["horse09", "wyvern03"]:
+	for mount in ["horse09", "wyvern03", "pegasus"]:
 		rider.mountId = mount
 		sprite.refresh_outfit()
 		var seen := false

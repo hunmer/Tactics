@@ -5,7 +5,7 @@
 | 界面 | 场景文件名（省略 .tscn） |
 | --- | --- |
 | 战役标题、难度、存档、设置 | title、new_adventure、saves、settings |
-| 世界地图、整备、技能星盘、商店 | worldmap、prep、skilltree、shop |
+| 世界地图、整备、技能星盘、商店 | worldmap、prep、prep_deployment、skilltree、shop |
 | 装备替换、进化树 | prep_equipment、prep_promotion |
 | 城镇快捷栏、任务日志、任务追踪、交互提示、环境、电影黑边、换装 | town_shortcuts、town_journal、town_tracker、town_hint、town_environment、town_letterbox、wardrobe |
 | 剧情、背景、结算、胜负横幅 | dialogue、story_background、results、result_banner |

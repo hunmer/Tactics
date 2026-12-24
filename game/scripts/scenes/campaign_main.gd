@@ -59,7 +59,7 @@ var _srpg_state := {
 	"chapter_id": "",
 	"selected_unit_id": "",
 	"selected_entry_id": "",
-	"active_tab": "deploy",
+	"active_tab": "units",
 	"settings_return": "title",
 	"shop_return": "worldmap",
 	"skilltree_node": "",
@@ -68,6 +68,7 @@ var _srpg_state := {
 
 
 var _town: Node2D
+var _deployment_plan: Array = []
 var _town_prep := false
 var _loading_town := false
 var _level_client: StudioClient
@@ -253,7 +254,7 @@ func _use_facility(action: String) -> void:
 			go_shop()
 		"units", "inventory", "deploy", "skilltree":
 			_town_prep = true
-			_srpg_state.active_tab = "units" if action == "skilltree" else action
+			_srpg_state.active_tab = "units" if action in ["skilltree", "deploy"] else action
 			_srpg_state.selected_entry_id = ""
 			if action == "skilltree":
 				var prep := SrpgAdapter.prep_model(session(), "", _srpg_state.selected_unit_id)
@@ -606,6 +607,9 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 				prep["town"] = true
 				prep["chapter"] = {"name": _town.chapter.name}
 				prep["can_launch"] = false
+			elif not _deployment_plan.is_empty():
+				for unit: Dictionary in prep.units:
+					unit.deployed = _deployment_plan.any(func(row): return row.id == unit.id)
 			return prep
 		"skilltree":
 			return SrpgAdapter.skilltree_model(
@@ -684,8 +688,9 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 		"prep.tab", "prep.select_tab":
 			_srpg_state.active_tab = String(payload.get("tab", payload.get("tab_id", "units")))
 			_refresh_srpg()
-		"prep.toggle_deploy", "prep.deploy":
-			open_error("部署", SrpgAdapter.NOTICE_DEPLOY)
+		"prep.deploy":
+			if not _town_prep and not modal_open():
+				_open_deployment(sess)
 		"prep.select_entry":
 			_srpg_state.selected_entry_id = String(payload.get("entry_id", payload.get("item_id", "")))
 			_srpg_state.selected_unit_id = String(payload.get("unit_id", _srpg_state.selected_unit_id))
@@ -1168,7 +1173,7 @@ func _create_adventure(sess: Node, difficulty: String, overrides: Dictionary) ->
 	_srpg_state.chapter_id = str(map.get("current_chapter_id", ""))
 	_srpg_state.selected_unit_id = ""
 	_srpg_state.selected_entry_id = ""
-	_srpg_state.active_tab = "deploy"
+	_srpg_state.active_tab = "units"
 	var opening := CampaignFormatScript.call_raw_dict(sess, "campaign_opening")
 	if opening.is_empty():
 		await _enter_adventure(sess, opening, "", true)
@@ -1245,6 +1250,8 @@ func _enter_chapter(sess: Node, chapter_id: String) -> void:
 		show_srpg("worldmap")
 		open_error("关卡加载失败", failure)
 		return
+	_deployment_plan = []
+	_srpg_state.active_tab = "units"
 	_srpg_state.chapter_id = chapter_id
 	if String(_srpg_state.selected_unit_id) == "":
 		var profile: Dictionary = CampaignFormatScript.call_raw_dict(sess, "get_profile")
@@ -1271,6 +1278,31 @@ func _unequip(sess: Node, payload: Dictionary) -> void:
 		open_error("卸下失败", CampaignFormatScript.as_text(result.get("error", ""), "未知错误"))
 
 
+func _open_deployment(sess: Node) -> void:
+	var level := CampaignConfig.get_level(_srpg_state.chapter_id)
+	var probe := CampaignConfig.load_level_source(str(level.source))
+	if not probe.ok:
+		open_error("编队配置", probe.error)
+		return
+	var profile: Dictionary = sess.get_profile()
+	var preset := str(profile.get("difficulty_preset", ""))
+	var preview := CampaignRoster.deploy(probe.chapter, profile.roster, [], [], preset, _deployment_plan, true)
+	if not preview.ok and not _deployment_plan.is_empty():
+		_deployment_plan = []
+		_refresh_srpg()
+		preview = CampaignRoster.deploy(probe.chapter, profile.roster, [], [], preset, [], true)
+	if not preview.ok:
+		open_error("编队配置", preview.error)
+		return
+	var dialog := preload("res://ui/layouts/prep_deployment.tscn").instantiate()
+	_modal_layer.add_child(dialog)
+	dialog.confirmed.connect(func(plan: Array):
+		_deployment_plan = plan
+		_refresh_srpg()
+	)
+	dialog.setup(preview, _build_srpg_model("prep").units)
+
+
 ## 出征：整备 → request_battle（先落盘快照再进战斗）。战前简报已移除，出击直接进战斗。
 func _launch(sess: Node) -> void:
 	if String(_srpg_state.chapter_id) == "":
@@ -1282,7 +1314,7 @@ func _launch(sess: Node) -> void:
 		open_error("无法出征", "该关卡尚未解锁。")
 		show_srpg("worldmap")
 		return
-	request_battle(String(_srpg_state.chapter_id))
+	request_battle(String(_srpg_state.chapter_id), _deployment_plan)
 
 
 func _apply_setting(payload: Dictionary) -> void:
@@ -1357,13 +1389,13 @@ func open_error(title: String, message: String) -> Control:
 
 
 ## 出征：发信号（测试/外部可监听），再走战斗桥接（static）进入 Battle.tscn。
-func request_battle(level_id: String) -> void:
+func request_battle(level_id: String, plan: Array = []) -> void:
 	var failure := await _ensure_content(level_id)
 	if not failure.is_empty():
 		open_error("关卡加载失败", failure)
 		return
 	battle_requested.emit(level_id)
-	var result: Variant = BattleBridgeScript.enter_battle(get_tree(), level_id)
+	var result: Variant = BattleBridgeScript.enter_battle(get_tree(), level_id, false, plan)
 	if not (result is Dictionary) or not bool((result as Dictionary).get("ok", false)):
 		var detail := CampaignFormatScript.as_text(
 			(result as Dictionary).get("error", "") if result is Dictionary else "",

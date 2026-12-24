@@ -20,6 +20,20 @@ func _run() -> void:
 	check(actors.has("hero"), "缺少主角")
 	check(Riding.selected({classId = "knight", mountId = "horse"}) == "", "NPC 职业误匹配")
 	check(Riding.selected({characterId = "hero", mountId = "ship"}) == "", "无效坐骑")
+	var pegasus := Riding._layer("pegasus")
+	for gait in [2, 3]:
+		for facing in 8:
+			var strip := Riding.compose("hero@pegasusKnight", gait, facing, "pegasus")
+			var y: int = ((gait - 2) * 8 + facing) * 384
+			var mount := pegasus.get_region(Rect2i(0, y, 1536, 128))
+			var mask := pegasus.get_region(Rect2i(0, y + 128, 1536, 128))
+			var original := strip.get_data()
+			check(original != mount.get_data(), "天马骑士应可见")
+			# 侧向上拍首帧的近翼穿过骑手肩部，不能只遮腿。
+			if gait == 3 and facing in [2, 6]:
+				check(mask.get_pixel(64, 50).a > 0 and strip.get_pixel(64, 50) == mount.get_pixel(64, 50), "近翼上拍应遮住骑手肩部")
+			strip.blit_rect_mask(mount, mask, Rect2i(0, 0, 1536, 128), Vector2i.ZERO)
+			check(original == strip.get_data(), "天马前景被骑士覆盖")
 	for actor in actors:
 		check(Riding.selected({characterId = actor, mountId = "wyvern"}) == "wyvern", actor)
 		var registered: String = FreeCharacterSheet.character_entry(actor).name_cn
@@ -76,13 +90,13 @@ func _run() -> void:
 	var saved := []
 	dialog.open([hero], hero.id, hero.id, func(members): saved.append_array(members))
 	check(not dialog.mounts.disabled and dialog.mounts.selected == 1, "坐骑菜单初始值")
-	check(dialog.mounts.item_count == 11 and dialog.outfits.item_count == 19, "原版和全部定稿均可用")
+	check(dialog.mounts.item_count == 12 and dialog.outfits.item_count == 19, "原版和全部定稿均可用")
 	dialog._advance_ride()
 	check(dialog.preview.texture == Riding.frame("hero", 0, 1, 1), "坐骑动态预览")
 	dialog._dismount.pressed.emit()
 	check(dialog.mounts.selected == 0 and dialog._ride_timer.is_stopped() and not dialog.members[0].has("mountId"), "卸下坐骑")
 	dialog._previous_mount.pressed.emit()
-	check(dialog.mounts.selected == 10, "徒步向前切到末尾坐骑")
+	check(dialog.mounts.selected == dialog.mounts.item_count - 1, "徒步向前切到末尾坐骑")
 	dialog._next_mount.pressed.emit()
 	check(dialog.mounts.selected == 1, "坐骑循环切换")
 	for id in Riding.MOUNTS.slice(3):

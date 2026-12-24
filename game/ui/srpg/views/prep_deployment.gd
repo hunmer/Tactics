@@ -1,0 +1,159 @@
+extends HBoxContainer
+
+signal confirmed(plan: Array)
+
+const Ui := preload("res://ui/srpg/srpg_ui.gd")
+const IsoProjection := preload("res://scripts/iso/iso_projection_3d.gd")
+const Visuals := preload("res://scripts/assets/user_asset_visual_adapter.gd")
+const Stream := preload("res://scripts/iso/battlefield_stream.gd")
+const Models := preload("res://scripts/iso/building_models.gd")
+const NONE := Vector2i(-1, -1)
+
+@onready var tiles: Control = $Map/Tiles
+@onready var column: VBoxContainer = $Sidebar/Column
+var board: IsoBoard
+var terrain: BattlefieldRenderer
+var plan: Array = []
+var options: Dictionary
+var units := {}
+var markers: Array[Control] = []
+var selected := NONE
+var cells := {}
+
+
+func setup(preview: Dictionary, members: Array) -> void:
+	var chapter: Dictionary = preview.chapter
+	options = preview.options
+	for unit: Dictionary in members:
+		units[unit.id] = unit
+	for unit: Dictionary in chapter.playerUnits:
+		plan.append({"id": str(unit.id), "position": unit.position})
+		var model: Dictionary = units.get(str(unit.id), {})
+		if model.is_empty():
+			model = {"character_id": FreeCharacterSheet.character_for_unit(unit)}
+		var marker := Ui.unit_preview(model, Vector2(52, 52))
+		marker.name = "PrepDeployPreview_" + str(unit.id)
+		marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		markers.append(marker)
+		tiles.add_child(marker)
+	for allowed: Array in options.cells.values():
+		for cell: Vector2i in allowed:
+			cells[cell] = true
+	board = IsoBoard.new()
+	terrain = BattlefieldRenderer.new()
+	$Map/World.add_child(board)
+	board.add_child(terrain)
+	var focus: Vector2i = plan[0].position if not plan.is_empty() else Vector2i.ZERO
+	board.camera.focus_position = IsoProjection.grid_to_world(focus)
+	var root := str(chapter.get("studio_asset_root", ""))
+	var adapter := Visuals.new() if root.is_empty() else Visuals.new(root, chapter.get("studio_blob_root", ""))
+	var assets: Dictionary = chapter.get("user_assets", {})
+	terrain.set_custom_props(chapter.get("props", []))
+	terrain.set_building_models(Models.discover(chapter))
+	if chapter.width * chapter.height >= Stream.MIN_AREA:
+		terrain.stream = Stream.new(chapter, adapter, board.camera)
+	else:
+		terrain.set_custom_assets(adapter.visual_for_entries(chapter.get("props", []), chapter.get("tile_overrides", {}), assets, not root.is_empty()))
+		terrain.set_building_visuals(adapter.visual_for_buildings(chapter.get("buildings", []), assets, not root.is_empty()), false)
+	terrain.set_block_layout(chapter.get("block_layout", {}))
+	terrain.setup(GridSystem.new(chapter.width, chapter.height, chapter.map))
+	board.camera.focus_position = IsoProjection.grid_to_world(focus, terrain.unit_level(focus.x, focus.y))
+	board.zoom_by(0.55, Vector2.INF, tiles.size)
+	tiles.draw.connect(_draw_tiles)
+	tiles.gui_input.connect(_map_input)
+	column.get_node("Cancel").pressed.connect(queue_free)
+	column.get_node("Confirm").pressed.connect(func():
+		confirmed.emit(plan)
+		queue_free()
+	)
+	column.get_node("Cancel").grab_focus()
+	_refresh()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu_back"):
+		get_viewport().set_input_as_handled()
+		queue_free()
+
+
+func _process(_delta: float) -> void:
+	tiles.queue_redraw()
+	for i in plan.size():
+		var cell: Vector2i = plan[i].position
+		var marker := markers[i]
+		marker.scale = Vector2.ONE * minf(1.0, board.camera.zoom / 2.5)
+		marker.position = terrain.top_center_for(cell.x, cell.y) - Vector2(26, 43) * marker.scale
+		marker.z_index = clampi(int(marker.position.y), 1, 4000)
+
+
+func _draw_tiles() -> void:
+	for cell: Vector2i in cells:
+		var poly := terrain.top_polygon_for(cell.x, cell.y)
+		var color := Color("ffcf60") if cell == selected else Color("56dfff")
+		tiles.draw_colored_polygon(poly, Color(color, 0.46))
+		poly.append(poly[0])
+		tiles.draw_polyline(poly, color, 2.0, true)
+
+
+func _map_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+		board.pan(event.relative.x, event.relative.y, event.position - event.relative)
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			board.zoom_by(0.85 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.18, event.position, tiles.size)
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			for cell: Vector2i in cells:
+				if Geometry2D.is_point_in_polygon(event.position, terrain.top_polygon_for(cell.x, cell.y)):
+					selected = cell
+					_refresh()
+					return
+
+
+func _can_place(id: String, source: int, target: int) -> bool:
+	if selected not in options.cells[id] or (source >= 0 and source == target):
+		return false
+	if source < 0:
+		return target >= options.required
+	if target < 0:
+		return true
+	return plan[source].position in options.cells.get(plan[target].id, [])
+
+
+func _refresh() -> void:
+	var target := plan.find_custom(func(row): return row.position == selected)
+	if selected != NONE:
+		column.get_node("Selected").text = "位置 (%d, %d) · %s" % [selected.x, selected.y,
+			units[plan[target].id].name if target >= 0 else "空位"]
+	var roster := column.get_node("Scroll/Roster")
+	for child in roster.get_children():
+		roster.remove_child(child)
+		child.queue_free()
+	for id: String in units:
+		var source := plan.find_custom(func(row): return row.id == id)
+		var action := "替补" if source < 0 else ("必出" if source < options.required else "出征")
+		var enabled := _can_place(id, source, target)
+		if enabled:
+			action = "替换" if source < 0 else ("换位" if target >= 0 else "移动")
+		var button := Ui.button("%s    %s" % [units[id].name, action])
+		button.disabled = not enabled
+		button.pressed.connect(_place.bind(id, source, target))
+		roster.add_child(button)
+
+
+func _place(id: String, source: int, target: int) -> void:
+	if not _can_place(id, source, target):
+		return
+	if source < 0:
+		plan[target].id = id
+		var marker := Ui.unit_preview(units[id], Vector2(52, 52))
+		marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		markers[target].queue_free()
+		markers[target] = marker
+		tiles.add_child(marker)
+	else:
+		if target >= 0:
+			plan[target].position = plan[source].position
+		plan[source].position = selected
+	selected = NONE
+	column.get_node("Selected").text = "已放置 · " + str(units[id].name)
+	_refresh()

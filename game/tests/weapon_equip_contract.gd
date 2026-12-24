@@ -50,10 +50,17 @@ func _run() -> void:
 			var facing := Vector3.BACK.rotated(Vector3.UP, board.camera.rotation.y + direction * PI / 4.0)
 			map_sprite.set_pose(&"idle", facing)
 			_check(map_weapon.visible and map_weapon.texture.get_image().get_used_rect().has_area(), "%s 地图朝向 %d" % [prof.id, direction])
+			var held_texture := map_weapon.texture
+			map_sprite.set_pose(&"run", facing)
+			map_sprite._process(0.1)
+			_check(map_weapon.visible and map_weapon.texture != held_texture and map_weapon.texture.get_image().get_used_rect().has_area()
+				and map_weapon.flip_h == map_sprite.portrait.flip_h, "%s 移动背武器 %d" % [prof.id, direction])
+			map_sprite.set_pose(&"idle", facing)
+			_check(map_weapon.texture == held_texture, "%s 停步恢复持武器 %d" % [prof.id, direction])
 		for pose in [&"idle", &"run", &"hurt", &"attack", &"idle"]:
 			map_sprite.set_pose(pose)
 			map_sprite._process(0.0)
-			_check(map_sprite._held == map_weapon and map_weapon.visible == (pose in [&"idle", &"attack"]), "%s map %s" % [prof.id, pose])
+			_check(map_sprite._held == map_weapon and map_weapon.visible == (pose in [&"idle", &"run", &"attack"]), "%s map %s" % [prof.id, pose])
 		var sprite := UnitSprite3D.new()
 		root.add_child(sprite)
 		var id := Visual.weapon_id(unit)

@@ -179,8 +179,15 @@ func _refresh_map_weapon() -> void:
 
 func _sync_held_weapon() -> void:
 	var face_left := _stage_camera != null and _pose == CharacterSheet.POSE_IDLE and portrait.flip_h
-	if _board != null and (_pose == CharacterSheet.POSE_RUN or not _switch_mount.is_empty()):
+	if _board != null and not _switch_mount.is_empty():
 		_held.sync(portrait, &"hidden", 0)
+	elif _board != null and _pose == CharacterSheet.POSE_RUN:
+		var camera := _active_camera()
+		var delta := _map_direction(camera, _facing_world) if _last_map_perspective else CharacterSheet.facing_screen_delta(camera, global_position, _facing_world)
+		# 武器与身体共用镜像，挂点按未翻转的源帧计算。
+		if portrait.flip_h:
+			delta.x = -delta.x
+		_held.sync(portrait, _pose, 0, _mount, "back", Riding.direction(delta))
 	elif _pose == CharacterSheet.POSE_IDLE and _ride_gait >= 0:
 		_held.sync(portrait, _pose, 0, _mount, "ride", _ride_direction)
 	elif (_pose == CharacterSheet.POSE_IDLE and _animator != null
@@ -817,7 +824,7 @@ func set_facing_world(facing_dir: Vector3) -> void:
 		return
 	_facing_world = flat.normalized()
 	_refresh_pose_texture()
-	if _held != null and _pose == CharacterSheet.POSE_IDLE:
+	if _held != null and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN]:
 		_sync_held_weapon()
 
 ## 透视地图移动与待机使用同一朝向，其余姿态优先使用双斜向动画。

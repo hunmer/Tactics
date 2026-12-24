@@ -278,30 +278,6 @@ layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 
-[node name="deploy" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SrpgTab"
-theme_override_constants/icon_max_width = 18
-text = "编队配置"
-icon = ExtResource("flags")
-script = ExtResource("6_rwtgy")
-skin = &"SrpgTab"
-
-[node name="Underline" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs/deploy"]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.22
-anchor_right = 0.78
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -5.0
-offset_bottom = -3.0
-mouse_filter = 2
-color = Color(0.788235, 0.635294, 0.152941, 1)
-
 [node name="units" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -459,6 +435,12 @@ theme_type_variation = &"SrpgCaption"
 text = "选择队员，调整编队与装备"
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="PrepDeployButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "编队配置"
+hotkey = "D"
 
 [node name="PrepLaunchButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
 unique_name_in_owner = true

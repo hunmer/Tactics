@@ -119,6 +119,8 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 	var region := (actor.texture as AtlasTexture).region if actor.texture is AtlasTexture else Rect2()
 	var use_far_hand := face_left and float(equipment.track.bakedFrames[0].x) < 32.0
 	var key := "%s:%s:%s:%d:%s:%d" % [pose, idle, use_far_hand, frame if attacking or not idle.is_empty() else 0, region.position, actor.texture.get_instance_id()]
+	if idle == "back":
+		key += ":%d" % direction
 	if key == _last_key:
 		return
 	_last_key = key
@@ -136,7 +138,10 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 			grip = _mounted_grip(frame, mount)
 		elif idle == "ride":
 			grip = _rider_idle_grip(mount, direction, int(region.position.x / 128))
-		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame, attacking, grip, idle, use_far_hand))
+		if idle == "back":
+			_cache[key] = ImageTexture.create_from_image(_back_layer(equipment, body, direction, not mount.is_empty()))
+		else:
+			_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame, attacking, grip, idle, use_far_hand))
 	texture = _cache[key]
 
 
@@ -165,6 +170,9 @@ const IDLE_SWAY := [0, -1, -1, 0, 1, 0]
 # 坐骑图集八向、每向十二帧。左侧三向已镜像到右侧坐标。
 static func _rider_idle_grip(mount: String, direction: int, frame: int) -> Vector2:
 	var side := mini(direction, 8 - direction)
+	if mount == "pegasus":
+		var seat: Vector2 = [Vector2(23, 30), Vector2(34, 30), Vector2(37, 30), Vector2(38, 28), Vector2(24, 29)][side]
+		return seat + Vector2(0, preload("res://scripts/characters/riding_frames.gd").PEGASUS_BOB[frame])
 	if mount.begins_with("horse"):
 		return [Vector2(25, 32), Vector2(34, 31), Vector2(38, 32), Vector2(38, 29), Vector2(25, 30)][side]
 	var grip: Vector2 = [Vector2(25, 36), Vector2(34, 31), Vector2(39, 33), Vector2(39, 30), Vector2(25, 31)][side]
@@ -238,10 +246,30 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 		axes.x = -axes.x
 	if absf(factor) < 0.01:
 		return layer
-	var transform := Transform2D(deg_to_rad(angle), axes, 0, pos).affine_inverse()
+	var transform := Transform2D(deg_to_rad(angle), axes, 0, pos)
+	return _draw_weapon(layer, data, body, transform, behind, mask, not tracked and (not attacking or grip != Vector2.ZERO))
+
+
+# 方向 0 朝镜头，4 背向镜头。以武器中心贴背，避免长枪与短剑因握点不同而悬空。
+static func _back_layer(data: Dictionary, body: Image, direction: int, riding: bool) -> Image:
+	var side := mini(direction, 8 - direction)
+	var sign_x := -1.0 if direction > 4 else 1.0
+	var y := 28.0 if riding else 43.0
+	var center := Vector2(32.0 - sign_x * [4, 6, 8, 5, 0][side], y)
+	var angle: float = -sign_x * [52, 40, 22, 32, 48][side]
+	var scale_factor := 0.76 if riding else 1.0
+	var transform := Transform2D(deg_to_rad(angle), Vector2.ONE * scale_factor, 0, center)
+	transform.origin += transform.basis_xform(Vector2(data.pivot) - Vector2(data.image.get_size()) * 0.5)
+	var layer := Image.create(128, 128, false, Image.FORMAT_RGBA8)
+	return _draw_weapon(layer, data, body, transform, side <= 2, {}, false)
+
+
+static func _draw_weapon(layer: Image, data: Dictionary, body: Image, placement: Transform2D, behind: bool, mask: Dictionary, cover_grip: bool) -> Image:
+	const PAD := 32
+	var transform := placement.affine_inverse()
 	var source: Image = data.image
 	var bounds := Rect2i(Vector2i.ZERO, source.get_size())
-	var area := (transform.affine_inverse() * Rect2(-Vector2(data.pivot), source.get_size())).abs().grow(1)
+	var area := (placement * Rect2(-Vector2(data.pivot), source.get_size())).abs().grow(1)
 	var body_bounds := Rect2i(Vector2i.ZERO, body.get_size())
 	for y in range(maxi(-PAD, floori(area.position.y)), mini(64 + PAD, ceili(area.end.y))):
 		for x in range(maxi(-PAD, floori(area.position.x)), mini(64 + PAD, ceili(area.end.x))):
@@ -249,7 +277,7 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 			var local := Vector2i((transform * Vector2(x + 0.5, y + 0.5) + Vector2(data.pivot)).floor())
 			if not bounds.has_point(local):
 				continue
-			var covered := mask.has(pixel) if tracked or (attacking and grip == Vector2.ZERO) else pos.distance_squared_to(Vector2(pixel)) <= 4.0
+			var covered := placement.origin.distance_squared_to(Vector2(pixel)) <= 4.0 if cover_grip else mask.has(pixel)
 			if (behind or covered) and body_bounds.has_point(pixel) and body.get_pixel(x, y).a > 0.5:
 				continue
 			layer.set_pixel(x + PAD, y + PAD, source.get_pixelv(local))
@@ -258,7 +286,7 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 
 static func _mounted_grip(frame: int, mount: String) -> Vector2:
 	var rise := clampf(minf(frame - 2, 12 - frame) / 3.0, 0.0, 1.0)
-	return Vector2(36, 34).lerp(Vector2(31, 31), rise) if mount.begins_with("horse") else Vector2(39, 34).lerp(Vector2(36, 31), rise)
+	return Vector2(36, 34).lerp(Vector2(31, 31), rise) if mount.begins_with("horse") or mount == "pegasus" else Vector2(39, 34).lerp(Vector2(36, 31), rise)
 
 
 func _play_sound(sound: String, volume: float) -> void:

@@ -569,11 +569,12 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var skills := _assert_inside(view, "ForecastSkills_attacker", forecast.get_global_rect() if forecast != null else bounds, label)
 			var skill := _assert_inside(view, "ForecastSkill_attacker_flame", _scroll_rect(skills), label) as PixelButton
 			if skill != null:
+				_check(skill.text.is_empty() and skill.icon != null, "战技使用图标")
 				_check(skill.get_node("../SkillCost").text == "MP 3", "战技预览显示魔力消耗")
 				_check(skill.disabled, "Preview skill slot must not fake selection")
 				_check(skill.tooltip_text.contains("左侧战技菜单"), "Preview skill slot missing navigation hint")
 			var cooling := view.find_child("ForecastSkill_attacker_crystal", true, false) as PixelButton
-			_check(cooling != null and cooling.disabled and cooling.tooltip_text == "冷却 1 回合", "Cooldown skill state/hint mismatch: " + label)
+			_check(cooling != null and cooling.disabled and cooling.tooltip_text.contains("冷却 1 回合"), "Cooldown skill state/hint mismatch: " + label)
 			if cooling:
 				_check(cooling.get_node("../SkillCost").text == "MP 6\n冷却 1", "冷却和消耗同时可见")
 			var defender_skills := _assert_inside(view, "ForecastSkills_defender", forecast.get_global_rect() if forecast != null else bounds, label)

@@ -28,6 +28,7 @@ var _tabs: HFlowContainer
 var _tab_content: PixelVBox
 var _faces: Dictionary = {}
 var _back: SrpgButton
+var _deploy: SrpgButton
 var _launch: SrpgButton
 var _item_detail: PanelContainer
 var _content_transition: Tween
@@ -44,6 +45,8 @@ func _init() -> void:
 	add_child(layout)
 	_chapter = layout.get_node("%Chapter")
 	_back = layout.get_node("%Back")
+	_deploy = layout.get_node("%PrepDeployButton")
+	_deploy.pressed.connect(func(): emit_action("prep.deploy"))
 	_launch = layout.get_node("%PrepLaunchButton")
 	_deployment = layout.get_node("%Deployment")
 	_roster = layout.get_node("%Roster")
@@ -111,6 +114,8 @@ func _rebuild() -> void:
 	_back.text = "返回营地" if model.get("town", false) else "返回沙盘"
 	_launch.visible = not model.get("town", false)
 	_launch.disabled = not bool(model.get("can_launch", false))
+	_deploy.visible = _launch.visible
+	_deploy.disabled = _launch.disabled
 	_rebuild_roster()
 	_rebuild_tabs()
 	_deployment.text = "出征 %d / %d" % [model.get("deployed_count", 0), model.get("deployment_limit", 0)]
@@ -240,8 +245,6 @@ func _rebuild_tabs() -> void:
 		"inventory":
 			_rebuild_inventory(unit)
 			_add_equipment_section(unit)
-		"deploy":
-			_rebuild_deploy()
 		"wardrobe":
 			_rebuild_wardrobe(unit)
 		"promotions":
@@ -370,45 +373,6 @@ func _entry_icon(entry: Dictionary, fallback_file: String, extent: int) -> Textu
 		art.self_modulate = Color.WHITE
 		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	return art
-
-
-func _rebuild_deploy() -> void:
-	var grid := Ui.grid(3)
-	var position_index := 0
-	_tab_content.add_child(grid)
-	for value: Variant in model.get("units", []):
-		if not value is Dictionary or not bool(value.get("deployed", false)):
-			continue
-		var unit: Dictionary = value
-		var unit_id := str(unit.get("id", ""))
-		var selected := unit_id == str(model.get("selected_unit_id", ""))
-		var skin := ComponentThemeScript.SRPG_ROSTER_SELECTED if selected else ComponentThemeScript.SRPG_ROSTER_ROW
-		position_index += 1
-		var card := Ui.button("", "", skin)
-		card.custom_minimum_size.y = 110
-		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.pressed.connect(_select_unit.bind(unit_id))
-		grid.add_child(card)
-		var body := Ui.vbox(4)
-		body.alignment = BoxContainer.ALIGNMENT_CENTER
-		body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_child(Ui.full_rect(body))
-		var slot := Ui.label("出击位 %02d" % position_index, ComponentThemeScript.SRPG_GOLD)
-		slot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		body.add_child(slot)
-		var portrait := Ui.unit_preview(unit, Vector2(40, 40))
-		portrait.name = "PrepDeployPreview_%s" % unit_id
-		portrait.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		body.add_child(portrait)
-		var unit_name := Ui.label(str(unit.get("name", "未命名")), ComponentThemeScript.SRPG_TEXT)
-		unit_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		unit_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		body.add_child(unit_name)
-	if position_index == 0:
-		_tab_content.add_child(Ui.placeholder("暂无出击单位"))
-	var notice := str(model.get("deployment_notice", ""))
-	if not notice.is_empty():
-		_tab_content.add_child(Ui.label(notice, ComponentThemeScript.SRPG_CAPTION, true))
 
 
 func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary) -> void:

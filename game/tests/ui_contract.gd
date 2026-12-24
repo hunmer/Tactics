@@ -50,7 +50,7 @@ func _check_source(path: String, must_have: Array, must_not_have: Array) -> void
 # 固定布局单独打开时必须可实例化，关键节点在入树及注入数据前就存在。
 func _check_layouts() -> void:
 	var required := {
-		"title": "%StartButton", "prep": "%PrepLaunchButton", "dialogue": "%DialogueAdvance",
+		"title": "%StartButton", "prep": "%PrepLaunchButton", "prep_deployment": "Sidebar/Column/Confirm", "dialogue": "%DialogueAdvance",
 		"prep_equipment": "%PrepPickerClose", "prep_promotion": "%PromotionBranches",
 		"immersive_hud": "%SkillName", "studio": "%InstallProgress",
 		"battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",

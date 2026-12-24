@@ -108,9 +108,9 @@ margin_bottom_v = 16
 [node name="HBoxContainer" type="HBoxContainer" parent="ForecastContent"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 12
 script = ExtResource("6_uccsf")
-gap = 24
+gap = 12
 
 [node name="LeftWing" type="VBoxContainer" parent="ForecastContent/HBoxContainer"]
 unique_name_in_owner = true
@@ -130,7 +130,43 @@ theme_override_constants/separation = 4
 script = ExtResource("7_rpw1e")
 gap = 4
 
-[node name="ForecastSkillName" type="Label" parent="ForecastContent/HBoxContainer/Center"]
+[node name="ForecastHeader" type="HBoxContainer" parent="ForecastContent/HBoxContainer/Center"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="attacker" type="HBoxContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ForecastSkills_attacker" type="ScrollContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/attacker"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="Icons_attacker" type="HFlowContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/attacker/ForecastSkills_attacker"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="Weapon_attacker" type="Button" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/attacker"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 0
+disabled = true
+flat = true
+icon_alignment = 1
+expand_icon = true
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+
+[node name="Titles" type="VBoxContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ForecastSkillName" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/Titles"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
@@ -138,13 +174,41 @@ text = "技能  俯冲突击"
 horizontal_alignment = 1
 mouse_filter = 2
 
-[node name="ForecastWeapon" type="Label" parent="ForecastContent/HBoxContainer/Center"]
+[node name="ForecastWeapon" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/Titles"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgForecastHp"
 text = "武器  铁枪"
 horizontal_alignment = 1
 mouse_filter = 2
+
+[node name="defender" type="HBoxContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Weapon_defender" type="Button" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/defender"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 0
+disabled = true
+flat = true
+icon_alignment = 1
+expand_icon = true
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+
+[node name="ForecastSkills_defender" type="ScrollContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/defender"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="Icons_defender" type="HFlowContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/defender/ForecastSkills_defender"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 0
 
 [node name="ForecastStats" type="GridContainer" parent="ForecastContent/HBoxContainer/Center"]
 unique_name_in_owner = true
@@ -203,7 +267,7 @@ mouse_filter = 2
 [node name="ForecastGauges" type="HBoxContainer" parent="ForecastContent/HBoxContainer/Center"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 10
 
 [node name="ForecastHpLeft" type="Control" parent="ForecastContent/HBoxContainer/Center/ForecastGauges"]
 unique_name_in_owner = true

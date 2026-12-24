@@ -40,7 +40,6 @@ const TERRAIN_LABELS := {
 
 ## 占位系统统一提示（UI 原样显示；不触发任何消费）。
 const NOTICE_SKILLTREE := "此处展示已学技能。转职请前往战前整备，查看武器熟练度要求。"
-const NOTICE_DEPLOY := "剧情角色优先出场，其余队员按队伍顺序自动补位。"
 const NOTICE_UIKIT := "素材与立绘来自 srpg-ui-prototype 原型目录；设置为游戏真实设置。"
 
 ## 可由设置屏修改的真实 Settings 键 → {label, kind, options?}。
@@ -455,18 +454,17 @@ static func prep_model(session: Node, chapter_id: String, selected_unit_id := ""
 		"selected_unit": selected,
 		"deployment_limit": chapter.get("deployment_limit", units.size()),
 		"deployed_count": chapter.get("player_count", units.size()),
-		"active_tab": active_tab if active_tab != "" else "units",
-		"tabs": ["deploy", "units", "inventory", "wardrobe", "promotions"],
+		"active_tab": active_tab if active_tab not in ["", "deploy"] else "units",
+		"tabs": ["units", "inventory", "wardrobe", "promotions"],
 		"wardrobe_roster": roster if active_tab == "wardrobe" else [],
 		"inventory": inventory,
 		"selected_entry_id": String(selected_entry.get("id", "")),
 		"selected_entry": selected_entry,
 		"promotions": selected.get("promotions", []),
-		"deployment_notice": NOTICE_DEPLOY,
 		"funds": CampaignFormatScript.as_int(profile.get("gold", 0), 0),
 		"profile_name": CampaignFormatScript.profile_name(profile) if not profile.is_empty() else "",
 		"has_profile": not profile.is_empty(),
-		"placeholder_notice": NOTICE_DEPLOY,
+		"placeholder_notice": "",
 		"can_launch": not chapter.is_empty() and bool(chapter.get("unlocked", false)),
 	}
 

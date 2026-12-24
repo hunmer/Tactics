@@ -1284,7 +1284,7 @@ func _templates_cover(templates: Array, item_id: StringName) -> bool:
 ## 落盘出征前快照 + attempt 标记（失败则回滚并取消出征）。返回 {ok, chapter,
 ## token, level_id, deployed_count, extra_ids, sit_out_ids(恒空), difficulty
 ## (档案难度档，出征注入战斗)}。chapter 为深拷贝，可直传战斗。
-func prepare_battle(level_id: String) -> Dictionary:
+func prepare_battle(level_id: String, plan: Array = []) -> Dictionary:
 	if _state.is_empty():
 		return {"ok": false, "error": "尚未加载冒险档案"}
 	if not _attempt.is_empty():
@@ -1306,7 +1306,7 @@ func prepare_battle(level_id: String) -> Dictionary:
 		"inventory": _state.inventory.duplicate(true),
 		"completed": _state.completed_levels.duplicate(true),
 	}
-	var deployment: Dictionary = Roster.deploy(probe.chapter, _state.roster, _state.inventory, _state.carry_templates, str(_state.get("difficulty_preset", "")))
+	var deployment: Dictionary = Roster.deploy(probe.chapter, _state.roster, _state.inventory, _state.carry_templates, str(_state.get("difficulty_preset", "")), plan)
 	if not deployment.get("ok", false):
 		_state["inventory"] = snapshot.inventory
 		return {"ok": false, "error": "队伍部署失败：%s" % str(deployment.error)}
@@ -1320,6 +1320,7 @@ func prepare_battle(level_id: String) -> Dictionary:
 		"prepared_at": Time.get_unix_time_from_system(),
 		"snapshot": snapshot,
 		"initial_chapter": deployment.chapter.duplicate(true),
+		"plan": plan.duplicate(true),
 		"loot_seed": randi(),
 	}
 	# 出征前快照必须落盘成功：失败则回滚出征扣减与挂起态，阻止进入战斗
@@ -1394,7 +1395,7 @@ func restart_interrupted_battle() -> Dictionary:
 		"completed_levels": snapshot.completed.duplicate(true),
 	}, true)
 	_attempt = {}
-	var prepared: Dictionary = prepare_battle(str(previous_attempt.level_id))
+	var prepared: Dictionary = prepare_battle(str(previous_attempt.level_id), previous_attempt.get("plan", []))
 	if not bool(prepared.get("ok", false)):
 		_state = previous_state
 		_attempt = previous_attempt

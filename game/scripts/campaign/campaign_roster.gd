@@ -176,7 +176,7 @@ static func deployment_order(chapter: Dictionary, roster: Array) -> Array[int]:
 	return order
 
 
-static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templates: Array, preset := "") -> Dictionary:
+static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templates: Array, preset := "", plan: Array = [], preview := false) -> Dictionary:
 	var selected := Loader.select_formation(chapter, preset)
 	if not selected.ok:
 		return selected
@@ -207,10 +207,7 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 	if anchors.is_empty():
 		anchors = [{"position": Vector2i(1, height >> 1)}]
 	var order := deployment_order(chapter, roster)
-	var sit_out: Array = []
-	for i in roster.size():
-		if i not in order:
-			sit_out.append(str(roster[i].id))
+	var blocked := occupied.duplicate() if preview or not plan.is_empty() else {}
 	for i in order.size():
 		var index := order[i]
 		var unit: Dictionary = (roster[index] if index >= 0 else slots[i]).duplicate(true)
@@ -236,6 +233,43 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 			occupied["%d,%d" % [cell.x, cell.y]] = true
 			extra_ids.append(String(unit.get("id", "")))
 		deployed.append(unit)
+	if preview or not plan.is_empty():
+		var options := _placement_options(chapter, roster, deployed, order, blocked)
+		if not plan.is_empty():
+			if plan.size() != deployed.size():
+				return {"ok": false, "error": "出征人数已变化，请重新编队"}
+			var used := {}
+			var taken := {}
+			extra_ids.clear()
+			for i in order.size():
+				var row: Dictionary = plan[i]
+				var id := str(row.id)
+				var cell: Vector2i = row.position
+				if order[i] < 0:
+					if id != str(deployed[i].id) or cell != deployed[i].position:
+						return {"ok": false, "error": "剧情援军不能调整"}
+					continue
+				var index := roster.find_custom(func(u): return str(u.id) == id)
+				if index < 0 or used.has(id) or taken.has(cell) or cell not in options.cells.get(id, []) \
+						or (i < options.required and index != order[i]):
+					return {"ok": false, "error": "站位或队员已失效，请重新编队"}
+				used[id] = true
+				taken[cell] = true
+				if index != order[i]:
+					order[i] = index
+					deployed[i] = roster[index].duplicate(true)
+					_normalize_hub_unit(deployed[i])
+					deployed[i].items = []
+				deployed[i].position = cell
+				if i >= slots.size():
+					extra_ids.append(id)
+		if preview:
+			out_chapter.playerUnits = deployed
+			return {"ok": true, "chapter": out_chapter, "options": options}
+	var sit_out: Array = []
+	for i in roster.size():
+		if i not in order:
+			sit_out.append(str(roster[i].id))
 	# 补给发放
 	for i in deployed.size():
 		var index := order[i]
@@ -259,6 +293,29 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 		"extra_ids": extra_ids,
 		"sit_out_ids": sit_out,
 	}
+
+
+## 以关卡实际部署结果为中心，开放相邻四格。预览和出征使用同一份地形限制。
+static func _placement_options(chapter: Dictionary, roster: Array, deployed: Array, order: Array, blocked: Dictionary) -> Dictionary:
+	var area := {}
+	for i in deployed.size():
+		var pos: Vector2i = deployed[i].position
+		if order[i] < 0:
+			blocked[Buildings.cell_key(pos.x, pos.y)] = true
+			continue
+		for delta: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var cell := pos + delta
+			if Rect2i(0, 0, chapter.width, chapter.height).has_point(cell):
+				area[cell] = true
+	var cells := {}
+	for member: Dictionary in roster:
+		var allowed: Array[Vector2i] = []
+		for cell: Vector2i in area:
+			if not blocked.has(Buildings.cell_key(cell.x, cell.y)) and TerrainDataScript.cost(
+					chapter.map[cell.y][cell.x], StringName(member.get("moveType", "foot"))) < 99:
+				allowed.append(cell)
+		cells[str(member.id)] = allowed
+	return {"cells": cells, "required": chapter.playerUnits.size() if chapter.has("deploymentLimit") else 0}
 
 
 ## 为补位单位找空格：可行走（cost < 99）+ 非敌占 + 不与已部署重叠；

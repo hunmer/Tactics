@@ -39,7 +39,12 @@ func _init() -> void:
 	_left_wing = layout.get_node("%LeftWing")
 	_center = layout.get_node("%Center")
 	_right_wing = layout.get_node("%RightWing")
+	_center.get_node("%Weapon_attacker").pressed.connect(_change_weapon)
 	visible = false
+
+
+func _change_weapon() -> void:
+	action_requested.emit("battle.weapon", {"screen_id": "battle", "unit_id": str(model.attacker.get("id", ""))})
 
 
 func show_forecast(value: Dictionary) -> void:
@@ -102,35 +107,30 @@ func _rebuild_wing(box: PixelVBox, unit: Dictionary, attacker: bool, team_color:
 	if unit.has("mp") and unit.has("max_mp"):
 		class_text += " · MP %s/%s" % [unit.get("mp"), unit.get("max_mp")]
 	box.add_child(Ui.label(class_text, ComponentThemeScript.SRPG_CAPTION))
-	var weapon := Ui.button(str(unit.get("weapon", "武器未接入")), "icon_swords.png", ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-	weapon.disabled = not attacker or not bool(model.get("can_change_weapon", false))
-	weapon.tooltip_text = "武器数据由战斗系统提供" if weapon.disabled else "切换武器"
-	if not weapon.disabled:
-		weapon.pressed.connect(func() -> void:
-			action_requested.emit("battle.weapon", {"screen_id": "battle", "unit_id": str(unit.get("id", ""))})
-		)
-	box.add_child(weapon)
 	var terrain: Dictionary = unit.get("terrain", {}) if unit.get("terrain", {}) is Dictionary else {}
 	var terrain_text := str(unit.get("terrain", "地形未接入")) if not unit.get("terrain", {}) is Dictionary else str(terrain.get("name", "地形未接入"))
 	if not terrain.is_empty():
 		terrain_text += " · 防%s 避%s%%" % [str(terrain.get("def", "—")), str(terrain.get("avoid", "—"))]
 	box.add_child(Ui.label(terrain_text, ComponentThemeScript.SRPG_CAPTION, true))
-	_rebuild_skills(box, unit, attacker)
+	_update_icons(unit, attacker)
 
 
-func _rebuild_skills(box: PixelVBox, unit: Dictionary, attacker: bool) -> void:
+func _update_icons(unit: Dictionary, attacker: bool) -> void:
 	var side := "attacker" if attacker else "defender"
-	var scroll := Ui.scroll()
-	scroll.name = "ForecastSkills_%s" % side
-	scroll.custom_minimum_size.y = ComponentThemeScript.SRPG_FORECAST_SKILLS_HEIGHT
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(scroll)
-	var list := Ui.vbox(ComponentThemeScript.SPACE_XS)
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	var weapon := _center.get_node("%Weapon_" + side) as Button
+	weapon.icon = unit.get("weapon_icon")
+	if weapon.icon == null:
+		weapon.icon = Assets.ui_texture("icon_swords.png")
+	weapon.disabled = not attacker or not bool(model.get("can_change_weapon", false))
+	weapon.tooltip_text = str(unit.get("weapon", "武器未接入")) + ("" if weapon.disabled else " · 切换武器")
+	var list := _center.get_node("%Icons_" + side) as HFlowContainer
+	Ui.clear_children(list)
+	(list.get_parent() as ScrollContainer).scroll_vertical = 0
 	var skills: Array = unit.get("skills", [])
 	if skills.is_empty():
-		var empty := Ui.label(str(unit.get("skills_empty_text", "战技待接入")), ComponentThemeScript.SRPG_MUTED)
+		var empty := Ui.label("—", ComponentThemeScript.SRPG_MUTED)
+		empty.tooltip_text = str(unit.get("skills_empty_text", "暂无战技"))
+		empty.mouse_filter = Control.MOUSE_FILTER_PASS
 		empty.name = "ForecastSkillsEmpty_%s" % side
 		list.add_child(empty)
 		return
@@ -139,10 +139,15 @@ func _rebuild_skills(box: PixelVBox, unit: Dictionary, attacker: bool) -> void:
 			continue
 		var skill: Dictionary = value
 		var skill_id := str(skill.get("id", ""))
-		var icon: Variant = skill.get("icon_texture", skill.get("icon", ""))
-		var slot := Ui.button(str(skill.get("name", "未命名战技")), icon, ComponentThemeScript.SRPG_PLAQUE_SECONDARY)
-		slot.clip_text = true
-		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var icon: Variant = skill.get("icon_texture")
+		if icon == null:
+			icon = skill.get("icon", "icon_crystal.png")
+		var slot := Ui.button("", icon, ComponentThemeScript.SRPG_ICON_BUTTON)
+		slot.flat = true
+		slot.expand_icon = true
+		slot.icon_size = 40
+		slot.custom_minimum_size = Vector2(44, 44)
+		slot.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		slot.name = "ForecastSkill_%s_%s" % [side, skill_id]
 		var usable := bool(skill.get("usable", true))
 		var selectable := bool(skill.get("selectable", false))
@@ -155,13 +160,17 @@ func _rebuild_skills(box: PixelVBox, unit: Dictionary, attacker: bool) -> void:
 			slot.pressed.connect(func() -> void:
 				action_requested.emit("battle.select_skill", {"screen_id": "battle", "unit_id": str(unit.get("id", "")), "skill_id": skill_id})
 			)
-		var row := Ui.hbox(ComponentThemeScript.SPACE_XS)
+		slot.tooltip_text = str(skill.get("name", skill_id)) + "\n" + slot.tooltip_text
+		if usable:
+			slot.add_theme_color_override("icon_disabled_color", Color.WHITE)
+		var row := Ui.vbox(0)
 		list.add_child(row)
 		row.add_child(slot)
 		var cost := "MP %d" % int(skill.get("mp_cost", 0))
-		var detail := Ui.label(cost, ComponentThemeScript.SRPG_GOLD)
+		var detail := Ui.label(cost, ComponentThemeScript.SRPG_CAPTION)
 		detail.name = "SkillCost"
-		detail.custom_minimum_size.x = 80
+		detail.custom_minimum_size.x = 48
+		detail.clip_text = true
 		detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		if not usable:
 			var remaining := int(skill.get("cooldown_left", 0))

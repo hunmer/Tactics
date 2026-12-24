@@ -338,6 +338,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 	_expect(units.size() == roster.size() and not units.is_empty(), "整备名册应等于真实档案 roster（%d vs %d）" % [units.size(), roster.size()])
 	_expect(String(prep.get("selected_unit_id", "")) != "" and not (prep.get("selected_unit", {}) as Dictionary).is_empty(),
 		"整备应默认选中首位单位")
+	var confirmed_position := Vector2i(-1, -1)
 	var prep_view: Control = campaign._srpg.get_view("prep")
 	_expect(prep_view != null, "prep 视图缺失")
 	if prep_view != null and not units.is_empty():
@@ -345,12 +346,52 @@ func _test_campaign_to_battle(session: Node) -> void:
 		var roster_preview := prep_view.find_child("PrepRosterPreview_" + first_id, true, false)
 		_expect(roster_preview is TextureRect and roster_preview.texture != null and roster_preview.texture.get_width() == 128,
 			"名册应显示角色表情缩略图")
-		var deploy_preview := prep_view.find_child("PrepDeployPreview_" + first_id, true, false)
+		var deploy_button := prep_view.find_child("PrepDeployButton", true, false) as Button
+		_expect(deploy_button != null and not prep.tabs.has("deploy"), "编队应使用独立按钮")
+		deploy_button.pressed.emit()
+		await process_frame
+		var deployment_map: Control = campaign._modal_layer.get_child(-1)
+		var deploy_preview := deployment_map.find_child("PrepDeployPreview_" + first_id, true, false)
 		var deploy_sprite := deploy_preview.get_node_or_null("IdleSprite") as AnimatedSprite2D if deploy_preview != null else null
 		var expected := FreeCharacterSheet.front_idle_frames(StringName(units[0].get("character_id", "")))
 		_expect(deploy_sprite != null and deploy_sprite.sprite_frames == expected and deploy_sprite.is_playing()
-			and expected.get_animation_loop(&"idle"), "编队页保留正面待机动画")
-		prep_view._select_tab("units")
+			and expected.get_animation_loop(&"idle"), "编队地图保留正面待机动画")
+		var destination: Vector2i = deployment_map.plan[1].position
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = true
+		click.position = deployment_map.terrain.top_center_for(destination.x, destination.y)
+		deployment_map.tiles.gui_input.emit(click)
+		_expect(deployment_map.selected == destination, "选中高亮地块")
+		deployment_map.column.get_node("Scroll/Roster").get_child(0).pressed.emit()
+		deployment_map.column.get_node("Confirm").pressed.emit()
+		await process_frame
+		_expect(campaign._deployment_plan[0].position == destination, "确认后保留换位")
+		confirmed_position = destination
+		var invalid_plan: Array = campaign._deployment_plan.duplicate(true)
+		invalid_plan[0].position = invalid_plan[1].position
+		var invalid := CampaignRoster.deploy(CampaignConfig.load_level_source(CampaignConfig.get_level(LEVEL0).source).chapter,
+			roster, [], [], str(profile.get("difficulty_preset", "")), invalid_plan)
+		_expect(not invalid.ok, "出征拒绝重叠站位")
+		deploy_button.pressed.emit()
+		await process_frame
+		deployment_map = campaign._modal_layer.get_child(-1)
+		_expect(deployment_map.plan[0].position == destination, "再次打开地图沿用确认站位")
+		var empty := Vector2i(-1, -1)
+		for cell: Vector2i in deployment_map.options.cells[first_id]:
+			if not deployment_map.plan.any(func(row): return row.position == cell):
+				empty = cell
+				break
+		_expect(empty.x >= 0, "默认阵型旁应有可部署空格")
+		click.position = deployment_map.terrain.top_center_for(empty.x, empty.y)
+		deployment_map.tiles.gui_input.emit(click)
+		var move_button: Button = deployment_map.column.get_node("Scroll/Roster").get_child(0)
+		_expect(not move_button.disabled, "可移动至高亮空格")
+		move_button.pressed.emit()
+		_expect(deployment_map.plan[0].position == empty, "角色应移至选定空格")
+		deployment_map.column.get_node("Cancel").pressed.emit()
+		await process_frame
+		_expect(campaign._deployment_plan[0].position == destination, "取消保留上次确认结果")
 		var jobs := prep_view.find_child("JobList", true, false) as OptionButton
 		_expect(jobs != null and jobs.item_count == 5, "单位页提供五个转职方向")
 		if jobs != null:
@@ -624,6 +665,8 @@ func _test_campaign_to_battle(session: Node) -> void:
 	await battle.battle_ready
 	await process_frame
 	await process_frame
+
+	_expect(battle.chapter.playerUnits[0].position == confirmed_position, "真实战场应使用确认后的编队")
 
 	# ⑤ 战场全幅 HUD。
 	_expect(int(battle.get("_action_history").rewinds_remaining) == 3

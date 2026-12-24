@@ -30,7 +30,7 @@ func setup(board: Node, renderer: Node, grid: GridSystem, chapter: Dictionary, s
 
 func spawn(u: Dictionary, auto_mount := true) -> void:
 	if auto_mount and Riding.uses_default_horse(u) and u.get("mountId", "") == "":
-		u.mountId = "horse"
+		u.mountId = "pegasus" if u.get("classId") == &"pegasusKnight" else "horse"
 	var us := UnitSprite3D.new()
 	us.portrait_receives_battle_light = true
 	us.battle_sun = _sunlight.sun

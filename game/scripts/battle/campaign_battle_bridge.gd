@@ -56,12 +56,12 @@ static func resume_battle(tree: SceneTree) -> Dictionary:
 	return {"ok": true}
 
 
-static func enter_battle(tree: SceneTree, level_id: String, restart: bool = false) -> Dictionary:
+static func enter_battle(tree: SceneTree, level_id: String, restart: bool = false, plan: Array = []) -> Dictionary:
 	var session: Node = tree.root.get_node_or_null("CampaignSession")
 	var args: Node = tree.root.get_node_or_null("SceneArgs")
 	if session == null or args == null:
 		return {"ok": false, "error": "冒险服务尚未就绪。"}
-	var prepared: Dictionary = session.restart_interrupted_battle() if restart else session.prepare_battle(level_id)
+	var prepared: Dictionary = session.restart_interrupted_battle() if restart else session.prepare_battle(level_id, plan)
 	if not bool(prepared.get("ok", false)):
 		return prepared
 	level_id = str(prepared["level_id"])
