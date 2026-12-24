@@ -94,7 +94,7 @@ func setup(data: Dictionary, actor: Sprite3D) -> void:
 	actor.add_child(self)
 
 
-func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := "") -> void:
+func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := "", direction := 0) -> void:
 	if pose != &"attack":
 		_last_frame = -1
 		if _fx != null:
@@ -110,7 +110,9 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 	var attacking := pose == &"attack"
 	# Weapon tracks face right. Mounted art is left-facing and uses the saddle grip.
 	var mounted := attacking and not mount.is_empty()
-	if mounted:
+	# 侧身待机原图朝左，背向时左右手互换；遮罩与武器一同镜像。
+	var mirror := mounted or idle in ["idle_sw", "idle_back"] or (idle == "ride" and direction > 4)
+	if mirror:
 		flip_h = not actor.flip_h
 	if attacking and not equipment.cue.is_empty():
 		_sync_cue(frame, mount if mounted else "")
@@ -127,9 +129,12 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 			visible = false
 			return
 		var grip := Vector2.ZERO
-		if mounted:
+		if mirror:
 			body.flip_x()
+		if mounted:
 			grip = _mounted_grip(frame, mount)
+		elif idle == "ride":
+			grip = _rider_idle_grip(mount, direction, int(region.position.x / 128))
 		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame, attacking, grip, idle))
 	texture = _cache[key]
 
@@ -154,6 +159,19 @@ const IDLE_HANDS := {
 	"hero_brother": Vector4i(26, 49, 40, 48),
 }
 const IDLE_SWAY := [0, -1, -1, 0, 1, 0]
+
+
+# 坐骑图集八向、每向十二帧。左侧三向已镜像到右侧坐标。
+static func _rider_idle_grip(mount: String, direction: int, frame: int) -> Vector2:
+	var side := mini(direction, 8 - direction)
+	if mount.begins_with("horse"):
+		return [Vector2(25, 32), Vector2(34, 31), Vector2(38, 32), Vector2(38, 29), Vector2(25, 30)][side]
+	var grip: Vector2 = [Vector2(25, 36), Vector2(34, 31), Vector2(39, 33), Vector2(39, 30), Vector2(25, 31)][side]
+	if side == 1 and frame == 5:
+		grip.y -= 1
+	elif side >= 3:
+		grip.y += [0, 0, -1, -1, -1, -1, 0, 1, 1, 1, 1, 1][frame]
+	return grip
 
 
 static func idle_grip(look: String, back: bool, far: bool, frame: int) -> Vector2:
@@ -184,9 +202,20 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 	var tracked := not idle.is_empty()
 	if tracked:
 		var far := pos.x >= 32
-		pos = idle_grip(data.look, idle == "idle_ne", far, frame)
-		angle += IDLE_SWAY[frame % IDLE_SWAY.size()] * 3.0
-		behind = behind or (idle == "idle_ne" and not far)
+		var sway: int = IDLE_SWAY[frame % IDLE_SWAY.size()]
+		match idle:
+			"ride":
+				pos = grip
+				factor *= 0.70
+			"idle_front", "idle_back":
+				pos = Vector2(41 if far else 23, 49 + sway)
+				behind = behind or idle == "idle_back"
+			"idle_sw":
+				pos = Vector2(39 if far else 25, 50 + sway)
+			_:
+				pos = idle_grip(data.look, idle == "idle_ne", far, frame)
+				behind = behind or (idle == "idle_ne" and not far)
+		angle += sway * 3.0
 	elif grip != Vector2.ZERO:
 		pos = grip
 		factor *= 0.70

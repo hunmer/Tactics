@@ -60,6 +60,9 @@ var _animator: FreeCharacterAnimator
 var _studio_frame: Dictionary = {}
 const WeaponVisual = preload("res://scripts/iso/weapon_visual.gd")
 var weapon_chapter: Dictionary = {}
+var show_idle_weapon := true
+var _weapon_key := ""
+var _idle_action := "idle_front"
 var _held: WeaponVisual
 var _attack_frame := 0
 var _native_pixel_size := 0.0
@@ -155,14 +158,36 @@ func setup_stage(p_unit: Dictionary, p_camera: Camera3D, visual_facing := Vector
 				_sync_held_weapon()
 
 
+func _refresh_map_weapon() -> void:
+	if _board == null or not show_idle_weapon or portrait == null or portrait.texture == null:
+		return
+	if portrait.texture.get_size() != Vector2(64, 64) and not is_riding():
+		return
+	# 换装、换武器和回溯均可能保留原节点。只有外观变化才重新解析快照与纹理。
+	var key := "%s:%s" % [_character_id, WeaponVisual.weapon_id(unit)]
+	if key == _weapon_key:
+		return
+	_weapon_key = key
+	if _held != null:
+		portrait.remove_child(_held)
+		_held.queue_free()
+		_held = null
+	_equip_weapon(weapon_chapter)
+	if _held != null:
+		_sync_held_weapon()
+
+
 func _sync_held_weapon() -> void:
-	if (_pose == CharacterSheet.POSE_IDLE and _ride_gait < 0 and _diagonal_clip.y > 0
-			and _animator != null and portrait.texture is AtlasTexture and Sheet.layered(_character_id)):
-		# 换装待机是独立的六帧横条，直接取身体当前列，避免沿用攻击帧或旧四帧周期。
+	if _board != null and (_pose == CharacterSheet.POSE_RUN or not _switch_mount.is_empty()):
+		_held.sync(portrait, &"hidden", 0)
+	elif _pose == CharacterSheet.POSE_IDLE and _ride_gait >= 0:
+		_held.sync(portrait, _pose, 0, _mount, "ride", _ride_direction)
+	elif (_pose == CharacterSheet.POSE_IDLE and _animator != null
+			and portrait.texture is AtlasTexture and Sheet.layered(_character_id)):
+		# 换装待机是独立的六帧横条，直接取身体当前列。
 		var strip := portrait.texture as AtlasTexture
 		var column := int(strip.region.position.x / strip.region.size.x)
-		var action := "idle_ne" if _diagonal_clip.x == CharacterSheet.DIAGONAL_DIRECTION_FRAMES else "idle_se"
-		_held.sync(portrait, _pose, column, "", action)
+		_held.sync(portrait, _pose, column, "", _idle_action)
 	else:
 		_held.sync(portrait, _pose, _attack_frame, _mount)
 
@@ -296,6 +321,7 @@ func refresh_outfit(animate_switch := false) -> void:
 		_switch_mount = old_mount if mount.is_empty() else mount
 		_switch_time = 0.0
 	if look == _character_id and mount == _mount:
+		_refresh_map_weapon()
 		if switching:
 			_refresh_pose_texture()
 		return
@@ -306,6 +332,9 @@ func refresh_outfit(animate_switch := false) -> void:
 	_diagonal_cell = -1
 	_has_diagonal_atlas = CharacterSheet.has_diagonal_atlas(_character_id)
 	_refresh_pose_texture()
+	_refresh_map_weapon()
+	if _held != null:
+		_sync_held_weapon()
 
 
 func _build_visual() -> void:
@@ -658,6 +687,7 @@ func get_bar_y() -> float:
 
 
 func update_state() -> void:
+	_refresh_map_weapon()
 	if _board != null and (not _status_effects.is_empty() or not unit.get("buffs", []).is_empty()):
 		StatusFx.refresh(self, _status_effects, [] if unit.get("isDead", false) else unit.buffs,
 			maxf(_head_y - _HP_BAR_GAP_PX / 32.0, 0.1))
@@ -774,6 +804,8 @@ func set_facing_world(facing_dir: Vector3) -> void:
 		return
 	_facing_world = flat.normalized()
 	_refresh_pose_texture()
+	if _held != null and _pose == CharacterSheet.POSE_IDLE:
+		_sync_held_weapon()
 
 ## 透视地图移动与待机使用同一朝向，其余姿态优先使用双斜向动画。
 ## facing_dir 为世界空间水平朝向；省略时保持当前 _facing_world。
@@ -796,12 +828,12 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		_run_sample = Vector3.INF
 	if pose == CharacterSheet.POSE_ATTACK:
 		_attack_frame = 0
-		# 地图出招时读取本关武器快照，收招或跳过后恢复地图立绘。
-		if _board != null and _held == null and (is_riding() or not weapon_chapter.is_empty()):
+		_refresh_map_weapon()
+		if _board != null and not show_idle_weapon and _held == null and (is_riding() or not weapon_chapter.is_empty()):
 			if portrait != null and portrait.texture != null and (portrait.texture.get_size() == Vector2(64, 64) or is_riding()):
 				_equip_weapon(weapon_chapter)
 	elif _pose == CharacterSheet.POSE_ATTACK:
-		if _board != null and _held != null:
+		if _board != null and not show_idle_weapon and _held != null:
 			_held.hide()
 			_held.queue_free()
 			_held = null
@@ -814,7 +846,7 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		_studio_loop_elapsed = 0.0
 	_pose = pose
 	_refresh_pose_texture()
-	if _held != null and pose == CharacterSheet.POSE_IDLE:
+	if _held != null and pose != CharacterSheet.POSE_ATTACK:
 		_sync_held_weapon()
 
 func get_pose() -> StringName:
@@ -1015,6 +1047,8 @@ func _refresh_pose_texture() -> void:
 	var resolved := CharacterSheet.resolve_pose(_pose, delta)
 	var frame: int = resolved[&"frame"]
 	portrait.flip_h = resolved[&"flip"]
+	if _pose == CharacterSheet.POSE_IDLE:
+		_idle_action = Sheet.Outfits.ROWS[CharacterSheet.POSE_CELLS[frame].y]
 	if _last_map_perspective and _pose == CharacterSheet.POSE_IDLE:
 		_idle_frames = Sheet.idle_frames(_character_id, CharacterSheet.POSE_CELLS[frame].y)
 		if _idle_frames != null:
@@ -1032,8 +1066,8 @@ func _apply_diagonal_frame() -> void:
 	var frame := int(_pose_elapsed * _diagonal_clip.z)
 	# 工坊斜向待机有六帧，直接读取以免越过旧图集四帧待机区进入奔跑段。
 	if _pose == CharacterSheet.POSE_IDLE and Sheet.layered(_character_id):
-		var action := "idle_ne" if _diagonal_clip.x == CharacterSheet.DIAGONAL_DIRECTION_FRAMES else "idle_se"
-		portrait.texture = Sheet.Outfits.frame(_character_id, action, frame)
+		_idle_action = "idle_ne" if _diagonal_clip.x == CharacterSheet.DIAGONAL_DIRECTION_FRAMES else "idle_se"
+		portrait.texture = Sheet.Outfits.frame(_character_id, _idle_action, frame)
 		_diagonal_cell = -1
 		return
 	if _pose == CharacterSheet.POSE_IDLE or _pose == CharacterSheet.POSE_RUN:

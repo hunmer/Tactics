@@ -42,10 +42,18 @@ func _run() -> void:
 		unit.jobOutfit = true
 		var map_sprite := UnitSprite3D.new()
 		board.add_child(map_sprite)
+		map_sprite.weapon_chapter = chapter
 		map_sprite.setup(unit, board)
-		for pose in [&"idle", &"run", &"attack", &"idle"]:
+		var map_weapon := map_sprite._held
+		_check(map_weapon != null and map_weapon.visible, "%s 开场持武器" % prof.id)
+		for direction in 8:
+			var facing := Vector3.BACK.rotated(Vector3.UP, board.camera.rotation.y + direction * PI / 4.0)
+			map_sprite.set_pose(&"idle", facing)
+			_check(map_weapon.visible and map_weapon.texture.get_image().get_used_rect().has_area(), "%s 地图朝向 %d" % [prof.id, direction])
+		for pose in [&"idle", &"run", &"hurt", &"attack", &"idle"]:
 			map_sprite.set_pose(pose)
-			_check(not map_sprite.portrait.has_node("HeldWeapon"), "%s map %s" % [prof.id, pose])
+			map_sprite._process(0.0)
+			_check(map_sprite._held == map_weapon and map_weapon.visible == (pose in [&"idle", &"attack"]), "%s map %s" % [prof.id, pose])
 		var sprite := UnitSprite3D.new()
 		root.add_child(sprite)
 		var id := Visual.weapon_id(unit)
@@ -92,7 +100,14 @@ func _run() -> void:
 			_check(actor.flip_h and layer.flip_h and layer.texture == first, "镜像收招 " + id)
 		_check(is_equal_approx(actor.pixel_size, original) and actor.offset == Vector2.ZERO, "reset attack pose")
 		sprite.free()
-		_check(not map_sprite.portrait.has_node("HeldWeapon"), "%s after stage" % prof.id)
+		_check(map_sprite._held == map_weapon and map_weapon.visible, "%s after stage" % prof.id)
+		if prof.id == &"swordsman":
+			unit.erase("weaponBag")
+			unit.erase("equipment")
+			unit.weapon = {"type": "bow"}
+			map_sprite.update_state()
+			_check(map_sprite._held.equipment.action == "bow_shoot" and map_sprite._held.visible, "地图待机换弓")
+			_check(map_sprite.portrait.get_node("HeldWeapon") == map_sprite._held, "换武器清理旧图层")
 		map_sprite.free()
 	# 原外观切到 Studio 素材，保留装备类型和数值。直接跨过音效帧。
 	var snapshot: Dictionary = chapter.user_assets.duplicate(true)

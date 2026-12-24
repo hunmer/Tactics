@@ -113,6 +113,7 @@ func _ready() -> void:
 	chapter.playerUnits = [hero]
 	_configure_battle_grid()
 	_setup_b2_render()
+	_sprites.show_idle_weapons = false
 	# 漫步时从东侧看主街，向北上楼在屏幕上向右移动。仅启用街景的地图使用此角度。
 	board.camera.street_yaw_radians = PI * 0.5
 	range_overlay.create_cursor_particles()

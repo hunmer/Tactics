@@ -12,6 +12,7 @@ var _board: Node = null
 var _renderer: Node = null
 var _grid: GridSystem = null
 var _chapter: Dictionary = {}
+var show_idle_weapons := true
 var _sunlight: Node = null
 var _unit_sprites: Dictionary = {}
 var _damage_camera_fn: Callable = Callable()
@@ -42,6 +43,7 @@ func spawn(u: Dictionary, auto_mount := true) -> void:
 		us.set_studio_frame(studio_frame)
 	_board.add_child(us)
 	us.weapon_chapter = _chapter
+	us.show_idle_weapon = show_idle_weapons
 	us.setup(u, _board, Callable(_renderer, "unit_level"))
 	us.stair_profiles = _renderer.stair_profiles
 	_unit_sprites[u.id] = us

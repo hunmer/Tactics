@@ -125,7 +125,7 @@ func _run() -> void:
 				weapon_seen = weapon_seen or (sprite._held != null and sprite._held.visible)
 				seen = sprite.portrait.texture == Riding.special_frame("hero", mount, Riding.Special.ATTACK, sprite._attack_frame)
 			await process_frame
-		_expect(weapon_seen and sprite._held == null, "地图骑乘攻击同步武器并在收招后清理")
+		_expect(weapon_seen and sprite._held != null and sprite._held.visible and sprite._held.texture.get_image().get_used_rect().has_area(), "地图骑乘攻击收招后继续持武器")
 		_expect(stable and seen, mount + " 原地攻击使用专属动作")
 		_expect(sprite.get_pose() == CharacterSheet.POSE_IDLE, mount + " 收招回到骑乘待机")
 		rider.isDead = true
