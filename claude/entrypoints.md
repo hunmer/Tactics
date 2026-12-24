@@ -18,7 +18,6 @@ F5 直跳最近场景；`scripts/scenes/startup_config.gd` 消费。带参运行
 | --- | --- | --- |
 | Campaign.tscn | campaign_main.gd | **主入口**：存档选择 → 营地 Hub → 关卡 → 出征 → 结算 |
 | Game.tscn | game_entry.gd | 战旗会话路由（开发入口）：startup.cfg / 固定战场列表 / 继续与重置 |
-| Title.tscn | title.gd | 标题界面（背景/音乐经 seed_content_resolver） |
 | Battle.tscn | battle.gd | 战棋 B2（无参单挑示例 + 沉浸演出，可切演出背景） |
 | BattleStage.tscn | battle/battle_stage_scene.gd | **群系参数化演出舞台**（2026-12-14 起单一场景，替代旧 5 个分群系场景） |
 | WorldMap.tscn | scenes/world_map.gd(+_travel) | **世界地图**（2026-12-21）：campaign_world_map 解析坐标与关卡引用，world_map_travel 处理旅行/解锁（解锁状态由当前战役提供） |

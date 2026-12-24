@@ -34,7 +34,7 @@
 | --- | --- |
 | 战棋（`scripts/scenes/battle.gd`、`scripts/battle/`、`scripts/systems/`、`scripts/core/`、`scripts/iso/`） | 无参运行 `res://scenes/Battle.tscn` 会打开单挑示例并启用沉浸式演出，可切换演出背景 |
 | 技能 / 物品系统 | `res://scenes/SkillTest.tscn` |
-| 标题 / 主菜单 | `res://scenes/Title.tscn` |
+| 标题 / 主菜单 | `res://scenes/Campaign.tscn` |
 | 契约测试 | 不用 scene，headless 命令行跑 |
 | 会话 / 启动路由 | `res://scenes/Game.tscn` |
 | 拿不准 | 先明确验证目标，不默认启动游戏 |
@@ -46,7 +46,8 @@
 - @claude/overview.md — 架构总览；@claude/conventions.md — 命令 / 规范 / 禁忌
 - @rules/godot-tools-map.md — godot 工具分类地图 + **按会话激活配方**（全集 295，旧口径 298；`BREAKPOINT_TOOLSETS=runtime,dap,knowledge` 决定哪 49 个可激活）
 - skill `godot-debug` — 运行态 / 画面 / 断点验证前必读：按会话激活步骤、可激活工具清单、场景表、断言阶梯、坑
-- @rules/mcp-debugging.md — MCP 调试流程 / 断点 / 已知坑 / 展示效果优先用游戏内实录 GIF
+- @rules/game-recording.md — 游戏展示改动验收后，主动询问用户是否查看实录视频。已明确要求或拒绝时不重复问。默认用 Godot 实录 MP4。
+- @rules/mcp-debugging.md — MCP 调试流程 / 断点 / 已知坑
 - @rules/autoplay-hosting.md — 托管自动战斗；截图约束见 @rules/mcp-debugging.md
 - @rules/skill-item-system.md — 技能 / 物品 / MP / 冷却
 - 本地godot文档大全 - F:\godot-docs-html-stable

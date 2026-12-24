@@ -71,7 +71,7 @@ project.godot 主场景 Campaign.tscn
   ├─ Game.tscn（game_entry.gd）：战旗会话路由——固定战场列表/继续/重置，
   │   战斗入口由 GameSession 准备参数（开发入口）
   ├─ StudioProjects.tscn：工作室项目（下载/本地同步/离线安装/战斗转场）
-  └─ Title.tscn：标题（背景/音乐经 seed_content_resolver 解析）
+  └─ Campaign.tscn：当前标题菜单与冒险入口
 ```
 
 ## 关键文件内部职责分区
