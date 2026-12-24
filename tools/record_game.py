@@ -13,9 +13,34 @@ def recording_parser(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("output", type=Path)
     parser.add_argument("--fps", type=int, choices=(24, 30, 60), default=30)
+    parser.add_argument("--window", choices=("hidden", "visible"),
+                        default="hidden" if os.name == "nt" else "visible",
+                        help="Windows defaults to a private desktop, other platforms to visible")
     parser.add_argument("--godot", default=os.getenv("GODOT_BIN") or shutil.which("godot")
                         or "D:/Godot/Godot_v4.7.2-stable_win64_console.exe")
     return parser
+
+
+def run_godot(args, work, options):
+    binary = shutil.which(args.godot)
+    if args.window == "visible":
+        subprocess.run([binary, *options], check=True, timeout=600)
+        return
+    if os.name != "nt":
+        raise SystemExit("Hidden recording requires Windows")
+    from record_windows import run_hidden
+
+    # The console launcher starts a separate process. Wait on the game itself.
+    if binary.lower().endswith("_console.exe"):
+        binary = binary[:-len("_console.exe")] + ".exe"
+        if not Path(binary).is_file():
+            raise SystemExit("Specify the Godot GUI executable with --godot")
+    log = work / "godot.log"
+    try:
+        run_hidden([binary, "--log-file", str(log), *options], timeout=600)
+    finally:
+        if log.exists():
+            print(log.read_text(encoding="utf-8", errors="replace"), end="")
 
 
 def record(args, driver, params):
@@ -28,11 +53,11 @@ def record(args, driver, params):
     fps = str(args.fps)
     with tempfile.TemporaryDirectory(prefix="studio-godot-preview-", dir=str(output.parent)) as folder:
         work = Path(folder)
-        subprocess.run([
-            args.godot, "--path", str(ROOT / "game"), "--fixed-fps", fps,
+        run_godot(args, work, [
+            "--path", str(ROOT / "game"), "--fixed-fps", fps,
             "--disable-vsync", "--audio-driver", "Dummy", "--resolution", "1280x800",
             "--script", driver, "--", folder, fps, *params,
-        ], check=True, timeout=600)
+        ])
         marker = work / "frames.txt"
         if not marker.exists():
             raise SystemExit("Recording stopped before the driver finished")
@@ -40,15 +65,16 @@ def record(args, driver, params):
         if count <= 0 or count != len(list(work.glob("*.jpg"))):
             raise SystemExit("Incomplete frame sequence")
         movie = work / "video.mp4"
+        flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
         subprocess.run([
             "ffmpeg", "-v", "error", "-xerror", "-n", "-framerate", fps,
             "-i", str(work / "%06d.jpg"), "-an", "-c:v", "libx264",
             "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(movie),
-        ], check=True)
+        ], check=True, creationflags=flags)
         result = subprocess.run([
             "ffmpeg", "-v", "error", "-xerror", "-progress", "pipe:1",
             "-i", str(movie), "-map", "0:v:0", "-f", "null", "-",
-        ], check=True, stdout=subprocess.PIPE, text=True)
+        ], check=True, stdout=subprocess.PIPE, text=True, creationflags=flags)
         if f"frame={count}" not in result.stdout.splitlines():
             raise SystemExit("Decoded frame count mismatch")
         movie.rename(output)

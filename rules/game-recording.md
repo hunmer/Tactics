@@ -8,6 +8,9 @@
 
 ## 录制与交付
 
+- Windows 默认使用 `--window hidden`，在独立的 Windows 桌面渲染，不切换当前桌面。通用场景、战斗和剧场录制均适用。仅在用户要求显示录制窗口时加 `--window visible`。隐藏模式失败时报告原因，不自动改用可见窗口。其他平台默认可见，暂不支持隐藏模式。
+- 隐藏模式仍使用 GPU 渲染，不能用 `--headless` 代替。Windows 指定 `_console.exe` 时会使用同目录配套的 Godot 图形程序。
+
 从仓库根目录执行。需要已导入资源的 Godot 4.7 工程、可用图形环境、Python 3.8+、带 libx264 的 FFmpeg。可用 --godot 指定可执行文件或设置 GODOT_BIN。使用新的输出文件名，.tmp/ 下的媒体不提交。
 
 ~~~powershell
