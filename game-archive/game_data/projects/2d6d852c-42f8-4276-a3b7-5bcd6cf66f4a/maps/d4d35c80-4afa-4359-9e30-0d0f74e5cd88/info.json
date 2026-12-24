@@ -1,8 +1,8 @@
 {
 	"id": "d4d35c80-4afa-4359-9e30-0d0f74e5cd88",
 	"name": "灰石关驿站",
-	"revision": 2,
-	"updatedAt": "2026-12-23T10:27:35.557Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T08:17:23.242Z",
 	"document": {
 		"id": "fr_greystone_pass_inn",
 		"name": "灰石关驿站",
@@ -1378,6 +1378,182 @@
 				"dialogue_id": "fr_greystone_pass_inn.peddler"
 			}
 		],
-		"mapType": "scene"
+		"mapType": "scene",
+		"cutscenes": [
+			{
+				"id": "inn_council_rift",
+				"title": "议事厅前 · 求和之争",
+				"trigger": "on_enter",
+				"captions": {
+					"chapter": "ch02",
+					"scene": "ch02_pre_brothers_rift"
+				},
+				"cast": {
+					"hero": "@leader",
+					"council_envoy": "npc_noble",
+					"stationmaster": "npc_innkeeper"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "council_envoy",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "council_envoy"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "council_envoy"
+					},
+					{
+						"op": "face",
+						"actor": "council_envoy",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "follow",
+						"actor": "stationmaster"
+					},
+					{
+						"op": "move",
+						"actor": "stationmaster",
+						"to": "hero",
+						"async": true
+					},
+					{
+						"op": "wait",
+						"seconds": 0.3
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "stationmaster"
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "face",
+						"actor": "stationmaster",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "stationmaster",
+						"text": "两位且慢——议事厅里还吵着呢。先让关外的难民进驿站避避风雪吧。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "多谢驿站长。我这就去安顿他们。"
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "wait",
+						"seconds": 0.4
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "refugee_aunt_plea",
+				"title": "难民大娘的请求",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"aunt": "npc_refugee#0",
+					"mother": "npc_refugee#1"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "aunt",
+						"run": true
+					},
+					{
+						"op": "face",
+						"actor": "aunt",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "aunt"
+					},
+					{
+						"op": "say",
+						"actor": "aunt",
+						"text": "这位军爷……关门再不开，孩子们今晚就要冻坏了。"
+					},
+					{
+						"op": "move",
+						"actor": "mother",
+						"to": "aunt",
+						"async": true
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "大娘放心，我已经跟驿站长说好了。"
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "face",
+						"actor": "mother",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "mother",
+						"text": "谢谢您……谢谢！"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }
