@@ -36,3 +36,19 @@ test("连线穿过第三张卡片时需要绕行，延长线上的卡片不影�
   assert.ok(!blocked(a, b, { x: 280, y: 158 }))
   assert.ok(!blocked(a, b, { x: 840, y: 0 }))
 })
+
+test("水平、垂直和跨节点关系均绘制三次曲线，标注避开中间卡片", async () => {
+  const { curveRoutes } = await import("./supportCurves.mjs")
+  const nodes = [[0,0], [336,0], [672,0], [0,220]].map(([x,y], id) => ({ id, position: { x, y } }))
+  const edges = [1,2,3].map(target => ({ source: 0, target, initial: 0, stage_name: "挚友之间" }))
+  const routes = curveRoutes(nodes, edges)
+  assert.equal(routes.length, edges.length)
+  for (const { data } of routes) {
+    assert.match(data.path, /^M .+ C /)
+    assert.ok(Number.isFinite(data.x) && Number.isFinite(data.y))
+  }
+  assert.equal(routes[1].sourceHandle, "bottom")
+  assert.ok(routes[1].data.y > cardHeight + 14)
+  assert.equal(routes[2].sourceHandle, "bottom")
+  assert.notEqual(routes[0].data.y, cardHeight / 2)
+})

@@ -2,7 +2,7 @@
 export const cardWidth = 208
 export const cardHeight = 96
 const stepX = 336
-const stepY = 200
+const stepY = 220
 
 function slots(count) {
   const cols = Math.ceil(Math.sqrt(count))
