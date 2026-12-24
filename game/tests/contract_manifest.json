@@ -28,9 +28,9 @@
   "battle-automation": 2,
   "battle-presentation": 11,
    "battle-persistence": 3,
-   "campaign": 8,
+   "campaign": 9,
   "config": 2,
-  "dialogue": 2,
+  "dialogue": 4,
   "terrain": 1,
   "sfx": 1,
    "world-3d": 6,
@@ -1555,6 +1555,42 @@
    "parallel_safe": false,
    "fast_flag_safe": false,
    "evidence": "关卡背景 ID、引擎场景白名单与网页目录一致性"
+  },
+  {
+   "name": "cutscene_script",
+   "path": "tests/cutscene_script_contract.gd",
+   "group": "dialogue",
+   "tags": [
+    "pure"
+   ],
+   "known_status": "pass",
+   "parallel_safe": true,
+   "fast_flag_safe": true,
+   "evidence": "地图剧场脚本：解析/规范化（格子→Vector2i、默认值）、坏剧场与坏步骤逐个丢弃并 warning、#n 与 assetId/characterId/显示名单位引用、captions 行展开（旁白/未入 cast 降级对话框）、loader 透传与非数组拒绝、真实灰石关驿站两个剧场 + ch02 captions 回归。2026-12-24 新增，Linux headless exit=0（CUTSCENE_SCRIPT_CONTRACT_OK）"
+  },
+  {
+   "name": "cutscene_player",
+   "path": "tests/cutscene_player_contract.gd",
+   "group": "dialogue",
+   "tags": [
+    "scene"
+   ],
+   "known_status": "pass",
+   "parallel_safe": true,
+   "fast_flag_safe": false,
+   "evidence": "地图剧场播放器（替身 host）：步骤顺序、async 走位与 join、同一演员串行、旁白框、离屏说话人先移镜头、打字机补全与推进、缺席演员降级、Esc 跳过到终态。2026-12-24 新增，Linux headless exit=0（CUTSCENE_PLAYER_CONTRACT_OK）"
+  },
+  {
+   "name": "town_cutscene",
+   "path": "tests/town_cutscene_contract.gd",
+   "group": "campaign",
+   "tags": [
+    "scene"
+   ],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "小镇场景地图剧场真实演出：灰石关驿站地图 → campaign_town 预览，旁白框、队长走到议员身旁且两人对面时气泡显示、驿站长异步走近、演出锁输入、结束解锁与镜头回队长、#1 引用 + Esc 跳过（预览不退出）、on_enter 只播一次且播放前落盘已看标记。2026-12-24 新增，Linux headless exit=0（TOWN_CUTSCENE_CONTRACT_OK，约 45s）"
   }
  ],
  "probes": [

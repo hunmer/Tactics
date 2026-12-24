@@ -128,6 +128,8 @@ func _build_town(sess: Node, scene_id: String) -> bool:
 	_town.input_blocked = func(): return _creating_adventure or _loading_town or modal_open()
 	_screens.add_child(_town)
 	_show_town()
+	# 首次进入时的地图剧场：内部等加载遮罩/弹层关闭再播。
+	_town.play_entry_cutscenes()
 	return true
 
 
@@ -209,7 +211,11 @@ func _on_town_click(event: InputEvent) -> void:
 	if _town == null or not _town.visible or _creating_adventure or _loading_town or modal_open():
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		_town.walk_to_screen(event.position)
+		# 地图剧场演出中：点击只推进台词，不寻路。
+		if _town.is_staging():
+			_town.cutscene_advance()
+		else:
+			_town.walk_to_screen(event.position)
 		_screens.accept_event()
 
 
@@ -1207,6 +1213,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _modal_layer.get_child_count() > 0:
 		return  # 弹层自行处理输入。
+	if _town != null and _town.visible and _town.is_staging():
+		return  # 剧场播放器自行处理推进 / Esc 跳过，其余按键演出期间无效。
 	if _town != null and _town.visible and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode in [KEY_E, KEY_ENTER]:
 			_town.interact()

@@ -56,6 +56,7 @@ extends RefCounted
 
 const BlockLayoutScript = preload("res://scripts/core/block_layout.gd")
 const BuildingLayoutScript = preload("res://scripts/core/building_layout.gd")
+const CutsceneScript = preload("res://scripts/story/cutscene_script.gd")
 const ItemDataScript = preload("res://scripts/core/items.gd")
 
 ## 战场 JSON 目录
@@ -246,6 +247,18 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 	if scene_map:
 		chapter["mapType"] = "scene"
 		chapter["npcUnits"] = eu["units"]
+	# 6b) 地图剧场（可选 "cutscenes"）：纯表现数据，规范化后透传；坏剧场/坏步骤
+	# 丢弃并 warning（不阻断地图），非数组整体拒绝。预览快照可内嵌引用的
+	# captions（"cutscene_captions"：{章 id: captions JSON}）。不参与任何确定性哈希。
+	if d.has("cutscenes"):
+		var cutscenes := CutsceneScript.parse(d["cutscenes"])
+		if not bool(cutscenes.ok):
+			return {"ok": false, "error": cutscenes.error}
+		for warning: String in cutscenes.warnings:
+			push_warning("[cutscene] %s" % warning)
+		chapter["cutscenes"] = cutscenes.cutscenes
+	if d.get("cutscene_captions") is Dictionary:
+		chapter["cutscene_captions"] = d["cutscene_captions"]
 	if d.has("deploymentLimit"):
 		var limit: Variant = d.deploymentLimit
 		if not _is_json_int(limit) or int(limit) < maxi(1, pu.units.size()):

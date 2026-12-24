@@ -2,6 +2,8 @@
 extends "res://scripts/scenes/battle.gd"
 
 signal facility_requested(action: String)
+## 地图剧场播完（含跳过）。
+signal cutscene_finished(id: String)
 
 const Torch = preload("res://scripts/iso/torch_block.gd")
 const Residents = preload("res://scripts/scenes/town_residents.gd")
@@ -9,6 +11,11 @@ const Sidequests = preload("res://scripts/campaign/town_sidequests.gd")
 const TownBubblesScript = preload("res://scripts/scenes/town_bubbles.gd")
 const ADJACENT := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const Layout = preload("res://scripts/core/building_layout.gd")
+const CutsceneScript = preload("res://scripts/story/cutscene_script.gd")
+const CutscenePlayer = preload("res://scripts/story/cutscene_player.gd")
+const TownCutsceneHost = preload("res://scripts/scenes/town_cutscene_host.gd")
+const StoryBindingsScript = preload("res://scripts/story/story_bindings.gd")
+const StoryCaptionsLoaderScript = preload("res://scripts/story/story_captions_loader.gd")
 const FACILITIES := {
 	"command": ["出城 · 选择战场", "exit"], "tower": ["出城 · 选择战场", "exit"],
 	"gate": ["出城 · 选择战场", "exit"], "palisade": ["营门 · 出城", "exit"],
@@ -69,6 +76,13 @@ var _hidden_hud: Array[CanvasItem] = []
 var _track_index := -1
 var _bubbles: TownBubblesScript
 var _markers := preload("res://scripts/scenes/town_markers.gd").new()
+## 地图剧场：chapter.cutscenes（battlefield_loader 已规范化）。演出期间 _staging
+## 屏蔽漫步输入、NPC 闲逛与气泡调度；镜头跟随目标可切到任意演员。
+var _staging := false
+var _follow_target: UnitSprite3D = null
+var _cutscene_player: CutscenePlayer = null
+## >= 0 时剧场气泡台词显示完整后自动推进（秒）；-1 = 等玩家点击。
+var cutscene_auto_advance := -1.0
 
 
 func set_lighting_cycle_progress(progress: float) -> void:
@@ -179,6 +193,10 @@ func _ready() -> void:
 		margin.minimum_size_changed.connect(func(): _tracker.size.y = margin.get_combined_minimum_size().y)
 		get_node("/root/CampaignSession").changed.connect(_refresh_tracker)
 		_refresh_tracker("loaded")
+	if studio_preview:
+		var requested := CmdArgs.get_string("cutscene", "")
+		if not requested.is_empty():
+			play_cutscene.call_deferred(requested)
 
 
 func _set_cinematic(enabled: bool) -> void:
@@ -294,7 +312,7 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or _talking or (input_blocked.is_valid() and input_blocked.call()):
+	if not is_visible_in_tree() or _talking or _staging or (input_blocked.is_valid() and input_blocked.call()):
 		_reset_pan()
 		return
 	if event is InputEventKey and event.pressed and not event.echo and not has_node("Wardrobe") \
@@ -380,7 +398,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _talking:
+	if _talking or _staging:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
@@ -710,7 +728,7 @@ func cancel_route() -> void:
 
 
 func walk_to_screen(screen_pos: Vector2) -> void:
-	if _talking:
+	if _talking or _staging:
 		return
 	var goal := _pick_battle_cell(screen_pos)
 	if actor.rides_wyvern() and not _roofs.is_empty():
@@ -884,7 +902,7 @@ func _track_portrait(sprite: UnitSprite3D) -> void:
 
 
 func _start_step(direction: Vector2i, sprint := false) -> bool:
-	if _talking or moving or direction not in CURSOR_KEY_DIRECTIONS.values():
+	if _talking or _staging or moving or direction not in CURSOR_KEY_DIRECTIONS.values():
 		return false
 	var target: Vector2i = hero.position + direction
 	var flying := actor.rides_wyvern()
@@ -922,7 +940,7 @@ func _play_step(cell: Vector2i) -> void:
 
 
 func interact() -> void:
-	if moving or _talking:
+	if moving or _talking or _staging:
 		return
 	_update_hint()
 	if nearby.has("npc"):
@@ -933,7 +951,8 @@ func interact() -> void:
 
 ## 临界阻尼跟随。跨格时保留速度，折返和停步时连续减速，楼梯沿平滑坡线取样。
 func _follow_camera(delta: float) -> void:
-	var target := actor.camera_follow_position()
+	var followed: UnitSprite3D = _follow_target if is_instance_valid(_follow_target) else actor
+	var target := followed.camera_follow_position()
 	var offset: Vector3 = board.camera.focus_position - target
 	if offset == Vector3.ZERO and _follow_velocity == Vector3.ZERO:
 		return
@@ -941,7 +960,7 @@ func _follow_camera(delta: float) -> void:
 	var change := (_follow_velocity + offset * FOLLOW_RATE) * delta
 	offset = (offset + change) * decay
 	_follow_velocity = (_follow_velocity - change * FOLLOW_RATE) * decay
-	if not moving and offset.length() < FOLLOW_EPSILON and _follow_velocity.length() < FOLLOW_EPSILON * FOLLOW_RATE:
+	if not (moving or followed != actor) and offset.length() < FOLLOW_EPSILON and _follow_velocity.length() < FOLLOW_EPSILON * FOLLOW_RATE:
 		offset = Vector3.ZERO
 		_follow_velocity = Vector3.ZERO
 	board.camera.focus_position = target + offset
@@ -964,7 +983,7 @@ func _process(delta: float) -> void:
 
 
 func poll_movement(delta := 0.0) -> void:
-	if _talking or has_node("Wardrobe"):
+	if _talking or _staging or has_node("Wardrobe"):
 		return
 	_wander(delta)
 	_bubbles.tick(delta)
@@ -979,3 +998,126 @@ func poll_movement(delta := 0.0) -> void:
 			_route.pop_front()
 		else:
 			cancel_route()
+
+
+# ---------------------------------------------------------------------------
+# 地图剧场（cutscenes）：演员走位、面对面气泡、镜头跟随。纯表现，不写存档；
+# 播放器 scripts/story/cutscene_player.gd，舞台接口 town_cutscene_host.gd。
+# ---------------------------------------------------------------------------
+
+## 本图剧场列表（规范化后）。
+func cutscenes() -> Array:
+	var list: Variant = chapter.get("cutscenes", [])
+	return list if list is Array else []
+
+
+func is_staging() -> bool:
+	return _staging
+
+
+## 播放本图的一个剧场（可 await）；正在交谈/演出或 id 不存在返回 false。
+func play_cutscene(id: String) -> bool:
+	if _staging or _talking or not is_inside_tree():
+		return false
+	var cutscene := CutsceneScript.find(cutscenes(), id)
+	if cutscene.is_empty():
+		push_warning("[cutscene] 本图没有剧场 \"%s\"" % id)
+		return false
+	_cutscene_player = CutscenePlayer.new()
+	_cutscene_player.name = "CutscenePlayer"
+	_cutscene_player.auto_advance_seconds = cutscene_auto_advance
+	add_child(_cutscene_player)
+	await _cutscene_player.play(cutscene, TownCutsceneHost.new(self), _cutscene_captions(cutscene))
+	if is_instance_valid(_cutscene_player):
+		_cutscene_player.queue_free()
+	_cutscene_player = null
+	cutscene_finished.emit(id)
+	return true
+
+
+## 首次进入场景时的剧场（trigger=on_enter）：按列表顺序播放未看过的。已看标记
+## 在播放前落盘（与章回剧情幕同口径：崩溃/读档不重播，跳过也算已看），键为
+## 「cutscene:<地图 id>」，与章回幕的章节键互不相干。等加载遮罩与弹层关闭后
+## 才开播；studio 预览没有冒险档案，只播 --cutscene 指定的剧场。
+## session 供契约注入替身；省略时取 CampaignSession。
+func play_entry_cutscenes(session: Node = null) -> void:
+	if session == null:
+		if studio_preview:
+			return
+		session = get_tree().root.get_node_or_null("CampaignSession")
+	if session == null or not session.has_method("story_seen_scenes"):
+		return
+	var key := entry_cutscene_key()
+	for cutscene: Dictionary in cutscenes():
+		if cutscene.trigger != "on_enter" or (session.story_seen_scenes(key) as Array).has(cutscene.id):
+			continue
+		while is_inside_tree() and input_blocked.is_valid() and input_blocked.call():
+			await get_tree().process_frame
+		if not is_inside_tree() or not is_visible_in_tree():
+			return
+		session.mark_story_scene_seen(key, cutscene.id)
+		await play_cutscene(cutscene.id)
+
+
+func entry_cutscene_key() -> String:
+	return "cutscene:%s" % String(chapter.get("id", ""))
+
+
+## 外部转发的点击 / 确认（冒险主界面的 GUI 层会先吃掉地图点击）。
+func cutscene_advance() -> void:
+	if _cutscene_player != null:
+		_cutscene_player.advance()
+
+
+func cutscene_skip() -> void:
+	if _cutscene_player != null:
+		_cutscene_player.skip()
+
+
+## 剧场引用的 captions：先看预览快照内嵌（chapter.cutscene_captions[章 id]），
+## 再按绑定表从 game-archive 工作区读；缺失返回 {}（say.line 步骤跳过）。
+func _cutscene_captions(cutscene: Dictionary) -> Dictionary:
+	var chapter_id := String(cutscene.get("captions", {}).get("chapter", ""))
+	if chapter_id.is_empty():
+		return {}
+	var inline: Variant = chapter.get("cutscene_captions", {}).get(chapter_id)
+	if inline is Dictionary:
+		var parsed: Dictionary = StoryCaptionsLoaderScript.Captions.parse_document(inline)
+		if parsed.get("ok", false):
+			return parsed.captions
+	var bindings := StoryBindingsScript.load_bindings()
+	var binding: Dictionary = bindings.get("bindings", {}).get(chapter_id, {})
+	if binding.is_empty():
+		push_warning("[cutscene] 绑定表没有章节 %s，台词行将跳过" % chapter_id)
+		return {}
+	var loaded := StoryCaptionsLoaderScript.load_for_binding(binding)
+	if not loaded.get("ok", false):
+		push_warning("[cutscene] %s" % loaded.get("error", ""))
+		return {}
+	return loaded.captions
+
+
+## 进入演出：收起寻路与队伍尾随，掐断闲聊气泡（host.begin 调用）。
+func begin_staging() -> void:
+	_staging = true
+	cancel_route()
+	_reset_pan()
+	_bubbles.interrupt()
+	_trim_followers(0)
+
+
+## 结束演出：走动过的居民以终点为新的闲逛中心，镜头回到主角（host.finish 调用）。
+func end_staging(moved_ids: Array) -> void:
+	for id: Variant in moved_ids:
+		if _homes.has(id):
+			_homes[id] = grid.units[id].position
+	_staging = false
+	set_follow_target(actor)
+	_update_hint()
+
+
+## 镜头跟随：sprite 为演员（主角同样）开始临界阻尼跟随；null 停止跟随。
+func set_follow_target(sprite: Variant) -> void:
+	_follow_target = sprite if sprite is UnitSprite3D and sprite != actor else null
+	_follow_actor = sprite is UnitSprite3D
+	_follow_velocity = Vector3.ZERO
