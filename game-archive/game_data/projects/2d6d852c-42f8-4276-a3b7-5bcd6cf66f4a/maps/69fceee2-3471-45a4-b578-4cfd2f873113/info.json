@@ -1,8 +1,8 @@
 {
 	"id": "69fceee2-3471-45a4-b578-4cfd2f873113",
 	"name": "碎月湾高地营地 · 营火之夜",
-	"revision": 2,
-	"updatedAt": "2026-12-23T10:27:36.409Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "fr_shattered_moon_camp",
 		"name": "碎月湾高地营地 · 营火之夜",
@@ -962,6 +962,359 @@
 				"dialogue_id": "fr_shattered_moon_camp.wounded"
 			}
 		],
-		"mapType": "scene"
+		"mapType": "scene",
+		"cutscenes": [
+			{
+				"id": "ch08_campfire_healing",
+				"title": "伤兵篝火",
+				"trigger": "on_enter",
+				"captions": {
+					"chapter": "ch08",
+					"scene": "ch08_campfire_healing"
+				},
+				"cast": {
+					"hero": "@leader",
+					"pegasus": "天马斥候",
+					"elf": "精灵同伴",
+					"wounded": "伤兵",
+					"medic": "伤兵营军医"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "wounded",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "medic"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "wounded"
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "say",
+						"line": 8
+					},
+					{
+						"op": "say",
+						"line": 9
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ch08_moonlight_talk",
+				"title": "断墙边的月光",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch08",
+					"scene": "ch08_moonlight_talk"
+				},
+				"cast": {
+					"hero": "@leader",
+					"elf": "精灵同伴",
+					"sentry": "夜哨"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "sentry"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "sentry"
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "say",
+						"line": 8
+					},
+					{
+						"op": "say",
+						"line": 9
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ch08_hilltop_promise",
+				"title": "北坡巨石的约定",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch08",
+					"scene": "ch08_hilltop_promise"
+				},
+				"cast": {
+					"hero": "@leader",
+					"best_friend": "主角挚友",
+					"runner": "前线传令兵"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "runner"
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "say",
+						"line": 8
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ch08_priest_recognition",
+				"title": "马车阴影里的司祭",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch08",
+					"scene": "ch08_priest_recognition"
+				},
+				"cast": {
+					"hero": "@leader",
+					"elf": "精灵同伴",
+					"priest": "随军司祭",
+					"quartermaster": "补给官"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "quartermaster",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "camp_cook_soup",
+				"title": "汤锅旁",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"cook": "汤锅旁的伙夫"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "cook"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "cook"
+					},
+					{
+						"op": "face",
+						"actor": "cook",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "cook",
+						"text": "队长，锅里还剩最后一碗，趁热。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "先给伤兵营送去吧。"
+					},
+					{
+						"op": "say",
+						"actor": "cook",
+						"text": "……就知道你会这么说。早留出来了。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

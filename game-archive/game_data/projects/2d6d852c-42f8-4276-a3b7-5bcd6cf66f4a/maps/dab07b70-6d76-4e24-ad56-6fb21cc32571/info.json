@@ -1,8 +1,8 @@
 {
 	"id": "dab07b70-6d76-4e24-ad56-6fb21cc32571",
 	"name": "支线 · 苍脊旧哨所",
-	"revision": 1,
-	"updatedAt": "2026-12-22T18:01:18.631Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_old_post",
 		"name": "支线 · 苍脊旧哨所",
@@ -661,6 +661,84 @@
 					{
 						"x": 17,
 						"y": 9
+					}
+				]
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "sq18_old_post_wine",
+				"title": "旧哨所的酒",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"veteran": "老将盾卫",
+					"bandit_boss": "马匪头目"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "veteran",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "veteran",
+						"text": "当年五个人约好了，谁活下来，谁回来挖这坛酒。"
+					},
+					{
+						"op": "say",
+						"actor": "narrator",
+						"text": "老将盾卫在隘口前站定。如今只剩他一个。"
+					},
+					{
+						"op": "camera",
+						"focus": "bandit_boss",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"actor": "bandit_boss",
+						"text": "老东西，这哨所现在是我们的地盘了！"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "veteran",
+						"run": true
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "veteran"
+					},
+					{
+						"op": "face",
+						"actor": "veteran",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "前辈，酒我们帮你守着。四个回合，一步也不退。"
+					},
+					{
+						"op": "say",
+						"actor": "veteran",
+						"text": "……臭小子。那就守吧，守完了分你一口。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
 					}
 				]
 			}

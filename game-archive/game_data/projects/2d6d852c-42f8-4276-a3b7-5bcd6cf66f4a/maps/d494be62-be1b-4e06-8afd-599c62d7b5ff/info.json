@@ -1,8 +1,8 @@
 {
 	"id": "d494be62-be1b-4e06-8afd-599c62d7b5ff",
 	"name": "第十章 · 苍脊南麓 · 黑松峡谷",
-	"revision": 4,
-	"updatedAt": "2026-12-14T07:00:27.751Z",
+	"revision": 5,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "map_10_black_pine_gorge",
 		"name": "第十章 · 苍脊南麓 · 黑松峡谷",
@@ -4123,6 +4123,89 @@
 				],
 				"deploymentLimit": 8
 			}
-		}
+		},
+		"cutscenes": [
+			{
+				"id": "ch10_convoy_letter",
+				"title": "盖着旧私印的密信",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch10",
+					"scene": "ch10_pre_choice"
+				},
+				"cast": {
+					"hero": "@leader",
+					"thief": "黑市窃贼",
+					"pegasus": "天马斥候",
+					"adjutant": "骑士团副官",
+					"mercenary": "佣兵弓手",
+					"best_friend": "主角挚友",
+					"convoy_guard": "车队护卫亲卫1",
+					"old_friend": "帝国旧友"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "camera",
+						"focus": "convoy_guard",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "camera",
+						"focus": "old_friend",
+						"seconds": 1.0
+					},
+					{
+						"op": "wait",
+						"seconds": 0.5
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

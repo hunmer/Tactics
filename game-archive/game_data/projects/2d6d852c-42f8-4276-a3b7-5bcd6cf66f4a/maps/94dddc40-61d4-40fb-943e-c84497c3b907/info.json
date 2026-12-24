@@ -1,8 +1,8 @@
 {
 	"id": "94dddc40-61d4-40fb-943e-c84497c3b907",
 	"name": "支线 · 废弃马场",
-	"revision": 1,
-	"updatedAt": "2026-12-22T18:44:18.779Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_horse_ranch",
 		"name": "支线 · 废弃马场",
@@ -662,6 +662,78 @@
 					{
 						"x": 0,
 						"y": 11
+					}
+				]
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "sq30_ranch_ash",
+				"title": "马场的焦土",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"pegasus": "天马斥候",
+					"ranch_captain": "帝国捕马队长"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"actor": "narrator",
+						"text": "废弃马场的围栏烧得只剩半截。几匹没主的天马挤在场中，身上烙着她家的印。"
+					},
+					{
+						"op": "move",
+						"actor": "pegasus",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "pegasus"
+					},
+					{
+						"op": "face",
+						"actor": "pegasus",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "pegasus",
+						"text": "……可能是我看错了。可能。"
+					},
+					{
+						"op": "camera",
+						"focus": "ranch_captain",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"actor": "ranch_captain",
+						"text": "套马！一匹都别放跑，帝国骑兵营正缺坐骑！"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "守住围场五个回合。一匹也不让他们带走。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
 					}
 				]
 			}

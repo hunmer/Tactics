@@ -195,6 +195,8 @@ func _say(step: Dictionary) -> void:
 	var handle: Variant = null
 	if not String(said.actor_key).is_empty():
 		handle = _actor(String(said.actor_key))
+	if handle == null and not String(said.actor_key).is_empty():
+		said.speaker = _placeholder_speaker(said)
 	if said.style == "bubble" and handle == null:
 		said.style = "box"
 	if said.style == "box":
@@ -219,6 +221,19 @@ func _say(step: Dictionary) -> void:
 func _close_bubble() -> void:
 	_bubble_open = false
 	_host.hide_bubble()
+
+
+## 地图上没有的演员（占位）：台词退成对话框，没有 captions 名字时用 cast 引用
+## （去掉 #n）当名字，剧本可以先写、人物后补。
+func _placeholder_speaker(said: Dictionary) -> Dictionary:
+	var speaker: Dictionary = said.get("speaker", {}).duplicate()
+	if String(speaker.get("name", "")).is_empty():
+		var ref := CutsceneScript.unit_ref(_cutscene, String(said.actor_key))
+		var hash := ref.rfind("#")
+		if hash > 0 and ref.substr(hash + 1).is_valid_int():
+			ref = ref.substr(0, hash)
+		speaker.name = ref
+	return speaker
 
 
 ## 演员键 → host 句柄（cast 映射后解析，结果缓存）；找不到记 warning 返回 null。

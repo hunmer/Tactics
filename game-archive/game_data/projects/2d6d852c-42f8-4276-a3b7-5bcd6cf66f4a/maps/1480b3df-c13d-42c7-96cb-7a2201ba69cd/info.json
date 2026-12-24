@@ -1,8 +1,8 @@
 {
 	"id": "1480b3df-c13d-42c7-96cb-7a2201ba69cd",
 	"name": "精灵流亡者隐村",
-	"revision": 2,
-	"updatedAt": "2026-12-23T10:27:35.869Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "fr_elf_hidden_village",
 		"name": "精灵流亡者隐村",
@@ -1084,6 +1084,215 @@
 				"dialogue_id": "fr_elf_hidden_village.weaver"
 			}
 		],
-		"mapType": "scene"
+		"mapType": "scene",
+		"cutscenes": [
+			{
+				"id": "elf_village_gate",
+				"title": "岩缝入口",
+				"trigger": "on_enter",
+				"cast": {
+					"hero": "@leader",
+					"gate_boy": "守入口的少年",
+					"elder": "观星老者",
+					"elf": "精灵同伴"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "gate_boy",
+						"seconds": 0.8
+					},
+					{
+						"op": "move",
+						"actor": "gate_boy",
+						"to": "hero",
+						"run": true
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "gate_boy"
+					},
+					{
+						"op": "face",
+						"actor": "gate_boy",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "gate_boy",
+						"text": "站住！人类不准再往前一步。"
+					},
+					{
+						"op": "say",
+						"actor": "elf",
+						"text": "让他过去。他是跟我一起来的。"
+					},
+					{
+						"op": "say",
+						"actor": "gate_boy",
+						"text": "……公主？！"
+					},
+					{
+						"op": "face",
+						"actor": "gate_boy",
+						"to": "elder"
+					},
+					{
+						"op": "camera",
+						"focus": "elder",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "elder",
+						"text": "孩子，退下吧。星象说，今夜会有客人来。"
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "elder"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "elder"
+					},
+					{
+						"op": "face",
+						"actor": "elder",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "打扰了。我们不会久留。"
+					},
+					{
+						"op": "say",
+						"actor": "elder",
+						"text": "不必急着走。月见花开之前，这里还算安全。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "elf_village_scarred",
+				"title": "额心的伤疤",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"scarred": "失去额晶的精灵"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "scarred"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "scarred"
+					},
+					{
+						"op": "face",
+						"actor": "scarred",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "scarred",
+						"text": "别那样看我。额晶没了，也就是活不长而已。"
+					},
+					{
+						"op": "say",
+						"actor": "scarred",
+						"text": "我只想再看一次月见花。听说今年会开得很早。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "……那我们一起等。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "elf_village_herbalist",
+				"title": "装作不认识",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"herbalist": "精灵草药师"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "herbalist"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "herbalist"
+					},
+					{
+						"op": "face",
+						"actor": "herbalist",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "herbalist",
+						"text": "要买药？人类的钱在这里不太好用。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "你认识精灵同伴吧？她进村的时候，你一直在看她。"
+					},
+					{
+						"op": "say",
+						"actor": "herbalist",
+						"text": "……我不认识什么同伴。药，你要还是不要？"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

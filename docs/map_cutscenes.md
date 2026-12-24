@@ -53,6 +53,9 @@
 
 同一演员的动作串行执行：上一个 async 走位没走完时，对该演员的 `face`/`say`/`move` 会等它走完。
 
+- **自写旁白**：`{ "op": "say", "actor": "narrator", "text": "…" }`，显示为不带说话人名的对话框；`narrator` 不是地图单位，编辑器不会提示缺席。
+- **占位人物**：地图上暂时没有的人物，`cast` 里直接写显示名（如 `"elf": "精灵同伴"`）。播放时该演员的 `move`/`face` 跳过，台词退成对话框，名字取 captions 说话人名；没有 captions 名字时用 cast 引用（去掉 `#n`）。等地图摆上同名单位后自动变成真人走位和气泡，剧本不用改。
+
 ## 运行时行为
 
 - 演出期间锁住漫步输入，NPC 闲逛和闲聊气泡暂停；**点击、Enter、空格或 E 推进台词**（打字未完时先显示全文），**Esc 跳过**，跳过时进行中的走位直接到达终点，之后的步骤都瞬时执行，终点位置和完整播放一致。
@@ -77,6 +80,19 @@ godot --path game res://scenes/Battle.tscn -- --studio-map-preview=<地图快照
 ```
 
 快照即地图 `info.json` 的 `document` 合并 `blocks.json`。Demo 数据在灰石关驿站（`fr_greystone_pass_inn`）：`inn_council_rift`（on_enter，引用 ch02「兄弟决裂」幕）和 `refugee_aunt_plea`（manual，用 `#n` 区分两位难民）。
+
+### 已写剧场的地图（2026-12-24，未逐个实机试播）
+
+除测试图 `test_plain_all_classes` 和已有 demo 的灰石关驿站外，内置档案其余 32 张地图新增 64 个剧场：
+
+| 类别 | 地图 | 内容 |
+| --- | --- | --- |
+| 场景地图（可直接播） | 8 张 `fr_*` + `pinebrook_camp_56` | 每张 1 个 `on_enter`（进场迎接/点题）+ 2 个 `manual`（和代表性居民面对面交谈）。`fr_shattered_moon_camp` 用 ch08 四幕 captions（伤兵篝火为 on_enter），同伴全是占位 |
+| 主线战场 | ch01–ch05、map_07/09/10/12a | 引用对应章节 captions 的战前/战中幕，全部 `manual`，镜头在敌我将领间切换；同伴多为占位。等战斗地图 host（M6）接入后由战前/战中钩子触发 |
+| 支线战场 | 12 张 `sq_*` | 按 `story/sidequests/MAPS.md` 的默认支线自写开场（缘由 + 胜利条件提示），全部 `manual` |
+| 演示战场 | `amber_steps_town`、`amber_city` | 一段自写开场 |
+
+批量写入脚本不在仓库里；改单张图直接用 studio「剧场」标签页。
 
 ## 文件
 

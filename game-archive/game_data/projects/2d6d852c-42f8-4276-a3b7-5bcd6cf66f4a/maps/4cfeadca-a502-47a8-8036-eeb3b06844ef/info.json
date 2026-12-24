@@ -1,8 +1,8 @@
 {
 	"id": "4cfeadca-a502-47a8-8036-eeb3b06844ef",
 	"name": "帝国边镇",
-	"revision": 2,
-	"updatedAt": "2026-12-23T10:27:36.306Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "fr_imperial_border_town",
 		"name": "帝国边镇",
@@ -1198,6 +1198,184 @@
 				"dialogue_id": "fr_imperial_border_town.quartermaster"
 			}
 		],
-		"mapType": "scene"
+		"mapType": "scene",
+		"cutscenes": [
+			{
+				"id": "border_town_notice",
+				"title": "征兵告示墙",
+				"trigger": "on_enter",
+				"cast": {
+					"hero": "@leader",
+					"recruiter": "征兵官"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "recruiter",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "recruiter",
+						"text": "奉陛下令：凡年满十六之男丁，三日内至校场报到……"
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "recruiter"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "recruiter"
+					},
+					{
+						"op": "face",
+						"actor": "recruiter",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "名单上的人，都知道自己要去哪儿吗？"
+					},
+					{
+						"op": "say",
+						"actor": "recruiter",
+						"text": "知道又怎样？……我儿子的名字，也在上面。"
+					},
+					{
+						"op": "face",
+						"actor": "recruiter",
+						"to": [
+							14,
+							8
+						]
+					},
+					{
+						"op": "wait",
+						"seconds": 0.6
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "border_town_widow",
+				"title": "挂黑布的门",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"wife": "等丈夫的妻子"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "wife"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "wife"
+					},
+					{
+						"op": "face",
+						"actor": "wife",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "wife",
+						"text": "你从东边来？那你见过银泪河吗？我丈夫说过，等打完那一仗就回来。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "……见过。"
+					},
+					{
+						"op": "say",
+						"actor": "wife",
+						"text": "那就好。他说那条河很好看。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "border_town_smith",
+				"title": "独臂铁匠",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"smith": "退伍独臂铁匠"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "smith"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "smith"
+					},
+					{
+						"op": "face",
+						"actor": "smith",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "smith",
+						"text": "中立国的？哼。帝国统一了，才不会再有仗打。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "你少了一条胳膊，还这么想？"
+					},
+					{
+						"op": "say",
+						"actor": "smith",
+						"text": "就是少了一条，才这么想。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

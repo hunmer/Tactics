@@ -1,8 +1,8 @@
 {
 	"id": "80ef250e-af28-4688-98a7-1bf577e1f708",
 	"name": "烬民游群聚落",
-	"revision": 2,
-	"updatedAt": "2026-12-23T10:27:35.787Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "fr_ashfolk_camp",
 		"name": "烬民游群聚落",
@@ -961,6 +961,184 @@
 				"dialogue_id": "fr_ashfolk_camp.caravan"
 			}
 		],
-		"mapType": "scene"
+		"mapType": "scene",
+		"cutscenes": [
+			{
+				"id": "ashfolk_fire_pit",
+				"title": "火塘边的灰母",
+				"trigger": "on_enter",
+				"cast": {
+					"hero": "@leader",
+					"ash_mother": "灰母",
+					"fire_boy": "守火塘的少年"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "ash_mother",
+						"seconds": 1.0
+					},
+					{
+						"op": "move",
+						"actor": "fire_boy",
+						"to": "ash_mother",
+						"run": true
+					},
+					{
+						"op": "say",
+						"actor": "fire_boy",
+						"text": "灰母！外乡人来了，没带火把！"
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "ash_mother"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "ash_mother"
+					},
+					{
+						"op": "face",
+						"actor": "ash_mother",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "ash_mother",
+						"text": "坐吧，火塘边暖和。烬民不收钱，只换东西——和故事。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "我们想听灰潮的故事。"
+					},
+					{
+						"op": "say",
+						"actor": "ash_mother",
+						"text": "那得慢慢讲。先喝碗灰麦汤。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ashfolk_poet",
+				"title": "半石化的诗人",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"poet": "半石化的诗人"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "poet"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "poet"
+					},
+					{
+						"op": "face",
+						"actor": "poet",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "poet",
+						"text": "二十年前那场灰雪，下了三天三夜。我写过一首诗，记得的人都已经变成了石头。"
+					},
+					{
+						"op": "say",
+						"actor": "poet",
+						"text": "……你要听吗？我只剩上半身能念了。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "我听。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ashfolk_barter",
+				"title": "以物易物",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"barter": "以物易物的老妪"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "barter"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "barter"
+					},
+					{
+						"op": "face",
+						"actor": "barter",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "barter",
+						"text": "金币？那玩意儿在灰海里不如一把盐。拿东西来换。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "那……一把盐换什么？"
+					},
+					{
+						"op": "say",
+						"actor": "barter",
+						"text": "换我告诉你，明天的风往哪边刮。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

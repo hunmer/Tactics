@@ -1,8 +1,8 @@
 {
 	"id": "b35f92b2-8c30-4f29-940a-453f41d4d9fd",
 	"name": "回声深渊 · 岩族故都",
-	"revision": 2,
-	"updatedAt": "2026-12-23T10:27:35.707Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "fr_stoneborn_deep_city",
 		"name": "回声深渊 · 岩族故都",
@@ -1003,6 +1003,193 @@
 				"dialogue_id": "fr_stoneborn_deep_city.gatekeeper"
 			}
 		],
-		"mapType": "scene"
+		"mapType": "scene",
+		"cutscenes": [
+			{
+				"id": "stoneborn_elder_hall",
+				"title": "长老石厅",
+				"trigger": "on_enter",
+				"cast": {
+					"hero": "@leader",
+					"gatekeeper": "岩族守门人",
+					"elder": "岩族长老"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "gatekeeper",
+						"seconds": 0.8
+					},
+					{
+						"op": "move",
+						"actor": "gatekeeper",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "gatekeeper"
+					},
+					{
+						"op": "face",
+						"actor": "gatekeeper",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "gatekeeper",
+						"text": "地面上的人。长老在等你们。"
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "elder"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "elder"
+					},
+					{
+						"op": "face",
+						"actor": "elder",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "elder",
+						"text": "第一纪元的大碎裂，岩族记得最清楚。石头不会忘事。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "那灰潮……也是从那时候开始的吗？"
+					},
+					{
+						"op": "say",
+						"actor": "elder",
+						"text": "去壁画长廊看看吧。比我讲得清楚。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "stoneborn_forge",
+				"title": "大锻炉",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"forge_master": "锻炉大师"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "forge_master"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "forge_master"
+					},
+					{
+						"op": "face",
+						"actor": "forge_master",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "forge_master",
+						"text": "金币？熔了也打不出一枚好钉子。拿矿石来。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "矿石要多少？"
+					},
+					{
+						"op": "say",
+						"actor": "forge_master",
+						"text": "看你的剑想活多久。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "stoneborn_widow",
+				"title": "叛首遗孀",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"widow": "叛首遗孀"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "widow"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "widow"
+					},
+					{
+						"op": "face",
+						"actor": "widow",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "widow",
+						"text": "你就是带兵打败我丈夫的人？"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "……是。"
+					},
+					{
+						"op": "say",
+						"actor": "widow",
+						"text": "他总说岩族该回到地面上去。现在，他回不去了。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

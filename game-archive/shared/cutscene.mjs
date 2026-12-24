@@ -22,6 +22,8 @@ export const CUTSCENE_OPS = Object.freeze(["cinematic", "camera", "follow", "mov
 export const CUTSCENE_TRIGGERS = Object.freeze(["manual", "on_enter"])
 export const CUTSCENE_STYLES = Object.freeze(["bubble", "box"])
 export const LEADER_REF = "@leader"
+/** say.actor 写 "narrator" = 自写旁白（对话框、无说话人名），不是地图单位。 */
+export const NARRATOR_REF = "narrator"
 export const MAX_CUTSCENES = 64
 export const MAX_STEPS = 500
 export const MAX_TEXT = 400
@@ -188,7 +190,7 @@ export function missingCutsceneActors(cutscene, document) {
   const missing = []
   for (const key of cutsceneActorKeys(cutscene)) {
     const ref = cast[key] ?? key
-    if (ref === LEADER_REF) continue
+    if (ref === LEADER_REF || key === NARRATOR_REF) continue
     if (!matchCutsceneUnit(units, ref)) missing.push(key)
   }
   return missing

@@ -1,8 +1,8 @@
 {
 	"id": "7d079e92-de52-4cd9-96b4-538e374deea8",
 	"name": "第十二章 A · 东境高地临时营寨",
-	"revision": 4,
-	"updatedAt": "2026-12-14T07:00:27.186Z",
+	"revision": 5,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "map_12a_east_highland_camp",
 		"name": "第十二章 A · 东境高地临时营寨",
@@ -3088,6 +3088,180 @@
 				],
 				"deploymentLimit": 14
 			}
-		}
+		},
+		"cutscenes": [
+			{
+				"id": "ch12a_silver_pillar",
+				"title": "银白光柱",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch12a",
+					"scene": "ch12a_pre_battle"
+				},
+				"cast": {
+					"hero": "@leader",
+					"adjutant": "骑士团副官",
+					"merc": "佣兵弓手",
+					"veteran_shield": "老将盾卫",
+					"pegasus": "天马斥候",
+					"priest": "随军司祭",
+					"elf": "精灵同伴",
+					"vanguard": "白金盾阵1"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "move",
+						"actor": "elf",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "elf"
+					},
+					{
+						"op": "face",
+						"actor": "elf",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "say",
+						"line": 8
+					},
+					{
+						"op": "say",
+						"line": 9
+					},
+					{
+						"op": "camera",
+						"focus": "vanguard",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"line": 10
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ch12a_paladin_again",
+				"title": "又是你",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch12a",
+					"scene": "ch12a_mid_assault"
+				},
+				"cast": {
+					"hero": "@leader",
+					"adjutant": "骑士团副官",
+					"veteran_shield": "老将盾卫",
+					"pegasus": "天马斥候",
+					"young_inquisitor": "年轻圣裁骑士",
+					"vanguard": "白金盾阵1"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "vanguard",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "camera",
+						"focus": "young_inquisitor",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

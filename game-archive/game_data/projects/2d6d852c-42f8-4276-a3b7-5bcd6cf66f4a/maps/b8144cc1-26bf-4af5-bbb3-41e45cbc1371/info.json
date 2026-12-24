@@ -1,8 +1,8 @@
 {
 	"id": "b8144cc1-26bf-4af5-bbb3-41e45cbc1371",
 	"name": "支线 · 烬海新田与旧堤",
-	"revision": 1,
-	"updatedAt": "2026-12-22T17:59:41.371Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_ash_field",
 		"name": "支线 · 烬海新田与旧堤",
@@ -650,6 +650,74 @@
 					{
 						"x": 19,
 						"y": 5
+					}
+				]
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "sq12_first_furrow",
+				"title": "灰地上的第一垄",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"ash_mother": "灰母",
+					"berserker": "烬民狂战士",
+					"ash_beast": "灰潮石皮兽"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "ash_mother",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "ash_mother",
+						"text": "二十年了，这片灰里没长出过一根草。今天，我们种下第一垄。"
+					},
+					{
+						"op": "move",
+						"actor": "berserker",
+						"to": "ash_mother"
+					},
+					{
+						"op": "face",
+						"actor": "berserker",
+						"to": "ash_mother"
+					},
+					{
+						"op": "say",
+						"actor": "berserker",
+						"text": "白费力气……锄头我磨好了，老婆子你站远点。"
+					},
+					{
+						"op": "camera",
+						"focus": "ash_beast",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"actor": "narrator",
+						"text": "田埂东边的灰雾里，石皮兽低低地喘着气。"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "守住三块新田七个回合。谁也别让灰潮的东西踩进田里！"
+					},
+					{
+						"op": "cinematic",
+						"on": false
 					}
 				]
 			}

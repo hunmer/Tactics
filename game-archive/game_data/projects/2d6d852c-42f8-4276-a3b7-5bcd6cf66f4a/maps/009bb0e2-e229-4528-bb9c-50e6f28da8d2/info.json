@@ -1,8 +1,8 @@
 {
 	"id": "009bb0e2-e229-4528-bb9c-50e6f28da8d2",
 	"name": "支线 · 驿站渡口",
-	"revision": 1,
-	"updatedAt": "2026-12-22T18:39:56.267Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_ferry_inn",
 		"name": "支线 · 驿站渡口",
@@ -795,6 +795,79 @@
 					{
 						"x": 19,
 						"y": 12
+					}
+				]
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "sq28_inn_informant",
+				"title": "驿站里的告发",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"elf": "精灵同伴",
+					"pegasus": "天马斥候",
+					"bounty_captain": "悬赏队长"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "bounty_captain",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "narrator",
+						"text": "驿站老板娘认出了额带下的水晶，转身就去找了悬赏队。"
+					},
+					{
+						"op": "say",
+						"actor": "bounty_captain",
+						"text": "银发、额带、跟着一队义勇军——没错，就是她。"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "move",
+						"actor": "elf",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "elf"
+					},
+					{
+						"op": "face",
+						"actor": "elf",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "elf",
+						"text": "……她儿子在神权国当兵。她只是想换他回家。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "我明白。但今天谁也不能把你带走。护送她去渡口！"
+					},
+					{
+						"op": "say",
+						"actor": "pegasus",
+						"text": "渡口那边交给我，天上看得清楚！"
+					},
+					{
+						"op": "cinematic",
+						"on": false
 					}
 				]
 			}

@@ -1,8 +1,8 @@
 {
 	"id": "aaf2a689-12f7-44c7-a971-04e37d3f7130",
 	"name": "支线 · 义勇军营地近郊",
-	"revision": 1,
-	"updatedAt": "2026-12-22T18:37:33.516Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_volunteer_camp",
 		"name": "支线 · 义勇军营地近郊",
@@ -947,6 +947,83 @@
 					{
 						"x": 11,
 						"y": 15
+					}
+				]
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "sq03_debt_at_gate",
+				"title": "上门的债主",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"merc_archer": "佣兵弓手",
+					"lame_chief": "跛脚村长",
+					"thug": "讨债打手"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "lame_chief",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "lame_chief",
+						"text": "七年前收了定金，临阵就跑——佣兵，你还认这笔账吗？"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "move",
+						"actor": "merc_archer",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "merc_archer"
+					},
+					{
+						"op": "face",
+						"actor": "merc_archer",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "merc_archer",
+						"text": "……我认。但那笔账，不是钱能算的。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "不管当年怎么回事，打手堵营门就不行。守住营门五个回合！"
+					},
+					{
+						"op": "camera",
+						"focus": "thug",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"actor": "thug",
+						"text": "村长，跟他们废什么话，砸进去！"
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "cinematic",
+						"on": false
 					}
 				]
 			}

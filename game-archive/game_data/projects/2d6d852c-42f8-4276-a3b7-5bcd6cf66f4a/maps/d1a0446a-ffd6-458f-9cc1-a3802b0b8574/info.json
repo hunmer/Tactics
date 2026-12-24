@@ -1,8 +1,8 @@
 {
 	"id": "d1a0446a-ffd6-458f-9cc1-a3802b0b8574",
 	"name": "支线 · 旧宅庄园",
-	"revision": 1,
-	"updatedAt": "2026-12-22T18:39:12.395Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_old_manor",
 		"name": "支线 · 旧宅庄园",
@@ -842,6 +842,83 @@
 					{
 						"x": 19,
 						"y": 5
+					}
+				]
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "sq23_old_manor_ledger",
+				"title": "旧宅的账房",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"brother": "主角兄长",
+					"thief": "黑市窃贼",
+					"patrol_captain": "帝国巡逻队长"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "move",
+						"actor": "brother",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "brother"
+					},
+					{
+						"op": "face",
+						"actor": "brother",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "brother",
+						"text": "账房地板下还埋着一箱东西，是父亲留的。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "老宅现在在帝国巡逻线里……你确定还在？"
+					},
+					{
+						"op": "say",
+						"actor": "brother",
+						"text": "我确定。那天夜里，是我亲手帮他埋的。"
+					},
+					{
+						"op": "camera",
+						"focus": "patrol_captain",
+						"seconds": 1.0
+					},
+					{
+						"op": "wait",
+						"seconds": 0.4
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "thief",
+						"text": "暗门我来开，你们从正面引开巡逻队。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
 					}
 				]
 			}

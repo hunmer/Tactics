@@ -1,8 +1,8 @@
 {
 	"id": "acd27a51-07f0-46ce-9e9d-0850c716aea3",
 	"name": "松风村 · 重建",
-	"revision": 2,
-	"updatedAt": "2026-12-23T10:27:35.635Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "fr_pinewind_village",
 		"name": "松风村 · 重建",
@@ -1290,6 +1290,198 @@
 				"dialogue_id": "fr_pinewind_village.peddler"
 			}
 		],
-		"mapType": "scene"
+		"mapType": "scene",
+		"cutscenes": [
+			{
+				"id": "pinewind_rebuild",
+				"title": "重建中的松风村",
+				"trigger": "on_enter",
+				"cast": {
+					"hero": "@leader",
+					"headwoman": "村长寡妇",
+					"apprentice": "木匠学徒"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "headwoman",
+						"seconds": 1.0
+					},
+					{
+						"op": "move",
+						"actor": "headwoman",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "headwoman"
+					},
+					{
+						"op": "face",
+						"actor": "headwoman",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "headwoman",
+						"text": "你们回来了！看，东头那两户的房梁已经架上了。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "比上次来的时候好多了。"
+					},
+					{
+						"op": "say",
+						"actor": "headwoman",
+						"text": "都记着呢——谁搬过木头，谁帮着挑过水。等炊烟都起来了，请你们吃饭。"
+					},
+					{
+						"op": "move",
+						"actor": "apprentice",
+						"to": "hero",
+						"run": true,
+						"async": true
+					},
+					{
+						"op": "wait",
+						"seconds": 0.4
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "face",
+						"actor": "apprentice",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "apprentice",
+						"text": "队长！这回让我跟你们走吧，我能扛三根木头！"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "先把村子的门修好。修好了再说。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "pinewind_river_lanterns",
+				"title": "放河灯的老人",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"lantern_elder": "放河灯的老人"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "lantern_elder"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "lantern_elder"
+					},
+					{
+						"op": "face",
+						"actor": "lantern_elder",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "lantern_elder",
+						"text": "一盏灯一个名字。今年比去年多了七盏。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "……我能也放一盏吗？"
+					},
+					{
+						"op": "say",
+						"actor": "lantern_elder",
+						"text": "当然。写上名字，河会带他回家。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "pinewind_hen_house",
+				"title": "七号鸡",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"hen_lady": "养鸡大婶"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "hen_lady"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "hen_lady"
+					},
+					{
+						"op": "face",
+						"actor": "hen_lady",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "hen_lady",
+						"text": "你看见七号了吗？那只芦花的，又从鸡舍跑了！"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "……七号？"
+					},
+					{
+						"op": "say",
+						"actor": "hen_lady",
+						"text": "全村就它最会跑。抓到了给你两个蛋！"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

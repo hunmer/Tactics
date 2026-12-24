@@ -1,8 +1,8 @@
 {
 	"id": "73c34498-feb1-4517-b3e8-397279be3415",
 	"name": "圣城艾尔萨 · 下城区",
-	"revision": 2,
-	"updatedAt": "2026-12-23T10:27:36.060Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "fr_elsath_lower_city",
 		"name": "圣城艾尔萨 · 下城区",
@@ -1469,6 +1469,186 @@
 				"dialogue_id": "fr_elsath_lower_city.washer"
 			}
 		],
-		"mapType": "scene"
+		"mapType": "scene",
+		"cutscenes": [
+			{
+				"id": "elsath_soup_kitchen",
+				"title": "施粥棚",
+				"trigger": "on_enter",
+				"cast": {
+					"hero": "@leader",
+					"nun": "施粥修女",
+					"gate_guard": "上城哨兵"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "nun",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "nun",
+						"text": "排好队，每人一碗。神爱世人。"
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "nun"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "nun"
+					},
+					{
+						"op": "face",
+						"actor": "nun",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "nun",
+						"text": "旅人？你的同伴为什么遮着额头？"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "风沙大，她眼睛不好。"
+					},
+					{
+						"op": "say",
+						"actor": "nun",
+						"text": "……愿圣光庇佑她。只要不是精灵就好，那些罪人不配喝这碗粥。"
+					},
+					{
+						"op": "camera",
+						"focus": "gate_guard",
+						"seconds": 1.0
+					},
+					{
+						"op": "wait",
+						"seconds": 0.5
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "elsath_confessor",
+				"title": "告解神父的沉默",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"confessor": "告解神父"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "confessor"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "confessor"
+					},
+					{
+						"op": "face",
+						"actor": "confessor",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "confessor",
+						"text": "跟着你的那位老司祭……我在秘殿见过他的脸。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "你要去告发吗？"
+					},
+					{
+						"op": "say",
+						"actor": "confessor",
+						"text": "告解的人说出的事，只有圣光知道。我什么也没看见。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "elsath_pilgrims",
+				"title": "攒了一辈子的路费",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"pilgrims": "朝圣者老夫妇"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "pilgrims"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "pilgrims"
+					},
+					{
+						"op": "face",
+						"actor": "pilgrims",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "pilgrims",
+						"text": "我们从灰潮边上走了两个月才到。净世祭一开，灰潮就会退了吧？"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "……但愿如此。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

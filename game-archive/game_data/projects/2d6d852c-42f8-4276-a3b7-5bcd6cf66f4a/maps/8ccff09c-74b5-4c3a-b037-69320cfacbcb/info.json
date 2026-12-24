@@ -1,8 +1,8 @@
 {
 	"id": "8ccff09c-74b5-4c3a-b037-69320cfacbcb",
 	"name": "第九章 · 东南烬海 · 纯白祭坛遗址",
-	"revision": 8,
-	"updatedAt": "2026-12-14T07:00:27.384Z",
+	"revision": 9,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "map_09_ash_sea_altar_ruins",
 		"name": "第九章 · 东南烬海 · 纯白祭坛遗址",
@@ -3314,6 +3314,177 @@
 				],
 				"deploymentLimit": 9
 			}
-		}
+		},
+		"cutscenes": [
+			{
+				"id": "ch09_ash_folk",
+				"title": "烬海边缘的人",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch09",
+					"scene": "ch09_pre_battle"
+				},
+				"cast": {
+					"hero": "@leader",
+					"pegasus": "天马斥候",
+					"berserker": "烬民狂战士",
+					"ash_mother": "灰母",
+					"young_inquisitor": "年轻圣裁骑士"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "move",
+						"actor": "ash_mother",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "ash_mother"
+					},
+					{
+						"op": "face",
+						"actor": "ash_mother",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "camera",
+						"focus": "young_inquisitor",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "say",
+						"line": 8
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ch09_altar_truth",
+				"title": "祭坛的真相",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch09",
+					"scene": "ch09_mid_truth"
+				},
+				"cast": {
+					"hero": "@leader",
+					"priest": "随军司祭",
+					"ash_mother": "灰母",
+					"young_inquisitor": "年轻圣裁骑士"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "ash_mother",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "camera",
+						"focus": "young_inquisitor",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "camera",
+						"focus": "ash_mother",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "camera",
+						"focus": "young_inquisitor",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

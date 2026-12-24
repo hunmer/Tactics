@@ -1,8 +1,8 @@
 {
 	"id": "d87a2be8-74ee-4ed1-acf4-c36b149af7cd",
 	"name": "支线 · 蓝灯废村钟楼",
-	"revision": 1,
-	"updatedAt": "2026-12-22T18:00:31.981Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_belltower",
 		"name": "支线 · 蓝灯废村钟楼",
@@ -709,6 +709,74 @@
 					{
 						"x": 1,
 						"y": 9
+					}
+				]
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "sq07_lantern_shade",
+				"title": "蓝灯的寻物单",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"shopkeeper": "神秘商店店主",
+					"thief": "黑市窃贼",
+					"bandit_boss": "流匪头目",
+					"wraith": "废村怨影"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "bandit_boss",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "narrator",
+						"text": "蓝灯废村的钟楼下，流匪们正翻捡着村民留下的东西。"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "shopkeeper",
+						"text": "灯罩就在钟楼上。报酬从优——但别问来历，也别透过它看月亮。"
+					},
+					{
+						"op": "say",
+						"actor": "thief",
+						"text": "钟楼窄梯只容一个人，我先上去探路。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "好。其他人跟着我压过去，拿下钟楼门口！"
+					},
+					{
+						"op": "camera",
+						"focus": "wraith",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"actor": "wraith",
+						"text": "……灯……还给……我……"
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "cinematic",
+						"on": false
 					}
 				]
 			}

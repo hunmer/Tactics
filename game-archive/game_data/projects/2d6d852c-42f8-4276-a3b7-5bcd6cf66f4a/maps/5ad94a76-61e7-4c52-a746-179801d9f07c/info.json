@@ -1,8 +1,8 @@
 {
 	"id": "5ad94a76-61e7-4c52-a746-179801d9f07c",
 	"name": "第七章 · 碎月河谷要塞 · 雨晨守城",
-	"revision": 3,
-	"updatedAt": "2026-12-14T07:00:26.833Z",
+	"revision": 4,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "map_07_valley_fortress_defense",
 		"name": "第七章 · 碎月河谷要塞 · 雨晨守城",
@@ -4077,6 +4077,143 @@
 				],
 				"deploymentLimit": 9
 			}
-		}
+		},
+		"cutscenes": [
+			{
+				"id": "ch07_wolf_fang_banner",
+				"title": "黑铁狼牙旗",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch07",
+					"scene": "ch07_pre_battle"
+				},
+				"cast": {
+					"hero": "@leader",
+					"pegasus": "天马斥候",
+					"veteran_shield": "老将盾卫",
+					"adjutant": "骑士团副官",
+					"captive_general": "帝国降将",
+					"ram": "冲车推进兵"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "ram",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "camera",
+						"focus": "captive_general",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ch07_capture",
+				"title": "跪倒的降将",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch07",
+					"scene": "ch07_mid_capture"
+				},
+				"cast": {
+					"hero": "@leader",
+					"thief": "黑市窃贼",
+					"captive_general": "帝国降将"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "captive_general",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "captive_general"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "captive_general"
+					},
+					{
+						"op": "face",
+						"actor": "captive_general",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

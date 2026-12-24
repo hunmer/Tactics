@@ -1,8 +1,8 @@
 {
 	"id": "9add494d-4d92-48f9-8065-6b568a59ca58",
 	"name": "支线 · 桥神木桥",
-	"revision": 1,
-	"updatedAt": "2026-12-22T18:42:56.556Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_toll_bridge",
 		"name": "支线 · 桥神木桥",
@@ -729,6 +729,64 @@
 					{
 						"x": 7,
 						"y": 3
+					}
+				]
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "sq33_bridge_toll",
+				"title": "桥头的过路费",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"best_friend": "主角挚友",
+					"envoy": "桥神使者",
+					"golem": "假石人"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "envoy",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "envoy",
+						"text": "此桥乃桥神所有！过桥者，每人一枚银币！"
+					},
+					{
+						"op": "camera",
+						"focus": "golem",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"actor": "narrator",
+						"text": "石人迈了一步。仔细听，壳子里有人在咳嗽。"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "best_friend",
+						"text": "……那石人里面装的是人吧？"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "桥面只有两格宽。别伤着里面的人，直取祭坛！"
+					},
+					{
+						"op": "cinematic",
+						"on": false
 					}
 				]
 			}

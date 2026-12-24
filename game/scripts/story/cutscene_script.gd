@@ -193,10 +193,14 @@ static func unit_ref(cutscene: Dictionary, actor_key: String) -> String:
 ## say 步骤展开为可播放台词：
 ## {actor_key, speaker_key, speaker（captions 说话人条目，可空）, speaker_name, text, emotion, style}。
 ## captions 为 StoryCaptions 解析产物（可空）；line 越界或幕不存在返回 {}。
-## 未显式给 style 时：有演员 → bubble，旁白/无演员 → box。
+## 未显式给 style 时：有演员 → bubble，旁白/无演员 → box。actor 写 "narrator" 即
+## 自写旁白（text 台词、无说话人名）。
 static func expand_say(cutscene: Dictionary, step: Dictionary, captions: Dictionary) -> Dictionary:
 	var said := {"actor_key": String(step.get("actor", "")), "speaker_key": "", "speaker": {}, "speaker_name": "",
 		"text": String(step.get("text", "")), "emotion": "neutral", "style": String(step.get("style", ""))}
+	if said.actor_key == NARRATOR:
+		said.actor_key = ""
+		said.speaker_key = NARRATOR
 	if step.has("line"):
 		var scene := scene_of(cutscene, captions)
 		var lines: Array = scene.get("lines", [])

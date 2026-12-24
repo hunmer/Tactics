@@ -1,8 +1,8 @@
 {
 	"id": "86e0e023-6cde-4f50-81d9-b1de90179a4a",
 	"name": "暖石阶镇",
-	"revision": 1,
-	"updatedAt": "2026-12-15T17:16:48.597Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "amber_steps_town",
 		"name": "暖石阶镇",
@@ -669,6 +669,79 @@
 					"scale": 1
 				}
 			}
-		}
+		},
+		"cutscenes": [
+			{
+				"id": "amber_steps_arrival",
+				"title": "暖石阶镇的街卫",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"archer": "弓手",
+					"healer": "医师",
+					"watch_captain": "巡卫长"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "move",
+						"actor": "archer",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "archer"
+					},
+					{
+						"op": "face",
+						"actor": "archer",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "archer",
+						"text": "镇口的街卫在看我们，钟堂上还有弓手。"
+					},
+					{
+						"op": "say",
+						"actor": "healer",
+						"text": "我们只是路过的旅人……希望他们也这么想。"
+					},
+					{
+						"op": "camera",
+						"focus": "watch_captain",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"actor": "watch_captain",
+						"text": "外来者，报上名来！"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "看来是谈不拢了。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

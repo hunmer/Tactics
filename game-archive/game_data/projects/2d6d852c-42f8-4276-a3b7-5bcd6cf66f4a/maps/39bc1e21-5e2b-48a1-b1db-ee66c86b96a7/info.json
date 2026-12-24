@@ -1,8 +1,8 @@
 {
 	"id": "39bc1e21-5e2b-48a1-b1db-ee66c86b96a7",
 	"name": "松溪行营",
-	"revision": 9,
-	"updatedAt": "2026-12-23T10:58:14.338Z",
+	"revision": 10,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "pinebrook_camp_56",
 		"name": "松溪行营",
@@ -8554,6 +8554,198 @@
 				"name": "守堤老人",
 				"x": 15,
 				"y": 42
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "pinebrook_muster",
+				"title": "行营点卯",
+				"trigger": "on_enter",
+				"cast": {
+					"hero": "@leader",
+					"quartermaster": "军需书记官",
+					"messenger": "前线信使"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "quartermaster",
+						"seconds": 1.0
+					},
+					{
+						"op": "move",
+						"actor": "quartermaster",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "quartermaster"
+					},
+					{
+						"op": "face",
+						"actor": "quartermaster",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "quartermaster",
+						"text": "队长，松溪行营的补给清点完了：干粮够十天，箭矢还差两成。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "箭矢的事找制箭师。还有别的吗？"
+					},
+					{
+						"op": "say",
+						"actor": "quartermaster",
+						"text": "前线信使刚到，在营门口等您。"
+					},
+					{
+						"op": "camera",
+						"focus": "messenger",
+						"seconds": 1.0
+					},
+					{
+						"op": "move",
+						"actor": "messenger",
+						"to": "hero",
+						"run": true,
+						"async": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "face",
+						"actor": "messenger",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "messenger",
+						"text": "急报！东路的商队被截了，马车夫说看见了圣裁的白旗。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "让马车夫来见我。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "pinebrook_smith",
+				"title": "锻造铁匠",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"smith": "锻造铁匠"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "smith"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "smith"
+					},
+					{
+						"op": "face",
+						"actor": "smith",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "smith",
+						"text": "剑刃卷了？放这儿，明早来拿。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "这么快？"
+					},
+					{
+						"op": "say",
+						"actor": "smith",
+						"text": "仗不等人，铁匠也不能等。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "pinebrook_cook",
+				"title": "兵营炊事长",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"cook": "兵营炊事长"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "cook"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "cook"
+					},
+					{
+						"op": "face",
+						"actor": "cook",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "cook",
+						"text": "今晚加菜！商会大商人送来半扇腊肉——别问代价。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "……我还是问一下吧。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
 			}
 		]
 	}

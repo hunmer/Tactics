@@ -1,8 +1,8 @@
 {
 	"id": "ed6ba0b1-1fce-4893-b8f6-c85fdf29f7da",
 	"name": "碎月自由港",
-	"revision": 2,
-	"updatedAt": "2026-12-23T10:27:35.414Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "fr_moonbay_freeport",
 		"name": "碎月自由港",
@@ -1586,6 +1586,182 @@
 				"dialogue_id": "fr_moonbay_freeport.appraiser"
 			}
 		],
-		"mapType": "scene"
+		"mapType": "scene",
+		"cutscenes": [
+			{
+				"id": "freeport_dock",
+				"title": "码头的船期",
+				"trigger": "on_enter",
+				"cast": {
+					"hero": "@leader",
+					"foreman": "码头搬运工头",
+					"lantern": "后巷提灯人"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "foreman",
+						"seconds": 1.0
+					},
+					{
+						"op": "move",
+						"actor": "foreman",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "foreman"
+					},
+					{
+						"op": "face",
+						"actor": "foreman",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "foreman",
+						"text": "新面孔？船期贴在交易所门口，夜里卸的货……别问。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "夜里卸什么货？"
+					},
+					{
+						"op": "say",
+						"actor": "foreman",
+						"text": "我说了，别问。想知道，去后巷找提灯的人。"
+					},
+					{
+						"op": "camera",
+						"focus": "lantern",
+						"seconds": 1.2
+					},
+					{
+						"op": "wait",
+						"seconds": 0.5
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "freeport_fish_widow",
+				"title": "鱼价",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"fish_widow": "卖鱼寡妇"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "fish_widow"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "fish_widow"
+					},
+					{
+						"op": "face",
+						"actor": "fish_widow",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "fish_widow",
+						"text": "今天的鱼又涨了两文。打仗打仗，连鱼都知道要涨价。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "生意不好做吧。"
+					},
+					{
+						"op": "say",
+						"actor": "fish_widow",
+						"text": "我男人在河谷要塞那年就没了。生意再难，也比那年好做。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "freeport_troupe",
+				"title": "缺一个反派",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"troupe": "剧团班主"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": "troupe"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "troupe"
+					},
+					{
+						"op": "face",
+						"actor": "troupe",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "troupe",
+						"text": "这位队长，长得正气，演反派一定很有反差！"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "……我不会演戏。"
+					},
+					{
+						"op": "say",
+						"actor": "troupe",
+						"text": "不会才好！真反派都不知道自己是反派。"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

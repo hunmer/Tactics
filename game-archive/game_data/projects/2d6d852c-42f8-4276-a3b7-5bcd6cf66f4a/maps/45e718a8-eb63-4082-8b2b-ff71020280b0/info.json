@@ -1,8 +1,8 @@
 {
 	"id": "45e718a8-eb63-4082-8b2b-ff71020280b0",
 	"name": "支线 · 月见花林与观星台",
-	"revision": 1,
-	"updatedAt": "2026-12-22T18:42:12.751Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_moon_grove",
 		"name": "支线 · 月见花林与观星台",
@@ -706,6 +706,84 @@
 				]
 			}
 		],
-		"time_of_day": 22
+		"time_of_day": 22,
+		"cutscenes": [
+			{
+				"id": "sq11_moonflower",
+				"title": "只开一夜的月见花",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"elf": "精灵同伴",
+					"priest": "随军司祭",
+					"hunt_captain": "神权国猎队长"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"actor": "narrator",
+						"text": "满月升起。月见花只开这一夜，天亮前就会合上。"
+					},
+					{
+						"op": "move",
+						"actor": "elf",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "elf"
+					},
+					{
+						"op": "face",
+						"actor": "elf",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "elf",
+						"text": "你们认不出真的。所以我必须来。"
+					},
+					{
+						"op": "say",
+						"actor": "priest",
+						"text": "花圃就在前面。她的水晶灼痛……不能再拖了。"
+					},
+					{
+						"op": "camera",
+						"focus": "hunt_captain",
+						"seconds": 1.2
+					},
+					{
+						"op": "say",
+						"actor": "hunt_captain",
+						"text": "精灵会来摘花——圣座的情报从不出错。"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "八个回合，抢到花圃边！"
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

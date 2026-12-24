@@ -1,8 +1,8 @@
 {
 	"id": "206f0f10-98e8-48dd-abdf-ebf6a63e54b4",
 	"name": "第三章 · 东境 · 松风村",
-	"revision": 4,
-	"updatedAt": "2026-12-14T07:00:26.484Z",
+	"revision": 5,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "ch03_pine_wind_village",
 		"name": "第三章 · 东境 · 松风村",
@@ -2199,6 +2199,202 @@
 				],
 				"deploymentLimit": 7
 			}
-		}
+		},
+		"cutscenes": [
+			{
+				"id": "ch03_pegasus_join",
+				"title": "天马斥候来投",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch03",
+					"scene": "ch03_pre_pegasus_join"
+				},
+				"cast": {
+					"hero": "@leader",
+					"pegasus": "天马斥候",
+					"merc_archer": "佣兵弓手",
+					"adjutant": "骑士团副官",
+					"paladin_squad": "圣裁小队长"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "camera",
+						"focus": "paladin_squad",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ch03_young_paladin",
+				"title": "白旗下的骑士",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch03",
+					"scene": "ch03_mid_young_paladin"
+				},
+				"cast": {
+					"hero": "@leader",
+					"pegasus": "天马斥候",
+					"priest": "随军司祭",
+					"young_paladin": "年轻圣裁骑士",
+					"paladin_squad": "圣裁小队长"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "young_paladin",
+						"seconds": 1.0
+					},
+					{
+						"op": "move",
+						"actor": "young_paladin",
+						"to": "paladin_squad"
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "face",
+						"actor": "young_paladin",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			},
+			{
+				"id": "ch03_incense_smoke",
+				"title": "密林上方的熏烟",
+				"trigger": "manual",
+				"captions": {
+					"chapter": "ch03",
+					"scene": "ch03_post_battle"
+				},
+				"cast": {
+					"hero": "@leader",
+					"young_paladin": "年轻圣裁骑士",
+					"pegasus": "天马斥候",
+					"shield_veteran": "老将盾卫",
+					"priest": "随军司祭"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "young_paladin",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "cinematic",
+						"on": false
+					}
+				]
+			}
+		]
 	}
 }

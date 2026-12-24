@@ -23,6 +23,7 @@ export const CUTSCENE_OPS: readonly CutsceneOp[]
 export const CUTSCENE_TRIGGERS: readonly ("manual" | "on_enter")[]
 export const CUTSCENE_STYLES: readonly ("bubble" | "box")[]
 export const LEADER_REF: "@leader"
+export const NARRATOR_REF: "narrator"
 export const MAX_CUTSCENES: number
 export const MAX_STEPS: number
 export const MAX_TEXT: number

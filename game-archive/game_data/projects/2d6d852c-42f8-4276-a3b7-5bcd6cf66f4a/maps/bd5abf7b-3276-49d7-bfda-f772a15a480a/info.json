@@ -1,8 +1,8 @@
 {
 	"id": "bd5abf7b-3276-49d7-bfda-f772a15a480a",
 	"name": "支线 · 溪畔磨坊村",
-	"revision": 1,
-	"updatedAt": "2026-12-22T17:58:57.785Z",
+	"revision": 2,
+	"updatedAt": "2026-12-24T09:20:32.311Z",
 	"document": {
 		"id": "sq_millbrook",
 		"name": "支线 · 溪畔磨坊村",
@@ -914,6 +914,89 @@
 					{
 						"x": 19,
 						"y": 6
+					}
+				]
+			}
+		],
+		"cutscenes": [
+			{
+				"id": "sq10_mill_siege",
+				"title": "磨坊主的人情",
+				"trigger": "manual",
+				"cast": {
+					"hero": "@leader",
+					"merc_archer": "佣兵弓手",
+					"veteran": "老将盾卫",
+					"grain_captain": "帝国征粮队长",
+					"torch": "火把手"
+				},
+				"steps": [
+					{
+						"op": "cinematic",
+						"on": true
+					},
+					{
+						"op": "camera",
+						"focus": "grain_captain",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "narrator",
+						"text": "南边的磨坊被一队帝国征粮兵围住了，粮车还没装完。"
+					},
+					{
+						"op": "camera",
+						"focus": "hero",
+						"seconds": 1.0
+					},
+					{
+						"op": "say",
+						"actor": "merc_archer",
+						"text": "就是这儿。那老头欠我一顿饭——看来得先替他把门守住。"
+					},
+					{
+						"op": "move",
+						"actor": "veteran",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "veteran"
+					},
+					{
+						"op": "face",
+						"actor": "veteran",
+						"to": "hero"
+					},
+					{
+						"op": "say",
+						"actor": "veteran",
+						"text": "粮车装满要一阵子。小子，磨坊门前交给我。"
+					},
+					{
+						"op": "say",
+						"actor": "hero",
+						"text": "守住六个回合，让粮车出村。弓手压东路，天马盯着火把手！"
+					},
+					{
+						"op": "camera",
+						"focus": "torch",
+						"seconds": 0.8
+					},
+					{
+						"op": "say",
+						"actor": "torch",
+						"text": "嘿嘿，烧了这破磨坊，看他们吃什么！"
+					},
+					{
+						"op": "follow",
+						"actor": "hero"
+					},
+					{
+						"op": "cinematic",
+						"on": false
 					}
 				]
 			}
