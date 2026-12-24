@@ -82,6 +82,10 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 	if _ui.srpg_ui or has_items:
 		_add_action(list, "Item", "随身物品", "icon_potion.png", KEY_3,
 			"%d 可用" % usable_items.size(), has_items, _open_item_picker.bind(u, true))
+	if _ui.talk_options.is_valid():
+		for option in _ui.talk_options.call(u):
+			_add_action(list, "Talk", "交谈", "icon_crystal.png", KEY_NONE,
+				String(option.target.name), true, _ui.on_talk.bind(u, option))
 	if not trade_targets.is_empty():
 		var trade := _add_action(list, "Trade", "交换", "icon_crystal.png", KEY_NONE,
 			"%d 友军" % trade_targets.size(), true, func() -> void:
@@ -157,6 +161,8 @@ func _add_action(list: VBoxContainer, id: String, caption: String, icon: String,
 				button.set("semantic", 0)
 			"Item":
 				button.text = "背包（%s）" % note
+			"Talk":
+				button.text = "交谈（%s）" % note
 			"Trade":
 				button.text = "交换（%s）" % note
 	if handler.is_valid():

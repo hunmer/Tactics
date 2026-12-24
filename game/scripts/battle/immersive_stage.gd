@@ -225,6 +225,9 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 				# stop() 不会发出 finished，逐帧检查以支持跳过和退出。
 				while is_instance_valid(_voice) and _voice.playing and not _skip_requested:
 					await get_tree().process_frame
+				# 音频线程先结束播放，主线程随后才派发 finished。让出本帧再起手。
+				if is_instance_valid(_voice) and not _skip_requested and not _cancelled:
+					await get_tree().process_frame
 				_voice = null
 			if _cancelled:
 				return

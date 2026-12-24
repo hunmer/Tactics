@@ -102,6 +102,8 @@ var can_submit_plan: Callable
 var on_resolve_combat: Callable
 var on_resolve_skill: Callable
 var on_resolve_item: Callable
+var talk_options: Callable
+var on_talk: Callable
 var on_finish_player_action: Callable
 var on_clear_selection: Callable
 var on_clear_pending_move_undo: Callable

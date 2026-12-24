@@ -402,17 +402,22 @@ func _confirm_retreat(battle, fallen: Dictionary, notices: Array) -> void:
 	await process_frame
 	var view = battle._story_flow.retreat_view
 	var voice: AudioStreamPlayer = battle._sfx._reaction_voice
-	_check(voice.playing and voice.stream.resource_path.ends_with("/char_knight_officer/death.ogg"),
+	_check(voice.playing and voice.stream.resource_path.ends_with("/battle_talk/downed_03_2.ogg"),
 		"退场对话出现时播放对应语音")
 	_check(not battle._stage_layer.visible and not battle.battle_ui.visible
 		and battle.mode == battle.Mode.ANIMATING, "回到地图后锁定战斗并隐藏 HUD")
 	_check(view._left.texture != null and view._left.is_visible_in_tree()
-		and view._heading.text == fallen.name and view._text.text == "接下来……就交给你们了……",
+		and view._heading.text == fallen.name and view._text.text == "名册……在左边口袋。别漏了我。",
 		"使用退场角色立绘、姓名和对应中文台词")
 	await create_timer(0.25).timeout
 	_check(view.is_visible_in_tree() and battle.mode == battle.Mode.ANIMATING,
 		"未点击前不能自行继续")
 	notices.append(view._heading.text)
+	_click_dialogue(view._advance)
+	await process_frame
+	_check(view._heading.text == "主角挚友" and view._text.text == "第七条，记住了。"
+		and voice.playing and voice.stream.resource_path.ends_with("/battle_talk/downed_03_4.ogg"),
+		"老将不在场，挚友接续回应")
 	_click_dialogue(view._advance)
 	await process_frame
 	if is_instance_valid(battle) and battle._story_flow.retreat_view != null:

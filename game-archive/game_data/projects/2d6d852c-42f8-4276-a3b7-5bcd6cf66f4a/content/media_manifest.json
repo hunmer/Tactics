@@ -1607,6 +1607,466 @@
       "bytes": 984
     },
     {
+      "path": "audio/voice/battle_talk/downed_01_1.ogg",
+      "bytes": 32250,
+      "sha256": "533abcc626b52617d87904ab541fe597316753b6d9f7077ab207a481d7a672ff"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_01_2.ogg",
+      "bytes": 19272,
+      "sha256": "1a277d5aa51242e8bc2f11475d370fb71b3f0642072810ae7039e4b5948fd122"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_01_3.ogg",
+      "bytes": 22667,
+      "sha256": "6c6cfeb40ef60f27c531b04f7d705d446f4733568db7c5b22c149d05cc96692d"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_01_4.ogg",
+      "bytes": 22458,
+      "sha256": "902a5f31f23dcd6abc887625f6ab2930065eebf6a7c95562b0feefac10778c28"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_02_1.ogg",
+      "bytes": 20587,
+      "sha256": "31bd2f1daf280c43b1d6a7c248e14a2f07670dd76f23515807725097c30b5a50"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_02_2.ogg",
+      "bytes": 32159,
+      "sha256": "12ea89a10a502bae543826120f9a80547a934ac482187aefc1cdd28d5035f650"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_02_3.ogg",
+      "bytes": 27464,
+      "sha256": "eaf090c2e50f8e6cac45a371839b0d770d99af86b9b372ddf7e67a4f864e663c"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_02_4.ogg",
+      "bytes": 22856,
+      "sha256": "0dae1a985f9275b3ed7e95d455374d13d2058e672cbee5d7f719363a8c2a5238"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_03_1.ogg",
+      "bytes": 24385,
+      "sha256": "bcf0c1e367782dcce11cad514b8f902265b9fab140c1e2ba4046762078af88dd"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_03_2.ogg",
+      "bytes": 40089,
+      "sha256": "043d23c2fe93e0c9a62ae9463f71cd0b5d7c221ef00eaf0e4d605e63145a3e4d"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_03_3.ogg",
+      "bytes": 25291,
+      "sha256": "cfbb7d0321fda8e8624314c94dccf9628b5395f764e7273b3ef352344f3742a5"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_03_4.ogg",
+      "bytes": 21456,
+      "sha256": "7129e147105de8f54f15b2727ca5678473e51874207421064089fce01cbbf4cc"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_04_1.ogg",
+      "bytes": 16618,
+      "sha256": "129d472734990e2587fd7572ef12704ad04be0f37f2d80a6c7ec20916195152b"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_04_2.ogg",
+      "bytes": 32282,
+      "sha256": "cd80a228d81a05025813331a60f46463d28c09025f46d8dd110c9834839487df"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_04_3.ogg",
+      "bytes": 28988,
+      "sha256": "7bdc09446629a07e523e6d50fc9f2003e297bcc6f16260f0bcba47f46ce2d591"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_04_4.ogg",
+      "bytes": 27770,
+      "sha256": "8d3aef804bce57f200b500946d8a4d80bdc516e65caf1a47cb3d0247368df89a"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_05_1.ogg",
+      "bytes": 13148,
+      "sha256": "af682ff483778d6d383d745131199272b6937adc82373f748457faa59df99fea"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_05_2.ogg",
+      "bytes": 33328,
+      "sha256": "7f784644574db2e7c0fa812b9481628e9b29ac58462b77f55cd92b136acd5336"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_05_3.ogg",
+      "bytes": 22111,
+      "sha256": "8c88251631dee58044757dc009f43a401984f526fff424a1542153d96fea82ef"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_05_4.ogg",
+      "bytes": 20740,
+      "sha256": "63da1d39e3fad090e500e427e479e3c41a4048bd5da4f2965e1cfc0773fd8eca"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_06_1.ogg",
+      "bytes": 22293,
+      "sha256": "aa3919810e733ced07c56f4bca9c7e268493dddb787c8c1a7048ae5dda84a06e"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_06_2.ogg",
+      "bytes": 27808,
+      "sha256": "926ab26a0bd450d02517dd02aef503c5e8b8cb31863e7dacea813f232b4f71b6"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_06_3.ogg",
+      "bytes": 18432,
+      "sha256": "58db24a52510cb7dc3af43036d5839e922b03d7d1be00e016078ec033e4d684c"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_06_4.ogg",
+      "bytes": 34018,
+      "sha256": "72e1a4b63b6c0f31edc7be620b48c40a2cc447544f0e1a2787b2f8192e98c770"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_07_1.ogg",
+      "bytes": 21747,
+      "sha256": "84988b7a72f2e5498fbd28899ef3f83735ec65ce8b89b6dfc0a8eb3c64e5b0a8"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_07_2.ogg",
+      "bytes": 25798,
+      "sha256": "5efd33842219a3a69b1bb9c1b1e265ad8c5d83e7bb62c914da40e1fecaef9e27"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_07_3.ogg",
+      "bytes": 25964,
+      "sha256": "52aaaf5f4a09d71817ae5b3ede5b8f5f27e94d8329a832dd1d7417baf064a198"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_07_4.ogg",
+      "bytes": 24407,
+      "sha256": "c7023d461a47c64e4f305388b02292b459d0a5b2aeae053dfa68f7d259507ee9"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_08_1.ogg",
+      "bytes": 15488,
+      "sha256": "c14931f9b113a969b2c0b6bb1c37cab504ed57691404ba496c7d07519a0c48ab"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_08_2.ogg",
+      "bytes": 25860,
+      "sha256": "7f9a30e43388ace8290d3bc8d581c24dd8cfa92baa55a98b3dcc75cb7b918e0d"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_08_3.ogg",
+      "bytes": 22671,
+      "sha256": "dcecfa81a4f8653fdbe9707171828060efcea037d0e58b657c775f19f265752a"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_08_4.ogg",
+      "bytes": 31128,
+      "sha256": "ce8a82c808be0e381363f5691698ff8dc270bf640b96268874d3fd9dbec43ccd"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_09_1.ogg",
+      "bytes": 18328,
+      "sha256": "7a82f48a709d7c2d18a0d25058a07715776d91e5aecea8b869d25f7dc4e7372e"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_09_2.ogg",
+      "bytes": 22822,
+      "sha256": "45037b704b6e9b60dff7375f0052696a8d99fb2acbe0b3cff56a26bc0e3fc424"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_09_3.ogg",
+      "bytes": 25981,
+      "sha256": "4ec8e29b5515bfb38a81f659346719e7dca0575f8bd88a95d4aa40da514610ab"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_09_4.ogg",
+      "bytes": 23755,
+      "sha256": "d55429c0bb55c0debc32983f6864db4b4cb2206fee3ff455206767b4e57c128a"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_10_1.ogg",
+      "bytes": 25873,
+      "sha256": "f17b47ac6bc15dbc74590585794630e00c48f0610d09157850863c4c49a2e6a4"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_10_2.ogg",
+      "bytes": 36239,
+      "sha256": "1a7ce47d24cae7d1058a5e44c6748cd4acf584b64eddac3c73482619c8d58176"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_10_3.ogg",
+      "bytes": 36873,
+      "sha256": "416124d305a6aa9a372e57f0a09c98d7edf42bad56ecfefa548348a856afb4fe"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_10_4.ogg",
+      "bytes": 18207,
+      "sha256": "a42984385ada14908e892a17bf38654651b230495365bf74a4889e399fcfb60d"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_11_1.ogg",
+      "bytes": 26210,
+      "sha256": "bec47052fd8cd14a384081bb70432f1d05084f12762afd53cbcff859e6bae0ee"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_11_2.ogg",
+      "bytes": 29381,
+      "sha256": "6caf9011da4939904b9b2003d6ce8158d291ce34ceaf3751aa18d1e56f2e2b03"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_11_3.ogg",
+      "bytes": 9609,
+      "sha256": "e9c663e9cd938928d061ddca5894fa4e6ef590223bfef2304c7badb295d570e1"
+    },
+    {
+      "path": "audio/voice/battle_talk/downed_11_4.ogg",
+      "bytes": 30701,
+      "sha256": "27e6472b3f6f8a226842bc937e82f9c535dbd679bdcb7a45128a5552e590cab3"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_01_1.ogg",
+      "bytes": 27214,
+      "sha256": "6a02b241ec88752cfb1606c3eaf91ae5bb1d6bcd898194cfbb611f5497b44ad1"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_01_2.ogg",
+      "bytes": 16179,
+      "sha256": "3a6b84dc0b872da4611ff3036e2c3a3d30703052d6b6f42af7ec23bae6c24544"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_01_3.ogg",
+      "bytes": 25230,
+      "sha256": "93f2fb2bd54f4c3a45fb4b4fcc830141ccda15f4c770b3041d976a4ab3b7d38e"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_01_4.ogg",
+      "bytes": 18272,
+      "sha256": "593719d5f2d5e111568b202b36609403dd3371684f16a3cf5a2d9fdb8d35eb4b"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_02_1.ogg",
+      "bytes": 33405,
+      "sha256": "63fd5e2c509c91afc91e1afa226f09a9c0ab81804c9c069e8214fb29da04f1f3"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_02_2.ogg",
+      "bytes": 30131,
+      "sha256": "ec5ac57546711e18c328e8e318f55fb647518b6876ac693a4306cc5c0758aa9a"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_03_1.ogg",
+      "bytes": 35373,
+      "sha256": "50aaf838dcf28c897147c2049a9bbf29363259cfd6a8f65f1e8a25b08486b715"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_03_2.ogg",
+      "bytes": 25668,
+      "sha256": "ff95c8765b01c7740d834e9836363a70cf517ec708016c1b94132bc6811cd683"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_03_3.ogg",
+      "bytes": 22159,
+      "sha256": "e5b4c74e3d4de9ce304c0862717f191bc2a115592a91a484048ad71ca0213fa7"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_04_1.ogg",
+      "bytes": 32985,
+      "sha256": "61c1f0aaa7278e650b20beb4ae28824fc444f41283fe9efffedb4b8e591513b6"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_04_2.ogg",
+      "bytes": 11314,
+      "sha256": "26a1c058f6ef3400c051625f295ae638bbf0f0ca3d350d7122a579d88911e9d6"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_04_3.ogg",
+      "bytes": 14184,
+      "sha256": "4c1d91ac6539485b30d378430478c632f7ded684b290e223b61ab924fc6d4ae1"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_05_1.ogg",
+      "bytes": 14115,
+      "sha256": "e0196da53bfcd487dc3e459ebeec59c43c8672ab36e602611c4c26ff3245ef2a"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_05_2.ogg",
+      "bytes": 18311,
+      "sha256": "59b90d0c1ce1698ff3441f9c7e76bbaf0971d440534d8d26976ac335b0c3991f"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_06_1.ogg",
+      "bytes": 24627,
+      "sha256": "c74ef5010bf8231c0a1bf7de5070c511954c02ddb98d3b5b286299a12840ea8b"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_06_2.ogg",
+      "bytes": 36848,
+      "sha256": "1d936a4d739d53473e415c7088c7a250e14c768f51179af1af2e44b659768d5e"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_07_1.ogg",
+      "bytes": 19133,
+      "sha256": "b756d15abd10532468d5e3fdfd76b58c4ca0ac4cf33efe3a7b19bbaa3008b12b"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_07_2.ogg",
+      "bytes": 34270,
+      "sha256": "324e3638f45f56a730dedc7fe1ee3159e16c2b69c9e484709fa778045e1725a9"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_08_1.ogg",
+      "bytes": 25304,
+      "sha256": "074f6ebb5b29be49a5288ba4924c69950d5efb3cd3ee0bf5eb7248cf3fd73b9c"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_08_2.ogg",
+      "bytes": 44125,
+      "sha256": "f9c41d249a9154f04ec255e64feb9327bfb403d7fd1b0008d7359aada147836e"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_09_1.ogg",
+      "bytes": 30094,
+      "sha256": "420a0e85c7ec1c7cf2183545fc43cb15a3dc683ba4cbf09259570282427f1f4b"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_09_2.ogg",
+      "bytes": 12830,
+      "sha256": "bae0047e3f3da02e51a66f0311185605ecd8d6494e9d690357190ac8ae8b58e8"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_09_3.ogg",
+      "bytes": 7800,
+      "sha256": "b8f1f87a90705f3a5d57506a1f6bdddddda0d182fc1db75c680ac60517f56c63"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_10_1.ogg",
+      "bytes": 23288,
+      "sha256": "d8042f43ce9f56345629c47ed1d94c57a631ee157784e5267911ed37e4e95ae3"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_10_2.ogg",
+      "bytes": 46023,
+      "sha256": "c03c35a74f8828a855661dc3c705edc1df6ffdcb1019e0da9894787060ca0d6d"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_11_1.ogg",
+      "bytes": 18488,
+      "sha256": "187fc897a8995bea60d3587c7b3ccc2d21b0f71c6317f44d246f9ec222fac3c4"
+    },
+    {
+      "path": "audio/voice/battle_talk/duels_11_2.ogg",
+      "bytes": 31947,
+      "sha256": "7de5518dc41260ec1cc3dacddfe342c5bc5b67b4125cfd9905b89135ee341a4d"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_01_1.ogg",
+      "bytes": 24608,
+      "sha256": "79c2e1ebd47fd10af166ce3433a3c9bd8493a7453ad9464a1ecb28d67f5da92e"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_01_2.ogg",
+      "bytes": 14198,
+      "sha256": "a5a2bab2ffcefd4b14f2b9a363a63a2dc8d139e0ac24a30ff98f37d8bc2c6c89"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_01_3.ogg",
+      "bytes": 15902,
+      "sha256": "47a41d15f18344019b2d39aaa7df25c5bb6bce4b5453ff4d714e663aba7c28dc"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_01_4.ogg",
+      "bytes": 12648,
+      "sha256": "0640b22ce0c64de89eb6c925a18c154ee3d729887f9cae99e4a6b875f981d711"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_02_1.ogg",
+      "bytes": 9341,
+      "sha256": "6e3ab2037cffcf72672895827eb5e95226e5a4a390c009d145dcd589ae2d9e96"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_02_2.ogg",
+      "bytes": 26369,
+      "sha256": "13dac32d45006f23aadd057c2c01223a73c245f59d4146319a2a8718dedf103d"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_02_3.ogg",
+      "bytes": 10360,
+      "sha256": "cbb0e7a28cba81e0e2eced1d4bb7b23c2d63699a41f504ce28be669898cd2336"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_02_4.ogg",
+      "bytes": 22302,
+      "sha256": "bc931a548bc8c773abdab87d165c18be08fd80380d36f133193db3cc33564189"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_02_5.ogg",
+      "bytes": 47011,
+      "sha256": "54285d679d103ad410bec301a043d1d00a8a78f04700030f553a54b3de8edbd2"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_03_1.ogg",
+      "bytes": 18693,
+      "sha256": "bb7aa8c044d8333bf6028ae94ae168fd98eac995b09e98e784c2c42dbaeb2cb7"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_03_2.ogg",
+      "bytes": 20256,
+      "sha256": "69214af1258f8ca91e6655bb104096e14a690381209a1aeaacfa8c9946447e1b"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_03_3.ogg",
+      "bytes": 16662,
+      "sha256": "1040ea57dfe85ab2b679e368bfba33424a8f932bae9b6534fd4466e8e1a9ca94"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_03_4.ogg",
+      "bytes": 20422,
+      "sha256": "fb0050ef0866781737b5c7ec7c1d53c72c3ae0edafc4e630922965676a2802aa"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_03_5.ogg",
+      "bytes": 24944,
+      "sha256": "6b11a22c572762e1264b2c5bb53847623752202c202cd96487673de45011bdc5"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_04_1.ogg",
+      "bytes": 25464,
+      "sha256": "14293dbe2c1639315238acfad925e2a6a8492230534c1f2ae43c18f8fd210dc4"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_04_2.ogg",
+      "bytes": 13855,
+      "sha256": "b05891cb1140f2658d9ebd16f0f3318f292863593a352173dbabfa40942e8c35"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_04_3.ogg",
+      "bytes": 22894,
+      "sha256": "4f8ce2bdb178116a4e04e80b3a2db245dd42f3cd9d3bbd8eeba872fbc62efed0"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_05_1.ogg",
+      "bytes": 37319,
+      "sha256": "5fc84431130b3c22d127e85939fbeeb43dfecf9a6d69fcb79430ba72202a6b27"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_05_2.ogg",
+      "bytes": 17131,
+      "sha256": "37f14a938d69879538b86c311dd7c98c3c8174eba44a6d433bd57fba0acd34b8"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_05_3.ogg",
+      "bytes": 31373,
+      "sha256": "fd2bac5789a330052557f7dd9b2535fa81d9dea446eadb9bb191fe953524b963"
+    },
+    {
+      "path": "audio/voice/battle_talk/recruit_06_1.ogg",
+      "bytes": 21094,
+      "sha256": "720b159fe46e96e3f93196f784911c7d41fe2c871e09365ad59ce2fcd9b238cb"
+    },
+    {
       "path": "audio/voice/char_best_friend/attack.ogg",
       "sha256": "b8022a12d67ac5f1ca8ed06b85bf3c22bc45a6961425661487ca6ed269e427fb",
       "bytes": 7524

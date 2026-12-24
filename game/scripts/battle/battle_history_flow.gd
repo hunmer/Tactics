@@ -119,6 +119,16 @@ func _apply_snapshot(snap: Dictionary) -> void:
 		var s: Dictionary = snap_units.get(u[&"id"], {}) as Dictionary
 		if s.is_empty():
 			continue
+		if u.faction != s.faction:
+			# 转阵营不改 turn.units 顺序，按原顺序恢复敌军，保留数组引用。
+			_chapter.playerUnits.erase(u)
+			var index := 0
+			for other in _turn.units:
+				if other.id == u.id:
+					break
+				if other.faction == &"enemy":
+					index += 1
+			_chapter.enemyUnits.insert(index, u)
 		u.clear()
 		u.merge(s.duplicate(true))
 	# 2) 重建 grid 占位（place_unit 原地重放 delta 为零，不动已恢复的朝向）

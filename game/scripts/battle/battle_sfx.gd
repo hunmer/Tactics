@@ -84,6 +84,17 @@ func _play_voice(player: AudioStreamPlayer, voice_id: String, slot: String) -> A
 	return null
 
 
+func play_talk(clip: String) -> void:
+	_reaction_voice.stop()
+	if clip.is_empty():
+		return
+	_action_voice.stop()
+	var path := preload("res://scripts/battle/battle_talk.gd").VOICE_DIR + clip + ".ogg"
+	_reaction_voice.stream = Resolver.load_audio(path)
+	if _reaction_voice.stream != null:
+		_reaction_voice.play()
+
+
 func play_selection(unit: Dictionary) -> void:
 	var voice_id := _voice_id(unit)
 	var slot: String = _next_selection.get(voice_id, "select")

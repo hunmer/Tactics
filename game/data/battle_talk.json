@@ -1,0 +1,761 @@
+{
+	"names": {
+		"hero_brother": "主角兄长",
+		"ash_berserker": "烬民狂战士",
+		"thief": "黑市窃贼",
+		"priest": "随军司祭",
+		"knight_officer": "骑士团副官",
+		"best_friend": "主角挚友",
+		"enemy": "敌方",
+		"ash_mother": "灰母",
+		"emperor": "帝国君主",
+		"hierarch": "圣座",
+		"imperial_general": "帝国将官",
+		"inquisitor": "审判官",
+		"captive_general": "降将",
+		"oligarch": "寡头",
+		"young_crusader": "年轻圣裁骑士",
+		"imperial_friend": "帝国旧友",
+		"veteran_shieldbearer": "老将盾卫",
+		"elf_companion": "精灵同伴",
+		"pegasus": "天马斥候",
+		"mercenary": "佣兵弓手",
+		"hero": "主角"
+	},
+	"downed": {
+		"hero": {
+			"low": {
+				"speaker": "hero",
+				"text": "还不能倒……后面还有人。",
+				"ja": "まだ倒れられない。後ろに、みんながいる。",
+				"clip": "downed_01_1"
+			},
+			"death": {
+				"speaker": "hero",
+				"text": "……带大家，走。",
+				"ja": "みんなを……連れて行け。",
+				"clip": "downed_01_2"
+			},
+			"responses": [
+				{
+					"speaker": "best_friend",
+					"text": "喂！谁准你躺下的！",
+					"ja": "おい！誰が寝ていいって言った！",
+					"clip": "downed_01_3"
+				},
+				{
+					"speaker": "knight_officer",
+					"text": "全军护住统帅！",
+					"ja": "全軍、指揮官を守れ！",
+					"clip": "downed_01_4"
+				}
+			]
+		},
+		"best_friend": {
+			"low": {
+				"speaker": "best_friend",
+				"text": "啧，大意了。",
+				"ja": "ちっ、油断した。",
+				"clip": "downed_02_1"
+			},
+			"death": {
+				"speaker": "best_friend",
+				"text": "那个笨蛋……以后谁来打醒你。",
+				"ja": "あの馬鹿……これから誰がぶん殴ってやるんだ。",
+				"clip": "downed_02_2"
+			},
+			"responses": [
+				{
+					"speaker": "hero",
+					"text": "不……起来。你起来！",
+					"ja": "嘘だ……立てよ。立ってくれ！",
+					"clip": "downed_02_3"
+				},
+				{
+					"speaker": "elf_companion",
+					"text": "剑穗我替你收着。",
+					"ja": "剣の飾り紐、私が預かるわ。",
+					"clip": "downed_02_4"
+				}
+			]
+		},
+		"knight_officer": {
+			"low": {
+				"speaker": "knight_officer",
+				"text": "阵线不能断。补位。",
+				"ja": "戦線を切らすな。穴を埋めろ。",
+				"clip": "downed_03_1"
+			},
+			"death": {
+				"speaker": "knight_officer",
+				"text": "名册……在左边口袋。别漏了我。",
+				"ja": "名簿は……左のポケットだ。私の名も忘れるな。",
+				"clip": "downed_03_2"
+			},
+			"responses": [
+				{
+					"speaker": "veteran_shieldbearer",
+					"text": "小子，军纪老子替你看着。",
+					"ja": "若いの、軍紀はわしが守ってやる。",
+					"clip": "downed_03_3"
+				},
+				{
+					"speaker": "best_friend",
+					"text": "第七条，记住了。",
+					"ja": "第七条、覚えたぜ。",
+					"clip": "downed_03_4"
+				}
+			]
+		},
+		"mercenary": {
+			"low": {
+				"speaker": "mercenary",
+				"text": "这一单亏大了。",
+				"ja": "こりゃ大赤字だ。",
+				"clip": "downed_04_1"
+			},
+			"death": {
+				"speaker": "mercenary",
+				"text": "账……一笔勾销。别跟人说。",
+				"ja": "ツケは……帳消しだ。誰にも言うなよ。",
+				"clip": "downed_04_2"
+			},
+			"responses": [
+				{
+					"speaker": "pegasus",
+					"text": "你还欠我一句下课呢！",
+					"ja": "まだ授業は終わりって、言ってないじゃない！",
+					"clip": "downed_04_3"
+				},
+				{
+					"speaker": "thief",
+					"text": "老哥！合伙的事还没办呢！",
+					"ja": "兄貴！組むって話はどうなったんだよ！",
+					"clip": "downed_04_4"
+				}
+			]
+		},
+		"pegasus": {
+			"low": {
+				"speaker": "pegasus",
+				"text": "我还飞得动！",
+				"ja": "まだ飛べます！",
+				"clip": "downed_05_1"
+			},
+			"death": {
+				"speaker": "pegasus",
+				"text": "帮我看看它……它怕黑。",
+				"ja": "あの子を見てきて……暗いの、怖がるから。",
+				"clip": "downed_05_2"
+			},
+			"responses": [
+				{
+					"speaker": "elf_companion",
+					"text": "早饭。你答应过的。",
+					"ja": "朝ごはん。約束したでしょう。",
+					"clip": "downed_05_3"
+				},
+				{
+					"speaker": "veteran_shieldbearer",
+					"text": "丫头！回来！",
+					"ja": "お嬢ちゃん！戻ってこい！",
+					"clip": "downed_05_4"
+				}
+			]
+		},
+		"elf_companion": {
+			"low": {
+				"speaker": "elf_companion",
+				"text": "水晶……好烫。",
+				"ja": "水晶が……熱い。",
+				"clip": "downed_06_1"
+			},
+			"death": {
+				"speaker": "elf_companion",
+				"text": "原来……不是我自己选的时候。",
+				"ja": "最期の時は……自分で選べないのね。",
+				"clip": "downed_06_2"
+			},
+			"responses": [
+				{
+					"speaker": "pegasus",
+					"text": "不要！你看着我！",
+					"ja": "いや！こっちを見て！",
+					"clip": "downed_06_3"
+				},
+				{
+					"speaker": "hero",
+					"text": "撑住，我说过带你看海。",
+					"ja": "しっかりしろ！海を見せるって約束しただろ。",
+					"clip": "downed_06_4"
+				}
+			]
+		},
+		"priest": {
+			"low": {
+				"speaker": "priest",
+				"text": "老朽还不到交账的时候。",
+				"ja": "まだ決算の時ではありませんぞ。",
+				"clip": "downed_07_1"
+			},
+			"death": {
+				"speaker": "priest",
+				"text": "名字……还没念完。",
+				"ja": "まだ……名前を読み終えておらん。",
+				"clip": "downed_07_2"
+			},
+			"responses": [
+				{
+					"speaker": "ash_berserker",
+					"text": "老头！谁让你停的！",
+					"ja": "じじい！誰がやめていいと言った！",
+					"clip": "downed_07_3"
+				},
+				{
+					"speaker": "hero",
+					"text": "您还没去道歉。",
+					"ja": "まだ、謝りに行ってないでしょう。",
+					"clip": "downed_07_4"
+				}
+			]
+		},
+		"veteran_shieldbearer": {
+			"low": {
+				"speaker": "veteran_shieldbearer",
+				"text": "盾还没倒。",
+				"ja": "盾はまだ倒れん。",
+				"clip": "downed_08_1"
+			},
+			"death": {
+				"speaker": "veteran_shieldbearer",
+				"text": "后面的……过去了没有？",
+				"ja": "後ろの連中は……通れたか？",
+				"clip": "downed_08_2"
+			},
+			"responses": [
+				{
+					"speaker": "knight_officer",
+					"text": "过去了。全过去了。",
+					"ja": "通りました。全員です。",
+					"clip": "downed_08_3"
+				},
+				{
+					"speaker": "pegasus",
+					"text": "酒我不管了，您起来。",
+					"ja": "もうお酒のことは言いません。起きてください！",
+					"clip": "downed_08_4"
+				}
+			]
+		},
+		"thief": {
+			"low": {
+				"speaker": "thief",
+				"text": "要命要命，撤撤撤。",
+				"ja": "やばいやばい、ずらかれ！",
+				"clip": "downed_09_1"
+			},
+			"death": {
+				"speaker": "thief",
+				"text": "头一回……没跑掉。",
+				"ja": "逃げ損ねたのは……初めてだ。",
+				"clip": "downed_09_2"
+			},
+			"responses": [
+				{
+					"speaker": "mercenary",
+					"text": "靴子自己收好。……听见没有。",
+					"ja": "靴は自分でしまえ。……聞いてんのか。",
+					"clip": "downed_09_3"
+				},
+				{
+					"speaker": "hero",
+					"text": "他本来可以跑的。",
+					"ja": "あいつは逃げられたのに。",
+					"clip": "downed_09_4"
+				}
+			]
+		},
+		"ash_berserker": {
+			"low": {
+				"speaker": "ash_berserker",
+				"text": "这点口子，比石头软。",
+				"ja": "こんな傷、石より柔らけえ。",
+				"clip": "downed_10_1"
+			},
+			"death": {
+				"speaker": "ash_berserker",
+				"text": "老婆子……名字刻歪了，别骂。",
+				"ja": "ばあさん……名前が曲がっちまった。怒るなよ。",
+				"clip": "downed_10_2"
+			},
+			"responses": [
+				{
+					"speaker": "ash_mother",
+					"text": "刻得好。一个都没歪。",
+					"ja": "上手に彫れたよ。一つも曲がってない。",
+					"clip": "downed_10_3"
+				},
+				{
+					"speaker": "priest",
+					"text": "老朽接着念。",
+					"ja": "わしが続きを読みましょう。",
+					"clip": "downed_10_4"
+				}
+			]
+		},
+		"hero_brother": {
+			"low": {
+				"speaker": "hero_brother",
+				"text": "别看我。守你的阵。",
+				"ja": "私を見るな。自分の陣を守れ。",
+				"clip": "downed_11_1"
+			},
+			"death": {
+				"speaker": "hero_brother",
+				"text": "这回……没站错边吧。",
+				"ja": "今度は……立つ側を間違えなかったよな。",
+				"clip": "downed_11_2"
+			},
+			"responses": [
+				{
+					"speaker": "hero",
+					"text": "哥！",
+					"ja": "兄さん！",
+					"clip": "downed_11_3"
+				},
+				{
+					"speaker": "best_friend",
+					"text": "大少爷，你这样死得也太像话了。",
+					"ja": "若様、ずいぶん立派な死に様じゃないか。",
+					"clip": "downed_11_4"
+				}
+			]
+		}
+	},
+	"duels": [
+		{
+			"pair": [
+				"hero",
+				"imperial_friend"
+			],
+			"chapters": "01 05",
+			"lines": [
+				{
+					"speaker": "imperial_friend",
+					"text": "让开。我不想在这里砍你。",
+					"ja": "どけ。ここでお前を斬りたくない。",
+					"clip": "duels_01_1"
+				},
+				{
+					"speaker": "hero",
+					"text": "那就把刀收回去。",
+					"ja": "なら、剣を収めろ。",
+					"clip": "duels_01_2"
+				},
+				{
+					"speaker": "imperial_friend",
+					"text": "收了刀，灰潮会停吗？",
+					"ja": "収めれば、灰の潮は止まるのか？",
+					"clip": "duels_01_3"
+				},
+				{
+					"speaker": "hero",
+					"text": "烧了村子也不会。",
+					"ja": "村を焼いたって止まらない。",
+					"clip": "duels_01_4"
+				}
+			]
+		},
+		{
+			"pair": [
+				"best_friend",
+				"imperial_friend"
+			],
+			"chapters": "01 05",
+			"lines": [
+				{
+					"speaker": "best_friend",
+					"text": "当年欠我的那顿酒，今天拿剑抵？",
+					"ja": "昔の酒の借り、今日は剣で返す気か？",
+					"clip": "duels_02_1"
+				},
+				{
+					"speaker": "imperial_friend",
+					"text": "抵不掉。活着回去，我还你。",
+					"ja": "返せるものか。生きて帰ったらおごる。",
+					"clip": "duels_02_2"
+				}
+			]
+		},
+		{
+			"pair": [
+				"pegasus",
+				"young_crusader"
+			],
+			"chapters": "03+",
+			"lines": [
+				{
+					"speaker": "pegasus",
+					"text": "松风村的门，是你下令踹的？",
+					"ja": "松風村の戸を蹴破れと命じたのは、あなた？",
+					"clip": "duels_03_1"
+				},
+				{
+					"speaker": "young_crusader",
+					"text": "是。为了大多数人。",
+					"ja": "そうです。大勢を救うために。",
+					"clip": "duels_03_2"
+				},
+				{
+					"speaker": "pegasus",
+					"text": "那一家人不算人？",
+					"ja": "あの家の人たちは人じゃないの？",
+					"clip": "duels_03_3"
+				}
+			]
+		},
+		{
+			"pair": [
+				"priest",
+				"young_crusader"
+			],
+			"chapters": "01-08",
+			"lines": [
+				{
+					"speaker": "priest",
+					"text": "孩子，你念经的样子很像一个人。",
+					"ja": "君が祈る姿は、ある人によく似ている。",
+					"clip": "duels_04_1"
+				},
+				{
+					"speaker": "young_crusader",
+					"text": "谁？",
+					"ja": "誰ですか？",
+					"clip": "duels_04_2"
+				},
+				{
+					"speaker": "priest",
+					"text": "你不会想听的。",
+					"ja": "聞かぬほうがいい。",
+					"clip": "duels_04_3"
+				}
+			]
+		},
+		{
+			"pair": [
+				"thief",
+				"oligarch"
+			],
+			"chapters": "06",
+			"lines": [
+				{
+					"speaker": "oligarch",
+					"text": "吃里扒外的东西。",
+					"ja": "この恩知らずめ。",
+					"clip": "duels_05_1"
+				},
+				{
+					"speaker": "thief",
+					"text": "里面您也没给饭啊。",
+					"ja": "飯もくれなかったくせに。",
+					"clip": "duels_05_2"
+				}
+			]
+		},
+		{
+			"pair": [
+				"veteran_shieldbearer",
+				"captive_general"
+			],
+			"chapters": "07",
+			"lines": [
+				{
+					"speaker": "captive_general",
+					"text": "老东西，你挡得住几回？",
+					"ja": "老いぼれ、何度しのげる？",
+					"clip": "duels_06_1"
+				},
+				{
+					"speaker": "veteran_shieldbearer",
+					"text": "灰柳村挡不住。今天够了。",
+					"ja": "灰柳村では防げなかった。今日は十分だ。",
+					"clip": "duels_06_2"
+				}
+			]
+		},
+		{
+			"pair": [
+				"elf_companion",
+				"inquisitor"
+			],
+			"chapters": "04+",
+			"lines": [
+				{
+					"speaker": "inquisitor",
+					"text": "归还神赐之光。",
+					"ja": "神の光を返せ。",
+					"clip": "duels_07_1"
+				},
+				{
+					"speaker": "elf_companion",
+					"text": "从我族人额头上挖下来的，叫神赐？",
+					"ja": "同胞の額からえぐり取ったものが、神の恵みですって？",
+					"clip": "duels_07_2"
+				}
+			]
+		},
+		{
+			"pair": [
+				"mercenary",
+				"imperial_general"
+			],
+			"chapters": "10+",
+			"lines": [
+				{
+					"speaker": "imperial_general",
+					"text": "他们付你多少？我出三倍。",
+					"ja": "報酬はいくらだ？三倍出そう。",
+					"clip": "duels_08_1"
+				},
+				{
+					"speaker": "mercenary",
+					"text": "三倍不够。我这单很贵——没收钱。",
+					"ja": "三倍じゃ足りねえ。高い仕事でね、タダで受けたんだ。",
+					"clip": "duels_08_2"
+				}
+			]
+		},
+		{
+			"pair": [
+				"hero",
+				"hero_brother"
+			],
+			"chapters": "15a",
+			"lines": [
+				{
+					"speaker": "hero_brother",
+					"text": "剑举得太高了。父亲说过多少次。",
+					"ja": "剣が高すぎる。父上に何度言われた。",
+					"clip": "duels_09_1"
+				},
+				{
+					"speaker": "hero",
+					"text": "你还记得。",
+					"ja": "覚えてたんだね。",
+					"clip": "duels_09_2"
+				},
+				{
+					"speaker": "hero_brother",
+					"text": "……少废话。",
+					"ja": "……黙れ。",
+					"clip": "duels_09_3"
+				}
+			]
+		},
+		{
+			"pair": [
+				"priest",
+				"hierarch"
+			],
+			"chapters": "15a",
+			"lines": [
+				{
+					"speaker": "hierarch",
+					"text": "师弟，你老了。",
+					"ja": "弟弟子よ、老いたな。",
+					"clip": "duels_10_1"
+				},
+				{
+					"speaker": "priest",
+					"text": "你没老。二十年前停在那里，一步没走。",
+					"ja": "あなたは変わらない。二十年前から一歩も動いておらん。",
+					"clip": "duels_10_2"
+				}
+			]
+		},
+		{
+			"pair": [
+				"hero",
+				"emperor"
+			],
+			"chapters": "15b",
+			"lines": [
+				{
+					"speaker": "emperor",
+					"text": "你的剑护过几个人？",
+					"ja": "その剣で何人守った？",
+					"clip": "duels_11_1"
+				},
+				{
+					"speaker": "hero",
+					"text": "数得过来。所以每个都记得。",
+					"ja": "数えられるよ。だから一人残らず覚えてる。",
+					"clip": "duels_11_2"
+				}
+			]
+		}
+	],
+	"recruit": [
+		{
+			"actor": "hero",
+			"target": "thief",
+			"chapters": "06",
+			"lines": [
+				{
+					"speaker": "hero",
+					"text": "他把你关在门外了。",
+					"ja": "あいつ、君を締め出したな。",
+					"clip": "recruit_01_1"
+				},
+				{
+					"speaker": "thief",
+					"text": "看见了，不用提醒！",
+					"ja": "見りゃ分かるよ！",
+					"clip": "recruit_01_2"
+				},
+				{
+					"speaker": "hero",
+					"text": "这边管饭。",
+					"ja": "こっちは飯が出るぞ。",
+					"clip": "recruit_01_3"
+				},
+				{
+					"speaker": "thief",
+					"text": "……几顿？",
+					"ja": "……一日何食？",
+					"clip": "recruit_01_4"
+				}
+			]
+		},
+		{
+			"actor": "hero",
+			"target": "ash_berserker",
+			"chapters": "09",
+			"lines": [
+				{
+					"speaker": "ash_berserker",
+					"text": "滚开。",
+					"ja": "失せろ。",
+					"clip": "recruit_02_1"
+				},
+				{
+					"speaker": "hero",
+					"text": "我父亲死在灰潮防线上。",
+					"ja": "父は灰の潮の防衛線で死んだ。",
+					"clip": "recruit_02_2"
+				},
+				{
+					"speaker": "ash_berserker",
+					"text": "哪一段？",
+					"ja": "どの辺だ？",
+					"clip": "recruit_02_3"
+				},
+				{
+					"speaker": "hero",
+					"text": "东南，石墙那段。",
+					"ja": "南東の、石垣のところだ。",
+					"clip": "recruit_02_4"
+				},
+				{
+					"speaker": "ash_berserker",
+					"text": "……老婆子见过那堵墙。先别打，听她说。",
+					"ja": "ばあさんがその壁を見た。待て、まず話を聞け。",
+					"clip": "recruit_02_5"
+				}
+			]
+		},
+		{
+			"actor": "pegasus",
+			"target": "young_crusader",
+			"chapters": "b",
+			"lines": [
+				{
+					"speaker": "pegasus",
+					"text": "你在烬海看见了。",
+					"ja": "灰の海で見たでしょう。",
+					"clip": "recruit_03_1"
+				},
+				{
+					"speaker": "young_crusader",
+					"text": "看见了，然后呢？",
+					"ja": "見ました。それで？",
+					"clip": "recruit_03_2"
+				},
+				{
+					"speaker": "pegasus",
+					"text": "然后你可以停下。",
+					"ja": "もうやめていいんだよ。",
+					"clip": "recruit_03_3"
+				},
+				{
+					"speaker": "young_crusader",
+					"text": "停下之后去哪？",
+					"ja": "やめたら、どこへ行けば？",
+					"clip": "recruit_03_4"
+				},
+				{
+					"speaker": "pegasus",
+					"text": "这边缺人喂马。",
+					"ja": "こっちは馬の餌やりが足りないの。",
+					"clip": "recruit_03_5"
+				}
+			]
+		},
+		{
+			"actor": "best_friend",
+			"target": "imperial_friend",
+			"chapters": "10+",
+			"lines": [
+				{
+					"speaker": "best_friend",
+					"text": "过来就把话说清楚。",
+					"ja": "こっちへ来て、ちゃんと説明しろ。",
+					"clip": "recruit_04_1"
+				},
+				{
+					"speaker": "imperial_friend",
+					"text": "说不清。",
+					"ja": "説明できない。",
+					"clip": "recruit_04_2"
+				},
+				{
+					"speaker": "best_friend",
+					"text": "那就边打边想。",
+					"ja": "じゃあ戦いながら考えろ。",
+					"clip": "recruit_04_3"
+				}
+			]
+		},
+		{
+			"actor": "hero",
+			"target": "captive_general",
+			"chapters": "07",
+			"lines": [
+				{
+					"speaker": "hero",
+					"text": "放下刀，灰柳村的账可以坐下来算。",
+					"ja": "剣を置け。灰柳村のことは座って話そう。",
+					"clip": "recruit_05_1"
+				},
+				{
+					"speaker": "captive_general",
+					"text": "算得清吗？",
+					"ja": "それでけりがつくのか？",
+					"clip": "recruit_05_2"
+				},
+				{
+					"speaker": "hero",
+					"text": "算不清。但死了就没人认。",
+					"ja": "つかない。でも死んだら誰が責任を取る？",
+					"clip": "recruit_05_3"
+				}
+			]
+		}
+	],
+	"failure": {
+		"speaker": "enemy",
+		"text": "话说完了？那拔剑吧。",
+		"ja": "話は済んだか？なら剣を抜け。",
+		"clip": "recruit_06_1"
+	}
+}

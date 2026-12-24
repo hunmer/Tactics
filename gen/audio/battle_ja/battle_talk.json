@@ -1,0 +1,600 @@
+{
+  "canvas": "f42a4fbae0464d8fb741b9631dcdbb2d",
+  "model": "seed-audio-1.5",
+  "language": "ja",
+  "takes": {
+    "hero": {
+      "speaker": "hero",
+      "reference": "a-7fBNLfUDmN",
+      "node": "a-WEwf7M5iBE",
+      "task": "20261224094703980762737",
+      "sha256": "a3344bad11c11fa948802721da420914b198ff804af27ac18cd557bba84d373d",
+      "cuts": {
+        "downed_01_1": [
+          0,
+          4.03
+        ],
+        "downed_01_2": [
+          4.87,
+          7.13
+        ],
+        "downed_02_3": [
+          8.38,
+          12.02
+        ],
+        "downed_06_4": [
+          13.17,
+          17.44
+        ],
+        "downed_07_4": [
+          18.39,
+          21.37
+        ],
+        "downed_09_4": [
+          22.48,
+          25.42
+        ],
+        "downed_11_3": [
+          26.79,
+          27.79
+        ]
+      }
+    },
+    "best_friend": {
+      "speaker": "best_friend",
+      "reference": "a-k4xZ2tNafY",
+      "node": "a-EBxzoiwf8v",
+      "task": "20261224095003985202737",
+      "sha256": "ddc9cb0a955b47bd6dce31b9be96def07c60a836f34b4a8dbae029a317341c73",
+      "cuts": {
+        "downed_01_3": [
+          0,
+          2.9
+        ],
+        "downed_02_1": [
+          3.9,
+          6.37
+        ],
+        "downed_02_2": [
+          6.7,
+          10.82
+        ],
+        "downed_03_4": [
+          12.02,
+          14.52
+        ],
+        "downed_11_4": [
+          15.75,
+          19.81
+        ],
+        "duels_02_1": [
+          20.83,
+          25.14
+        ],
+        "recruit_04_1": [
+          26.25,
+          29.42
+        ],
+        "recruit_04_3": [
+          30.24,
+          33.03
+        ]
+      }
+    },
+    "knight_officer": {
+      "speaker": "knight_officer",
+      "reference": "a-PDFEmL9KBk",
+      "node": "a-R16BB34J2j",
+      "task": "20261224095003759032737",
+      "sha256": "364fb0a124a892a6d32a91e64ba2512a34a167ef6b745d66658cacd2bdaf168b",
+      "cuts": {
+        "downed_01_4": [
+          0,
+          2.65
+        ],
+        "downed_03_1": [
+          3.32,
+          6.38
+        ],
+        "downed_03_2": [
+          6.99,
+          13.0
+        ],
+        "downed_08_3": [
+          13.79,
+          16.75
+        ]
+      }
+    },
+    "elf_companion": {
+      "speaker": "elf_companion",
+      "reference": "a-E4YmZocDJk",
+      "node": "a-ePATJyjRWA",
+      "task": "20261224095003832822737",
+      "sha256": "2abcb67138b5647e23d41d794fe12307155f07e2b8eac9d7fe193dd75c3c9c02",
+      "cuts": {
+        "downed_02_4": [
+          0,
+          2.71
+        ],
+        "downed_05_3": [
+          3.62,
+          6.32
+        ],
+        "downed_06_1": [
+          7.23,
+          10.08
+        ],
+        "downed_06_2": [
+          10.66,
+          14.1
+        ],
+        "duels_07_2": [
+          14.8,
+          19.07
+        ]
+      }
+    },
+    "veteran_shieldbearer": {
+      "speaker": "veteran_shieldbearer",
+      "reference": "a-Zg1Dqvm4ep",
+      "node": "a-DtMCJxHxuA",
+      "task": "20261224095003239532737",
+      "sha256": "46a41beb85c20cd9b0a225f4e600ef762e7a8ae5a6d61c41b3132db40c751c4c",
+      "cuts": {
+        "downed_03_3": [
+          0,
+          3.13
+        ],
+        "downed_05_4": [
+          4.02,
+          6.46
+        ],
+        "downed_08_1": [
+          7.18,
+          8.82
+        ],
+        "downed_08_2": [
+          9.59,
+          12.74
+        ]
+      }
+    },
+    "veteran_shieldbearerB": {
+      "speaker": "veteran_shieldbearer",
+      "reference": "a-Zg1Dqvm4ep",
+      "node": "a-sDReIX5pJU",
+      "task": "20261224095503598692737",
+      "sha256": "b51f779c0123b4acd72b439878084f266443de06d79b99959ec6de1679d66f21",
+      "cuts": {
+        "duels_06_2": [
+          0,
+          4.92
+        ]
+      }
+    },
+    "mercenary": {
+      "speaker": "mercenary",
+      "reference": "a-RCjjaFW3T7",
+      "node": "a-rWzdF5PAEP",
+      "task": "20261224095103978362737",
+      "sha256": "5e35cac718262abec8028d11e0af52911df5c027b7e3bb9a90fa01b7ce44f72e",
+      "cuts": {
+        "downed_04_1": [
+          0,
+          1.86
+        ],
+        "downed_04_2": [
+          2.26,
+          6.67
+        ],
+        "downed_09_3": [
+          7.21,
+          10.58
+        ],
+        "duels_08_2": [
+          11.05,
+          16.73
+        ]
+      }
+    },
+    "pegasus": {
+      "speaker": "pegasus",
+      "reference": "a-Sg8JJonDkQ",
+      "node": "a-uvI84BWizV",
+      "task": "20261224095103321812737",
+      "sha256": "3335bfcbd0c80548b7f8f581affaa70bd3b3ad4d5acae56a06a66afb030794af",
+      "cuts": {
+        "downed_04_3": [
+          0,
+          3.58
+        ],
+        "downed_05_1": [
+          4.46,
+          5.72
+        ],
+        "downed_05_2": [
+          6.98,
+          11.26
+        ],
+        "downed_06_3": [
+          12.26,
+          14.31
+        ],
+        "downed_08_4": [
+          15.34,
+          19.1
+        ],
+        "duels_03_1": [
+          21.29,
+          25.44
+        ],
+        "duels_03_3": [
+          26.71,
+          29.12
+        ],
+        "recruit_03_1": [
+          30.61,
+          32.58
+        ],
+        "recruit_03_3": [
+          34.28,
+          36.13
+        ],
+        "recruit_03_5": [
+          37.92,
+          40.93
+        ]
+      }
+    },
+    "thiefB": {
+      "speaker": "thief",
+      "reference": "a-VOv3p0PFTB",
+      "node": "a-8MtHv6paxn",
+      "task": "20261224095503057092737",
+      "sha256": "c79691efe7da57cfb2d1f87fc4194e9e92a11010d477636904c1da6df73879ac",
+      "cuts": {
+        "downed_04_4": [
+          0,
+          3.43
+        ]
+      }
+    },
+    "thief": {
+      "speaker": "thief",
+      "reference": "a-VOv3p0PFTB",
+      "node": "a-jOfjk1wDSK",
+      "task": "20261224095103317952737",
+      "sha256": "0f5e16af031ea303e0d122c9e225f15978bf3055e7c7f6f1bcf9cb112299bb07",
+      "cuts": {
+        "downed_09_1": [
+          4.11,
+          6.14
+        ],
+        "downed_09_2": [
+          6.93,
+          9.75
+        ],
+        "duels_05_2": [
+          10.39,
+          12.33
+        ],
+        "recruit_01_2": [
+          12.85,
+          14.34
+        ],
+        "recruit_01_4": [
+          14.83,
+          16.13
+        ]
+      }
+    },
+    "priest": {
+      "speaker": "priest",
+      "reference": "a-wzAWbvPQ3N",
+      "node": "a-9NfKJXxgDV",
+      "task": "20261224095103202782737",
+      "sha256": "e8fb0936fd2caa7b4bee78c9763e3edc78bbbf43f404cba764c3ec11ac0b501c",
+      "cuts": {
+        "downed_07_1": [
+          0,
+          2.34
+        ],
+        "downed_07_2": [
+          3.14,
+          6.14
+        ],
+        "downed_10_4": [
+          7.05,
+          9.01
+        ],
+        "duels_04_1": [
+          9.88,
+          13.8
+        ],
+        "duels_04_3": [
+          14.94,
+          16.44
+        ],
+        "duels_10_2": [
+          17.46,
+          23.59
+        ]
+      }
+    },
+    "ash_berserker": {
+      "speaker": "ash_berserker",
+      "reference": "a-JGi2yv7Crt",
+      "node": "a-TWvQ0vZcuz",
+      "task": "20261224095103970452737",
+      "sha256": "c5e85e96db06b2541a1ce088a383239abad0e95de6c3847294c4bd63449128c8",
+      "cuts": {
+        "downed_07_3": [
+          0,
+          3.34
+        ],
+        "downed_10_1": [
+          4.47,
+          7.65
+        ],
+        "downed_10_2": [
+          8.54,
+          13.47
+        ],
+        "recruit_02_1": [
+          14.08,
+          14.92
+        ],
+        "recruit_02_3": [
+          15.69,
+          16.66
+        ],
+        "recruit_02_5": [
+          17.46,
+          23.96
+        ]
+      }
+    },
+    "ash_motherB": {
+      "speaker": "ash_mother",
+      "reference": null,
+      "node": "a-XCneccigCr",
+      "task": "20261224095403979492737",
+      "sha256": "2299620f56a94e4e974d9c2a2124c87ed46df80fe74d5391c1be0d3d565fa40e",
+      "cuts": {
+        "downed_10_3": [
+          0,
+          4.91
+        ]
+      }
+    },
+    "hero_brother": {
+      "speaker": "hero_brother",
+      "reference": "a-ogEC7MqzoK",
+      "node": "a-NkOmMg2F2q",
+      "task": "20261224095103768432737",
+      "sha256": "ac49d2fd923ccc60ccfc9a023f30c26809ae6bede2046b30c5e21a7f625219dd",
+      "cuts": {
+        "downed_11_1": [
+          0,
+          3.2
+        ],
+        "downed_11_2": [
+          4.06,
+          7.78
+        ],
+        "duels_09_1": [
+          8.6,
+          12.27
+        ],
+        "duels_09_3": [
+          12.94,
+          13.64
+        ]
+      }
+    },
+    "imperial_friend": {
+      "speaker": "imperial_friend",
+      "reference": "a-sYRQhDbWg6",
+      "node": "a-fmn2MXLe2P",
+      "task": "20261224095203545962737",
+      "sha256": "279dc4883693d2d2a626c232627256dac7fab4658f2900b60eb24a05ca6584a0",
+      "cuts": {
+        "duels_01_1": [
+          0,
+          3.49
+        ],
+        "duels_01_3": [
+          4.52,
+          7.52
+        ],
+        "duels_02_2": [
+          8.36,
+          12.23
+        ],
+        "recruit_04_2": [
+          13.17,
+          14.64
+        ]
+      }
+    },
+    "hero2": {
+      "speaker": "hero",
+      "reference": "a-7fBNLfUDmN",
+      "node": "a-g84cs0acOL",
+      "task": "20261224095203156732737",
+      "sha256": "573011edefbd253097365d6f5a6fde23b292ae066acf4c8bbbbafd2c473c0a77",
+      "cuts": {
+        "duels_01_2": [
+          0,
+          1.86
+        ],
+        "duels_01_4": [
+          2.68,
+          4.57
+        ],
+        "duels_09_2": [
+          5.5,
+          6.74
+        ],
+        "duels_11_2": [
+          7.76,
+          11.78
+        ],
+        "recruit_01_1": [
+          12.96,
+          15.82
+        ],
+        "recruit_01_3": [
+          16.79,
+          18.43
+        ],
+        "recruit_02_2": [
+          19.62,
+          22.77
+        ],
+        "recruit_02_4": [
+          23.79,
+          26.38
+        ],
+        "recruit_05_3": [
+          32.6,
+          36.76
+        ]
+      }
+    },
+    "heroB": {
+      "speaker": "hero",
+      "reference": "a-7fBNLfUDmN",
+      "node": "a-nGXSUfa8xR",
+      "task": "20261224095603123122737",
+      "sha256": "dba99fbce6966c6d988d6e0738282fcc3bff1c89e1ecd0e76f95b985536faa63",
+      "cuts": {
+        "recruit_05_1": [
+          0,
+          4.79
+        ]
+      }
+    },
+    "young_crusader": {
+      "speaker": "young_crusader",
+      "reference": "a-9d9T6JNoLb",
+      "node": "a-LjG7VPAYmN",
+      "task": "20261224095203249152737",
+      "sha256": "a5d17ae0d181cc187d2ffdbcc3b59f6363d195bc9ce51411a906014d79bf9b70",
+      "cuts": {
+        "duels_03_2": [
+          0,
+          3.19
+        ],
+        "duels_04_2": [
+          4.33,
+          5.45
+        ],
+        "recruit_03_2": [
+          6.47,
+          8.89
+        ],
+        "recruit_03_4": [
+          9.87,
+          12.33
+        ]
+      }
+    },
+    "oligarch": {
+      "speaker": "oligarch",
+      "reference": null,
+      "node": "a-7QeZh3H8tu",
+      "task": "20261224095203823432737",
+      "sha256": "c374b318fa582b63f874fad90b5cde9966977358ddc76073ad707109ce6e5adf",
+      "cuts": {
+        "duels_05_1": [
+          0,
+          1.66
+        ]
+      }
+    },
+    "captive_general": {
+      "speaker": "captive_general",
+      "reference": null,
+      "node": "a-flKEIf4OaR",
+      "task": "20261224095203949522737",
+      "sha256": "c2329b4351fa1e9b5f3306ad1c91c8c6c3b750c970053beb1275b37571bfc107",
+      "cuts": {
+        "duels_06_1": [
+          0,
+          3.19
+        ],
+        "recruit_05_2": [
+          3.97,
+          5.82
+        ]
+      }
+    },
+    "inquisitorB": {
+      "speaker": "inquisitor",
+      "reference": null,
+      "node": "a-HVE4TncS8N",
+      "task": "20261224095403885872737",
+      "sha256": "04802c7ef5357a87e4167185b85f8a6f21a623ef17e5efbe539196df05c578ab",
+      "cuts": {
+        "duels_07_1": [
+          0,
+          2.26
+        ]
+      }
+    },
+    "imperial_generalB": {
+      "speaker": "imperial_general",
+      "reference": null,
+      "node": "a-8DY7M6d0s3",
+      "task": "20261224095403049902737",
+      "sha256": "4efb79149158bba4691aa61e3952886b62cfe475ad507808d2040879298ebdcb",
+      "cuts": {
+        "duels_08_1": [
+          0,
+          4.54
+        ]
+      }
+    },
+    "hierarchB": {
+      "speaker": "hierarch",
+      "reference": "a-nVgJXd25dn",
+      "node": "a-GCDGRPnckL",
+      "task": "20261224095503362422737",
+      "sha256": "6f481e46f126d7cef004cf5dd956040a102b72c8787394f975a00a86024bcc89",
+      "cuts": {
+        "duels_10_1": [
+          0,
+          2.81
+        ]
+      }
+    },
+    "emperor": {
+      "speaker": "emperor",
+      "reference": "a-FnRFuZz83s",
+      "node": "a-CszItUXit5",
+      "task": "20261224095303530292737",
+      "sha256": "88e3bb7b6c852f117a9433a3df70b9ef1457fa8491ed71ef65e8960639dd86f4",
+      "cuts": {
+        "duels_11_1": [
+          0,
+          2.07
+        ]
+      }
+    },
+    "enemy": {
+      "speaker": "enemy",
+      "reference": null,
+      "node": "a-t78yWQMzSD",
+      "task": "20261224095403842372737",
+      "sha256": "dd2bac39da7fa6197ed6f251ebf8ec10d233bd8ae3d693a6cdb8042e8fd97969",
+      "cuts": {
+        "recruit_06_1": [
+          0,
+          3.54
+        ]
+      }
+    }
+  }
+}

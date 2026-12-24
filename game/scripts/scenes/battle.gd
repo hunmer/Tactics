@@ -843,6 +843,7 @@ func _configure_action_modules() -> void:
 	_presentation = ActionPresentationScript.new()
 	_presentation.name = "BattleActionPresentation"
 	add_child(_presentation)
+	_story_flow.talk_voice.connect(_sfx.play_talk)
 	_story_flow.retreat_started.connect(_sfx.play_retreat)
 	_presentation.player_defeated.connect(func(unit: Dictionary):
 		_story_flow.queue_retreat(unit, _sfx.retreat_line(unit)))
@@ -855,6 +856,7 @@ func _configure_turn_signals() -> void:
 	# 5. 输入 + 回合
 	turn.condition_tick.connect(_on_condition_tick)
 	turn.forced_strike.connect(func(unit: Dictionary, target: Dictionary, kind: String, hit: bool):
+		_story_flow.queue_duel(unit, target)
 		_fx.spawn_float_text(unit, BuffSystem.CONDITIONS[kind] + " → " + String(target.name), Color.PLUM)
 		if not hit:
 			_fx.spawn_float_text(target, "闪避", Color.WHITE)
@@ -1092,6 +1094,8 @@ func _inject_battle_ui_callables() -> void:
 	battle_ui.on_resolve_combat = _resolve_combat
 	battle_ui.on_resolve_skill = _resolve_skill
 	battle_ui.on_resolve_item = _resolve_item
+	battle_ui.talk_options = _story_flow.talk_options
+	battle_ui.on_talk = _resolve_talk
 	battle_ui.on_finish_player_action = _finish_player_action
 	battle_ui.on_clear_selection = _clear_selection
 	battle_ui.on_clear_pending_move_undo = _clear_pending_move_undo
@@ -1222,6 +1226,26 @@ func _hud_command(command_id: String, unit_id: String) -> void:
 			pass
 
 
+func _resolve_talk(actor: Dictionary, option: Dictionary) -> void:
+	battle_ui.close_menu()
+	_clear_pending_move_undo()
+	mode = Mode.ANIMATING
+	await _story_flow.play_entries(option.entries)
+	if not is_inside_tree():
+		return
+	_story_flow.talk.resolve(option, grid)
+	var target: Dictionary = option.target
+	if target.get("surrendered", false):
+		var sprite: UnitSprite3D = _unit_sprites.get(target.id)
+		if sprite != null:
+			sprite.hide()
+	else:
+		battle_ui.update_unit_sprite(target)
+	actor.hasActed = true
+	battle_ui.update_unit_sprite(actor)
+	_finish_player_action(actor, "交谈 · " + String(target.name))
+
+
 ## 待机：与行动菜单「等待」同语义（移动生效、不可撤销、记一条行动、可能自动结束回合）。
 func _hud_wait(unit: Dictionary) -> void:
 	battle_ui.close_menu()
@@ -1251,6 +1275,8 @@ func _on_menu_closed() -> void:
 
 func _on_condition_tick(unit: Dictionary, delta: int) -> void:
 	_fx.spawn_float_text(unit, "%+d" % delta, Color.LIGHT_GREEN if delta > 0 else Color.SALMON)
+	if delta < 0 and not unit.isDead:
+		_story_flow.queue_low(unit)
 	if unit.isDead:
 		_on_unit_death(unit)
 		if not _story_flow.has_retreats():
@@ -2527,6 +2553,9 @@ func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
 	_clear_pending_move_undo()
 	_clear_range_highlight()
 	mode = Mode.ANIMATING
+	await _story_flow.play_duels(attacker, [defender])
+	if not is_inside_tree():
+		return
 	print("[combat] %s → %s atk_hp=%d def_hp=%d" % [
 		attacker.name, defender.name, attacker.hp, defender.hp])
 	# 结算（execute+死亡标志+hasActed+经验）走共享 resolver；演出在结算后播放。
@@ -2541,6 +2570,8 @@ func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
 		str(options.get(&"skip", false)),
 	])
 	_log_pincer_result("combat", result)
+	for participant in [attacker, defender]:
+		_story_flow.queue_low(participant)
 	await _presentation.present_attack(attacker, defender, outcome, options)
 	await _story_flow.play_retreats()
 	if not is_inside_tree():
@@ -2570,6 +2601,9 @@ func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, ce
 		caster.hasActed = true
 		return true
 	mode = Mode.ANIMATING
+	await _story_flow.play_duels(caster, targets)
+	if not is_inside_tree():
+		return true
 	# 结算（execute+死亡标志+hasActed+经验）走共享 resolver；演出在结算后播放。
 	# grid 实参启用物理伤害技能的夹击追击（与普攻同规则，见 resolver 文件头）。
 	var outcome := BattleActionResolver.resolve_skill(caster, targets, skill_id, _drop_ctx, grid)
@@ -2583,6 +2617,8 @@ func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, ce
 		str(options.get(&"skip", false)),
 	])
 	_log_pincer_result("skill", result)
+	for participant in [caster] + targets:
+		_story_flow.queue_low(participant)
 	await _presentation.present_skill(caster, targets, skill_id, center, outcome, options)
 	await _story_flow.play_retreats()
 	if not is_inside_tree():
@@ -2601,11 +2637,16 @@ func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> 
 		user.hasActed = true
 		return true
 	mode = Mode.ANIMATING
+	await _story_flow.play_duels(user, targets)
+	if not is_inside_tree():
+		return true
 	# 结算先行（execute+死亡标志+hasActed）走共享 resolver；投掷致死在演出后收尾。
 	var outcome := BattleActionResolver.resolve_item(user, targets, item_entry, _drop_ctx)
 	_sync_sprite_facing(user)
 	# 演出与奖励共用同一次采样（普攻/技能同款：只影响表现，不动结算）。
 	var options := turn_director.get_action_anim_options(user.id)
+	for participant in targets:
+		_story_flow.queue_low(participant)
 	await _presentation.present_item(user, outcome, options)
 	await _story_flow.play_retreats()
 	if not is_inside_tree():

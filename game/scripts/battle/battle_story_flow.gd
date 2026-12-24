@@ -11,6 +11,9 @@
 extends Node
 
 signal retreat_started(unit: Dictionary)
+signal talk_voice(clip: String)
+
+var talk := preload("res://scripts/battle/battle_talk.gd").new()
 
 const StoryBindingsScript = preload("res://scripts/story/story_bindings.gd")
 const StoryCaptionsLoaderScript = preload("res://scripts/story/story_captions_loader.gd")
@@ -45,11 +48,10 @@ func _session() -> Node:
 ## campaign、绑定未命中、文件缺失/解析失败 → 保持空装配（各钩子零行为），
 ## 缺失 push_warning 登记，不阻断战斗。
 func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
-	if campaign_token.is_empty():
-		return
-	var campaign_level_id := String(SceneArgs.battle_args.get("campaign_level_id", ""))
+	var campaign_level_id := String(SceneArgs.battle_args.get("campaign_level_id", "")) if not campaign_token.is_empty() else ""
 	var binding: Dictionary = StoryBindingsScript.match(chapter, campaign_level_id)
-	if binding.is_empty():
+	talk.setup(chapter, binding.get("chapter_id", ""))
+	if campaign_token.is_empty() or binding.is_empty():
 		return
 	var loaded: Dictionary = StoryCaptionsLoaderScript.load_for_binding(binding)
 	if not bool(loaded.get("ok", false)):
@@ -86,7 +88,38 @@ func setup_presentation(hud: CanvasLayer, mode_now: Callable, set_mode: Callable
 
 ## 先收齐同一行动的退场者。舞台和地图死亡演出共用此队列。
 func queue_retreat(unit: Dictionary, line: String) -> void:
-	_retreats.append({unit = unit, line = line})
+	var entries := talk.fallen(unit)
+	if entries.is_empty():
+		_retreats.append({unit = unit, line = line})
+	else:
+		_retreats.append_array(entries)
+
+
+func queue_low(unit: Dictionary) -> void:
+	_retreats.append_array(talk.low(unit))
+
+
+func play_entries(entries: Array) -> void:
+	_retreats.append_array(entries)
+	await play_retreats()
+
+
+func queue_duel(actor: Dictionary, target: Dictionary) -> void:
+	_retreats.append_array(talk.duel(actor, target))
+
+
+func play_duels(actor: Dictionary, targets: Array) -> void:
+	for target in targets:
+		queue_duel(actor, target)
+	await play_retreats()
+
+
+func talk_options(actor: Dictionary) -> Array:
+	var allowed := false
+	if talk.role(actor) == "best_friend":
+		var session := _session()
+		allowed = session != null and session.has_method("story_choices") and "allow_convoy" in session.story_choices("ch10")
+	return talk.options(actor, allowed)
 
 
 func dialogue_active() -> bool:
@@ -114,14 +147,19 @@ func play_retreats() -> void:
 		var entry: Dictionary = _retreats.pop_front()
 		var unit: Dictionary = entry.unit
 		retreat_view.set_model({
-			"chapter_title": "我方退场", "speaker": unit.name, "text": entry.line,
+			"chapter_title": entry.get("title", "我方退场"), "speaker": unit.name, "text": entry.line,
 			"left_portrait": SrpgBattleAdapter.portrait_for(unit).portrait,
 			"show_back": false, "show_skip": false, "advance_on_text_click": true,
 			"advance_text": "继续战斗" if _retreats.is_empty() else "继续",
 		})
-		retreat_started.emit(unit)
+		if entry.has("clip"):
+			talk_voice.emit(entry.clip)
+		else:
+			retreat_started.emit(unit)
 		retreat_view.focus_first()
 		await retreat_view.action_requested
+		if entry.has("clip"):
+			talk_voice.emit("")
 		if not is_inside_tree():
 			return
 	overlay.hide()

@@ -495,6 +495,16 @@
    "evidence": "固定战场的普攻、技能、敌方及托管演出"
   },
   {
+   "name": "battle_talk",
+   "path": "tests/battle_talk_contract.gd",
+   "group": "battle-logic",
+   "tags": ["scene"],
+   "known_status": "pass",
+   "parallel_safe": true,
+   "fast_flag_safe": false,
+   "evidence": "战场对白、交谈转阵营与回溯、日语音频解码"
+  },
+  {
    "name": "battle_action_history",
    "path": "tests/battle_action_history_contract.gd",
    "group": "battle-logic",
