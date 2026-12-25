@@ -19,6 +19,8 @@ func _initialize() -> void:
 	_check_say()
 	_check_loader()
 	_check_real_data()
+	_check_story_stage()
+	_check_story_maps()
 	if _fails == 0:
 		print("CUTSCENE_SCRIPT_CONTRACT_OK")
 	quit(1 if _fails > 0 else 0)
@@ -108,6 +110,46 @@ func _check_say() -> void:
 	_check(Cutscene.expand_say(cutscene, {"line": 0, "actor": "", "style": ""}, {}).is_empty(), "captions 缺失返回空")
 	var text := Cutscene.expand_say({}, {"text": "你好", "actor": "a", "style": ""}, {})
 	_check(text.style == "bubble" and text.text == "你好", "纯文本台词")
+
+
+func _check_story_stage() -> void:
+	var parsed := Cutscene.parse([{"id": "a", "trigger": "story", "captions": {"chapter": "ch", "scene": "s"}, "steps": [
+		{"op": "place", "actor": "a", "to": [2, 3]}, {"op": "place", "actor": "a", "to": null},
+		{"op": "weather", "mode": "snow"}, {"op": "place", "actor": "a", "to": "b"}, {"op": "weather", "mode": "fog"}]}])
+	_check(parsed.ok and parsed.cutscenes[0].trigger == "story" and parsed.warnings.size() == 2, "章回触发合法，坏的落位和天气各警告一次")
+	var steps: Array = parsed.cutscenes[0].steps
+	_check(steps.size() == 3 and steps[0].to == Vector2i(2, 3) and steps[1].to == null and steps[2].mode == "snow", "出场、退场和天气")
+	var said := Cutscene.expand_say(parsed.cutscenes[0], {"text": "你好", "actor": "a", "style": ""}, {})
+	_check(said.style == "box" and said.line == -1, "章回剧场的台词默认走底部对话框")
+
+
+## 序章和第一章战前的舞台：每幕台词从头到尾恰好说一遍，演员都在地图上。
+func _check_story_maps() -> void:
+	var root := ArchivePaths.data_root().path_join("projects/%s" % ArchivePaths.BUILTIN_PROJECT_ID)
+	var scenes := {}
+	for file in ["ch00_prologue_ash_snow", "ch01_silver_tear_beacon"]:
+		for scene: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(root.path_join("story/captions/%s.json" % file))).scenes:
+			scenes[scene.id] = scene
+	var played: Array[String] = []
+	for id in ["1f6a0c52-7b0e-4d0a-9c1e-5a3d00c0a100", "1f6a0c52-7b0e-4d0a-9c1e-5a3d00c0a101"]:
+		var folder := root.path_join("maps").path_join(id)
+		var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("info.json"))).document
+		document.merge(JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("blocks.json"))), true)
+		var parsed := Cutscene.parse(document.cutscenes)
+		_check(parsed.ok and parsed.warnings.is_empty(), "舞台剧场无 warning（%s）" % str(parsed.warnings))
+		var loaded := Loader.load_battlefield_inline(document)
+		_check(loaded.ok, "舞台地图加载：%s" % loaded.get("error", ""))
+		if not loaded.ok:
+			continue
+		var units: Array = loaded.chapter.playerUnits + loaded.chapter.npcUnits
+		for cutscene: Dictionary in loaded.chapter.cutscenes:
+			played.append(cutscene.captions.scene)
+			var lines: Array = cutscene.steps.filter(func(step): return step.op == "say").map(func(step): return int(step.line))
+			_check(lines == range(scenes[cutscene.captions.scene].lines.size()), "%s 台词完整且顺序一致" % cutscene.id)
+			for key: String in cutscene.cast:
+				var ref: String = cutscene.cast[key]
+				_check(ref == Cutscene.LEADER_REF or not Cutscene.match_unit(units, ref).is_empty(), "%s 的 %s 在地图上" % [cutscene.id, key])
+	_check(played == ["ch00_prologue_ritual", "ch00_prologue_fracture", "ch00_prologue_parting", "ch01_pre_battle"], "首战前每一幕都有舞台")
 
 
 func _check_loader() -> void:

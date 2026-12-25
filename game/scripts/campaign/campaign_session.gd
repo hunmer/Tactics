@@ -269,9 +269,10 @@ func list_profiles() -> Array:
 	return Profiles.list_profiles(_ensure_store())
 
 
-## 场景不参与战役进度或出征。
+## 场景不参与战役进度或出征。章回舞台只供剧情使用，不列入可前往的场景。
 func scene_maps() -> Array:
-	return CampaignConfigScript.load_config().get("config", {}).get("scenes", [])
+	return CampaignConfigScript.load_config().get("config", {}).get("scenes", []).filter(
+		func(entry: Dictionary) -> bool: return not entry.get("story", false))
 
 
 ## 出入口的目标场景：按地图文档 id 查本战役已发布的场景，没有则返回 {}。

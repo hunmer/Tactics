@@ -32,7 +32,7 @@
 | 字段 | 说明 |
 | --- | --- |
 | `id` | 图内唯一，Godot 测试（`--cutscene=`）与已看标记都用它 |
-| `trigger` | `manual`（默认，测试或以后的事件触发）/ `on_enter`（冒险模式首次进入该场景时播放一次） |
+| `trigger` | `manual`（默认，测试或以后的事件触发）/ `on_enter`（冒险模式首次进入该场景时播放一次）/ `story`（章回流程播到 `captions` 指定的幕时在本图演出，见[章回舞台](#章回舞台)） |
 | `captions` | 可选。`{ chapter, scene }`，指向 `story/captions` 里的一幕；声明后 `say` 可用 `line` 引用第 n 行 |
 | `cast` | 角色键 → 单位引用。captions 行的 `speaker` 命中 cast 键时由该演员说出 |
 
@@ -47,9 +47,11 @@
 | `follow` | `actor`（`null` 表示停止跟随） | 镜头持续跟随该演员 |
 | `move` | `actor`，`to`（`[x, y]` 或演员），`async?`，`run?` | 寻路走过去。目标是演员时走到其相邻格；目标格被占时改走最近的空邻格。`async: true` 表示不等走完就执行下一步 |
 | `face` | `actor`，`to`（演员或 `[x, y]`） | 转向 |
-| `say` | `line` 或 `text`（二选一），`actor?`，`style?`（`bubble`/`box`） | 有演员的台词显示为头顶气泡，旁白或没有演员的台词显示为对话框。说话人不在画面内时，镜头会先移过去 |
+| `say` | `line` 或 `text`（二选一），`actor?`，`style?`（`bubble`/`box`） | 有演员的台词显示为头顶气泡，旁白或没有演员的台词显示为对话框。`story` 剧场默认全部显示为底部对话框。说话人不在画面内时，镜头会先移过去 |
 | `wait` | `seconds` | 停顿 |
 | `join` | — | 等待所有 async 走位结束 |
+| `place` | `actor`，`to`（`[x, y]` 或 `null`） | 直接落位，用于出场和开幕站位。`null` 退场并让出格子，之后可再次出场 |
+| `weather` | `mode`（`clear`/`rain`/`snow`） | 切换天气 |
 
 同一演员的动作串行执行：上一个 async 走位没走完时，对该演员的 `face`/`say`/`move` 会等它走完。
 
@@ -63,6 +65,25 @@
 - `on_enter` 剧场等加载遮罩和弹窗关闭后才播放。已看标记在播放**前**写入冒险档案的 story sidecar（键为 `cutscene:<地图 id>`），所以崩溃、读档或中途跳过都不会重播。
 - 坏数据一律降级：未知 op、演员不存在、captions 行越界时跳过该步并 `push_warning`，不阻断场景。
 - 纯表现：不参与地形和素材的确定性快照，不消耗任何随机数。
+
+## 章回舞台
+
+章回流程（故事画布里的分组）播到某一幕时，如果有地图剧场以 `trigger: "story"` 绑定了这一幕，就在那张地图上演出，否则照旧全屏对话。
+
+- 底部对话框从第一句一直留到幕末，保留立绘、历史对话和跳过。走位期间显示上一句并停用「继续」。镜头整体上移，演员不会被对话框挡住。
+- 连续几幕绑定同一张地图时沿用同一个舞台，不重新加载。从中途读档会直接从某一幕开始，所以每幕开头都要用 `place` 摆好全部演员，不要依赖上一幕的终点。
+- 主角默认站在 `playerUnits` 的位置。主角没有出场的幕用 `{ "op": "place", "actor": "@leader", "to": null }` 收起。
+- 舞台上不生成野生动物，也不显示漫步 HUD。对话框已经占去下方画面，一般不需要再开 `cinematic` 黑边。
+- **不用建关卡**：发布和实时同步按绑定关系把地图自动附在 `campaign.json` 的关卡之后（带 `story: true`，不出现在场景列表），并在 `opening.stages` 登记 `幕 id → { level, cutscene }`。多张地图绑定同一幕时取地图 ID 靠前的一张。
+- 舞台地图校验不通过时，发布返回 422，实时同步则告警并让该幕使用全屏对话。游戏端加载失败时同样退回全屏对话。
+- 故事画布的「试玩」会内嵌已保存的舞台地图。网页样章（`scripts/web-sample.mjs`）不带舞台，仍用全屏对话。
+
+首场战斗之前的四幕已有舞台：
+
+| 地图 | 幕 |
+| --- | --- |
+| 序章 · 纯白祭坛（`1f6a0c52-…-a100`） | `ch00_prologue_ritual`、`ch00_prologue_fracture`、`ch00_prologue_parting` |
+| 第一章 · 边境望楼与西街口（`1f6a0c52-…-a101`） | `ch01_pre_battle` |
 
 ## 编辑与测试
 
@@ -101,17 +122,19 @@ godot --path game res://scenes/Battle.tscn -- --studio-map-preview=<地图快照
 | `game/scripts/story/cutscene_script.gd` | 解析与规范化（宽容），单位引用，台词展开 |
 | `game/scripts/story/cutscene_player.gd` | 播放器：步骤编排、async/join、打字机、推进与跳过；只通过 host 鸭子接口操作舞台 |
 | `game/scripts/scenes/town_cutscene_host.gd` | 小镇舞台 host：寻路走位、转向、镜头、气泡（复用 `town_bubble`）、对话框（复用 `story_captions_overlay`） |
+| `game/scripts/scenes/story_flow_preview.gd` | 章回流程播放器：按 `stages` 打开舞台、逐幕演出、失败时退回全屏对话 |
+| `game-archive/server/story-stages.mjs` | 查找 `story` 剧场，把舞台地图附进发布与实时同步 |
 | `game/scripts/scenes/campaign_town.gd` | `play_cutscene` / `play_entry_cutscenes`、演出期间的输入屏蔽、镜头跟随目标 |
 | `game/scripts/core/battlefield_loader.gd` | `cutscenes` / `cutscene_captions` 透传 |
 | `game-archive/shared/cutscene.mjs` | Web 端 schema（严格）与编辑器辅助；与 GDScript 版同一契约，**改字段要两边同步** |
 | `game-archive/src/features/maps/CutscenePanel.tsx` | 「剧场」面板 |
 | `game-archive/server/maps.mjs` | 预览接口的 `cutscene` 参数与 captions 内嵌 |
 
-测试：`tests/cutscene_script_contract.gd`、`tests/cutscene_player_contract.gd`、`tests/town_cutscene_contract.gd`（真实地图演出）；`shared/cutscene.test.mjs`、`server/maps.test.mjs`（预览剧场）。
+测试：`tests/cutscene_script_contract.gd`、`tests/cutscene_player_contract.gd`、`tests/town_cutscene_contract.gd`（真实地图演出）、`tests/story_flow_preview_contract.gd`（章回舞台与回退）；`shared/cutscene.test.mjs`、`server/story-stages.test.mjs`、`server/maps.test.mjs`（预览剧场）。
 
 ## 后续
 
 - **战斗地图 host**：在 `battle_story_flow` 的战前和战后钩子里接入，幕里有剧场就走播放器，没有就退回 captions 对话框。必须遵守纯表现约束：不调用 `grid.place_unit`，结束时 sprite 回到逻辑格位，不消耗战斗随机数。
 - 可视化的时间轴和走位编辑器，取代 JSON 文本框。
-- 更多 op：演员出场和退场、表情或动作切换、音效和 BGM、并行镜头轨、分支选项。
+- 更多 op：表情或动作切换、音效和 BGM、并行镜头轨、分支选项。
 - `manual` 剧场的游戏内触发，比如和某个 NPC 交谈、走进某片区域。

@@ -5,7 +5,7 @@
 | 改动 | Godot 契约名（接在 `--test` 后） | 工作台测试（从 `game-archive/` 运行） |
 | --- | --- | --- |
 | 出入口与落点 | `scene_portals` | `node --test shared/portal.test.mjs src/features/maps/portalLanding.test.mjs` |
-| 地图剧场 | `cutscene_script cutscene_player town_cutscene` | `node --test shared/cutscene.test.mjs` |
+| 地图剧场与章回舞台 | `cutscene_script cutscene_player town_cutscene story_flow_preview` | `node --test shared/cutscene.test.mjs server/story-stages.test.mjs` |
 | 支线与对白 | `town_sidequests town_talk_lines battle_talk` | 关系图排版另测 `node --test shared/supportLayout.test.mjs` |
 | 桥面与小地图 | `bridge_deck minimap_preview` | 分别检查通行与渲染高度、按压与拖动预览 |
 | 固定布局 | `ui` | 依[布局规则](../rules/ui-layout.md)检查场景唯一节点 |

@@ -60,6 +60,9 @@ test("步骤错误带精确路径", () => {
     [{ op: "say", text: "无说话人" }, "actor"],
     [{ op: "say", actor: "a", text: "x", style: "shout" }, "style"],
     [{ op: "wait", seconds: 99 }, "seconds"],
+    [{ op: "place", actor: "a" }, "to"],
+    [{ op: "place", actor: "a", to: "b" }, "to"],
+    [{ op: "weather", mode: "fog" }, "mode"],
   ]
   for (const [step, path] of cases) {
     const found = stepProblem(step)
@@ -70,6 +73,12 @@ test("步骤错误带精确路径", () => {
   assert.equal(stepProblem({ op: "say", line: 0 }, true), null)
   const nested = cutscenesProblem([{ id: "a", steps: [{ op: "join" }, { op: "wait" }] }])
   assert.equal(nested.path, "cutscenes[0].steps[1].seconds")
+})
+
+test("章回剧场要求绑定幕，出退场和天气步骤合法", () => {
+  const steps = [{ op: "place", actor: "a", to: null }, { op: "place", actor: "a", to: [2, 3] }, { op: "weather", mode: "snow" }]
+  assert.equal(cutscenesProblem([{ id: "a", trigger: "story", captions: { chapter: "ch", scene: "s" }, steps }]), null)
+  assert.equal(cutsceneProblem({ id: "a", trigger: "story", steps }).path, "captions")
 })
 
 test("单位引用与 Godot match_unit 同口径", () => {

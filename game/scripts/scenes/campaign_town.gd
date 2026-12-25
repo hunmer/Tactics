@@ -43,6 +43,12 @@ var _party_enabled := false
 var _followers: Array[UnitSprite3D] = []
 
 var studio_preview := false
+## 章回舞台：由剧情流程播放器创建，只演剧场，不显示漫步界面，也不接受操作。
+var story_stage := false
+## 舞台的常驻底部对话框（story_captions_overlay，staged）。为空时台词按普通剧场显示。
+var story_dialogue: Node = null
+## 对话框占去画面下部，镜头焦点上移到剩余区域的中央。
+const STAGE_FOCUS_LIFT := 0.15
 var dialogue_mount: Callable
 var input_blocked: Callable
 var _follow_actor := true
@@ -202,7 +208,10 @@ func _ready() -> void:
 	_letterbox.get_node("Top").anchor_bottom = 0.0
 	_letterbox.get_node("Bottom").anchor_top = 1.0
 	_letterbox.hide()
-	if not studio_preview:
+	if story_stage:
+		for item in [panel, $EnvironmentControls, _bubbles, _markers]:
+			item.hide()
+	elif not studio_preview:
 		_setup_shortcuts()
 		_tracker = preload("res://ui/layouts/town_tracker.tscn").instantiate()
 		add_child(_tracker)
@@ -215,6 +224,10 @@ func _ready() -> void:
 		# 经出入口换图后不重播启动参数指定的剧场。
 		if not requested.is_empty() and arrival_cell == Vector2i(-1, -1):
 			play_cutscene.call_deferred(requested)
+
+
+func _spawns_ambient_animals() -> bool:
+	return not story_stage
 
 
 func _set_cinematic(enabled: bool) -> void:
@@ -515,6 +528,8 @@ func _can_toggle_outfit() -> bool:
 
 
 func _update_hint() -> void:
+	if story_stage:
+		return
 	nearby = {}
 	var best := 4
 	for facility in ([] if studio_preview else _facilities):
@@ -1051,6 +1066,8 @@ func _process(delta: float) -> void:
 				follower.set_pose(&"idle")
 	if _follow_actor:
 		_follow_camera(delta)
+	if story_stage:
+		board.camera.v_offset = -board.camera.size * STAGE_FOCUS_LIFT
 	renderer.align_town_portraits(_portrait_origins)
 	_markers.queue_redraw()
 
@@ -1150,6 +1167,8 @@ func cutscene_skip() -> void:
 ## 剧场引用的 captions：先看预览快照内嵌（chapter.cutscene_captions[章 id]），
 ## 再按绑定表从 game-archive 工作区读；缺失返回 {}（say.line 步骤跳过）。
 func _cutscene_captions(cutscene: Dictionary) -> Dictionary:
+	if story_dialogue != null:
+		return story_dialogue.captions()
 	var chapter_id := String(cutscene.get("captions", {}).get("chapter", ""))
 	if chapter_id.is_empty():
 		return {}

@@ -1,4 +1,5 @@
 import { campaignOpening } from "./story.mjs"
+import { addStoryStages } from "./story-stages.mjs"
 // live-sync.mjs — 实时本地视图（live view）：保存草稿后即时重建本地同步入口。
 // 职责：把「推荐发布」的内容骨架（关卡顺序、内容快照、素材依赖）与「当前草稿」的
 // 实际字节合成 releases/<projectId>/live/manifest.json，供 Godot StudioLocalSync 在
@@ -242,6 +243,12 @@ export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRo
     }
     if (entries.length === 0) return null
 
+    const story = campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot)
+    if (story.error) throw new Error(story.error)
+    for (const { name, error } of addStoryStages(mapsRoot, projectId, story.opening, entries, documents)) {
+      warn(`剧情舞台《${name}》暂时改用全屏对话：${error}`)
+    }
+
     const dependencies = collectReleaseDependencies(assetsRoot, projectId, documents)
     if (dependencies.error) {
       throw new Error(`依赖解析失败：${dependencies.error}（${dependencies.path ?? ""}）`)
@@ -260,8 +267,6 @@ export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRo
 
     const files = []
     const blobs = []
-    const story = campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot)
-    if (story.error) throw new Error(story.error)
     const campaignBytes = documentBytes({ ...buildCampaignDocument(entries), opening: story.opening, worldMap: story.worldMap, supports: story.supports })
     files.push({
       path: "campaign/campaign.json",

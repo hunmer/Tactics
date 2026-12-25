@@ -12,6 +12,7 @@
 ##   set_cinematic(on: bool) / follow(handle 或 null)
 ##   focus_camera(world: Vector3, seconds: float)            （可 await）
 ##   move_actor(handle, to: Vector2i 或 handle, run, instant)  （可 await）
+##   place_actor(handle, to: Vector2i 或 null) / set_weather(mode: String)
 ##   face(handle, world: Vector3)
 ##   show_bubble(handle, text) / reveal_bubble(progress) / hide_bubble()
 ##   say_box(said: Dictionary)（可 await）/ cancel_box()
@@ -159,6 +160,14 @@ func _run(step: Dictionary) -> void:
 			await _sleep(float(step.seconds))
 		"join":
 			await _join()
+		"place":
+			var handle: Variant = _actor(String(step.actor))
+			if handle == null:
+				return
+			await _idle(String(step.actor))
+			_host.place_actor(handle, step.to)
+		"weather":
+			_host.set_weather(String(step.mode))
 
 
 func _move(step: Dictionary) -> void:
@@ -201,6 +210,12 @@ func _say(step: Dictionary) -> void:
 		said.style = "box"
 	if said.style == "box":
 		said.handle = handle
+		if handle != null and _cutscene.get("trigger") == "story":
+			await _idle(String(said.actor_key))
+			if not skipping and not _host.on_screen(handle):
+				await _host.focus_camera(_host.actor_world(handle), SPEAKER_FOCUS_SECONDS)
+			if skipping:
+				return
 		_box_open = true
 		await _host.say_box(said)
 		_box_open = false

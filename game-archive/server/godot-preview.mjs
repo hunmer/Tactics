@@ -36,9 +36,9 @@ export function createGodotWorldMapPreview({ gameRoot, godotBin, assetsRoot, map
   })
 }
 
-export function createGodotStoryPreview({ gameRoot, godotBin }) {
+export function createGodotStoryPreview({ gameRoot, godotBin, assetsRoot }) {
   return createPreviewLauncher({
-    gameRoot, godotBin, scene: STORY_SCENE, snapshotName: "story.json", argument: "story-flow-preview",
+    gameRoot, godotBin, assetsRoot, scene: STORY_SCENE, snapshotName: "story.json", argument: "story-flow-preview",
   })
 }
 

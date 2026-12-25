@@ -1,0 +1,4652 @@
+{
+	"id": "1f6a0c52-7b0e-4d0a-9c1e-5a3d00c0a101",
+	"name": "第一章 · 边境望楼与西街口（剧情舞台）",
+	"revision": 4,
+	"updatedAt": "2026-12-25T14:52:17.406Z",
+	"document": {
+		"id": "ch01_border_watch_stage",
+		"name": "第一章 · 边境望楼与西街口（剧情舞台）",
+		"description": "首战之前的演出地图：望楼高地、银泪河对岸的火光，以及帝国铁骑压近的西街口。",
+		"hosting": false,
+		"mapType": "scene",
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"time_of_day": 5,
+		"buildings": [
+			{
+				"instance_id": "ch01_burned_granary_ruin_1",
+				"asset_id": "ch01_burned_granary_ruin",
+				"x": 4,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch01_burned_granary_ruin_2",
+				"asset_id": "ch01_burned_granary_ruin",
+				"x": 13,
+				"y": 1,
+				"rotation": 1
+			},
+			{
+				"instance_id": "ch01_watchtower_ruin_3",
+				"asset_id": "ch01_watchtower_ruin",
+				"x": 4,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_slate_4",
+				"asset_id": "fr_pinewind_village_slate",
+				"x": 14,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_ruin_5",
+				"asset_id": "fr_pinewind_village_ruin",
+				"x": 20,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_ruin_6",
+				"asset_id": "fr_pinewind_village_ruin",
+				"x": 26,
+				"y": 13,
+				"rotation": 1
+			},
+			{
+				"instance_id": "fr_pinewind_village_grain_7",
+				"asset_id": "fr_pinewind_village_grain",
+				"x": 14,
+				"y": 23,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_halfwall_8",
+				"asset_id": "fr_pinewind_village_halfwall",
+				"x": 21,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_halfwall_9",
+				"asset_id": "fr_pinewind_village_halfwall",
+				"x": 27,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch01_iron_crate_barricade_10",
+				"asset_id": "ch01_iron_crate_barricade",
+				"x": 21,
+				"y": 17,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch01_bridgehead_palisade_11",
+				"asset_id": "ch01_bridgehead_palisade",
+				"x": 23,
+				"y": 20,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_log_pile_12",
+				"asset_id": "fr_pinewind_village_log_pile",
+				"x": 1,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_haystack_13",
+				"asset_id": "fr_pinewind_village_haystack",
+				"x": 5,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_14",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 2,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_15",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 14,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_16",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 16,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_17",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 1,
+				"y": 17,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_18",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 10,
+				"y": 23,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_19",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 12,
+				"y": 24,
+				"rotation": 0
+			},
+			{
+				"instance_id": "fr_pinewind_village_pine_20",
+				"asset_id": "fr_pinewind_village_pine",
+				"x": 0,
+				"y": 24,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 2,
+				"x": 8,
+				"y": 11
+			}
+		],
+		"enemyUnits": [],
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_messenger",
+				"name": "边境传令兵",
+				"x": 12,
+				"y": 19
+			},
+			{
+				"class": "swordsman",
+				"asset_id": "char_best_friend",
+				"name": "挚友",
+				"x": 12,
+				"y": 20
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "外庄领民",
+				"x": 15,
+				"y": 18
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "逃难的领民",
+				"x": 17,
+				"y": 20
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_nun",
+				"name": "背着孩子的修女",
+				"x": 16,
+				"y": 19
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "封地守卫",
+				"x": 10,
+				"y": 13
+			},
+			{
+				"class": "soldier",
+				"asset_id": "unit_imperial_cavalry",
+				"name": "帝国重骑",
+				"x": 31,
+				"y": 18
+			},
+			{
+				"class": "soldier",
+				"asset_id": "unit_imperial_cavalry",
+				"name": "帝国重骑",
+				"x": 32,
+				"y": 19
+			},
+			{
+				"class": "soldier",
+				"asset_id": "unit_imperial_cavalry",
+				"name": "帝国重骑",
+				"x": 31,
+				"y": 20
+			},
+			{
+				"class": "soldier",
+				"asset_id": "unit_imperial_soldier",
+				"name": "帝国步兵",
+				"x": 33,
+				"y": 18
+			},
+			{
+				"class": "soldier",
+				"asset_id": "unit_imperial_soldier",
+				"name": "帝国步兵",
+				"x": 33,
+				"y": 20
+			}
+		],
+		"torches": [
+			{
+				"x": 2,
+				"y": 2,
+				"light_style": 7,
+				"light_color": "#ff7a24",
+				"light_energy": 2.6,
+				"light_range": 5
+			},
+			{
+				"x": 7,
+				"y": 2,
+				"light_style": 7,
+				"light_color": "#ff7a24",
+				"light_energy": 2.6,
+				"light_range": 5
+			},
+			{
+				"x": 8,
+				"y": 1,
+				"light_style": 7,
+				"light_color": "#ff7a24",
+				"light_energy": 2.6,
+				"light_range": 5
+			},
+			{
+				"x": 11,
+				"y": 2,
+				"light_style": 7,
+				"light_color": "#ff7a24",
+				"light_energy": 2.6,
+				"light_range": 5
+			},
+			{
+				"x": 16,
+				"y": 2,
+				"light_style": 7,
+				"light_color": "#ff7a24",
+				"light_energy": 2.6,
+				"light_range": 5
+			},
+			{
+				"x": 20,
+				"y": 1,
+				"light_style": 7,
+				"light_color": "#ff7a24",
+				"light_energy": 2.6,
+				"light_range": 5
+			},
+			{
+				"x": 10,
+				"y": 9,
+				"light_style": 0,
+				"light_color": "#ff9a3c",
+				"light_energy": 1.8,
+				"light_range": 4
+			},
+			{
+				"x": 3,
+				"y": 14,
+				"light_style": 0,
+				"light_color": "#ff9a3c",
+				"light_energy": 1.8,
+				"light_range": 4
+			},
+			{
+				"x": 19,
+				"y": 17,
+				"light_style": 7,
+				"light_color": "#ff6a1c",
+				"light_energy": 2.8,
+				"light_range": 5
+			},
+			{
+				"x": 25,
+				"y": 17,
+				"light_style": 7,
+				"light_color": "#ff6a1c",
+				"light_energy": 2.8,
+				"light_range": 5
+			},
+			{
+				"x": 30,
+				"y": 17,
+				"light_style": 7,
+				"light_color": "#ff6a1c",
+				"light_energy": 2.8,
+				"light_range": 5
+			},
+			{
+				"x": 20,
+				"y": 21,
+				"light_style": 7,
+				"light_color": "#ff6a1c",
+				"light_energy": 2.8,
+				"light_range": 5
+			},
+			{
+				"x": 26,
+				"y": 21,
+				"light_style": 7,
+				"light_color": "#ff6a1c",
+				"light_energy": 2.8,
+				"light_range": 5
+			},
+			{
+				"x": 31,
+				"y": 21,
+				"light_style": 7,
+				"light_color": "#ff6a1c",
+				"light_energy": 2.8,
+				"light_range": 5
+			},
+			{
+				"x": 24,
+				"y": 13,
+				"light_style": 7,
+				"light_color": "#ff6a1c",
+				"light_energy": 2.8,
+				"light_range": 5
+			},
+			{
+				"x": 31,
+				"y": 14,
+				"light_style": 7,
+				"light_color": "#ff6a1c",
+				"light_energy": 2.8,
+				"light_range": 5
+			}
+		],
+		"user_assets": {
+			"ch01_bridgehead_palisade": {
+				"id": "ch01_bridgehead_palisade",
+				"name": "桥头木栅防御工事",
+				"kind": "building",
+				"image": "res://assets/buildings/ch01_bridgehead_palisade/sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 343986,
+				"sha256": "62cf3f0d6ed1d79aa13eee9d2ce88b64e7b9b1667abd5eb3501f9e032c0bea5b",
+				"saved": true,
+				"tags": [
+					"ch01",
+					"fortification",
+					"palisade"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2
+					},
+					"ground_width_px": 540,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.623046875
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"normal_map": {
+					"sha256": "e95c237b2cead31dd11fd9f0d338a30a24017d583fbfa9c52bbf22458d80b6c6",
+					"bytes": 337798,
+					"width": 2048,
+					"height": 512,
+					"mime": "image/webp",
+					"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+					"source_file": "content/buildings/ch01_bridgehead_palisade/normal.webp"
+				}
+			},
+			"ch01_burned_granary_ruin": {
+				"id": "ch01_burned_granary_ruin",
+				"name": "焚毁坍塌谷仓废墟",
+				"kind": "building",
+				"image": "res://assets/buildings/ch01_burned_granary_ruin/sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 393444,
+				"sha256": "ea5c9afd4f2d78bd05176a26cccb31ea33f9f3752905f21e92e2ee483f00fd7c",
+				"saved": true,
+				"tags": [
+					"ch01",
+					"granary",
+					"ruin"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2
+					},
+					"ground_width_px": 422,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.671875
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"normal_map": {
+					"sha256": "34f9e838925ee8b73930d7d0579e0d5f639fbf00d51fa7cd4b57e8a245691621",
+					"bytes": 373938,
+					"width": 2048,
+					"height": 512,
+					"mime": "image/webp",
+					"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+					"source_file": "content/buildings/ch01_burned_granary_ruin/normal.webp"
+				}
+			},
+			"ch01_dirt_road": {
+				"id": "ch01_dirt_road",
+				"name": "草缘土路",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch01/ch01_dirt_road.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 13212,
+				"sha256": "97c500dfb0fc8a3b09f20283461f007364b73542bb41e5784e0521c451dc09e7",
+				"saved": true,
+				"tags": [
+					"road"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "中央橙褐色土路面块，四周镶一圈绿色草缘，侧面为棕色土层。"
+			},
+			"ch01_ember_sand": {
+				"id": "ch01_ember_sand",
+				"name": "余烬黑砂",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch01/ch01_ember_sand.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9360,
+				"sha256": "83f3fc4649e51d1bbfd24a053078c810beb87232491366c6918f0803cf06e6b5",
+				"saved": true,
+				"tags": [
+					"scorched",
+					"ember"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "纯黑余烬方块，顶面与侧面散布细小明亮的橙红火星点。"
+			},
+			"ch01_forest_grass": {
+				"id": "ch01_forest_grass",
+				"name": "森林草皮",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch01/ch01_forest_grass.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 12778,
+				"sha256": "4160a7ae30bd569a72f231cd39a2415a68a297e14edfde265db98c62d12ae044",
+				"saved": true,
+				"tags": [
+					"grass",
+					"forest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "鲜绿色茂密草皮方块，顶面绿斑浓密层次丰富，侧面为深棕色土层。"
+			},
+			"ch01_grass_slope": {
+				"id": "ch01_grass_slope",
+				"name": "青草坡土",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch01/ch01_grass_slope.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 12590,
+				"sha256": "06719a5d17befb9876b6492a37bdc724dcb870a75db9dec4e991c7a6f2cf1091",
+				"saved": true,
+				"tags": [
+					"grass"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "暗黄绿色草坡方块，顶面细密棋盘状绿斑，侧面为带竖向纹理的棕土。"
+			},
+			"ch01_iron_crate_barricade": {
+				"id": "ch01_iron_crate_barricade",
+				"name": "铁箍木箱防御路障",
+				"kind": "building",
+				"image": "res://assets/buildings/ch01_iron_crate_barricade/sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 277568,
+				"sha256": "ec7fcc5989ef6893399930826203f7da048abe8e295f2f00b2a18dfd58f8f253",
+				"saved": true,
+				"tags": [
+					"ch01",
+					"fortification",
+					"barricade"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2
+					},
+					"ground_width_px": 510,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.736328125
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"normal_map": {
+					"sha256": "a0d67b5f10e1f2263db4ac42a90cb898aacb05ac3f568e7d5618ce80b08848de",
+					"bytes": 249616,
+					"width": 2048,
+					"height": 512,
+					"mime": "image/webp",
+					"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+					"source_file": "content/buildings/ch01_iron_crate_barricade/normal.webp"
+				}
+			},
+			"ch01_mud_bank": {
+				"id": "ch01_mud_bank",
+				"name": "暗湿泥滩",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch01/ch01_mud_bank.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9888,
+				"sha256": "f6302faa42d764d5f3e47843dbae100902e28398646f103d21aade48f51bc2da",
+				"saved": true,
+				"tags": [
+					"mud"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "灰褐色平坦泥滩方块，顶面哑光带少许深色湿斑，侧面为浅棕泥层。"
+			},
+			"ch01_rutted_ford_mud": {
+				"id": "ch01_rutted_ford_mud",
+				"name": "车辙泥泞渡口路",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch01/ch01_rutted_ford_mud.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 12342,
+				"sha256": "f3802c4de5d483f3e007fbf0bb10ae4217654aa9fb23b335e7dcd4aaeae933fb",
+				"saved": true,
+				"tags": [
+					"road",
+					"mud"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "深红褐色泥地方块，顶面有两道深陷的平行车辙沟，边缘带霜白点。"
+			},
+			"ch01_scorched_grass": {
+				"id": "ch01_scorched_grass",
+				"name": "焦黑草皮",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch01/ch01_scorched_grass.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10076,
+				"sha256": "2058acaf7a7b0a8fd1b98b18fd2f263df7ee083b24a8afb29c183bb49c96d71a",
+				"saved": true,
+				"tags": [
+					"scorched"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "焦黑褐色过火草地方块，顶面散布浅灰枯草碎斑，侧面为深棕色焦土。"
+			},
+			"ch01_silver_river": {
+				"id": "ch01_silver_river",
+				"name": "浑浊银灰深河水",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch01/ch01_silver_river.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 11676,
+				"sha256": "b860d64e98175bbaab80b23ca4dbf2df2fdd6a86ef322472274c483fe266c7c2",
+				"saved": true,
+				"tags": [
+					"water"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "钢蓝灰色河水面块，顶面有白色波纹细流纹理，侧面为深藏青水色。"
+			},
+			"ch01_watchtower_brick": {
+				"id": "ch01_watchtower_brick",
+				"name": "熏黑裂纹望楼石",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch01/ch01_watchtower_brick.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 12406,
+				"sha256": "0efac899e96708cf9d7a0f4ea6558dc30ce1cc4a2717bf8124391625ca2d34ad",
+				"saved": true,
+				"tags": [
+					"stone"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "烟熏深灰石砖方块，砖层上有明显裂纹线条，色泽暗沉。"
+			},
+			"ch01_watchtower_ruin": {
+				"id": "ch01_watchtower_ruin",
+				"name": "熏黑残破灰石望楼",
+				"kind": "building",
+				"image": "res://assets/buildings/ch01_watchtower_ruin/sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 473422,
+				"sha256": "a2ffc58f4981d0bcdc451a2d0726352ec90ca9306124cee0c66d2ac5eed2b070",
+				"saved": true,
+				"tags": [
+					"ch01",
+					"watchtower",
+					"ruin"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2
+					},
+					"ground_width_px": 324,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.73046875
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"normal_map": {
+					"sha256": "ca806a87721e6ffa771053c8a48892d7f76d10ff74bde08081f7a50f766d7d5e",
+					"bytes": 516780,
+					"width": 2048,
+					"height": 512,
+					"mime": "image/webp",
+					"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+					"source_file": "content/buildings/ch01_watchtower_ruin/normal.webp"
+				}
+			},
+			"char_best_friend": {
+				"id": "char_best_friend",
+				"kind": "character",
+				"name": "best_friend",
+				"image": "res://assets/characters/story_cast/best_friend.png",
+				"sha256": "9142d06fa48db7b932431c028a794894a905809c09f306a5dcee3e5ca03b2e3a",
+				"bytes": 222472,
+				"width": 384,
+				"height": 1600,
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 8
+						},
+						"run": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"attack": {
+							"frames": [
+								132,
+								133,
+								134,
+								135,
+								136,
+								137,
+								138,
+								139,
+								140,
+								141,
+								142,
+								143,
+								144,
+								145,
+								146,
+								147
+							],
+							"fps": 24
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"tags": [
+					"story_cast"
+				],
+				"profile": {
+					"avatar": {
+						"sha256": "32761d033db0fc4a60a994ceb0fbe8cbcdb96e7441ece0c383d98dd539b94819",
+						"bytes": 920918,
+						"width": 997,
+						"height": 1324,
+						"source_file": "content/characters/busts/best_friend.webp"
+					},
+					"turnaround": {
+						"sha256": "6324503f051551abd0212572ac234d5474afd4a5e225992e91699d51f474a4ce",
+						"bytes": 596748,
+						"width": 3136,
+						"height": 1344,
+						"source_file": "content/characters/turnarounds/best_friend.webp"
+					},
+					"expressions": {
+						"sheet": {
+							"sha256": "5273645b01c2d82d28762f782a968f1b1c752e0ffc8d243b72d46539475aef4d",
+							"bytes": 694232,
+							"width": 2048,
+							"height": 1536,
+							"source_file": "content/characters/expressions/best_friend.webp"
+						}
+					},
+					"voices": {
+						"sample": {
+							"sha256": "e50ec1db37429db85a2c45170ee9c0095aa87ef2ec321a0e642bef4e31304e74",
+							"bytes": 83697,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/sample.ogg"
+						},
+						"attack": {
+							"sha256": "b8022a12d67ac5f1ca8ed06b85bf3c22bc45a6961425661487ca6ed269e427fb",
+							"bytes": 7524,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "d1cc6807129139a822a820d729253521209310744875a9ca466f83496bc7a36a",
+							"bytes": 9727,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/hurt.ogg"
+						},
+						"death": {
+							"sha256": "9f234113da0dd05ac4ea315902a1975a0c12f8f8c63a6da36e6ac3de80a706fd",
+							"bytes": 13316,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/death.ogg"
+						},
+						"victory": {
+							"sha256": "80cf9ebcc40086b0c9eff22355b54d6f23a4b8197d077d498aa17facf62e8f06",
+							"bytes": 18100,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/victory.ogg"
+						},
+						"confused": {
+							"sha256": "999286a9b781211f6a8eef30bb6e74d80fbd40c02540a6ce9112eba6b591b77b",
+							"bytes": 9653,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/confused.ogg"
+						},
+						"laugh": {
+							"sha256": "379bbcabe0c56a5bc7bd5a387c60af33307be6073e99f4975d87bba3305e1e26",
+							"bytes": 10023,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/laugh.ogg"
+						},
+						"shy": {
+							"sha256": "42bf3c2dffe52f0792eda8c7fb1b937c51e85be2dea28c787058e421165eab2a",
+							"bytes": 20280,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/shy.ogg"
+						},
+						"cry": {
+							"sha256": "025a9645759838d19cb9acd8a0605dda685a3f17c9b3661b0ab97e1e3677f937",
+							"bytes": 18380,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/cry.ogg"
+						},
+						"panic": {
+							"sha256": "3765d619590bde870d7a7745af016d72dff8efd2d7d2834746184b4e56a473ca",
+							"bytes": 7651,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/panic.ogg"
+						},
+						"critical": {
+							"sha256": "53205f39266d66ce02aa9100852a8d8d2494a55e2ffae35599d80450c69ae91f",
+							"bytes": 9424,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/critical.ogg"
+						},
+						"dodge": {
+							"sha256": "6f975ac10c658483d4b214a91670754f95f5b7bf3e442c9d7e5a7d39dbb03026",
+							"bytes": 10337,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/dodge.ogg"
+						},
+						"question": {
+							"sha256": "cd9df9151f19c8bf55c33f70df3785ebe56f1f0f0ecaa9ca5e463305d2ece2b7",
+							"bytes": 12580,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/question.ogg"
+						},
+						"surprise": {
+							"sha256": "2f2893fae9acd2a06c9b11dbeb2a0146069ed1132b9f5011dcee5820a5efeb73",
+							"bytes": 10465,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/surprise.ogg"
+						},
+						"sorry": {
+							"sha256": "f9686b0095bb09dea2087a2f770c71a65ab5f732da41a85aa874c03c41386e8b",
+							"bytes": 9242,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/sorry.ogg"
+						},
+						"thinking": {
+							"sha256": "b919dac56c7045be22f49f77270fde97b62f3b595784a7347dc3e6854cbfe3dc",
+							"bytes": 9330,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/thinking.ogg"
+						},
+						"understand": {
+							"sha256": "3f64bea3b149c1e42671af41c0726c2523fcac3d660f719f4da11a2519d054d8",
+							"bytes": 10697,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/understand.ogg"
+						},
+						"select": {
+							"sha256": "71a95fdee39871b313ebb4aa8b7cbeb9aa4cba2f3c8fd1d0d61bd80b5a3a7f0b",
+							"bytes": 13695,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/select.ogg"
+						},
+						"select_2": {
+							"sha256": "a342f18b927e609db6f7ab01b62946dcc0e4517809a3197c2eb9bdc265717495",
+							"bytes": 13026,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/select_2.ogg"
+						},
+						"level_up": {
+							"sha256": "3af8260d687382ea9c54f337fee0a64111778b86c3bdef9c3bf8e972442062d2",
+							"bytes": 22631,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/level_up.ogg"
+						},
+						"level_up_2": {
+							"sha256": "c3b8d0b94bcc9015e7c0771e7729545f6d0696ba999ce4db55b3e19607ac7f51",
+							"bytes": 19003,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_best_friend/level_up_2.ogg"
+						}
+					}
+				},
+				"normal_map": {
+					"sha256": "f4792e7a09640ed6e90465e963d2523b97cf8ec4c4c0624f2b0935b3c8acac9f",
+					"bytes": 61644,
+					"width": 384,
+					"height": 1600,
+					"mime": "image/webp",
+					"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
+					"source_file": "content/characters/char_best_friend/normal.webp"
+				}
+			},
+			"fr_pinewind_village_grain": {
+				"id": "fr_pinewind_village_grain",
+				"name": "粮堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_grain_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 581959,
+				"sha256": "305f17bc90d6626b2a4ae6c39c3b6f72d1f3cec43f9e7cb542d5dd78c9630899",
+				"saved": true,
+				"tags": [
+					"free_roam",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 437,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 0.82
+				}
+			},
+			"fr_pinewind_village_halfwall": {
+				"id": "fr_pinewind_village_halfwall",
+				"name": "焦土残墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_halfwall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 357932,
+				"sha256": "417e96344d6904ce18bfec1cbb84399b5f94a7da04277626f4c9a99b451449de",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 348.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7773
+					},
+					"pivot_space": "frame",
+					"scale": 0.92
+				}
+			},
+			"fr_pinewind_village_haystack": {
+				"id": "fr_pinewind_village_haystack",
+				"name": "干草垛",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_haystack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 669088,
+				"sha256": "6754d334642d44de78fefe1628e5ab881e195a74e71038ae3cd4bedbccaf88ac",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 432,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7559
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_log_pile": {
+				"id": "fr_pinewind_village_log_pile",
+				"name": "新砍原木堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_log_pile_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 532726,
+				"sha256": "31f8d3a69bf673f01b26fdcb17b0adc7873fd6ec29f6006128b3a8743e4b14f7",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 441.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6992
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_pine": {
+				"id": "fr_pinewind_village_pine",
+				"name": "松树",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_pine_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 368582,
+				"sha256": "4fa2e5095a21e92355064415883464568aad4ba1a388fa0b36cf590f85a78787",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 252.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.88
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_ruin": {
+				"id": "fr_pinewind_village_ruin",
+				"name": "焚毁民房",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_ruin_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 879609,
+				"sha256": "525952a32053ad2170828b20ce9e3fb8a155528395aaa8a215a94d6d02c483df",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 450.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"fr_pinewind_village_slate": {
+				"id": "fr_pinewind_village_slate",
+				"name": "青石瓦民宅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_pinewind_village_slate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 807361,
+				"sha256": "39253f8ef434a5d12ebae3a48c6974bbf033b5438a70cb4d34aeba1fa98982bb",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 420.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7148
+					},
+					"pivot_space": "frame",
+					"scale": 0.96
+				}
+			},
+			"npc_guard": {
+				"id": "npc_guard",
+				"name": "中立国城卫兵",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_guard_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "88db79c98c88059b30e18dced1df68f4608ba9eabcbd8a5240d31a701a70e1d4",
+				"bytes": 17436,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "096140774b6fb207deb7fb78f7381595a89f2044b1e88664d037657d04d40dff",
+							"bytes": 60373,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_guard/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "过桥靠右走，给车马留条道。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "换岗的脚步声，我隔两条街都认得。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_exchange",
+							"name": "白靴子",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "pinebrook_camp_56"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "大人，前头有个泥坑。"
+								},
+								{
+									"senderId": "npc_noble",
+									"text": "……多谢。另一只脚我会留神的。"
+								}
+							]
+						},
+						{
+							"id": "fr_moonbay_freeport.gate",
+							"name": "城门卫兵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_moonbay_freeport"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "下一个，把手摊开。"
+								}
+							]
+						},
+						{
+							"id": "fr_moonbay_freeport.gate.talk",
+							"name": "城门卫兵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_moonbay_freeport"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "东门天黑就落闩。商会的命令，不是我的。"
+								},
+								{
+									"senderId": "",
+									"text": "上礼拜有一车「香料」，掀开全是帝国制式的弩。我扣下了，第二天我们队长就被调走了。"
+								},
+								{
+									"senderId": "",
+									"text": "出城走东门。路上碰见白袍子的巡逻队，别跟他们抢道。"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.captain",
+							"name": "守关小队长·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "没有通行令，谁也不准过。"
+								},
+								{
+									"senderId": "npc_noble",
+									"text": "很好，就这么守着。"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.captain.talk",
+							"name": "守关小队长·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "上头的命令：吊桥不放。我守的是门，不是门外那些人……我知道这话有多难听。"
+								},
+								{
+									"senderId": "",
+									"text": "西墙有道便门，我当没看见。夜里走，别带火。"
+								},
+								{
+									"senderId": "",
+									"text": "我队里有三个人，家就在关外。他们每天站岗，看着自己的村子冒烟。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.gatekeeper",
+							"name": "岩族守门人·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "门洞矮，进出都低头。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.gatekeeper.talk",
+							"name": "岩族守门人·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "通往地表的石门，一百年只开过三次。这一次是为了你们。"
+								},
+								{
+									"senderId": "",
+									"text": "地上的人一走，门就关上。别怪我们，岩族活得久，记仇也久。"
+								},
+								{
+									"senderId": "",
+									"text": "出去的时候低头。门洞矮，是给岩族修的。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.sentinel",
+							"name": "上城哨兵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "上城今日不开放。"
+								},
+								{
+									"senderId": "npc_nun",
+									"text": "他们只是想看一眼大教堂……"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.sentinel.talk",
+							"name": "上城哨兵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "没有教廷的符牌，不许踏进上城一步。"
+								},
+								{
+									"senderId": "",
+									"text": "退后。这扇门后面的东西，不是给下城人看的。"
+								},
+								{
+									"senderId": "",
+									"text": "……你的口音不像本地人。哪个教区的？算了，走吧，别在门口逗留。"
+								}
+							]
+						},
+						{
+							"id": "fr_imperial_border_town.sentry",
+							"name": "镇门哨兵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_imperial_border_town"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "通行令。下一个。"
+								}
+							]
+						},
+						{
+							"id": "fr_imperial_border_town.sentry.talk",
+							"name": "镇门哨兵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_imperial_border_town"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "出入都要验通行令。……你们这张，章倒是真的。"
+								},
+								{
+									"senderId": "",
+									"text": "拒马后面那片地，以前是麦田。现在只长拒马。"
+								},
+								{
+									"senderId": "",
+									"text": "我站了三年岗，看着一队队人出去，回来的总少一半。"
+								}
+							]
+						},
+						{
+							"id": "fr_shattered_moon_camp.watch",
+							"name": "夜哨·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_shattered_moon_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "东南那边的雾……又动了。"
+								}
+							]
+						},
+						{
+							"id": "fr_shattered_moon_camp.watch.talk",
+							"name": "夜哨·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_shattered_moon_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "东南边那层雾，夜里看得更清楚。灰色的，一动一动，像在呼吸。"
+								},
+								{
+									"senderId": "",
+									"text": "我值完这班就换人。你要是睡不着，北坡那块大石头上看月亮最好。"
+								},
+								{
+									"senderId": "",
+									"text": "嘘……营地都睡了。有事明天再说。"
+								}
+							]
+						}
+					]
+				},
+				"description": "银灰尖顶盔的城卫兵，灰甲外披蓝色披风。"
+			},
+			"npc_messenger": {
+				"id": "npc_messenger",
+				"name": "前线信使",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_messenger_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "2d95993df61816c9b00d6c068a513190edbe1f58718442d556b0b0f3661d1671",
+				"bytes": 15772,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "f329dc59a9df088d7e915716e8f02732917d0764bd69d9f688d63797edcc7199",
+							"bytes": 58080,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_messenger/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "有捎家书的吗？还装得下一封。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "好险，信袋没湿。鞋里倒是能养鱼了。"
+								}
+							]
+						},
+						{
+							"id": "fr_shattered_moon_camp.runner",
+							"name": "前线传令兵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_shattered_moon_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "急报——不，不急，明早再报也行。"
+								}
+							]
+						},
+						{
+							"id": "fr_shattered_moon_camp.runner.talk",
+							"name": "前线传令兵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_shattered_moon_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "前线的信送到了，回信要等天亮。今晚我总算能坐下来了。"
+								},
+								{
+									"senderId": "",
+									"text": "跑了三天，马都跑瘦了。听说碎月湾的月亮最好看，原来是真的。"
+								},
+								{
+									"senderId": "",
+									"text": "信里写的什么我没看。但一路上送信的人，谁都没笑过。"
+								}
+							]
+						}
+					]
+				},
+				"description": "棕色宽檐帽插白羽的信使，红色上衣配深色长裤。"
+			},
+			"npc_nun": {
+				"id": "npc_nun",
+				"name": "修女",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_nun_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "9e217a7e4914a861d82f567303d1aed1e4301bff04e7a56c83243c24e6880d62",
+				"bytes": 12994,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "2f1e7ca19842cc277a92a0f394e2736a9d7c094fd0a2ca21b0200bfb621b9546",
+							"bytes": 62807,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_nun/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "愿远行的人，夜里都能望见灯火。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "还有一截白线，够补一只袖口了。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.nun",
+							"name": "施粥修女·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "排好队，每人一碗，都有。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.nun.talk",
+							"name": "施粥修女·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "愿新世之光照着您。来，先喝碗粥，信不信神都一样会饿。"
+								},
+								{
+									"senderId": "",
+									"text": "教典说人人平等，所以我给每个人盛一样多。圣裁骑士来了也一样。"
+								},
+								{
+									"senderId": "",
+									"text": "听说烬海的灰潮是精灵招来的……您从外面来，那是真的吗？"
+								}
+							]
+						}
+					]
+				},
+				"description": "黑白修女服，黑色白边头巾罩黑色长袍。"
+			},
+			"npc_refugee": {
+				"id": "npc_refugee",
+				"name": "战乱难民",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_refugee_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "f239f4a9e753a0fec14ee4732865b0743c24149a9010c151737c0dd4d8325863",
+				"bytes": 14948,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "280f474ff788c78da1204a97dd43c8266df1ea86882f27953818c57dfe0af2f7",
+							"bytes": 62184,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_refugee/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这几天总算能睡个整觉了。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "包袱里还剩一把菜籽，开春就能种。"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.aunt",
+							"name": "难民大娘·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "今晚还是睡马厩……"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.aunt.talk",
+							"name": "难民大娘·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我们从河东过来，村子烧了。门不开，就在门外等，等到开为止。"
+								},
+								{
+									"senderId": "",
+									"text": "孩子他爹说先去探路，三天没回来。你们路上要是见到一个瘸腿的男人，就说家里人都在。"
+								},
+								{
+									"senderId": "",
+									"text": "谢谢你们的面饼。我留半块，等他回来。"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.mother",
+							"name": "抱孩子的妇人·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "嘘……别哭，别哭。"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.mother.talk",
+							"name": "抱孩子的妇人·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "嘘……他刚睡着。哭了一夜，嗓子都哑了。"
+								},
+								{
+									"senderId": "",
+									"text": "听说碎月湾那边收人做工。只要能进城，什么活我都干。"
+								},
+								{
+									"senderId": "",
+									"text": "墙里面的人，也会怕吗？我总觉得他们比我们还怕。"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.farmchild",
+							"name": "种田的孩子·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "走开！这一垄不准啄！"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.farmchild.talk",
+							"name": "种田的孩子·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "看！这一垄冒芽了！灰母说，这是烬海二十年来第一棵麦子。"
+								},
+								{
+									"senderId": "",
+									"text": "我每天浇三次水。水闸是哥哥们修的，我负责不让鸟吃。"
+								},
+								{
+									"senderId": "",
+									"text": "等收了麦子，第一碗饭给你们。说好了！"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.fireboy",
+							"name": "守火塘的少年·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "火不能灭。灭了，夜里会冻死人。"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.fireboy.talk",
+							"name": "守火塘的少年·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "火塘是全营的命。我守了三年夜，一次都没让它灭过。"
+								},
+								{
+									"senderId": "",
+									"text": "外面的人说我们是石头人。你摸摸我的手，还是热的。"
+								},
+								{
+									"senderId": "",
+									"text": "你们路过别的游群，就告诉他们，这里有火，也有田。"
+								}
+							]
+						},
+						{
+							"id": "fr_elf_hidden_village.scarred",
+							"name": "失去额晶的精灵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elf_hidden_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "今夜的月亮……很亮。"
+								}
+							]
+						},
+						{
+							"id": "fr_elf_hidden_village.scarred.talk",
+							"name": "失去额晶的精灵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elf_hidden_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我的额头？……他们在净世祭上取走了它。我还活着，只是比别人活得短一点。"
+								},
+								{
+									"senderId": "",
+									"text": "我不恨所有人类。我只是记得，那天台下有很多人在欢呼。"
+								},
+								{
+									"senderId": "",
+									"text": "月见花一年只开一夜。今年那一夜，我想看完。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.pilgrims",
+							"name": "朝圣者老夫妇·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "再近一点……再离高台近一点。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.pilgrims.talk",
+							"name": "朝圣者老夫妇·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我们从灰潮边上走来，走了四十天，就为了在净世祭上离圣座近一点。"
+								},
+								{
+									"senderId": "",
+									"text": "老头子的腿已经开始发白了。神父说，只要信得够诚，灰潮就碰不到我们。"
+								},
+								{
+									"senderId": "",
+									"text": "你们也是来朝圣的吗？那就一起祈祷吧。多一个人，神就多听见一点。"
+								}
+							]
+						},
+						{
+							"id": "fr_shattered_moon_camp.wounded",
+							"name": "伤兵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_shattered_moon_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "……火真暖和。"
+								}
+							]
+						},
+						{
+							"id": "fr_shattered_moon_camp.wounded.talk",
+							"name": "伤兵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_shattered_moon_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "腿还在，就是不听使唤。军医说，过几天就能站起来。"
+								},
+								{
+									"senderId": "",
+									"text": "我老家在银泪河边。打完仗，我想回去打鱼。你说，还来得及吗？"
+								},
+								{
+									"senderId": "",
+									"text": "队长，谢谢你把我背回来。"
+								}
+							]
+						}
+					]
+				},
+				"description": "棕发少年难民，灰褐粗布旧衣颈系灰巾。"
+			},
+			"npc_villager": {
+				"id": "npc_villager",
+				"name": "村民",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_villager_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "3ce665f4b70aedb6b90958eecaaa89328989a769e220c9683e210c0e2c2d6c87",
+				"bytes": 15728,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "4ca40a6cfc9b6b769fbed6b877137e5202bbbfc0225fb2df4d36da45206cc3fb",
+							"bytes": 46417,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_villager/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "今年麦穗沉，压得秆子都弯了。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "谁瞧见我家那只花母鸡了？"
+								}
+							]
+						},
+						{
+							"id": "fr_moonbay_freeport.widow",
+							"name": "卖鱼寡妇·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_moonbay_freeport"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "鲭鱼，今早的鲭鱼——"
+								}
+							]
+						},
+						{
+							"id": "fr_moonbay_freeport.widow.talk",
+							"name": "卖鱼寡妇·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_moonbay_freeport"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "鱼价又涨了。河那边打仗，鱼倒是越来越肥，真不知道它们吃的是什么。"
+								},
+								{
+									"senderId": "",
+									"text": "我男人在河谷要塞那年没回来。他的网我还留着，补补还能用。"
+								},
+								{
+									"senderId": "",
+									"text": "要买就挑最上面那条。我不骗打过仗的人。"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.headwoman",
+							"name": "村长寡妇·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "东头那家的瓦，明天就能上齐。"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.headwoman.talk",
+							"name": "村长寡妇·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "两户房顶补上了，还差三户。冬天之前，得让每家都有个屋檐。"
+								},
+								{
+									"senderId": "",
+									"text": "你们在这儿打的那一仗，我都记着。倒在村口的人里也有帝国的孩子，我们一起埋在后山了。"
+								},
+								{
+									"senderId": "",
+									"text": "村里人想给你们立块碑。我说不用，你们活着回来比什么都强。"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.miller",
+							"name": "磨坊主·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "吱——呀——总算又转起来了。"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.miller.talk",
+							"name": "磨坊主·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "水车转起来了！第一袋面给你们留着。"
+								},
+								{
+									"senderId": "",
+									"text": "磨盘裂了道缝，是那天被投石砸的。能转，就是声音难听。"
+								},
+								{
+									"senderId": "",
+									"text": "粮食比去年少了一半。可人也少了，算下来……唉，不说了。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.widow",
+							"name": "叛首遗孀·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "……又梦见太阳了。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.widow.talk",
+							"name": "叛首遗孀·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "他带人反叛，是因为不想再守这座地底城。他想让孩子们看看太阳。"
+								},
+								{
+									"senderId": "",
+									"text": "长老说他是叛徒。可我知道，他只是比我们更早累了。"
+								},
+								{
+									"senderId": "",
+									"text": "你们见过太阳。……它是什么颜色的？"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.poet",
+							"name": "半石化的诗人·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "白光落下的那夜……"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.poet.talk",
+							"name": "半石化的诗人·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我的腿已经是石头了。不疼，就是只能坐着看日落。"
+								},
+								{
+									"senderId": "",
+									"text": "「白光落下的那夜，祈祷的人和逃跑的人，变成了同一种颜色。」这是我写的第一句。"
+								},
+								{
+									"senderId": "",
+									"text": "你还会来吗？来的话，我念下一句给你听。"
+								}
+							]
+						},
+						{
+							"id": "fr_elf_hidden_village.weaver",
+							"name": "织布的精灵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elf_hidden_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "经线、纬线……再过一个月就织完了。"
+								}
+							]
+						},
+						{
+							"id": "fr_elf_hidden_village.weaver.talk",
+							"name": "织布的精灵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elf_hidden_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这块布要织三个月。织完了，给要出远门的人做斗篷。"
+								},
+								{
+									"senderId": "",
+									"text": "斗篷里缝一片银叶，林子会认得回家的人。"
+								},
+								{
+									"senderId": "",
+									"text": "我织得很慢。慢一点好，手上有活，就不会一直想。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.washer",
+							"name": "下城洗衣妇·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这水……怎么又是红的。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.washer.talk",
+							"name": "下城洗衣妇·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "高台上那块红的洗不掉。我们每年都去洗，每年都洗不掉。"
+								},
+								{
+									"senderId": "",
+									"text": "我不看净世祭。我在河边洗衣服，听着欢呼声，手一直在抖。"
+								},
+								{
+									"senderId": "",
+									"text": "你的斗篷沾了外面的灰。给我，我帮你洗。在这里，太显眼反而危险。"
+								}
+							]
+						},
+						{
+							"id": "fr_imperial_border_town.wife",
+							"name": "等丈夫的妻子·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_imperial_border_town"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "军驿的马……今天也没停。"
+								}
+							]
+						},
+						{
+							"id": "fr_imperial_border_town.wife.talk",
+							"name": "等丈夫的妻子·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_imperial_border_town"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "他在南征的军团里，三个月没来信了。每回军驿的马经过，我都出来看。"
+								},
+								{
+									"senderId": "",
+									"text": "门口挂黑布的人家越来越多。我每天把门擦干净，不让它看起来像要挂黑布的样子。"
+								},
+								{
+									"senderId": "",
+									"text": "你们是从南边来的？……那边的人，恨我们吗？"
+								}
+							]
+						}
+					]
+				},
+				"description": "白色头巾的村民，米白衣裙外系深灰围裙。"
+			},
+			"unit_imperial_cavalry": {
+				"id": "unit_imperial_cavalry",
+				"name": "帝国重骑",
+				"kind": "character",
+				"tags": [
+					"战斗单位",
+					"高难度"
+				],
+				"image": "unit_imperial_cavalry_frames64_384x832.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"run": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53,
+								150,
+								151,
+								152,
+								153,
+								154,
+								155
+							],
+							"fps": 20
+						},
+						"attack": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 9
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"run_down": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47,
+								144,
+								145,
+								146,
+								147,
+								148,
+								149
+							],
+							"fps": 20
+						},
+						"run_left": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53,
+								150,
+								151,
+								152,
+								153,
+								154,
+								155
+							],
+							"fps": 20
+						},
+						"run_up": {
+							"frames": [
+								54,
+								55,
+								56,
+								57,
+								58,
+								59,
+								156,
+								157,
+								158,
+								159,
+								160,
+								161
+							],
+							"fps": 20
+						},
+						"walk_down": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65,
+								102,
+								103,
+								104,
+								105,
+								106,
+								107
+							],
+							"fps": 12
+						},
+						"walk_left": {
+							"frames": [
+								66,
+								67,
+								68,
+								69,
+								70,
+								71,
+								108,
+								109,
+								110,
+								111,
+								112,
+								113
+							],
+							"fps": 12
+						},
+						"walk_up": {
+							"frames": [
+								72,
+								73,
+								74,
+								75,
+								76,
+								77,
+								114,
+								115,
+								116,
+								117,
+								118,
+								119
+							],
+							"fps": 12
+						},
+						"idle_down": {
+							"frames": [
+								78,
+								79,
+								80,
+								81,
+								82,
+								83
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_left": {
+							"frames": [
+								84,
+								85,
+								86,
+								87,
+								88,
+								89
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_up": {
+							"frames": [
+								90,
+								91,
+								92,
+								93,
+								94,
+								95
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_se": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_ne": {
+							"frames": [
+								96,
+								97,
+								98,
+								99,
+								100,
+								101
+							],
+							"fps": 4.545454545454546
+						},
+						"walk_se": {
+							"frames": [
+								120,
+								121,
+								122,
+								123,
+								124,
+								125,
+								126,
+								127,
+								128,
+								129,
+								130,
+								131
+							],
+							"fps": 12
+						},
+						"walk_ne": {
+							"frames": [
+								132,
+								133,
+								134,
+								135,
+								136,
+								137,
+								138,
+								139,
+								140,
+								141,
+								142,
+								143
+							],
+							"fps": 12
+						},
+						"run_se": {
+							"frames": [
+								162,
+								163,
+								164,
+								165,
+								166,
+								167,
+								168,
+								169,
+								170,
+								171,
+								172,
+								173
+							],
+							"fps": 20
+						},
+						"run_ne": {
+							"frames": [
+								174,
+								175,
+								176,
+								177,
+								178,
+								179,
+								180,
+								181,
+								182,
+								183,
+								184,
+								185
+							],
+							"fps": 20
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "79dc26a2edf9512dda0754261af0273dcccac3c51f56bbe3e170f5b142903ed9",
+				"bytes": 636268,
+				"width": 384,
+				"height": 1984,
+				"profile": {
+					"avatar": {
+						"sha256": "959c76f55265850a55d6990dec3b3a655a4f708a0dd051b750eb3a079221347b",
+						"bytes": 1340,
+						"width": 128,
+						"height": 128,
+						"source_file": "content/characters/unit_imperial_cavalry/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				},
+				"description": "银灰重甲骑兵跨深棕色战马，盔顶红缨，马披深红鞍毯。"
+			},
+			"unit_imperial_soldier": {
+				"id": "unit_imperial_soldier",
+				"name": "帝国步兵",
+				"kind": "character",
+				"tags": [
+					"战斗单位",
+					"小兵"
+				],
+				"image": "unit_imperial_soldier_frames64_384x832.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"run": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10
+						},
+						"attack": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 9
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"run_down": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								54,
+								55,
+								56,
+								57,
+								58,
+								59
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_left": {
+							"frames": [
+								66,
+								67,
+								68,
+								69,
+								70,
+								71
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_up": {
+							"frames": [
+								72,
+								73,
+								74,
+								75,
+								76,
+								77
+							],
+							"fps": 7.142857142857143
+						},
+						"idle_down": {
+							"frames": [
+								78,
+								79,
+								80,
+								81,
+								82,
+								83
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_left": {
+							"frames": [
+								84,
+								85,
+								86,
+								87,
+								88,
+								89
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_up": {
+							"frames": [
+								90,
+								91,
+								92,
+								93,
+								94,
+								95
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_se": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_ne": {
+							"frames": [
+								96,
+								97,
+								98,
+								99,
+								100,
+								101
+							],
+							"fps": 4.545454545454546
+						},
+						"walk_se": {
+							"frames": [
+								102,
+								103,
+								104,
+								105,
+								106,
+								107,
+								108,
+								109
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_ne": {
+							"frames": [
+								110,
+								111,
+								112,
+								113,
+								114,
+								115,
+								116,
+								117
+							],
+							"fps": 7.142857142857143
+						},
+						"run_se": {
+							"frames": [
+								118,
+								119,
+								120,
+								121,
+								122,
+								123,
+								124,
+								125
+							],
+							"fps": 10
+						},
+						"run_ne": {
+							"frames": [
+								126,
+								127,
+								128,
+								129,
+								130,
+								131,
+								132,
+								133
+							],
+							"fps": 10
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "fed39fdcddde09e30d458acca7bc894caf576aa6c9bb42aab51e93ce621c454e",
+				"bytes": 153788,
+				"width": 384,
+				"height": 1472,
+				"profile": {
+					"avatar": {
+						"sha256": "8a3c1c0772308bb5a0b5e6ca87a45427afa1727f3cde772b3ce39bd51d416d5c",
+						"bytes": 880,
+						"width": 128,
+						"height": 128,
+						"source_file": "content/characters/unit_imperial_soldier/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				},
+				"description": "银灰盔甲步兵，颈间系红巾，配红棕腰带。"
+			}
+		},
+		"cutscenes": [
+			{
+				"id": "dawn_beacon",
+				"title": "第一幕 · 黎明灰风",
+				"trigger": "story",
+				"captions": {
+					"chapter": "ch01",
+					"scene": "ch01_pre_battle"
+				},
+				"cast": {
+					"hero": "@leader",
+					"messenger": "边境传令兵",
+					"best_friend": "挚友",
+					"villager": "外庄领民",
+					"refugee": "逃难的领民",
+					"nun": "背着孩子的修女",
+					"guard": "封地守卫",
+					"rider1": "帝国重骑",
+					"rider2": "帝国重骑#1",
+					"rider3": "帝国重骑#2",
+					"soldier1": "帝国步兵",
+					"soldier2": "帝国步兵#1"
+				},
+				"steps": [
+					{
+						"op": "weather",
+						"mode": "clear"
+					},
+					{
+						"op": "place",
+						"actor": "hero",
+						"to": [
+							8,
+							11
+						]
+					},
+					{
+						"op": "place",
+						"actor": "guard",
+						"to": [
+							10,
+							12
+						]
+					},
+					{
+						"op": "place",
+						"actor": "messenger",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "best_friend",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "villager",
+						"to": [
+							20,
+							18
+						]
+					},
+					{
+						"op": "place",
+						"actor": "refugee",
+						"to": [
+							22,
+							19
+						]
+					},
+					{
+						"op": "place",
+						"actor": "nun",
+						"to": [
+							19,
+							19
+						]
+					},
+					{
+						"op": "place",
+						"actor": "rider1",
+						"to": [
+							31,
+							18
+						]
+					},
+					{
+						"op": "place",
+						"actor": "rider2",
+						"to": [
+							32,
+							19
+						]
+					},
+					{
+						"op": "place",
+						"actor": "rider3",
+						"to": [
+							31,
+							20
+						]
+					},
+					{
+						"op": "place",
+						"actor": "soldier1",
+						"to": [
+							33,
+							18
+						]
+					},
+					{
+						"op": "place",
+						"actor": "soldier2",
+						"to": [
+							33,
+							20
+						]
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": [
+							8,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "guard",
+						"to": [
+							10,
+							4
+						]
+					},
+					{
+						"op": "camera",
+						"focus": [
+							8,
+							6
+						],
+						"seconds": 0
+					},
+					{
+						"op": "camera",
+						"focus": [
+							8,
+							11
+						],
+						"seconds": 2.6
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "camera",
+						"focus": [
+							9,
+							3
+						],
+						"seconds": 1.4
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "camera",
+						"focus": [
+							8,
+							12
+						],
+						"seconds": 1
+					},
+					{
+						"op": "place",
+						"actor": "messenger",
+						"to": [
+							7,
+							19
+						]
+					},
+					{
+						"op": "move",
+						"actor": "messenger",
+						"to": [
+							7,
+							13
+						],
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "messenger",
+						"to": "hero",
+						"run": true
+					},
+					{
+						"op": "face",
+						"actor": "messenger",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "messenger"
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": [
+							7,
+							13
+						]
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": [
+							14,
+							19
+						]
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "move",
+						"actor": "messenger",
+						"to": [
+							7,
+							19
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "guard",
+						"to": [
+							8,
+							18
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": [
+							7,
+							17
+						],
+						"run": true
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "place",
+						"actor": "hero",
+						"to": [
+							16,
+							19
+						]
+					},
+					{
+						"op": "place",
+						"actor": "messenger",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "guard",
+						"to": null
+					},
+					{
+						"op": "camera",
+						"focus": [
+							20,
+							19
+						],
+						"seconds": 0
+					},
+					{
+						"op": "move",
+						"actor": "villager",
+						"to": [
+							4,
+							18
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "nun",
+						"to": [
+							3,
+							19
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "refugee",
+						"to": [
+							4,
+							20
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": [
+							19,
+							18
+						],
+						"run": true
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": [
+							31,
+							19
+						]
+					},
+					{
+						"op": "move",
+						"actor": "rider1",
+						"to": [
+							25,
+							18
+						],
+						"async": true
+					},
+					{
+						"op": "move",
+						"actor": "rider2",
+						"to": [
+							26,
+							19
+						],
+						"async": true
+					},
+					{
+						"op": "move",
+						"actor": "rider3",
+						"to": [
+							25,
+							20
+						],
+						"async": true
+					},
+					{
+						"op": "move",
+						"actor": "soldier1",
+						"to": [
+							28,
+							18
+						],
+						"async": true
+					},
+					{
+						"op": "move",
+						"actor": "soldier2",
+						"to": [
+							28,
+							20
+						],
+						"async": true
+					},
+					{
+						"op": "camera",
+						"focus": [
+							24,
+							19
+						],
+						"seconds": 1.4
+					},
+					{
+						"op": "wait",
+						"seconds": 1
+					},
+					{
+						"op": "camera",
+						"focus": [
+							20,
+							19
+						],
+						"seconds": 0.8
+					},
+					{
+						"op": "place",
+						"actor": "best_friend",
+						"to": [
+							13,
+							20
+						]
+					},
+					{
+						"op": "move",
+						"actor": "best_friend",
+						"to": [
+							22,
+							19
+						],
+						"run": true
+					},
+					{
+						"op": "face",
+						"actor": "best_friend",
+						"to": [
+							31,
+							19
+						]
+					},
+					{
+						"op": "move",
+						"actor": "rider2",
+						"to": [
+							28,
+							19
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "place",
+						"actor": "villager",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "nun",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "refugee",
+						"to": null
+					},
+					{
+						"op": "face",
+						"actor": "best_friend",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "best_friend"
+					},
+					{
+						"op": "say",
+						"line": 8
+					},
+					{
+						"op": "say",
+						"line": 9
+					},
+					{
+						"op": "move",
+						"actor": "best_friend",
+						"to": [
+							20,
+							19
+						]
+					},
+					{
+						"op": "face",
+						"actor": "best_friend",
+						"to": "hero"
+					},
+					{
+						"op": "face",
+						"actor": "hero",
+						"to": "best_friend"
+					},
+					{
+						"op": "say",
+						"line": 10
+					},
+					{
+						"op": "say",
+						"line": 11
+					},
+					{
+						"op": "face",
+						"actor": "best_friend",
+						"to": [
+							31,
+							19
+						]
+					},
+					{
+						"op": "say",
+						"line": 12
+					},
+					{
+						"op": "move",
+						"actor": "best_friend",
+						"to": [
+							14,
+							19
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "wait",
+						"seconds": 0.4
+					},
+					{
+						"op": "move",
+						"actor": "hero",
+						"to": [
+							15,
+							18
+						],
+						"run": true
+					},
+					{
+						"op": "join"
+					}
+				]
+			}
+		]
+	}
+}

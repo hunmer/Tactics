@@ -128,6 +128,35 @@ func move_actor(sprite: UnitSprite3D, to: Variant, run: bool, instant: bool) -> 
 	return true
 
 
+## 直接落位（出场）或退场（to = null）。退场只收起立绘和占格，单位数据保留，可再次出场。
+func place_actor(sprite: UnitSprite3D, to: Variant) -> void:
+	var unit: Dictionary = sprite.unit
+	var grid: GridSystem = town.grid
+	if to == null:
+		if grid.unit_at(unit.position.x, unit.position.y).get(&"id") == unit.id:
+			grid.cell_to_unit[unit.position.y][unit.position.x] = null
+		sprite.hide()
+		return
+	var goal: Vector2i = to
+	if not _standable(goal, unit):
+		var open := ADJACENT.map(func(step): return goal + step).filter(func(cell): return _standable(cell, unit))
+		if open.is_empty():
+			push_warning("[cutscene] %s 无法落位 %s" % [unit.get("name", ""), goal])
+			return
+		goal = open[0]
+	# 退场后原格可能已站了别人，不能沿用 place_unit 清空旧格。
+	if grid.unit_at(unit.position.x, unit.position.y).get(&"id") != unit.id:
+		unit.position = Vector2i(-1, -1)
+	grid.place_unit(unit, goal.x, goal.y)
+	_moved[unit.id] = true
+	sprite.set_pose(&"idle")
+	sprite.update_state()
+
+
+func set_weather(mode: String) -> void:
+	town.renderer.atmosphere.set_weather(mode)
+
+
 ## 跳过：进行中的走位与镜头补间直接快进到终点（回调照常触发）。
 func hurry() -> void:
 	for tween: Tween in _walks.duplicate() + ([_focus] if _focus != null else []):
@@ -154,7 +183,11 @@ func hide_bubble() -> void:
 
 
 ## 旁白 / 无演员台词：单行 captions 幕交给 SRPG 对话视图（battle_mode 不盖背景）。
+## 章回舞台另有常驻对话框，逐句交给它显示。
 func say_box(said: Dictionary) -> void:
+	if town.story_dialogue != null:
+		await town.story_dialogue.say(said)
+		return
 	var speaker: Dictionary = said.get("speaker", {}).duplicate()
 	var handle: Variant = said.get("handle")
 	if String(speaker.get("name", "")).is_empty() and handle is UnitSprite3D:
@@ -174,6 +207,8 @@ func say_box(said: Dictionary) -> void:
 
 
 func cancel_box() -> void:
+	if town.story_dialogue != null:
+		town.story_dialogue.cancel_line()
 	if is_instance_valid(_box):
 		_box.stop()
 

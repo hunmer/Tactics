@@ -945,6 +945,21 @@ func _prepare_story_group(flow: String, new_branch: bool) -> String:
 	return await _ensure_content(flow, "opening")
 
 
+## 章回舞台：补齐这张地图的资源并读取。取消下载或读取失败返回空，剧情改用全屏对话。
+func _load_story_stage(stage: Dictionary) -> Dictionary:
+	var entry: Dictionary = session().scene_map_entry(str(stage.get("level", "")))
+	if entry.is_empty():
+		return {}
+	var failure := await _ensure_content(entry.id, "scene")
+	if not failure.is_empty():
+		push_warning("[story] %s" % failure)
+		return {}
+	# 两张地图不能同时占用主视口的 3D 世界。
+	_drop_town()
+	var loaded := CampaignConfig.load_level_source(entry.source)
+	return loaded.chapter if loaded.get("ok", false) else {}
+
+
 ## 首战有分支时先播放到选定地图，再用该关名册建档。此前逐幕记录暂存在本次播放中。
 func _play_story(sess: Node, opening: Dictionary, new_branch := false) -> Dictionary:
 	_playing_opening = true
@@ -952,6 +967,7 @@ func _play_story(sess: Node, opening: Dictionary, new_branch := false) -> Dictio
 	var player := (load("res://scenes/StoryFlowPreview.tscn") as PackedScene).instantiate()
 	player.set("embedded", true)
 	player.set("prepare_group", _prepare_story_group.bind(new_branch))
+	player.set("load_stage", _load_story_stage)
 	var seen := []
 	var choices := []
 	if new_branch:
