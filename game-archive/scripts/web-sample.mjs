@@ -64,7 +64,7 @@ for (const [i, level] of campaign.levels.entries()) {
 const storyBytes = new Map(story.blobs.map(b => [b.sha256, b.bytes]))
 for (const f of story.files) {
   const flow = flows.find(g => g.nodes.some(n => n.kind === "video" && story.opening.videos[n.refId] === f.path))
-  write(flow?.id ?? "base", f.path, storyBytes.get(f.sha256))
+  write(flow?.id ?? "cast", f.path, storyBytes.get(f.sha256))
   files.push(f)
 }
 const content = {}

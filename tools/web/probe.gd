@@ -3,13 +3,16 @@ extends Node
 
 var phase := "title"
 var videos := 0
+var chapter := 1
+const Runner = preload("res://scripts/battle/automation/battle_runner.gd")
 
 
 func _process(_delta: float) -> void:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return
-	var main := scene.get_node_or_null("Campaign")
+	# 首次启动由 Game 承载 Campaign，战后结算直接返回 Campaign 根场景。
+	var main := scene if scene.scene_file_path == "res://scenes/Campaign.tscn" else scene.get_node_or_null("Campaign")
 	if main != null:
 		if phase == "title" and main._srpg_screen_id == "title":
 			var levels := CampaignConfig.levels()
@@ -38,6 +41,22 @@ func _process(_delta: float) -> void:
 			main._modal_layer.get_child(-1).close("resume")
 		elif phase == "resume" and main._srpg_screen_id == "prep":
 			_fail("missing interrupted battle prompt")
+		elif phase == "result" and main._srpg_screen_id == "results":
+			var cursor := CampaignSession.story_position()
+			if CampaignSession.get_last_result().get("result") != "win" or cursor.has("error"):
+				_fail("settlement")
+				return
+			if chapter == 2:
+				if cursor.stage != "end" or cursor.flow != "ch02":
+					_fail("ending")
+					return
+				print("WEB_PROBE CLEARED")
+				set_process(false)
+				return
+			print("WEB_PROBE NEXT")
+			chapter = 2
+			phase = "opening"
+			main._on_srpg_action("results.continue", {})
 		elif phase == "opening":
 			var story := main.find_child("StoryFlowPreview", true, false)
 			if story != null:
@@ -49,12 +68,23 @@ func _process(_delta: float) -> void:
 				elif story.state == "error":
 					_fail("story")
 			elif main._srpg_screen_id == "prep":
-				if videos != 3:
+				if chapter == 1 and videos != 3:
 					_fail("videos")
 					return
+				var button := main.find_child("PrepLaunchButton", true, false) as Button
+				if button == null or not button.is_visible_in_tree() or button.disabled:
+					_fail("launch button")
+					return
 				phase = "enter"
-				main.request_battle(CampaignConfig.first_level_id())
+				# 等两个布局帧，交给 Chromium 做真实指针命中测试。
+				await get_tree().process_frame
+				await get_tree().process_frame
+				var center := button.get_global_rect().get_center()
+				print("WEB_PROBE LAUNCH %d %d %d" % [chapter, roundi(center.x), roundi(center.y)])
 	if scene.scene_file_path == "res://scenes/Battle.tscn":
+		if is_instance_valid(scene._story_flow) and is_instance_valid(scene._story_flow._active_act):
+			scene._story_flow._active_act._finish()
+			return
 		if phase in ["enter", "restoring"]:
 			scene.battle_ready.connect(_check.bind(scene, phase == "restoring"), CONNECT_ONE_SHOT)
 			phase = "battle"
@@ -69,6 +99,12 @@ func _process(_delta: float) -> void:
 
 
 func _check(scene: Node, resumed: bool) -> void:
+	if chapter == 2:
+		if scene.turn.victory.type != &"rout" or CampaignSession.story_position().flow != "ch02":
+			_fail("ch02 launch")
+			return
+		_play_to_result.call_deferred(scene)
+		return
 	if scene.turn.victory.type != &"defend_turns" or scene.turn.victory.turns != 6 or scene.turn.turn_number != 1:
 		_fail("ch01")
 		return
@@ -77,7 +113,30 @@ func _check(scene: Node, resumed: bool) -> void:
 		_fail("save")
 		return
 	print("WEB_PROBE ", "RESTORED" if resumed else "SAVED")
-	set_process(false)
+	if resumed:
+		_play_to_result.call_deferred(scene)
+	else:
+		set_process(false)
+
+
+func _play_to_result(scene: Node) -> void:
+	var id := "ch0%d" % chapter
+	var run := Runner.run({
+		"version": 1, "id": id, "source": id, "seed": 1 + 100000 * (chapter - 1), "chapter": scene.chapter,
+		"factions": {
+			&"player": {"mode": &"ai", "ai_pref": {"difficulty": "normal"}},
+			&"enemy": {"mode": &"ai", "ai_pref": {"difficulty": scene._args_difficulty}},
+		},
+		"overrides": {}, "limits": {"max_turns": 50, "max_steps": 2000},
+		"stop_after_steps": 0, "assertions": [],
+	})
+	var outcome: Dictionary = run.result.outcome
+	print("WEB_PROBE OUTCOME ", id, " ", outcome)
+	if run.exit_code != 0 or not outcome.battle_over or outcome.winner != &"player":
+		_fail("defeat " + id)
+		return
+	phase = "result"
+	scene._on_result_presentation_finished(&"win", true)
 
 
 func _fail(reason: String) -> void:

@@ -12,7 +12,7 @@ canvas{display:block;outline:none;width:100vw;height:100vh}
 #cover[hidden]{display:none}main{width:min(86vw,420px);padding:44px 20px;border-block:1px solid #b4965a66}
 small{color:#e3c78e;letter-spacing:.36em}h1{font:500 clamp(32px,6vw,54px) serif;letter-spacing:.15em;margin:24px 0}
 p{font-size:14px;color:#d2dbea;line-height:1.7}button{padding:12px 36px;background:#ebd19c;color:#131c2a;border:0;border-radius:3px;cursor:pointer;font:600 16px system-ui}
-button:hover{background:#ffebbf}progress{width:80%;accent-color:#f5d697;height:8px}
+button:hover{background:#ffebbf}progress{width:80%;accent-color:#f5d697;height:12px}#detail{color:#e3c78e;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}#detail:empty{display:none}
 </style>
 </head>
 <body>
@@ -20,7 +20,7 @@ button:hover{background:#ffebbf}progress{width:80%;accent-color:#f5d697;height:8
 <section id="cover"><main>
 <small>TACTICS　/　战棋样章</small><h1>银泪烽烟</h1>
 <p id="status">序章至第二章 · 键鼠操作<br>进度保存在当前浏览器，请勿清除站点数据。</p>
-<progress hidden></progress><button id="play">进入游戏</button>
+<progress max="1" hidden aria-label="加载进度"></progress><div id="detail" role="status"></div><button id="play">进入游戏</button>
 </main></section>
 <script src="$GODOT_URL"></script>
 <script>
@@ -28,28 +28,119 @@ const config = $GODOT_CONFIG;
 const engine = new Engine(config);
 const play = document.querySelector('#play'), message = document.querySelector('#status');
 const bar = document.querySelector('progress');
-// Use the browser's streaming fetch, independent of the engine frame rate.
-async function fetchPack(file, size, hash, update) {
-  const response = await fetch(file, {cache:'force-cache',signal:AbortSignal.timeout(180000)});
-  if (!response.ok) throw Error(file + ' HTTP ' + response.status);
-  const bytes = new Uint8Array(size), reader = response.body.getReader();
-  let offset = 0;
-  while (true) {
-    const {value,done} = await reader.read();
-    if (done) break;
-    bytes.set(value, offset);
-    offset += value.length;
-    update(offset/size);
-  }
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-  const hex = Array.from(digest, b => b.toString(16).padStart(2,'0')).join('');
-  if (offset !== size || hex !== hash) throw Error(file + ' 校验失败');
-  return bytes;
+const base = $BASE_PACK, exportsByName = $ENGINE_PACKS;
+const startup = [base,...Object.values(exportsByName)];
+const total = startup.reduce((sum,p) => sum+p.bytes,0);
+const loaded = new Map();
+const cover = document.querySelector('#cover');
+const mb = bytes => (bytes/1e6).toFixed(1);
+let watchdog;
+function showStage(label, fraction, detail='') {
+  clearTimeout(watchdog);
+  play.hidden = true;
+  cover.hidden = false;
+  bar.hidden = false;
+  bar.value = fraction;
+  message.textContent = label;
+  document.querySelector('#detail').textContent = detail;
 }
-window.loadSamplePack = (file,path,size,hash) => {
-  const state = {done:false,progress:0,error:''};
-  fetchPack(file,Number(size),hash,value => state.progress=value)
-    .then(bytes => engine.copyToFS(path,bytes))
+function recover(reason) {
+  showStage(reason,0,'请检查网络后重新加载，已保存的进度会保留。');
+  bar.hidden = true;
+  play.hidden = false;
+  play.textContent = '重新加载';
+  play.onclick = () => location.reload();
+}
+document.querySelector('canvas').addEventListener('webglcontextlost', () => recover('浏览器图形上下文已丢失'));
+window.webStage = (label, fraction) => {
+  if (!label) {
+    clearTimeout(watchdog);
+    cover.hidden = true;
+    document.querySelector('canvas').focus();
+    return;
+  }
+  showStage(label,fraction,Math.round(fraction*100)+'%');
+  watchdog = setTimeout(() => recover('初始化超时'),60000);
+};
+function report(pack,count,label,stage) {
+  if (startupFailed) return;
+  let bytes = count, size = pack.bytes;
+  if (startup.includes(pack)) {
+    loaded.set(pack.file,count);
+    bytes = [...loaded.values()].reduce((sum,n) => sum+n,0);
+    size = total;
+  }
+  const ratio = bytes/size;
+  showStage(stage || label,ratio,Math.floor(100*ratio)+'%　'+mb(bytes)+' / '+mb(size)+' MB');
+}
+// Reset the idle deadline for each chunk so slow, active transfers can finish.
+async function download(pack,label) {
+  for (let attempt=1; attempt<=3; attempt++) {
+    const controller = new AbortController();
+    const deadline = setTimeout(() => controller.abort(),300000);
+    let idle;
+    const arm = () => {
+      clearTimeout(idle);
+      idle = setTimeout(() => controller.abort(),15000);
+    };
+    const title = attempt === 1 ? label : label+' · 第 '+(attempt-1)+'/2 次重试';
+    let offset = 0;
+    try {
+      arm();
+      report(pack,0,title);
+      const response = await fetch(pack.file,{cache:attempt===1?'force-cache':'reload',signal:controller.signal});
+      if (!response.ok) throw Error('HTTP '+response.status);
+      const bytes = new Uint8Array(pack.bytes), reader = response.body.getReader();
+      let last = 0;
+      while (true) {
+        const {value,done} = await reader.read();
+        if (done) break;
+        arm();
+        bytes.set(value,offset);
+        offset += value.length;
+        if (performance.now()-last>70) {
+          report(pack,offset,title);
+          last = performance.now();
+        }
+      }
+      clearTimeout(idle);
+      if (offset !== pack.bytes) throw Error('下载不完整');
+      report(pack,offset,title,'正在校验资源…');
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+      const hex = Array.from(digest,b => b.toString(16).padStart(2,'0')).join('');
+      if (hex !== pack.sha256) throw Error('校验失败');
+      return bytes;
+    } catch (error) {
+      clearTimeout(idle);
+      controller.abort();
+      if (attempt===3) throw Error(label+'失败，已重试 2 次。'+error.message);
+      report(pack,offset,title,'下载中断，'+attempt+' 秒后重试 ('+attempt+'/2)');
+      await new Promise(resolve => setTimeout(resolve,attempt*1000));
+    } finally {
+      clearTimeout(deadline);
+    }
+  }
+}
+let unpacked = 0, startupFailed = false;
+window.fetchWebExport = async file => {
+  const pack = exportsByName[file];
+  if (!pack) return fetch(file);
+  const bytes = await download(pack,'正在下载游戏');
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  // Complete decompression before handing off to Godot's streaming preloader.
+  const buffer = await new Response(stream).arrayBuffer();
+  if (++unpacked === Object.keys(exportsByName).length) window.webStage('正在启动游戏…',1);
+  return new Response(buffer,{
+    headers:{'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}
+  });
+};
+window.loadSamplePack = (file,path,size,hash,label) => {
+  const state = {done:false,error:''};
+  download({file,bytes:Number(size),sha256:hash},label)
+    .then(bytes => {
+      window.webStage('正在安装资源…',1);
+      engine.copyToFS(path,bytes);
+    })
     .catch(e => state.error=String(e))
     .finally(() => state.done=true);
   return state;
@@ -59,20 +150,13 @@ play.onclick = async () => {
   try {
     const missing = Engine.getMissingFeatures({threads:false});
     if (missing.length) throw Error(missing.join(' / '));
-    message.textContent = '正在加载样章…';
-    bar.hidden = false;
-    const base = $BASE_PACK;
-    const data = await fetchPack(base.file,base.bytes,base.sha256,value => bar.value=value);
+    const data = await download(base,'正在下载基础资源');
     await engine.preloadFile(data, '/base.zip');
-    bar.removeAttribute('value');
-    await engine.startGame({onProgress(current,total){
-      if (total > 0) { bar.max=total; bar.value=current; message.textContent='正在加载样章 '+Math.floor(100*current/total)+'%'; }
-    }});
-    document.querySelector('#cover').hidden = true;
-    document.querySelector('canvas').focus();
+    await engine.startGame();
+    window.webStage('',0);
   } catch (e) {
-    message.textContent = '加载失败，请检查网络与浏览器支持。 '+e;
-    bar.hidden=true;play.hidden=false;play.textContent='重新加载';play.onclick=()=>location.reload();
+    startupFailed = true;
+    recover('加载失败。'+e.message);
   }
 };
 </script>

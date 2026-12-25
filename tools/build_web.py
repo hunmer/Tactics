@@ -1,5 +1,6 @@
 """Build a self-contained, subpath-safe Godot Pages export from an isolated project."""
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -15,14 +16,18 @@ from build_player_pack import REPO, SEED_CONTENT_DIR, read_media_manifest
 ROOT = Path(REPO)
 WEB = ROOT / "tools/web"
 OUTPUT = ROOT / ".tmp/export/web"
+STORY_MUSIC = {f"audio/bgm/bgm_story_{track}.mp3" for track in ("bloodrite", "reveal", "sad", "bond", "choice")}
 
 
 def seed_group(name):
     if name.startswith(("audio/ambience/", "characters/turnarounds/")):
         return None
+    if name in STORY_MUSIC:
+        return "cast"
     if name.startswith("audio/bgm/") and not name.endswith("bgm_menu_main.mp3"):
         return None
-    if name.startswith(("characters/busts/", "characters/expressions/", "backgrounds/", "audio/voice/")):
+    if name.startswith(("characters/busts/", "characters/expressions/", "characters/outfit_sheets/",
+                        "backgrounds/", "audio/voice/")):
         return "cast"
     if name.startswith(("terrain/", "buildings/")) and not re.match(r"(terrain|buildings)/ch0[12]_", name):
         return None
@@ -42,6 +47,9 @@ def package(directory, site):
         if group:
             groups.setdefault(group, {})["archive_content/" + str(name)] = path
     groups["base"]["archive_content/weapons/catalog.json"] = Path(SEED_CONTENT_DIR, "weapons/catalog.json")
+    for track in STORY_MUSIC:
+        if "archive_content/" + track not in groups["cast"]:
+            raise RuntimeError(f"Missing story track: {track}")
     packs = {}
     for group in sorted(groups, key=lambda k: k == "base"):
         target = site / (group + ".zip")
@@ -68,6 +76,7 @@ def stage_project(stage, packs, template, probe):
     settings = project.read_text(encoding="utf-8")
     settings = re.sub(r"^(BreakpointRuntimeBridge|Panku|enabled)=.*$", "", settings, flags=re.M)
     settings = settings.replace("[autoload]", '[autoload]\nWebCampaign="*res://scripts/campaign/web_campaign.gd"')
+    settings = settings.replace("[rendering]", "[rendering]\nlights_and_shadows/directional_shadow/size=1024")
     # Keep nested scene ownership and unique nodes in hand-authored UI layouts.
     settings += "\n[editor]\nexport/convert_text_resources_to_binary=false\n"
     if probe:
@@ -75,6 +84,8 @@ def stage_project(stage, packs, template, probe):
         settings = settings.replace("[display]", 'WebProbe="*res://web_probe.gd"\n\n[display]')
     for marker in (stage / "assets/markers").glob("*.png.import"):
         marker.write_text(marker.read_text().replace("compress/mode=2", "compress/mode=0"))
+    for texture in (stage / "assets/ui/backgrounds").glob("*.png.import"):
+        texture.write_text(texture.read_text().replace("compress/mode=0", "compress/mode=1"))
     project.write_text(settings, encoding="utf-8")
     preset = (WEB / "export_presets.cfg").read_text(encoding="utf-8")
     if template:
@@ -82,6 +93,30 @@ def stage_project(stage, packs, template, probe):
     (stage / "export_presets.cfg").write_text(preset, encoding="utf-8")
     shell = (WEB / "shell.html").read_text(encoding="utf-8").replace("$BASE_PACK", json.dumps(packs["base"]))
     (stage / "web_shell.html").write_text(shell, encoding="utf-8")
+
+
+def compress_engine(site):
+    # Pages does not need to set Content-Encoding. The shell decompresses verified bytes.
+    assets = {}
+    for ext in ("wasm", "pck"):
+        source = site / ("index." + ext)
+        compressed = gzip.compress(source.read_bytes(), compresslevel=6, mtime=0)
+        digest = hashlib.sha256(compressed).hexdigest()
+        target = site / f"{ext}-{digest[:16]}.bin"
+        target.write_bytes(compressed)
+        assets[source.name] = dict(file=target.name, bytes=len(compressed), sha256=digest)
+        source.unlink()
+    loader = site / "index.js"
+    js = loader.read_text(encoding="utf-8")
+    hook = "return fetch(file).then(function (response)"
+    attempts = "const DOWNLOAD_ATTEMPTS_MAX = 4;"
+    if js.count(hook) != 1 or js.count(attempts) != 1:
+        raise RuntimeError("Unexpected Godot Web loader. Check the template version.")
+    # The shell retries all transfers. Do not multiply this by the engine's own retry loop.
+    js = js.replace(attempts, "const DOWNLOAD_ATTEMPTS_MAX = 1;")
+    loader.write_text(js.replace(hook, hook.replace("fetch(file)", "window.fetchWebExport(file)")), encoding="utf-8")
+    html = site / "index.html"
+    html.write_text(html.read_text(encoding="utf-8").replace("$ENGINE_PACKS", json.dumps(assets)), encoding="utf-8")
 
 
 def main():
@@ -108,6 +143,7 @@ def main():
         for ext in ("html", "js", "pck", "wasm"):
             if not (site / ("index." + ext)).stat().st_size:
                 raise RuntimeError(f"Empty export: {ext}")
+        compress_engine(site)
         (site / "manifest.json").write_text(json.dumps(packs, indent=2), encoding="utf-8")
         (site / ".nojekyll").touch()
         if sum(p.stat().st_size for p in site.rglob("*") if p.is_file()) > 1_000_000_000:

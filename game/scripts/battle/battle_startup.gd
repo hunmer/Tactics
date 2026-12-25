@@ -21,7 +21,12 @@ func _init(battle: Node2D) -> void:
 ## 预览不创建回合和存档，预建只装配到输入锁定的就绪态。
 func start() -> void:
 	var b := _battle
+	var web := b.get_node_or_null("/root/WebCampaign")
+	if web != null:
+		await web.stage("正在读取战场…", 0.35)
 	if not b._configure_scene_args():
+		if web != null:
+			web.finish()
 		_set_input(false)
 		return
 	var chapter: Dictionary = b.chapter
@@ -41,10 +46,16 @@ func start() -> void:
 		b.set_process_input(false)
 		return
 	b._configure_battle_core()
+	if web != null:
+		await web.stage("正在布置地形与角色…", 0.55)
 	b._configure_render_layer()
+	if web != null:
+		await web.stage("正在准备战斗界面…", 0.85)
 	b._configure_ui_layer()
 	b._configure_action_modules()
 	await b.get_tree().process_frame
+	if web != null:
+		web.finish()
 	if not _active():
 		return
 	b._sprites.debug_print_alignment()

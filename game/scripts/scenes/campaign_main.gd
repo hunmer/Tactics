@@ -51,6 +51,7 @@ var _shop: Control
 var _srpg: Control
 var _srpg_screen_id := ""
 var _creating_adventure := false
+var _launching_web_battle := false
 var _playing_opening := false
 var _settling_shop_trade := false
 var _starting_campaign := false
@@ -664,7 +665,7 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 func _on_srpg_action(action: String, payload: Dictionary) -> void:
 	if _playing_opening:
 		return
-	if _creating_adventure or _loading_town or _starting_campaign or _level_client != null:
+	if _creating_adventure or _loading_town or _starting_campaign or _level_client != null or _launching_web_battle:
 		return
 	var sess := session()
 	var screen := String(payload.get("screen_id", _srpg_screen_id))
@@ -1426,13 +1427,27 @@ func open_error(title: String, message: String) -> Control:
 
 ## 出征：发信号（测试/外部可监听），再走战斗桥接（static）进入 Battle.tscn。
 func request_battle(level_id: String, plan: Array = []) -> void:
+	if _launching_web_battle:
+		return
+	var web := get_node_or_null("/root/WebCampaign")
+	if web != null:
+		_launching_web_battle = true
+		await web.stage("正在检查出征资源…", 0.05)
 	var failure := await _ensure_content(level_id)
 	if not failure.is_empty():
+		_launching_web_battle = false
+		if web != null:
+			web.finish()
 		open_error("关卡加载失败", failure)
 		return
+	if web != null:
+		await web.stage("正在保存出征队伍…", 0.2)
 	battle_requested.emit(level_id)
 	var result: Variant = BattleBridgeScript.enter_battle(get_tree(), level_id, false, plan)
 	if not (result is Dictionary) or not bool((result as Dictionary).get("ok", false)):
+		_launching_web_battle = false
+		if web != null:
+			web.finish()
 		var detail := CampaignFormatScript.as_text(
 			(result as Dictionary).get("error", "") if result is Dictionary else "",
 			"未知错误"
@@ -1446,7 +1461,7 @@ func request_battle(level_id: String, plan: Array = []) -> void:
 func blocks_footer_input(button: Button) -> bool:
 	if modal_open():
 		return not _modal_layer.get_child(-1).is_ancestor_of(button)
-	return _playing_opening or _creating_adventure or _loading_town or _starting_campaign or _level_client != null
+	return _playing_opening or _creating_adventure or _loading_town or _starting_campaign or _level_client != null or _launching_web_battle
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1458,7 +1473,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _playing_opening:
 		return
-	if _creating_adventure or _loading_town or _starting_campaign or _level_client != null:
+	if _creating_adventure or _loading_town or _starting_campaign or _level_client != null or _launching_web_battle:
 		get_viewport().set_input_as_handled()
 		return
 	if _modal_layer.get_child_count() > 0:

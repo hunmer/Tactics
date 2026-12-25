@@ -6,10 +6,15 @@ const { join, resolve } = require("node:path")
 
 const root = resolve(__dirname, "../../.tmp/export/web-probe")
 const mime = { wasm: "application/wasm", html: "text/html", js: "application/javascript" }
+let battleRequests = 0
 const server = createServer((request, response) => {
   const match = /^\/Tactics\/([a-z0-9_.-]*)$/i.exec(request.url)
   const name = match && (match[1] || "index.html")
   const file = name && join(root, name)
+  if (name && name.startsWith("battle-") && ++battleRequests === 1) {
+    response.writeHead(503).end()
+    return
+  }
   if (!file || !existsSync(file) || !statSync(file).isFile()) {
     response.writeHead(404).end()
     return
@@ -20,6 +25,54 @@ const server = createServer((request, response) => {
   })
   createReadStream(file).pipe(response)
 })
+
+async function testFailures(page) {
+  // Use a fresh document and shorten only the download timers.
+  await page.evaluate(async () => {
+    const delay = window.setTimeout.bind(window)
+    window.setTimeout = (fn, ms) => delay(fn, ms === 15000 ? 30 : (ms >= 300000 ? ms : 1))
+    let calls = 0
+    window.fetch = (file,{signal}) => {
+      calls++
+      if (calls === 1) return new Promise((_,reject) => signal.addEventListener('abort',()=>reject(Error('stall'))))
+      if (calls === 2) return Promise.resolve(new Response('b'))
+      if (calls === 3) return Promise.resolve(new Response('a'))
+      return Promise.reject(Error("offline"))
+    }
+    const pack = {file:'mock',bytes:1,sha256:'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'}
+    const bytes = await download(pack,'test')
+    if (calls !== 3 || bytes[0] !== 97 || document.querySelector('progress').value !== 1) throw Error('Retry or progress failed')
+    const state = window.loadSamplePack('mock','/mock.zip',1,pack.sha256,'test')
+    for (let i=0; i<50 && !state.done; i++) await new Promise(resolve => delay(resolve,10))
+    if (!state.done || !state.error.includes('offline') || calls !== 6) throw Error('Retries did not terminate')
+  })
+  console.log("Stall, bad digest, offline and bounded retries passed")
+}
+
+// Godot flushes user:// asynchronously. Inspect the primary file, never the backup.
+async function waitForSave(page, ending) {
+  let persisted = false
+  for (let poll = 0; poll < 60 && !persisted; poll++) {
+    await page.waitForTimeout(500)
+    persisted = await page.evaluate(async ending => {
+      const read = request => new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result)
+        request.onerror = () => reject(request.error)
+      })
+      const db = await read(indexedDB.open("/userfs"))
+      const store = db.transaction("FILE_DATA").objectStore("FILE_DATA")
+      const [keys, entries] = await Promise.all([read(store.getAllKeys()), read(store.getAll())])
+      db.close()
+      return keys.some((key,i) => {
+        if (!key.includes("campaign_saves") || !key.endsWith(".json") || !entries[i].contents) return false
+        const data = JSON.parse(new TextDecoder().decode(entries[i].contents))
+        return ending ? data.completed_levels?.length === 2 && data.story_cursor?.flow === "ch02"
+              && data.story_cursor.stage === "after" && !data.attempt : !!data.attempt?.battle_record
+      })
+    }, ending)
+  }
+  if (!persisted) throw Error("Missing IndexedDB save, ending="+ending)
+}
 
 async function test() {
   await new Promise(done => server.listen(0, "127.0.0.1", done))
@@ -32,16 +85,29 @@ async function test() {
     const errors = []
     page.on("console", msg => {
       const text = msg.text()
+      const launch = /^WEB_PROBE LAUNCH (\d+) (\d+) (\d+)$/.exec(text)
+      if (launch) {
+        page.mouse.click(Number(launch[2]), Number(launch[3])).catch(e => errors.push(e.message))
+      }
       if (text.includes("WEB_PROBE") || /ERROR:|WARNING:/.test(text)) console.log(text.slice(0,400))
-      if (/ERROR:|WEB_PROBE FAIL/.test(text)) errors.push(text)
+      if (/ERROR:|WEB_PROBE FAIL|幕 BGM 资产缺失/.test(text)) errors.push(text)
     })
     page.on("pageerror", e => errors.push(e.message))
     page.on("response", r => {
       console.log(r.status(), r.url())
-      if (r.status() >= 400) errors.push(r.url())
+      if (r.status() >= 400 && !(r.status() === 503 && r.url().includes("/battle-"))) errors.push(r.url())
     })
     try {
       await page.goto("http://127.0.0.1:" + server.address().port + "/Tactics/")
+      await testFailures(page)
+      await page.reload()
+      await page.evaluate(() => {
+        window.stages = []
+        new MutationObserver(() => {
+          const status = document.querySelector('#status').textContent
+          if (window.stages.at(-1) !== status) window.stages.push(status)
+        }).observe(document.querySelector('#status'),{childList:true})
+      })
       for (const marker of ["SAVED", "RESTORED"]) {
         if (marker === "RESTORED") await page.reload()
         const ready = page.waitForEvent("console", {
@@ -49,32 +115,38 @@ async function test() {
           timeout: 120000,
         })
         await page.click("#play")
-        await ready
+        await Promise.race([ready,page.locator('#play',{hasText:'重新加载'}).waitFor({timeout:120000}).then(async () => {
+          throw Error(await page.locator('#status').innerText())
+        })])
         if (errors.length) throw Error(errors.join("\n"))
         if (marker === "SAVED") {
-          // Reload only after the asynchronous user:// filesystem sync actually completed.
-          let persisted = false
-          for (let poll = 0; poll < 60 && !persisted; poll++) {
-            await page.waitForTimeout(500)
-            persisted = await page.evaluate(async () => {
-              const read = request => new Promise((resolve, reject) => {
-                request.onsuccess = () => resolve(request.result)
-                request.onerror = () => reject(request.error)
-              })
-              const db = await read(indexedDB.open("/userfs"))
-              const store = db.transaction("FILE_DATA").objectStore("FILE_DATA")
-              const [keys, entries] = await Promise.all([read(store.getAllKeys()), read(store.getAll())])
-              db.close()
-              return keys.some((key,i) => {
-                if (!key.includes("campaign_saves") || !key.endsWith(".json") || !entries[i].contents) return false
-                const data = JSON.parse(new TextDecoder().decode(entries[i].contents))
-                return !!data.attempt?.battle_record
-              })
-            })
+          await page.waitForTimeout(2500)
+          const fps = await page.evaluate(() => new Promise(resolve => {
+            const start = performance.now()
+            let frames = 0
+            function tick() {
+              frames++
+              const elapsed = performance.now() - start
+              if (elapsed > 9000) resolve(frames*1000/elapsed)
+              else requestAnimationFrame(tick)
+            }
+            requestAnimationFrame(tick)
+          }))
+          console.log("Battle animation frames/s",fps.toFixed(2))
+          const stages = await page.evaluate(() => window.stages)
+          if (battleRequests !== 2 || !stages.some(s=>s.includes('重试')) || !stages.some(s=>s.includes('布置地形'))) {
+            throw Error('Missing retry or launch UI '+JSON.stringify(stages))
           }
-          if (!persisted) throw Error("No saved battle in IndexedDB")
+          await waitForSave(page, false)
         }
       }
+      await page.waitForEvent("console", {
+        predicate: m => m.text().includes("WEB_PROBE CLEARED") || errors.length > 0,
+        timeout: 180000,
+      })
+      if (errors.length) throw Error(errors.join("\n"))
+      await waitForSave(page, true)
+      console.log("Ending persisted")
     } finally {
       await page.screenshot({ path: resolve(root, "../../web-probe.png") })
     }
