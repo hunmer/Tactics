@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"updated_ms": 1798163584515,
+	"updated_ms": 1798225880441,
 	"settings": {},
 	"assets": [
 		{
@@ -85556,6 +85556,4531 @@
 				}
 			},
 			"source_file": "content/weapons/studio_amethyst_staff.webp"
+		},
+		{
+			"id": "in_stag_inn_corner_bar",
+			"name": "转角吧台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_stag_inn_corner_bar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 487962,
+			"sha256": "9baac9eb9c636d02a940fcaf53dcbbca4051a368ec79cc0aa58979358a803a9d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 7,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							2,
+							1
+						],
+						[
+							2,
+							2
+						],
+						[
+							2,
+							3
+						],
+						[
+							2,
+							4
+						],
+						[
+							2,
+							5
+						],
+						[
+							0,
+							6
+						],
+						[
+							1,
+							6
+						],
+						[
+							2,
+							6
+						]
+					]
+				},
+				"ground_width_px": 418,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7441
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_stag_inn_corner_bar/sheet.png"
+		},
+		{
+			"id": "in_stag_inn_liquor_cabinet",
+			"name": "高酒柜",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_stag_inn_liquor_cabinet_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 745202,
+			"sha256": "27cf0816c4b09fd8f6472c78bfd1dde24494c859c53cca65d071e0fec804e311",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						]
+					]
+				},
+				"ground_width_px": 370.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7461
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_stag_inn_liquor_cabinet/sheet.png"
+		},
+		{
+			"id": "in_stag_inn_hearth",
+			"name": "大石壁炉",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_stag_inn_hearth_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 697824,
+			"sha256": "8377dab73721e7cbdb11f3be78923ed14f940c7653d919dfff9379bf4c9be1f1",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 306.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7734
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_stag_inn_hearth/sheet.png"
+		},
+		{
+			"id": "in_stag_inn_roast_spit",
+			"name": "烤肉铁架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_stag_inn_roast_spit_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 478497,
+			"sha256": "0b2f68999f71cc7dccae1381aec29a709508cd99778058731cad8d1e966a321d",
+			"saved": true,
+			"tags": [
+				"interior",
+				"fire"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 403.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 0.9488585742214776
+			},
+			"source_file": "content/buildings/in_stag_inn_roast_spit/sheet.png"
+		},
+		{
+			"id": "in_stag_inn_stage",
+			"name": "小舞台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_stag_inn_stage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 720153,
+			"sha256": "f95dad1f86f18d955f401eda5b6609a289447fea9b6e520a792c45c83c3a86ee",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 449.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_stag_inn_stage/sheet.png"
+		},
+		{
+			"id": "in_stag_inn_long_table",
+			"name": "长餐桌与长凳",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_stag_inn_long_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 588592,
+			"sha256": "0f28fa0c7a1550fcb066634a4bfed9a483b7fed3b2e36de10323e8cf468d54b8",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						]
+					]
+				},
+				"ground_width_px": 453,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_stag_inn_long_table/sheet.png"
+		},
+		{
+			"id": "in_stag_inn_square_table",
+			"name": "方桌与木椅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_stag_inn_square_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 587485,
+			"sha256": "f0f239089d7ab326771552ba4b0bafbd39da8282a2153a0b54382b1a6217dd3d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 449.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.666
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_stag_inn_square_table/sheet.png"
+		},
+		{
+			"id": "in_stag_inn_barrel_stack",
+			"name": "酒桶垛",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_stag_inn_barrel_stack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 824417,
+			"sha256": "8eb8f611dca9d6fffda64c41582087595e69edd59e0e53db302fd80f7e762140",
+			"saved": true,
+			"tags": [
+				"interior",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						]
+					]
+				},
+				"ground_width_px": 432,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6953
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_stag_inn_barrel_stack/sheet.png"
+		},
+		{
+			"id": "in_stag_inn_door",
+			"name": "酒馆大门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_stag_inn_door_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 343316,
+			"sha256": "733b01a5956bad5a36f7f2268b976363a5e482bd7a674c77f5f948f7014107bc",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 239.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8203
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_stag_inn_door/sheet.png"
+		},
+		{
+			"id": "in_stag_inn_timberwall",
+			"name": "木筋灰泥矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_stag_inn_timberwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9196,
+			"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_stag_inn_timberwall.png"
+		},
+		{
+			"id": "in_stag_inn_darkwood",
+			"name": "旧木地板",
+			"kind": "terrain",
+			"image": "tiles/in_stag_inn_darkwood.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9911,
+			"sha256": "e4beb0aaf50a3a79f22d7eaf903b4b8efbde6688594def0f2a390de7851eb172",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_stag_inn_darkwood.png"
+		},
+		{
+			"id": "in_adventurers_guild_quest_board",
+			"name": "任务告示板",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_quest_board_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 644518,
+			"sha256": "0f41cccb12464cf94abb73619892bcb92f846e641f187e36c4f826384fbfea1d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							0,
+							4
+						]
+					]
+				},
+				"ground_width_px": 395,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_adventurers_guild_quest_board/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_reception",
+			"name": "接待柜台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_reception_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 569258,
+			"sha256": "354a1dcedbab2a73b9e02cd8f27f726f6b53400f8436e6d2eb18ee99b4f06476",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 7,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							6,
+							1
+						]
+					]
+				},
+				"ground_width_px": 451.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7227
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_adventurers_guild_reception/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_file_cabinet",
+			"name": "卷宗方格柜",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_file_cabinet_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 823949,
+			"sha256": "ee24cfa76d65325f2878dcb3dce271e07cd3242cacf58036c794f08a6d4a30f9",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 378.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7617
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_adventurers_guild_file_cabinet/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_trophy_case",
+			"name": "战利品陈列柜",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_trophy_case_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 665949,
+			"sha256": "ceec90350c99041cdef5b98ca1baa92b49ebd7c28932fa364ed0e3198fc24654",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 270.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.793
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_adventurers_guild_trophy_case/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_map_table",
+			"name": "大地图桌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_map_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 791869,
+			"sha256": "8996f8d7644b43e7763511d9562a11c59e4f25fbff24d1dc5739a002062d6dae",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 435,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6738
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/in_adventurers_guild_map_table/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_guild_table",
+			"name": "方桌与木凳",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_guild_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 607601,
+			"sha256": "bcdf722dc894b620afe3d54343e8058ef6b50628487333cbc091393101e24e3a",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 413.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.709
+				},
+				"pivot_space": "frame",
+				"scale": 1.1
+			},
+			"source_file": "content/buildings/in_adventurers_guild_guild_table/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_gear_rack",
+			"name": "行囊架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_gear_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 548289,
+			"sha256": "aa58a46992a316f4aed830b906bc96fe5c4c11b88d369d96e9dc93353d62ce63",
+			"saved": true,
+			"tags": [
+				"interior",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 356,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7734
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_adventurers_guild_gear_rack/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_guild_banner",
+			"name": "公会立旗",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_guild_banner_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 254888,
+			"sha256": "0fe0014b7606f916e6f1267fc59c2c4e6f555902375c53906cd15d27ae861a4e",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 110.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8535
+				},
+				"pivot_space": "frame",
+				"scale": 0.5456060606060606
+			},
+			"source_file": "content/buildings/in_adventurers_guild_guild_banner/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_guild_door",
+			"name": "公会双开门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_guild_door_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 546863,
+			"sha256": "7599f21a6cf4f412016ef8c760981b3e78e809f388be3c31aa3cf5ef93ff2fbe",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 323.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_adventurers_guild_guild_door/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_scroll_barrel",
+			"name": "卷轴木桶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_adventurers_guild_scroll_barrel_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 639495,
+			"sha256": "f4e91a16e08f16effdaffb0c9c01d70e9d28da527524b2cd5d2f994624c7767d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 354,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7246
+				},
+				"pivot_space": "frame",
+				"scale": 0.8279220779220778
+			},
+			"source_file": "content/buildings/in_adventurers_guild_scroll_barrel/sheet.png"
+		},
+		{
+			"id": "in_adventurers_guild_timberwall",
+			"name": "木筋灰泥矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_adventurers_guild_timberwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9196,
+			"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_adventurers_guild_timberwall.png"
+		},
+		{
+			"id": "in_adventurers_guild_oak",
+			"name": "橡木地板",
+			"kind": "terrain",
+			"image": "tiles/in_adventurers_guild_oak.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10182,
+			"sha256": "8efce500218b745407a909f7e4ca2ab0de1c07c302c282006047f70c87c22d43",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_adventurers_guild_oak.png"
+		},
+		{
+			"id": "in_adventurers_guild_bluecarpet",
+			"name": "深蓝厚毯",
+			"kind": "terrain",
+			"image": "tiles/in_adventurers_guild_bluecarpet.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9644,
+			"sha256": "32de5bbb4089c8e9c7624cb846cdf396bdba31442f9707c995e7be14e76ac94d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_adventurers_guild_bluecarpet.png"
+		},
+		{
+			"id": "in_royal_palace_golden_throne",
+			"name": "金色王座",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_royal_palace_golden_throne_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 472615,
+			"sha256": "1cbad286960396baf2ca647f9582772090a9e18a52c0697cda5e5235492b91ed",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 238.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8145
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/in_royal_palace_golden_throne/sheet.png"
+		},
+		{
+			"id": "in_royal_palace_royal_banner",
+			"name": "深红立旗",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_royal_palace_royal_banner_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 258432,
+			"sha256": "db539d49f4d69360ec5a799dce14660588f548545be13ea7376624c415ac3c7e",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 111,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8535
+				},
+				"pivot_space": "frame",
+				"scale": 0.5465909090909091
+			},
+			"source_file": "content/buildings/in_royal_palace_royal_banner/sheet.png"
+		},
+		{
+			"id": "in_royal_palace_gold_column",
+			"name": "金纹圆柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_royal_palace_gold_column_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 341452,
+			"sha256": "8f5f3fa175d8baca73c6e2e97bcc4d602209232476679002f8b042ca8703cf7b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 175,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8359
+				},
+				"pivot_space": "frame",
+				"scale": 1.0606060606060606
+			},
+			"source_file": "content/buildings/in_royal_palace_gold_column/sheet.png"
+		},
+		{
+			"id": "in_royal_palace_gold_candelabra",
+			"name": "金色大烛台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_royal_palace_gold_candelabra_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 191470,
+			"sha256": "40963c0b696a6fb6bf551b16eef51c4ae0ac4e7a52531a8d503cad3312721bc6",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 106.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8867
+				},
+				"pivot_space": "frame",
+				"scale": 0.41945869990224827
+			},
+			"source_file": "content/buildings/in_royal_palace_gold_candelabra/sheet.png"
+		},
+		{
+			"id": "in_royal_palace_knight_statue",
+			"name": "骑士石像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_royal_palace_knight_statue_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 377359,
+			"sha256": "ddf1d82e5a8c0d6563a00478fb5d9a336ede62a2c563d6e850072e86d0daaca7",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 192,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.834
+				},
+				"pivot_space": "frame",
+				"scale": 0.8538472280407765
+			},
+			"source_file": "content/buildings/in_royal_palace_knight_statue/sheet.png"
+		},
+		{
+			"id": "in_royal_palace_chaise",
+			"name": "天鹅绒长榻",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_royal_palace_chaise_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 553246,
+			"sha256": "c3cef13cb9f22453af60fce65b61d327b45178efa8ea53189a2086103f6aeddb",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 459,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_royal_palace_chaise/sheet.png"
+		},
+		{
+			"id": "in_royal_palace_marble_table",
+			"name": "大理石圆几",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_royal_palace_marble_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 749788,
+			"sha256": "aba46498309e66b6987cd0c97ed32086999e48b2ba9526f14fe0b98d2c650bf1",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 415,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6855
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/in_royal_palace_marble_table/sheet.png"
+		},
+		{
+			"id": "in_royal_palace_holy_gate",
+			"name": "皇宫大门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_royal_palace_holy_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 658611,
+			"sha256": "5472f9265034bdcd8ec6453a70a4900c5e74f5ae5a0451794e8cd7277e96950c",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 308,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7949
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_royal_palace_holy_gate/sheet.png"
+		},
+		{
+			"id": "in_royal_palace_whitewall",
+			"name": "白石矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_royal_palace_whitewall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10235,
+			"sha256": "6dce1ad529a04c7d7cee1e9ad42a8818782dc3e4724d99ffa2e90571e7db1635",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_royal_palace_whitewall.png"
+		},
+		{
+			"id": "in_royal_palace_imarble",
+			"name": "殿内白石",
+			"kind": "terrain",
+			"image": "tiles/in_royal_palace_imarble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8964,
+			"sha256": "ccbd1ed21844ab904cb31168bfc30a0357b0ce4fd77bd82611266828c4185441",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_royal_palace_imarble.png"
+		},
+		{
+			"id": "in_royal_palace_redcarpet",
+			"name": "暗红地毯",
+			"kind": "terrain",
+			"image": "tiles/in_royal_palace_redcarpet.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9907,
+			"sha256": "27a78727590d5571c0e09766010776989b2ee4e20270e92c7d23529bd917b6be",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_royal_palace_redcarpet.png"
+		},
+		{
+			"id": "in_general_store_jar_shelf",
+			"name": "陶罐货架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_jar_shelf_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 746992,
+			"sha256": "b43f7eb2d227e8ae484a02e321007040be8453cdbec728d31aa1bcbaecedac9f",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 332.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_general_store_jar_shelf/sheet.png"
+		},
+		{
+			"id": "in_general_store_sundry_shelf",
+			"name": "杂货架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_sundry_shelf_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 586753,
+			"sha256": "042bb2203ae87e52503a51ace2605f7f9b5a59ee5b68da44efbeb49d395442e7",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 331,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7734
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_general_store_sundry_shelf/sheet.png"
+		},
+		{
+			"id": "in_general_store_shop_counter",
+			"name": "收银柜台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_shop_counter_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 651468,
+			"sha256": "a5afbf5794a058e28837dff62090704a6fe136662b400158c91ce883b577ff48",
+			"saved": true,
+			"tags": [
+				"interior",
+				"shop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						]
+					]
+				},
+				"ground_width_px": 459,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_general_store_shop_counter/sheet.png"
+		},
+		{
+			"id": "in_general_store_produce_stand",
+			"name": "蔬果摊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_produce_stand_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 722295,
+			"sha256": "6ae312ddfa3d0375b86491153ee498e8f20ded2bc55c4192a7ef6a84bef776ce",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 451.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7051
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_general_store_produce_stand/sheet.png"
+		},
+		{
+			"id": "in_general_store_potion_table",
+			"name": "药水展示桌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_potion_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 636984,
+			"sha256": "abb92901bfedbc0511f450095b7271c7206b15fd9bd45e4794774d1a37b8f827",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						]
+					]
+				},
+				"ground_width_px": 447,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.666
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_general_store_potion_table/sheet.png"
+		},
+		{
+			"id": "in_general_store_cloth_rack",
+			"name": "布匹架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_cloth_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 664209,
+			"sha256": "65ed466f991e63bd24f840e270c31ddc9ed0b4c6f358eb331a22dd8fde7215fe",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 334,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7656
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_general_store_cloth_rack/sheet.png"
+		},
+		{
+			"id": "in_general_store_grain_sacks",
+			"name": "谷物堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_grain_sacks_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 729739,
+			"sha256": "af4a7a996cdd08eabc47e7f6114e25514afd0478c720fc5434553a963766640d",
+			"saved": true,
+			"tags": [
+				"interior",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 400.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.75
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_general_store_grain_sacks/sheet.png"
+		},
+		{
+			"id": "in_general_store_tool_rack",
+			"name": "工具挂架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_tool_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 660579,
+			"sha256": "66a889d2da5f7d530a1061c55f78ea1e01322d91141dfa231c0396b2c1d333a9",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 403.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_general_store_tool_rack/sheet.png"
+		},
+		{
+			"id": "in_general_store_barrel",
+			"name": "木酒桶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_barrel_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 587801,
+			"sha256": "f0db99faa897a44bab3eec55e1c8a9a804ba3f59d7a8e96c87303301ec6995f8",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 330,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7324
+				},
+				"pivot_space": "frame",
+				"scale": 0.6875
+			},
+			"source_file": "content/buildings/in_general_store_barrel/sheet.png"
+		},
+		{
+			"id": "in_general_store_crates",
+			"name": "木箱堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 708194,
+			"sha256": "ad7aa05f016980cb525b275b49c95352db83d56238381285cf129db84280b64a",
+			"saved": true,
+			"tags": [
+				"interior",
+				"crates"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 420,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7715
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/in_general_store_crates/sheet.png"
+		},
+		{
+			"id": "in_general_store_door",
+			"name": "杂货店门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_general_store_door_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 343316,
+			"sha256": "733b01a5956bad5a36f7f2268b976363a5e482bd7a674c77f5f948f7014107bc",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 239.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8203
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_general_store_door/sheet.png"
+		},
+		{
+			"id": "in_general_store_timberwall",
+			"name": "木筋灰泥矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_general_store_timberwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9196,
+			"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_general_store_timberwall.png"
+		},
+		{
+			"id": "in_general_store_oak",
+			"name": "橡木地板",
+			"kind": "terrain",
+			"image": "tiles/in_general_store_oak.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10182,
+			"sha256": "8efce500218b745407a909f7e4ca2ab0de1c07c302c282006047f70c87c22d43",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_general_store_oak.png"
+		},
+		{
+			"id": "in_general_store_woolrug",
+			"name": "砖红旧毯",
+			"kind": "terrain",
+			"image": "tiles/in_general_store_woolrug.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9809,
+			"sha256": "90f8289aa7d7b3d2087cbd386c59edcdc3ac5e1581e142fc29918e25b0d9acb2",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_general_store_woolrug.png"
+		},
+		{
+			"id": "in_weapon_shop_furnace",
+			"name": "锻炉与风箱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_furnace_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 653792,
+			"sha256": "acfa7e135fcc0cb0927b5a029be8bf12e33bf5cfa50dba01cc9736cc5e61526d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 368.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7539
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_weapon_shop_furnace/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_anvil",
+			"name": "铁砧木墩",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_anvil_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 706561,
+			"sha256": "bd00415280a1d323669d254f8d656f407d6a63e378489836e278f39d385e7076",
+			"saved": true,
+			"tags": [
+				"interior",
+				"forge"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 296.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8086
+				},
+				"pivot_space": "frame",
+				"scale": 0.7095472491411579
+			},
+			"source_file": "content/buildings/in_weapon_shop_anvil/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_quench_trough",
+			"name": "淬火水槽",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_quench_trough_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 621714,
+			"sha256": "f398dd008fd05776f07d6fa723d33f94b4df05c4a7197e2ea19bb7f45b2e10c7",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						]
+					]
+				},
+				"ground_width_px": 412.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6855
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_weapon_shop_quench_trough/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_weapon_wall",
+			"name": "武器陈列架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_weapon_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 704850,
+			"sha256": "4a477aea1cfcdf154426667df93ff530e2bc5ee27e4db62d70e17c523e26639d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						]
+					]
+				},
+				"ground_width_px": 392.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7422
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_weapon_shop_weapon_wall/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_shield_wall",
+			"name": "盾牌陈列架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_shield_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 679002,
+			"sha256": "ae45a490562ee2f0fe8f237ecf9f61802e77725c85ac2701d971f69c7ced0bbc",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 357,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7637
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_weapon_shop_shield_wall/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_glass_counter",
+			"name": "玻璃武器柜台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_glass_counter_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 541623,
+			"sha256": "5ca34427d5960cdea698c680e9a69494e533209d7d6f7ff04b46fb44f7416e8a",
+			"saved": true,
+			"tags": [
+				"interior",
+				"shop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						]
+					]
+				},
+				"ground_width_px": 458.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_weapon_shop_glass_counter/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_armor_stand",
+			"name": "盔甲人台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_armor_stand_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 414717,
+			"sha256": "73782a21cb2028813165d98baf73996dc849360bf25c174630465315af53846b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 171.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8184
+				},
+				"pivot_space": "frame",
+				"scale": 0.5227951533685479
+			},
+			"source_file": "content/buildings/in_weapon_shop_armor_stand/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_grindstone",
+			"name": "脚踏砂轮",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_grindstone_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 739962,
+			"sha256": "ff0ea5f69d895df70c5ecef065c95bff390751f7faf50b8571ed0315b2901b65",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 423.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7207
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_weapon_shop_grindstone/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_weapon_barrel",
+			"name": "武器木桶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_weapon_barrel_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 408393,
+			"sha256": "7b46d9f1b732b0a5adafb5794b4741cd17949090b085b6ac0fea19e6728d043d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 168.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8203
+				},
+				"pivot_space": "frame",
+				"scale": 0.5333623248429626
+			},
+			"source_file": "content/buildings/in_weapon_shop_weapon_barrel/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_ingot_pile",
+			"name": "铁锭堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_ingot_pile_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 627464,
+			"sha256": "d0d3139bac43335598b953579310b09ac70afa13bc10a9c35342e51fd57e761a",
+			"saved": true,
+			"tags": [
+				"interior",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 459.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6953
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_weapon_shop_ingot_pile/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_coal_crates",
+			"name": "煤炭箱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_coal_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 554985,
+			"sha256": "d5896deb0b983a4677978be7c474b5ae5d6283c787da6e2ad8c1d4274ba1acb9",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 395.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7715
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_weapon_shop_coal_crates/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_iron_door",
+			"name": "包铁店门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_weapon_shop_iron_door_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 492936,
+			"sha256": "304964a993394e1b9961e4bb3914c1c2e0cd6c2a04a45b51f7575bb1f9f0dc2d",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						]
+					]
+				},
+				"ground_width_px": 259,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8008
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_weapon_shop_iron_door/sheet.png"
+		},
+		{
+			"id": "in_weapon_shop_brickwall",
+			"name": "灰石矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_weapon_shop_brickwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10373,
+			"sha256": "2c214ba66bef248ac3b6579fc3f80a9caf2e018f30d835d97ee19c0b5118388b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_weapon_shop_brickwall.png"
+		},
+		{
+			"id": "in_weapon_shop_islab",
+			"name": "堡内石板",
+			"kind": "terrain",
+			"image": "tiles/in_weapon_shop_islab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10338,
+			"sha256": "1de2cedf6c136ff42f40d6c4220a776be1ecf7b66dda96811c54393c13e07351",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_weapon_shop_islab.png"
+		},
+		{
+			"id": "in_barracks_bunk_bed",
+			"name": "双层床",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_bunk_bed_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 587985,
+			"sha256": "e3ce83d09cf90b4cc2d0ecfda6bdaf9209e96372b945acca126fa1b8de5d850e",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 381,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_barracks_bunk_bed/sheet.png"
+		},
+		{
+			"id": "in_barracks_footlocker",
+			"name": "士兵木箱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_footlocker_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 713665,
+			"sha256": "ec0d320bc24280c74c3ab141f14bc96b3d4014b322d7f33c9b4b413cb3c9421f",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 448,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6914
+				},
+				"pivot_space": "frame",
+				"scale": 0.7353535353535354
+			},
+			"source_file": "content/buildings/in_barracks_footlocker/sheet.png"
+		},
+		{
+			"id": "in_barracks_pole_rack",
+			"name": "长兵器架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_pole_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 478659,
+			"sha256": "81173559bf55349233fbc34bae690275353b535dec2499009623f63b9a7a66cd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 325,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7715
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_barracks_pole_rack/sheet.png"
+		},
+		{
+			"id": "in_barracks_kit_rack",
+			"name": "军装架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_kit_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 548192,
+			"sha256": "a3e1eacae90f3165d8ff6eef3710e0bdabf12803d7a74d07e8b2593656576a9e",
+			"saved": true,
+			"tags": [
+				"interior",
+				"tent"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 288.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8008
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_barracks_kit_rack/sheet.png"
+		},
+		{
+			"id": "in_barracks_mess_table",
+			"name": "军营长餐桌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_mess_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 591916,
+			"sha256": "fa4c518a0e1342f19f3b952a8f6e1f304ed0356518848e2c03200b0b42a5afb1",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						]
+					]
+				},
+				"ground_width_px": 449.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6973
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_barracks_mess_table/sheet.png"
+		},
+		{
+			"id": "in_barracks_iron_stove",
+			"name": "铸铁火炉",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_iron_stove_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 334877,
+			"sha256": "38193e0809b4cc84a08425fe2dcd4d573a3decdae23bb5c88bcff18b2f6a6286",
+			"saved": true,
+			"tags": [
+				"interior",
+				"fire"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 240,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8086
+				},
+				"pivot_space": "frame",
+				"scale": 0.8585858585858586
+			},
+			"source_file": "content/buildings/in_barracks_iron_stove/sheet.png"
+		},
+		{
+			"id": "in_barracks_training_dummy",
+			"name": "训练木人",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_training_dummy_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 318175,
+			"sha256": "2354ab2e2e5f102a10acef9f117c0bbd74bbeed50500ef42074a9e8a04f6c674",
+			"saved": true,
+			"tags": [
+				"interior",
+				"drill"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 151.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.9004
+				},
+				"pivot_space": "frame",
+				"scale": 0.46199989526602436
+			},
+			"source_file": "content/buildings/in_barracks_training_dummy/sheet.png"
+		},
+		{
+			"id": "in_barracks_archery_target",
+			"name": "圆形箭靶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_archery_target_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 365848,
+			"sha256": "4666a9b2304983899c696a91f7c80ee9bce75c67418153b6a9cb720129be7b67",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 248.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7852
+				},
+				"pivot_space": "frame",
+				"scale": 0.6830562030562031
+			},
+			"source_file": "content/buildings/in_barracks_archery_target/sheet.png"
+		},
+		{
+			"id": "in_barracks_wash_stand",
+			"name": "洗漱木架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_wash_stand_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 590277,
+			"sha256": "ebbda85359cadc62404be995b6a184365cb48965e1ed0e212179c48deac26fed",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 429,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_barracks_wash_stand/sheet.png"
+		},
+		{
+			"id": "in_barracks_war_banner",
+			"name": "深红军旗",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_war_banner_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 211116,
+			"sha256": "4acc49d4451192db79cd8600701b930e318e2fcb9bb787d48f555437e3e1a526",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 136.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8379
+				},
+				"pivot_space": "frame",
+				"scale": 0.6757249216300941
+			},
+			"source_file": "content/buildings/in_barracks_war_banner/sheet.png"
+		},
+		{
+			"id": "in_barracks_barracks_door",
+			"name": "兵营木门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_barracks_door_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 419736,
+			"sha256": "d670a21b89c4879898ec9f731d3ad86f40be07bb26b80d03cd189fc53b6c7328",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						]
+					]
+				},
+				"ground_width_px": 250,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8164
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_barracks_barracks_door/sheet.png"
+		},
+		{
+			"id": "in_barracks_barrel",
+			"name": "水桶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_barracks_barrel_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 587801,
+			"sha256": "f0db99faa897a44bab3eec55e1c8a9a804ba3f59d7a8e96c87303301ec6995f8",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 330,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7324
+				},
+				"pivot_space": "frame",
+				"scale": 0.5625
+			},
+			"source_file": "content/buildings/in_barracks_barrel/sheet.png"
+		},
+		{
+			"id": "in_barracks_brickwall",
+			"name": "灰石矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_barracks_brickwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10373,
+			"sha256": "2c214ba66bef248ac3b6579fc3f80a9caf2e018f30d835d97ee19c0b5118388b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_barracks_brickwall.png"
+		},
+		{
+			"id": "in_barracks_greyplank",
+			"name": "风化旧木板",
+			"kind": "terrain",
+			"image": "tiles/in_barracks_greyplank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10932,
+			"sha256": "2cf4d12df35a7510402a982af512971c33e8a2d3d334b8ed748560a724fc5694",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_barracks_greyplank.png"
+		},
+		{
+			"id": "in_grand_library_tall_shelf",
+			"name": "高大书架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_tall_shelf_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 534231,
+			"sha256": "c0d2a05cce48aee5417a38ac100868b81666a3d069bdd7fbe1b6ce52009225db",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 298,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8047
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_grand_library_tall_shelf/sheet.png"
+		},
+		{
+			"id": "in_grand_library_ladder_shelf",
+			"name": "带梯书架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_ladder_shelf_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 574762,
+			"sha256": "9496193598a5ad55580c0ac4fceaf2b0d56c89dabed28d9c3e0176693bf8367d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 282,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8438
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_grand_library_ladder_shelf/sheet.png"
+		},
+		{
+			"id": "in_grand_library_armillary",
+			"name": "黄铜天球仪",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_armillary_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 591790,
+			"sha256": "7e292a8c01d4c56f6ce63567acca400fcb3c7cd5f8b9092a0ae6fd19b572eb8d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 234.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7832
+				},
+				"pivot_space": "frame",
+				"scale": 0.65
+			},
+			"source_file": "content/buildings/in_grand_library_armillary/sheet.png"
+		},
+		{
+			"id": "in_grand_library_reading_table",
+			"name": "长阅读桌与木椅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_reading_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 625433,
+			"sha256": "fb7b6cc18db23567fb07aafc47d7c90e85e23b8c50ff8443a8124ed38fc21af3",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						]
+					]
+				},
+				"ground_width_px": 458,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6797
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_grand_library_reading_table/sheet.png"
+		},
+		{
+			"id": "in_grand_library_telescope",
+			"name": "黄铜望远镜",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_telescope_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 298382,
+			"sha256": "1173c656a722a52834e1dc4d2bad9f8d19cbf3fc21255a3af6c3cb07091f4911",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 181.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8613
+				},
+				"pivot_space": "frame",
+				"scale": 0.6564114987080103
+			},
+			"source_file": "content/buildings/in_grand_library_telescope/sheet.png"
+		},
+		{
+			"id": "in_grand_library_librarian_desk",
+			"name": "管理员柜台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_librarian_desk_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 658724,
+			"sha256": "32ac099dbd2fd675b622def84730a2d25caf7d9cea723a896305ed1e567fdd51",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 457,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_grand_library_librarian_desk/sheet.png"
+		},
+		{
+			"id": "in_grand_library_low_bookcase",
+			"name": "矮书柜",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_low_bookcase_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 643886,
+			"sha256": "37f89da474cfe24cb637604add2e173b788035b60deb95de249a13ae3ab20ece",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 428,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7324
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_grand_library_low_bookcase/sheet.png"
+		},
+		{
+			"id": "in_grand_library_scroll_urn",
+			"name": "卷轴陶缸",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_scroll_urn_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 460964,
+			"sha256": "b6d5f2216fb8cdd7beee238e3bab7f9ee769e5da630cd5a6287d7ac8d95f76af",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 248,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7773
+				},
+				"pivot_space": "frame",
+				"scale": 0.5806609787192312
+			},
+			"source_file": "content/buildings/in_grand_library_scroll_urn/sheet.png"
+		},
+		{
+			"id": "in_grand_library_lectern",
+			"name": "讲经台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_lectern_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 465858,
+			"sha256": "460b9f9d1b4f21c450a8399387a909e26ef9f096c68e2d675a854dcf09b0f14e",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 256.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7988
+				},
+				"pivot_space": "frame",
+				"scale": 0.6768859649122807
+			},
+			"source_file": "content/buildings/in_grand_library_lectern/sheet.png"
+		},
+		{
+			"id": "in_grand_library_guild_door",
+			"name": "图书馆双开门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_grand_library_guild_door_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 546863,
+			"sha256": "7599f21a6cf4f412016ef8c760981b3e78e809f388be3c31aa3cf5ef93ff2fbe",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 323.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_grand_library_guild_door/sheet.png"
+		},
+		{
+			"id": "in_grand_library_timberwall",
+			"name": "木筋灰泥矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_grand_library_timberwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9196,
+			"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_grand_library_timberwall.png"
+		},
+		{
+			"id": "in_grand_library_parquet",
+			"name": "拼花木地板",
+			"kind": "terrain",
+			"image": "tiles/in_grand_library_parquet.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10570,
+			"sha256": "67e37b01878e834e6fdf0c15c1cece6f0bd1370c03b4d158dfe4e0641d305cbf",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_grand_library_parquet.png"
+		},
+		{
+			"id": "in_grand_library_bluecarpet",
+			"name": "深蓝厚毯",
+			"kind": "terrain",
+			"image": "tiles/in_grand_library_bluecarpet.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9644,
+			"sha256": "32de5bbb4089c8e9c7624cb846cdf396bdba31442f9707c995e7be14e76ac94d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_grand_library_bluecarpet.png"
+		},
+		{
+			"id": "in_infirmary_sickbed",
+			"name": "白色病床",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_sickbed_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 493822,
+			"sha256": "52307b52cf212f77ca76c82d5ac5aa90f57c31516f5e578eeb8eb6b5cc85df41",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 459,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6973
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_infirmary_sickbed/sheet.png"
+		},
+		{
+			"id": "in_infirmary_folding_screen",
+			"name": "白布屏风",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_folding_screen_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 227987,
+			"sha256": "d262c332c717ed6103042bba4f4e7bf72ddc82c9ebcdd8aff35f2c785a8cc085",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 316,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7656
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_infirmary_folding_screen/sheet.png"
+		},
+		{
+			"id": "in_infirmary_medicine_cabinet",
+			"name": "多抽屉药柜",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_medicine_cabinet_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 451469,
+			"sha256": "770850ac4e9bbba47de1131e97fed91a68f53678bdce7860fb0b8742f166679b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 264,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_infirmary_medicine_cabinet/sheet.png"
+		},
+		{
+			"id": "in_infirmary_dispensary",
+			"name": "配药柜台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_dispensary_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 679985,
+			"sha256": "0617eb5d4ecacbfec207d89ba634511380ce6f8d95474aae832bffb080154f0c",
+			"saved": true,
+			"tags": [
+				"interior",
+				"medic"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 459,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_infirmary_dispensary/sheet.png"
+		},
+		{
+			"id": "in_infirmary_brew_stove",
+			"name": "熬药砖灶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_brew_stove_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 717974,
+			"sha256": "6efd9752100b1254de4f958f85ecfedae3ed7a7c9b6ee1126e62ebc161afb9fe",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 398,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7344
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/in_infirmary_brew_stove/sheet.png"
+		},
+		{
+			"id": "in_infirmary_herb_rack",
+			"name": "晾草药木架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_herb_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 636448,
+			"sha256": "098f1e7c32b667b67115c9968781abb97c21f1008d30080b581c7728a539dffe",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 373,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7559
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_infirmary_herb_rack/sheet.png"
+		},
+		{
+			"id": "in_infirmary_wash_table",
+			"name": "洗手架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_wash_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 674117,
+			"sha256": "f9c2bb8a996b95d7e2279f9086c398bdf11fc77c3590af7d0a4fb90a177fd4e7",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						]
+					]
+				},
+				"ground_width_px": 418,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_infirmary_wash_table/sheet.png"
+		},
+		{
+			"id": "in_infirmary_bandage_basket",
+			"name": "绷带篮",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_bandage_basket_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 703826,
+			"sha256": "a312be7dd571a89299001ab1a6923d469831fee15e4d6d505ef2c79620c1f3d1",
+			"saved": true,
+			"tags": [
+				"interior",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 382,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 0.6363829471182413
+			},
+			"source_file": "content/buildings/in_infirmary_bandage_basket/sheet.png"
+		},
+		{
+			"id": "in_infirmary_waiting_bench",
+			"name": "候诊长凳",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_waiting_bench_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 352309,
+			"sha256": "958ef2e259673f69150909e71053faad4edc84236df1cd5d69b6358ee50cc6fa",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 459,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_infirmary_waiting_bench/sheet.png"
+		},
+		{
+			"id": "in_infirmary_barrel",
+			"name": "清水桶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_barrel_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 587801,
+			"sha256": "f0db99faa897a44bab3eec55e1c8a9a804ba3f59d7a8e96c87303301ec6995f8",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 330,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7324
+				},
+				"pivot_space": "frame",
+				"scale": 0.5625
+			},
+			"source_file": "content/buildings/in_infirmary_barrel/sheet.png"
+		},
+		{
+			"id": "in_infirmary_door",
+			"name": "医馆门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_door_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 343316,
+			"sha256": "733b01a5956bad5a36f7f2268b976363a5e482bd7a674c77f5f948f7014107bc",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 239.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8203
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/in_infirmary_door/sheet.png"
+		},
+		{
+			"id": "in_infirmary_timberwall",
+			"name": "木筋灰泥矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_infirmary_timberwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9196,
+			"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_infirmary_timberwall.png"
+		},
+		{
+			"id": "in_infirmary_oak",
+			"name": "橡木地板",
+			"kind": "terrain",
+			"image": "tiles/in_infirmary_oak.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10182,
+			"sha256": "8efce500218b745407a909f7e4ca2ab0de1c07c302c282006047f70c87c22d43",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/in_infirmary_oak.png"
 		}
 	]
 }

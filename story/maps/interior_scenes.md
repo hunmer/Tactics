@@ -16,6 +16,14 @@
 | `in_fortress_dungeon` 河谷要塞地牢 | `59a9da7f-c73a-4218-a873-12eeadaaa5b9` | 16×13 | 第 7 章战后 | 牢房铁栅、木板床、看守桌、木枷架、地牢门、干草堆 | [概念](interiors/in_fortress_dungeon_concept.webp) · [实渲](interiors/in_fortress_dungeon_map.webp) |
 | `in_throne_room` 新王城王座厅 | `6016ecf9-f026-4468-a11f-804679f8afd7` | 20×16 | 结局四「孤王之愿」 | 黑铁王座、立旗、黑石方柱、空盔甲架 | [概念](interiors/in_throne_room_concept.webp) · [实渲](interiors/in_throne_room_map.webp) |
 | `in_command_tent` 军营主帐 | `aeda4878-f58b-414f-a704-0a529564d8fc` | 12×12 | 第 12B、13B 章主帐，支援会话「营地 · 主帐」 | 沙盘桌、行军床、书案、盔甲架、卷轴桶、木箱、帐柱、帐门 | [概念](interiors/in_command_tent_concept.webp) · [实渲](interiors/in_command_tent_map.webp) |
+| `in_stag_inn` 鹿角酒馆 | `39aa97a6-64f0-43e1-bddf-fbb8052a02b4` | 16×14 | 通用公共场所 | 转角吧台、高酒柜、石壁炉、烤肉铁架、小舞台、长餐桌、方桌、酒桶垛 | [概念](interiors/in_stag_inn_concept.webp) · [实渲](interiors/in_stag_inn_map.webp) |
+| `in_adventurers_guild` 冒险者公会大厅 | `b042e4a7-4cb2-4132-9a9f-c18dfd245a21` | 16×14 | 通用公共场所 | 任务告示板、接待柜台、卷宗方格柜、战利品柜、大地图桌、方桌、行囊架、立旗、双开门 | [概念](interiors/in_adventurers_guild_concept.webp) · [实渲](interiors/in_adventurers_guild_map.webp) |
+| `in_royal_palace` 皇宫觐见大殿 | `8db0bb54-95e8-4871-a9a4-ad9c96fc0a5f` | 20×16 | 通用公共场所 | 金色王座、深红立旗、金纹圆柱、大烛台、骑士石像、长榻、大理石圆几 | [概念](interiors/in_royal_palace_concept.webp) · [实渲](interiors/in_royal_palace_map.webp) |
+| `in_general_store` 城镇杂货店 | `fdaf2df9-9291-431e-ae23-c6a3d230c46d` | 14×12 | 通用公共场所 | 两座货架、收银柜台、蔬果摊、药水展示桌、布匹架、谷物堆、工具挂架 | [概念](interiors/in_general_store_concept.webp) · [实渲](interiors/in_general_store_map.webp) |
+| `in_weapon_shop` 武器铺与锻炉 | `4e20d799-c44f-4349-b3a8-caf40f9ca8c0` | 14×12 | 通用公共场所 | 锻炉、铁砧、淬火槽、武器架、盾牌架、玻璃柜台、盔甲人台、砂轮、武器桶、铁锭、煤箱、包铁门 | [概念](interiors/in_weapon_shop_concept.webp) · [实渲](interiors/in_weapon_shop_map.webp) |
+| `in_barracks` 军团兵营 | `f26c7b70-cc96-49d1-a85b-df0cd8b609aa` | 16×14 | 通用公共场所 | 双层床、士兵木箱、长兵器架、军装架、长餐桌、铁火炉、训练木人、箭靶、洗漱架、军旗、木门 | [概念](interiors/in_barracks_concept.webp) · [实渲](interiors/in_barracks_map.webp) |
+| `in_grand_library` 王立图书馆 | `584e36ac-0d20-47fa-abc5-659796241da4` | 16×16 | 通用公共场所 | 高书架、带梯书架、天球仪、长阅读桌、望远镜、管理员柜台、矮书柜、卷轴缸、讲经台 | [概念](interiors/in_grand_library_concept.webp) · [实渲](interiors/in_grand_library_map.webp) |
+| `in_infirmary` 城镇医馆 | `12742bc7-56cc-430a-8e15-0a1e85988685` | 14×12 | 通用公共场所 | 病床、屏风、抽屉药柜、配药柜台、熬药灶、晾草药架、洗手架、绷带篮、候诊长凳 | [概念](interiors/in_infirmary_concept.webp) · [实渲](interiors/in_infirmary_map.webp) |
 
 - **墙体**是矮墙方块，不是建筑：四个视角都能看进屋内，转角自动接合。
 - NPC 没有为这些地图专写的台词或剧场。
@@ -37,4 +45,4 @@
 | 支线 · 河谷黑市后街（战斗图） | 黑市货仓 | 大货仓门 |
 | 支线 · 蓝灯废村钟楼（战斗图） | 钟楼顶层 | 钟楼底门 |
 
-王座厅与内堡大门暂无外景可接。
+王座厅与内堡大门暂无外景可接。8 张通用公共场所也尚未配置出入口，大门统一开在东南边，接到城镇外景时再补。

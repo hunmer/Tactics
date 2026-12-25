@@ -1,0 +1,712 @@
+{
+	"id": "b042e4a7-4cb2-4132-9a9f-c18dfd245a21",
+	"name": "冒险者公会大厅",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:04:33.565Z",
+	"document": {
+		"id": "in_adventurers_guild",
+		"name": "冒险者公会大厅",
+		"description": "冒险者公会：任务告示板、接待柜台、卷宗柜与大地图桌。可作接取委托的公共场所。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_adventurers_guild_guild_door_1",
+				"asset_id": "in_adventurers_guild_guild_door",
+				"x": 15,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_quest_board_2",
+				"asset_id": "in_adventurers_guild_quest_board",
+				"x": 1,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_file_cabinet_3",
+				"asset_id": "in_adventurers_guild_file_cabinet",
+				"x": 7,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_reception_4",
+				"asset_id": "in_adventurers_guild_reception",
+				"x": 5,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_trophy_case_5",
+				"asset_id": "in_adventurers_guild_trophy_case",
+				"x": 13,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_map_table_6",
+				"asset_id": "in_adventurers_guild_map_table",
+				"x": 7,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_scroll_barrel_7",
+				"asset_id": "in_adventurers_guild_scroll_barrel",
+				"x": 11,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_guild_table_8",
+				"asset_id": "in_adventurers_guild_guild_table",
+				"x": 2,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_guild_table_9",
+				"asset_id": "in_adventurers_guild_guild_table",
+				"x": 4,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_gear_rack_10",
+				"asset_id": "in_adventurers_guild_gear_rack",
+				"x": 9,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_guild_banner_11",
+				"asset_id": "in_adventurers_guild_guild_banner",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_guild_banner_12",
+				"asset_id": "in_adventurers_guild_guild_banner",
+				"x": 14,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_adventurers_guild_guild_banner_13",
+				"asset_id": "in_adventurers_guild_guild_banner",
+				"x": 14,
+				"y": 12,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 13,
+				"y": 9
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_adventurers_guild_quest_board": {
+				"id": "in_adventurers_guild_quest_board",
+				"name": "任务告示板",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_quest_board_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 644518,
+				"sha256": "0f41cccb12464cf94abb73619892bcb92f846e641f187e36c4f826384fbfea1d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								0,
+								4
+							]
+						]
+					},
+					"ground_width_px": 395,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7383
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_adventurers_guild_reception": {
+				"id": "in_adventurers_guild_reception",
+				"name": "接待柜台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_reception_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 569258,
+				"sha256": "354a1dcedbab2a73b9e02cd8f27f726f6b53400f8436e6d2eb18ee99b4f06476",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 7,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								5,
+								1
+							],
+							[
+								6,
+								1
+							]
+						]
+					},
+					"ground_width_px": 451.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7227
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_adventurers_guild_file_cabinet": {
+				"id": "in_adventurers_guild_file_cabinet",
+				"name": "卷宗方格柜",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_file_cabinet_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 823949,
+				"sha256": "ee24cfa76d65325f2878dcb3dce271e07cd3242cacf58036c794f08a6d4a30f9",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 378.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7617
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_adventurers_guild_trophy_case": {
+				"id": "in_adventurers_guild_trophy_case",
+				"name": "战利品陈列柜",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_trophy_case_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 665949,
+				"sha256": "ceec90350c99041cdef5b98ca1baa92b49ebd7c28932fa364ed0e3198fc24654",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 270.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.793
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_adventurers_guild_map_table": {
+				"id": "in_adventurers_guild_map_table",
+				"name": "大地图桌",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_map_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 791869,
+				"sha256": "8996f8d7644b43e7763511d9562a11c59e4f25fbff24d1dc5739a002062d6dae",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 435,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6738
+					},
+					"pivot_space": "frame",
+					"scale": 0.85
+				}
+			},
+			"in_adventurers_guild_guild_table": {
+				"id": "in_adventurers_guild_guild_table",
+				"name": "方桌与木凳",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_guild_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 607601,
+				"sha256": "bcdf722dc894b620afe3d54343e8058ef6b50628487333cbc091393101e24e3a",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 413.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.709
+					},
+					"pivot_space": "frame",
+					"scale": 1.1
+				}
+			},
+			"in_adventurers_guild_gear_rack": {
+				"id": "in_adventurers_guild_gear_rack",
+				"name": "行囊架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_gear_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 548289,
+				"sha256": "aa58a46992a316f4aed830b906bc96fe5c4c11b88d369d96e9dc93353d62ce63",
+				"saved": true,
+				"tags": [
+					"interior",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 356,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7734
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_adventurers_guild_guild_banner": {
+				"id": "in_adventurers_guild_guild_banner",
+				"name": "公会立旗",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_guild_banner_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 254888,
+				"sha256": "0fe0014b7606f916e6f1267fc59c2c4e6f555902375c53906cd15d27ae861a4e",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 110.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8535
+					},
+					"pivot_space": "frame",
+					"scale": 0.5456060606060606
+				}
+			},
+			"in_adventurers_guild_guild_door": {
+				"id": "in_adventurers_guild_guild_door",
+				"name": "公会双开门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_guild_door_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 546863,
+				"sha256": "7599f21a6cf4f412016ef8c760981b3e78e809f388be3c31aa3cf5ef93ff2fbe",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 323.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7969
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_adventurers_guild_scroll_barrel": {
+				"id": "in_adventurers_guild_scroll_barrel",
+				"name": "卷轴木桶",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_adventurers_guild_scroll_barrel_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 639495,
+				"sha256": "f4e91a16e08f16effdaffb0c9c01d70e9d28da527524b2cd5d2f994624c7767d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 354,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7246
+					},
+					"pivot_space": "frame",
+					"scale": 0.8279220779220778
+				}
+			},
+			"in_adventurers_guild_timberwall": {
+				"id": "in_adventurers_guild_timberwall",
+				"name": "木筋灰泥矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_adventurers_guild_timberwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9196,
+				"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_adventurers_guild_oak": {
+				"id": "in_adventurers_guild_oak",
+				"name": "橡木地板",
+				"kind": "terrain",
+				"image": "tiles/in_adventurers_guild_oak.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10182,
+				"sha256": "8efce500218b745407a909f7e4ca2ab0de1c07c302c282006047f70c87c22d43",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_adventurers_guild_bluecarpet": {
+				"id": "in_adventurers_guild_bluecarpet",
+				"name": "深蓝厚毯",
+				"kind": "terrain",
+				"image": "tiles/in_adventurers_guild_bluecarpet.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9644,
+				"sha256": "32de5bbb4089c8e9c7624cb846cdf396bdba31442f9707c995e7be14e76ac94d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_merchant",
+				"name": "公会接待员",
+				"x": 8,
+				"y": 2
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_drill_instructor",
+				"name": "登记新人的教官",
+				"x": 3,
+				"y": 5
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_elder",
+				"name": "退役的老冒险者",
+				"x": 5,
+				"y": 8
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_appraiser",
+				"name": "战利品鉴定师",
+				"x": 13,
+				"y": 3
+			}
+		],
+		"mapType": "scene"
+	}
+}

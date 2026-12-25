@@ -1,0 +1,727 @@
+{
+	"id": "39aa97a6-64f0-43e1-bddf-fbb8052a02b4",
+	"name": "鹿角酒馆",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:02:45.510Z",
+	"document": {
+		"id": "in_stag_inn",
+		"name": "鹿角酒馆",
+		"description": "山城大酒馆：转角吧台、烤肉壁炉、长桌与一座小舞台。可作任意城镇的酒馆内景。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_stag_inn_liquor_cabinet_1",
+				"asset_id": "in_stag_inn_liquor_cabinet",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_corner_bar_2",
+				"asset_id": "in_stag_inn_corner_bar",
+				"x": 2,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_hearth_3",
+				"asset_id": "in_stag_inn_hearth",
+				"x": 7,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_roast_spit_4",
+				"asset_id": "in_stag_inn_roast_spit",
+				"x": 6,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_stage_5",
+				"asset_id": "in_stag_inn_stage",
+				"x": 11,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_barrel_stack_6",
+				"asset_id": "in_stag_inn_barrel_stack",
+				"x": 1,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_long_table_7",
+				"asset_id": "in_stag_inn_long_table",
+				"x": 6,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_long_table_8",
+				"asset_id": "in_stag_inn_long_table",
+				"x": 10,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_square_table_9",
+				"asset_id": "in_stag_inn_square_table",
+				"x": 5,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_square_table_10",
+				"asset_id": "in_stag_inn_square_table",
+				"x": 9,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_stag_inn_door_11",
+				"asset_id": "in_stag_inn_door",
+				"x": 15,
+				"y": 10,
+				"rotation": 1
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 13,
+				"y": 11
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_stag_inn_corner_bar": {
+				"id": "in_stag_inn_corner_bar",
+				"name": "转角吧台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_stag_inn_corner_bar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 487962,
+				"sha256": "9baac9eb9c636d02a940fcaf53dcbbca4051a368ec79cc0aa58979358a803a9d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 7,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								2,
+								1
+							],
+							[
+								2,
+								2
+							],
+							[
+								2,
+								3
+							],
+							[
+								2,
+								4
+							],
+							[
+								2,
+								5
+							],
+							[
+								0,
+								6
+							],
+							[
+								1,
+								6
+							],
+							[
+								2,
+								6
+							]
+						]
+					},
+					"ground_width_px": 418,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7441
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_stag_inn_liquor_cabinet": {
+				"id": "in_stag_inn_liquor_cabinet",
+				"name": "高酒柜",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_stag_inn_liquor_cabinet_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 745202,
+				"sha256": "27cf0816c4b09fd8f6472c78bfd1dde24494c859c53cca65d071e0fec804e311",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							]
+						]
+					},
+					"ground_width_px": 370.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7461
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_stag_inn_hearth": {
+				"id": "in_stag_inn_hearth",
+				"name": "大石壁炉",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_stag_inn_hearth_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 697824,
+				"sha256": "8377dab73721e7cbdb11f3be78923ed14f940c7653d919dfff9379bf4c9be1f1",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 306.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7734
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_stag_inn_roast_spit": {
+				"id": "in_stag_inn_roast_spit",
+				"name": "烤肉铁架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_stag_inn_roast_spit_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 478497,
+				"sha256": "0b2f68999f71cc7dccae1381aec29a709508cd99778058731cad8d1e966a321d",
+				"saved": true,
+				"tags": [
+					"interior",
+					"fire"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 403.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7188
+					},
+					"pivot_space": "frame",
+					"scale": 0.9488585742214776
+				}
+			},
+			"in_stag_inn_stage": {
+				"id": "in_stag_inn_stage",
+				"name": "小舞台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_stag_inn_stage_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 720153,
+				"sha256": "f95dad1f86f18d955f401eda5b6609a289447fea9b6e520a792c45c83c3a86ee",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							],
+							[
+								3,
+								3
+							]
+						]
+					},
+					"ground_width_px": 449.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7012
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_stag_inn_long_table": {
+				"id": "in_stag_inn_long_table",
+				"name": "长餐桌与长凳",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_stag_inn_long_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 588592,
+				"sha256": "0f28fa0c7a1550fcb066634a4bfed9a483b7fed3b2e36de10323e8cf468d54b8",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						]
+					},
+					"ground_width_px": 453,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7109
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_stag_inn_square_table": {
+				"id": "in_stag_inn_square_table",
+				"name": "方桌与木椅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_stag_inn_square_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 587485,
+				"sha256": "f0f239089d7ab326771552ba4b0bafbd39da8282a2153a0b54382b1a6217dd3d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 449.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.666
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_stag_inn_barrel_stack": {
+				"id": "in_stag_inn_barrel_stack",
+				"name": "酒桶垛",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_stag_inn_barrel_stack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 824417,
+				"sha256": "8eb8f611dca9d6fffda64c41582087595e69edd59e0e53db302fd80f7e762140",
+				"saved": true,
+				"tags": [
+					"interior",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							]
+						]
+					},
+					"ground_width_px": 432,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6953
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_stag_inn_door": {
+				"id": "in_stag_inn_door",
+				"name": "酒馆大门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_stag_inn_door_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 343316,
+				"sha256": "733b01a5956bad5a36f7f2268b976363a5e482bd7a674c77f5f948f7014107bc",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 239.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8203
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_stag_inn_timberwall": {
+				"id": "in_stag_inn_timberwall",
+				"name": "木筋灰泥矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_stag_inn_timberwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9196,
+				"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_stag_inn_darkwood": {
+				"id": "in_stag_inn_darkwood",
+				"name": "旧木地板",
+				"kind": "terrain",
+				"image": "tiles/in_stag_inn_darkwood.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9911,
+				"sha256": "e4beb0aaf50a3a79f22d7eaf903b4b8efbde6688594def0f2a390de7851eb172",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_innkeeper",
+				"name": "酒馆老板",
+				"x": 3,
+				"y": 4
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_inn_hostess",
+				"name": "端酒的女招待",
+				"x": 9,
+				"y": 4
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "听曲的镇民",
+				"x": 14,
+				"y": 6
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_coachman",
+				"name": "赶路的车夫",
+				"x": 4,
+				"y": 9
+			}
+		],
+		"mapType": "scene"
+	}
+}

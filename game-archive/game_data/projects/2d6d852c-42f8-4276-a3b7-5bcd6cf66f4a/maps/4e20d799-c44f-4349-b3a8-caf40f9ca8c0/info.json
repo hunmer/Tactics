@@ -1,0 +1,735 @@
+{
+	"id": "4e20d799-c44f-4349-b3a8-caf40f9ca8c0",
+	"name": "武器铺与锻炉",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:07:50.185Z",
+	"document": {
+		"id": "in_weapon_shop",
+		"name": "武器铺与锻炉",
+		"description": "武器铺兼铁匠作坊：锻炉、铁砧、淬火槽与玻璃武器柜台。可作购买与打造装备的地点。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_weapon_shop_iron_door_1",
+				"asset_id": "in_weapon_shop_iron_door",
+				"x": 13,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_furnace_2",
+				"asset_id": "in_weapon_shop_furnace",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_anvil_3",
+				"asset_id": "in_weapon_shop_anvil",
+				"x": 3,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_quench_trough_4",
+				"asset_id": "in_weapon_shop_quench_trough",
+				"x": 5,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_weapon_wall_5",
+				"asset_id": "in_weapon_shop_weapon_wall",
+				"x": 1,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_shield_wall_6",
+				"asset_id": "in_weapon_shop_shield_wall",
+				"x": 7,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_glass_counter_7",
+				"asset_id": "in_weapon_shop_glass_counter",
+				"x": 8,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_armor_stand_8",
+				"asset_id": "in_weapon_shop_armor_stand",
+				"x": 5,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_armor_stand_9",
+				"asset_id": "in_weapon_shop_armor_stand",
+				"x": 11,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_grindstone_10",
+				"asset_id": "in_weapon_shop_grindstone",
+				"x": 1,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_weapon_barrel_11",
+				"asset_id": "in_weapon_shop_weapon_barrel",
+				"x": 4,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_ingot_pile_12",
+				"asset_id": "in_weapon_shop_ingot_pile",
+				"x": 6,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_weapon_shop_coal_crates_13",
+				"asset_id": "in_weapon_shop_coal_crates",
+				"x": 9,
+				"y": 9,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 11,
+				"y": 7
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_weapon_shop_furnace": {
+				"id": "in_weapon_shop_furnace",
+				"name": "锻炉与风箱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_furnace_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 653792,
+				"sha256": "acfa7e135fcc0cb0927b5a029be8bf12e33bf5cfa50dba01cc9736cc5e61526d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 368.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7539
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_anvil": {
+				"id": "in_weapon_shop_anvil",
+				"name": "铁砧木墩",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_anvil_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 706561,
+				"sha256": "bd00415280a1d323669d254f8d656f407d6a63e378489836e278f39d385e7076",
+				"saved": true,
+				"tags": [
+					"interior",
+					"forge"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 296.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8086
+					},
+					"pivot_space": "frame",
+					"scale": 0.7095472491411579
+				}
+			},
+			"in_weapon_shop_quench_trough": {
+				"id": "in_weapon_shop_quench_trough",
+				"name": "淬火水槽",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_quench_trough_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 621714,
+				"sha256": "f398dd008fd05776f07d6fa723d33f94b4df05c4a7197e2ea19bb7f45b2e10c7",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							]
+						]
+					},
+					"ground_width_px": 412.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6855
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_weapon_wall": {
+				"id": "in_weapon_shop_weapon_wall",
+				"name": "武器陈列架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_weapon_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 704850,
+				"sha256": "4a477aea1cfcdf154426667df93ff530e2bc5ee27e4db62d70e17c523e26639d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							]
+						]
+					},
+					"ground_width_px": 392.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7422
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_shield_wall": {
+				"id": "in_weapon_shop_shield_wall",
+				"name": "盾牌陈列架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_shield_wall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 679002,
+				"sha256": "ae45a490562ee2f0fe8f237ecf9f61802e77725c85ac2701d971f69c7ced0bbc",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 357,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7637
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_glass_counter": {
+				"id": "in_weapon_shop_glass_counter",
+				"name": "玻璃武器柜台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_glass_counter_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 541623,
+				"sha256": "5ca34427d5960cdea698c680e9a69494e533209d7d6f7ff04b46fb44f7416e8a",
+				"saved": true,
+				"tags": [
+					"interior",
+					"shop"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								1,
+								3
+							]
+						]
+					},
+					"ground_width_px": 458.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_armor_stand": {
+				"id": "in_weapon_shop_armor_stand",
+				"name": "盔甲人台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_armor_stand_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 414717,
+				"sha256": "73782a21cb2028813165d98baf73996dc849360bf25c174630465315af53846b",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 171.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8184
+					},
+					"pivot_space": "frame",
+					"scale": 0.5227951533685479
+				}
+			},
+			"in_weapon_shop_grindstone": {
+				"id": "in_weapon_shop_grindstone",
+				"name": "脚踏砂轮",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_grindstone_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 739962,
+				"sha256": "ff0ea5f69d895df70c5ecef065c95bff390751f7faf50b8571ed0315b2901b65",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 423.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7207
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_weapon_barrel": {
+				"id": "in_weapon_shop_weapon_barrel",
+				"name": "武器木桶",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_weapon_barrel_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 408393,
+				"sha256": "7b46d9f1b732b0a5adafb5794b4741cd17949090b085b6ac0fea19e6728d043d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 168.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8203
+					},
+					"pivot_space": "frame",
+					"scale": 0.5333623248429626
+				}
+			},
+			"in_weapon_shop_ingot_pile": {
+				"id": "in_weapon_shop_ingot_pile",
+				"name": "铁锭堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_ingot_pile_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 627464,
+				"sha256": "d0d3139bac43335598b953579310b09ac70afa13bc10a9c35342e51fd57e761a",
+				"saved": true,
+				"tags": [
+					"interior",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 459.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6953
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_coal_crates": {
+				"id": "in_weapon_shop_coal_crates",
+				"name": "煤炭箱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_coal_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 554985,
+				"sha256": "d5896deb0b983a4677978be7c474b5ae5d6283c787da6e2ad8c1d4274ba1acb9",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 395.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7715
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_iron_door": {
+				"id": "in_weapon_shop_iron_door",
+				"name": "包铁店门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_weapon_shop_iron_door_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 492936,
+				"sha256": "304964a993394e1b9961e4bb3914c1c2e0cd6c2a04a45b51f7575bb1f9f0dc2d",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							]
+						]
+					},
+					"ground_width_px": 259,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8008
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_brickwall": {
+				"id": "in_weapon_shop_brickwall",
+				"name": "灰石矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_weapon_shop_brickwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10373,
+				"sha256": "2c214ba66bef248ac3b6579fc3f80a9caf2e018f30d835d97ee19c0b5118388b",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_weapon_shop_islab": {
+				"id": "in_weapon_shop_islab",
+				"name": "堡内石板",
+				"kind": "terrain",
+				"image": "tiles/in_weapon_shop_islab.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10338,
+				"sha256": "1de2cedf6c136ff42f40d6c4220a776be1ecf7b66dda96811c54393c13e07351",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_blacksmith",
+				"name": "武器铺铁匠",
+				"x": 4,
+				"y": 4
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_fletcher",
+				"name": "修弓的制箭师",
+				"x": 3,
+				"y": 7
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_leatherworker",
+				"name": "验皮甲的皮匠",
+				"x": 11,
+				"y": 2
+			}
+		],
+		"mapType": "scene"
+	}
+}

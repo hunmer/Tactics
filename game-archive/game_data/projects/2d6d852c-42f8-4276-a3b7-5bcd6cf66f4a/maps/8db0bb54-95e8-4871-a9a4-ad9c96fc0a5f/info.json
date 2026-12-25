@@ -1,0 +1,626 @@
+{
+	"id": "8db0bb54-95e8-4871-a9a4-ad9c96fc0a5f",
+	"name": "皇宫觐见大殿",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:05:28.628Z",
+	"document": {
+		"id": "in_royal_palace",
+		"name": "皇宫觐见大殿",
+		"description": "王国皇宫的觐见大殿：红毯直通高台上的金色王座，白石金纹圆柱分列两侧。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_royal_palace_golden_throne_1",
+				"asset_id": "in_royal_palace_golden_throne",
+				"x": 1,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_royal_banner_2",
+				"asset_id": "in_royal_palace_royal_banner",
+				"x": 1,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_royal_banner_3",
+				"asset_id": "in_royal_palace_royal_banner",
+				"x": 1,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_holy_gate_4",
+				"asset_id": "in_royal_palace_holy_gate",
+				"x": 19,
+				"y": 6,
+				"rotation": 1
+			},
+			{
+				"instance_id": "in_royal_palace_gold_column_5",
+				"asset_id": "in_royal_palace_gold_column",
+				"x": 8,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_gold_column_6",
+				"asset_id": "in_royal_palace_gold_column",
+				"x": 8,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_gold_column_7",
+				"asset_id": "in_royal_palace_gold_column",
+				"x": 12,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_gold_column_8",
+				"asset_id": "in_royal_palace_gold_column",
+				"x": 12,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_gold_column_9",
+				"asset_id": "in_royal_palace_gold_column",
+				"x": 16,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_gold_column_10",
+				"asset_id": "in_royal_palace_gold_column",
+				"x": 16,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_gold_candelabra_11",
+				"asset_id": "in_royal_palace_gold_candelabra",
+				"x": 10,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_gold_candelabra_12",
+				"asset_id": "in_royal_palace_gold_candelabra",
+				"x": 10,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_gold_candelabra_13",
+				"asset_id": "in_royal_palace_gold_candelabra",
+				"x": 14,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_gold_candelabra_14",
+				"asset_id": "in_royal_palace_gold_candelabra",
+				"x": 14,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_knight_statue_15",
+				"asset_id": "in_royal_palace_knight_statue",
+				"x": 1,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_knight_statue_16",
+				"asset_id": "in_royal_palace_knight_statue",
+				"x": 1,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_knight_statue_17",
+				"asset_id": "in_royal_palace_knight_statue",
+				"x": 18,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_knight_statue_18",
+				"asset_id": "in_royal_palace_knight_statue",
+				"x": 18,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_chaise_19",
+				"asset_id": "in_royal_palace_chaise",
+				"x": 8,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_chaise_20",
+				"asset_id": "in_royal_palace_chaise",
+				"x": 8,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_marble_table_21",
+				"asset_id": "in_royal_palace_marble_table",
+				"x": 13,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_royal_palace_marble_table_22",
+				"asset_id": "in_royal_palace_marble_table",
+				"x": 13,
+				"y": 13,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 17,
+				"y": 8
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_royal_palace_golden_throne": {
+				"id": "in_royal_palace_golden_throne",
+				"name": "金色王座",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_royal_palace_golden_throne_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 472615,
+				"sha256": "1cbad286960396baf2ca647f9582772090a9e18a52c0697cda5e5235492b91ed",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 238.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8145
+					},
+					"pivot_space": "frame",
+					"scale": 0.85
+				}
+			},
+			"in_royal_palace_royal_banner": {
+				"id": "in_royal_palace_royal_banner",
+				"name": "深红立旗",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_royal_palace_royal_banner_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 258432,
+				"sha256": "db539d49f4d69360ec5a799dce14660588f548545be13ea7376624c415ac3c7e",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 111,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8535
+					},
+					"pivot_space": "frame",
+					"scale": 0.5465909090909091
+				}
+			},
+			"in_royal_palace_gold_column": {
+				"id": "in_royal_palace_gold_column",
+				"name": "金纹圆柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_royal_palace_gold_column_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 341452,
+				"sha256": "8f5f3fa175d8baca73c6e2e97bcc4d602209232476679002f8b042ca8703cf7b",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 175,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8359
+					},
+					"pivot_space": "frame",
+					"scale": 1.0606060606060606
+				}
+			},
+			"in_royal_palace_gold_candelabra": {
+				"id": "in_royal_palace_gold_candelabra",
+				"name": "金色大烛台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_royal_palace_gold_candelabra_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 191470,
+				"sha256": "40963c0b696a6fb6bf551b16eef51c4ae0ac4e7a52531a8d503cad3312721bc6",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 106.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8867
+					},
+					"pivot_space": "frame",
+					"scale": 0.41945869990224827
+				}
+			},
+			"in_royal_palace_knight_statue": {
+				"id": "in_royal_palace_knight_statue",
+				"name": "骑士石像",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_royal_palace_knight_statue_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 377359,
+				"sha256": "ddf1d82e5a8c0d6563a00478fb5d9a336ede62a2c563d6e850072e86d0daaca7",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 192,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.834
+					},
+					"pivot_space": "frame",
+					"scale": 0.8538472280407765
+				}
+			},
+			"in_royal_palace_chaise": {
+				"id": "in_royal_palace_chaise",
+				"name": "天鹅绒长榻",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_royal_palace_chaise_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 553246,
+				"sha256": "c3cef13cb9f22453af60fce65b61d327b45178efa8ea53189a2086103f6aeddb",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 459,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7148
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_royal_palace_marble_table": {
+				"id": "in_royal_palace_marble_table",
+				"name": "大理石圆几",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_royal_palace_marble_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 749788,
+				"sha256": "aba46498309e66b6987cd0c97ed32086999e48b2ba9526f14fe0b98d2c650bf1",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 415,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6855
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				}
+			},
+			"in_royal_palace_holy_gate": {
+				"id": "in_royal_palace_holy_gate",
+				"name": "皇宫大门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_royal_palace_holy_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 658611,
+				"sha256": "5472f9265034bdcd8ec6453a70a4900c5e74f5ae5a0451794e8cd7277e96950c",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 308,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7949
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_royal_palace_whitewall": {
+				"id": "in_royal_palace_whitewall",
+				"name": "白石矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_royal_palace_whitewall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10235,
+				"sha256": "6dce1ad529a04c7d7cee1e9ad42a8818782dc3e4724d99ffa2e90571e7db1635",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_royal_palace_imarble": {
+				"id": "in_royal_palace_imarble",
+				"name": "殿内白石",
+				"kind": "terrain",
+				"image": "tiles/in_royal_palace_imarble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8964,
+				"sha256": "ccbd1ed21844ab904cb31168bfc30a0357b0ce4fd77bd82611266828c4185441",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_royal_palace_redcarpet": {
+				"id": "in_royal_palace_redcarpet",
+				"name": "暗红地毯",
+				"kind": "terrain",
+				"image": "tiles/in_royal_palace_redcarpet.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9907,
+				"sha256": "27a78727590d5571c0e09766010776989b2ee4e20270e92c7d23529bd917b6be",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "御前卫兵",
+				"x": 6,
+				"y": 6
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "御前卫兵",
+				"x": 6,
+				"y": 9
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_noble",
+				"name": "候见的贵族",
+				"x": 11,
+				"y": 6
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_scholar",
+				"name": "宫廷书记",
+				"x": 12,
+				"y": 9
+			}
+		],
+		"mapType": "scene"
+	}
+}

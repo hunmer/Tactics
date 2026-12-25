@@ -1,0 +1,741 @@
+{
+	"id": "584e36ac-0d20-47fa-abc5-659796241da4",
+	"name": "王立图书馆",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:10:12.906Z",
+	"document": {
+		"id": "in_grand_library",
+		"name": "王立图书馆",
+		"description": "王立图书馆阅览厅：两面高书架、黄铜天球仪与两张长阅读桌。可作查阅情报的公共场所。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_grand_library_guild_door_1",
+				"asset_id": "in_grand_library_guild_door",
+				"x": 15,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_tall_shelf_2",
+				"asset_id": "in_grand_library_tall_shelf",
+				"x": 1,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_ladder_shelf_3",
+				"asset_id": "in_grand_library_ladder_shelf",
+				"x": 1,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_tall_shelf_4",
+				"asset_id": "in_grand_library_tall_shelf",
+				"x": 1,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_tall_shelf_5",
+				"asset_id": "in_grand_library_tall_shelf",
+				"x": 4,
+				"y": 1,
+				"rotation": 1
+			},
+			{
+				"instance_id": "in_grand_library_tall_shelf_6",
+				"asset_id": "in_grand_library_tall_shelf",
+				"x": 7,
+				"y": 1,
+				"rotation": 1
+			},
+			{
+				"instance_id": "in_grand_library_tall_shelf_7",
+				"asset_id": "in_grand_library_tall_shelf",
+				"x": 10,
+				"y": 1,
+				"rotation": 1
+			},
+			{
+				"instance_id": "in_grand_library_armillary_8",
+				"asset_id": "in_grand_library_armillary",
+				"x": 3,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_reading_table_9",
+				"asset_id": "in_grand_library_reading_table",
+				"x": 6,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_reading_table_10",
+				"asset_id": "in_grand_library_reading_table",
+				"x": 6,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_telescope_11",
+				"asset_id": "in_grand_library_telescope",
+				"x": 14,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_librarian_desk_12",
+				"asset_id": "in_grand_library_librarian_desk",
+				"x": 1,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_low_bookcase_13",
+				"asset_id": "in_grand_library_low_bookcase",
+				"x": 6,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_low_bookcase_14",
+				"asset_id": "in_grand_library_low_bookcase",
+				"x": 10,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_scroll_urn_15",
+				"asset_id": "in_grand_library_scroll_urn",
+				"x": 14,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_grand_library_lectern_16",
+				"asset_id": "in_grand_library_lectern",
+				"x": 13,
+				"y": 5,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 13,
+				"y": 8
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_grand_library_tall_shelf": {
+				"id": "in_grand_library_tall_shelf",
+				"name": "高大书架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_tall_shelf_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 534231,
+				"sha256": "c0d2a05cce48aee5417a38ac100868b81666a3d069bdd7fbe1b6ce52009225db",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 298,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8047
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_grand_library_ladder_shelf": {
+				"id": "in_grand_library_ladder_shelf",
+				"name": "带梯书架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_ladder_shelf_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 574762,
+				"sha256": "9496193598a5ad55580c0ac4fceaf2b0d56c89dabed28d9c3e0176693bf8367d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 282,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8438
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_grand_library_armillary": {
+				"id": "in_grand_library_armillary",
+				"name": "黄铜天球仪",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_armillary_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 591790,
+				"sha256": "7e292a8c01d4c56f6ce63567acca400fcb3c7cd5f8b9092a0ae6fd19b572eb8d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 234.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7832
+					},
+					"pivot_space": "frame",
+					"scale": 0.65
+				}
+			},
+			"in_grand_library_reading_table": {
+				"id": "in_grand_library_reading_table",
+				"name": "长阅读桌与木椅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_reading_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 625433,
+				"sha256": "fb7b6cc18db23567fb07aafc47d7c90e85e23b8c50ff8443a8124ed38fc21af3",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								1
+							],
+							[
+								4,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								2
+							]
+						]
+					},
+					"ground_width_px": 458,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6797
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_grand_library_telescope": {
+				"id": "in_grand_library_telescope",
+				"name": "黄铜望远镜",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_telescope_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 298382,
+				"sha256": "1173c656a722a52834e1dc4d2bad9f8d19cbf3fc21255a3af6c3cb07091f4911",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 181.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8613
+					},
+					"pivot_space": "frame",
+					"scale": 0.6564114987080103
+				}
+			},
+			"in_grand_library_librarian_desk": {
+				"id": "in_grand_library_librarian_desk",
+				"name": "管理员柜台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_librarian_desk_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 658724,
+				"sha256": "32ac099dbd2fd675b622def84730a2d25caf7d9cea723a896305ed1e567fdd51",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 457,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7031
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_grand_library_low_bookcase": {
+				"id": "in_grand_library_low_bookcase",
+				"name": "矮书柜",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_low_bookcase_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 643886,
+				"sha256": "37f89da474cfe24cb637604add2e173b788035b60deb95de249a13ae3ab20ece",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 428,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7324
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_grand_library_scroll_urn": {
+				"id": "in_grand_library_scroll_urn",
+				"name": "卷轴陶缸",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_scroll_urn_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 460964,
+				"sha256": "b6d5f2216fb8cdd7beee238e3bab7f9ee769e5da630cd5a6287d7ac8d95f76af",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 248,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7773
+					},
+					"pivot_space": "frame",
+					"scale": 0.5806609787192312
+				}
+			},
+			"in_grand_library_lectern": {
+				"id": "in_grand_library_lectern",
+				"name": "讲经台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_lectern_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 465858,
+				"sha256": "460b9f9d1b4f21c450a8399387a909e26ef9f096c68e2d675a854dcf09b0f14e",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 256.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7988
+					},
+					"pivot_space": "frame",
+					"scale": 0.6768859649122807
+				}
+			},
+			"in_grand_library_guild_door": {
+				"id": "in_grand_library_guild_door",
+				"name": "图书馆双开门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_grand_library_guild_door_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 546863,
+				"sha256": "7599f21a6cf4f412016ef8c760981b3e78e809f388be3c31aa3cf5ef93ff2fbe",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 323.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7969
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_grand_library_timberwall": {
+				"id": "in_grand_library_timberwall",
+				"name": "木筋灰泥矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_grand_library_timberwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9196,
+				"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_grand_library_parquet": {
+				"id": "in_grand_library_parquet",
+				"name": "拼花木地板",
+				"kind": "terrain",
+				"image": "tiles/in_grand_library_parquet.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10570,
+				"sha256": "67e37b01878e834e6fdf0c15c1cece6f0bd1370c03b4d158dfe4e0641d305cbf",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_grand_library_bluecarpet": {
+				"id": "in_grand_library_bluecarpet",
+				"name": "深蓝厚毯",
+				"kind": "terrain",
+				"image": "tiles/in_grand_library_bluecarpet.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9644,
+				"sha256": "32de5bbb4089c8e9c7624cb846cdf396bdba31442f9707c995e7be14e76ac94d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_scholar",
+				"name": "图书馆馆长",
+				"x": 4,
+				"y": 11
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_astromancer",
+				"name": "观星的占星师",
+				"x": 13,
+				"y": 2
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_nun",
+				"name": "抄经的修女",
+				"x": 13,
+				"y": 6
+			}
+		],
+		"mapType": "scene"
+	}
+}

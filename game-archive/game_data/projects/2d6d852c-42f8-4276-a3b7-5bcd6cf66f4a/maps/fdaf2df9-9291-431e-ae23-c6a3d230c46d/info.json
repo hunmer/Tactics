@@ -1,0 +1,745 @@
+{
+	"id": "fdaf2df9-9291-431e-ae23-c6a3d230c46d",
+	"name": "城镇杂货店",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:06:39.469Z",
+	"document": {
+		"id": "in_general_store",
+		"name": "城镇杂货店",
+		"description": "城镇杂货店：收银柜台、两座高货架、蔬果摊与药水展示桌。可作任意城镇的商店内景。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_general_store_door_1",
+				"asset_id": "in_general_store_door",
+				"x": 13,
+				"y": 6,
+				"rotation": 1
+			},
+			{
+				"instance_id": "in_general_store_sundry_shelf_2",
+				"asset_id": "in_general_store_sundry_shelf",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_general_store_jar_shelf_3",
+				"asset_id": "in_general_store_jar_shelf",
+				"x": 1,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_general_store_shop_counter_4",
+				"asset_id": "in_general_store_shop_counter",
+				"x": 5,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_general_store_cloth_rack_5",
+				"asset_id": "in_general_store_cloth_rack",
+				"x": 10,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_general_store_produce_stand_6",
+				"asset_id": "in_general_store_produce_stand",
+				"x": 4,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_general_store_potion_table_7",
+				"asset_id": "in_general_store_potion_table",
+				"x": 8,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_general_store_grain_sacks_8",
+				"asset_id": "in_general_store_grain_sacks",
+				"x": 1,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_general_store_tool_rack_9",
+				"asset_id": "in_general_store_tool_rack",
+				"x": 5,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_general_store_crates_10",
+				"asset_id": "in_general_store_crates",
+				"x": 5,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_general_store_barrel_11",
+				"asset_id": "in_general_store_barrel",
+				"x": 12,
+				"y": 10,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 11,
+				"y": 7
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_general_store_jar_shelf": {
+				"id": "in_general_store_jar_shelf",
+				"name": "陶罐货架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_jar_shelf_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 746992,
+				"sha256": "b43f7eb2d227e8ae484a02e321007040be8453cdbec728d31aa1bcbaecedac9f",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 332.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7695
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_general_store_sundry_shelf": {
+				"id": "in_general_store_sundry_shelf",
+				"name": "杂货架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_sundry_shelf_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 586753,
+				"sha256": "042bb2203ae87e52503a51ace2605f7f9b5a59ee5b68da44efbeb49d395442e7",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 331,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7734
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_general_store_shop_counter": {
+				"id": "in_general_store_shop_counter",
+				"name": "收银柜台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_shop_counter_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 651468,
+				"sha256": "a5afbf5794a058e28837dff62090704a6fe136662b400158c91ce883b577ff48",
+				"saved": true,
+				"tags": [
+					"interior",
+					"shop"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								3,
+								0
+							],
+							[
+								4,
+								0
+							]
+						]
+					},
+					"ground_width_px": 459,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7129
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_general_store_produce_stand": {
+				"id": "in_general_store_produce_stand",
+				"name": "蔬果摊",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_produce_stand_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 722295,
+				"sha256": "6ae312ddfa3d0375b86491153ee498e8f20ded2bc55c4192a7ef6a84bef776ce",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							],
+							[
+								2,
+								2
+							]
+						]
+					},
+					"ground_width_px": 451.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7051
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_general_store_potion_table": {
+				"id": "in_general_store_potion_table",
+				"name": "药水展示桌",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_potion_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 636984,
+				"sha256": "abb92901bfedbc0511f450095b7271c7206b15fd9bd45e4794774d1a37b8f827",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								2
+							]
+						]
+					},
+					"ground_width_px": 447,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.666
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_general_store_cloth_rack": {
+				"id": "in_general_store_cloth_rack",
+				"name": "布匹架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_cloth_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 664209,
+				"sha256": "65ed466f991e63bd24f840e270c31ddc9ed0b4c6f358eb331a22dd8fde7215fe",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 334,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7656
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_general_store_grain_sacks": {
+				"id": "in_general_store_grain_sacks",
+				"name": "谷物堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_grain_sacks_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 729739,
+				"sha256": "af4a7a996cdd08eabc47e7f6114e25514afd0478c720fc5434553a963766640d",
+				"saved": true,
+				"tags": [
+					"interior",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 400.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.75
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_general_store_tool_rack": {
+				"id": "in_general_store_tool_rack",
+				"name": "工具挂架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_tool_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 660579,
+				"sha256": "66a889d2da5f7d530a1061c55f78ea1e01322d91141dfa231c0396b2c1d333a9",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							]
+						]
+					},
+					"ground_width_px": 403.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7383
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_general_store_barrel": {
+				"id": "in_general_store_barrel",
+				"name": "木酒桶",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_barrel_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 587801,
+				"sha256": "f0db99faa897a44bab3eec55e1c8a9a804ba3f59d7a8e96c87303301ec6995f8",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 330,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7324
+					},
+					"pivot_space": "frame",
+					"scale": 0.6875
+				}
+			},
+			"in_general_store_crates": {
+				"id": "in_general_store_crates",
+				"name": "木箱堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 708194,
+				"sha256": "ad7aa05f016980cb525b275b49c95352db83d56238381285cf129db84280b64a",
+				"saved": true,
+				"tags": [
+					"interior",
+					"crates"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 420,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7715
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				}
+			},
+			"in_general_store_door": {
+				"id": "in_general_store_door",
+				"name": "杂货店门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_general_store_door_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 343316,
+				"sha256": "733b01a5956bad5a36f7f2268b976363a5e482bd7a674c77f5f948f7014107bc",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 239.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8203
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_general_store_timberwall": {
+				"id": "in_general_store_timberwall",
+				"name": "木筋灰泥矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_general_store_timberwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9196,
+				"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_general_store_oak": {
+				"id": "in_general_store_oak",
+				"name": "橡木地板",
+				"kind": "terrain",
+				"image": "tiles/in_general_store_oak.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10182,
+				"sha256": "8efce500218b745407a909f7e4ca2ab0de1c07c302c282006047f70c87c22d43",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_general_store_woolrug": {
+				"id": "in_general_store_woolrug",
+				"name": "砖红旧毯",
+				"kind": "terrain",
+				"image": "tiles/in_general_store_woolrug.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9809,
+				"sha256": "90f8289aa7d7b3d2087cbd386c59edcdc3ac5e1581e142fc29918e25b0d9acb2",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_merchant",
+				"name": "杂货店老板",
+				"x": 8,
+				"y": 2
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "买菜的镇民",
+				"x": 3,
+				"y": 8
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_alchemist",
+				"name": "挑药水的炼金师",
+				"x": 10,
+				"y": 5
+			}
+		],
+		"mapType": "scene"
+	}
+}
