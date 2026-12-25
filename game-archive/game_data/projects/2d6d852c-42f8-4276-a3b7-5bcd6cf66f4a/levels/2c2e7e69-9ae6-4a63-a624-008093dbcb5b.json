@@ -5,6 +5,17 @@
 	"updatedAt": "2026-12-24T15:35:12.285Z",
 	"document": {
 		"mapId": "729d1627-0413-442b-99b7-f960416be557",
-		"published": true
+		"published": true,
+		"rewards": {
+			"first_clear": {
+				"gold": 260,
+				"items": [
+					{
+						"id": "mpPotion",
+						"count": 1
+					}
+				]
+			}
+		}
 	}
 }

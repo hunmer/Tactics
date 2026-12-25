@@ -256,10 +256,17 @@
 		],
 		"playerUnits": [
 			{
-				"class": "swordsman",
-				"name": "主角",
+				"class": "knight",
+				"name": "营地义军盾卫",
 				"level": 5,
 				"x": 40,
+				"y": 73
+			},
+			{
+				"class": "mage",
+				"name": "获救的精灵法师",
+				"level": 5,
+				"x": 39,
 				"y": 73
 			}
 		],
@@ -282,14 +289,6 @@
 				"asset_id": "unit_theocracy_cleric"
 			},
 			{
-				"class": "mage",
-				"name": "营地光法",
-				"level": 4,
-				"x": 41,
-				"y": 32,
-				"asset_id": "unit_theocracy_cleric"
-			},
-			{
 				"class": "lancer",
 				"name": "营门圣裁枪兵甲",
 				"level": 4,
@@ -304,30 +303,6 @@
 				"x": 44,
 				"y": 58,
 				"asset_id": "unit_theocracy_lancer"
-			},
-			{
-				"class": "lancer",
-				"name": "囚笼看守枪兵",
-				"level": 4,
-				"x": 26,
-				"y": 50,
-				"asset_id": "unit_theocracy_lancer"
-			},
-			{
-				"class": "archer",
-				"name": "哨塔光箭手甲",
-				"level": 4,
-				"x": 52,
-				"y": 52,
-				"asset_id": "unit_crossbowman"
-			},
-			{
-				"class": "archer",
-				"name": "哨塔光箭手乙",
-				"level": 4,
-				"x": 60,
-				"y": 40,
-				"asset_id": "unit_crossbowman"
 			}
 		],
 		"user_assets": {

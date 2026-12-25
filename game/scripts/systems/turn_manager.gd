@@ -151,6 +151,8 @@ func check_victory(enemies: Array, p_ctx: Dictionary = {}) -> StringName:
 	var alive_players := false
 	for u in units:
 		if u[&"faction"] == &"player" and not u[&"isDead"]:
+			if defeat.get("require_roster_survivor", false) and u.get("storyGuest", false):
+				continue
 			alive_players = true
 			break
 	if not alive_players:

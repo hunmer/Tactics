@@ -14,6 +14,10 @@ static func has(map_id: String, maps_root := "") -> bool:
 	return _maps(maps_root).has(map_id)
 
 
+static func map_directory(map_id: String, maps_root := "") -> String:
+	return _maps(maps_root).get(map_id, "")
+
+
 ## → 与 BattlefieldLoader 相同的 { ok, chapter } 或 { ok:false, error }。
 static func load_scene(map_id: String, maps_root := "") -> Dictionary:
 	return _load_map(map_id, maps_root, true)
@@ -25,7 +29,7 @@ static func load_battle(map_id: String, maps_root := "") -> Dictionary:
 
 
 static func _load_map(map_id: String, maps_root: String, as_scene: bool) -> Dictionary:
-	var directory: String = _maps(maps_root).get(map_id, "")
+	var directory := map_directory(map_id, maps_root)
 	if directory.is_empty():
 		return {"ok": false, "error": "工作区没有地图 %s" % map_id}
 	var info: Variant = JSON.parse_string(FileAccess.get_file_as_string(directory.path_join("info.json")))

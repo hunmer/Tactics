@@ -5,6 +5,17 @@
 	"updatedAt": "2026-12-24T15:35:10.755Z",
 	"document": {
 		"mapId": "206f0f10-98e8-48dd-abdf-ebf6a63e54b4",
-		"published": true
+		"published": true,
+		"rewards": {
+			"first_clear": {
+				"gold": 240,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 1
+					}
+				]
+			}
+		}
 	}
 }

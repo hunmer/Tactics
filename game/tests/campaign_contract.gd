@@ -64,6 +64,7 @@ func _run() -> void:
 	_test_prepare()
 	_test_deploy_full_roster_error()
 	_test_difficulty_formation()
+	_test_guest_survival()
 	_test_supports()
 	_test_settle_win_first()
 	_test_settle_win_repeat_and_idempotent()
@@ -776,6 +777,29 @@ func _test_difficulty_formation() -> void:
 		_expect(players[1].position == Vector2i(0, 1), "自动补位避开敌人")
 	var base := RosterScript.deploy(loaded.chapter, roster, [], [], "veteran")
 	_expect(base.ok and base.deployed_count == 3 and base.chapter.enemyUnits.size() == 1, "默认阵容独立且自动出场")
+
+
+func _test_guest_survival() -> void:
+	var loaded := BattlefieldLoaderScript.load_battlefield_inline({
+		"rows": ["....", "...."], "deploymentLimit": 2,
+		"playerUnits": [{"class": "archer", "name": "援军", "x": 0, "y": 0}],
+		"enemyUnits": [{"class": "soldier", "x": 3, "y": 1}],
+	})
+	var roster := [{"id": "r_0", "name": "甲", "faction": &"player"}]
+	for scenario in ["永久阵亡", "允许归队", "有人留守"]:
+		if scenario == "有人留守":
+			roster.append({"id": "r_1", "name": "乙", "faction": &"player"})
+		var battle: Dictionary = RosterScript.deploy(loaded.chapter, roster, [], [], "veteran").chapter
+		var overrides := {"permadeath": 1} if scenario == "允许归队" else {}
+		DifficultyScript.apply_chapter(battle, "veteran", overrides)
+		var turn := TurnScript.new(battle.playerUnits + battle.enemyUnits)
+		turn.defeat = battle.get("defeat", {})
+		_expect(turn.check_victory(battle.enemyUnits) == &"", scenario + " 有队员时继续战斗")
+		battle.playerUnits[1].isDead = true
+		battle.enemyUnits[0].isDead = true
+		var expected := &"lose" if scenario == "永久阵亡" else &"win"
+		_expect(turn.check_victory(battle.enemyUnits) == expected, scenario + " 仅有剧情援军存活")
+		turn.free()
 
 
 func _test_deploy_full_roster_error() -> void:

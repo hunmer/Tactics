@@ -107,20 +107,6 @@
 				"x": 2,
 				"y": 6,
 				"asset_id": "unit_crossbowman"
-			},
-			{
-				"class": "mage",
-				"name": "帝国突击法师",
-				"level": 1,
-				"x": 5,
-				"y": 6
-			},
-			{
-				"class": "mage",
-				"name": "帝国南翼法师",
-				"level": 1,
-				"x": 7,
-				"y": 8
 			}
 		],
 		"user_assets": {
@@ -1765,21 +1751,6 @@
 						"level": 1,
 						"x": 2,
 						"y": 6,
-						"asset_id": "unit_crossbowman"
-					},
-					{
-						"class": "mage",
-						"name": "帝国突击法师",
-						"level": 1,
-						"x": 5,
-						"y": 6
-					},
-					{
-						"class": "archer",
-						"name": "帝国南翼弓手",
-						"level": 1,
-						"x": 7,
-						"y": 8,
 						"asset_id": "unit_crossbowman"
 					}
 				],

@@ -227,7 +227,9 @@ static func _chapter_model(level: Dictionary, position_index: int, profile: Dict
 	var level_id := String(level.get("id", ""))
 	var formation := Loader.select_formation(_load_chapter(level), str(profile.get("difficulty_preset", "")))
 	var chapter: Dictionary = formation.get("chapter", formation)
-	var order := Roster.deployment_order(chapter, profile.get("roster", []))
+	var roster: Array = profile.get("roster", [])
+	var order := Roster.deployment_order(chapter, roster)
+	chapter["all_members_deployed"] = not roster.is_empty() and order.size() - order.count(-1) == roster.size()
 	CampaignDifficultyScript.apply_chapter(chapter, str(profile.get("difficulty_preset", "")), profile.get("difficulty_overrides", {}))
 	var victory: Dictionary = chapter.get("victory", {})
 	var completed := bool(level.get("completed", false))
@@ -332,7 +334,8 @@ static func victory_text(victory: Variant) -> String:
 
 static func defeat_text(victory: Dictionary, defeat: Dictionary = {}) -> String:
 	var deadline := int(defeat.get(&"turn_limit", victory.get(&"turn_limit", 0)))
-	return "我方全军阵亡或第 %d 回合结束时仍未达成目标" % deadline if deadline > 0 else "我方全军阵亡"
+	var loss := "正式队员全部阵亡（援军不计）" if defeat.get("require_roster_survivor", false) else "我方全军阵亡"
+	return loss + "或第 %d 回合结束时仍未达成目标" % deadline if deadline > 0 else loss
 
 
 ## 敌将：等级最高的敌军（同等级取先出现者）；无名敌军显示职业名。

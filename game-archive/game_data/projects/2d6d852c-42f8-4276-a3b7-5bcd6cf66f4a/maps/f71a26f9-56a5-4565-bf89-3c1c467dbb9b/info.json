@@ -67,10 +67,17 @@
 		],
 		"playerUnits": [
 			{
-				"class": "swordsman",
-				"name": "主角",
+				"class": "knight",
+				"name": "商道护卫",
 				"level": 3,
 				"x": 4,
+				"y": 13
+			},
+			{
+				"class": "archer",
+				"name": "商队弓手",
+				"level": 3,
+				"x": 3,
 				"y": 13
 			}
 		],
@@ -81,14 +88,6 @@
 				"level": 2,
 				"x": 11,
 				"y": 4,
-				"asset_id": "unit_crossbowman"
-			},
-			{
-				"class": "archer",
-				"name": "帝国高地弓手乙",
-				"level": 2,
-				"x": 13,
-				"y": 6,
 				"asset_id": "unit_crossbowman"
 			},
 			{
@@ -106,22 +105,6 @@
 				"x": 25,
 				"y": 6,
 				"asset_id": "unit_imperial_cavalry"
-			},
-			{
-				"class": "assassin",
-				"name": "帝国南坡斥候",
-				"level": 2,
-				"x": 16,
-				"y": 16,
-				"asset_id": "unit_bandit_raider"
-			},
-			{
-				"class": "archer",
-				"name": "帝国追击弓手",
-				"level": 2,
-				"x": 27,
-				"y": 5,
-				"asset_id": "unit_crossbowman"
 			}
 		],
 		"user_assets": {
@@ -1878,14 +1861,6 @@
 						"asset_id": "unit_crossbowman"
 					},
 					{
-						"class": "archer",
-						"name": "帝国高地弓手乙",
-						"level": 2,
-						"x": 13,
-						"y": 6,
-						"asset_id": "unit_crossbowman"
-					},
-					{
 						"class": "lancer",
 						"name": "帝国先遣游骑",
 						"level": 3,
@@ -1900,22 +1875,6 @@
 						"x": 25,
 						"y": 6,
 						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "assassin",
-						"name": "帝国南坡斥候",
-						"level": 2,
-						"x": 16,
-						"y": 16,
-						"asset_id": "unit_bandit_raider"
-					},
-					{
-						"class": "archer",
-						"name": "帝国追击弓手",
-						"level": 2,
-						"x": 27,
-						"y": 5,
-						"asset_id": "unit_crossbowman"
 					}
 				],
 				"deploymentLimit": 6

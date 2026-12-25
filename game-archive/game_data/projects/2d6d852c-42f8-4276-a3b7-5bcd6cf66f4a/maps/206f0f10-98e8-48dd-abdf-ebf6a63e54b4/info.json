@@ -102,10 +102,17 @@
 		],
 		"playerUnits": [
 			{
-				"class": "swordsman",
-				"name": "主角",
+				"class": "mage",
+				"name": "松风村术士",
 				"level": 4,
 				"x": 5,
+				"y": 15
+			},
+			{
+				"class": "archer",
+				"name": "村庄猎手",
+				"level": 4,
+				"x": 4,
 				"y": 15
 			}
 		],
@@ -133,22 +140,6 @@
 				"x": 17,
 				"y": 8,
 				"asset_id": "unit_theocracy_lancer"
-			},
-			{
-				"class": "lancer",
-				"name": "圣裁枪兵乙",
-				"level": 3,
-				"x": 17,
-				"y": 10,
-				"asset_id": "unit_theocracy_lancer"
-			},
-			{
-				"class": "archer",
-				"name": "圣裁弓手",
-				"level": 3,
-				"x": 19,
-				"y": 10,
-				"asset_id": "unit_crossbowman"
 			}
 		],
 		"user_assets": {
@@ -1975,14 +1966,6 @@
 						"x": 25,
 						"y": 2,
 						"is_boss": true
-					},
-					{
-						"class": "mage",
-						"name": "圣裁小队长",
-						"level": 4,
-						"x": 19,
-						"y": 6,
-						"asset_id": "unit_theocracy_cleric"
 					},
 					{
 						"class": "lancer",

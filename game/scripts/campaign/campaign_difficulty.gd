@@ -54,6 +54,11 @@ static func apply_chapter(chapter: Dictionary, preset_id: String, overrides: Dic
 		return
 	var rules := effective_rules(entry, overrides)
 	chapter["undo_limit"] = UNDO_LIMITS[int(rules["undo"])]
+	# 全员出征且永久阵亡时，剧情援军不能独自带回空名册。
+	if int(rules.permadeath) >= 2 and chapter.get("all_members_deployed", false):
+		var defeat: Dictionary = chapter.get("defeat", {}).duplicate()
+		defeat["require_roster_survivor"] = true
+		chapter["defeat"] = defeat
 	chapter["tactical_enemy_positioning"] = bool(entry["tactical"])
 	var level_delta: int = ENEMY_LEVEL[int(rules["enemyLevel"])]
 	for unit: Dictionary in chapter.get("enemyUnits", []):

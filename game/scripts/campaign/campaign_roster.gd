@@ -285,6 +285,7 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 					break
 				deployed[i]["items"].append(found)
 	out_chapter["playerUnits"] = deployed
+	out_chapter["all_members_deployed"] = sit_out.is_empty()
 	return {
 		"ok": true,
 		"error": "",
