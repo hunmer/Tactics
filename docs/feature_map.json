@@ -2,7 +2,7 @@
   "project": "Tactics",
   "description": "按功能查找游戏、工作台、内容 SDK 和工具源码。测试列在对应功能下，共享文件连接相关功能。",
   "generated": "2026-12-25",
-  "head_commit": "de992e59",
+  "head_commit": "994ea2ad",
   "legend": {
     "types": {
       "gd": "GDScript 源码",
@@ -148,8 +148,8 @@
             {
               "path": "game/scripts/audio/game_bgm.gd",
               "type": "gd",
-              "lines": 34,
-              "role": "常驻 BGM 播放器（Music 总线）；默认曲目实体在种子内容域，"
+              "lines": 38,
+              "role": "常驻 Music 总线播放器，保留无声 headless 下的显式播放和录制"
             },
             {
               "path": "game/scripts/fps_display.gd",
@@ -176,7 +176,7 @@
             {
               "path": "game/tests/settings_contract.gd",
               "type": "gd",
-              "note": "新增契约/测试"
+              "note": "设置持久化、音量总线、BGM 单播放器、嵌套暂停恢复与释放"
             }
           ]
         }

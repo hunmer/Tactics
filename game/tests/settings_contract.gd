@@ -60,7 +60,7 @@ func _run() -> void:
 	_test_reset_defaults()
 	await _test_adapter_and_settings_view()
 	_test_set_volume_bus_application()
-	_test_bgm_single_player()
+	await _test_bgm_single_player()
 	_restore_user_settings()
 	_finish()
 
@@ -499,11 +499,10 @@ func _test_bgm_single_player() -> void:
 	_expect(project_text.contains('Settings="*res://scripts/settings.gd"'),
 		"project.godot 声明 Settings=settings.gd autoload")
 	# 2) 运行层：Bgm 存在、挂 Music 总线、常进程
-	var bgm := root.get_node_or_null("/root/Bgm")
-	_expect(bgm != null, "Bgm autoload 已注册")
+	var bgm := root.get_node_or_null("/root/Bgm") as AudioStreamPlayer
+	_expect(bgm != null, "Bgm autoload 已注册为常驻 AudioStreamPlayer")
 	if bgm == null:
 		return
-	_expect(bgm is AudioStreamPlayer, "Bgm 是 AudioStreamPlayer（常驻单播放器设计）")
 	_expect(bgm.get("bus") == &"Music", "Bgm 挂 Music 总线")
 	_expect(bgm.get("process_mode") == Node.PROCESS_MODE_ALWAYS, "Bgm 常进程（暂停菜单下持续）")
 	# 3) 唯一性：root 直属子节点（autoload 层）中挂 Music 总线的播放器只有 Bgm
@@ -513,7 +512,19 @@ func _test_bgm_single_player() -> void:
 			music_players.append(child)
 	_expect(music_players.size() == 1 and music_players[0] == bgm,
 		"Music 总线常驻播放器唯一（切场景不双播防线）")
+	var silent_headless := DisplayServer.get_name() == "headless" and AudioServer.get_driver_name() == "Dummy"
+	if silent_headless and not OS.has_feature("movie"):
+		_expect(not bgm.has_stream_playback(), "无声 headless 启动不创建 BGM 播放实例")
+	elif bgm.stream != null:
+		_expect(bgm.playing, "有输出或录制时自动播放默认曲目")
 	# 4) yield_to_world 暂停 / world_audio 退出恢复（不依赖默认曲目存在）
+	if bgm.stream == null:
+		bgm.stream = AudioStreamGenerator.new()
+	if not bgm.playing:
+		bgm.play()
+	_expect(bgm.playing, "暂停测试前 BGM 正在播放")
+	if not bgm.playing:
+		return
 	_expect(bgm.get("_active_worlds") == 0, "初始无挂起世界")
 	var world := Node.new()
 	root.add_child(world)
@@ -536,6 +547,16 @@ func _test_bgm_single_player() -> void:
 	world_b.free()
 	_expect(bgm.get("stream_paused") == false, "最后一个世界退出后恢复")
 	_expect(bgm.get("_active_worlds") == 0, "挂起世界计数归零（嵌套）")
+	# 视图交互还会触发全局按钮和保存音效。停止后等混音线程放开播放实例。
+	for player in root.get_node("Sfx").get_children():
+		if player is AudioStreamPlayer:
+			player.stop()
+	var playback: WeakRef = weakref(bgm.get_stream_playback())
+	bgm.stop()
+	var deadline := Time.get_ticks_msec() + 1000
+	while playback.get_ref() != null and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_expect(playback.get_ref() == null, "停止后释放 BGM 播放实例")
 
 
 func _finish() -> void:

@@ -18,7 +18,11 @@ func _ready() -> void:
 		var looped := base.duplicate() as AudioStreamMP3
 		looped.loop = true
 		stream = looped
-		play()
+		# 无声 headless 进程退出时，等到退树再停播已来不及回收播放实例。
+		# 保留默认曲目供切曲和显式播放，录制或实际音频输出仍自动播放。
+		var silent_headless := DisplayServer.get_name() == "headless" and AudioServer.get_driver_name() == "Dummy"
+		if not silent_headless or OS.has_feature("movie"):
+			play()
 	else:
 		push_warning("game_bgm: 默认曲目缺失或非 MP3（%s），BGM 静默" % DEFAULT_TRACK_PATH)
 
