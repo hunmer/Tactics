@@ -14,17 +14,7 @@ const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 
 const ImageService := preload("res://scripts/assets/user_asset_service.gd")
 const BGM_PATH_FORMAT := "res://assets/audio/bgm/%s.mp3"
-const STORY_TRACKS := {
-	"bgm_prologue_ritual": "bgm_story_bloodrite",
-	"bgm_ash_cataclysm": "bgm_story_reveal",
-	"bgm_grey_snow_parting": "bgm_story_sad",
-	"bgm_dawn_ash": "bgm_story_bond",
-	"bgm_ember_retreat": "bgm_story_sad",
-	"bgm_exile_campfire": "bgm_story_bond",
-	"bgm_council_discord": "bgm_story_choice",
-	"bgm_trade_road_ambush": "bgm_story_reveal",
-	"bgm_silver_tear_clash": "bgm_story_bloodrite",
-}
+static var _story_tracks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/story_tracks.json"))
 const VOICE_REGISTRY := "res://assets/audio/voice/voice_registry.json"
 
 ## 表情图按 4 列 × 3 行排列，从左上角开始编号。未知情绪取第 0 格。
@@ -272,8 +262,8 @@ func _swap_bgm(bgm_id: String) -> void:
 	if bgm_id.is_empty():
 		return
 	var stream: AudioStream = Resolver.load_audio(BGM_PATH_FORMAT % bgm_id)
-	if stream == null and STORY_TRACKS.has(bgm_id):
-		stream = Resolver.load_audio(BGM_PATH_FORMAT % STORY_TRACKS[bgm_id])
+	if stream == null and _story_tracks.has(bgm_id):
+		stream = Resolver.load_audio(BGM_PATH_FORMAT % _story_tracks[bgm_id])
 	if stream == null:
 		push_warning("story: 幕 BGM 资产缺失（%s -> %s），保持当前音乐" % [bgm_id, BGM_PATH_FORMAT % bgm_id])
 		return

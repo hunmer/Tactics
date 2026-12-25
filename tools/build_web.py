@@ -16,11 +16,10 @@ from build_player_pack import REPO, SEED_CONTENT_DIR, read_media_manifest
 ROOT = Path(REPO)
 WEB = ROOT / "tools/web"
 OUTPUT = ROOT / ".tmp/export/web"
-STORY_MUSIC = {f"audio/bgm/bgm_story_{track}.mp3" for track in ("bloodrite", "reveal", "sad", "bond", "choice")}
 
 
-def riding_layers(groups):
-    """Include default mounts for every difficulty and reinforcement wave, even on a cold resume."""
+def chapter_media(groups):
+    """Group each file by the exact set of chapters that can use it, including cold resumes."""
     base = groups["base"]
     sample = json.loads(base["web_data/sample.json"].read_bytes())
     registry = json.loads((ROOT / "game/assets/character_art_registry.json").read_bytes())
@@ -28,43 +27,95 @@ def riding_layers(groups):
     jobs = sample["content_snapshot"]["professions"]["professions"]
     cavalry = {job["id"] for job in jobs if job["moveType"] == "cavalry"}
     layers = set()
+    actors_by_chapter = {}
+    owners = {}
 
-    def visit(data):
+    def need(path, chapter):
+        owners.setdefault(path, set()).add(chapter)
+
+    opening = sample["campaign_document"]["opening"]
+    tracks = json.loads((ROOT / "game/data/story_tracks.json").read_bytes())
+    for story in opening["chapters"]:
+        chapter = story["chapter_id"]
+        cast = actors_by_chapter.setdefault(chapter, set())
+        for scene in story["scenes"]:
+            if bgm := scene.get("bgm"):
+                need(f"audio/bgm/{tracks.get(bgm, bgm)}.mp3", chapter)
+            for line in scene["lines"]:
+                speaker = story["speakers"].get(line["speaker"], {})
+                for key in ("portrait", "expression_sheet"):
+                    if speaker.get(key):
+                        cast.add(Path(speaker[key]).stem)
+                if line.get("background"):
+                    need("web_data/" + opening["backgrounds"][line["background"]], chapter)
+
+    def visit(data, cast):
         if isinstance(data, list):
             for item in data:
-                visit(item)
+                visit(item, cast)
         elif isinstance(data, dict):
             job = data.get("class")
-            if job in cavalry or job == "pegasusKnight" or data.get("mountId"):
-                mount = data.get("mountId") or ("pegasus" if job == "pegasusKnight" else "horse")
+            if job:
                 actor = data.get("characterId") or actors.get(data.get("name")) or registry["class_defaults"].get(job)
                 if str(data.get("asset_id", "")).startswith("char_"):
                     actor = data["asset_id"][5:]
-                layers.add(mount)
                 if actor:
-                    layers.update((actor + "_head", actor + "_outfit"))
-                if data.get("jobOutfit"):
-                    layers.add("job_" + data.get("outfitId", job) + "_outfit")
+                    cast.add(actor)
+                if job in cavalry or job == "pegasusKnight" or data.get("mountId"):
+                    layers.add(data.get("mountId") or ("pegasus" if job == "pegasusKnight" else "horse"))
+                    if actor:
+                        layers.update((actor + "_head", actor + "_outfit"))
+                    if data.get("jobOutfit"):
+                        layers.add("job_" + data.get("outfitId", job) + "_outfit")
             for value in data.values():
-                visit(value)
+                visit(value, cast)
 
+    party = set()
     for level in sample["manifest"]["levels"]:
-        chapter = json.loads(base["web_data/" + level["path"]].read_bytes())
-        for field in ("initialRoster", "playerUnits", "enemyUnits", "difficultyUnits", "reinforcements"):
-            visit(chapter.get(field))
-    return layers
+        doc = json.loads(base["web_data/" + level["path"]].read_bytes())
+        chapter = sample["battle_packs"][level["id"]].removeprefix("battle_")
+        cast = actors_by_chapter[chapter]
+        for variant in [doc, *doc.get("difficultyUnits", {}).values()]:
+            for field in ("initialRoster", "playerUnits"):
+                visit(variant.get(field), party)
+            for field in ("enemyUnits", "reinforcements"):
+                visit(variant.get(field), cast)
+        cast.update(party)
+
+    voices = json.loads((ROOT / "game/assets/audio/voice/voice_registry.json").read_bytes())
+    talk = json.loads((ROOT / "game/data/battle_talk.json").read_bytes())
+    for chapter, cast in actors_by_chapter.items():
+        for actor in cast:
+            for folder in ("busts", "expressions", "outfit_sheets"):
+                need(f"characters/{folder}/{actor}.webp", chapter)
+            voice = registry["characters"][actor].get("voice_id", actor)
+            for clip in voices["characters"].get(voice, {}).get("voices", {}).values():
+                need(clip["path"].removeprefix("res://assets/"), chapter)
+        if chapter == "ch00":
+            continue
+        lines = []
+        for actor in cast.intersection(talk["downed"]):
+            dialogue = talk["downed"][actor]
+            lines.extend([dialogue["low"], dialogue["death"], *dialogue["responses"]])
+        for duel in talk["duels"]:
+            if set(duel["pair"]) <= cast:
+                lines.extend(duel["lines"])
+        for recruit in talk["recruit"]:
+            if {recruit["actor"], recruit["target"]} <= cast:
+                lines.extend([*recruit["lines"], talk["failure"]])
+        for line in lines:
+            need(f"audio/voice/battle_talk/{line['clip']}.ogg", chapter)
+    return layers, {path: "cast_" + "_".join(sorted(ids)) for path, ids in owners.items()}, voices["units"]
 
 
 def seed_group(name, riding):
     if name.startswith(("audio/ambience/", "characters/turnarounds/")):
         return None
-    if name in STORY_MUSIC:
-        return "cast"
     if name.startswith("audio/bgm/") and not name.endswith("bgm_menu_main.mp3"):
         return None
     if name.startswith(("characters/busts/", "characters/expressions/", "characters/outfit_sheets/",
                         "backgrounds/", "audio/voice/")):
-        return "cast"
+        return None
     if name.startswith(("terrain/", "buildings/")):
         chapter = re.match(r"(terrain|buildings)/(ch0[12])_", name)
         return "battle_" + chapter[2] if chapter else None
@@ -80,16 +131,23 @@ def package(directory, site):
     subprocess.run(["node", "game-archive/scripts/web-sample.mjs", directory], cwd=ROOT, check=True)
     groups = {p.name: {f.relative_to(p).as_posix(): f for f in p.rglob("*") if f.is_file()}
               for p in directory.iterdir() if p.is_dir()}
-    riding = riding_layers(groups)
+    riding, media, unit_voices = chapter_media(groups)
+    for name, path in groups.pop("cast", {}).items():
+        groups.setdefault(media[name], {})[name] = path
     files, _ = read_media_manifest()
     for name, path in files:
-        group = seed_group(str(name), riding)
+        group = media.get(str(name)) or seed_group(str(name), riding)
         if group:
             groups.setdefault(group, {})["archive_content/" + str(name)] = path
+    for unit in unit_voices.values():
+        for clip in unit["voices"].values():
+            name = clip["path"].removeprefix("res://assets/")
+            groups["battle_common"]["archive_content/" + name] = Path(SEED_CONTENT_DIR, name)
     groups["base"]["archive_content/weapons/catalog.json"] = Path(SEED_CONTENT_DIR, "weapons/catalog.json")
-    for track in STORY_MUSIC:
-        if "archive_content/" + track not in groups["cast"]:
-            raise RuntimeError(f"Missing story track: {track}")
+    for name, group in media.items():
+        target = name if name.startswith("web_data/") else "archive_content/" + name
+        if target not in groups.get(group, {}):
+            raise RuntimeError(f"Missing chapter media: {name}")
     packs = {}
     for group in sorted(groups, key=lambda k: k == "base"):
         target = site / (group + ".zip")

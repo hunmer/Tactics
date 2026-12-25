@@ -63,6 +63,8 @@ async function waitForSave(page, ending) {
       const store = db.transaction("FILE_DATA").objectStore("FILE_DATA")
       const [keys, entries] = await Promise.all([read(store.getAllKeys()), read(store.getAll())])
       db.close()
+      if (!ending && !keys.some((key,i) => key.endsWith('/web_quality.cfg') &&
+          new TextDecoder().decode(entries[i].contents).includes('quality="low"'))) return false
       return keys.some((key,i) => {
         if (!key.includes("campaign_saves") || !key.endsWith(".json") || !entries[i].contents) return false
         const data = JSON.parse(new TextDecoder().decode(entries[i].contents))
@@ -84,6 +86,12 @@ async function test() {
     const page = await browser.newPage({ viewport:{width:1280,height:800} })
     const errors = []
     const packs = []
+    const cast = []
+    const intro = ['cast_ch00', 'cast_ch00_ch01', 'cast_ch00_ch02']
+    const first = ['cast_ch01', 'cast_ch01_ch02']
+    function checkCast(expected) {
+      if ([...cast].sort().join() !== expected.sort().join()) errors.push('Unexpected media packs '+cast)
+    }
     let nextChapter = false
     let wardrobe = false
     page.on("console", msg => {
@@ -100,6 +108,9 @@ async function test() {
     page.on("pageerror", e => errors.push(e.message))
     page.on("response", r => {
       console.log(r.status(), r.url())
+      const media = /\/(cast_[a-z0-9_]+)-[a-f0-9]+\.zip$/.exec(r.url())?.[1]
+      if (media && r.ok()) cast.push(media)
+      if (/\/ch00-[a-f0-9]+\.zip$/.test(r.url())) checkCast(intro)
       const pack = /\/(battle\w*|wardrobe)-[a-f0-9]+\.zip$/.exec(r.url())?.[1]
       if (pack && r.ok()) {
         if (pack === 'battle_ch02' && !nextChapter) errors.push("Second map fetched too early")
@@ -122,6 +133,7 @@ async function test() {
       for (const marker of ["SAVED", "RESTORED"]) {
         if (marker === "RESTORED") {
           packs.length = 0
+          cast.length = 0
           await page.reload()
         }
         const ready = page.waitForEvent("console", {
@@ -132,6 +144,7 @@ async function test() {
         await Promise.race([ready,page.locator('#play',{hasText:'重新加载'}).waitFor({timeout:120000}).then(async () => {
           throw Error(await page.locator('#status').innerText())
         })])
+        checkCast([...(marker === 'SAVED' ? intro : ['cast_ch00_ch01']), ...first])
         if (errors.length) throw Error(errors.join("\n"))
         if (marker === "SAVED") {
           await page.waitForTimeout(2500)
@@ -152,6 +165,7 @@ async function test() {
               !stages.some(s=>s.includes('重试')) || !stages.some(s=>s.includes('布置地形'))) {
             throw Error('Missing retry or launch UI '+JSON.stringify(stages))
           }
+          await page.keyboard.press('F8')
           await waitForSave(page, false)
         }
       }
@@ -159,11 +173,13 @@ async function test() {
         predicate: m => m.text().includes("WEB_PROBE CLEARED") || errors.length > 0,
         timeout: 180000,
       })
+      checkCast([...intro.slice(1), ...first, 'cast_ch02'])
       if (errors.length) throw Error(errors.join("\n"))
       if (packs.join() !== 'battle_common,battle_ch01,battle_ch02') throw Error('Unexpected battle packs '+packs)
       await waitForSave(page, true)
       console.log("Ending persisted")
       packs.length = 0
+      cast.length = 0
       await page.reload()
       const replay = page.waitForEvent("console", {
         predicate: m => m.text().includes("WEB_PROBE REPLAY") || errors.length > 0,
@@ -171,6 +187,7 @@ async function test() {
       })
       await page.click("#play")
       await replay
+      checkCast(['cast_ch00_ch02','cast_ch01_ch02','cast_ch02'])
       if (errors.length) throw Error(errors.join("\n"))
       if (packs.join() !== 'battle_common,battle_ch02,wardrobe') throw Error('Unexpected replay packs '+packs)
     } finally {

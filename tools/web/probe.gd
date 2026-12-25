@@ -26,9 +26,16 @@ func _process(_delta: float) -> void:
 				return
 			var saves := CampaignSession.list_profiles()
 			if saves.is_empty():
+				if not _quality_checks(main):
+					_fail("quality")
+					return
 				phase = "opening"
 				main._create_adventure(CampaignSession, "regular", {})
 			else:
+				if saves[0].completed_count == 0 and WebCampaign.quality.preset != "low":
+					_fail("quality preference")
+					return
+				WebCampaign.quality.choose("auto")
 				phase = "resume"
 				main._load_profile(CampaignSession, saves[0].id)
 			print("WEB_PROBE ", phase)
@@ -112,7 +119,41 @@ func _process(_delta: float) -> void:
 			scene.battle_ui.result_presentation.confirm_opening()
 
 
+func _quality_checks(main: Node) -> bool:
+	var quality := WebCampaign.quality
+	var viewport := get_viewport()
+	var canvas := viewport.get_visible_rect()
+	var rows: Array = main._build_srpg_model("settings").settings
+	if not rows.any(func(row): return row.id == "web_quality" and row.options.size() == 4):
+		return false
+	for key in ["low", "medium", "high", "auto"]:
+		main._apply_setting({"setting_id": "web_quality", "value": key})
+		if quality.preset != key or viewport.get_visible_rect() != canvas:
+			return false
+		if key != "auto":
+			quality.sample_fps(10.0)
+			if viewport.scaling_3d_scale != {"low": 0.5, "medium": 0.75, "high": 1.0}[key]:
+				return false
+	for i in 4:
+		quality.sample_fps(10.0)
+	if viewport.scaling_3d_scale != 0.5:
+		return false
+	quality.sample_fps(60.0)
+	quality.sample_fps(60.0)
+	if viewport.scaling_3d_scale != 0.5:
+		return false
+	quality.sample_fps(60.0)
+	if viewport.scaling_3d_scale != 0.625:
+		return false
+	quality.choose("auto")
+	print("WEB_PROBE QUALITY")
+	return true
+
+
 func _check(scene: Node, resumed: bool) -> void:
+	if not FileAccess.file_exists("res://assets/audio/voice/voice_registry.json") or scene._sfx._voices.is_empty():
+		_fail("voice registry")
+		return
 	if chapter == 2:
 		if scene.turn.victory.type != &"rout" or CampaignSession.story_position().flow != "ch02":
 			_fail("ch02 launch")

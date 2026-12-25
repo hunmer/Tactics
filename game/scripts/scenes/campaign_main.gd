@@ -664,7 +664,11 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 		"saves":
 			return SrpgAdapter.saves_model(sess)
 		"settings":
-			return SrpgAdapter.settings_model(settings_node())
+			var model := SrpgAdapter.settings_model(settings_node())
+			var web := get_node_or_null("/root/WebCampaign")
+			if web != null:
+				model.settings.append(web.quality.setting_row())
+			return model
 		"uikit":
 			return SrpgAdapter.uikit_model(settings_node())
 	return {"placeholder_notice": "未知屏：%s" % screen_id}
@@ -796,6 +800,9 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			_apply_setting(payload)
 		"settings.reset":
 			CampaignFormatScript.call_void(settings_node(), "reset_defaults")
+			var web := get_node_or_null("/root/WebCampaign")
+			if web != null:
+				web.quality.choose("auto")
 			_refresh_srpg()
 		"settings.back", "uikit.back", "settings.close":
 			show_srpg(String(_srpg_state.settings_return))
@@ -1372,6 +1379,10 @@ func _apply_setting(payload: Dictionary) -> void:
 	# 视图 payload 键兼容：setting_id（uikit 视图）/ key / id。
 	var key := String(payload.get("setting_id", payload.get("key", payload.get("id", ""))))
 	var value: Variant = payload.get("value", payload.get("checked", null))
+	if key == "web_quality" and OS.has_feature("web_sample"):
+		get_node("/root/WebCampaign").quality.choose(str(value))
+		_refresh_srpg()
+		return
 	var result: Dictionary = SrpgAdapter.apply_setting(settings_node(), key, value)
 	if not bool(result.get("ok", false)):
 		open_error("设置未生效", String(result.get("error", "")))

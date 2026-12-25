@@ -488,12 +488,23 @@ func set_night(value: float) -> void:
 			_set_visibility(region)
 
 
+var _reduced_effects := false
+
+
+func set_reduced_effects(enabled: bool) -> void:
+	if enabled == _reduced_effects:
+		return
+	_reduced_effects = enabled
+	for region: Region in _regions.values():
+		_set_visibility(region)
+
+
 func _set_visibility(region: Region) -> void:
 	if region.layers.has("Fireflies"):
-		region.layers.Fireflies.visible = night > 0.05 and weather == "clear"
+		region.layers.Fireflies.visible = not _reduced_effects and night > 0.05 and weather == "clear"
 	for label in ["Rays", "Dust"]:
 		if region.layers.has(label):
-			region.layers[label].visible = night < 0.999 and weather == "clear"
+			region.layers[label].visible = not _reduced_effects and night < 0.999 and weather == "clear"
 
 
 var _grid_size := Vector2i.ZERO

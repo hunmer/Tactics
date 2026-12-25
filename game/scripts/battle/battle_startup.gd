@@ -58,6 +58,8 @@ func start() -> void:
 		web.finish()
 	if not _active():
 		return
+	if web != null:
+		web.quality.attach_battle(b)
 	b._sprites.debug_print_alignment()
 	b._configure_turn_signals()
 	b.mode = b.Mode.ANIMATING

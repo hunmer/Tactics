@@ -1,0 +1,11 @@
+{
+	"bgm_prologue_ritual": "bgm_story_bloodrite",
+	"bgm_ash_cataclysm": "bgm_story_reveal",
+	"bgm_grey_snow_parting": "bgm_story_sad",
+	"bgm_dawn_ash": "bgm_story_bond",
+	"bgm_ember_retreat": "bgm_story_sad",
+	"bgm_exile_campfire": "bgm_story_bond",
+	"bgm_council_discord": "bgm_story_choice",
+	"bgm_trade_road_ambush": "bgm_story_reveal",
+	"bgm_silver_tear_clash": "bgm_story_bloodrite"
+}

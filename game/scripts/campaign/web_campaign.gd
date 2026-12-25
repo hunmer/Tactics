@@ -8,12 +8,12 @@ var _battle_packs: Dictionary
 var _mounted := {}
 var _busy := false
 var _browser: JavaScriptObject
+var quality := preload("res://scripts/campaign/web_quality.gd").new()
 
 
 func _enter_tree() -> void:
 	_browser = JavaScriptBridge.get_interface("window")
-	# 只降低战场 3D 内部分辨率，保持文字和二维控件清晰。
-	get_viewport().scaling_3d_scale = 0.65
+	add_child(quality)
 	if ProjectSettings.load_resource_pack("/base.zip", false):
 		_packs = JSON.parse_string(FileAccess.get_file_as_string("res://web_data/packs.json"))
 
@@ -47,15 +47,25 @@ func ensure_content(level_id: String, kind: String, screen: Node) -> String:
 		return ""
 	if _busy:
 		return "正在下载资源，请稍后再试。"
-	var keys := ["cast"]
+	var keys := []
+	var chapter := level_id
+	if kind == "battle":
+		if not _battle_packs.has(level_id):
+			return "找不到此章节的战场资源。"
+		chapter = str(_battle_packs[level_id]).trim_prefix("battle_")
+	if kind in ["opening", "battle"] and not chapter.is_empty():
+		# 共享分包列出所有使用章节，直接读档与连续游玩遵循同一份依赖。
+		for group: String in _packs:
+			if group.begins_with("cast_") and chapter in group.split("_"):
+				keys.append(group)
+		if keys.is_empty():
+			return "找不到章节 %s 的剧情资源。" % chapter
 	if kind == "opening":
 		if _packs.has(level_id):
 			keys.append(level_id)
 	elif kind == "wardrobe":
 		keys.append("wardrobe")
 	elif kind == "battle":
-		if not _battle_packs.has(level_id):
-			return "找不到此章节的战场资源。"
 		keys.append_array(["battle_common", _battle_packs[level_id], "wardrobe"])
 	for key: String in keys:
 		if _mounted.has(key):
@@ -85,8 +95,9 @@ func _download(key: String) -> String:
 		"battle_ch01": "正在下载第一章战场",
 		"battle_ch02": "正在下载第二章战场",
 		"wardrobe": "正在下载骑乘与换装素材",
-		"cast": "正在下载角色与配乐",
 	}.get(key, "正在下载剧情")
+	if key.begins_with("cast_"):
+		label = "正在下载共用角色与配乐" if key.count("_") > 1 else "正在下载本章角色与配乐"
 	var transfer = _browser.loadSamplePack(pack.file, path, pack.bytes, pack.sha256, label)
 	if transfer == null:
 		return "网页加载器不可用，请刷新页面。"
