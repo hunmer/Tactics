@@ -3,8 +3,8 @@
 	"presets": [
 		{
 			"id": "squire",
-			"name": "见习骑士",
-			"en": "SQUIRE",
+			"name": "简易",
+			"en": "EASY",
 			"recommended": false,
 			"ring": "ring_03.png",
 			"circle": "magic_circle_09.png",
@@ -28,8 +28,8 @@
 		},
 		{
 			"id": "regular",
-			"name": "正规军",
-			"en": "REGULAR",
+			"name": "正常",
+			"en": "NORMAL",
 			"recommended": true,
 			"ring": "ring_09.png",
 			"circle": "magic_circle_04.png",
@@ -53,8 +53,8 @@
 		},
 		{
 			"id": "veteran",
-			"name": "老兵",
-			"en": "VETERAN",
+			"name": "困难",
+			"en": "HARD",
 			"recommended": false,
 			"ring": "ring_12.png",
 			"circle": "magic_circle_02.png",
@@ -74,58 +74,6 @@
 			},
 			"ai": "hard",
 			"supply": 75,
-			"tactical": true
-		},
-		{
-			"id": "hero",
-			"name": "英雄",
-			"en": "HERO",
-			"recommended": false,
-			"ring": "ring_02.png",
-			"circle": "magic_circle_05.png",
-			"icon": "icon_crown.png",
-			"accent": "#BF59FF",
-			"tagline": "面向资深指挥官的试炼。",
-			"desc": "敌军等级 +4、AI 更狡诈、增援波次提前到来，胜利回合数收紧。每一次失误都会被放大。",
-			"meters": {
-				"enemy": 3,
-				"survival": 4,
-				"tactics": 4
-			},
-			"rules": {
-				"permadeath": 2,
-				"enemyLevel": 3,
-				"undo": 2
-			},
-			"ai": "nightmare",
-			"supply": 75,
-			"tactical": true,
-			"reinforcement_advance": 1,
-			"turn_limit": 18
-		},
-		{
-			"id": "legend",
-			"name": "传奇",
-			"en": "LEGEND",
-			"recommended": false,
-			"ring": "ring_08.png",
-			"circle": "magic_circle_03.png",
-			"icon": "icon_skull_emblem.png",
-			"accent": "#E05A5A",
-			"tagline": "灰潮之下，无人幸免。",
-			"desc": "艾尔迦德最严酷的试炼。敌军等级 +6、永久死亡、资源极度稀缺、无法悔棋——每一步都是终局。",
-			"meters": {
-				"enemy": 4,
-				"survival": 4,
-				"tactics": 4
-			},
-			"rules": {
-				"permadeath": 3,
-				"enemyLevel": 4,
-				"undo": 3
-			},
-			"ai": "nightmare",
-			"supply": 50,
 			"tactical": true
 		}
 	],

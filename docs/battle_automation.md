@@ -86,18 +86,43 @@ godot --headless --path game --script res://tools/battle_cli.gd -- --scenario-js
 "ai_pref": {
 	"strategy": "auto",          // auto | aggressive | defensive | nearest | weakest（仅玩家侧生效）
 	"priorityTargetId": "u_e_1", // 优先目标（仅玩家侧 strategy 非 auto 时生效）
-	"difficulty": "normal"       // novice | normal | hard | nightmare（两侧阵营通用）
+	"difficulty": "normal"       // novice | normal | hard（两侧阵营通用）
 }
 ```
+
+#### 冒险三档平衡回归
+
+从仓库根目录运行。默认读取工作台前五章已保存的地图，也可指定地图文档 ID 或使用固定测试地图。
+
+```powershell
+godot --headless --path game --script res://tools/difficulty_balance.gd -- 10
+godot --headless --path game --script res://tools/difficulty_balance.gd -- 10 ch04_elf_slave_camp
+godot --headless --path game --script res://tools/difficulty_balance.gd -- 100 fixtures
+```
+
+每图每档使用种子 1 到 N，玩家固定正常 AI。每章独立建队，应用分档阵容、补给、敌军等级、战术站位和原图胜负条件。未模拟跨章成长、永久阵亡累积、玩家悔棋或手动操作。旧存档的英雄、传奇和噩梦映射为困难，保留自定义覆盖项。
+
+每局上限 50 回合或 2000 步。胜率分母包含超限局，平均回合和阵亡按停止时统计。超限独立计数，全部地图跑完后有超限返回 3，模拟错误返回 1，参数或地图读取错误返回 2，正常完成返回 0。无普攻仍可能有技能或物品行为。
+
+工作台前五章抽测，每格为胜 / 负 / 超限，各 10 局。
+
+| 章节 | 简易 squire | 正常 regular | 困难 veteran |
+|---|---|---|---|
+| 一 · 坚守 6 回合 | 10/0/0 | 10/0/0 | 10/0/0 |
+| 二 · 歼灭 | 7/0/3 | 0/0/10 | 0/2/8 |
+| 三 · 击败首领 | 10/0/0 | 6/0/4 | 0/9/1 |
+| 四 · 击败首领 | 0/0/10 | 0/0/10 | 0/0/10 |
+| 五 · 击败首领 | 10/0/0 | 6/4/0 | 0/10/0 |
+
+第四章全部超限且无普攻，第二章超限局均有普攻。先检查路径、目标选择和剩余敌军可达性，再评估数值。第五章正常平均阵亡 7.2 / 8，困难全败。单章托管结果仅用于定位风险。
 
 #### AI 难度档（difficulty）
 
 | 档位 | 击杀加分（普攻/技能/物品） | 反击权重 | 残血集火 | 候选选择 | 无目标时 |
 | --- | --- | --- | --- | --- | --- |
-| `novice` 新手 | 0 / 0 / 0 | ×0（无视反击） | 无 | 选**最差**候选 | 原地待命 |
-| `normal` 普通（缺省） | 5000 / 4000 / 3000 | ×1.0 | 无 | 选最佳 | 朝最近敌移动 |
+| `novice` 简易 | 0 / 0 / 0 | ×0（无视反击） | 无 | 选**最差**候选 | 原地待命 |
+| `normal` 正常（缺省） | 5000 / 4000 / 3000 | ×1.0 | 无 | 选最佳 | 朝最近敌移动 |
 | `hard` 困难 | 12000 / 10000 / 8000 | ×2.0 | ×3.0/缺失血 | 选最佳 | 朝最近敌移动 |
-| `nightmare` 噩梦 | 20000 / 16000 / 12000 | ×3.0 | ×8.0/缺失血 | 选最佳 | 朝最近敌移动 |
 
 - `normal` 与历史行为**逐值等价**（缺省不写 = 原样）；残血集火只在目标已损血时生效（满血恒 0）。
 - 敌方（`factions.enemy`）与玩家侧（`factions.player`，托管/`ai` 模式）通用；玩家侧 `strategy` 非 `auto` 时集火分与难度选择同样叠加。

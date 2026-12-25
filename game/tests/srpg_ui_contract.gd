@@ -262,11 +262,11 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var confirm := _assert_inside(view, "CreateAdventureButton", bounds, label)
 			_assert_inside(view, "CustomDifficultyButton", bounds, label)
 			if cards != null and detail != null and confirm != null:
-				_check(cards.get_child_count() == 5, "Difficulty must show all five prototype cards: " + label)
+				_check(cards.get_child_count() == 3, "Difficulty must show three cards: " + label)
 				_assert_paper(detail.get_parent(), label)
 				var baseline := cards.get_global_rect().end.y
 				var common_top := -1.0
-				for preset_id in ["squire", "regular", "veteran", "hero", "legend"]:
+				for preset_id in ["squire", "regular", "veteran"]:
 					var card := _assert_inside(view, "Difficulty_" + preset_id, bounds, label) as Button
 					if card == null:
 						continue

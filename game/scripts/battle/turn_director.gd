@@ -67,7 +67,7 @@ var hosting_anim_speed: float = 1.0
 var skip_hosting_anim: bool = false
 ## 手动玩家单位的演出默认速度（battle.gd 从 Settings.battle_anim_speed 注入）。
 var player_anim_speed: float = 1.0
-## 敌方 / 玩家托管 AI 难度档（StringName：novice/normal/hard/nightmare）。
+## 敌方 / 玩家托管 AI 难度档（StringName：novice/normal/hard）。
 ## 缺省 normal；由 battle.gd setup 后从 Settings 注入（本类不直接依赖 autoload）。
 var enemy_difficulty: StringName = &"normal"
 var tactical_enemy_positioning := false

@@ -215,7 +215,8 @@ func _run_ai_phase(faction: StringName, cfg: Dictionary) -> void:
 			decision = PlayerAI.decide(u, _grid, foes, cfg.get("ai_pref", {}))
 		else:
 			# 敌方侧：难度从 ai_pref.difficulty 取（缺省 normal）
-			decision = EnemyAI.decide(u, _grid, foes, StringName(AIDifficulty.normalize(cfg.get("ai_pref", {}).get("difficulty", AIDifficulty.DEFAULT))))
+			var difficulty := AIDifficulty.normalize(cfg.get("ai_pref", {}).get("difficulty", AIDifficulty.DEFAULT))
+			decision = EnemyAI.decide(u, _grid, foes, difficulty, [], _chapter.get("tactical_enemy_positioning", false))
 		_exec_ai_decision(faction, u, decision)
 		_after_step_checks()
 

@@ -1,14 +1,14 @@
-## battle_ai_difficulty_contract.gd — AI 四档难度契约（profile / 决策差异 / 注入链路 / 确定性）
+## battle_ai_difficulty_contract.gd — AI 三档难度契约（profile / 决策差异 / 注入链路 / 确定性）
 ##
 ## 验证面：
 ##   1) AIDifficulty 元数据（validate/normalize/OPTIONS/normal 历史参数）
 ##   2) normal 档与历史行为逐值等价（缺省参 == 显式 normal == PlayerAI auto 透传）
-##   3) 集火残血：hard/nightmare 选残血目标，normal 选高伤目标，novice 选最差
+##   3) 集火残血：hard 选残血目标，normal 选高伤目标，novice 选最差
 ##   4) 追击：normal 朝最近敌移动，novice 原地待命
-##   5) 击杀意识：normal/hard/nightmare 收割可杀目标，novice 选最差
+##   5) 击杀意识：normal/hard 收割可杀目标，novice 选最差
 ##   6) PlayerAI 托管路径对称（auto 透传 + 非 auto 策略叠加 focus/worst）
 ##   7) 声明式场景 ai_pref.difficulty 注入（runner 进程内 + CLI 子进程 + loader 校验）
-##   8) 确定性：nightmare 同 seed 双跑事件流一致
+##   8) 确定性：hard 同 seed 双跑事件流一致
 ##   10) 类型安全：loader difficulty 非字符串报错；Settings._clamp_difficulty 任意类型宽容
 ##   11) 优先目标语义：显式 priorityTargetId 在任何难度（含 novice worst）下都胜出
 ##   12) focus 集火统一：伤害型技能/物品评分与普攻同款残血加分
@@ -176,14 +176,14 @@ func _test_area_shapes() -> void:
 func _test_profile_metadata() -> void:
 	print("[1] profile 元数据")
 	_expect(AIDifficulty.validate(&"novice") and AIDifficulty.validate(&"normal")
-		and AIDifficulty.validate(&"hard") and AIDifficulty.validate(&"nightmare"),
-		"validate 四档全真")
+		and AIDifficulty.validate(&"hard") and not AIDifficulty.validate(&"nightmare"),
+		"validate 三档全真")
 	_expect(not AIDifficulty.validate("insane") and not AIDifficulty.validate("hard ")
 		and not AIDifficulty.validate(""), "validate 非法名全假")
 	_expect(AIDifficulty.DEFAULT == &"normal", "DEFAULT=normal")
 	_expect(AIDifficulty.normalize("insane") == &"normal"
 		and AIDifficulty.normalize(&"hard") == &"hard", "normalize 非法回 normal")
-	_expect(AIDifficulty.OPTIONS.size() == 4, "OPTIONS 4 项")
+	_expect(AIDifficulty.OPTIONS.size() == 3 and AIDifficulty.normalize("nightmare") == &"hard", "三档，旧噩梦归困难")
 
 	var n: Dictionary = AIDifficulty.profile(&"normal")
 	_expect(int(n[&"kill_bonus"]) == 5000 and int(n[&"skill_kill_bonus"]) == 4000
@@ -195,9 +195,7 @@ func _test_profile_metadata() -> void:
 		and nov[&"selection"] == &"worst" and bool(nov[&"pursue"]) == false,
 		"novice 档：无击杀意识/无视反击/选最差/不追击")
 	var hard: Dictionary = AIDifficulty.profile(&"hard")
-	var nm: Dictionary = AIDifficulty.profile(&"nightmare")
-	_expect(float(hard[&"focus_wounded"]) == 3.0 and float(nm[&"focus_wounded"]) == 8.0
-		and int(nm[&"kill_bonus"]) == 20000, "hard/nightmare 集火与击杀权重递增")
+	_expect(float(hard[&"focus_wounded"]) == 3.0 and int(hard[&"kill_bonus"]) == 12000, "hard 集火与击杀权重")
 
 	# focus_bonus 边界：满血/死亡/权重 0 恒 0
 	var prof_w: Dictionary = {&"focus_wounded": 3.0}
@@ -259,8 +257,6 @@ func _test_focus_wounded() -> void:
 		"novice：worst → 低分 knight")
 	_expect(_target_id(EnemyAI.decide(archer, grid, players, &"hard")) == &"u_p_knight",
 		"hard：3.0×28=84 集火残血 knight")
-	_expect(_target_id(EnemyAI.decide(archer, grid, players, &"nightmare")) == &"u_p_knight",
-		"nightmare：8.0×28=224 集火残血 knight")
 
 	# 局面 1b：knight 回满血 → focus 恒 0 → hard 回到 mage（证明 focus 仅残血生效）
 	var units_b := _duel_setup()
@@ -323,8 +319,6 @@ func _test_kill_preference() -> void:
 		"normal：击杀 5000 加分 → 收割残血 mage")
 	_expect(_target_id(EnemyAI.decide(king, grid, ps, &"hard")) == &"u_p_frag",
 		"hard：击杀 12000 → 收割")
-	_expect(_target_id(EnemyAI.decide(king, grid, ps, &"nightmare")) == &"u_p_frag",
-		"nightmare：击杀 20000 → 收割")
 	_expect(_target_id(EnemyAI.decide(king, grid, ps, &"novice")) == &"u_p_wall",
 		"novice：kill_bonus=0 → worst 选打不动的 knight")
 
@@ -345,14 +339,14 @@ func _test_player_ai_hosting() -> void:
 	var grid := _mk_grid(units)
 
 	# auto 路径透传难度（等价 EnemyAI 同档）
-	_expect(_target_id(PlayerAI.decide(host, grid, foes, {&"difficulty": &"nightmare"})) == &"u_p_knight",
-		"auto+nightmare：透传 EnemyAI → 集火残血")
+	_expect(_target_id(PlayerAI.decide(host, grid, foes, {&"difficulty": &"hard"})) == &"u_p_knight",
+		"auto+hard：透传 EnemyAI → 集火残血")
 	_expect(_target_id(PlayerAI.decide(host, grid, foes, {&"difficulty": &"novice"})) == &"u_p_knight",
 		"auto+novice：worst → 低分目标")
 
-	# 非 auto 策略：weakest 本身偏残血，nightmare focus 叠加仍是残血
-	_expect(_target_id(PlayerAI.decide(host, grid, foes, {&"strategy": &"weakest", &"difficulty": &"nightmare"})) == &"u_p_knight",
-		"weakest+nightmare：focus 叠加 → 残血目标")
+	# 非 auto 策略：weakest 本身偏残血，hard focus 叠加仍是残血
+	_expect(_target_id(PlayerAI.decide(host, grid, foes, {&"strategy": &"weakest", &"difficulty": &"hard"})) == &"u_p_knight",
+		"weakest+hard：focus 叠加 → 残血目标")
 	# aggressive+novice：无击杀（均打不死）→ 都回 base 分，worst 选最低
 	_expect(_target_id(PlayerAI.decide(host, grid, foes, {&"strategy": &"aggressive", &"difficulty": &"novice"})) == &"u_p_knight",
 		"aggressive+novice：worst 选最低分目标")
@@ -365,11 +359,11 @@ func _test_player_ai_hosting() -> void:
 # 组 7：声明式场景 ai_pref.difficulty（runner 进程内 + loader 校验）
 # ============================================================
 
-func _nightmare_scenario() -> Dictionary:
+func _hard_scenario() -> Dictionary:
 	return {
 		"version": 1,
 		"id": "ai_diff_focus",
-		"description": "敌方噩梦难度集火残血：archer 普攻残血 knight 分数 = base+72（focus 3.0×24）压过 powerSurge(38) 与高伤 swordsman",
+		"description": "敌方困难难度集火残血：archer 普攻残血 knight 分数 = base+72（focus 3.0×24）压过 powerSurge(38) 与高伤 swordsman",
 		"inline": {
 			"rows": [".....", ".....", ".....", ".....", "....."],
 			"playerUnits": [
@@ -387,7 +381,7 @@ func _nightmare_scenario() -> Dictionary:
 		"overrides": { "u_p_0": { "hp": 10 } },
 		"factions": {
 			"player": { "mode": "script", "script": [], "script_exhausted": "wait" },
-			"enemy": { "mode": "ai", "ai_pref": { "difficulty": "nightmare" } }
+			"enemy": { "mode": "ai", "ai_pref": { "difficulty": "hard" } }
 		},
 		"assertions": [
 			{ "type": "battle_over", "op": "==", "value": true }
@@ -398,21 +392,21 @@ func _nightmare_scenario() -> Dictionary:
 func _test_scenario_runner() -> void:
 	print("[7] 声明式场景难度注入")
 	# loader 校验：非法难度严格报错
-	var bad: Dictionary = _nightmare_scenario()
+	var bad: Dictionary = _hard_scenario()
 	(bad["factions"]["enemy"]["ai_pref"])["difficulty"] = "insane"
 	var r_bad: Dictionary = ScenarioLoader.load_from_dict(bad)
 	_expect(not bool(r_bad.get("ok", false))
 		and String(r_bad.get("error", "")).contains("difficulty"),
 		"loader：非法 difficulty 报错（CLI 侧严格）")
 	# loader 校验：ai_pref 未知键拒绝
-	var bad2: Dictionary = _nightmare_scenario()
+	var bad2: Dictionary = _hard_scenario()
 	bad2["factions"]["enemy"]["ai_pref"]["foo"] = 1
 	var r_bad2: Dictionary = ScenarioLoader.load_from_dict(bad2)
 	_expect(not bool(r_bad2.get("ok", false)), "loader：ai_pref 未知字段报错")
 
-	# runner：nightmare 敌方首个攻击事件目标 = 残血 knight（u_p_0）
-	var loaded: Dictionary = ScenarioLoader.load_from_dict(_nightmare_scenario())
-	_expect(bool(loaded.get("ok", false)), "nightmare 场景加载成功")
+	# runner：hard 敌方首个攻击事件目标 = 残血 knight（u_p_0）
+	var loaded: Dictionary = ScenarioLoader.load_from_dict(_hard_scenario())
+	_expect(bool(loaded.get("ok", false)), "hard 场景加载成功")
 	if not bool(loaded.get("ok", false)):
 		return
 	var run: Dictionary = Runner.run(loaded["scenario"])
@@ -425,7 +419,7 @@ func _test_scenario_runner() -> void:
 			first_target = String(e.get("target", e.get("hits", [{}])[0].get("unit", "") if e.get("type", "") == "skill" else ""))
 			break
 	_expect(first_target == "u_p_0",
-		"nightmare 敌方首个攻击目标=残血 knight（事件类型 %s，目标 %s）" % [acted_type, first_target])
+		"hard 敌方首个攻击目标=残血 knight（事件类型 %s，目标 %s）" % [acted_type, first_target])
 
 
 # ============================================================
@@ -441,7 +435,7 @@ func _test_cli_subprocess() -> void:
 		"--scenario", "res://tests/fixtures/battle_scenarios/ai_difficulty_focus.json", "--seed", "5"]
 	var out: Array = []
 	var code := OS.execute(exe, args, out)
-	_expect(code == 0, "CLI 跑 nightmare fixture exit 0（得到 %d）" % code)
+	_expect(code == 0, "CLI 跑 hard fixture exit 0（得到 %d）" % code)
 
 
 # ============================================================
@@ -451,11 +445,11 @@ func _test_cli_subprocess() -> void:
 func _test_determinism() -> void:
 	print("[9] 确定性")
 	# 注意：UnitData 是引用共享——run 会 mutate hp/hasActed，双跑必须各自重新 load 重建
-	var a: Dictionary = Runner.run(ScenarioLoader.load_from_dict(_nightmare_scenario())["scenario"])
-	var b: Dictionary = Runner.run(ScenarioLoader.load_from_dict(_nightmare_scenario())["scenario"])
+	var a: Dictionary = Runner.run(ScenarioLoader.load_from_dict(_hard_scenario())["scenario"])
+	var b: Dictionary = Runner.run(ScenarioLoader.load_from_dict(_hard_scenario())["scenario"])
 	_expect(JSON.stringify(a["events"]) == JSON.stringify(b["events"]),
-		"nightmare 同 seed 双跑事件流一致")
-	var other: Dictionary = _nightmare_scenario()
+		"hard 同 seed 双跑事件流一致")
+	var other: Dictionary = _hard_scenario()
 	other["seed"] = 6
 	var run_c: Dictionary = Runner.run(ScenarioLoader.load_from_dict(other)["scenario"])
 	# 不同 seed：决策本身无 RNG（目标选择不变），事件流仍完整产出
@@ -471,7 +465,7 @@ func _test_type_safety() -> void:
 	print("[10] 类型安全")
 	# loader：difficulty 非字符串 → 明确报「必须是字符串」（不做 String() 转换）
 	for bad_val in [123, true, {}]:
-		var sc: Dictionary = _nightmare_scenario()
+		var sc: Dictionary = _hard_scenario()
 		sc["factions"]["enemy"]["ai_pref"]["difficulty"] = bad_val
 		var r: Dictionary = ScenarioLoader.load_from_dict(sc)
 		_expect(not bool(r.get("ok", false))

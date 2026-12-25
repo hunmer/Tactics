@@ -1,7 +1,7 @@
 {
 	"version": 1,
 	"id": "ai_difficulty_focus",
-	"description": "AI 难度档演示：敌方 archer 噩梦难度集火残血 knight（focus 8.0×24 缺失血），普通难度则会先打低防 swordsman。玩家空脚本站桩。",
+	"description": "AI 难度档演示：敌方 archer 困难难度集火残血 knight（focus 3.0×24 缺失血），正常难度则会先打低防 swordsman。玩家空脚本站桩。",
 	"inline": {
 		"rows": [
 			".....",
@@ -34,7 +34,7 @@
 		},
 		"enemy": {
 			"mode": "ai",
-			"ai_pref": { "difficulty": "nightmare" }
+			"ai_pref": { "difficulty": "hard" }
 		}
 	},
 	"assertions": [

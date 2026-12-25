@@ -223,21 +223,21 @@ func _test_campaign_to_battle(session: Node) -> void:
 	await process_frame
 	var regular := adventure_view.find_child("Difficulty_regular", true, false) as Button
 	var veteran := adventure_view.find_child("Difficulty_veteran", true, false) as Button
-	var legend := adventure_view.find_child("Difficulty_legend", true, false) as Button
+	var squire := adventure_view.find_child("Difficulty_squire", true, false) as Button
 	var customize := adventure_view.find_child("CustomDifficultyButton", true, false) as Button
 	var create := adventure_view.find_child("CreateAdventureButton", true, false) as Button
-	_expect(regular != null and veteran != null and legend != null and customize != null and create != null, "难度页应有原型五档、确认和自定义")
-	if regular == null or veteran == null or legend == null or customize == null or create == null:
+	_expect(regular != null and veteran != null and squire != null and customize != null and create != null, "难度页应有三档、确认和自定义")
+	if regular == null or veteran == null or squire == null or customize == null or create == null:
 		return
-	_expect(regular.button_pressed and not veteran.button_pressed and not legend.button_pressed, "默认推荐应为正规军")
+	_expect(regular.button_pressed and not veteran.button_pressed and not squire.button_pressed, "默认推荐应为正常")
 	var regular_entry: Dictionary = (adventure_view.get("_options") as Dictionary).get("regular", {})
-	_expect(int(regular_entry.get("rules", {}).get("permadeath", 9)) == 1, "正规军默认无永久阵亡（permadeath=1，章节结束归队）")
-	legend.mouse_entered.emit()
-	_expect(adventure_view.get("_preview_id") == "legend" and regular.button_pressed, "悬停预览不得修改档位选中态")
-	legend.mouse_exited.emit()
+	_expect(int(regular_entry.get("rules", {}).get("permadeath", 9)) == 1, "正常默认无永久阵亡（permadeath=1，章节结束归队）")
+	squire.mouse_entered.emit()
+	_expect(adventure_view.get("_preview_id") == "squire" and regular.button_pressed, "悬停预览不得修改档位选中态")
+	squire.mouse_exited.emit()
 	# 弹窗会归还焦点，按实际键盘操作切换档位。
 	veteran.grab_focus()
-	_expect(veteran.button_pressed and not regular.button_pressed, "显选老兵后选中态切换")
+	_expect(veteran.button_pressed and not regular.button_pressed, "显选困难后选中态切换")
 	customize.pressed.emit()
 	var editor := campaign.find_child("CampaignModal", true, false)
 	_expect(editor != null, "自定义规则应打开独立弹窗")
@@ -438,6 +438,11 @@ func _test_campaign_to_battle(session: Node) -> void:
 			_expect(changed.get("jobOutfit", false) and changed.classId == roster[0].classId, "职业皮不改变职业")
 			var updated = prep_view.find_child("Wardrobe", true, false)
 			_expect(changed.get("mountId") == "wyvern08" and updated.mounts.selected == updated.mounts.item_count - 1, "换装页应刷新坐骑")
+			# 飞龙限制可用武器，后续铁剑装备和商店用例恢复步行。
+			updated._select_mount(0)
+			prep_view.find_child("ApplyWardrobe", true, false).pressed.emit()
+			await process_frame
+			await process_frame
 			prep_view._select_tab("promotions")
 			await process_frame
 			var promote := prep_view.find_child("ConfirmPromotion", true, false) as Button
@@ -670,7 +675,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 
 	# ⑤ 战场全幅 HUD。
 	_expect(int(battle.get("_action_history").rewinds_remaining) == 3
-		and bool(battle.get("turn_director").tactical_enemy_positioning), "出征应启用自定义悔棋次数与老兵战术 AI")
+		and bool(battle.get("turn_director").tactical_enemy_positioning), "出征应启用自定义悔棋次数与困难战术 AI")
 	var ui: Node = battle.battle_ui
 	_expect(bool(ui.get("srpg_ui")) and ui.get("srpg_hud") != null and is_instance_valid(ui.get("srpg_hud")), "战场应挂新全幅 HUD")
 	_expect(not ui.is_intel_modal_open(), "情报弹窗默认隐藏")

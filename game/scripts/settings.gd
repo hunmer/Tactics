@@ -21,13 +21,12 @@ const KEY_IMMERSIVE_PRESENTATION := "immersive_presentation"
 const KEY_ANIM_SPEED := "battle_anim_speed"
 const KEY_SKIP_ENEMY_ANIM := "skip_enemy_anim"
 
-## 合法难度名单（与 scripts/systems/ai_difficulty.gd 的 VALID 保持一致）
-const AI_DIFFICULTY_VALID: Array = ["novice", "normal", "hard", "nightmare"]
+const Difficulty := preload("res://scripts/systems/ai_difficulty.gd")
 ## 战斗演出合法倍速
 const ANIM_SPEED_VALID: Array[int] = [1, 2, 4]
 
 
-## 敌方 AI 难度档（novice/normal/hard/nightmare，缺省 normal=历史行为）
+## 敌方 AI 难度档（novice/normal/hard，缺省 normal=历史行为）
 var enemy_ai_difficulty: String = "normal"
 ## 玩家托管 AI 难度档（同上）
 var host_ai_difficulty: String = "normal"
@@ -131,10 +130,7 @@ func save() -> void:
 ## 非法/缺失/非字符串难度回 "normal"（运行时宽容；声明式 CLI 侧由 loader 严格报错）。
 ## ConfigFile 可能存出任意类型（数字/bool/数组），先 typeof 防御再转字符串。
 func _clamp_difficulty(value) -> String:
-	if typeof(value) != TYPE_STRING and typeof(value) != TYPE_STRING_NAME:
-		return "normal"
-	var s := String(value)
-	return s if AI_DIFFICULTY_VALID.has(s) else "normal"
+	return str(Difficulty.normalize(value))
 
 
 ## 非法/缺失/非整数倍速回 1（只接受 1/2/4 整型）。
@@ -146,7 +142,7 @@ func _clamp_anim_speed(value: Variant) -> int:
 
 ## 设置 AI 难度档并持久化。kind: "enemy"/"host"；非法难度忽略（不改配置）。
 func set_ai_difficulty(kind: String, difficulty: String) -> void:
-	if not AI_DIFFICULTY_VALID.has(difficulty):
+	if not Difficulty.validate(difficulty):
 		return
 	match kind:
 		"enemy":

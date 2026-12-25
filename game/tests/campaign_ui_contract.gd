@@ -206,8 +206,8 @@ func _run() -> void:
 	(campaign.find_child("NewBtn", true, false) as Button).pressed.emit()
 	await process_frame
 	modal = campaign.find_child("CampaignModal", true, false)
-	# ⑤a 新建弹层难度组：四档齐全、默认 normal 选中、ButtonGroup 互斥切换。
-	var diff_ids := ["novice", "normal", "hard", "nightmare"]
+	# ⑤a 新建弹层难度组：三档齐全、默认 normal 选中、ButtonGroup 互斥切换。
+	var diff_ids := ["novice", "normal", "hard"]
 	for did in diff_ids:
 		check(
 			modal.find_child("Difficulty_%s" % did, true, false) != null,
@@ -244,9 +244,9 @@ func _run() -> void:
 	check(hub.visible, "06 加载 B 进入基地")
 	var gold_value: Label = campaign.find_child("GoldValue", true, false) as Label
 	check(gold_value.text == "220", "06 金币=220")
-	# B 为手造旧档（无 difficulty 键）→ 头部回退显示默认普通。
+	# B 为手造旧档（无 difficulty 键）→ 头部回退显示默认正常。
 	gold_label = campaign.find_child("GoldLabel", true, false) as Label
-	check(gold_label.text.contains("普通"), "06 旧档无难度键回退普通")
+	check(gold_label.text.contains("正常"), "06 旧档无难度键回退正常")
 	var progress_label: Label = campaign.find_child("ProgressLabel", true, false) as Label
 	check(progress_label.text == "已通关 2 / 6", "06 进度文本 2 / 6")
 	var progress_fill: Range = campaign.find_child("ProgressFill", true, false) as Range

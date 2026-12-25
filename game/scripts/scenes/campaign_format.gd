@@ -127,7 +127,7 @@ static func profile_name(profile: Dictionary) -> String:
 	return as_text(profile.get("name", profile.get("id", null)), "未命名存档")
 
 
-## 难度档 id → 中文标签（novice→新手 等）；未知/缺失 id 原样回显，
+## 难度档 id → 中文标签（novice→简易 等）；未知/缺失 id 原样回显，
 ## 供存档列表卡片与 hub 头部共用同一展示口径。
 static func difficulty_label(difficulty_id: Variant) -> String:
 	var as_id := str(difficulty_id)

@@ -359,7 +359,7 @@ func clear_last_result() -> void:
 # 档案管理
 # ============================================================
 
-## 创建新档案。接受五档冒险预设及覆盖项，同时兼容旧入口的四档 AI 难度。
+## 创建新档案。接受三档冒险预设及覆盖项，同时兼容旧入口的三档 AI 难度。
 ## 创建后即成为当前档案；难度持久化并在出征时注入战斗。
 func create_profile(profile_name: String, difficulty: Variant = AIDifficultyScript.DEFAULT, overrides: Dictionary = {}, first_flow := "") -> Dictionary:
 	var created := Profiles.create_profile(_ensure_store(), profile_name, difficulty, overrides, first_flow)

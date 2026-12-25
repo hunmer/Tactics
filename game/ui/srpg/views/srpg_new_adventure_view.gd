@@ -1,4 +1,4 @@
-## 原型难度选择：悬停预览、五档选中态、自定义覆盖和锁定确认。
+## 原型难度选择：悬停预览、三档选中态、自定义覆盖和锁定确认。
 extends SrpgView
 
 const Ui = preload("res://ui/srpg/srpg_ui.gd")

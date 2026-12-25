@@ -173,6 +173,8 @@ static func restore(record: Variant) -> Dictionary:
 	if not purchases.get("ok", false):
 		return {"ok": false, "newer": false, "error": "限购记录校验失败：%s" % str(purchases.error)}
 	var preset_id := str(data.get("difficulty_preset", ""))
+	if preset_id in ["hero", "legend"]:
+		preset_id = "veteran"
 	var overrides: Variant = data.get("difficulty_overrides", {})
 	if not _valid_preset(preset_id, overrides):
 		return {"ok": false, "error": "冒险难度规则非法"}

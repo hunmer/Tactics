@@ -30,7 +30,7 @@ static func focus_bonus(target: Dictionary, prof: Dictionary) -> float:
 	return float(missing) * w
 
 
-## 候选替换判定：best 档取更高分；worst 档（新手）取更低分。
+## 候选替换判定：best 档取更高分；worst 档（简易）取更低分。
 static func better(candidate: float, current: float, prof: Dictionary) -> bool:
 	if prof[&"selection"] == &"worst":
 		return candidate < current

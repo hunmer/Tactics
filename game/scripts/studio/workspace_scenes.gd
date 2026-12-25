@@ -1,5 +1,5 @@
 ## workspace_scenes.gd — 按地图文档 id 从 game-archive 工作区读取场景地图。
-## 只供 studio 场景测试跨图切换使用：预览快照只含当前地图，走进出入口时再读目标图的
+## 供无头平衡测试和 studio 场景测试跨图切换使用：预览快照只含当前地图，走进出入口时再读目标图的
 ## 已保存版本。冒险模式一律走已安装战役（CampaignSession.load_scene_map），不经过这里。
 extends RefCounted
 
@@ -16,6 +16,15 @@ static func has(map_id: String, maps_root := "") -> bool:
 
 ## → 与 BattlefieldLoader 相同的 { ok, chapter } 或 { ok:false, error }。
 static func load_scene(map_id: String, maps_root := "") -> Dictionary:
+	return _load_map(map_id, maps_root, true)
+
+
+## 无头平衡测试保留原始阵容与胜负条件。
+static func load_battle(map_id: String, maps_root := "") -> Dictionary:
+	return _load_map(map_id, maps_root, false)
+
+
+static func _load_map(map_id: String, maps_root: String, as_scene: bool) -> Dictionary:
 	var directory: String = _maps(maps_root).get(map_id, "")
 	if directory.is_empty():
 		return {"ok": false, "error": "工作区没有地图 %s" % map_id}
@@ -25,6 +34,8 @@ static func load_scene(map_id: String, maps_root := "") -> Dictionary:
 		return {"ok": false, "error": "地图文件损坏：%s" % map_id}
 	var document: Dictionary = info.document
 	document.merge(blocks, true)
+	if not as_scene:
+		return BattlefieldLoaderScript.load_battlefield_inline(document)
 	if document.get("mapType") != "scene":
 		# 战斗地图当场景走时不带敌人；只保留已有居民。
 		document["mapType"] = "scene"

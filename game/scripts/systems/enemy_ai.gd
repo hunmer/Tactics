@@ -17,7 +17,7 @@
 ##
 ## 难度：decide 第 4 参 difficulty（缺省 normal）。评分公式按 AIDifficulty.profile
 ## 参数化：normal 与历史行为逐值等价；novice 无击杀意识/无视反击/选最差候选/不追击；
-## hard/nightmare 击杀与反击权重更高并集火残血。
+## hard 击杀与反击权重更高并集火残血。
 
 class_name EnemyAI
 extends RefCounted
@@ -214,7 +214,7 @@ static func _score_skill(caster: Dictionary, sk: Dictionary, targets: Array, pro
 				score += preview_dmg * 2.0
 				if preview_dmg >= int(t[&"hp"]):
 					score += skill_kill   # 能击杀
-				# 伤害技能与普攻同款残血集火（hard/nightmare）
+				# 伤害技能与普攻同款残血集火（hard）
 				score += AIDifficultyScoring.focus_bonus(t, prof)
 				# 已击杀的目标不再挂状态；存活时按命中率加权条件状态的实际收益。
 				if preview_dmg < int(t[&"hp"]) and not condition.is_empty():
@@ -332,7 +332,7 @@ static func _score_item(_user: Dictionary, idef: Dictionary, targets: Array, pro
 				score += int(idef[&"power"]) * 2.0
 				if int(idef[&"power"]) >= int(t[&"hp"]):
 					score += item_kill
-				# 投掷伤害物品与普攻同款残血集火（hard/nightmare）
+				# 投掷伤害物品与普攻同款残血集火（hard）
 				score += AIDifficultyScoring.focus_bonus(t, prof)
 		&"heal_hp":
 			for t in targets:

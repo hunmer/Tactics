@@ -2144,10 +2144,10 @@ func _test_prototype_difficulty_rules() -> void:
 		})["chapter"]
 	var base_level := int(original.enemyUnits[0].level)
 	var base_wave := int(original.reinforcements[0].turn)
-	var counts := [-1, 3, 1, 1, 0]
-	var deltas := [-3, 0, 2, 4, 6]
+	var counts := [-1, 3, 1]
+	var deltas := [-3, 0, 2]
 	var entries: Array = DifficultyScript.catalog()["presets"]
-	_expect(entries.size() == 5, "原型难度必须有五档")
+	_expect(entries.map(func(e): return e.name) == ["简易", "正常", "困难"], "冒险难度三档")
 	for i in entries.size():
 		var entry: Dictionary = entries[i]
 		var chapter := original.duplicate(true)
@@ -2156,14 +2156,7 @@ func _test_prototype_difficulty_rules() -> void:
 		_expect(int(chapter.undo_limit) == counts[i], "%s 悔棋限制错误" % entry.id)
 		var reinforcement_level := int(original.reinforcements[0].units[0].level)
 		_expect(int(chapter.reinforcements[0].units[0].level) == maxi(1, reinforcement_level + deltas[i]), "%s 增援等级偏移错误" % entry.id)
-		if str(entry.id) == "hero":
-			_expect(int(chapter.reinforcements[0].turn) == maxi(1, base_wave - 1), "英雄增援应提前")
-			var turn := TurnScript.new(chapter.playerUnits + chapter.enemyUnits)
-			turn.victory = chapter.victory
-			var deadline := int(turn.victory.get("turn_limit", 0))
-			_expect(deadline > 0 and turn.check_victory(chapter.enemyUnits, {"end_of_round": true, "turns_survived": deadline}) == &"lose",
-				"英雄在到期未达目标时应判负")
-			turn.free()
+		_expect(int(chapter.reinforcements[0].turn) == base_wave, "增援按原定回合抵达")
 	_test_prototype_difficulty_persistence()
 	var history := HistoryScript.new()
 	history.rewinds_remaining = 1
@@ -2179,19 +2172,26 @@ func _test_prototype_difficulty_persistence() -> void:
 	var easy := session.create_profile("见习", "squire")
 	_expect(easy.ok, "见习档可创建")
 	var easy_supplies := (session.get_profile()["inventory"] as Array).size()
-	var custom := session.create_profile("自定义传奇", "legend", {"enemyLevel": 1, "undo": 1})
-	_expect(custom.ok, "传奇可创建自定义档")
+	var custom := session.create_profile("自定义困难", "veteran", {"enemyLevel": 1, "undo": 1})
+	_expect(custom.ok, "困难可创建自定义档")
 	if not custom.ok:
 		return
-	_expect(easy_supplies > (session.get_profile()["inventory"] as Array).size(), "见习补给应多于传奇")
+	_expect(easy_supplies > (session.get_profile()["inventory"] as Array).size(), "见习补给应多于困难")
+	for old_id in ["hero", "legend"]:
+		var record: Dictionary = CodecScript.capture(session._state).record
+		record.difficulty_preset = old_id
+		record.difficulty = "nightmare"
+		var restored := CodecScript.restore(record)
+		_expect(restored.ok and restored.state.difficulty_preset == "veteran" and restored.state.difficulty == "hard"
+			and restored.state.difficulty_overrides == {"enemyLevel": 1, "undo": 1}, "旧档迁移 %s" % old_id)
 	var prepared := session.prepare_battle(L0)
 	_expect(prepared.ok and int(prepared.get("chapter", {}).get("undo_limit", -1)) == 3, "自定义悔棋应写入真实出征")
 	if not prepared.ok:
 		return
 	var raw := BattlefieldLoaderScript.load_battlefield(str(CampaignConfigScript.get_level(L0).source))
-	_expect(int(prepared.chapter.enemyUnits[0].level) == int(raw.chapter.enemyUnits[0].level), "敌军成长覆盖应取代传奇 +6")
+	_expect(int(prepared.chapter.enemyUnits[0].level) == int(raw.chapter.enemyUnits[0].level), "敌军成长覆盖应取代困难 +2")
 	var during := _mk_session()
-	_expect(during.load_profile(str(custom.profile_id)).ok and during.get_profile().get("difficulty_preset") == "legend",
+	_expect(during.load_profile(str(custom.profile_id)).ok and during.get_profile().get("difficulty_preset") == "veteran",
 		"出征安全快照应保留档位")
 	var dead_id := str(prepared.chapter.playerUnits[0].id)
 	prepared.chapter.playerUnits[0]["isDead"] = true
@@ -2200,7 +2200,7 @@ func _test_prototype_difficulty_persistence() -> void:
 	_expect(result.ok, "有阵亡单位时仍应结算胜利")
 	_expect(session.load_profile(str(custom.profile_id)).ok, "胜利后档案应可重新加载")
 	var profile := session.get_profile()
-	_expect(profile.get("difficulty_preset") == "legend" and profile.get("difficulty_overrides") == {"enemyLevel": 1, "undo": 1},
+	_expect(profile.get("difficulty_preset") == "veteran" and profile.get("difficulty_overrides") == {"enemyLevel": 1, "undo": 1},
 		"结算后重新读档应保留自定义规则")
 	var roster: Array = profile.get("roster", [])
 	_expect(roster.size() == (prepared.chapter.playerUnits as Array).size() - 1
