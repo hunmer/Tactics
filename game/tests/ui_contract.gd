@@ -308,8 +308,27 @@ func _check_game_ui_gallery() -> void:
 			_expect(ResourceLoader.exists(file) or StatusIcons.Resolver.exists(file), "画廊素材存在 " + file)
 	var buttons := tabs.get_node("按钮").find_children("*", "Button", true, false)
 	_expect(not buttons.is_empty(), "画廊包含示例按钮")
+	var sfx := root.get_node("Sfx")
+	var sample_button: PixelButton = buttons[0]
+	_expect(not sample_button.hover_sfx_enabled and not sample_button.click_sfx_enabled, "画廊不重复播放组件音效")
+	sfx._last_play_at.clear()
+	var cursor: int = sfx._pool_cursor
+	sample_button.mouse_entered.emit()
+	_expect(sfx._last_play_at.has(&"ui_focus"), "画廊悬停音")
+	sample_button.button_down.emit()
+	_expect(sfx._last_play_at.has(&"ui_press"), "画廊按下音")
+	sample_button.button_up.emit()
+	sample_button.pressed.emit()
+	_expect(sfx._last_play_at.has(&"ui_confirm") and sfx._pool_cursor == (cursor + 3) % sfx.POOL_SIZE,
+		"画廊有效松开确认，三个阶段各播放一次")
 	for disabled in [true, false]:
 		toggle.button_pressed = disabled
+		if disabled:
+			sfx._last_play_at.clear()
+			sample_button.mouse_entered.emit()
+			sample_button.button_down.emit()
+			sample_button.pressed.emit()
+			_expect(sfx._last_play_at.is_empty(), "禁用按钮静音")
 		for button: Button in buttons:
 			_expect(button.disabled == disabled, "画廊按钮禁用状态同步")
 	for index in range(tabs.get_tab_count()):
@@ -347,10 +366,10 @@ func _check_game_ui_gallery() -> void:
 	var skill: SrpgActionSlot = slots.get_child(0).preview
 	var item: SrpgActionSlot = slots.get_child(4).preview
 	_expect(not skill.disabled and not item.disabled, "技能和物品默认可用")
-	skill.click_sfx_enabled = false
-	item.click_sfx_enabled = false
+	cursor = sfx._pool_cursor
 	skill.pressed.emit()
 	item.pressed.emit()
+	_expect(sfx._pool_cursor == (cursor + 2) % sfx.POOL_SIZE, "冷却和耗尽前各播放一次确认音")
 	_expect(skill.disabled and item.disabled and item.get_node("Reason").text == "耗尽", "点击触发冷却和耗尽")
 	var preset := gallery.get_node("%BattleStateChoice") as OptionButton
 	var rows := tabs.get_node("资源与状态/Samples")

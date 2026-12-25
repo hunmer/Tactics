@@ -145,18 +145,26 @@ func _ready() -> void:
 	for choice: OptionButton in $Body/Parameters.get_children():
 		choice.item_selected.connect(_apply_variants)
 	%Reset.pressed.connect(_reset_variants)
+	# 统一走 Sfx 的系统音量，避免 PixelButton 同时在 Master 重播。
+	for button: BaseButton in find_children("*", "BaseButton", true, false):
+		button.add_to_group(&"ui_press_feedback")
+		if button is PixelButton:
+			button.hover_sfx_enabled = false
+			button.click_sfx_enabled = false
 
 
 func _build_battle_samples() -> void:
 	for spec in [["火球术", &"11", 6, 0], ["重击", &"37", 4, 1], ["治疗术", &"32", 5, 0]]:
 		var image := SkillIcons.get_texture(spec[1])
 		var slot := Ui.skill_slot(image, spec[2], spec[3])
+		# 入树挂接确认音后再连接业务回调，避免先进入冷却而吞掉确认音。
+		_sample("技能与物品", "技能 · " + spec[0], "square_frame_04.png", slot, 216, 148)
 		slot.pressed.connect(slot.set_skill.bind(image, spec[2], 1))
 		_battle_presets.append(func(i: int): slot.set_skill(image, spec[2], [spec[3], 0, 2][i]))
-		_sample("技能与物品", "技能 · " + spec[0], "square_frame_04.png", slot, 216, 148)
 	for spec in [["生命药剂", &"01", 3, 3], ["法力药剂", &"02", 2, 1], ["解毒药", &"03", 2, 0]]:
 		var image := ItemIcons.get_texture(spec[1])
 		var slot := Ui.item_slot(image, spec[3])
+		_sample("技能与物品", "物品 · " + spec[0], "square_frame_04.png", slot, 216, 148)
 		var stock := {"count": spec[3]}
 		slot.pressed.connect(func():
 			stock.count = maxi(0, stock.count - 1)
@@ -166,7 +174,6 @@ func _build_battle_samples() -> void:
 			stock.count = [spec[3], spec[2], 0][i]
 			slot.set_item(image, stock.count)
 		)
-		_sample("技能与物品", "物品 · " + spec[0], "square_frame_04.png", slot, 216, 148)
 	for spec in [["生命", "icon_heart.png", Tokens.SRPG_HP_BAR, 100, [72, 100, 12]],
 			["魔力", "icon_crystal.png", Tokens.SRPG_MP_BAR, 40, [16, 40, 0]],
 			["经验", "icon_crown.png", Tokens.SRPG_EXP_BAR, 100, [48, 0, 96]]]:

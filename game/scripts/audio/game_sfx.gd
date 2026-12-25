@@ -11,10 +11,13 @@ const SFX_ROOT := "res://assets/audio/sfx"
 const POOL_SIZE := 10
 const UI_ATTACH_META := &"_sfx_ui_attached"
 
-## cue -> [相对路径, 音量dB, 音高随机半音]
+## cue -> [相对路径, 音量dB, 音高随机半音, 可选起播秒数, 可选基础音高]
 const CUES := {
 	&"ui_confirm": ["ui/sfx_ui_confirm.mp3", -8.0, 0.4],
 	&"ui_hover": ["ui/sfx_ui_cursor.mp3", -17.0, 0.3],
+	# 跳过光标素材约 0.18 秒的前导静音，低音表示按下。
+	&"ui_focus": ["ui/sfx_ui_cursor.mp3", 2.0, 0.3, 0.17, 1.1],
+	&"ui_press": ["ui/sfx_ui_cursor.mp3", 5.0, 0.3, 0.17, 0.72],
 	&"ui_cancel": ["ui/sfx_ui_cancel.mp3", -10.0, 0.3],
 	&"ui_select": ["ui/sfx_ui_select.mp3", -12.0, 0.3],
 	&"ui_error": ["ui/sfx_ui_error.mp3", -8.0, 0.0],
@@ -102,8 +105,9 @@ func play(cue: StringName, throttle_seconds: float = 0.0) -> bool:
 	player.bus = &"System" if String(cue).begins_with("ui_") or cue == &"save" else &"Effects"
 	player.stream = stream
 	player.volume_db = float(entry[1])
-	player.pitch_scale = 1.0 + randf_range(-float(entry[2]), float(entry[2])) / 12.0
-	player.play()
+	var pitch := float(entry[4]) if entry.size() > 4 else 1.0
+	player.pitch_scale = pitch * (1.0 + randf_range(-float(entry[2]), float(entry[2])) / 12.0)
+	player.play(float(entry[3]) if entry.size() > 3 else 0.0)
 	return true
 
 
@@ -185,7 +189,10 @@ func _on_node_added(node: Node) -> void:
 			play(&"ui_confirm"))
 	button.mouse_entered.connect(func() -> void:
 		if not button.disabled and button.is_visible_in_tree():
-			play(&"ui_hover", 0.05))
+			play(&"ui_focus" if button.is_in_group(&"ui_press_feedback") else &"ui_hover", 0.05))
+	button.button_down.connect(func() -> void:
+		if button.is_in_group(&"ui_press_feedback") and not button.disabled and button.is_visible_in_tree():
+			play(&"ui_press"))
 	if button is OptionButton:
 		(button as OptionButton).item_selected.connect(func(_index: int) -> void:
 			play(&"ui_select"))
