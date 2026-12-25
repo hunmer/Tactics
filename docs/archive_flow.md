@@ -13,18 +13,19 @@
 
 ## 1. 先找对数据目录
 
-以下用 `D` 表示服务端 `projects.json` 所在目录，`P` 表示项目 ID，`V` 表示数字版本。Godot 的 `res://` 对应仓库 `game/`，`user://` 是客户端用户数据目录。
+以下用 `D` 表示服务端 `projects.json` 所在目录，`R` 表示发布库，`P` 表示项目 ID，`V` 表示数字版本。Godot 的 `res://` 对应仓库 `game/`，`user://` 是客户端用户数据目录。
 
 - 当前工作区的 `game-archive/.env` 设有 `STUDIO_DATABASE=game_data/projects.json`，因此通常 **D = `game-archive/game_data/`**。相对路径从 `game-archive/` 算起。未配置时走系统用户数据目录，首次初始化可从 `server_data/` 复制。项目所有者可用 `GET /api/v1/projects/P/storage` 查看实际路径。
-- Godot 工作室页可填数据根的绝对路径，选包含 `projects.json` 的目录。启动时会读取已保存的本地路径。自动选择时优先看 `STUDIO_SYNC_ROOT`，再找同仓库有 `releases/server.json` 的 `game_data/`，最后用系统用户数据目录。HTTP 地址默认 `http://127.0.0.1:4318`。
+- [服务器](../game-archive/server/index.mjs) 的发布库由 `STUDIO_RELEASES_ROOT` 指定，留空时使用用户主目录下的 `.tactics/studio/releases/`。[Godot 路径解析](../game/scripts/studio/archive_paths.gd) 对同仓库数据根使用该配置，对独立数据包读取 `D/releases/`。双进程重启契约将服务器发布库显式指向临时数据包的 `releases/`。
+- Godot 工作室页可填数据根的绝对路径，选包含 `projects.json` 的目录。启动时会读取已保存的本地路径。自动选择时优先看 `STUDIO_SYNC_ROOT`，再检查同仓库配置的数据根是否有 `projects.json`，最后用系统用户数据目录。HTTP 地址默认 `http://127.0.0.1:4318`。
 
 | 要查什么 | 默认磁盘位置 |
 | --- | --- |
-| 项目列表、服务器身份 | `D/projects.json`、`D/releases/server.json` |
+| 项目列表、服务器身份 | `D/projects.json`、`R/server.json` |
 | 地图与关卡草稿 | `D/projects/P/maps/`、`D/projects/P/levels/` |
-| 版本记录、推荐指针 | `D/releases/P/catalog.json` 中的 `releases`、`recommendedVersion` |
-| 固定发布版清单与文件字节 | `D/releases/P/releases/V/manifest.json` → `D/releases/blobs/<sha256>` |
-| 本地实时清单与文件字节 | `D/releases/P/live/manifest.json` → `D/releases/P/live/blobs/<sha256>` |
+| 版本记录、推荐指针 | `R/P/catalog.json` 中的 `releases`、`recommendedVersion` |
+| 固定发布版清单与文件字节 | `R/P/releases/V/manifest.json` → `R/blobs/<sha256>` |
+| 本地实时清单与文件字节 | `R/P/live/manifest.json` → `R/P/live/blobs/<sha256>` |
 
 **清单中的 `path` 是包内逻辑路径。** 例如要看第一关，在对应清单的 `files` 中找 `campaign/levels/1.json`，取其 `sha256`，打开上表对应的无扩展名文件。修改应从草稿或源素材入手，直接改 blob 会破坏哈希校验。
 
@@ -47,11 +48,11 @@
 
 安装器校验清单、文件大小、哈希和战役入口，写入 `user://studio_projects/<服务器>/<项目>/versions/<版本>/`，成功后更新项目下的 `installed.json` 和激活版本。工作室刷新安装列表或恢复已安装项目时，校验最高数字版本，再删除同服务器同项目的旧战役版本目录和登记。地址与启动偏好在 `user://studio_projects.cfg`。
 
-三条路径最终进入 `CampaignSession.open_studio_campaign()`。它用 `GameContentContext` 应用规则快照，向 `CampaignConfig` 注册关卡加载函数。选关时按 `levels[].source` 调用本地 `load_level()` 或安装版 `load_campaign_level()`，由 `BattlefieldLoader` 解析成战场数据 `chapter`。
+三条路径最终进入 `CampaignSession.open_studio_campaign()`。[战役项目](../game/scripts/campaign/campaign_project.gd) 将服务器、项目、版本与安装来源、关卡加载器绑定。`activate()` 通过 `GameContentContext` 应用规则快照，再向 `CampaignConfig` 注册关卡加载器。激活成功后会话才切换存档目录。选关时按 `levels[].source` 调用本地 `load_level()` 或安装版 `load_campaign_level()`，由 `BattlefieldLoader` 解析成战场数据 `chapter`。
 
-**玩家进度**默认保存在 `user://campaign_saves/studio/<scope>/`。`scope` 是 `JSON.stringify([server_id, project_id])` 的 SHA-256。同项目的 `live` 和数字版本共用进度。旧版目录由 `_migrate_saves()` 迁入，保留原目录的 `.migrated` 备份。剧情已读标记另存同目录的 `<stem>.story.json`。
+**玩家进度**默认保存在 `user://campaign_saves/studio/<scope>/`。`scope` 是 `JSON.stringify([server_id, project_id])` 的 SHA-256。项目列表、标题页和存档目录共用 `project_key()`。同项目的 `live` 和数字版本共用进度，规则缓存另含版本号。旧版目录由 `_migrate_saves()` 迁入，保留原目录的 `.migrated` 备份。剧情已读标记另存同目录的 `<stem>.story.json`。
 
-**开场剧情**由 `campaignOpening()` 从画布取第一个含视频或对话的分组，将流程和所需对话写入 `campaign.json` 的 `opening`，视频按哈希放在 `campaign/videos/`。实时同步在保存剧情后重建，固定版本需要重新发布。未配置地图的分组播完后沿 `transitions` 进入下一章，多条出线时由玩家选择。遇到地图分组时，播完该组后按地图 ID 匹配已发布场景或战斗关卡。旧存档仅看完序章时可从下一章继续。编辑器运行旧包时，若缺少开场或后续分组，仅从相同服务器和项目的实时清单补读，不替换关卡或规则。导出包不读取本地草稿。
+**开场剧情**由 `campaignOpening()` 从画布取第一个含视频或对话的分组，将流程和所需对话写入 `campaign.json` 的 `opening`，视频按哈希放在 `campaign/videos/`。实时同步在保存剧情后重建，固定版本需要重新发布。未配置地图的分组播完后沿 `transitions` 进入下一章，多条出线时由玩家选择。遇到地图分组时，播完该组后按地图 ID 匹配已发布场景或战斗关卡。旧存档仅看完序章时可从下一章继续。本地旧包缺少整个开场时可补读同项目的实时开场。已有开场但缺少后续分组时，只接受同一发布版本的补充内容，并核对已有分组、章节、媒体与地图引用。导出包不读取本地草稿。
 
 ## 4. 资源如何变成画面
 

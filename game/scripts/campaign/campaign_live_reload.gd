@@ -1,7 +1,7 @@
 ## campaign_live_reload.gd — 在出征前快照的副本上部署候选，保存成功后才交接战役会话。
 extends RefCounted
 
-const CampaignConfigScript := preload("res://scripts/campaign/campaign_config.gd")
+const CampaignProject := preload("res://scripts/campaign/campaign_project.gd")
 const Profiles := preload("res://scripts/campaign/campaign_profiles.gd")
 const Roster := preload("res://scripts/campaign/campaign_roster.gd")
 const CampaignDifficultyScript := preload("res://scripts/campaign/campaign_difficulty.gd")
@@ -13,20 +13,6 @@ var _session: Node
 
 func _init(session: Node) -> void:
 	_session = session
-
-
-## 首次安装、热更提交和回滚都必须同时切换规则快照、战役文档与关卡加载器。
-static func activate(installed: Dictionary, scope: String, loader: Callable) -> Dictionary:
-	var options := {"source_loader": loader, "manifest_levels": installed.get("manifest", {}).get("levels", [])}
-	if installed.has("deferred_sources"):
-		options["deferred_sources"] = installed.deferred_sources
-	var document: Dictionary = installed.campaign_document
-	if installed.has("story_source"):
-		document = document.duplicate()
-		document.opening = installed.story_source.campaign_document.opening
-	return GameContentContext.with_snapshot(installed.get("content_snapshot", {}), scope, func() -> Dictionary:
-		return CampaignConfigScript.set_context(document, scope, options)
-	, true)
 
 
 func _token_error(token: String) -> String:
@@ -50,8 +36,7 @@ func prepare(token: String, candidate: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "热更候选缺少有效的 live 清单装载结果"}
 	if String(installed.get("version", "")) != StudioLocalSyncScript.LIVE_VERSION:
 		return {"ok": false, "error": "热更候选不是 live 视图（%s）" % str(installed.get("version", ""))}
-	var identity := [str(installed.get("server_id", "")), str(installed.get("project_id", "")), str(installed.get("version", ""))]
-	if identity != _session._studio_identity:
+	if CampaignProject.identity_for(installed) != _session._project.identity:
 		return {"ok": false, "error": "热更候选与当前战役身份不一致"}
 	var level_id := str(_session._attempt.get("level_id", ""))
 	if String(installed.get("level_id", "")) != level_id:
@@ -112,9 +97,11 @@ func commit(token: String, prepared: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "热更事务与当前出征令牌不匹配"}
 	if String(installed.get("level_id", "")) != level_id:
 		return {"ok": false, "error": "热更事务关卡不一致"}
-	var scope: String = _session._studio_scope(_session._studio_identity)
-	var new_loader := _studio_loader_for(installed)
-	var switched := activate(installed, scope, new_loader)
+	# 准备后载荷仍可变。核对最终绑定，禁止同名关卡跨项目提交。
+	var candidate := CampaignProject.new(installed, _studio_loader_for(installed))
+	if candidate.identity != _session._project.identity:
+		return {"ok": false, "error": "热更事务与当前战役身份不一致"}
+	var switched := candidate.activate()
 	if not switched.ok:
 		return {"ok": false, "error": "新代战役校验失败，原局继续（可重试）：%s" % str(switched.get("error", ""))}
 	var next_attempt := {
@@ -130,15 +117,14 @@ func commit(token: String, prepared: Dictionary) -> Dictionary:
 	staged.inventory = transaction.inventory.duplicate(true)
 	var persisted := Profiles.persist_safe(_session._ensure_store(), staged, next_attempt)
 	if not persisted.ok:
-		var restored := activate(_session._studio_source, scope, _session._studio_level_loader)
+		var restored: Dictionary = _session._project.activate()
 		var note := ""
 		if not bool(restored.get("ok", false)):
 			note = "；旧代规则上下文恢复失败（%s），请返回选关重新载入档案" % str(restored.get("error", ""))
 		return {"ok": false, "error": "热更出征态写入失败，已回滚（原局继续，可重试）：%s%s" % [str(persisted.get("error", "")), note]}
 	_session._state = staged
 	_session._attempt = next_attempt
-	_session._studio_level_loader = new_loader
-	_session._studio_source = installed.duplicate()
+	_session._project = candidate
 	_session._emit_changed("live_reloaded")
 	return {"ok": true, "error": "", "token": new_token, "level_id": level_id}
 

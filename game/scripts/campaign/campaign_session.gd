@@ -38,6 +38,7 @@ const Supports := preload("res://scripts/campaign/support_graph.gd")
 const Sidequests := preload("res://scripts/campaign/town_sidequests.gd")
 const StoryProgressScript := preload("res://scripts/story/story_progress.gd")
 const StudioLocalSyncScript := preload("res://scripts/studio/studio_local_sync.gd")
+const CampaignProject := preload("res://scripts/campaign/campaign_project.gd")
 
 ## 存档根目录（测试可改；改动在下次访问 store 时生效）。
 var base_dir: String = DEFAULT_STORE_DIR
@@ -47,91 +48,31 @@ var _state: Dictionary = {}
 var _attempt: Dictionary = {}
 var _last_result: Dictionary = {}
 var _last_settled_token := ""
-var _studio_level_loader := Callable()
-var _studio_identity: Array = []
-## 当前 studio 绑定的 installed 原始信息（浅拷贝：root/manifest 引用等），
-## live 热更链路（watcher/diff/prepare）凭它复原装载来源。
-var _studio_source: Dictionary = {}
+var _project := CampaignProject.new()
 var _builtin_store_dir := ""
 var _live_reload := LiveReload.new(self)
 
 
-## 仅在旧包确实断线时补读。已发布的剧情、地图与存档身份不跟随工作室草稿变化。
-static func _story_supplement(installed: Dictionary) -> Dictionary:
-	if installed.version == StudioLocalSyncScript.LIVE_VERSION:
-		return {}
-	var packed: Dictionary = installed.campaign_document.get("opening", {})
-	var old := Route.groups_for(packed)
-	if not packed.is_empty() and Route.missing_groups(old).is_empty():
-		return {}
-	var path := str(installed.get("root", ""))
-	var local := StudioLocalSyncScript.new(path if not path.is_empty() else StudioLocalSyncScript.studio_root())
-	if packed.is_empty():
-		return local.live_opening_source(installed.server_id, installed.project_id)
-	var supplement := local.published_story_source(installed.server_id, installed.project_id, str(installed.version))
-	if supplement.is_empty():
-		return {}
-	var candidate: Dictionary = supplement.campaign_document.opening
-	var groups := Route.groups_for(candidate)
-	if candidate.get("flow") != packed.flow or not Route.missing_groups(groups).is_empty():
-		return {}
-	for id in old:
-		if groups.get(id) != old[id]:
-			return {}
-	for chapter in packed.get("chapters", []):
-		if not candidate.get("chapters", []).has(chapter):
-			return {}
-	for kind in ["videos", "backgrounds"]:
-		for id in packed.get(kind, {}):
-			if candidate.get(kind, {}).get(id) != packed[kind][id]:
-				return {}
-	var maps := {}
-	for entry: Dictionary in installed.manifest.get("levels", []):
-		maps[entry.get("mapId", "")] = true
-	for group: Dictionary in groups.values():
-		for node: Dictionary in group.get("nodes", []):
-			if node.get("kind") == "map" and not maps.has(node.get("refId")):
-				return {}
-	return supplement
-
-
 ## 先验证固定版本的关卡，再切换配置与档案根目录。
 func open_studio_campaign(installed: Dictionary, level_loader: Callable) -> Dictionary:
-	if not installed.get("ok", false) or installed.get("kind") != "campaign" or not level_loader.is_valid():
-		return {"ok": false, "error": "缺少已安装的战役版本。"}
-	var identity := [str(installed.get("server_id", "")), str(installed.get("project_id", "")), str(installed.get("version", ""))]
-	if identity.has("") or not installed.get("campaign_document") is Dictionary:
-		return {"ok": false, "error": "战役版本标识不完整。"}
-	var supplement := _story_supplement(installed)
-	if not supplement.is_empty():
-		installed = installed.duplicate()
-		installed["story_source"] = supplement
-	var scope := _studio_scope(identity)
-	var store_root := _builtin_store_dir if is_studio_campaign() else base_dir
-	var migration := _migrate_saves(store_root, identity)
-	if not migration.ok:
-		return migration
-	var result := LiveReload.activate(installed, scope, level_loader)
-	if not result.get("ok", false):
+	var candidate := CampaignProject.new(installed, level_loader)
+	var root := _builtin_store_dir if is_studio_campaign() else base_dir
+	var result := candidate.open(root)
+	if not result.ok:
 		return result
-	if not _studio_level_loader.is_valid():
-		_builtin_store_dir = base_dir
-	configure_store_dir(_studio_store_dir(_builtin_store_dir, _studio_scope(identity.slice(0, 2))))
-	_studio_level_loader = level_loader
-	_studio_identity = identity
-	_studio_source = installed.duplicate()
+	_builtin_store_dir = root
+	_project = candidate
+	configure_store_dir(CampaignProject.store_dir(root, candidate.identity))
 	return {"ok": true}
 
 
 ## 仅按需安装的远程战役由界面在切换关卡前补齐文件。
 func studio_download_source(story := false) -> Dictionary:
-	if story and _studio_source.has("story_source"):
-		return _studio_source.story_source
-	return _studio_source if _studio_source.has("deferred_sources") else {}
+	return _project.download_source(story)
 
 
 func studio_identity() -> Array:
-	return _studio_identity.duplicate()
+	return _project.identity.duplicate()
 
 
 ## 当前战斗的 live 出征来源（战场热更 P1-P3 链路的锚点）。
@@ -139,15 +80,7 @@ func studio_identity() -> Array:
 ## 返回 installed 绑定（root/server_id/project_id/version/manifest 引用等）
 ## 附加 level_id；watcher/diff/prepare_live_reload 均以它为输入。
 func studio_live_source() -> Dictionary:
-	if not _studio_level_loader.is_valid() or _attempt.is_empty() or _studio_source.is_empty():
-		return {}
-	if not bool(_studio_source.get("local", false)):
-		return {}
-	if String(_studio_source.get("version", "")) != StudioLocalSyncScript.LIVE_VERSION:
-		return {}
-	var out: Dictionary = _studio_source.duplicate()
-	out["level_id"] = str(_attempt.get("level_id", ""))
-	return out
+	return _project.live_source(_attempt)
 
 
 func open_installed_campaign(installer: StudioInstaller, installed: Dictionary) -> Dictionary:
@@ -175,78 +108,21 @@ func restore_installed_campaign(installer: StudioInstaller = null, preferred: Ar
 
 
 func clean_installed_versions(installer: StudioInstaller, server: String, project: String) -> Dictionary:
-	var versions := installer.installed_versions(server, project)
-	versions.sort_custom(func(a: String, b: String) -> bool: return a.to_int() > b.to_int())
-	for version: String in versions:
-		var result := _migrate_saves(_builtin_store_dir if is_studio_campaign() else base_dir, [server, project, version])
-		if not result.ok:
-			return result
-	return installer.retain_latest(server, project)
-
-
-## 版本只隔离内容缓存。旧目录按新版优先迁入，保留备份和剧情标记，避免删档后再次导入。
-static func _migrate_saves(root: String, identity: Array) -> Dictionary:
-	var legacy := _studio_store_dir(root, _studio_scope(identity))
-	if not DirAccess.dir_exists_absolute(legacy):
-		return {"ok": true}
-	var target := _studio_store_dir(root, _studio_scope(identity.slice(0, 2)))
-	if DirAccess.make_dir_recursive_absolute(target) != OK:
-		return {"ok": false, "error": "无法创建档案存档目录。"}
-	for file in DirAccess.get_files_at(legacy):
-		var dest := target.path_join(file)
-		if not FileAccess.file_exists(dest) and DirAccess.copy_absolute(legacy.path_join(file), dest) != OK:
-			return {"ok": false, "error": "迁移存档失败：%s" % file}
-	if DirAccess.rename_absolute(legacy, legacy + ".migrated") != OK:
-		return {"ok": false, "error": "无法备份原存档目录。"}
-	return {"ok": true}
+	var root := _builtin_store_dir if is_studio_campaign() else base_dir
+	return CampaignProject.clean_versions(root, installer, server, project)
 
 
 func campaign_world_map() -> Dictionary:
-	return preload("res://scripts/campaign/campaign_world_map.gd").read(_studio_source)
+	return preload("res://scripts/campaign/campaign_world_map.gd").read(_project.installed)
 
 
 func campaign_opening() -> Dictionary:
-	var source: Dictionary = _studio_source.get("story_source", _studio_source)
-	if source.is_empty():
-		return {}
-	var raw: Variant = source.get("campaign_document", {}).get("opening")
-	if not raw is Dictionary or raw.is_empty() or not raw.get("videos", {}) is Dictionary:
-		return {}
-	var opening: Dictionary = raw.duplicate(true)
-	var paths := {}
-	for file: Dictionary in source.manifest.files:
-		var path := str(file.path)
-		if path not in ["campaign/videos/%s.ogv" % file.sha256, "campaign/backgrounds/%s.img" % file.sha256]:
-			continue
-		var physical := str(source.version_dir).path_join(path)
-		if source.get("local", false):
-			var root := preload("res://scripts/studio/archive_paths.gd").releases_root(str(source.root))
-			if source.version == StudioLocalSyncScript.LIVE_VERSION:
-				root = source.version_dir
-			physical = root.path_join("blobs").path_join(file.sha256)
-		paths[path] = ProjectSettings.globalize_path(physical)
-	var videos := {}
-	for ref: String in opening.get("videos", {}):
-		videos[ref] = paths.get(opening.videos[ref], "")
-	opening.videos = videos
-	var backgrounds := {}
-	if opening.get("backgrounds") is Dictionary:
-		for id in opening.backgrounds:
-			backgrounds[id] = paths.get(opening.backgrounds[id], "")
-	opening.backgrounds = backgrounds
-	opening["battle_maps"] = CampaignConfigScript.load_config().get("config", {}).get("battle_maps", {})
-	return opening
+	return _project.campaign_opening()
 
 
 ## 旧安装包可补读剧情，但只允许进入当前版本实际发布的地图。
 func story_map_target(map_id: String) -> Dictionary:
-	for entry: Dictionary in _studio_source.manifest.get("levels", []):
-		if entry.get("mapId") != map_id:
-			continue
-		for level: Dictionary in _studio_source.campaign_document.levels:
-			if level.source == entry.get("path"):
-				return level
-	return {}
+	return _project.story_map_target(map_id)
 
 
 ## 剧情进度与主存档一同保存。已完成的战场可以重打，但不会改变当前路线。
@@ -309,32 +185,21 @@ func has_campaign_content() -> bool:
 	return CampaignConfigScript.level_count() > 0
 
 
-static func _studio_scope(identity: Array) -> String:
-	return JSON.stringify(identity).sha256_text()
-
-
-static func _studio_store_dir(root: String, scope: String) -> String:
-	return root.path_join("studio").path_join(scope)
-
-
 func is_studio_campaign() -> bool:
-	return _studio_level_loader.is_valid()
+	return _project.is_bound()
 
 
 func _exit_tree() -> void:
 	# 在脚本资源卸载前释放战役配置持有的加载回调及其版本快照。
-	if _studio_level_loader.is_valid():
-		leave_studio_campaign()
+	leave_studio_campaign()
 
 
 func leave_studio_campaign() -> void:
-	if not _studio_level_loader.is_valid():
+	if not is_studio_campaign():
 		return
 	CampaignConfigScript.clear_context()
 	GameContentContext.deactivate()
-	_studio_level_loader = Callable()
-	_studio_identity.clear()
-	_studio_source = {}
+	_project = CampaignProject.new()
 	configure_store_dir(_builtin_store_dir)
 	_builtin_store_dir = ""
 
@@ -470,7 +335,7 @@ func list_levels() -> Array:
 			"name": str(level.name),
 			"source": str(level.source),
 			"unlocked": _level_unlocked(level, completed),
-			"on_demand": _studio_source.has("deferred_sources"),
+			"on_demand": _project.installed.has("deferred_sources"),
 			"completed": completed.has(level_id),
 			"reward_gold": int(first_rewards.gold),
 			"reward_items": reward_items,
@@ -573,7 +438,7 @@ func save_current() -> Dictionary:
 func available_supports() -> Array:
 	if _state.is_empty() or not _attempt.is_empty():
 		return []
-	return Supports.available(Supports.read(_studio_source), _state.get("supports", {}),
+	return Supports.available(Supports.read(_project.installed), _state.get("supports", {}),
 		_state.completed_levels.size() + 1, _state.roster, story_choices("ch10") + story_choices("ch11"))
 
 
@@ -901,7 +766,7 @@ func settle_battle(token: String, result: Variant, chapter: Dictionary = {}) -> 
 # ============================================================
 
 func _settle_win(token: String, level_id: String, level_name: String, chapter: Dictionary) -> Dictionary:
-	var settlement := Settlement.new(_state, _attempt, _studio_source)
+	var settlement := Settlement.new(_state, _attempt, _project.installed)
 	var win := settlement.prepare_win(level_id, level_name, chapter)
 	if not win.ok:
 		return win
@@ -926,7 +791,7 @@ func _difficulty_rewards(level_id: String, first_clear: bool) -> Dictionary:
 
 ## 只兑现本档首胜时明确留下的资格，旧档或阵亡角色不会凭通关记录被重新添加。
 func complete_pending_recruit(level_id: String) -> String:
-	var settlement := Settlement.new(_state, _attempt, _studio_source)
+	var settlement := Settlement.new(_state, _attempt, _project.installed)
 	var recruit := settlement.prepare_pending_recruit(level_id)
 	if not recruit.has("staged"):
 		return recruit.get("error", "")

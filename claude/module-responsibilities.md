@@ -4,7 +4,7 @@
 
 | 要改什么 | 先看哪里 | 需要保持的边界 |
 | --- | --- | --- |
-| 选择项目、恢复战役 | `scenes/campaign_main.gd`、`scenes/game_entry.gd`、`scenes/studio_projects.gd` | 项目选择与加载冒险档分开 |
+| 选择项目、恢复战役 | `scenes/campaign_main.gd`、`scenes/game_entry.gd`、`scenes/studio_projects.gd`、`campaign/campaign_project.gd` | 项目绑定成功后再切换存档目录，详见[读档路径](../docs/archive_flow.md) |
 | 战役与进度 | `campaign/campaign_session.gd`、`campaign/campaign_profiles.gd` | 会话管理当前档案，档案模块统一主备选择与出征快照，详见[存档职责](../game/claude/module-responsibilities.md#冒险档案) |
 | 装备与整备 | `campaign/campaign_equipment.gd`、`core/equipment.gd` | 装卸、补领、转职及队伍配置在副本中完成，由会话统一提交 |
 | 战役热重载 | `campaign/campaign_live_reload.gd`、`battle/battle_hot_reload.gd` | 库存副本用于重部署，候选就绪后才提交，见[热重载事务](../docs/campaign_loop.md#战役热重载) |

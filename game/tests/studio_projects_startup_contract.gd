@@ -48,6 +48,7 @@ func _run() -> void:
 	await _test_projects_view_layout()
 	await _test_hot_reload_toggle()
 	_teardown()
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放项目页确认音")
 	if _fails.is_empty():
 		print("STUDIO_PROJECTS_STARTUP_CONTRACT_OK checks=%d" % _checks)
 		quit(0)

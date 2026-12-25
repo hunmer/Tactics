@@ -196,7 +196,8 @@ async function main() {
 			STUDIO_DATABASE: database,
 			STUDIO_SEED_BUILTIN: "0",
 			STUDIO_MAPS_ROOT: "",
-			STUDIO_RELEASES_ROOT: "",
+			// 空值会回退到用户发布库，服务端与探针必须共用本次测试目录。
+			STUDIO_RELEASES_ROOT: join(workDir, "releases"),
 			STUDIO_ASSETS_ROOT: "",
 			STUDIO_GAME_ROOT: gameRoot,
 			STUDIO_PORT: String(port),

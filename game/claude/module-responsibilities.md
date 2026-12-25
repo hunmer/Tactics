@@ -6,7 +6,9 @@
 
 [战役装备](../scripts/campaign/campaign_equipment.gd) 在会话提供的副本上处理装卸、补领、转职、装扮与队伍配置。写入和通知顺序见[整备提交](../../docs/campaign_loop.md#整备提交)。
 
-[战役热重载](../scripts/campaign/campaign_live_reload.gd) 负责准备候选、切换规则和保存新出征态。场景预建与交接由[战场控制器](../scripts/battle/battle_hot_reload.gd)负责。失败回滚见[战役热重载事务](../../docs/campaign_loop.md#战役热重载)。
+[战役项目](../scripts/campaign/campaign_project.gd) 持有项目身份、安装来源与关卡加载器。首次打开、热重载和失败回滚共用 `activate()`。项目名、存档目录与内容版本的关系见[读档路径](../../docs/archive_flow.md)。
+
+[战役热重载](../scripts/campaign/campaign_live_reload.gd) 负责准备候选、复核项目身份和保存新出征态。场景预建与交接由[战场控制器](../scripts/battle/battle_hot_reload.gd)负责。失败回滚见[战役热重载事务](../../docs/campaign_loop.md#战役热重载)。
 
 ## 自由漫步
 

@@ -500,12 +500,23 @@ func _test_restore_installed_campaign() -> void:
 	var map := SrpgAdapter.worldmap_model(restarted)
 	_expect(map.current_chapter_id == "studio_up_v2", "旧选择自动应用同项目最新关卡")
 	_expect(restarted.get_interrupted_battle().get("level_id") == "studio_up_v1", "恢复挂起战斗")
+	var project_dir := save_dir.path_join("studio").path_join(JSON.stringify(["srv-up", "proj-up"]).sha256_text())
+	_expect(restarted.base_dir == project_dir, "同项目不同版本共用原有项目目录")
+	var broken := installer.load_entry_chapter("srv-up", "proj-up", "2")
+	broken.project_id = "broken-project"
+	broken.campaign_document = {}
+	_expect(not restarted.open_installed_campaign(installer, broken).ok, "拒绝无有效关卡的项目")
+	_expect(restarted.studio_identity() == ["srv-up", "proj-up", "2"] and restarted.base_dir == project_dir
+		and restarted.get_interrupted_battle().get("level_id") == "studio_up_v1",
+		"切换失败保留原项目、档案目录和挂起战斗")
+	_expect(SrpgAdapter.worldmap_model(restarted).current_chapter_id == "studio_up_v2", "切换失败保留原关卡配置")
 	var other := installer.load_entry_chapter("srv-up", "proj-up", "2")
 	other.project_id = "another-project"
 	_expect(restarted.open_installed_campaign(installer, other).ok, "切换另一项目")
 	_expect(restarted.get_profile().is_empty() and restarted.list_profiles().is_empty(), "切换后列表与内存均隔离")
 	_expect(not restarted.load_profile(created.profile_id).ok, "禁止跨项目按 ID 读取")
 	restarted.leave_studio_campaign()
+	_expect(restarted.base_dir == save_dir and restarted.studio_identity().is_empty(), "退出项目恢复内置存档根目录")
 	restarted.free()
 
 

@@ -13,6 +13,7 @@ extends Control
 
 signal battle_requested(level_id: String)
 
+const CampaignProject := preload("res://scripts/campaign/campaign_project.gd")
 const SaveSelectScript = preload("res://scripts/scenes/campaign_save_select.gd")
 const HubScript = preload("res://scripts/scenes/campaign_hub.gd")
 const LevelsScript = preload("res://scripts/scenes/campaign_levels.gd")
@@ -602,7 +603,7 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 				if identity.size() == 3:
 					var prefs := ConfigFile.new()
 					prefs.load(studio_preferences_path)
-					var key := JSON.stringify(identity.slice(0, 2)).sha256_text()
+					var key := CampaignProject.project_key(identity[0], identity[1])
 					model.subtitle = "当前档案 · %s" % prefs.get_value("project_names", key, identity[1])
 			return model
 		"new_adventure":

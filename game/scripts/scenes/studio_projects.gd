@@ -3,6 +3,7 @@
 ## 无需先点「本地同步」即可看到固定档案并可游玩；自定义远程地址与手动切换保持不变。
 extends Control
 
+const CampaignProject := preload("res://scripts/campaign/campaign_project.gd")
 const View = preload("res://scripts/scenes/studio_projects_view.gd")
 const Client = preload("res://scripts/studio/studio_client.gd")
 const LocalSyncScript = preload("res://scripts/studio/studio_local_sync.gd")
@@ -152,7 +153,7 @@ func _play_local(project_id: String, version: String) -> void:
 	var local := _local
 	for project: Dictionary in local.catalog().get("projects", []):
 		if project.id == project_id:
-			_preferences.set_value("project_names", _name_key(installed.server_id, project_id), project.name)
+			_preferences.set_value("project_names", CampaignProject.project_key(installed.server_id, project_id), project.name)
 			_preferences.save(preferences_path)
 			break
 	_open_campaign(installed, func(source: String) -> Dictionary:
@@ -182,7 +183,7 @@ func _install(project_id: String, version: String, previous: Dictionary = {}) ->
 		return result
 	for project: Variant in _projects:
 		if project is Dictionary and project.get("id") == project_id:
-			_preferences.set_value("project_names", _name_key(_server_id, project_id), str(project.get("name", project_id)))
+			_preferences.set_value("project_names", CampaignProject.project_key(_server_id, project_id), str(project.get("name", project_id)))
 			_preferences.save(preferences_path)
 			break
 	_view.set_status("已安装版本 %s，进入关卡时自动补齐所需文件。" % version)
@@ -203,7 +204,7 @@ func _refresh_installed() -> void:
 	for project: Dictionary in projects:
 		if project.versions.size() > 1:
 			_show_error(CampaignSession.clean_installed_versions(_client.installer, project.server_id, project.project_id))
-		var key := _name_key(project["server_id"], project["project_id"])
+		var key := CampaignProject.project_key(project["server_id"], project["project_id"])
 		project["name"] = _preferences.get_value("project_names", key, project["project_id"])
 	_view.show_installed(projects)
 
@@ -307,7 +308,3 @@ func _show_error(result: Dictionary) -> bool:
 		return false
 	_view.set_status(str(result.get("error", "操作失败。")))
 	return true
-
-
-func _name_key(server_id: String, project_id: String) -> String:
-	return JSON.stringify([server_id, project_id]).sha256_text()

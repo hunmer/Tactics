@@ -361,6 +361,13 @@ func _test_prepare_reload() -> void:
 	var wrong_pid: Dictionary = candidate.duplicate(true)
 	(wrong_pid.get("installed") as Dictionary)["project_id"] = OTHER_PID
 	_expect(_rejected(session, token_a, wrong_pid), "S2 项目身份不匹配被拒")
+	# 准备和提交之间，载荷可能来自另一个项目的同名关卡。
+	var crossed := prepared.duplicate(true)
+	crossed.live_transaction.installed.project_id = OTHER_PID
+	var rejected: Dictionary = session.commit_live_reload(token_a, crossed)
+	_expect(not rejected.ok and "身份" in rejected.error, "S2 提交时再次检查项目身份")
+	_expect(session.studio_live_source().project_id == PID and session.list_levels()[0].name == "第一关（A 代）",
+		"S2 跨项目提交不得替换当前项目来源或规则")
 	_expect(str(session.get_interrupted_battle().get("token", "")) == token_a, "S2 拒绝后旧 attempt 仍在")
 	_expect(session.save_battle_progress(token_a, chapter_a, _battle_state(2)).get("ok", false), "S2 拒绝后原局可继续存快照")
 

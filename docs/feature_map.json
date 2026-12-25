@@ -2,7 +2,7 @@
   "project": "Tactics",
   "description": "按功能查找游戏、工作台、内容 SDK 和工具源码。测试列在对应功能下，共享文件连接相关功能。",
   "generated": "2026-12-25",
-  "head_commit": "1e39656e",
+  "head_commit": "4347b706",
   "legend": {
     "types": {
       "gd": "GDScript 源码",
@@ -96,7 +96,7 @@
               "path": "game/scripts/scenes/campaign_main.gd",
               "type": "gd",
               "role": "冒险入口装配层",
-              "lines": 1535
+              "lines": 1536
             }
           ],
           "tests": [
@@ -6651,12 +6651,12 @@
         {
           "id": "campaign.session",
           "name": "冒险档案与会话",
-          "desc": "会话控制出征、档案切换与结算。档案模块统一主备选择、复制和改名。交易、整备和胜利结算使用存档副本，写入成功再发布。",
+          "desc": "项目模块绑定规则和加载器，存档按服务器与项目隔离。会话管理出征、切档与结算，交易和整备副本写入成功后才发布。",
           "files": [
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "lines": 1057,
+              "lines": 922,
               "role": "管理当前冒险、出征令牌、档案切换、整备提交与结算事务。"
             },
             {
@@ -6711,13 +6711,19 @@
               "path": "game/scripts/campaign/campaign_live_reload.gd",
               "type": "gd",
               "role": "在出征前快照的副本上部署候选，保存成功后才交接战役会话。",
-              "lines": 152
+              "lines": 138
             },
             {
               "path": "game/scripts/campaign/campaign_equipment.gd",
               "type": "gd",
               "role": "在整备副本中校验装卸、补领、转职、服装和队伍配置。",
               "lines": 108
+            },
+            {
+              "path": "game/scripts/campaign/campaign_project.gd",
+              "type": "gd",
+              "role": "绑定工作室战役身份、安装来源与关卡加载器，管理版本激活和存档迁移。",
+              "lines": 189
             }
           ],
           "tests": [
@@ -6740,6 +6746,16 @@
               "path": "game/tests/battle_drop_contract.gd",
               "type": "gd",
               "note": "战斗掉落与胜利入账"
+            },
+            {
+              "path": "game/tests/studio_install_contract.gd",
+              "type": "gd",
+              "note": "安装与多版本迁移、冷启动恢复、切换失败保留原项目与挂起战斗"
+            },
+            {
+              "path": "game/tests/battle_live_session_contract.gd",
+              "type": "gd",
+              "note": "重复准备、跨项目提交拒绝、令牌换代、写失败回滚重试和撤退恢复"
             }
           ]
         },
@@ -6800,7 +6816,7 @@
             {
               "path": "game/scripts/scenes/campaign_main.gd",
               "type": "gd",
-              "lines": 1535,
+              "lines": 1536,
               "role": "冒险入口装配层"
             },
             {
@@ -7180,7 +7196,7 @@
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
               "role": "管理当前冒险、出征令牌、档案切换、整备提交与结算事务。",
-              "lines": 1057
+              "lines": 922
             }
           ],
           "tests": [
@@ -7254,7 +7270,7 @@
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
               "role": "管理当前冒险、出征令牌、档案切换、整备提交与结算事务。",
-              "lines": 1057
+              "lines": 922
             }
           ],
           "tests": [
@@ -7328,7 +7344,7 @@
               "path": "game/scripts/scenes/campaign_main.gd",
               "type": "gd",
               "role": "冒险入口装配层",
-              "lines": 1535
+              "lines": 1536
             },
             {
               "path": "game/scripts/scenes/campaign_town.gd",
@@ -7793,6 +7809,12 @@
               "type": "gd",
               "lines": 271,
               "role": "P3 自定义角色素材的单位立绘解析"
+            },
+            {
+              "path": "game/scripts/campaign/campaign_project.gd",
+              "type": "gd",
+              "role": "绑定工作室战役身份、安装来源与关卡加载器，管理版本激活和存档迁移。",
+              "lines": 189
             }
           ],
           "tests": [
@@ -7819,7 +7841,7 @@
             {
               "path": "game/tests/studio_install_contract.gd",
               "type": "gd",
-              "note": "工作室内容客户端 · studio install"
+              "note": "安装与多版本迁移、冷启动恢复、切换失败保留原项目与挂起战斗"
             },
             {
               "path": "game/tests/studio_local_sync_contract.gd",
@@ -7857,7 +7879,7 @@
             {
               "path": "game/scripts/scenes/studio_projects.gd",
               "type": "gd",
-              "lines": 313,
+              "lines": 310,
               "role": "工作室项目场景的下载、本地同步、离线安装记录与战斗转场。"
             },
             {
@@ -7871,13 +7893,19 @@
               "type": "tscn",
               "role": "studio 内容浏览屏 · studio 场景",
               "lines": 391
+            },
+            {
+              "path": "game/scripts/campaign/campaign_project.gd",
+              "type": "gd",
+              "role": "绑定工作室战役身份、安装来源与关卡加载器，管理版本激活和存档迁移。",
+              "lines": 189
             }
           ],
           "tests": [
             {
               "path": "game/tests/studio_projects_startup_contract.gd",
               "type": "gd",
-              "note": "studio 内容浏览屏 · studio projects startup"
+              "note": "项目页启动、目录选择、热重载开关及确认音释放"
             }
           ]
         },
@@ -7913,7 +7941,7 @@
             {
               "path": "tools/studio_live_restart_driver.mjs",
               "type": "mjs",
-              "lines": 458,
+              "lines": 459,
               "role": "本地实时版本重启验证"
             }
           ],
@@ -7922,7 +7950,7 @@
         {
           "id": "studio.live",
           "name": "本机热更新",
-          "desc": "监听 live 清单并比较关卡变化。在库存副本上部署，预建候选就绪后提交存档与战场交接，失败恢复旧规则。",
+          "desc": "按当前项目与关卡准备候选，在出征前库存副本上部署。预建完成后复核令牌、项目身份和关卡，写盘失败时用原项目恢复规则。",
           "files": [
             {
               "path": "game/scripts/studio/studio_live_diff.gd",
@@ -7957,7 +7985,7 @@
             {
               "path": "tools/studio_live_restart_driver.mjs",
               "type": "mjs",
-              "lines": 458,
+              "lines": 459,
               "role": "本地实时版本重启验证"
             },
             {
@@ -7976,7 +8004,7 @@
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
               "role": "管理当前冒险、出征令牌、档案切换、整备提交与结算事务。",
-              "lines": 1057
+              "lines": 922
             },
             {
               "path": "game/scripts/battle/battle_startup.gd",
@@ -7988,7 +8016,13 @@
               "path": "game/scripts/campaign/campaign_live_reload.gd",
               "type": "gd",
               "role": "在出征前快照的副本上部署候选，保存成功后才交接战役会话。",
-              "lines": 152
+              "lines": 138
+            },
+            {
+              "path": "game/scripts/campaign/campaign_project.gd",
+              "type": "gd",
+              "role": "绑定工作室战役身份、安装来源与关卡加载器，管理版本激活和存档迁移。",
+              "lines": 189
             }
           ],
           "tests": [
@@ -8005,7 +8039,7 @@
             {
               "path": "game/tests/battle_live_session_contract.gd",
               "type": "gd",
-              "note": "重复准备的库存隔离、令牌换代、写失败回滚重试和撤退恢复"
+              "note": "重复准备、跨项目提交拒绝、令牌换代、写失败回滚重试和撤退恢复"
             },
             {
               "path": "game/tests/studio_live_diff_contract.gd",
@@ -8025,7 +8059,7 @@
             {
               "path": "game/tests/studio_live_restart_contract.gd",
               "type": "gd",
-              "note": "本机热更新 · studio live restart"
+              "note": "隔离临时发布库，验证普通保存后双进程重启读取最新草稿"
             }
           ]
         },
