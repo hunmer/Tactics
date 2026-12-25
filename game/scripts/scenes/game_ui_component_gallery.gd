@@ -4,6 +4,8 @@ extends "res://ui/srpg/screen_layout.gd"
 const Ui := preload("res://ui/srpg/srpg_ui.gd")
 const Palette := preload("res://scripts/ui/ui_theme.gd")
 const Sample := preload("res://ui/layouts/game_ui_sample.tscn")
+const PRESS_TIME := 0.055
+const PRESS_SCALE := Vector2.ONE * 0.96
 const SCALES := [1.0, 0.8, 1.2, 1.5]
 const TINTS := [Color.TRANSPARENT, Palette.SRPG_DARK_GOLD, Palette.SRPG_BONE,
 	Palette.SRPG_LEY_BLUE, Palette.SRPG_BLOOD_RED, Palette.SRPG_EMERALD]
@@ -64,6 +66,7 @@ const ICONS := {
 
 var _battle_presets: Array[Callable] = []
 var _buttons: Array[Button] = []
+var _press_tweens: Dictionary[BaseButton, Tween] = {}
 var _samples: Array[PanelContainer] = []
 var _portraits: Array[SrpgArtwork] = []
 var _paper_samples: Dictionary[SrpgPaperDecor, Vector3] = {}
@@ -148,9 +151,46 @@ func _ready() -> void:
 	# 统一走 Sfx 的系统音量，避免 PixelButton 同时在 Master 重播。
 	for button: BaseButton in find_children("*", "BaseButton", true, false):
 		button.add_to_group(&"ui_press_feedback")
+		button.pivot_offset_ratio = Vector2(0.5, 0.5)
+		button.button_down.connect(_press_button.bind(button))
+		button.button_up.connect(_release_button.bind(button))
+		button.visibility_changed.connect(_reset_button_scale.bind(button))
 		if button is PixelButton:
 			button.hover_sfx_enabled = false
 			button.click_sfx_enabled = false
+
+
+func _press_button(button: BaseButton) -> void:
+	if button.disabled:
+		return
+	if _press_tweens.has(button):
+		_press_tweens[button].kill()
+	var tween := button.create_tween()
+	_press_tweens[button] = tween
+	tween.tween_property(button, "scale", PRESS_SCALE, PRESS_TIME).set_trans(Tween.TRANS_QUAD)
+
+
+func _release_button(button: BaseButton) -> void:
+	if not _press_tweens.has(button):
+		return
+	# 快速点击也先完成下压，长按时从已停留的缩小状态回弹。
+	var press := _press_tweens[button]
+	var remaining := PRESS_TIME - press.get_total_elapsed_time()
+	press.kill()
+	var tween := button.create_tween()
+	_press_tweens[button] = tween
+	if remaining > 0.0:
+		tween.tween_property(button, "scale", PRESS_SCALE, remaining).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(button, "scale", Vector2.ONE * 1.02, 0.085).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(button, "scale", Vector2.ONE, 0.09).set_trans(Tween.TRANS_SINE)
+	tween.finished.connect(func(): _press_tweens.erase(button))
+
+
+func _reset_button_scale(button: BaseButton) -> void:
+	if _press_tweens.has(button):
+		_press_tweens[button].kill()
+		_press_tweens.erase(button)
+		button.scale = Vector2.ONE
 
 
 func _build_battle_samples() -> void:
@@ -265,6 +305,8 @@ func _on_pressed(title: String, skin: StringName) -> void:
 
 func _toggle_buttons(disabled: bool) -> void:
 	for button in _buttons:
+		if disabled:
+			_reset_button_scale(button)
 		button.disabled = disabled
 	%DisableSamples.text = "启用示例按钮" if disabled else "禁用示例按钮"
 	_on_tab_changed(%Tabs.current_tab)

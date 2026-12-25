@@ -263,6 +263,7 @@ func _run() -> void:
 		_check_source(path, [], ["Button.new(", "CheckButton.new(", "OptionButton.new("])
 
 	await _check_game_ui_gallery()
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "释放交互音效播放实例")
 	_finish()
 
 
@@ -321,6 +322,21 @@ func _check_game_ui_gallery() -> void:
 	sample_button.pressed.emit()
 	_expect(sfx._last_play_at.has(&"ui_confirm") and sfx._pool_cursor == (cursor + 3) % sfx.POOL_SIZE,
 		"画廊有效松开确认，三个阶段各播放一次")
+	var bounce: Tween = gallery._press_tweens[sample_button]
+	bounce.custom_step(0.056)
+	_expect(sample_button.pivot_offset_ratio == Vector2(0.5, 0.5) and sample_button.scale.x < 1.0,
+		"快速点击仍从中心缩小")
+	bounce.custom_step(0.085)
+	_expect(sample_button.scale.x > 1.0, "松开略微放大")
+	sample_button.button_down.emit()
+	_expect(not bounce.is_valid(), "连点打断上一次回弹")
+	gallery._press_tweens[sample_button].custom_step(0.15)
+	_expect(sample_button.scale.is_equal_approx(gallery.PRESS_SCALE), "长按保持缩小")
+	sample_button.button_up.emit()
+	gallery._press_tweens[sample_button].custom_step(0.3)
+	_expect(sample_button.scale == Vector2.ONE and not gallery._press_tweens.has(sample_button), "回弹后准确复位")
+	sample_button.button_down.emit()
+	gallery._press_tweens[sample_button].custom_step(0.03)
 	for disabled in [true, false]:
 		toggle.button_pressed = disabled
 		if disabled:
@@ -329,6 +345,7 @@ func _check_game_ui_gallery() -> void:
 			sample_button.button_down.emit()
 			sample_button.pressed.emit()
 			_expect(sfx._last_play_at.is_empty(), "禁用按钮静音")
+			_expect(sample_button.scale == Vector2.ONE and not gallery._press_tweens.has(sample_button), "禁用中止缩放")
 		for button: Button in buttons:
 			_expect(button.disabled == disabled, "画廊按钮禁用状态同步")
 	for index in range(tabs.get_tab_count()):
@@ -410,6 +427,15 @@ func _check_game_ui_gallery() -> void:
 	_expect(icon.custom_minimum_size == Vector2(72, 72) and icon.flip_h and icon.flip_v, "图标缩放和翻转")
 	_expect(icon.modulate.a == 0.5 and icon.self_modulate == UIThemeScript.SRPG_LEY_BLUE, "透明度与色调独立")
 	_expect(button.alignment == HORIZONTAL_ALIGNMENT_RIGHT, "按钮文字对齐")
+	tabs.current_tab = 0
+	await process_frame
+	await process_frame
+	var scaled_size := button.size
+	button.button_down.emit()
+	gallery._press_tweens[button].custom_step(0.04)
+	_expect(button.scale.x < 1.0 and button.size == scaled_size, "下压不改变画廊设置的布局尺寸")
+	tabs.current_tab = tabs.get_node("纸张装饰").get_index()
+	_expect(button.scale == Vector2.ONE and not gallery._press_tweens.has(button), "切页清除未完成的缩放")
 	_expect(button.get_theme_stylebox("normal") != original and original.modulate_color == original_color, "换色隔离共享主题")
 	_expect(frame.get_node("Background").theme_type_variation == &"SrpgClearBg", "切换面板透明底")
 	_expect(decor.size == decorated.size and decor.size.x > 320, "放大后纸面装饰覆盖整个面板")
