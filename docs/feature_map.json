@@ -2,7 +2,7 @@
   "project": "Tactics",
   "description": "按功能查找游戏、工作台、内容 SDK 和工具源码。测试列在对应功能下，共享文件连接相关功能。",
   "generated": "2026-12-25",
-  "head_commit": "55d5870c",
+  "head_commit": "db9e8211",
   "legend": {
     "types": {
       "gd": "GDScript 源码",
@@ -416,7 +416,7 @@
           "tests": [
             {
               "path": "game/tests/battle_action_chain_contract.gd",
-              "note": "行动链（基线红，待修）"
+              "note": "行动链、伤害反馈、F1 教学重看与输入恢复"
             },
             {
               "path": "game/tests/battle_ai_difficulty_contract.gd",
@@ -592,13 +592,13 @@
         {
           "id": "battle.scene",
           "name": "战场编排与行动交接",
-          "desc": "场景控制回合和胜负。输入模块按剧情、演出、菜单和地图模式分发事件，交接流负责选人和聚焦。",
+          "desc": "启动模块编排装配、教学、开场和首回合，预建战场等待交接后开局。场景控制回合与胜负，输入模块分发事件，交接流负责选人和聚焦。",
           "files": [
             {
               "path": "game/scripts/scenes/battle.gd",
               "type": "gd",
-              "lines": 2510,
-              "role": "战场场景编排、行动状态、胜负判断与演出调度。"
+              "lines": 2182,
+              "role": "战场状态、行动响应、场景组件装配与胜负判定。"
             },
             {
               "path": "game/scripts/battle/battle_input.gd",
@@ -653,12 +653,18 @@
               "type": "gd",
               "role": "回溯预览和倒放只操作临时角色，确认播放结束后再由战斗场景提交快照。",
               "lines": 137
+            },
+            {
+              "path": "game/scripts/battle/battle_startup.gd",
+              "type": "gd",
+              "role": "战斗装配、预建接管、开场与首回合调度，管理教学卡首看与重看。",
+              "lines": 290
             }
           ],
           "tests": [
             {
               "path": "game/tests/battle_action_chain_contract.gd",
-              "note": "行动链集成（shared）"
+              "note": "行动链、伤害反馈、F1 教学重看与输入恢复"
             },
             {
               "path": "game/tests/battle_action_history_contract.gd",
@@ -810,8 +816,8 @@
             {
               "path": "game/scripts/iso/battle_environment.gd",
               "type": "gd",
-              "lines": 1151,
-              "role": "管理风场与地形分块，驱动天空、天气和脚步表现。"
+              "lines": 1015,
+              "role": "管理风场和地形分块，驱动远景、天气、光照和脚步表现。"
             },
             {
               "path": "game/scenes/BattleStage.tscn",
@@ -926,6 +932,12 @@
               "type": "data",
               "role": "战场表面材质",
               "lines": 182
+            },
+            {
+              "path": "game/scripts/iso/battle_landscape.gd",
+              "type": "gd",
+              "role": "管理战场远景、雾、移轴景深和雨雪叠层，按镜头与前景变化刷新焦界。",
+              "lines": 161
             }
           ],
           "tests": [
@@ -993,7 +1005,7 @@
             {
               "path": "game/tests/battle_environment_contract.gd",
               "type": "gd",
-              "note": "环境分块、天气与地表效果"
+              "note": "环境分块、雨雪、地表效果、远景复用和前景焦界"
             }
           ]
         },
@@ -1775,7 +1787,7 @@
         {
           "id": "battle.env",
           "name": "战场环境演出",
-          "desc": "天空、风动、雨雪、雷电、河流和装饰动物。天气模块计算积水和积雪遮蔽，脚步模块按地表生成脚印、扬尘和水波。",
+          "desc": "远景、雾效和景深随镜头更新。天气模块计算降水、雷电和积雪遮蔽，脚步模块按地表生成脚印、扬尘和水波。环境节点驱动天空、风场和河流。",
           "files": [
             {
               "path": "game/scripts/iso/battle_sky.gd",
@@ -1884,6 +1896,12 @@
               "type": "data",
               "role": "日照配置",
               "lines": 15
+            },
+            {
+              "path": "game/scripts/iso/battle_landscape.gd",
+              "type": "gd",
+              "role": "管理战场远景、雾、移轴景深和雨雪叠层，按镜头与前景变化刷新焦界。",
+              "lines": 161
             }
           ],
           "tests": [
@@ -1900,7 +1918,7 @@
             {
               "path": "game/tests/battle_environment_contract.gd",
               "type": "gd",
-              "note": "脚印、扬尘、压草、雨雪与水波"
+              "note": "环境分块、雨雪、地表效果、远景复用和前景焦界"
             }
           ]
         }
@@ -5764,7 +5782,7 @@
             {
               "path": "game/tests/story_captions_contract.gd",
               "type": "gd",
-              "note": "新增契约/测试"
+              "note": "剧情幕、序章、教学卡首看与重看门槛"
             },
             {
               "path": "game/tests/story_flow_preview_contract.gd",
@@ -6551,13 +6569,13 @@
         {
           "id": "campaign.session",
           "name": "冒险档案与会话",
-          "desc": "会话校验出征令牌并提交存档。交易和胜利结算各自在副本上计算，保存失败后重试复用本次掉落。",
+          "desc": "会话控制出征、档案切换与结算。档案模块统一主备选择、复制、重命名与安全态读写。交易和胜利结算在副本上计算，保存失败后重试复用本次掉落。",
           "files": [
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "lines": 1612,
-              "role": "管理冒险档案、出征令牌、结算提交和回滚。"
+              "lines": 1303,
+              "role": "管理当前冒险、出征令牌、档案切换与结算事务。"
             },
             {
               "path": "game/scripts/campaign/campaign_trade.gd",
@@ -6600,13 +6618,19 @@
               "type": "gd",
               "lines": 1139,
               "role": "新 SRPG UI（ui/srpg）↔ 冒险模式权威数据的只读模型适配器"
+            },
+            {
+              "path": "game/scripts/campaign/campaign_profiles.gd",
+              "type": "gd",
+              "role": "档案创建、主备选择、复制与安全态读写。由会话决定何时切换当前档案。",
+              "lines": 338
             }
           ],
           "tests": [
             {
               "path": "game/tests/campaign_contract.gd",
               "type": "gd",
-              "note": "28 组：掉落表校验/胜利掉落 seed 复现/幂等/落盘重试/商店原子购买/限购周期/模板补齐"
+              "note": "建档、主备回退、关卡解锁、交易、掉落与结算重试"
             },
             {
               "path": "game/tests/equipment_integration_contract.gd",
@@ -6616,7 +6640,7 @@
             {
               "path": "game/tests/campaign_save_recovery_contract.gd",
               "type": "gd",
-              "note": "新增契约/测试"
+              "note": "中断恢复、写入失败、切档失败与跨目录隔离"
             },
             {
               "path": "game/tests/battle_drop_contract.gd",
@@ -6944,7 +6968,7 @@
             {
               "path": "game/tests/campaign_town_movement_contract.gd",
               "type": "gd",
-              "note": "新增契约/测试"
+              "note": "城镇移动、缩放和镜头跟随"
             },
             {
               "path": "game/tests/campaign_town_npc_contract.gd",
@@ -7050,8 +7074,8 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "role": "管理冒险档案、出征令牌、结算提交和回滚。",
-              "lines": 1612
+              "role": "管理当前冒险、出征令牌、档案切换与结算事务。",
+              "lines": 1303
             }
           ],
           "tests": [
@@ -7124,8 +7148,8 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "role": "管理冒险档案、出征令牌、结算提交和回滚。",
-              "lines": 1612
+              "role": "管理当前冒险、出征令牌、档案切换与结算事务。",
+              "lines": 1303
             }
           ],
           "tests": [
@@ -7700,7 +7724,7 @@
             {
               "path": "game/tests/studio_presentation_scene_contract.gd",
               "type": "gd",
-              "note": "工作室内容客户端 · studio presentation scene"
+              "note": "自定义立绘帧、移动动画与战前对话时序"
             },
             {
               "path": "game/tests/studio_unit_visual_contract.gd",
@@ -7846,20 +7870,26 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "role": "管理冒险档案、出征令牌、结算提交和回滚。",
-              "lines": 1612
+              "role": "管理当前冒险、出征令牌、档案切换与结算事务。",
+              "lines": 1303
+            },
+            {
+              "path": "game/scripts/battle/battle_startup.gd",
+              "type": "gd",
+              "role": "战斗装配、预建接管、开场与首回合调度，管理教学卡首看与重看。",
+              "lines": 290
             }
           ],
           "tests": [
             {
               "path": "game/tests/battle_hot_reload_contract.gd",
               "type": "gd",
-              "note": "新增契约/测试"
+              "note": "热重载准备、提交与回滚"
             },
             {
               "path": "game/tests/battle_hot_reload_ui_contract.gd",
               "type": "gd",
-              "note": "新增契约/测试"
+              "note": "提示、预建候选交接、失败回退和首次开局"
             },
             {
               "path": "game/tests/battle_live_session_contract.gd",

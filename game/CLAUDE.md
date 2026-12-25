@@ -13,8 +13,8 @@ Godot 4.7 战棋客户端。`project.godot` 定义主场景和全局服务。工
 
 | 文件 | 用途 | 何时阅读 |
 | --- | --- | --- |
-| [启动与返回](claude/entrypoints.md) | 项目恢复、菜单与单战场入口 | 排查路由 |
-| [场景职责](claude/module-responsibilities.md) | 漫步、剧情、战斗与渲染 | 修改场景 |
+| [启动与返回](claude/entrypoints.md) | 项目恢复、战斗开场、预建接管与单战场入口 | 排查路由 |
+| [场景职责](claude/module-responsibilities.md) | 存档、漫步、剧情、战斗与渲染 | 修改场景 |
 | [配置](config/README.md) | 材质、日照与最近场景 | 调整环境 |
 | [固定布局](ui/layouts/README.md) | UI 场景清单 | 调整界面 |
 | [状态归属](../claude/data-model.md) | 存档、剧情和战场数据 | 修改存档 |
@@ -28,4 +28,4 @@ Godot 4.7 战棋客户端。`project.godot` 定义主场景和全局服务。工
 
 ## 扫描状态
 
-2026-12-25，核对启动路由与契约登记，桥面、小地图、启动配置与设置的 headless 契约均通过，退出无对象泄漏。未做画面验收。
+2026-12-25，增量核对战斗调度、档案恢复与远景渲染。验证范围与结果见[变更记录](../claude/changelog.md)。

@@ -9,6 +9,13 @@
 3. 已选工作室项目且没有打开的冒险档时，当前主场景调用 `SceneArgs.enter_project`。[game_entry.gd](../scripts/scenes/game_entry.gd) 消费一次 `pending_project_id`，核对项目后把 Campaign 作为子场景挂载。子场景显示标题菜单，身份不匹配则回到项目选择。
 4. 持有冒险档时，`_finish_campaign_startup` 按最近结算选择结果页或 `_home_or_map`。出征通过 [campaign_battle_bridge.gd](../scripts/battle/campaign_battle_bridge.gd) 进入 [Battle](../scenes/Battle.tscn)。
 
+## 战斗开场与恢复
+
+[战斗场景](../scripts/scenes/battle.gd) 在 `_ready` 调用[启动模块](../scripts/battle/battle_startup.gd)。纯地图预览在网格与显示层装配后返回。正式战斗装配核心、渲染、UI 和演出，跨过一帧后连接回合信号并锁定输入。
+
+- 普通开局依次处理工作室对话、序章、章回幕、教学卡和遭遇演出。首次玩家回合初始化或快照恢复完成后才发出 `battle_ready`。恢复快照时跳过回合重置。
+- [热重载控制器](../scripts/battle/battle_hot_reload.gd) 预建候选，收到 `prebuilt_ready` 时存档仍休眠。提交成功才调用 `start_prebuilt` 接管音频、自动存档和监听，然后进入同一开场流程。提交失败保留旧战场。
+
 ## Game 的其他分支
 
 单独冷启动 [Game](../scenes/Game.tscn) 时，显式 `--battlefield` 或 `--reset-battle` 交给 `GameSession.prepare_entry`。无参数时转 Campaign。已消费启动状态且没有待处理项目时显示战场列表。最近场景记录见[配置](../config/README.md)。

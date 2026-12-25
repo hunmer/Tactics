@@ -25,7 +25,6 @@ const Steps := preload("res://scripts/iso/battle_steps.gd")
 const PuddleMap := Steps.PuddleMap
 var steps := Steps.new(self, layers)
 var drops := _main.drops
-var _reflections := _main.reflections
 var _regions := {}
 var _shared := {}
 const Weather := preload("res://scripts/iso/battle_weather.gd")
@@ -97,10 +96,7 @@ func _bind_edge_blend(material: ShaderMaterial) -> void:
 
 func set_indoors(indoor: bool) -> void:
 	visible = not indoor
-	# CanvasLayer 独立于 3D 父节点，单独关闭远景和雨雪叠层。
-	for layer in [get_node_or_null("Valley"), get_node_or_null("LandscapeFocus")]:
-		if layer != null:
-			layer.visible = not indoor
+	_view.set_indoors(indoor)
 	process_mode = PROCESS_MODE_DISABLED if indoor else PROCESS_MODE_INHERIT
 	if weather_audio != null:
 		for player: AudioStreamPlayer in weather_audio.get_children():
@@ -111,7 +107,7 @@ func advance(delta: float) -> void:
 	elapsed += delta
 	climate.advance(delta)
 	if steps.track_movement(delta, units, elapsed, wetness, snow_cover):
-		_focus_dirty = true
+		_view.focus_dirty = true
 	if pulse.z > 0.0:
 		pulse.z = maxf(0.0, pulse.z - delta * 1.5)
 		if _shared.has("Grass"):
@@ -786,156 +782,26 @@ func ground(texture: Texture2D, transparent := false) -> ShaderMaterial:
 	return grounds[texture]
 
 
-var valley := ShaderMaterial.new()
-var sky: Environment
+var _view := preload("res://scripts/iso/battle_landscape.gd").new()
+var valley: ShaderMaterial:
+	get: return _view.valley
+var sky: Environment:
+	get: return _view.sky
+var weather_material: ShaderMaterial:
+	get: return _view.weather_material
+var focus_material: ShaderMaterial:
+	get: return _view.focus_material
+var focus_cursor: Node2D:
+	get: return _view.focus_cursor
+	set(value): _view.focus_cursor = value
 
 
 func use_sky(environment: Environment) -> void:
-	install_focus()
-	sky = environment
-	sky.background_mode = Environment.BG_CANVAS
-	sky.background_canvas_max_layer = -2
-	if valley.shader == null:
-		var layer := CanvasLayer.new()
-		layer.name = "Valley"
-		layer.layer = -2
-		add_child(layer)
-		var backdrop := ColorRect.new()
-		backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		valley.shader = preload("res://shaders/battle_valley.gdshader")
-		air.bind(valley)
-		backdrop.material = valley
-		layer.add_child(backdrop)
-	sky.fog_enabled = true
-	sky.fog_mode = Environment.FOG_MODE_DEPTH
-	sky.fog_density = 0.22
-	valley.set_shader_parameter("night", night)
-	sky.fog_light_color = Color("c3d5df").lerp(Color("253452"), night)
-	sky.fog_sky_affect = 0.0
+	_view.use_sky(self, environment, air, night)
 
 
 func update_haze(camera: Camera3D) -> void:
-	var focus := float(camera.get("presentation_distance"))
-	var closeup := 1.0 - smoothstep(8.0, 35.0, focus)
-	# 同一缩放下大窗口的相机距离更远，按地图倍率保留透视模式的前后景层次。
-	if camera.get("map_perspective") == true:
-		closeup = maxf(closeup, 0.78 * smoothstep(0.5, 2.0, float(camera.get("zoom"))))
-	var axis := camera.global_basis.x
-	var target: Vector3 = camera.get("focus_position")
-	var pan := axis.dot(target) * 0.007 + axis.z * 0.19 + axis.x * 0.08
-	valley.set_shader_parameter("view_offset", Vector2(pan, closeup * 0.09))
-	valley.set_shader_parameter("sky_view", Vector4(target.x, target.z, axis.x, axis.z))
-	focus_material.set_shader_parameter("max_blur_lod", lerpf(0.85, 2.1, closeup))
-	focus_material.set_shader_parameter("focus_half_height", lerpf(0.33, 0.22, closeup))
-	_update_foreground(camera, closeup)
-	sky.fog_depth_begin = focus + 1.5
-	sky.fog_depth_end = focus + 15.0
-
-
-## 仅上传一排焦界高度。角色脚下及光标所在列向下延伸清晰区，侧边柔和过渡。
-const FOCUS_COLUMNS := 64
-var focus_cursor: Node2D
-var _focus_edge := PackedFloat32Array()
-var _last_edge := PackedFloat32Array()
-var _focus_view := Transform3D()
-var _focus_lens := Vector4.ZERO
-var _cursor_screen := Vector2.INF
-var _focus_dirty := true
-
-
-func _protect_foreground(point: Vector2, radius: float, viewport: Vector2, start: float) -> void:
-	var bottom := (point.y + radius * 0.62) / viewport.y
-	if bottom <= start or point.y - radius * 2.5 >= viewport.y:
-		return
-	var scale := (FOCUS_COLUMNS - 1) / viewport.x
-	var center := point.x * scale
-	var extent := radius * scale + 1.0
-	var fringe := maxf(2.5, extent * 0.85)
-	var first := maxi(0, floori(center - extent - fringe))
-	var last := mini(FOCUS_COLUMNS - 1, ceili(center + extent + fringe))
-	for column in range(first, last + 1):
-		var fade := smoothstep(extent, extent + fringe, absf(column - center))
-		_focus_edge[column] = maxf(_focus_edge[column], lerpf(minf(bottom, 1.0), start, fade))
-
-
-func _update_foreground(camera: Camera3D, closeup: float) -> void:
-	var viewport := camera.get_viewport().get_visible_rect().size
-	if viewport.x < 1.0 or viewport.y < 1.0:
-		return
-	var perspective := camera.projection == Camera3D.PROJECTION_PERSPECTIVE
-	var pixels := viewport.y / camera.size
-	var zoom := maxf(closeup, smoothstep(0.5, 4.0, pixels / Iso.TILE_PIXELS))
-	var cursor := Vector2.INF
-	if is_instance_valid(focus_cursor) and focus_cursor.is_visible_in_tree():
-		cursor = focus_cursor.get_global_transform_with_canvas().origin
-	var lens := Vector4(viewport.x, viewport.y, camera.fov if perspective else -camera.size, zoom)
-	var view := camera.get_camera_transform()
-	if not _focus_dirty and view == _focus_view and lens == _focus_lens and cursor == _cursor_screen:
-		return
-	_focus_dirty = false
-	_focus_view = view
-	_focus_lens = lens
-	_cursor_screen = cursor
-	var start := lerpf(0.79, 0.65, zoom)
-	var street: bool = camera.get("street_view") == true
-	if street:
-		start = 0.54
-	if _focus_edge.is_empty():
-		_focus_edge.resize(FOCUS_COLUMNS)
-	_focus_edge.fill(start)
-	if street:
-		# 街道中央保留清晰带，两侧屋檐提前进入近景虚化。
-		for column in FOCUS_COLUMNS:
-			var side := absf(float(column) / (FOCUS_COLUMNS - 1) - 0.5)
-			_focus_edge[column] += 0.14 * (1.0 - smoothstep(0.15, 0.38, side))
-	for id in units:
-		if not is_instance_valid(units[id]) or not units[id].is_visible_in_tree():
-			continue
-		var unit: Node3D = units[id]
-		var pos := unit.global_position
-		if perspective and camera.is_position_behind(pos):
-			continue
-		var feet := camera.unproject_position(pos)
-		var width := pixels
-		if perspective:
-			width = camera.unproject_position(pos + camera.global_basis.x).x - feet.x
-		# 机位拉低后画面下方的单位可能已完全离屏，不应把它上方的屋檐拉回焦内。
-		if street and feet.y - width * 1.25 > viewport.y:
-			continue
-		_protect_foreground(feet, maxf(12.0, width * 0.58), viewport, start)
-	if cursor.is_finite():
-		_protect_foreground(cursor, pixels * 0.68, viewport, start)
-	if _focus_edge != _last_edge:
-		_last_edge = _focus_edge.duplicate()
-		focus_material.set_shader_parameter("near_edge", _last_edge)
-	focus_material.set_shader_parameter("near_lod", 3.45 if street else lerpf(1.7, 3.25, zoom))
-
-
-var weather_material := ShaderMaterial.new()
-var focus_material := ShaderMaterial.new()
-
-
-func install_focus() -> void:
-	if focus_material.shader != null:
-		return
-	var layer := CanvasLayer.new()
-	layer.name = "LandscapeFocus"
-	layer.layer = -1
-	add_child(layer)
-	var rect := ColorRect.new()
-	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	focus_material.shader = preload("res://shaders/tilt_shift_dof.gdshader")
-	focus_material.set_shader_parameter("focus_feather", 0.19)
-	rect.material = focus_material
-	layer.add_child(rect)
-	var veil := ColorRect.new()
-	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	weather_material.shader = preload("res://shaders/weather_overlay.gdshader")
-	veil.material = weather_material
-	layer.add_child(veil)
+	_view.update_haze(camera, units)
 
 
 # 64 像素图集中的发光中心，0 为原程序火把。
@@ -1028,9 +894,7 @@ func set_night(value: float) -> void:
 	brazier.set_shader_parameter("night", night)
 	for material in _lamp_materials.values():
 		material.set_shader_parameter("night", night)
-	if sky != null:
-		valley.set_shader_parameter("night", night)
-		sky.fog_light_color = Color("c3d5df").lerp(Color("253452"), night)
+	_view.set_night(night)
 	for label in NIGHT_LAYERS:
 		if _shared.has(label):
 			_shared[label].set_shader_parameter("night", night)

@@ -24,7 +24,7 @@ const DEFAULT_STORE_DIR := "user://campaign_saves"
 
 const CampaignConfigScript := preload("res://scripts/campaign/campaign_config.gd")
 const Route := preload("res://scripts/campaign/campaign_route.gd")
-const Codec := preload("res://scripts/campaign/campaign_profile_codec.gd")
+const Profiles := preload("res://scripts/campaign/campaign_profiles.gd")
 const Roster := preload("res://scripts/campaign/campaign_roster.gd")
 const StoreScript := preload("res://scripts/campaign/campaign_profile_store.gd")
 const BattleSaveCodecScript := preload("res://scripts/core/battle_save_codec.gd")
@@ -412,108 +412,7 @@ func get_last_opened_level() -> Dictionary:
 ## 结构坏主档+合法备份 → loadable=true + 备份恢复 notice；新版本/双损坏 →
 ## loadable=false + notice。保证列表与实际加载结果一致。
 func list_profiles() -> Array:
-	return _list_profiles(_ensure_store())
-
-
-func _list_profiles(store: StoreScript) -> Array:
-	var entries: Array = store.list_records()
-	var out: Array = []
-	for entry: Variant in entries:
-		if entry is Dictionary:
-			out.append(_summarize_entry(entry))
-	out.sort_custom(func(a, b): return float(a.saved_at) > float(b.saved_at))
-	# 最近使用标记（UI 聚焦用）：优先磁盘索引记录的最近加载/新建档；
-	# 索引缺失/失配时回退最新保存的可读档案。
-	var recent_id := store.load_latest_profile()
-	var stamped := false
-	for s: Variant in out:
-		s["is_recent"] = false
-	if recent_id != "":
-		for s: Variant in out:
-			if str(s.get("id", "")) == recent_id:
-				s["is_recent"] = true
-				stamped = true
-				break
-	if not stamped:
-		for s: Variant in out:
-			if bool(s.get("loadable", false)):
-				s["is_recent"] = true
-				break
-	return out
-
-
-## 单条档案列表摘要：与 load_profile 完全同口径（_resolve_codec_layers），
-## 避免"列表判定不可加载、实际加载却成功（或反之）"的不一致。
-func _summarize_entry(entry: Dictionary) -> Dictionary:
-	var raw: Dictionary = {}
-	var raw_value: Variant = entry.get("record")
-	if raw_value is Dictionary:
-		raw = raw_value
-	var fallback_id := str(entry.get("file", ""))
-	var resolved: Dictionary = _resolve_codec_layers(entry.get("main", {}), entry.get("bak", {}))
-	if str(resolved.get("status", "")) == "ok":
-		var state: Dictionary = resolved.state
-		var hints: Array = []
-		if bool(resolved.get("from_bak", false)):
-			hints.append("主档损坏，已从备份恢复")
-		if state.get("attempt", null) != null:
-			hints.append("上次战斗中断")
-		return {
-			"id": str(state.id),
-			"name": str(state.name),
-			"gold": int(state.gold),
-			"completed_count": int(state.completed_levels.size()),
-			"last_opened_level": str(state.get("last_opened_level", "")),
-			"saved_at": float(state.saved_at),
-			"difficulty": str(state.get("difficulty", AIDifficultyScript.DEFAULT)),
-			"difficulty_preset": str(state.get("difficulty_preset", "")),
-			"difficulty_overrides": state.get("difficulty_overrides", {}),
-			"loadable": true,
-			"notice": "；".join(hints),
-		}
-	var notice := str(resolved.get("error", "档案无法读取"))
-	var broken_id := fallback_id
-	var broken_name := "（损坏档案）"
-	var broken_saved_at := 0.0
-	if not raw.is_empty():
-		broken_id = str(raw.get("id", fallback_id))
-		broken_name = str(raw.get("name", "（未知档案）"))
-		broken_saved_at = float(raw.get("saved_at", 0.0))
-	return {
-		"id": broken_id,
-		"name": broken_name,
-		"gold": 0,
-		"completed_count": 0,
-		"saved_at": broken_saved_at,
-		"loadable": false,
-		"notice": notice,
-	}
-
-
-## codec 级分层解析（list 与 load 共用同一业务口径）：
-## 主档 restore 成功 → 用主档；newer → 直接拒绝（绝不回退旧版本备份）；
-## 主档"合法 JSON 但结构损坏" → 尝试验证后的备份（from_bak=true）；
-## 全部不可用 → broken（错误信息与 load_profile 历史文案一致）。
-func _resolve_codec_layers(main_layer: Dictionary, bak_layer: Dictionary) -> Dictionary:
-	if main_layer.has("record"):
-		var main_restored: Dictionary = Codec.restore(main_layer.record)
-		if main_restored.get("ok", false):
-			return {"status": "ok", "state": main_restored.state, "from_bak": false}
-		if main_restored.get("newer", false):
-			return {"status": "newer", "error": str(main_restored.error)}
-	if bak_layer.has("record"):
-		var bak_restored: Dictionary = Codec.restore(bak_layer.record)
-		if bak_restored.get("ok", false):
-			return {"status": "ok", "state": bak_restored.state, "from_bak": true}
-		if bak_restored.get("newer", false):
-			return {"status": "newer", "error": str(bak_restored.error)}
-		var detail := str(bak_restored.error)
-		if main_layer.has("record"):
-			return {"status": "broken", "error": "主档结构损坏且备份校验失败：%s" % detail}
-		return {"status": "broken", "error": "备份校验失败：%s" % detail}
-	if main_layer.has("broken") or bak_layer.has("broken"):
-		return {"status": "broken", "error": "主档损坏且无可用备份"}
-	return {"status": "broken", "error": "主档结构校验失败且无可用备份"}
+	return Profiles.list_profiles(_ensure_store())
 
 
 ## 场景不参与战役进度或出征。
@@ -610,185 +509,51 @@ func clear_last_result() -> void:
 ## 创建新档案。接受五档冒险预设及覆盖项，同时兼容旧入口的四档 AI 难度。
 ## 创建后即成为当前档案；难度持久化并在出征时注入战斗。
 func create_profile(profile_name: String, difficulty: Variant = AIDifficultyScript.DEFAULT, overrides: Dictionary = {}, first_flow := "") -> Dictionary:
-	var name_check := _validate_name(profile_name)
-	if not name_check.get("ok", false):
-		return {"ok": false, "error": str(name_check.error)}
-	var preset := CampaignDifficultyScript.preset(str(difficulty))
-	var preset_id := str(preset.get("id", ""))
-	var ai_difficulty: Variant = preset.get("ai", difficulty)
-	if not AIDifficultyScript.validate(ai_difficulty):
-		return {"ok": false, "error": "未知难度档：%s" % str(difficulty)}
-	if not CampaignDifficultyScript.validate_overrides(preset_id, overrides):
-		return {"ok": false, "error": "冒险难度规则非法"}
-	var route := CampaignConfigScript.story_route()
-	var first_level := CampaignConfigScript.first_level_id()
-	var cursor := {}
-	if not route.is_empty():
-		cursor = {"flow": route.start, "stage": "play"}
-		if not first_flow.is_empty():
-			first_level = route.first.get(first_flow, "")
-			cursor = {"flow": first_flow, "stage": "battle"}
-		if first_level.is_empty():
-			return {"ok": false, "error": "请先沿剧情选择首战。"}
-	if first_level == "":
-		return {"ok": false, "error": "未安装战役内容：请先通过 game-archive 工作台发布并安装战役，再创建冒险档案"}
-	var built: Dictionary = Roster.build_initial(first_level, preset_id)
-	if not built.get("ok", false):
-		return {"ok": false, "error": "初始队伍构建失败：%s" % str(built.error)}
-	var now := Time.get_unix_time_from_system()
-	var state := {
-		"id": _gen_profile_id(),
-		"name": str(name_check.name),
-		"gold": 0,
-		"roster": built.roster,
-		"inventory": CampaignDifficultyScript.initial_inventory(built.inventory, preset_id),
-		"completed_levels": [],
-		"story_cursor": cursor,
-		"carry_templates": built.templates,
-		"shop_purchases": {"clear_index": 0, "counts": {}},
-		"created_at": now,
-		"saved_at": now,
-		"last_opened_level": "",
-		"difficulty": str(ai_difficulty),
-		"difficulty_preset": preset_id,
-		"difficulty_overrides": overrides.duplicate(),
-	}
-	var persisted := _persist(state)
-	if not persisted.get("ok", false):
-		return {"ok": false, "error": "创建档案失败（未落盘）：%s" % str(persisted.error)}
-	_state = state
-	_attempt = {}
-	_last_result = {}
-	_last_settled_token = ""
-	_mark_latest(str(state.id))
+	var created := Profiles.create_profile(_ensure_store(), profile_name, difficulty, overrides, first_flow)
+	if not created.ok:
+		return created
+	_activate_profile(created.state, {})
 	_emit_changed("created")
-	return {"ok": true, "error": "", "profile_id": str(state.id)}
+	return {"ok": true, "error": "", "profile_id": str(created.state.id)}
 
 
 func load_profile(profile_id: String) -> Dictionary:
-	if profile_id.strip_edges() == "":
-		return {"ok": false, "error": "档案 id 为空"}
-	var layers: Dictionary = _ensure_store().read_layers(profile_id)
-	if layers.get("missing", false):
-		return {"ok": false, "error": "档案不存在"}
-	# codec 级分层回退（与 list_profiles 共用 _resolve_codec_layers，口径一致）：
-	# 主档"合法 JSON 但结构损坏"时尝试验证后的备份；
-	# 未来版本（newer）主档直接拒绝，绝不回退旧版本备份。
-	var resolved: Dictionary = _resolve_codec_layers(layers.get("main", {}), layers.get("bak", {}))
-	var status := str(resolved.get("status", ""))
-	if status == "newer":
-		return {"ok": false, "error": str(resolved.error), "newer": true}
-	if status != "ok":
-		return {"ok": false, "error": str(resolved.error)}
-	var from_bak: bool = bool(resolved.get("from_bak", false))
-	var state: Dictionary = resolved.state
-	var notice := ""
-	var interrupted_level := ""
-	if from_bak:
-		notice = "主档损坏，已从备份恢复"
-	var attempt_marker: Variant = state.get("attempt", null)
-	if attempt_marker is Dictionary:
-		interrupted_level = str(attempt_marker.get("level_id", ""))
-		var attempt_token := str(attempt_marker.get("token", ""))
-		if attempt_token.is_empty():
-			attempt_token = _gen_token()
-		var attempt_loot_seed: Variant = attempt_marker.get("loot_seed", null)
-		if attempt_loot_seed is not int:
-			attempt_loot_seed = randi()
-		_attempt = {
-			"token": attempt_token,
-			"level_id": interrupted_level,
-			"prepared_at": float(attempt_marker.get("prepared_at", Time.get_unix_time_from_system())),
-			"snapshot": {
-				"gold": int(state.gold),
-				"roster": state.roster.duplicate(true),
-				"inventory": state.inventory.duplicate(true),
-				"completed": state.completed_levels.duplicate(true),
-			},
-			"loot_seed": int(attempt_loot_seed),
-		}
-		if attempt_marker.get("battle_record", null) is Dictionary:
-			_attempt["battle_record"] = attempt_marker.battle_record.duplicate(true)
-			var recovered_record: Dictionary = BattleSaveCodecScript.restore(attempt_marker.battle_record)
-			if bool(recovered_record.get("ok", false)):
-				_attempt["initial_chapter"] = recovered_record.initial.duplicate(true)
-				state["inventory"] = (attempt_marker.get("battle_inventory", state.inventory) as Array).duplicate(true)
-		notice = (notice + "；" if notice != "" else "") + "上次战斗中断"
-	else:
-		_attempt = {}
-	if str(state.get("last_opened_level", "")).is_empty() and interrupted_level != "":
-		state["last_opened_level"] = interrupted_level
-	state.erase("attempt")
-	_state = state
+	var loaded := Profiles.load_profile(_ensure_store(), profile_id)
+	if not loaded.ok:
+		return loaded
+	_activate_profile(loaded.state, loaded.attempt)
 	var route := CampaignConfigScript.story_route()
 	if not route.is_empty() and _state.story_cursor.is_empty():
-		_state.story_cursor = Route.recover(route, state.completed_levels, story_seen_scenes("@opening"), state.last_opened_level)
-	_last_result = {}
-	_last_settled_token = ""
-	_mark_latest(str(state.id))
-	_emit_changed("loaded")
-	var result := {"ok": true, "error": "", "notice": notice}
+		_state.story_cursor = Route.recover(route, _state.completed_levels, story_seen_scenes("@opening"), _state.last_opened_level)
+	var result := {"ok": true, "error": "", "notice": loaded.notice}
+	var interrupted_level := str(_attempt.get("level_id", ""))
 	if interrupted_level != "":
 		result["interrupted_level_id"] = interrupted_level
 		result["battle_record"] = _attempt.get("battle_record", {}).duplicate(true)
+	_emit_changed("loaded")
 	return result
 
 
+func _activate_profile(state: Dictionary, attempt: Dictionary) -> void:
+	_state = state
+	_attempt = attempt
+	_last_result = {}
+	_last_settled_token = ""
+	_ensure_store().set_latest_profile(str(state.id))
+
+
 func rename_profile(profile_id: String, new_name: String) -> Dictionary:
-	var name_check := _validate_name(new_name)
-	if not name_check.get("ok", false):
-		return {"ok": false, "error": str(name_check.error)}
-	var is_current: bool = not _state.is_empty() and str(_state.id) == profile_id
-	if is_current:
-		var persisted := _persist_safe(str(name_check.name))
-		if not persisted.get("ok", false):
-			return {"ok": false, "error": "重命名落盘失败：%s" % str(persisted.error)}
-		_state["name"] = str(name_check.name)
+	var result := Profiles.rename_profile(_ensure_store(), profile_id, new_name, _state, _attempt)
+	if result.ok and not _state.is_empty() and str(_state.id) == profile_id:
 		_emit_changed("renamed")
-		return {"ok": true, "error": ""}
-	# 他档路径：与 load 同口径的 codec 级校验（未来版本拒绝重命名，保护其不被
-	# 覆写；主档结构坏时用验证后的备份内容），校验通过才允许改名落盘。
-	var layers: Dictionary = _ensure_store().read_layers(profile_id)
-	if layers.get("missing", false):
-		return {"ok": false, "error": "档案不存在或读取失败"}
-	var resolved: Dictionary = _resolve_codec_layers(layers.get("main", {}), layers.get("bak", {}))
-	if str(resolved.get("status", "")) == "newer":
-		return {"ok": false, "newer": true, "error": "档案为未来版本，已拒绝重命名"}
-	if str(resolved.get("status", "")) != "ok":
-		return {"ok": false, "error": "档案结构校验失败，已拒绝重命名：%s" % str(resolved.get("error", ""))}
-	var st: Dictionary = resolved.state
-	st["name"] = str(name_check.name)
-	var persisted: Dictionary = _persist(st)
-	if not persisted.get("ok", false):
-		return {"ok": false, "error": "重命名落盘失败：%s" % str(persisted.error)}
-	return {"ok": true, "error": ""}
+	return result
 
 
-## 从磁盘安全态复制独立档案，保留出征前进度，清除挂起标记。
 func copy_profile(profile_id: String, copy_name: String) -> Dictionary:
-	var name_check := _validate_name(copy_name)
-	if not name_check.get("ok", false):
-		return name_check
-	var layers: Dictionary = _ensure_store().read_layers(profile_id)
-	if layers.get("missing", false):
-		return {"ok": false, "error": "档案不存在"}
-	var resolved := _resolve_codec_layers(layers.get("main", {}), layers.get("bak", {}))
-	if str(resolved.get("status", "")) != "ok":
-		return {"ok": false, "error": str(resolved.get("error", "档案无法读取"))}
-	var state: Dictionary = resolved.state
-	var attempt: Variant = state.get("attempt")
-	if str(state.get("last_opened_level", "")).is_empty() and attempt is Dictionary:
-		state["last_opened_level"] = str(attempt.get("level_id", ""))
-	state.erase("attempt")
-	state["id"] = _gen_profile_id()
-	state["name"] = str(name_check.name)
-	state["created_at"] = Time.get_unix_time_from_system()
-	state["saved_at"] = state["created_at"]
-	var persisted := _persist(state)
-	if not persisted.get("ok", false):
-		return persisted
-	_emit_changed("copied")
-	return {"ok": true, "profile_id": state.id}
+	var result := Profiles.copy_profile(_ensure_store(), profile_id, copy_name)
+	if result.ok:
+		_emit_changed("copied")
+	return result
 
 
 func delete_profile(profile_id: String) -> Dictionary:
@@ -1106,18 +871,13 @@ func prepare_battle(level_id: String, plan: Array = []) -> Dictionary:
 	var probe: Dictionary = CampaignConfigScript.load_level_source(str(level.source))
 	if not probe.get("ok", false):
 		return {"ok": false, "error": "战场装载失败：%s" % str(probe.error)}
-	var snapshot := {
-		"gold": int(_state.gold),
-		"roster": _state.roster.duplicate(true),
-		"inventory": _state.inventory.duplicate(true),
-		"completed": _state.completed_levels.duplicate(true),
-	}
+	var snapshot := Profiles.battle_snapshot(_state)
 	var deployment: Dictionary = Roster.deploy(probe.chapter, _state.roster, _state.inventory, _state.carry_templates, str(_state.get("difficulty_preset", "")), plan)
 	if not deployment.get("ok", false):
 		_state["inventory"] = snapshot.inventory
 		return {"ok": false, "error": "队伍部署失败：%s" % str(deployment.error)}
 	CampaignDifficultyScript.apply_chapter(deployment.chapter, str(_state.get("difficulty_preset", "")), _state.get("difficulty_overrides", {}))
-	var token := _gen_token()
+	var token := Profiles.new_token()
 	var previous_opened := str(_state.get("last_opened_level", ""))
 	_state["last_opened_level"] = str(level.id)
 	_attempt = {
@@ -1263,7 +1023,7 @@ func prepare_live_reload(token: String, candidate: Dictionary) -> Dictionary:
 		"error": "",
 		# 与 prepare_battle 同口径（campaign_battle_bridge.battle_args_for 直接消费）
 		"chapter": deployment.chapter,
-		"token": _gen_token(),
+		"token": Profiles.new_token(),
 		"level_id": level_id,
 		"deployed_count": int(deployment.deployed_count),
 		"extra_ids": deployment.extra_ids,
@@ -1504,46 +1264,12 @@ func _ensure_store() -> StoreScript:
 	return _store
 
 
-## 落盘一个完整 state（capture -> store.save_profile）。
 func _persist(state: Dictionary) -> Dictionary:
-	var captured := Codec.capture(state)
-	if not captured.get("ok", false):
-		return {"ok": false, "error": str(captured.error)}
-	return _ensure_store().save_profile(captured.record)
+	return Profiles.persist(_ensure_store(), state)
 
 
-## 落盘"安全态"：出征挂起时用出征前快照 + attempt 标记；否则当前态。
-## override_name 非空时用新名落盘（重命名场景）。成功后同步内存 saved_at/名字。
-func _persist_safe(override_name := "") -> Dictionary:
-	var now := Time.get_unix_time_from_system()
-	var st := _state.duplicate(_attempt.is_empty())
-	st["saved_at"] = now
-	if override_name != "":
-		st["name"] = override_name
-	if not _attempt.is_empty():
-		var snapshot: Dictionary = _attempt.snapshot
-		st.merge({
-			"gold": int(snapshot.gold),
-			"roster": snapshot.roster,
-			"inventory": snapshot.inventory,
-			"completed_levels": snapshot.completed,
-		}, true)
-		var marker := {
-			"level_id": str(_attempt.level_id),
-			"prepared_at": float(_attempt.prepared_at),
-			"token": str(_attempt.token),
-			"loot_seed": int(_attempt.loot_seed),
-			"battle_inventory": _state.inventory.duplicate(true),
-		}
-		if _attempt.get("battle_record", null) is Dictionary:
-			marker["battle_record"] = _attempt.battle_record.duplicate(true)
-		st["attempt"] = marker
-	var persisted := _persist(st)
-	if persisted.get("ok", false):
-		_state["saved_at"] = now
-		if override_name != "":
-			_state["name"] = override_name
-	return persisted
+func _persist_safe() -> Dictionary:
+	return Profiles.persist_safe(_ensure_store(), _state, _attempt)
 
 
 func _level_unlocked(level: Dictionary, completed: Array) -> bool:
@@ -1554,27 +1280,9 @@ func _level_unlocked(level: Dictionary, completed: Array) -> bool:
 	if index <= 0:
 		return true
 	var levels: Array = CampaignConfigScript.levels()
-	if completed.has(str(levels[index].id)):
-		return true
-	if index <= levels.size():
-		return completed.has(str(levels[index - 1].id))
-	return false
-
-
-## 记录最近使用档案（索引写失败静默容忍，不影响加载/创建）。
-func _mark_latest(profile_id: String) -> void:
-	if profile_id == "":
-		return
-	_ensure_store().set_latest_profile(profile_id)
-
-
-func _validate_name(profile_name: String) -> Dictionary:
-	var stripped := profile_name.strip_edges()
-	if stripped == "":
-		return {"ok": false, "error": "档案名不能为空"}
-	if stripped.length() > 32:
-		return {"ok": false, "error": "档案名过长（最多 32 字符）"}
-	return {"ok": true, "error": "", "name": stripped}
+	if index >= levels.size():
+		return false
+	return completed.has(str(level.id)) or completed.has(str(levels[index - 1].id))
 
 
 func _normalize_result(result: Variant) -> String:
@@ -1589,23 +1297,6 @@ func _reset_memory() -> void:
 	_attempt = {}
 	_last_result = {}
 	_last_settled_token = ""
-
-
-func _gen_profile_id() -> String:
-	var existing := {}
-	for entry: Variant in _ensure_store().list_records():
-		if entry is Dictionary and entry.get("record") is Dictionary:
-			existing[str((entry.record as Dictionary).get("id", ""))] = true
-	var stamp := int(Time.get_unix_time_from_system())
-	for i in 16:
-		var candidate := "p_%x_%06x" % [stamp, randi() & 0xFFFFFF]
-		if not existing.has(candidate):
-			return candidate
-	return "p_%x_%x" % [stamp, randi()]
-
-
-func _gen_token() -> String:
-	return "t_%x_%06x" % [int(Time.get_unix_time_from_system()), randi() & 0xFFFFFF]
 
 
 func _emit_changed(reason: String) -> void:

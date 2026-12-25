@@ -396,6 +396,10 @@ func _test_profile_and_dir_isolation() -> void:
 	_expect(bool(prepared.get("ok", false)), "t7: A 档出征应成功")
 	if not bool(prepared.get("ok", false)):
 		return
+	var failed_switch := session.load_profile("missing_profile")
+	_expect(not failed_switch.ok and session.get_profile().id == pid_a
+		and session.get_interrupted_battle().get("token", "") == prepared.token,
+		"t7: 读取不存在的档案应保留当前档案与出征令牌")
 	var chapter: Dictionary = prepared.chapter
 	(chapter.playerUnits[0] as Dictionary)["hp"] = maxi(1, int(chapter.playerUnits[0].get("hp", 1)) - 7)
 	(chapter.enemyUnits[0] as Dictionary)["hp"] = maxi(1, int(chapter.enemyUnits[0].get("hp", 1)) - 9)

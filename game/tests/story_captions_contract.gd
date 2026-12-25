@@ -823,29 +823,30 @@ func _group_t_tutorial() -> void:
 	_expect(Progress.load_seen(path, "tutorial_v1") == ["ch01", "ch02"], "T2 次战补写 ch02（各章各一次）")
 	DirAccess.remove_absolute(path)
 	DirAccess.remove_absolute(path + ".bak")
-	# T3 battle.gd 首看/重看门槛（脚本实例离树驱动：new 后未入树，_ready 不
+	# T3 battle_startup.gd 首看/重看门槛（脚本实例离树驱动：new 后未入树，_ready 不
 	# 触发，只考纯判定面；托管/弹层负例在实例上无注入面，由 F1 按键路由
 	# 集成与人工验证覆盖）。
 	var battle = load("res://scripts/scenes/battle.gd").new()
-	battle.set("_tutorial_chapter", "ch01")
-	_expect(battle._tutorial_opening_context_ok(), "T3 首看门槛默认放行（全新首战语境）")
+	var startup = battle._startup
+	startup._tutorial_chapter = "ch01"
+	_expect(startup._tutorial_opening_context_ok(), "T3 首看门槛默认放行（全新首战语境）")
 	battle.set("_save_state", {"units": []})
-	_expect(not battle._tutorial_opening_context_ok(), "T3 恢复局排除首看")
+	_expect(not startup._tutorial_opening_context_ok(), "T3 恢复局排除首看")
 	battle.set("_save_state", {})
 	battle.set("_prebuilt_started", true)
-	_expect(not battle._tutorial_opening_context_ok(), "T3 热重载接管排除首看")
+	_expect(not startup._tutorial_opening_context_ok(), "T3 热重载接管排除首看")
 	battle.set("_prebuilt_started", false)
 	var stub_overlay := CanvasLayer.new()
-	battle.set("_tutorial_overlay", stub_overlay)
-	_expect(not battle._tutorial_opening_context_ok(), "T3 卡已开排除首看（防叠开）")
-	_expect(not battle._tutorial_replay_allowed(), "T3 卡已开排除重看（防叠开）")
-	battle.set("_tutorial_overlay", null)
-	_expect(battle._tutorial_replay_allowed(), "T3 重看门槛默认放行（IDLE/非托管/无弹层）")
+	startup._tutorial_overlay = stub_overlay
+	_expect(not startup._tutorial_opening_context_ok(), "T3 卡已开排除首看（防叠开）")
+	_expect(not startup._tutorial_replay_allowed(), "T3 卡已开排除重看（防叠开）")
+	startup._tutorial_overlay = null
+	_expect(startup._tutorial_replay_allowed(), "T3 重看门槛默认放行（IDLE/非托管/无弹层）")
 	battle.set("mode", 3)
-	_expect(not battle._tutorial_replay_allowed(), "T3 非 IDLE 拒绝重看")
+	_expect(not startup._tutorial_replay_allowed(), "T3 非 IDLE 拒绝重看")
 	battle.set("mode", 0)
-	battle.set("_tutorial_chapter", "")
-	_expect(not battle._tutorial_replay_allowed(), "T3 非样章局 F1 无行为")
+	startup._tutorial_chapter = ""
+	_expect(not startup._tutorial_replay_allowed(), "T3 非样章局 F1 无行为")
 	stub_overlay.free()
 	battle.free()
 	# T4 教学卡公开契约（battle_tutorial.gd 并行装配件维护，运行时 load）：

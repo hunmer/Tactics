@@ -13,8 +13,8 @@
 ##      不发、encounter_started 不发）、emit_action 驱动 advance/choice 逐节点
 ##      推进、dialogue.skip 直通 finished；对话结束后 battle_ready 才到达。
 ##
-## 恢复局（save_state 非空）不弹对话的 gate 在 battle.gd _ready
-## （`not dialogue.is_empty() and _save_state.is_empty()`）单行可读，构造合法
+## 恢复局（save_state 非空）不弹对话的 gate 在 battle_startup.gd 的 _open
+## （`not dialogue.is_empty() and _battle._save_state.is_empty()`）单行可读，构造合法
 ## save_state 的场景级成本高，不在本契约展开。
 ##
 ## 运行：godot --headless --path . --script res://tests/studio_presentation_scene_contract.gd
@@ -149,7 +149,7 @@ func _release_audio() -> void:
 		await process_frame
 
 
-## 场景内查找战前对话 overlay（battle._ready 局部实例化，按脚本路径辨认）。
+## 场景内查找战前对话 overlay（battle_startup.gd 局部实例化，按脚本路径辨认）。
 func _find_overlay(battle) -> Node:
 	for child in battle.get_children():
 		var script: Script = child.get_script()

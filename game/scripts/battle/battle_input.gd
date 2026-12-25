@@ -118,7 +118,7 @@ func handle_unhandled(event: InputEvent) -> void:
 		return
 	# 场景判定当前章节能否重看教学，成功开卡后才消费 F1。
 	if event is InputEventKey and event.keycode == KEY_F1 and event.pressed and not event.echo:
-		if _battle._try_replay_tutorial():
+		if _battle._startup.try_replay_tutorial():
 			_battle.get_viewport().set_input_as_handled()
 		return
 	if _battle.mode == _battle.Mode.ANIMATING:

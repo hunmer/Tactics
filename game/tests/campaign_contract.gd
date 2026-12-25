@@ -1063,6 +1063,8 @@ func _test_unlock_progression_and_full_deploy() -> void:
 	session.create_profile("推进队")
 	var levels: Array = session.list_levels()
 	_expect(bool(levels[0].unlocked) and not bool(levels[1].unlocked), "unlock: 初始只有第一关解锁")
+	_expect(not session._level_unlocked({"id": "missing", "index": levels.size()}, []),
+		"unlock: 越界的关卡索引应拒绝解锁")
 	_win_once(session, L0)
 	_win_once(session, L1)
 	levels = session.list_levels()

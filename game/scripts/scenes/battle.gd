@@ -5,6 +5,7 @@
 ##
 ## 本文件只保留场景编排核心：生命周期/状态机/输入/选择/移动/战斗演出调度/胜负。
 ## 主要协作模块（scripts/battle/）：
+##   - BattleStartup (RefCounted) 预览、装配、预建接管、教学和首回合调度
 ##   - BattleInput (RefCounted)    键鼠路由、手势缩放和拖拽状态
 ##   - RangePreview (RefCounted)  路径、攻击目标、危险格和技能范围预览
 ##   - RangeOverlay (Node2D)      地形回退铺底 + 移动/攻击范围菱形描边 + 光标金色呼吸框
@@ -40,9 +41,7 @@ const UserAssetVisualAdapterScript = preload("res://scripts/assets/user_asset_vi
 const StudioLocalSyncScript = preload("res://scripts/studio/studio_local_sync.gd")
 const AIDifficulty = preload("res://scripts/systems/ai_difficulty.gd")
 const SunlightSystemScript = preload("res://scripts/sunlight_system.gd")
-const EncounterTransitionScript = preload("res://scripts/battle/encounter_transition.gd")
-const CampaignAdapter = preload("res://scripts/campaign/srpg_campaign_adapter.gd")
-const BattlePresentationScript = preload("res://scripts/battle/battle_presentation.gd")
+const BattleStartup := preload("res://scripts/battle/battle_startup.gd")
 const BattlefieldStream = preload("res://scripts/iso/battlefield_stream.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const ActionAnimScript = preload("res://scripts/battle/action_anim.gd")
@@ -111,7 +110,7 @@ var block_titles: Array = []
 ## 新 SRPG 全幅 HUD。置 false 可使用旧常驻侧栏布局。
 var srpg_ui := true
 
-## 统一开场链：EncounterStart → 转场/对峙 anim → BattleReady → 首个玩家回合。
+## 统一开场链：遭遇转场、对峙、首回合或恢复完成后发出 battle_ready。
 signal encounter_started(mode: StringName)
 signal battle_ready
 ## 热重载预建（prepare_prebuilt 模式）：战场实例装配完成、已就绪未开局时发出。
@@ -120,7 +119,6 @@ signal prebuilt_ready
 ## 预建装配失败（参数缺失/结构非法）时发出；控制器释放候选、保留旧局。
 signal prebuilt_failed(reason: String)
 
-var _encounter_transition: CanvasLayer = null
 var _battle_presentation: Node = null
 
 var board: IsoBoard
@@ -178,7 +176,7 @@ var turn_director: TurnDirector = null
 
 # ---- 战旗持久化（GameSession 自动存档；逻辑在 BattleSave 模块）----
 # _save.identity 非空 → 本场战斗在完整行动边界自动提交；pending_state 非空 → 恢复进度。
-# SceneArgs 读出的记录参数暂存为成员，供 _ready 拆分件之间传递（原 _ready 局部变量）。
+# SceneArgs 读出的记录参数暂存为成员，由 BattleStartup 调度的装配步骤共享。
 var _save_identity := ""
 var _save_state: Dictionary = {}
 var _save_notice := ""
@@ -198,28 +196,13 @@ var _prebuilt_args: Dictionary = {}
 var _prebuilt_started := false
 # 击杀掉落（W4）：独立 RNG + pending 数组（挂 chapter.pending_loot，胜利结算随收据入账；
 # 失败/撤退不入账——新一次出征构建新 chapter，pending 自然清空）。
-var _drop_rng: RandomNumberGenerator = null
 var _drop_ctx: Dictionary = {}
 
 # ---- 章回剧情幕（story/captions 幕/lines 格式；与 studio_dialogue graph 通道并行）----
 # 装配与播放逻辑在 BattleStoryFlow 模块；场景在各触发点直接调用模块。
 # campaign 战斗（_campaign_token 非空）按绑定表装配；未装配时钩子零行为。
 var _story_flow: BattleStoryFlowScript = null
-# 本场战役关卡 id（SceneArgs/预建 args 的 campaign_level_id；非战役局为空）。
-# 序章三幕（ch00）与战术教学卡的样章关卡判定输入。
-var _campaign_level_id := ""
-# 本场是热重载预建语境（campaign_battle_bridge.hot_reload_args 带
-# hot_reload=true）：序章与教学首看都不弹（热重载无 save_state，仅凭
-# 快照口径恢复，不能作为首战语境重播开场演出）。
-var _hot_reload_launch := false
-
-# ---- 战术教学卡（battle_tutorial.gd；运行时 load 实例化）----
-# 样章关卡 → "ch01"（首战）/"ch02"（次战）；其余空 = 教学无行为。
-# 首看与 F1 重看共用；首看/跳过写独立 sidecar 标记（TUTORIAL_SEEN_SLOT）。
-const TUTORIAL_SEEN_SLOT := "tutorial_v1"
-const TUTORIAL_SCRIPT_PATH := "res://scripts/battle/battle_tutorial.gd"
-var _tutorial_chapter := ""
-var _tutorial_overlay: CanvasLayer = null
+var _startup := BattleStartup.new(self)
 
 # ---- 胜负结算（receipt/result 演出接线在 BattleSettlementFlow 模块）----
 # 判定（_check_battle_end 状态机部分）留本文件；收据/结果数据本体在模块，
@@ -230,84 +213,11 @@ var _settlement: BattleSettlementFlowScript = null
 var _sprites: BattleSpriteFlowScript = null
 
 
-## _ready 装配序列（各拆分件内部顺序与拆分前逐句一致，勿调整调用顺序）：
-## ① SceneArgs 参数 → ② 核心（网格/回合/编排器/存档/托管）→ ③ 渲染层+音效/结算
-## → ④ UI 层+单位 sprite → ⑤ 演出模块 → 帧边界 → ⑥ 回合信号 → 开场 → ⑦ 首回合。
 func _ready() -> void:
-	if not _configure_scene_args():
-		set_process_input(false)
-		set_process_unhandled_input(false)
-		return
-	if _studio_map_preview and chapter.get("mapType") == "scene" and not chapter.playerUnits.is_empty():
-		set_process(false)
-		set_process_input(false)
-		set_process_unhandled_input(false)
-		_open_preview_town(chapter)
-		return
-	_configure_battle_grid()
-	if _studio_map_preview:
-		_setup_b2_render()
-		for unit in grid.units.values():
-			_sprites.spawn(unit)
-		_sprites.orient_to_opponents()
-		get_window().title = "地图预览 · %s" % chapter.get("name", "")
-		set_process(false)
-		set_process_input(false)
-		return
-	_configure_battle_core()
-	_configure_render_layer()
-	_configure_ui_layer()
-	_configure_action_modules()
-	await get_tree().process_frame
-	_sprites.debug_print_alignment()
-	_configure_turn_signals()
-	# 开场期间锁住所有输入；演出完成前不启动首个玩家回合。
-	mode = Mode.ANIMATING
-	set_process_input(false)
-	set_process_unhandled_input(false)
-	if _prebuilt_mode:
-		# 热重载预建：装配到此为止（禁输入/存档休眠/无音频），保持就绪未开局；
-		# 开场演出与首回合由 start_prebuilt()（提交成功后）驱动。
-		print("[Battle] PrebuiltReady units=%d" % _unit_sprites.size())
-		prebuilt_ready.emit()
-		return
-	var dialogue: Dictionary = chapter.get("studio_dialogue", {})
-	if not dialogue.is_empty() and _save_state.is_empty():
-		var overlay := preload("res://scripts/battle/studio_dialogue_overlay.gd").new()
-		add_child(overlay)
-		# 战前对话期间隐藏战斗 HUD（layer 101 高于对话层 40 会遮盖立绘/底部
-		# 按钮，且 HUD 控件仍参与命中测试会抢对话点击）；对话结束恢复，只动
-		# 显示，不碰战斗规则。
-		var hud_visible := battle_ui.visible
-		battle_ui.visible = false
-		overlay.start(dialogue, str(chapter.get("name", "战前对话")), {
-			"root": String(chapter.get("studio_asset_root", "")),
-			"snapshot": chapter.get("user_assets", {}) if chapter.get("user_assets", {}) is Dictionary else {},
-			"blob_root": String(chapter.get("studio_blob_root", "")),
-		})
-		await overlay.finished
-		battle_ui.visible = hud_visible
-	# 章回剧情战前幕（story/captions 幕/lines 格式）：与上方 graph 战前对话并行，
-	# 未装配/已看过的幕为空字典直接跳过。播放期间沿用同一套输入锁与 HUD 遮挡。
-	# 序章三幕（ch00）：仅样章战役 ch01 首次出征（恢复/热重载传空关卡 id 不
-	# 触发），先于章回战前幕按 JSON 原序播完三幕；已看/中断续播/缺文件在
-	# flow 内降级，非首战零行为。
-	await _story_flow.pre_battle_prologue(_prologue_level_id())
-	await _story_flow.pre_battle_act()
-	if not is_inside_tree() or _battle_ended:
-		return
-	# 战术教学卡首看：首战 ch01/次战 ch02 各一次，完成或跳过后写 sidecar
-	# 标记；恢复/热重载/已通关/已看过标记的旧档在 _show_tutorial_opening 内
-	# 排除。播放期间沿用开场链既有的输入锁与 mode，只额外收起 HUD。
-	await _show_tutorial_opening()
-	if not is_inside_tree() or _battle_ended:
-		return
-	await _play_encounter_opening()
-	if not is_inside_tree() or _battle_ended:
-		return
-	renderer.atmosphere.focus_cursor = range_overlay.create_cursor_particles()
-	set_process_input(true)
-	set_process_unhandled_input(true)
+	await _startup.start()
+
+
+func _install_debug_controls() -> void:
 	if _studio_battle and chapter.get("testMap") == true:
 		_cheats = TestCheats.new()
 		add_child(_cheats)
@@ -323,8 +233,6 @@ func _ready() -> void:
 		BattleBackdropScript.add_debug_controls(
 			self, _immersive_stage.set_backdrop_scene, _reset_debug_battle, true
 		)
-	print("[Battle] BattleReady units=%d" % _unit_sprites.size())
-	_start_first_turn_or_resume()
 
 
 func _reset_debug_battle() -> void:
@@ -339,195 +247,9 @@ func prepare_prebuilt(args: Dictionary) -> void:
 	_prebuilt_args = args
 
 
-## 预建候选正式接管（控制器 commit 成功后调用）：解除存档休眠/音频抑制，
-## 走与常规 _ready 一致的开场 → 首回合链（战前对话 → 章回幕 → 遭遇开场 →
-## 解锁输入 → 首个玩家回合 / 恢复）。此时旧战场已释放、BGM 已复位，本函数
-## 接管全局 BGM 快照不会与旧局退出恢复打架。
+## 热重载控制器提交候选后调用。
 func start_prebuilt() -> void:
-	if not _prebuilt_mode or _prebuilt_started:
-		return
-	_prebuilt_started = true
-	# 落盘解除休眠：从现在起完整行动边界恢复自动提交。
-	if _save != null:
-		_save.dormant = false
-	# 延迟到此刻的续玩提示（预建期间弹 toast 会落在隐藏的候选上且被开场遮盖）。
-	battle_ui.visible = true
-	if not _save_notice.is_empty():
-		battle_ui.show_toast(_save_notice)
-	if not chapter.get("indoor", false):
-		renderer.atmosphere.enable_weather_audio()
-	_apply_battle_bgm(String(chapter.get("bgm", "")))
-	# 候选成为现役战场：挂自己的热重载控制器（新监听基线 = 本次提交后的指纹）。
-	_setup_hot_reload()
-	_start_prebuilt_openings()
-
-
-## start_prebuilt 的演出链（拆出以便协程独立续跑；内容与 _ready 后半逐句一致）。
-func _start_prebuilt_openings() -> void:
-	var dialogue: Dictionary = chapter.get("studio_dialogue", {})
-	if not dialogue.is_empty() and _save_state.is_empty():
-		var overlay := preload("res://scripts/battle/studio_dialogue_overlay.gd").new()
-		add_child(overlay)
-		var hud_visible := battle_ui.visible
-		battle_ui.visible = false
-		overlay.start(dialogue, str(chapter.get("name", "战前对话")), {
-			"root": String(chapter.get("studio_asset_root", "")),
-			"snapshot": chapter.get("user_assets", {}) if chapter.get("user_assets", {}) is Dictionary else {},
-			"blob_root": String(chapter.get("studio_blob_root", "")),
-		})
-		await overlay.finished
-		battle_ui.visible = hud_visible
-	# 序章/教学两行与 _ready 后半一致（预建语境 _prologue_level_id 为空、
-	# _show_tutorial_opening 被接管门槛排除，保持两条链逐句同构）。
-	await _story_flow.pre_battle_prologue(_prologue_level_id())
-	await _story_flow.pre_battle_act()
-	if not is_inside_tree() or _battle_ended:
-		return
-	await _show_tutorial_opening()
-	if not is_inside_tree() or _battle_ended:
-		return
-	await _play_encounter_opening()
-	if not is_inside_tree() or _battle_ended:
-		return
-	renderer.atmosphere.focus_cursor = range_overlay.create_cursor_particles()
-	set_process_input(true)
-	set_process_unhandled_input(true)
-	print("[Battle] BattleReady units=%d" % _unit_sprites.size())
-	_start_first_turn_or_resume()
-
-
-## 序章判定用的关卡 id：仅「非恢复、非热重载」的冒险出征（首战语境）。
-## 恢复局（_save_state 非空，含 battle_save 断点重进）与热重载（预建或已
-## 接管）返回空 → 序章零行为；判定与降级其余部分在 flow 内完成。
-func _prologue_level_id() -> String:
-	if _campaign_level_id.is_empty() or not _save_state.is_empty() or _hot_reload_launch \
-			or _prebuilt_mode or _prebuilt_started:
-		return ""
-	return _campaign_level_id
-
-
-## 战术教学卡首看（开场链：章回战前幕之后）：首战 ch01 / 次战 ch02 各一次。
-## 完成或跳过后写独立 sidecar 标记（slot=TUTORIAL_SEEN_SLOT、值=章节 id，
-## 幂等底座与章回幕同一文件不同章节键）；重打已看标记/已通关旧档不再弹。
-## 播放期间沿开场链既有的 mode=ANIMATING 与输入锁，只额外收起 HUD 并精确
-## 恢复；卡本体的按键吞噬在其自身 _input/_unhandled_input 内完成。
-func _show_tutorial_opening() -> void:
-	if battle_ui == null or not _tutorial_opening_context_ok() \
-			or _tutorial_marker_seen(_tutorial_chapter) or _campaign_level_completed():
-		return
-	var hud_visible := battle_ui.visible
-	battle_ui.visible = false
-	var overlay := _instantiate_tutorial()
-	if overlay == null:
-		battle_ui.visible = hud_visible
-		return
-	_tutorial_overlay = overlay
-	add_child(overlay)
-	overlay.play(_tutorial_chapter)
-	await overlay.finished
-	if not is_inside_tree():
-		return
-	_tutorial_overlay = null
-	_mark_tutorial_seen(_tutorial_chapter)
-	battle_ui.visible = hud_visible
-
-
-## 教学首看的树内门槛（不含 session 侧的已看标记/已通关判定，另查）：
-## 教学章节非空、卡未开、非恢复局（_save_state 非空）、非热重载接管
-## （_prebuilt_started；预建语境 _ready 提前返回本就不走此链）。
-func _tutorial_opening_context_ok() -> bool:
-	return not _tutorial_chapter.is_empty() and _tutorial_overlay == null \
-		and not _hot_reload_launch and not _prebuilt_started and _save_state.is_empty()
-
-
-## 教学卡首看标记是否已写（session 侧幂等：完成或跳过后各章各一次）。
-func _tutorial_marker_seen(chapter_id: String) -> bool:
-	var session := get_tree().root.get_node_or_null("CampaignSession")
-	if session == null or not session.has_method("story_seen_scenes"):
-		return false
-	return (session.story_seen_scenes(TUTORIAL_SEEN_SLOT) as Array).has(chapter_id)
-
-
-## 写教学卡首看标记（CampaignSession → <stem>.story.json 原子落盘）。
-func _mark_tutorial_seen(chapter_id: String) -> void:
-	var session := get_tree().root.get_node_or_null("CampaignSession")
-	if session != null and session.has_method("mark_story_scene_seen"):
-		session.mark_story_scene_seen(TUTORIAL_SEEN_SLOT, chapter_id)
-
-
-## 本场战役关卡是否已通关（重打旧档：序章/教学首看都不重播）。
-func _campaign_level_completed() -> bool:
-	if _campaign_level_id.is_empty():
-		return false
-	var session := get_tree().root.get_node_or_null("CampaignSession")
-	if session == null or not session.has_method("list_levels"):
-		return false
-	for level: Variant in session.list_levels():
-		if level is Dictionary and String((level as Dictionary).get("id", "")) == _campaign_level_id:
-			return bool((level as Dictionary).get("completed", false))
-	return false
-
-
-## 运行时实例化教学卡（load 而非 preload：延迟到实际开卡才编译，battle.gd
-## 不静态依赖教学卡脚本；缺文件只降级不开卡，不影响战斗场景装配）。
-func _instantiate_tutorial() -> CanvasLayer:
-	var script := load(TUTORIAL_SCRIPT_PATH) as GDScript
-	if script == null or not script.can_instantiate():
-		return null
-	return script.new()
-
-
-## F1 教学重看门槛：教学章节非空（非战役/自定义战役局无行为）、卡未开
-## （防叠开：卡自身也吞 F1）、我方空闲（mode=IDLE 且非托管、无情报/目标
-## 弹层——弹层自身已吞输入，这里只挡非弹层语境下的穿透）。
-func _tutorial_replay_allowed() -> bool:
-	if _tutorial_chapter.is_empty() or _tutorial_overlay != null:
-		return false
-	if mode != Mode.IDLE:
-		return false
-	if turn_director != null and turn_director.is_hosting():
-		return false
-	if battle_ui != null and (battle_ui.is_intel_modal_open() or battle_ui.is_showing_objectives()):
-		return false
-	return true
-
-
-## F1 重看入口（_unhandled_input 调用）：条件满足即开卡。重看不写标记、
-## 每次新建实例从头播（卡实例页码归零）。
-func _try_replay_tutorial() -> bool:
-	if not _tutorial_replay_allowed():
-		return false
-	_replay_tutorial()
-	return true
-
-
-## 教学卡重看播放：mode=ANIMATING + 关闭本场景输入处理（含
-## 演出跳过逻辑都不会触发；战斗是回合制，我方
-## 空闲期间没有协程会在卡打开期间推进战场），HUD 收起；播完精确恢复
-## mode/HUD/输入（开卡时这些值都在手，无第三方并发改写路径）。
-func _replay_tutorial() -> void:
-	var overlay := _instantiate_tutorial()
-	if overlay == null:
-		return
-	_tutorial_overlay = overlay
-	var hud_visible := battle_ui.visible
-	var previous_mode := mode
-	var input_processing := is_processing_input()
-	var unhandled_processing := is_processing_unhandled_input()
-	mode = Mode.ANIMATING
-	set_process_input(false)
-	set_process_unhandled_input(false)
-	battle_ui.visible = false
-	add_child(overlay)
-	overlay.play(_tutorial_chapter)
-	await overlay.finished
-	if not is_inside_tree():
-		return
-	_tutorial_overlay = null
-	battle_ui.visible = hud_visible
-	mode = previous_mode
-	set_process_input(input_processing)
-	set_process_unhandled_input(unhandled_processing)
+	_startup.start_prebuilt()
 
 
 func _load_studio_map(path: String) -> Dictionary:
@@ -579,16 +301,11 @@ func _configure_scene_args() -> bool:
 		var sample := BattlefieldLoaderScript.load_battlefield(DEBUG_BATTLEFIELD)
 		if not sample.get("ok", false):
 			push_error("独立战场调试地图加载失败：%s" % sample.get("error", "未知错误"))
-			if _prebuilt_mode:
-				prebuilt_failed.emit("预建候选参数为空")
 			return false
 		setup_battle(sample.chapter, scene_file_path)
 		_standalone_debug = true
 	if args.has("chapter"):
-		chapter = args["chapter"]
-		return_to_scene = args.get("return_to", BATTLE_LIST_SCENE)
-		block_titles = chapter.get("blockTitles", [])
-		_remap_legacy_studio_roots()
+		setup_battle(args["chapter"], args.get("return_to", BATTLE_LIST_SCENE))
 	# 战旗记录参数：save_identity 非空开启自动存档；save_state 非空表示恢复进度
 	_save_identity = String(args.get("save_identity", ""))
 	_save_state = args.get("save_state", {})
@@ -603,25 +320,18 @@ func _configure_scene_args() -> bool:
 			_save_state = {}
 	# 击杀掉落上下文（W4）：种子 = 战场 id + campaign token 的哈希 —— 独立随机流，
 	# 不消耗全局 randf（结算/经验契约不变），同一场战斗重放/保存重试掷出相同掉落；
-	# 无 drop_table 的敌人使用独立随机流。pending_loot 每次 进 战 斗 重 置（chapter 每次新建，
+	# 无 drop_table 的敌人使用独立随机流。pending_loot 在新战斗开始时重置（chapter 每次新建，
 	# 此处显式赋空防实例复用污染）。
-	_drop_rng = RandomNumberGenerator.new()
-	_drop_rng.seed = hash("%s|%s" % [String(chapter.get("id", "")), _campaign_token])
+	var drop_rng := RandomNumberGenerator.new()
+	drop_rng.seed = hash("%s|%s" % [String(chapter.get("id", "")), _campaign_token])
 	if _save_state.is_empty():
 		chapter["pending_loot"] = []
-	_drop_ctx = { "rng": _drop_rng, "loot": chapter["pending_loot"], "rolled": {} }
+	_drop_ctx = { "rng": drop_rng, "loot": chapter["pending_loot"], "rolled": {} }
 	_story_flow = BattleStoryFlowScript.new()
 	_story_flow.name = "BattleStoryFlow"
 	add_child(_story_flow)
 	_story_flow.setup_captions(chapter, _campaign_token)
-	# 序章/教学判定输入：本场战役关卡 id（仅冒险出征——campaign_token 非空
-	# ——才有意义，其他来源的 campaign_level_id 一律置空）。教学章节在装配期
-	# 经绑定表反查一次解析（首战 ch01/次战 ch02），首看与 F1 重看共用；
-	# 恢复/热重载局同样解析出章节，但首看门槛在 _show_tutorial_opening
-	# 内排除，F1 重看不受影响（重看本来就不写标记）。
-	_hot_reload_launch = bool(args.get("hot_reload", false))
-	_campaign_level_id = String(args.get("campaign_level_id", "")) if not _campaign_token.is_empty() else ""
-	_tutorial_chapter = _story_flow.tutorial_chapter_for_level(_campaign_level_id)
+	_startup.configure_story(args)
 	return true
 
 
@@ -657,7 +367,7 @@ func _open_preview_town(target: Dictionary, arrival := Vector2i(-1, -1)) -> void
 	get_window().title = "场景测试 · %s" % target.name
 
 
-## _ready 拆分件②：网格 + 单位 + 回合 + 回合编排器 + 战旗持久化 + 托管接管。
+## 网格 + 单位 + 回合 + 回合编排器 + 战旗持久化 + 托管接管。
 func _configure_battle_grid() -> void:
 	# 死亡单位只在恢复局出现，跳过入格。
 	grid = GridSystem.new(chapter.width, chapter.height, chapter.map)
@@ -732,7 +442,7 @@ func _configure_render_layer() -> void:
 	_result_visual_states = _result_stage.states
 
 
-## _ready 拆分件④：UI 层 + 托管偏好面板 + 退出按钮/续玩提示 + 单位 sprite。
+## UI 层 + 托管偏好面板 + 退出按钮/续玩提示 + 单位 sprite。
 func _configure_ui_layer() -> void:
 	# 3. UI 层（屏幕空间，两种模式共用）
 	_build_ui()
@@ -789,7 +499,7 @@ func _sync_sprite_facing(unit: Dictionary) -> void:
 	_sprites.sync_facing(unit)
 
 
-## _ready 拆分件⑤：沉浸相机 + 演出特效/镜头踢击/行动演出模块。
+## 沉浸相机 + 演出特效/镜头踢击/行动演出模块。
 func _configure_action_modules() -> void:
 	# 沉浸演出相机（先建：镜头踢击/演出开关联动用它）
 	_immersive_camera = ImmersiveCameraScript.new()
@@ -879,7 +589,7 @@ func _configure_action_modules() -> void:
 		_level_up, renderer, grid, _float_cell_to_screen)
 
 
-## _ready 拆分件⑥：回合信号 + viewport resize（仅 B2 需要重居中）。
+## 回合信号 + viewport resize（仅 B2 需要重居中）。
 func _configure_turn_signals() -> void:
 	# 5. 输入 + 回合
 	turn.condition_tick.connect(_on_condition_tick)
@@ -892,44 +602,6 @@ func _configure_turn_signals() -> void:
 	turn.phase_player.connect(_on_player_phase)
 	turn.phase_enemy.connect(_on_enemy_phase)
 	get_viewport().size_changed.connect(_on_viewport_resized)
-
-
-## _ready 拆分件⑦：恢复进度或启动首个玩家回合，最后发出 battle_ready
-## （battle_ready 语义 = 完全就绪，含首回合复位/冷却/buff tick）。
-func _start_first_turn_or_resume() -> void:
-	var resume_state := _save.consume_pending_state()
-	if not resume_state.is_empty():
-		# 恢复进度：不复位列标志/不重跑开局 tick，直接进保存时的阶段
-		_apply_resume_state(resume_state)
-	else:
-		# 首个玩家回合必须在 battle_ready 之前启动：
-		# 监听方恢复后会立即行动结算，若 start_player_phase 仍在其后执行，
-		# 复位 hasActed 会覆盖已落地的结算置位。
-		turn.start_player_phase()
-	battle_ready.emit()
-
-
-func _play_encounter_opening() -> void:
-	var transition_mode: StringName = &"b2_reveal"
-	battle_ui.set_phase_text("遭遇战", Color(0.95, 0.78, 0.32))
-	encounter_started.emit(transition_mode)
-	print("[Battle] EncounterStart mode=%s" % String(transition_mode))
-	_encounter_transition = EncounterTransitionScript.new()
-	add_child(_encounter_transition)
-	await _encounter_transition.play(transition_mode)
-	if not is_inside_tree() or _battle_ended:
-		return
-	_battle_presentation = BattlePresentationScript.new()
-	add_child(_battle_presentation)
-	var presentation_camera: Camera3D = board.camera
-	await _battle_presentation.play_standoff(
-		_unit_sprites, presentation_camera, true
-	)
-	if not is_inside_tree() or _battle_ended:
-		return
-	await battle_ui.play_opening(
-		CampaignAdapter.victory_text(turn.victory), CampaignAdapter.defeat_text(turn.victory, turn.defeat)
-	)
 
 
 ## B2 切场景模式渲染初始化：等距方块地形（像素版 Minecraft 风格，复用世界渲染管线）

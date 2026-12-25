@@ -4,7 +4,7 @@
 ## identity = "campaign:<profile_id>"，复用 BattleSaveStore 的原子写（tmp→bak→main）。
 ##
 ## 读取语义（read_layers，供上层做 codec 级回退）：主档与备份分层返回，JSON 解析
-## 在本层，结构校验在上层（session+codec）——主档"合法 JSON 但结构损坏"时由上层
+## 在本层，结构校验在上层（profiles + codec）——主档"合法 JSON 但结构损坏"时由上层
 ## 决定是否回退验证后的备份；未来版本主档由上层直接拒绝、绝不回退旧备份。
 ##
 ## 删除语义：支持彻底损坏档案的确认删除——按 identity 定位失败后按内容 id 扫描，

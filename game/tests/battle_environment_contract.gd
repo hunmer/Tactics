@@ -434,8 +434,8 @@ func _check_reflections(renderer: Node) -> void:
 	var water: ShaderMaterial = field.layers.Glints.material_override
 	var atlas: Texture2D = water.get_shader_parameter("bank_atlas")
 	var lookup: Texture2D = water.get_shader_parameter("bank_sources")
-	var data: Image = field._reflections._sources
-	check(lookup.get_width() == field._reflections.STRIDE and lookup.get_height() == 1, "只为水格分配倒影数据")
+	var data: Image = field._main.reflections._sources
+	check(lookup.get_width() == field._main.reflections.STRIDE and lookup.get_height() == 1, "只为水格分配倒影数据")
 	check(data.get_pixel(2, 0).a > 0.0 and data.get_pixel(3, 0).r > 0.0, "近岸树木记录图集序号和显示尺寸")
 	renderer.set_torch_blocks([{"x": 1, "y": 0, "light_color": Color(0.9, 0.4, 0.15), "light_energy": 1.2}])
 	check(data.get_pixel(1, 0).is_equal_approx(Color(0.9, 0.4, 0.15, 1.2)), "火光倒影取自场景灯色和能量")
@@ -481,16 +481,20 @@ func _check_roof(renderer: Node) -> void:
 		"远景和屋顶同步融雪")
 
 
+func _near_edge(field: Field) -> PackedFloat32Array:
+	return field.focus_material.get_shader_parameter("near_edge")
+
+
 func _check_foreground(field: Field, camera: Camera3D) -> void:
 	var original: float = camera.get("zoom")
 	camera.set("zoom", 0.5)
 	field.update_haze(camera)
 	var wide: float = field.focus_material.get_shader_parameter("near_lod")
-	var start := field._focus_edge[0]
+	var start := _near_edge(field)[0]
 	camera.set("zoom", 4.0)
 	field.update_haze(camera)
-	var edge := field._focus_edge[0]
-	check(field._focus_edge.size() == 64 and edge < start and edge >= 0.64
+	var edge := _near_edge(field)[0]
+	check(_near_edge(field).size() == 64 and edge < start and edge >= 0.64
 		and field.focus_material.get_shader_parameter("near_lod") > wide, "放大时前景加深，画面中心仍清晰")
 	var unit := Node3D.new()
 	root.add_child(unit)
@@ -498,11 +502,11 @@ func _check_foreground(field: Field, camera: Camera3D) -> void:
 	field.units = {"near": unit}
 	field.advance(0.0)
 	field.update_haze(camera)
-	check(field._focus_edge[32] > 0.86 and field._focus_edge[0] == edge, "前景角色脚下保持清晰，两侧继续虚化")
+	check(_near_edge(field)[32] > 0.86 and _near_edge(field)[0] == edge, "前景角色脚下保持清晰，两侧继续虚化")
 	unit.position = camera.get("focus_position")
 	field.advance(0.0)
 	field.update_haze(camera)
-	check(field._focus_edge[32] == edge, "角色离开后恢复虚化")
+	check(_near_edge(field)[32] == edge, "角色离开后恢复虚化")
 	unit.free()
 	field.units.clear()
 	var cursor := Node2D.new()
@@ -510,10 +514,10 @@ func _check_foreground(field: Field, camera: Camera3D) -> void:
 	field.focus_cursor = cursor
 	cursor.position = camera.get_viewport().get_visible_rect().size * Vector2(0.5, 0.88)
 	field.update_haze(camera)
-	check(field._focus_edge[32] > 0.88, "光标选中的前景格保持清晰")
+	check(_near_edge(field)[32] > 0.88, "光标选中的前景格保持清晰")
 	cursor.visible = false
 	field.update_haze(camera)
-	check(field._focus_edge[32] == edge, "隐藏光标后不残留清晰带")
+	check(_near_edge(field)[32] == edge, "隐藏光标后不残留清晰带")
 	cursor.free()
 	camera.set("zoom", original)
 	field.update_haze(camera)
@@ -884,6 +888,15 @@ func _run() -> void:
 	walker.free()
 	var sky := Environment.new()
 	field.use_sky(sky)
+	var layer_count := field.get_child_count()
+	field.use_sky(sky)
+	check(field.get_child_count() == layer_count, "重复绑定天空复用远景与景深层")
+	var valley_layer := field.get_node("Valley") as CanvasLayer
+	var focus_layer := field.get_node("LandscapeFocus") as CanvasLayer
+	field.set_indoors(true)
+	check(not valley_layer.visible and not focus_layer.visible, "室内隐藏远景、景深与天气叠层")
+	field.set_indoors(false)
+	check(valley_layer.visible and focus_layer.visible, "返回室外恢复叠层")
 	_check_foreground(field, camera)
 	field.update_haze(camera)
 	check(sky.fog_enabled and sky.fog_depth_begin > camera.presentation_distance, "远景雾在焦点后开始")
