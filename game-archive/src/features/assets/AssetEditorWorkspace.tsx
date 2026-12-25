@@ -6,6 +6,7 @@
 // 保存/上传引起的列表更新不触发重选（selectedId 未变即早退），未保存编辑不被服务端基线覆盖；
 // 编辑（dirty 状态）切换素材不做确认——与拆分前素材库内切换素材的行为一致。
 import { skillTypes } from "../../../shared/battle_skill.mjs"
+import { MountPreview, mounts, ridingProjectId } from "./editor/OutfitTab"
 import { SkillAvatar } from "./editor/SkillAvatar"
 import { useEffect, useRef, useState } from "react"
 import { Castle, FileText, Grid2X2, Images, Leaf, Mountain, Music, Plus, Sparkles, Swords, Trash2, Users, Zap } from "lucide-react"
@@ -352,7 +353,9 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
     loadingMore,
     loadMore,
   } = controller
-  const [panel, setPanel] = useState<"assets" | "videos" | "world">("assets")
+  const [panel, setPanel] = useState<"assets" | "videos" | "world" | "mounts">("assets")
+  const [mount, setMount] = useState(mounts[0])
+  const showMounts = panel === "mounts" && projectId === ridingProjectId
   const showVideos = panel === "videos"
   const [videoPath, setVideoPath] = useState("")
   const { videos, videosLoading, videosError, refreshVideos } = useProjectVideos(projectId, "preview", showVideos)
@@ -466,7 +469,7 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
         <div className="grid gap-5 md:h-full md:grid-cols-[300px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
           <aside className="flex flex-col rounded-xl border bg-card p-3">
           <h2 className="px-2 pb-2 pt-1 text-xs font-medium text-muted-foreground">
-            素材 · {panel === "world" ? "世界地图" : (showVideos ? videos : assets)?.length ?? "…"}
+            素材 · {showMounts ? mounts.length : panel === "world" ? "世界地图" : (showVideos ? videos : assets)?.length ?? "…"}
             {panel === "assets" && total !== null && total > (assets?.length ?? 0) ? ` / ${total}` : ""}
           </h2>
 
@@ -483,6 +486,11 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
                 {candidate === "all" ? "全部" : KIND_LABELS[candidate]}
               </Button>
             ))}
+            {projectId === ridingProjectId && (
+              <Button size="sm" variant={showMounts ? "default" : "outline"} aria-pressed={showMounts} onClick={() => setPanel("mounts")}>
+                坐骑
+              </Button>
+            )}
             <Button size="sm" variant={showVideos ? "default" : "outline"} aria-pressed={showVideos} onClick={() => setPanel("videos")}>
               视频
             </Button>
@@ -491,7 +499,17 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
             </Button>
           </div>
 
-          {panel === "world" ? <p className="px-2 text-sm text-muted-foreground">项目共用一张底图。请在故事分支中配置关卡地图节点。</p> : showVideos ? (
+          {showMounts ? (
+            <div className="scroll-area min-h-0 flex-1 space-y-1">
+              {mounts.map(item => (
+                <button key={item.id} type="button" aria-pressed={item.id === mount.id}
+                  className="block w-full rounded-md p-2 text-left text-sm hover:bg-muted aria-pressed:bg-accent"
+                  onClick={() => setMount(item)}>
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          ) : panel === "world" ? <p className="px-2 text-sm text-muted-foreground">项目共用一张底图。请在故事分支中配置关卡地图节点。</p> : showVideos ? (
             <div className="scroll-area min-h-0 flex-1 space-y-1">
               {videosLoading && <p role="status">正在读取视频…</p>}
               {videosError && <p role="alert" className="text-destructive">{videosError}</p>}
@@ -594,7 +612,7 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
         </aside>
 
         <section className="min-w-0 md:min-h-0 md:scroll-area md:pr-1">
-          {panel === "world" ? <WorldMapEditor key={projectId} projectId={projectId} /> : showVideos ? video && (
+          {showMounts ? <MountPreview key={mount.id} mount={mount} /> : panel === "world" ? <WorldMapEditor key={projectId} projectId={projectId} /> : showVideos ? video && (
             <div className="space-y-3 rounded-xl border bg-card p-4">
               <h2 className="font-semibold">{video.description || video.name}</h2>
               <video key={video.path} className="max-h-[60vh] w-full rounded-lg bg-black" controls preload="metadata"

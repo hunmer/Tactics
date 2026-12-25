@@ -1402,6 +1402,16 @@
       "bytes": 224398
     },
     {
+      "path": "characters/riding/pegasus.webp",
+      "sha256": "4620ab6fd58dc437aba15d4a350c2bc4bd9c1f9c35e1d26e79727f094005713d",
+      "bytes": 369530
+    },
+    {
+      "path": "characters/riding/special_pegasus.webp",
+      "sha256": "ce384cd6b58e064e01af091db879643857e052ef777c87a6d351cd40c3dbdb38",
+      "bytes": 111146
+    },
+    {
       "path": "characters/turnarounds/ash_berserker.webp",
       "sha256": "0dae22ee95ee7666400090a56954be200ac6f3942d941d5c20a56524b85322a7",
       "bytes": 544646

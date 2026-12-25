@@ -7,6 +7,16 @@ import { builtinMediaFileUrl } from "../mediaApi.mjs"
 import { useAssetImage } from "../useAssetImage"
 
 const project = "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a"
+export { project as ridingProjectId }
+
+// 与 RidingFrames.LABELS 保持一致，排除徒步及骑手、武器图层。
+export const mounts = Object.entries({
+  horse: "战马", horse02: "战马 02 · 赤缨玄甲", horse03: "战马 03 · 栗鬃驮马",
+  horse08: "战马 08 · 霜晶白马", horse09: "战马 09 · 紫金王骑", pegasus: "天马 · 霜羽",
+  wyvern: "飞龙", wyvern01: "飞龙 01 · 赤焰", wyvern03: "飞龙 03 · 夜紫",
+  wyvern07: "飞龙 07 · 辉金", wyvern08: "飞龙 08 · 幽骨",
+}).map(([id, label]) => ({ id, label }))
+
 const data = JSON.parse(frames) as {
   actors: Record<string, { anchors: number[][]; swaps: Record<string, number> }>
   actions: Record<string, [number, number]>
@@ -149,8 +159,48 @@ const RidingGrid = memo(function RidingGrid({ actor, isSpecial = false }: { acto
   </>
 })
 
+export function MountPreview({ mount }: { mount: typeof mounts[number] }) {
+  const normal = useRidingLayer(mount.id)
+  const extra = useRidingLayer("special_" + mount.id)
+  const [images, setImages] = useState<HTMLImageElement[] | null>()
+  useEffect(() => {
+    if (!normal || !extra) return
+    let active = true
+    decodeLayers([normal, extra]).then(layers => {
+      if (active) setImages(layers)
+    }).catch(() => { if (active) setImages(null) })
+    return () => { active = false }
+  }, [normal, extra])
+
+  // 天马采用飞行动作和战马的特殊动作。单独预览只取底图，跳过两行遮罩。
+  const start = mount.id.startsWith("horse") ? 0 : 2 * directions.length
+  const attack = mount.id.startsWith("wyvern") ? 4 : 0
+  const motions = ridingMotions.slice(start, start + 2 * directions.length).map(m => ({
+    ...m, label: m.label.replace(/^骑[马龙]/, ""),
+  }))
+  const actions = special.actions.slice(attack, attack + 4).map(m => ({
+    ...m, label: m.label.replace(/战马|飞龙/g, mount.label.split(" ")[0]),
+  }))
+  function strip(image: HTMLImageElement, row: number) {
+    const canvas = document.createElement("canvas")
+    canvas.width = image.width
+    canvas.height = riding.size
+    canvas.getContext("2d")!.drawImage(image, 0, -row * riding.size)
+    return canvas
+  }
+  return <div className="space-y-4 rounded-xl border bg-card p-4">
+    <h2 className="font-semibold">{mount.label}</h2>
+    {images ? <>
+      <MotionGrid motions={motions} size={riding.size} strip={m =>
+        strip(images[0], (Math.floor(m.frames[0] / riding.columns) % (2 * riding.directions.length)) * 3)} />
+      <h3 className="text-sm font-medium">特殊动作</h3>
+      <MotionGrid motions={actions} size={special.size} strip={m => strip(images[1], actions.indexOf(m))} />
+    </> : <p>{images === null ? "坐骑图集加载失败" : "正在加载坐骑图集…"}</p>}
+  </div>
+}
+
 function MotionGrid({ actor, motions, size, strip }: {
-  actor: string; motions: Motion[]; size: number; strip: (motion: Motion) => HTMLCanvasElement
+  actor?: string; motions: Motion[]; size: number; strip: (motion: Motion) => HTMLCanvasElement
 }) {
   const grid = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -179,7 +229,7 @@ function MotionGrid({ actor, motions, size, strip }: {
   }, [motions, size, strip])
   return (
     <div ref={grid} className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(138px,1fr))]">
-      {motions.map(m => <a key={m.id} href={preview + "#actor=" + actor + "&motion=" + m.id}
+      {motions.map(m => <a key={m.id} href={actor ? preview + "#actor=" + actor + "&motion=" + m.id : undefined}
         className="rounded-lg border bg-background p-2 text-center hover:border-primary">
         <canvas width={size} height={size} className="mx-auto w-full max-w-36 rounded bg-slate-900 [image-rendering:pixelated]" />
         <div className="mt-2 text-xs font-medium">{m.label.replace("左","右")}</div>
