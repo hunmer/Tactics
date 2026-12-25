@@ -16,10 +16,24 @@ python3 -m http.server 8067 --bind 127.0.0.1 --directory .tmp/export/web
 
 存档使用当前浏览器的 IndexedDB。保存后等待数秒再刷新，选择继续征程并恢复战斗。更换站点、端口或浏览器不会迁移存档。隐私模式和清除站点数据可能导致存档丢失。
 
-## 发布到 GitHub Pages
+## 版本标签自动构建
+
+推送以小写 `v` 开头的 Git 标签（例如 `v1.0.0`、`v1.1.0-rc.1`）后，[Web sample](https://github.com/hunmer/Tactics/actions/workflows/web-sample.yml) 会检出标签对应的提交，在 Chromium 中测试两章流程，再导出不含测试驱动的网页。无需本地构建或上传 `dist`。普通分支提交、提交信息里的 `v` 和删除标签不会触发构建任务。
+
+在含有该工作流的提交上执行，每次使用新版本号。
+
+```powershell
+git push origin main
+git tag -a v1.0.0 -m "v1.0.0"
+git push origin refs/tags/v1.0.0
+```
+
+构建成功后，在对应运行的 **Artifacts** 下载 `tactics-web-v1.0.0`（ZIP，保留 14 天）。解压后在含 `index.html` 的目录启动 HTTP 服务即可试玩。标签构建不会更新公开站点。
+
+## 手动发布到 GitHub Pages
 
 1. 将工作流和相关源文件推送到默认分支。在仓库 Settings → Pages → Build and deployment 将 Source 设为 GitHub Actions。
-2. 在 Actions → Web sample → Run workflow 选择 `main`。默认只运行浏览器测试并上传静态站点构件。需要公开发布时勾选 `deploy`，仅 `main` 可部署。
+2. 在 Actions → Web sample → Run workflow 选择 `main`。默认仅测试并上传 ZIP。需要公开发布时勾选 `deploy`，仅允许从 `main` 发布。此操作会重新测试并构建当前 `main`，如需发布刚验证的版本，请确认它与标签指向同一提交。
 3. 等待 `publish` 成功，打开该任务输出的站点地址，验证新建冒险、战斗和刷新续玩。不要提交导出目录或把测试包部署到线上。
 
 ## 加载与故障恢复
