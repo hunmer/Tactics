@@ -27,6 +27,8 @@ var _voices: Dictionary = {}
 var _unit_voice_ids: Dictionary = {}
 var _voice_cache: Dictionary = {}
 var _next_selection: Dictionary = {}
+# 同一角色可能每场只升一次，跨战斗保留轮换顺序。
+static var _next_level_up: Dictionary = {}
 var _action_voice: AudioStreamPlayer
 var _reaction_voice: AudioStreamPlayer
 var grid: GridSystem
@@ -78,7 +80,12 @@ func play_retreat(unit: Dictionary) -> void:
 
 
 func play_level_up(unit: Dictionary) -> void:
-	_play_voice(_action_voice, _voice_id(unit), "level_up")
+	var voice_id := _voice_id(unit)
+	var slot: String = _next_level_up.get(voice_id, "level_up")
+	if _play_voice(_action_voice, voice_id, slot) != null:
+		_next_level_up[voice_id] = "level_up_2" if slot == "level_up" else "level_up"
+	elif slot == "level_up_2":
+		_play_voice(_action_voice, voice_id, "level_up")
 
 
 func _play_voice(player: AudioStreamPlayer, voice_id: String, slot: String) -> AudioStreamPlayer:

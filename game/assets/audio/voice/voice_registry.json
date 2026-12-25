@@ -21,7 +21,8 @@
       "understand",
       "select",
       "select_2",
-      "level_up"
+      "level_up",
+      "level_up_2"
     ]
   },
   "characters": {
@@ -127,6 +128,11 @@
           "path": "res://assets/audio/voice/char_hero/level_up.ogg",
           "line_ja": "もう少し、強くなれたかな。",
           "duration_s": 1.901
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_hero/level_up_2.ogg",
+          "line_ja": "これで、みんなを守れる！",
+          "duration_s": 2.031
         }
       }
     },
@@ -232,6 +238,11 @@
           "path": "res://assets/audio/voice/char_best_friend/level_up.ogg",
           "line_ja": "よし、腕が上がったぞ！",
           "duration_s": 2.367
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_best_friend/level_up_2.ogg",
+          "line_ja": "おっ、いい感じだな！",
+          "duration_s": 1.821
         }
       }
     },
@@ -337,6 +348,11 @@
           "path": "res://assets/audio/voice/char_elf_companion/level_up.ogg",
           "line_ja": "この感覚、悪くないわね。",
           "duration_s": 2.093
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_elf_companion/level_up_2.ogg",
+          "line_ja": "風の声が、よく聞こえる。",
+          "duration_s": 2.202
         }
       }
     },
@@ -442,6 +458,11 @@
           "path": "res://assets/audio/voice/char_knight_officer/level_up.ogg",
           "line_ja": "鍛錬の成果だな。",
           "duration_s": 1.553
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_knight_officer/level_up_2.ogg",
+          "line_ja": "まだ先へ進めます。",
+          "duration_s": 1.505
         }
       }
     },
@@ -547,6 +568,11 @@
           "path": "res://assets/audio/voice/char_mercenary/level_up.ogg",
           "line_ja": "狙いが冴えてきたな。",
           "duration_s": 1.946
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_mercenary/level_up_2.ogg",
+          "line_ja": "こりゃ、いい調子だ。",
+          "duration_s": 1.95
         }
       }
     },
@@ -652,6 +678,11 @@
           "path": "res://assets/audio/voice/char_pegasus/level_up.ogg",
           "line_ja": "もっと高く飛べそう！",
           "duration_s": 1.657
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_pegasus/level_up_2.ogg",
+          "line_ja": "風に乗れたよ！",
+          "duration_s": 1.252
         }
       }
     },
@@ -757,6 +788,11 @@
           "path": "res://assets/audio/voice/char_priest/level_up.ogg",
           "line_ja": "これで、もっと救えます。",
           "duration_s": 1.926
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_priest/level_up_2.ogg",
+          "line_ja": "祈りが届きました。",
+          "duration_s": 1.33
         }
       }
     },
@@ -862,6 +898,11 @@
           "path": "res://assets/audio/voice/char_hierarch/level_up.ogg",
           "line_ja": "神の恵みに感謝を。",
           "duration_s": 2.275
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_hierarch/level_up_2.ogg",
+          "line_ja": "光が満ちてゆく。",
+          "duration_s": 1.532
         }
       }
     },
@@ -967,6 +1008,11 @@
           "path": "res://assets/audio/voice/char_emperor/level_up.ogg",
           "line_ja": "力がみなぎるぞ。",
           "duration_s": 1.651
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_emperor/level_up_2.ogg",
+          "line_ja": "余に限界などない。",
+          "duration_s": 1.722
         }
       }
     },
@@ -1072,6 +1118,11 @@
           "path": "res://assets/audio/voice/char_ash_berserker/level_up.ogg",
           "line_ja": "まだまだ強くなるぞ！",
           "duration_s": 1.921
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_ash_berserker/level_up_2.ogg",
+          "line_ja": "血がたぎるぜ！",
+          "duration_s": 1.197
         }
       }
     },
@@ -1177,6 +1228,11 @@
           "path": "res://assets/audio/voice/char_young_crusader/level_up.ogg",
           "line_ja": "また一歩、近づきました！",
           "duration_s": 1.987
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_young_crusader/level_up_2.ogg",
+          "line_ja": "この力を、みんなのために！",
+          "duration_s": 1.752
         }
       }
     },
@@ -1282,6 +1338,11 @@
           "path": "res://assets/audio/voice/char_thief/level_up.ogg",
           "line_ja": "体が軽いぞ！",
           "duration_s": 1.297
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_thief/level_up_2.ogg",
+          "line_ja": "足音、聞こえた？",
+          "duration_s": 1.621
         }
       }
     },
@@ -1387,6 +1448,11 @@
           "path": "res://assets/audio/voice/char_imperial_friend/level_up.ogg",
           "line_ja": "一段と腕を上げたな。",
           "duration_s": 1.847
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_imperial_friend/level_up_2.ogg",
+          "line_ja": "この力、無駄にはしない。",
+          "duration_s": 1.768
         }
       }
     },
@@ -1492,6 +1558,11 @@
           "path": "res://assets/audio/voice/char_veteran_shieldbearer/level_up.ogg",
           "line_ja": "わしもまだまだ成長するわい。",
           "duration_s": 2.493
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_veteran_shieldbearer/level_up_2.ogg",
+          "line_ja": "まだ若いもんには負けん！",
+          "duration_s": 1.901
         }
       }
     },
@@ -1597,6 +1668,11 @@
           "path": "res://assets/audio/voice/char_hero_brother/level_up.ogg",
           "line_ja": "剣が手になじんできた。",
           "duration_s": 1.618
+        },
+        "level_up_2": {
+          "path": "res://assets/audio/voice/char_hero_brother/level_up_2.ogg",
+          "line_ja": "これなら、悪くない。",
+          "duration_s": 1.766
         }
       }
     }

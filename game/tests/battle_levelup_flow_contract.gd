@@ -369,6 +369,7 @@ func _phase_c2_skill_survive() -> void:
 	var attacker: Dictionary = chapter.playerUnits[0]
 	var defender: Dictionary = chapter.enemyUnits[0]
 	_mutate_attacker(attacker, 70)  # 70 + 命中10 = 80 → 恰好一级（守方存活）
+	attacker[&"assetId"] = "char_hero"
 	_mutate_defender(defender, 999)
 	var battle = await _make_battle(chapter)
 	if battle == null or battle.get_script() == null:
@@ -397,6 +398,9 @@ func _phase_c2_skill_survive() -> void:
 		var counts1 := _meta_levelup_count(battle)
 		_expect(ts1 >= 0.0 and ts1 != ts0, "C2 真实 Sfx.play(ui_levelup) 被调用（%f → %f）" % [ts0, ts1])
 		_expect(counts1 == counts0 + 1, "C2 battle meta ui_levelup 计数 +1（%d → %d）" % [counts0, counts1])
+		var voice: AudioStreamPlayer = battle._sfx.get_node("ActionVoice")
+		_expect(voice.playing and voice.stream.resource_path.ends_with("/char_hero/level_up_2.ogg"),
+			"C2 主角跨战斗轮换到第二句，不受精灵同伴升级影响")
 		battle._level_up.skip()
 		var idle := await _wait_until(func() -> bool: return battle.mode == battle.Mode.IDLE, 4000)
 		_expect(idle, "C2 skip 后 _resolve_skill 返还控制（mode 回 IDLE，实际 %d）" % battle.mode)

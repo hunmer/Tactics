@@ -1,16 +1,16 @@
-id	level_up
-char_hero	もう少し、強くなれたかな。
-char_best_friend	よし、腕が上がったぞ！
-char_elf_companion	この感覚、悪くないわね。
-char_knight_officer	鍛錬の成果だな。
-char_mercenary	狙いが冴えてきたな。
-char_pegasus	もっと高く飛べそう！
-char_priest	これで、もっと救えます。
-char_hierarch	神の恵みに感謝を。
-char_emperor	力がみなぎるぞ。
-char_ash_berserker	まだまだ強くなるぞ！
-char_young_crusader	また一歩、近づきました！
-char_thief	体が軽いぞ！
-char_imperial_friend	一段と腕を上げたな。
-char_veteran_shieldbearer	わしもまだまだ成長するわい。
-char_hero_brother	剣が手になじんできた。
+id	level_up	level_up_2
+char_hero	もう少し、強くなれたかな。	これで、みんなを守れる！
+char_best_friend	よし、腕が上がったぞ！	おっ、いい感じだな！
+char_elf_companion	この感覚、悪くないわね。	風の声が、よく聞こえる。
+char_knight_officer	鍛錬の成果だな。	まだ先へ進めます。
+char_mercenary	狙いが冴えてきたな。	こりゃ、いい調子だ。
+char_pegasus	もっと高く飛べそう！	風に乗れたよ！
+char_priest	これで、もっと救えます。	祈りが届きました。
+char_hierarch	神の恵みに感謝を。	光が満ちてゆく。
+char_emperor	力がみなぎるぞ。	余に限界などない。
+char_ash_berserker	まだまだ強くなるぞ！	血がたぎるぜ！
+char_young_crusader	また一歩、近づきました！	この力を、みんなのために！
+char_thief	体が軽いぞ！	足音、聞こえた？
+char_imperial_friend	一段と腕を上げたな。	この力、無駄にはしない。
+char_veteran_shieldbearer	わしもまだまだ成長するわい。	まだ若いもんには負けん！
+char_hero_brother	剣が手になじんできた。	これなら、悪くない。
