@@ -460,6 +460,7 @@ var focus_cursor: Node2D:
 
 func use_sky(environment: Environment) -> void:
 	_view.use_sky(self, environment, air, night)
+	_view.set_weather_visible(weather != "clear")
 
 
 func update_haze(camera: Camera3D) -> void:
@@ -540,6 +541,7 @@ static func _layered_quads(layers_uv: Array[float]) -> ArrayMesh:
 
 func set_weather(mode: String) -> void:
 	climate.set_mode(mode)
+	_view.set_weather_visible(weather != "clear")
 	strength = 1.7 if weather == "rain" else (1.2 if weather == "snow" else 1.0)
 	if weather == "clear":
 		_drop_indices.clear()

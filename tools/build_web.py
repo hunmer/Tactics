@@ -19,7 +19,43 @@ OUTPUT = ROOT / ".tmp/export/web"
 STORY_MUSIC = {f"audio/bgm/bgm_story_{track}.mp3" for track in ("bloodrite", "reveal", "sad", "bond", "choice")}
 
 
-def seed_group(name):
+def riding_layers(groups):
+    """Include default mounts for every difficulty and reinforcement wave, even on a cold resume."""
+    base = groups["base"]
+    sample = json.loads(base["web_data/sample.json"].read_bytes())
+    registry = json.loads((ROOT / "game/assets/character_art_registry.json").read_bytes())
+    actors = {row["name_cn"]: key for key, row in registry["characters"].items()}
+    jobs = sample["content_snapshot"]["professions"]["professions"]
+    cavalry = {job["id"] for job in jobs if job["moveType"] == "cavalry"}
+    layers = set()
+
+    def visit(data):
+        if isinstance(data, list):
+            for item in data:
+                visit(item)
+        elif isinstance(data, dict):
+            job = data.get("class")
+            if job in cavalry or job == "pegasusKnight" or data.get("mountId"):
+                mount = data.get("mountId") or ("pegasus" if job == "pegasusKnight" else "horse")
+                actor = data.get("characterId") or actors.get(data.get("name")) or registry["class_defaults"].get(job)
+                if str(data.get("asset_id", "")).startswith("char_"):
+                    actor = data["asset_id"][5:]
+                layers.add(mount)
+                if actor:
+                    layers.update((actor + "_head", actor + "_outfit"))
+                if data.get("jobOutfit"):
+                    layers.add("job_" + data.get("outfitId", job) + "_outfit")
+            for value in data.values():
+                visit(value)
+
+    for level in sample["manifest"]["levels"]:
+        chapter = json.loads(base["web_data/" + level["path"]].read_bytes())
+        for field in ("initialRoster", "playerUnits", "enemyUnits", "difficultyUnits", "reinforcements"):
+            visit(chapter.get(field))
+    return layers
+
+
+def seed_group(name, riding):
     if name.startswith(("audio/ambience/", "characters/turnarounds/")):
         return None
     if name in STORY_MUSIC:
@@ -29,11 +65,14 @@ def seed_group(name):
     if name.startswith(("characters/busts/", "characters/expressions/", "characters/outfit_sheets/",
                         "backgrounds/", "audio/voice/")):
         return "cast"
-    if name.startswith(("terrain/", "buildings/")) and not re.match(r"(terrain|buildings)/ch0[12]_", name):
-        return None
-    if name.startswith(("characters/riding/", "characters/outfits/", "buildings/", "terrain/",
-                        "bg/battle_", "weapons/", "tiles/")):
-        return "battle"
+    if name.startswith(("terrain/", "buildings/")):
+        chapter = re.match(r"(terrain|buildings)/(ch0[12])_", name)
+        return "battle_" + chapter[2] if chapter else None
+    if name.startswith("characters/riding/"):
+        key = Path(name).stem.removeprefix("special_")
+        return "battle_common" if key in riding or key.endswith("_arm") else "wardrobe"
+    if name.startswith(("characters/outfits/", "bg/battle_", "weapons/", "tiles/")):
+        return "battle_common"
     return "base"
 
 
@@ -41,9 +80,10 @@ def package(directory, site):
     subprocess.run(["node", "game-archive/scripts/web-sample.mjs", directory], cwd=ROOT, check=True)
     groups = {p.name: {f.relative_to(p).as_posix(): f for f in p.rglob("*") if f.is_file()}
               for p in directory.iterdir() if p.is_dir()}
+    riding = riding_layers(groups)
     files, _ = read_media_manifest()
     for name, path in files:
-        group = seed_group(str(name))
+        group = seed_group(str(name), riding)
         if group:
             groups.setdefault(group, {})["archive_content/" + str(name)] = path
     groups["base"]["archive_content/weapons/catalog.json"] = Path(SEED_CONTENT_DIR, "weapons/catalog.json")

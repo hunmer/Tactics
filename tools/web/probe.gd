@@ -41,6 +41,20 @@ func _process(_delta: float) -> void:
 			main._modal_layer.get_child(-1).close("resume")
 		elif phase == "resume" and main._srpg_screen_id == "prep":
 			_fail("missing interrupted battle prompt")
+		elif phase == "resume" and main._srpg_screen_id == "worldmap" and CampaignSession.story_position().get("stage") == "end":
+			# 通关存档从空的内存文件系统直接重开第二章，不能依赖上一关残留。
+			phase = "replay"
+			await main._enter_chapter(CampaignSession, CampaignConfig.levels()[1].id)
+			if main._srpg_screen_id != "prep" or FileAccess.file_exists("res://archive_content/characters/riding/wyvern.webp"):
+				_fail("cold replay")
+				return
+			print("WEB_PROBE WARDROBE")
+			await main._on_srpg_action("prep.tab", {"tab": "wardrobe"})
+			if main.find_child("Wardrobe", true, false) == null or not FileAccess.file_exists("res://archive_content/characters/riding/wyvern.webp"):
+				_fail("wardrobe")
+				return
+			print("WEB_PROBE REPLAY")
+			set_process(false)
 		elif phase == "result" and main._srpg_screen_id == "results":
 			var cursor := CampaignSession.story_position()
 			if CampaignSession.get_last_result().get("result") != "win" or cursor.has("error"):

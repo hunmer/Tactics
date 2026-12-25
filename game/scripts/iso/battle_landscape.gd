@@ -11,6 +11,7 @@ var focus_material := ShaderMaterial.new()
 
 var _backdrop: CanvasLayer
 var _focus: CanvasLayer
+var _weather_overlay: ColorRect
 
 
 func _layer(host: Node, label: String, order: int) -> CanvasLayer:
@@ -21,24 +22,56 @@ func _layer(host: Node, label: String, order: int) -> CanvasLayer:
 	return layer
 
 
-func _overlay(layer: CanvasLayer, material: ShaderMaterial, shader: Shader) -> void:
+func _overlay(layer: Node, material: ShaderMaterial, shader: Shader) -> ColorRect:
 	var rect := ColorRect.new()
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	material.shader = shader
 	rect.material = material
 	layer.add_child(rect)
+	return rect
+
+
+## 远景着色器按 320 行取整采样。网页只算一次每个像素，最近邻铺满画面。
+func _web_backdrop() -> SubViewport:
+	var buffer := SubViewport.new()
+	buffer.disable_3d = true
+	buffer.gui_disable_input = true
+	_backdrop.add_child(buffer)
+	var output := TextureRect.new()
+	output.texture = buffer.get_texture()
+	output.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	output.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	output.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_backdrop.add_child(output)
+	output.resized.connect(_size_backdrop.bind(output, buffer))
+	output.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_size_backdrop(output, buffer)
+	return buffer
+
+
+func _size_backdrop(output: TextureRect, buffer: SubViewport) -> void:
+	if output.size.y > 0:
+		buffer.size = Vector2i(maxi(2, roundi(320.0 * output.size.aspect())), 320)
+
+
+func set_weather_visible(enabled: bool) -> void:
+	if _weather_overlay != null:
+		_weather_overlay.visible = enabled
 
 
 func use_sky(host: Node, environment: Environment, air: BattleSky, night: float) -> void:
 	if _focus == null:
 		_focus = _layer(host, "LandscapeFocus", -1)
-		_overlay(_focus, focus_material, preload("res://shaders/tilt_shift_dof.gdshader"))
-		focus_material.set_shader_parameter("focus_feather", 0.19)
-		_overlay(_focus, weather_material, preload("res://shaders/weather_overlay.gdshader"))
+		# WebGL 避免为移轴模糊每帧复制屏幕并生成 mipmap。
+		if not OS.has_feature("web_sample"):
+			_overlay(_focus, focus_material, preload("res://shaders/tilt_shift_dof.gdshader"))
+			focus_material.set_shader_parameter("focus_feather", 0.19)
+		_weather_overlay = _overlay(_focus, weather_material, preload("res://shaders/weather_overlay.gdshader"))
 	if _backdrop == null:
 		_backdrop = _layer(host, "Valley", -2)
-		_overlay(_backdrop, valley, preload("res://shaders/battle_valley.gdshader"))
+		var target: Node = _web_backdrop() if OS.has_feature("web_sample") else _backdrop
+		_overlay(target, valley, preload("res://shaders/battle_valley.gdshader"))
 		air.bind(valley)
 	sky = environment
 	sky.background_mode = Environment.BG_CANVAS
@@ -75,9 +108,10 @@ func update_haze(camera: Camera3D, units: Dictionary) -> void:
 	var pan := axis.dot(target) * 0.007 + axis.z * 0.19 + axis.x * 0.08
 	valley.set_shader_parameter("view_offset", Vector2(pan, closeup * 0.09))
 	valley.set_shader_parameter("sky_view", Vector4(target.x, target.z, axis.x, axis.z))
-	focus_material.set_shader_parameter("max_blur_lod", lerpf(0.85, 2.1, closeup))
-	focus_material.set_shader_parameter("focus_half_height", lerpf(0.33, 0.22, closeup))
-	_update_foreground(camera, closeup, units)
+	if focus_material.shader != null:
+		focus_material.set_shader_parameter("max_blur_lod", lerpf(0.85, 2.1, closeup))
+		focus_material.set_shader_parameter("focus_half_height", lerpf(0.33, 0.22, closeup))
+		_update_foreground(camera, closeup, units)
 	sky.fog_depth_begin = focus + 1.5
 	sky.fog_depth_end = focus + 15.0
 

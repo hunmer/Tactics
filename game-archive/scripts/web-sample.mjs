@@ -50,16 +50,31 @@ for (const flow of flows.slice(1)) {
 }
 const campaign = buildCampaignDocument(entries)
 campaign.opening = story.opening
-const dependencies = collectReleaseDependencies(assetsRoot, projectId, documents)
-if (dependencies.error) throw Error(dependencies.error)
-// Keep content-addressed pack URLs stable when the inputs haven't changed.
-const plan = planAssetFiles({assetsRoot, projectId, assets:dependencies.assets, baseFiles:[], updatedMs:0})
-if (plan.error) throw Error(plan.error)
-const assetBytes = new Map(plan.blobs.map(b => [b.sha256, b.bytes]))
-for (const f of plan.files) write("battle", f.path, assetBytes.get(f.sha256))
+const battlePacks = {}, owners = new Map(), library = new Map()
+function assetPlan(assets) {
+  const plan = planAssetFiles({assetsRoot, projectId, assets, baseFiles:[], updatedMs:0})
+  if (plan.error) throw Error(plan.error)
+  return plan
+}
 for (const [i, level] of campaign.levels.entries()) {
+  const group = "battle_" + flows[i+1].id
+  battlePacks[level.id] = group
+  const dependencies = collectReleaseDependencies(assetsRoot, projectId, [documents[i]])
+  if (dependencies.error) throw Error(dependencies.error)
+  for (const [id,asset] of dependencies.assets) library.set(id,asset)
+  for (const file of assetPlan(dependencies.assets).files) {
+    owners.set(file.path, owners.has(file.path) ? "battle_common" : group)
+  }
   levels.push({path:level.source, mapId:entries[i].mapId, id:level.id})
   register("base", level.source, Buffer.from(JSON.stringify(publishedDocument(documents[i], dependencies.assets))))
+}
+// Keep one complete descriptor library. Only the referenced bytes travel with each map.
+const plan = assetPlan(library)
+const assetBytes = new Map(plan.blobs.map(b => [b.sha256, b.bytes]))
+for (const f of plan.files) {
+  const owner = f.path === "assets/library.json" ? "battle_common" : owners.get(f.path)
+  if (!owner) throw Error("Unassigned battle asset: " + f.path)
+  write(owner, f.path, assetBytes.get(f.sha256))
 }
 const storyBytes = new Map(story.blobs.map(b => [b.sha256, b.bytes]))
 for (const f of story.files) {
@@ -77,6 +92,6 @@ if (!result.ok) throw Error(JSON.stringify(result.errors))
 const installed = {
   kind:"campaign", ok:true, server_id:"web-sample", project_id:projectId, version:"1",
   version_dir:"res://web_data", campaign_document:campaign, content_snapshot:result.snapshot,
-  manifest:{levels, files, requires:["user_assets.v1"]},
+  manifest:{levels, files, requires:["user_assets.v1"]}, battle_packs:battlePacks,
 }
 write("base", "sample.json", JSON.stringify(installed))

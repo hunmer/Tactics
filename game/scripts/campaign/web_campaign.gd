@@ -2,7 +2,9 @@
 extends Node
 
 const SAMPLE := "res://web_data/sample.json"
+const Riding = preload("res://scripts/characters/riding_frames.gd")
 var _packs: Dictionary
+var _battle_packs: Dictionary
 var _mounted := {}
 var _busy := false
 var _browser: JavaScriptObject
@@ -20,7 +22,24 @@ func open_sample(session: Node) -> Dictionary:
 	if not FileAccess.file_exists(SAMPLE):
 		return {"ok": false, "error": "样章资源未加载，请刷新网页重试。"}
 	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SAMPLE))
+	_battle_packs = source.battle_packs
 	return session.open_installed_campaign(StudioInstaller.new(), source)
+
+
+func _needs_wardrobe() -> bool:
+	for unit: Dictionary in CampaignSession.get_profile().get("roster", []):
+		var mount := str(unit.get("mountId", ""))
+		if mount.is_empty():
+			if not Riding.uses_default_horse(unit):
+				continue
+			mount = "pegasus" if unit.classId == &"pegasusKnight" else "horse"
+		var look := String(FreeCharacterSheet.look_for_unit(unit))
+		var actor := look.get_slice("@", 0)
+		var suit := "job_" + look.get_slice("@", 1) if look.contains("@") else actor
+		for layer: String in [mount, actor + "_head", suit + "_outfit"]:
+			if not FileAccess.file_exists("res://archive_content/characters/riding/%s.webp" % layer):
+				return true
+	return false
 
 
 func ensure_content(level_id: String, kind: String, screen: Node) -> String:
@@ -28,11 +47,25 @@ func ensure_content(level_id: String, kind: String, screen: Node) -> String:
 		return ""
 	if _busy:
 		return "正在下载资源，请稍后再试。"
-	for key: String in ["cast", level_id if kind == "opening" else "battle"]:
-		if _mounted.has(key) or not _packs.has(key):
+	var keys := ["cast"]
+	if kind == "opening":
+		if _packs.has(level_id):
+			keys.append(level_id)
+	elif kind == "wardrobe":
+		keys.append("wardrobe")
+	elif kind == "battle":
+		if not _battle_packs.has(level_id):
+			return "找不到此章节的战场资源。"
+		keys.append_array(["battle_common", _battle_packs[level_id], "wardrobe"])
+	for key: String in keys:
+		if _mounted.has(key):
 			continue
+		if key == "wardrobe" and kind == "battle" and not _needs_wardrobe():
+			continue
+		if not _packs.has(key):
+			return "资源清单不完整，请刷新网页。"
 		_busy = true
-		screen.show_loading("正在加载战场…" if key == "battle" else "正在加载剧情…", true)
+		screen.show_loading("正在加载资源…", true)
 		var failure := await _download(key)
 		_browser.webStage("", 0)
 		screen.hide_loading()
@@ -47,7 +80,13 @@ func ensure_content(level_id: String, kind: String, screen: Node) -> String:
 func _download(key: String) -> String:
 	var pack: Dictionary = _packs[key]
 	var path := "/%s.zip" % key
-	var label := "正在下载战场" if key == "battle" else ("正在下载角色与配乐" if key == "cast" else "正在下载剧情")
+	var label: String = {
+		"battle_common": "正在下载共用战场资源",
+		"battle_ch01": "正在下载第一章战场",
+		"battle_ch02": "正在下载第二章战场",
+		"wardrobe": "正在下载骑乘与换装素材",
+		"cast": "正在下载角色与配乐",
+	}.get(key, "正在下载剧情")
 	var transfer = _browser.loadSamplePack(pack.file, path, pack.bytes, pack.sha256, label)
 	if transfer == null:
 		return "网页加载器不可用，请刷新页面。"

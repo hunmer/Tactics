@@ -219,8 +219,17 @@ func _home_or_map() -> void:
 		show_srpg("worldmap")
 
 
+func _prepare_wardrobe() -> bool:
+	var failure := await _ensure_content("", "wardrobe")
+	if not failure.is_empty():
+		open_error("换装加载失败", failure)
+	return failure.is_empty()
+
+
 func _open_wardrobe(selected_id: String) -> void:
 	if modal_open():
+		return
+	if OS.has_feature("web_sample") and not await _prepare_wardrobe():
 		return
 	var head := ""
 	if _town != null:
@@ -723,7 +732,10 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			_srpg_state.selected_entry_id = ""
 			_refresh_srpg()
 		"prep.tab", "prep.select_tab":
-			_srpg_state.active_tab = String(payload.get("tab", payload.get("tab_id", "units")))
+			var tab := String(payload.get("tab", payload.get("tab_id", "units")))
+			if tab == "wardrobe" and OS.has_feature("web_sample") and not await _prepare_wardrobe():
+				return
+			_srpg_state.active_tab = tab
 			_refresh_srpg()
 		"prep.deploy":
 			if not _town_prep and not modal_open():
@@ -735,6 +747,8 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 		"prep.apply_wardrobe":
 			_apply_wardrobe(payload.members)
 		"prep.appearance":
+			if OS.has_feature("web_sample") and not await _prepare_wardrobe():
+				return
 			var result := CampaignFormatScript.call_dict(sess, "change_appearance", [
 				payload.unit_id, StringName(payload.job), payload.job_outfit])
 			if not result.get("ok", false):

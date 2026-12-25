@@ -6,12 +6,12 @@ const { join, resolve } = require("node:path")
 
 const root = resolve(__dirname, "../../.tmp/export/web-probe")
 const mime = { wasm: "application/wasm", html: "text/html", js: "application/javascript" }
-let battleRequests = 0
+let firstMapAttempts = 0
 const server = createServer((request, response) => {
   const match = /^\/Tactics\/([a-z0-9_.-]*)$/i.exec(request.url)
   const name = match && (match[1] || "index.html")
   const file = name && join(root, name)
-  if (name && name.startsWith("battle-") && ++battleRequests === 1) {
+  if (name && name.startsWith("battle_ch01-") && ++firstMapAttempts === 1) {
     response.writeHead(503).end()
     return
   }
@@ -83,8 +83,13 @@ async function test() {
   try {
     const page = await browser.newPage({ viewport:{width:1280,height:800} })
     const errors = []
+    const packs = []
+    let nextChapter = false
+    let wardrobe = false
     page.on("console", msg => {
       const text = msg.text()
+      if (text === 'WEB_PROBE NEXT') nextChapter = true
+      if (text === 'WEB_PROBE WARDROBE') wardrobe = true
       const launch = /^WEB_PROBE LAUNCH (\d+) (\d+) (\d+)$/.exec(text)
       if (launch) {
         page.mouse.click(Number(launch[2]), Number(launch[3])).catch(e => errors.push(e.message))
@@ -95,7 +100,13 @@ async function test() {
     page.on("pageerror", e => errors.push(e.message))
     page.on("response", r => {
       console.log(r.status(), r.url())
-      if (r.status() >= 400 && !(r.status() === 503 && r.url().includes("/battle-"))) errors.push(r.url())
+      const pack = /\/(battle\w*|wardrobe)-[a-f0-9]+\.zip$/.exec(r.url())?.[1]
+      if (pack && r.ok()) {
+        if (pack === 'battle_ch02' && !nextChapter) errors.push("Second map fetched too early")
+        if (pack === 'wardrobe' && !wardrobe) errors.push("Optional mounts fetched too early")
+        packs.push(pack)
+      }
+      if (r.status() >= 400 && !(r.status() === 503 && pack === 'battle_ch01')) errors.push(r.url())
     })
     try {
       await page.goto("http://127.0.0.1:" + server.address().port + "/Tactics/")
@@ -109,7 +120,10 @@ async function test() {
         }).observe(document.querySelector('#status'),{childList:true})
       })
       for (const marker of ["SAVED", "RESTORED"]) {
-        if (marker === "RESTORED") await page.reload()
+        if (marker === "RESTORED") {
+          packs.length = 0
+          await page.reload()
+        }
         const ready = page.waitForEvent("console", {
           predicate: m => m.text().includes("WEB_PROBE " + marker) || errors.length > 0,
           timeout: 120000,
@@ -134,7 +148,8 @@ async function test() {
           }))
           console.log("Battle animation frames/s",fps.toFixed(2))
           const stages = await page.evaluate(() => window.stages)
-          if (battleRequests !== 2 || !stages.some(s=>s.includes('重试')) || !stages.some(s=>s.includes('布置地形'))) {
+          if (firstMapAttempts !== 2 || packs.join() !== 'battle_common,battle_ch01' ||
+              !stages.some(s=>s.includes('重试')) || !stages.some(s=>s.includes('布置地形'))) {
             throw Error('Missing retry or launch UI '+JSON.stringify(stages))
           }
           await waitForSave(page, false)
@@ -145,8 +160,19 @@ async function test() {
         timeout: 180000,
       })
       if (errors.length) throw Error(errors.join("\n"))
+      if (packs.join() !== 'battle_common,battle_ch01,battle_ch02') throw Error('Unexpected battle packs '+packs)
       await waitForSave(page, true)
       console.log("Ending persisted")
+      packs.length = 0
+      await page.reload()
+      const replay = page.waitForEvent("console", {
+        predicate: m => m.text().includes("WEB_PROBE REPLAY") || errors.length > 0,
+        timeout: 90000,
+      })
+      await page.click("#play")
+      await replay
+      if (errors.length) throw Error(errors.join("\n"))
+      if (packs.join() !== 'battle_common,battle_ch02,wardrobe') throw Error('Unexpected replay packs '+packs)
     } finally {
       await page.screenshot({ path: resolve(root, "../../web-probe.png") })
     }
