@@ -253,7 +253,11 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	battle._refresh_pointer_hover(target_pos)
 	_expect(sprite._hp_bar.texture.get_image().get_pixel(0, 0).a == 1.0, "悬停血条应完全不透明")
 	var outline := sprite.portrait.get_node_or_null("HoverOutline") as Sprite3D
-	_expect(outline != null and outline.visible and outline.texture == sprite.portrait.texture, "悬停应描边当前立绘帧")
+	for i in 10:
+		sprite._process(0.15)
+		battle._refresh_pointer_hover(target_pos)
+		_expect(outline != null and outline.is_visible_in_tree() and sprite._outline_source == sprite.portrait.texture
+			and outline.texture.get_image().get_used_rect().has_area(), "鼠标静止时每帧应保持有效描边")
 	var hover_card: Control = ui.srpg_hud.get_node("BattleHoverUnit")
 	var hover_name := hover_card.find_child("HoverUnitName", true, false) as Label
 	_expect(hover_card.visible and hover_name.text == target.name, "悬停立绘应在左下角显示该角色信息")

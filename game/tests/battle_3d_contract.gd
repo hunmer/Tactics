@@ -159,6 +159,17 @@ func _run() -> void:
 	_expect(marker != null and marker.mesh == ground_mesh, "B2 Camera3D 旋转不应重建范围网格")
 	_expect(not mesh_ids_before.is_empty() and _ground_mesh_ids(b2.renderer._terrain_3d) == mesh_ids_before,
 		"B2 旋转不应重建地形或建筑地基")
+	var board: IsoBoard = b2.board
+	_expect(is_equal_approx(board.camera.zoom, 2.0), "战棋默认缩放保持 2 倍")
+	for factor in [0.5, 2.0]:
+		for i in 5:
+			board.zoom_by(factor, Vector2.INF, root.size)
+		board._process(2.0)
+		var limit := 3.0 if factor < 1.0 else 1.0
+		_expect(is_equal_approx(board.camera.zoom, limit), "战棋缩放应停在 %s 倍" % limit)
+		board.zoom_by(1.1 if factor < 1.0 else 0.9, Vector2.INF, root.size)
+		board._process(0.05)
+		_expect(board.camera.zoom > 1.0 and board.camera.zoom < 3.0, "反向滚动应立即离开边界")
 	b2.queue_free()
 	await process_frame
 	await _test_standalone_debug()

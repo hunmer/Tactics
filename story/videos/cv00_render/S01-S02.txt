@@ -1,5 +1,0 @@
-Japanese dark fantasy anime cutscene, 2D cel-shading in the style of Fire Emblem: Three Houses and ufotable dark drama, clean crisp colored lineart (dark slate #1A1A24, no pure black), flat base colors with sharp hard-edged 2-tone shadows, desaturated medieval grim palette (iron gray, night ink, blood rust) contrasted with rare piercing cold ley-line cyan/silver glow, 16:9 widescreen cinematic framing, 24fps anime motion feel.
-原创战棋片头，精细手绘逐帧动画，真实重量、透视与多层视差，满幅无黑边。严格按秒剪辑。只生成拟音、环境声及指定普通话画外音，无背景音乐，无字幕、文字或标志，人物不开口。旁白为低沉沧桑男中音，帝王为威严粗粝男低音，圣座为温和冷峻老年男声。
-0-7秒  俯拍古卷地图 → 实景溶镜   黑屏淡入。泛黄斑驳的艾尔迦德大陆羊皮古地图在烛火中展开：纵贯中央的苍脊山脉、蜿蜒西流的银泪河、西岸碎月湾。东南角「烬海」的铅灰墨渍正像活物般缓慢渗开，吞没地图上的城镇墨线——地图溶镜化为真实的石化废土与漫天飘落的灰白石粉！  同步画外音旁白：「艾尔迦德——一片正在缓缓石化的大陆。」 音效纸张摩挲变风声。
-7-15秒  象征蒙太奇（4 组极速切镜）   漆黑背景中，四卷残破却隐隐发光的古老羊皮卷轴依次掠过： ① 镇岳残卷——沉入冰冷铁砧与黑红战旗下； ② 祈光残卷——悬于金白教堂穹顶与流泪圣日徽记下； ③ 灵语残卷——隐没在霜落雪林与一枚孤冷的银白额间水晶中； ④ 裂隙残卷——在阴暗城邦黑市木箱中骤然亮起一抹刺目青银冷光！  同步画外音旁白：「四卷残卷，一念改天。二十年前未竟的灰潮仍在蔓延，而最后一卷……现世了。」 音效四次清鸣。
-Negative: photorealistic, 3D CGI render, Unreal Engine, oil painting, soft airbrush gradients, chibi, moe, overly bright saturation, neon rainbow fireworks, western comic style, watermark, subtitle text.

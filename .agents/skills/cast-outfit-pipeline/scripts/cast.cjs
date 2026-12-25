@@ -151,6 +151,7 @@ function batch(key) {
           '。其余格透明留空。',
         details,
         notes,
+        '输出原生透明 PNG（RGBA）。角色外的背景和空格必须完全透明（Alpha = 0），禁止白底、绿幕、其他纯色底或模拟透明的棋盘格。',
       ].join('\n'),
     )
     return { key, guide, views, prompt, raw, original }

@@ -1,5 +1,0 @@
-Japanese dark fantasy anime cutscene, 2D cel-shading in the style of Fire Emblem: Three Houses and ufotable dark drama, clean crisp colored lineart (dark slate #1A1A24, no pure black), flat base colors with sharp hard-edged 2-tone shadows, desaturated medieval grim palette (iron gray, night ink, blood rust) contrasted with rare piercing cold ley-line cyan/silver glow, 16:9 widescreen cinematic framing, 24fps anime motion feel.
-原创战棋片头，精细手绘逐帧动画，真实重量、透视与多层视差，满幅无黑边。严格按秒剪辑。只生成拟音、环境声及指定普通话画外音，无背景音乐，无字幕、文字或标志，人物不开口。旁白为低沉沧桑男中音，帝王为威严粗粝男低音，圣座为温和冷峻老年男声。
-0-6秒  快速横摇（夹缝与被压迫者）   镜头急切三组众生相：① 碎月湾城头海蓝「碎月天平」旗帜在火光中剧烈翻卷，弓弩手拉满强弩；② 密林浓雾中精灵流亡者仓皇奔逃；③ 烬海风沙里，半身石化的 `烬民狂战士` 怒吼举起双刃战斧！  同步画外音旁白：「铁血、信仰、求生——当三方都背负了必须集齐卷轴的宿命……」 音效弩响、奔跑、怒吼。
-6-13秒  超大广角俯冲（大混战爆发！）   苍脊山脉隘口与银泪河平原同时点燃战火！黑铁帝国重装骑兵如黑色洪流撞上中立国严阵以待的木栅工事与铁盾阵，漫天破甲箭雨如黑云蔽日；另一侧，神权国白金圣裁骑士与帝国重甲在焦土上正面迎撞，人仰马翻、泥浆与血水飞溅！  音效马嘶、盾击、箭雨。
-Negative: photorealistic, 3D CGI render, Unreal Engine, oil painting, soft airbrush gradients, chibi, moe, overly bright saturation, neon rainbow fireworks, western comic style, watermark, subtitle text.

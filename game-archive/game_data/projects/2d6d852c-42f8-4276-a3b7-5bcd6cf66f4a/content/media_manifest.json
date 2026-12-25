@@ -8650,6 +8650,31 @@
       "path": "audio/voice/story_ja/ending_4_lonely_king_04_best_friend.ogg",
       "sha256": "a86888db041091767232ca2d78ca44af084d3d086e57c83763b55503a7a24bcf",
       "bytes": 130241
+    },
+    {
+      "path": "characters/riding/horse_idle.webp",
+      "sha256": "0de90d38d68c3a19017d6b4909c7f0af5606ba92aea6708e21348da0e0a661f6",
+      "bytes": 255112
+    },
+    {
+      "path": "characters/riding/horse02_idle.webp",
+      "sha256": "8c03141c495ae8974722fab1779e192771a83b5332b33b058f9180af85e2101c",
+      "bytes": 246558
+    },
+    {
+      "path": "characters/riding/horse03_idle.webp",
+      "sha256": "2f619f8257aa6157d8f9865b7b98da677e03ee558cd68d61f998bf4662927424",
+      "bytes": 300598
+    },
+    {
+      "path": "characters/riding/horse08_idle.webp",
+      "sha256": "be1daf226bcbed78aa0aa0645b930c1d96c571547f998f46e5c068f505152a17",
+      "bytes": 249028
+    },
+    {
+      "path": "characters/riding/horse09_idle.webp",
+      "sha256": "228ae4dde6c3f93736ca6c2c985aa755f8ddba2371188c7e9076faede59526d0",
+      "bytes": 291760
     }
   ]
 }

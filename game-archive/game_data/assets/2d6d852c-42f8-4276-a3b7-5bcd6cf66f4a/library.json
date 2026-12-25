@@ -19970,7 +19970,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_traveling_peddler_384x576.png",
+			"image": "npc_traveling_peddler_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -20106,6 +20106,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							64
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -20117,10 +20177,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "4f93ca6e559a2e71f8e39ae76ed47db13d607dbdc9a8cace944d4b47f99ea06a",
-			"bytes": 19234,
+			"sha256": "732dd6fd9b8e22e5a6dde35dcec45bb0432084fddabce0c9384d2eccd1785e21",
+			"bytes": 70454,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -20324,7 +20384,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_appraiser_384x576.png",
+			"image": "npc_appraiser_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -20460,6 +20520,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							63
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -20471,10 +20591,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "7cc7c5bba347a0040f7b2cfe482adbd3525a698472ba6c5220bb63fe5c7fab57",
-			"bytes": 14552,
+			"sha256": "9d806e2058331279604702631e25eea759188beee2d87a62664e933753b43d06",
+			"bytes": 54322,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -20598,7 +20718,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_merchant_384x576.png",
+			"image": "npc_merchant_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -20734,6 +20854,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							63
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -20745,10 +20925,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "9dfaa47e6ed0593811f99f5ac92dfb3405790a2bdfe7f7d2dfbc1ddc554a6414",
-			"bytes": 15668,
+			"sha256": "5b79b0c37ae6d8e0c69d59e9141440e78007e0d99cb47010b1e87452e726c9e1",
+			"bytes": 64040,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -20936,7 +21116,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_mystic_shopkeeper_384x704.png",
+			"image": "npc_mystic_shopkeeper_384x832.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -21065,23 +21245,23 @@
 					},
 					"walk_ne": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
 						],
 						"fps": 8
 					},
 					"walk_se": {
 						"frames": [
-							30,
-							31,
-							32,
-							33,
-							34,
-							35
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
 						],
 						"fps": 8
 					},
@@ -21136,10 +21316,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "d993e802145a8494cbc673c201c7ff2be453eaab7da4a3f2ae04b99e3b52bb60",
-			"bytes": 11212,
+			"sha256": "50dac6337cd3bc0e892086abcafb14ed0a7ce7dad690e3aabdd6cdf261815c1d",
+			"bytes": 44034,
 			"width": 384,
-			"height": 704,
+			"height": 832,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -21243,7 +21423,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_coachman_384x576.png",
+			"image": "npc_coachman_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -21379,6 +21559,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							54
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -21390,10 +21630,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "d79c57f75339b31fa6cfdd89f4dba8a2080a4b59c1e44947d4974c1634d7e4de",
-			"bytes": 16732,
+			"sha256": "d27d955cf1834e89e3a5aed0dcfab464d11b1d03a2b49c15c7c020b7d932d324",
+			"bytes": 65518,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -21517,7 +21757,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_blacksmith_384x576.png",
+			"image": "npc_blacksmith_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -21653,6 +21893,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -21664,10 +21964,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "5dc5979803c8c44ed6cd920823c45673d6b6d9bee197da07992bd0dc5af7f6b2",
-			"bytes": 17764,
+			"sha256": "c472245c133b6864d3e81aef23534f32d93fe1f56659b3be11d0758beeb24100",
+			"bytes": 58918,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -21835,7 +22135,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_fletcher_384x576.png",
+			"image": "npc_fletcher_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -21971,6 +22271,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -21982,10 +22342,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "26119003ef93ad9bac5d49811bb3f48adaa610fd00b05a2bf8a13f3960648167",
-			"bytes": 15424,
+			"sha256": "2741dc86f7d1e53ff7fc9895e14509031ae8a6bc51c043e8e50fd60c4e872f63",
+			"bytes": 62154,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -22109,7 +22469,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_leatherworker_384x576.png",
+			"image": "npc_leatherworker_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -22245,6 +22605,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							54
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -22256,10 +22676,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "7fd77b9752dcdc431d1781185e84f18c40eef240f8d2f5e1c3e51f8d1fa41e7b",
-			"bytes": 16370,
+			"sha256": "4d0d1b9d716a924a4fabca56d8d1d74efd628746cb9f2ea3b04a46b529a77fca",
+			"bytes": 60152,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -22367,7 +22787,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_quartermaster_384x576.png",
+			"image": "npc_quartermaster_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -22503,6 +22923,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							54
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -22514,10 +22994,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "45e5b84149d128dc814ced7c0547ffab2799a7558036d52cb437fa63b46b7a9b",
-			"bytes": 12798,
+			"sha256": "a768cc7375f85c6079e931850fec3ab19c0c6a1f6fb5e5dd3b954670b3aed005",
+			"bytes": 53410,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -22725,7 +23205,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_camp_cook_384x576.png",
+			"image": "npc_camp_cook_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -22861,6 +23341,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -22872,10 +23412,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "c52d1687c65b6f305674dd68257c6f5511c58c243f11774cddd78f5a0c130fcb",
-			"bytes": 18090,
+			"sha256": "3266f9abcbffd982c93fcd3310e07dc822cf5e923eea450b43041284ef8761ec",
+			"bytes": 70486,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -23043,7 +23583,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_guard_384x576.png",
+			"image": "npc_guard_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -23179,6 +23719,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							59
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -23190,10 +23790,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "88db79c98c88059b30e18dced1df68f4608ba9eabcbd8a5240d31a701a70e1d4",
-			"bytes": 17436,
+			"sha256": "59b1cece9cf235bf70034f28cdfe6bfd04ee7dbfcf8e4c9a1adb967a7f3e29d1",
+			"bytes": 66400,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -23525,7 +24125,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_messenger_384x576.png",
+			"image": "npc_messenger_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -23661,6 +24261,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -23672,10 +24332,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "2d95993df61816c9b00d6c068a513190edbe1f58718442d556b0b0f3661d1671",
-			"bytes": 15772,
+			"sha256": "c1ac3f6d4066a8b49a01d68641a807bfc526720d384bc535d2cd95a06bf500d0",
+			"bytes": 61332,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -23779,7 +24439,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_healer_384x576.png",
+			"image": "npc_healer_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -23915,6 +24575,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -23926,10 +24646,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "bc2fcb344cbe15b0c2516d552c7a682a4528ed7bfc784c754a12a9ecc68d1b76",
-			"bytes": 16122,
+			"sha256": "a824750694fdad9b8e06f39c27097755d1f7ef2db5fa3339a13d8651562c9bdb",
+			"bytes": 69640,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -24093,7 +24813,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_alchemist_384x576.png",
+			"image": "npc_alchemist_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -24229,6 +24949,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -24240,10 +25020,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "39fed7e663a6220f4a2efefffd68c8ed44edc789f5a5a4e7017190c8c4ff8961",
-			"bytes": 14206,
+			"sha256": "28dcc649243383651e1496017fe3c56257e6fccfe3c64d9e892f2fcbc3ec7fc2",
+			"bytes": 61162,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -24407,7 +25187,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_herbalist_384x576.png",
+			"image": "npc_herbalist_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -24543,6 +25323,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -24554,10 +25394,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "8c1200069279a9911a274b61e9600ee6939be6142c454cc9956d5a8c971ab915",
-			"bytes": 15666,
+			"sha256": "664d25982538b35765c0b56f9d0d0e7745c81a4be667546e8c6bfd2e4cf9bb16",
+			"bytes": 70014,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -24665,7 +25505,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_nun_384x576.png",
+			"image": "npc_nun_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -24801,6 +25641,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							64
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -24812,10 +25712,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "9e217a7e4914a861d82f567303d1aed1e4301bff04e7a56c83243c24e6880d62",
-			"bytes": 12994,
+			"sha256": "787da5719458908ba7dd49387a7b94c2167d40b9ad3afbd9a143f2ecb1a8bd99",
+			"bytes": 60742,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -24919,7 +25819,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_astromancer_384x576.png",
+			"image": "npc_astromancer_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -25055,6 +25955,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							54
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -25066,10 +26026,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "15cb980916eece6d3712dec52fe218c638fdbce40bdd8d1136b0767ba7eb0023",
-			"bytes": 14438,
+			"sha256": "e541e501756927f2dc2389d1e0c786bb908a5fbc0666e0d31036570d7b8a6762",
+			"bytes": 65188,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -25193,7 +26153,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_drill_instructor_384x576.png",
+			"image": "npc_drill_instructor_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -25329,6 +26289,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -25340,10 +26360,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "a8e3cb2c31506d73079b1e780356c32fd607fb69ffeb5912d082087616e404a9",
-			"bytes": 14254,
+			"sha256": "28e8d6321257612ebf282d8b6ba64f20275d3f384277e870ab81949f22622912",
+			"bytes": 42036,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -25451,7 +26471,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_scholar_384x576.png",
+			"image": "npc_scholar_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -25587,6 +26607,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -25598,10 +26678,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "69f7eaaf2f3c5984a1bda6f31eadaf969e4334749ecb73e5a1ec28e6a6ade586",
-			"bytes": 14644,
+			"sha256": "32348bbb7f3e47031c0644b0187ce75b1917b45a1f8bf2d38b4c81fdbfebc5d7",
+			"bytes": 66882,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -25745,7 +26825,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_innkeeper_384x576.png",
+			"image": "npc_innkeeper_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -25881,6 +26961,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -25892,10 +27032,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "486823a6493e5d464136ecf3e62e598d557678aef59d3acea28f2417814540fc",
-			"bytes": 16560,
+			"sha256": "de6524bc444bbb2c0d9526fa36c4e9819a25733599b91563787ba87bcb922597",
+			"bytes": 66308,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -26099,7 +27239,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_elder_384x576.png",
+			"image": "npc_elder_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -26235,6 +27375,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -26246,10 +27446,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "1b8a1098a6450173117475d6bdf40add75f1cbdcec080267f44043cc3eb27c7e",
-			"bytes": 13246,
+			"sha256": "20ccfc82a331fa46311b7af316ce40f9551702a60c1edc3745a8f02b095b43d9",
+			"bytes": 57238,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -26473,7 +27673,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_noble_384x576.png",
+			"image": "npc_noble_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -26609,6 +27809,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							58
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							63
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -26620,10 +27880,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "ec9a21bcad4531408c36198242c888d996152b75ef246bb349b5d67dc28cd346",
-			"bytes": 17746,
+			"sha256": "ccca2bc3418a8cee369388e676e1722e0e4e85925973f3defb2b933690b385a5",
+			"bytes": 70526,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -26771,7 +28031,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_villager_384x576.png",
+			"image": "npc_villager_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -26907,6 +28167,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -26918,10 +28238,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "3ce665f4b70aedb6b90958eecaaa89328989a769e220c9683e210c0e2c2d6c87",
-			"bytes": 15728,
+			"sha256": "90f47101a4dcfbbda00253a1b93a9b4f2bce86afc11131180b62db6e29d794bc",
+			"bytes": 63172,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -27305,7 +28625,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_refugee_384x576.png",
+			"image": "npc_refugee_384x896.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -27441,6 +28761,66 @@
 							53
 						],
 						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							61
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							65
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
 					}
 				}
 			},
@@ -27452,10 +28832,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "f239f4a9e753a0fec14ee4732865b0743c24149a9010c151737c0dd4d8325863",
-			"bytes": 14948,
+			"sha256": "661038b183712ca0dbc5cf4fdd5bd4f0cb43233eb1e3365f17878d5f7e49ca0c",
+			"bytes": 60806,
 			"width": 384,
-			"height": 576,
+			"height": 896,
 			"profile": {
 				"voices": {
 					"sample": {
@@ -61368,7 +62748,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_creditor_384x704.png",
+			"image": "npc_creditor_384x832.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -61497,23 +62877,23 @@
 					},
 					"walk_ne": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
 						],
 						"fps": 8
 					},
 					"walk_se": {
 						"frames": [
-							30,
-							31,
-							32,
-							33,
-							34,
-							35
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
 						],
 						"fps": 8
 					},
@@ -61568,10 +62948,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "276c3495607a544f3e7e6b01e2e5b080e6cef5a6dd1cf0b9b3fd4c30877e5169",
-			"bytes": 13926,
+			"sha256": "57837ccb11358155077517478269d379d81a787c0d97effb1f14c641bde50c67",
+			"bytes": 38990,
 			"width": 384,
-			"height": 704,
+			"height": 832,
 			"source_file": "content/characters/npc_creditor/sheet.webp",
 			"profile": {
 				"dialogues": [
@@ -61618,7 +62998,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_inn_hostess_384x704.png",
+			"image": "npc_inn_hostess_384x832.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -61747,23 +63127,23 @@
 					},
 					"walk_ne": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
 						],
 						"fps": 8
 					},
 					"walk_se": {
 						"frames": [
-							30,
-							31,
-							32,
-							33,
-							34,
-							35
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
 						],
 						"fps": 8
 					},
@@ -61818,10 +63198,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "4bc8f58b24fefd25ab0a8cf93d3e2dec60064981e5a2eaf6e93fdc8bc5f961b6",
-			"bytes": 11766,
+			"sha256": "295a7cb8835181f6dc72312e7105e5aedcb0a4e7fa72a961826577df5945582c",
+			"bytes": 34798,
 			"width": 384,
-			"height": 704,
+			"height": 832,
 			"source_file": "content/characters/npc_inn_hostess/sheet.webp",
 			"profile": {
 				"dialogues": [
@@ -61868,7 +63248,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_painter_384x704.png",
+			"image": "npc_painter_384x832.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -61997,23 +63377,23 @@
 					},
 					"walk_ne": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
 						],
 						"fps": 8
 					},
 					"walk_se": {
 						"frames": [
-							30,
-							31,
-							32,
-							33,
-							34,
-							35
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
 						],
 						"fps": 8
 					},
@@ -62068,10 +63448,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "5fe0d91a82dd7a77587e37bd4f399ee74296fba83dc21db990935ed7af55652a",
-			"bytes": 11060,
+			"sha256": "43c86aaa616da476335e8940e8f94a40b37a15f70ac59032649df4749cce2c70",
+			"bytes": 35902,
 			"width": 384,
-			"height": 704,
+			"height": 832,
 			"source_file": "content/characters/npc_painter/sheet.webp",
 			"profile": {
 				"dialogues": [
@@ -62118,7 +63498,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_aman_384x704.png",
+			"image": "npc_aman_384x832.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -62247,23 +63627,23 @@
 					},
 					"walk_ne": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
 						],
 						"fps": 8
 					},
 					"walk_se": {
 						"frames": [
-							30,
-							31,
-							32,
-							33,
-							34,
-							35
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
 						],
 						"fps": 8
 					},
@@ -62318,10 +63698,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "0e2cc3abbfa20595e9c4da7e13094839bc8f5897a553431d2e40dad38b48d5d2",
-			"bytes": 12558,
+			"sha256": "655bf30a53cbedbc6af3635159f510de0a275fde5a8a28566bd8988517ec7276",
+			"bytes": 38372,
 			"width": 384,
-			"height": 704,
+			"height": 832,
 			"source_file": "content/characters/npc_aman/sheet.webp",
 			"profile": {
 				"dialogues": [
@@ -62368,7 +63748,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_lantern_elder_384x704.png",
+			"image": "npc_lantern_elder_384x832.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -62497,23 +63877,23 @@
 					},
 					"walk_ne": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
 						],
 						"fps": 8
 					},
 					"walk_se": {
 						"frames": [
-							30,
-							31,
-							32,
-							33,
-							34,
-							35
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
 						],
 						"fps": 8
 					},
@@ -62568,10 +63948,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "46b97cb1f815e2700ab4a03d4813258deccc4fa338dab84fd25be66d78d17f61",
-			"bytes": 14080,
+			"sha256": "5ed14855bb8ec3174c3990714ae9b94b30319a010bd9fd0747214dd2d8e18eb5",
+			"bytes": 39416,
 			"width": 384,
-			"height": 704,
+			"height": 832,
 			"source_file": "content/characters/npc_lantern_elder/sheet.webp",
 			"profile": {
 				"dialogues": [
@@ -62618,7 +63998,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_orphan_384x704.png",
+			"image": "npc_orphan_384x832.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -62747,23 +64127,23 @@
 					},
 					"walk_ne": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
 						],
 						"fps": 8
 					},
 					"walk_se": {
 						"frames": [
-							30,
-							31,
-							32,
-							33,
-							34,
-							35
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
 						],
 						"fps": 8
 					},
@@ -62818,10 +64198,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "0d991ddde114b8d87b29b9398142c4d8582a1e25a25b0089ba8f2364488af150",
-			"bytes": 12424,
+			"sha256": "6fdb9bd0d2e739e64566fc18d6d6b151a20caa05a9302a23cfa5f6a9d506ec2b",
+			"bytes": 34624,
 			"width": 384,
-			"height": 704,
+			"height": 832,
 			"source_file": "content/characters/npc_orphan/sheet.webp",
 			"profile": {
 				"dialogues": [
@@ -62868,7 +64248,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_basket_weaver_384x704.png",
+			"image": "npc_basket_weaver_384x832.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -62997,23 +64377,23 @@
 					},
 					"walk_ne": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
 						],
 						"fps": 8
 					},
 					"walk_se": {
 						"frames": [
-							30,
-							31,
-							32,
-							33,
-							34,
-							35
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
 						],
 						"fps": 8
 					},
@@ -63068,10 +64448,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "1648d541ccc4cb8f1e02df0fbb79b00836a639f927eda6a11e66fb455e59e8ee",
-			"bytes": 14454,
+			"sha256": "c1ca4a5bf85b4f3b0a1ad2586a30e2dcbd28596991c86c223993a98408f3f162",
+			"bytes": 42584,
 			"width": 384,
-			"height": 704,
+			"height": 832,
 			"source_file": "content/characters/npc_basket_weaver/sheet.webp",
 			"profile": {
 				"dialogues": [
@@ -63118,7 +64498,7 @@
 				"NPC",
 				"非战斗"
 			],
-			"image": "npc_dike_keeper_384x704.png",
+			"image": "npc_dike_keeper_384x832.png",
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
@@ -63247,23 +64627,23 @@
 					},
 					"walk_ne": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
 						],
 						"fps": 8
 					},
 					"walk_se": {
 						"frames": [
-							30,
-							31,
-							32,
-							33,
-							34,
-							35
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
 						],
 						"fps": 8
 					},
@@ -63318,10 +64698,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "a1eb0b435af9e0bd92752f5ecfcbc1a5ac2415d148c844d8a047e90212489bc3",
-			"bytes": 15790,
+			"sha256": "e4faa7212ac18834eff8d9819b9bc89938af6ebc4e13eb8c541a006585c0c9b0",
+			"bytes": 45438,
 			"width": 384,
-			"height": 704,
+			"height": 832,
 			"source_file": "content/characters/npc_dike_keeper/sheet.webp",
 			"profile": {
 				"dialogues": [

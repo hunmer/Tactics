@@ -43,9 +43,21 @@ func _run() -> void:
 		"天马骑士入场悬停并保留飞行移动")
 	var cavalry: UnitSprite3D = battle._unit_sprites[enemy.id]
 	_expect(cavalry.is_riding() and cavalry.portrait.texture == Riding.frame(
-		FreeCharacterSheet.look_for_unit(enemy), 0, cavalry._ride_direction, 0, "horse"),
+		FreeCharacterSheet.look_for_unit(enemy), Riding.HORSE_IDLE, cavalry._ride_direction, int(cavalry._pose_elapsed * 6), "horse"),
 		"无角色 ID 的普通枪骑兵入场显示战马待机帧")
 	_expect(cavalry.portrait.texture.get_size() == Vector2(128, 128), "骑乘帧应为 128px")
+	cavalry.set_pointer_hovered(true)
+	cavalry.set_pose(CharacterSheet.POSE_RUN)
+	cavalry.set_pose(CharacterSheet.POSE_IDLE)
+	cavalry._process(0.0)
+	var initial := cavalry.portrait.texture
+	var first_edge := cavalry._hover_outline.texture
+	cavalry._process(0.55)
+	_expect(cavalry.portrait.texture != initial and cavalry._hover_outline.texture != first_edge
+		and cavalry._hover_outline.texture.get_image().get_used_rect().has_area(), "停止移动后战马待机与描边一起换帧")
+	cavalry._process(1.46)
+	_expect(cavalry.portrait.texture == initial and cavalry._hover_outline.texture == first_edge, "战马待机循环回首帧")
+	cavalry.set_pointer_hovered(false)
 	var mounted_width := cavalry.portrait.pixel_size * 128
 	_expect(is_equal_approx(mounted_width, FreeCharacterSheet.pixel_size() * 64), "骑乘世界尺寸不变")
 	battle._select_unit(ally)
@@ -55,6 +67,10 @@ func _run() -> void:
 	battle._select_unit(rider)
 	var sprite: UnitSprite3D = battle._unit_sprites[rider.id]
 	_expect(sprite._mount == "horse" and not battle.current_move_range.has("1,0"), "骑兵不能上山")
+	_expect(sprite._ride_gait == Riding.HORSE_IDLE, "主角骑马使用独立待机")
+	var hero_idle := sprite.portrait.texture
+	sprite._process(0.5)
+	_expect(sprite.portrait.texture != hero_idle, "主角骑马待机持续换帧")
 	rider.mountId = "horse09"
 	rider.jobOutfit = true
 	rider.outfitId = "paladin"

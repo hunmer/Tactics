@@ -429,6 +429,7 @@ func _configure_battle_core() -> void:
 func _configure_render_layer() -> void:
 
 	_setup_b2_render()
+	board.zoom_limits = Vector2(1.0, 3.0)
 	renderer.building_fade_enabled = false
 	# 2b. 演出音效/结算视觉模块（_build_ui 的信号连接走 battle 侧委托，先建实例与别名）
 	_sfx = BattleSfxScript.new()

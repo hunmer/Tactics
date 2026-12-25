@@ -1,24 +1,51 @@
 ---
 name: sprite-style-transfer
 description: >-
-  Transfers any character illustration (tall anime/concept art or chibi) into the exact style,
-  head-to-body ratio, outline weight, and palette of an existing MxN NPC/chibi sprite sheet via
-  libtv CLI. Primary workflow: (1) compress tall characters to a 2.5-head Mini chibi intermediate
-  with Seedream 5.5, (2) fill a red-boxed slot on the existing sheet (Mode A: empty red box, or
-  Mode B: extracted existing NPC silhouette + flat color blocks) using Lib Image 2.6 Pro (default)
-  or General image V2.1 (single-stage Mode B), then (3) extract a clean transparent RGBA sprite.
-  Includes an optional fallback/advanced mode (4-Column Exploded Parts + Merge) that generates
-  a 5-row Spine/Live2D modular parts breakdown and merged full-body character in Column 4 for
-  higher per-character resolution and reusable animation parts. Use whenever the user asks to
-  transfer a character into an existing pixel or SD chibi sheet's style, fill an empty slot,
-  or produce style-matched exploded character parts + merged sprite.
+  将角色设定图迁移到现有 NPC 精灵画风。Tactics 默认用 Google Flow 五红框批量生成，
+  以四个已有 NPC 锁定风格，用覆盖率采样、深色轮廓和限色输出清晰的透明像素小人。
+  支持单人重绘、libtv 两阶段 Q 版转换、指定姿势及 Spine/Live2D 拆件。
 ---
 
-# Sprite Style Transfer (`libtv`, Two-Stage Mini → Pixel Slot)
+# Sprite Style Transfer
 
-Migrates any character concept or illustration into the **exact pixel-art grid, 2–2.5 head chibi proportion, 1px dark outline, and isometric/3/4 stance** of an existing `MxN` NPC sprite sheet (e.g., a 3×3 sheet with 8 existing NPCs and 1 empty slot), then extracts a clean transparent RGBA sprite.
+## Tactics NPC 默认流程
 
-## Recommended Workflows & Model Selection
+用户指定的模型、平台、数量或尺寸优先。常规 NPC 设定与静态精灵使用下面的流程，包括单人补画。脚本依赖 Python、Pillow 和 NumPy，从仓库根目录运行。原图和每批结果分目录保留，不覆盖已确认素材。
+
+### 1. 准备五红框模板
+
+每批最多 5 个目标，超过则按顺序分批。取项目中同画风的透明正面待机原生帧作为参照，优先选择不同体型和服装。按行排列，前 4 格固定参照，后 5 格依次为中间、中右、左下、下中、右下。尾批有 N 人时使用前 9−N 格作参照，最后 N 格画框。单人补画只框右下格。
+
+```sh
+S=".agents/skills/sprite-style-transfer/scripts"
+B="gen/npc_transfer/batch01"
+python3 "$S/npc_batch.py" prepare --out "$B" \
+  --refs "elder.png" "painter.png" "hostess.png" "orphan.png" \
+  --characters "磨坊主，米帽、面粉袋" "山村猎户，绿兜帽、木弓" "老樵夫，红帽、铁斧" "马夫，蓝衫、缰绳" "难民大娘，紫头巾、布包"
+```
+
+将示例文件和描述换成实际角色。检查 `guide.png` 的 3×3 透明模板和 `prompt.txt` 中的图号、格位、道具是否一一对应。参照按原生像素最近邻放大 8 倍，模板为 1344×1344。
+
+### 2. 一批一次生成
+
+默认通过项目的 [ego-imagegen](../ego-imagegen/SKILL.md) 和 ego-browser 操作 Google Flow，选择 Nano Banana 3、1:1、2K、每次 1 张。先附 `guide.png`，再按描述顺序附上每人的单独设定图，满批共 6 张输入图。使用生成的提示词。要求只重画红框，去掉红框，保留同行脚底线和像素颗粒，输出原生透明 RGBA PNG。
+
+下载原始文件至批次目录的 `generated.png`，不要用网页缩略图。先核对透明通道、角色顺序、全身边界和标志道具。只提取目标格，参照格始终沿用项目原素材。错位、漏画、道具串用时只重做失败角色。
+
+### 3. 清晰缩图与验收
+
+```sh
+python3 "$S/npc_batch.py" extract --input "$B/generated.png" --out "$B"
+```
+
+- 默认读最后 5 格。尾批显式传 `--count N`，与准备时的目标数相同。成人默认高 39 像素，儿童用 32，例如两人尾批传 `--count 2 --heights 39 32`。单人儿童传 `--count 1 --heights 32`。
+- 直接从原始透明格裁切。每个目标像素采样 9×9 个点，Alpha ≥128 的覆盖率超过 32% 才保留。取四邻域外轮廓，边缘和内部按亮度分别取约第 17 和 48 百分位的原色。边缘压到深褐色，每人最多 28 色，无抖动，透明度仅 0 或 255。禁止将一次最近邻缩小作为最终交付。
+- 满批输出 `slot5.png` 到 `slot9.png`，每人 64×64，脚下留 1 像素。用 `preview.png` 的 5 倍整数放大图和原图并排检查脸、细道具、轮廓断点及孤立像素。缩小导致的缺损先从原图调整采样，不反复缩放成品。
+- 多批合并按原名单顺序放置，保留原分辨率设定图、透明原生帧和最近邻整数倍预览。仅看效果时不接入游戏。
+
+## 其他画风和特殊需求的可选流程
+
+以下 libtv 流程适用于高头身预转换、姿势约束、非标准表格和拆件。只有选择该流程时才需要 libtv。Tactics 透明 3×3 表仍优先用上面的清晰缩图脚本，纯色背景才用下方的去底提取流程。
 
 Backed by a 12-condition empirical benchmark ([references/benchmark.md](./references/benchmark.md)):
 
@@ -40,7 +67,7 @@ Before running `generate.ps1`, check whether `libtv` is installed and authentica
 
 ---
 
-## Step-by-Step Procedure
+## Optional libtv Procedure
 
 ### 1. Prepare the Target-Slot Reference Sheet (`make_slot_ref.py`)
 

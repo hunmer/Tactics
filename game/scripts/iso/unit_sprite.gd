@@ -36,6 +36,7 @@ var _hp_bar_y: float = 0.06
 var _head_y: float = _VISIBLE_TOP_FALLBACK
 var _pointer_hovered := false
 var _hover_outline: Sprite3D
+var _outline_source: Texture2D
 var _hover_marker: Node3D
 var _hover_material: StandardMaterial3D
 var _hover_phase := 0.0
@@ -67,6 +68,7 @@ var _weapon_key := ""
 var _idle_action := "idle_front"
 var _held: WeaponVisual
 var _attack_frame := 0
+var _attack_has_aim := false
 var _native_pixel_size := 0.0
 var _studio_loop_elapsed := 0.0
 var _studio_eight_way := false
@@ -590,14 +592,10 @@ func set_pointer_hovered(value: bool) -> void:
 		_hover_outline = Sprite3D.new()
 		_hover_outline.name = "HoverOutline"
 		_hover_outline.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var material := ShaderMaterial.new()
-		material.shader = preload("res://shaders/unit_hover_outline.gdshader")
-		_hover_outline.material_override = material
+		_configure_billboard(_hover_outline)
 		portrait.add_child(_hover_outline)
-		_sync_hover_outline()
-	elif not _hover_outline.visible:
-		_sync_hover_outline()
-		_hover_outline.show()
+	_sync_hover_outline()
+	_hover_outline.show()
 
 
 func _sync_hover_outline() -> void:
@@ -605,19 +603,29 @@ func _sync_hover_outline() -> void:
 	_hover_outline.flip_h = portrait.flip_h
 	_hover_outline.offset = portrait.offset
 	var tex := portrait.texture
-	if _hover_outline.texture == tex:
+	if _outline_source == tex:
 		return
-	_hover_outline.texture = tex
-	var bounds := Vector4(0, 0, 1, 1)
-	if tex is AtlasTexture:
-		var region: Rect2 = tex.region
-		tex = tex.atlas
-		var start := region.position / tex.get_size()
-		var end := region.end / tex.get_size()
-		bounds = Vector4(start.x, start.y, end.x, end.y)
-	var material := _hover_outline.material_override as ShaderMaterial
-	material.set_shader_parameter("sheet", tex)
-	material.set_shader_parameter("frame_uv", bounds)
+	_outline_source = tex
+	if tex == null:
+		_hover_outline.texture = null
+		return
+	# 每帧独立缓存轮廓，随源纹理释放，避免图集换帧时采样到其他区域。
+	if not tex.has_meta(&"hover_outline"):
+		var mask := CharacterSheet.frame_mask(tex)
+		var radius := maxi(1, roundi(float(tex.get_height()) / Sheet.FRAME_HEIGHT))
+		var pad := Vector2i.ONE * radius
+		var area := Rect2i(Vector2i.ZERO, mask.get_size())
+		var ink := Image.create_empty(mask.get_width(), mask.get_height(), false, Image.FORMAT_RGBA8)
+		var edge := Image.create_empty(mask.get_width() + 2 * radius, mask.get_height() + 2 * radius, false, Image.FORMAT_RGBA8)
+		ink.fill(Color("ffdf48"))
+		for y in range(-radius, radius + 1):
+			for x in range(-radius, radius + 1):
+				if x != 0 or y != 0:
+					edge.blit_rect_mask(ink, mask, area, pad + Vector2i(x, y))
+		ink.fill(Color.TRANSPARENT)
+		edge.blit_rect_mask(ink, mask, area, pad)
+		tex.set_meta(&"hover_outline", ImageTexture.create_from_image(edge))
+	_hover_outline.texture = tex.get_meta(&"hover_outline")
 
 
 ## 复用体素路径箭头，立起后尖端朝下；只在第一次悬浮时创建。
@@ -880,10 +888,12 @@ func set_facing_world(facing_dir: Vector3) -> void:
 ## 透视地图移动与待机使用同一朝向，其余姿态优先使用双斜向动画。
 ## facing_dir 为世界空间水平朝向；省略时保持当前 _facing_world。
 func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
+	_attack_has_aim = false
 	if facing_dir != Vector3.INF:
 		var flat := Vector3(facing_dir.x, 0.0, facing_dir.z)
 		if flat.length_squared() > 0.0:
 			_facing_world = flat.normalized()
+			_attack_has_aim = pose == CharacterSheet.POSE_ATTACK
 	if _animator == null:
 		# 自定义 studio 帧（无动画器）也消费姿态：换代表帧 / 触发 run 轮播。
 		if _studio_frame.is_empty():
@@ -985,7 +995,7 @@ func _apply_attack_frame() -> bool:
 		if tex == null:
 			return false
 		portrait.texture = tex
-	var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
+	var facing := _facing_world if _attack_has_aim or _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
 	var dx := CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x
 	portrait.flip_h = CharacterSheet.needs_flip(dx, CharacterSheet.FOOT_ATTACK_FACING)
 	portrait.pixel_size = _native_pixel_size
@@ -1014,6 +1024,8 @@ func _start_ride(delta: Vector2) -> bool:
 	var moving := _pose == CharacterSheet.POSE_RUN
 	if Riding.is_horse(_mount):
 		_ride_gait = 1 if moving and not (strolling or _last_map_perspective) else 0
+		if _board != null and _pose == CharacterSheet.POSE_IDLE:
+			_ride_gait = Riding.HORSE_IDLE
 	else:
 		_ride_gait = 3 if moving or flying_over_obstacle else 2
 	_diagonal_clip = Vector3i.ZERO
@@ -1082,7 +1094,7 @@ func _apply_special_ride() -> bool:
 	var tex := Riding.special_frame(_character_id, mount, action, index, strike)
 	if tex == null:
 		return false
-	var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
+	var facing := _facing_world if _attack_has_aim or _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
 	var dx := CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x
 	portrait.flip_h = CharacterSheet.needs_flip(dx, CharacterSheet.MOUNT_ATTACK_FACING)
 	portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / Riding.SIZE

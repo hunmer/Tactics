@@ -214,6 +214,7 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 	phase_started.emit(PHASE_STEP, strike_event)
 	if target != null and not strike_event.has(&"area_world"):
 		_spawn_highlight(target_id, strike_seconds + STEP_NORMAL)
+	var aim := Vector3.INF
 	if attacker != null and target != null and attacker != target:
 		var start: Vector3 = _visual_states[attacker_id][&"position"]
 		var destination: Vector3 = strike_event.get(&"area_world", target.global_position)
@@ -221,6 +222,8 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 		direction.y = 0.0
 		var distance := direction.length()
 		direction = direction.normalized()
+		if bow:
+			aim = direction
 		if approach_target:
 			var travel := maxf(0.0, distance - IsoProjection.GRID_STEP)
 			if travel > 0.0:
@@ -243,7 +246,8 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 		return
 
 	if attacker != null:
-		attacker.set_pose(CharacterSheet.POSE_ATTACK)
+		# 拉弓与箭矢使用同一个目标，舞台默认朝向仅用于没有目标的演示。
+		attacker.set_pose(CharacterSheet.POSE_ATTACK, aim)
 	var strike_phase := strike_event
 	if attacker != null and attacker.has_weapon_audio():
 		strike_phase = strike_event.duplicate()

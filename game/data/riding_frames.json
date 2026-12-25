@@ -25,6 +25,7 @@
     "wyvern_idle",
     "wyvern_fly"
   ],
+  "horse_idle": {"suffix": "_idle", "fps": 6, "rider_column": 0},
   "directions": [
     "s",
     "se",

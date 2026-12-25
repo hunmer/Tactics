@@ -20,20 +20,20 @@
 class_name UnitStatusBadges
 extends Node3D
 
-## 图标边长（像素）：素材 native 规格 16~24px，取 20px 中值渲染为同尺寸。
-const STATUS_ICON_SIZE_PX := 20.0
+## 状态图标的统一显示边长（像素）。
+const STATUS_ICON_SIZE_PX := 15.0
 const PROFESSION_ICON_SIZE_PX := 10.0
 ## 相邻图标间距（像素，行内空隙）。
-const STATUS_ICON_GAP_PX := 3.0
+const STATUS_ICON_GAP_PX := 2.0
 ## 状态行底边与「可见头顶」（UnitSprite3D._head_y）的间距（像素）。
 const STATUS_ANCHOR_GAP_PX := 4.0
 ## 剩余回合数字：小字和细黑描边，减少对图标主体的遮挡。
-const STATUS_DIGIT_FONT_PX := 8
+const STATUS_DIGIT_FONT_PX := 7
 const STATUS_DIGIT_OUTLINE_PX := 1
-## 8px 字体的单个数字近似宽度，用于多位数字右对齐。
-const STATUS_DIGIT_W_PX := 5.0
+## 7px 字体的单个数字近似宽度，用于多位数字右对齐。
+const STATUS_DIGIT_W_PX := 4.0
 ## 数字中心相对图标中心的偏移（像素，右下角内收）。
-const STATUS_DIGIT_ANCHOR_PX := Vector2(6.0, 5.0)
+const STATUS_DIGIT_ANCHOR_PX := Vector2(4.0, 4.0)
 ## 像素 → 世界单位比例，与 UnitSprite3D 血条/头顶文本一致（32px = 1 单位）。
 const PIXEL_SIZE := 1.0 / 32.0
 ## 深度：图标/数字 no_depth_test + render_priority 压过血条（1/2）防深度冲突。
@@ -112,12 +112,12 @@ func refresh(buffs: Array, profession_texture: Texture2D = null) -> void:
 		var slot_visible := tex != null
 		sprite.visible = slot_visible
 		label.visible = slot_visible
-		# 恒定 20px 显示：native 16~24px 素材或未来更大切片（如 64px）都按
+		# 恒定 15px 显示：native 16~24px 素材或未来更大切片（如 64px）都按
 		# 纹理实际宽度归一到同一屏幕尺寸。
 		var tex_w := float(tex.get_width()) if tex != null else STATUS_ICON_SIZE_PX
 		sprite.pixel_size = STATUS_ICON_SIZE_PX / (tex_w * 32.0)
 		# 行内水平位置走屏幕空间：Sprite3D.offset 单位是纹理像素，
-		# 世界位移 = offset * pixel_size，故除以显示比例换算（tex_w / 20px）。
+		# 世界位移 = offset * pixel_size，故除以显示比例换算（tex_w / 15px）。
 		sprite.offset = Vector2(center_px * tex_w / STATUS_ICON_SIZE_PX, 0.0)
 		var digits := str(int(e[&"turns"]))
 		label.text = ("×%d\n" % e.stacks if e.stacks > 1 else "") + digits

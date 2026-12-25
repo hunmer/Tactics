@@ -199,7 +199,11 @@ func _run() -> void:
 	var on_arrow := func(node: Node):
 		if node is Polygon2D:
 			shots.append(archer._attack_frame)
-			_expect(archer.global_position.is_equal_approx(attacker_position), "弓手原地放箭")
+			var left := guard.global_position.x < archer.global_position.x
+			_expect(archer.global_position.is_equal_approx(target_position if left else attacker_position), "弓手原地放箭")
+			_expect(archer.portrait.flip_h == left and archer._held.flip_h == left and archer._held._fx.flip_h == left,
+				"身体、弓和放箭特效面向目标 left=%s" % left)
+			_expect((cos(node.rotation) < 0) == left, "箭头面向目标")
 			_expect(archer.portrait.texture == FreeCharacterSheet.Outfits.frame(archer._character_id, "bow_shoot", archer.attack_impact()), "放箭时使用拉弓动作")
 	anim._effect_root.child_entered_tree.connect(on_arrow)
 	var shot := _event(&"projectile:arrow")
@@ -214,8 +218,12 @@ func _run() -> void:
 	, CONNECT_ONE_SHOT)
 	await anim.play(shot)
 	_expect(held_frames == [true] and guard.get_pose() == initial_pose, "伤害命中后保持后仰帧并恢复待机")
+	# 交换站位，保留向右的舞台默认朝向，右侧弓手应向左射击。
+	archer.global_position = target_position
+	guard.global_position = attacker_position
+	await anim.play(shot, 4.0)
 	anim._effect_root.child_entered_tree.disconnect(on_arrow)
-	_expect(shots == [archer.attack_impact()], "松弦帧只发射一支箭")
+	_expect(shots == [archer.attack_impact(), archer.attack_impact()], "左右弓手各在松弦帧发射一支箭")
 	anim.setup({&"attacker": attacker, &"target": target}, camera, Callable())
 	archer.free()
 	guard.free()
