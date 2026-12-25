@@ -2,7 +2,7 @@
   "project": "Tactics",
   "description": "按功能查找游戏、工作台、内容 SDK 和工具源码。测试列在对应功能下，共享文件连接相关功能。",
   "generated": "2026-12-25",
-  "head_commit": "9c9f3e05",
+  "head_commit": "55d5870c",
   "legend": {
     "types": {
       "gd": "GDScript 源码",
@@ -592,13 +592,19 @@
         {
           "id": "battle.scene",
           "name": "战场编排与行动交接",
-          "desc": "场景控制输入、回合和胜负，交接流负责选人和聚焦，回溯预览使用临时角色。",
+          "desc": "场景控制回合和胜负。输入模块按剧情、演出、菜单和地图模式分发事件，交接流负责选人和聚焦。",
           "files": [
             {
               "path": "game/scripts/scenes/battle.gd",
               "type": "gd",
-              "lines": 2803,
-              "role": "核心战场（场景编排器）"
+              "lines": 2510,
+              "role": "战场场景编排、行动状态、胜负判断与演出调度。"
+            },
+            {
+              "path": "game/scripts/battle/battle_input.gd",
+              "type": "gd",
+              "lines": 297,
+              "role": "战斗输入路由。处理 GUI 前后的事件优先级、快捷键、地图缩放与拖拽。"
             },
             {
               "path": "game/scenes/Battle.tscn",
@@ -668,6 +674,11 @@
               "path": "game/tests/test_map_cheats_contract.gd",
               "type": "gd",
               "note": "新增契约/测试"
+            },
+            {
+              "path": "game/tests/battle_turn_visibility_contract.gd",
+              "type": "gd",
+              "note": "输入焦点、目标选择与回合可见性"
             }
           ]
         },
@@ -691,8 +702,8 @@
             {
               "path": "game/scripts/iso/iso_coords.gd",
               "type": "gd",
-              "lines": 88,
-              "role": "2D 等距坐标变换（从 phaserjs 的 3D 版重写）"
+              "lines": 27,
+              "role": "二维地块柱的格位与屏幕坐标换算。"
             },
             {
               "path": "game/scripts/iso/unit_sprite.gd",
@@ -727,7 +738,7 @@
             {
               "path": "game/scripts/iso/iso_projection_3d.gd",
               "type": "gd",
-              "lines": 129,
+              "lines": 128,
               "role": "战场渲染与拾取 · iso projection 3d"
             },
             {
@@ -799,8 +810,8 @@
             {
               "path": "game/scripts/iso/battle_environment.gd",
               "type": "gd",
-              "lines": 1325,
-              "role": "管理战场风场、天气和分块，驱动地表脚步效果。"
+              "lines": 1151,
+              "role": "管理风场与地形分块，驱动天空、天气和脚步表现。"
             },
             {
               "path": "game/scenes/BattleStage.tscn",
@@ -1231,13 +1242,13 @@
             {
               "path": "game/scripts/battle/turn_director.gd",
               "type": "gd",
-              "lines": 397,
+              "lines": 395,
               "role": "敌方 AI 回合 + 玩家方托管的回合编排（从 scenes/battle.gd 抽出）"
             },
             {
               "path": "game/scripts/battle/action_anim.gd",
               "type": "gd",
-              "lines": 792,
+              "lines": 787,
               "role": "AttackEvent 的只读打击演出回放器。"
             },
             {
@@ -1764,7 +1775,7 @@
         {
           "id": "battle.env",
           "name": "战场环境演出",
-          "desc": "战场环境层：天空云鸟（以战场 XZ 为坐标，相机只改变看到的天空）、天气音效、河流流动/落水/倒影（river_course 每次生成水面计算一次流向纹理 RG=XZ 流向 B=深度 A=顶面序号）、地图装饰动物（只共享占格表不注册战斗单位）、雨雪水洼/足迹/树冠风动着色器。纯表现，不碰结算。",
+          "desc": "天空、风动、雨雪、雷电、河流和装饰动物。天气模块计算积水和积雪遮蔽，脚步模块按地表生成脚印、扬尘和水波。",
           "files": [
             {
               "path": "game/scripts/iso/battle_sky.gd",
@@ -1783,6 +1794,12 @@
               "type": "gd",
               "lines": 58,
               "role": "天气环境音效"
+            },
+            {
+              "path": "game/scripts/iso/battle_weather.gd",
+              "type": "gd",
+              "lines": 232,
+              "role": "战场天气。推进降水、融雪、地面积水和雷声，按变化格更新积雪掩码。"
             },
             {
               "path": "game/scripts/iso/map_animal.gd",
@@ -5799,7 +5816,7 @@
               "path": "game/scripts/scenes/campaign_town.gd",
               "type": "gd",
               "role": "场景只装配棋盘和角色，不启动战斗回合、敌方 AI 或结算。",
-              "lines": 1195
+              "lines": 1194
             },
             {
               "path": "docs/map_cutscenes.md",
@@ -6534,19 +6551,25 @@
         {
           "id": "campaign.session",
           "name": "冒险档案与会话",
-          "desc": "档案存取、出征快照、装备及幂等结算。商店在副本上处理交易，会话保存成功后提交。",
+          "desc": "会话校验出征令牌并提交存档。交易和胜利结算各自在副本上计算，保存失败后重试复用本次掉落。",
           "files": [
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "lines": 1957,
-              "role": "冒险模式会话服务（autoload CampaignSession）"
+              "lines": 1612,
+              "role": "管理冒险档案、出征令牌、结算提交和回滚。"
             },
             {
               "path": "game/scripts/campaign/campaign_trade.gd",
               "type": "gd",
               "lines": 228,
               "role": "战役商店按当前存档校验报价，在副本中准备交易。保存与通知由 CampaignSession 负责。"
+            },
+            {
+              "path": "game/scripts/campaign/campaign_settlement.gd",
+              "type": "gd",
+              "lines": 387,
+              "role": "战役胜利结算。按出征快照生成待保存的档案与收据，重试时复用同一令牌的掉落。"
             },
             {
               "path": "game/scripts/campaign/campaign_profile_store.gd",
@@ -6557,7 +6580,7 @@
             {
               "path": "game/scripts/campaign/campaign_profile_codec.gd",
               "type": "gd",
-              "lines": 515,
+              "lines": 493,
               "role": "冒险档案磁盘编码/解码/归一化"
             },
             {
@@ -6594,6 +6617,11 @@
               "path": "game/tests/campaign_save_recovery_contract.gd",
               "type": "gd",
               "note": "新增契约/测试"
+            },
+            {
+              "path": "game/tests/battle_drop_contract.gd",
+              "type": "gd",
+              "note": "战斗掉落与胜利入账"
             }
           ]
         },
@@ -6843,7 +6871,7 @@
             {
               "path": "game/scripts/scenes/campaign_town.gd",
               "type": "gd",
-              "lines": 1195,
+              "lines": 1194,
               "role": "场景只装配棋盘和角色，不启动战斗回合、敌方 AI 或结算。"
             },
             {
@@ -6899,6 +6927,12 @@
               "type": "tscn",
               "role": "小镇与环境音 · town shortcuts 场景",
               "lines": 217
+            },
+            {
+              "path": "game/scripts/battle/battle_input.gd",
+              "type": "gd",
+              "lines": 297,
+              "role": "战斗输入路由。处理 GUI 前后的事件优先级、快捷键、地图缩放与拖拽。"
             }
           ],
           "tests": [
@@ -7016,8 +7050,8 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "role": "冒险模式会话服务（autoload CampaignSession）",
-              "lines": 1957
+              "role": "管理冒险档案、出征令牌、结算提交和回滚。",
+              "lines": 1612
             }
           ],
           "tests": [
@@ -7090,8 +7124,8 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "role": "冒险模式会话服务（autoload CampaignSession）",
-              "lines": 1957
+              "role": "管理冒险档案、出征令牌、结算提交和回滚。",
+              "lines": 1612
             }
           ],
           "tests": [
@@ -7171,7 +7205,7 @@
               "path": "game/scripts/scenes/campaign_town.gd",
               "type": "gd",
               "role": "场景只装配棋盘和角色，不启动战斗回合、敌方 AI 或结算。",
-              "lines": 1195
+              "lines": 1194
             },
             {
               "path": "docs/scene_portals.md",
@@ -7812,8 +7846,8 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "role": "冒险模式会话服务（autoload CampaignSession）",
-              "lines": 1957
+              "role": "管理冒险档案、出征令牌、结算提交和回滚。",
+              "lines": 1612
             }
           ],
           "tests": [

@@ -28,7 +28,7 @@ func _run() -> void:
 	var battle: Node = battle_script.new()
 	var event := InputEventKey.new()
 	event.pressed = true
-	var route: Dictionary = battle._key_route()
+	var route: Dictionary = battle._controls.key_route()
 	_expect((route.get(KEY_T, Callable()) as Callable).is_valid()
 		and (route.get(KEY_G, Callable()) as Callable).is_valid(), "T/G 应绑定敌人危险范围切换")
 	_expect((route[KEY_J] as Callable) == route[KEY_ENTER], "J 应复用 Enter 的确认操作")
@@ -50,35 +50,35 @@ func _run() -> void:
 		_expect(handler.get_method() == &"_move_cursor" and handler.get_bound_arguments() == [direction.x, direction.y],
 			"%s 应绑定到对应的光标方向" % OS.get_keycode_string(key))
 		probe_route[key] = Callable(self, "_on_routed")
-	battle.set("_key_handlers", probe_route)
+	battle._controls.set("_key_handlers", probe_route)
 	for key: Key in directions:
 		routed_count = 0
 		event.keycode = key
 		event.pressed = true
 		event.echo = false
-		battle._handle_key_input(event)
+		battle._unhandled_input(event)
 		event.echo = true
-		battle._handle_key_input(event)
+		battle._unhandled_input(event)
 		event.pressed = false
 		event.echo = false
-		battle._handle_key_input(event)
+		battle._unhandled_input(event)
 		_expect(routed_count == 2,
 			"%s 应在按下和重复时各移动一格，松开时不移动" % OS.get_keycode_string(key))
-	battle.set("_key_handlers", {KEY_J: Callable(self, "_on_routed"), KEY_K: Callable(self, "_on_routed")})
+	battle._controls.set("_key_handlers", {KEY_J: Callable(self, "_on_routed"), KEY_K: Callable(self, "_on_routed")})
 	for key: Key in [KEY_J, KEY_K]:
 		routed_count = 0
 		event.keycode = key
 		event.pressed = true
-		battle._handle_key_input(event)
+		battle._unhandled_input(event)
 		event.echo = true
-		battle._handle_key_input(event)
+		battle._unhandled_input(event)
 		event.pressed = false
 		event.echo = false
-		battle._handle_key_input(event)
+		battle._unhandled_input(event)
 		_expect(routed_count == 1, "J/K 单次按下仅触发一次")
 	event.keycode = KEY_F12
 	event.pressed = true
-	battle._handle_key_input(event)
+	battle._unhandled_input(event)
 	_expect(routed_count == 1, "未绑定键应安全忽略")
 	battle.free()
 	if failures.is_empty():

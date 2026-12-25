@@ -193,7 +193,11 @@ func _run() -> void:
 	session.delete_profile(profile.id)
 	main.queue_free()
 	await process_frame
-	quit(0 if ok and shortcuts_ok and pan_ok and projection_ok and bgm.stream == original and _check_water_flight() else 1)
+	var passed: bool = ok and shortcuts_ok and pan_ok and projection_ok and bgm.stream == original and _check_water_flight()
+	var released := await preload("res://tests/fixtures/sfx_cleanup.gd").release(self)
+	if not released:
+		push_error("退出前未释放城镇音效播放实例")
+	quit(0 if passed and released else 1)
 
 
 func _check_water_flight() -> bool:

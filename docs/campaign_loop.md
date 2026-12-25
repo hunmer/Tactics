@@ -22,6 +22,8 @@
 
 `CampaignSession` 管理当前冒险与跨场景服务；`scripts/campaign/` 中的模型、存储和配置模块管理纯数据与磁盘持久化。存档使用独立目录，带整数版本与备份；加载校验通过后才应用。
 
+[胜利结算模块](../game/scripts/campaign/campaign_settlement.gd) 比对出征快照，合并升级、掉落、招募、关系和剧情进度，返回待保存的档案与收据。掉落使用出征时保存的种子，独立计算并缓存结果。`CampaignSession` 校验令牌，保存成功后再发布收据。战败与撤退由会话恢复快照。
+
 [交易模块](../game/scripts/campaign/campaign_trade.gd) 根据当前档案与出征状态核算限购、回收价和武器报价。武器购买、维修和锻造在提交时重新核对报价。交易返回存档副本及收据，[会话](../game/scripts/campaign/campaign_session.gd) 的 `_commit_trade` 保存成功后才切换内存状态、发出 `changed` 并返回收据。
 
 `campaign_battle_bridge.gd` 负责准备出征、注入 `SceneArgs.battle_args` 和打开战场，也负责从 campaign 存档的战斗快照恢复。`battle.gd` 复用现有战斗内核与 `BattleSaveCodec`；campaign 战斗在完整行动边界写回当前冒险档，不设置旧 `save_identity`，不会污染逐战场续玩记录。

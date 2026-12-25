@@ -85,8 +85,6 @@ var _hosting_running: bool = false  # 防止 start_player_auto_phase 重入
 # battle.gd 的 Mode 枚举镜像（on_set_mode 传 int；这里只用作常量便于阅读）
 # 注意：必须与 battle.gd 的 enum Mode 保持一致。
 const MODE_IDLE := 0
-const MODE_ENEMY_TURN := 4
-const MODE_ANIMATING := 5
 
 
 func setup(p_grid: GridSystem, p_turn: TurnManager, p_chapter: Dictionary, p_unit_sprites: Dictionary) -> void:

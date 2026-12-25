@@ -22,7 +22,6 @@ const PHASE_STRIKE := &"strike"
 const PHASE_HIT := &"hit"
 const PHASE_HITSTOP := &"hitstop"
 const PHASE_RETURN := &"return"
-const PHASE_SKIPPED := &"skipped"
 
 const WINDUP_NORMAL := 0.15
 const WINDUP_SKILL := 0.20
@@ -98,10 +97,6 @@ func setup(
 	_unit_sprites = p_unit_sprites
 	_camera = p_camera
 	_float_text_handler = p_float_text_handler
-
-
-func set_camera(p_camera: Camera3D) -> void:
-	_camera = p_camera
 
 
 func set_float_text_handler(handler: Callable) -> void:

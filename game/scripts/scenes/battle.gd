@@ -5,6 +5,7 @@
 ##
 ## 本文件只保留场景编排核心：生命周期/状态机/输入/选择/移动/战斗演出调度/胜负。
 ## 主要协作模块（scripts/battle/）：
+##   - BattleInput (RefCounted)    键鼠路由、手势缩放和拖拽状态
 ##   - RangePreview (RefCounted)  路径、攻击目标、危险格和技能范围预览
 ##   - RangeOverlay (Node2D)      地形回退铺底 + 移动/攻击范围菱形描边 + 光标金色呼吸框
 ##   - TurnDirector (Node)        敌方 AI 回合 + 玩家方托管编排 + 偏好数据
@@ -501,7 +502,7 @@ func _try_replay_tutorial() -> bool:
 
 
 ## 教学卡重看播放：mode=ANIMATING + 关闭本场景输入处理（含
-## _handle_input_while_animating 的跳过语义都不会触发；战斗是回合制，我方
+## 演出跳过逻辑都不会触发；战斗是回合制，我方
 ## 空闲期间没有协程会在卡打开期间推进战场），HUD 收起；播完精确恢复
 ## mode/HUD/输入（开卡时这些值都在手，无第三方并发改写路径）。
 func _replay_tutorial() -> void:
@@ -1518,25 +1519,11 @@ func _studio_frame_for(u: Dictionary) -> Dictionary:
 # ============================================================
 # 输入
 # ============================================================
-var _panning := false
-var _pan_last := Vector2.ZERO
-var _dragged := false
+const BattleInput := preload("res://scripts/battle/battle_input.gd")
+const CURSOR_KEY_DIRECTIONS := BattleInput.CURSOR_KEY_DIRECTIONS
+var _controls := BattleInput.new(self)
 ## hover 路径重算节流：上次重算时间（毫秒），避免鼠标快速移动时高频跑 find_path + 重建箭头。
 var _last_path_update_msec := 0
-## 临时平移（按住空格）：松开恢复普通点击/拖拽语义。
-var _space_pan_active := false
-
-
-func _is_presentation_skip_event(event: InputEvent) -> bool:
-	if event is InputEventKey:
-		var key := event as InputEventKey
-		return key.pressed and not key.echo and key.keycode in [
-			KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE
-		]
-	if event is InputEventMouseButton:
-		var mouse := event as InputEventMouseButton
-		return mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT
-	return false
 
 
 func _skip_action_presentation() -> void:
@@ -1591,201 +1578,12 @@ func _restore_battle_side_columns() -> void:
 	_stage_hidden_columns.clear()
 
 
-## 手势 / 空格 / 滚轮：用 _input（GUI 处理前）确保一定能收到。
-## 战场 UI（结束回合按钮 / 菜单面板）命中时让出缩放手势，避免误触。
-
 func _input(event: InputEvent) -> void:
-	if _story_flow != null and _story_flow.dialogue_active():
-		return  # 让剧情视图收到点击，不走 ANIMATING 的跳过逻辑。
-	if _rewind_preview.playing:
-		get_viewport().set_input_as_handled()
-		return
-	# B2 遭遇转场期间锁死平移、缩放与旋转。
-	if mode == Mode.ANIMATING:
-		if battle_ui != null and battle_ui.is_presentation_active() and _is_presentation_skip_event(event):
-			battle_ui.skip_presentation()
-		elif _is_presentation_skip_event(event):
-			_skip_action_presentation()
-		get_viewport().set_input_as_handled()
-		return
-	if event is InputEventKey:
-		var cancel_key: InputEventKey = event as InputEventKey
-		if mode == Mode.MENU and cancel_key.pressed and not battle_ui.is_intel_modal_open() and cancel_key.keycode in [KEY_UP, KEY_DOWN, KEY_W, KEY_S, KEY_ENTER, KEY_KP_ENTER, KEY_J]:
-			if cancel_key.echo and not CURSOR_KEY_DIRECTIONS.has(cancel_key.keycode) or battle_ui.handle_action_menu_shortcut(cancel_key.keycode):
-				get_viewport().set_input_as_handled()
-				return
-		if cancel_key.is_action_pressed("ui_cancel") or cancel_key.is_action_pressed("menu_back"):
-			_on_cancel()
-			get_viewport().set_input_as_handled()
-			return
-	if battle_ui != null and battle_ui.is_intel_modal_open():
-		return
-	# 按住空格 = 临时平移模式（左键拖地图），松开恢复（与编辑器一致）
-	if event is InputEventKey:
-		var k := event as InputEventKey
-		if k.keycode == KEY_SPACE and not k.echo:
-			if k.pressed:
-				_space_pan_active = true
-			elif _space_pan_active:
-				_space_pan_active = false
-			get_viewport().set_input_as_handled()
-			return
-	if event is InputEventGesture:
-		_handle_map_zoom(event)
-
-
-## 战场、地图预览和城镇共用倍率与缓动。跟随时保持角色焦点，手动浏览时锚定光标。
-func _handle_map_zoom(event: InputEvent, follow_focus := false) -> void:
-	var factor: float
-	if event is InputEventMagnifyGesture:
-		if event.factor <= 0.0 or not is_finite(event.factor):
-			return
-		factor = clampf(1.0 / event.factor, 0.5, 2.0)
-	elif event is InputEventPanGesture:
-		if absf(event.delta.y) <= absf(event.delta.x):
-			return
-		factor = clampf(1.0 + event.delta.y * 0.08, 0.75, 1.25)
-	elif event is InputEventMouseButton and event.pressed:
-		match event.button_index:
-			MOUSE_BUTTON_WHEEL_UP:
-				factor = 0.9
-			MOUSE_BUTTON_WHEEL_DOWN:
-				factor = 1.1
-			_:
-				return
-	else:
-		return
-	if battle_ui != null and battle_ui.is_over_ui(event.position):
-		return
-	board.zoom_by(factor, Vector2.INF if follow_focus else event.position, get_viewport_rect().size)
-	get_viewport().set_input_as_handled()
-
-
-# ============================================================
-# 输入路由
-# ============================================================
-## 方向键与 WASD 共用移动方向，允许系统按键重复事件。
-const CURSOR_KEY_DIRECTIONS := {
-	KEY_UP: Vector2i.UP,
-	KEY_W: Vector2i.UP,
-	KEY_DOWN: Vector2i.DOWN,
-	KEY_S: Vector2i.DOWN,
-	KEY_LEFT: Vector2i.LEFT,
-	KEY_A: Vector2i.LEFT,
-	KEY_RIGHT: Vector2i.RIGHT,
-	KEY_D: Vector2i.RIGHT,
-}
-
-var _key_handlers: Dictionary = {}
+	_controls.handle_input(event)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _story_flow != null and _story_flow.dialogue_active():
-		get_viewport().set_input_as_handled()
-		return
-	if event is InputEventKey and event.keycode == KEY_V and (event.is_command_or_control_pressed() or event.alt_pressed):
-		return
-	if event is InputEventKey and event.keycode == KEY_B and event.get_modifiers_mask() != 0:
-		return
-	if _studio_map_preview:
-		_handle_studio_preview_input(event)
-		return
-	# F1 教学重看：仅战役样章局且重看门槛满足时开卡（_try_replay_tutorial
-	# 内判定；非战役/条件不满足时无行为）。开卡期间本场景输入处理已停，
-	# 卡自身吞全部按键；F1 不在其他战斗快捷键路由中，这里直接消费。
-	if event is InputEventKey and event.keycode == KEY_F1 and event.pressed and not event.echo:
-		if _try_replay_tutorial():
-			get_viewport().set_input_as_handled()
-		return
-	if mode == Mode.ANIMATING:
-		_handle_input_while_animating(event)
-		return
-	if battle_ui != null and battle_ui.is_intel_modal_open():
-		if event is InputEventKey and event.keycode == KEY_I and event.pressed and not event.echo:
-			_toggle_battle_panel()
-		get_viewport().set_input_as_handled()
-		return
-	if event is InputEventKey:
-		_handle_key_input(event as InputEventKey)
-	elif event is InputEventMouseButton:
-		_handle_mouse_button_input(event as InputEventMouseButton)
-	elif event is InputEventMouseMotion:
-		_handle_mouse_motion_input(event as InputEventMouseMotion)
-
-
-## 演出期间只保留「跳过」语义，其余输入一律吞掉。
-func _handle_input_while_animating(event: InputEvent) -> void:
-	if battle_ui != null and battle_ui.is_showing_objectives():
-		get_viewport().set_input_as_handled()
-		return
-	if battle_ui != null and battle_ui.is_presentation_active() and _is_presentation_skip_event(event):
-		battle_ui.skip_presentation()
-	elif _is_presentation_skip_event(event):
-		_skip_action_presentation()
-	get_viewport().set_input_as_handled()
-
-
-func _handle_studio_preview_input(event: InputEvent) -> void:
-	if event is InputEventGesture:
-		_handle_map_zoom(event)
-	elif event is InputEventMouseButton:
-		match event.button_index:
-			MOUSE_BUTTON_LEFT, MOUSE_BUTTON_MIDDLE:
-				_handle_middle_click(event)
-			MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
-				_handle_map_zoom(event)
-	elif event is InputEventMouseMotion and _panning:
-		board.pan(event.relative.x, event.relative.y, event.position - event.relative)
-	elif event is InputEventKey and event.pressed and not event.echo:
-		match event.keycode:
-			KEY_B:
-				_toggle_building_pilot()
-			KEY_V:
-				_toggle_map_projection()
-			KEY_Z, KEY_X:
-				_rotate_camera(-1 if event.keycode == KEY_Z else 1)
-			KEY_R:
-				_reset_camera_rotation()
-			KEY_ESCAPE:
-				get_tree().quit()
-
-
-func _handle_key_input(k: InputEventKey) -> void:
-	if not k.pressed or (k.echo and not CURSOR_KEY_DIRECTIONS.has(k.keycode)):
-		return
-	if not k.echo and battle_ui != null and battle_ui.handle_action_menu_shortcut(k.keycode):
-		get_viewport().set_input_as_handled()
-		return
-	var handler: Callable = _key_route().get(k.keycode, Callable())
-	if handler.is_valid():
-		handler.call()
-		if k.keycode in [KEY_Q, KEY_E, KEY_Z, KEY_X]:
-			get_viewport().set_input_as_handled()
-
-
-func _key_route() -> Dictionary:
-	if _key_handlers.is_empty():
-		_key_handlers = {
-			KEY_ESCAPE: Callable(self, "_on_cancel"),
-			KEY_K: Callable(self, "_on_cancel"),
-			KEY_ENTER: Callable(self, "_on_confirm"),
-			KEY_Z: Callable(self, "_rotate_camera").bind(-1),
-			KEY_J: Callable(self, "_on_confirm"),
-			KEY_Q: Callable(self, "_cycle_movable_unit").bind(-1),
-			KEY_E: Callable(self, "_cycle_movable_unit").bind(1),
-			KEY_X: Callable(self, "_rotate_camera").bind(1),
-			KEY_V: Callable(self, "_toggle_map_projection"),
-			KEY_R: Callable(self, "_reset_camera_rotation"),
-			KEY_T: Callable(self, "_toggle_enemy_danger"),
-			KEY_G: Callable(self, "_toggle_all_enemy_danger"),
-			KEY_I: Callable(self, "_toggle_battle_panel"),
-		}
-		if not _building_pilot.is_empty():
-			_key_handlers[KEY_B] = _toggle_building_pilot
-		for key: Key in CURSOR_KEY_DIRECTIONS:
-			var direction: Vector2i = CURSOR_KEY_DIRECTIONS[key]
-			_key_handlers[key] = Callable(self, "_move_cursor").bind(direction.x, direction.y)
-	return _key_handlers
+	_controls.handle_unhandled(event)
 
 
 func _toggle_building_pilot() -> void:
@@ -1834,57 +1632,6 @@ func _camera_relative_direction(direction: Vector2i) -> Vector2i:
 	for i in _camera_quadrant():
 		direction = Vector2i(direction.y, -direction.x)
 	return direction
-
-
-func _handle_mouse_button_input(mb: InputEventMouseButton) -> void:
-	match mb.button_index:
-		MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
-			_handle_map_zoom(mb)
-		MOUSE_BUTTON_LEFT:
-			_handle_left_click(mb)
-		MOUSE_BUTTON_RIGHT:
-			_handle_right_click(mb)
-		MOUSE_BUTTON_MIDDLE:
-			_handle_middle_click(mb)
-
-
-## 左键：按下（B2）进入平移；释放时非空格平移/非拖拽视为选格点击。
-func _handle_left_click(mb: InputEventMouseButton) -> void:
-	if mb.pressed:
-		_panning = true
-		_pan_last = mb.position
-	else:
-		# 左键释放：非平移、非拖拽时视为选格点击
-		if not _space_pan_active and not _dragged:
-			_on_tile_click_at_screen(mb.position)
-		_panning = false
-		_dragged = false
-
-
-## 右键：查看单位详情面板（任意阵营，不干扰左键的选中/攻击）。
-func _handle_right_click(mb: InputEventMouseButton) -> void:
-	if not mb.pressed:
-		return
-	if battle_ui.is_over_ui(mb.position):
-		return
-	if battle_ui.is_picking_area():
-		_on_cancel()
-		return
-	var detail_cell := _pick_battle_cell(mb.position)
-	if detail_cell.x >= 0 and detail_cell.x < grid.width \
-			and detail_cell.y >= 0 and detail_cell.y < grid.height:
-		var du := grid.unit_at(detail_cell.x, detail_cell.y)
-		if not du.is_empty():
-			battle_ui.open_unit_detail(du)
-
-
-## 中键：B2 平移拖拽（按下/释放）。
-func _handle_middle_click(mb: InputEventMouseButton) -> void:
-	if mb.pressed:
-		_panning = true
-		_pan_last = mb.position
-	else:
-		_panning = false
 
 
 ## 屏幕上多个立绘重叠时，悬浮和点击都命中离相机最近的单位。
@@ -1968,7 +1715,7 @@ func _refresh_pointer_hover(mouse: Vector2) -> void:
 		return
 	var candidate: UnitSprite3D = null
 	var can_hover := mode in [Mode.IDLE, Mode.UNIT_SELECTED, Mode.MENU] \
-		and not turn_director.is_hosting() and not _panning \
+		and not turn_director.is_hosting() and not _controls.panning \
 		and not battle_ui.is_over_ui(mouse)
 	if can_hover:
 		candidate = _unit_sprite_at_screen(mouse)
@@ -2023,43 +1770,6 @@ func _update_engagement_marks(defender: Dictionary) -> void:
 	if _range_preview != null:
 		var attacker := selected_unit if mode in [Mode.UNIT_SELECTED, Mode.MENU] else {}
 		_range_preview.update_engagement_marks(attacker, defender, turn.units, current_attack_tiles.size())
-
-
-func _handle_mouse_motion_input(mm: InputEventMouseMotion) -> void:
-	if _panning:
-		_handle_pan_motion(mm)
-	elif not _panning:
-		_handle_hover_motion(mm)
-
-
-## 平移拖拽：Ctrl 只水平转视角，否则平移棋盘；位移超阈值记为拖拽（抑制释放点击）。
-func _handle_pan_motion(mm: InputEventMouseMotion) -> void:
-	_handoff.stop_focus()
-	if mm.ctrl_pressed:
-		board.camera.drag_by(Vector2(mm.position.x - _pan_last.x, 0.0))
-	else:
-		board.pan(mm.position.x - _pan_last.x, mm.position.y - _pan_last.y, _pan_last)
-	_pan_last = mm.position
-	if mm.relative.length() > 3:
-		_dragged = true
-
-func _handle_hover_motion(mm: InputEventMouseMotion) -> void:
-	if mode == Mode.MENU and battle_ui.is_picking_area() and not battle_ui.is_over_ui(mm.position):
-		var center := _pick_battle_cell(mm.position)
-		if center != cursor_pos and grid.in_bounds(center.x, center.y):
-			battle_ui.aim_area(center)
-		return
-	if turn_director.is_hosting() or mode == Mode.ENEMY_TURN or mode == Mode.ANIMATING \
-			or battle_ui.has_open_menu() or battle_ui.is_over_ui(mm.position):
-		return
-	var hover_cell := _pick_battle_cell(mm.position)
-	if hover_cell != cursor_pos:
-		cursor_pos = hover_cell
-		cursor_visible = true
-		range_overlay.update_cursor_particles(hover_cell.x, hover_cell.y, true)
-		if grid.in_bounds(hover_cell.x, hover_cell.y):
-			battle_ui.show_info_at(hover_cell.x, hover_cell.y)
-			_update_hover_path(hover_cell)
 
 
 func _on_tile_click_at_screen(screen_pos: Vector2) -> void:
@@ -2659,14 +2369,11 @@ func _cancel_move() -> void:
 # ============================================================
 # 托管开关（薄封装：实际状态/编排在 turn_director）
 # ============================================================
-## host_btn 按下：交给 turn_director.toggle_hosting。can_start_now 由当前状态判断。
 ## I 键或 HUD「情报面板」切换战场情报。
 func _toggle_battle_panel() -> void:
 	if battle_ui != null:
 		if battle_ui.srpg_ui and not battle_ui.is_intel_modal_open():
-			_panning = false
-			_dragged = false
-			_space_pan_active = false
+			_controls.cancel_pan()
 		battle_ui.toggle_sidebar()
 
 

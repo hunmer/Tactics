@@ -7,11 +7,11 @@
 > 说明：本设定**纳入精灵族**（额水晶辉光 / 奴隶装束与镣铐烙印 / 流亡者兜帽斗篷 / [神权国]「净世祭」祭祀场），完整美术规范待补。四国色指纹的国名待 [02 国家](02_nations.md) 实名（[好战国]/[神权国]/[中立国]/烬民·精灵流亡者）。
 >
 > **代码事实基线**（不可违背）：
-> - `iso/iso_coords.gd`：3D 等距，CELL=1.0 世界单位，**相机正交，旋转 `Vector3(-30, 45, 0)`**（俯角 30°，偏航 45°；非 35.264° 等轴测——因原素材为 2:1 菱形）
+> - `iso/iso_projection_3d.gd` 定义网格步长和默认视角。默认正交相机俯角 30°、偏航 45°，适配 2:1 菱形素材。
 > - `iso/block_metrics.gd`：**block 菱形标准 128×64 像素（DIAMOND_W=128, DIAMOND_H=64）**，扫描 alpha 求内容边界，内容超菱形会错位
 > - `iso/unit_sprite.gd`：单位用 **Sprite3D billboard**（始终朝相机），UNIT_VISUAL_PX=64；阵营圆环色 player=#60A5FA / enemy=#F87171 / ally=#4ADE80 / other=#FBBF24
 > - `iso/profession_visual.gd`：立绘 `res://assets/ui/portraits/class-<id>.png`，动画 `res://assets/units/class-<id>-<anim>.png`（knight idle 已存：48×48 × 8 帧横排）
-> - 分辨率 **1280×720**，stretch mode `canvas_items`
+> - 分辨率 **1280×800**，stretch mode `canvas_items`
 
 ---
 
@@ -201,17 +201,17 @@ NEGATIVE: photorealistic, oil painting, impasto brush strokes, soft airbrush gra
 
 ## 3. 等距渲染规范（核心技术约束）
 
-> **本节是给像素美术、3D 美术、技术美术的硬规范。** 所有数字来自 `iso_coords.gd` / `block_metrics.gd` / `unit_sprite.gd`，违反则资源在引擎中错位。
+> **本节是给像素美术、3D 美术、技术美术的硬规范。** 所有数字来自 `iso_projection_3d.gd` / `block_metrics.gd` / `unit_sprite.gd`，违反则资源在引擎中错位。
 
 ### 3.1 等距视角参数（以代码为准）
 
 | 参数 | 值 | 来源 |
 |------|-----|------|
-| 投影模式 | 正交（Orthographic），**无透视畸变** | `iso_coords.gd::setup_ortho_camera` |
-| 相机旋转 | **俯角 30°（X 轴 -30°）+ 偏航 45°（Y 轴 45°）** | `iso_coords.gd` L53 `cam.rotation_degrees = Vector3(-30, 45, 0)` |
-| cell 世界尺寸 | `CELL = 1.0` 单位 | `iso_coords.gd` L19 |
-| 屏幕投影 | 方形 cell 在屏幕上呈 **2:1 菱形**（宽:高 = 2:1） | `iso_coords.gd` 头注释 |
-| 分辨率 | 1280×720，stretch mode `canvas_items` | `project.godot` |
+| 默认投影 | 正交，地图预览支持切换透视 | `isometric_camera_3d.gd` 的 `_ready` 和 `toggle_map_projection` |
+| 默认相机旋转 | **俯角 30°、偏航 45°** | `iso_projection_3d.gd` 的 `CAMERA_ELEVATION` 和 `CAMERA_YAW` |
+| 单格世界步长 | `GRID_STEP ≈ 0.707107` 单位 | `iso_projection_3d.gd` |
+| 屏幕投影 | 方形 cell 在屏幕上呈 **2:1 菱形**（宽:高 = 2:1） | `iso_projection_3d.gd` 投影参数 |
+| 分辨率 | 1280×800，stretch mode `canvas_items` | `project.godot` |
 
 > **重要更正**：任务文档提到「35.264° 等轴测」是通用等距标准，但**本项目代码实际用 30°**（因原素材是 128×64 的 2:1 菱形，30° 俯角才能让方形投影成 2:1）。所有美术产出必须按 **30° 俯角 + 45° 偏航**的视角绘制。
 
@@ -1078,7 +1078,7 @@ NEGATIVE: photorealistic, oil painting, impasto brush strokes, soft airbrush gra
 | 魔法稀缺可视化？ | ✅ §1.2 原则 3 + §9.1 冷光 + §2.3 源脉蓝 |
 | 古代冷兵器 + 二元魔法边界？ | ✅ §1.4 参考限定 + §12.2 禁火药/蒸汽机（精灵族已纳入；魔法为普通普及 + 神级稀缺） |
 | 灰色道德基调？ | ✅ §2 全局暗色色板（暗色 50%）+ §2.4 灰暗结局色 |
-| 对齐代码事实？ | ✅ §3 iso 规范全部基于 `iso_coords.gd` / `block_metrics.gd` / `unit_sprite.gd` 实参 |
+| 对齐代码事实？ | ✅ §3 iso 规范全部基于 `iso_projection_3d.gd` / `block_metrics.gd` / `unit_sprite.gd` 实参 |
 | 四国色板与 [02](02_nations.md) 一致？ | ✅ §2.2 四国色板 |
 | 13 职业视觉区分？ | ✅ §5.3 区分表 |
 | 8 角色美术 spec？ | ✅ §6 八张卡 |
@@ -1093,7 +1093,7 @@ NEGATIVE: photorealistic, oil painting, impasto brush strokes, soft airbrush gra
 - 上游：[00 设计支柱](00_design_pillars.md)（主题基调、魔法硬约束）·[01 世界观](01_worldview.md)（地理、源脉、信仰）·[02 国家](02_nations.md)（四国色板）
 - 同级：[03 职业](03_professions.md)（13 职业剪影）·[04 角色](04_characters.md)（8 角色外貌）·[09 关卡](09_levels_and_scenes.md)（8 地点地形）·[10 UI/UX](10_ui_ux.md)（UI 色板与线框）
 - 落地配套：[`10_ui_ux_assets_prompts.md`](10_ui_ux_assets_prompts.md) / [`10_ui_ux_spritesheet_prompts.md`](10_ui_ux_spritesheet_prompts.md)（生图提示词——全局风格前缀已按本文件 §1.3 的「日漫二次元赛璐璐」同步）
-- 代码基线：`iso/iso_coords.gd`（相机）·`iso/block_metrics.gd`（菱形尺寸）·`iso/block_atlas.gd`（block 类别）·`iso/unit_sprite.gd`（单位渲染）·`iso/profession_visual.gd`（立绘/动画路径）
+- 代码基线：`iso/isometric_camera_3d.gd`（相机）·`iso/block_metrics.gd`（菱形尺寸）·`iso/block_atlas.gd`（block 类别）·`iso/unit_sprite.gd`（单位渲染）·`iso/profession_visual.gd`（立绘/动画路径）
 
 ---
 

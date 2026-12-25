@@ -160,12 +160,12 @@ func _run() -> void:
 	_expect(battle.board.camera.focus_position.is_equal_approx(ally_sprite.global_position),
 		"独立战场应把相机焦点移到自动选中的队友")
 	# 禁用悬停命中，确认箭头来自当前选中态。
-	battle._panning = true
+	battle._controls.panning = true
 	await process_frame
 	await process_frame
 	_expect(ally_sprite._hover_marker != null and ally_sprite._hover_marker.visible,
 		"当前队友的头顶箭头不依赖鼠标悬停")
-	battle._panning = false
+	battle._controls.panning = false
 	_expect_living_visible(battle, "行动结束")
 	await process_frame
 	await process_frame
@@ -199,6 +199,7 @@ func _run() -> void:
 	battle.queue_free()
 	await process_frame
 	await process_frame
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放音效播放实例")
 	if failures == 0:
 		print("BATTLE_TURN_VISIBILITY_CONTRACT_OK")
 	else:
@@ -264,7 +265,12 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	root.push_input(click, true)
 	_expect(not ui.is_picking_skill_target() and ui.get_srpg_forecast().get("kind") == "skill",
 		"点击战场立绘应关闭选目标列表并显示技能预览")
+	# 技能扣费早于演出收尾，等行动写入历史再销毁场景。
+	var count: int = battle._action_history.entries.size()
 	ui.menu_container.find_child("PlanConfirm", true, false).pressed.emit()
-	await create_timer(1.2).timeout
+	var deadline := Time.get_ticks_msec() + 10000
+	while battle._action_history.entries.size() == count and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_expect(battle._action_history.entries.size() == count + 1, "技能确认后应完整结束一次行动")
 	_expect(caster.mp == 20 - int(SkillData.get_skill(&"haste")[&"mpCost"]) and not target.buffs.is_empty(),
 		"应消耗 MP 并对点中的角色施加加速")

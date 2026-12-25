@@ -28,12 +28,22 @@ var drops := _main.drops
 var _reflections := _main.reflections
 var _regions := {}
 var _shared := {}
+const Weather := preload("res://scripts/iso/battle_weather.gd")
+var climate := Weather.new(self, _shared)
+var weather: String:
+	get: return climate.weather
+var wetness: float:
+	get: return climate.wetness
+var intensity: float:
+	get: return climate.intensity
+var snow_cover: float:
+	get: return climate.snow_cover
+var weather_audio: Weather.WeatherAudio:
+	get: return climate.weather_audio
 var _shapes := {}
 var _glints := {}
 var _side := 1
 var banks := Reflections.BankIndex.new()
-var _snow_image: Image
-var _snow_dirty := {}
 const RiverCourse = preload("res://scripts/iso/river_course.gd")
 const RiverFalls = preload("res://scripts/iso/river_falls.gd")
 const TerrainEdgeBlend = preload("res://scripts/iso/terrain_edge_blend.gd")
@@ -99,22 +109,7 @@ func set_indoors(indoor: bool) -> void:
 
 func advance(delta: float) -> void:
 	elapsed += delta
-	if weather != "clear" or snow_cover > 0.0:
-		_advance_weather(delta)
-	if weather_audio != null and (weather != "clear" or weather_audio.active):
-		weather_audio.advance(weather, intensity, delta)
-	if weather == "rain":
-		_advance_lightning(delta)
-	var target := 1.0 - smoothstep(0.0, 0.6, snow_cover) if weather == "rain" else 0.0
-	if wetness != target:
-		var was_wet := wetness > 0.0
-		wetness = move_toward(wetness, target, delta / (2.0 if target > 0.0 else 6.0))
-		if _shared.has("Puddles"):
-			_shared.Puddles.set_shader_parameter("wetness", wetness)
-			if was_wet != (wetness > 0.0):
-				for region: Region in _regions.values():
-					if region.layers.has("Puddles"):
-						region.layers.Puddles.visible = wetness > 0.0
+	climate.advance(delta)
 	if steps.track_movement(delta, units, elapsed, wetness, snow_cover):
 		_focus_dirty = true
 	if pulse.z > 0.0:
@@ -136,7 +131,7 @@ func advance(delta: float) -> void:
 
 func _advance_sky(delta: float) -> void:
 	var previous_light := air.light
-	air.advance(delta, elapsed, _grid_size, wind, night, _overcast())
+	air.advance(delta, elapsed, _grid_size, wind, night, climate.overcast())
 	if sky != null:
 		air.sync(valley)
 	for key in _glints:
@@ -300,13 +295,12 @@ static func choose_landscape(counts: Dictionary, total: int, requested: String) 
 
 
 func populate(renderer: Node) -> void:
-	_puddle_heights.clear()
-	_snow_mask = null
+	climate.reset_ground()
 	_grid_size = Vector2i(renderer.grid.width, renderer.grid.height)
 	_terrain = renderer._terrain_3d
 	if is_inside_tree():
 		_set_tile_edge_blend(get_node("/root/Settings").tile_edge_blend)
-	steps.reset(_terrain, _puddle_heights, _shelter)
+	steps.reset(_terrain, climate.puddle_heights, climate.shelter)
 	for region: Region in _regions.values():
 		if region != _main:
 			for layer in region.layers.values():
@@ -324,9 +318,6 @@ func populate(renderer: Node) -> void:
 	drops.clear()
 	_main.water.clear()
 	_drop_indices.clear()
-	_shelter.clear()
-	_snow_dirty.clear()
-	_snow_image = null
 	_side = renderer.stream.SIDE if renderer.stream != null else maxi(1, maxi(_grid_size.x, _grid_size.y))
 	banks = Reflections.BankIndex.new()
 	for cell in _terrain.get_prop_cells():
@@ -360,7 +351,7 @@ func sync_chunks(renderer: Node, changed: Dictionary) -> void:
 			_set_visibility(region)
 		banks.dirty.erase(chunk)
 	_refresh_banks(renderer)
-	_flush_snow()
+	climate.flush_snow()
 
 
 func _release_region(chunk: Vector2i) -> void:
@@ -369,8 +360,7 @@ func _release_region(chunk: Vector2i) -> void:
 		var cell := Iso.world_to_grid(point)
 		steps.release_cell(cell)
 		_drop_indices.erase(cell)
-		if _puddle_heights.erase(cell):
-			_mark_snow(cell)
+		climate.remove_ground(cell)
 	if _glints.has(chunk):
 		materials.erase(_glints[chunk])
 		_glints.erase(chunk)
@@ -417,8 +407,7 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 		# 雨滴命中时贴合实际水位，水面比同层陆地低半层。
 		region.drops.append(top - Vector3.UP * Iso.LEVEL_HEIGHT * 0.5 if kind == &"water" else top)
 		if kind in [&"plain", &"grass", &"forest", &"village"]:
-			_puddle_heights[cell] = top.y
-			_mark_snow(cell)
+			climate.set_ground(cell, top.y)
 			puddles.append(top + Vector3.UP * 0.003)
 		for block in blocks:
 			if kind == &"water" and block.has("shore_edges"):
@@ -435,7 +424,7 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 					leaves.append(crown)
 		if (cell.x * 7 + cell.y * 11) % 4 == 0:
 			dust.append(top)
-		if kind in [&"plain", &"grass", &"sand", &"snow"] and not _drips.has(cell):
+		if kind in [&"plain", &"grass", &"sand", &"snow"] and not climate.drips.has(cell):
 			clearings[cell] = top.y
 		if kind in [&"forest", &"grass"] and (cell.x + cell.y) % 2 == 0:
 			fireflies.append(top)
@@ -477,7 +466,7 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 		# 透明水面按地形分块绘制，固定叠在它上方，避免转向时各块的波光忽明忽暗。
 		glints.render_priority = 1
 		glints.set_shader_parameter("wave_map", PuddleMap.texture())
-		glints.set_shader_parameter("flash", _flash.y)
+		glints.set_shader_parameter("flash", climate.flash.y)
 		region.reflections.bind(renderer, region.water, glints, region.bounds, banks.buckets.get(chunk, {}))
 		if not falls.is_empty():
 			_build_falls(falls, water_tiles, region, water)
@@ -569,7 +558,7 @@ func _build_falls(edges: Array[Vector2i], tiles: WaterTiles, region: Region, wat
 	material.render_priority = 2
 	material.set_shader_parameter("wave_map", PuddleMap.texture())
 	material.set_shader_parameter("night", night)
-	material.set_shader_parameter("flash", _flash.y)
+	material.set_shader_parameter("flash", climate.flash.y)
 
 
 ## 复用水柱的四邻掩码。按世界 -X、-Z、+X、+Z 排列，旋转镜头不换岸。
@@ -719,7 +708,7 @@ func batch(region: Region, label: String, points: Array[Vector3], size: Vector2,
 		elif label == "Weather":
 			var cell := Iso.world_to_grid(points[index])
 			_drop_indices[cell] = index
-			mesh.set_instance_custom_data(index, _drips.get(cell, Color.TRANSPARENT))
+			mesh.set_instance_custom_data(index, climate.drips.get(cell, Color.TRANSPARENT))
 	layer.multimesh = mesh
 	layer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	layer.extra_cull_margin = 4.5 if label in ["Weather", "Rays"] else 2.0
@@ -791,7 +780,7 @@ func ground(texture: Texture2D, transparent := false) -> ShaderMaterial:
 		material.shader = preload("res://shaders/battle_ground.gdshader")
 		material.set_shader_parameter("tiles", texture)
 		_bind_edge_blend(material)
-		_bind_snow(material)
+		climate.bind_snow(material)
 		air.bind(material)
 		grounds[texture] = material
 	return grounds[texture]
@@ -1060,69 +1049,22 @@ func _set_visibility(region: Region) -> void:
 			region.layers[label].visible = night < 0.999 and weather == "clear"
 
 
-var weather := "clear"
-var wetness := 0.0
-var intensity := 0.0
-var snow_cover := 0.0
-var _weather_age := 0.0
-var _fall_time := 0.0
 var _grid_size := Vector2i.ZERO
-var _snow_mask: ImageTexture
 var _drop_indices := {}
-var _drips := {}
-var _shelter := {}
-var _puddle_heights := {}
-const WeatherAudio = preload("res://scripts/iso/battle_weather_audio.gd")
-var weather_audio: WeatherAudio
-var _flash := Vector2.ZERO
 
 
 ## 自定义数据 xyz 为滴水源，w 为带符号半宽（正值屋檐，负值树冠）。
 ## 转向或进入建筑只刷新对应格，沿用原降水批次。
 func set_drip(cell: Vector2i, source := Vector3.ZERO, width := 0.0) -> void:
-	if width == 0.0:
-		if not _drips.erase(cell):
-			return
-	else:
-		_drips[cell] = Color(source.x, source.y, source.z, width)
-	_mark_snow(cell)
+	if not climate.set_drip(cell, source, width):
+		return
 	if _drop_indices.has(cell):
 		var region: Region = _regions[cell / _side]
-		region.layers.Weather.multimesh.set_instance_custom_data(_drop_indices[cell], _drips.get(cell, Color.TRANSPARENT))
+		region.layers.Weather.multimesh.set_instance_custom_data(_drop_indices[cell], climate.drips.get(cell, Color.TRANSPARENT))
 
 
-## 只有已接管的战场发声，预建候选与独立演出视口保持静音。
 func enable_weather_audio() -> void:
-	if weather_audio == null:
-		weather_audio = WeatherAudio.new()
-		add_child(weather_audio)
-
-
-func _set_flash(value: Vector2) -> void:
-	_flash = value
-	weather_material.set_shader_parameter("lightning", value)
-	valley.set_shader_parameter("lightning", value)
-	for label in ["Puddles", "Falls"]:
-		if _shared.has(label):
-			_shared[label].set_shader_parameter("flash", value.y)
-	for key in _glints:
-		_glints[key].set_shader_parameter("flash", value.y)
-
-
-## 每两波阵雨只在一处强降雨峰值附近闪一次。按时间跨点触发，重建不重播。
-func _advance_lightning(delta: float) -> void:
-	const PERIOD := 2.0 * TAU / 0.62
-	var cycle := floorf(_weather_age / PERIOD)
-	var distance := fposmod(0.27 + cycle * 0.618, 1.0)
-	var age := _weather_age - cycle * PERIOD - (3.9 + distance * 2.0)
-	if age >= 0.0 and age < 0.54:
-		var fade := 1.0 - smoothstep(0.02, 0.54, age)
-		_set_flash(Vector2(0.14 + 0.72 * fposmod(0.83 + cycle * 0.39, 1.0), fade * fade))
-	elif _flash.y > 0.0:
-		_set_flash(Vector2.ZERO)
-	var delay := 0.8 + 1.25 * distance
-	if weather_audio != null and age >= delay and age - delta < delay:
-		weather_audio.roll(distance)
+	climate.enable_weather_audio()
 
 
 ## 一个表面合并多张面片。UV2.x 区分雨雪的远中近层，或斜光的空气与地面两层。
@@ -1150,123 +1092,8 @@ static func _layered_quads(layers_uv: Array[float]) -> ArrayMesh:
 	return mesh
 
 
-func _bind_snow(material: ShaderMaterial) -> void:
-	material.set_shader_parameter("snow_cover", snow_cover if _snow_mask != null else 0.0)
-	if _snow_mask != null:
-		material.set_shader_parameter("snow_cells", _snow_mask)
-		material.set_shader_parameter("basins", PuddleMap.texture())
-
-
-func _mark_snow(cell: Vector2i) -> void:
-	if _snow_image != null:
-		_snow_dirty[cell] = true
-		_snow_dirty[cell + Vector2i(direction.normalized().round())] = true
-
-
-func _write_snow(cell: Vector2i, upwind: Vector2i) -> void:
-	_shelter.erase(cell)
-	if not _puddle_heights.has(cell):
-		_snow_image.set_pixelv(cell, Color.BLACK)
-		return
-	var neighbor := cell - upwind
-	var lee: bool = neighbor != cell and (_drips.has(neighbor) or _puddle_heights.get(neighbor, -INF) > _puddle_heights[cell])
-	if lee:
-		_shelter[cell] = true
-	_snow_image.set_pixelv(cell, Color(1.0, 1.0 if lee else 0.0, 0.0))
-
-
-func _flush_snow() -> void:
-	if _snow_mask == null:
-		if snow_cover > 0.0 and not _puddle_heights.is_empty():
-			_sync_snow()
-		return
-	if _snow_dirty.is_empty():
-		return
-	var upwind := Vector2i(direction.normalized().round())
-	for cell: Vector2i in _snow_dirty:
-		if Rect2i(Vector2i.ZERO, _grid_size).has_point(cell):
-			_write_snow(cell, upwind)
-	_snow_dirty.clear()
-	_snow_mask.update(_snow_image)
-
-
-func _sync_snow() -> void:
-	# 首次积雪建立共享掩码，此后只改变化格和其下风邻格。
-	var bind := _snow_mask == null and snow_cover > 0.0 and not _puddle_heights.is_empty()
-	if bind:
-		_snow_image = Image.create(_grid_size.x, _grid_size.y, false, Image.FORMAT_RG8)
-		var upwind := Vector2i(direction.normalized().round())
-		for cell: Vector2i in _puddle_heights:
-			_write_snow(cell, upwind)
-		_snow_mask = ImageTexture.create_from_image(_snow_image)
-	for texture in grounds:
-		if bind:
-			_bind_snow(grounds[texture])
-		else:
-			grounds[texture].set_shader_parameter("snow_cover", snow_cover if _snow_mask != null else 0.0)
-	for texture in canopies:
-		canopies[texture].set_shader_parameter("snow_cover", snow_cover)
-	for key in roofs:
-		roofs[key].set_shader_parameter("snow_cover", snow_cover)
-	valley.set_shader_parameter("snow_cover", snow_cover)
-	if _shared.has("Grass"):
-		_shared.Grass.set_shader_parameter("snow_cover", snow_cover)
-
-
-func _overcast() -> float:
-	return 0.0 if weather == "clear" else 0.58 + intensity * 0.42
-
-
-func _sync_storm(update_sky := true) -> void:
-	if _shared.has("Weather"):
-		var material: ShaderMaterial = _shared.Weather
-		material.set_shader_parameter("intensity", intensity)
-		material.set_shader_parameter("fall_time", _fall_time)
-	if not update_sky:
-		return
-	if _shared.has("Puddles"):
-		_shared.Puddles.set_shader_parameter("intensity", intensity)
-	if sky != null:
-		valley.set_shader_parameter("overcast", _overcast())
-		weather_material.set_shader_parameter("rain_amount", intensity if weather == "rain" else 0.0)
-		weather_material.set_shader_parameter("snow_amount", intensity if weather == "snow" else 0.0)
-		sky.fog_density = 0.22 if weather == "clear" else 0.33 + intensity * 0.22
-
-
-func _advance_weather(delta: float) -> void:
-	var previous_cover := snow_cover
-	if weather != "clear":
-		# 对强度曲线积分，变速不跳帧，积雪量不依赖渲染帧率。
-		var previous_intensity := intensity
-		var start := _weather_age * 0.62
-		_weather_age += delta
-		var phase := _weather_age * 0.62
-		intensity = 0.66 - 0.34 * cos(phase)
-		var amount := 0.66 * delta - (0.34 / 0.62) * (sin(phase) - sin(start))
-		if weather == "snow":
-			_fall_time += 0.42 * delta + 1.45 * amount
-			snow_cover = minf(1.0, snow_cover + amount / 8.0)
-		else:
-			_fall_time += 0.72 * delta + 0.6 * amount
-		_sync_storm(roundi(previous_intensity * 100) != roundi(intensity * 100))
-	if weather != "snow":
-		snow_cover = maxf(0.0, snow_cover - delta / (4.0 if weather == "rain" else 12.0))
-	# 慢变材质按 1/255 更新，首帧和消融结束强制同步。
-	if snow_cover == previous_cover:
-		return
-	if previous_cover == 0.0 or snow_cover in [0.0, 1.0] or roundi(snow_cover * 255) != roundi(previous_cover * 255):
-		_sync_snow()
-
-
 func set_weather(mode: String) -> void:
-	var next := mode if mode in ["snow", "rain"] else "clear"
-	if next != weather:
-		if _flash.y > 0.0:
-			_set_flash(Vector2.ZERO)
-		weather = next
-		_weather_age = 0.0
-		_fall_time = 0.0
-		intensity = 0.0 if weather == "clear" else 0.32
+	climate.set_mode(mode)
 	strength = 1.7 if weather == "rain" else (1.2 if weather == "snow" else 1.0)
 	if weather == "clear":
 		_drop_indices.clear()
@@ -1276,15 +1103,14 @@ func set_weather(mode: String) -> void:
 	for region: Region in _regions.values():
 		_set_region_weather(region)
 		_set_visibility(region)
-	_sync_storm()
-	_sync_snow()
+	climate.sync_materials()
 
 
 func _set_region_weather(region: Region) -> void:
 	if region.layers.has("Grass"):
 		_shared.Grass.set_shader_parameter("snow_cover", snow_cover)
 	if region.layers.has("Puddles"):
-		_shared.Puddles.set_shader_parameter("flash", _flash.y)
+		_shared.Puddles.set_shader_parameter("flash", climate.flash.y)
 		if weather == "rain" or wetness > 0.0:
 			_shared.Puddles.set_shader_parameter("basins", PuddleMap.texture())
 		_shared.Puddles.set_shader_parameter("raining", weather == "rain")
@@ -1298,7 +1124,7 @@ func _set_region_weather(region: Region) -> void:
 			batch(region, "Weather", region.drops, Vector2.ONE, preload("res://shaders/battle_weather.gdshader"))
 		_shared.Weather.set_shader_parameter("snow", weather == "snow")
 		_shared.Weather.set_shader_parameter("intensity", intensity)
-		_shared.Weather.set_shader_parameter("fall_time", _fall_time)
+		_shared.Weather.set_shader_parameter("fall_time", climate.fall_time)
 
 
 var units: Dictionary = {}

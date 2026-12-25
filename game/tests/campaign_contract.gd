@@ -1865,7 +1865,11 @@ func _test_victory_loot() -> void:
 	var expected: Array = CampaignConfigScript.roll_loot(rewards.loot_table, int(rewards.loot_rolls), rng_e)
 	var chapter: Dictionary = prepared.chapter
 	chapter["pending_loot"] = [{"id": "shuriken", "count": 2}]
+	seed(20261225)
+	var next_random := randi()
+	seed(20261225)
 	var receipt: Dictionary = seed_session.settle_battle(str(prepared.token), &"win", chapter)
+	_expect(randi() == next_random, "已有掉落种子时，胜利结算不应推进全局随机序列")
 	_expect(receipt.ok, "loot: 胜利结算应成功，实际 %s" % str(receipt.error))
 	if not receipt.ok:
 		return

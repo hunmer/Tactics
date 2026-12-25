@@ -2,7 +2,6 @@ extends RefCounted
 ## iso_projection_3d.gd — 主世界/战棋共享的 2:1 dimetric 3D 坐标与射线投影。
 
 const TILE_PIXELS := 32.0
-const TILE_HEIGHT_PIXELS := 16.0
 const LEVEL_PIXELS := 10.0
 const DECK_RISE := 0.5
 const CAMERA_YAW := PI * 0.25

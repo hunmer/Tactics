@@ -152,21 +152,21 @@ func _check_storm(renderer: Node) -> void:
 	field.set_weather("snow")
 	field.advance(5.0)
 	var cover := field.snow_cover
-	var time := field._fall_time
+	var time := field.climate.fall_time
 	var split := Field.new()
 	split.set_weather("snow")
 	for i in 100:
 		split.advance(0.05)
-	check(is_equal_approx(split.snow_cover, cover) and is_equal_approx(split._fall_time, time), "分帧不改变雪量和飘落进度")
+	check(is_equal_approx(split.snow_cover, cover) and is_equal_approx(split.climate.fall_time, time), "分帧不改变雪量和飘落进度")
 	split.free()
 	check(cover > 0.0 and cover < 1.0 and field.intensity > 0.99, "暴雪逐步堆积")
 	renderer.rebuild_all()
 	check(field.snow_cover == cover and field.layers.Weather.material_override.get_shader_parameter("fall_time") == time,
 		"重建不重置雪量与风雪进度")
 	var grass: ShaderMaterial = field.ground(renderer._surface_texture(&"grass", &"top"))
-	check(grass.get_shader_parameter("snow_cells") == field._snow_mask and field._snow_mask.get_size() == Vector2(3, 1),
+	check(grass.get_shader_parameter("snow_cells") == field.climate._snow_mask and field.climate._snow_mask.get_size() == Vector2(3, 1),
 		"重建后重新绑定地图掩码")
-	check(not field._puddle_heights.has(Vector2i(2, 0)), "河面不参与积雪")
+	check(not field.climate.puddle_heights.has(Vector2i(2, 0)), "河面不参与积雪")
 	field.advance(10.0)
 	check(field.snow_cover == 1.0 and grass.get_shader_parameter("snow_cover") == 1.0, "积雪上限")
 	var runner := Node3D.new()
@@ -204,15 +204,15 @@ func _check_weather_audio(renderer: Node) -> void:
 	var quiet := sound.rain.volume_linear
 	field.advance(4.1)
 	check(sound.rain.playing and sound.rain.stream.loop and sound.rain.volume_linear > quiet, "雨势增强时循环声变响")
-	check(field._flash.y > 0.8 and not sound.thunder.playing, "先闪电、后雷声")
+	check(field.climate.flash.y > 0.8 and not sound.thunder.playing, "先闪电、后雷声")
 	var phase: Vector3 = field.layers.Glints.material_override.get_shader_parameter("flow")
 	renderer.rebuild_all()
-	check(is_equal_approx(field.layers.Puddles.material_override.get_shader_parameter("flash"), field._flash.y), "重建保留水中闪光")
+	check(is_equal_approx(field.layers.Puddles.material_override.get_shader_parameter("flash"), field.climate.flash.y), "重建保留水中闪光")
 	var surface: ShaderMaterial = field.layers.Glints.material_override
-	check(surface.get_shader_parameter("flow") == phase and is_equal_approx(surface.get_shader_parameter("flash"), field._flash.y),
+	check(surface.get_shader_parameter("flow") == phase and is_equal_approx(surface.get_shader_parameter("flash"), field.climate.flash.y),
 		"地形重建保留河面波纹相位和闪电反光")
 	field.set_weather("snow")
-	check(field._flash == Vector2.ZERO and field.weather_material.get_shader_parameter("lightning") == Vector2.ZERO, "切雪立即撤销闪光")
+	check(field.climate.flash == Vector2.ZERO and field.weather_material.get_shader_parameter("lightning") == Vector2.ZERO, "切雪立即撤销闪光")
 	check(surface.get_shader_parameter("flash") == 0.0, "切雪撤销河面闪光")
 	field.advance(0.1)
 	check(sound.rain.playing and sound.winter.playing and sound.winter.stream.loop, "雨雪交叉淡化")
@@ -222,7 +222,7 @@ func _check_weather_audio(renderer: Node) -> void:
 	field.advance(4.5)
 	field.set_weather("rain")
 	field.advance(0.7)
-	check(field._flash == Vector2.ZERO and not sound.thunder.playing, "闪光已退，雷声尚在传播")
+	check(field.climate.flash == Vector2.ZERO and not sound.thunder.playing, "闪光已退，雷声尚在传播")
 	field.advance(0.5)
 	check(sound.thunder.playing and not sound.thunder.stream.loop, "同天气重设不打断延迟雷声")
 	check(sound.get_child_count() == 3 and sound.rain.bus == &"Effects" and sound.winter.bus == &"Effects"
@@ -297,7 +297,7 @@ func _check_falls(renderer: Node) -> void:
 		check(edge.origin.is_equal_approx(high + half) and (edge * Vector3.DOWN).is_equal_approx(low - half),
 			"四向水帘精确对齐上下水位")
 	field.set_night(1.0)
-	field._set_flash(Vector2(0.1, 0.6))
+	field.climate.set_flash(Vector2(0.1, 0.6))
 	check(layer.visible and layer.material_override.get_shader_parameter("night") == 1.0
 		and is_equal_approx(layer.material_override.get_shader_parameter("flash"), 0.6), "夜间瀑布保留并响应闪电")
 	renderer.set_block_layout({})
@@ -451,13 +451,13 @@ func _check_roof(renderer: Node) -> void:
 	var tower := Vector2i(3, 3)
 	var entry: Dictionary = terrain.get_prop_block_occlusion_data(tower)[0]
 	var roof: ShaderMaterial = entry.multimesh.mesh.material
-	check(field._drips.has(tower) and field._drips[tower].a > 0.0, "瞭望塔两侧屋檐提供滴水源")
-	check(field._drips.values().any(func(source: Color) -> bool: return source.a < 0.0), "树冠提供独立叶尖滴水源")
+	check(field.climate.drips.has(tower) and field.climate.drips[tower].a > 0.0, "瞭望塔两侧屋檐提供滴水源")
+	check(field.climate.drips.values().any(func(source: Color) -> bool: return source.a < 0.0), "树冠提供独立叶尖滴水源")
 	check(field.weather_audio != null and field.roofs.size() == 1, "主战场接入天气声音和建筑材质")
 	check(not roof.get_shader_parameter("lit") and roof.get_shader_parameter("facade") is Texture2D, "瞭望塔直接使用四向立面")
 	field.set_weather("snow")
 	field.advance(15.0)
-	check(field._shelter.has(tower + Vector2i.RIGHT), "常风向下塔后形成背风积雪区")
+	check(field.climate.shelter.has(tower + Vector2i.RIGHT), "常风向下塔后形成背风积雪区")
 	var lee := Field.Iso.grid_to_world(tower + Vector2i.RIGHT)
 	var edge := lee + Vector3.RIGHT * Field.Iso.GRID_STEP * 0.5
 	check(Field.PuddleMap.snow_line(lee, true) < Field.PuddleMap.snow_line(lee)
@@ -676,7 +676,7 @@ func _check_streaming(camera: Camera3D) -> void:
 	var water: Node = region.layers.Glints
 	var weather: Node = region.layers.Weather
 	var lookup: Texture2D = water.material_override.get_shader_parameter("bank_sources")
-	var mask := field._snow_mask
+	var mask := field.climate._snow_mask
 	check(region.water.size() == 8 and region.layers.Falls.multimesh.instance_count == 1
 		and not field._regions[center + Vector2i.RIGHT].layers.has("Falls"), "块边水帘仅在高侧生成一次")
 	check(region.layers.Cliffs.multimesh.instance_count == 16, "只在河道两侧生成岩壁")
@@ -686,9 +686,9 @@ func _check_streaming(camera: Camera3D) -> void:
 	stream.advance(renderer)
 	var added: Field.Region = field._regions[Vector2i(12, 10)]
 	check(added.layers.Weather.material_override == weather.material_override
-		and added.layers.Weather.material_override.get_shader_parameter("fall_time") == field._fall_time,
+		and added.layers.Weather.material_override.get_shader_parameter("fall_time") == field.climate.fall_time,
 		"新增区块立即沿用当前雪势和降水相位")
-	check(field._snow_mask == mask and field._snow_image.get_pixel(100, 84).r == 1.0, "移动只补新格积雪")
+	check(field.climate._snow_mask == mask and field.climate._snow_image.get_pixel(100, 84).r == 1.0, "移动只补新格积雪")
 	check(field._regions[center].layers.Glints == water and field._regions[center].layers.Weather == weather
 		and water.material_override.get_shader_parameter("bank_sources") == lookup, "保留区块复用水面、降水和倒影")
 	renderer.set_custom_props([])
@@ -700,7 +700,7 @@ func _check_streaming(camera: Camera3D) -> void:
 	for i in 16:
 		stream.advance(renderer)
 	check(not is_instance_valid(weather) and not is_instance_valid(water) and not field._regions.has(center)
-		and not field._drop_indices.has(Vector2i(84, 84)) and field._snow_image.get_pixel(84, 84).r == 0.0,
+		and not field._drop_indices.has(Vector2i(84, 84)) and field.climate._snow_image.get_pixel(84, 84).r == 0.0,
 		"远离后回收水面、降水、积雪和格索引")
 	check(field._regions.size() == stream._loaded.size(), "环境区块跟随地形回收")
 	renderer.free()
@@ -956,10 +956,10 @@ func _run() -> void:
 	var switch_view := InputEventKey.new()
 	switch_view.pressed = true
 	switch_view.keycode = KEY_V
-	demo.battle._handle_key_input(switch_view)
+	demo.battle._controls.handle_key_input(switch_view)
 	check(board_camera.projection == Camera3D.PROJECTION_PERSPECTIVE
 		and terrain.pick_cell(board_camera.unproject_position(pos), root.get_visible_rect().size) == cell, "战场 V 切换后选格")
-	demo.battle._handle_studio_preview_input(switch_view)
+	demo.battle._controls.handle_studio_preview_input(switch_view)
 	check(board_camera.projection == Camera3D.PROJECTION_ORTHOGONAL
 		and board_camera.unproject_position(pos).distance_to(screen) < 0.01, "地图预览 V 还原正交投影")
 	check(terrain.atmosphere.layers.Cliffs.multimesh.instance_count == 56, "林间渡口完整外缘")

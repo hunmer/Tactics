@@ -11,12 +11,14 @@
 | 脚本 | 修改范围 |
 | --- | --- |
 | [battle.gd](../scripts/scenes/battle.gd) | 输入模式、战斗状态、剧情与胜负 |
+| [battle_input.gd](../scripts/battle/battle_input.gd) | 分发 GUI 前后的键鼠与手势事件。城镇共用方向键和缩放，战斗场景负责选格、行动与镜头响应 |
 | [battle_range_preview.gd](../scripts/battle/battle_range_preview.gd) | 选择路径、攻击站位、危险格和夹击标记。复用 [battle_threat_data.gd](../scripts/battle/battle_threat_data.gd) 计算范围，由 [range_overlay.gd](../scripts/battle/range_overlay.gd) 绘制 |
 | [battle_action_resolver.gd](../scripts/battle/battle_action_resolver.gd) | 调用规则系统结算，输出行动结果 |
 | [battle_action_presentation.gd](../scripts/battle/battle_action_presentation.gd) | 消费已结算事件，刷新角色、移除死者、显示奖励 |
 | [battle_handoff_flow.gd](../scripts/battle/battle_handoff_flow.gd) | 玩家行动交接、Q/E 选人和镜头聚焦 |
 | [battle_rewind_preview.gd](../scripts/battle/battle_rewind_preview.gd) | 临时角色预览和倒放，场景负责提交快照 |
 | [battle_tutorial.gd](../scripts/battle/battle_tutorial.gd)、[battle_talk.gd](../scripts/battle/battle_talk.gd) | 教学卡和剧情身份对白 |
-| [battle_environment.gd](../scripts/iso/battle_environment.gd)、[battle_steps.gd](../scripts/iso/battle_steps.gd) | 环境节点维护天气和分块。脚步模块根据地表、积雪与湿度处理压草、足迹和水波，区块卸载时清理格位 |
+| [battle_environment.gd](../scripts/iso/battle_environment.gd)、[battle_steps.gd](../scripts/iso/battle_steps.gd) | 环境节点管理分块和渲染批次。脚步模块根据地表、积雪与湿度处理压草、足迹和水波，区块卸载时清理格位 |
+| [battle_weather.gd](../scripts/iso/battle_weather.gd) | 推进降水、雷电、积水和融雪，按变化格更新积雪遮蔽。重建地形时保留天气进度 |
 | [battlefield_stream.gd](../scripts/iso/battlefield_stream.gd) | 战场视觉分块，逻辑格网保留完整 |
 | [srpg_battle_adapter.gd](../scripts/battle/srpg_battle_adapter.gd) | 翻译战斗数据给 HUD，布局查[场景表](../ui/layouts/README.md) |

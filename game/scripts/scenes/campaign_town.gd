@@ -321,8 +321,7 @@ func _light_slider(row: HBoxContainer, key: String, initial: float) -> HSlider:
 
 
 func _reset_pan() -> void:
-	_space_pan_active = false
-	_panning = false
+	_controls.cancel_pan()
 
 
 func _notification(what: int) -> void:
@@ -347,7 +346,7 @@ func _input(event: InputEvent) -> void:
 		# 环境滑条和快捷按钮优先接收各自的滚动输入。
 		var hovered := get_viewport().gui_get_hovered_control()
 		if hovered == null or not is_ancestor_of(hovered):
-			_handle_map_zoom(event, _follow_actor)
+			_controls.handle_map_zoom(event, _follow_actor)
 		return
 	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F, KEY_C, KEY_P, KEY_G] and event.pressed and not event.echo \
 			and not event.is_command_or_control_pressed() and not event.alt_pressed:
@@ -402,12 +401,12 @@ func _input(event: InputEvent) -> void:
 		return
 	# 在 GUI 前截获，避免空格触发有焦点的快捷按钮，左键触发寻路。
 	if event is InputEventKey and event.keycode == KEY_SPACE:
-		_space_pan_active = event.pressed
+		_controls.space_pan_active = event.pressed
 		if not event.pressed:
-			_panning = false
-	elif _space_pan_active and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		_panning = event.pressed
-	elif _panning and event is InputEventMouseMotion:
+			_controls.panning = false
+	elif _controls.space_pan_active and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_controls.panning = event.pressed
+	elif _controls.panning and event is InputEventMouseMotion:
 		_follow_actor = false
 		_follow_velocity = Vector3.ZERO
 		board.pan(event.relative.x, event.relative.y, event.position - event.relative)
@@ -1059,7 +1058,7 @@ func poll_movement(delta := 0.0) -> void:
 		return
 	_wander(delta)
 	_bubbles.tick(delta)
-	if _space_pan_active:
+	if _controls.space_pan_active:
 		return
 	for key in [KEY_W, KEY_S, KEY_A, KEY_D, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT]:
 		if Input.is_key_pressed(key):

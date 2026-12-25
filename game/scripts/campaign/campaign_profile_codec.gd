@@ -4,7 +4,6 @@
 ## - capture(state) -> record：先按原生形状校验归一化，再经 BattleSaveCodec.encode 落盘。
 ## - restore(record) -> state：decode 后逐字段校验（含单位归一化，范式对齐 battle_save_codec），
 ##   版本更新拒绝（newer=true），损坏返回错误（上层回退 .bak）。
-## - summarize(record)：restore 的轻量摘要（列表用）。
 ##
 ## 单位归一化比 battle_save_codec 宽松两点（Hub 语境）：坐标不做地图越界/重叠检查；
 ## 其余（职业存在性、stats/growths/weapon/skills/items/buffs/cooldowns）一致。
@@ -249,27 +248,6 @@ static func _validate_version(raw: Variant) -> Dictionary:
 	if value != floorf(value) or value < 0:
 		return {"ok": false, "error": "档案版本号必须是整数（实际 %s）" % str(raw)}
 	return {"ok": true, "version": int(value)}
-
-
-## 轻量摘要（列表页用）。返回 {ok, summary} 或 {ok:false, newer, error}。
-static func summarize(record: Variant) -> Dictionary:
-	var restored := restore(record)
-	if not restored.ok:
-		return restored
-	var state: Dictionary = restored.state
-	return {
-		"ok": true,
-		"summary": {
-			"id": str(state.id),
-			"name": str(state.name),
-			"gold": int(state.gold),
-			"completed_count": state.completed_levels.size(),
-			"saved_at": float(state.saved_at),
-			"difficulty": str(state.get("difficulty", AIDifficultyScript.DEFAULT)),
-			"loadable": true,
-			"notice": "",
-		},
-	}
 
 
 static func _validate_head(data: Dictionary) -> String:
