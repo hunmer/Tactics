@@ -1,4 +1,4 @@
 interface:
   display_name: "坐骑序列帧制作"
-  short_description: "制作战马、飞龙和骑手动作，校准透明分层、握点与攻击尺寸，接入战棋实战"
+  short_description: "制作战马、飞龙八向循环与骑战动作，校准遮挡、握点与尺寸并接入实战"
   default_prompt: "使用 $mount-sprite-actions 制作或修复坐骑序列帧，按要求提供审核动画、透明图层或实战录像。"

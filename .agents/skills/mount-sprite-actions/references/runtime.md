@@ -5,7 +5,7 @@
 ## 素材与动作
 
 1. 从 game/scripts/studio/archive_paths.gd 查 BUILTIN_PROJECT_ID，找到 game-archive/game_data/projects/<项目 ID>/content。检查 game/data/riding_frames.json、game/scripts/characters/riding_frames.gd 的角色、LABELS、方向、动作行、LAST_FRAME 和缓存键。新坐骑要注册变体及所属类别。不要把所有非马坐骑都假定成飞龙。
-2. 侧向动作输出为每格 128×128、16 格横排的无损透明 WebP。内容目录 characters/riding 下按 <动作 ID>_mount.webp、_rider.webp、_weapon.webp 存放。先在工作目录导出和检查，再复制指定文件。八向图、特殊动作总表和逐动作帧条布局不同，不能互相覆盖。
+2. 侧向动作输出为每格 128×128、16 格横排的无损透明 WebP。内容目录 characters/riding 下按 <动作 ID>_mount.webp、_rider.webp、_weapon.webp 存放。先在工作目录导出和检查，再复制指定文件。[八向图](gaits.md)、特殊动作总表和逐动作帧条布局不同，不能互相覆盖。
 3. 工坊直接预览素体与坐骑，原图模式再叠加参考武器。实战由 Riding._special_strip 组合 special_ 坐骑皮肤、角色头、职业装和 <动作 ID>_arm.webp，武器另绘。沿用旧皮肤时先逐帧核对肩、臀、鞍座和翼根。若新动作改了躯干或坐骑姿势，须转移对应皮肤和衣装动作，不能只换手臂。确保缓存键区分角色、坐骑和动作。
 4. 为持械手臂制作独立透明条。以同帧服装肩部和握点为两端，补齐肘、前臂与手套，检查原有手臂有无重影。握点从 64 格换回身体图需乘 2。非持械动作无需手臂或武器轨迹。
 

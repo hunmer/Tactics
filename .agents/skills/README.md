@@ -28,7 +28,7 @@
 | [cast-outfit-pipeline](cast-outfit-pipeline/SKILL.md) | **做完整角色**。直接用人物设定图生成五向待机和动作（42 个动作、284 帧），拆出头发和服装，可接入换装插件。 |
 | [outfit-atlas-transfer](outfit-atlas-transfer/SKILL.md) | **只换装备**。用无头装备三视图复用已有动作（36 个动作、338 帧），输出两张 16 色服装图集和试穿预览。 |
 | [character-action-loop-3x3](character-action-loop-3x3/SKILL.md) | 从单张角色图生成九宫格循环视频，同时展示待机、奔跑、攻击、受击等九种战斗动作。 |
-| [mount-sprite-actions](mount-sprite-actions/SKILL.md) | 制作坐骑序列帧，拆分骑手、坐骑和武器，校准握点与骑战体型并录制实战。 |
+| [mount-sprite-actions](mount-sprite-actions/SKILL.md) | 制作坐骑八向 12 帧循环和侧向 16 帧动作，拆分图层并校准骑姿、握点与体型。 |
 | [weapon-equip-system](weapon-equip-system/SKILL.md) | 制作透明像素武器，结合角色图集或默认素体生成持械挥击动画。 |
 
 ## 战斗技能与配音
