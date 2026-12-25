@@ -353,7 +353,10 @@ func _run() -> void:
 		for sid: StringName in player.skills:
 			var skill_card: Control = ui.preview_container.find_child("Skill_" + String(sid), true, false)
 			_expect(skill_card != null and skill_card.get_node("%Icon").texture == SkillData.skill_icon(sid), "单位详情显示技能图标 %s" % sid)
-		_expect(detail != null and detail.get_node("%Portrait").texture != null, "单位详情应显示立绘")
+		var portrait := detail.get_node("%Portrait") as TextureRect
+		_expect(portrait.texture != null and portrait.texture.resource_path == hero_bust, "单位详情应显示主角立绘")
+		_expect(portrait.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and portrait.position.y > 0,
+			"半身像应等比完整显示并保留头顶间距")
 		var profile := detail.get_node("%Profile") as Control
 		var details := detail.get_node("%Details") as Control
 		_expect(profile.get_global_rect().end.x < details.global_position.x and detail.get_global_rect().encloses(profile.get_global_rect())
