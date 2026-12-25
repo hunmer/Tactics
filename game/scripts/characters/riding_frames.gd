@@ -14,6 +14,10 @@ const FPS := [12, 20, 6, 14]
 enum Special { ATTACK, MOUNT, DISMOUNT, FALL }
 const LAST_FRAME := [15, 11, 8, 11]
 const SIZE := 128
+# 侧面待机与攻击共用 128 格，但攻击图留白较大。整段固定倍率，避免扬蹄、振翅时逐帧缩放。
+# x 为体型倍率，y 为对齐待机落脚线的 Sprite3D 偏移（攻击图像素）。
+const HORSE_ATTACK_LAYOUT := Vector2(1.25, 48.0 - 62.0 / 1.25)
+const WYVERN_ATTACK_LAYOUT := Vector2(1.4, 47.0 - 60.0 / 1.4)
 const STRIP_LIMIT := 64
 const LAYER_LIMIT := 12
 static var MOUNTS := LABELS.keys()

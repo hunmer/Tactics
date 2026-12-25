@@ -180,7 +180,7 @@ func _refresh_map_weapon() -> void:
 func _sync_held_weapon() -> void:
 	if _board != null and (_pose == CharacterSheet.POSE_RUN or not _switch_mount.is_empty()):
 		_held.sync(portrait, &"hidden", 0)
-	elif _pose == CharacterSheet.POSE_IDLE and _ride_gait >= 0:
+	elif _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN] and _ride_gait >= 0:
 		_held.sync(portrait, _pose, 0, _mount, "ride", _ride_direction)
 	elif (_pose == CharacterSheet.POSE_IDLE and _animator != null
 			and portrait.texture is AtlasTexture and Sheet.layered(_character_id)):
@@ -447,7 +447,7 @@ func _visible_top_world() -> float:
 		while x < region.end.x:
 			if image.get_pixel(x, y).a8 > _VISIBLE_ALPHA_MIN:
 				var local_y := float(y - region.position.y)
-				return portrait.position.y + (tex_h * 0.5 - local_y) * portrait.pixel_size
+				return portrait.position.y + (tex_h * 0.5 - local_y + portrait.offset.y) * portrait.pixel_size
 			x += 2
 	return _VISIBLE_TOP_FALLBACK
 
@@ -989,6 +989,10 @@ func _apply_special_ride() -> bool:
 	var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
 	portrait.flip_h = CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x > 0
 	portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / Riding.SIZE
+	if action == Riding.Special.ATTACK:
+		var layout := Riding.HORSE_ATTACK_LAYOUT if Riding.is_horse(mount) else Riding.WYVERN_ATTACK_LAYOUT
+		portrait.pixel_size *= layout.x
+		portrait.offset.y = layout.y
 	portrait.texture = tex
 	if _held != null:
 		_held.sync(portrait, _pose, _attack_frame, mount)

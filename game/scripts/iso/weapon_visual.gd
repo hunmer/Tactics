@@ -128,7 +128,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 		return
 	# 武器握点和遮罩仍以 64px 为基准，只缩放遮挡采样，不修改角色纹理。
 	pixel_size = actor.pixel_size * actor.texture.get_width() / 64.0
-	offset = actor.offset
+	offset = actor.offset * (actor.pixel_size / pixel_size)
 	flip_h = actor.flip_h
 	modulate = actor.modulate
 	var attacking := pose == &"attack"
@@ -165,7 +165,11 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 		elif mounted:
 			grip = _mounted_grip(frame, mount)
 		elif idle == "ride":
-			grip = _rider_idle_grip(mount, direction, int(region.position.x / 128))
+			var column := int(region.position.x / 128)
+			grip = _rider_idle_grip(mount, direction, column)
+			if pose == &"run" and not mount.begins_with("horse"):
+				# 飞行帧的骑手比地面待机高 6～10 个武器像素。
+				grip.y -= [6, 6, 7, 8, 9, 9, 10, 10, 10, 10, 8, 7][column]
 		_cache[key] = ImageTexture.create_from_image(render_layer(data, body, frame, attacking, grip, idle))
 	texture = _cache[key]
 

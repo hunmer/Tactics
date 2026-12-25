@@ -222,7 +222,37 @@ func _check_mounted(chapter: Dictionary) -> void:
 			held.equipment.tracks[action].bakedFrames[0].x = 11
 			_check(held.mounted_track(action).bakedFrames[0].x == 11 and track.bakedFrames[0].x != 11, "编辑轨迹覆盖内置且不污染默认值")
 			held.free()
+			_check_mounted_size(rider, chapter)
 		rider.erase("weaponSlot")
 	_check(WeaponData.active_type(rider) == &"lance", "飞龙从背包选枪")
 	rider.mountedMoveType = &"flying"
 	_check(WeaponData.active_type(rider) == &"sword" and not WeaponData.can_wield(rider, &"ironLance"), "下龙恢复徒步授权")
+
+
+func _check_mounted_size(rider: Dictionary, chapter: Dictionary) -> void:
+	var sprite := UnitSprite3D.new()
+	var camera := Camera3D.new()
+	root.add_child(camera)
+	camera.position.z = 5
+	root.add_child(sprite)
+	sprite.setup_stage(rider, camera, Vector3.RIGHT, chapter)
+	sprite.set_pose(&"idle")
+	var actor := sprite.portrait
+	var idle_pixel := actor.pixel_size
+	var idle := actor.texture.get_image().get_used_rect()
+	sprite.set_pose(&"attack")
+	var strike_pixel := actor.pixel_size
+	for i in 16:
+		sprite.set_attack_frame(i)
+		_check(is_equal_approx(actor.pixel_size, strike_pixel), "攻击中倍率固定")
+		_check((actor.offset * actor.pixel_size).is_equal_approx(sprite._held.offset * sprite._held.pixel_size), "骑手和武器偏移一致")
+		if i in [0, 15]:
+			var rect := actor.texture.get_image().get_used_rect()
+			var ratio := Vector2(rect.size) * strike_pixel / (Vector2(idle.size) * idle_pixel)
+			_check(ratio.x > 0.87 and ratio.x < 1.13 and ratio.y > 0.87 and ratio.y < 1.13, "骑战体型 %s %s" % [rider.mountId, ratio])
+			var feet := (rect.end.y - 64 - actor.offset.y) * strike_pixel / idle_pixel
+			_check(absf(feet - (idle.end.y - 64)) < 3, "骑战落脚线 " + rider.mountId)
+	sprite.set_pose(&"idle")
+	_check(actor.offset == Vector2.ZERO and is_equal_approx(actor.pixel_size, idle_pixel), "收招还原待机尺寸")
+	sprite.free()
+	camera.free()
