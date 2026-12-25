@@ -133,6 +133,8 @@ var _perspective_models := false
 ## 纯表现时钟：不写战斗回合、地图、存档或随机种子。
 const LIGHTING_CYCLE_SECONDS := 180.0
 var _lighting_progress := 0.35
+var _landscape := &""
+var _night_audio := false
 var _sunlight: Node3D = null
 var _battle_bgm_player: AudioStreamPlayer
 var _battle_bgm_previous_stream: AudioStream
@@ -385,6 +387,7 @@ func _configure_battle_core() -> void:
 	# 1b. 回合编排器（敌方 AI + 玩家方托管）
 	turn_director = TurnDirector.new()
 	turn_director.setup(grid, turn, _unit_sprites)
+	turn_director.step_map = chapter
 	turn_director.tactical_enemy_positioning = bool(chapter.get("tactical_enemy_positioning", false))
 	_action_history.rewinds_remaining = int(chapter.get("undo_limit", -1))
 	# AI 难度档：冒险出征注入的档案难度优先（非法/缺失由 validate 拦下）；
@@ -1294,6 +1297,10 @@ func set_lighting_cycle_progress(progress: float) -> void:
 		return
 	_lighting_progress = fposmod(progress, 1.0)
 	var night := SunlightSystemScript.night_amount_for_progress(_lighting_progress)
+	if _night_audio != (night >= 0.5):
+		_night_audio = night >= 0.5
+		if _landscape != &"":
+			_sync_map_audio()
 	if is_instance_valid(_sunlight):
 		_sunlight.apply_time(_lighting_progress, night)
 	if is_instance_valid(renderer):
@@ -1304,7 +1311,19 @@ func set_lighting_cycle_progress(progress: float) -> void:
 			renderer.atmosphere.set_night(night)
 
 
+func _sync_map_audio() -> void:
+	if is_visible_in_tree() and _landscape != &"":
+		Sfx.ambience.select(self, &"night" if _night_audio else _landscape)
+	else:
+		Sfx.ambience.release(self)
+
+
+
 func _apply_battle_bgm(bgm_id: String) -> bool:
+	if not visibility_changed.is_connected(_sync_map_audio):
+		_landscape = preload("res://scripts/audio/map_ambience.gd").landscape(chapter)
+		visibility_changed.connect(_sync_map_audio)
+		_sync_map_audio()
 	if bgm_id.is_empty():
 		return false
 	var stream := preload("res://scripts/studio/seed_content_resolver.gd").load_audio("res://assets/audio/bgm/%s.mp3" % bgm_id)
@@ -1440,6 +1459,8 @@ func _on_tile_click_at_screen(screen_pos: Vector2) -> void:
 		var unit := grid.unit_at(cell.x, cell.y)
 		battle_ui.select_skill_target(unit.get(&"id", &""))
 		return
+	if cursor_pos != cell:
+		Sfx.play(&"ui_grid", 0.045)
 	cursor_pos = cell
 	cursor_visible = true
 	range_overlay.update_cursor_particles(cell.x, cell.y, true)
@@ -1462,6 +1483,8 @@ func _move_cursor(dx: int, dy: int) -> void:
 	if aiming:
 		battle_ui.aim_area(target)
 		return
+	if cursor_pos != target:
+		Sfx.play(&"ui_grid", 0.045)
 	cursor_pos = target
 	cursor_visible = true
 	range_overlay.update_cursor_particles(cursor_pos.x, cursor_pos.y, true)
@@ -1628,6 +1651,8 @@ func _show_area_preview(unit: Dictionary, skill_id: StringName, center: Vector2i
 		return
 	if not grid.in_bounds(center.x, center.y):
 		return
+	if cursor_pos != center:
+		Sfx.play(&"ui_grid", 0.045)
 	cursor_pos = center
 	cursor_visible = true
 	range_overlay.update_cursor_particles(center.x, center.y, true)
@@ -1866,6 +1891,7 @@ func _on_result_presentation_finished(result: StringName, skipped: bool) -> void
 # 切换场景入口
 # ============================================================
 func _exit_tree() -> void:
+	Sfx.ambience.release(self)
 	_handoff.cancel()
 	_restore_battle_bgm()
 	if is_instance_valid(_immersive_camera):

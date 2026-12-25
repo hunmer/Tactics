@@ -137,6 +137,8 @@ func _ready() -> void:
 	chapter.playerUnits = [hero]
 	_configure_battle_grid()
 	_place_arrival()
+	if chapter.get("indoor", false) and arrival_cell != Vector2i(-1, -1):
+		Sfx.play(&"door")
 	_setup_b2_render()
 	_sprites.show_idle_weapons = false
 	# 漫步时从东侧看主街，向北上楼在屏幕上向右移动。仅启用街景的地图使用此角度。
@@ -971,7 +973,7 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 
 
 func _play_step(cell: Vector2i) -> void:
-	Sfx.play_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")))
+	Sfx.play_map_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")), chapter, cell)
 
 
 func interact() -> void:

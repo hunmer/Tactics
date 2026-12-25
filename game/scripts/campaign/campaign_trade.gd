@@ -190,7 +190,7 @@ func purchase_weapon_offer(offer_id: String) -> Dictionary:
 			unit.weaponBag[offer.slot].uses = WeaponData.WEAPONS[offer.weapon_id].uses
 		staged.gold -= offer.price
 		var receipt := {ok = true, gold = staged.gold, cost = offer.price}
-		return {ok = true, staged = staged, receipt = receipt}
+		return {ok = true, staged = staged, receipt = receipt, offer = offer}
 	return {ok = false, error = "报价已失效，请重新选择"}
 
 

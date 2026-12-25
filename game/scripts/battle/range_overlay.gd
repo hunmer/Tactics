@@ -470,12 +470,16 @@ func update_cursor_particles(x: int, y: int, can_show: bool) -> void:
 
 # ---- 路径指示 ----
 var _path_marker: Node2D = null
+var _route_steps := 0
 
 
 func show_path(path: Array, color: Color) -> void:
-	clear_path()
 	if path.size() < 2:
+		clear_path()
 		return
+	if path.size() - 1 > _route_steps and is_visible_in_tree():
+		get_node("/root/Sfx").play_route(path.size() - 1)
+	_route_steps = path.size() - 1
 	if _path_marker == null or not is_instance_valid(_path_marker):
 		_path_marker = _PathDrawer.new()
 		_path_marker.name = "PathMarker"
@@ -499,6 +503,7 @@ func show_path(path: Array, color: Color) -> void:
 
 
 func clear_path() -> void:
+	_route_steps = 0
 	if _path_marker != null and is_instance_valid(_path_marker):
 		_path_marker.segments = []
 		_path_marker.queue_redraw()

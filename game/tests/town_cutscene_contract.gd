@@ -40,6 +40,9 @@ func _run() -> void:
 	_check(not await town.play_cutscene("missing"), "不存在的剧场返回 false")
 	await _check_entry(town)
 	await _check_cell_target(town)
+	town.queue_free()
+	await process_frame
+	_check(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放地图音效")
 	if _fails == 0:
 		print("TOWN_CUTSCENE_CONTRACT_OK")
 	quit(1 if _fails > 0 else 0)

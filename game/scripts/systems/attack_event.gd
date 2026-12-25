@@ -112,6 +112,7 @@ static func from_skill(caster: Dictionary, skill_data: Dictionary, result: Dicti
 		if primary_target_id == &"":
 			primary_target_id = StringName(target.get(&"id", &""))
 		impacts.append(make_impact(caster, target, true, 0, hp_before, hp_after, false, false, element))
+		impacts.back()[&"support_action"] = true
 	for raw_buff in result.get(&"buffed", []):
 		var buff: Dictionary = raw_buff
 		var target: Dictionary = buff[&"unit"]
@@ -123,6 +124,7 @@ static func from_skill(caster: Dictionary, skill_data: Dictionary, result: Dicti
 		impacts.append(make_impact(
 			caster, target, true, 0, int(target.get(&"hp", 0)), int(target.get(&"hp", 0)),
 			false, false, element, statuses))
+		impacts.back()[&"support_action"] = true
 	for raw_miss in result.get(&"missed", []):
 		var miss: Dictionary = raw_miss
 		var target: Dictionary = miss[&"unit"]

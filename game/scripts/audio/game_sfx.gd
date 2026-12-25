@@ -13,6 +13,22 @@ const UI_ATTACH_META := &"_sfx_ui_attached"
 
 ## cue -> [相对路径, 音量dB, 音高随机半音, 可选起播秒数, 可选基础音高]
 const CUES := {
+	&"ui_grid": ["tactics/sfx_grid.wav", -15.0, 0.25],
+	&"ui_route": ["tactics/sfx_route.wav", -17.0, 0.0],
+	&"zero": ["tactics/sfx_zero.wav", -11.0, 0.3],
+	&"shield": ["tactics/sfx_shield.wav", -9.0, 0.25],
+	&"door": ["tactics/sfx_door.wav", -6.0, 0.25],
+	&"step_wood": ["tactics/sfx_wood.wav", -10.0, 1.25],
+	&"step_stone": ["tactics/sfx_stone.wav", -8.0, 1.25],
+	&"ui_page": ["tactics/sfx_page.wav", -10.0, 0.25],
+	&"ui_text": ["tactics/sfx_text.wav", -24.0, 0.5],
+	&"ui_quest": ["tactics/sfx_quest.wav", -13.0, 0.0],
+	&"ui_coin": ["tactics/sfx_coin.wav", -6.0, 0.3],
+	&"ui_chest": ["tactics/sfx_chest.wav", -10.0, 0.0],
+	&"ui_rare": ["tactics/sfx_rare.wav", -8.0, 0.0],
+	&"ui_forge": ["tactics/sfx_forge.wav", -6.0, 0.35],
+	&"ui_bond": ["tactics/sfx_bond.wav", -11.0, 0.0],
+	&"ui_join": ["tactics/sfx_join.wav", -10.0, 0.0],
 	&"ui_confirm": ["ui/sfx_ui_confirm.mp3", -8.0, 0.4],
 	&"ui_hover": ["ui/sfx_ui_cursor.mp3", -17.0, 0.3],
 	# 跳过光标素材约 0.18 秒的前导静音，低音表示按下。
@@ -31,8 +47,8 @@ const CUES := {
 	&"turn_enemy": ["system/sfx_turn_start_enemy.mp3", -8.0, 0.0],
 	&"victory": ["system/sfx_victory.wav", -4.0, 0.0],
 	&"defeat": ["system/sfx_defeat.mp3", -6.0, 0.0],
-	&"promote": ["system/sfx_promote.wav", -6.0, 0.0],
-	&"save": ["system/sfx_save.mp3", -10.0, 0.0],
+	&"promote": ["tactics/sfx_promote.wav", -6.0, 0.0],
+	&"save": ["tactics/sfx_save.wav", -10.0, 0.0],
 	&"low_hp": ["system/sfx_low_hp_alarm.mp3", -10.0, 0.0],
 	&"swing_sword": ["combat/sfx_sword_swing.wav", -8.0, 0.6],
 	&"swing_axe": ["combat/sfx_axe_swing.mp3", -8.0, 0.6],
@@ -67,10 +83,14 @@ var _streams := {}
 var _pool_cursor := 0
 var _last_play_at := {}  # cue -> 时间戳（节流用）
 var _low_hp_cooldown_until := 0.0
+var ambience := preload("res://scripts/audio/map_ambience.gd").new()
+var _pitch_rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(ambience)
+	get_node("/root/CampaignSession").feedback_requested.connect(play)
 	for index in POOL_SIZE:
 		var player := AudioStreamPlayer.new()
 		player.name = "SfxPlayer%d" % index
@@ -86,7 +106,7 @@ func _exit_tree() -> void:
 
 
 ## 播放一个 cue；素材缺失或被节流时返回 false（调用方可回退）。
-func play(cue: StringName, throttle_seconds: float = 0.0) -> bool:
+func play(cue: StringName, throttle_seconds: float = 0.0, pitch_scale := 1.0) -> bool:
 	# 注意不能写成 `var entry: Array =`：CUES.get 未命中返回 Nil，类型化赋值会先报
 	# SCRIPT ERROR 再中断函数，下面的 null 检查就成了死代码（未映射 cue 的回退路径必踩）。
 	var entry = CUES.get(cue)
@@ -106,12 +126,28 @@ func play(cue: StringName, throttle_seconds: float = 0.0) -> bool:
 	player.stream = stream
 	player.volume_db = float(entry[1])
 	var pitch := float(entry[4]) if entry.size() > 4 else 1.0
-	player.pitch_scale = pitch * (1.0 + randf_range(-float(entry[2]), float(entry[2])) / 12.0)
+	player.pitch_scale = pitch * pitch_scale * pow(2.0, _pitch_rng.randf_range(-float(entry[2]), float(entry[2])) / 12.0)
 	player.play(float(entry[3]) if entry.size() > 3 else 0.0)
 	return true
 
 
-## 战棋地形脚步：按 BattleGrid 地形类型映射到脚步素材。
+func play_route(steps: int) -> bool:
+	# 每格升一个半音，长路线限定在一个八度内。
+	return play(&"ui_route", 0.0, pow(2.0, clampi(steps - 1, 0, 12) / 12.0))
+
+
+## 室内多数格的逻辑地形为 plain，按覆盖素材后缀区分木板和石砖。
+func play_map_step(terrain_type: StringName, chapter: Dictionary, cell: Vector2i) -> bool:
+	if chapter.get("indoor", false) and terrain_type != &"water":
+		var tile: Dictionary = chapter.get("tile_overrides", {}).get("%d,%d" % [cell.x, cell.y], {})
+		var material := String(tile.get("asset_id", "")).rsplit("_", true, 1)[-1]
+		var stone := material in ["islab", "imarble", "blackstone", "flag", "stair", "stone", "brick"]
+		if material.is_empty():
+			stone = terrain_type in [&"fort", &"rocky", &"wall"]
+		return play(&"step_stone" if stone else &"step_wood", 0.08)
+	return play_step(terrain_type)
+
+
 func play_step(terrain_type: StringName) -> bool:
 	var cue := StringName("step_" + String(_step_category(String(terrain_type))))
 	return play(cue, 0.08)

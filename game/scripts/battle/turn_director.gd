@@ -39,6 +39,7 @@ const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 
 # ---- 注入的只读引用（setup 时由 battle.gd 设置）----
 var grid: GridSystem
+var step_map: Dictionary = {}
 var turn: TurnManager
 var unit_sprites: Dictionary   # { unitId -> UnitSprite3D }
 
@@ -338,7 +339,7 @@ func move_unit(us: UnitSprite3D, path: Array, manual := false) -> void:
 			await focus.finished
 		var tween := us.create_tween().set_speed_scale(get_action_anim_options(unit.id).anim_speed)
 		var on_step := func(cell: Vector2i) -> void:
-			Sfx.play_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")))
+			Sfx.play_map_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")), step_map, cell)
 			# 每格重新采样 Shift 倍速。
 			tween.set_speed_scale(get_action_anim_options(unit.id).anim_speed)
 		us.append_path(tween, path.slice(1), on_step, false, camera, UnitSprite3D.STEP_SECONDS if manual else 0.15)

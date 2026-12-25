@@ -272,6 +272,8 @@ func _process(delta: float) -> void:
 	if count >= _text.text.length():
 		set_text_reveal(-1)
 	else:
+		if count > _text.visible_characters:
+			get_node("/root/Sfx").play(&"ui_text", 0.085)
 		_text.visible_characters = count
 
 
@@ -312,6 +314,7 @@ func _request(action: String) -> void:
 			return
 		if _advance.disabled:
 			return
+		get_node("/root/Sfx").play(&"ui_page", 0.15)
 	emit_action(action, {"chapter_id": str(model.get("chapter_id", ""))})
 
 

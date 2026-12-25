@@ -11,8 +11,8 @@ LibTV · Seed Audio 1.5 · Sound-Effect · 分组 `g-1jHsmdMoxE`
 |零伤害|sfx_zero.wav|0.55|`a-FOiLrgcWh0`|
 |护盾破碎|sfx_shield.wav|1.21|`a-lIsRblaKjl`|
 |木门开启|sfx_door.wav|1.46|`a-PetZ6G3u7m`|
-|木板脚步|sfx_wood.wav|0.31|`a-wDB8FACtTf`|
-|石砖脚步|sfx_stone.wav|0.40|`a-frzLetM6Mo`|
+|木板脚步|sfx_wood.wav|0.24|`a-wDB8FACtTf`|
+|石砖脚步|sfx_stone.wav|0.24|`a-frzLetM6Mo`|
 |旷野|amb_plain.ogg|28.00|`a-2t7lsW8O7K`|
 |密林|amb_forest.ogg|28.00|`a-CsUK7D6ozC`|
 |河岸|amb_river.ogg|28.00|`a-ctT2RflX1r`|

@@ -179,6 +179,12 @@ func play_impact(impact: Dictionary) -> void:
 		_play_voice(_reaction_voice, _voice_id(target), "dodge")
 	elif impact.get(&"damage", 0) > 0:
 		_play_voice(_reaction_voice, _voice_id(target), "hurt")
+	if impact.get(&"hit", false) and impact.get(&"damage", 0) > 0 and impact.get(&"weakness", false):
+		Sfx.play(&"shield", 0.10)
+	if impact.get(&"hit", false) and impact.get(&"damage", -1) == 0 and impact.get(&"healing", 0) == 0 \
+			and impact.get(&"statuses", []).is_empty() and not impact.get(&"support_action", false):
+		Sfx.play(&"zero", 0.07)
+		return
 	if impact.get(&"has_pixel_audio", false):
 		return
 	if int(impact.get(&"healing", 0)) > 0:
@@ -239,7 +245,7 @@ func _cue_to_sfx(cue: StringName) -> StringName:
 		&"defeat":
 			return &"defeat"
 		&"loot":
-			return &"ui_equip"
+			return &"ui_chest"
 		&"nameplate":
 			return &"ui_select"
 		&"boss":

@@ -88,7 +88,71 @@ func _run() -> void:
 	_expect(connected_hover, "mouse_entered 已连接")
 	button.queue_free()
 
+	_test_tactics(sfx)
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "音频实例已释放")
+
 	_finish()
+
+
+func _test_tactics(sfx: Node) -> void:
+	var overlay := preload("res://scripts/battle/range_overlay.gd").new()
+	root.add_child(overlay)
+	overlay._parent = overlay
+	var path := [Vector2i.ZERO, Vector2i.RIGHT]
+	overlay.show_path(path, Color.WHITE)
+	var first: float = sfx._pool[sfx._pool_cursor - 1].pitch_scale
+	path.append(Vector2i(2, 0))
+	overlay.show_path(path, Color.WHITE)
+	var second: float = sfx._pool[sfx._pool_cursor - 1].pitch_scale
+	_expect(is_equal_approx(first, 1.0) and is_equal_approx(second, pow(2.0, 1.0 / 12)), "路线逐格升调")
+	var cursor: int = sfx._pool_cursor
+	overlay.show_path(path, Color.WHITE)
+	overlay.show_path(path.slice(0, 2), Color.WHITE)
+	_expect(sfx._pool_cursor == cursor, "重绘及缩短路线不响")
+	overlay.free()
+
+	var room := {"indoor": true, "tile_overrides": {"0,0": {"asset_id": "room_imarble"}}}
+	var pitches := {}
+	for i in 6:
+		sfx._last_play_at.clear()
+		sfx.play_map_step(&"plain", room, Vector2i.ZERO)
+		pitches[sfx._pool[sfx._pool_cursor - 1].pitch_scale] = true
+	_expect(pitches.size() > 1 and sfx._last_play_at.has(&"step_stone"), "大理石脚步随机变调")
+	sfx.play_map_step(&"plain", room, Vector2i.RIGHT)
+	_expect(sfx._last_play_at.has(&"step_wood"), "默认木地板")
+
+	var battle := load("res://scripts/battle/battle_sfx.gd").new() as Node
+	root.add_child(battle)
+	battle.setup(GridSystem.new(1, 1, [[&"plain"]]))
+	sfx._last_play_at.clear()
+	battle.play_impact({hit = true, damage = 0, support_action = true, has_pixel_audio = true})
+	_expect(not sfx._last_play_at.has(&"zero"), "辅助技能不触发零伤害")
+	battle.play_impact({hit = true, damage = 0, has_pixel_audio = true})
+	battle.play_impact({hit = true, damage = 2, weakness = true, has_pixel_audio = true})
+	_expect(sfx._last_play_at.has(&"zero") and sfx._last_play_at.has(&"shield"), "零伤与弱点击破")
+	battle.on_presentation_sound(&"loot")
+	_expect(sfx._last_play_at.has(&"ui_chest"), "揭晓战利品")
+	battle.free()
+
+	var amb: Node = sfx.ambience
+	var old := Node.new()
+	_expect(amb.landscape(room) == &"", "室内静音")
+	for pair in [[&"plain", &"plain"], [&"forest", &"forest"], [&"water", &"river"], [&"fort", &"castle"]]:
+		_expect(amb.landscape({map = [[pair[0]]]}) == pair[1], "地形选轨 %s" % pair[1])
+		amb.select(old, pair[1])
+		amb._process(2.0)
+		_expect(amb._tracks[pair[1]].stream.loop, "循环 %s" % pair[1])
+	amb.select(sfx, &"night")
+	amb.release(old)
+	old.free()
+	amb._process(0.7)
+	_expect(is_equal_approx(amb._tracks.night.volume_linear, amb.GAIN / 2) and is_equal_approx(amb._tracks.castle.volume_linear, amb.GAIN / 2), "新旧地图交叉淡化")
+	amb._process(1.0)
+	_expect(amb._tracks.size() == 1 and amb._tracks.has(&"night"), "旧地图释放不影响新地图")
+	amb.release(sfx)
+	amb._process(2.0)
+	_expect(amb._tracks.is_empty(), "离开地图淡出并释放")
+
 
 
 func _finish() -> void:

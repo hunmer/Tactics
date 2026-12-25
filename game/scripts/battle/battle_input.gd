@@ -293,5 +293,6 @@ func _handle_hover_motion(mm: InputEventMouseMotion) -> void:
 		_battle.cursor_visible = true
 		_battle.range_overlay.update_cursor_particles(hover_cell.x, hover_cell.y, true)
 		if _battle.grid.in_bounds(hover_cell.x, hover_cell.y):
+			Sfx.play(&"ui_grid", 0.045)
 			_ui.show_info_at(hover_cell.x, hover_cell.y)
 			_battle._update_hover_path(hover_cell)

@@ -86,6 +86,7 @@ func _run() -> void:
 	_test_recent_marker()
 	_test_configure_store_dir()
 	_test_shop_buy()
+	_test_trade_feedback()
 	_test_shop_sell()
 	_test_shop_limit_cycle()
 	_test_victory_loot()
@@ -1394,11 +1395,14 @@ func _test_rename_delete() -> void:
 func _test_save_current_during_battle() -> void:
 	var session := _begin("save")
 	session.create_profile("战中队")
+	var feedback: Array[StringName] = []
+	session.feedback_requested.connect(func(cue): feedback.append(cue))
 	_expect(session.save_current().ok, "save: 闲暇时应可保存")
 	var prepared: Dictionary = session.prepare_battle(L0)
 	_expect(prepared.ok, "save: 出征应成功")
 	var blocked: Dictionary = session.save_current()
 	_expect(not blocked.ok, "save: 战斗挂起时手动保存应失败")
+	_expect(feedback == [&"save"], "只有成功保存才响一次")
 
 
 # ============================================================
@@ -1648,6 +1652,26 @@ func _test_configure_store_dir() -> void:
 # ============================================================
 # 商店购买（W2）：原子性 / 失败无副作用 / 模板补齐 / 限购周期
 # ============================================================
+
+func _test_trade_feedback() -> void:
+	var session := _begin("trade_feedback")
+	session.create_profile("交易音效")
+	session._state.gold = 100000
+	var feedback: Array[StringName] = []
+	session.feedback_requested.connect(func(cue): feedback.append(cue))
+	session.purchase_weapon_offer("invalid")
+	session.buy_item("hpPotion")
+	for offer in session.weapon_offers():
+		if offer.get("quality", 0) == 2:
+			session.purchase_weapon_offer(offer.id)
+			break
+	for offer in session.weapon_offers():
+		if offer.category == "forge":
+			session.purchase_weapon_offer(offer.id)
+			break
+	_expect(feedback == [&"ui_coin", &"ui_rare", &"ui_forge"], "交易失败静默，普通购买、稀有武器和锻造各响一次")
+
+
 
 func _test_shop_buy() -> void:
 	# 无档拒绝

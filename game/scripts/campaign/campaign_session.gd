@@ -19,6 +19,7 @@
 extends Node
 
 signal changed(reason: String)
+signal feedback_requested(cue: StringName)
 
 const DEFAULT_STORE_DIR := "user://campaign_saves"
 
@@ -430,6 +431,7 @@ func save_current() -> Dictionary:
 	var persisted := _persist_safe()
 	if not persisted.get("ok", false):
 		return {"ok": false, "error": "保存失败：%s" % str(persisted.error)}
+	feedback_requested.emit(&"save")
 	_emit_changed("saved")
 	return {"ok": true, "error": "", "saved_at": float(_state.saved_at)}
 
@@ -452,6 +454,7 @@ func finish_support(id: String) -> bool:
 	if not _persist(staged).ok:
 		return false
 	_state = staged
+	feedback_requested.emit(&"ui_bond")
 	_emit_changed("support")
 	return true
 
@@ -484,6 +487,8 @@ func town_quest_action(npc: String, id: String, action: String) -> String:
 	staged["sidequests"] = context.records
 	staged["tracked_quest"] = Sidequests.tracked_id(staged)
 	var result := _save_quests(staged)
+	if result.ok and action == "accept":
+		feedback_requested.emit(&"ui_quest")
 	return message if result.ok else "无法保存委托进度，请重试。%s" % result.error
 
 
@@ -545,6 +550,13 @@ func _commit_trade(trade: Dictionary, reason: String) -> Dictionary:
 			_:
 				return {ok = false, error = "交易未保存，未扣款"}
 	_state = trade.staged
+	var offer: Dictionary = trade.get("offer", {})
+	if offer.get("category") == "forge":
+		feedback_requested.emit(&"ui_forge")
+	elif int(offer.get("quality", 0)) > 0:
+		feedback_requested.emit(&"ui_rare")
+	else:
+		feedback_requested.emit(&"ui_coin")
 	_emit_changed(reason)
 	return trade.receipt
 
@@ -574,7 +586,12 @@ func change_appearance(roster_id: String, job: StringName, job_outfit: bool) -> 
 		return {ok = false, error = "仅可在战前整备时转职或换装"}
 	var staged := _state.duplicate(true)
 	var result := Equipment.change_appearance(staged, roster_id, job, job_outfit)
-	return _commit_preparation(staged, result, "appearance")
+	var previous := Roster.find_unit(_state, roster_id)
+	var changed_job: bool = not previous.is_empty() and previous.classId != job
+	var receipt := _commit_preparation(staged, result, "appearance")
+	if receipt.ok and changed_job:
+		feedback_requested.emit(&"promote")
+	return receipt
 
 
 func configure_party(members: Array) -> Dictionary:
@@ -782,6 +799,8 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 	_state = win.staged
 	_attempt = {}
 	win.receipt.persisted = true
+	if not win.receipt.get("recruits", []).is_empty():
+		feedback_requested.emit(&"ui_join")
 	return _record_settlement(token, win.receipt)
 
 
@@ -799,6 +818,8 @@ func complete_pending_recruit(level_id: String) -> String:
 	var saved := _persist(staged)
 	if not saved.ok:
 		return "入队进度保存失败：%s" % saved.error
+	if staged.roster.size() > _state.roster.size():
+		feedback_requested.emit(&"ui_join")
 	_state = staged
 	return ""
 
