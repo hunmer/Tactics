@@ -7,12 +7,15 @@
 | 出入口与落点 | `scene_portals` | `node --test shared/portal.test.mjs src/features/maps/portalLanding.test.mjs` |
 | 地图剧场 | `cutscene_script cutscene_player town_cutscene` | `node --test shared/cutscene.test.mjs` |
 | 支线与对白 | `town_sidequests town_talk_lines battle_talk` | 关系图排版另测 `node --test shared/supportLayout.test.mjs` |
+| 桥面与小地图 | `bridge_deck minimap_preview` | 分别检查通行与渲染高度、按压与拖动预览 |
 | 固定布局 | `ui` | 依[布局规则](../rules/ui-layout.md)检查场景唯一节点 |
 | 冒险与战斗 | `campaign battle_drop shop_catalog` | [接缝测试](../game-archive/claude/testing-and-quality.md) |
 | 内容来源 | `studio_local_sync studio_live_diff` | [SDK 验收](../docs/content_sdk_acceptance.md) |
 
-## 登记差异
+## 契约登记
 
-2026-12-25 扫描时 [manifest](../game/tests/contract_manifest.json) 登记 132 项普通契约和 5 项探针。运行器另报 `bridge_deck_contract.gd`、`minimap_preview_contract.gd` 两个文件未登记。`--all` 按清单选取，无法涵盖上述两项。`known_status` 是登记值，最近一次执行结果以对应的报告为准。
+[清单](../game/tests/contract_manifest.json) 登记 134 项普通契约和 5 项探针。`bridge_deck` 归入 `battle-3d-editor`，`minimap_preview` 归入 `battle-presentation`。两者均串行执行，保留正常渲染和帧时序。
+
+新增契约后同步核对 `groups` 计数，执行 `python3 tools/run_contracts.py --list` 检查漏登和失效路径。`known_status` 记录登记状态，当前结果以实际运行报告为准。
 
 独立 SceneTree 契约可用 `godot --headless --path game --script res://tests/<name>_contract.gd`。场景探针按各自驱动启动。详见[运行器参数](../docs/test_automation.md)、[战场自动化](../docs/battle_automation.md)和[调试规则](../AGENTS.md)。

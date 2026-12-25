@@ -12,5 +12,3 @@
 ## Game 的其他分支
 
 单独冷启动 [Game](../scenes/Game.tscn) 时，显式 `--battlefield` 或 `--reset-battle` 交给 `GameSession.prepare_entry`。无参数时转 Campaign。已消费启动状态且没有待处理项目时显示战场列表。最近场景记录见[配置](../config/README.md)。
-
-`HomeEntry.tscn` 引用了当前仓库没有的 `scripts/scenes/home_entry.gd`。默认启动链不经过该场景。

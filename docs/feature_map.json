@@ -2,7 +2,7 @@
   "project": "Tactics",
   "description": "按功能查找游戏、工作台、内容 SDK 和工具源码。测试列在对应功能下，共享文件连接相关功能。",
   "generated": "2026-12-25",
-  "head_commit": "b741931e",
+  "head_commit": "de992e59",
   "legend": {
     "types": {
       "gd": "GDScript 源码",
@@ -79,12 +79,6 @@
               "type": "config",
               "role": "最近场景记录与过滤",
               "lines": 5
-            },
-            {
-              "path": "game/scenes/HomeEntry.tscn",
-              "type": "tscn",
-              "role": "备用场景，当前缺少 home_entry.gd，默认入口不经过此处",
-              "lines": 12500
             },
             {
               "path": "game/project.godot",
@@ -6276,7 +6270,7 @@
               "path": "game/tests/contract_manifest.json",
               "type": "data",
               "role": "契约登记与探针清单",
-              "lines": 1624
+              "lines": 1650
             },
             {
               "path": "game/tests/fixtures/battle_scenarios/ai_difficulty_focus.json",

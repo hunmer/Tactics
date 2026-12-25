@@ -21,23 +21,23 @@
   "simulation": "批量模拟入口契约（tools/simulation_batch.gd + run_simulations.gd）"
  },
  "groups": {
-   "battle-anim": 1,
-   "battle-logic": 22,
+  "battle-anim": 3,
+  "battle-logic": 27,
   "presentation": 2,
-  "battle-3d-editor": 9,
+  "battle-3d-editor": 10,
   "battle-automation": 2,
-  "battle-presentation": 11,
-   "battle-persistence": 3,
-   "campaign": 9,
+  "battle-presentation": 17,
+  "battle-persistence": 3,
+  "campaign": 16,
   "config": 2,
   "dialogue": 4,
   "terrain": 1,
   "sfx": 1,
-   "world-3d": 6,
-  "ui": 4,
-  "user-assets": 9,
+  "world-3d": 5,
+  "ui": 3,
+  "user-assets": 16,
   "simulation": 1,
-  "game-archive": 12
+  "game-archive": 21
  },
  "contracts": [
   {
@@ -147,6 +147,18 @@
    "parallel_safe": false,
    "fast_flag_safe": false,
    "evidence": "自由港与老酒馆独立地图往返、转场、室内环境和落点"
+  },
+  {
+   "name": "bridge_deck",
+   "path": "tests/bridge_deck_contract.gd",
+   "group": "battle-3d-editor",
+   "tags": [
+    "render"
+   ],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "桥面通行与拆桥阻断、四视角桥船层次、单位脚底与拾取面高度、移动范围贴合及清除"
   },
   {
    "name": "building_occlusion",
@@ -717,6 +729,20 @@
    "parallel_safe": false,
    "fast_flag_safe": false,
    "evidence": "2026-11-18 headless BATTLE_UI_COMPONENTS_CONTRACT_OK；覆盖真实目标/阵营HP刷新/行动回调/技能与物品禁用/预测数据只读/同帧替换/详情与30条奖励列表；960×540、1280×720、1640×800布局通过，须正常process_frame"
+  },
+  {
+   "name": "minimap_preview",
+   "path": "tests/minimap_preview_contract.gd",
+   "group": "battle-presentation",
+   "tags": [
+    "scene",
+    "ui",
+    "render"
+   ],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "战斗 HUD 小地图短按保持原位、长按平滑预览、拖动更新与图外松开回位，依赖实际帧和计时"
   },
   {
    "name": "battle_unit_menu",

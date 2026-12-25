@@ -18,4 +18,4 @@
 
 ### 测试文件存在，运行器却找不到？
 
-先检查[登记差异](testing-and-quality.md)，再区分普通脚本、探针和辅助夹具。Windows 启动进程失败时检查 `--godot` 和 `GODOT`。
+先检查[契约登记](testing-and-quality.md)，再区分普通脚本、探针和辅助夹具。Windows 启动进程失败时检查 `--godot` 和 `GODOT`。
