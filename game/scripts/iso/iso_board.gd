@@ -77,13 +77,6 @@ func zoom_by(factor: float, anchor_screen: Vector2, _viewport_size: Vector2) -> 
 	_target_zoom = clampf(_target_zoom / factor, ZOOM_MIN, ZOOM_MAX)
 	_zoom_anchor = anchor_screen
 
-func _screen_to_world(screen_pos: Vector2) -> Vector3:
-	var level: float = camera.focus_position.y / IsoProjection.LEVEL_HEIGHT
-	return IsoProjection.screen_to_world(camera, screen_pos, level) as Vector3
-
-func _world_to_screen(world_pos: Vector3) -> Vector2:
-	return camera.unproject_position(world_pos)
-
 func pick_cell(screen_pos: Vector2, _viewport_size: Vector2) -> Vector2i:
 	return IsoProjection.screen_to_grid(camera, screen_pos, 0.0).round()
 

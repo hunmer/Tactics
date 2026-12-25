@@ -20,6 +20,7 @@ func _expect(condition: bool, message: String) -> void:
 
 func _run() -> void:
 	await _run_b2()
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放音效播放实例")
 	if failures == 0:
 		print("BATTLE_ACTION_HISTORY_CONTRACT_OK")
 	else:

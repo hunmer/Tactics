@@ -1,7 +1,7 @@
 ## tests/pincer_marks_contract.gd — 夹击追击标记/预览/结算 schema/表现接线契约
 ##
 ## 覆盖（markers 表现层视角，判定与结算权威在 systems/ 与 resolver）：
-##   1. battle.gd._build_engagement_marks 组装：背击+追击双标记、非物理不提示追击、
+##   1. battle_range_preview.gd.build_engagement_marks 组装：背击+追击双标记、非物理不提示追击、
 ##      对侧友军死亡不提示、正面攻击无背击标记；
 ##   2. RangeOverlay engage 视觉层：show_engagement_marks / engagement_mark_count(kind) /
 ##      clear_engagement_marks 计数与清理；
@@ -71,8 +71,8 @@ func _run() -> void:
 	defender[&"facing"] = Vector2i(1, 0)
 	var units: Array = battle.turn.units
 
-	# ---- 1. 标记数据组装（battle.gd._build_engagement_marks 纯函数） ----
-	var marks: Array = battle._build_engagement_marks(attacker, defender, units)
+	# ---- 1. 标记数据组装（battle_range_preview.gd.build_engagement_marks 纯函数） ----
+	var marks: Array = battle.RangePreview.build_engagement_marks(attacker, defender, units)
 	_expect(marks.size() == 2, "背对+对侧有友军时应同时组装背击与追击标记（实际 %d）" % marks.size())
 	var backstab_marks: Array = marks.filter(func(m): return m.kind == &"backstab")
 	var pincer_marks: Array = marks.filter(func(m): return m.kind == &"pincer")
@@ -88,21 +88,21 @@ func _run() -> void:
 	# 非物理（anima）攻击者：同攻击线、对侧同友军 → 只提示背击，不提示追击。
 	var mage_inline: Dictionary = mage.duplicate()
 	mage_inline[&"position"] = Vector2i(0, 0)
-	var mage_marks: Array = battle._build_engagement_marks(mage_inline, defender, units)
+	var mage_marks: Array = battle.RangePreview.build_engagement_marks(mage_inline, defender, units)
 	_expect(mage_marks.size() == 1 and mage_marks[0].kind == &"backstab",
 		"非物理攻击不提示追击（应只剩背击标记，实际 %s）" % str(
 			mage_marks.map(func(m): return m.kind)))
 
 	# 对侧友军死亡：追击标记消失，背击不受影响。
 	partner[&"isDead"] = true
-	var dead_marks: Array = battle._build_engagement_marks(attacker, defender, units)
+	var dead_marks: Array = battle.RangePreview.build_engagement_marks(attacker, defender, units)
 	_expect(dead_marks.size() == 1 and dead_marks[0].kind == &"backstab",
 		"对侧友军死亡后不应再提示追击")
 	partner[&"isDead"] = false
 
 	# 守方面向攻击者（正面）：背击标记消失，追击不受影响。
 	defender[&"facing"] = Vector2i(-1, 0)
-	var front_marks: Array = battle._build_engagement_marks(attacker, defender, units)
+	var front_marks: Array = battle.RangePreview.build_engagement_marks(attacker, defender, units)
 	_expect(front_marks.size() == 1 and front_marks[0].kind == &"pincer",
 		"正面攻击不应提示背击（应只剩追击标记）")
 	defender[&"facing"] = Vector2i(1, 0)
@@ -194,6 +194,9 @@ func _run() -> void:
 		"目标为空时统一入口应清理标记")
 	battle.selected_unit = {}
 	battle.mode = battle.Mode.IDLE
+	battle.queue_free()
+	await process_frame
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放音效播放实例")
 
 	if failures == 0:
 		print("PINCER_MARKS_CONTRACT_OK")

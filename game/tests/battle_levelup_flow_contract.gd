@@ -17,16 +17,7 @@
 ##   探针在其出现后立即断开（_neuter_result_finished），阻断
 ##   _on_result_presentation_finished 的 change_scene_to_file —— 探针自管
 ##   Battle 生命周期（每 phase queue_free），不得误切产品场景。
-## 退出清理：每 phase 后多帧排空 Battle（queue_free 落地）+ 退出前清理本测试触发的
-##   音频活动（_release_audio：停回放/清流引用/等混音帧，锚点日志
-##   "[levelup-flow] sfx playback stopped & stream refs cleared before exit"）。
-## 已知局限（2026-11-18 定论，不再扩大清理）：headless 退出仍报约 7 ObjectDB
-##   + 3 resources 真实音频对象退出残留（AudioStreamPlayback*/被播流）。全库 grep
-##   证明文件流的 GDScript 持有面只有 Sfx._streams 与池播放器 .stream，
-##   _release_audio 均已清（运行态属性复核 custom_minimum/maximum sane）；
-##   机制推断为 AudioServer 混音侧移除在退出检查前不提交（headless 无音频驱动的
-##   环境限制，未在引擎源码层确证）。行为断言全绿（3/3 exit 0），泄漏计数随实际
-##   播放次数浮动、与本契约清理逻辑无关（加清理前后不变即为佐证）。
+## 每阶段释放战场，结束时验证全局音效播放实例已释放。
 ## 控制法：加载固定 5×5 竞技场，变异攻方
 ## （growths 全 100=每属性必 +1、weapon hit100 might30 weight0）与守方
 ## （weapon type=staff=不反击、stats 归零、hp=1 必杀 / hp=999 必活），
@@ -60,8 +51,7 @@ func _run() -> void:
 	await _phase_c_skill_kill()
 	await _phase_c2_skill_survive()
 	await _phase_d_no_level()
-	# 退出前停掉本测试触发的音频回放并清流引用（verbose 定位的泄漏源），排空混音帧。
-	await _release_audio()
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放音效播放实例")
 	if failures.is_empty():
 		print("BATTLE_LEVELUP_FLOW_CONTRACT_OK")
 		quit(0)
@@ -143,23 +133,6 @@ func _free_battle(battle: Node) -> void:
 		# 避免退出时 pending 引用计入 ObjectDB 泄漏。
 		for i in 8:
 			await process_frame
-
-
-## 退出前清理本测试触发的音频活动 —— Lead --verbose 复跑定位的泄漏源全部是音频：
-## AudioStreamPlaybackMP3/WAV（活跃回放）+ AudioStreamMP3/WAV（Sfx._streams 流缓存
-## 与池 player.stream 播完残留的引用）。此处只做测试侧收尾：停回放、清 player.stream、
-## 清 Sfx._streams、等混音帧；不动 _last_play_at（真实 Sfx spy 断言全部在此之前完成）。
-func _release_audio() -> void:
-	var sfx := root.get_node_or_null("Sfx")
-	if sfx != null:
-		for child in sfx.get_children():
-			if child is AudioStreamPlayer:
-				child.stop()
-				child.stream = null
-		sfx.set("_streams", {})
-	for i in 6:
-		await process_frame
-	print("[levelup-flow] sfx playback stopped & stream refs cleared before exit")
 
 
 ## 攻方变异：growths 全 100（每属性必 +1）、stats 定值、必中武器、mp 充足、带 smite。

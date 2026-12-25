@@ -137,7 +137,7 @@ func _test_session_equip_api() -> void:
 	_expect(rid != "", "roster 单位应有稳定 id")
 
 	# 未加载档拒绝
-	var idle := SessionScript.new()
+	var idle := _mk_session()
 	var no_state: Dictionary = idle.equip_item("x", "leatherShield")
 	_expect(not bool(no_state.get("ok", true)), "未加载档案应拒绝装备")
 
@@ -172,8 +172,7 @@ func _test_session_equip_api() -> void:
 	_expect(String(kite_res.get("prev", "")) == "leatherShield", "替换应回传 prev=leatherShield")
 
 	# 落盘往返：全新会话加载同一档案，equipment 仍在
-	var reloaded := SessionScript.new()
-	reloaded.base_dir = _cur_dir
+	var reloaded := _mk_session()
 	var load_res: Dictionary = reloaded.load_profile(pid)
 	_expect(bool(load_res.get("ok", false)), "重载档案失败: %s" % String(load_res.get("error", "")))
 	if bool(load_res.get("ok", false)):
@@ -332,8 +331,7 @@ func _test_profile_json_equipment_rejected() -> void:
 		if wf != null:
 			wf.store_string(poisoned_text)
 			wf.close()
-	var reloaded := SessionScript.new()
-	reloaded.base_dir = _cur_dir
+	var reloaded := _mk_session()
 	var load_res: Dictionary = reloaded.load_profile(pid)
 	_expect(not bool(load_res.get("ok", false)), "坏装备条目应被档案校验拒绝，实际加载成功")
 

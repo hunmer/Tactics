@@ -26,21 +26,21 @@ func _check_surface_steps(renderer: Node) -> void:
 	var snow := Field.Iso.grid_to_world(Vector2i.ZERO, 1)
 	runner.position = snow - Vector3.RIGHT * 0.2
 	field.advance(0.05)
-	check(field._clippings.is_empty(), "雪地站立无颗粒")
+	check(field.steps._clippings.is_empty(), "雪地站立无颗粒")
 	runner.position = snow
 	field.advance(0.05)
-	check(field._clippings.size() == 5 and field._clippings[0].kind == &"snow", "踏雪扬起白色雪粉")
-	check(field._tracks.size() == 1 and field.layers.Tracks.multimesh.visible_instance_count == 1, "雪面落印")
-	var first: Transform3D = field._tracks[0].transform
+	check(field.steps._clippings.size() == 5 and field.steps._clippings[0].kind == &"snow", "踏雪扬起白色雪粉")
+	check(field.steps._tracks.size() == 1 and field.layers.Tracks.multimesh.visible_instance_count == 1, "雪面落印")
+	var first: Transform3D = field.steps._tracks[0].transform
 	check(first.origin.z > 0 and is_equal_approx(first.origin.y, snow.y + 0.005), "右脚贴合雪面")
-	var lift: float = field._clippings[0].velocity.y
+	var lift: float = field.steps._clippings[0].velocity.y
 	runner.position.x += Field.Iso.GRID_STEP
 	field.advance(0.18)
-	check(field._clippings.size() == 10 and field._clippings.back().kind == &"sand", "跨地形保留雪粉并扬沙")
-	check(field._clippings[5].velocity.y < lift, "沙尘比雪粉贴地")
-	check(field._tracks.size() == 2 and field._tracks[1].transform.origin.z < 0, "跨地形左右脚交替")
+	check(field.steps._clippings.size() == 10 and field.steps._clippings.back().kind == &"sand", "跨地形保留雪粉并扬沙")
+	check(field.steps._clippings[5].velocity.y < lift, "沙尘比雪粉贴地")
+	check(field.steps._tracks.size() == 2 and field.steps._tracks[1].transform.origin.z < 0, "跨地形左右脚交替")
 	field.advance(0.5)
-	check(field._clippings.is_empty(), "沙雪颗粒消退")
+	check(field.steps._clippings.is_empty(), "沙雪颗粒消退")
 	runner.position.x += Field.Iso.GRID_STEP
 	field.advance(0.18)
 	check(terrain.active_water_ripple_count() == 1, "水面只产生一圈脚步涟漪")
@@ -49,7 +49,7 @@ func _check_surface_steps(renderer: Node) -> void:
 	runner.unit.moveType = &"flying"
 	runner.position.x -= Field.Iso.GRID_STEP
 	field.advance(0.18)
-	check(field._clippings.is_empty(), "飞过沙地不扬尘")
+	check(field.steps._clippings.is_empty(), "飞过沙地不扬尘")
 	runner.position.x += Field.Iso.GRID_STEP
 	field.advance(0.18)
 	check(terrain.active_water_ripple_count() == 2 and terrain._water_ripples.back().strength < ripple.strength, "掠水产生淡波纹")
@@ -57,29 +57,29 @@ func _check_surface_steps(renderer: Node) -> void:
 	check(terrain.active_water_ripple_count() == 0, "水波消退")
 	runner.position = snow
 	field.advance(0.05)
-	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "瞬移不触发地形脚步")
-	check(field._tracks.size() == 2, "水面、飞行和瞬移不留脚印")
+	check(terrain.active_water_ripple_count() == 0 and field.steps._clippings.is_empty(), "瞬移不触发地形脚步")
+	check(field.steps._tracks.size() == 2, "水面、飞行和瞬移不留脚印")
 	field.advance(2.0)
-	check(field._tracks.size() == 1 and field._tracks[0].transform == first, "沙地足迹先消退")
+	check(field.steps._tracks.size() == 1 and field.steps._tracks[0].transform == first, "沙地足迹先消退")
 	field.advance(2.0)
-	check(field._tracks.is_empty() and field.layers.Tracks.multimesh.visible_instance_count == 0, "雪地足迹完全回收")
+	check(field.steps._tracks.is_empty() and field.layers.Tracks.multimesh.visible_instance_count == 0, "雪地足迹完全回收")
 	runner.unit.moveType = &"foot"
 	runner.strolling = true
 	runner.position.z += 0.32
 	field.advance(0.3)
-	check(field._tracks.size() == 1 and field._clippings.is_empty(), "慢走留痕而不扬雪")
-	var turn: Transform3D = field._tracks[0].transform
-	check(turn.basis.y == Vector3.BACK and turn.origin.z + Field.SOLE_SIZE.y * 0.5 <= Field.Iso.GRID_STEP * 0.5 + 0.0001,
+	check(field.steps._tracks.size() == 1 and field.steps._clippings.is_empty(), "慢走留痕而不扬雪")
+	var turn: Transform3D = field.steps._tracks[0].transform
+	check(turn.basis.y == Vector3.BACK and turn.origin.z + Field.Steps.SOLE_SIZE.y * 0.5 <= Field.Iso.GRID_STEP * 0.5 + 0.0001,
 		"转向后鞋尖顺着行进方向且不越出地块")
-	field._leave_track("second", Vector2i.ZERO, snow, Vector3.RIGHT, &"snow")
-	check(field._tracks.back().transform.origin.z > 0, "不同角色各自交替落脚")
-	for i in Field.MAX_TRACKS:
-		field._leave_track("second", Vector2i.ZERO, snow, Vector3.RIGHT, &"snow")
+	field.steps._leave_track("second", Vector2i.ZERO, snow, Vector3.RIGHT, &"snow")
+	check(field.steps._tracks.back().transform.origin.z > 0, "不同角色各自交替落脚")
+	for i in Field.Steps.MAX_TRACKS:
+		field.steps._leave_track("second", Vector2i.ZERO, snow, Vector3.RIGHT, &"snow")
 	field.advance(0.01)
-	check(field._tracks.size() == Field.MAX_TRACKS and field.layers.Tracks.multimesh.visible_instance_count == Field.MAX_TRACKS,
+	check(field.steps._tracks.size() == Field.Steps.MAX_TRACKS and field.layers.Tracks.multimesh.visible_instance_count == Field.Steps.MAX_TRACKS,
 		"超出脚印预算时复用批次")
 	renderer.rebuild_all()
-	check(field._tracks.is_empty() and not field.layers.has("Tracks"), "重建清理脚印")
+	check(field.steps._tracks.is_empty() and not field.layers.has("Tracks"), "重建清理脚印")
 	runner.free()
 
 
@@ -103,38 +103,38 @@ func _check_puddle_steps(renderer: Node) -> void:
 	check(Field.PuddleMap.depth(dry, 1.0) == 0.0 and Field.PuddleMap.depth(wet, 1.0) == 1.0, "晴雨地表采样")
 	runner.position = dry
 	field.advance(0.05)
-	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "雨中干地不溅水")
+	check(terrain.active_water_ripple_count() == 0 and field.steps._clippings.is_empty(), "雨中干地不溅水")
 	runner.position = wet
 	field.advance(0.18)
 	check(terrain.active_water_ripple_count() == 1 and terrain._water_ripples[0].kind == &"puddle", "跑入积水出现一圈涟漪")
-	check(field._clippings.size() == 5 and field._clippings[0].kind == &"puddle", "水珠替代草屑")
+	check(field.steps._clippings.size() == 5 and field.steps._clippings[0].kind == &"puddle", "水珠替代草屑")
 	runner.position.x += 0.05
 	field.advance(0.01)
-	check(terrain.active_water_ripple_count() == 1 and field._clippings.size() == 5, "按步距触发，短距离不叠加")
+	check(terrain.active_water_ripple_count() == 1 and field.steps._clippings.size() == 5, "按步距触发，短距离不叠加")
 	field.advance(0.75)
 	terrain._advance_water_ripples(0.75)
-	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "短涟漪和水珠回收")
+	check(terrain.active_water_ripple_count() == 0 and field.steps._clippings.is_empty(), "短涟漪和水珠回收")
 	runner.strolling = true
 	runner.position = next
 	field.advance(0.65)
-	check(terrain.active_water_ripple_count() == 1 and field._clippings.is_empty(), "慢走只产生涟漪")
+	check(terrain.active_water_ripple_count() == 1 and field.steps._clippings.is_empty(), "慢走只产生涟漪")
 	terrain._advance_water_ripples(0.75)
 	runner.strolling = false
 	runner.unit.moveType = &"flying"
 	runner.position = wet
 	field.advance(0.18)
-	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "飞过积水不溅水")
+	check(terrain.active_water_ripple_count() == 0 and field.steps._clippings.is_empty(), "飞过积水不溅水")
 	runner.unit.moveType = &"foot"
 	runner.position = next + Vector3.UP * Field.Iso.LEVEL_HEIGHT
 	field.advance(0.18)
-	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "上层不触发下层积水")
+	check(terrain.active_water_ripple_count() == 0 and field.steps._clippings.is_empty(), "上层不触发下层积水")
 	field.set_weather("clear")
 	field.advance(6.0)
 	runner.position = next
 	field.advance(0.05)
 	runner.position.x -= 0.2
 	field.advance(0.05)
-	check(terrain.active_water_ripple_count() == 0 and field._clippings.is_empty(), "退水后不再触发")
+	check(terrain.active_water_ripple_count() == 0 and field.steps._clippings.is_empty(), "退水后不再触发")
 	runner.free()
 
 
@@ -177,13 +177,13 @@ func _check_storm(renderer: Node) -> void:
 	field.advance(0.05)
 	runner.position = step
 	field.advance(0.05)
-	check(field._tracks.size() == 1 and field._clippings[0].kind == &"snow", "积雪草地踩出脚印和雪粉")
+	check(field.steps._tracks.size() == 1 and field.steps._clippings[0].kind == &"snow", "积雪草地踩出脚印和雪粉")
 	runner.free()
 	field.set_weather("rain")
 	field.advance(1.0)
 	check(field.snow_cover == 0.75 and field.wetness == 0.0, "厚雪先融化再积水")
 	field.advance(3.0)
-	check(field.snow_cover == 0.0 and field.wetness > 0.0 and field._tracks.is_empty(), "雨中雪融足迹消退")
+	check(field.snow_cover == 0.0 and field.wetness > 0.0 and field.steps._tracks.is_empty(), "雨中雪融足迹消退")
 	field.set_weather("snow")
 	field.advance(15.0)
 	field.set_weather("clear")
@@ -728,14 +728,14 @@ func _run() -> void:
 	field.advance(0.5)
 	check(field.wind.is_zero_approx(), "静风")
 	for i in 10:
-		field._scatter(Vector3.ZERO, Vector3.RIGHT)
+		field.steps._scatter(Vector3.ZERO, Vector3.RIGHT)
 	field.advance(0.0)
 	var debris: MultiMesh = field.layers.Clippings.multimesh
-	check(debris.visible_instance_count == Field.MAX_CLIPPINGS, "多人同时经过时草屑不超过批次上限")
+	check(debris.visible_instance_count == Field.Steps.MAX_CLIPPINGS, "多人同时经过时草屑不超过批次上限")
 	field.advance(0.4)
 	check(debris.visible_instance_count == 8, "短抛物线先落地，保留各簇飞得最高的一片")
 	field.advance(0.1)
-	check(debris.visible_instance_count == 0 and field._clippings.is_empty(), "飞散结束后批次清空")
+	check(debris.visible_instance_count == 0 and field.steps._clippings.is_empty(), "飞散结束后批次清空")
 	var renderer := preload("res://scripts/iso/battlefield_renderer.gd").new()
 	var camera := preload("res://scripts/iso/isometric_camera_3d.gd").new()
 	root.add_child(camera)
@@ -857,7 +857,7 @@ func _run() -> void:
 	check(not renderer.atmosphere.layers.has("Weather") and renderer.atmosphere.layers.Rays.visible, "放晴")
 	var walker := Node3D.new()
 	root.add_child(walker)
-	var patch: Field.GrassPatch = renderer.atmosphere._ground_grass[Vector2i(1, 1)][0]
+	var patch: Field.Steps.GrassPatch = renderer.atmosphere.steps._ground_grass[Vector2i(1, 1)][0]
 	walker.position = patch.anchor - Vector3.RIGHT * 0.45
 	renderer.atmosphere.units = {"walker": walker}
 	renderer.atmosphere.advance(0.1)
@@ -865,15 +865,15 @@ func _run() -> void:
 	walker.position = patch.anchor + Vector3.RIGHT * 0.45
 	renderer.atmosphere.advance(0.1)
 	check(patch.response().z > 0.99, "快速经过也拨开路径中间的草")
-	check(renderer.atmosphere._clippings.size() == 3, "地表草跑动只触发一簇草屑")
-	check(renderer.atmosphere._clippings[1].velocity.x < 0.0, "向后扬起草屑")
+	check(renderer.atmosphere.steps._clippings.size() == 3, "地表草跑动只触发一簇草屑")
+	check(renderer.atmosphere.steps._clippings[1].velocity.x < 0.0, "向后扬起草屑")
 	walker.position = Vector3(1,0,2)
 	renderer.atmosphere.advance(0.1)
 	check(patch.response().z > 0.0 and patch.response().z < 1.0, "身后草丛逐渐复位")
 	renderer.atmosphere.advance(0.17)
 	check(patch.response().z < 0.0, "离开后草叶反向回弹")
 	renderer.atmosphere.advance(0.14)
-	check(patch.response().is_zero_approx() and renderer.atmosphere._pressed.is_empty(), "回弹后归零")
+	check(patch.response().is_zero_approx() and renderer.atmosphere.steps._pressed.is_empty(), "回弹后归零")
 	renderer.atmosphere.impact({"target_id":"walker", "damage":5, "hit":false})
 	check(renderer.atmosphere.pulse.is_zero_approx(), "闪避不影响风场")
 	renderer.atmosphere.impact({"target_id":"walker", "damage":5})

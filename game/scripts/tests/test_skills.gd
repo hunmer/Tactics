@@ -253,12 +253,6 @@ func _test_item_buff_potion() -> void:
 	_ok(not u[&"buffs"].is_empty(), "力量药水挂了 buff 条目")
 
 
-func _test_placed_unit_conversion() -> void:
-	# 已删除：PlacedUnit → UnitData 转换测试依赖 LevelToChapter（合成地图适配层）
-	# 战斗按 chapter.playerUnits / enemyUnits 使用单位字典。
-	pass
-
-
 func _test_ai_uses_skill() -> void:
 	# 敌方有强力技能 + 足够 MP 时，AI 应考虑使用（阶段6 改造后才真正用技能）
 	var enemy := _mk_unit("enemy_mage", &"enemy", &"mage", Vector2i(0, 0))

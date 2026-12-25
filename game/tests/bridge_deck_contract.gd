@@ -68,7 +68,7 @@ func _run() -> void:
 	_expect(renderer.unit_level(0, 0) == 1.0, "岸边保持原高度")
 	var overlay := RangeOverlay.new()
 	root.add_child(overlay)
-	overlay.setup_world(renderer, grid, [], Callable(), Callable(), renderer.unit_level)
+	overlay.setup_world(renderer, grid, [], Callable(), renderer.unit_level)
 	overlay.highlight_range({"2,0": 1}, {}, {})
 	var vertices: PackedVector3Array = overlay._range_mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	_expect(vertices.size() == 30, "单格范围包含填充和四条边线")

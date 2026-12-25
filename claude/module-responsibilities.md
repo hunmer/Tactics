@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 选择项目、恢复战役 | `scenes/campaign_main.gd`、`scenes/game_entry.gd`、`scenes/studio_projects.gd` | 项目选择与加载冒险档分开 |
 | 战役、装备、进度 | `campaign/campaign_session.gd`、`campaign_profile_codec.gd`、`campaign_profile_store.gd` | 会话组织操作，编解码检查结构，存储层负责写入与恢复 |
+| 商店与武器交易 | `campaign/shop_catalog.gd`、`campaign/campaign_trade.gd` | 货架校验和交易计算分开，落盘与通知由会话统一处理，见[冒险存档](../docs/campaign_loop.md) |
 | 章节与世界地图 | `campaign/campaign_route.gd`、`campaign_world_map.gd`、`scenes/world_map*.gd` | 流程决定进度，地图表达坐标与可达关卡 |
 | 漫步、支线、关系 | `scenes/campaign_town.gd`、`scenes/town_*.gd`、`campaign/town_sidequests.gd`、`campaign/support_graph.gd` | NPC 交互由场景发起，持久变更交会话 |
 | 地图与建筑 | `core/battlefield_loader.gd`、`block_layout.gd`、`building_layout.gd`、`scene_portals.gd` | 格位校验独立于建筑贴图和镜头 |

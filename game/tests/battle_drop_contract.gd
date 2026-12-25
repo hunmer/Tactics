@@ -51,6 +51,9 @@ func _run() -> void:
 	_test_death_categories()
 	_test_runner_inline_drop()
 	_test_campaign_win_drops()
+	for session in _sessions:
+		session.free()
+	_sessions.clear()
 	if failures.is_empty():
 		print("BATTLE_DROP_CONTRACT_OK")
 		quit(0)
@@ -463,8 +466,7 @@ func _mk_session() -> SessionScript:
 
 
 func _test_campaign_win_drops() -> void:
-	_begin("campaign_win")
-	var session := _mk_session()
+	var session := _begin("campaign_win")
 	var created := session.create_profile("drop_tester")
 	if not bool(created.get("ok", false)):
 		failures.append("建档失败：%s" % str(created.get("error", "")))
@@ -544,8 +546,7 @@ func _test_campaign_win_drops() -> void:
 	_expect(receipt.has("items") and receipt.has("items_awarded"), "receipt 保留 items/items_awarded")
 	# 掉落入库且满 uses 落盘（inventory 为 [{id,uses}] 实例数组）
 	var inv_mem: Array = session.get_profile().get("inventory", [])
-	var reload := SessionScript.new()
-	reload.base_dir = _cur_dir
+	var reload := _mk_session()
 	var pid := String(session.get_profile().get("id", ""))
 	var loaded := reload.load_profile(pid)
 	if not bool(loaded.get("ok", false)):

@@ -18,10 +18,9 @@ const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 var board: IsoBoard                     # B2 模式：IsoBoard 实例（保留兼容）
 var grid: GridSystem
 var block_titles: Array = []
-# B1 就地模式注入：marker 挂载点 + 坐标/sort 转换函数（B2 时为 null，走 board 路径）
+# B1 就地模式注入：marker 挂载点 + 坐标转换函数（B2 时为 null，走 board 路径）
 var _parent: Node2D = null              # marker 挂哪（B1=main.gd；B2=注入 renderer 坐标时=board）
 var _coord_fn := Callable()            # (x, y) -> Vector2 屏幕坐标（B1=main._grid_to_screen；B2=空→IsoCoords.to_screen）
-var _sort_fn := Callable()             # (x, y) -> float sort_y（B1=main._column_sort_y；B2=空→固定 0）
 var _level_fn := Callable()            # (x, y) -> float，站立面高度，保留桥面的半层偏移
 var _grid_origin := Vector2i.ZERO      # 内联战场的局部格转世界格
 
@@ -50,7 +49,6 @@ var _area_markers: Array[Node2D] = []
 # 夹击/背击提示标记：选择攻击目标时自动出现（背击=目标格橙金、追击=对侧友军格青色）。
 const _ENGAGE_COLOR_BACKSTAB: Color = Color(1.0, 0.60, 0.12, 0.95)
 const _ENGAGE_COLOR_PINCER: Color = Color(0.30, 0.92, 1.0, 0.95)
-const _ENGAGE_OUTLINE: Color = Color(0.08, 0.04, 0.02, 0.92)
 var _engage_markers: Array[Node2D] = []
 const _CURSOR_COLOR := Color(1.0, 0.82, 0.2)
 
@@ -92,17 +90,15 @@ func setup(p_board: IsoBoard, p_grid: GridSystem, p_block_titles: Array) -> void
 	block_titles = p_block_titles
 
 
-## B1 就地模式入口：注入 marker 挂载点 + 坐标/sort 转换函数。
+## B1 就地模式入口：注入 marker 挂载点 + 坐标转换函数。
 ## p_parent：marker 挂哪（通常传 main.gd 自身，参与其 y_sort）
 ## p_coord_fn：(x: int, y: int) -> Vector2，cell 局部坐标 → 屏幕坐标
-## p_sort_fn：(x: int, y: int) -> float，cell 局部坐标 → sort_y（参与父节点 y_sort）
 func setup_world(p_parent: Node2D, p_grid: GridSystem, p_block_titles: Array,
-		p_coord_fn: Callable, p_sort_fn: Callable, p_level_fn := Callable(), p_grid_origin := Vector2i.ZERO) -> void:
+		p_coord_fn: Callable, p_level_fn := Callable(), p_grid_origin := Vector2i.ZERO) -> void:
 	_parent = p_parent
 	grid = p_grid
 	block_titles = p_block_titles
 	_coord_fn = p_coord_fn
-	_sort_fn = p_sort_fn
 	_level_fn = p_level_fn
 	_grid_origin = p_grid_origin
 
@@ -125,13 +121,6 @@ func _cell_to_screen(x: int, y: int, level := -1.0) -> Vector2:
 	if _coord_fn.is_valid():
 		return _coord_fn.call(x, y, level)
 	return board.cell_to_screen(x, y, _cell_level(x, y) if level < 0.0 else level)
-
-
-## 统一入口：cell (x,y) → sort_y。B1 走 _sort_fn，B2 返回 0（B2 不用 y_sort）
-func _cell_to_sort_y(x: int, y: int) -> float:
-	if _sort_fn.is_valid():
-		return _sort_fn.call(x, y)
-	return 0.0
 
 
 func _cell_level(x: int, y: int) -> float:
@@ -464,7 +453,6 @@ func update_cursor_particles(x: int, y: int, can_show: bool) -> void:
 		_cursor_marker.visible = false
 		return
 	_cursor_marker.visible = true
-	# 定位：B1 走双轨（position=sort_y, offset 补偿），B2 直接设 global_position
 	_cursor_cell = Vector2i(x, y)
 	var c := _cell_to_screen(x, y)
 	if _cursor_frame != null and is_instance_valid(_cursor_frame):

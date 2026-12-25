@@ -463,3 +463,14 @@ static func _take_inventory_instance(inventory: Array, iid: StringName) -> Dicti
 			inventory.remove_at(i)
 			return {"id": iid, "uses": int(inst.get("uses", 0))}
 	return {}
+
+
+## 在 state 副本里按稳定 id 找档内单位（找不到返回空字典；不修改 state）。
+static func find_unit(state: Dictionary, roster_id: String) -> Dictionary:
+	var roster: Variant = state.get("roster", [])
+	if roster is not Array:
+		return {}
+	for u: Variant in roster:
+		if u is Dictionary and String((u as Dictionary).get("id", "")) == String(roster_id):
+			return u
+	return {}

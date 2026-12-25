@@ -115,9 +115,9 @@ func _run() -> void:
 	check(rigs.count(Rig.SNOW_PINE) == 5 and rigs.count(Rig.PINE) == 3, "覆雪松与普通松树分组")
 	check(field.layers.MapleLeaves.multimesh.instance_count == 3, "秋枫三片错相落叶")
 	check(field.layers.Leaves.multimesh.instance_count == 20, "普通落叶排除秋枫和覆雪松")
-	check(field._prop_grass.size() == 10, "仅草束、圆草丛和覆雪草参与拨草")
-	var grass: Field.GrassPatch = field._prop_grass.values()[0]
-	var distant: Field.GrassPatch = field._prop_grass.values().back()
+	check(field.steps._prop_grass.size() == 10, "仅草束、圆草丛和覆雪草参与拨草")
+	var grass: Field.Steps.GrassPatch = field.steps._prop_grass.values()[0]
+	var distant: Field.Steps.GrassPatch = field.steps._prop_grass.values().back()
 	var walker := UnitSprite3D.new()
 	root.add_child(walker)
 	field.units = {"walker": walker}
@@ -141,12 +141,12 @@ func _run() -> void:
 	check(not field.layers.has("Clippings"), "低速移动不扬起草屑")
 	walker.position.z += 0.8
 	field.advance(0.05)
-	check(field._clippings.size() == 3, "官方草丛跑动触发三片草屑")
+	check(field.steps._clippings.size() == 3, "官方草丛跑动触发三片草屑")
 	check(grass.mesh.use_custom_data and grass.response().x < 0.0, "官方草丛向远离脚步方向倾斜")
 	check(distant.response().is_zero_approx(), "同类远处草丛保持自然风动")
 	walker.position.z -= 0.16
 	field.advance(0.04)
-	check(field._clippings.size() == 3, "短距离连续接触不重复扬起草屑")
+	check(field.steps._clippings.size() == 3, "短距离连续接触不重复扬起草屑")
 	walker.free()
 	field.advance(0.45)
 	check(grass.response().is_zero_approx(), "角色移除仍能回弹")
@@ -158,10 +158,10 @@ func _run() -> void:
 	jumper.position = distant.anchor
 	field.advance(0.05)
 	check(grass.response().is_zero_approx() and distant.response().z == 1.0, "瞬移仅压落点草丛")
-	check(field._clippings.is_empty(), "瞬移不扬起草屑")
+	check(field.steps._clippings.is_empty(), "瞬移不扬起草屑")
 	renderer.rebuild_all()
 	check(not field.layers.has("Clippings"), "重建回收草屑批次")
-	check(field._prop_grass.size() == 10 and field._pressed.is_empty(), "重建清除旧实例并恢复草丛注册")
+	check(field.steps._prop_grass.size() == 10 and field.steps._pressed.is_empty(), "重建清除旧实例并恢复草丛注册")
 	jumper.free()
 	field.set_night(1.0)
 	var material: ShaderMaterial = field.layers.MapleLeaves.material_override

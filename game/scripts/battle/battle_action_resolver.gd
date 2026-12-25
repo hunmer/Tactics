@@ -331,7 +331,7 @@ static func _merge_pending_entry(loot: Array, item_id: StringName, count: int) -
 	loot.append({ "id": item_id, "count": count })
 
 
-## 经验/升级结算（battle.gd._gain_exp 逐行等价，去掉演出）。
+## 经验与升级结算，供场景与无界面模拟共用。
 ## 返回 { amount, gained, levels: [{ level:int, gains: { statKey: {from,to} } }] }。
 static func gain_exp(u: Dictionary, amount: int) -> Dictionary:
 	if amount <= 0 or bool(u.get(&"isDead", false)) or u.get(&"reinforcement", false):

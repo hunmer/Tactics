@@ -2,7 +2,7 @@
   "project": "Tactics",
   "description": "按功能查找游戏、工作台、内容 SDK 和工具源码。测试列在对应功能下，共享文件连接相关功能。",
   "generated": "2026-12-25",
-  "head_commit": "994ea2ad",
+  "head_commit": "9c9f3e05",
   "legend": {
     "types": {
       "gd": "GDScript 源码",
@@ -256,7 +256,7 @@
             {
               "path": "game/scripts/tests/test_skills.gd",
               "type": "gd",
-              "lines": 276,
+              "lines": 270,
               "role": "技能/物品/MP/冷却系统自测（headless）"
             },
             {
@@ -597,7 +597,7 @@
             {
               "path": "game/scripts/scenes/battle.gd",
               "type": "gd",
-              "lines": 3043,
+              "lines": 2803,
               "role": "核心战场（场景编排器）"
             },
             {
@@ -685,7 +685,7 @@
             {
               "path": "game/scripts/iso/iso_board.gd",
               "type": "gd",
-              "lines": 91,
+              "lines": 84,
               "role": "正交等距棋盘相机与屏幕拾取"
             },
             {
@@ -745,8 +745,8 @@
             {
               "path": "game/scripts/iso/isometric_column_terrain_draw.gd",
               "type": "gd",
-              "lines": 373,
-              "role": "战场渲染与拾取 · isometric column terrain draw"
+              "lines": 186,
+              "role": "为地块柱构建和回放按朝向缓存的绘制计划。"
             },
             {
               "path": "game/scripts/iso/isometric_column_texture_batch.gd",
@@ -763,8 +763,8 @@
             {
               "path": "game/scripts/isometric_column_batch.gd",
               "type": "gd",
-              "lines": 742,
-              "role": "战场渲染与拾取 · isometric column batch"
+              "lines": 280,
+              "role": "装配等距地块柱，维护投影缓存、岸线和涟漪。"
             },
             {
               "path": "game/scripts/isometric_view.gd",
@@ -799,8 +799,8 @@
             {
               "path": "game/scripts/iso/battle_environment.gd",
               "type": "gd",
-              "lines": 1693,
-              "role": "一个战场一个风场，避免编辑器和独立演出视口互相修改参数。"
+              "lines": 1325,
+              "role": "管理战场风场、天气和分块，驱动地表脚步效果。"
             },
             {
               "path": "game/scenes/BattleStage.tscn",
@@ -982,14 +982,14 @@
             {
               "path": "game/tests/battle_environment_contract.gd",
               "type": "gd",
-              "note": "新增契约/测试"
+              "note": "环境分块、天气与地表效果"
             }
           ]
         },
         {
           "id": "battle.ui",
           "name": "战斗界面与教学",
-          "desc": "HUD、设置、情报、行动菜单、预测、教学卡和结算视图。",
+          "desc": "HUD、设置、情报、行动菜单、路径与危险格预览、教学卡和结算视图。",
           "files": [
             {
               "path": "game/scripts/battle/battle_ui.gd",
@@ -1000,8 +1000,14 @@
             {
               "path": "game/scripts/battle/range_overlay.gd",
               "type": "gd",
-              "lines": 744,
-              "role": "战场范围/光标可视化层（从 phaserjs 的 Node3D 版重写为 Node2D）"
+              "lines": 732,
+              "role": "将移动、攻击和危险格范围以及路径标记投影到战场。"
+            },
+            {
+              "path": "game/scripts/battle/battle_range_preview.gd",
+              "type": "gd",
+              "lines": 256,
+              "role": "战斗范围预览。共用场景的棋盘、标记层和精灵表，维护路径、目标与危险格缓存。"
             },
             {
               "path": "game/scripts/battle/battle_settings_tab.gd",
@@ -1198,6 +1204,16 @@
               "path": "game/tests/battle_unit_menu_contract.gd",
               "type": "gd",
               "note": "新增契约/测试"
+            },
+            {
+              "path": "game/tests/battle_movement_contract.gd",
+              "type": "gd",
+              "note": "移动路径、攻击目标、技能范围与危险格切换"
+            },
+            {
+              "path": "game/tests/pincer_marks_contract.gd",
+              "type": "gd",
+              "note": "背击与夹击标记的生成与清理"
             }
           ]
         },
@@ -1757,6 +1773,12 @@
               "role": "战场天空、云层与飞鸟表现"
             },
             {
+              "path": "game/scripts/iso/battle_steps.gd",
+              "type": "gd",
+              "lines": 426,
+              "role": "战场脚步效果。管理压草回弹、脚印、扬尘与水波触发，按地形区块回收实例。"
+            },
+            {
               "path": "game/scripts/iso/battle_weather_audio.gd",
               "type": "gd",
               "lines": 58,
@@ -1857,6 +1879,11 @@
               "path": "game/tests/official_tree_wind_contract.gd",
               "type": "gd",
               "note": "官方树风动 TreeRig"
+            },
+            {
+              "path": "game/tests/battle_environment_contract.gd",
+              "type": "gd",
+              "note": "脚印、扬尘、压草、雨雪与水波"
             }
           ]
         }
@@ -6231,6 +6258,12 @@
               "role": "契约测试的内置战役夹具"
             },
             {
+              "path": "game/tests/fixtures/sfx_cleanup.gd",
+              "type": "gd",
+              "lines": 24,
+              "role": "契约退出时停止全局音效，等待混音线程释放播放实例。"
+            },
+            {
               "path": "game/tests/live_visual_capture.gd",
               "type": "gd",
               "lines": 42,
@@ -6501,13 +6534,19 @@
         {
           "id": "campaign.session",
           "name": "冒险档案与会话",
-          "desc": "档案存取、出征快照、商店、装备及幂等结算。",
+          "desc": "档案存取、出征快照、装备及幂等结算。商店在副本上处理交易，会话保存成功后提交。",
           "files": [
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "lines": 2157,
+              "lines": 1957,
               "role": "冒险模式会话服务（autoload CampaignSession）"
+            },
+            {
+              "path": "game/scripts/campaign/campaign_trade.gd",
+              "type": "gd",
+              "lines": 228,
+              "role": "战役商店按当前存档校验报价，在副本中准备交易。保存与通知由 CampaignSession 负责。"
             },
             {
               "path": "game/scripts/campaign/campaign_profile_store.gd",
@@ -6524,7 +6563,7 @@
             {
               "path": "game/scripts/campaign/campaign_roster.gd",
               "type": "gd",
-              "lines": 465,
+              "lines": 476,
               "role": "冒险队伍纯逻辑（初始构建 / 出征部署 / 胜利导入）"
             },
             {
@@ -6978,7 +7017,7 @@
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
               "role": "冒险模式会话服务（autoload CampaignSession）",
-              "lines": 2157
+              "lines": 1957
             }
           ],
           "tests": [
@@ -7052,7 +7091,7 @@
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
               "role": "冒险模式会话服务（autoload CampaignSession）",
-              "lines": 2157
+              "lines": 1957
             }
           ],
           "tests": [
@@ -7774,7 +7813,7 @@
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
               "role": "冒险模式会话服务（autoload CampaignSession）",
-              "lines": 2157
+              "lines": 1957
             }
           ],
           "tests": [

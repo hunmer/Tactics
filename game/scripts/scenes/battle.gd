@@ -1,16 +1,17 @@
 ## scenes/battle.gd — 核心战场（场景编排器）
 ##
 ## 完整回合制循环：选单位→蓝格移动/红格攻击→移动→菜单(攻击/技能/物品/等待)→战斗演出→敌方AI回合→胜负。
-## 2D 等距（Tactics 融合版）：IsoBoard(Node2D) + UnitSprite3D(Node2D)；UI 用 CanvasLayer。
+## 等距战场：IsoBoard(Node2D) + UnitSprite3D(Node3D)；UI 用 CanvasLayer。
 ##
 ## 本文件只保留场景编排核心：生命周期/状态机/输入/选择/移动/战斗演出调度/胜负。
-## 已按职责拆出的助手模块（scripts/battle/，均通过 setup()+Callable 注入，不持有本场景引用）：
+## 主要协作模块（scripts/battle/）：
+##   - RangePreview (RefCounted)  路径、攻击目标、危险格和技能范围预览
 ##   - RangeOverlay (Node2D)      地形回退铺底 + 移动/攻击范围菱形描边 + 光标金色呼吸框
 ##   - TurnDirector (Node)        敌方 AI 回合 + 玩家方托管编排 + 偏好数据
 ##   - BattleUI    (CanvasLayer)  屏幕空间 UI 装配层（信号/注入面/共用容器/预览面板/演出包装；
 ##     HUD/单位菜单/单位详情/结果横幅再拆为 battle_ui_{hud,unit_menu,unit_detail,banner}.gd 子模块）
 ##   - BattleActionPresentation (Node) 地图与舞台行动演出、死亡收尾和奖励展示
-##   - BattleFx    (Node)         通用飘字
+##   - BattleFx    (Node)         通用飘字，伤害数字由 ActionAnim 的 HitFeedback 显示
 ##   - BattleSfx   (Node)         出手/受击/结算演出音效（含程序化回退波形）
 ##   - BattleResultStage (Node)   结算演出视觉（欢呼/倒地/死亡淡出 + 姿态捕获恢复）
 ##   - BattlePrefPanel (Node)     托管偏好面板（优先目标 + 策略）
@@ -48,7 +49,7 @@ const ImmersiveCameraScript = preload("res://scripts/battle/immersive_camera.gd"
 const BattleActionResolver = preload("res://scripts/battle/battle_action_resolver.gd")
 const BattleThreatDataScript = preload("res://scripts/battle/battle_threat_data.gd")
 const FacingRules = preload("res://scripts/systems/facing_rules.gd")
-const PincerRules = preload("res://scripts/systems/pincer_rules.gd")
+const RangePreview := preload("res://scripts/battle/battle_range_preview.gd")
 const BattleFxScript = preload("res://scripts/battle/battle_fx.gd")
 const BattleSfxScript = preload("res://scripts/battle/battle_sfx.gd")
 const BattleResultStageScript = preload("res://scripts/battle/battle_result_stage.gd")
@@ -161,17 +162,12 @@ var selected_unit: Dictionary = {}
 var _handoff := HandoffFlow.new()
 var current_move_range: Dictionary = {}   # { "x,y" -> cost }
 var current_attack_tiles: Dictionary = {} # { "x,y" -> true }
-## 当前移动落点预览可攻击的敌方单位 ID。
-var _attack_preview_ids: Dictionary = {}
+var _range_preview: RangePreview
 var cursor_pos: Vector2i = Vector2i.ZERO
 var cursor_visible := false
 # 可撤销移动：移动完成后弹出菜单期间记录「移动前位置」，按 ESC 取消移动时把单位送回。
 # { unit: Dictionary, from: Vector2i } —— 菜单确认（攻击/等待）后清空。
 var _pending_move_undo: Dictionary = {}
-## 固定范围按单位 ID 保存；签名变化时才重新计算危险格。
-var _pinned_enemy_ids: Dictionary = {}
-var _show_all_enemy_danger: bool = false
-var _danger_signature: String = ""
 var _hovered_enemy: Dictionary = {}
 
 # 托管（autoplay）编排器：敌方回合 + 玩家方托管 + 偏好数据。
@@ -1019,9 +1015,9 @@ func _setup_b2_render() -> void:
 	range_overlay.setup_world(
 		board, grid, block_titles,
 		Callable(self, "_b2_cell_to_screen"),
-		Callable(renderer, "sort_for"),
 		Callable(renderer, "unit_level")
 	)
+	_range_preview = RangePreview.new(grid, range_overlay, _unit_sprites)
 	if renderer.stream == null:
 		board.center_on_map(chapter.width, chapter.height)
 	else:
@@ -1144,8 +1140,8 @@ func _inject_battle_ui_callables() -> void:
 	battle_ui.on_cancel_move = _cancel_move
 	battle_ui.on_toggle_mount = _toggle_mount
 	battle_ui.on_area_preview = _show_area_preview
-	battle_ui.on_show_support_range = _show_support_range
-	battle_ui.on_clear_support_range = _clear_support_range
+	battle_ui.on_show_support_range = _range_preview.show_support_range
+	battle_ui.on_clear_support_range = _range_preview.clear_support_range
 	battle_ui.on_select_unit = _select_unit
 	battle_ui.on_set_mode = _set_mode_from_director
 	# 行动记录（【记录】Tab）：记一条 / 点条目回退
@@ -2023,65 +2019,10 @@ func _refresh_pointer_hover(mouse: Vector2) -> void:
 	_update_engagement_marks(engage_defender)
 
 
-# ============================================================
-# 夹击/背击目标标记（选择攻击目标时自动出现）
-# ============================================================
-## engage 标记缓存 key：hover/目标变化时才重查（_process 每帧调用，避免重复判定）。
-var _engage_marks_key := ""
-
-
-## 统一更新入口（_process 每帧调）：defender 为空或场景不符时清理。
-## 判定复用共享权威逻辑（PincerRules/FacingRules，与 CombatSystem.preview 同源），
-## 表现层不复写结算口径。
 func _update_engagement_marks(defender: Dictionary) -> void:
-	if range_overlay == null:
-		return
-	if defender.is_empty() or selected_unit.is_empty() \
-			or mode not in [Mode.UNIT_SELECTED, Mode.MENU]:
-		if not _engage_marks_key.is_empty():
-			_engage_marks_key = ""
-			range_overlay.clear_engagement_marks()
-		return
-	var key := "%s>%s|%d" % [String(selected_unit.get(&"id", &"")),
-		String(defender.get(&"id", &"")), current_attack_tiles.size()]
-	if key == _engage_marks_key:
-		return
-	_engage_marks_key = key
-	range_overlay.show_engagement_marks(_build_engagement_marks(selected_unit, defender, turn.units))
-
-
-## 组装背击/追击标记数据：背击=目标格（FacingRules.is_backstab，与预览面板
-## atkBackstab 同式，不分武器类型）；追击=对侧友军格（物理武器才提示——
-## PincerRules.pincer_partner + is_physical_weapon，与 preview/结算同口径）。
-## allies 池由调用方传全量单位（turn.units / grid.units.values()），
-## PincerRules 内部按阵营/存活/位置过滤。静态纯函数：契约测试直调。
-static func _build_engagement_marks(attacker: Dictionary, defender: Dictionary, allies: Array) -> Array:
-	var marks: Array = []
-	if FacingRules.is_backstab(attacker.position, defender):
-		marks.append({
-			cell = defender.position,
-			kind = &"backstab",
-			aim = _attack_line_dir(attacker.position, defender.position),
-		})
-	if PincerRules.is_physical_weapon(attacker):
-		var partner: Dictionary = PincerRules.pincer_partner(attacker, defender, allies)
-		if not partner.is_empty():
-			marks.append({
-				cell = partner.position,
-				kind = &"pincer",
-				aim = _attack_line_dir(partner.position, defender.position),
-			})
-	return marks
-
-
-## 正交攻击线方向（斜向或同格返回 ZERO → 无向标记）。
-static func _attack_line_dir(from: Vector2i, to: Vector2i) -> Vector2i:
-	var dir := to - from
-	if (dir.x != 0 and dir.y != 0) or dir == Vector2i.ZERO:
-		return Vector2i.ZERO
-	if dir.x != 0:
-		return Vector2i(signi(dir.x), 0)
-	return Vector2i(0, signi(dir.y))
+	if _range_preview != null:
+		var attacker := selected_unit if mode in [Mode.UNIT_SELECTED, Mode.MENU] else {}
+		_range_preview.update_engagement_marks(attacker, defender, turn.units, current_attack_tiles.size())
 
 
 func _handle_mouse_motion_input(mm: InputEventMouseMotion) -> void:
@@ -2282,7 +2223,7 @@ func _on_tile_click(x: int, y: int) -> void:
 				battle_ui.open_skill_picker(selected_unit)
 			else:
 				# 红格包含移动后射程，必须先走到合法站位，不能隔空结算。
-				var stand: Vector2i = _find_attack_stand(u.position)
+				var stand: Vector2i = _range_preview.find_attack_stand(u.position, selected_unit, current_move_range)
 				if stand.x >= 0:
 					_perform_move(selected_unit, stand)
 		elif not u.is_empty() and u.faction == &"player" and not u.hasActed:
@@ -2299,7 +2240,7 @@ func _on_tile_click(x: int, y: int) -> void:
 # ============================================================
 func _select_unit(u: Dictionary) -> void:
 	_handoff.cancel()
-	_clear_attack_preview_targets()
+	_range_preview.clear_attack_preview_targets()
 	var selection_changed: bool = selected_unit.get(&"id") != u.id
 	selected_unit = u
 	mode = Mode.UNIT_SELECTED
@@ -2317,117 +2258,27 @@ func _clear_range_highlight() -> void:
 	range_overlay.clear_range_highlight()
 	current_move_range.clear()
 	current_attack_tiles.clear()
-	_clear_attack_preview_targets()
-
-
-func _clear_attack_preview_targets() -> void:
-	for unit_id: Variant in _attack_preview_ids.keys():
-		var sprite := _unit_sprites.get(unit_id) as UnitSprite3D
-		if is_instance_valid(sprite):
-			sprite.set_attack_preview(false)
-	_attack_preview_ids.clear()
+	_range_preview.clear_attack_preview_targets()
 
 
 func _update_attack_preview_targets(target: Vector2i) -> void:
-	var preview_targets: Dictionary = {}
 	if selected_unit.is_empty() or mode not in [Mode.UNIT_SELECTED, Mode.MENU]:
-		_clear_attack_preview_targets()
+		_range_preview.clear_attack_preview_targets()
 		return
 	if mode == Mode.UNIT_SELECTED and not current_move_range.has("%d,%d" % [target.x, target.y]):
-		_clear_attack_preview_targets()
+		_range_preview.clear_attack_preview_targets()
 		return
-	var reach: Array = ProfessionData.unit_attack_range(selected_unit)
-	for enemy: Dictionary in _living_enemies():
-		var distance: int = GridSystem.distance(target, enemy[&"position"])
-		if distance < int(reach[0]) or distance > int(reach[1]):
-			continue
-		var unit_id: Variant = enemy.get(&"id", &"")
-		preview_targets[unit_id] = true
-	for unit_id: Variant in _attack_preview_ids.keys():
-		if preview_targets.has(unit_id):
-			continue
-		var old_sprite := _unit_sprites.get(unit_id) as UnitSprite3D
-		if is_instance_valid(old_sprite):
-			old_sprite.set_attack_preview(false)
-	for unit_id: Variant in preview_targets.keys():
-		var sprite := _unit_sprites.get(unit_id) as UnitSprite3D
-		if is_instance_valid(sprite):
-			sprite.set_attack_preview(true)
-	_attack_preview_ids = preview_targets
+	_range_preview.update_attack_preview_targets(selected_unit, target)
 
 
-## hover 路径指示：选中单位时，按 hover 格类型画路径——
-## - hover 移动范围内的空格 → 蓝色路径（移动路径，单位走过去）
-## - hover 攻击范围内的敌方单位 → 红色路径（攻击路径）：找一个「相邻于敌人、在移动范围内、空」
-##   的攻击站位，画从单位→站位的红色路径（单位走到站位就能打到目标）。
-##   要求该站位在移动范围内（单位可达）——否则不显示（单位打不到该目标）。
-## 否则清路径。
 func _update_hover_path(hover_cell: Vector2i) -> void:
 	# 节流：至少 50ms 才重算一次路径（find_path + 重建箭头较重，防鼠标快速移动卡顿）
 	var now_msec := Time.get_ticks_msec()
 	if now_msec - _last_path_update_msec < 50:
 		return
 	_last_path_update_msec = now_msec
-	if selected_unit.is_empty() or mode != Mode.UNIT_SELECTED:
-		range_overlay.clear_path()
-		range_overlay.clear_threat_arrows()
-		_clear_attack_preview_targets()
-		return
-	var key := "%d,%d" % [hover_cell.x, hover_cell.y]
-	if current_move_range.has(key):
-		_update_attack_preview_targets(hover_cell)
-	else:
-		_clear_attack_preview_targets()
-	var hover_unit := grid.unit_at(hover_cell.x, hover_cell.y)
-	if not hover_unit.is_empty() and hover_unit.faction != &"player":
-		_clear_attack_preview_targets()
-		var stand := _find_attack_stand(hover_cell)
-		if stand.x >= 0:
-			var atk_path := grid.find_path(selected_unit.position, stand, selected_unit.moveType, selected_unit.stats.mov)
-			if not atk_path.is_empty() and atk_path.size() >= 2:
-				range_overlay.show_path(atk_path, Color(1.0, 0.25, 0.25))
-				range_overlay.clear_threat_arrows()
-				return
-		range_overlay.clear_path()
-		range_overlay.clear_threat_arrows()
-		return
-	# 移动路径：hover 移动范围内的空格 → 蓝色路径 + 所有威胁该落点的敌人抛物线。
-	if current_move_range.has(key):
-		_update_threat_arrows(hover_cell)
-		var path := grid.find_path(selected_unit.position, hover_cell, selected_unit.moveType, selected_unit.stats.mov)
-		if not path.is_empty() and path.size() >= 2:
-			range_overlay.show_path(path, Color(0.25, 0.55, 1.0))   # 蓝
-		else:
-			# 当前站位也可能被敌方下回合攻击；无移动路径不能清掉威胁线。
-			range_overlay.clear_path()
-		return
-	range_overlay.clear_path()
-	range_overlay.clear_threat_arrows()
-
-
-## —— 敌方危险预览与技能辅助范围（数据源 battle_threat_data.gd；钉住/全局两层） ——
-
-
-## 按敌方下回合移动后的完整射程预警，每个能攻击落点的存活敌人各产生一条线。
-func _update_threat_arrows(target: Vector2i) -> void:
-	if selected_unit.is_empty():
-		range_overlay.clear_threat_arrows()
-		return
-	var sources: Array = BattleThreatDataScript.threats_to(
-		grid, _living_enemies(), selected_unit, target,
-		BattleThreatDataScript.DEFAULT_CRIT_THRESHOLD, true)
-	range_overlay.show_threat_arrows(sources, target)
-
-
-
-
-func _living_enemies() -> Array:
-	var enemies: Array = []
-	for unit_value: Variant in grid.units.values():
-		var unit: Dictionary = unit_value
-		if not bool(unit.get(&"isDead", false)) and unit.get(&"faction", &"") != &"player":
-			enemies.append(unit)
-	return enemies
+	var unit := selected_unit if mode == Mode.UNIT_SELECTED else {}
+	_range_preview.update_hover_path(hover_cell, unit, current_move_range)
 
 
 func _show_area_preview(unit: Dictionary, skill_id: StringName, center: Vector2i, valid: bool) -> void:
@@ -2439,92 +2290,24 @@ func _show_area_preview(unit: Dictionary, skill_id: StringName, center: Vector2i
 	cursor_pos = center
 	cursor_visible = true
 	range_overlay.update_cursor_particles(center.x, center.y, true)
-	var skill := SkillData.get_skill(skill_id)
-	var centers := BattleThreatDataScript.tiles_in_range(grid, unit.position, skill.range)
-	var coverage := BattleThreatDataScript.area_tiles(grid, unit.position, center, skill) if valid else {}
-	range_overlay.show_area_tiles(centers, coverage)
-
-
-func _show_support_range(unit: Dictionary, skill_id: StringName) -> void:
-	var skill: Dictionary = SkillData.get_skill(skill_id)
-	if skill.get(&"targetType", &"") not in [&"self", &"ally", &"aoe_ally"]:
-		_clear_support_range()
-		return
-	var support: Dictionary = BattleThreatDataScript.tiles_in_range(grid, unit[&"position"], skill.get(&"range", [0, 0]))
-	if skill.get(&"targetType", &"") == &"self":
-		var pos: Vector2i = unit[&"position"]
-		support = {"%d,%d" % [pos.x, pos.y]: true}
-	range_overlay.show_support_tiles(support)
-
-
-func _clear_support_range() -> void:
-	range_overlay.clear_support_tiles()
+	_range_preview.show_area_preview(unit, skill_id, center, valid)
 
 
 func _toggle_enemy_danger() -> void:
 	if _hovered_enemy.is_empty():
 		return
-	var id: StringName = _hovered_enemy.get(&"id", &"")
-	if _pinned_enemy_ids.has(id):
-		_pinned_enemy_ids.erase(id)
-	else:
-		_pinned_enemy_ids[id] = true
+	_range_preview.toggle_enemy_danger(_hovered_enemy.id)
 	_refresh_enemy_danger()
 
 
 func _toggle_all_enemy_danger() -> void:
-	_show_all_enemy_danger = not _show_all_enemy_danger
+	_range_preview.toggle_all_enemy_danger()
 	_refresh_enemy_danger()
 
 
 func _refresh_enemy_danger() -> void:
-	var inspected_id: StringName = &""
-	if _inspected_unit.get(&"faction", &"player") != &"player":
-		inspected_id = _inspected_unit.id
-	# 没有要显示的危险范围时，避免每帧把全部单位的属性和武器转成字符串。
-	if not _show_all_enemy_danger and _pinned_enemy_ids.is_empty() and inspected_id == &"":
-		if not _danger_signature.is_empty():
-			_danger_signature = ""
-			range_overlay.clear_danger_tiles()
-		return
-	var enemies: Array = _living_enemies()
-	var shown: Array = []
-	var signature_parts: Array[String] = [str(_show_all_enemy_danger), str(mode)]
-	for unit_value: Variant in grid.units.values():
-		var unit: Dictionary = unit_value
-		signature_parts.append(str([unit.get(&"id"), unit.get(&"position"), unit.get(&"isDead"), unit.get(&"stats"), unit.get(&"weapon"), unit.get(&"attackRange")]))
-	for enemy: Dictionary in enemies:
-		var id: StringName = enemy.get(&"id", &"")
-		if _show_all_enemy_danger or _pinned_enemy_ids.has(id) or id == inspected_id:
-			shown.append(enemy)
-			signature_parts.append("显示:" + String(id))
-	var signature: String = "|".join(signature_parts)
-	if signature == _danger_signature:
-		return
-	_danger_signature = signature
-	range_overlay.show_danger_tiles(BattleThreatDataScript.danger_tiles(grid, shown))
+	_range_preview.refresh_enemy_danger(_inspected_unit, mode)
 
-
-## 返回站位 Vector2i；找不到返回 Vector2i(-1,-1)。
-func _find_attack_stand(target_cell: Vector2i) -> Vector2i:
-	var best := Vector2i(-1, -1)
-	var best_len := 9999
-	var attack_range: Array = ProfessionData.unit_attack_range(selected_unit)
-	var min_range: int = int(attack_range[0])
-	var max_range: int = int(attack_range[1])
-	for move_key in current_move_range.keys():
-		var p := (move_key as String).split(",")
-		var stand := Vector2i(p[0].to_int(), p[1].to_int())
-		if stand != selected_unit.position and not grid.unit_at(stand.x, stand.y).is_empty():
-			continue
-		var attack_dist := absi(stand.x - target_cell.x) + absi(stand.y - target_cell.y)
-		if attack_dist < min_range or attack_dist > max_range:
-			continue
-		var path := grid.find_path(selected_unit.position, stand, selected_unit.moveType, selected_unit.stats.mov)
-		if not path.is_empty() and path.size() < best_len:
-			best_len = path.size()
-			best = stand
-	return best
 
 
 # ============================================================
@@ -2556,7 +2339,7 @@ func _perform_move(u: Dictionary, target: Vector2i) -> void:
 	await turn_director.move_unit(us, path, true)
 	battle_ui.open_unit_menu(u, target, from_pos)
 	_update_attack_preview_targets(target)
-	_update_threat_arrows(target)
+	_range_preview.update_threat_arrows(selected_unit, target)
 
 
 # ============================================================
@@ -2709,22 +2492,6 @@ func _on_unit_death(u: Dictionary) -> void:
 
 
 # ============================================================
-# 经验/升级
-# ============================================================
-## 经验/升级结算已迁入 BattleActionResolver.gain_exp（与 headless automation 共享单一事实源）。
-## 这里保留薄包装：刷新立绘状态，供残留的动态调用兼容。
-func _gain_exp(u: Dictionary, amount: int) -> Dictionary:
-	var info: Dictionary = BattleActionResolver.gain_exp(u, amount)
-	# gain_exp 顶层返回 {amount,gained,levels}；levels 在顶层而非 exp 子字典。
-	if not (info.get(&"levels", []) as Array).is_empty():
-		Sfx.play(&"ui_levelup")
-		_sfx.play_level_up(u)
-	if _unit_sprites.has(u.id):
-		(_unit_sprites[u.id] as UnitSprite3D).update_state()
-	return info
-
-
-# ============================================================
 # 玩家行动收尾（菜单UI在 battle_ui；这里只保留状态机收尾）
 # ============================================================
 ## 玩家手动行动（攻击/技能/物品/等待）结束后的统一收尾。
@@ -2796,13 +2563,6 @@ func _record_player_action(label: String) -> void:
 	if _history_flow == null:
 		return
 	_history_flow.record(label)
-
-
-## 刷新【记录】Tab（headless 契约测试无 battle_ui 时跳过）。
-func _refresh_action_history_ui() -> void:
-	if _history_flow == null:
-		return
-	_history_flow.refresh_ui()
 
 
 ## 点【记录】Tab 第 index 条（0-based）→ 恢复到该行动开始之前。

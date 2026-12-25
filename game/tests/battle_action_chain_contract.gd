@@ -97,6 +97,9 @@ func _exercise_actions(battle: Node, label: String) -> void:
 		float_count[0] += 1
 		_expect(node is Label, "%s 飘字容器子节点应为 outline Label（实际 %s）" % [label, node.get_class()])
 	var container: Node = battle.battle_ui.get_float_text_container()
+	# 伤害数字由 HitFeedback 直接挂载，治疗、闪避等仍走通用飘字层。
+	var hit_feedback: Node = battle.action_anim.hit_feedback
+	hit_feedback.child_entered_tree.connect(on_float)
 	container.child_entered_tree.connect(on_float)
 
 	var sprite: UnitSprite3D = battle._unit_sprites[attacker.id]
@@ -178,6 +181,7 @@ func _exercise_actions(battle: Node, label: String) -> void:
 	_expect(attacker.hp == mini(21, EquipmentData.capacity_hp(attacker)) and float_count[0] == 1, "药水治疗与飘字一致")
 	_expect(sprite.global_position.is_equal_approx(origin) and battle.mode == battle.Mode.IDLE, "物品演出归位后交回控制")
 	_expect(events.size() == 4, "物品不额外触发攻击事件")
+	hit_feedback.child_entered_tree.disconnect(on_float)
 	container.child_entered_tree.disconnect(on_float)
 	battle.action_anim.finished.disconnect(on_finished)
 

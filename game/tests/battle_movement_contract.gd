@@ -35,6 +35,7 @@ func _run() -> void:
 	_test_path_around_obstacles()
 	_test_move_overlay()
 	await _run_b2()
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放音效播放实例")
 	if failures == 0:
 		print("BATTLE_MOVEMENT_CONTRACT_OK")
 	else:
@@ -80,7 +81,7 @@ func _test_move_overlay() -> void:
 	var overlay := RangeOverlay.new()
 	parent.add_child(overlay)
 	var origin := Vector2i(8, -5)
-	overlay.setup_world(parent, grid, [], IsoCoords.to_screen, Callable(), func(_x, _y): return 2, origin)
+	overlay.setup_world(parent, grid, [], IsoCoords.to_screen, func(_x, _y): return 2, origin)
 	var moves := grid.compute_move_range(0, 0, &"foot", 8, &"player")
 	overlay.highlight_range(moves, {}, player)
 	var ground := overlay._range_mesh
@@ -250,7 +251,7 @@ func _run_b2() -> void:
 	var second_enemy_sprite: UnitSprite3D = battle._unit_sprites[second_enemy.id]
 	_expect(enemy_sprite.is_attack_preview_active() and second_enemy_sprite.is_attack_preview_active(),
 		"移动后落点进入武器射程的敌人应启用闪烁预览")
-	battle._clear_attack_preview_targets()
+	battle._range_preview.clear_attack_preview_targets()
 	_expect(not enemy_sprite.is_attack_preview_active() and not second_enemy_sprite.is_attack_preview_active(),
 		"落点预览清除后敌人闪烁状态必须清空")
 	player.attackRange = original_attack_range
@@ -262,9 +263,9 @@ func _run_b2() -> void:
 		skill_button.pressed.emit()
 	_expect(skill_button != null and not skill_button.disabled and battle.battle_ui.has_open_menu(),
 		"应通过真实技能按钮打开技能面板")
-	battle._show_support_range(player, &"heal")
+	battle._range_preview.show_support_range(player, &"heal")
 	_expect(not battle.range_overlay._support_markers.is_empty(), "选择治疗指令应显示绿色辅助范围")
-	battle._show_support_range(player, &"smite")
+	battle._range_preview.show_support_range(player, &"smite")
 	_expect(battle.range_overlay._support_markers.is_empty(), "切换攻击指令应清除辅助范围")
 	var cancel := InputEventKey.new()
 	cancel.keycode = KEY_ESCAPE
@@ -316,7 +317,10 @@ func _run_b2() -> void:
 	battle._hovered_enemy = {}
 	battle._refresh_enemy_danger()
 	_expect(not battle.range_overlay._danger_markers.is_empty(), "固定敌人范围在离开光标后消失")
-	battle._pinned_enemy_ids.clear()
+	battle._hovered_enemy = enemy
+	battle._toggle_enemy_danger()
+	battle._hovered_enemy = {}
+	_expect(battle.range_overlay._danger_markers.is_empty(), "再次切换应取消固定敌人范围")
 	battle._toggle_all_enemy_danger()
 	_expect(not battle.range_overlay._danger_markers.is_empty(), "全体敌人危险范围未显示")
 	battle._toggle_all_enemy_danger()

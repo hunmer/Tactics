@@ -162,7 +162,7 @@ func _run() -> void:
 		var group := {"vertices": [], "normals": [], "colors": [], "uvs": []}
 		var block: Dictionary = surface.blocks[int(surface.surface_level)]
 		var top := [Vector3.ZERO, Vector3.RIGHT, Vector3.RIGHT + Vector3.BACK, Vector3.BACK]
-		terrain._add_surface(group, p, surface.surface_level, top, terrain.TOP_UV, block.texture, Color.WHITE)
+		terrain._add_surface(group, p, surface.surface_level, top, terrain.TOP_UV, block.texture, Color.WHITE, 0)
 		var darkest := 1.0
 		for color: Color in group.colors:
 			darkest = minf(darkest, color.r)
@@ -249,6 +249,7 @@ func _run() -> void:
 	camera.queue_free()
 	await process_frame
 	_check_town_walk(descriptor)
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放音效播放实例")
 	print("BUILDING_OCCLUSION_CONTRACT %s checks=%d" % ["PASS" if failures == 0 else "FAIL", checks])
 	quit(0 if failures == 0 else 1)
 

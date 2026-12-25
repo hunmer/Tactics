@@ -9,8 +9,12 @@
 | 支线与对白 | `town_sidequests town_talk_lines battle_talk` | 关系图排版另测 `node --test shared/supportLayout.test.mjs` |
 | 桥面与小地图 | `bridge_deck minimap_preview` | 分别检查通行与渲染高度、按压与拖动预览 |
 | 固定布局 | `ui` | 依[布局规则](../rules/ui-layout.md)检查场景唯一节点 |
-| 冒险与战斗 | `campaign battle_drop shop_catalog` | [接缝测试](../game-archive/claude/testing-and-quality.md) |
+| 战斗预览与行动 | `battle_movement pincer_marks battle_action_chain` | 检查路径和标记。伤害数字由 `HitFeedback` 显示，治疗与闪避走通用飘字层 |
+| 环境与地块 | `battle_environment official_tree_wind isometric_column_projection building_occlusion` | 检查脚步、压草、地块投影与建筑遮挡 |
+| 冒险与交易 | `campaign battle_drop shop_catalog campaign_save_recovery` | [接缝测试](../game-archive/claude/testing-and-quality.md) |
 | 内容来源 | `studio_local_sync studio_live_diff` | [SDK 验收](../docs/content_sdk_acceptance.md) |
+
+带音效的战斗契约在销毁场景后调用 [音效清理夹具](../game/tests/fixtures/sfx_cleanup.gd) 停止池中播放器，断言混音线程已释放播放实例。自行创建的 `CampaignSession` 节点由对应契约统一释放。
 
 ## 契约登记
 

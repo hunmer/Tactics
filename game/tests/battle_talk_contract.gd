@@ -97,6 +97,7 @@ func _run() -> void:
 	_check(BattleActionResolver.dropped_gold([enemy]) == 0, "劝降没有击杀奖励")
 	_check(enemy.surrendered and enemy.faction == &"enemy" and not grid.units.has(enemy.id), "只劝降")
 	await _menu()
+	_check(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放音效播放实例")
 	if failures == 0:
 		print("BATTLE_TALK_CONTRACT_OK")
 	quit(0 if failures == 0 else 1)
