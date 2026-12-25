@@ -189,6 +189,10 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 	var strike_seconds := float(STRIKE_SECONDS.get(template_for(strike_event), STRIKE_SECONDS[&"slash"]))
 
 	var mounted := attacker != null and attacker.is_riding()
+	# 法杖按实际持握动作原地施放，普攻和反击也不播放半格跑步。
+	if attacker != null and attacker.uses_staff():
+		approach_target = false
+		hold_position = true
 	phase_started.emit(PHASE_WINDUP, strike_event)
 	await _wait(WINDUP_SKILL if skill else WINDUP_NORMAL)
 	if _skip_requested:

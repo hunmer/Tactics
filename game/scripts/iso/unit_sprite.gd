@@ -877,6 +877,12 @@ func has_weapon_audio() -> bool:
 	return _held != null and _held.equipment.cue.has("sound")
 
 
+func uses_staff() -> bool:
+	if _held != null:
+		return _held.equipment.action == "staff_cast"
+	return WeaponData.unit_weapon(unit).get("type") in [&"anima", &"dark", &"staff"]
+
+
 func attack_impact() -> int:
 	if _held != null and not _held.mounted_action(_mount).is_empty():
 		return WeaponVisual.MOUNT_IMPACT

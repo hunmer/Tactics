@@ -379,7 +379,7 @@ func _test_approach() -> void:
 	stage.queue_free()
 
 
-func _test_skill_position() -> void:
+func _test_strike_position() -> void:
 	var stage = load("res://scenes/ImmersiveStage.tscn").instantiate()
 	root.add_child(stage)
 	stage._ensure_nodes()
@@ -404,19 +404,26 @@ func _test_skill_position() -> void:
 			_expect(is_equal_approx(actor.global_position.distance_to(target.global_position), IsoProjection.GRID_STEP), "近战技能仍需接敌")
 		else:
 			_expect(actor.global_position.is_equal_approx(IsoProjection.grid_to_world(actor.unit.position)),
-				"%s 使用 %s 技能应原地出手" % [weapon, strike.anim]))
+				"%s 使用 %s 应原地出手" % [weapon, strike.anim]))
 	for weapon in [&"bow", &"anima", &"dark", &"staff", &"sword"]:
 		units.p1.classId = {&"bow": &"archer", &"anima": &"mage", &"dark": &"mage", &"staff": &"priest", &"sword": &"swordsman"}[weapon]
 		units.p1.weapon.type = weapon
 		event.anim = &"projectile:dark" if weapon == &"dark" else &"slash"
 		await stage.present_units(event, units, 4.0)
 	_expect(strikes.size() == 5, "应验证每次技能出手的位置")
+	event.kind = &"normal"
+	strikes.clear()
+	for weapon in [&"anima", &"dark", &"staff"]:
+		units.p1.classId = &"priest" if weapon == &"staff" else &"mage"
+		units.p1.weapon.type = weapon
+		await stage.present_units(event, units, 4.0)
+	_expect(strikes == [&"anima", &"dark", &"staff"], "应验证三类法杖普攻原地出手")
 	stage.queue_free()
 
 
 func _run() -> void:
 	_test_layout()
-	await _test_skill_position()
+	await _test_strike_position()
 	await _test_approach()
 	await _run_forest_preview()
 	await _run_framing()
