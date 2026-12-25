@@ -164,6 +164,7 @@ func _ready() -> void:
 	_greeting.bus = &"Effects"
 	add_child(_greeting)
 	add_child(_ambience)
+	_ambience.setup(chapter)
 	visibility_changed.connect(_ambience.stop)
 	board.camera.focus_position = actor.global_position
 	# 自由漫步对白气泡：时序由 poll_movement 统一驱动（campaign 主界面轮询 /
@@ -1036,7 +1037,8 @@ func _follow_camera(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	if is_visible_in_tree():
-		_ambience.advance(IsoProjection.world_to_grid_position(actor.global_position), chapter, _talking or _staging, delta)
+		var night := SunlightSystemScript.night_amount_for_progress(_lighting_progress)
+		_ambience.advance(IsoProjection.world_to_grid_position(actor.global_position), chapter, _talking or _staging, delta, night)
 	# 正式场景由冒险主界面轮询，独立测试自行处理长按和寻路。
 	if studio_preview:
 		poll_movement(delta)

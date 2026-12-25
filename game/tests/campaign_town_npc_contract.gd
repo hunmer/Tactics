@@ -12,6 +12,33 @@ func _check(ok: bool, label: String) -> void:
 		printerr(label)
 
 
+func _check_nature(ambience) -> void:
+	var camp := {
+		"map": [[&"forest", &"water", &"grass"]],
+		"user_assets": {"hearth": {"tags": ["fire"]}},
+		"buildings": [{"asset_id": "hearth", "x": 0, "y": 0},
+			{"asset_id": "pine_pine", "x": 12, "y": 0},
+			{"asset_id": "house_cold_fireplace", "x": 24, "y": 0}],
+	}
+	ambience.setup(camp)
+	ambience.advance(Vector2.ZERO, camp, false, 1.0, 0.0)
+	for layer: AudioStreamPlayer in [ambience.fire, ambience.leaves, ambience.birds, ambience.water]:
+		_check(layer.playing and layer.stream.loop, "白天林边营火与流水共存 " + layer.name)
+	_check(not ambience.crickets.playing, "白天没有夜虫")
+	ambience.advance(Vector2.ZERO, camp, false, 1.0, 0.5)
+	_check(ambience.crickets.playing and ambience.birds.playing, "黄昏鸟虫交替")
+	ambience.advance(Vector2.ZERO, camp, false, 1.0, 1.0)
+	_check(ambience.crickets.playing and ambience.crickets.stream.loop and not ambience.birds.playing, "入夜只留虫鸣和环境底声")
+	ambience.advance(Vector2(12, 0), camp, false, 1.0)
+	_check(ambience.leaves.playing and not ambience.fire.playing, "独立松树附近有风声，远离营火停播")
+	ambience.advance(Vector2(24, 0), camp, false, 1.0)
+	_check(not ambience.fire.playing and not ambience.leaves.playing, "冷壁炉无火声")
+	ambience.advance(Vector2.ZERO, camp, false, 1.0)
+	ambience.stop()
+	for layer: AudioStreamPlayer in ambience.get_children():
+		_check(not layer.playing, "停止所有环境音 " + layer.name)
+
+
 func _run() -> void:
 	var loaded := BattlefieldLoader.load_battlefield_inline({
 		"mapType": "scene", "rows": ["......", "......", "......", "....w."],
@@ -39,6 +66,8 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	var ambience = town._ambience
+	_check_nature(ambience)
+	ambience.setup(town.chapter)
 	ambience.advance(Vector2(0, 1), town.chapter, false, 1.0)
 	for layer: AudioStreamPlayer in [ambience.chatter, ambience.water]:
 		_check(layer.playing and layer.stream.loop and layer.bus == &"Effects", "附近环境音在音效总线循环")

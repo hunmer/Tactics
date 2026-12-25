@@ -42,9 +42,29 @@
       "bytes": 253101
     },
     {
+      "path": "audio/ambience/amb_town_birds.ogg",
+      "sha256": "b865bcb8e2e805fbf617d2ba00fc45801b2c7bcda39b996eae1291fd64685454",
+      "bytes": 321691
+    },
+    {
       "path": "audio/ambience/amb_town_chatter.ogg",
       "sha256": "bf0e54831d4fd99c99857792d4e28d1968bbb06be00574c7de3749937c9ffbee",
       "bytes": 239064
+    },
+    {
+      "path": "audio/ambience/amb_town_crickets.ogg",
+      "sha256": "e80f07765a646f759c4b5727d5436a82750326457ea304c85fbae015387af7c4",
+      "bytes": 307384
+    },
+    {
+      "path": "audio/ambience/amb_town_fire.ogg",
+      "sha256": "33e08ff9fea30604483ac57272eeb705b0b4c2f090ab0ebd156d63b540e7ad70",
+      "bytes": 378653
+    },
+    {
+      "path": "audio/ambience/amb_town_leaves.ogg",
+      "sha256": "c7ea988f09df64860b4e0fe0468d21e3563e6b94dec1fc764b5a3ae692be7e6d",
+      "bytes": 310010
     },
     {
       "path": "audio/ambience/amb_town_water.ogg",
