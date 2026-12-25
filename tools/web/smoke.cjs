@@ -5,6 +5,8 @@ const { createReadStream, existsSync, statSync } = require("node:fs")
 const { join, resolve } = require("node:path")
 
 const root = resolve(__dirname, "../../.tmp/export/web-probe")
+const firstRun = ['opening', 'LAUNCH 1', 'ATTACK false 0', 'ATTACK false 1',
+  'ATTACK true 0', 'ATTACK true 1', 'SAVED']
 const mime = { wasm: "application/wasm", html: "text/html", js: "application/javascript" }
 let firstMapAttempts = 0
 const server = createServer((request, response) => {
@@ -76,6 +78,32 @@ async function waitForSave(page, ending) {
   if (!persisted) throw Error("Missing IndexedDB save, ending="+ending)
 }
 
+// Software rendering can take minutes in CI. Only the next expected milestone
+// gets a new deadline. The last ATTACK and SAVED can arrive in the same frame.
+function trackProbe(page, errors) {
+  const seen = new Set()
+  page.on('console', msg => {
+    const match = /^WEB_PROBE (ATTACK (?:true|false) \d+|LAUNCH \d+|\w+)(?: |$)/.exec(msg.text())
+    if (match) seen.add(match[1])
+  })
+  return async function waitFor(markers, timeout = 120000) {
+    for (const marker of markers) {
+      if (!seen.has(marker) && !errors.length) {
+        try {
+          await page.waitForEvent('console', {
+            predicate: () => seen.has(marker) || errors.length > 0,
+            timeout,
+          })
+        } catch (error) {
+          throw Error('Waiting for WEB_PROBE '+marker+' after '+[...seen].join(', '), {cause:error})
+        }
+      }
+      if (errors.length) throw Error(errors.join('\n'))
+      seen.delete(marker)
+    }
+  }
+}
+
 async function test() {
   await new Promise(done => server.listen(0, "127.0.0.1", done))
   const browser = await chromium.launch({
@@ -123,6 +151,11 @@ async function test() {
       await page.goto("http://127.0.0.1:" + server.address().port + "/Tactics/")
       await testFailures(page)
       await page.reload()
+      const waitFor = trackProbe(page, errors)
+      // This guard only reports loader failures. Each milestone owns its timeout.
+      const failedLoad = page.locator('#play',{hasText:'重新加载'}).waitFor({timeout:0}).then(async () => {
+        throw Error(await page.locator('#status').innerText())
+      })
       await page.evaluate(() => {
         window.stages = []
         new MutationObserver(() => {
@@ -136,14 +169,8 @@ async function test() {
           cast.length = 0
           await page.reload()
         }
-        const ready = page.waitForEvent("console", {
-          predicate: m => m.text().includes("WEB_PROBE " + marker) || errors.length > 0,
-          timeout: 120000,
-        })
         await page.click("#play")
-        await Promise.race([ready,page.locator('#play',{hasText:'重新加载'}).waitFor({timeout:120000}).then(async () => {
-          throw Error(await page.locator('#status').innerText())
-        })])
+        await Promise.race([waitFor(marker === 'SAVED' ? firstRun : ['resume', 'RESTORED']), failedLoad])
         checkCast([...(marker === 'SAVED' ? intro : ['cast_ch00_ch01']), ...first])
         if (errors.length) throw Error(errors.join("\n"))
         if (marker === "SAVED") {
@@ -170,10 +197,7 @@ async function test() {
           await waitForSave(page, false)
         }
       }
-      await page.waitForEvent("console", {
-        predicate: m => m.text().includes("WEB_PROBE CLEARED") || errors.length > 0,
-        timeout: 180000,
-      })
+      await Promise.race([waitFor(['NEXT', 'LAUNCH 2', 'CLEARED'], 180000), failedLoad])
       checkCast([...intro.slice(1), ...first, 'cast_ch02'])
       if (errors.length) throw Error(errors.join("\n"))
       if (packs.join() !== 'battle_common,battle_ch01,battle_ch02') throw Error('Unexpected battle packs '+packs)
@@ -182,12 +206,8 @@ async function test() {
       packs.length = 0
       cast.length = 0
       await page.reload()
-      const replay = page.waitForEvent("console", {
-        predicate: m => m.text().includes("WEB_PROBE REPLAY") || errors.length > 0,
-        timeout: 90000,
-      })
       await page.click("#play")
-      await replay
+      await Promise.race([waitFor(['resume', 'WARDROBE', 'REPLAY']), failedLoad])
       checkCast(['cast_ch00_ch02','cast_ch01_ch02','cast_ch02'])
       if (errors.length) throw Error(errors.join("\n"))
       if (packs.join() !== 'battle_common,battle_ch02,wardrobe') throw Error('Unexpected replay packs '+packs)
