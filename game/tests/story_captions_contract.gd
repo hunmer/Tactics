@@ -464,13 +464,16 @@ func _group_f_overlay_flow() -> void:
 	# 使用第一章实际标注，在同一帧快速推进，验证每次换行都切断上一句。
 	var voiced := OverlayScript.new()
 	root.add_child(voiced)
-	var sample := {"lines": [lines[4], lines[9], lines[0], lines[4],
+	var fallback: Dictionary = lines[9].duplicate()
+	fallback.erase("voice_ja")
+	var sample := {"lines": [lines[4], fallback, lines[0], lines[4],
 		{"speaker": "hero", "text": "未知语音", "voice_slot": "missing"}, lines[9]]}
 	voiced.play(_captions, sample)
 	var player := voiced._voice_player
-	_expect(player != null and player.playing and player.stream.resource_path.ends_with("/char_hero/surprise.ogg"), "F12 主角惊讶自动播放")
+	_expect(player != null and player.playing and not lines[4].get("text_ja", "").is_empty()
+		and player.stream.resource_path.ends_with("/" + lines[4].voice_ja), "F12 优先播放主角日语整句并保留译文")
 	voiced._on_action("dialogue.advance", {})
-	_expect(player != null and player.playing and player.stream.resource_path.ends_with("/char_hero/question.ogg"), "F13 翻页切换到询问")
+	_expect(player != null and player.playing and player.stream.resource_path.ends_with("/char_hero/question.ogg"), "F13 无日语整句时回退到询问槽")
 	voiced._on_action("dialogue.advance", {})
 	_expect(player != null and not player.playing, "F14 无标注行停止语音")
 	voiced._on_action("dialogue.advance", {})

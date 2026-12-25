@@ -196,8 +196,8 @@ func _run_head_badges() -> void:
 	root.add_child(enemy)
 	enemy.setup(reinforcement, board)
 	enemy.update_state()
-	var mark := enemy._hp_bar.get_node_or_null("ReinforcementMark") as Label3D
-	_expect(mark != null and mark.text == "援" and mark.is_visible_in_tree(), "援军血条附带标识")
+	var mark := enemy._hp_bar.get_node_or_null("ReinforcementMark") as Sprite3D
+	_expect(mark != null and mark.texture != null and mark.is_visible_in_tree(), "援军血条显示图标")
 	enemy.set_persistent_bar_visible(false)
 	_expect(not mark.is_visible_in_tree(), "援军标识随血条隐藏")
 	enemy.queue_free()
@@ -205,6 +205,7 @@ func _run_head_badges() -> void:
 	var sprite := UnitSprite3D.new()
 	root.add_child(sprite)
 	sprite.setup(u, board)
+	_expect(not sprite._hp_bar.has_node("ReinforcementMark"), "普通单位不显示援军图标")
 	var badges: UnitStatusBadges = sprite._status_badges
 	_expect(badges != null, "UnitSprite3D 应创建状态行子模块")
 	if badges == null:

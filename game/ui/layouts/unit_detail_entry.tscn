@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="layout"]
+
+[node name="Entry" type="VBoxContainer"]
+script = ExtResource("layout")
+theme_override_constants/separation = 12
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(66, 66)
+size_flags_vertical = 0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="Row/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "名称"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 28
+
+[node name="Meta" type="Label" parent="Row/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_colors/font_color = Color(0.44, 0.24, 0.12, 1)
+theme_override_font_sizes/font_size = 21
+text = "详细数值"
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="Row/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+theme_override_font_sizes/font_size = 22
+text = "说明"
+autowrap_mode = 3
+
+[node name="Rule" type="ColorRect" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 1)
+color = Color(0.34, 0.23, 0.16, 0.36)

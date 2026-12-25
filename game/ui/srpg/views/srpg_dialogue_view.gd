@@ -14,6 +14,9 @@ var _portrait_fade: Tween
 var _target_left: Texture2D
 var _target_right: Texture2D
 var _stage: Control
+var _body: Control
+var _portrait_inset: float
+var _advance_mark: Label
 var _left: TextureRect
 var _right: TextureRect
 var _title: Label
@@ -41,12 +44,15 @@ func _init() -> void:
 	var layout := preload("res://ui/layouts/dialogue.tscn").instantiate()
 	add_child(layout)
 	_stage = layout.get_node("%Stage")
+	_body = layout.get_node("%Body")
+	_portrait_inset = _body.offset_right
+	_advance_mark = layout.get_node("%AdvanceMark")
 	_left = layout.get_node("%DialogueLeftPortrait")
 	_right = layout.get_node("%DialogueRightPortrait")
+	_right.texture = null # 清除编辑器预览立绘
 	_title = layout.get_node("%Title")
 	_heading = layout.get_node("%DialogueHeading")
 	_speaker_row = layout.get_node("%SpeakerRow")
-	_speaker_row.get_parent().resized.connect(_fit_speaker_name)
 	_back = layout.get_node("%Back")
 	_text_scroll = layout.get_node("%DialogueTextScroll")
 	_text = layout.get_node("%DialogueText")
@@ -64,7 +70,7 @@ func _init() -> void:
 	_history_button.pressed.connect(_open_history)
 	_history_close.pressed.connect(_close_history)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stage.resized.connect(_layout_portraits)
+	_stage.get_parent_control().resized.connect(_layout_portraits)
 	_back.pressed.connect(_request.bind("dialogue.back"))
 	_text_scroll.gui_input.connect(_on_text_input)
 	_advance.pressed.connect(_request.bind("dialogue.advance"))
@@ -84,12 +90,19 @@ func _fit_speaker_name() -> void:
 
 
 func _layout_portraits() -> void:
-	var width := maxf(0.0, minf((_stage.size.x - ComponentThemeScript.SPACE_MD) * 0.5, ComponentThemeScript.SRPG_DIALOG_PORTRAIT_WIDTH))
-	var height := minf(_stage.size.y, ComponentThemeScript.SRPG_BUST_HEIGHT)
-	_left.size = Vector2(width, height)
-	_right.size = _left.size
-	_left.position = Vector2(0.0, _stage.size.y - height)
-	_right.position = Vector2(_stage.size.x - width, _left.position.y)
+	var dual := _target_left != null and _target_right != null
+	var framed := _stage.visible and not dual and (_target_left != null or _target_right != null)
+	_body.offset_right = _portrait_inset if framed else -_body.offset_left
+	_speaker_row.offset_right = _portrait_inset if framed else -_speaker_row.offset_left
+	_speaker_row.alignment = BoxContainer.ALIGNMENT_END if not framed and model.get("active_side") == "right" else BoxContainer.ALIGNMENT_BEGIN
+	_fit_speaker_name()
+	_stage.get_node("Diamond").visible = framed or (not dual and (_left.texture != null or _right.texture != null))
+	var mask := _stage.get_node("Mask") as Polygon2D
+	mask.clip_children = CanvasItem.CLIP_CHILDREN_ONLY if not dual else CanvasItem.CLIP_CHILDREN_DISABLED
+	mask.color = Color.TRANSPARENT if dual else Color.WHITE
+	# 双人对话仍在横框上方左右并排，避免遮挡名牌。
+	_left.position = Vector2(-_stage.position.x, -_stage.position.y - _left.size.y) if dual else Vector2.ZERO
+	_right.position = Vector2(0, _left.position.y)
 
 
 ## 仅章回对话启用。立绘容器独立渐变，不影响背景转场或文字。
@@ -136,10 +149,10 @@ func _rebuild_portraits() -> void:
 		left_texture if left_is_texture else Assets.portrait(left_value, true),
 		right_texture if right_is_texture else Assets.portrait(right_value, true),
 	)
-	_left.flip_h = bool(model.get("left_flip_h", false if left_is_texture else Assets.should_flip(left_value, "left")))
+	_left.flip_h = bool(model.get("left_flip_h", false if left_is_texture else Assets.should_flip(left_value, "left" if _target_right != null else "right")))
 	_right.flip_h = bool(model.get("right_flip_h", false if right_is_texture else Assets.should_flip(right_value, "right")))
 	var active := str(model.get("active_side", "left"))
-	var single := bool(model.get("fade_portraits", false))
+	var single := _target_left == null or _target_right == null
 	_left.modulate.a = 1.0 if single or active == "left" else 0.42
 	_right.modulate.a = 1.0 if single or active == "right" else 0.42
 
@@ -148,8 +161,6 @@ func _rebuild() -> void:
 	if _history.visible:
 		_close_history()
 	var battle_mode := bool(model.get("battle_mode", false))
-	# 战斗中隐藏立绘，名牌仍按发言人站位换边。
-	_speaker_row.alignment = BoxContainer.ALIGNMENT_END if model.get("active_side") == "right" else BoxContainer.ALIGNMENT_BEGIN
 	_stage.visible = not battle_mode
 	_title.visible = not battle_mode
 	if not battle_mode:
@@ -159,7 +170,7 @@ func _rebuild() -> void:
 	var speaker_title := str(model.get("speaker_title", "")).strip_edges().replace("\n", " ")
 	_heading.text = speaker if speaker_title.is_empty() else "%s · %s" % [speaker, speaker_title]
 	_speaker_row.visible = not speaker.is_empty()
-	_fit_speaker_name()
+	_layout_portraits()
 	var color: Variant = model.get("speaker_color")
 	if color is Color:
 		_heading.add_theme_color_override("font_color", color)
@@ -290,6 +301,7 @@ func _sync_reveal_controls() -> void:
 	_choices.visible = not typing and has_choices
 	_advance.text = "显示全文" if typing else str(model.get("advance_text", "继续"))
 	_advance.disabled = not typing and not bool(model.get("can_advance", not has_choices))
+	_advance_mark.visible = not typing and not _advance.disabled
 	if focus_choice:
 		_focus_if_visible.call_deferred(_first_focusable(_choices))
 

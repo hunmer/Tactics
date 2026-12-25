@@ -99,7 +99,9 @@
         {
           "speaker": "inquisitor",
           "emotion": "calm",
-          "text": "神爱世人，众生本应自由而平等。凡堕入迷途之异端，当以圣血洗去罪孽，归还神赐之光——"
+          "text": "神爱世人，众生本应自由而平等。凡堕入迷途之异端，当以圣血洗去罪孽，归还神赐之光——",
+          "text_ja": "神は人を愛し、すべての者は本来自由にして平等なり。道を踏み外せし異端は聖血で罪を洗い、神より賜りし光を返すべし……",
+          "voice_ja": "audio/voice/story_ja/ch04_pre_blood_altar_02_inquisitor.ogg"
         },
         {
           "speaker": "narrator",
@@ -110,27 +112,37 @@
         {
           "speaker": "inquisitor",
           "emotion": "stern",
-          "text": "纯度不够……把角落铁笼里那个戴遮目铁罩的银发精灵押上来！她的灵力波动更强，定能让定位罗盘再清晰三分！"
+          "text": "纯度不够……把角落铁笼里那个戴遮目铁罩的银发精灵押上来！她的灵力波动更强，定能让定位罗盘再清晰三分！",
+          "text_ja": "純度が足りん……隅の鉄檻から目に鉄の覆いをはめた銀髪のエルフを連れてこい！あの女の霊力は強い。位置を示す羅針盤も一段と鮮明になるはずだ！",
+          "voice_ja": "audio/voice/story_ja/ch04_pre_blood_altar_04_inquisitor.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "shock",
-          "text": "……这就是教廷嘴里的「自由与平等」？他们把活人当成矿石一样活挖？！"
+          "text": "……这就是教廷嘴里的「自由与平等」？他们把活人当成矿石一样活挖？！",
+          "text_ja": "……これが教廷の言う「自由と平等」なの？生きた人を鉱石みたいに掘り返してるの！？",
+          "voice_ja": "audio/voice/story_ja/ch04_pre_blood_altar_05_pegasus.ogg"
         },
         {
           "speaker": "merc_archer",
           "emotion": "angry",
-          "text": "干佣兵的见过各种脏活，但一边念慈悲经文一边活剥人皮的畜生，我还是头一回见。"
+          "text": "干佣兵的见过各种脏活，但一边念慈悲经文一边活剥人皮的畜生，我还是头一回见。",
+          "text_ja": "傭兵稼業で汚い仕事は山ほど見たが、慈悲の経文を唱えながら人の生皮を剥ぐけだものは初めてだぜ。",
+          "voice_ja": "audio/voice/story_ja/ch04_pre_blood_altar_06_merc_archer.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "sad",
-          "text": "青铜定位罗盘……他们在收割精灵水晶，企图拼凑出精灵圣林的坐标……！"
+          "text": "青铜定位罗盘……他们在收割精灵水晶，企图拼凑出精灵圣林的坐标……！",
+          "text_ja": "青銅の測位羅針盤……エルフの水晶を刈り集め、聖林の座標を割り出す気じゃ……！",
+          "voice_ja": "audio/voice/story_ja/ch04_pre_blood_altar_07_priest.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "angry",
-          "text": "副官、老前辈封住谷口！不管背后站着谁，今晚这座血台——一个都别留！全队突袭！"
+          "text": "副官、老前辈封住谷口！不管背后站着谁，今晚这座血台——一个都别留！全队突袭！",
+          "text_ja": "副官、先輩、谷の出口を塞いでくれ！誰が裏で糸を引いていようと、今夜この血の祭壇の連中は一人も逃すな！全隊、急襲！",
+          "voice_ja": "audio/voice/story_ja/ch04_pre_blood_altar_08_hero.ogg"
         }
       ]
     },
@@ -151,23 +163,31 @@
         {
           "speaker": "hero",
           "emotion": "gentle",
-          "text": "别怕，我们不是神权国的人。我替你斩开镣铐，跟我们杀出去！"
+          "text": "别怕，我们不是神权国的人。我替你斩开镣铐，跟我们杀出去！",
+          "text_ja": "怖がらないで。俺たちは神権国の者じゃない。鎖を斬ってやる。一緒にここを突破しよう！",
+          "voice_ja": "audio/voice/story_ja/ch04_mid_open_cage_02_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "cold",
-          "text": "……人类？杀了一批披白袍的猎人，换一批披蓝甲的猎人来接手吗？"
+          "text": "……人类？杀了一批披白袍的猎人，换一批披蓝甲的猎人来接手吗？",
+          "text_ja": "……人間？白衣の狩人を殺して、今度は青い鎧の狩人が引き継ぐの？",
+          "voice_ja": "audio/voice/story_ja/ch04_mid_open_cage_03_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "谷口已经打开了，你想往哪儿跑都行。但如果不想再落回他们手里，就先活着离开这座林子。"
+          "text": "谷口已经打开了，你想往哪儿跑都行。但如果不想再落回他们手里，就先活着离开这座林子。",
+          "text_ja": "谷の出口は開けた。どこへ逃げてもいい。ただ、また奴らに捕まりたくなければ、まずは生きてこの森を出よう。",
+          "voice_ja": "audio/voice/story_ja/ch04_mid_open_cage_04_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "serious",
           "sfx": "sfx_wind_magic",
-          "text": "……好啊。反正留在这里也是死。先借你们的刀，杀光这群穿白袍的畜生。"
+          "text": "……好啊。反正留在这里也是死。先借你们的刀，杀光这群穿白袍的畜生。",
+          "text_ja": "……いいわ。どうせ残っても死ぬだけ。あなたたちの剣を借りて、あの白衣のけだものを皆殺しにしてやる。",
+          "voice_ja": "audio/voice/story_ja/ch04_mid_open_cage_05_elf.ogg"
         }
       ]
     },
@@ -189,37 +209,51 @@
           "speaker": "priest",
           "emotion": "shock",
           "text": "（……那枚银白色的母晶……难道她是……）",
-          "voice_slot": "thinking"
+          "voice_slot": "thinking",
+          "text_ja": "（……あの銀白の母晶……まさか、あの娘は……）",
+          "voice_ja": "audio/voice/story_ja/ch04_post_unmask_02_priest.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "stern",
-          "text": "喂……你额头的水晶怎么和别人不一样？你到底是什么人？教廷说二十年前的灰潮就是你们精灵偷了圣卷惹来的，这是不是真的？！"
+          "text": "喂……你额头的水晶怎么和别人不一样？你到底是什么人？教廷说二十年前的灰潮就是你们精灵偷了圣卷惹来的，这是不是真的？！",
+          "text_ja": "ねえ……額の水晶、どうして他の人と違うの？あなた何者？二十年前、エルフが聖巻を盗んだから灰潮が起きたって教廷は言ってるけど、本当なの！？",
+          "voice_ja": "audio/voice/story_ja/ch04_post_unmask_03_pegasus.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "别冲动，她刚才才差点死在血台上！"
+          "text": "别冲动，她刚才才差点死在血台上！",
+          "text_ja": "落ち着けよ。彼女は今さっき祭壇で殺されかけたんだぞ！",
+          "voice_ja": "audio/voice/story_ja/ch04_post_unmask_04_hero.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "我家里刚被帝国杀光，东边又来了披着羊皮的狼……我不想糊里糊涂再相信一个来历不明的外族！"
+          "text": "我家里刚被帝国杀光，东边又来了披着羊皮的狼……我不想糊里糊涂再相信一个来历不明的外族！",
+          "text_ja": "家族を帝国に皆殺しにされて、東からは羊の皮をかぶった狼が来た……もう素性も分からない異族を何も知らずに信じたくないの！",
+          "voice_ja": "audio/voice/story_ja/ch04_post_unmask_05_pegasus.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "cold",
-          "text": "随你怎么想。一个从奴隶营逃出来的普通精灵罢了。如果怕惹祸上身，现在就可以赶我走——我本就不打算和人类同行。"
+          "text": "随你怎么想。一个从奴隶营逃出来的普通精灵罢了。如果怕惹祸上身，现在就可以赶我走——我本就不打算和人类同行。",
+          "text_ja": "好きに思えば。私は奴隷収容所から逃げたただのエルフよ。厄介事が怖いなら今すぐ追い出せばいい。もともと人間と旅をする気なんてないわ。",
+          "voice_ja": "audio/voice/story_ja/ch04_post_unmask_06_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "刚才在营地里你救了司祭先生。神权国盯上了你，你一个人走不出东境。留下来吧，作为同伴，而不是筹码。"
+          "text": "刚才在营地里你救了司祭先生。神权国盯上了你，你一个人走不出东境。留下来吧，作为同伴，而不是筹码。",
+          "text_ja": "さっき野営地で司祭様を助けてくれたね。神権国に狙われて、一人じゃ東の国境を抜けられない。残ってくれ。取引の駒じゃなく、仲間として。",
+          "voice_ja": "audio/voice/story_ja/ch04_post_unmask_07_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "sad",
-          "text": "……天真得可笑的人类。也罢，在到达目的地之前，我可以借你们一点魔法。不过先说好——别靠得太近，也别试图替我决定什么。我这条命，早就留给该用它的地方了。"
+          "text": "……天真得可笑的人类。也罢，在到达目的地之前，我可以借你们一点魔法。不过先说好——别靠得太近，也别试图替我决定什么。我这条命，早就留给该用它的地方了。",
+          "text_ja": "……呆れるほどお人好しね、人間って。いいわ、目的地に着くまで少し魔法を貸してあげる。でも、あまり近づかないで。私のことを勝手に決めるのもやめて。この命をどこで使うか、とっくに決めてあるの。",
+          "voice_ja": "audio/voice/story_ja/ch04_post_unmask_08_elf.ogg"
         },
         {
           "speaker": "narrator",

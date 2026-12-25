@@ -159,6 +159,12 @@ static func resolve_skill_anim(skill_data: Dictionary) -> StringName:
 	return &"slash"
 
 
+static func is_blocked(impact: Dictionary) -> bool:
+	return (impact.get("hit", false) and impact.get("damage", -1) == 0
+		and impact.get("healing", 0) == 0 and not impact.get("support_action", false)
+		and impact.get("statuses", []).is_empty())
+
+
 static func primary_target_id(event: Dictionary) -> StringName:
 	var explicit_id := StringName(event.get(&"primary_target_id", &""))
 	if explicit_id != &"":

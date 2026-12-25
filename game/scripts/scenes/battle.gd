@@ -131,7 +131,7 @@ var _building_pilot := {}
 var _perspective_models := false
 
 ## 纯表现时钟：不写战斗回合、地图、存档或随机种子。
-const LIGHTING_CYCLE_SECONDS := 180.0
+const LIGHTING_CYCLE_SECONDS := 360.0
 var _lighting_progress := 0.35
 var _landscape := &""
 var _night_audio := false
@@ -1510,7 +1510,7 @@ func _on_cancel() -> void:
 	if _cheats != null and _cheats.cancel_teleport():
 		return
 	if battle_ui != null and battle_ui.is_intel_modal_open():
-		battle_ui.set_sidebar_visible(false)
+		battle_ui.back_from_intel()
 		return
 	if turn_director.is_hosting():
 		return

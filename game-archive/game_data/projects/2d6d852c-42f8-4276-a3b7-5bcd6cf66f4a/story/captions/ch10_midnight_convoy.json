@@ -84,32 +84,44 @@
         {
           "speaker": "thief",
           "emotion": "serious",
-          "text": "信里说，他愿交出两国在苍脊山脉互相设伏的绝密军情图，条件是今夜放行一支途经黑松峡谷的帝国辎重车队。"
+          "text": "信里说，他愿交出两国在苍脊山脉互相设伏的绝密军情图，条件是今夜放行一支途经黑松峡谷的帝国辎重车队。",
+          "text_ja": "手紙によると、蒼脊山脈で両国が互いに伏兵を置いた極秘の軍事地図を渡すって。条件は今夜、黒松峡谷を通る帝国の輸送隊を通すことだ。",
+          "voice_ja": "audio/voice/story_ja/ch10_pre_choice_02_thief.ogg"
         },
         {
           "speaker": "thief",
           "emotion": "stern",
-          "text": "但我摸进峡谷北口掀了蓬布——后十二辆重车里全蹲着黑甲帝国突袭精锐！车辙直指西南方毫无防备的青石边镇！"
+          "text": "但我摸进峡谷北口掀了蓬布——后十二辆重车里全蹲着黑甲帝国突袭精锐！车辙直指西南方毫无防备的青石边镇！",
+          "text_ja": "だが俺が峡谷の北口に忍び込んで幌をめくったら、後ろの荷車十二台に黒鎧の帝国精鋭奇襲部隊が潜んでた！轍は南西の無防備な国境の町、青石に向かってる！",
+          "voice_ja": "audio/voice/story_ja/ch10_pre_choice_03_thief.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "他们想趁夜屠平青石边镇、顺便切断神权国侧翼补给！镇子里还有四百多户没撤走的百姓！"
+          "text": "他们想趁夜屠平青石边镇、顺便切断神权国侧翼补给！镇子里还有四百多户没撤走的百姓！",
+          "text_ja": "夜陰に乗じて青石を皆殺しにして、ついでに神権国の側面の補給を断つ気よ！町にはまだ四百世帯以上の人が残ってる！",
+          "voice_ja": "audio/voice/story_ja/ch10_pre_choice_04_pegasus.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "统帅，我必须把账算清楚。没有这份伏兵军情图，三日后我们踏入苍脊主隘口就是瞎子，义勇军极可能全军覆没。但放行车队，边镇今晚必成焦土。"
+          "text": "统帅，我必须把账算清楚。没有这份伏兵军情图，三日后我们踏入苍脊主隘口就是瞎子，义勇军极可能全军覆没。但放行车队，边镇今晚必成焦土。",
+          "text_ja": "司令、はっきり申し上げる。伏兵の地図がなければ三日後、蒼脊の主峠へ目隠しで入ることになる。義勇軍は全滅しかねない。だが輸送隊を通せば今夜町は焼け野原だ。",
+          "voice_ja": "audio/voice/story_ja/ch10_pre_choice_05_adjutant.ogg"
         },
         {
           "speaker": "mercenary",
           "emotion": "smirk",
-          "text": "很公平的烂账。截杀车队保边镇，回头咱们进苍脊山脉拿命去赌；放行车队拿保命底牌，边镇那几百口人今晚变焦炭。"
+          "text": "很公平的烂账。截杀车队保边镇，回头咱们进苍脊山脉拿命去赌；放行车队拿保命底牌，边镇那几百口人今晚变焦炭。",
+          "text_ja": "ひどいが釣り合ってる。輸送隊を潰して町を守れば、俺たちは蒼脊山脈で命を賭ける。通して命綱を手に入れれば、町の何百人が今夜炭になる。",
+          "voice_ja": "audio/voice/story_ja/ch10_pre_choice_06_mercenary.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "还有一件事别忘了——今夜亲自押队的，多半就是他本人。拔剑截杀，你和他之间最后一点旧情，今晚就彻底断干净了。"
+          "text": "还有一件事别忘了——今夜亲自押队的，多半就是他本人。拔剑截杀，你和他之间最后一点旧情，今晚就彻底断干净了。",
+          "text_ja": "もう一つ忘れるな。今夜の護衛はおそらくあいつ自身だ。剣を抜いて襲えば、お前とあいつに残った最後の絆も今夜きれいに切れるぞ。",
+          "voice_ja": "audio/voice/story_ja/ch10_pre_choice_07_best_friend.ogg"
         }
       ],
       "choices": [
@@ -151,12 +163,16 @@
           "speaker": "hero",
           "emotion": "sad",
           "text": "……全军按兵不动。如果义勇军在苍脊全军覆没，死的不止一个边镇。这笔血债，记在我一个人头上。",
-          "background": "bg_ch10_gorge_distant_fire"
+          "background": "bg_ch10_gorge_distant_fire",
+          "text_ja": "……全軍、動くな。義勇軍が蒼脊で全滅したら、犠牲は町一つじゃ済まない。この血の罪は俺一人が背負う。",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_allow_01_hero.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "shock",
-          "text": "你说什么？！下面那十二辆车里全是杀人的屠夫！"
+          "text": "你说什么？！下面那十二辆车里全是杀人的屠夫！",
+          "text_ja": "何言ってるの！？下の荷車十二台、中はみんな人殺しよ！",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_allow_02_pegasus.ogg"
         },
         {
           "speaker": "narrator",
@@ -167,7 +183,9 @@
         {
           "speaker": "imperial_friend",
           "emotion": "serious",
-          "text": "……多谢你信我这一回，老朋友。苍脊两侧的暗哨与伏兵都在图里。别恨我……等你站到必须替整个国家做决定那天，你会明白我为何这么选。"
+          "text": "……多谢你信我这一回，老朋友。苍脊两侧的暗哨与伏兵都在图里。别恨我……等你站到必须替整个国家做决定那天，你会明白我为何这么选。",
+          "text_ja": "……今回だけでも信じてくれてありがとう、友よ。蒼脊の両側の隠し哨所も伏兵も地図にある。恨まないでくれ……いつか国全体のために決断する立場になれば、お前にも分かるさ。",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_allow_04_imperial_friend.ogg"
         },
         {
           "speaker": "narrator",
@@ -178,12 +196,16 @@
         {
           "speaker": "pegasus",
           "emotion": "despair",
-          "text": "你听见了吗……那是青石边镇的钟声。你手里那卷图……是用四百多条人命换来的！"
+          "text": "你听见了吗……那是青石边镇的钟声。你手里那卷图……是用四百多条人命换来的！",
+          "text_ja": "聞こえる……？青石の鐘よ。その地図は……四百人以上の命と引き換えに手に入れたんだよ！",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_allow_06_pegasus.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "stern",
-          "text": "……记住我们在碎月营火上的约定。你离那条线，已经很近了。"
+          "text": "……记住我们在碎月营火上的约定。你离那条线，已经很近了。",
+          "text_ja": "……砕月の焚き火で交わした約束を忘れるな。お前、もうあの一線のすぐそばだぞ。",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_allow_07_best_friend.ogg"
         }
       ]
     },
@@ -200,17 +222,23 @@
           "emotion": "determined",
           "sfx": "sfx_fire_burst",
           "text": "放箭！点燃油桶——一辆车也别放过！",
-          "background": "bg_ch10_gorge_road_fire"
+          "background": "bg_ch10_gorge_road_fire",
+          "text_ja": "放て！油樽に火をつけろ！一台も逃がすな！",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_intercept_01_hero.ogg"
         },
         {
           "speaker": "thief",
           "emotion": "confident",
-          "text": "两侧暗哨全摸干净了！火油桶炸得漂亮，蓬布底下果然全是黑甲精锐！"
+          "text": "两侧暗哨全摸干净了！火油桶炸得漂亮，蓬布底下果然全是黑甲精锐！",
+          "text_ja": "両側の見張りは全部片づけた！油樽が派手に吹き飛んだぜ！やっぱり幌の下は黒鎧の精鋭だらけだ！",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_intercept_02_thief.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "determined",
-          "text": "绝不能让他们靠近青石边镇半步！全军压上！"
+          "text": "绝不能让他们靠近青石边镇半步！全军压上！",
+          "text_ja": "青石の町に一歩も近づけるな！全軍、前へ！",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_intercept_03_pegasus.ogg"
         },
         {
           "speaker": "narrator",
@@ -222,17 +250,23 @@
           "speaker": "imperial_friend",
           "emotion": "angry",
           "text": "竟然真的是你！我冒着军法风险给你送去苍脊绝密布防图，把命和信任押在你身上——你就这样回报我？！",
-          "voice_slot": "surprise"
+          "voice_slot": "surprise",
+          "text_ja": "本当にお前なのか！軍法を犯す危険を冒して蒼脊の極秘配備図を届けたんだぞ！命も信頼もお前に賭けたのに、これがその報いか！？",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_intercept_05_imperial_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "stern",
-          "text": "你身后十二辆车里装的，是去屠杀边镇四百多名百姓的刀！我可以欠你的情，但我绝不用无辜者的命来换一条活路！"
+          "text": "你身后十二辆车里装的，是去屠杀边镇四百多名百姓的刀！我可以欠你的情，但我绝不用无辜者的命来换一条活路！",
+          "text_ja": "お前の後ろの荷車十二台に積んであるのは、町の四百人以上の民を虐殺する刃だ！お前に借りは作れても、罪のない人の命で逃げ道を買うわけにはいかない！",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_intercept_06_hero.ogg"
         },
         {
           "speaker": "imperial_friend",
           "emotion": "fierce",
-          "text": "幼稚！心软救不了中立国，只会害死你身后所有人！既然你亲手斩断了最后的情分——突袭队，结阵杀出去！"
+          "text": "幼稚！心软救不了中立国，只会害死你身后所有人！既然你亲手斩断了最后的情分——突袭队，结阵杀出去！",
+          "text_ja": "甘い！情けで中立国は救えん！後ろの者を皆死なせるだけだ！お前が最後の絆を断ち切った以上……奇襲隊、陣を組んで突破しろ！",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_intercept_07_imperial_friend.ogg"
         }
       ]
     },
@@ -253,17 +287,23 @@
         {
           "speaker": "imperial_friend",
           "emotion": "cold",
-          "text": "……很好。边镇保住了，军情图也烧成灰了。三日后的苍脊山脉，没人会再给你留活路。下次见面，我们之间只剩生死。"
+          "text": "……很好。边镇保住了，军情图也烧成灰了。三日后的苍脊山脉，没人会再给你留活路。下次见面，我们之间只剩生死。",
+          "text_ja": "……結構だ。町は守れた。軍事地図も灰になった。三日後の蒼脊山脈で、お前に逃げ道を残す者はもういない。次に会えば殺し合うだけだ。",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_intercept_post_02_imperial_friend.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "relieved",
-          "text": "警钟没响……青石边镇保住了。谢谢你，没有放弃他们。"
+          "text": "警钟没响……青石边镇保住了。谢谢你，没有放弃他们。",
+          "text_ja": "警鐘が鳴らなかった……青石を守れたんだね。みんなを見捨てないでくれてありがとう。",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_intercept_post_03_pegasus.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "百姓是保住了，但我们也彻底失去了两国埋伏的情报。三日后踏入苍脊主隘口，将是九死一生的盲战——全军立刻整备！"
+          "text": "百姓是保住了，但我们也彻底失去了两国埋伏的情报。三日后踏入苍脊主隘口，将是九死一生的盲战——全军立刻整备！",
+          "text_ja": "民は守れたが両国の伏兵の情報は完全に失った。三日後の蒼脊の主峠では何も見えぬまま死地に飛び込むぞ。全軍、直ちに準備にかかれ！",
+          "voice_ja": "audio/voice/story_ja/ch10_branch_intercept_post_04_adjutant.ogg"
         }
       ]
     }

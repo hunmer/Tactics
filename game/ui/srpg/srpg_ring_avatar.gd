@@ -1,4 +1,4 @@
-## 行动序竖卡。阵营色保留在最外框，选中与已行动分别由箭头和立绘亮度表示。
+## 行动序竖卡。阵营色用于卡底和血条，选中与已行动分别由箭头和立绘亮度表示。
 class_name SrpgRingAvatar
 extends SrpgButton
 
@@ -20,7 +20,8 @@ func set_unit(unit: Dictionary, active: bool = false) -> void:
 	var color: Color = unit.get("hp_color", fallback)
 	var base := get_theme_stylebox("normal").duplicate() as StyleBoxFlat
 	base.border_color = color
-	base.bg_color = Color("201910").lerp(color, 0.32 if active else 0.13)
+	base.bg_color = Color("18131a").lerp(color, 0.86 if active else 0.58)
+	$Frame.self_modulate = Color(1.45, 1.32, 1.0) if active else Color.WHITE
 	add_theme_stylebox_override("normal", base)
 	add_theme_stylebox_override("disabled", base)
 	var hover := base.duplicate() as StyleBoxFlat

@@ -93,32 +93,44 @@
         {
           "speaker": "pegasus",
           "emotion": "panic",
-          "text": "不好了！两线同时告急！西侧帝国重骑正绕过主阵，直扑中立国西境的难民集结地，再不拦住，半个时辰就会被踏平！"
+          "text": "不好了！两线同时告急！西侧帝国重骑正绕过主阵，直扑中立国西境的难民集结地，再不拦住，半个时辰就会被踏平！",
+          "text_ja": "大変、両戦線から同時に急報よ！西では帝国重騎兵が本陣を迂回して中立国西境の難民集結地に向かってる！今止めないと一時間で踏み潰される！",
+          "voice_ja": "audio/voice/story_ja/ch11_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "可东侧裂谷里，神权国圣裁军正趁乱押送十几辆铁笼囚车，把上百名被俘精灵往祭坛拖，准备活取水晶！"
+          "text": "可东侧裂谷里，神权国圣裁军正趁乱押送十几辆铁笼囚车，把上百名被俘精灵往祭坛拖，准备活取水晶！",
+          "text_ja": "でも東の裂谷では神権国の聖裁軍が混乱に乗じて鉄檻の護送車を十数台も運んでる！百人以上のエルフを祭壇に引きずって、生きたまま水晶を奪う気よ！",
+          "voice_ja": "audio/voice/story_ja/ch11_pre_battle_03_pegasus.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "统帅，我们兵力只够集中全力撕开一边缺口！更致命的是——此刻两国势均力敌，我们拆掉哪头巨兽的侧翼，另一头就会立刻反吞对方、夺走卷轴，成为大陆唯一的终极霸主！"
+          "text": "统帅，我们兵力只够集中全力撕开一边缺口！更致命的是——此刻两国势均力敌，我们拆掉哪头巨兽的侧翼，另一头就会立刻反吞对方、夺走卷轴，成为大陆唯一的终极霸主！",
+          "text_ja": "司令、兵を集中しても一方しか突破できない！さらに悪いことに両国の力は今互角だ。片方の側面を崩せばもう片方がすぐ相手を呑み込み、巻物を奪って大陸唯一の覇者になる！",
+          "voice_ja": "audio/voice/story_ja/ch11_pre_battle_04_adjutant.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "shock",
-          "text": "先击溃帝国，神权国必将夺走「镇岳残卷」集齐双卷；先击溃神权国，帝国必将踏平教廷夺走「祈光残卷」与水晶定位阵……"
+          "text": "先击溃帝国，神权国必将夺走「镇岳残卷」集齐双卷；先击溃神权国，帝国必将踏平教廷夺走「祈光残卷」与水晶定位阵……",
+          "text_ja": "帝国を先に倒せば神権国が「鎮岳の残巻」を奪って二巻を揃える。神権国を先に倒せば帝国が教廷を踏み潰し、「祈光の残巻」と水晶の測位陣を奪うでしょう……",
+          "voice_ja": "audio/voice/story_ja/ch11_pre_battle_05_priest.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "calm",
-          "text": "无论你选哪一边，我都站在你身旁。不要替我背负愧疚——你只需要决定，你最不能放手的是什么。"
+          "text": "无论你选哪一边，我都站在你身旁。不要替我背负愧疚——你只需要决定，你最不能放手的是什么。",
+          "text_ja": "どちらを選んでも私はあなたの隣にいる。私に負い目を感じないで。どうしても手放せないものが何か、それだけ決めて。",
+          "voice_ja": "audio/voice/story_ja/ch11_pre_battle_06_elf.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "determined",
-          "text": "巨兽已经在互相吞噬了！选吧，我们今天撕开哪一边？！"
+          "text": "巨兽已经在互相吞噬了！选吧，我们今天撕开哪一边？！",
+          "text_ja": "巨獣どもはもう食い合ってるぞ！選べ、今日はどっちを切り崩す！？",
+          "voice_ja": "audio/voice/story_ja/ch11_pre_battle_07_best_friend.ogg"
         }
       ],
       "choices": [
@@ -159,12 +171,16 @@
           "emotion": "determined",
           "sfx": "sfx_scroll_resonance",
           "text": "全军向西！借「裂隙残卷」共鸣撕碎帝国侧翼，绝不能让铁骑踏进西境难民营！",
-          "background": "bg_ch11_west_ridge_white_beam"
+          "background": "bg_ch11_west_ridge_white_beam",
+          "text_ja": "全軍、西へ！「裂け目の残巻」の共鳴で帝国の側面を砕け！西境の難民営に鉄騎を一歩も入れるな！",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_a_clash_01_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "confident",
-          "text": "明白！跟我撕开他们的重甲阵脚！"
+          "text": "明白！跟我撕开他们的重甲阵脚！",
+          "text_ja": "了解！俺に続け、重装の陣を崩すぞ！",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_a_clash_02_best_friend.ogg"
         },
         {
           "speaker": "narrator",
@@ -191,22 +207,30 @@
         {
           "speaker": "hierarch",
           "emotion": "serene",
-          "text": "多谢你们替教廷折断了帝国的利爪，迷途的孩子们。「祈光」与「镇岳」既已归于神座之下，伪善的城邦与顽固的帝国便再无存在的必要。"
+          "text": "多谢你们替教廷折断了帝国的利爪，迷途的孩子们。「祈光」与「镇岳」既已归于神座之下，伪善的城邦与顽固的帝国便再无存在的必要。",
+          "text_ja": "迷える子らよ、教廷に代わって帝国の爪を折ってくれたことに感謝します。「祈光」と「鎮岳」が神の御座に帰した今、偽善の都市国家も頑迷な帝国も、もう不要です。",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_a_end_02_hierarch.ogg"
         },
         {
           "speaker": "hierarch",
           "emotion": "cold",
-          "text": "回去吧。等圣城地下的水晶定位阵彻底点亮那一日——圣林的大门，将由你们亲手替我打开。"
+          "text": "回去吧。等圣城地下的水晶定位阵彻底点亮那一日——圣林的大门，将由你们亲手替我打开。",
+          "text_ja": "お帰りなさい。聖都の地下の水晶測位陣が光で満ちる日……あなた方の手で私のために聖林の扉を開いていただきます。",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_a_end_03_hierarch.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "shock",
-          "text": "他拿到两卷了……帝国已无力牵制教廷。下一个被碾碎的，就是中立国与圣林。"
+          "text": "他拿到两卷了……帝国已无力牵制教廷。下一个被碾碎的，就是中立国与圣林。",
+          "text_ja": "二巻を手に入れたか……もはや帝国に教廷を抑える力はない。次に潰されるのは中立国と聖林じゃ。",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_a_end_04_priest.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "我们守住了西境百姓，却亲手放出了最可怕的白色狂潮……准备迎战吧，第四卷的钟声已经敲响了。"
+          "text": "我们守住了西境百姓，却亲手放出了最可怕的白色狂潮……准备迎战吧，第四卷的钟声已经敲响了。",
+          "text_ja": "西境の民は守った。だが俺たちの手で恐ろしい白い奔流を解き放ってしまった……戦いに備えよう。第四巻の鐘が鳴ったんだ。",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_a_end_05_hero.ogg"
         }
       ]
     },
@@ -223,12 +247,16 @@
           "emotion": "determined",
           "sfx": "sfx_scroll_resonance",
           "text": "全军向东！击溃神权国圣裁军，砸开铁笼把被俘的精灵全部救出来！",
-          "background": "bg_ch11_east_rift_blood_sunset"
+          "background": "bg_ch11_east_rift_blood_sunset",
+          "text_ja": "全軍、東へ！神権国の聖裁軍を撃破しろ！鉄檻を壊し、捕まったエルフを全員救い出すぞ！",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_b_clash_01_hero.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "determined",
-          "text": "交给我！审判官一个都别想把囚车拖进祭坛！"
+          "text": "交给我！审判官一个都别想把囚车拖进祭坛！",
+          "text_ja": "任せて！審判官どもに護送車を一台だって祭壇に運ばせないわ！",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_b_clash_02_pegasus.ogg"
         },
         {
           "speaker": "narrator",
@@ -255,22 +283,30 @@
         {
           "speaker": "emperor",
           "emotion": "stern",
-          "text": "干得不错，中立国的小子。你替朕省了三个月的攻城时间。披白袍的骗子已经完了，现在大陆只剩一个声音。"
+          "text": "干得不错，中立国的小子。你替朕省了三个月的攻城时间。披白袍的骗子已经完了，现在大陆只剩一个声音。",
+          "text_ja": "よくやった、中立国の小僧。おかげで三か月の攻城戦が省けた。白衣の詐欺師どもは終わった。今や大陸の声は一つだ。",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_b_end_02_emperor.ogg"
         },
         {
           "speaker": "emperor",
           "emotion": "cold",
-          "text": "灰潮不会等你们这些软弱的城邦开完会。三日之内，带着「裂隙残卷」和那名精灵族长之女向帝国臣服——否则，朕的铁骑便踏平碎月湾，亲手来取。"
+          "text": "灰潮不会等你们这些软弱的城邦开完会。三日之内，带着「裂隙残卷」和那名精灵族长之女向帝国臣服——否则，朕的铁骑便踏平碎月湾，亲手来取。",
+          "text_ja": "灰潮は軟弱な都市国家の会議が終わるまで待たぬ。三日以内に「裂け目の残巻」とエルフの族長の娘を連れて帝国に服従せよ。さもなくば朕の鉄騎で砕月湾を蹂躙し、自ら取りに行く。",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_b_end_03_emperor.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "神权国倒了……但现在站在我们面前的，是一头比教廷更清醒、更冷酷的黑铁巨兽。"
+          "text": "神权国倒了……但现在站在我们面前的，是一头比教廷更清醒、更冷酷的黑铁巨兽。",
+          "text_ja": "神権国は倒れた……だが今我々の前にいるのは、教廷より冷静で冷酷な黒鉄の巨獣だ。",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_b_end_04_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "不管来的是神权还是黑铁，我们都不会交出任何人。撤回碎月湾防线，准备迎接最后的决战！"
+          "text": "不管来的是神权还是黑铁，我们都不会交出任何人。撤回碎月湾防线，准备迎接最后的决战！",
+          "text_ja": "神権だろうと黒鉄だろうと誰も渡さない。砕月湾の防衛線まで撤退し、最後の決戦に備えろ！",
+          "voice_ja": "audio/voice/story_ja/ch11_branch_route_b_end_05_hero.ogg"
         }
       ]
     }

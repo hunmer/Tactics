@@ -6,6 +6,8 @@
 
 [ext_resource type="Script" path="res://ui/components/pixel_option_button.gd" id="4"]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/unit_detail.tscn" id="sheet"]
+
 [node name="GameUIComponentGallery" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -372,6 +374,7 @@ theme_override_constants/v_separation = 16
 alignment = 1
 
 [node name="分隔与装饰" type="ScrollContainer" parent="Body/Tabs"]
+tooltip_text = "渐变标题栏、分隔线与装饰"
 visible = false
 layout_mode = 2
 horizontal_scroll_mode = 0
@@ -430,6 +433,18 @@ size_flags_horizontal = 3
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
 alignment = 1
+
+[node name="双栏卡片" type="ScrollContainer" parent="Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="SheetSample" parent="Body/Tabs/双栏卡片" instance=ExtResource("sheet")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 520)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="Status" type="Label" parent="Body"]
 unique_name_in_owner = true

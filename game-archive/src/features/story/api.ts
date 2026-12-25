@@ -103,6 +103,8 @@ export type BackgroundTransition = { type: keyof typeof transitionLabels; durati
 export interface StoryLine {
   transition?: BackgroundTransition
   background?: string
+  text_ja?: string
+  voice_ja?: string
   voice_slot?: string
   speaker?: string
   emotion?: string

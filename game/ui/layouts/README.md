@@ -12,7 +12,7 @@
 | 战场情报、兼容侧栏、托管偏好 | battle_intel、battle_sidebar、battle_preferences |
 | 沉浸战斗双方角色卡与出招名 | immersive_hud |
 | 行动、选择列表、兼容菜单、背包交换 | battle_actions、battle_picker、battle_menu、battle_trade |
-| 单位详情、战技说明、底部预测、预测详情 | unit_detail、battle_skill、forecast、battle_preview |
+| 单位详情、战技说明、底部预测、预测详情 | unit_detail、unit_detail_entry、battle_skill、forecast、battle_preview |
 | 教学、胜负条件、升级、结果横幅、提示 | tutorial、battle_objectives、level_up、battle_banner、battle_toast |
 | 节点光环头像 | node_portrait |
 | 战斗行动序半身卡片 | turn_card |
@@ -21,7 +21,7 @@
 | 技能槽、物品格 | action_slot |
 | 生命、魔力、经验条 | resource_meter |
 | 状态徽章、任务目标 | info_row |
-| 游戏 UI 画廊示例卡片 | game_ui_sample |
+| 游戏 UI 画廊示例卡片、渐变标题栏 | game_ui_sample、gradient_heading |
 | 工作室、热更新 | studio、reload_corner、reload_prompt |
 | 兼容战役页 | campaign_save_select、campaign_hub、campaign_levels、campaign_shop、campaign_equipment |
 | 通用弹窗、边框、帧率、组件展示 | modal、pixel_modal、frame、fps、uikit |

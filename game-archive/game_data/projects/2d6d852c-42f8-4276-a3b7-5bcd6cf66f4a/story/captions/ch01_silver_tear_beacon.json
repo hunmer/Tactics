@@ -67,7 +67,9 @@
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "……父亲留下的这柄剑，护手上的边防旧纹都快磨平了。只要灰潮还在蔓延，这片大陆就永远没有真正的黎明。"
+          "text": "……父亲留下的这柄剑，护手上的边防旧纹都快磨平了。只要灰潮还在蔓延，这片大陆就永远没有真正的黎明。",
+          "text_ja": "……父さんの形見の剣も、鍔に刻まれた国境守備隊の紋がもう消えかけてる。灰潮が広がり続ける限り、この大陸に本当の夜明けは来ない。",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_02_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -78,23 +80,31 @@
         {
           "speaker": "messenger",
           "emotion": "panic",
-          "text": "报——！少爷，不好了！帝国的重装铁骑强渡银泪河了！西门已破，谷仓和外庄全烧起来了！"
+          "text": "报——！少爷，不好了！帝国的重装铁骑强渡银泪河了！西门已破，谷仓和外庄全烧起来了！",
+          "text_ja": "急報！若様、大変です！帝国の重騎兵が銀涙川を強行渡河しました！西門は破られ、穀倉も郊外の村々も火の海です！",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_04_messenger.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "shock",
           "text": "怎么会这么快？北岸斥候哨和城邦援军呢？",
-          "voice_slot": "surprise"
+          "voice_slot": "surprise",
+          "text_ja": "もうそこまで？北岸の哨戒所と都市国家の援軍は？",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_05_hero.ogg"
         },
         {
           "speaker": "messenger",
           "emotion": "panic",
-          "text": "斥候哨全灭了……半个时辰前商会送来急令，说黑市流出的「裂隙残卷」引来了帝国主力，议会下令弃守边境、收缩保财！正规军主将已经撤走了！"
+          "text": "斥候哨全灭了……半个时辰前商会送来急令，说黑市流出的「裂隙残卷」引来了帝国主力，议会下令弃守边境、收缩保财！正规军主将已经撤走了！",
+          "text_ja": "哨戒所は全滅です……一時間ほど前に商会から急令が。闇市に出た「裂け目の残巻」を追って帝国の主力が来たので、議会は国境を捨てて守りを固め、財産を守れと！正規軍の将はもう撤退しました！",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_06_messenger.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "angry",
-          "text": "弃守？！外庄还有三百多户领民没过河！立刻吹撤离号，让所有人往银泪河东渡口跑，我去西街口挡住他们！"
+          "text": "弃守？！外庄还有三百多户领民没过河！立刻吹撤离号，让所有人往银泪河东渡口跑，我去西街口挡住他们！",
+          "text_ja": "見捨てるだって！？郊外にはまだ三百世帯以上の領民がいる！すぐ避難の角笛を吹け！全員、銀涙川の東の渡し場へ！俺は西通りの入り口で食い止める！",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_07_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -105,28 +115,38 @@
         {
           "speaker": "best_friend",
           "emotion": "smirk",
-          "text": "就你一个人挡重骑兵？脑子被烟熏坏了？"
+          "text": "就你一个人挡重骑兵？脑子被烟熏坏了？",
+          "text_ja": "一人で重騎兵を止める気か？煙で頭までやられたかよ？",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_09_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "surprised",
           "text": "你不是在城邦卫队吗？商会不是下了撤退令？",
-          "voice_slot": "question"
+          "voice_slot": "question",
+          "text_ja": "お前、都市の衛兵隊にいるはずじゃ？商会から撤退命令が出たんだろ？",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_10_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "confident",
-          "text": "废话，撤退令我撕了。你们家那帮商会议员算盘打得震天响，我懒得听。再说了，我要是不回来，谁替你收尸？"
+          "text": "废话，撤退令我撕了。你们家那帮商会议员算盘打得震天响，我懒得听。再说了，我要是不回来，谁替你收尸？",
+          "text_ja": "ああ、破り捨てたよ。お前んとこの商会議員どもがそろばんを弾く音なんざ、うるさくて聞いてられるか。それに俺が戻らなきゃ、誰がお前の骨を拾うんだ？",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_11_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "relieved",
-          "text": "……谢了。"
+          "text": "……谢了。",
+          "text_ja": "……ありがとな。",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_12_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "省省吧，等你活着过了银泪河再请我喝酒。东渡口那边还有人在死扛，我们杀过去汇合！跟紧点，别拖我后腿！"
+          "text": "省省吧，等你活着过了银泪河再请我喝酒。东渡口那边还有人在死扛，我们杀过去汇合！跟紧点，别拖我后腿！",
+          "text_ja": "礼はいい。生きて銀涙川を渡れたら一杯おごれよ。東の渡し場でまだ粘ってる連中がいる。斬り込んで合流するぞ！遅れんなよ！",
+          "voice_ja": "audio/voice/story_ja/ch01_pre_battle_13_best_friend.ogg"
         }
       ]
     },
@@ -141,37 +161,51 @@
           "speaker": "adjutant",
           "emotion": "serious",
           "text": "左翼顶住！长枪压低，别让敌骑冲上桥板！长官弃阵跑了，军纪还在——平民全部过桥之前，谁敢后退半步，我先斩了他！",
-          "background": "bg_ch01_silver_tear_ford"
+          "background": "bg_ch01_silver_tear_ford",
+          "text_ja": "左翼、踏ん張れ！長槍を低く構えろ！敵騎を橋に上げるな！上官が逃げても軍紀は生きてるぞ。民が全員渡り切る前に一歩でも退く奴は私が斬る！",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_rally_01_adjutant.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "smirk",
-          "text": "哟，正规军里居然还有没跑的硬骨头？"
+          "text": "哟，正规军里居然还有没跑的硬骨头？",
+          "text_ja": "へえ、正規軍にも逃げずに踏ん張る奴がいたか！",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_rally_02_best_friend.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "calm",
-          "text": "两位来得正好。渡口还有两批难民未渡河，至少需要撑住数个回合。帝国前锋骑兵正在桥西集结。"
+          "text": "两位来得正好。渡口还有两批难民未渡河，至少需要撑住数个回合。帝国前锋骑兵正在桥西集结。",
+          "text_ja": "二人ともいいところに来た。避難民があと二組残っている。最低でも数ターンは持ちこたえねば。帝国の先鋒騎兵が橋の西に集結中だ。",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_rally_03_adjutant.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "confident",
-          "text": "拿命硬扛？不如让我带人从侧翼捅穿他们的弓手阵！"
+          "text": "拿命硬扛？不如让我带人从侧翼捅穿他们的弓手阵！",
+          "text_ja": "命を張って耐えるだけか？俺に兵を貸せ。横から弓兵の陣をぶち抜いてやる！",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_rally_04_best_friend.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "stern",
-          "text": "莽撞。侧翼是开阔平原，轻甲撞重骑就是送死。守住桥头工事与左侧林地，用地形吃掉冲锋势能，才是最稳的打法。"
+          "text": "莽撞。侧翼是开阔平原，轻甲撞重骑就是送死。守住桥头工事与左侧林地，用地形吃掉冲锋势能，才是最稳的打法。",
+          "text_ja": "無謀だ。側面は開けた平原だぞ。軽装で重騎兵に挑むのは自殺行為だ。橋頭の防塁と左の森を固め、地形で突撃の勢いを殺すのが一番確実だ。",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_rally_05_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "都别吵！副官守正桥卡住重骑，你借林地切他们侧翼游骑，我居中补位！我们的目标不是全歼敌军——是把桥上所有活人都送过河！"
+          "text": "都别吵！副官守正桥卡住重骑，你借林地切他们侧翼游骑，我居中补位！我们的目标不是全歼敌军——是把桥上所有活人都送过河！",
+          "text_ja": "そこまでだ！副官は橋の正面で重騎兵を止めてくれ。お前は森を抜けて側面の遊撃騎兵を叩け。俺は中央で穴を埋める！目標は敵の全滅じゃない。橋にいる全員を生きて向こう岸に渡すんだ！",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_rally_06_hero.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "calm",
-          "text": "判断清晰。既然如此，渡口残部暂时听你指挥。"
+          "text": "判断清晰。既然如此，渡口残部暂时听你指挥。",
+          "text_ja": "的確な判断だ。では、渡し場の残存部隊はひとまず君の指揮に従おう。",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_rally_07_adjutant.ogg"
         }
       ]
     },
@@ -193,38 +227,52 @@
           "speaker": "hero",
           "emotion": "shock",
           "text": "……怎么会是你？",
-          "voice_slot": "surprise"
+          "voice_slot": "surprise",
+          "text_ja": "……どうしてお前が？",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_old_friend_02_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "angry",
-          "text": "好家伙。三年前在碎月湾酒馆里说「边境和平来之不易」的人，今天倒亲自带着火把来烧朋友的房子了？"
+          "text": "好家伙。三年前在碎月湾酒馆里说「边境和平来之不易」的人，今天倒亲自带着火把来烧朋友的房子了？",
+          "text_ja": "こいつは驚いた。三年前、砕月湾の酒場で「国境の平和は苦労して手に入れた」って語ってた奴が、今日は自ら松明を掲げて友達の家を焼きに来たのか？",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_old_friend_03_best_friend.ogg"
         },
         {
           "speaker": "imperial_friend",
           "emotion": "serious",
-          "text": "我说过，边境的和平从来不是求来的。东南方的灰潮每天都在往北爬，神权国那群疯子把它当成神的净化，你们中立国商会只会躲在城墙后算账——而现在，「裂隙残卷」就在你们境内现世了。"
+          "text": "我说过，边境的和平从来不是求来的。东南方的灰潮每天都在往北爬，神权国那群疯子把它当成神的净化，你们中立国商会只会躲在城墙后算账——而现在，「裂隙残卷」就在你们境内现世了。",
+          "text_ja": "言ったはずだ。国境の平和は頼んで得られるものじゃない。南東の灰潮は日ごとに北へ迫る。神権国の狂人どもは神の浄化と崇め、お前たち中立国の商会は城壁の陰で勘定ばかりだ。そこへ今、「裂け目の残巻」がお前たちの国に現れた。",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_old_friend_04_imperial_friend.ogg"
         },
         {
           "speaker": "imperial_friend",
           "emotion": "determined",
-          "text": "皇帝陛下要集齐四卷，正面终结灰潮。这是这片大陆唯一活下去的办法。老朋友，让开渡口，我可以下令不追杀平民。"
+          "text": "皇帝陛下要集齐四卷，正面终结灰潮。这是这片大陆唯一活下去的办法。老朋友，让开渡口，我可以下令不追杀平民。",
+          "text_ja": "皇帝陛下は四巻を集め、正面から灰潮に終止符を打たれる。この大陸が生き延びるにはそれしかない。旧友のよしみだ。渡し場を明け渡せば、民は追うなと命じよう。",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_old_friend_05_imperial_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "二十年前，我父亲死在边境对抗灰潮的防线上。他比任何人都想终结灰潮。但他教我的第一件事，是用剑护住身后的人——而不是把别人的家园烧成焦土，再去谈什么拯救世界。"
+          "text": "二十年前，我父亲死在边境对抗灰潮的防线上。他比任何人都想终结灰潮。但他教我的第一件事，是用剑护住身后的人——而不是把别人的家园烧成焦土，再去谈什么拯救世界。",
+          "text_ja": "二十年前、父さんは国境で灰潮を防いで死んだ。誰よりも灰潮を終わらせたがってたよ。でも父さんが最初に教えてくれたのは、剣で背中の人たちを守ることだ。人の故郷を焼け野原にしてから世界を救うなんて語ることじゃない。",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_old_friend_06_hero.ogg"
         },
         {
           "speaker": "imperial_friend",
           "emotion": "sad",
-          "text": "……你还是和以前一样固执。可固执挡不住灰潮，也挡不住帝国的铁骑。"
+          "text": "……你还是和以前一样固执。可固执挡不住灰潮，也挡不住帝国的铁骑。",
+          "text_ja": "……相変わらず頑固だな。だが意地を張っても灰潮も帝国の鉄騎も止められないぞ。",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_old_friend_07_imperial_friend.ogg"
         },
         {
           "speaker": "imperial_friend",
           "emotion": "serious",
           "sfx": "sfx_visor_close",
-          "text": "全军压上！既然谈不拢——老朋友，就用剑说话吧。"
+          "text": "全军压上！既然谈不拢——老朋友，就用剑说话吧。",
+          "text_ja": "全軍、前進！話がつかないなら……旧友よ、剣で語ろう。",
+          "voice_ja": "audio/voice/story_ja/ch01_mid_old_friend_08_imperial_friend.ogg"
         }
       ]
     },
@@ -245,27 +293,37 @@
         {
           "speaker": "adjutant",
           "emotion": "calm",
-          "text": "平民撤出两百七十余人，守桥残兵还剩二十三人。西岸封地……彻底失守了。"
+          "text": "平民撤出两百七十余人，守桥残兵还剩二十三人。西岸封地……彻底失守了。",
+          "text_ja": "避難できた民は二百七十人余り。橋を守った兵は残り二十三人。西岸の領地は……完全に陥落した。",
+          "voice_ja": "audio/voice/story_ja/ch01_post_battle_02_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "sad",
-          "text": "帝国不会停在银泪河。只要「裂隙残卷」还在中立国境内，他们迟早会架桥南下。"
+          "text": "帝国不会停在银泪河。只要「裂隙残卷」还在中立国境内，他们迟早会架桥南下。",
+          "text_ja": "帝国は銀涙川では止まらない。「裂け目の残巻」が中立国内にある限り、いずれ橋を架けて南下してくる。",
+          "voice_ja": "audio/voice/story_ja/ch01_post_battle_03_hero.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "不止帝国。商会议会连边境封地都说弃就弃，等我们退回腹地，恐怕先要面对的不是敌人的刀，而是议会里急着求和的政客。"
+          "text": "不止帝国。商会议会连边境封地都说弃就弃，等我们退回腹地，恐怕先要面对的不是敌人的刀，而是议会里急着求和的政客。",
+          "text_ja": "帝国だけじゃない。国境の領地をあっさり切り捨てた商会議会だ。内地に退いた我々を真っ先に待ち受けるのは、敵の刃より講和を急ぐ議員たちかもしれん。",
+          "voice_ja": "audio/voice/story_ja/ch01_post_battle_04_adjutant.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "gentle",
-          "text": "喂，别露出那种表情。房子烧了，至少人还活着。只要我们还在，这笔账就还没算完。"
+          "text": "喂，别露出那种表情。房子烧了，至少人还活着。只要我们还在，这笔账就还没算完。",
+          "text_ja": "おい、そんな顔すんなよ。家は焼けたが、みんな生きてる。俺たちがいる限り、この借りはまだ返せるさ。",
+          "voice_ja": "audio/voice/story_ja/ch01_post_battle_05_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "走吧。先护送大家活下去——然后，把该弄明白的账，一笔一笔算清楚。"
+          "text": "走吧。先护送大家活下去——然后，把该弄明白的账，一笔一笔算清楚。",
+          "text_ja": "行こう。まずはみんなを無事に送り届ける。それから、何があったのか一つずつきっちり突き止めよう。",
+          "voice_ja": "audio/voice/story_ja/ch01_post_battle_06_hero.ogg"
         }
       ]
     }

@@ -91,53 +91,73 @@
         {
           "speaker": "council_envoy",
           "emotion": "angry",
-          "text": "你们这些败军之将怎么闯进来了？议会正在商讨交出残卷换取停战，难民不准进内城！"
+          "text": "你们这些败军之将怎么闯进来了？议会正在商讨交出残卷换取停战，难民不准进内城！",
+          "text_ja": "敗軍の将どもが何を勝手に入ってきた！議会は今、残巻を渡して停戦する案を審議中だ。難民を内城に入れるな！",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_02_council_envoy.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "帝国前锋正在沿商道南下。我需要补给、药品和放行令，让银泪河撤出来的百姓进腹地避难。"
+          "text": "帝国前锋正在沿商道南下。我需要补给、药品和放行令，让银泪河撤出来的百姓进腹地避难。",
+          "text_ja": "帝国の先鋒が街道を南下しています。物資と薬、それに銀涙川から逃れた民を内地へ避難させる通行許可が必要です。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_03_hero.ogg"
         },
         {
           "speaker": "brother",
           "emotion": "cold",
-          "text": "封地烧了，你居然还带着两百多张只会吃白饭的嘴一路跑到这里。以家族长子的名义，我命令你立刻遣散溃兵，交出佩剑，停止这场毫无意义的抵抗。"
+          "text": "封地烧了，你居然还带着两百多张只会吃白饭的嘴一路跑到这里。以家族长子的名义，我命令你立刻遣散溃兵，交出佩剑，停止这场毫无意义的抵抗。",
+          "text_ja": "領地を焼かれた挙げ句、二百人を超す穀潰しまで引き連れてきたか。一家の長男として命じる。すぐに敗残兵を解散させ、剣を差し出せ。無意味な抵抗はもうやめろ。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_04_brother.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "shock",
           "text": "……哥？",
-          "voice_slot": "surprise"
+          "voice_slot": "surprise",
+          "text_ja": "……兄さん？",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_05_hero.ogg"
         },
         {
           "speaker": "brother",
           "emotion": "stern",
-          "text": "你每天抱着父亲留下的剑，真以为能挡住灰潮？醒醒吧！二十年前父亲拼了命死在边境防堤上，结果呢？灰潮停过一寸吗？他只是白白战死了！"
+          "text": "你每天抱着父亲留下的剑，真以为能挡住灰潮？醒醒吧！二十年前父亲拼了命死在边境防堤上，结果呢？灰潮停过一寸吗？他只是白白战死了！",
+          "text_ja": "毎日父上の形見の剣を抱いて、本当に灰潮を止められると思ってるのか？目を覚ませ！二十年前、父上は国境の防壁で命を賭して戦い、死んだ。結果はどうだ？灰潮は一寸でも止まったか？犬死にだったんだ！",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_06_brother.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "angry",
-          "text": "父亲不是白白战死的！如果没有当年守在防堤上的人，碎月湾早就变成灰海里的石碑了！"
+          "text": "父亲不是白白战死的！如果没有当年守在防堤上的人，碎月湾早就变成灰海里的石碑了！",
+          "text_ja": "父さんは犬死になんかじゃない！あのとき防壁を守った人たちがいなければ、砕月湾はとっくに灰の海に立つ墓石になってた！",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_07_hero.ogg"
         },
         {
           "speaker": "brother",
           "emotion": "determined",
-          "text": "靠凡人的刀剑和这群只会算账的议会根本救不了世界。唯有神的力量，唯有掌握圣光与卷轴的[神权国]，才能真正终结灰潮。我已决定加入[神权国]。"
+          "text": "靠凡人的刀剑和这群只会算账的议会根本救不了世界。唯有神的力量，唯有掌握圣光与卷轴的[神权国]，才能真正终结灰潮。我已决定加入[神权国]。",
+          "text_ja": "人の剣や勘定しかできぬ議会に世界は救えん。神の力、聖なる光と巻物を手にする[神権国]だけが灰潮を終わらせられる。私は[神権国]に身を投じると決めた。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_08_brother.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "shock",
-          "text": "你竟敢在战时投靠东边的神权国？！"
+          "text": "你竟敢在战时投靠东边的神权国？！",
+          "text_ja": "戦時に東の神権国に寝返る気か！？",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_09_adjutant.ogg"
         },
         {
           "speaker": "brother",
           "emotion": "cold",
-          "text": "跟我走，我能保你一命。若你执意重蹈父亲的覆辙——从今日起，我便再没有你这个弟弟。"
+          "text": "跟我走，我能保你一命。若你执意重蹈父亲的覆辙——从今日起，我便再没有你这个弟弟。",
+          "text_ja": "私と来い。命は保証する。どうしても父上と同じ過ちを繰り返すなら……今日限り、お前は私の弟ではない。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_10_brother.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "如果活下去的代价，是把身后所有人都当成筹码交出去——那这条路，你自己去走吧。"
+          "text": "如果活下去的代价，是把身后所有人都当成筹码交出去——那这条路，你自己去走吧。",
+          "text_ja": "生きるために背中にいるみんなを取引の駒にして差し出すのなら……その道は一人で行ってくれ。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_brothers_rift_11_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -157,33 +177,45 @@
           "speaker": "adjutant",
           "emotion": "serious",
           "text": "议会锁死了内城吊桥，帝国游骑已经摸到商道北口。我们没有远程弓手，很难压制乱石坡上的敌军。",
-          "background": "bg_ch02_refugee_stables"
+          "background": "bg_ch02_refugee_stables",
+          "text_ja": "議会が内城の跳ね橋を封鎖した。帝国の遊撃騎兵はもう街道の北口だ。長射程の弓兵がいない我々には、岩場の斜面の敵を抑えるのは難しい。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_hire_allies_01_adjutant.ogg"
         },
         {
           "speaker": "merc_archer",
           "emotion": "smirk",
-          "text": "那就花钱买一张能把他们从高地上射下来的弓。无国籍自由佣兵，按人头收费，不讲大义，只认金币——保你们打通南侧商道，三百枚碎月金币。"
+          "text": "那就花钱买一张能把他们从高地上射下来的弓。无国籍自由佣兵，按人头收费，不讲大义，只认金币——保你们打通南侧商道，三百枚碎月金币。",
+          "text_ja": "なら高台から奴らを射落とせる弓を買いな。国に縛られぬ自由傭兵だ。報酬は首の数次第。大義より金貨だ。砕月金貨三百枚で南の街道を必ず開いてやる。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_hire_allies_02_merc_archer.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
           "sfx": "sfx_coin_bag",
-          "text": "成交。这里是我从封地带出来的最后全部家产，分文不剩。拿了钱，请把高地上的帝国弓手清理干净。"
+          "text": "成交。这里是我从封地带出来的最后全部家产，分文不剩。拿了钱，请把高地上的帝国弓手清理干净。",
+          "text_ja": "乗った。領地から持ち出した全財産だ。これで一文無しだよ。受け取ったら、高台の帝国弓兵を一掃してくれ。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_hire_allies_03_hero.ogg"
         },
         {
           "speaker": "merc_archer",
           "emotion": "surprised",
-          "text": "哟，真舍得？你哥把家产带去孝敬神权国，你倒把老本全砸在素不相识的难民身上？行，这单生意我接了！"
+          "text": "哟，真舍得？你哥把家产带去孝敬神权国，你倒把老本全砸在素不相识的难民身上？行，这单生意我接了！",
+          "text_ja": "おいおい、本気か？兄貴は財産を神権国に貢ぎ、お前は見ず知らずの難民に全財産をつぎ込むのか？よし、その仕事、引き受けた！",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_hire_allies_04_merc_archer.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "gentle",
-          "text": "请问诸位可是护送难民突围的骑士大人？老朽奉学院之命外出「记录战火」，略通疗伤魔法。若不嫌弃，请允许老朽随队照料伤员。"
+          "text": "请问诸位可是护送难民突围的骑士大人？老朽奉学院之命外出「记录战火」，略通疗伤魔法。若不嫌弃，请允许老朽随队照料伤员。",
+          "text_ja": "失礼、難民を護衛して包囲を抜ける騎士様方ですかな？わしは学院の命で戦火の記録に出ておりましてな。治癒魔法も少々使えます。よろしければ同行して負傷者の手当てをさせてくだされ。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_hire_allies_05_priest.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "relieved",
-          "text": "我们正缺疗伤的人手。多谢先生相助，请紧跟中军，我们会护您周全。"
+          "text": "我们正缺疗伤的人手。多谢先生相助，请紧跟中军，我们会护您周全。",
+          "text_ja": "ちょうど手当てのできる人が足りなかったんです。助かります、先生。本隊を離れないでください。必ずお守りします。",
+          "voice_ja": "audio/voice/story_ja/ch02_pre_hire_allies_06_hero.ogg"
         }
       ]
     },
@@ -199,22 +231,30 @@
           "emotion": "angry",
           "sfx": "sfx_shield_bash",
           "text": "都给我滚开！议会那群软骨头让老子锁死隘口不准放难民过去——老子守了三十年边防，还从来没拿盾牌挡过自己国家的百姓！",
-          "background": "bg_ch02_trade_road_pass"
+          "background": "bg_ch02_trade_road_pass",
+          "text_ja": "どいつもこいつもどけい！議会の腰抜けどもが峠を閉ざして難民を通すなと言いおった。三十年国境を守ってきたが、自分の国の民に盾を向けたことなど一度もないわ！",
+          "voice_ja": "audio/voice/story_ja/ch02_mid_shield_veteran_01_shield_veteran.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "determined",
-          "text": "老前辈！我是原边防骑士团副官！我们正护送银泪河撤出的百姓突围，后面有帝国游骑追击！"
+          "text": "老前辈！我是原边防骑士团副官！我们正护送银泪河撤出的百姓突围，后面有帝国游骑追击！",
+          "text_ja": "先輩！元国境騎士団副官です！銀涙川から避難した民を護衛して包囲を突破中です！背後から帝国の遊撃騎兵が！",
+          "voice_ja": "audio/voice/story_ja/ch02_mid_shield_veteran_02_adjutant.ogg"
         },
         {
           "speaker": "shield_veteran",
           "emotion": "confident",
-          "text": "哈哈，正规军里总算还有带种的！让老百姓从老子盾后头穿过去！正面这帮穿黑铁皮的骑兵，老子替你们顶住！"
+          "text": "哈哈，正规军里总算还有带种的！让老百姓从老子盾后头穿过去！正面这帮穿黑铁皮的骑兵，老子替你们顶住！",
+          "text_ja": "ははは、正規軍にもまだ肝の据わった奴がいたか！民はわしの盾の後ろを通せ！正面の黒い鉄板を着た騎兵どもは、わしが受け止める！",
+          "voice_ja": "audio/voice/story_ja/ch02_mid_shield_veteran_03_shield_veteran.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "多谢前辈援手！全队借前辈盾墙掩护，弓手压制高地，护送难民加速冲出隘口！"
+          "text": "多谢前辈援手！全队借前辈盾墙掩护，弓手压制高地，护送难民加速冲出隘口！",
+          "text_ja": "加勢に感謝します！全隊、盾の壁に身を隠して進め！弓兵は高台を抑えろ！急いで難民を峠の外へ！",
+          "voice_ja": "audio/voice/story_ja/ch02_mid_shield_veteran_04_hero.ogg"
         }
       ]
     },
@@ -234,27 +274,37 @@
         {
           "speaker": "shield_veteran",
           "emotion": "serious",
-          "text": "东边传来消息，[神权国]的圣裁军团打着「共抗灰潮、支援盟友」的旗号翻过苍脊山了。议会那群老爷们，正指望着白袍子替他们挡刀呢。"
+          "text": "东边传来消息，[神权国]的圣裁军团打着「共抗灰潮、支援盟友」的旗号翻过苍脊山了。议会那群老爷们，正指望着白袍子替他们挡刀呢。",
+          "text_ja": "東から知らせだ。[神権国]の聖裁軍団が、灰潮に共に立ち向かい同盟国を救うと称して蒼脊山を越えたそうだ。議会のお偉方は白装束に盾になってもらう気らしい。",
+          "voice_ja": "audio/voice/story_ja/ch02_post_battle_02_shield_veteran.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "sad",
-          "text": "……披着白袍来的人，未必真是为了救火的。"
+          "text": "……披着白袍来的人，未必真是为了救火的。",
+          "text_ja": "……白衣をまとって来る者が、本当に火を消しに来たとは限りませんぞ。",
+          "voice_ja": "audio/voice/story_ja/ch02_post_battle_03_priest.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "不管他们来做什么，我们都得去东境亲眼看看。另外……我现在确实付不起下一笔雇佣金了，你要走的话我不强留。"
+          "text": "不管他们来做什么，我们都得去东境亲眼看看。另外……我现在确实付不起下一笔雇佣金了，你要走的话我不强留。",
+          "text_ja": "何をしに来たにせよ、東の国境へ行ってこの目で確かめよう。それと……もう次の報酬は払えそうにない。去りたいなら引き止めないよ。",
+          "voice_ja": "audio/voice/story_ja/ch02_post_battle_04_hero.ogg"
         },
         {
           "speaker": "merc_archer",
           "emotion": "smirk",
-          "text": "行了吧小少爷，去哪儿不是卖命？好不容易碰上个肯把最后家产砸在普通人身上的傻子雇主——先赊账，等你以后混出头了连本带利还我。"
+          "text": "行了吧小少爷，去哪儿不是卖命？好不容易碰上个肯把最后家产砸在普通人身上的傻子雇主——先赊账，等你以后混出头了连本带利还我。",
+          "text_ja": "よせやい、坊ちゃん。どこでだって命は切り売りするんだ。せっかく民のために全財産をはたく馬鹿な雇い主に出会えたんだし、ツケといてやるよ。出世したら利子もつけて返せよ。",
+          "voice_ja": "audio/voice/story_ja/ch02_post_battle_05_merc_archer.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "confident",
-          "text": "听见没？咱们的义勇军，总算像点样子了！走吧，去东境会会那支白色援军！"
+          "text": "听见没？咱们的义勇军，总算像点样子了！走吧，去东境会会那支白色援军！",
+          "text_ja": "聞いたか？俺たちの義勇軍もようやく様になってきたな！行こうぜ、東の国境へ白い援軍を拝みに！",
+          "voice_ja": "audio/voice/story_ja/ch02_post_battle_06_best_friend.ogg"
         }
       ]
     }

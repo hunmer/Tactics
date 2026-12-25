@@ -100,22 +100,30 @@
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "昨夜送来的教廷檄文。[神权国圣座] 宣布 [中立国] 庇护精灵异端、定为「罪国」。拂晓时分，三路圣裁军已经越过苍脊隘口。"
+          "text": "昨夜送来的教廷檄文。[神权国圣座] 宣布 [中立国] 庇护精灵异端、定为「罪国」。拂晓时分，三路圣裁军已经越过苍脊隘口。",
+          "text_ja": "昨夜届いた教廷の檄文だ。神権国の教皇は異端のエルフをかくまう中立国を「罪の国」と宣告した。明け方には三方面から聖裁軍が蒼脊の峠を越えている。",
+          "voice_ja": "audio/voice/story_ja/ch12a_pre_battle_02_adjutant.ogg"
         },
         {
           "speaker": "merc",
           "emotion": "smirk",
-          "text": "我就说披白袍的比披黑铁的难缠十倍。一边念着自由平等的经文，一边把半个帝国的尸骨踩在脚底下。"
+          "text": "我就说披白袍的比披黑铁的难缠十倍。一边念着自由平等的经文，一边把半个帝国的尸骨踩在脚底下。",
+          "text_ja": "だから言ったろ。白衣の連中は黒鉄の十倍厄介だ。自由と平等の経文を唱えながら、帝国の半分の屍を踏んでやがる。",
+          "voice_ja": "audio/voice/story_ja/ch12a_pre_battle_03_merc.ogg"
         },
         {
           "speaker": "veteran_shield",
           "emotion": "stern",
-          "text": "城邦议会已经瘫了。一半议员连夜逃往海外，剩下一半还在吵着要不要拿我们去换平安。东境防线，现在只剩我们这些人。"
+          "text": "城邦议会已经瘫了。一半议员连夜逃往海外，剩下一半还在吵着要不要拿我们去换平安。东境防线，现在只剩我们这些人。",
+          "text_ja": "都市国家の議会はもう機能しとらん。議員の半数は夜のうちに海の向こうに逃げ、残りはわしらを売って安泰を買うかでもめておる。東の守りはわしらだけだ。",
+          "voice_ja": "audio/voice/story_ja/ch12a_pre_battle_04_veteran_shield.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "他们冲着我们手里的「裂隙残卷」来，还有——"
+          "text": "他们冲着我们手里的「裂隙残卷」来，还有——",
+          "text_ja": "狙いは手元の「裂け目の残巻」、それに……",
+          "voice_ja": "audio/voice/story_ja/ch12a_pre_battle_05_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -126,28 +134,38 @@
         {
           "speaker": "elf",
           "emotion": "pain",
-          "text": "唔……！"
+          "text": "唔……！",
+          "text_ja": "うっ……！",
+          "voice_ja": "audio/voice/story_ja/ch12a_pre_battle_07_elf.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "shock",
-          "text": "你怎么了？！你额头的水晶在发烫——"
+          "text": "你怎么了？！你额头的水晶在发烫——",
+          "text_ja": "どうしたの！？額の水晶が熱くなってる！",
+          "voice_ja": "audio/voice/story_ja/ch12a_pre_battle_08_pegasus.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "shock",
           "sfx": "sfx_rosary_snap",
-          "text": "……亮起来了！圣城地下的「百晶定位阵」……他们收割了那么多精灵水晶，终于把定位阵点亮了！"
+          "text": "……亮起来了！圣城地下的「百晶定位阵」……他们收割了那么多精灵水晶，终于把定位阵点亮了！",
+          "text_ja": "……光った！聖都地下の「百晶測位陣」じゃ！あれほどのエルフの水晶を刈り集め、ついに陣を灯したか！",
+          "voice_ja": "audio/voice/story_ja/ch12a_pre_battle_09_priest.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "sad",
-          "text": "隐匿圣林的最后坐标……暴露了。族人藏了二十年的地方，守不住了。"
+          "text": "隐匿圣林的最后坐标……暴露了。族人藏了二十年的地方，守不住了。",
+          "text_ja": "隠された聖林の最後の座標が……知られたわ。一族が二十年隠してきた場所を、もう守れない。",
+          "voice_ja": "audio/voice/story_ja/ch12a_pre_battle_10_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "全员备战！先打穿眼前这支圣裁先遣军——然后立刻北上圣林！"
+          "text": "全员备战！先打穿眼前这支圣裁先遣军——然后立刻北上圣林！",
+          "text_ja": "全員、戦闘準備！目の前の聖裁先遣軍を突破したら、すぐ北の聖林へ向かうぞ！",
+          "voice_ja": "audio/voice/story_ja/ch12a_pre_battle_11_hero.ogg"
         }
       ]
     },
@@ -162,12 +180,16 @@
           "speaker": "adjutant",
           "emotion": "serious",
           "text": "「祈光」的治愈与「镇岳」的防御光环同时生效……别让他们合拢盾墙，长枪手卡死石阶拐角！",
-          "background": "bg_ch12a_east_camp_beam"
+          "background": "bg_ch12a_east_camp_beam",
+          "text_ja": "「祈光」の癒やしと「鎮岳」の守りの光輪が同時に働いている……盾の壁を閉じさせるな！長槍兵、石段の曲がり角を死守しろ！",
+          "voice_ja": "audio/voice/story_ja/ch12a_mid_assault_01_adjutant.ogg"
         },
         {
           "speaker": "veteran_shield",
           "emotion": "angry",
-          "text": "老子在边境守了三十年，还没见过披着白袍的强盗这么嚣张！"
+          "text": "老子在边境守了三十年，还没见过披着白袍的强盗这么嚣张！",
+          "text_ja": "国境を三十年守ってきたが、これほど図々しい白衣の盗賊は見たことがないわ！",
+          "voice_ja": "audio/voice/story_ja/ch12a_mid_assault_02_veteran_shield.ogg"
         },
         {
           "speaker": "narrator",
@@ -178,22 +200,30 @@
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "又是你？！你在烬海明明亲眼看见了真相！灰潮是上任圣座强行许愿酿成的灾祸——你为什么还要替这种疯子卖命？！"
+          "text": "又是你？！你在烬海明明亲眼看见了真相！灰潮是上任圣座强行许愿酿成的灾祸——你为什么还要替这种疯子卖命？！",
+          "text_ja": "またあなた！？燼海で真相を見たでしょ！灰潮は先代教皇が無理に願いを叶えようとして招いた災いよ！どうしてまだあんな狂人のために命を懸けるの！？",
+          "voice_ja": "audio/voice/story_ja/ch12a_mid_assault_04_pegasus.ogg"
         },
         {
           "speaker": "young_inquisitor",
           "emotion": "sad",
-          "text": "……看见了又如何？灰潮不会因为我知道真相就停下来。帝国垮了，中立国只会逃跑。如果连圣座的净世之愿都被否定，这片大陆还能指望谁？"
+          "text": "……看见了又如何？灰潮不会因为我知道真相就停下来。帝国垮了，中立国只会逃跑。如果连圣座的净世之愿都被否定，这片大陆还能指望谁？",
+          "text_ja": "……見たから何だ？私が真相を知っても灰潮は止まらない。帝国は崩れ、中立国は逃げるばかり。猊下の浄世の願いまで否定したら、この大陸は誰を頼ればいい？",
+          "voice_ja": "audio/voice/story_ja/ch12a_mid_assault_05_young_inquisitor.ogg"
         },
         {
           "speaker": "young_inquisitor",
           "emotion": "serious",
-          "text": "圣座谕令：阻截义勇军主力，夺回「裂隙残卷」，生擒精灵族长之女。无论前面是地狱还是深渊，我只能往前走。"
+          "text": "圣座谕令：阻截义勇军主力，夺回「裂隙残卷」，生擒精灵族长之女。无论前面是地狱还是深渊，我只能往前走。",
+          "text_ja": "猊下のご命令だ。義勇軍主力を阻み、「裂け目の残巻」を奪還し、エルフの族長の娘を生け捕りにする。この先が地獄でも深淵でも、私には進むしかない。",
+          "voice_ja": "audio/voice/story_ja/ch12a_mid_assault_06_young_inquisitor.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "既然你选择闭上眼睛替暴行开路，那就别指望我们会让步！"
+          "text": "既然你选择闭上眼睛替暴行开路，那就别指望我们会让步！",
+          "text_ja": "目を閉じて暴虐の道を開くと決めたのなら、俺たちが退くと思うな！",
+          "voice_ja": "audio/voice/story_ja/ch12a_mid_assault_07_hero.ogg"
         }
       ]
     },
@@ -213,17 +243,23 @@
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "先遣军只是在拖延我们北上的时间。圣座的主力已经绕道直扑隐匿圣林，而我们的伤兵超过三成，粮草只够五天。"
+          "text": "先遣军只是在拖延我们北上的时间。圣座的主力已经绕道直扑隐匿圣林，而我们的伤兵超过三成，粮草只够五天。",
+          "text_ja": "先遣軍の狙いは我々の北上を遅らせることだ。猊下の主力はすでに迂回して聖林へ直行している。こちらは三割以上が負傷し、兵糧は五日分しかない。",
+          "voice_ja": "audio/voice/story_ja/ch12a_post_battle_02_adjutant.ogg"
         },
         {
           "speaker": "merc",
           "emotion": "calm",
-          "text": "打完先遣打主力，打完主力打圣座。老大，这趟北上八成有去无回，你可得想清楚怎么破圣座的双卷乌龟壳。"
+          "text": "打完先遣打主力，打完主力打圣座。老大，这趟北上八成有去无回，你可得想清楚怎么破圣座的双卷乌龟壳。",
+          "text_ja": "先遣隊の次は主力、その次は教皇か。大将、北に行けばまず生きて帰れないぜ。教皇の二巻の亀の甲羅をどう割るか、よく考えとけよ。",
+          "voice_ja": "audio/voice/story_ja/ch12a_post_battle_03_merc.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "今晚休整一夜。明早拂晓，全军轻装北上圣林。"
+          "text": "今晚休整一夜。明早拂晓，全军轻装北上圣林。",
+          "text_ja": "今夜は一晩休む。明朝、夜明けとともに全軍軽装で北の聖林へ向かう。",
+          "voice_ja": "audio/voice/story_ja/ch12a_post_battle_04_hero.ogg"
         }
       ]
     },
@@ -244,53 +280,73 @@
         {
           "speaker": "hero",
           "emotion": "gentle",
-          "text": "……你的手在抖。夜里风大，把我的披风披上吧。"
+          "text": "……你的手在抖。夜里风大，把我的披风披上吧。",
+          "text_ja": "……手が震えてる。夜風が強いから俺のマントを羽織って。",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_02_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "sad",
-          "text": "嗯，有点冷……其实，我很害怕。如果今晚不说，以后大概就没有机会只说给你一个人听了。"
+          "text": "嗯，有点冷……其实，我很害怕。如果今晚不说，以后大概就没有机会只说给你一个人听了。",
+          "text_ja": "うん、少し寒い……本当は怖いの。今夜言わないと、あなた一人にだけ話せる機会はもうないと思うから。",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_03_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "别怕。明天我们就回圣林，不管圣座带了多少人，我们所有人都会护着你——"
+          "text": "别怕。明天我们就回圣林，不管圣座带了多少人，我们所有人都会护着你——",
+          "text_ja": "怖がらなくていい。明日は聖林に帰れる。猊下が何人連れてこようと、みんなで君を守るから……",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_04_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "听我说完，好吗？第九话在烬海，我只告诉了你一半的真相。我说过唯有族长血脉的母晶能解开「灵语残卷」，却没有告诉你它的代价。"
+          "text": "听我说完，好吗？第九话在烬海，我只告诉了你一半的真相。我说过唯有族长血脉的母晶能解开「灵语残卷」，却没有告诉你它的代价。",
+          "text_ja": "最後まで聞いてくれる？第九話の燼海で、あなたには半分しか話さなかった。族長の血を引く母晶だけが「霊語の残巻」を解き放てるって。でもその代償は言わなかった。",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_05_elf.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "sad",
-          "text": "二十年前，强行许愿违背了自愿之律，才招致灰潮反噬。我父亲将灵语残卷封入圣林石碑时写下了最后的锁——唯有持有母晶的我，出于自己的绝对自愿，以生命与母晶为燃料献祭，灵语残卷才能真正解封启动。"
+          "text": "二十年前，强行许愿违背了自愿之律，才招致灰潮反噬。我父亲将灵语残卷封入圣林石碑时写下了最后的锁——唯有持有母晶的我，出于自己的绝对自愿，以生命与母晶为燃料献祭，灵语残卷才能真正解封启动。",
+          "text_ja": "二十年前、無理に願いを叶えようと自由意思の掟に背いたせいで、灰潮が跳ね返った。父は聖林の石碑に残巻を封じるとき、最後の錠を刻んだの。母晶を持つ私が誰にも強いられず、自ら命と母晶を捧げて燃やすこと。それで初めて封印が解け、残巻が動き出す。",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_06_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "shock",
           "text": "你在说什么……你从一开始就知道？！从我们在东境救出你的那一天起，你就一直背着这个秘密？！",
-          "voice_slot": "surprise"
+          "voice_slot": "surprise",
+          "text_ja": "何を言ってるんだ……最初から知ってたのか！？東の国境で俺たちが君を助けた日から、ずっとそんな秘密を抱えてたのか！？",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_07_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "cry",
-          "text": "嗯。以前我以为，活着只是为了等这一天，死掉也没什么大不了。可后来和你们一起烤火，听天马丫头笨拙地向我道歉，看着你一次次挡在我前面……我突然变得很贪心。我开始怕疼，怕黑，怕再也见不到你们了。"
+          "text": "嗯。以前我以为，活着只是为了等这一天，死掉也没什么大不了。可后来和你们一起烤火，听天马丫头笨拙地向我道歉，看着你一次次挡在我前面……我突然变得很贪心。我开始怕疼，怕黑，怕再也见不到你们了。",
+          "text_ja": "うん。前はこの日を待つためだけに生きてるんだ、死ぬくらい平気だって思ってた。でもみんなと火を囲んで、天馬の子の不器用な謝り方を聞いて、何度も私をかばうあなたを見て……急に欲張りになったの。痛いのも、暗いのも、もうみんなに会えないのも怖くなった。",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_08_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "angry",
-          "text": "一定还有别的办法！第一纪元的卷轴不可能只有这一种解法！我们可以毁掉定位阵，去查学院古籍，总有替代方案——"
+          "text": "一定还有别的办法！第一纪元的卷轴不可能只有这一种解法！我们可以毁掉定位阵，去查学院古籍，总有替代方案——",
+          "text_ja": "きっと他に方法がある！第一紀の巻物に解き方が一つしかないはずがない！測位陣を壊して、学院の古文書を調べれば、何か代わりに……",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_09_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "没有别的办法的。定位阵已经亮了，圣座手握双卷。所以我求你两件事——算是我这辈子第一次、也是最后一次任性地求你。"
+          "text": "没有别的办法的。定位阵已经亮了，圣座手握双卷。所以我求你两件事——算是我这辈子第一次、也是最后一次任性地求你。",
+          "text_ja": "他に方法はないわ。もう測位陣は灯り、猊下は二巻を持ってる。だから二つお願いがあるの。一生で最初で最後のわがままだと思って。",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_10_elf.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "determined",
-          "text": "第一，到了那一刻，不要阻止我。那是唯一属于我自己的选择。第二，不要告诉任何人——尤其是天马和挚友。我不想在最后这几天里，看见他们用看死人的眼神看着我。"
+          "text": "第一，到了那一刻，不要阻止我。那是唯一属于我自己的选择。第二，不要告诉任何人——尤其是天马和挚友。我不想在最后这几天里，看见他们用看死人的眼神看着我。",
+          "text_ja": "一つ、そのときが来たら私を止めないで。私だけが決められる唯一のことなの。二つ、誰にも言わないで。特に天馬の子と、あなたの親友には。最後の何日かを、もう死んだ人を見るような目で見られたくないの。",
+          "voice_ja": "audio/voice/story_ja/ch12a_farewell_night_11_elf.ogg"
         },
         {
           "speaker": "narrator",

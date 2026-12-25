@@ -99,37 +99,51 @@
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "「勿寻」？！帝国大军就在三十里外，他作为统帅居然连夜一个人跑了？！他怕了？觉得打不过帝国就逃了？！"
+          "text": "「勿寻」？！帝国大军就在三十里外，他作为统帅居然连夜一个人跑了？！他怕了？觉得打不过帝国就逃了？！",
+          "text_ja": "「捜すな」！？帝国の大軍が十五キロ先にいるのに、司令が夜中に一人で逃げたの！？怖くなった？帝国に勝てないと思って逃げたの！？",
+          "voice_ja": "audio/voice/story_ja/ch13b_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "冷静点。马厩守卫说他是子夜独自往东南方向去的。在查明原因之前，不要轻易下结论。"
+          "text": "冷静点。马厩守卫说他是子夜独自往东南方向去的。在查明原因之前，不要轻易下结论。",
+          "text_ja": "落ち着け。馬屋の番によれば真夜中に一人で南東へ向かった。理由が分かるまで決めつけるな。",
+          "voice_ja": "audio/voice/story_ja/ch13b_pre_battle_03_adjutant.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "sad",
-          "text": "……他不会逃。"
+          "text": "……他不会逃。",
+          "text_ja": "……あの人は逃げないわ。",
+          "voice_ja": "audio/voice/story_ja/ch13b_pre_battle_04_elf.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "你别替他说话！他要是真把我们当同伴，有什么事不能当面说清楚？！"
+          "text": "你别替他说话！他要是真把我们当同伴，有什么事不能当面说清楚？！",
+          "text_ja": "かばわないで！本当に仲間だと思ってるなら、どうして顔を見て話してくれないの！？",
+          "voice_ja": "audio/voice/story_ja/ch13b_pre_battle_05_pegasus.ogg"
         },
         {
           "speaker": "brother",
           "emotion": "serious",
-          "text": "我这个弟弟虽然固执，但绝不是临阵脱逃的懦夫。他瞒着大家跑出去，一定是碰上了什么说不出口的事。"
+          "text": "我这个弟弟虽然固执，但绝不是临阵脱逃的懦夫。他瞒着大家跑出去，一定是碰上了什么说不出口的事。",
+          "text_ja": "弟は頑固だが、敵前逃亡するような臆病者じゃない。皆に黙って出たからには、言うに言えない事情があるはずだ。",
+          "voice_ja": "audio/voice/story_ja/ch13b_pre_battle_06_brother.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "行了，别吵了。帝国侦察先锋已经摸到山谷口了。副官，营地防线交给你稳住，打完前锋我立刻顺着马蹄印把那混蛋拎回来！"
+          "text": "行了，别吵了。帝国侦察先锋已经摸到山谷口了。副官，营地防线交给你稳住，打完前锋我立刻顺着马蹄印把那混蛋拎回来！",
+          "text_ja": "もういい、やめろ。帝国の偵察隊が谷口まで来てるぞ。副官、陣の守りは任せた。先鋒を倒したらすぐ蹄の跡を追ってあの馬鹿を連れ戻す！",
+          "voice_ja": "audio/voice/story_ja/ch13b_pre_battle_07_best_friend.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "determined",
-          "text": "全军听令！统帅暂缺期间，由我与[主角挚友]暂代指挥。所有人各就各位，迎敌！"
+          "text": "全军听令！统帅暂缺期间，由我与[主角挚友]暂代指挥。所有人各就各位，迎敌！",
+          "text_ja": "全軍に告ぐ！司令の不在中は私と司令の親友が指揮を代行する。全員配置につけ！迎撃！",
+          "voice_ja": "audio/voice/story_ja/ch13b_pre_battle_08_adjutant.ogg"
         }
       ]
     },
@@ -150,33 +164,45 @@
         {
           "speaker": "imperial_officer",
           "emotion": "smirk",
-          "text": "[中立国]的蠢货们，睁大眼睛看看你们身旁的[随军司祭]吧！他根本不是什么学院老者——二十年前他是神权国教廷最狂热的祭司、现任圣座的旧同门，曾亲笔下令清洗三座反抗城邦！"
+          "text": "[中立国]的蠢货们，睁大眼睛看看你们身旁的[随军司祭]吧！他根本不是什么学院老者——二十年前他是神权国教廷最狂热的祭司、现任圣座的旧同门，曾亲笔下令清洗三座反抗城邦！",
+          "text_ja": "中立国の愚か者ども、隣の従軍司祭をよく見ろ！学院の老人などではない。二十年前、神権国教廷で最も狂信的な司祭で、現教皇の同門だ！反抗した三つの都市国家の粛清を自ら書面で命じた男だぞ！",
+          "voice_ja": "audio/voice/story_ja/ch13b_mid_propaganda_02_imperial_officer.ogg"
         },
         {
           "speaker": "imperial_officer",
           "emotion": "confident",
-          "text": "连你们的统帅都连夜逃跑了，还要为一个满手血腥的教廷刽子手卖命吗？交出残卷，弃械投降！"
+          "text": "连你们的统帅都连夜逃跑了，还要为一个满手血腥的教廷刽子手卖命吗？交出残卷，弃械投降！",
+          "text_ja": "司令すら夜逃げしたのに、血まみれの教廷の処刑人のためにまだ命を懸けるのか？残巻を渡し、武器を捨てて降伏しろ！",
+          "voice_ja": "audio/voice/story_ja/ch13b_mid_propaganda_03_imperial_officer.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "sad",
-          "text": "……这些名字，这些日期，没有一个字是编的。"
+          "text": "……这些名字，这些日期，没有一个字是编的。",
+          "text_ja": "……この名前も日付も、一文字たりとも作り話ではない。",
+          "voice_ja": "audio/voice/story_ja/ch13b_mid_propaganda_04_priest.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "shock",
           "text": "司祭大人……您真的参与过神权国的清洗？！",
-          "voice_slot": "question"
+          "voice_slot": "question",
+          "text_ja": "司祭様……本当に神権国の粛清に加わってたんですか！？",
+          "voice_ja": "audio/voice/story_ja/ch13b_mid_propaganda_05_pegasus.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "stern",
-          "text": "都清醒一点！看看现在是谁把这些纸撒下来的！帝国情报部不是为了替冤魂伸张正义，他们是想用真话作刀，把我们从里面捅穿！"
+          "text": "都清醒一点！看看现在是谁把这些纸撒下来的！帝国情报部不是为了替冤魂伸张正义，他们是想用真话作刀，把我们从里面捅穿！",
+          "text_ja": "目を覚ませ！今この紙をまいたのは誰だ！帝国情報部の目的は犠牲者の無念を晴らすことじゃない。真実を刃にして我々を内から突き刺すことだ！",
+          "voice_ja": "audio/voice/story_ja/ch13b_mid_propaganda_06_adjutant.ogg"
         },
         {
           "speaker": "merc",
           "emotion": "serious",
-          "text": "最毒的宣传战从来不用假话。不过团长今天不在，没人能替你拿主意——老头，这笔二十年前的旧账，你自己决定怎么面对吧。"
+          "text": "最毒的宣传战从来不用假话。不过团长今天不在，没人能替你拿主意——老头，这笔二十年前的旧账，你自己决定怎么面对吧。",
+          "text_ja": "一番たちの悪い宣伝には嘘なんか要らないさ。だが今日は団長がいない。誰も代わりに決められないぞ。爺さん、二十年前の借りにどう向き合うか、自分で決めな。",
+          "voice_ja": "audio/voice/story_ja/ch13b_mid_propaganda_07_merc.ogg"
         }
       ],
       "choices": [
@@ -235,7 +261,9 @@
           "speaker": "best_friend",
           "emotion": "angry",
           "sfx": "sfx_punch_hit",
-          "text": "找到你要的东西了吗，大统帅？！"
+          "text": "找到你要的东西了吗，大统帅？！",
+          "text_ja": "お探しの物は見つかったかよ、大将！？",
+          "voice_ja": "audio/voice/story_ja/ch13b_find_hero_02_best_friend.ogg"
         },
         {
           "speaker": "narrator",
@@ -245,27 +273,37 @@
         {
           "speaker": "best_friend",
           "emotion": "angry",
-          "text": "帝国主力压境，情报部撒传单差点把营地撕碎，副官和大家在前面拿命顶着——你连声招呼都不打，一个人躲在这鬼地方翻破石头？！"
+          "text": "帝国主力压境，情报部撒传单差点把营地撕碎，副官和大家在前面拿命顶着——你连声招呼都不打，一个人躲在这鬼地方翻破石头？！",
+          "text_ja": "帝国主力が迫って、情報部のビラで陣は割れる寸前だ！副官たちが前で命を張ってるのに、一言もなしでこんな所に隠れて石ころいじりか！？",
+          "voice_ja": "audio/voice/story_ja/ch13b_find_hero_04_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "sad",
-          "text": "……我想找另一个办法。但我不能说。而且已经没用了……根本没有替代方案。"
+          "text": "……我想找另一个办法。但我不能说。而且已经没用了……根本没有替代方案。",
+          "text_ja": "……別の方法を探したかった。でも言えない。それにもう無駄だ……代わりの方法なんてなかった。",
+          "voice_ja": "audio/voice/story_ja/ch13b_find_hero_05_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "determined",
-          "text": "听着！碎月营火那天晚上我说过什么，你忘了？！「你负责扛下那些狗屁大局，我负责在你变成怪物之前把你打醒！」"
+          "text": "听着！碎月营火那天晚上我说过什么，你忘了？！「你负责扛下那些狗屁大局，我负责在你变成怪物之前把你打醒！」",
+          "text_ja": "聞け！砕月の焚き火の夜に言ったこと、忘れたか！？お前がクソ面倒な大局を背負う。俺はお前が化け物になる前に殴って目を覚まさせる！",
+          "voice_ja": "audio/voice/story_ja/ch13b_find_hero_06_best_friend.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "一个人钻牛角尖、丢下背后把命交给你的同伴，这就是你变成怪物的第一步！没有替代方案又怎么样？逃避能救得了谁？！"
+          "text": "一个人钻牛角尖、丢下背后把命交给你的同伴，这就是你变成怪物的第一步！没有替代方案又怎么样？逃避能救得了谁？！",
+          "text_ja": "一人で思い詰めて、お前に命を預けた仲間を置いていく。それが化け物になる第一歩だ！他に手がないから何だ？逃げて誰が救えるんだよ！？",
+          "voice_ja": "audio/voice/story_ja/ch13b_find_hero_07_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "……打得好。我认清了。走吧，回营地——我要回去，接住她自己的选择。"
+          "text": "……打得好。我认清了。走吧，回营地——我要回去，接住她自己的选择。",
+          "text_ja": "……殴ってくれてよかった。目が覚めたよ。行こう、陣に戻ろう。戻って、彼女自身の選択を受け止めるんだ。",
+          "voice_ja": "audio/voice/story_ja/ch13b_find_hero_08_hero.ogg"
         }
       ]
     },
@@ -285,22 +323,30 @@
         {
           "speaker": "merc",
           "emotion": "smirk",
-          "text": "喂，我说各位。今天帝国又是撒传单又是突袭，团长又玩失踪——怎么，没一个人收拾包袱走人？"
+          "text": "喂，我说各位。今天帝国又是撒传单又是突袭，团长又玩失踪——怎么，没一个人收拾包袱走人？",
+          "text_ja": "おい、みんな。今日は帝国がビラをまいたり奇襲したり、団長まで行方不明だってのに……誰一人荷物をまとめて出ていかないのか？",
+          "voice_ja": "audio/voice/story_ja/ch13b_post_battle_02_merc.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "走去哪？走了谁来护着[精灵同伴]？再说了，司祭大人自己都把旧账摆在明面上了，我总不能连个老头都不如。"
+          "text": "走去哪？走了谁来护着[精灵同伴]？再说了，司祭大人自己都把旧账摆在明面上了，我总不能连个老头都不如。",
+          "text_ja": "どこへ行くの？私がいなくなったら誰があのエルフの子を守るのよ？それに司祭様だって自分から過去を明かしたんだもの。お爺さんに負けてられないよ。",
+          "voice_ja": "audio/voice/story_ja/ch13b_post_battle_03_pegasus.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "calm",
-          "text": "军纪未散，防线未破。只要还没倒下，就没有临阵脱逃的道理。"
+          "text": "军纪未散，防线未破。只要还没倒下，就没有临阵脱逃的道理。",
+          "text_ja": "軍紀は健在、防衛線も無事だ。倒れてもいないのに敵前逃亡する理由はない。",
+          "voice_ja": "audio/voice/story_ja/ch13b_post_battle_04_adjutant.ogg"
         },
         {
           "speaker": "brother",
           "emotion": "calm",
-          "text": "看来，某人总算把该捡的东西捡回来了。"
+          "text": "看来，某人总算把该捡的东西捡回来了。",
+          "text_ja": "どうやら誰かさんが、ようやく拾うべきものを拾ってきたようだ。",
+          "voice_ja": "audio/voice/story_ja/ch13b_post_battle_05_brother.ogg"
         },
         {
           "speaker": "narrator",

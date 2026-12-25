@@ -136,12 +136,16 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 	# 侧身待机原图朝左，背向时左右手互换；遮罩与武器一同镜像。
 	var action := mounted_action(mount) if mounted else ""
 	var ride_track := mounted_track(action) if not action.is_empty() else {}
-	# 骑战轨迹按左向原图存储，和坐骑一起翻转。
-	var mirror := (mounted and ride_track.is_empty()) or idle in ["idle_sw", "idle_back"] or (idle == "ride" and direction > 4)
-	if mirror:
+	if attacking:
+		# 从角色还原屏幕朝向，握点轨迹和特效各按自己的原图判断镜像。
+		var source := CharacterSheet.MOUNT_ATTACK_FACING if mounted else CharacterSheet.FOOT_ATTACK_FACING
+		var dx := -source if actor.flip_h else source
+		var track_facing := CharacterSheet.Facing.RIGHT if ride_track.is_empty() else CharacterSheet.Facing.LEFT
+		flip_h = CharacterSheet.needs_flip(dx, track_facing)
+		if not equipment.cue.is_empty():
+			_sync_cue(frame, mount, ride_track, CharacterSheet.needs_flip(dx, CharacterSheet.FX_FACING))
+	elif idle in ["idle_sw", "idle_back"] or (idle == "ride" and direction > 4):
 		flip_h = not actor.flip_h
-	if attacking and not equipment.cue.is_empty():
-		_sync_cue(frame, mount if mounted else "", ride_track)
 	var region := (actor.texture as AtlasTexture).region if actor.texture is AtlasTexture else Rect2()
 	var use_far_hand := face_left and float(equipment.track.bakedFrames[0].x) < 32.0
 	var key := "%s:%s:%s:%d:%s:%d" % [pose, idle, use_far_hand, frame if attacking or not idle.is_empty() else 0, region.position, actor.texture.get_instance_id()]
@@ -158,7 +162,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 			visible = false
 			return
 		var grip := Vector2.ZERO
-		if mirror:
+		if flip_h != actor.flip_h:
 			body.flip_x()
 		var data := equipment
 		if not ride_track.is_empty():
@@ -366,7 +370,7 @@ func _play_sound(sound: String, volume: float) -> void:
 	_audio.play()
 
 
-func _sync_cue(frame: int, mount: String, ride_track := {}) -> void:
+func _sync_cue(frame: int, mount: String, ride_track: Dictionary, fx_flip: bool) -> void:
 	var cue: Dictionary = equipment.cue
 	# Tween 可能跨帧，命中停顿时又会重复同步同一帧。
 	var hit := impact if ride_track.is_empty() else MOUNT_IMPACT
@@ -405,11 +409,13 @@ func _sync_cue(frame: int, mount: String, ride_track := {}) -> void:
 	var angle := deg_to_rad(float(pose.rot) - (0.0 if bow else 90.0))
 	var reach := 2.0 if bow else (float(equipment.pivot.y) - 1.0) * float(pose.scale)
 	var tip := grip + Vector2.from_angle(angle) * reach * (1.0 if mount.is_empty() else 0.7)
-	var delta := tip + Vector2(cue.x, cue.y) - Vector2(32, 32)
+	# 骑战专用轨迹向左，特效和偏移以向右出手为基准。武器尖端仍跟随轨迹。
+	var delta := tip - Vector2(32, 32)
 	var factor := clampf(float(cue.scale) / 100.0, 0.1, 3.0)
-	_fx.offset = (offset + Vector2(-delta.x if flip_h else delta.x, -delta.y)) / factor
+	var tip_offset := Vector2(-delta.x if flip_h else delta.x, -delta.y)
+	_fx.offset = (offset + tip_offset + Vector2(-cue.x if fx_flip else cue.x, -cue.y)) / factor
 	_fx.pixel_size = pixel_size * factor
-	_fx.flip_h = flip_h
+	_fx.flip_h = fx_flip
 	_fx.frame = phase
 	_fx.modulate = modulate
 	_fx.show()

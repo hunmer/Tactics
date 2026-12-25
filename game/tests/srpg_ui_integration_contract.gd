@@ -356,6 +356,11 @@ func _test_campaign_to_battle(session: Node) -> void:
 		var expected := FreeCharacterSheet.front_idle_frames(StringName(units[0].get("character_id", "")))
 		_expect(deploy_sprite != null and deploy_sprite.sprite_frames == expected and deploy_sprite.is_playing()
 			and expected.get_animation_loop(&"idle"), "编队地图保留正面待机动画")
+		await process_frame
+		var battle_zoom: float = IsoBoard.ZOOM_LEVELS[IsoBoard.DEFAULT_ZOOM_INDEX]
+		var battle_height := FreeCharacterSheet.FRAME_HEIGHT * FreeCharacterSheet.pixel_size() * IsoProjection.TILE_PIXELS * battle_zoom
+		_expect(is_equal_approx(deploy_sprite.get_global_transform().get_scale().y * expected.get_frame_texture(&"idle", 0).get_height(),
+			battle_height), "编队待机帧高度应与战场默认倍率一致")
 		var destination: Vector2i = deployment_map.plan[1].position
 		var click := InputEventMouseButton.new()
 		click.button_index = MOUSE_BUTTON_LEFT
@@ -363,7 +368,11 @@ func _test_campaign_to_battle(session: Node) -> void:
 		click.position = deployment_map.terrain.top_center_for(destination.x, destination.y)
 		deployment_map.tiles.gui_input.emit(click)
 		_expect(deployment_map.selected == destination, "选中高亮地块")
-		deployment_map.column.get_node("Scroll/Roster").get_child(0).pressed.emit()
+		var origin: Vector2i = deployment_map.plan[0].position
+		click.position = deployment_map.terrain.top_center_for(origin.x, origin.y)
+		deployment_map.tiles.gui_input.emit(click)
+		_expect(deployment_map.plan[0].position == destination and deployment_map.plan[1].position == origin,
+			"依次点击两个角色应互换位置")
 		deployment_map.column.get_node("Confirm").pressed.emit()
 		await process_frame
 		_expect(campaign._deployment_plan[0].position == destination, "确认后保留换位")
@@ -389,6 +398,11 @@ func _test_campaign_to_battle(session: Node) -> void:
 		_expect(not move_button.disabled, "可移动至高亮空格")
 		move_button.pressed.emit()
 		_expect(deployment_map.plan[0].position == empty, "角色应移至选定空格")
+		click.position = deployment_map.terrain.top_center_for(empty.x, empty.y)
+		deployment_map.tiles.gui_input.emit(click)
+		click.position = deployment_map.terrain.top_center_for(destination.x, destination.y)
+		deployment_map.tiles.gui_input.emit(click)
+		_expect(deployment_map.plan[0].position == destination, "先点角色再点空格应移动")
 		deployment_map.column.get_node("Cancel").pressed.emit()
 		await process_frame
 		_expect(campaign._deployment_plan[0].position == destination, "取消保留上次确认结果")
@@ -678,8 +692,8 @@ func _test_campaign_to_battle(session: Node) -> void:
 		and bool(battle.get("turn_director").tactical_enemy_positioning), "出征应启用自定义悔棋次数与困难战术 AI")
 	var ui: Node = battle.battle_ui
 	_expect(bool(ui.get("srpg_ui")) and ui.get("srpg_hud") != null and is_instance_valid(ui.get("srpg_hud")), "战场应挂新全幅 HUD")
-	_expect(not ui.is_intel_modal_open(), "情报弹窗默认隐藏")
-	_expect(ui.get_sidebar() != null and ui.get_sidebar().name == "BattleIntelModal", "新战场情报使用模态容器")
+	_expect(not ui.is_intel_modal_open(), "情报菜单默认隐藏")
+	_expect(ui.get_sidebar() != null and ui.get_sidebar().name == "BattleIntelSidebar", "战场情报使用侧栏")
 	var board: Node = battle.get("board")
 	if board != null and board.get("camera") != null:
 		_expect(is_zero_approx(float(board.camera.get("reserved_right_px"))), "B2 相机不应再为侧栏预留取景")
@@ -802,40 +816,42 @@ func _test_campaign_to_battle(session: Node) -> void:
 	ui.call("set_preview_detail", false)
 	await process_frame
 	_expect((ui.get("preview_container") as Node).get_child_count() == 0 and not ui.call("get_srpg_forecast").is_empty(), "收起详情卡不应清空预测条")
-	# 情报弹窗保留预测数据、屏蔽战场输入，并通过原 HUD 入口与 I / Esc 操作。
+	# 情报菜单保留预测数据、屏蔽战场输入，并通过原 HUD 入口与 I / Esc 操作。
 	battle.call("_hud_command", "panel", "")
 	await process_frame
-	_expect(ui.is_intel_modal_open() and ui.is_over_ui(Vector2(2, 2)), "打开情报弹窗时遮罩覆盖战场")
+	_expect(ui.is_intel_modal_open() and not ui.is_over_ui(Vector2(2, 2)), "情报菜单无全屏遮罩")
 	var intel_modal: Control = ui.get_sidebar()
-	var intel_frame := intel_modal.get_node_or_null("BattleIntelPanel") as Control
-	_expect(intel_frame != null and intel_frame.get_global_rect().get_center().is_equal_approx(intel_modal.get_global_rect().get_center()),
-		"情报面板应居中")
-	var tabs := intel_modal.find_child("InfoTabs", true, false) as TabContainer
-	_expect(tabs != null and tabs.get_tab_count() == 6 and tabs.theme_type_variation == &"SrpgIntelTabs", "六个情报页签使用 SRPG 主题")
-	if tabs != null:
-		tabs.current_tab = 1
+	var categories := intel_modal.get_node("%IntelMenu") as VBoxContainer
+	_expect(categories.is_visible_in_tree() and not ui.srpg_hud.get_node("BattleCommands").visible,
+		"情报分类替换原指令")
+	var tabs := intel_modal.get_node("%InfoTabs") as TabContainer
+	_expect(tabs.get_tab_count() == 6 and not tabs.tabs_visible, "隐藏原横向页签")
+	categories.get_node("Info").pressed.emit()
+	_expect(tabs.is_visible_in_tree() and tabs.current_tab == 1, "点击情报显示对应内容")
 	var summary := intel_modal.find_child("BattleIntelForecast", true, false) as Label
-	_expect(summary != null and summary.visible and summary.text.contains(String(player.name)), "情报弹窗显示真实预测")
-	_expect((ui.get("preview_container") as Node).get_child_count() == 0, "打开情报弹窗时保持旧预测卡收起")
+	_expect(summary != null and summary.visible and summary.text.contains(String(player.name)), "情报菜单显示真实预测")
+	_expect((ui.get("preview_container") as Node).get_child_count() == 0, "打开情报菜单时保持旧预测卡收起")
 	var close := intel_modal.find_child("BattleIntelClose", true, false) as Button
-	_expect(close != null and close.has_focus(), "打开情报弹窗时聚焦关闭按钮")
+	_expect(close != null and close.has_focus(), "进入情报详情时聚焦返回按钮")
 	if close != null:
 		close.pressed.emit()
-	_expect(not ui.is_intel_modal_open(), "关闭按钮应关闭情报弹窗")
+	_expect(categories.is_visible_in_tree() and not tabs.is_visible_in_tree(), "详情返回分类")
+	categories.get_node("Back").pressed.emit()
+	_expect(not ui.is_intel_modal_open(), "返回原指令")
 	var intel_key := InputEventKey.new()
 	intel_key.keycode = KEY_I
 	intel_key.pressed = true
 	battle.call("_unhandled_input", intel_key)
-	_expect(ui.is_intel_modal_open(), "I 键应打开情报弹窗")
+	_expect(ui.is_intel_modal_open(), "I 键应打开情报菜单")
 	var battle_mode: int = battle.get("mode")
 	var end_turn_key := InputEventKey.new()
 	end_turn_key.keycode = KEY_E
 	end_turn_key.pressed = true
 	battle.call("_unhandled_input", end_turn_key)
-	_expect(battle.get("mode") == battle_mode and (battle.get("turn").phase == &"player"), "弹窗打开时 E 键不得结束回合")
+	_expect(battle.get("mode") == battle_mode and (battle.get("turn").phase == &"player"), "情报菜单打开时 E 键不得结束回合")
 	battle.call("_on_cancel")
-	_expect(not ui.is_intel_modal_open() and battle.get("mode") == battle_mode, "Esc 只关闭弹窗并保留战斗状态")
-	_expect(not (ui.get_srpg_forecast() as Dictionary).is_empty(), "关闭情报弹窗保留原预测条")
+	_expect(not ui.is_intel_modal_open() and battle.get("mode") == battle_mode, "Esc 只关闭情报菜单并保留战斗状态")
+	_expect(not (ui.get_srpg_forecast() as Dictionary).is_empty(), "关闭情报菜单保留原预测条")
 	ui.call("close_preview")
 	_expect((ui.call("get_srpg_forecast") as Dictionary).is_empty(), "关闭预测应清空预测条")
 	# HUD 待机：真实状态机（hasActed + 行动记录）。
@@ -922,7 +938,7 @@ func _test_settings(campaign: Control) -> void:
 	(view.find_child("ResetSettingsButton", true, false) as Button).pressed.emit()
 	_expect(is_equal_approx(view.modulate.a, 1.0), "同页刷新不能重新淡入 ResetSettingsButton")
 	await process_frame
-	_expect(_settings.get_volume("music_volume") == 100 and not _settings.battle_immersive_presentation and not _settings.fullscreen,
+	_expect(_settings.get_volume("music_volume") == 100 and _settings.battle_immersive_presentation and not _settings.fullscreen,
 		"恢复默认应覆盖全部设置页签")
 	var cancel := InputEventAction.new()
 	cancel.action = "ui_cancel"

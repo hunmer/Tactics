@@ -60,7 +60,7 @@ text = "编队配置"
 
 [node name="Hint" type="Label" parent="Sidebar/Column"]
 layout_mode = 2
-text = "点击蓝色地块，再选择角色。\n右键拖动地图，滚轮缩放。"
+text = "先选角色，再点空格移动或点另一角色换位。\n右键拖动地图，滚轮缩放。"
 autowrap_mode = 3
 
 [node name="Selected" type="Label" parent="Sidebar/Column"]

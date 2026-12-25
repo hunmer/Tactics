@@ -43,7 +43,7 @@ const EMOTION_MAX_LEN := 32
 
 ## JSON 文本 -> {ok, error, captions}。captions 结构：
 ## {chapter_id, chapter_title, stage_name, speakers:{key:{name,title,side,portrait,expression_sheet,color(Color|null)}},
-##  scenes:[{id,title,trigger,location,bgm,choices?:[{id,label,next_scene}],lines:[{speaker,emotion,text,voice_slot?,background?,transition?:{type,duration_ms}}]}]}
+##  scenes:[{id,title,trigger,location,bgm,choices?:[{id,label,next_scene}],lines:[{speaker,emotion,text,text_ja?,voice_ja?,voice_slot?,background?,transition?:{type,duration_ms}}]}]}
 static func parse_text(json_text: String) -> Dictionary:
 	if json_text.strip_edges().is_empty():
 		return {"ok": false, "error": "captions 文本为空"}
@@ -199,6 +199,10 @@ static func _parse_lines(raw: Variant, speakers: Dictionary, scene_id: String) -
 			# 表现字段：超长情绪名截断，不拒绝（未知情绪使用默认表情）。
 			emotion = emotion.substr(0, EMOTION_MAX_LEN)
 		var parsed := {"speaker": speaker, "emotion": emotion, "text": text}
+		for field in ["text_ja", "voice_ja"]:
+			var localized: Variant = line.get(field)
+			if localized is String and not localized.strip_edges().is_empty():
+				parsed[field] = localized.strip_edges()
 		var slot: Variant = line.get("voice_slot")
 		if slot is String and not slot.strip_edges().is_empty():
 			parsed["voice_slot"] = slot.strip_edges()

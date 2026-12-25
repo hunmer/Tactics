@@ -100,37 +100,51 @@
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "「去查一件必须确认的事」？在这种时候？！圣座的定位阵昨天刚亮，圣林随时会被围死，他连招呼都不打就自己跑了？！"
+          "text": "「去查一件必须确认的事」？在这种时候？！圣座的定位阵昨天刚亮，圣林随时会被围死，他连招呼都不打就自己跑了？！",
+          "text_ja": "「どうしても確かめたいことがある」って、こんなときに！？昨日猊下の測位陣が灯って、いつ聖林が囲まれてもおかしくないのに、何も言わずに一人で出てったの！？",
+          "voice_ja": "audio/voice/story_ja/ch13a_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "merc",
           "emotion": "serious",
-          "text": "冷静点，小丫头。那小子不是会临阵脱逃的种，八成是撞上什么绕不过去的死结了。"
+          "text": "冷静点，小丫头。那小子不是会临阵脱逃的种，八成是撞上什么绕不过去的死结了。",
+          "text_ja": "落ち着け、お嬢ちゃん。あいつは敵前逃亡するような奴じゃない。よほど避けて通れない難題にぶつかったんだろうよ。",
+          "voice_ja": "audio/voice/story_ja/ch13a_pre_battle_03_merc.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "不是逃避是什么？！昨晚还说着明早北上圣林，天一亮人就没影了——他就是怕了圣座的双卷，怕这一仗打不赢！"
+          "text": "不是逃避是什么？！昨晚还说着明早北上圣林，天一亮人就没影了——他就是怕了圣座的双卷，怕这一仗打不赢！",
+          "text_ja": "逃げたんじゃなきゃ何なの！？昨夜は明朝北の聖林へって言ってたのに、夜が明けたら消えてる。猊下の二巻が怖いんだよ！この戦に勝てないのが怖いんだ！",
+          "voice_ja": "audio/voice/story_ja/ch13a_pre_battle_04_pegasus.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "sad",
-          "text": "……他不是逃避。"
+          "text": "……他不是逃避。",
+          "text_ja": "……あの人は逃げてないわ。",
+          "voice_ja": "audio/voice/story_ja/ch13a_pre_battle_05_elf.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "sad",
-          "text": "你还替他说话！他把你一个人扔在营地里，连句交代都没有……等他回来，我绝不会轻易原谅他！"
+          "text": "你还替他说话！他把你一个人扔在营地里，连句交代都没有……等他回来，我绝不会轻易原谅他！",
+          "text_ja": "まだかばうの！あなたを一人で陣に置き去りにして、何の説明もないんだよ……帰ってきても簡単には許さないんだから！",
+          "voice_ja": "audio/voice/story_ja/ch13a_pre_battle_06_pegasus.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "stern",
-          "text": "够了。前方三里隘口已发现圣裁军主力前哨。统帅不在，军阵不能乱——从现在起，由我接管防线指挥。"
+          "text": "够了。前方三里隘口已发现圣裁军主力前哨。统帅不在，军阵不能乱——从现在起，由我接管防线指挥。",
+          "text_ja": "そこまでだ。前方一・五キロの峠に聖裁軍主力の前哨を確認した。司令が不在でも陣形は崩すな。これより私が防衛線の指揮を執る。",
+          "voice_ja": "audio/voice/story_ja/ch13a_pre_battle_07_adjutant.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "副官，你和老将带大家顶住这波圣裁军。等把隘口撕开，我自己去把那个钻牛角尖的蠢货揪回来！"
+          "text": "副官，你和老将带大家顶住这波圣裁军。等把隘口撕开，我自己去把那个钻牛角尖的蠢货揪回来！",
+          "text_ja": "副官、老将とみんなを率いてこの波をしのいでくれ。峠を突破したら、俺があの思い詰めた馬鹿を引きずり戻してやる！",
+          "voice_ja": "audio/voice/story_ja/ch13a_pre_battle_08_best_friend.ogg"
         }
       ]
     },
@@ -151,22 +165,30 @@
         {
           "speaker": "hierarch",
           "emotion": "smirk",
-          "text": "中立国的迷途羔羊们，你们的统帅已经抛下你们逃亡了。而站在你们身后替你们祈祷的那位老者——你们可曾知道他究竟是谁？"
+          "text": "中立国的迷途羔羊们，你们的统帅已经抛下你们逃亡了。而站在你们身后替你们祈祷的那位老者——你们可曾知道他究竟是谁？",
+          "text_ja": "中立国の迷える子羊たちよ。あなた方の指揮官はもうあなた方を捨てて逃げました。では、後ろで祈りを捧げる老人が本当は誰か、ご存じですか？",
+          "voice_ja": "audio/voice/story_ja/ch13a_mid_trial_02_hierarch.ogg"
         },
         {
           "speaker": "hierarch",
           "emotion": "calm",
-          "text": "好久不见，我的旧同门。二十年前，你在先师麾下比谁都狂热，亲手签署了封锁清洗东境城邦的圣令。如今披上学院的袍子，就以为能洗净满手鲜血吗？"
+          "text": "好久不见，我的旧同门。二十年前，你在先师麾下比谁都狂热，亲手签署了封锁清洗东境城邦的圣令。如今披上学院的袍子，就以为能洗净满手鲜血吗？",
+          "text_ja": "久しぶりですね、かつて同じ師に学んだ友よ。二十年前、あなたは先師の下で誰よりも熱狂し、東境の都市国家を封鎖し粛清する聖令に自ら署名した。学院の衣を着ればその手の血が洗い流せるとでも？",
+          "voice_ja": "audio/voice/story_ja/ch13a_mid_trial_03_hierarch.ogg"
         },
         {
           "speaker": "veteran_shield",
           "emotion": "shock",
-          "text": "什么？！老家伙，告诉弟兄们，纸上写的都是假的！"
+          "text": "什么？！老家伙，告诉弟兄们，纸上写的都是假的！",
+          "text_ja": "何じゃと！？おい爺さん、あの紙に書いてあることは全部嘘だと皆に言ってくれ！",
+          "voice_ja": "audio/voice/story_ja/ch13a_mid_trial_04_veteran_shield.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "stern",
-          "text": "稳住阵脚！这是圣座瓦解军心的攻心计！"
+          "text": "稳住阵脚！这是圣座瓦解军心的攻心计！",
+          "text_ja": "陣を崩すな！猊下が我々の士気をくじこうとしているぞ！",
+          "voice_ja": "audio/voice/story_ja/ch13a_mid_trial_05_adjutant.ogg"
         },
         {
           "speaker": "narrator",
@@ -176,27 +198,37 @@
         {
           "speaker": "priest",
           "emotion": "serious",
-          "text": "……不用否认。纸上的每一个签名，都是二十年前我亲手写下的。圣座没有撒谎，当年的我确实狂热又傲慢。"
+          "text": "……不用否认。纸上的每一个签名，都是二十年前我亲手写下的。圣座没有撒谎，当年的我确实狂热又傲慢。",
+          "text_ja": "……否定せんでいい。紙の署名はどれも二十年前にわしがこの手で書いた。猊下は嘘をついておらん。当時のわしは確かに狂信的で傲慢じゃった。",
+          "voice_ja": "audio/voice/story_ja/ch13a_mid_trial_07_priest.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "sad",
-          "text": "直到二十年前的烬海祭坛，我亲眼看见强行许愿酿成灰潮，看见精灵族长浴血斩断祭坛，我才彻底幻灭。旧账是我欠下的，我绝不再躲——战后你们要杀要剐，我都认。但在此之前，我绝不会再让任何人替教廷白白流血！"
+          "text": "直到二十年前的烬海祭坛，我亲眼看见强行许愿酿成灰潮，看见精灵族长浴血斩断祭坛，我才彻底幻灭。旧账是我欠下的，我绝不再躲——战后你们要杀要剐，我都认。但在此之前，我绝不会再让任何人替教廷白白流血！",
+          "text_ja": "二十年前、燼海の祭壇で、強いた願いが灰潮を呼び、血まみれのエルフの族長が祭壇を斬り裂くのを見て、ようやく目が覚めたのじゃ。過去の罪からもう逃げはせん。戦の後はどんな罰も受けよう。だがそれまでは誰一人、教廷のために無駄な血を流させはせん！",
+          "voice_ja": "audio/voice/story_ja/ch13a_mid_trial_08_priest.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "你认出了我的血脉，却从未向圣座告密。你欠下的账我不会替死人原谅你——但现在，我信你站在我们这边。"
+          "text": "你认出了我的血脉，却从未向圣座告密。你欠下的账我不会替死人原谅你——但现在，我信你站在我们这边。",
+          "text_ja": "私の血筋に気づいても、猊下に密告しなかった。死んだ人たちの代わりに罪を許すことはできない。でも今あなたが私たちの味方だって信じるわ。",
+          "voice_ja": "audio/voice/story_ja/ch13a_mid_trial_09_elf.ogg"
         },
         {
           "speaker": "merc",
           "emotion": "calm",
-          "text": "敢当着千军万马认自己黑账的老头，比城邦议会那帮孙子强多了。这笔账等活过今天再算——副官，下令吧！"
+          "text": "敢当着千军万马认自己黑账的老头，比城邦议会那帮孙子强多了。这笔账等活过今天再算——副官，下令吧！",
+          "text_ja": "大軍の前で自分の悪事を認める爺さんなら、議会の連中よりよほど立派だ。勘定は今日を生き延びてからだ。副官、命令を！",
+          "voice_ja": "audio/voice/story_ja/ch13a_mid_trial_10_merc.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "determined",
-          "text": "全军听令！旧账战后依军法清算，此刻无人许退！击穿敌阵！"
+          "text": "全军听令！旧账战后依军法清算，此刻无人许退！击穿敌阵！",
+          "text_ja": "全軍、聞け！過去の罪は戦の後、軍法に従って裁く。今は誰一人退くな！敵陣を貫け！",
+          "voice_ja": "audio/voice/story_ja/ch13a_mid_trial_11_adjutant.ogg"
         }
       ]
     },
@@ -217,7 +249,9 @@
         {
           "speaker": "hero",
           "emotion": "pain",
-          "text": "……不可能。一定漏了哪一页……第一纪元的秘典里，一定还有不用牺牲她的替代方案……"
+          "text": "……不可能。一定漏了哪一页……第一纪元的秘典里，一定还有不用牺牲她的替代方案……",
+          "text_ja": "……そんなはずない。どこか読み飛ばしたんだ……第一紀の秘典に、彼女を犠牲にしない方法がきっと……",
+          "voice_ja": "audio/voice/story_ja/ch13a_find_hero_02_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -228,27 +262,37 @@
         {
           "speaker": "best_friend",
           "emotion": "angry",
-          "text": "你他妈到底在干什么？！隘口打得血流成河，圣座在阵前揭了司祭的老底，副官和老将拿命在顶——你跑来荒山野岭翻几块破石头？！"
+          "text": "你他妈到底在干什么？！隘口打得血流成河，圣座在阵前揭了司祭的老底，副官和老将拿命在顶——你跑来荒山野岭翻几块破石头？！",
+          "text_ja": "お前、一体何やってんだよ！峠は血の海だぞ！猊下に司祭の過去を暴かれて、副官と老将が命を張ってるのに、こんな山奥で石ころをひっくり返してるのか！？",
+          "voice_ja": "audio/voice/story_ja/ch13a_find_hero_04_best_friend.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "determined",
-          "text": "第八话在碎月营火旁，我是怎么跟你约定的？！你负责扛下那些狗屁大局，我负责在你变成怪物之前把你打醒！"
+          "text": "第八话在碎月营火旁，我是怎么跟你约定的？！你负责扛下那些狗屁大局，我负责在你变成怪物之前把你打醒！",
+          "text_ja": "第八話、砕月の焚き火のそばで何て約束した！？お前がクソ面倒な大局を背負う。俺はお前が化け物になる前に殴って目を覚まさせる！",
+          "voice_ja": "audio/voice/story_ja/ch13a_find_hero_05_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "sad",
-          "text": "……我找遍了。旧档、古碑、秘典……我全都翻遍了。没有替代方案……根本就没有。"
+          "text": "……我找遍了。旧档、古碑、秘典……我全都翻遍了。没有替代方案……根本就没有。",
+          "text_ja": "……探し尽くした。古い記録も石碑も秘典も……全部調べた。代わりの方法はない……どこにもないんだ。",
+          "voice_ja": "audio/voice/story_ja/ch13a_find_hero_06_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "……我不知道你在瞒着什么。可既然没有替代方案，就更不能躲在这里。把剑捡起来，回去陪大家一起面对——别让你想护住的人，在最后关头连你在哪儿都找不到。"
+          "text": "……我不知道你在瞒着什么。可既然没有替代方案，就更不能躲在这里。把剑捡起来，回去陪大家一起面对——别让你想护住的人，在最后关头连你在哪儿都找不到。",
+          "text_ja": "……何を隠してるかは知らねえ。だが他に手がないなら、なおさらこんな所に隠れてる場合か。剣を拾え。戻ってみんなと向き合え。守りたい奴が最後の最後にお前を捜しても見つからないなんて、そんなことするなよ。",
+          "voice_ja": "audio/voice/story_ja/ch13a_find_hero_07_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "……嗯。我们回去。"
+          "text": "……嗯。我们回去。",
+          "text_ja": "……ああ。帰ろう。",
+          "voice_ja": "audio/voice/story_ja/ch13a_find_hero_08_hero.ogg"
         }
       ]
     },
@@ -268,12 +312,16 @@
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "别指望他回来了。就算回来，我也不想再看他一眼。"
+          "text": "别指望他回来了。就算回来，我也不想再看他一眼。",
+          "text_ja": "あいつが帰ってくるなんて期待しないで。帰ってきたって顔も見たくない。",
+          "voice_ja": "audio/voice/story_ja/ch13a_post_battle_02_pegasus.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "风雪变大了。等会儿……记得把披风系紧。"
+          "text": "风雪变大了。等会儿……记得把披风系紧。",
+          "text_ja": "吹雪が強くなったわ。あとで……マントの紐、しっかり結んでね。",
+          "voice_ja": "audio/voice/story_ja/ch13a_post_battle_03_elf.ogg"
         },
         {
           "speaker": "narrator",

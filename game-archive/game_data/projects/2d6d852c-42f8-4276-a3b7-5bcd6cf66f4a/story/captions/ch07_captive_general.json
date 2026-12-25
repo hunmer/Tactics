@@ -100,27 +100,37 @@
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "……是他！那面黑铁狼牙旗——半个月前，就是他带人烧了银泪河南岸的灰柳村！明明村里连民兵都没有，他却下令封街放火！"
+          "text": "……是他！那面黑铁狼牙旗——半个月前，就是他带人烧了银泪河南岸的灰柳村！明明村里连民兵都没有，他却下令封街放火！",
+          "text_ja": "……あいつだ！あの黒鉄の狼牙旗！半月前に銀涙川の南岸、灰柳村を焼いた部隊の指揮官よ！村には民兵すらいなかったのに、道を塞いで火を放てって！",
+          "voice_ja": "audio/voice/story_ja/ch07_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "veteran_shield",
           "emotion": "angry",
-          "text": "这种畜生，也配穿骑士的铁甲？"
+          "text": "这种畜生，也配穿骑士的铁甲？",
+          "text_ja": "あんなけだものに騎士の鎧を着る資格があるか！",
+          "voice_ja": "audio/voice/story_ja/ch07_pre_battle_03_veteran_shield.ogg"
         },
         {
           "speaker": "captive_general",
           "emotion": "smirk",
-          "text": "城里的中立国泥腿子听着！交出「裂隙残卷」开城受降，否则破城之后，你们的下场就跟灰柳村一样——鸡犬不留！"
+          "text": "城里的中立国泥腿子听着！交出「裂隙残卷」开城受降，否则破城之后，你们的下场就跟灰柳村一样——鸡犬不留！",
+          "text_ja": "城内の中立国の田舎者ども、聞け！「裂け目の残巻」を渡し、開門して降伏しろ！さもなくば落城の暁には灰柳村と同じ目に遭わせるぞ！犬一匹生かしておかん！",
+          "voice_ja": "audio/voice/story_ja/ch07_pre_battle_04_captive_general.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "外门经不起冲车连撞。我与[老将盾卫]死守缺口，待敌军攻势耗尽，集中精锐反冲敌阵中军！"
+          "text": "外门经不起冲车连撞。我与[老将盾卫]死守缺口，待敌军攻势耗尽，集中精锐反冲敌阵中军！",
+          "text_ja": "外門は破城槌の連打にもたない。私と盾兵の老将で突破口を死守する。敵の勢いが尽きたところで精鋭を集め、敵本隊に突撃だ！",
+          "voice_ja": "audio/voice/story_ja/ch07_pre_battle_05_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "别让他跑了。今天既要守住要塞，也要让灰柳村的亡魂讨回公道——迎战！"
+          "text": "别让他跑了。今天既要守住要塞，也要让灰柳村的亡魂讨回公道——迎战！",
+          "text_ja": "奴を逃がすな。今日は要塞を守り、灰柳村で命を奪われた人たちの無念も晴らすぞ！迎え撃て！",
+          "voice_ja": "audio/voice/story_ja/ch07_pre_battle_06_hero.ogg"
         }
       ]
     },
@@ -141,23 +151,31 @@
         {
           "speaker": "captive_general",
           "emotion": "smirk",
-          "text": "要杀就痛快点。不过杀我之前，你们这些小鬼最好想清楚——我手里有帝国在苍脊山脉秘密调兵、暗中防备神权国的完整布防图与军情密语。"
+          "text": "要杀就痛快点。不过杀我之前，你们这些小鬼最好想清楚——我手里有帝国在苍脊山脉秘密调兵、暗中防备神权国的完整布防图与军情密语。",
+          "text_ja": "殺すならひと思いにやれ。だがその前によく考えろ、小僧ども。帝国が神権国に備え、蒼脊山脈に密かに兵を動かしている。その完全な配備図と軍の暗号を俺は持っている。",
+          "voice_ja": "audio/voice/story_ja/ch07_mid_capture_02_captive_general.ogg"
         },
         {
           "speaker": "captive_general",
           "emotion": "serious",
-          "text": "饶我一命，这些机密全是你们的。"
+          "text": "饶我一命，这些机密全是你们的。",
+          "text_ja": "命を助ければ、その機密は全部お前たちのものだ。",
+          "voice_ja": "audio/voice/story_ja/ch07_mid_capture_03_captive_general.ogg"
         },
         {
           "speaker": "thief",
           "emotion": "surprised",
           "text": "嚯，还真摸出一卷军机处蜡封铜管，假不了。不过密语口令得靠这老家伙自己开口才能对上。",
-          "voice_slot": "surprise"
+          "voice_slot": "surprise",
+          "text_ja": "おっと、本当に軍機局の蝋印のついた銅の筒が出てきた。本物だぜ。ただ暗号の合言葉はこのおっさんに直接吐かせなきゃ照合できないな。",
+          "voice_ja": "audio/voice/story_ja/ch07_mid_capture_04_thief.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "把人押回内庭。没有我的命令，谁也不准动手。"
+          "text": "把人押回内庭。没有我的命令，谁也不准动手。",
+          "text_ja": "中庭へ連行しろ。俺の命令があるまで誰も手を出すな。",
+          "voice_ja": "audio/voice/story_ja/ch07_mid_capture_05_hero.ogg"
         }
       ]
     },
@@ -178,12 +196,16 @@
           "speaker": "adjutant",
           "emotion": "stern",
           "sfx": "sfx_blade_draw",
-          "text": "长官，此人屠戮灰柳村手无寸铁的平民，铁证如山。若为了情报放过屠村之徒，我们和议会里拿人命做交易的政客有何区别？请下令，由我按军法处决，以儆效尤。"
+          "text": "长官，此人屠戮灰柳村手无寸铁的平民，铁证如山。若为了情报放过屠村之徒，我们和议会里拿人命做交易的政客有何区别？请下令，由我按军法处决，以儆效尤。",
+          "text_ja": "隊長、この男が灰柳村で丸腰の民を虐殺した証拠は揃っています。情報欲しさに虐殺者を見逃せば、命を取引に使う議員と何が違うのです？ご命令を。私が軍法に従い、見せしめに処刑します。",
+          "voice_ja": "audio/voice/story_ja/ch07_choice_captive_02_adjutant.ogg"
         },
         {
           "speaker": "mercenary",
           "emotion": "calm",
-          "text": "我也算笔实账吧。死人最省心，不会越狱也不会反咬一口；不过他嘴里的帝国布防机密确实值大价钱。怎么选都行，雇主——别拿仁慈或正义糊弄自己，这就是拿命换筹码的买卖。"
+          "text": "我也算笔实账吧。死人最省心，不会越狱也不会反咬一口；不过他嘴里的帝国布防机密确实值大价钱。怎么选都行，雇主——别拿仁慈或正义糊弄自己，这就是拿命换筹码的买卖。",
+          "text_ja": "勘定してみるか。死体は楽だ。脱獄も逆襲もない。ただ奴の頭の中の帝国軍の配備情報には大金の価値がある。どっちでもいいさ、雇い主さん。慈悲だの正義だので自分をごまかすなよ。命を取引材料にする商売だ。",
+          "voice_ja": "audio/voice/story_ja/ch07_choice_captive_03_mercenary.ogg"
         },
         {
           "speaker": "narrator",
@@ -194,32 +216,44 @@
           "speaker": "pegasus",
           "emotion": "shock",
           "text": "……你也有女儿？那你在灰柳村放火的时候……那些哭着喊爸爸的孩子，你难道听不见吗？！",
-          "voice_slot": "question"
+          "voice_slot": "question",
+          "text_ja": "……あんたにも娘がいるの？じゃあ、灰柳村に火を放ったとき……泣きながらお父さんを呼ぶ子供たちの声が聞こえなかったの！？",
+          "voice_ja": "audio/voice/story_ja/ch07_choice_captive_05_pegasus.ogg"
         },
         {
           "speaker": "captive_general",
           "emotion": "sad",
-          "text": "战场上……不是你死就是我活。命令下来，不执行，死的就是我全家。"
+          "text": "战场上……不是你死就是我活。命令下来，不执行，死的就是我全家。",
+          "text_ja": "戦場では……殺すか殺されるかだ。命令に背けば俺の家族が皆殺しにされる。",
+          "voice_ja": "audio/voice/story_ja/ch07_choice_captive_06_captive_general.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "sad",
-          "text": "团长……如果我们就这样一剑砍了他的头，我们和烧毁我家的那些人，真的不一样吗？而且……他的情报，或许能救下更多活人……"
+          "text": "团长……如果我们就这样一剑砍了他的头，我们和烧毁我家的那些人，真的不一样吗？而且……他的情报，或许能救下更多活人……",
+          "text_ja": "団長……このままあいつの首を斬り落としたら、私たちはうちを焼いた連中と本当に違うって言えるの？それに……あいつの情報でもっと多くの命が救えるかも……",
+          "voice_ja": "audio/voice/story_ja/ch07_choice_captive_07_pegasus.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "angry",
-          "text": "斥候，别被一封家书乱了心智！灰柳村死去的几十口人，哪一家没有孩子？"
+          "text": "斥候，别被一封家书乱了心智！灰柳村死去的几十口人，哪一家没有孩子？",
+          "text_ja": "斥候、手紙一通に惑わされるな！灰柳村で何十人も死んだ。その家々にも子供はいたんだぞ！",
+          "voice_ja": "audio/voice/story_ja/ch07_choice_captive_08_adjutant.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "cold",
-          "text": "你们人类总是这样……一边杀人，一边替自己找心安的理由。"
+          "text": "你们人类总是这样……一边杀人，一边替自己找心安的理由。",
+          "text_ja": "人間っていつもそう……人を殺しながら、自分が安心できる理由を探してる。",
+          "voice_ja": "audio/voice/story_ja/ch07_choice_captive_09_elf.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "看清楚了，兄弟。不管你今天挥下这把剑，还是收起这把剑——这院子里，总有一半人再也不会用原来的眼神看你了。拿主意吧。"
+          "text": "看清楚了，兄弟。不管你今天挥下这把剑，还是收起这把剑——这院子里，总有一半人再也不会用原来的眼神看你了。拿主意吧。",
+          "text_ja": "よく見とけよ、相棒。今日お前が剣を振り下ろしても、鞘に戻しても、この庭にいる半分はもうお前を前と同じ目では見ない。腹を決めろ。",
+          "voice_ja": "audio/voice/story_ja/ch07_choice_captive_10_best_friend.ogg"
         }
       ],
       "choices": [
@@ -255,18 +289,24 @@
           "speaker": "hero",
           "emotion": "serious",
           "text": "灰柳村的账，不能拿情报去抵。按军法——处决。",
-          "background": "bg_ch07_inner_steps_rain"
+          "background": "bg_ch07_inner_steps_rain",
+          "text_ja": "灰柳村での罪は情報じゃ償えない。軍法に従い……処刑しろ。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_execute_01_hero.ogg"
         },
         {
           "speaker": "captive_general",
           "emotion": "smirk",
-          "text": "……好，算你们有种。记住，你们没拿到布防密语，将来撞上帝国的暗棋，别后悔。"
+          "text": "……好，算你们有种。记住，你们没拿到布防密语，将来撞上帝国的暗棋，别后悔。",
+          "text_ja": "……よし、いい度胸だ。配備の暗号は手に入らなかったな。いつか帝国の伏せた手にやられても後悔するなよ。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_execute_02_captive_general.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "calm",
           "sfx": "sfx_execution_slash",
-          "text": "长官，这种脏活，不必你亲自动手。"
+          "text": "长官，这种脏活，不必你亲自动手。",
+          "text_ja": "隊長、こんな汚れ仕事は私にお任せを。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_execute_03_adjutant.ogg"
         },
         {
           "speaker": "narrator",
@@ -276,22 +316,30 @@
         {
           "speaker": "mercenary",
           "emotion": "calm",
-          "text": "干脆利落。死人不会反水，也不会越狱——虽然少了份情报，但至少晚上睡觉不用睁一只眼闭一只眼了。"
+          "text": "干脆利落。死人不会反水，也不会越狱——虽然少了份情报，但至少晚上睡觉不用睁一只眼闭一只眼了。",
+          "text_ja": "すっぱり片づいたな。死人は裏切りも脱獄もしない。情報は逃したが、少なくとも今夜からは両目を閉じて眠れるぜ。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_execute_05_mercenary.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "你做了正确的决定。乱世之中，唯有铁律能让人记住底线。"
+          "text": "你做了正确的决定。乱世之中，唯有铁律能让人记住底线。",
+          "text_ja": "正しい決断だ。乱世で越えてはならぬ一線を人に忘れさせないのは、厳しい掟だけだ。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_execute_06_adjutant.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "sad",
-          "text": "……他已经放下武器了。我知道他该死……可为什么，我一点也没觉得痛快？"
+          "text": "……他已经放下武器了。我知道他该死……可为什么，我一点也没觉得痛快？",
+          "text_ja": "……もう武器を捨ててたのに。死んで当然だって分かってる……でも、どうして少しもすっきりしないの？",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_execute_07_pegasus.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "sad",
-          "text": "……走吧。营地里的第一道裂痕，已经开了。"
+          "text": "……走吧。营地里的第一道裂痕，已经开了。",
+          "text_ja": "……行こう。俺たちの陣営に、最初の亀裂が入ったな。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_execute_08_best_friend.ogg"
         }
       ]
     },
@@ -315,43 +363,59 @@
           "speaker": "hero",
           "emotion": "determined",
           "text": "收剑吧，副官。留他一条命，戴上重枷收押进地牢——把帝国防备神权国的布防图与密语，全部套出来。",
-          "background": "bg_ch07_inner_steps_rain"
+          "background": "bg_ch07_inner_steps_rain",
+          "text_ja": "剣を収めてくれ、副官。命は取らない。重い枷をはめて地下牢に入れろ。帝国が神権国に備えた配備図と暗号をすべて吐かせるんだ。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_spare_01_hero.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "angry",
-          "text": "长官！灰柳村几十条人命还在焦土里埋着，你现在饶他不死，明天拿什么去面对那些失去家园的百姓与士兵？！"
+          "text": "长官！灰柳村几十条人命还在焦土里埋着，你现在饶他不死，明天拿什么去面对那些失去家园的百姓与士兵？！",
+          "text_ja": "隊長！灰柳村の焼け跡にはまだ何十人も埋まっているんだぞ！今こいつを助けて、明日どんな顔で故郷を失った民や兵に会うつもりだ！？",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_spare_02_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "sad",
-          "text": "杀了他能解恨，可换不回死去的人。如果他的情报能帮我们少死几百个活人……这笔脏账，我来背。"
+          "text": "杀了他能解恨，可换不回死去的人。如果他的情报能帮我们少死几百个活人……这笔脏账，我来背。",
+          "text_ja": "殺せば恨みは晴れる。でも死んだ人は戻らない。奴の情報でこれから何百人もの命を救えるなら……その汚名は俺が背負う。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_spare_03_hero.ogg"
         },
         {
           "speaker": "captive_general",
           "emotion": "smirk",
-          "text": "哈……中立国的小鬼，比我想象的更像个当统帅的料。行，只要留我一条命，布防密语我写给你们。"
+          "text": "哈……中立国的小鬼，比我想象的更像个当统帅的料。行，只要留我一条命，布防密语我写给你们。",
+          "text_ja": "はっ……中立国の小僧、思ったより将の器だな。いいだろう。命さえ助けてくれれば、配備の暗号を書いてやる。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_spare_04_captive_general.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "relieved",
-          "text": "……谢谢你，团长。我知道这决定很难，但至少……我们没有变成和他们一样的怪物。"
+          "text": "……谢谢你，团长。我知道这决定很难，但至少……我们没有变成和他们一样的怪物。",
+          "text_ja": "……ありがとう、団長。難しい決断だったよね。でも少なくとも……私たちはあいつらと同じ怪物にならずに済んだ。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_spare_05_pegasus.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "为了活下来的人而压住杀意……你确实和圣裁庭那群人不一样。"
+          "text": "为了活下来的人而压住杀意……你确实和圣裁庭那群人不一样。",
+          "text_ja": "生きている人たちのために殺意を抑えるのね……確かに聖裁廷の連中とは違うわ。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_spare_06_elf.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "stern",
           "sfx": "sfx_sword_sheathe",
-          "text": "仁慈用错地方，将来是要用自己人的血来还的。既然你是统帅，我服从军令——但从今天起，地牢的锁，请你自己盯紧了。"
+          "text": "仁慈用错地方，将来是要用自己人的血来还的。既然你是统帅，我服从军令——但从今天起，地牢的锁，请你自己盯紧了。",
+          "text_ja": "慈悲をかける相手を間違えれば、いずれ味方の血で償うことになる。君が指揮官だ。命令には従おう。だが今日から地下牢の鍵は自分でしっかり見張ってくれ。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_spare_07_adjutant.ogg"
         },
         {
           "speaker": "mercenary",
           "emotion": "serious",
-          "text": "提醒你一句，雇主——关在笼子里的狼，可不会因为你赏了它一口饭，就忘了怎么咬断人的喉咙。"
+          "text": "提醒你一句，雇主——关在笼子里的狼，可不会因为你赏了它一口饭，就忘了怎么咬断人的喉咙。",
+          "text_ja": "一つ忠告だ、雇い主さん。檻の中の狼は餌を一口貰ったくらいで、人の喉を噛み切るやり方を忘れたりしないぜ。",
+          "voice_ja": "audio/voice/story_ja/ch07_branch_spare_08_mercenary.ogg"
         }
       ]
     }

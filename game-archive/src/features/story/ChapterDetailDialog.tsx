@@ -15,6 +15,7 @@ import { transitionLabels, type BackgroundTransition, setLineBackground, type St
 import { AssetPickerDialog } from "../assets/AssetPickerDialog"
 import { assetThumbnailUrl, profileBlobUrl } from "../assets/api"
 import { useAssetImage } from "../assets/useAssetImage"
+import { builtinMediaFileUrl } from "../assets/mediaApi.mjs"
 import { SpeakerAvatar } from "./SpeakerAvatar"
 
 const voiceLabels: Record<string, string> = {
@@ -287,8 +288,15 @@ export function ChapterDetailDialog({
                                   )}
                                 </span>
                               ) : null}
+                              {!isNarrator && line.text_ja && (
+                                <span lang="ja" className="mt-1 block text-slate-500 dark:text-slate-400">{line.text_ja}</span>
+                              )}
+                              {!isNarrator && line.voice_ja && (
+                                <audio controls preload="none" className="mt-1 h-8 w-56" aria-label={speaker.label + " 日语对白"}
+                                  src={builtinMediaFileUrl(projectId, line.voice_ja)} />
+                              )}
                               <LineBackground projectId={projectId} chapterId={chapterId} sceneId={scene.id} index={index} line={line} />
-                              {line.voice_slot && line.speaker && !isNarrator && (
+                              {!line.voice_ja && line.voice_slot && line.speaker && !isNarrator && (
                                 <VoicePreview projectId={projectId} speaker={line.speaker} slot={line.voice_slot} />
                               )}
                             </span>

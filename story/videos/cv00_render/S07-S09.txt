@@ -1,0 +1,6 @@
+Japanese dark fantasy anime cutscene, 2D cel-shading in the style of Fire Emblem: Three Houses and ufotable dark drama, clean crisp colored lineart (dark slate #1A1A24, no pure black), flat base colors with sharp hard-edged 2-tone shadows, desaturated medieval grim palette (iron gray, night ink, blood rust) contrasted with rare piercing cold ley-line cyan/silver glow, 16:9 widescreen cinematic framing, 24fps anime motion feel.
+原创战棋片头，精细手绘逐帧动画，真实重量、透视与多层视差，满幅无黑边。严格按秒剪辑。只生成拟音、环境声及指定普通话画外音，无背景音乐，无字幕、文字或标志，人物不开口。旁白为低沉沧桑男中音，帝王为威严粗粝男低音，圣座为温和冷峻老年男声。帝王是黑发短须中年人类，黑铁板甲暗红斗篷；圣座白发象牙金法衣紫披肩。主角是金黄凌乱短发灰蓝眼青年，银白轻板甲深蓝单肩披布金飘带，旧剑系蓝丝带；挚友红褐中分短发银甲蓝罩袍。
+0-7秒  低空疾速跟拍（陆空法立体交锋）   镜头贴着战场穿梭： ① `天马斥候` 振翼低空掠过火雨，长枪精准挑飞敌方弩手； ② 普通法师团在阵后齐声咏唱，一道冷蓝核心伴随余烬的冰火元素风暴轰入敌阵，与神权国审判官降下的刺目冷白光矛在半空对撞炸裂！ ③ `老将盾卫` 与 `骑士团副官` 顶着巨盾硬生生扛住重骑冲锋，火花四溅！  音效法术爆裂、金属碰撞。
+7-14秒  高速群像动作快切（主角团闪现）   紧贴节奏的 4 帧高燃快切： ① 燃烧街巷中，`主角` 握着父亲旧剑与 `主角挚友` 背靠背旋身迎击四面合围的黑铁与白袍敌兵； ② 灰雾石林间，`烬民狂战士` 用石化灰岩左臂硬架重锤，反手巨斧劈裂大地； ③ 雪夜密林下，`精灵同伴` 掀开灰绿兜帽，翠绿双眸骤然睁开，额头银白母晶迸发出一道撕裂黑夜的冷冽微光！  音效剑鸣、斧裂、水晶共鸣。
+14-20秒  极限对称分屏 → 轰然对撞   苍脊裂隙血色天幕下，画面左右对称快推：左侧 `帝国君主` 策马高举黑铁重剑怒斩，右侧 `神权国圣座` 催动白金法阵光柱轰落，居中夹缝里 `主角` 逆着风暴举剑迎锋！三道刃光与冷冽源脉白光在屏幕正中轰然交汇、闪白一帧！  音效风暴骤停。
+Negative: photorealistic, 3D CGI render, Unreal Engine, oil painting, soft airbrush gradients, chibi, moe, overly bright saturation, neon rainbow fireworks, western comic style, watermark, subtitle text.

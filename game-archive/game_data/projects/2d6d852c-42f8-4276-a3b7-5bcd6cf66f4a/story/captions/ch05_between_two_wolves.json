@@ -116,49 +116,67 @@
         {
           "speaker": "pegasus",
           "emotion": "panic",
-          "text": "不好了！东西两面都被堵死了！西边谷口是帝国的重装骑兵，领头的正是银泪河那位[帝国旧友]！"
+          "text": "不好了！东西两面都被堵死了！西边谷口是帝国的重装骑兵，领头的正是银泪河那位[帝国旧友]！",
+          "text_ja": "大変！東も西も塞がれた！西の谷口には帝国の重騎兵、率いてるのは銀涙川にいた帝国の旧友だよ！",
+          "voice_ja": "audio/voice/story_ja/ch05_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "东边山道上全是白金十字旗，神权国的圣裁军咬着我们的血迹追上来了！领兵的是那个[年轻圣裁骑士]！"
+          "text": "东边山道上全是白金十字旗，神权国的圣裁军咬着我们的血迹追上来了！领兵的是那个[年轻圣裁骑士]！",
+          "text_ja": "東の山道は白と金の十字旗だらけ！神権国の聖裁軍が血の跡をたどって追いついてきた！指揮してるのはあの若い聖裁騎士！",
+          "voice_ja": "audio/voice/story_ja/ch05_pre_battle_03_pegasus.ogg"
         },
         {
           "speaker": "mercenary",
           "emotion": "smirk",
-          "text": "恭喜各位。三天前只得罪了帝国，昨晚又砸了神权国的铁笼，现在大陆上最能打的两头巨兽同时把咱们当成了靶子。雇主，这单活儿是不是该加钱了？"
+          "text": "恭喜各位。三天前只得罪了帝国，昨晚又砸了神权国的铁笼，现在大陆上最能打的两头巨兽同时把咱们当成了靶子。雇主，这单活儿是不是该加钱了？",
+          "text_ja": "おめでとさん。三日前は帝国だけが敵だったが、昨夜は神権国の鉄檻までぶっ壊した。今や大陸最強の化け物二匹がそろって俺たちを狙ってる。雇い主さんよ、そろそろ報酬を上げないか？",
+          "voice_ja": "audio/voice/story_ja/ch05_pre_battle_04_mercenary.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "谷底狭窄，左右各有废墟工事可借。西线重骑由我与[老将盾卫]死卡谷口；东线圣裁军多配光法与长枪，需以远程压制。"
+          "text": "谷底狭窄，左右各有废墟工事可借。西线重骑由我与[老将盾卫]死卡谷口；东线圣裁军多配光法与长枪，需以远程压制。",
+          "text_ja": "谷底は狭く、両側の防塁跡が使える。西の重騎兵は私と盾兵の老将で谷口に釘付けにする。東の聖裁軍は光魔法と長槍が多い。遠距離から抑えよう。",
+          "voice_ja": "audio/voice/story_ja/ch05_pre_battle_05_adjutant.ogg"
         },
         {
           "speaker": "veteran_shield",
           "emotion": "confident",
-          "text": "管他西边东边，想踩着老子的盾过去，先问问他们的马腿硬不硬。"
+          "text": "管他西边东边，想踩着老子的盾过去，先问问他们的马腿硬不硬。",
+          "text_ja": "東だろうと西だろうと、わしの盾を踏み越えたけりゃ、まず馬の脚がそれほど丈夫か確かめるんだな。",
+          "voice_ja": "audio/voice/story_ja/ch05_pre_battle_06_veteran_shield.ogg"
         },
         {
           "speaker": "young_inquisitor",
           "emotion": "angry",
           "sfx": "sfx_holy_horn",
-          "text": "渎神的叛逆者们！你们袭击圣裁营地、劫走异端，已犯下重罪！立刻交出那个精灵，向圣座伏罪！"
+          "text": "渎神的叛逆者们！你们袭击圣裁营地、劫走异端，已犯下重罪！立刻交出那个精灵，向圣座伏罪！",
+          "text_ja": "神を冒す反逆者ども！聖裁軍の陣を襲い、異端を奪った大罪人め！今すぐそのエルフを引き渡し、猊下の前で罪を認めよ！",
+          "voice_ja": "audio/voice/story_ja/ch05_pre_battle_07_young_inquisitor.ogg"
         },
         {
           "speaker": "imperial_friend",
           "emotion": "serious",
           "sfx": "sfx_war_drum",
-          "text": "交人？教廷的走狗什么时候学会替帝国决定战利品了？这支残部握着「裂隙残卷」的线索——全军压上，一个不留！"
+          "text": "交人？教廷的走狗什么时候学会替帝国决定战利品了？这支残部握着「裂隙残卷」的线索——全军压上，一个不留！",
+          "text_ja": "引き渡せだと？教廷の犬がいつから帝国の戦利品を仕切るようになった？この敗残兵どもは「裂け目の残巻」の手がかりを握っている。全軍、押し進め！一人も残すな！",
+          "voice_ja": "audio/voice/story_ja/ch05_pre_battle_08_imperial_friend.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "cold",
-          "text": "……看到了吗？一个要我的水晶，一个要我的命。你们现在把我交出去，或许还能多活几天。"
+          "text": "……看到了吗？一个要我的水晶，一个要我的命。你们现在把我交出去，或许还能多活几天。",
+          "text_ja": "……分かった？片方は私の水晶を、もう片方は私の命を欲しがってる。今私を渡せば、あと何日か生き延びられるかもね。",
+          "voice_ja": "audio/voice/story_ja/ch05_pre_battle_09_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "我说过，我们不是任何人的棋子，也不会拿活人去做交易。全员依托工事迎敌，找破绽突围！"
+          "text": "我说过，我们不是任何人的棋子，也不会拿活人去做交易。全员依托工事迎敌，找破绽突围！",
+          "text_ja": "言っただろう。俺たちは誰の駒にもならない。人の命で取引もしない。全員、防塁で迎え撃て！隙を見て突破するぞ！",
+          "voice_ja": "audio/voice/story_ja/ch05_pre_battle_10_hero.ogg"
         }
       ]
     },
@@ -179,38 +197,52 @@
         {
           "speaker": "young_inquisitor",
           "emotion": "angry",
-          "text": "站住！帝国的铁皮罐头，苍脊山脉以东是我圣裁军团的防区，滚回银泪河以西去！"
+          "text": "站住！帝国的铁皮罐头，苍脊山脉以东是我圣裁军团的防区，滚回银泪河以西去！",
+          "text_ja": "止まれ、帝国の鉄くずども！蒼脊山脈の東は我が聖裁軍団の防衛区域だ。銀涙川の西へ帰れ！",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_wolves_clash_02_young_inquisitor.ogg"
         },
         {
           "speaker": "imperial_friend",
           "emotion": "smirk",
-          "text": "防区？你们披着「援军」的皮在中立国东境偷偷建奴隶营、挖精灵水晶，以为帝国的情报网全是瞎子吗？"
+          "text": "防区？你们披着「援军」的皮在中立国东境偷偷建奴隶营、挖精灵水晶，以为帝国的情报网全是瞎子吗？",
+          "text_ja": "防衛区域？援軍のふりで中立国の東境に奴隷収容所を隠し、エルフの水晶をえぐり取る。帝国の情報網に節穴しかないと思ったか？",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_wolves_clash_03_imperial_friend.ogg"
         },
         {
           "speaker": "young_inquisitor",
           "emotion": "stern",
-          "text": "住口！那是圣座为了完成净世、平息灰潮的崇高准备！倒是你们帝国贪婪地窥伺第四卷残卷，妄图以霸权亵渎源脉——"
+          "text": "住口！那是圣座为了完成净世、平息灰潮的崇高准备！倒是你们帝国贪婪地窥伺第四卷残卷，妄图以霸权亵渎源脉——",
+          "text_ja": "黙れ！猊下が浄世を成し遂げ、灰潮を鎮めるための尊い備えだ！帝国こそ貪欲に第四の残巻を狙い、覇権で源脈を汚そうと……",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_wolves_clash_04_young_inquisitor.ogg"
         },
         {
           "speaker": "imperial_friend",
           "emotion": "serious",
-          "text": "全大陆都知道你们圣座把灰潮当成神的恩赐！指望你们，等灰潮漫过苍脊山，大陆早变成石像坟场了！让开，否则连你们一起碾碎！"
+          "text": "全大陆都知道你们圣座把灰潮当成神的恩赐！指望你们，等灰潮漫过苍脊山，大陆早变成石像坟场了！让开，否则连你们一起碾碎！",
+          "text_ja": "お前たちの猊下が灰潮を神の恵みと崇めてるのは大陸中が知ってるぞ！お前たちに任せたら灰潮が蒼脊山を越える頃には大陸は石像の墓場だ！どけ！さもなくばまとめて踏み潰す！",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_wolves_clash_05_imperial_friend.ogg"
         },
         {
           "speaker": "mercenary",
           "emotion": "surprised",
           "text": "哟呵……瞧见没？这两头狼根本不是盟友，都在防着对方背后捅刀子呢。",
-          "voice_slot": "surprise"
+          "voice_slot": "surprise",
+          "text_ja": "おっと……見たか？狼どもは仲間なんかじゃない。互いに背中を刺されないか気にしてやがる。",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_wolves_clash_06_mercenary.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "serious",
-          "text": "帝国急于夺卷对抗灰潮，神权国则妄图借灰潮完成净世仪式……他们都在挤压中立国，却都在等对方先露出破绽。"
+          "text": "帝国急于夺卷对抗灰潮，神权国则妄图借灰潮完成净世仪式……他们都在挤压中立国，却都在等对方先露出破绽。",
+          "text_ja": "帝国は灰潮に抗うため巻物を急いで奪いたい。神権国は灰潮を利用して浄世の儀を果たしたい。共に中立国を締め上げながら、相手が先に隙を見せるのを待っておる。",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_wolves_clash_07_priest.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "既然他们互相忌惮、绝不敢把侧翼暴露给彼此——那就是我们的生路！副官，防线向南侧斜切，借他们的牵制撕开缺口！"
+          "text": "既然他们互相忌惮、绝不敢把侧翼暴露给彼此——那就是我们的生路！副官，防线向南侧斜切，借他们的牵制撕开缺口！",
+          "text_ja": "互いを恐れて絶対に側面をさらせない……そこが俺たちの活路だ！副官、戦線を南へ斜めに移せ！奴らが牽制し合う隙に突破口を開くぞ！",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_wolves_clash_08_hero.ogg"
         }
       ]
     },
@@ -230,42 +262,58 @@
         {
           "speaker": "shopkeeper",
           "emotion": "smirk",
-          "text": "哎呀，这片山谷今天可真热闹。西边是黑铁蹄子，东边是白袍长枪，中间还夹着一群满身伤口的小骑士……要不要趁着还有口气，买点趁手的家伙？"
+          "text": "哎呀，这片山谷今天可真热闹。西边是黑铁蹄子，东边是白袍长枪，中间还夹着一群满身伤口的小骑士……要不要趁着还有口气，买点趁手的家伙？",
+          "text_ja": "あら、今日の谷はずいぶん賑やかね。西には黒鉄の蹄、東には白衣の槍兵、真ん中には傷だらけの小さな騎士様たち……息のあるうちに、手になじむ武器でも買わない？",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_blue_lantern_02_shopkeeper.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "你是谁？这种鬼地方怎么会有商贩？"
+          "text": "你是谁？这种鬼地方怎么会有商贩？",
+          "text_ja": "誰だ、あんた？こんな所になんで商人がいる？",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_blue_lantern_03_best_friend.ogg"
         },
         {
           "speaker": "shopkeeper",
           "emotion": "calm",
-          "text": "只是一名游走乱世的行商罢了。越是快要死人的地方，好东西才越卖得上价钱。放心，我只认金币，绝不站队。"
+          "text": "只是一名游走乱世的行商罢了。越是快要死人的地方，好东西才越卖得上价钱。放心，我只认金币，绝不站队。",
+          "text_ja": "乱世を渡り歩く、ただの行商人よ。人が死にそうな場所ほど、いい品が高く売れるの。安心して、私が信じるのは金貨だけ。誰の味方もしないわ。",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_blue_lantern_04_shopkeeper.ogg"
         },
         {
           "speaker": "mercenary",
           "emotion": "confident",
-          "text": "嚯，这批破甲箭和纹章的成色，连碎月湾的大商会都拿不出来。大姐姐，你这路子够野啊。"
+          "text": "嚯，这批破甲箭和纹章的成色，连碎月湾的大商会都拿不出来。大姐姐，你这路子够野啊。",
+          "text_ja": "ほう、この徹甲矢に紋章、この品質は砕月湾の大商会でも出せないぜ。姉さん、ずいぶん面白い仕入れ先を持ってるな。",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_blue_lantern_05_mercenary.ogg"
         },
         {
           "speaker": "shopkeeper",
           "emotion": "gentle",
-          "text": "看在你们处境这么惨的份上，附赠一句不收钱的忠告吧，年轻的骑士——"
+          "text": "看在你们处境这么惨的份上，附赠一句不收钱的忠告吧，年轻的骑士——",
+          "text_ja": "あんまり気の毒な有様だから、ただで一つ忠告してあげるわ。若い騎士様……",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_blue_lantern_06_shopkeeper.ogg"
         },
         {
           "speaker": "shopkeeper",
           "emotion": "serious",
-          "text": "别只盯着前面的狼，后面那头披白袍的才更饿。"
+          "text": "别只盯着前面的狼，后面那头披白袍的才更饿。",
+          "text_ja": "目の前の狼ばかり見てちゃ駄目。後ろの白衣の狼のほうが飢えているわ。",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_blue_lantern_07_shopkeeper.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "surprised",
-          "text": "……你什么意思？"
+          "text": "……你什么意思？",
+          "text_ja": "……どういう意味だ？",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_blue_lantern_08_hero.ogg"
         },
         {
           "speaker": "shopkeeper",
           "emotion": "smirk",
-          "text": "帝国要的是疆土和卷轴，胃口摆在明面上，好猜得很。可那些把毁灭当成救赎的人……他们想吞下的，从来不只是几座城池。挑好东西就快走吧，这盏灯可挡不住弓箭。"
+          "text": "帝国要的是疆土和卷轴，胃口摆在明面上，好猜得很。可那些把毁灭当成救赎的人……他们想吞下的，从来不只是几座城池。挑好东西就快走吧，这盏灯可挡不住弓箭。",
+          "text_ja": "帝国の狙いは領土と巻物。欲が丸見えで読みやすいわ。でも破滅を救いと信じる人たちが呑み込みたいのは……町の二つや三つじゃない。選んだら早くお行き。この灯りじゃ矢は防げないもの。",
+          "voice_ja": "audio/voice/story_ja/ch05_mid_blue_lantern_09_shopkeeper.ogg"
         }
       ]
     },
@@ -285,32 +333,44 @@
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "刚才那一招借势脱身挺利落。不过……那个提蓝灯的怪女人说的话，你怎么看？"
+          "text": "刚才那一招借势脱身挺利落。不过……那个提蓝灯的怪女人说的话，你怎么看？",
+          "text_ja": "さっきはうまく敵の勢いを利用して抜けたな。ところで……あの青い灯りの妙な女の話、どう思う？",
+          "voice_ja": "audio/voice/story_ja/ch05_post_battle_02_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "「后面那头披白袍的才更饿」……她不是在胡说。神权国一边喊着仁慈，一边在东境活取精灵水晶，他们藏着比帝国更深的东西。"
+          "text": "「后面那头披白袍的才更饿」……她不是在胡说。神权国一边喊着仁慈，一边在东境活取精灵水晶，他们藏着比帝国更深的东西。",
+          "text_ja": "「後ろの白衣の狼のほうが飢えている」か……でたらめじゃない。神権国は慈悲を説きながら東で生きたエルフから水晶を奪ってる。帝国よりずっと深い秘密があるんだ。",
+          "voice_ja": "audio/voice/story_ja/ch05_post_battle_03_hero.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "calm",
-          "text": "无论谁更饿，我们的粮草和箭矢撑不过五天。只要「裂隙残卷」还在外面，这两头狼就会一直把中立国当成猎场。"
+          "text": "无论谁更饿，我们的粮草和箭矢撑不过五天。只要「裂隙残卷」还在外面，这两头狼就会一直把中立国当成猎场。",
+          "text_ja": "どちらが飢えていようと、こちらの兵糧も矢も五日ともたない。「裂け目の残巻」が出回っている限り、あの狼どもは中立国を狩り場にし続けるぞ。",
+          "voice_ja": "audio/voice/story_ja/ch05_post_battle_04_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "与其被逼死在荒野，不如抢在他们合围之前，奇袭黑市寡头盘踞的河谷要塞——把第四卷「裂隙残卷」攥进我们自己手里。"
+          "text": "与其被逼死在荒野，不如抢在他们合围之前，奇袭黑市寡头盘踞的河谷要塞——把第四卷「裂隙残卷」攥进我们自己手里。",
+          "text_ja": "荒野で追い詰められて死ぬくらいなら、囲まれる前に闇市の大物が根城にする河谷要塞を急襲しよう。第四巻「裂け目の残巻」を俺たちの手に収めるんだ。",
+          "voice_ja": "audio/voice/story_ja/ch05_post_battle_05_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "cold",
-          "text": "……奇袭要塞，抢走残卷？你们知道自己在碰什么吗？"
+          "text": "……奇袭要塞，抢走残卷？你们知道自己在碰什么吗？",
+          "text_ja": "……要塞を襲って残巻を奪う？何に手を出そうとしてるか分かってるの？",
+          "voice_ja": "audio/voice/story_ja/ch05_post_battle_06_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "calm",
-          "text": "不知道。但总比落进烧毁我家园、或者把你关进铁笼的人手里要好。"
+          "text": "不知道。但总比落进烧毁我家园、或者把你关进铁笼的人手里要好。",
+          "text_ja": "分からない。でも俺の故郷を焼いた奴や、君を檻に閉じ込めた奴の手に渡るよりいい。",
+          "voice_ja": "audio/voice/story_ja/ch05_post_battle_07_hero.ogg"
         },
         {
           "speaker": "narrator",

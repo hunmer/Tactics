@@ -81,6 +81,7 @@ var _ride_gait := -1
 var flying_over_obstacle := false
 var _ride_direction := 0
 var _pose_elapsed := 0.0
+var _hurt_hold := 0.0
 const SWITCH_SECONDS := 0.60
 const STEP_SECONDS := 0.18
 ## 城镇飞行立绘须后于水面波光（1）和瀑布白沫（2）绘制。
@@ -411,18 +412,16 @@ func _build_visual() -> void:
 	_hp_bar.render_priority = 2
 	add_child(_hp_bar)
 	if unit.get(&"reinforcement", false):
-		var mark := Label3D.new()
+		var mark := Sprite3D.new()
 		mark.name = "ReinforcementMark"
-		mark.text = "援"
-		mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		mark.texture = preload("res://assets/markers/reinforcement.svg")
+		_configure_billboard(mark)
+		mark.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 		mark.no_depth_test = true
 		mark.render_priority = 3
-		mark.pixel_size = _hp_bar.pixel_size
-		mark.offset = _hp_bar.offset + Vector2(-16, 0)
-		mark.font_size = 8
-		mark.outline_size = 2
-		mark.outline_modulate = Color("501e10")
-		mark.modulate = Color("ffda76")
+		const MARK_SCALE := 0.6
+		mark.pixel_size = _hp_bar.pixel_size * MARK_SCALE
+		mark.offset = (_hp_bar.offset + Vector2(-14, 0)) / MARK_SCALE
 		_hp_bar.add_child(mark)
 	_name_label = Label3D.new()
 	_name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -849,7 +848,7 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 	if pose == CharacterSheet.POSE_ATTACK:
 		_attack_frame = 0
 		_refresh_map_weapon()
-		if _board != null and not show_idle_weapon and _held == null and (is_riding() or not weapon_chapter.is_empty()):
+		if _board != null and not show_idle_weapon and _held == null and (is_riding() or not weapon_chapter.is_empty() or uses_bow()):
 			if portrait != null and portrait.texture != null and (portrait.texture.get_size() == Vector2(64, 64) or is_riding()):
 				_equip_weapon(weapon_chapter)
 	elif _pose == CharacterSheet.POSE_ATTACK:
@@ -862,6 +861,7 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		if not _studio_frame.is_empty():
 			portrait.flip_h = false
 	if _pose != pose or pose == CharacterSheet.POSE_HURT:
+		_hurt_hold = 0.0
 		_pose_elapsed = 0.0
 		_studio_loop_elapsed = 0.0
 	_pose = pose
@@ -875,6 +875,12 @@ func get_pose() -> StringName:
 ## 按当前姿态和相机朝向刷新图集帧。
 func has_weapon_audio() -> bool:
 	return _held != null and _held.equipment.cue.has("sound")
+
+
+func uses_bow() -> bool:
+	if _held != null:
+		return _held.equipment.action == "bow_shoot"
+	return WeaponData.unit_weapon(unit).get("type") == &"bow"
 
 
 func uses_staff() -> bool:
@@ -929,7 +935,8 @@ func _apply_attack_frame() -> bool:
 			return false
 		portrait.texture = tex
 	var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
-	portrait.flip_h = CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x < 0
+	var dx := CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x
+	portrait.flip_h = CharacterSheet.needs_flip(dx, CharacterSheet.FOOT_ATTACK_FACING)
 	portrait.pixel_size = _native_pixel_size
 	# 攻击图脚底在 y=60，待机在 y=63，仅下移三像素对齐。
 	portrait.offset.y = -3.0
@@ -1025,7 +1032,8 @@ func _apply_special_ride() -> bool:
 	if tex == null:
 		return false
 	var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
-	portrait.flip_h = CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x > 0
+	var dx := CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x
+	portrait.flip_h = CharacterSheet.needs_flip(dx, CharacterSheet.MOUNT_ATTACK_FACING)
 	portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / Riding.SIZE
 	if action == Riding.Special.ATTACK:
 		var layout := Riding.HORSE_ATTACK_LAYOUT if Riding.is_horse(mount) else Riding.WYVERN_ATTACK_LAYOUT
@@ -1060,9 +1068,11 @@ func _refresh_pose_texture() -> void:
 			_advance_studio_loop(0.0)
 		else:
 			portrait.flip_h = false
-			if _stage_camera != null and _studio_eight_way and _pose == CharacterSheet.POSE_HURT:
+			if _studio_eight_way and _pose == CharacterSheet.POSE_HURT:
 				var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
-				portrait.flip_h = (CharacterSheet.facing_screen_delta(camera, global_position, facing).x < 0.0) != _studio_hurt_faces_left
+				var dx := CharacterSheet.facing_screen_delta(camera, global_position, facing).x
+				var source := CharacterSheet.Facing.LEFT if _studio_hurt_faces_left else CharacterSheet.Facing.RIGHT
+				portrait.flip_h = CharacterSheet.needs_flip(dx, source)
 			_apply_studio_pose_frame()
 		return
 	var visual_facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
@@ -1075,12 +1085,12 @@ func _refresh_pose_texture() -> void:
 		return
 	if _has_diagonal_atlas:
 		var clip_direction := delta
-		# 横向对峙时待机和受击共用朝镜头的斜向，避免切回侧身帧时反向。
-		if _stage_camera != null and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_HURT] and absf(delta.y) <= 0.0001:
+		# 地图与舞台横向受击都用朝右的斜向序列，避免回退到旧版朝左单帧。
+		if (_pose == CharacterSheet.POSE_HURT or (_stage_camera != null and _pose == CharacterSheet.POSE_IDLE)) and absf(delta.y) <= 0.0001:
 			clip_direction.y = absf(delta.x)
 		_diagonal_clip = CharacterSheet.diagonal_clip(_pose, clip_direction)
 		if _diagonal_clip.y > 0:
-			portrait.flip_h = delta.x < 0.0
+			portrait.flip_h = CharacterSheet.needs_flip(delta.x, CharacterSheet.Facing.RIGHT)
 			_apply_diagonal_frame()
 			return
 		_diagonal_cell = -1
@@ -1108,8 +1118,15 @@ func _apply_idle_frame() -> void:
 	portrait.texture = _idle_frames.get_frame_texture(&"idle", index)
 
 
+func hold_hurt_frame(seconds: float) -> void:
+	_hurt_hold = seconds
+
+
 func _apply_diagonal_frame() -> void:
 	var frame := int(_pose_elapsed * _diagonal_clip.z)
+	# 受击第三帧后仰，在回稳前停留。格挡不设置停留时间。
+	if _pose == CharacterSheet.POSE_HURT and frame >= 2:
+		frame = maxi(2, int((_pose_elapsed - _hurt_hold) * _diagonal_clip.z))
 	# 工坊斜向待机有六帧，直接读取以免越过旧图集四帧待机区进入奔跑段。
 	if _pose == CharacterSheet.POSE_IDLE and Sheet.layered(_character_id):
 		_idle_action = "idle_ne" if _diagonal_clip.x == CharacterSheet.DIAGONAL_DIRECTION_FRAMES else "idle_se"
@@ -1170,11 +1187,11 @@ func _studio_directional_action() -> String:
 	var gait := "idle" if _pose == CharacterSheet.POSE_IDLE else ("walk" if strolling or _last_map_perspective else "run")
 	var sector := roundi(absf(facing.angle()) / (PI / 4.0))
 	if sector == 0 or sector == 4:
-		portrait.flip_h = facing.x > 0.0
+		portrait.flip_h = CharacterSheet.needs_flip(facing.x, CharacterSheet.Facing.LEFT)
 		return gait + "_left"
 	if sector == 2:
 		return gait + ("_up" if facing.y < 0.0 else "_down")
-	portrait.flip_h = facing.x < 0.0
+	portrait.flip_h = CharacterSheet.needs_flip(facing.x, CharacterSheet.Facing.RIGHT)
 	return gait + ("_ne" if facing.y < 0.0 else "_se")
 
 

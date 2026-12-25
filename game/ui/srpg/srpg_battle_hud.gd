@@ -16,6 +16,7 @@ var forecast: SrpgCombatForecast
 var _turn_order: PixelHBox
 var _turn_order_bar: Control
 var _commands: PixelVBox
+var _intel_open := false
 var _minimap: SrpgMinimap
 var _side_frame: PanelContainer
 var _minimap_frame: PanelContainer
@@ -136,6 +137,13 @@ func _reveal_turn_card() -> void:
 	_reveal_selection = false
 
 
+func set_intel_open(open: bool) -> void:
+	_intel_open = open
+	_side_frame.visible = not open
+	_commands.visible = not open and not bool(model.get("action_menu_open", false))
+	_layout_corners()
+
+
 func _layout_corners() -> void:
 	if forecast == null or size.y <= 0.0:
 		return
@@ -145,7 +153,7 @@ func _layout_corners() -> void:
 	if forecast.visible:
 		bottom_limit -= ComponentThemeScript.SRPG_FORECAST_HEIGHT + ComponentThemeScript.SPACE_SM
 	var map_space := bottom_limit - _side_frame.get_rect().end.y - 3.0 * ComponentThemeScript.SPACE_SM
-	_minimap_frame.visible = map_space > 0.0
+	_minimap_frame.visible = not _intel_open and map_space > 0.0
 	_minimap.fit_to_edge(clampf(map_space, 1.0, 160.0))
 	_minimap_frame.reset_size()
 	_minimap_frame.position = Vector2(size.x - margin - _minimap_frame.size.x, bottom_limit - _minimap_frame.size.y)
@@ -169,7 +177,7 @@ func _layout_corners() -> void:
 func _rebuild() -> void:
 	_rebuild_turn_order()
 	Ui.clear_children(_commands)
-	_commands.visible = not bool(model.get("action_menu_open", false))
+	_commands.visible = not _intel_open and not bool(model.get("action_menu_open", false))
 	var selected_id := str(model.get("selected_unit_id", ""))
 	for unit: Dictionary in model.get("units", []):
 		if unit.get("id") == selected_id:

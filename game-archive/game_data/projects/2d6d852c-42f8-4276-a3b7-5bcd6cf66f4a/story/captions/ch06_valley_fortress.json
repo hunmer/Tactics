@@ -99,27 +99,37 @@
         {
           "speaker": "pegasus",
           "emotion": "serious",
-          "text": "侦察清楚了！要塞正门铁栅已经放下，城垛全是弩手。东西山脚下各有一支大国先遣队在扎营，天亮前就会发起总攻。"
+          "text": "侦察清楚了！要塞正门铁栅已经放下，城垛全是弩手。东西山脚下各有一支大国先遣队在扎营，天亮前就会发起总攻。",
+          "text_ja": "偵察完了！要塞の正門は鉄格子が下りて、胸壁には弩兵がびっしり。東西の山裾には両国の先遣隊が陣を張ってる。夜明け前に総攻撃が始まるよ。",
+          "voice_ja": "audio/voice/story_ja/ch06_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "angry",
-          "text": "外头边境打成一片火海，难民快啃树皮了，这帮黑市蛀虫倒还在要塞里挑灯点货，打算把残卷卖个好价钱。"
+          "text": "外头边境打成一片火海，难民快啃树皮了，这帮黑市蛀虫倒还在要塞里挑灯点货，打算把残卷卖个好价钱。",
+          "text_ja": "国境は火の海で難民は木の皮までかじりそうなのに、闇市の寄生虫どもは要塞で灯りをともし、残巻を高く売りつけようと夜通し棚卸しか。",
+          "voice_ja": "audio/voice/story_ja/ch06_pre_battle_03_best_friend.ogg"
         },
         {
           "speaker": "mercenary",
           "emotion": "smirk",
-          "text": "别大惊小怪嘛。议会老爷们明面上喊着中立保商，私底下谁家没在河谷黑市占两成干股？这地方本来就是给两头狼准备的拍卖场。"
+          "text": "别大惊小怪嘛。议会老爷们明面上喊着中立保商，私底下谁家没在河谷黑市占两成干股？这地方本来就是给两头狼准备的拍卖场。",
+          "text_ja": "驚くなよ。議会のお偉方は表じゃ中立と商業の保護を叫んでるが、裏じゃどの家も河谷の闇市の上がりを二割は貰ってる。ここはもともと二匹の狼のための競売場さ。",
+          "voice_ja": "audio/voice/story_ja/ch06_pre_battle_04_mercenary.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "calm",
-          "text": "正门强攻伤亡太大。西侧运货水门防守薄弱，撕开外墙后直插内堡密室，就能赶在两国之前夺下残卷。"
+          "text": "正门强攻伤亡太大。西侧运货水门防守薄弱，撕开外墙后直插内堡密室，就能赶在两国之前夺下残卷。",
+          "text_ja": "正門を攻めれば犠牲が大きすぎる。西の荷運び用の水門は守りが薄い。外壁を破り内城の隠し部屋へ直行すれば、両国より先に残巻を奪える。",
+          "voice_ja": "audio/voice/story_ja/ch06_pre_battle_05_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "时间不在我们这边。奇袭西侧外墙——动作要快！"
+          "text": "时间不在我们这边。奇袭西侧外墙——动作要快！",
+          "text_ja": "時間がない。西の外壁を急襲する。急げ！",
+          "voice_ja": "audio/voice/story_ja/ch06_pre_battle_06_hero.ogg"
         }
       ]
     },
@@ -135,53 +145,73 @@
           "emotion": "panic",
           "sfx": "sfx_gate_slam",
           "text": "降下内闸！快降下内闸！外头那几个跑腿的别管了，全给我留在外面挡刀，撑到帝国老爷的大军赶到！",
-          "background": "bg_ch06_fortress_courtyard"
+          "background": "bg_ch06_fortress_courtyard",
+          "text_ja": "内門を下ろせ！早くしろ！外の使い走りどもは放っておけ！全員外で盾にしろ！帝国様の大軍が着くまで持ちこたえろ！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_01_oligarch.ogg"
         },
         {
           "speaker": "thief",
           "emotion": "angry",
-          "text": "操！老狐狸！刚才还拍胸脯说赏我五百金币，转头就把老子扔外面当肉盾？！"
+          "text": "操！老狐狸！刚才还拍胸脯说赏我五百金币，转头就把老子扔外面当肉盾？！",
+          "text_ja": "くそっ、古狸め！さっきまで金貨五百枚やるって胸を叩いてたくせに、もう俺を外に放り出して肉の盾にするのかよ！？",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_02_thief.ogg"
         },
         {
           "speaker": "oligarch",
           "emotion": "smirk",
-          "text": "死了的跑腿不用发工钱！给我拖住他们！"
+          "text": "死了的跑腿不用发工钱！给我拖住他们！",
+          "text_ja": "死んだ使い走りに給金はいらん！奴らを足止めしろ！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_03_oligarch.ogg"
         },
         {
           "speaker": "thief",
           "emotion": "smirk",
-          "text": "喂！那边举剑的骑士老爷！别砍、别砍，自己人！那老肥猪连命钱都不结就想卖我，这买卖老子不干了！"
+          "text": "喂！那边举剑的骑士老爷！别砍、别砍，自己人！那老肥猪连命钱都不结就想卖我，这买卖老子不干了！",
+          "text_ja": "おい！そこの剣を構えた騎士様！斬るな、斬るなって、味方だよ！あのクソ豚、命の代金も払わずに俺を売る気だ。こんな仕事やめてやる！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_04_thief.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "谁跟你是自己人？刚才你还在给黑市放哨。"
+          "text": "谁跟你是自己人？刚才你还在给黑市放哨。",
+          "text_ja": "誰が味方だ。さっきまで闇市の見張りをしてたろ。",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_05_best_friend.ogg"
         },
         {
           "speaker": "thief",
           "emotion": "confident",
-          "text": "那是三息以前的事了！你们不是冲着密室里的烫手卷轴来的吗？正门铁闸半个时辰都砸不开——我知道运货暗道，手里还有密室的拓片钥匙！"
+          "text": "那是三息以前的事了！你们不是冲着密室里的烫手卷轴来的吗？正门铁闸半个时辰都砸不开——我知道运货暗道，手里还有密室的拓片钥匙！",
+          "text_ja": "そりゃ三呼吸前の話！隠し部屋の厄介な巻物が目当てだろ？正面の鉄扉は一時間叩いても開かないぜ。俺は荷運びの抜け道を知ってるし、隠し部屋の合鍵も型を取って作った！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_06_thief.ogg"
         },
         {
           "speaker": "mercenary",
           "emotion": "smirk",
-          "text": "哟，同行啊。开个价吧，小子，你想要什么？"
+          "text": "哟，同行啊。开个价吧，小子，你想要什么？",
+          "text_ja": "おや、同業者か。値を言いな、坊主。何が欲しい？",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_07_mercenary.ogg"
         },
         {
           "speaker": "thief",
           "emotion": "determined",
-          "text": "第一，保我活着出去；第二，内堡那几个黑心宝箱归我撬；第三——我要亲眼看着那老狐狸跪在地上哭！"
+          "text": "第一，保我活着出去；第二，内堡那几个黑心宝箱归我撬；第三——我要亲眼看着那老狐狸跪在地上哭！",
+          "text_ja": "一つ、生きてここを出させてくれ。二つ、内城のいわくつきの宝箱は俺に開けさせろ。三つ……あの古狸がひざまずいて泣くところをこの目で見たい！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_08_thief.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "calm",
-          "text": "暗道在哪里？带路。只要你不开后门卖我们，你的命和战利品我保了。"
+          "text": "暗道在哪里？带路。只要你不开后门卖我们，你的命和战利品我保了。",
+          "text_ja": "抜け道はどこだ？案内してくれ。裏で俺たちを売ったりしなければ、命と戦利品は保証する。",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_09_hero.ogg"
         },
         {
           "speaker": "thief",
           "emotion": "smirk",
           "sfx": "sfx_lockpick",
-          "text": "爽快！比商会那群吸血鬼痛快多了！跟紧了各位，三息之内给你们开道！"
+          "text": "爽快！比商会那群吸血鬼痛快多了！跟紧了各位，三息之内给你们开道！",
+          "text_ja": "話が早い！商会の吸血鬼どもとは大違いだ！みんな、ついてきな。三呼吸で道を開けてやる！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_10_thief.ogg"
         }
       ]
     },
@@ -196,27 +226,37 @@
           "speaker": "oligarch",
           "emotion": "angry",
           "text": "你这个吃里扒外的贱骨头！老子养了你三年，你竟敢带外人抄老子的老底！",
-          "background": "bg_ch06_fortress_vault"
+          "background": "bg_ch06_fortress_vault",
+          "text_ja": "この恩知らずの裏切り者め！三年も食わせてやったのに、よそ者を引き入れてわしの身ぐるみを剥ぐ気か！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_vault_breach_01_oligarch.ogg"
         },
         {
           "speaker": "thief",
           "emotion": "smirk",
-          "text": "扣了我两年半的命钱，还想让我替你喂刀？老板，今天这笔账我替碎月湾底层的兄弟们一并收了！"
+          "text": "扣了我两年半的命钱，还想让我替你喂刀？老板，今天这笔账我替碎月湾底层的兄弟们一并收了！",
+          "text_ja": "二年半も命懸けの働きの給金をピンはねしといて、まだ俺に斬られろって？旦那、今日は砕月湾の下っ端仲間の分までまとめて取り立てるぜ！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_vault_breach_02_thief.ogg"
         },
         {
           "speaker": "oligarch",
           "emotion": "panic",
-          "text": "别过来！再往前一步，我就把这卷「裂隙残卷」从窗口扔进碎月河，谁也别想拿到！"
+          "text": "别过来！再往前一步，我就把这卷「裂隙残卷」从窗口扔进碎月河，谁也别想拿到！",
+          "text_ja": "来るな！あと一歩でも近づけば、この「裂け目の残巻」を窓から砕月川に放り込むぞ！誰にも渡さん！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_vault_breach_03_oligarch.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "shock",
-          "text": "……别让他摔坏了。匣子里的东西……不是凡物。"
+          "text": "……别让他摔坏了。匣子里的东西……不是凡物。",
+          "text_ja": "……落として壊させないで。箱の中のものは……ただの品じゃないわ。",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_vault_breach_04_elf.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "confident",
-          "text": "废话真多——给我撒手！"
+          "text": "废话真多——给我撒手！",
+          "text_ja": "ごちゃごちゃうるせえ！手を離せ！",
+          "voice_ja": "audio/voice/story_ja/ch06_mid_vault_breach_05_best_friend.ogg"
         }
       ]
     },
@@ -238,39 +278,53 @@
           "speaker": "mercenary",
           "emotion": "surprised",
           "text": "这就是把帝国和神权国搅得天翻地覆的「裂隙残卷」？看着还没我手里这张弓唬人。",
-          "voice_slot": "question"
+          "voice_slot": "question",
+          "text_ja": "これが帝国と神権国をひっくり返した「裂け目の残巻」か？俺の弓のほうがよほど迫力あるぜ。",
+          "voice_ja": "audio/voice/story_ja/ch06_post_battle_02_mercenary.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "surprised",
           "text": "就只有这样？传言里不是说，得残卷者可以一念灭国吗？",
-          "voice_slot": "question"
+          "voice_slot": "question",
+          "text_ja": "これだけ？噂じゃ残巻を手にすれば念じるだけで国を滅ぼせるんじゃなかったの？",
+          "voice_ja": "audio/voice/story_ja/ch06_post_battle_03_pegasus.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "serious",
-          "text": "……传言只说对了一半。单凭一卷残卷，绝不可能毁天灭地，它最多在战场上提供温和的源脉共鸣与庇护。因为每一卷残卷，本质上都只是一片钥匙的碎片。"
+          "text": "……传言只说对了一半。单凭一卷残卷，绝不可能毁天灭地，它最多在战场上提供温和的源脉共鸣与庇护。因为每一卷残卷，本质上都只是一片钥匙的碎片。",
+          "text_ja": "……噂は半分しか当たっておらん。残巻一つで天地を滅ぼすなど到底無理じゃ。せいぜい戦場で源脈の穏やかな共鳴と加護を得られる程度。どの残巻も、本来は一本の鍵の欠片にすぎぬのです。",
+          "voice_ja": "audio/voice/story_ja/ch06_post_battle_04_priest.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "钥匙的碎片……真正的恐怖，在于四卷合一？"
+          "text": "钥匙的碎片……真正的恐怖，在于四卷合一？",
+          "text_ja": "鍵の欠片……本当に恐ろしいのは四巻が一つになったとき？",
+          "voice_ja": "audio/voice/story_ja/ch06_post_battle_05_hero.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "sad",
-          "text": "正是如此。帝国握着「镇岳」，神权国握着「祈光」，如今「裂隙」在我们手里，还有一卷下落不明的「灵语」。单卷无害，可一旦四卷重聚……那便是二十年前酿成灾祸的力量。"
+          "text": "正是如此。帝国握着「镇岳」，神权国握着「祈光」，如今「裂隙」在我们手里，还有一卷下落不明的「灵语」。单卷无害，可一旦四卷重聚……那便是二十年前酿成灾祸的力量。",
+          "text_ja": "その通り。帝国に「鎮岳」、神権国に「祈光」、今や我らの手に「裂け目」。残る「霊語」は行方知れず。一巻なら無害でも、四巻が再び揃えば……二十年前に災いを招いた力が蘇ります。",
+          "voice_ja": "audio/voice/story_ja/ch06_post_battle_06_priest.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "stern",
           "sfx": "sfx_imperial_horn",
-          "text": "诸位，没时间感慨了——听河谷西侧的号角！帝国先遣军发现要塞易主，已经举兵反扑了！"
+          "text": "诸位，没时间感慨了——听河谷西侧的号角！帝国先遣军发现要塞易主，已经举兵反扑了！",
+          "text_ja": "諸君、感慨に浸る暇はないぞ。谷の西の角笛を聞け！要塞の陥落に気づいた帝国先遣軍が反撃に出た！",
+          "voice_ja": "audio/voice/story_ja/ch06_post_battle_07_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "要塞已经攥在我们手里。关紧城门，备好滚木与箭矢——接下来，轮到帝国人来撞我们的墙了！"
+          "text": "要塞已经攥在我们手里。关紧城门，备好滚木与箭矢——接下来，轮到帝国人来撞我们的墙了！",
+          "text_ja": "もう要塞は俺たちのものだ。門を固く閉ざせ！落とす丸太と矢を用意しろ！今度は帝国が俺たちの壁にぶつかる番だ！",
+          "voice_ja": "audio/voice/story_ja/ch06_post_battle_08_hero.ogg"
         }
       ]
     }

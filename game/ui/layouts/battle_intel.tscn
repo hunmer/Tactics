@@ -41,26 +41,108 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.9098039, 0.8509804, 0.6901961, 0.18)
 
-[node name="BattleIntelModal" type="ColorRect"]
+[node name="BattleIntelSidebar" type="ColorRect"]
 script = ExtResource("preview")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_force_pass_scroll_events = false
-color = Color(0.101960786, 0.101960786, 0.14117648, 0.74)
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="IntelMenu" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_right = -24.0
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="Turn" type="Button" parent="IntelMenu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+text = "回合"
+icon = ExtResource("8_5x206")
+alignment = 0
+script = ExtResource("6_v0vri")
+skin = &"SrpgBladeButton"
+
+[node name="Info" type="Button" parent="IntelMenu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+text = "情报"
+icon = ExtResource("4_ihav6")
+alignment = 0
+script = ExtResource("6_v0vri")
+skin = &"SrpgBladeButton"
+
+[node name="Host" type="Button" parent="IntelMenu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+text = "托管"
+icon = ExtResource("9_ci5l4")
+alignment = 0
+script = ExtResource("6_v0vri")
+skin = &"SrpgBladeButton"
+
+[node name="Settings" type="Button" parent="IntelMenu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+text = "设置"
+icon = ExtResource("10_ru1im")
+alignment = 0
+script = ExtResource("6_v0vri")
+skin = &"SrpgBladeButton"
+
+[node name="Log" type="Button" parent="IntelMenu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+text = "日志"
+icon = ExtResource("11_ug152")
+alignment = 0
+script = ExtResource("6_v0vri")
+skin = &"SrpgBladeButton"
+
+[node name="History" type="Button" parent="IntelMenu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+text = "记录"
+icon = ExtResource("12_fs4n8")
+alignment = 0
+script = ExtResource("6_v0vri")
+skin = &"SrpgBladeButton"
+
+[node name="Back" type="Button" parent="IntelMenu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SrpgBladeButton"
+text = "返回"
+icon = ExtResource("5_p0g83")
+alignment = 0
+script = ExtResource("6_v0vri")
+skin = &"SrpgBladeButton"
 
 [node name="BattleIntelPanel" type="Control" parent="."]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -380.0
-offset_top = -310.0
-offset_right = 380.0
-offset_bottom = 310.0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -464.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+mouse_force_pass_scroll_events = false
 
 [node name="Background" type="Panel" parent="BattleIntelPanel"]
 layout_mode = 1
@@ -109,17 +191,18 @@ texture = ExtResource("4_ihav6")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="IntelTitle" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"SrpgTitle"
-text = "战场情报"
+text = "回合"
 
 [node name="BattleIntelClose" type="Button" parent="BattleIntelPanel/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
-tooltip_text = "关闭战场情报"
+tooltip_text = "返回"
 theme_type_variation = &"SrpgIconButton"
 theme_override_constants/icon_max_width = 18
 icon = ExtResource("5_p0g83")
@@ -144,6 +227,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_type_variation = &"SrpgIntelTabs"
+tabs_visible = false
 current_tab = 0
 tab_0/title = "回合"
 tab_0/icon = ExtResource("8_5x206")
@@ -455,7 +539,7 @@ autowrap_mode = 3
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"SrpgCaption"
-text = "Z/X 左右旋转 · R 复位 · V 切换视角 · 中键平移 · Esc / I 关闭"
+text = "Z/X 左右旋转 · R 复位 · V 切换视角 · 中键平移 · Esc 返回 · I 关闭"
 autowrap_mode = 3
 
 [node name="Label10" type="Label" parent="BattleIntelPanel/MarginContainer/VBoxContainer"]

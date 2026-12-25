@@ -100,13 +100,17 @@
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "哟，我们的统帅大人终于躲够了？我还以为你打算等圣座把我们全烧成灰，再回来替我们收尸呢。"
+          "text": "哟，我们的统帅大人终于躲够了？我还以为你打算等圣座把我们全烧成灰，再回来替我们收尸呢。",
+          "text_ja": "あら、司令様、ようやく隠れんぼに飽きたの？猊下が私たちを灰にしてから骨を拾いに帰ってくるつもりかと思った。",
+          "voice_ja": "audio/voice/story_ja/ch14a_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "sad",
           "text": "对不起。隘口一战是我失职。无论你现在怎么骂我，我都认。",
-          "voice_slot": "sorry"
+          "voice_slot": "sorry",
+          "text_ja": "ごめん。峠での戦いでは俺が務めを怠った。どんなに責められても受け止めるよ。",
+          "voice_ja": "audio/voice/story_ja/ch14a_pre_battle_03_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -122,12 +126,16 @@
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "四面合围，退路已断。圣座亲自带主力压上来了。"
+          "text": "四面合围，退路已断。圣座亲自带主力压上来了。",
+          "text_ja": "四方を囲まれ、退路は断たれた。猊下自ら主力を率いて迫っている。",
+          "voice_ja": "audio/voice/story_ja/ch14a_pre_battle_06_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "所有人收缩防线，死守石碑高台！只要我还站着，绝不让圣座跨过一步！"
+          "text": "所有人收缩防线，死守石碑高台！只要我还站着，绝不让圣座跨过一步！",
+          "text_ja": "全員、防衛線を縮めて石碑の高台を死守しろ！俺が立っている限り猊下を一歩も通さない！",
+          "voice_ja": "audio/voice/story_ja/ch14a_pre_battle_07_hero.ogg"
         }
       ]
     },
@@ -142,12 +150,16 @@
           "speaker": "hierarch",
           "emotion": "calm",
           "text": "精灵族长之女，看看被俘的残存族人与中立国士兵吧。只要你走上石碑，用母晶解开「灵语残卷」交予教廷，我便饶他们一命。否则每过十息，我便替神净化一人。",
-          "background": "bg_ch14a_sacred_grove_stele"
+          "background": "bg_ch14a_sacred_grove_stele",
+          "text_ja": "エルフの族長の娘よ。捕らわれた一族の生き残りと中立国の兵たちをごらんなさい。石碑に上り、母晶で「霊語の残巻」を解いて教廷に渡せば命は助けます。さもなくば十呼吸ごとに一人ずつ、神に代わり浄化しましょう。",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_coercion_01_hierarch.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "别听这疯子的！他拿了卷轴照样会杀光所有人！有本事冲我来！"
+          "text": "别听这疯子的！他拿了卷轴照样会杀光所有人！有本事冲我来！",
+          "text_ja": "こんな狂人の言うこと聞いちゃ駄目！巻物を手に入れたってみんな殺すよ！やるなら私にしなさい！",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_coercion_02_pegasus.ogg"
         },
         {
           "speaker": "narrator",
@@ -158,7 +170,9 @@
         {
           "speaker": "priest",
           "emotion": "shock",
-          "text": "住手！碑文写着「自愿之律」！二十年前强行许愿才会招致灰潮反噬——你用刀架在别人脖子上威逼她，根本不可能启动灵语残卷！"
+          "text": "住手！碑文写着「自愿之律」！二十年前强行许愿才会招致灰潮反噬——你用刀架在别人脖子上威逼她，根本不可能启动灵语残卷！",
+          "text_ja": "やめろ！碑文には「自由意思の掟」とある！二十年前、願いを強いたから灰潮が跳ね返ったのじゃ！人の喉に刃を突きつけて脅しても霊語の残巻は動かん！",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_coercion_04_priest.ogg"
         },
         {
           "speaker": "narrator",
@@ -169,7 +183,9 @@
         {
           "speaker": "hierarch",
           "emotion": "angry",
-          "text": "顽固的血脉诅咒……既然威逼无用，那便把挡在你面前的碍事者全斩尽杀绝！我倒要看看，当你在乎的人全部死绝时，你愿不愿意打开它！"
+          "text": "顽固的血脉诅咒……既然威逼无用，那便把挡在你面前的碍事者全斩尽杀绝！我倒要看看，当你在乎的人全部死绝时，你愿不愿意打开它！",
+          "text_ja": "しぶとい血の呪いめ……脅しが効かぬなら、目の前の邪魔者を皆斬り捨てましょう！大切な者が一人残らず死んだとき、あなたが開けたいと願うか見ものですね！",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_coercion_06_hierarch.ogg"
         }
       ]
     },
@@ -184,12 +200,16 @@
           "speaker": "hero",
           "emotion": "pain",
           "text": "我说过绝不会把你交出去！只要我还喘着气，谁也别想碰石碑一步！",
-          "background": "bg_ch14a_sacred_grove_stele"
+          "background": "bg_ch14a_sacred_grove_stele",
+          "text_ja": "君は絶対に渡さないと言っただろう！俺が息をしている限り、誰一人石碑に近づけさせない！",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_sacrifice_01_hero.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "determined",
-          "text": "别怕！就算全世界都要逼你，我也绝不会让你被这群白袍疯子带走！"
+          "text": "别怕！就算全世界都要逼你，我也绝不会让你被这群白袍疯子带走！",
+          "text_ja": "怖がらないで！世界中があなたに迫ったって、あの白衣の狂人どもには絶対に連れていかせない！",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_sacrifice_02_pegasus.ogg"
         },
         {
           "speaker": "narrator",
@@ -199,27 +219,37 @@
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "你答应过我的。到了那一刻……不要阻止我。"
+          "text": "你答应过我的。到了那一刻……不要阻止我。",
+          "text_ja": "約束してくれたでしょう。そのときが来たら……私を止めないで。",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_sacrifice_04_elf.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "determined",
-          "text": "圣座，听好了——今天我走上这里，不是因为你的刀，也不是因为你的威胁。我是精灵族长唯一的女儿，为了保护我身后这群人、为了彻底粉碎你们的定位阵——这是我自己的选择！"
+          "text": "圣座，听好了——今天我走上这里，不是因为你的刀，也不是因为你的威胁。我是精灵族长唯一的女儿，为了保护我身后这群人、为了彻底粉碎你们的定位阵——这是我自己的选择！",
+          "text_ja": "猊下、よく聞きなさい！今日私がここに立つのは、あなたの刃や脅しのせいじゃない。私はエルフの族長の一人娘。後ろにいる人たちを守り、あなたたちの測位陣を粉々に砕くために、私が自分で選んだのよ！",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_sacrifice_05_elf.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "shock",
-          "text": "不——等等！你在燃烧自己的生命？！快停下来啊！"
+          "text": "不——等等！你在燃烧自己的生命？！快停下来啊！",
+          "text_ja": "いや、待って！自分の命を燃やしてるの！？お願い、やめてよ！",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_sacrifice_06_pegasus.ogg"
         },
         {
           "speaker": "hierarch",
           "emotion": "shock",
-          "text": "拦住她！她在以母晶与生命引爆共鸣——她在毁掉定位阵！"
+          "text": "拦住她！她在以母晶与生命引爆共鸣——她在毁掉定位阵！",
+          "text_ja": "あの娘を止めろ！母晶と命で共鳴を爆発させる気だ！測位陣を壊そうとしている！",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_sacrifice_07_hierarch.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "cry",
-          "text": "愿第一纪元的星光接引你……孩子，我替你守住最后一道流向！"
+          "text": "愿第一纪元的星光接引你……孩子，我替你守住最后一道流向！",
+          "text_ja": "第一紀の星明かりがそなたを導かんことを……お嬢さん、最後の流れはわしが守るぞ！",
+          "voice_ja": "audio/voice/story_ja/ch14a_mid_sacrifice_08_priest.ogg"
         },
         {
           "speaker": "narrator",
@@ -246,27 +276,37 @@
         {
           "speaker": "pegasus",
           "emotion": "cry",
-          "text": "为什么……为什么解开卷轴会要她的命？！司祭，告诉我这不是真的！"
+          "text": "为什么……为什么解开卷轴会要她的命？！司祭，告诉我这不是真的！",
+          "text_ja": "どうして……どうして巻物を開くとあの子が死ぬの！？司祭様、嘘だって言ってよ！",
+          "voice_ja": "audio/voice/story_ja/ch14a_post_battle_02_pegasus.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "sad",
-          "text": "……石碑上的自愿之律，必须以她的生命与母晶自愿献祭，才能启动灵语残卷。前夜……她一定已经把这件事告诉统帅了。"
+          "text": "……石碑上的自愿之律，必须以她的生命与母晶自愿献祭，才能启动灵语残卷。前夜……她一定已经把这件事告诉统帅了。",
+          "text_ja": "……石碑に刻まれた自由意思の掟じゃ。あの子が自ら命と母晶を捧げて初めて霊語の残巻が動く。一昨日の夜……きっと司令には話しておったのじゃろう。",
+          "voice_ja": "audio/voice/story_ja/ch14a_post_battle_03_priest.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "cry",
-          "text": "你前天根本不是逃跑……你是去找救她的办法了……可我还骂你，我还说你是个懦夫……对不起……对不起……！"
+          "text": "你前天根本不是逃跑……你是去找救她的办法了……可我还骂你，我还说你是个懦夫……对不起……对不起……！",
+          "text_ja": "一昨日、逃げたんじゃなかったんだ……あの子を助ける方法を探しに行ってたのに……私、ひどいこと言った。臆病者って言った……ごめんね……ごめんなさい……！",
+          "voice_ja": "audio/voice/story_ja/ch14a_post_battle_04_pegasus.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "别哭呀，傻丫头……也别怪他，是我不许他说的……"
+          "text": "别哭呀，傻丫头……也别怪他，是我不许他说的……",
+          "text_ja": "泣かないで、お馬鹿さん……あの人も責めないで。私が言わないでって頼んだの……",
+          "voice_ja": "audio/voice/story_ja/ch14a_post_battle_05_elf.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "smile",
-          "text": "原来……为自己选的人燃烧，一点也不冷。"
+          "text": "原来……为自己选的人燃烧，一点也不冷。",
+          "text_ja": "そうか……自分で選んだ人のために燃えるのって、ちっとも寒くないんだ。",
+          "voice_ja": "audio/voice/story_ja/ch14a_post_battle_06_elf.ogg"
         },
         {
           "speaker": "narrator",

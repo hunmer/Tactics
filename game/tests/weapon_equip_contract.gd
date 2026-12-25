@@ -58,6 +58,14 @@ func _run() -> void:
 				and map_weapon.flip_h == map_sprite.portrait.flip_h, "%s 移动背武器 %d" % [prof.id, direction])
 			map_sprite.set_pose(&"idle", facing)
 			_check(map_weapon.texture == held_texture, "%s 停步恢复持武器 %d" % [prof.id, direction])
+		if prof.id == &"swordsman":
+			board.camera.snap_to_angle(0)
+			for facing in [Vector3.LEFT, Vector3.RIGHT]:
+				map_sprite.set_pose(&"hurt", facing)
+				map_sprite._process(0.08)
+				_check(map_sprite.portrait.flip_h == (facing == Vector3.LEFT)
+					and map_sprite._diagonal_cell == 14, "地图横向受击朝向攻击者 %s" % facing)
+			board.camera.reset_rotation(false)
 		for pose in [&"idle", &"run", &"hurt", &"attack", &"idle"]:
 			map_sprite.set_pose(pose)
 			map_sprite._process(0.0)
@@ -96,15 +104,15 @@ func _run() -> void:
 			_check(is_equal_approx(actor.pixel_size, original) and is_equal_approx(layer.pixel_size, original)
 				and actor.offset == Vector2(0, -3) and layer.offset == actor.offset, "%s 攻击比例与脚底对齐 %d" % [id, i])
 			if i == sprite.attack_impact():
-				_check(sprite._held._fx != null and sprite._held._fx.visible and sprite._held._fx.frame == 2, "命中特效 " + id)
+				_check(sprite._held._fx != null and sprite._held._fx.visible and not sprite._held._fx.flip_h and sprite._held._fx.frame == 2, "命中特效 " + id)
 				_check(sprite._held._audio != null and sprite._held._audio.stream != null, "出手音效 " + id)
 			var expected := Sheet.Outfits.frame(Sheet.look_for_unit(unit), spec.action, i)
 			_check(actor.texture == expected and expected.get_image().get_used_rect().has_area(), "%s frame %d" % [prof.id, i])
 			_check(not actor.flip_h and not layer.flip_h, "right-facing attack")
 			_check(layer.visible and layer.texture.get_image().get_used_rect().has_area(), "%s weapon %d" % [prof.id, i])
 		sprite._stage_visual_facing = Vector3.LEFT
-		sprite.set_attack_frame(6)
-		_check(actor.flip_h and layer.flip_h, "left-facing attack")
+		sprite.set_attack_frame(sprite.attack_impact())
+		_check(actor.flip_h and layer.flip_h and sprite._held._fx.flip_h, "向左攻击时角色、武器和特效同步 " + id)
 		sprite.set_pose(&"idle")
 		if not sprite.is_riding():
 			_check(actor.flip_h and layer.flip_h, "镜像收招 " + id)
@@ -272,6 +280,12 @@ func _check_mounted_size(rider: Dictionary, chapter: Dictionary) -> void:
 			_check(ratio.x > 0.87 and ratio.x < 1.13 and ratio.y > 0.87 and ratio.y < 1.13, "骑战体型 %s %s" % [rider.mountId, ratio])
 			var feet := (rect.end.y - 64 - actor.offset.y) * strike_pixel / idle_pixel
 			_check(absf(feet - (idle.end.y - 64)) < 3, "骑战落脚线 " + rider.mountId)
+	for facing in [Vector3.LEFT, Vector3.RIGHT]:
+		sprite._stage_visual_facing = facing
+		sprite.set_attack_frame(sprite.attack_impact())
+		var fx := sprite._held._fx
+		_check(fx != null and fx.visible and fx.flip_h == (facing == Vector3.LEFT),
+			"骑战特效沿出手方向 %s %s" % [rider.mountId, facing])
 	sprite.set_pose(&"idle")
 	_check(actor.offset == Vector2.ZERO and is_equal_approx(actor.pixel_size, idle_pixel), "收招还原待机尺寸")
 	sprite.free()

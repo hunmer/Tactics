@@ -133,7 +133,7 @@ func _show_line() -> void:
 		model["active_side"] = "right"
 	# center（含旁白）：无立绘、双侧不高亮。
 	_view.set_model(model)
-	_play_voice(speaker_key, str(line.get("voice_slot", "")))
+	_play_voice(speaker_key, str(line.get("voice_slot", "")), str(line.get("voice_ja", "")))
 	_view.focus_first()
 
 
@@ -182,10 +182,10 @@ func _end_transition() -> void:
 	_veil.hide()
 
 
-func _play_voice(speaker: String, slot: String) -> void:
+func _play_voice(speaker: String, slot: String, voice_ja: String = "") -> void:
 	if _voice_player != null:
 		_voice_player.stop()
-	if slot.is_empty() or speaker == "narrator":
+	if speaker == "narrator" or (slot.is_empty() and voice_ja.is_empty()):
 		return
 	if _voice_player == null:
 		_voice_player = AudioStreamPlayer.new()
@@ -195,10 +195,13 @@ func _play_voice(speaker: String, slot: String) -> void:
 			var registry: Variant = JSON.parse_string(FileAccess.get_file_as_string(VOICE_REGISTRY))
 			if registry is Dictionary and registry.get("characters") is Dictionary:
 				_voices = registry["characters"]
-	var path := str(_voices.get(speaker, {}).get("voices", {}).get(slot, {}).get("path", ""))
-	if path.is_empty():
-		return
-	_voice_player.stream = Resolver.load_audio(path)
+	_voice_player.stream = null
+	if voice_ja.begins_with("audio/voice/story_ja/") and not voice_ja.contains(".."):
+		_voice_player.stream = Resolver.load_audio("res://assets/" + voice_ja)
+	if _voice_player.stream == null and not slot.is_empty():
+		var path := str(_voices.get(speaker, {}).get("voices", {}).get(slot, {}).get("path", ""))
+		if not path.is_empty():
+			_voice_player.stream = Resolver.load_audio(path)
 	if _voice_player.stream != null:
 		_voice_player.play()
 

@@ -37,6 +37,9 @@ const CAMERA_ZOOM_SCALE := 1.12
 const CAMERA_EFFECTIVE_ZOOM_SCALE := 1.24
 const MAX_ANIM_SPEED := 8.0
 
+const BOW_DRAW_SECONDS := 0.38
+const ARROW_FLIGHT_SECONDS := 0.26
+const HURT_HOLD_SECONDS := 0.18
 const STRIKE_SECONDS := {
 	&"slash": 0.20,
 	&"projectile": 0.32,
@@ -110,15 +113,28 @@ func is_playing() -> bool:
 ## 返回不加速、不跳过时的总时间轴长度；用于预算契约与托管排队。
 func duration_seconds(event: Dictionary) -> float:
 	var skill := StringName(event.get(&"kind", &"normal")) == &"skill"
-	var template := template_for(event)
 	return (
 		(WINDUP_SKILL if skill else WINDUP_NORMAL)
 		+ (STEP_SKILL if skill else STEP_NORMAL)
-		+ float(STRIKE_SECONDS.get(template, STRIKE_SECONDS[&"slash"]))
+		+ _strike_seconds(event)
+		+ _hurt_hold(event)
 		+ (REACTION_SKILL if skill else REACTION_NORMAL)
 		+ (RETURN_SKILL if skill else RETURN_NORMAL)
 		+ float(event.get(&"hitstop", 0.0))
 	)
+
+
+static func _strike_seconds(event: Dictionary) -> float:
+	if event.get(&"anim") == &"projectile:arrow":
+		return BOW_DRAW_SECONDS + ARROW_FLIGHT_SECONDS
+	return STRIKE_SECONDS[template_for(event)]
+
+
+static func _hurt_hold(event: Dictionary) -> float:
+	for impact in event.get(&"impacts", []):
+		if impact.get("hit", false) and impact.get("damage", 0) > 0 and not AttackEventScript.is_blocked(impact):
+			return HURT_HOLD_SECONDS
+	return 0.0
 
 
 static func template_for(event: Dictionary) -> StringName:
@@ -181,11 +197,12 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 	var attacker := _sprite(attacker_id)
 	var target := _sprite(target_id)
 	var skill := StringName(strike_event.get(&"kind", &"normal")) == &"skill"
-	var strike_seconds := float(STRIKE_SECONDS.get(template_for(strike_event), STRIKE_SECONDS[&"slash"]))
+	var strike_seconds := _strike_seconds(strike_event)
 
 	var mounted := attacker != null and attacker.is_riding()
-	# 法杖按实际持握动作原地施放，普攻和反击也不播放半格跑步。
-	if attacker != null and attacker.uses_staff():
+	# 按实际持握动作站定拉弓或施法，普攻和反击也不向前踏步。
+	var bow := attacker != null and attacker.uses_bow()
+	if bow or (attacker != null and attacker.uses_staff()):
 		approach_target = false
 		hold_position = true
 	phase_started.emit(PHASE_WINDUP, strike_event)
@@ -232,10 +249,17 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 		strike_phase = strike_event.duplicate()
 		strike_phase[&"weapon_audio"] = true
 	phase_started.emit(PHASE_STRIKE, strike_phase)
-	if not strike_event.has(&"area_world") or not strike_event.has(&"pixel_fx"):
+	var show_template := not strike_event.has(&"area_world") or not strike_event.has(&"pixel_fx")
+	var arrow: bool = show_template and strike_event.get(&"anim") == &"projectile:arrow"
+	if show_template and not arrow:
 		_spawn_template(strike_event, attacker_id, target_id)
-	_camera_push(attacker, target, strike_seconds, bool(strike_event.get(&"weakness", false)))
-	await _attack_segment(attacker, 0, attacker.attack_impact() if attacker != null else 6, strike_seconds)
+	# 松弦前完成推镜，飞行期间保持屏幕上的起点和落点稳定。
+	var draw_seconds := BOW_DRAW_SECONDS if arrow else strike_seconds
+	_camera_push(attacker, target, draw_seconds, bool(strike_event.get(&"weakness", false)))
+	await _attack_segment(attacker, 0, attacker.attack_impact() if attacker != null else 6, draw_seconds)
+	if arrow and not _skip_requested:
+		_spawn_template(strike_event, attacker_id, target_id)
+		await _wait(ARROW_FLIGHT_SECONDS)
 	if _skip_requested:
 		finish_event()
 		return
@@ -247,6 +271,7 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 		await _wait(float(strike_event.get(&"hitstop", 0.0)))
 	await _attack_segment(attacker, attacker.attack_impact() if attacker != null else 6, 15,
 		REACTION_SKILL if skill else REACTION_NORMAL)
+	await _wait(_hurt_hold(strike_event))
 	if _skip_requested:
 		finish_event()
 		return
@@ -408,39 +433,77 @@ func _spawn_template(event: Dictionary, attacker_id: StringName, target_id: Stri
 	var template := StringName(parts[0] if not parts.is_empty() else &"slash")
 	var variant := StringName(parts[1] if parts.size() > 1 else event.get(&"element", &"physical"))
 	var color: Color = ELEMENT_COLORS.get(variant, ELEMENT_COLORS.get(event.get(&"element", &"physical"), Color.WHITE))
-	var from := _screen_position(attacker_id)
-	var to := _camera.unproject_position(event.area_world) if event.has(&"area_world") else _screen_position(target_id)
+	var arrow := template == &"projectile" and variant == &"arrow"
+	var aim_height := 0.62 if arrow else 0.8
+	var from := _screen_position(attacker_id, aim_height)
+	var to := _camera.unproject_position(event.area_world) if event.has(&"area_world") else _screen_position(target_id, aim_height)
+	if arrow:
+		var reach := _screen_position(attacker_id, aim_height + 0.42).distance_to(from)
+		from.x += signf(to.x - from.x) * minf(reach, absf(to.x - from.x) * 0.25)
 	var seconds := float(STRIKE_SECONDS.get(template, STRIKE_SECONDS[&"slash"]))
 	match template:
 		&"projectile":
-			_spawn_projectile(from, to, color, seconds)
+			_spawn_projectile(from, to, color, ARROW_FLIGHT_SECONDS if arrow else seconds, arrow)
 		&"burst":
 			_spawn_burst(to, color, seconds)
 		&"beam":
 			_spawn_beam(from, to, color, seconds)
 		_:
-			_spawn_slash(to, color, seconds)
+			_spawn_slash(to, color, seconds, CharacterSheet.needs_flip(to.x - from.x, CharacterSheet.FX_FACING))
 
 
-func _spawn_slash(at: Vector2, color: Color, seconds: float) -> void:
+func _spawn_slash(at: Vector2, color: Color, seconds: float, flip: bool) -> void:
 	var line := Line2D.new()
 	line.width = 6.0
 	line.default_color = color
 	line.antialiased = true
 	for i in range(9):
 		var angle := lerpf(-PI * 0.75, PI * 0.25, float(i) / 8.0)
-		line.add_point(at + Vector2(cos(angle), sin(angle)) * 34.0)
+		line.add_point(at + Vector2(-cos(angle) if flip else cos(angle), sin(angle)) * 34.0)
 	_add_effect(line)
 	var tween := _effect_tween()
 	tween.tween_property(line, "modulate:a", 0.0, seconds)
 
 
-func _spawn_projectile(from: Vector2, to: Vector2, color: Color, seconds: float) -> void:
+func _spawn_projectile(from: Vector2, to: Vector2, color: Color, seconds: float, arrow: bool) -> void:
 	var projectile := Polygon2D.new()
 	projectile.polygon = PackedVector2Array([Vector2(14, 0), Vector2(-8, -5), Vector2(-4, 0), Vector2(-8, 5)])
+	if arrow:
+		projectile.polygon = PackedVector2Array([
+			Vector2(20, 0), Vector2(9, -4), Vector2(11, -1), Vector2(-13, -1),
+			Vector2(-19, -4), Vector2(-17, 0), Vector2(-19, 4), Vector2(-13, 1),
+			Vector2(11, 1), Vector2(9, 4)])
 	projectile.color = color
 	projectile.position = from
 	projectile.rotation = (to - from).angle()
+	if arrow:
+		var trail := Line2D.new()
+		trail.width = 8.0
+		trail.gradient = Gradient.new()
+		trail.gradient.colors = PackedColorArray([Color(1, 0.30, 0.02, 0), Color(1, 0.55, 0.03, 1)])
+		trail.show_behind_parent = true
+		projectile.add_child(trail)
+		var outline := Line2D.new()
+		outline.points = projectile.polygon
+		outline.closed = true
+		outline.width = 3.0
+		outline.default_color = Color("452716")
+		outline.show_behind_parent = true
+		projectile.add_child(outline)
+		var height := minf(from.distance_to(to) * 0.085, 60.0)
+		var point := func(t: float) -> Vector2:
+			return from.lerp(to, t) + Vector2.UP * (4.0 * height * t * (1.0 - t))
+		_add_effect(projectile)
+		var flight := _effect_tween()
+		flight.tween_method(func(t: float):
+			projectile.position = point.call(t)
+			projectile.rotation = (to - from + Vector2.UP * (4.0 * height * (1.0 - 2.0 * t))).angle()
+			trail.clear_points()
+			for i in range(8, -1, -1):
+				trail.add_point(projectile.transform.affine_inverse() * Vector2(point.call(maxf(0, t - i * 0.035))))
+		, 0.0, 1.0, seconds)
+		flight.tween_callback(projectile.hide)
+		return
 	_add_effect(projectile)
 	var tween := _effect_tween()
 	tween.tween_property(projectile, "position", to, seconds * 0.78).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -547,6 +610,7 @@ func _present_float_text(impact: Dictionary) -> void:
 	var text := ""
 	var color := Color.WHITE
 	var font_size := FLOAT_FONT_SIZE
+	var blocked := AttackEventScript.is_blocked(impact)
 	if not bool(impact.get(&"hit", true)):
 		text = "MISS"
 		color = Color(0.98, 0.74, 0.14)
@@ -572,6 +636,11 @@ func _present_float_text(impact: Dictionary) -> void:
 			text += " 克制"
 		if bool(impact.get(&"backstab", false)):
 			text += " 背击"
+	elif blocked:
+		text = "【格挡】"
+		color = Color("#96e4ff")
+		if impact.get("resisted", false):
+			text += " 抵抗"
 	elif impact.get("resisted", false):
 		text = "抵抗"
 	elif impact.has("pushed"):
@@ -594,7 +663,7 @@ func _present_float_text(impact: Dictionary) -> void:
 	if impact.has("condition_label"):
 		text += " · " + impact.condition_label
 	float_text_requested.emit(unit_id, text, color, font_size)
-	if impact.get("hit", true) and impact.get("damage", 0) > 0 and impact.get("healing", 0) <= 0:
+	if blocked or (impact.get("hit", true) and impact.get("damage", 0) > 0 and impact.get("healing", 0) <= 0):
 		if _skip_requested or play_damage(impact, text):
 			return
 	if _float_text_handler.is_valid():
@@ -634,7 +703,8 @@ func _spawn_float_text(unit_id: StringName, text: String, color: Color, font_siz
 
 
 func _react_to_impact(impact: Dictionary) -> void:
-	if not bool(impact.get(&"hit", false)) or int(impact.get(&"damage", 0)) <= 0:
+	var blocked := AttackEventScript.is_blocked(impact)
+	if not blocked and (not bool(impact.get(&"hit", false)) or int(impact.get(&"damage", 0)) <= 0):
 		return
 	var unit_id := StringName(impact.get(&"target_id", &""))
 	var sprite := _sprite(unit_id)
@@ -642,10 +712,18 @@ func _react_to_impact(impact: Dictionary) -> void:
 		return
 	var start := sprite.global_position
 	var direction: Vector3 = _impact_world_direction(impact)
-	# hurt 单帧朝左：把朝向设为攻击来源方向，镜像后即为"面朝攻击者后仰"。
+	# 面向攻击来源，后仰方向与来袭方向一致。
 	sprite.set_pose(CharacterSheet.POSE_HURT, -direction)
 	var weakness := bool(impact.get(&"weakness", false))
 	var tween := _effect_tween()
+	if blocked:
+		# 迎击时短促后倾再回稳，骑乘时减小位移，避免坐骑滑步。
+		var recoil := 0.035 if sprite.is_riding() else 0.075
+		tween.tween_property(sprite, "global_position", start + direction * recoil, 0.05)
+		tween.tween_interval(0.04)
+		tween.tween_property(sprite, "global_position", start, 0.10).set_trans(Tween.TRANS_SINE)
+		return
+	sprite.hold_hurt_frame(HURT_HOLD_SECONDS / _speed)
 	if weakness:
 		tween.tween_interval(AttackEventScript.WEAKNESS_HITSTOP_SECONDS)
 		_spawn_shield_crack(unit_id)
@@ -653,8 +731,8 @@ func _react_to_impact(impact: Dictionary) -> void:
 	if sprite.is_riding():
 		tween.tween_interval(0.18)
 	else:
-		tween.tween_property(sprite, "global_position", start - direction * 0.10, 0.07)
-		tween.tween_property(sprite, "global_position", start + direction * 0.16, 0.11)
+		tween.tween_property(sprite, "global_position", start + direction * 0.16, 0.07)
+		tween.tween_property(sprite, "global_position", start, 0.11)
 
 
 func _impact_world_direction(impact: Dictionary) -> Vector3:
@@ -722,11 +800,11 @@ func _camera_restore(seconds: float) -> void:
 	tween.tween_property(camera, "size", float(_camera_state[&"size"]), seconds)
 
 
-func _screen_position(unit_id: StringName) -> Vector2:
+func _screen_position(unit_id: StringName, height := 0.8) -> Vector2:
 	var sprite := _sprite(unit_id)
 	if sprite == null:
 		return get_viewport().get_visible_rect().size * 0.5
-	var point := sprite.global_position + Vector3(0.0, 0.8, 0.0)
+	var point := sprite.global_position + Vector3.UP * height
 	if _camera != null and is_instance_valid(_camera) and not _camera.is_position_behind(point):
 		return _camera.unproject_position(point)
 	return get_viewport().get_visible_rect().size * 0.5

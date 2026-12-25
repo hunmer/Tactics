@@ -1,14 +1,22 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
-[ext_resource type="Script" path="res://ui/srpg/srpg_frame.gd" id="frame"]
-
+[ext_resource type="Texture2D" path="res://assets/ui/backgrounds/kraft_paper.png" id="paper"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/portraits/liya_bust.png" id="preview"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_7j1g8"]
-[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_qtwps"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_5sxb6"]
-[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_86syl"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="5_lygbu"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="6_8fje5"]
+
+[sub_resource type="Gradient" id="wash"]
+offsets = PackedFloat32Array(0, 0.25, 0.72, 1)
+colors = PackedColorArray(0.77, 0.71, 0.59, 1, 1, 0.98, 0.94, 1, 1, 0.98, 0.95, 1, 0.79, 0.73, 0.61, 1)
+
+[sub_resource type="GradientTexture2D" id="parchment"]
+gradient = SubResource("wash")
+width = 2
+height = 192
+fill_to = Vector2(0, 1)
 
 [node name="DialogueLayout" type="Control"]
 layout_mode = 3
@@ -20,109 +28,67 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_7j1g8")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-texture_filter = 2
+[node name="MarginContainer" type="Control" parent="."]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 16
-script = ExtResource("2_qtwps")
-margin_bottom_v = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 0
-alignment = 2
-script = ExtResource("3_5sxb6")
-gap = 0
-
-[node name="Stage" type="Control" parent="MarginContainer/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
+[node name="DialoguePanel" type="Control" parent="MarginContainer"]
+layout_mode = 1
+offset_left = 56.0
+anchor_right = 1.0
+offset_right = -56.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -258.0
+offset_bottom = -10.0
 mouse_filter = 2
 
-[node name="DialogueLeftPortrait" type="TextureRect" parent="MarginContainer/VBoxContainer/Stage"]
-unique_name_in_owner = true
-layout_mode = 0
+[node name="Background" type="TextureRect" parent="MarginContainer/DialoguePanel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -64.0
 mouse_filter = 2
+texture = SubResource("parchment")
 expand_mode = 1
-stretch_mode = 5
-flip_h = true
 
-[node name="DialogueRightPortrait" type="TextureRect" parent="MarginContainer/VBoxContainer/Stage"]
-unique_name_in_owner = true
-layout_mode = 0
+[node name="Grain" type="TextureRect" parent="MarginContainer/DialoguePanel/Background"]
+self_modulate = Color(1, 1, 1, 0.16)
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
+texture = ExtResource("paper")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 1
 
-[node name="DialoguePanel" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 248)
-layout_mode = 2
-mouse_filter = 1
-script = ExtResource("frame")
-
-[node name="Background" type="Panel" parent="MarginContainer/VBoxContainer/DialoguePanel"]
+[node name="Border" type="Panel" parent="MarginContainer/DialoguePanel"]
+self_modulate = Color(0.42, 0.4, 0.65, 1)
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
-theme_type_variation = &"SrpgDialogBg"
-
-[node name="Border" type="Panel" parent="MarginContainer/VBoxContainer/DialoguePanel"]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
+offset_bottom = -56.0
 mouse_filter = 2
 theme_type_variation = &"SrpgDialogPanel"
 
-[node name="Margin" type="MarginContainer" parent="MarginContainer/VBoxContainer/DialoguePanel"]
+[node name="Body" type="HBoxContainer" parent="MarginContainer/DialoguePanel"]
+unique_name_in_owner = true
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-script = ExtResource("2_qtwps")
+offset_left = 76.0
+offset_top = 38.0
+offset_right = -338.0
+offset_bottom = -88.0
+mouse_filter = 2
+theme_override_constants/separation = 12
 
-[node name="Content" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 8
-script = ExtResource("3_5sxb6")
-gap = 8
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content"]
-layout_mode = 2
-theme_override_constants/separation = 8
-script = ExtResource("4_86syl")
-gap = 8
-
-[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 2
-alignment = 1
-script = ExtResource("3_5sxb6")
-gap = 2
-
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/HBoxContainer/VBoxContainer3"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgGold"
-theme_override_font_sizes/font_size = 18
-text_overrun_behavior = 3
-text = "剧情"
-
-[node name="DialogueTextScroll" type="ScrollContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content"]
+[node name="DialogueTextScroll" type="ScrollContainer" parent="MarginContainer/DialoguePanel/Body"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
@@ -133,7 +99,7 @@ follow_focus = true
 horizontal_scroll_mode = 0
 script = ExtResource("6_8fje5")
 
-[node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueTextScroll"]
+[node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/DialoguePanel/Body/DialogueTextScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -141,24 +107,144 @@ theme_override_constants/separation = 8
 script = ExtResource("3_5sxb6")
 gap = 8
 
-[node name="DialogueText" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueTextScroll/VBoxContainer4"]
+[node name="DialogueText" type="Label" parent="MarginContainer/DialoguePanel/Body/DialogueTextScroll/VBoxContainer4"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgDialogueText"
 theme_override_constants/line_spacing = 5
 autowrap_mode = 3
-text = "对话内容"
+theme_override_colors/font_color = Color(0.22, 0.18, 0.18, 1)
+theme_override_constants/outline_size = 0
+text = "今天的天气真好。\n沿着河岸走，日落前就能抵达王都。"
 
-[node name="Choices" type="HFlowContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueTextScroll/VBoxContainer4"]
+[node name="Choices" type="HFlowContainer" parent="MarginContainer/DialoguePanel/Body/DialogueTextScroll/VBoxContainer4"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="DialogueControls" type="HBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content" groups=["action_footer"]]
+[node name="AdvanceMark" type="Label" parent="MarginContainer/DialoguePanel/Body"]
+unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42, 0.27, 0.59, 1)
+theme_override_font_sizes/font_size = 28
+text = "»»"
+
+[node name="Stage" type="Control" parent="MarginContainer/DialoguePanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = -132.0
+offset_bottom = 208.0
+mouse_filter = 2
+
+[node name="Diamond" type="Polygon2D" parent="MarginContainer/DialoguePanel/Stage"]
+color = Color(0.21, 0.16, 0.26, 1)
+polygon = PackedVector2Array(-8, 174, 160, 6, 328, 174, 160, 342)
+
+[node name="Inlay" type="Line2D" parent="MarginContainer/DialoguePanel/Stage/Diamond"]
+points = PackedVector2Array(0, 174, 160, 14, 320, 174, 160, 334)
+closed = true
+width = 2.5
+default_color = Color(0.72, 0.64, 0.75, 1)
+antialiased = true
+
+[node name="Mask" type="Polygon2D" parent="MarginContainer/DialoguePanel/Stage"]
+clip_children = 1
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 166, 160, 326, 0, 166)
+
+[node name="DialogueLeftPortrait" type="TextureRect" parent="MarginContainer/DialoguePanel/Stage/Mask"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 326.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialogueRightPortrait" type="TextureRect" parent="MarginContainer/DialoguePanel/Stage/Mask"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 326.0
+mouse_filter = 2
+texture = ExtResource("preview")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpeakerRow" type="HBoxContainer" parent="MarginContainer/DialoguePanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 30.0
+offset_top = -32.0
+offset_right = -30.0
+offset_bottom = 20.0
+mouse_filter = 2
+
+[node name="SpeakerEdge" type="MarginContainer" parent="MarginContainer/DialoguePanel/SpeakerRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SpeakerPlaque" type="Button" parent="MarginContainer/DialoguePanel/SpeakerRow/SpeakerEdge"]
+layout_mode = 2
+custom_minimum_size = Vector2(320, 0)
+self_modulate = Color(0.6, 0.48, 0.83, 1)
+focus_mode = 0
+mouse_filter = 2
+theme_type_variation = &"SrpgPlaqueButton"
+script = ExtResource("5_lygbu")
+skin = &"SrpgPlaqueButton"
+
+[node name="NamePadding" type="MarginContainer" parent="MarginContainer/DialoguePanel/SpeakerRow/SpeakerEdge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+
+[node name="DialogueHeading" type="Label" parent="MarginContainer/DialoguePanel/SpeakerRow/SpeakerEdge/NamePadding"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogueText"
+theme_override_colors/font_outline_color = Color(0.063, 0.047, 0.039, 1)
+theme_override_constants/outline_size = 5
+text = "莉娅"
+text_overrun_behavior = 3
+max_lines_visible = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/DialoguePanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+anchor_right = 0.18
+offset_left = 30.0
+offset_top = -48.0
+theme_type_variation = &"SrpgGold"
+theme_override_font_sizes/font_size = 18
+text_overrun_behavior = 3
+vertical_alignment = 1
+text = "剧情"
+
+[node name="DialogueControls" type="HBoxContainer" parent="MarginContainer/DialoguePanel" groups=["action_footer"]]
+layout_mode = 1
+anchor_left = 0.18
+anchor_top = 1.0
+anchor_bottom = 1.0
+anchor_right = 1.0
+offset_left = 30.0
+offset_top = -48.0
+offset_right = -8.0
+mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="DialogueHint" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls"]
+[node name="DialogueHint" type="Label" parent="MarginContainer/DialoguePanel/DialogueControls"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -167,70 +253,29 @@ text = "按空格继续"
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="DialogueAdvance" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls" instance=ExtResource("footer")]
+[node name="DialogueAdvance" parent="MarginContainer/DialoguePanel/DialogueControls" instance=ExtResource("footer")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "继续"
 hotkey = "A"
 
-[node name="DialogueHistory" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls" instance=ExtResource("footer")]
+[node name="DialogueHistory" parent="MarginContainer/DialoguePanel/DialogueControls" instance=ExtResource("footer")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "历史对话"
 hotkey = "H"
 
-[node name="Skip" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls" instance=ExtResource("footer")]
+[node name="Skip" parent="MarginContainer/DialoguePanel/DialogueControls" instance=ExtResource("footer")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "跳过"
 hotkey = "X"
 
-[node name="Back" parent="MarginContainer/VBoxContainer/DialoguePanel/Margin/Content/DialogueControls" instance=ExtResource("footer")]
+[node name="Back" parent="MarginContainer/DialoguePanel/DialogueControls" instance=ExtResource("footer")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "返回"
 hotkey = "B"
-
-[node name="SpeakerRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/DialoguePanel"]
-unique_name_in_owner = true
-layout_mode = 1
-anchor_right = 1.0
-offset_left = 30.0
-offset_top = -28.0
-offset_right = -30.0
-offset_bottom = 18.0
-mouse_filter = 2
-
-[node name="SpeakerEdge" type="MarginContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/SpeakerRow"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="SpeakerPlaque" type="Button" parent="MarginContainer/VBoxContainer/DialoguePanel/SpeakerRow/SpeakerEdge"]
-layout_mode = 2
-focus_mode = 0
-mouse_filter = 2
-theme_type_variation = &"SrpgPlaqueButton"
-script = ExtResource("5_lygbu")
-skin = &"SrpgPlaqueButton"
-
-[node name="NamePadding" type="MarginContainer" parent="MarginContainer/VBoxContainer/DialoguePanel/SpeakerRow/SpeakerEdge"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_right = 40
-
-[node name="DialogueHeading" type="Label" parent="MarginContainer/VBoxContainer/DialoguePanel/SpeakerRow/SpeakerEdge/NamePadding"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"SrpgDialogueText"
-theme_override_colors/font_outline_color = Color(0.063, 0.047, 0.039, 1)
-theme_override_constants/outline_size = 5
-text = "角色 · 身份"
-text_overrun_behavior = 3
-max_lines_visible = 1
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="HistoryOverlay" type="ColorRect" parent="."]
 unique_name_in_owner = true

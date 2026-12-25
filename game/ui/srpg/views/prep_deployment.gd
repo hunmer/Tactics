@@ -31,11 +31,7 @@ func setup(preview: Dictionary, members: Array) -> void:
 		var model: Dictionary = units.get(str(unit.id), {})
 		if model.is_empty():
 			model = {"character_id": FreeCharacterSheet.character_for_unit(unit)}
-		var marker := Ui.unit_preview(model, Vector2(52, 52))
-		marker.name = "PrepDeployPreview_" + str(unit.id)
-		marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		markers.append(marker)
-		tiles.add_child(marker)
+		markers.append(_create_marker(str(unit.id), model))
 	for allowed: Array in options.cells.values():
 		for cell: Vector2i in allowed:
 			cells[cell] = true
@@ -58,7 +54,6 @@ func setup(preview: Dictionary, members: Array) -> void:
 	terrain.set_block_layout(chapter.get("block_layout", {}))
 	terrain.setup(GridSystem.new(chapter.width, chapter.height, chapter.map))
 	board.camera.focus_position = IsoProjection.grid_to_world(focus, terrain.unit_level(focus.x, focus.y))
-	board.zoom_by(0.55, Vector2.INF, tiles.size)
 	tiles.draw.connect(_draw_tiles)
 	tiles.gui_input.connect(_map_input)
 	column.get_node("Cancel").pressed.connect(queue_free)
@@ -76,13 +71,31 @@ func _unhandled_input(event: InputEvent) -> void:
 		queue_free()
 
 
+func _create_marker(id: String, model: Dictionary) -> Control:
+	var frame_size := Vector2.ONE * FreeCharacterSheet.FRAME_HEIGHT
+	var marker := Ui.unit_preview(model, frame_size)
+	marker.name = "PrepDeployPreview_" + id
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tiles.add_child(marker)
+	# 地图按战场完整帧显示，取消名册预览的裁切和偏移。
+	var sprite := marker.get_node_or_null("IdleSprite") as AnimatedSprite2D
+	if sprite != null:
+		var texture := sprite.sprite_frames.get_frame_texture(&"idle", 0)
+		sprite.offset = Vector2.ZERO
+		if texture != null:
+			sprite.scale = frame_size / texture.get_height()
+	return marker
+
+
 func _process(_delta: float) -> void:
 	tiles.queue_redraw()
+	var pixel_scale: float = FreeCharacterSheet.pixel_size() * IsoProjection.TILE_PIXELS * board.camera.zoom
+	var foot := Vector2(FreeCharacterSheet.FRAME_WIDTH * 0.5, FreeCharacterSheet.FRAME_HEIGHT * 0.5 + FreeCharacterSheet.foot_offset().y)
 	for i in plan.size():
 		var cell: Vector2i = plan[i].position
 		var marker := markers[i]
-		marker.scale = Vector2.ONE * minf(1.0, board.camera.zoom / 2.5)
-		marker.position = terrain.top_center_for(cell.x, cell.y) - Vector2(26, 43) * marker.scale
+		marker.scale = Vector2.ONE * pixel_scale
+		marker.position = terrain.top_center_for(cell.x, cell.y) - foot * marker.scale
 		marker.z_index = clampi(int(marker.position.y), 1, 4000)
 
 
@@ -102,15 +115,50 @@ func _map_input(event: InputEvent) -> void:
 		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			board.zoom_by(0.85 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.18, event.position, tiles.size)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
-			for cell: Vector2i in cells:
-				if Geometry2D.is_point_in_polygon(event.position, terrain.top_polygon_for(cell.x, cell.y)):
-					selected = cell
-					_refresh()
-					return
+			_select_cell(_cell_at(event.position))
+
+
+func _cell_at(point: Vector2) -> Vector2i:
+	var tile := NONE
+	for cell: Vector2i in cells:
+		if Geometry2D.is_point_in_polygon(point, terrain.top_polygon_for(cell.x, cell.y)):
+			# 保留格心点击，避免前排角色挡住后排落点。
+			if point.distance_to(terrain.top_center_for(cell.x, cell.y)) <= 4.0 * board.camera.zoom:
+				return cell
+			tile = cell
+			break
+	var front := -1
+	for i in markers.size():
+		var marker := markers[i]
+		var local := marker.get_transform().affine_inverse() * point
+		if marker.z_index > front and Rect2(20, 24, 24, 39).has_point(local) and plan[i].position in cells:
+			front = marker.z_index
+			tile = plan[i].position
+	return tile
+
+
+func _select_cell(cell: Vector2i) -> void:
+	var source := plan.find_custom(func(row): return row.position == selected)
+	if cell == selected or cell == NONE:
+		selected = NONE
+		column.get_node("Selected").text = "请选择部署位置"
+	elif source >= 0:
+		var target := plan.find_custom(func(row): return row.position == cell)
+		var previous := selected
+		selected = cell
+		if _can_place(plan[source].id, source, target):
+			_place(plan[source].id, source, target)
+			return
+		selected = previous
+		column.get_node("Selected").text = "无法放置，请选择其他位置"
+		return
+	else:
+		selected = cell
+	_refresh()
 
 
 func _can_place(id: String, source: int, target: int) -> bool:
-	if selected not in options.cells[id] or (source >= 0 and source == target):
+	if selected not in options.cells.get(id, []) or (source >= 0 and source == target):
 		return false
 	if source < 0:
 		return target >= options.required
@@ -135,8 +183,11 @@ func _refresh() -> void:
 		if enabled:
 			action = "替换" if source < 0 else ("换位" if target >= 0 else "移动")
 		var button := Ui.button("%s    %s" % [units[id].name, action])
-		button.disabled = not enabled
-		button.pressed.connect(_place.bind(id, source, target))
+		if selected == NONE and source >= 0:
+			button.pressed.connect(_select_cell.bind(plan[source].position))
+		else:
+			button.disabled = not enabled
+			button.pressed.connect(_place.bind(id, source, target))
 		roster.add_child(button)
 
 
@@ -145,11 +196,8 @@ func _place(id: String, source: int, target: int) -> void:
 		return
 	if source < 0:
 		plan[target].id = id
-		var marker := Ui.unit_preview(units[id], Vector2(52, 52))
-		marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		markers[target].queue_free()
-		markers[target] = marker
-		tiles.add_child(marker)
+		markers[target] = _create_marker(id, units[id])
 	else:
 		if target >= 0:
 			plan[target].position = plan[source].position

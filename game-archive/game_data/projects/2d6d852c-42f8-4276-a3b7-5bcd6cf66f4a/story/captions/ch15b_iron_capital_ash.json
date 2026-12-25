@@ -100,7 +100,9 @@
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "前面就是通往世界大树的古道。只要冲过这里，我们就能抢先抵达源脉汇聚之地。"
+          "text": "前面就是通往世界大树的古道。只要冲过这里，我们就能抢先抵达源脉汇聚之地。",
+          "text_ja": "この先が世界樹に通じる古道だ。ここを突破すれば、源脈の集まる地に先回りできる。",
+          "voice_ja": "audio/voice/story_ja/ch15b_pre_battle_02_adjutant.ogg"
         },
         {
           "speaker": "narrator",
@@ -111,17 +113,23 @@
         {
           "speaker": "emperor",
           "emotion": "stern",
-          "text": "居然能杀穿黑铁壁垒走到朕面前。[中立国]的小骑士，交出「裂隙残卷」与那名精灵，朕可以保留碎月湾的城墙。"
+          "text": "居然能杀穿黑铁壁垒走到朕面前。[中立国]的小骑士，交出「裂隙残卷」与那名精灵，朕可以保留碎月湾的城墙。",
+          "text_ja": "黒鉄の砦を抜いて朕の前まで来るとはな。中立国の小さな騎士よ、「裂け目の残巻」とそのエルフを差し出せ。砕月湾の城壁は残してやろう。",
+          "voice_ja": "audio/voice/story_ja/ch15b_pre_battle_04_emperor.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "angry",
-          "text": "你把整个大陆拖进血海，就是为了自己一个人站到世界大树前许愿？"
+          "text": "你把整个大陆拖进血海，就是为了自己一个人站到世界大树前许愿？",
+          "text_ja": "大陸中を血の海にしたのは、たった一人で世界樹の前に立って願いを叶えるためか？",
+          "voice_ja": "audio/voice/story_ja/ch15b_pre_battle_05_hero.ogg"
         },
         {
           "speaker": "emperor",
           "emotion": "confident",
-          "text": "不然呢？把世界交给只会算账的商会，还是拿活人炼水晶的疯子教士？全军列阵——用剑证明你们有资格活过这个时代！"
+          "text": "不然呢？把世界交给只会算账的商会，还是拿活人炼水晶的疯子教士？全军列阵——用剑证明你们有资格活过这个时代！",
+          "text_ja": "他にどうする？そろばんを弾くだけの商会に世界を託すか？生きた人間を水晶に変える狂った聖職者にか？全軍、布陣せよ！この時代を生き抜く資格があると剣で証明してみせよ！",
+          "voice_ja": "audio/voice/story_ja/ch15b_pre_battle_06_emperor.ogg"
         }
       ]
     },
@@ -137,17 +145,23 @@
           "emotion": "stern",
           "sfx": "sfx_heavy_sword_clash",
           "text": "回答朕！杀了朕之后，你们这些软弱的城邦拿什么挡住灰潮、拿什么阻止下一个二十年？！",
-          "background": "bg_ch15b_iron_ash_road"
+          "background": "bg_ch15b_iron_ash_road",
+          "text_ja": "朕に答えよ！朕を殺した後、軟弱な都市国家に何ができる！何で灰潮を食い止め、この二十年の繰り返しをどう防ぐ！？",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_emperor_01_emperor.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "我不知道下一个二十年会是什么样！但我知道，用千万人的尸骨换来的铁血帝国，本身就是另一场灰潮！没有任何人有资格替全世界决定谁该活、谁该死！"
+          "text": "我不知道下一个二十年会是什么样！但我知道，用千万人的尸骨换来的铁血帝国，本身就是另一场灰潮！没有任何人有资格替全世界决定谁该活、谁该死！",
+          "text_ja": "この先の二十年がどうなるかなんて分からない！でも何千万もの屍の上に築いた鉄血の帝国は、それ自体がもう一つの灰潮だ！世界中の人に代わって誰を生かし誰を殺すか決める資格なんて、誰にもない！",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_emperor_02_hero.ogg"
         },
         {
           "speaker": "emperor",
           "emotion": "angry",
-          "text": "天真得可笑。既然说不通，就去死吧！"
+          "text": "天真得可笑。既然说不通，就去死吧！",
+          "text_ja": "笑止千万、甘いにもほどがある。話しても無駄なら死ぬがいい！",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_emperor_03_emperor.ogg"
         }
       ]
     },
@@ -168,7 +182,9 @@
         {
           "speaker": "best_friend",
           "emotion": "shock",
-          "text": "不好——闪开！！"
+          "text": "不好——闪开！！",
+          "text_ja": "まずい、よけろっ！！",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_02_best_friend.ogg"
         },
         {
           "speaker": "narrator",
@@ -179,12 +195,16 @@
         {
           "speaker": "hero",
           "emotion": "shock",
-          "text": "不……！！为什么……？！"
+          "text": "不……！！为什么……？！",
+          "text_ja": "いやだ……！どうして……！？",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_04_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "……终于，轮到我自己选一次了。不是为了帝国，也不是为了神权国……是为了你。"
+          "text": "……终于，轮到我自己选一次了。不是为了帝国，也不是为了神权国……是为了你。",
+          "text_ja": "……やっと、私が自分で選べる番が来た。帝国のためでも神権国のためでもない……あなたのためよ。",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_05_elf.ogg"
         },
         {
           "speaker": "narrator",
@@ -195,23 +215,31 @@
         {
           "speaker": "priest",
           "emotion": "cry",
-          "text": "自愿之律……以血脉母晶献祭生命，方能启动「灵语残卷」……二十年前族长用命封住的秘密，竟然是这样……"
+          "text": "自愿之律……以血脉母晶献祭生命，方能启动「灵语残卷」……二十年前族长用命封住的秘密，竟然是这样……",
+          "text_ja": "自由意思の掟……血を受け継ぐ母晶と命を捧げて初めて「霊語の残巻」が動く……二十年前、族長が命を懸けて封じた秘密が、こんな……。",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_07_priest.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "cry",
           "text": "什么……原来你那天失踪……是为了去找救她的办法……对不起，我骂你是懦夫，我什么都不知道……对不起！！",
-          "voice_slot": "sorry"
+          "voice_slot": "sorry",
+          "text_ja": "何……？あの日いなくなったのは……あの子を助ける方法を探すためだったの……ごめん、臆病者なんて言って。私、何も知らなかった……ごめんね！",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_08_pegasus.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "cry",
-          "text": "别睡……看着我……我答应过你，等打完仗去看碎月湾不落灰雪的海……"
+          "text": "别睡……看着我……我答应过你，等打完仗去看碎月湾不落灰雪的海……",
+          "text_ja": "眠らないで……俺を見てくれ……約束しただろ、戦が終わったら砕月湾に灰の雪が降らない海を見に行くって……",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_09_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "……笨蛋。不是说好了，不要阻止我吗……你去替我看看吧，不落灰雪的海。能为你挡下这一剑……一点都不冷……"
+          "text": "……笨蛋。不是说好了，不要阻止我吗……你去替我看看吧，不落灰雪的海。能为你挡下这一剑……一点都不冷……",
+          "text_ja": "……馬鹿ね。私を止めない約束だったでしょ……私の代わりに見てきてね、灰の雪が降らない海。あなたをこの剣から守れたから……ちっとも寒くないわ……",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_10_elf.ogg"
         },
         {
           "speaker": "narrator",
@@ -221,7 +249,9 @@
         {
           "speaker": "best_friend",
           "emotion": "sad",
-          "text": "……别让她的这一剑白挡了。站起来，把前面的路走完。"
+          "text": "……别让她的这一剑白挡了。站起来，把前面的路走完。",
+          "text_ja": "……あの子がかばってくれたことを無駄にするな。立て。この先の道を最後まで歩くんだ。",
+          "voice_ja": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_12_best_friend.ogg"
         }
       ]
     },
@@ -241,12 +271,16 @@
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "四卷已齐，我们站在世界大树前了……接下来，由你决定这片大陆的归宿。"
+          "text": "四卷已齐，我们站在世界大树前了……接下来，由你决定这片大陆的归宿。",
+          "text_ja": "四巻が揃い、我々は世界樹の前に立っている……ここからは君がこの大陸の行く末を決めるんだ。",
+          "voice_ja": "audio/voice/story_ja/ch15b_post_battle_02_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "sad",
-          "text": "父亲的剑，她的斗篷，还有活下来的所有人……这一次，再也没有人替我决定了。"
+          "text": "父亲的剑，她的斗篷，还有活下来的所有人……这一次，再也没有人替我决定了。",
+          "text_ja": "父さんの剣、彼女のマント、そして生き残ったみんな……今度はもう、誰も俺の代わりに決めてはくれない。",
+          "voice_ja": "audio/voice/story_ja/ch15b_post_battle_03_hero.ogg"
         }
       ],
       "choices": [

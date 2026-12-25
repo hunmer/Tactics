@@ -91,22 +91,30 @@
         {
           "speaker": "pegasus",
           "emotion": "shock",
-          "text": "小心！他那条左臂……已经彻底石化了！"
+          "text": "小心！他那条左臂……已经彻底石化了！",
+          "text_ja": "気をつけて！あの人の左腕……完全に石になってる！",
+          "voice_ja": "audio/voice/story_ja/ch09_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "berserker",
           "emotion": "angry",
-          "text": "别拿看怪物的眼神盯着老子！帝国兵见我们就砍，白袍教廷拿我们当活靶子，你们也是来清理「灰潮余孽」的？"
+          "text": "别拿看怪物的眼神盯着老子！帝国兵见我们就砍，白袍教廷拿我们当活靶子，你们也是来清理「灰潮余孽」的？",
+          "text_ja": "化け物を見る目で俺を見るな！帝国兵は見つけ次第斬りかかる。白衣の教廷は俺たちを生きた的にする。お前らも「灰潮の残党」を始末しに来たのか？",
+          "voice_ja": "audio/voice/story_ja/ch09_pre_battle_03_berserker.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "sincere",
-          "text": "我们不是帝国人，也不是教廷。我父亲二十年前死在对抗灰潮的防线上——我们冒死走进这里，只想弄明白灰潮究竟是怎么来的。"
+          "text": "我们不是帝国人，也不是教廷。我父亲二十年前死在对抗灰潮的防线上——我们冒死走进这里，只想弄明白灰潮究竟是怎么来的。",
+          "text_ja": "俺たちは帝国でも教廷でもない。父さんは二十年前、灰潮を防いで戦死した。俺たちが命懸けでここに来たのは、灰潮がどう生まれたのか知りたかったからだ。",
+          "voice_ja": "audio/voice/story_ja/ch09_pre_battle_04_hero.ogg"
         },
         {
           "speaker": "ash_mother",
           "emotion": "calm",
-          "text": "二十年了，头一回有外乡人不是带着火把来这里。如果你们真想知道灰海是怎么生出来的，就去看看前方纯白祭坛的石碑——上面刻着所有被活活抹掉的名字。"
+          "text": "二十年了，头一回有外乡人不是带着火把来这里。如果你们真想知道灰海是怎么生出来的，就去看看前方纯白祭坛的石碑——上面刻着所有被活活抹掉的名字。",
+          "text_ja": "二十年で初めてだよ、松明を持たずに来たよそ者は。灰の海の生まれを知りたいなら、この先の純白の祭壇の石碑をごらん。生きながら消された人たちの名が刻まれている。",
+          "voice_ja": "audio/voice/story_ja/ch09_pre_battle_05_ash_mother.ogg"
         },
         {
           "speaker": "narrator",
@@ -117,18 +125,24 @@
         {
           "speaker": "young_inquisitor",
           "emotion": "stern",
-          "text": "异端竟敢踏足神罚圣地！圣座早有神谕——灰潮乃上神对不信者的净化！交出精灵与「裂隙残卷」，否则连同这些受诅咒的灰民一并净化！"
+          "text": "异端竟敢踏足神罚圣地！圣座早有神谕——灰潮乃上神对不信者的净化！交出精灵与「裂隙残卷」，否则连同这些受诅咒的灰民一并净化！",
+          "text_ja": "異端が神罰の聖地に足を踏み入れるとは！猊下はとうに神託を下された。灰潮は神が不信心者を清めるもの！エルフと「裂け目の残巻」を渡せ！さもなくば呪われた灰の民もろとも浄化する！",
+          "voice_ja": "audio/voice/story_ja/ch09_pre_battle_07_young_inquisitor.ogg"
         },
         {
           "speaker": "berserker",
           "emotion": "fierce",
           "sfx": "sfx_axe_slam",
-          "text": "净你娘的化！老婆子退进石廊！中立国的小子，这群白袍畜生欠了烬海二十年的血债——今天老子的斧头，借你们用一用！"
+          "text": "净你娘的化！老婆子退进石廊！中立国的小子，这群白袍畜生欠了烬海二十年的血债——今天老子的斧头，借你们用一用！",
+          "text_ja": "浄化だと、くたばれ！婆さんは石廊に下がれ！中立国の小僧、あの白衣の獣どもには燼海の二十年分の血の借りがある。今日は俺の斧を貸してやる！",
+          "voice_ja": "audio/voice/story_ja/ch09_pre_battle_08_berserker.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "掩护[灰母]，抢占中央祭坛遗址！今天就在这里，让所有人都看清灰潮的真相！"
+          "text": "掩护[灰母]，抢占中央祭坛遗址！今天就在这里，让所有人都看清灰潮的真相！",
+          "text_ja": "灰の母を守れ！中央の祭壇跡を押さえろ！今日ここで、みんなに灰潮の真相を見せるんだ！",
+          "voice_ja": "audio/voice/story_ja/ch09_pre_battle_09_hero.ogg"
         }
       ]
     },
@@ -149,29 +163,39 @@
         {
           "speaker": "young_inquisitor",
           "emotion": "shock",
-          "text": "这……这不可能！为什么教廷的圣徒与先代圣座，全都石化死在了这里？！《新世典》里明明写着，灰潮是上神对不信者的天罚……"
+          "text": "这……这不可能！为什么教廷的圣徒与先代圣座，全都石化死在了这里？！《新世典》里明明写着，灰潮是上神对不信者的天罚……",
+          "text_ja": "そ……そんな馬鹿な！なぜ教廷の聖徒も先代の猊下も、皆ここで石になって死んでいる！？『新世典』には灰潮は不信心者への神罰だと……",
+          "voice_ja": "audio/voice/story_ja/ch09_mid_truth_02_young_inquisitor.ogg"
         },
         {
           "speaker": "ash_mother",
           "emotion": "angry",
           "text": "因为那从头到尾就是一场弥天大谎！二十年前，是你们神权国的上任圣座在这里强行集齐四卷，妄图许愿「抹除一切不信神者」！",
-          "background": "bg_ch00_pure_white_altar"
+          "background": "bg_ch00_pure_white_altar",
+          "text_ja": "初めから終わりまで大嘘だったからさ！二十年前、神権国の先代教皇がここで無理やり四巻を集め、神を信じぬ者をすべて消し去れと願ったんだよ！",
+          "voice_ja": "audio/voice/story_ja/ch09_mid_truth_03_ash_mother.ogg"
         },
         {
           "speaker": "ash_mother",
           "emotion": "serious",
-          "text": "是精灵族长孤身杀入阵眼、拼死抢走了「灵语残卷」！违背自愿之律、被强行截断的灭世愿望轰然反噬——无论信徒还是异端，瞬间全部化作了石头！这就是灰潮的真相！"
+          "text": "是精灵族长孤身杀入阵眼、拼死抢走了「灵语残卷」！违背自愿之律、被强行截断的灭世愿望轰然反噬——无论信徒还是异端，瞬间全部化作了石头！这就是灰潮的真相！",
+          "text_ja": "エルフの族長が一人で陣の核に斬り込み、命懸けで「霊語の残巻」を奪った！自由意思の掟に背き、途中で断たれた滅世の願いが跳ね返り、信徒も異端も一瞬で石になった！これが灰潮の真相だよ！",
+          "voice_ja": "audio/voice/story_ja/ch09_mid_truth_04_ash_mother.ogg"
         },
         {
           "speaker": "young_inquisitor",
           "emotion": "despair",
           "text": "老司祭……你刚才念的祷词是圣城秘殿的古调！告诉我，这个老妇人在撒谎！告诉我们一路追杀精灵、清理灰民，全都是为了拯救世界……对不对？！",
-          "background": "bg_ch09_altar_ruins_stele"
+          "background": "bg_ch09_altar_ruins_stele",
+          "text_ja": "老司祭殿……今の祈りは聖都の秘殿に伝わる古い節だ！この老婆が嘘をついていると言ってくれ！私たちがエルフを追い、灰の民を掃討してきたのは世界を救うためだった……そうだろう！？",
+          "voice_ja": "audio/voice/story_ja/ch09_mid_truth_05_young_inquisitor.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "sad",
-          "text": "……她没有撒谎。二十年前，我就站在这座祭坛边缘，亲眼看见先代圣座念出了那句诅咒。我也曾像你一样虔诚……直到看见白袍同僚和无辜平民一起变成石头。"
+          "text": "……她没有撒谎。二十年前，我就站在这座祭坛边缘，亲眼看见先代圣座念出了那句诅咒。我也曾像你一样虔诚……直到看见白袍同僚和无辜平民一起变成石头。",
+          "text_ja": "……嘘ではない。二十年前、わしはこの祭壇の端で先代の猊下があの呪いを唱えるのをこの目で見た。わしも君のように敬虔じゃった……白衣の仲間と無実の民が一緒に石になるまでは。",
+          "voice_ja": "audio/voice/story_ja/ch09_mid_truth_06_priest.ogg"
         },
         {
           "speaker": "narrator",
@@ -182,7 +206,9 @@
         {
           "speaker": "young_inquisitor",
           "emotion": "broken",
-          "text": "原来……我们才是招来灾祸的罪人……停手！全军后撤！不准再碰这里的一块石头！"
+          "text": "原来……我们才是招来灾祸的罪人……停手！全军后撤！不准再碰这里的一块石头！",
+          "text_ja": "まさか……災いを招いた罪人は私たちだったのか……やめろ！全軍撤退！ここの石ひとつにも触れるな！",
+          "voice_ja": "audio/voice/story_ja/ch09_mid_truth_08_young_inquisitor.ogg"
         }
       ]
     },
@@ -197,7 +223,9 @@
           "speaker": "best_friend",
           "emotion": "angry",
           "text": "操……合着这二十年，帝国急着打仗是想抢齐卷轴硬扛灰潮，神权国那群疯子则是嫌二十年前没把全世界洗干净，想再来一次！",
-          "background": "bg_ch09_altar_ruins_stele"
+          "background": "bg_ch09_altar_ruins_stele",
+          "text_ja": "くそっ……この二十年、帝国は巻物を集めて灰潮に立ち向かうため戦を急いでたのか。神権国の狂人どもは二十年前に世界を洗い尽くせなかったからもう一度やろうってわけだ！",
+          "voice_ja": "audio/voice/story_ja/ch09_post_battle_01_best_friend.ogg"
         },
         {
           "speaker": "narrator",
@@ -207,37 +235,51 @@
         {
           "speaker": "elf",
           "emotion": "calm",
-          "text": "这截断剑的主人，是我的父亲。二十年前，就是他斩入阵眼抢走了「灵语残卷」。后来圣裁庭血洗了我们的族落，我是族长唯一活下来的女儿。"
+          "text": "这截断剑的主人，是我的父亲。二十年前，就是他斩入阵眼抢走了「灵语残卷」。后来圣裁庭血洗了我们的族落，我是族长唯一活下来的女儿。",
+          "text_ja": "この折れた剣の主は私の父よ。二十年前、陣の核に斬り込んで「霊語の残巻」を奪った人。その後、聖裁廷が私たちの里を血に染めた。族長の娘で生き残ったのは私だけ。",
+          "voice_ja": "audio/voice/story_ja/ch09_post_battle_03_elf.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "serious",
-          "text": "族人将「灵语残卷」藏在苍脊北麓的隐匿圣林里。神权国四处收割普通精灵水晶，是为了拼凑圣林的坐标——但真正能解开封印的，唯有我额头这枚母晶。"
+          "text": "族人将「灵语残卷」藏在苍脊北麓的隐匿圣林里。神权国四处收割普通精灵水晶，是为了拼凑圣林的坐标——但真正能解开封印的，唯有我额头这枚母晶。",
+          "text_ja": "一族は蒼脊山の北麓に隠された聖林に「霊語の残巻」を封じたわ。神権国がエルフの水晶を集めるのは聖林の座標を割り出すため。でも封印を解けるのは私の額の母晶だけよ。",
+          "voice_ja": "audio/voice/story_ja/ch09_post_battle_04_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "shock",
-          "text": "所以圣座才会不惜一切代价追杀你……你一直一个人背负着这些。"
+          "text": "所以圣座才会不惜一切代价追杀你……你一直一个人背负着这些。",
+          "text_ja": "だから猊下は何を犠牲にしても君を追うのか……ずっと一人で背負ってきたんだな。",
+          "voice_ja": "audio/voice/story_ja/ch09_post_battle_05_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "解开那道封印的钥匙，从一开始就长在我身上。只要我还走得动，就绝不会让它落进圣座手里——至于真正打开那道门之后会发生什么，等到了圣林，你们自然会看见。"
+          "text": "解开那道封印的钥匙，从一开始就长在我身上。只要我还走得动，就绝不会让它落进圣座手里——至于真正打开那道门之后会发生什么，等到了圣林，你们自然会看见。",
+          "text_ja": "封印を解く鍵は生まれたときから私の体にある。歩ける限り猊下には渡さない。扉を開いたら何が起きるかは……聖林に着けば分かるわ。",
+          "voice_ja": "audio/voice/story_ja/ch09_post_battle_06_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "不管你是谁的女儿，你现在都是我们的同伴。我绝不会让神权国，也不会让帝国，把你当成工具去逼迫你做任何事。"
+          "text": "不管你是谁的女儿，你现在都是我们的同伴。我绝不会让神权国，也不会让帝国，把你当成工具去逼迫你做任何事。",
+          "text_ja": "誰の娘だろうと、君は俺たちの仲間だ。神権国にも帝国にも、君を道具にして何かを無理強いさせたりしない。",
+          "voice_ja": "audio/voice/story_ja/ch09_post_battle_07_hero.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "determined",
-          "text": "没错！不管圣座还是皇帝，想动你，先问问我手里的长枪答不答应！"
+          "text": "没错！不管圣座还是皇帝，想动你，先问问我手里的长枪答不答应！",
+          "text_ja": "そうよ！猊下だろうが皇帝だろうが、あなたに手を出すなら私の槍が許さない！",
+          "voice_ja": "audio/voice/story_ja/ch09_post_battle_08_pegasus.ogg"
         },
         {
           "speaker": "berserker",
           "emotion": "confident",
-          "text": "管他什么卷轴，谁想再弄出第二片烬海，老子一斧劈了他！"
+          "text": "管他什么卷轴，谁想再弄出第二片烬海，老子一斧劈了他！",
+          "text_ja": "巻物なんぞ知るか！もう一つ燼海を作ろうって奴は俺が斧で真っ二つにしてやる！",
+          "voice_ja": "audio/voice/story_ja/ch09_post_battle_09_berserker.ogg"
         }
       ]
     }
