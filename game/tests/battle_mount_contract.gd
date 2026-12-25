@@ -49,9 +49,9 @@ func _run() -> void:
 	var mounted_width := cavalry.portrait.pixel_size * 128
 	_expect(is_equal_approx(mounted_width, FreeCharacterSheet.pixel_size() * 64), "骑乘世界尺寸不变")
 	battle._select_unit(ally)
-	battle._open_menu_in_place()
+	battle._movement.open_in_place()
 	_expect(_button(battle) == null, "普通步兵不显示坐骑操作")
-	battle._cancel_move()
+	battle._movement.cancel()
 	battle._select_unit(rider)
 	var sprite: UnitSprite3D = battle._unit_sprites[rider.id]
 	_expect(sprite._mount == "horse" and not battle.current_move_range.has("1,0"), "骑兵不能上山")
@@ -60,7 +60,7 @@ func _run() -> void:
 	rider.outfitId = "paladin"
 	sprite.refresh_outfit()
 	_expect(sprite._mount == "horse09" and sprite._character_id == &"hero@paladin", "骑乘指定套装")
-	battle._open_menu_in_place()
+	battle._movement.open_in_place()
 	_expect(_button(battle).text == "下来", "骑兵菜单")
 	_button(battle).pressed.emit()
 	_expect(sprite.portrait.texture == Riding.special_frame("hero@paladin", "horse09", Riding.Special.DISMOUNT, 0), "下来使用切换前的坐骑")
@@ -68,18 +68,18 @@ func _run() -> void:
 	battle._on_tile_click(1, 0)
 	await create_timer(0.4).timeout
 	_expect(_button(battle).disabled and _button(battle).text == "骑上去", "山地禁止上马")
-	battle._cancel_move()
+	battle._movement.cancel()
 	battle._on_tile_click(1, 1)
 	await create_timer(0.7).timeout
 	_button(battle).pressed.emit()
 	_expect(sprite.portrait.texture == Riding.special_frame("hero@paladin", "horse09", Riding.Special.MOUNT, 0), "上马首帧")
 	_expect(rider.hasMoved and rider.moveType == &"cavalry" and battle.battle_ui.has_open_menu(), "移动后切换保留菜单")
-	battle._cancel_move()
+	battle._movement.cancel()
 	_expect(rider.position == Vector2i.ZERO and rider.moveType == &"foot", "撤销恢复出发模式")
-	battle._open_menu_in_place()
+	battle._movement.open_in_place()
 	_button(battle).pressed.emit()
 	_expect(rider.moveType == &"cavalry" and sprite._mount == "horse09" and sprite._character_id == &"hero@paladin" and not rider.hasActed and not rider.hasMoved, "重新乘骑不消耗行动")
-	battle._open_menu_in_place()
+	battle._movement.open_in_place()
 	_button(battle).pressed.emit()
 	battle._record_player_action("下马")
 	battle.grid.place_unit(rider, 1, 1)

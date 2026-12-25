@@ -196,11 +196,6 @@ func get_prop_fade_alpha(cell: Vector2i) -> float:
 	return float(state.get("current", 1.0))
 
 
-## 有活动淡化状态的格子（main.gd 用来镜像调试状态）。
-func get_active_prop_fade_cells() -> Array:
-	return _prop_fades.keys()
-
-
 ## 设定某格植物的目标透明度：<1 时隐藏原 multimesh 实例（共享材质不受影响），
 ## 改为逐节点代理呈现；=1 时恢复到原实例。逐帧调用 advance_prop_fades 驱动缓动。
 ## 被 set_prop_fade_hold 锁定的格忽略本写入（main.gd 玩家遮挡周期重建不会顶掉战斗锁定）。
@@ -1162,7 +1157,7 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 	var quad := QuadMesh.new()
 	quad.size = (group["region"] as Rect2).size * float(group.get("display_scale", 1.0)) / IsoProjection.TILE_PIXELS
 	if atmosphere != null and group.lamp_style >= 0:
-		quad.material = atmosphere.brazier if group.lamp_style == 0 else atmosphere.lamp_material(group.lamp_style, group.atlas)
+		quad.material = atmosphere.lighting.lamp_material(group.lamp_style, group.atlas)
 	elif group.roof:
 		quad.material = atmosphere.roof(group.metas[0].texture, group.normal_texture, false, group.depth_offset, group.relief_frame)
 	elif group.get("canopy") != null:
@@ -1178,7 +1173,7 @@ func _commit_prop_group(chunk: Node3D, group: Dictionary) -> void:
 	multimesh.use_colors = true
 	if group.get("canopy") != null:
 		var rig: int = group.canopy.get_shader_parameter("rig")
-		multimesh.use_custom_data = rig in [atmosphere.TreeRig.GRASS, atmosphere.TreeRig.CLUMP]
+		multimesh.use_custom_data = rig in [atmosphere.Vegetation.TreeRig.GRASS, atmosphere.Vegetation.TreeRig.CLUMP]
 	multimesh.mesh = quad
 	multimesh.instance_count = transforms.size()
 	var cells: Array = group["cells"]

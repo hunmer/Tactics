@@ -563,15 +563,15 @@ func _check_sunbeams(field: Field) -> void:
 	for x in 12:
 		for y in 6:
 			land[Vector2i(x, y)] = 0.0
-	var sites := Field._sun_sites(land)
-	check(sites.size() == 2 and sites == Field._sun_sites(land), "每个区块一束斜光，重建保持落点")
+	var sites := Field.Lighting._sun_sites(land)
+	check(sites.size() == 2 and sites == Field.Lighting._sun_sites(land), "每个区块一束斜光，重建保持落点")
 	for spot in sites.values():
 		check(spot.radius == 1.0, "优先将光斑落在内部平地")
 	var cell := Vector2i(2, 2)
 	land[cell + Vector2i.ONE] = 1.0
-	check(Field._sun_radius(land, cell) < Field.Iso.GRID_STEP * 0.5, "斜坡处收窄光斑")
+	check(Field.Lighting._sun_radius(land, cell) < Field.Iso.GRID_STEP * 0.5, "斜坡处收窄光斑")
 	land.erase(cell + Vector2i.ONE)
-	check(Field._sun_radius(land, cell) < Field.Iso.GRID_STEP * 0.5, "岸边光斑不越界")
+	check(Field.Lighting._sun_radius(land, cell) < Field.Iso.GRID_STEP * 0.5, "岸边光斑不越界")
 	var rays: MultiMesh = field.layers.Rays.multimesh
 	check(rays.use_custom_data and rays.mesh.get_surface_count() == 1 and rays.mesh.surface_get_array_len(0) == 8,
 		"林间斜光与地面光斑共用一个网格表面")
@@ -610,7 +610,7 @@ func _check_sky(battle: Node) -> void:
 	var ground: ShaderMaterial = field.grounds.values()[0]
 	var receivers := [field.valley, ground, field.layers.Grass.material_override, field.layers.Glints.material_override,
 		field.layers.Rays.material_override, field.layers.Dust.material_override]
-	receivers.append_array(field.canopies.values())
+	receivers.append_array(field.vegetation.canopies.values())
 	receivers.append_array(field.roofs.values())
 	for material: ShaderMaterial in receivers:
 		check(material.get_shader_parameter("cloud_map") == cloud_map
@@ -763,7 +763,7 @@ func _run() -> void:
 		if node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
 			shadow_batches += 1
 	check(shadow_batches == 2, "两类树投影，石头不额外投影")
-	var trees: Dictionary = renderer.atmosphere.canopies
+	var trees: Dictionary = renderer.atmosphere.vegetation.canopies
 	check(trees.size() == 2, "森林树冠材质不应用于石头")
 	renderer.rebuild_all()
 	check(trees.size() == 2, "重建复用树材质")
@@ -782,7 +782,7 @@ func _run() -> void:
 	check(torch.get_node("Glow").material_override.get_shader_parameter("energy") == torch.light_energy, "光晕随火光亮度")
 	var found_brazier := false
 	for node in renderer._terrain_3d.find_children("*", "MultiMeshInstance3D", true, false):
-		if node.multimesh.mesh is QuadMesh and node.multimesh.mesh.material == renderer.atmosphere.brazier:
+		if node.multimesh.mesh is QuadMesh and node.multimesh.mesh.material == renderer.atmosphere.lighting.brazier:
 			found_brazier = true
 	check(found_brazier, "火把批次使用动态火盆")
 	for style in range(1, 10):
@@ -818,7 +818,7 @@ func _run() -> void:
 		env.strength = 1.0
 	renderer.set_torch_blocks([{"x": 1, "y": 0}])
 	renderer.atmosphere.set_night(1.0)
-	check(renderer.atmosphere.brazier.get_shader_parameter("night") == 1.0, "夜间火盆明暗")
+	check(renderer.atmosphere.lighting.brazier.get_shader_parameter("night") == 1.0, "夜间火盆明暗")
 	check(not renderer.atmosphere.layers.Rays.visible and renderer.atmosphere.layers.Glints.visible, "午夜关闭日光束，保留月光")
 	check(renderer.atmosphere.layers.Fireflies.visible, "夜间萤火")
 	renderer.atmosphere.set_night(0.0)

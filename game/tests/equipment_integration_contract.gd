@@ -8,6 +8,7 @@
 
 extends SceneTree
 
+const FaultyStore := preload("res://tests/fixtures/faulty_profile_store.gd")
 const Codec := preload("res://scripts/core/battle_save_codec.gd")
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const SessionScript := preload("res://scripts/campaign/campaign_session.gd")
@@ -166,10 +167,26 @@ func _test_session_equip_api() -> void:
 	var after: Dictionary = (session.get_profile()["roster"] as Array)[0]
 	var hp_after_shield := int(after.get("hp", -1))
 
+	# 写失败不能发布副本，也不能提前通知整备界面。
+	var faulty := FaultyStore.new()
+	faulty.base_dir = session.base_dir
+	session._store = faulty
+	var changes: Array[String] = []
+	session.changed.connect(func(reason: String): changes.append(reason))
+	var before := session.get_profile()
+	var rejected := session.equip_item(rid, "kiteShield")
+	_expect(not rejected.ok and rejected.error.contains("装备落盘失败"), "换盾应报告写入失败")
+	var blocked := session.unequip_item(rid, "shield")
+	_expect(not blocked.ok and blocked.error.contains("卸下落盘失败"), "卸盾应报告写入失败")
+	_expect(session.get_profile() == before and changes.is_empty(), "写入失败必须保留皮盾且不发 changed")
+	faulty.fail_saves = false
+
 	# 再装鸢盾替换皮盾（同槽替换，prev 回传）
 	var kite_res: Dictionary = session.equip_item(rid, "kiteShield")
 	_expect(bool(kite_res.get("ok", false)), "鸢盾替换皮盾应成功: %s" % String(kite_res.get("error", "")))
 	_expect(String(kite_res.get("prev", "")) == "leatherShield", "替换应回传 prev=leatherShield")
+
+	_expect(changes == ["equipped"], "重试成功只通知一次")
 
 	# 落盘往返：全新会话加载同一档案，equipment 仍在
 	var reloaded := _mk_session()

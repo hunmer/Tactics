@@ -172,7 +172,7 @@ func enable_environment() -> void:
 	if atmosphere == null:
 		atmosphere = preload("res://scripts/iso/battle_environment.gd").new()
 		atmosphere.name = "BattleEnvironment"
-		atmosphere.lamps_advanced.connect(_animate_lamps)
+		atmosphere.lighting.lamps_advanced.connect(_animate_lamps)
 		for surface in [&"grass", &"sparse_grass", &"sand", &"snow"]:
 			var tex := _surface_texture(surface, &"top")
 			if tex != null:
@@ -345,7 +345,7 @@ func set_torch_blocks(torch_entries: Array) -> void:
 			_torch_lights.append(TorchBlockScript.make_light(_terrain_3d, world,
 				float(block["light_energy"]) * _torch_night_amount, block["light_range"], block["light_color"]))
 			if atmosphere != null:
-				atmosphere.attach_glow(_torch_lights.back(), block.get("light_style", 0))
+				atmosphere.lighting.attach_glow(_torch_lights.back(), block.get("light_style", 0))
 	if grid != null:
 		for cell: Vector2i in affected:
 			if _in_bounds(cell) and (stream == null or _columns.has(cell)):
@@ -367,7 +367,7 @@ func _animate_lamps() -> void:
 			continue
 		var glow := light.get_node_or_null("Glow") as MeshInstance3D
 		if glow != null:
-			atmosphere.animate_lamp(light, glow.material_override, style, entry.light_energy * _torch_night_amount)
+			atmosphere.lighting.animate_lamp(light, glow.material_override, style, entry.light_energy * _torch_night_amount)
 
 
 ## 仅缩放火把的局部光，不改贴图或已配置的亮度上限。
@@ -627,11 +627,6 @@ func set_cell_asset(cell: Vector2i, layer: String, visual: Dictionary) -> void:
 		_asset_overrides[cell] = rec
 
 
-## 某格当前素材覆盖记录（无则空字典；形如 {"tile": visual, "prop": visual}；调试/测试用）
-func asset_override_at(cell: Vector2i) -> Dictionary:
-	return _asset_overrides.get(cell, {})
-
-
 ## 只读快照：该格当前渲染 blocks（测试契约用；须在 setup/refresh_cell 之后调用）。
 ## 3D 路径返回 _columns[cell]["_blocks"]；2D 路径读 ColumnBatch._blocks（只读 duplicate）。
 func cell_blocks_snapshot(cell: Vector2i) -> Array:
@@ -777,15 +772,6 @@ func pick_world(world: Vector2) -> Vector2i:
 	if _in_bounds(fallback):
 		return fallback
 	return Vector2i(-1, -1)
-
-
-## 地图中心的屏幕坐标（供编辑器/相机定位）
-func map_center() -> Vector2:
-	if grid == null:
-		return Vector2.ZERO
-	var cx := (grid.width - 1) / 2.0
-	var cy := (grid.height - 1) / 2.0
-	return IsoCoords.to_screen(int(cx), int(cy), stand_level(int(cx), int(cy)))
 
 
 # ============================================================
@@ -1039,13 +1025,13 @@ func _prop_for(cell: Vector2i, tile_type: StringName) -> Dictionary:
 
 
 func _apply_plant_wind(block: Dictionary, plant: String) -> void:
-	var material: ShaderMaterial = atmosphere.plant_wind(block.texture, plant)
+	var material: ShaderMaterial = atmosphere.vegetation.plant_wind(block.texture, plant)
 	if material != null:
 		block["plant_wind"] = material
 
 
 func _apply_canopy(block: Dictionary, tree: String) -> void:
-	block["canopy"] = atmosphere.canopy(block.texture, tree)
+	block["canopy"] = atmosphere.vegetation.canopy(block.texture, tree)
 	block["shed_leaves"] = not tree.begins_with("snowy_pine")
 	if tree.get_basename() == "autumn_maple_tree":
 		block["maple_leaves"] = true

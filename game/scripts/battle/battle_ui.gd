@@ -19,7 +19,7 @@
 ##
 ## 设计：从 battle.gd 抽出的 CanvasLayer（屏幕空间 UI 根）。不持有父场景引用；
 ## board / grid / unit_sprites / turn 由 battle.gd 在 setup() 注入；
-## 战斗演出 / 状态机修改（mode / selected_unit / _pending_move_undo / hasActed）/
+## 战斗演出 / 状态机修改（mode / selected_unit / 移动撤销记录 / hasActed）/
 ## 胜负判定 / 取消移动 / 选中单位 / 结束行动收尾 全部通过 Callable 回交 battle.gd，
 ## 保持状态机核心不外移。
 ##

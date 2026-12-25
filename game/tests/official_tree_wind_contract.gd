@@ -4,7 +4,7 @@ const Resolver = preload("res://scripts/studio/seed_content_resolver.gd")
 const Adapter = preload("res://scripts/assets/user_asset_visual_adapter.gd")
 const Renderer = preload("res://scripts/iso/battlefield_renderer.gd")
 const Field = preload("res://scripts/iso/battle_environment.gd")
-const Rig = Field.TreeRig
+const Rig = Field.Vegetation.TreeRig
 
 var failed := false
 
@@ -33,9 +33,9 @@ func _run() -> void:
 	renderer.enable_environment()
 	renderer.set_cell_asset(cell, "prop", maple)
 	var expected := {maple.texture: Rig.MAPLE}
-	check(Field.tree_rig("pine_tree") == Rig.PINE and Field.tree_rig("blue_spruce_tree") == Rig.SPRUCE,
+	check(Field.Vegetation.tree_rig("pine_tree") == Rig.PINE and Field.Vegetation.tree_rig("blue_spruce_tree") == Rig.SPRUCE,
 		"松树和蓝云杉使用不同骨架")
-	check(Field.tree_rig("cherry_blossom_tree") == Rig.CHERRY and Field.tree_rig("banyan_tree") == Rig.BANYAN,
+	check(Field.Vegetation.tree_rig("cherry_blossom_tree") == Rig.CHERRY and Field.Vegetation.tree_rig("banyan_tree") == Rig.BANYAN,
 		"樱花与榕树使用不同骨架")
 	var row := [&"plain"]
 	for file in DirAccess.get_files_at(Resolver.SeedPack.source_dir().path_join("tiles/trees")):
@@ -43,7 +43,7 @@ func _run() -> void:
 			continue
 		var path := "res://tiles/trees/" + file
 		var texture := Resolver.load_texture(path)
-		var rig := Field.tree_rig(file)
+		var rig := Field.Vegetation.tree_rig(file)
 		check(rig != Rig.NONE, file + " 有专属骨架")
 		expected[texture] = rig
 		renderer.set_cell_prop(Vector2i(row.size(), 0), path)
@@ -72,7 +72,7 @@ func _run() -> void:
 		var visual := adapter.build_visual({
 			"kind": "plant", "source_file": "official/tiles/plants/%s.webp" % name,
 		}, texture.get_image())
-		var binding: Array = Field.PLANT_RIGS.get(name, [])
+		var binding: Array = Field.Vegetation.PLANT_RIGS.get(name, [])
 		check(not binding.is_empty(), name + " 缺失植物骨架")
 		if binding.is_empty():
 			continue
@@ -82,7 +82,7 @@ func _run() -> void:
 		expected[visual.texture] = binding[0]
 		renderer.set_cell_asset(Vector2i(row.size(), 0), "prop", visual)
 		row.append(&"plain")
-	check(plants.size() == 39 and plants.size() == Field.PLANT_RIGS.size(), "覆盖全部官方植物")
+	check(plants.size() == 39 and plants.size() == Field.Vegetation.PLANT_RIGS.size(), "覆盖全部官方植物")
 	var other := adapter.build_visual({"kind": "plant", "id": "plant_plants_unknown"}, agave.get_image())
 	check(not renderer._asset_block_for(cell, other).has("plant_wind"), "未配置植物保持静态")
 	var unknown := adapter.build_visual({"kind": "plant", "id": "plant_trees_unknown"}, image)
@@ -94,7 +94,7 @@ func _run() -> void:
 	var rigs := []
 	for node in renderer._terrain_3d.find_children("*", "MultiMeshInstance3D", true, false):
 		var quad := node.multimesh.mesh as QuadMesh
-		if quad == null or not quad.material in field.canopies.values():
+		if quad == null or not quad.material in field.vegetation.canopies.values():
 			continue
 		var rig: int = quad.material.get_shader_parameter("rig")
 		if rig >= Rig.AGAVE_SMALL:
@@ -168,9 +168,9 @@ func _run() -> void:
 	check(material.get_shader_parameter("maple") == true and material.get_shader_parameter("night") == 1.0, "枫叶夜间着色")
 	var block := renderer._asset_block_for(cell, maple)
 	check(block.has("tree_root") and block.get("shed_leaves", false), "秋枫保留树影并落叶")
-	check(block.get("canopy") == renderer.atmosphere.canopy(maple.texture), "复用风场材质")
+	check(block.get("canopy") == renderer.atmosphere.vegetation.canopy(maple.texture), "复用风场材质")
 	renderer.atmosphere.advance(0.2)
-	check(renderer.atmosphere.canopy(maple.texture).get_shader_parameter("wind") == renderer.atmosphere.wind, "风力同步")
+	check(renderer.atmosphere.vegetation.canopy(maple.texture).get_shader_parameter("wind") == renderer.atmosphere.wind, "风力同步")
 	check(not renderer._asset_block_for(cell, maple, true).has("canopy"), "地块保持静态")
 	for name in ["snowy_pine_large", "birch_tree_slender", "tree_stump", "rock"]:
 		var folder := "rocks" if name == "rock" else "trees"

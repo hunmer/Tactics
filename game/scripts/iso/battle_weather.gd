@@ -177,8 +177,8 @@ func _sync_snow() -> void:
 			bind_snow(_field.grounds[texture])
 		else:
 			_field.grounds[texture].set_shader_parameter("snow_cover", snow_cover if _snow_mask != null else 0.0)
-	for texture in _field.canopies:
-		_field.canopies[texture].set_shader_parameter("snow_cover", snow_cover)
+	for material in _field.vegetation.canopies.values():
+		material.set_shader_parameter("snow_cover", snow_cover)
 	for key in _field.roofs:
 		_field.roofs[key].set_shader_parameter("snow_cover", snow_cover)
 	_field.valley.set_shader_parameter("snow_cover", snow_cover)

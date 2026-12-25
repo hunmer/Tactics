@@ -192,9 +192,9 @@ func _run_b2() -> void:
 	battle._hud_select_unit(String(player.id))
 	_expect(not selection_play_times.has(&"ui_select"), "重复点选当前单位不应重播选中音效")
 	_expect(battle.current_move_range.has("1,0"), "B2 高差目标不在移动指示范围")
-	battle._perform_move(player, enemy.position)
+	battle._movement.move(player, enemy.position)
 	_expect(player.position == Vector2i.ZERO and not player.hasMoved
-		and battle.mode == battle.Mode.UNIT_SELECTED and battle._pending_move_undo.is_empty()
+		and battle.mode == battle.Mode.UNIT_SELECTED and not battle._movement.has_pending()
 		and not battle.battle_ui.has_open_menu(), "目标被占用时应保留选中状态和原位")
 	battle._last_path_update_msec = -100
 	battle._update_hover_path(target)
@@ -232,6 +232,7 @@ func _run_b2() -> void:
 	battle._update_hover_path(target)
 	player.skills = [&"powerSurge"]
 	player.mp = 10
+	var start_facing := FacingRules.get_facing(player)
 	var target_screen: Vector2 = battle._b2_cell_to_screen(target.x, target.y)
 	battle._on_tile_click_at_screen(target_screen)
 	await create_timer(0.5).timeout
@@ -271,7 +272,7 @@ func _run_b2() -> void:
 	cancel.keycode = KEY_ESCAPE
 	cancel.pressed = true
 	battle._input(cancel)
-	_expect(player.position == target and player.hasMoved and not battle._pending_move_undo.is_empty(),
+	_expect(player.position == target and player.hasMoved and battle._movement.has_pending(),
 		"技能菜单第一次 Esc 应保留移动和撤销记录")
 	_expect(battle.battle_ui.menu_container.find_child("BattleActionSkill", true, false) != null
 		and not battle.battle_ui.has_action_submenu(), "技能菜单第一次 Esc 应返回行动菜单")
@@ -279,11 +280,13 @@ func _run_b2() -> void:
 		and sprite.global_position.is_equal_approx(sprite._b2_cell_world(target)), "返回菜单时应保留网格占位及立绘位置")
 	battle._input(cancel)
 	_expect(player.position == Vector2i.ZERO and not player.hasMoved, "行动菜单 Esc 应恢复初始位置与移动状态")
+	_expect(FacingRules.get_facing(player) == start_facing and battle.cursor_visible
+		and battle.cursor_pos == Vector2i.ZERO, "撤销应恢复出发朝向和光标")
 	_expect(battle.grid.unit_at(0, 0).get(&"id", &"") == player.id
 		and battle.grid.unit_at(target.x, target.y).is_empty(), "Esc 后网格占位错误")
 	_expect(sprite.global_position.is_equal_approx(sprite._b2_cell_world(Vector2i.ZERO)), "Esc 后立绘未回原位")
-	_expect(battle.mode == battle.Mode.UNIT_SELECTED and battle._pending_move_undo.is_empty(), "Esc 后应回到选中态")
-	battle._perform_move(player, target)
+	_expect(battle.mode == battle.Mode.UNIT_SELECTED and not battle._movement.has_pending(), "Esc 后应回到选中态")
+	battle._movement.move(player, target)
 	await create_timer(0.5).timeout
 	# 预览保持到明确确认或取消，超过旧的自动出手延时也不能结算。
 	var enemy_hp: int = enemy.hp
@@ -325,7 +328,7 @@ func _run_b2() -> void:
 	_expect(not battle.range_overlay._danger_markers.is_empty(), "全体敌人危险范围未显示")
 	battle._toggle_all_enemy_danger()
 	_expect(battle.range_overlay._danger_markers.is_empty(), "关闭全体危险范围后未清理")
-	battle._perform_move(player, target)
+	battle._movement.move(player, target)
 	await create_timer(0.5).timeout
 	player.hasActed = true
 	battle.battle_ui.update_unit_sprite(player)

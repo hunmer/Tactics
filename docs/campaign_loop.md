@@ -32,6 +32,12 @@
 
 `Game.tscn` 接收项目 ID 并装配菜单，也支持独立战场开发入口。整备、配装、晋升、商店与营地界面见[固定布局](../game/ui/layouts/README.md)。
 
+## 整备提交
+
+出征挂起期间，会话拒绝装卸、补领、转职、换装及队伍配置。其余时间，[装备模块](../game/scripts/campaign/campaign_equipment.gd) 修改档案副本。补领仅恢复符合条件的背包武器耐久。更换坐骑会卸下不再适用的武器或法杖，背包仍保留这些物品。
+
+`_commit_preparation` 在校验通过后保存副本。成功时替换内存档案，按操作发出一次 `equipped`、`unequipped` 或 `appearance` 通知。失败时保留原档案且不发通知，重试见[装备集成契约](../game/tests/equipment_integration_contract.gd)。
+
 ## 战役热重载
 
 1. [热重载控制器](../game/scripts/battle/battle_hot_reload.gd) 复核本机 live 清单。会话调用[热重载事务](../game/scripts/campaign/campaign_live_reload.gd)校验出征令牌、战役身份与关卡，重新读取规则快照。

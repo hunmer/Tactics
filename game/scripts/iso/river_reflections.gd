@@ -38,7 +38,7 @@ class BankIndex:
 		for cell: Vector2i in changed:
 			var next := {}
 			for prop: Dictionary in renderer._terrain_3d.get_prop_block_occlusion_data(cell):
-				if not prop.building and not renderer.atmosphere.canopies.has(prop.texture):
+				if not prop.building and not renderer.atmosphere.vegetation.canopies.has(prop.texture):
 					continue
 				var center: Vector3 = prop.center - prop.get("depth_offset", Vector3.ZERO)
 				var size: Vector2 = prop.size_px * prop.display_scale / Iso.TILE_PIXELS

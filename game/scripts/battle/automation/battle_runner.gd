@@ -253,7 +253,7 @@ func _exec_script_entry(faction: StringName, entry: Dictionary) -> void:
 					_steps + 1, String(uid), str(u[&"position"]), to.x, to.y, int(u[&"stats"][&"mov"])]
 				return
 			_grid.place_unit(u, to.x, to.y)
-			# 逻辑朝向取移动末段方向（与演出链路 battle.gd._perform_move 一致）。
+			# 逻辑朝向取移动末段方向（与演出链路 TurnDirector.move_unit 一致）。
 			if path.size() >= 2:
 				FacingRules.face_move(u, path[path.size() - 2], path[path.size() - 1])
 			u[&"hasMoved"] = true
@@ -369,7 +369,7 @@ func _exec_ai_decision(faction: StringName, u: Dictionary, decision: Dictionary)
 			var path: Array = _grid.find_path(u[&"position"], to, u[&"moveType"], u[&"stats"][&"mov"])
 			if not path.is_empty():
 				_grid.place_unit(u, to.x, to.y)
-				# 逻辑朝向取移动末段方向（与演出链路 battle.gd._perform_move 一致）。
+				# 逻辑朝向取移动末段方向（与演出链路 TurnDirector.move_unit 一致）。
 				if path.size() >= 2:
 					FacingRules.face_move(u, path[path.size() - 2], path[path.size() - 1])
 				u[&"hasMoved"] = true

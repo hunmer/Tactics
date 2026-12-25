@@ -16,7 +16,7 @@ func _active() -> bool:
 
 ## 确认行动后不再允许撤销移动。空目标消耗行动，但不进入演出。
 func _begin(actor: Dictionary, targets: Array) -> bool:
-	_battle._clear_pending_move_undo()
+	_battle._movement.clear()
 	_battle._clear_range_highlight()
 	if targets.is_empty():
 		actor.hasActed = true
@@ -129,7 +129,7 @@ func _sync_attack_facings(attacker: Dictionary, result: Dictionary) -> void:
 
 func talk(actor: Dictionary, option: Dictionary) -> void:
 	_battle.battle_ui.close_menu()
-	_battle._clear_pending_move_undo()
+	_battle._movement.clear()
 	_battle.mode = _battle.Mode.ANIMATING
 	await _battle._story_flow.play_entries(option.entries)
 	if not _active():
@@ -151,7 +151,7 @@ func talk(actor: Dictionary, option: Dictionary) -> void:
 func wait_unit(unit: Dictionary) -> void:
 	_battle.battle_ui.close_menu()
 	_battle.battle_ui.close_unit_detail()
-	_battle._clear_pending_move_undo()
+	_battle._movement.clear()
 	unit.hasActed = true
 	_battle.battle_ui.update_unit_sprite(unit)
 	finish_player_action(unit, "等待 " + String(unit.get(&"name", unit.id)))

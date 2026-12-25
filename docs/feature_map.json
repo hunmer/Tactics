@@ -2,7 +2,7 @@
   "project": "Tactics",
   "description": "按功能查找游戏、工作台、内容 SDK 和工具源码。测试列在对应功能下，共享文件连接相关功能。",
   "generated": "2026-12-25",
-  "head_commit": "ddfc5ef5",
+  "head_commit": "1e39656e",
   "legend": {
     "types": {
       "gd": "GDScript 源码",
@@ -130,7 +130,7 @@
             {
               "path": "game/scripts/audio/game_sfx.gd",
               "type": "gd",
-              "lines": 191,
+              "lines": 198,
               "role": "全局音效管理（autoload: Sfx）"
             },
             {
@@ -592,12 +592,12 @@
         {
           "id": "battle.scene",
           "name": "战场编排与行动交接",
-          "desc": "启动模块调度装配与开场。行动执行模块串联剧情、规则结算、演出和手动行动收尾。场景控制输入状态与胜负，交接流负责选人和聚焦。",
+          "desc": "场景控制输入与胜负，启动模块装配战场。移动模块保留出发状态，确认行动后清除。行动执行串联剧情、结算、演出和收尾，交接流负责选人和聚焦。",
           "files": [
             {
               "path": "game/scripts/scenes/battle.gd",
               "type": "gd",
-              "lines": 2020,
+              "lines": 1909,
               "role": "战场状态、行动响应、场景组件装配与胜负判定。"
             },
             {
@@ -665,6 +665,12 @@
               "type": "gd",
               "role": "串联战斗剧情、规则结算、演出和玩家行动收尾。",
               "lines": 182
+            },
+            {
+              "path": "game/scripts/battle/battle_movement.gd",
+              "type": "gd",
+              "role": "玩家移动、菜单返回、上下马和未提交位移的撤销。",
+              "lines": 123
             }
           ],
           "tests": [
@@ -691,6 +697,16 @@
               "path": "game/tests/battle_turn_visibility_contract.gd",
               "type": "gd",
               "note": "输入焦点、目标选择与回合可见性"
+            },
+            {
+              "path": "game/tests/battle_movement_contract.gd",
+              "type": "gd",
+              "note": "多层菜单返回、占位回滚、出发朝向和光标复位"
+            },
+            {
+              "path": "game/tests/battle_mount_contract.gd",
+              "type": "gd",
+              "note": "山地禁骑、移动后上下马与撤销恢复出发模式"
             }
           ]
         },
@@ -702,7 +718,7 @@
             {
               "path": "game/scripts/iso/battlefield_renderer.gd",
               "type": "gd",
-              "lines": 1481,
+              "lines": 1467,
               "role": "JSON 战场的等距方块渲染器（像素版 Minecraft 风格）"
             },
             {
@@ -780,7 +796,7 @@
             {
               "path": "game/scripts/iso/isometric_terrain_3d.gd",
               "type": "gd",
-              "lines": 1425,
+              "lines": 1420,
               "role": "战场渲染与拾取 · isometric terrain 3d"
             },
             {
@@ -822,8 +838,8 @@
             {
               "path": "game/scripts/iso/battle_environment.gd",
               "type": "gd",
-              "lines": 841,
-              "role": "维护风场、地形分块和渲染批次，驱动远景、天气、脚步和水体更新。"
+              "lines": 597,
+              "role": "管理风场、地形分块和渲染批次，协调天气、脚步、水体、植被、灯光和远景。"
             },
             {
               "path": "game/scenes/BattleStage.tscn",
@@ -950,6 +966,18 @@
               "type": "gd",
               "role": "按区块构建水面、河道和瀑布，管理岸边倒影与水面材质。",
               "lines": 243
+            },
+            {
+              "path": "game/scripts/iso/battle_vegetation.gd",
+              "type": "gd",
+              "role": "管理树木和植物风摆材质，按区块采样落叶与草丛。",
+              "lines": 147
+            },
+            {
+              "path": "game/scripts/iso/battle_lighting.gd",
+              "type": "gd",
+              "role": "生成区块斜光，驱动火盆、灯具材质和点光源光晕。",
+              "lines": 149
             }
           ],
           "tests": [
@@ -1017,7 +1045,7 @@
             {
               "path": "game/tests/battle_environment_contract.gd",
               "type": "gd",
-              "note": "雨雪、前景焦界、河道、跨块瀑布、岸边倒影与区块回收"
+              "note": "斜光、灯具雨衰、雨雪、前景焦界、河道、瀑布、岸边倒影与区块回收"
             }
           ]
         },
@@ -1223,6 +1251,12 @@
               "type": "tscn",
               "role": "战斗界面与教学 · tutorial 场景",
               "lines": 130
+            },
+            {
+              "path": "game/scripts/battle/battle_movement.gd",
+              "type": "gd",
+              "role": "玩家移动、菜单返回、上下马和未提交位移的撤销。",
+              "lines": 123
             }
           ],
           "tests": [
@@ -1238,7 +1272,7 @@
             {
               "path": "game/tests/battle_unit_menu_contract.gd",
               "type": "gd",
-              "note": "新增契约/测试"
+              "note": "行动菜单、范围预测、法杖限制与退出前确认音释放"
             },
             {
               "path": "game/tests/battle_movement_contract.gd",
@@ -1733,7 +1767,7 @@
         {
           "id": "battle.mount",
           "name": "坐骑与骑手动作",
-          "desc": "战棋上下坐骑会更新移动范围。骑乘帧表描述底图与遮罩，工作台可切换骑手并预览普通和特殊动作。",
+          "desc": "原地上下马刷新移动范围，移动后切换保留撤销记录。骑乘帧表提供底图与遮罩，工作台可预览骑手动作。",
           "files": [
             {
               "path": "game/scripts/characters/riding_frames.gd",
@@ -1782,13 +1816,19 @@
               "type": "data",
               "role": "工作台骑乘预览帧数据",
               "lines": 211
+            },
+            {
+              "path": "game/scripts/battle/battle_movement.gd",
+              "type": "gd",
+              "role": "玩家移动、菜单返回、上下马和未提交位移的撤销。",
+              "lines": 123
             }
           ],
           "tests": [
             {
               "path": "game/tests/battle_mount_contract.gd",
               "type": "gd",
-              "note": "上下坐骑行动与地形范围"
+              "note": "山地禁骑、移动后上下马与撤销恢复出发模式"
             },
             {
               "path": "game/tests/riding_frames_contract.gd",
@@ -1805,7 +1845,7 @@
         {
           "id": "battle.env",
           "name": "战场环境演出",
-          "desc": "天空、风场、天气和脚步表现。远景与景深随镜头变化，水体按区块烘焙流向、生成瀑布并分帧刷新岸边倒影。",
+          "desc": "环境节点统一更新天空、风场、天气、脚步与远景。植被按贴图复用材质，灯光随昼夜和降雨变化。水体按区块生成瀑布并分帧刷新岸边倒影。",
           "files": [
             {
               "path": "game/scripts/iso/battle_sky.gd",
@@ -1926,6 +1966,18 @@
               "type": "gd",
               "role": "按区块构建水面、河道和瀑布，管理岸边倒影与水面材质。",
               "lines": 243
+            },
+            {
+              "path": "game/scripts/iso/battle_vegetation.gd",
+              "type": "gd",
+              "role": "管理树木和植物风摆材质，按区块采样落叶与草丛。",
+              "lines": 147
+            },
+            {
+              "path": "game/scripts/iso/battle_lighting.gd",
+              "type": "gd",
+              "role": "生成区块斜光，驱动火盆、灯具材质和点光源光晕。",
+              "lines": 149
             }
           ],
           "tests": [
@@ -1937,12 +1989,12 @@
             {
               "path": "game/tests/official_tree_wind_contract.gd",
               "type": "gd",
-              "note": "官方树风动 TreeRig"
+              "note": "官方树木和植物骨架、材质复用、风力同步与压草"
             },
             {
               "path": "game/tests/battle_environment_contract.gd",
               "type": "gd",
-              "note": "雨雪、前景焦界、河道、跨块瀑布、岸边倒影与区块回收"
+              "note": "斜光、灯具雨衰、雨雪、前景焦界、河道、瀑布、岸边倒影与区块回收"
             }
           ]
         }
@@ -4843,7 +4895,7 @@
               "path": "game/scripts/scenes/game_ui_component_gallery.gd",
               "type": "gd",
               "role": "展示游戏主题组件与动态样例",
-              "lines": 295
+              "lines": 302
             },
             {
               "path": "game/scripts/ui_gallery/game_ui_sample.gd",
@@ -6599,13 +6651,13 @@
         {
           "id": "campaign.session",
           "name": "冒险档案与会话",
-          "desc": "会话控制出征、档案切换与结算。档案模块统一主备选择、复制、重命名与安全态读写。交易和胜利结算在副本上计算，保存失败后重试复用本次掉落。",
+          "desc": "会话控制出征、档案切换与结算。档案模块统一主备选择、复制和改名。交易、整备和胜利结算使用存档副本，写入成功再发布。",
           "files": [
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "lines": 1158,
-              "role": "管理当前冒险、出征令牌、档案切换与结算事务。"
+              "lines": 1057,
+              "role": "管理当前冒险、出征令牌、档案切换、整备提交与结算事务。"
             },
             {
               "path": "game/scripts/campaign/campaign_trade.gd",
@@ -6660,6 +6712,12 @@
               "type": "gd",
               "role": "在出征前快照的副本上部署候选，保存成功后才交接战役会话。",
               "lines": 152
+            },
+            {
+              "path": "game/scripts/campaign/campaign_equipment.gd",
+              "type": "gd",
+              "role": "在整备副本中校验装卸、补领、转职、服装和队伍配置。",
+              "lines": 108
             }
           ],
           "tests": [
@@ -6671,7 +6729,7 @@
             {
               "path": "game/tests/equipment_integration_contract.gd",
               "type": "gd",
-              "note": "Session 装卸/落盘/出征拒绝/roster 吸收/codec 归一集成契约"
+              "note": "装卸与补领、写入失败回滚及通知、出征拒绝和存档往返"
             },
             {
               "path": "game/tests/campaign_save_recovery_contract.gd",
@@ -6888,6 +6946,12 @@
               "type": "tscn",
               "role": "战役菜单与整备 · title 场景",
               "lines": 210
+            },
+            {
+              "path": "game/scripts/campaign/campaign_equipment.gd",
+              "type": "gd",
+              "role": "在整备副本中校验装卸、补领、转职、服装和队伍配置。",
+              "lines": 108
             }
           ],
           "tests": [
@@ -6895,6 +6959,11 @@
               "path": "game/tests/campaign_ui_contract.gd",
               "type": "gd",
               "note": "存档/营地/关卡/弹层/焦点/三档分辨率交互"
+            },
+            {
+              "path": "game/tests/equipment_integration_contract.gd",
+              "type": "gd",
+              "note": "装卸与补领、写入失败回滚及通知、出征拒绝和存档往返"
             }
           ]
         },
@@ -7110,8 +7179,8 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "role": "管理当前冒险、出征令牌、档案切换与结算事务。",
-              "lines": 1158
+              "role": "管理当前冒险、出征令牌、档案切换、整备提交与结算事务。",
+              "lines": 1057
             }
           ],
           "tests": [
@@ -7184,8 +7253,8 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "role": "管理当前冒险、出征令牌、档案切换与结算事务。",
-              "lines": 1158
+              "role": "管理当前冒险、出征令牌、档案切换、整备提交与结算事务。",
+              "lines": 1057
             }
           ],
           "tests": [
@@ -7906,8 +7975,8 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "role": "管理当前冒险、出征令牌、档案切换与结算事务。",
-              "lines": 1158
+              "role": "管理当前冒险、出征令牌、档案切换、整备提交与结算事务。",
+              "lines": 1057
             },
             {
               "path": "game/scripts/battle/battle_startup.gd",

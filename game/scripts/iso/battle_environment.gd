@@ -1,8 +1,6 @@
 extends Node3D
 ## 一个战场一个风场，避免编辑器和独立演出视口互相修改参数。
 
-signal lamps_advanced
-
 var direction := Vector2(1.0, 0.35).normalized()
 var strength := 1.0
 var elapsed := 0.0
@@ -10,6 +8,10 @@ var wind := direction
 var materials: Array[ShaderMaterial] = []
 var air := preload("res://scripts/iso/battle_sky.gd").new()
 const Water := preload("res://scripts/iso/battle_water.gd")
+const Vegetation := preload("res://scripts/iso/battle_vegetation.gd")
+const Lighting := preload("res://scripts/iso/battle_lighting.gd")
+var vegetation := Vegetation.new(self)
+var lighting := Lighting.new(self)
 
 class Region:
 	var bounds: Rect2i
@@ -110,14 +112,12 @@ func advance(delta: float) -> void:
 	var gust := 0.85 + 0.28 * sin(elapsed * 0.79) + 0.12 * sin(elapsed * 1.93)
 	var gale := 1.0 if weather == "clear" else 0.65 + intensity * (1.15 if weather == "snow" else 0.7)
 	wind = direction.normalized() * maxf(strength, 0.0) * (gust * gale + pulse.z * 0.65)
-	if sky != null or not grounds.is_empty() or not canopies.is_empty() or not roofs.is_empty():
+	if sky != null or not grounds.is_empty() or not vegetation.canopies.is_empty() or not roofs.is_empty():
 		_advance_sky(delta)
 	steps.update_layers(wind)
 	for material in materials:
 		material.set_shader_parameter("wind", wind)
-	for style in _lamp_materials:
-		_sync_lamp_material(_lamp_materials[style], style)
-	lamps_advanced.emit()
+	lighting.advance()
 
 
 func _advance_sky(delta: float) -> void:
@@ -134,8 +134,8 @@ func _advance_sky(delta: float) -> void:
 		return
 	for texture in grounds:
 		air.sync(grounds[texture])
-	for texture in canopies:
-		air.sync(canopies[texture])
+	for material in vegetation.canopies.values():
+		air.sync(material)
 	for key in roofs:
 		air.sync(roofs[key])
 	for label in SKY_LAYERS:
@@ -149,114 +149,6 @@ func _process(delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera != null and sky != null and "presentation_distance" in camera:
 		update_haze(camera)
-
-
-var brazier := ShaderMaterial.new()
-var canopies := {}
-
-
-func _init() -> void:
-	brazier.shader = preload("res://shaders/battle_brazier.gdshader")
-	materials.append(brazier)
-
-
-# 编号对应 battle_canopy.gdshader 的 skin 分支。
-enum TreeRig {
-	NONE, MAPLE, WILLOW, PALM, PINE, SPRUCE, SNOW_PINE,
-	CHERRY, BANYAN, BIRCH, APPLE, BROADLEAF, DEAD, AGAVE_SMALL,
-	AGAVE, COLUMN, BARREL, PADDLE, BRUSH, GRASS, CLUMP, FLOWER, MUSHROOM, LILY, LOTUS, WEED,
-}
-
-
-static func tree_rig(tree: String) -> TreeRig:
-	match tree.get_basename():
-		"autumn_maple_tree": return TreeRig.MAPLE
-		"willow_tree": return TreeRig.WILLOW
-		"palm_tree_tall", "palm_tree_small": return TreeRig.PALM
-		"pine_tree", "pine_tree_dense", "pine_tree_tall": return TreeRig.PINE
-		"blue_spruce_tree", "blue_spruce_tree_small": return TreeRig.SPRUCE
-		"snowy_pine_dense", "snowy_pine_large", "snowy_pine_round", "snowy_pine_small", "snowy_pine_tall":
-			return TreeRig.SNOW_PINE
-		"cherry_blossom_tree", "cherry_blossom_tree_small": return TreeRig.CHERRY
-		"banyan_tree": return TreeRig.BANYAN
-		"birch_tree", "birch_tree_slender": return TreeRig.BIRCH
-		"apple_tree": return TreeRig.APPLE
-		"broadleaf_tree": return TreeRig.BROADLEAF
-		"dead_tree", "dead_tree_bent", "dead_tree_tall", "twisted_dead_tree": return TreeRig.DEAD
-	return TreeRig.NONE
-
-
-# 每张贴图独立绑定：骨架、根部 UV、主关节最大摆角（弧度）。
-const PLANT_RIGS := {
-	"agave": [TreeRig.AGAVE, Vector3(0.47, 0.82, 0.065)],
-	"agave_small": [TreeRig.AGAVE_SMALL, Vector3(0.46, 0.76, 0.060)],
-	"barrel_cactus": [TreeRig.BARREL, Vector3(0.50, 0.82, 0.029)],
-	"cactus": [TreeRig.COLUMN, Vector3(0.47, 0.86, 0.032)],
-	"dry_brush_patch": [TreeRig.BRUSH, Vector3(0.48, 0.83, 0.064)],
-	"dry_shrub": [TreeRig.BRUSH, Vector3(0.54, 0.82, 0.048)],
-	"dry_shrub_small": [TreeRig.BRUSH, Vector3(0.50, 0.86, 0.059)],
-	"dwarf_cactus": [TreeRig.COLUMN, Vector3(0.49, 0.87, 0.036)],
-	"flowering_barrel_cactus": [TreeRig.BARREL, Vector3(0.52, 0.83, 0.038)],
-	"flowering_cactus": [TreeRig.COLUMN, Vector3(0.47, 0.84, 0.042)],
-	"flowering_prickly_pear_cactus": [TreeRig.PADDLE, Vector3(0.49, 0.86, 0.049)],
-	"grass_clump_round": [TreeRig.CLUMP, Vector3(0.50, 0.84, 0.065)],
-	"grass_tuft_dense": [TreeRig.GRASS, Vector3(0.50, 0.84, 0.135)],
-	"grass_tuft_lush": [TreeRig.GRASS, Vector3(0.46, 0.81, 0.124)],
-	"grass_tuft_narrow": [TreeRig.GRASS, Vector3(0.51, 0.83, 0.160)],
-	"grass_tuft_sparse": [TreeRig.GRASS, Vector3(0.46, 0.85, 0.148)],
-	"lily_pad_cluster": [TreeRig.LILY, Vector3(0.51, 0.74, 0.045)],
-	"lily_pad_stemmed": [TreeRig.LILY, Vector3(0.51, 0.78, 0.057)],
-	"matsutake_mushroom": [TreeRig.MUSHROOM, Vector3(0.51, 0.84, 0.048)],
-	"mushroom_cluster_brown": [TreeRig.MUSHROOM, Vector3(0.47, 0.86, 0.052)],
-	"mushroom_cluster_red": [TreeRig.MUSHROOM, Vector3(0.52, 0.84, 0.046)],
-	"mushroom_cluster_red_large": [TreeRig.MUSHROOM, Vector3(0.49, 0.87, 0.040)],
-	"pink_lotus": [TreeRig.LOTUS, Vector3(0.49, 0.75, 0.060)],
-	"prickly_pear_cactus": [TreeRig.PADDLE, Vector3(0.51, 0.79, 0.055)],
-	"purple_shore_flower": [TreeRig.FLOWER, Vector3(0.50, 0.78, 0.094)],
-	"saguaro_cactus": [TreeRig.COLUMN, Vector3(0.50, 0.86, 0.026)],
-	"snowy_grass_clump_green": [TreeRig.CLUMP, Vector3(0.53, 0.83, 0.055)],
-	"snowy_grass_clump_round": [TreeRig.CLUMP, Vector3(0.50, 0.84, 0.038)],
-	"snowy_grass_tuft": [TreeRig.GRASS, Vector3(0.49, 0.82, 0.082)],
-	"snowy_grass_tuft_green": [TreeRig.GRASS, Vector3(0.51, 0.83, 0.101)],
-	"snowy_grass_tuft_silver": [TreeRig.GRASS, Vector3(0.48, 0.81, 0.089)],
-	"underwater_weed_bright": [TreeRig.WEED, Vector3(0.50, 0.76, 0.145)],
-	"underwater_weed_dark": [TreeRig.WEED, Vector3(0.49, 0.79, 0.158)],
-	"wildflower_blue": [TreeRig.FLOWER, Vector3(0.48, 0.85, 0.115)],
-	"wildflower_orange": [TreeRig.FLOWER, Vector3(0.47, 0.86, 0.127)],
-	"wildflower_pink": [TreeRig.FLOWER, Vector3(0.53, 0.82, 0.108)],
-	"wildflower_purple": [TreeRig.FLOWER, Vector3(0.46, 0.84, 0.118)],
-	"wildflower_yellow": [TreeRig.FLOWER, Vector3(0.51, 0.83, 0.104)],
-	"withered_cactus": [TreeRig.COLUMN, Vector3(0.50, 0.86, 0.021)],
-}
-
-
-func plant_wind(texture: Texture2D, plant: String) -> ShaderMaterial:
-	if not PLANT_RIGS.has(plant):
-		return null
-	var binding: Array = PLANT_RIGS[plant]
-	return _wind_material(texture, binding[0], binding[1])
-
-
-func canopy(texture: Texture2D, tree := "") -> ShaderMaterial:
-	return _wind_material(texture, tree_rig(tree))
-
-
-func _wind_material(texture: Texture2D, rig: TreeRig, binding := Vector3.ZERO) -> ShaderMaterial:
-	if not canopies.has(texture):
-		var material := ShaderMaterial.new()
-		material.shader = preload("res://shaders/battle_canopy.gdshader")
-		air.bind(material)
-		material.set_shader_parameter("leaves", texture)
-		material.set_shader_parameter("wind", wind)
-		material.set_shader_parameter("snow_cover", snow_cover)
-		material.set_shader_parameter("rig", rig)
-		if binding != Vector3.ZERO:
-			material.set_shader_parameter("plant_binding", binding)
-		if rig != TreeRig.NONE:
-			material.set_shader_parameter("rest_size", texture.get_size() / Iso.TILE_PIXELS)
-		canopies[texture] = material
-		materials.append(material)
-	return canopies[texture]
 
 
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
@@ -358,17 +250,13 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 			if renderer._columns.has(cell):
 				cells.append(cell)
 	var footprint := {}
-	var leaves: Array[Vector3] = []
-	var maple_leaves: Array[Vector3] = []
+	var patch := Vegetation.Patch.new(chunk)
 	var dust: Array[Vector3] = []
 	var clearings := {}
 	var water_tiles := Water.WaterTiles.new()
 	var puddles: Array[Vector3] = []
 	var fireflies: Array[Vector3] = []
 	var grains: Array[Vector3] = []
-	var grass: Array[Vector3] = []
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 773 + chunk.x + chunk.y * 65536
 	for cell in cells:
 		var blocks: Array = renderer._columns[cell]["_blocks"]
 		for block in blocks:
@@ -390,14 +278,7 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 		for block in blocks:
 			if kind == &"water" and block.has("shore_edges"):
 				water_tiles.collect(top, block)
-			if block.has("canopy") and block.get("shed_leaves", true):
-				var height: float = -block.render_offset.y * 1.65 / Iso.TILE_PIXELS
-				var crown := top + Vector3.UP * maxf(0.5, height)
-				if block.get("maple_leaves", false):
-					for i in 3:
-						maple_leaves.append(crown)
-				else:
-					leaves.append(crown)
+			patch.collect_leaves(top, block)
 		if (cell.x * 7 + cell.y * 11) % 4 == 0:
 			dust.append(top)
 		if kind in [&"plain", &"grass", &"sand", &"snow"] and not climate.drips.has(cell):
@@ -407,15 +288,11 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 		elif kind in [&"sand", &"snow"]:
 			grains.append(top + Vector3.UP * (0.12 if kind == &"snow" else 0.0))
 		if kind in [&"plain", &"grass", &"forest"] and not renderer._asset_overrides.get(cell, {}).has("tile"):
-			for j in (5 if kind == &"grass" else 1):
-				grass.append(top + Vector3(rng.randf_range(-0.24, 0.24), 0.0, rng.randf_range(-0.24, 0.24)))
+			patch.collect_grass(top, kind)
 	build_cliffs(footprint, region, renderer)
-	batch(region, "Leaves", leaves, Vector2(0.085, 0.06), preload("res://shaders/battle_leaves.gdshader"))
-	if not maple_leaves.is_empty():
-		batch(region, "MapleLeaves", maple_leaves, Vector2.ONE * 0.16, preload("res://shaders/battle_leaves.gdshader"))
-		region.layers.MapleLeaves.material_override.set_shader_parameter("maple", true)
+	vegetation.build_leaves(region, patch)
 	batch(region, "Dust", dust, Vector2.ONE * 0.028, preload("res://shaders/battle_dust.gdshader"))
-	_build_sunbeams(clearings, region)
+	lighting.build_sunbeams(clearings, region)
 	water.build(renderer, chunk, region, water_tiles)
 	batch(region, "Puddles", puddles, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_puddles.gdshader"))
 	if region.layers.has("Puddles"):
@@ -424,7 +301,7 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 		region.layers.Puddles.material_override.set_shader_parameter("wetness", wetness)
 	batch(region, "Fireflies", fireflies, Vector2.ONE * 0.075, preload("res://shaders/battle_fireflies.gdshader"))
 	batch(region, "Spindrift", grains, Vector2(0.08,0.027), preload("res://shaders/battle_spindrift.gdshader"))
-	batch(region, "Grass", grass, Vector2(0.25, 0.19), preload("res://shaders/battle_grass.gdshader"))
+	vegetation.build_grass(region, patch)
 
 
 func refresh_reflections(renderer: Node) -> void:
@@ -433,48 +310,6 @@ func refresh_reflections(renderer: Node) -> void:
 
 func reflect_torches(torches: Array) -> void:
 	water.reflect_torches(torches)
-
-
-## 相邻八格同高才允许光斑跨格。岸边或台阶收进本格的内切圆。
-static func _sun_radius(clearings: Dictionary, cell: Vector2i) -> float:
-	var height: float = clearings[cell]
-	for y in range(cell.y - 1, cell.y + 2):
-		for x in range(cell.x - 1, cell.x + 2):
-			if clearings.get(Vector2i(x, y)) != height:
-				return 0.34
-	return 1.0
-
-
-## 每 6×6 格保留一处受光空地。优先平地，略偏向区块中心以免多束叠在边界上。
-static func _sun_sites(clearings: Dictionary) -> Dictionary:
-	var chosen := {}
-	for cell: Vector2i in clearings:
-		var region := cell / 6
-		var center := Vector2(region * 6) + Vector2(2.5, 2.5)
-		var score := float(hash(cell) % 997) / 997.0 - 0.15 * center.distance_squared_to(Vector2(cell))
-		if chosen.has(region) and score + 3.0 <= chosen[region].score:
-			continue
-		var radius := _sun_radius(clearings, cell)
-		if radius == 1.0:
-			score += 3.0
-		if not chosen.has(region) or score > chosen[region].score:
-			chosen[region] = {cell = cell, radius = radius, score = score}
-	return chosen
-
-
-func _build_sunbeams(clearings: Dictionary, region: Region) -> void:
-	var sites := _sun_sites(clearings).values()
-	var spots: Array[Vector3] = []
-	for site in sites:
-		var pos := Iso.grid_to_world(site.cell)
-		pos.y = clearings[site.cell]
-		spots.append(pos)
-	if spots.is_empty():
-		return
-	batch(region, "Rays", spots, Vector2.ONE, preload("res://shaders/battle_rays.gdshader"))
-	var mesh: MultiMesh = region.layers.Rays.multimesh
-	for i in spots.size():
-		mesh.set_instance_custom_data(i, Color(sites[i].radius, 0.0, 0.0))
 
 
 ## 仅对四邻没有地基的外露边绘制，空格和悬空水面保持原状。
@@ -631,83 +466,6 @@ func update_haze(camera: Camera3D) -> void:
 	_view.update_haze(camera, units)
 
 
-# 64 像素图集中的发光中心，0 为原程序火把。
-const LAMP_CENTERS := [Vector2.ZERO, Vector2(32, 21), Vector2(32, 37), Vector2(32, 21),
-	Vector2(34, 24), Vector2(32, 22), Vector2(32, 22), Vector2(32, 17), Vector2(32, 21), Vector2(32, 11)]
-var _lamp_materials := {}
-
-# 露天火焰受雨最明显，魔焰更耐雨。封闭灯罩和冰晶不压低焰高。
-func lamp_damping(style: int) -> float:
-	if weather != "rain":
-		return 0.0
-	match style:
-		1: return intensity * 0.66
-		7, 9: return intensity * 0.55
-		6, 8: return intensity * 0.32
-	return 0.0
-
-
-func _sync_lamp_material(material: ShaderMaterial, style: int) -> void:
-	material.set_shader_parameter("lamp_time", elapsed)
-	material.set_shader_parameter("damping", lamp_damping(style))
-
-
-func animate_lamp(light: OmniLight3D, halo: ShaderMaterial, style: int, peak: float) -> void:
-	# 从地图亮度上限重算，避免反复乘衰减。与图集着色器共享世界坐标相位。
-	var pos := light.global_position
-	var phase := pos.x * 3.7 + pos.z * 9.2
-	var pulse := sin(elapsed * (1.7 + style * 0.21) + phase)
-	var flutter := sin(elapsed * 12.0 + phase) * 0.6 + sin(elapsed * 19.0 - phase) * 0.4
-	var exposed := style == 1 or style >= 6
-	var brightness := 0.70 + 0.22 * pulse + 0.08 * flutter if exposed else 0.84 + 0.16 * pulse
-	var damping := lamp_damping(style)
-	light.light_energy = peak * brightness * (1.0 - damping * 0.82)
-	halo.set_shader_parameter("energy", light.light_energy)
-	halo.set_shader_parameter("lamp_time", elapsed)
-	halo.set_shader_parameter("wind", wind)
-	halo.set_shader_parameter("damping", damping)
-
-
-func lamp_material(style: int, atlas: Texture2D) -> ShaderMaterial:
-	if not _lamp_materials.has(style):
-		var material := ShaderMaterial.new()
-		material.shader = preload("res://shaders/map_lamp.gdshader")
-		material.set_shader_parameter("sheet", atlas)
-		material.set_shader_parameter("style", style)
-		material.set_shader_parameter("night", night)
-		material.set_shader_parameter("wind", wind)
-		_sync_lamp_material(material, style)
-		_lamp_materials[style] = material
-		materials.append(material)
-	return _lamp_materials[style]
-
-
-func attach_glow(light: OmniLight3D, style := 0) -> void:
-	var glow := MeshInstance3D.new()
-	glow.name = "Glow"
-	var quad := QuadMesh.new()
-	quad.size = Vector2.ONE * clampf(light.omni_range * 0.4, 0.3, 2.0)
-	glow.mesh = quad
-	# 火芯距底座 22 个像素，对齐火焰，保留已有点光源的照射范围。
-	glow.position.y = 22.0 / Iso.TILE_PIXELS - 0.55
-	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var material := ShaderMaterial.new()
-	if style > 0:
-		var center: Vector2 = LAMP_CENTERS[style]
-		quad.size = Vector2.ONE * 2.0
-		glow.position.y = 12.0 / (Iso.TILE_PIXELS * cos(Iso.CAMERA_ELEVATION)) - 0.55
-		material.shader = preload("res://shaders/lamp_glow.gdshader")
-		material.set_shader_parameter("style", style)
-		material.set_shader_parameter("center", (center - Vector2(32, 32)) * Vector2(0.8, -0.8) / Iso.TILE_PIXELS)
-		material.set_shader_parameter("radius", clampf(light.omni_range * 6.0, 8.0, 32.0))
-	else:
-		material.shader = preload("res://shaders/torch_halo.gdshader")
-	material.set_shader_parameter("tint", light.light_color)
-	material.set_shader_parameter("energy", light.light_energy)
-	glow.material_override = material
-	light.add_child(glow)
-
-
 var night := 0.0
 
 
@@ -718,9 +476,7 @@ func set_night(value: float) -> void:
 		return
 	for key in roofs:
 		roofs[key].set_shader_parameter("night", night)
-	brazier.set_shader_parameter("night", night)
-	for material in _lamp_materials.values():
-		material.set_shader_parameter("night", night)
+	lighting.set_night(night)
 	_view.set_night(night)
 	for label in NIGHT_LAYERS:
 		if _shared.has(label):

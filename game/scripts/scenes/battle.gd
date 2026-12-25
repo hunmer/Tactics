@@ -3,10 +3,11 @@
 ## 完整回合制循环：选单位→蓝格移动/红格攻击→移动→菜单(攻击/技能/物品/等待)→战斗演出→敌方AI回合→胜负。
 ## 等距战场：IsoBoard(Node2D) + UnitSprite3D(Node3D)；UI 用 CanvasLayer。
 ##
-## 本文件只保留场景编排核心：生命周期/状态机/输入/选择/移动/战斗演出调度/胜负。
+## 本文件只保留场景编排核心：生命周期/状态机/输入/选择/战斗演出调度/胜负。
 ## 主要协作模块（scripts/battle/）：
 ##   - BattleStartup (RefCounted) 预览、装配、预建接管、教学和首回合调度
 ##   - BattleInput (RefCounted)    键鼠路由、手势缩放和拖拽状态
+##   - BattleMovement (RefCounted) 玩家移动、菜单返回、上下马与撤销
 ##   - RangePreview (RefCounted)  路径、攻击目标、危险格和技能范围预览
 ##   - RangeOverlay (Node2D)      地形回退铺底 + 移动/攻击范围菱形描边 + 光标金色呼吸框
 ##   - TurnDirector (Node)        敌方 AI 回合 + 玩家方托管编排 + 偏好数据
@@ -48,7 +49,6 @@ const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const ActionAnimScript = preload("res://scripts/battle/action_anim.gd")
 const ImmersiveCameraScript = preload("res://scripts/battle/immersive_camera.gd")
 const BattleThreatDataScript = preload("res://scripts/battle/battle_threat_data.gd")
-const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 const RangePreview := preload("res://scripts/battle/battle_range_preview.gd")
 const BattleFxScript = preload("res://scripts/battle/battle_fx.gd")
 const BattleSfxScript = preload("res://scripts/battle/battle_sfx.gd")
@@ -70,6 +70,7 @@ const WorkspaceScenes = preload("res://scripts/studio/workspace_scenes.gd")
 
 var action_anim: Node = null
 var _actions := preload("res://scripts/battle/battle_action_execution.gd").new(self)
+var _movement := preload("res://scripts/battle/battle_movement.gd").new(self)
 var _presentation: ActionPresentationScript
 var _immersive_camera: Node = null
 # 独立沉浸舞台（SubViewport 场景；开关开启时战斗演出整体进入舞台）。
@@ -165,9 +166,6 @@ var current_attack_tiles: Dictionary = {} # { "x,y" -> true }
 var _range_preview: RangePreview
 var cursor_pos: Vector2i = Vector2i.ZERO
 var cursor_visible := false
-# 可撤销移动：移动完成后弹出菜单期间记录「移动前位置」，按 ESC 取消移动时把单位送回。
-# { unit: Dictionary, from: Vector2i } —— 菜单确认（攻击/等待）后清空。
-var _pending_move_undo: Dictionary = {}
 var _hovered_enemy: Dictionary = {}
 
 # 托管（autoplay）编排器：敌方回合 + 玩家方托管 + 偏好数据。
@@ -809,9 +807,9 @@ func _inject_battle_ui_callables() -> void:
 	battle_ui.on_talk = _actions.talk
 	battle_ui.on_finish_player_action = _finish_player_action
 	battle_ui.on_clear_selection = _clear_selection
-	battle_ui.on_clear_pending_move_undo = _clear_pending_move_undo
-	battle_ui.on_cancel_move = _cancel_move
-	battle_ui.on_toggle_mount = _toggle_mount
+	battle_ui.on_clear_pending_move_undo = _movement.clear
+	battle_ui.on_cancel_move = _movement.cancel
+	battle_ui.on_toggle_mount = _movement.toggle_mount
 	battle_ui.on_area_preview = _show_area_preview
 	battle_ui.on_show_support_range = _range_preview.show_support_range
 	battle_ui.on_clear_support_range = _range_preview.clear_support_range
@@ -848,7 +846,7 @@ func _hud_signature() -> String:
 	parts.append(str(_battle_ended))
 	parts.append(str(_action_history.labels().size()))
 	parts.append(str(_action_history.rewinds_remaining))
-	parts.append(str(not _pending_move_undo.is_empty()))
+	parts.append(str(_movement.has_pending()))
 	parts.append(str(battle_ui.is_presentation_active()))
 	parts.append(str(battle_ui.is_unit_detail_open()))
 	for u in turn.units:
@@ -921,8 +919,8 @@ func _hud_command(command_id: String, unit_id: String) -> void:
 	match command_id:
 		SrpgBattleAdapterScript.CMD_ATTACK, SrpgBattleAdapterScript.CMD_SKILL, SrpgBattleAdapterScript.CMD_ITEM:
 			battle_ui.close_unit_detail()
-			if _pending_move_undo.is_empty():
-				_remember_move(unit)
+			if not _movement.has_pending():
+				_movement.remember(unit)
 			if command_id == SrpgBattleAdapterScript.CMD_ITEM:
 				battle_ui.open_item_picker(unit)
 			else:
@@ -944,10 +942,6 @@ func _hud_undo() -> void:
 	if _action_history.entries.is_empty() or _action_history.rewinds_remaining == 0:
 		return
 	battle_ui.open_action_history()
-
-
-func _clear_pending_move_undo() -> void:
-	_pending_move_undo.clear()
 
 
 ## close_menu 回调：仅当当前是 MENU 态时回到 IDLE（复刻原 _close_menu 的 if mode==MENU 判断）。
@@ -1500,19 +1494,12 @@ func _on_cancel() -> void:
 	if mode in [Mode.ANIMATING, Mode.ENEMY_TURN]:
 		return
 	_handoff.cancel()
-	if mode == Mode.MENU and battle_ui.has_action_submenu():
-		if battle_ui.go_back_in_action_menu():
-			return
-		var unit: Dictionary = _pending_move_undo.get(&"unit", selected_unit)
-		if not unit.is_empty():
-			battle_ui.cancel_action_preview()
-			battle_ui.close_menu()
-			battle_ui.open_unit_menu(unit, unit.position, _pending_move_undo.get(&"from", unit.position))
-			return
+	if mode == Mode.MENU and battle_ui.has_action_submenu() and _movement.back_to_menu():
+		return
 	# 顶层行动菜单的 Esc 才撤销未提交的移动。
-	if not _pending_move_undo.is_empty():
+	if _movement.has_pending():
 		battle_ui.close_unit_detail()
-		_cancel_move()
+		_movement.cancel()
 		return
 	# 详情面板打开时，ESC 优先关闭它
 	if battle_ui.is_unit_detail_open():
@@ -1520,7 +1507,7 @@ func _on_cancel() -> void:
 		return
 	if battle_ui.has_open_menu():
 		# 移动完成后的菜单：ESC = 取消移动，把单位送回原位并重新选中。
-		_cancel_move()
+		_movement.cancel()
 		return
 	if mode == Mode.IDLE:
 		_inspected_unit = {}
@@ -1565,21 +1552,21 @@ func _on_tile_click(x: int, y: int) -> void:
 		var key := "%d,%d" % [x, y]
 		# 原地点击当前角色：不移动，直接弹行动菜单（攻击/技能/物品/等待无需先移动）。
 		if not u.is_empty() and u.id == selected_unit.id:
-			_open_menu_in_place()
+			_movement.open_in_place()
 			return
 		if current_move_range.has(key) and u.is_empty():
-			_perform_move(selected_unit, Vector2i(x, y))
+			_movement.move(selected_unit, Vector2i(x, y))
 		elif current_attack_tiles.has(key) and not u.is_empty() and u.faction != &"player":
 			var reach: Array = ProfessionData.unit_attack_range(selected_unit)
 			var distance: int = GridSystem.distance(selected_unit.position, u.position)
 			if distance >= int(reach[0]) and distance <= int(reach[1]):
-				_remember_move(selected_unit)
+				_movement.remember(selected_unit)
 				battle_ui.open_skill_picker(selected_unit)
 			else:
 				# 红格包含移动后射程，必须先走到合法站位，不能隔空结算。
 				var stand: Vector2i = _range_preview.find_attack_stand(u.position, selected_unit, current_move_range)
 				if stand.x >= 0:
-					_perform_move(selected_unit, stand)
+					_movement.move(selected_unit, stand)
 		elif not u.is_empty() and u.faction == &"player" and not u.hasActed:
 			_clear_range_highlight()
 			_select_unit(u)
@@ -1661,43 +1648,6 @@ func _toggle_all_enemy_danger() -> void:
 
 func _refresh_enemy_danger() -> void:
 	_range_preview.refresh_enemy_danger(_inspected_unit, mode)
-
-
-
-# ============================================================
-# 移动
-# ============================================================
-func _remember_move(unit: Dictionary) -> void:
-	_pending_move_undo = { &"unit": unit, &"from": unit.position, &"facing": FacingRules.get_facing(unit) }
-
-
-## 原地弹出行动菜单：不移动即可攻击/技能/物品/等待。
-## _pending_move_undo 记录 from == 当前位置，ESC 取消时
-## _cancel_move 的无位移分支只关菜单并回到选中态，天然兼容。
-func _open_menu_in_place() -> void:
-	var u: Dictionary = selected_unit
-	_remember_move(u)
-	battle_ui.open_unit_menu(u, u.position, u.position)
-
-
-func _perform_move(u: Dictionary, target: Vector2i) -> void:
-	var from_pos: Vector2i = u.position
-	var path := grid.find_path(from_pos, target, u.moveType, u.stats.mov)
-	_clear_range_highlight()
-	if path.is_empty():
-		_select_unit(u)
-		return
-	if path.size() == 1:
-		_open_menu_in_place()
-		return
-	mode = Mode.ANIMATING
-	# 取消行动菜单时恢复移动前的位置和朝向。
-	_remember_move(u)
-	var us: UnitSprite3D = _unit_sprites[u.id]
-	await turn_director.move_unit(us, path, true)
-	battle_ui.open_unit_menu(u, target, from_pos)
-	_update_attack_preview_targets(target)
-	_range_preview.update_threat_arrows(selected_unit, target)
 
 
 ## 菜单保留完成回调。敌方与托管等待同一个普攻入口。
@@ -1809,71 +1759,10 @@ func _reset_state_after_rewind() -> void:
 		_cheats.cancel_teleport()
 		_cheats.sync_units()
 	selected_unit = {}
-	_pending_move_undo.clear()
+	_movement.clear()
 	_clear_range_highlight()
 	mode = Mode.IDLE
 	_sprites.refresh_all()
-
-
-func _switch_mount_mode(u: Dictionary, animate := false) -> void:
-	if u.has("mountedMoveType"):
-		u.moveType = StringName(u.mountedMoveType)
-		u.erase("mountedMoveType")
-	else:
-		u.mountedMoveType = u.moveType
-		u.moveType = &"foot"
-	if _unit_sprites.has(u.id):
-		var sprite: UnitSprite3D = _unit_sprites[u.id]
-		sprite.refresh_outfit(animate)
-
-
-func _toggle_mount(u: Dictionary) -> void:
-	var origin: Vector2i = _pending_move_undo.get("from", u.position)
-	_switch_mount_mode(u, true)
-	battle_ui.close_menu()
-	if u.position == origin:
-		_clear_pending_move_undo()
-		_select_unit(u)
-	else:
-		# 撤销位移时也要恢复出发时的模式，避免回到坐骑无法站立的格子。
-		_pending_move_undo.mount_changed = not _pending_move_undo.get("mount_changed", false)
-		battle_ui.open_unit_menu(u, u.position, origin)
-
-
-## 取消移动（移动完成后弹出菜单、按 ESC 时调用）：
-## 关菜单 → 单位送回出发点 → 复位 hasMoved → 重新进入 UNIT_SELECTED 并重算移动/攻击范围。
-## 对「没真正移动」（from == 当前位置）的情况只关菜单、回到选中态即可。
-func _cancel_move() -> void:
-	battle_ui.cancel_action_preview()
-	battle_ui.close_menu()
-	if _pending_move_undo.is_empty():
-		return
-	var u: Dictionary = _pending_move_undo[&"unit"]
-	var from: Vector2i = _pending_move_undo[&"from"]
-	if _pending_move_undo.get("mount_changed", false):
-		_switch_mount_mode(u)
-	var undo_facing: Vector2i = _pending_move_undo.get(&"facing", FacingRules.NO_FACING)
-	_pending_move_undo.clear()
-	if u.is_empty():
-		return
-	# 仅当确实发生了位移时才回送；原地（path 为空）直接回到选中态。
-	if u.position != from:
-		grid.place_unit(u, from.x, from.y)
-		# 恢复移动前朝向（place_unit 已把朝向转成移动方向；undo_facing 为旧存档兼容缺省）。
-		u[&"facing"] = undo_facing
-		# 视觉朝向一并恢复（update_state 不处理朝向，sprite 仍停在移动末段朝向）。
-		_sync_sprite_facing(u)
-		u.hasMoved = false
-		if _unit_sprites.has(u.id):
-			var sprite: UnitSprite3D = _unit_sprites[u.id]
-			sprite.global_position = sprite._b2_cell_world(from)
-			sprite.update_state()
-	assert(grid.unit_at(from.x, from.y).get(&"id", &"") == u.id, "撤销后网格占位必须回到出发点")
-	print("[battle-move] 撤销 %s → %s" % [String(u.id), str(from)])
-	cursor_pos = from
-	cursor_visible = true
-	# 重新选中：重算移动/攻击范围、高亮、光标归位。
-	_select_unit(u)
 
 
 # ============================================================

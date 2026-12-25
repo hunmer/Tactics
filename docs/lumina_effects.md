@@ -51,6 +51,12 @@
 - 在地图 JSON 顶层设置 `"weather": "rain"` 或 `"weather": "snow"`。缺省为 `clear`。天气改变阵风、雾浓度、粒子和屏幕色调。战斗时钟另行控制太阳、林光、萤火、火把和水面。泛光使用火把局部光晕。
 - 正常选格保留正交投影。战场内交战与独立舞台按约 28° 视场角构图，推近过程中视场角随取景高度变化。移轴效果按屏幕高度模拟。风场接收战场内的移动和伤害事件，独立舞台不修改真实战场。多个单位同时移动或多目标同时受击时，仅保留最后一个扰动中心。
 
+## 植被与灯光
+
+[植被模块](../game/scripts/iso/battle_vegetation.gd) 按贴图缓存风摆材质。树木和植物共享风向、云影和积雪参数。草丛使用区块坐标确定随机种子，重建时保持落点。枫叶与普通落叶独立合批，踩草仍由[脚步模块](../game/scripts/iso/battle_steps.gd)处理。
+
+[灯光模块](../game/scripts/iso/battle_lighting.gd) 每 6×6 格选一处受光空地。八邻同高时允许光斑跨格，岸边和台阶收窄。灯具按样式共享材质，每帧根据配置亮度与夜色重新计算点光源和光晕，避免雨衰叠乘。火盆沿用独立材质。
+
 ## 水体渲染
 
 [水体模块](../game/scripts/iso/battle_water.gd) 按地形区块创建波光和水帘。分块地图额外采样一圈邻格，用于[河道流向](../game/scripts/iso/river_course.gd)、贴图混合和[瀑布衔接](../game/scripts/iso/river_falls.gd)。跨块瀑布只在高侧生成一次。
@@ -71,13 +77,9 @@ Godot 4.7.1，Apple M1 Max，GL Compatibility。由编辑器运行当前场景�
 
 截图为人工检查，无黄金图基线。细小粒子和草叶回弹不能靠静帧判断全部时序。此次未测大地图帧率，未检查每张自定义地图的遮挡。
 
-### 契约结果
+### 契约验证
 
-```sh
-python3 "tools/run_contracts.py" --godot "/Applications/Godot.app/Contents/MacOS/Godot" --test battle_environment battlefield_render immersive_stage isometric_column_projection building_visual battle_presentation_hooks battlefields
-```
-
-最终串行运行 7 项全部通过，退出码均为 0。日志未出现脚本或着色器错误。部分 headless 测试退出时有 ObjectDB 警告，battlefield_render、immersive_stage、battle_presentation_hooks 还报告资源仍被引用。单独诊断 battle_environment 的两项为 AudioStreamMP3 和 AudioStreamPlaybackMP3。并行诊断期间曾与运行中的契约争用 9081，最终串行套件中没有该错误。未修改音频或调试插件。
+从仓库根运行 `python3 tools/run_contracts.py --test battle_environment official_tree_wind battlefield_render building_visual building_occlusion --jobs 1`。检查退出码、脚本和着色器错误以及资源释放。最近一次验证见[变更记录](../claude/changelog.md)。
 
 ## 画面细化
 

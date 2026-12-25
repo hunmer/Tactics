@@ -209,7 +209,7 @@ func _run() -> void:
 	await _press_shift(false)
 	_expect(director.get_action_anim_options(&"player2")[&"anim_speed"] == 1.0, "松开 Shift 恢复注入默认")
 	director.free()
-	# ---- 手动移动倍速（battle.gd _perform_move 经 move_along_path speed_scale）----
+	# ---- 手动移动倍速（BattleMovement.move 经 move_along_path speed_scale）----
 	# 1x 与 4x 走同一 sprite/路径：落位、逐步回调与完成回调语义不变，时长显著缩短。
 	var move_steps := [0]
 	var move_done := [0]

@@ -33,7 +33,7 @@ const Settlement := preload("res://scripts/campaign/campaign_settlement.gd")
 const Shop := preload("res://scripts/campaign/campaign_trade.gd")
 const CampaignDifficultyScript := preload("res://scripts/campaign/campaign_difficulty.gd")
 const AIDifficultyScript := preload("res://scripts/systems/ai_difficulty.gd")
-const EquipmentDataScript := preload("res://scripts/core/equipment.gd")
+const Equipment := preload("res://scripts/campaign/campaign_equipment.gd")
 const Supports := preload("res://scripts/campaign/support_graph.gd")
 const Sidequests := preload("res://scripts/campaign/town_sidequests.gd")
 const StoryProgressScript := preload("res://scripts/story/story_progress.gd")
@@ -684,55 +684,15 @@ func _commit_trade(trade: Dictionary, reason: String) -> Dictionary:
 	return trade.receipt
 
 
-## 给档内单位装备一件（roster_id = 单位稳定 id）。原子语义与 buy_item 一致：
-## 校验 → 深拷贝全量 state、只改副本上目标单位的 equipment 槽 → _persist 成功
-## 才提交内存并发 changed；任何失败无副作用。出征挂起（_attempt 非空）时拒绝。
-## equip/unequip 本身不动 HP/MP：装上不补满；卸下仅在超容量时钳制（由
-## EquipmentData.unequip 完成）。返回 {ok, error, slot, prev, entry}。
 func equip_item(roster_id: String, entry_id: String, replace_broken := false) -> Dictionary:
-	if _state.is_empty():
-		return {"ok": false, "error": "尚未加载冒险档案"}
-	if not _attempt.is_empty():
-		return {"ok": false, "error": "战斗进行中，不能更换装备"}
-	var staged: Dictionary = _state.duplicate(true)
-	var unit := Roster.find_unit(staged, roster_id)
-	if unit.is_empty():
-		return {"ok": false, "error": "档内单位不存在：%s" % str(roster_id)}
-	var outcome: Dictionary
-	if replace_broken:
-		# 补领只替换背包实例。部分职业能用初始武器，但无权装备同名加成装备。
-		var wid := StringName(entry_id)
-		var stock := WeaponData.stock(unit, wid)
-		if not WeaponData.emergency_replacement(unit, wid, staged.gold):
-			return {"ok": false, "error": "可在商店维修武器"}
-		stock.copies[0].uses = WeaponData.WEAPONS[wid].uses
-		outcome = {ok = true, slot = "staff" if WeaponData.WEAPONS[wid].type == &"staff" else "weapon"}
-	else:
-		var wid := StringName(EquipmentDataScript.get_entry(StringName(entry_id)).get(&"weapon_id", &""))
-		if wid != &"":
-			var stock := WeaponData.stock(unit, wid)
-			if stock.copies.is_empty() or stock.depleted:
-				return {ok = false, error = "请先在商店购买或维修武器"}
-		outcome = EquipmentDataScript.equip(unit, StringName(entry_id))
-	if not bool(outcome.get("ok", false)):
-		return {"ok": false, "error": str(outcome.get("reason", "装备失败"))}
-	var persisted := _persist(staged)
-	if not persisted.get("ok", false):
-		return {"ok": false, "error": "装备落盘失败，未生效（可重试）：%s" % str(persisted.error)}
-	_state = staged
-	_emit_changed("equipped")
-	return {
-		"ok": true, "error": "",
-		"slot": String(outcome.get("slot", "")),
-		"prev": String(outcome.get("prev", "")),
-		"entry": String(entry_id),
-	}
+	return _edit_gear(roster_id, Equipment.equip.bind(int(_state.get("gold", 0)), entry_id, replace_broken), "equipped")
 
 
-## 卸下档内单位某槽装备（slot ∈ weapon/shield/staff/relic）。原子语义同
-## equip_item；卸下后若 HP/MP 超过新容量则就地钳制（营地单位通常已满，正常
-## 情况无变化）。返回 {ok, error, prev, hp_clamped, mp_clamped}。
 func unequip_item(roster_id: String, slot: String) -> Dictionary:
+	return _edit_gear(roster_id, Equipment.unequip.bind(slot), "unequipped")
+
+
+func _edit_gear(roster_id: String, edit: Callable, reason: String) -> Dictionary:
 	if _state.is_empty():
 		return {"ok": false, "error": "尚未加载冒险档案"}
 	if not _attempt.is_empty():
@@ -741,98 +701,37 @@ func unequip_item(roster_id: String, slot: String) -> Dictionary:
 	var unit := Roster.find_unit(staged, roster_id)
 	if unit.is_empty():
 		return {"ok": false, "error": "档内单位不存在：%s" % str(roster_id)}
-	var outcome: Dictionary = EquipmentDataScript.unequip(unit, StringName(String(slot)))
-	if not bool(outcome.get("ok", false)):
-		return {"ok": false, "error": str(outcome.get("reason", "卸下失败"))}
-	var persisted := _persist(staged)
-	if not persisted.get("ok", false):
-		return {"ok": false, "error": "卸下落盘失败，未生效（可重试）：%s" % str(persisted.error)}
-	_state = staged
-	_emit_changed("unequipped")
-	return {
-		"ok": true, "error": "",
-		"slot": String(slot),
-		"prev": String(outcome.get("prev", "")),
-		"hp_clamped": bool(outcome.get("hp_clamped", false)),
-		"mp_clamped": bool(outcome.get("mp_clamped", false)),
-	}
+	return _commit_preparation(staged, edit.call(unit), reason)
 
 
-## 整备时转职或换装。转职保留当前外观模式，职业皮自动跟随新职业。
 func change_appearance(roster_id: String, job: StringName, job_outfit: bool) -> Dictionary:
 	if _state.is_empty() or not _attempt.is_empty():
 		return {ok = false, error = "仅可在战前整备时转职或换装"}
 	var staged := _state.duplicate(true)
-	var unit := Roster.find_unit(staged, roster_id)
-	if unit.is_empty() or unit.get("isDead", false) or not ProfessionData.has_profession(job):
-		return {ok = false, error = "角色或职业不可用"}
-	if not job_outfit:
-		unit.erase("outfitId")
-	if job_outfit and (not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(unit.get("outfitId", job))):
-		return {ok = false, error = "暂无该职业服装"}
-	if job != unit.classId:
-		var reason := Roster.reclass_unit(unit, job)
-		if not reason.is_empty():
-			return {ok = false, error = reason}
-	unit.jobOutfit = job_outfit
-	return _save_appearance(staged)
+	var result := Equipment.change_appearance(staged, roster_id, job, job_outfit)
+	return _commit_preparation(staged, result, "appearance")
 
 
 func configure_party(members: Array) -> Dictionary:
 	if _state.is_empty() or not _attempt.is_empty():
 		return {ok = false, error = "当前不可调整队伍"}
 	var staged := _state.duplicate(true)
-	var leaders := 0
-	var count := 0
-	var seen := {}
-	for member in members:
-		var unit := Roster.find_unit(staged, member.id)
-		if unit.is_empty() or unit.get("isDead", false) or seen.has(member.id):
-			return {ok = false, error = "队员不可用"}
-		seen[member.id] = true
-		unit.townLeader = member.townLeader
-		unit.townFollow = member.townFollow
-		unit.erase("townOrder")
-		if unit.townFollow and not unit.townLeader and member.has("townOrder"):
-			unit.townOrder = int(member.townOrder)
-		if unit.townLeader and not unit.townFollow:
-			return {ok = false, error = "队长必须参与跟随"}
-		leaders += int(unit.townLeader)
-		count += int(unit.townFollow)
-		var mount := String(member.get("mountId", ""))
-		if mount.is_empty():
-			unit.erase("mountId")
-		else:
-			var riding := preload("res://scripts/characters/riding_frames.gd")
-			if mount not in riding.MOUNTS or not riding.supports(unit):
-				return {ok = false, error = "坐骑不可用"}
-			unit.mountId = mount
-		# 更换坐骑可能使上一形态的装备失效，武器仍保留在背包。
-		var gear := EquipmentDataScript.equipment_of(unit)
-		for slot in [&"weapon", &"staff"]:
-			if gear.has(slot) and not EquipmentDataScript.can_equip(unit, gear[slot]).ok:
-				EquipmentDataScript.unequip(unit, slot)
-		unit.jobOutfit = member.get("jobOutfit", false)
-		unit.erase("outfitId")
-		if unit.jobOutfit:
-			var suit: String = member.get("outfitId", unit.classId)
-			if not FreeCharacterSheet.can_dress(unit) or not FreeCharacterSheet.Outfits.JOBS.has(suit):
-				return {ok = false, error = "服装不可用"}
-			if member.has("outfitId"):
-				unit.outfitId = suit
-	var living: Array = staged.roster.filter(func(u): return not u.get("isDead", false))
-	if leaders != 1 or count > Roster.TOWN_PARTY_LIMIT or living.size() != seen.size():
-		return {ok = false, error = "队列配置无效"}
-	return _save_appearance(staged)
+	return _commit_preparation(staged, Equipment.configure_party(staged, members), "appearance")
 
 
-func _save_appearance(staged: Dictionary) -> Dictionary:
-	var result := _persist(staged)
-	if not result.ok:
-		return result
+## 只有整备校验及写盘都成功后，才替换内存并通知 UI。
+func _commit_preparation(staged: Dictionary, receipt: Dictionary, reason: String) -> Dictionary:
+	if not receipt.ok:
+		return receipt
+	var persisted := _persist(staged)
+	if not persisted.ok:
+		if reason == "appearance":
+			return persisted
+		var action := "装备" if reason == "equipped" else "卸下"
+		return {ok = false, error = "%s落盘失败，未生效（可重试）：%s" % [action, persisted.error]}
 	_state = staged
-	_emit_changed("appearance")
-	return {ok = true, error = ""}
+	_emit_changed(reason)
+	return receipt
 
 
 # ============================================================

@@ -194,6 +194,7 @@ func _run() -> void:
 	await _test_priest_weapon_limit()
 	SkillData.clear_context()
 	await _test_self_skill()
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放菜单确认音播放实例")
 	if failures == 0:
 		print("BATTLE_UNIT_MENU_CONTRACT_OK")
 	else:
