@@ -54,7 +54,7 @@ def main():
         reader = csv.DictReader(source, delimiter="\t")
         order = reader.fieldnames[1:]
         lines = {row["id"]: row for row in reader}
-    for table in ("reactions.tsv", "selection.tsv"):
+    for table in ("reactions.tsv", "selection.tsv", "level_up.tsv"):
         with LINES.with_name(table).open(encoding="utf-8") as source:
             reader = csv.DictReader(source, delimiter="\t")
             extra = reader.fieldnames[1:]
@@ -63,6 +63,8 @@ def main():
             order.extend(extra)
             for row in reader:
                 lines[row["id"]].update(row)
+    target = ASSETS / "audio/voice/voice_registry.json"
+    previous = json.loads(target.read_text(encoding="utf-8"))["characters"] if target.exists() else {}
     entries = {}
     for character_id, character in cast.items():
         if not character.get("class_id"):
@@ -74,6 +76,7 @@ def main():
             if not (folder / name).is_file():
                 raise FileNotFoundError(folder / name)
         clips = {}
+        old_clips = previous.get(character["voice_id"], {}).get("voices", {})
         for key in order:
             duration = float(subprocess.check_output([
                 "ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -81,6 +84,7 @@ def main():
             clips[key] = {
                 "path": base + key + ".ogg",
                 "line_ja": lines[asset_id][key],
+                **({"line_zh": old_clips[key]["line_zh"]} if "line_zh" in old_clips.get(key, {}) else {}),
                 "duration_s": round(duration, 3),
             }
         entries[character["voice_id"]] = {
@@ -99,7 +103,6 @@ def main():
         "units": unit_voices(voice),
         "unit_voice_ids": unit_voice_ids(samples["project"]),
     }
-    target = ASSETS / "audio/voice/voice_registry.json"
     target.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(entries)} characters, {len(registry['unit_voice_ids'])} NPCs, "
           f"{len(entries) * len(order) + 3 * len(registry['units'])} clips")

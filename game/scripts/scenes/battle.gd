@@ -1098,6 +1098,7 @@ func _build_ui() -> void:
 	_level_up.name = "LevelUpPresentation"
 	battle_ui.add_child(_level_up)
 	_level_up.sound_requested.connect(_on_presentation_sound)
+	_level_up.voice_requested.connect(_sfx.play_level_up)
 
 
 ## 把 battle.gd 的方法注入 battle_ui（让它能回交战斗演出 / 状态机修改 / 胜负判定，
@@ -2689,6 +2690,7 @@ func _gain_exp(u: Dictionary, amount: int) -> Dictionary:
 	# gain_exp 顶层返回 {amount,gained,levels}；levels 在顶层而非 exp 子字典。
 	if not (info.get(&"levels", []) as Array).is_empty():
 		Sfx.play(&"ui_levelup")
+		_sfx.play_level_up(u)
 	if _unit_sprites.has(u.id):
 		(_unit_sprites[u.id] as UnitSprite3D).update_state()
 	return info

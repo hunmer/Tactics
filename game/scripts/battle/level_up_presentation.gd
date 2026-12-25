@@ -27,6 +27,7 @@ extends Control
 
 signal finished(skipped: bool)
 signal sound_requested(cue: StringName)
+signal voice_requested(unit: Dictionary)
 ## 内部收尾信号：play 协程挂起点；带 skipped 语义（超时=自然收尾 false）。
 signal _session_closed(skipped: bool)
 
@@ -80,6 +81,7 @@ func play(unit: Dictionary, levels: Array, options: Dictionary = {}) -> void:
 	if bool(options.get(&"skip", false)) or not is_inside_tree():
 		return
 	_show(unit, levels)
+	voice_requested.emit(unit)
 	var closed_info: Array = []
 	var handler := func(did_skip: bool) -> void:
 		if closed_info.is_empty():

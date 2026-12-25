@@ -1,0 +1,153 @@
+{
+  "project": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
+  "canvas": "f42a4fbae0464d8fb741b9631dcdbb2d",
+  "model": "seed-audio-1.5",
+  "language": "ja",
+  "characters": {
+    "char_hero": {
+      "reference": "a-7fBNLfUDmN",
+      "sample_slot": "sample_2",
+      "sample_sha256": "b3540bae0337fac38f60eec2b67cde2c6352742cc17807392f2b13a8659e8d1e",
+      "node": "a-sHPOTXc4b3",
+      "task_id": "20261225093503460662737",
+      "sha256": "fd6aa7e543e60c0408c51d24bf9d00f54222c7fc59bdd60408f619630ee95158",
+      "ogg_sha256": "9cbd665878cface78d52d22abfbcfd4c4704a70fd831152ec0ac512d479fedf1"
+    },
+    "char_best_friend": {
+      "reference": "a-k4xZ2tNafY",
+      "sample_slot": "sample",
+      "sample_sha256": "e50ec1db37429db85a2c45170ee9c0095aa87ef2ec321a0e642bef4e31304e74",
+      "node": "a-DsCZ6hCN38",
+      "task_id": "20261225093603446062737",
+      "sha256": "a771f64bb753c949f3f1079633146a8f3c977c1e47a1b3a9d7246bff315eb546",
+      "ogg_sha256": "3af8260d687382ea9c54f337fee0a64111778b86c3bdef9c3bf8e972442062d2",
+      "segments_s": [
+        [
+          0.74,
+          1.57
+        ],
+        [
+          2.01,
+          3.547
+        ]
+      ]
+    },
+    "char_elf_companion": {
+      "reference": "a-E4YmZocDJk",
+      "sample_slot": "sample_2",
+      "sample_sha256": "c1d85395c640603cca91ac57eafdc6ee20d55befeb80ccf6e265d57d09e84068",
+      "node": "a-BiVKavnEOm",
+      "task_id": "20261225093603391732737",
+      "sha256": "8b29d8c61da7752ab4ff5176db4cff7c0e402ee4cbfcd3ed726f38a19b4f54ce",
+      "ogg_sha256": "7688bc3d148d7a7975ee4d54a68f60c78edd30391fb22b2b5f0c48f8cd4587ee"
+    },
+    "char_knight_officer": {
+      "reference": "a-PDFEmL9KBk",
+      "sample_slot": "sample",
+      "sample_sha256": "6d16c96bd4f68cabc93cd243815e1da435bf7dc5524abb6ccbf98ef601e1ceff",
+      "node": "a-1tRl5TVaIx",
+      "task_id": "20261225093903232652737",
+      "sha256": "1561072020657514851ad19e5901bee349f57d61a8f01b31ba23f00f09581cb6",
+      "ogg_sha256": "ea6245554fe21a97f6579ac8a61f091435cb306d5cde10af6aba979fe4a4f841"
+    },
+    "char_mercenary": {
+      "reference": "a-RCjjaFW3T7",
+      "sample_slot": "sample_2",
+      "sample_sha256": "d4c27a0ae312bfdaf8dfb8e37ccbde6179992cbccde4d1c051cf0f94e08929a1",
+      "node": "a-jdrAfi3tTc",
+      "task_id": "20261225094003122592737",
+      "sha256": "e1a8f547875a5cfaf23d4210d24ca8dd2b0b747d9f537dcd8b7b8e83a77d8b1a",
+      "ogg_sha256": "08f7c27bd5f325a200b71ae4b25028b1a3c193bf954e90514ad2b61219c62ba5"
+    },
+    "char_pegasus": {
+      "reference": "a-Sg8JJonDkQ",
+      "sample_slot": "sample_2",
+      "sample_sha256": "7c92e696387cb3239693ab80840502e217dc5a2329dd0edcf0cb501eddc68eec",
+      "node": "a-TNu0NTeAeH",
+      "task_id": "20261225093603259322737",
+      "sha256": "cb11fa96e451d9d66b4552e4e9f82b6284f3d9f60c54b9be59911b168abf5ae1",
+      "ogg_sha256": "7c22bd9aaf9ad863e7cc4d64ee815471c3f80adf9d607bb521ec6be4673f7478"
+    },
+    "char_priest": {
+      "reference": "a-wzAWbvPQ3N",
+      "sample_slot": "sample_2",
+      "sample_sha256": "8acedf5dab29d6a00eba29a5ed2539e938a06072d2fe98c249c5f2f99afd25d0",
+      "node": "a-u2TSPA2S0C",
+      "task_id": "20261225093803989102737",
+      "sha256": "395b217177e0186b17d7012a2c9c1f24351e498ceb0f79e0e8112e111869ee80",
+      "ogg_sha256": "a318c2f21c959d24fe607203958d6463fd2f2111e736f86d127c503498bd739a"
+    },
+    "char_hierarch": {
+      "reference": "a-nVgJXd25dn",
+      "sample_slot": "sample_2",
+      "sample_sha256": "f59c1c01ddc77ea03f3d64a43176113e43e9c0d32ccdd313c3eb4f6da7b96445",
+      "node": "a-cICWOLhPZB",
+      "task_id": "20261225094003567422737",
+      "sha256": "44a06ff71f6255c156d77d9cf20114840debb52e9575dea13d203fb9fc6b0878",
+      "ogg_sha256": "dfac775f5ae546380a09140ecb02f0c8cb8e241b5f3b276201c44db739aac6b8"
+    },
+    "char_emperor": {
+      "reference": "a-FnRFuZz83s",
+      "sample_slot": "sample",
+      "sample_sha256": "f1ae03052317cda8f6c6a88d7240ef4462a8ae76e2a0d0b4000a1d4b1e2f4810",
+      "node": "a-iTHS5M8tZ1",
+      "task_id": "20261225093603997232737",
+      "sha256": "a39ee9fad3f1f7fd898e7ddeb37648f354b47f87b0c6b31a8ea00d443547f8b7",
+      "ogg_sha256": "7dd9a87dee573cc9cf3d00844ac5bda3ba943cd8bbe2c7d49ac0fd075fa6eb45"
+    },
+    "char_ash_berserker": {
+      "reference": "a-JGi2yv7Crt",
+      "sample_slot": "sample",
+      "sample_sha256": "ef5504cb560cef8a870f545e22dd2f6599de2f2d1d90b04a2bd865866209d375",
+      "node": "a-T2jHoEnoi0",
+      "task_id": "20261225093703973592737",
+      "sha256": "58fcd2ec12e7d200aaed0226313e2990e5a4632ab13947ea9bf77f025c414f56",
+      "ogg_sha256": "14f5d418c3131ce6e650d0610ecd7d48763d1427036eee1de92d3cbbc2aa113a"
+    },
+    "char_young_crusader": {
+      "reference": "a-9d9T6JNoLb",
+      "sample_slot": "sample",
+      "sample_sha256": "643c0eae6ab8add0e74f45091fea787653848cdf80c8b75be2f929056ea1845f",
+      "node": "a-H4asmZRaUv",
+      "task_id": "20261225093703212812737",
+      "sha256": "369c35470be1cfbb6309eac2d402cd62922fe6997a48747c30883b3ed448663e",
+      "ogg_sha256": "98bc7235ca10176ee81e4ed0d97f1b41b59cb286e65d5ecc0121fc684b4bfd13"
+    },
+    "char_thief": {
+      "reference": "a-VOv3p0PFTB",
+      "sample_slot": "sample",
+      "sample_sha256": "1f89f588c59153ae5300ee007923b28f2920b09b4272f9d23ab81be02fd3b3df",
+      "node": "a-i5KW9J0PHY",
+      "task_id": "20261225093803099252737",
+      "sha256": "75e586d670a00cb553fbf891a66523ad0ed3d659ed78104207fea313d956da23",
+      "ogg_sha256": "a4ba03d7f0f2f1a37f2e05f4124cbc073d898b5fb821706c3a56951009896df1"
+    },
+    "char_imperial_friend": {
+      "reference": "a-sYRQhDbWg6",
+      "sample_slot": "sample",
+      "sample_sha256": "c1ebfaa6c8f31991d8ca3a2516416a03860ae87be59f3aa6c034f54c082838bf",
+      "node": "a-DEIUNX23wr",
+      "task_id": "20261225093703648792737",
+      "sha256": "fd0b0543f8ea283800d08fe2fb0f8de6b2e46b0183ebf2c3b7ea4b148e403213",
+      "ogg_sha256": "10974b6b052292288a35b9bff26b65aed7c60252b3682ad04f4e843d3fca07c6"
+    },
+    "char_veteran_shieldbearer": {
+      "reference": "a-Zg1Dqvm4ep",
+      "sample_slot": "sample",
+      "sample_sha256": "7721c3b28bae16fbf1af430122fdf80a1aa9c139757804ab1b711efc267da1e0",
+      "node": "a-Wihlu1XXha",
+      "task_id": "20261225093703771972737",
+      "sha256": "bb4907d3f151ae897dfa7f8b7ea89e6dfc8c4d9536201077761790f7960c3414",
+      "ogg_sha256": "f2c6575e067c6445b0c77165ece34d7f1579e40460698eb0dfdc05eb696d511d"
+    },
+    "char_hero_brother": {
+      "reference": "a-ogEC7MqzoK",
+      "sample_slot": "sample",
+      "sample_sha256": "602db947598e8a014f8cc9ebd2b200c537441324fc449f9e72daa9ec1e09bc2b",
+      "node": "a-BzbIHj5Pat",
+      "task_id": "20261225093703246422737",
+      "sha256": "4e045f64d43e623531c67c8f561f0edbb67aaa7699b76d066371a74f43639ada",
+      "ogg_sha256": "086fee839dce72b68f58e300d6347229428c236927ce00ed379447baa2778f0b"
+    }
+  }
+}

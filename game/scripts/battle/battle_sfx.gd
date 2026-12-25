@@ -77,6 +77,10 @@ func play_retreat(unit: Dictionary) -> void:
 	_play_voice(_reaction_voice, _voice_id(unit), "death")
 
 
+func play_level_up(unit: Dictionary) -> void:
+	_play_voice(_action_voice, _voice_id(unit), "level_up")
+
+
 func _play_voice(player: AudioStreamPlayer, voice_id: String, slot: String) -> AudioStreamPlayer:
 	var path := str(_voices.get(voice_id, {}).get("voices", {}).get(slot, {}).get("path", ""))
 	if path.is_empty():

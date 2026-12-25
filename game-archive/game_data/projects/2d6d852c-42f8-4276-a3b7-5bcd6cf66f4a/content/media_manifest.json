@@ -5600,6 +5600,81 @@
       "path": "weapons/fx/slash-battle-axe.png",
       "bytes": 2534,
       "sha256": "a88f534ceadbecaab32be9e0d0ecb4a4ea1d225b47c032ca041bb6cdc1d700b9"
+    },
+    {
+      "path": "audio/voice/char_ash_berserker/level_up.ogg",
+      "sha256": "14f5d418c3131ce6e650d0610ecd7d48763d1427036eee1de92d3cbbc2aa113a",
+      "bytes": 19993
+    },
+    {
+      "path": "audio/voice/char_best_friend/level_up.ogg",
+      "sha256": "3af8260d687382ea9c54f337fee0a64111778b86c3bdef9c3bf8e972442062d2",
+      "bytes": 22631
+    },
+    {
+      "path": "audio/voice/char_elf_companion/level_up.ogg",
+      "sha256": "7688bc3d148d7a7975ee4d54a68f60c78edd30391fb22b2b5f0c48f8cd4587ee",
+      "bytes": 20820
+    },
+    {
+      "path": "audio/voice/char_emperor/level_up.ogg",
+      "sha256": "7dd9a87dee573cc9cf3d00844ac5bda3ba943cd8bbe2c7d49ac0fd075fa6eb45",
+      "bytes": 18000
+    },
+    {
+      "path": "audio/voice/char_hero/level_up.ogg",
+      "sha256": "9cbd665878cface78d52d22abfbcfd4c4704a70fd831152ec0ac512d479fedf1",
+      "bytes": 19921
+    },
+    {
+      "path": "audio/voice/char_hero_brother/level_up.ogg",
+      "sha256": "086fee839dce72b68f58e300d6347229428c236927ce00ed379447baa2778f0b",
+      "bytes": 18682
+    },
+    {
+      "path": "audio/voice/char_hierarch/level_up.ogg",
+      "sha256": "dfac775f5ae546380a09140ecb02f0c8cb8e241b5f3b276201c44db739aac6b8",
+      "bytes": 23167
+    },
+    {
+      "path": "audio/voice/char_imperial_friend/level_up.ogg",
+      "sha256": "10974b6b052292288a35b9bff26b65aed7c60252b3682ad04f4e843d3fca07c6",
+      "bytes": 19907
+    },
+    {
+      "path": "audio/voice/char_knight_officer/level_up.ogg",
+      "sha256": "ea6245554fe21a97f6579ac8a61f091435cb306d5cde10af6aba979fe4a4f841",
+      "bytes": 17596
+    },
+    {
+      "path": "audio/voice/char_mercenary/level_up.ogg",
+      "sha256": "08f7c27bd5f325a200b71ae4b25028b1a3c193bf954e90514ad2b61219c62ba5",
+      "bytes": 20881
+    },
+    {
+      "path": "audio/voice/char_pegasus/level_up.ogg",
+      "sha256": "7c22bd9aaf9ad863e7cc4d64ee815471c3f80adf9d607bb521ec6be4673f7478",
+      "bytes": 17833
+    },
+    {
+      "path": "audio/voice/char_priest/level_up.ogg",
+      "sha256": "a318c2f21c959d24fe607203958d6463fd2f2111e736f86d127c503498bd739a",
+      "bytes": 19576
+    },
+    {
+      "path": "audio/voice/char_thief/level_up.ogg",
+      "sha256": "a4ba03d7f0f2f1a37f2e05f4124cbc073d898b5fb821706c3a56951009896df1",
+      "bytes": 14602
+    },
+    {
+      "path": "audio/voice/char_veteran_shieldbearer/level_up.ogg",
+      "sha256": "f2c6575e067c6445b0c77165ece34d7f1579e40460698eb0dfdc05eb696d511d",
+      "bytes": 25311
+    },
+    {
+      "path": "audio/voice/char_young_crusader/level_up.ogg",
+      "sha256": "98bc7235ca10176ee81e4ed0d97f1b41b59cb286e65d5ecc0121fc684b4bfd13",
+      "bytes": 20930
     }
   ]
 }

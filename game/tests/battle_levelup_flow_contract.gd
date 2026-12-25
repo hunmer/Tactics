@@ -228,6 +228,7 @@ func _phase_a_attack_kill() -> void:
 	var attacker: Dictionary = chapter.playerUnits[0]
 	var defender: Dictionary = chapter.enemyUnits[0]
 	_mutate_attacker(attacker, 157)  # 157 + 击杀33 = 190 = 80(L1→2)+110(L2→3) 恰两级余 0
+	attacker[&"assetId"] = "char_hero"
 	_mutate_defender(defender, 1)
 	var battle = await _make_battle(chapter)
 	if battle == null or battle.get_script() == null:
@@ -264,6 +265,9 @@ func _phase_a_attack_kill() -> void:
 		var counts1 := _meta_levelup_count(battle)
 		_expect(ts1 >= 0.0 and ts1 != ts0, "A 真实 Sfx.play(ui_levelup) 被调用（%f → %f）" % [ts0, ts1])
 		_expect(counts1 == counts0 + 1, "A battle meta ui_levelup 计数 +1（%d → %d）" % [counts0, counts1])
+		var voice: AudioStreamPlayer = battle._sfx.get_node("ActionVoice")
+		_expect(voice.playing and voice.stream.resource_path.ends_with("/char_hero/level_up.ogg"),
+			"A 连升时播放升级者本人的语音")
 		_expect(battle.get_meta(&"presentation_sfx_last", &"") == &"ui_levelup",
 			"A 最近演出音效 cue = ui_levelup")
 		battle._level_up.skip()
@@ -297,6 +301,7 @@ func _phase_c_skill_kill() -> void:
 	var attacker: Dictionary = chapter.playerUnits[0]
 	var defender: Dictionary = chapter.enemyUnits[0]
 	_mutate_attacker(attacker, 47)  # 47 + 击杀33 = 80 → 恰好一级
+	attacker[&"assetId"] = "char_elf_companion"
 	_mutate_defender(defender, 1)
 	var battle = await _make_battle(chapter)
 	if battle == null or battle.get_script() == null:
@@ -326,6 +331,9 @@ func _phase_c_skill_kill() -> void:
 		var counts1 := _meta_levelup_count(battle)
 		_expect(ts1 >= 0.0 and ts1 != ts0, "C 真实 Sfx.play(ui_levelup) 被调用（%f → %f）" % [ts0, ts1])
 		_expect(counts1 == counts0 + 1, "C battle meta ui_levelup 计数 +1（%d → %d）" % [counts0, counts1])
+		var voice: AudioStreamPlayer = battle._sfx.get_node("ActionVoice")
+		_expect(voice.playing and voice.stream.resource_path.ends_with("/char_elf_companion/level_up.ogg"),
+			"C 技能升级播放精灵同伴的语音")
 		battle._level_up.skip()
 		# 终局路径：mode 被 _check_battle_end 合法覆盖为 ANIMATING，控制返还以
 		# 协程完成为准（skill_done），终局以置位+结算演出接续为准。

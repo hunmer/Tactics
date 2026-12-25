@@ -75,10 +75,17 @@ func _run() -> void:
 	await _test_natural(presentation)
 	await _test_key_skip(presentation)
 	await _test_mouse_skip(presentation)
+	var speakers: Array[Dictionary] = []
+	presentation.voice_requested.connect(func(unit: Dictionary): speakers.append(unit))
 	await _test_empty_levels(presentation)
+	_expect(speakers.is_empty(), "未升级不播放语音")
 	await _test_zero_gains(presentation)
+	speakers.clear()
 	await _test_multi_level(presentation)
+	_expect(speakers == [_unit()], "连升只请求一次本人语音")
+	speakers.clear()
 	await _test_option_skip(presentation)
+	_expect(speakers.is_empty(), "托管跳过弹窗时不播放语音")
 	await _test_cancel(presentation)
 	await _test_reentrancy(presentation)
 
