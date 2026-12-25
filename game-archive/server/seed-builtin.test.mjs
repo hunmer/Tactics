@@ -72,8 +72,8 @@ test("播种内置战棋内容到固定 UUID 档案，且幂等不覆盖用户�
 		const seeded = await seedBuiltinContent({ baseUrl: base, gameRoot })
 		assert.equal(seeded.seeded, true, seeded.error)
 		assert.equal(seeded.projectId, FIXED_PROJECT_ID)
-		// 1 建筑 + 79 地皮植物 + 9 武器 + 16 张角色图集（不限地图引用），ID 稳定（重跑不漂移）。
-		assert.equal(seeded.assets.length, 114)
+		// 1 建筑 + 79 地皮植物 + 36 武器 + 16 张角色图集（不限地图引用），ID 稳定（重跑不漂移）。
+		assert.equal(seeded.assets.length, 132)
 		assert.ok(seeded.assets.includes("char_hero"))
 		assert.equal(seeded.assets.filter((id) => id.startsWith("char_")).length, 16)
 		assert.equal(Object.keys(seeded.maps).length, 8)
@@ -120,14 +120,14 @@ test("播种内置战棋内容到固定 UUID 档案，且幂等不覆盖用户�
 			globalThis.fetch,
 			`${base}/api/v1/projects/${FIXED_PROJECT_ID}/assets`,
 		)
-		assert.equal(library.library.assets.length, 114)
+		assert.equal(library.library.assets.length, 132)
 		const hero = library.library.assets.find((asset) => asset.id === "char_hero")
 		assert.ok(hero, "角色 hero 图集应入库")
 		assert.equal(hero.kind, "character")
 		assert.equal(hero.height, 1600)
 		assert.deepEqual(hero.animation.actions.attack.frames, Array.from({length:16}, (_,i)=>132+i))
 		const weapons = library.library.assets.filter(asset=>asset.kind==="weapon")
-		assert.equal(weapons.length,18)
+		assert.equal(weapons.length, 36)
 		for (const {weapon} of weapons) assert.equal(weapon.tracks[weapon.action].bakedFrames.length,16)
 		const blob = await globalThis.fetch(
 			`${base}/api/v1/projects/${FIXED_PROJECT_ID}/assets/${hero.id}/blob`,
@@ -194,7 +194,7 @@ test("播种内置战棋内容到固定 UUID 档案，且幂等不覆盖用户�
 			globalThis.fetch,
 			`${base}/api/v1/projects/${FIXED_PROJECT_ID}/assets`,
 		)
-		assert.equal(libraryAgain.library.assets.length, 114)
+		assert.equal(libraryAgain.library.assets.length, 132)
 		const heroAgain = libraryAgain.library.assets.find((asset) => asset.id === "char_hero")
 		assert.match(heroAgain.profile.voices.sample.sha256, SHA256_PATTERN)
 		assert.equal(heroAgain.profile.expressions?.sheet?.sha256, createHash("sha256").update(expressionBytes).digest("hex"))
@@ -421,7 +421,7 @@ test("中断恢复：素材字节上传半途失败后重跑补齐，不产生�
 			globalThis.fetch,
 			`${base}/api/v1/projects/${FIXED_PROJECT_ID}/assets`,
 		)
-		assert.equal(library.library.assets.length, 114)
+		assert.equal(library.library.assets.length, 132)
 		for (const asset of library.library.assets) {
 			const blob = await globalThis.fetch(
 				`${base}/api/v1/projects/${FIXED_PROJECT_ID}/assets/${asset.id}/blob`,

@@ -158,7 +158,7 @@ func _run() -> void:
 		held.sync(actor, &"idle", 0)
 		_check(held._fx != null and not held._fx.visible, "收招清理 " + key)
 		actor.free()
-	_check(count == 9, "Studio 武器数量")
+	_check(count == 27, "Studio 武器数量")
 	board.free()
 	camera.free()
 	print("weapon_equip checks failed: ", failures)

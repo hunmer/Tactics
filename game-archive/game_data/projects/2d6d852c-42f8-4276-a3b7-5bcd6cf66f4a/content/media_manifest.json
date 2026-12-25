@@ -6130,6 +6130,96 @@
       "path": "audio/voice/char_hero_brother/level_up_2.ogg",
       "sha256": "aceaa4fa3897d841ad12727c2ed250b21d3c9ef9208895130430c538020c8161",
       "bytes": 18615
+    },
+    {
+      "path": "weapons/studio_sunwing_sword.webp",
+      "sha256": "4af50a77561685b7bf84c5b975d54874d4be248e2f5a5512d7be7a8a294dd175",
+      "bytes": 546
+    },
+    {
+      "path": "weapons/studio_glacier_greatsword.webp",
+      "sha256": "853973ab93e2bdf8ea5605e6a695669bc4a18270b9c67135c33103b6d3711d2a",
+      "bytes": 912
+    },
+    {
+      "path": "weapons/studio_jade_kris.webp",
+      "sha256": "7b06036309e6aec01c422b111cc7d17bdf83ef509e49b452e05af5bf0cb8edaa",
+      "bytes": 288
+    },
+    {
+      "path": "weapons/studio_dawn_axe.webp",
+      "sha256": "99094c5feacaf122def2fc1d176bff5347cd212f91072633164c9ade7ec78ea0",
+      "bytes": 1102
+    },
+    {
+      "path": "weapons/studio_ivory_mace.webp",
+      "sha256": "63c9b5a767194248a31bc4a520742272750cb4549d97d6ecc2eae1ea9090c78c",
+      "bytes": 916
+    },
+    {
+      "path": "weapons/studio_verdant_bow.webp",
+      "sha256": "5048e243f3cf475d4ea021bb1b50a141ae2cde4472fb56c908d5e896ca12f43c",
+      "bytes": 570
+    },
+    {
+      "path": "weapons/studio_winged_spear.webp",
+      "sha256": "c3f6b27b501de261e2f565ab7f27e2843531cd4efd644d03696a3b1517dad27c",
+      "bytes": 764
+    },
+    {
+      "path": "weapons/studio_gilded_halberd.webp",
+      "sha256": "13b0cd2f14ed0edc307b4944266b1cba7bc0ef5dd5ca8b2ca40553ef6b36a42d",
+      "bytes": 832
+    },
+    {
+      "path": "weapons/studio_solar_staff.webp",
+      "sha256": "e7652758e252a4b9a502f2ea729cc1dd67bc019d0f65cf1113d9b0f96ac2ce7c",
+      "bytes": 776
+    },
+    {
+      "path": "weapons/studio_obsidian_sword.webp",
+      "sha256": "d86abcc6e98816c54e55a7a9c6ed48d60af6fcc378327dd9e1997543ddf5191c",
+      "bytes": 620
+    },
+    {
+      "path": "weapons/studio_iron_cleaver.webp",
+      "sha256": "57c1b3ff8e69b0386f2c3657b5986d82c52e769f880ae57d6dd2731d5ea34ad7",
+      "bytes": 990
+    },
+    {
+      "path": "weapons/studio_fang_dagger.webp",
+      "sha256": "352f7eb62d0a716aee8b5857aa1108810f5f48f23863d35082aa8baac337d2bf",
+      "bytes": 318
+    },
+    {
+      "path": "weapons/studio_frost_axe.webp",
+      "sha256": "47dcfb498164624310c80907eb69b331c5355691cc2ecafc355d27c591f11bbe",
+      "bytes": 878
+    },
+    {
+      "path": "weapons/studio_meteor_hammer.webp",
+      "sha256": "6781cfb882b04498112d1f63e464db91ff4919afa7b9dc6810fa8fa9ad65d61b",
+      "bytes": 980
+    },
+    {
+      "path": "weapons/studio_horn_bow.webp",
+      "sha256": "5ed298fe523a43aec25f1a18bef45fd9c72a11b586ca57cebc6175d91e591f65",
+      "bytes": 562
+    },
+    {
+      "path": "weapons/studio_jade_glaive.webp",
+      "sha256": "b36a18f6e65c7da6db4c270ac1d6446c1147823f0abde99e270d445ab0471eae",
+      "bytes": 628
+    },
+    {
+      "path": "weapons/studio_dusk_scythe.webp",
+      "sha256": "328dc9d0476e1d6bac618bb9d30b40d95ddba47b0a5ad71092e8b7e0c2a3b996",
+      "bytes": 660
+    },
+    {
+      "path": "weapons/studio_amethyst_staff.webp",
+      "sha256": "630483b85e22559465f17a9a71d1e09e451e2f9a90c287386704f1d34fe67de6",
+      "bytes": 632
     }
   ]
 }
