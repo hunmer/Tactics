@@ -129,6 +129,8 @@ var _perspective_models := false
 const LIGHTING_CYCLE_SECONDS := 180.0
 var _lighting_progress := 0.35
 var _sunlight: Node3D = null
+const RoomTransition = preload("res://scripts/battle/room_transition.gd")
+var _room_transition: RoomTransition
 var _battle_bgm_player: AudioStreamPlayer
 var _battle_bgm_previous_stream: AudioStream
 var _battle_bgm_previous_playing := false
@@ -689,6 +691,8 @@ func _configure_battle_core() -> void:
 func _configure_render_layer() -> void:
 
 	_setup_b2_render()
+	if _room_transition != null:
+		turn_director.movement_cell.connect(_room_transition.follow)
 	renderer.building_fade_enabled = false
 	# 2b. 演出音效/结算视觉模块（_build_ui 的信号连接走 battle 侧委托，先建实例与别名）
 	_sfx = BattleSfxScript.new()
@@ -951,6 +955,14 @@ func _setup_b2_render() -> void:
 	renderer.atmosphere.use_sky(_sunlight.world_environment.environment)
 	renderer.setup(grid)
 	renderer.atmosphere.set_weather(chapter.get("weather", "clear"))
+	if not chapter.get("buildings", []).is_empty():
+		_room_transition = RoomTransition.new()
+		add_child(_room_transition)
+		_room_transition.setup(renderer, board.camera, _sunlight.sun)
+		for unit: Dictionary in chapter.playerUnits:
+			if not unit.get("isDead", false):
+				_room_transition.initialize_at(unit.position)
+				break
 	renderer.set_torch_blocks(chapter.get("torches", []))
 	var animal_cells := {}
 	for entry: Dictionary in chapter.get("animals", []):
@@ -1919,7 +1931,8 @@ func _restore_battle_bgm() -> void:
 
 ## 鼠标静止时也更新指针，保证镜头移动、死亡和演出切换后不会留下旧目标。
 func _process(delta: float) -> void:
-	set_lighting_cycle_progress(_lighting_progress + delta / LIGHTING_CYCLE_SECONDS)
+	if renderer == null or renderer.active_room.is_empty():
+		set_lighting_cycle_progress(_lighting_progress + delta / LIGHTING_CYCLE_SECONDS)
 	_refresh_pointer_hover(get_viewport().get_mouse_position())
 
 
@@ -2254,6 +2267,8 @@ func _on_tile_click(x: int, y: int) -> void:
 # 选中 & 范围高亮
 # ============================================================
 func _select_unit(u: Dictionary) -> void:
+	if _room_transition != null:
+		_room_transition.follow(u.position)
 	_handoff.cancel()
 	_clear_attack_preview_targets()
 	var selection_changed: bool = selected_unit.get(&"id") != u.id

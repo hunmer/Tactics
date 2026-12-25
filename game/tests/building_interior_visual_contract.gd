@@ -59,8 +59,10 @@ func _run() -> void:
 			var cell: Vector2i = mesh.get_meta("cell")
 			if mesh.get_meta("kind") == "Door":
 				doors.append(cell)
+				_expect(renderer.room_at(cell) == "home", "四向门格触发进屋")
 			if mesh.get_meta("kind") == "Wall":
 				walls += 1
+				_expect(renderer.room_at(cell).is_empty(), "墙格不触发进屋")
 			if mesh.get_meta("kind") == "Furniture":
 				tables += 1
 			if mesh.get_meta("kind") in ["Door", "Floor"]:
@@ -86,6 +88,36 @@ func _run() -> void:
 		renderer._process(0.016)
 		_expect(renderer.interior_revealed_count == 0, "缓冲区内保持外观不闪烁")
 		_expect(descriptor["render"]["interior"] == House.INTERIOR, "镜头切换不修改素材快照")
+	camera.zoom = 1.0
+	renderer.enable_environment()
+	var air := renderer.atmosphere
+	air.use_sky(Environment.new())
+	air.set_weather("rain")
+	var sun := DirectionalLight3D.new()
+	root.add_child(sun)
+	var transition := preload("res://scripts/battle/room_transition.gd").new()
+	root.add_child(transition)
+	transition.setup(renderer, camera, sun)
+	var floor_cell := Interior.cell_at({"x": 2, "y": 2, "rotation": 3}, Vector2i(1, 1), Vector2i(6, 6))
+	transition.follow(floor_cell, true)
+	_expect(not transition.visible, "飞越房屋不触发转场")
+	await transition.follow(floor_cell)
+	_expect(renderer.active_room == "home" and renderer.interior_revealed_count == 1, "进屋强制展开远景房屋")
+	_expect(not sun.visible and not air.visible and not air.can_process(), "室内暂停日照和天气")
+	_expect(not air.get_node("Valley").visible and not air.get_node("LandscapeFocus").visible and camera.environment != null, "室内隐藏远景及雨雪叠层")
+	var previous := transition._style
+	transition.follow(floor_cell)
+	_expect(not transition.visible, "同室移动不重复转场")
+	await transition.follow(Vector2i.ZERO)
+	_expect(transition._style != previous and not transition.visible, "出门切换转场样式并清除遮罩")
+	_expect(sun.visible and air.visible and air.can_process() and air.weather == "rain", "出门恢复原天气及日照")
+	_expect(camera.environment == null and air.get_node("Valley").visible and air.get_node("LandscapeFocus").visible, "恢复室外背景")
+	transition.follow(floor_cell)
+	transition.follow(Vector2i.ZERO)
+	await create_timer(0.6).timeout
+	_expect(not transition.visible and renderer.active_room.is_empty() and sun.visible, "快速折返保持室外")
+	transition.queue_free()
+	sun.queue_free()
 	renderer.set_building_visuals([], true)
 	renderer._process(0.016)
 	_expect(renderer._interior_view.room_count == 0, "删除建筑清除室内几何")

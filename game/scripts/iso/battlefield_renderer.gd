@@ -99,6 +99,7 @@ var _terrain_faces: Dictionary = {}
 var _building_visuals: Array = []
 var _buildings_by_origin := {}
 var _interior_cells := {}
+var active_room := ""
 var _building_ground := {}
 var _model_origins := {}
 var _building_models := preload("res://scripts/iso/building_models.gd").new()
@@ -194,6 +195,8 @@ func _sync_interiors() -> void:
 			continue
 		var was := bool(_interior_revealed.get(id, false))
 		var reveal := zoom > float(interior.get("hide_zoom", 1.5)) if was else zoom >= float(interior.get("reveal_zoom", 1.8))
+		if id == active_room and not id.is_empty():
+			reveal = true
 		next[id] = reveal
 		if reveal:
 			interior_revealed_count += 1
@@ -1158,19 +1161,25 @@ func _mark_interior_cells(origin: Vector2i, entry: Dictionary, remove := false) 
 		return
 	var footprint: Dictionary = visual.get("footprint", {})
 	var size := Vector2i(int(footprint.get("w", 1)), int(footprint.get("h", 1)))
-	if posmod(int(entry.get("rotation", 0)), 2) == 1:
-		size = Vector2i(size.y, size.x)
+	var layout := {"x": origin.x, "y": origin.y, "rotation": entry.get("rotation", 0)}
+	var rows: Array = visual.interior.get("rows", [])
+	var room: bool = mini(size.x, size.y) >= 3 and not visual.get("outdoor_passage", false) and not visual.get("bridge_deck", false)
 	for y in size.y:
 		for x in size.x:
-			var cell := origin + Vector2i(x, y)
+			var cell := BuildingInterior.cell_at(layout, Vector2i(x, y), size)
 			if stream != null and _columns.has(cell):
 				stream.invalidate_surface(cell)
 			if remove:
 				_interior_cells.erase(cell)
 			else:
-				_interior_cells[cell] = true
+				var inside: bool = room and y < rows.size() and x < rows[y].length() and rows[y][x] in [".", "D"]
+				_interior_cells[cell] = entry.get("instance_id", "") if inside else ""
 				if stream != null and cell != origin and _columns.has(cell):
 					_build_column(cell)
+
+
+func room_at(cell: Vector2i) -> String:
+	return _interior_cells.get(cell, "")
 
 
 func _inside_enterable_house(cell: Vector2i) -> bool:

@@ -967,6 +967,9 @@ func _follow_camera(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	# 大地图可能在队长到达后才加载房屋。飞越屋顶不进屋。
+	if _room_transition != null:
+		_room_transition.follow(hero.position, actor.rides_wyvern())
 	# 正式场景由冒险主界面轮询，独立测试自行处理长按和寻路。
 	if studio_preview:
 		poll_movement(delta)

@@ -347,6 +347,8 @@ func _upload_building(descriptor: Dictionary, frames: Array[Dictionary]) -> Dict
 	# 桥沿用通道格校验，但没有屋顶或可揭开的室内层。
 	var interior: Dictionary = building_render.get("interior", {})
 	building["bridge_deck"] = interior.get("bridge_deck", false)
+	# 旧石桥没有 bridge_deck 标记，仍保留其原有缩放剖面。
+	building["outdoor_passage"] = "bridge" in descriptor.get("tags", []) or descriptor.get("id") == "ac_gate"
 	building["water_surface"] = building_render.get("water_surface", false) == true
 	building["interior"] = {} if building.bridge_deck else interior.duplicate(true)
 	return building

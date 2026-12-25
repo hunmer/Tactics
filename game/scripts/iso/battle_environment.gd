@@ -33,6 +33,18 @@ const RiverCourse = preload("res://scripts/iso/river_course.gd")
 const RiverFalls = preload("res://scripts/iso/river_falls.gd")
 
 
+func set_indoors(indoor: bool) -> void:
+	visible = not indoor
+	# CanvasLayer 独立于 3D 父节点，单独关闭远景和雨雪叠层。
+	for layer in [get_node_or_null("Valley"), get_node_or_null("LandscapeFocus")]:
+		if layer != null:
+			layer.visible = not indoor
+	process_mode = PROCESS_MODE_DISABLED if indoor else PROCESS_MODE_INHERIT
+	if weather_audio != null:
+		for player: AudioStreamPlayer in weather_audio.get_children():
+			player.stream_paused = indoor
+
+
 func advance(delta: float) -> void:
 	elapsed += delta
 	if weather != "clear" or snow_cover > 0.0:
