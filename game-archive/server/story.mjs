@@ -19,6 +19,7 @@ import { prepareMapPreview } from "./maps.mjs"
 import { listLevelEnvelopes } from "./levels.mjs"
 import { mapPath, readMapEnvelope } from "./map-storage.mjs"
 import { resolveProjectVideo } from "./resource-tree.mjs"
+import { findStoryStages } from "./story-stages.mjs"
 
 // story.mjs — 故事分支工作区 API：每个档案一份「故事连线档案」。
 // 源（读改写）＝ 项目内导入目录 <mapsRoot>/<projectId>/story/captions/ 的章节 JSON
@@ -413,8 +414,17 @@ export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, 
     const payload = { flow, chapters, videos: Object.fromEntries(videos) }
     if (result.backgrounds.size) payload.backgrounds = Object.fromEntries(result.backgrounds)
     if (nodeId !== undefined) payload.nodeId = nodeId
+    const stages = {}
+    const documents = new Map()
+    for (const [scene, { mapId, cutscene, envelope }] of findStoryStages(mapsRoot, projectId, chapters)) {
+      if (!documents.has(mapId)) documents.set(mapId, prepareMapPreview(envelope.document, null, "scene", assetsRoot, projectId))
+      const prepared = documents.get(mapId)
+      if (prepared.error) return response.status(400).json({ error: `剧情舞台《${envelope.name}》无法试玩：${prepared.error}` })
+      stages[scene] = { cutscene, document: prepared.document }
+    }
+    if (documents.size) payload.stages = stages
     try {
-      await launchStoryPreview(payload)
+      await launchStoryPreview(payload, projectId)
       response.status(204).end()
     } catch (error) {
       response.status(503).json({ error: error.message })

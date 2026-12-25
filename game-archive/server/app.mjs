@@ -169,7 +169,7 @@ export function createApp({
     mapsRoot: mapsDirectory,
     resourcesRoot: resourcesDirectory,
     launchWorldMapPreview: launchWorldMapPreview ?? createGodotWorldMapPreview({ gameRoot, godotBin, mapsRoot: mapsDirectory, assetsRoot: assetsDirectory }),
-    launchStoryPreview: launchStoryPreview ?? createGodotStoryPreview({ gameRoot, godotBin }),
+    launchStoryPreview: launchStoryPreview ?? createGodotStoryPreview({ gameRoot, godotBin, assetsRoot: assetsDirectory }),
     projectExists,
     authorize,
   })

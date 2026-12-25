@@ -9,18 +9,21 @@ export type CutsceneStep =
   | { op: "say"; line?: number; text?: string; actor?: string; style?: "bubble" | "box" }
   | { op: "wait"; seconds: number }
   | { op: "join" }
+  | { op: "place"; actor: string; to: CutsceneCell | null }
+  | { op: "weather"; mode: "clear" | "rain" | "snow" }
 export type CutsceneOp = CutsceneStep["op"]
 export interface Cutscene {
   id: string
   title?: string
-  trigger?: "manual" | "on_enter"
+  trigger?: "manual" | "on_enter" | "story"
   captions?: { chapter: string; scene: string }
   cast?: Record<string, string>
   steps: CutsceneStep[]
 }
 export interface CutsceneProblem { message: string; path: string }
 export const CUTSCENE_OPS: readonly CutsceneOp[]
-export const CUTSCENE_TRIGGERS: readonly ("manual" | "on_enter")[]
+export const CUTSCENE_TRIGGERS: readonly ("manual" | "on_enter" | "story")[]
+export const CUTSCENE_WEATHERS: readonly ("clear" | "rain" | "snow")[]
 export const CUTSCENE_STYLES: readonly ("bubble" | "box")[]
 export const LEADER_REF: "@leader"
 export const NARRATOR_REF: "narrator"

@@ -153,9 +153,65 @@ func _run() -> void:
 		DirAccess.remove_absolute(temp_path)
 	else:
 		_check(false, "create invalid video for negative case")
+	await _check_stage()
 	if _fails == 0:
 		print("STORY_FLOW_PREVIEW_CONTRACT_OK")
 	quit(0 if _fails == 0 else 1)
+
+
+## 绑定了地图剧场的幕在舞台上演出，对话框全程留在底部。地图坏掉时退回全屏对话。
+func _check_stage() -> void:
+	var payload := _payload()
+	payload.flow = {"id": "stage", "nodes": [{"id": "a", "kind": "scene", "refId": "dialogue"}, {"id": "b", "kind": "scene", "refId": "left"}],
+		"edges": [{"id": "1", "from": "a", "to": "b"}]}
+	payload.chapters[0].scenes[0].erase("choices")
+	var cutscene := {"id": "talk", "trigger": "story", "captions": {"chapter": "chapter", "scene": "dialogue"}, "cast": {"a": "路人", "hero": "@leader"},
+		"steps": [{"op": "place", "actor": "hero", "to": null}, {"op": "say", "line": 0},
+			{"op": "move", "actor": "a", "to": [4, 1]}, {"op": "say", "line": 1}]}
+	payload.stages = {"dialogue": {"cutscene": "talk", "document": {
+		"id": "stage_map", "mapType": "scene", "rows": ["......", "......", "......"],
+		"playerUnits": [{"class": "swordsman", "x": 0, "y": 2}], "npcUnits": [{"class": "soldier", "name": "路人", "x": 2, "y": 1}],
+		"cutscenes": [cutscene]}}, "left": {"cutscene": "talk", "document": {"id": "broken", "mapType": "scene", "rows": []}}}
+	var player := _player(payload)
+	var stage: Node2D = player._stage
+	_check(stage != null and stage.is_staging() and player.state == "dialogue", "绑定的幕在地图上演出")
+	if stage == null:
+		player.free()
+		return
+	var overlay := player.get_node("PreviewDialogue")
+	var view := overlay.get_child(0) as SrpgView
+	_check(await _until(func(): return view.visible and view.model.get("text") == "1st line"), "地图台词走底部对话框")
+	_check(not stage.actor.visible, "退场的演员不显示")
+	view._request("dialogue.advance")
+	view._request("dialogue.advance")
+	await process_frame
+	_check(view.visible and view.model.text == "1st line" and view._advance.disabled, "走位期间对话框保留上一句且不能推进")
+	_check(await _until(func(): return view.model.text == "2nd line"), "走位结束接下一句")
+	var npc: Dictionary = stage.chapter.npcUnits[0]
+	_check(npc.position == Vector2i(4, 1), "演员走到目标格")
+	view._request("dialogue.advance")
+	view._request("dialogue.advance")
+	_check(await _until(func(): return player.current_step == "b" and player.state == "dialogue"), "演完进入下一幕")
+	_check(player._stage == null and player.get_node("Backdrop").modulate.a == 1.0, "坏地图退回全屏对话")
+	player.free()
+
+	payload.stages.erase("left")
+	player = _player(payload)
+	overlay = player.get_node("PreviewDialogue")
+	view = overlay.get_child(0)
+	await _until(func(): return view.visible)
+	view._request("dialogue.skip")
+	_check(await _until(func(): return player.current_step == "b"), "跳过整幕直接进入下一幕")
+	player.free()
+
+
+func _until(done: Callable) -> bool:
+	var deadline := Time.get_ticks_msec() + 15000
+	while Time.get_ticks_msec() < deadline:
+		if done.call():
+			return true
+		await process_frame
+	return false
 
 
 func _player(payload: Dictionary) -> Player:

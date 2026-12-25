@@ -4,8 +4,9 @@
 // 坏剧场/坏步骤丢弃并 warning，不阻断场景。
 //
 // 地图文档顶层可选 `cutscenes`：
-//   [{ id, title?, trigger?: "manual"|"on_enter", captions?: { chapter, scene },
+//   [{ id, title?, trigger?: "manual"|"on_enter"|"story", captions?: { chapter, scene },
 //      cast?: { 角色键: 单位引用 }, steps: [{ op, ... }] }]
+// trigger=story：章回流程播到 captions 指定的幕时在这张地图上演出，台词默认走底部对话框。
 // 单位引用："@leader"（场景主角）或单位 asset_id / characterId / 显示名，可带 "#n"（0 起）。
 // 步骤 op：
 //   cinematic { on: bool }                       黑边 + 隐藏 HUD
@@ -16,10 +17,13 @@
 //   say       { line: n | text, actor?, style?: "bubble"|"box" }  line 引用 captions 幕第 n 行
 //   wait      { seconds }
 //   join      {}                                  等待所有 async 走位结束
+//   place     { actor, to: [x,y]|null }           直接落位（出场）；null 退场
+//   weather   { mode: "clear"|"rain"|"snow" }     切换天气
 // 纯表现数据：不参与任何确定性哈希与随机种子。
 
-export const CUTSCENE_OPS = Object.freeze(["cinematic", "camera", "follow", "move", "face", "say", "wait", "join"])
-export const CUTSCENE_TRIGGERS = Object.freeze(["manual", "on_enter"])
+export const CUTSCENE_OPS = Object.freeze(["cinematic", "camera", "follow", "move", "face", "say", "wait", "join", "place", "weather"])
+export const CUTSCENE_TRIGGERS = Object.freeze(["manual", "on_enter", "story"])
+export const CUTSCENE_WEATHERS = Object.freeze(["clear", "rain", "snow"])
 export const CUTSCENE_STYLES = Object.freeze(["bubble", "box"])
 export const LEADER_REF = "@leader"
 /** say.actor 写 "narrator" = 自写旁白（对话框、无说话人名），不是地图单位。 */
@@ -39,6 +43,8 @@ const STEP_KEYS = Object.freeze({
   say: ["line", "text", "actor", "style"],
   wait: ["seconds"],
   join: [],
+  place: ["actor", "to"],
+  weather: ["mode"],
 })
 const CUTSCENE_KEYS = Object.freeze(["id", "title", "trigger", "captions", "cast", "steps"])
 
@@ -85,6 +91,7 @@ export function cutsceneProblem(cutscene) {
       return problem("captions 必须是 { chapter, scene }", "captions")
     }
   }
+  if (cutscene.trigger === "story" && captions === undefined) return problem("章回剧场需要指定 captions 幕", "captions")
   if (cutscene.cast !== undefined) {
     if (!isObject(cutscene.cast)) return problem("cast 必须是对象（角色键 → 单位引用）", "cast")
     for (const [key, ref] of Object.entries(cutscene.cast)) {
@@ -144,6 +151,11 @@ export function stepProblem(step, hasCaptions = false) {
     }
     case "wait":
       return isSeconds(step.seconds) ? null : problem(`wait.seconds 必须是 0..${MAX_SECONDS} 的数值`, "seconds")
+    case "place":
+      if (!isRef(step.actor)) return problem("place.actor 必须是演员引用", "actor")
+      return step.to === null || isCell(step.to) ? null : problem("place.to 必须是 [x, y] 或 null（退场）", "to")
+    case "weather":
+      return CUTSCENE_WEATHERS.includes(step.mode) ? null : problem(`weather.mode 只支持 ${CUTSCENE_WEATHERS.join("/")}`, "mode")
     default:
       return null
   }

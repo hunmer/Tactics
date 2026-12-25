@@ -669,7 +669,8 @@ func _setup_b2_render() -> void:
 			board.add_child(animal)
 		else:
 			animal.free()
-	board.add_child(preload("res://scripts/iso/ambient_animals.gd").new(renderer, board.camera, animal_cells))
+	if _spawns_ambient_animals():
+		board.add_child(preload("res://scripts/iso/ambient_animals.gd").new(renderer, board.camera, animal_cells))
 	if chapter.has("time_of_day"):
 		_lighting_progress = float(chapter["time_of_day"]) / 24.0
 	set_lighting_cycle_progress(_lighting_progress)
@@ -704,6 +705,11 @@ func _setup_b2_render() -> void:
 	# 推近影响，strike 相位相机位移仍只来自 presentation_offset（演出契约保持）。
 	if board.camera != null:
 		board.camera.reserved_right_px = 0.0 if srpg_ui else BattleUI.SIDEBAR_WIDTH
+
+
+## 剧情舞台覆盖为 false：画面里只留剧本安排的演员。
+func _spawns_ambient_animals() -> bool:
+	return true
 
 
 func _b2_cell_to_screen(x: int, y: int, level := -1.0) -> Vector2:

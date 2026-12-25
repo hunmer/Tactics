@@ -2,6 +2,7 @@ import { readSource } from "./asset-files.mjs"
 import { activeBalance } from "./balance.mjs"
 import { archiveSkillTable } from "../shared/battle_skill.mjs"
 import { campaignOpening } from "./story.mjs"
+import { addStoryStages } from "./story-stages.mjs"
 import { createHash } from "node:crypto"
 import { readFileSync, readdirSync } from "node:fs"
 import { dirname, join } from "node:path"
@@ -397,6 +398,7 @@ export function buildCampaignDocument(entries) {
       if (entry.mapType === "scene") {
         level.mapType = "scene"
         if (entry.isDefault) level.isDefault = true
+        if (entry.story) level.story = true
       }
       if (entry.rewards !== undefined) level.rewards = entry.rewards
       return level
@@ -565,6 +567,12 @@ export function registerReleaseRoutes(app, { releasesRoot, mapsRoot, resourcesRo
     if (entries.every((entry) => entry.mapType === "scene")) {
       return response.status(400).json({ error: "战役至少需要一张战斗地图，用于创建队伍和出城。", path: "levelIds" })
     }
+    const story = campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot)
+    if (story.error) return response.status(422).json({ error: story.error })
+    const [stageFailure] = addStoryStages(mapsRoot, projectId, story.opening, entries, documents)
+    if (stageFailure) {
+      return response.status(422).json({ error: `剧情舞台《${stageFailure.name}》无法发布：${stageFailure.error}`, path: stageFailure.path })
+    }
     // 依赖解析在写任何文件之前：缺引用/缺字节直接 422 定位，不留半成品。
     const dependencies = collectReleaseDependencies(assetsRoot, projectId, documents)
     if (dependencies.error) {
@@ -598,8 +606,6 @@ export function registerReleaseRoutes(app, { releasesRoot, mapsRoot, resourcesRo
     const contentSnapshot = contentCheck.snapshot
     const contentJsonBytes = documentBytes(contentSnapshot)
     const contentFingerprint = createHash("sha256").update(contentJsonBytes).digest("hex")
-    const story = campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot)
-    if (story.error) return response.status(422).json({ error: story.error })
     const levelsKey = entries
       .map(
         (entry) =>
@@ -687,7 +693,8 @@ export function registerReleaseRoutes(app, { releasesRoot, mapsRoot, resourcesRo
     const record = {
       kind: "campaign",
       levelsKey,
-      levels: entries.map(({ levelId, campaignId, levelRevision, mapId, mapRevision }) => ({
+      // 剧情舞台由地图上的剧场推出，实时同步时重新查找，不记入关卡列表。
+      levels: entries.filter((entry) => !entry.story).map(({ levelId, campaignId, levelRevision, mapId, mapRevision }) => ({
         levelId,
         campaignId,
         levelRevision,

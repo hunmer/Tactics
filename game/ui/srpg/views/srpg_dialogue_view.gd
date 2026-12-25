@@ -294,6 +294,14 @@ func _sync_reveal_controls() -> void:
 		_focus_if_visible.call_deferred(_first_focusable(_choices))
 
 
+## 地图舞台在两句之间走位：保留上一句，停用推进和选项，避免点击落空。
+func pause_advance() -> void:
+	model["can_advance"] = false
+	set_text_reveal(-1)
+	_choices.hide()
+	set_hint("演出中")
+
+
 func focus_first() -> void:
 	if model.get("typewriter", false) and not _advance.disabled:
 		_focus_if_visible.call_deferred(_advance)

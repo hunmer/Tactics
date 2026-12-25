@@ -19,6 +19,7 @@ func _initialize() -> void:
 	_check_say()
 	_check_loader()
 	_check_real_data()
+	_check_story_stage()
 	if _fails == 0:
 		print("CUTSCENE_SCRIPT_CONTRACT_OK")
 	quit(1 if _fails > 0 else 0)
@@ -108,6 +109,17 @@ func _check_say() -> void:
 	_check(Cutscene.expand_say(cutscene, {"line": 0, "actor": "", "style": ""}, {}).is_empty(), "captions 缺失返回空")
 	var text := Cutscene.expand_say({}, {"text": "你好", "actor": "a", "style": ""}, {})
 	_check(text.style == "bubble" and text.text == "你好", "纯文本台词")
+
+
+func _check_story_stage() -> void:
+	var parsed := Cutscene.parse([{"id": "a", "trigger": "story", "captions": {"chapter": "ch", "scene": "s"}, "steps": [
+		{"op": "place", "actor": "a", "to": [2, 3]}, {"op": "place", "actor": "a", "to": null},
+		{"op": "weather", "mode": "snow"}, {"op": "place", "actor": "a", "to": "b"}, {"op": "weather", "mode": "fog"}]}])
+	_check(parsed.ok and parsed.cutscenes[0].trigger == "story" and parsed.warnings.size() == 2, "章回触发合法，坏的落位和天气各警告一次")
+	var steps: Array = parsed.cutscenes[0].steps
+	_check(steps.size() == 3 and steps[0].to == Vector2i(2, 3) and steps[1].to == null and steps[2].mode == "snow", "出场、退场和天气")
+	var said := Cutscene.expand_say(parsed.cutscenes[0], {"text": "你好", "actor": "a", "style": ""}, {})
+	_check(said.style == "box" and said.line == -1, "章回剧场的台词默认走底部对话框")
 
 
 func _check_loader() -> void:

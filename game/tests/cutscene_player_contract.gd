@@ -44,6 +44,10 @@ class FakeHost:
 		log.append("arrive:" + handle)
 		return true
 	func face(handle: String, world: Vector3) -> void: log.append("face:%s>%d" % [handle, int(world.x)])
+	func place_actor(handle: String, to: Variant) -> void:
+		log.append("place:%s>%s" % [handle, to])
+		visible[handle] = to != null
+	func set_weather(mode: String) -> void: log.append("weather:" + mode)
 	func show_bubble(handle: String, text: String) -> void:
 		bubble = text
 		log.append("bubble:%s:%s" % [handle, text])
@@ -62,6 +66,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await _check_sequence()
+	await _check_stage_ops()
 	await _check_advance()
 	await _check_skip()
 	if _fails == 0:
@@ -95,6 +100,21 @@ func _host() -> FakeHost:
 	var host := FakeHost.new()
 	host.tree = self
 	return host
+
+
+## 出场、退场和天气按顺序执行，退场先等该演员走完。
+func _check_stage_ops() -> void:
+	var host := _host()
+	var player := _player()
+	await player.play(_cutscene([
+		{"op": "place", "actor": "keeper", "to": [1, 2]},
+		{"op": "move", "actor": "hero", "to": [3, 3], "async": true},
+		{"op": "weather", "mode": "snow"},
+		{"op": "place", "actor": "hero", "to": null},
+	]), host, _captions())
+	var expected: Array[String] = ["begin:demo", "place:keeper>(1, 2)", "move:hero>3,3", "weather:snow", "arrive:hero", "place:hero><null>", "finish"]
+	_check(host.log == expected, "落位与天气顺序：%s" % str(host.log))
+	player.queue_free()
 
 
 ## 顺序、异步走位与 join、同一演员串行、旁白框、离屏说话人先移镜头、坏引用降级。

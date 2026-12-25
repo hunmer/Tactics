@@ -4,6 +4,10 @@ extends Control
 const FlowData := preload("res://scripts/story/story_flow_preview_data.gd")
 const Overlay := preload("res://scripts/battle/story_captions_overlay.gd")
 const DialogueView := preload("res://ui/srpg/views/srpg_dialogue_view.gd")
+const BattlefieldLoaderScript := preload("res://scripts/core/battlefield_loader.gd")
+const CutsceneScript := preload("res://scripts/story/cutscene_script.gd")
+## 舞台与上一步之间的黑场渐变。
+const STAGE_FADE_SECONDS := 0.45
 signal completed(success: bool)
 signal first_group_finished
 signal scene_finished(chapter_id: String, scene_id: String)
@@ -12,6 +16,8 @@ signal choice_made(chapter_id: String, choice_id: String)
 var embedded := false
 var prepare_group: Callable
 var save_step: Callable
+## (stage: Dictionary) -> chapter。战役由主界面补齐资源并读取舞台地图，独立预览的文档已内嵌。
+var load_stage: Callable
 var current_group := ""
 var next_group := ""
 var state := "idle"
@@ -30,6 +36,10 @@ var _video_frame: AspectRatioContainer
 var _video_toolbar: Control
 var _allowed_choices: Dictionary = {}
 var _dialogue_choice := ""
+## 当前舞台地图（campaign_town）。相邻两幕用同一张地图时沿用，不重新加载。
+var _stage: Node2D
+var _stage_key := ""
+var _curtain: Tween
 
 
 func _ready() -> void:
@@ -150,6 +160,17 @@ func _play(id: String) -> void:
 	if not result.get("ok", false):
 		_fail(str(result.get("error")))
 		return
+	var stage: Variant = _payload.get("stages", {}).get(ref_id)
+	if stage is Dictionary:
+		state = "loading"
+		var ready: bool = await _open_stage(stage)
+		# 加载期间预览可能已经关闭。
+		if state != "loading" or not is_inside_tree():
+			return
+		if not ready:
+			stage = null
+	if not stage is Dictionary:
+		_close_stage()
 	state = "dialogue"
 	_dialogue_choice = ""
 	_dialogue = Overlay.new()
@@ -159,12 +180,83 @@ func _play(id: String) -> void:
 	_dialogue.choice_selected.connect(_on_dialogue_choice)
 	var captions: Dictionary = result["captions"]
 	var options := _flow.next_for(id)
+	_dialogue.staged = _stage != null
 	_dialogue.play(captions, captions["scenes"][0], "结束" if options.is_empty() and _group_options.is_empty() else "继续", {
 		"choices": options if options.size() > 1 else [],
 	})
+	if _stage != null:
+		_perform(_dialogue, str(stage.cutscene))
+
+
+## 找不到地图或剧场时返回 false，这一幕退回全屏对话，不阻断流程。
+func _open_stage(stage: Dictionary) -> bool:
+	var document: Variant = stage.get("document")
+	var key := str(document.get("id", "")) if document is Dictionary else str(stage.get("level", ""))
+	if _stage == null or _stage_key != key:
+		_close_stage()
+		var chapter := {}
+		if document is Dictionary:
+			var loaded := BattlefieldLoaderScript.load_battlefield_inline(document)
+			if loaded.ok:
+				chapter = loaded.chapter
+				chapter["studio_asset_root"] = CmdArgs.get_string("studio-assets-root", "")
+		elif load_stage.is_valid():
+			chapter = await load_stage.call(stage)
+			if state != "loading" or not is_inside_tree():
+				return false
+		if chapter.is_empty():
+			push_warning("[story] 舞台地图不可用，改用全屏对话：%s" % key)
+			return false
+		_stage = load("res://scripts/scenes/campaign_town.gd").new()
+		_stage.name = "StoryStage"
+		_stage.chapter = chapter
+		_stage.story_stage = true
+		_stage.input_blocked = func(): return true
+		_stage_key = key
+		add_child(_stage)
+		move_child(_stage, 0)
+	if CutsceneScript.find(_stage.cutscenes(), str(stage.get("cutscene", ""))).is_empty():
+		push_warning("[story] 地图 %s 没有剧场 %s，改用全屏对话" % [key, stage.get("cutscene", "")])
+		return false
+	return true
+
+
+func _perform(dialogue: Overlay, cutscene: String) -> void:
+	_stage.story_dialogue = dialogue
+	dialogue.skip_requested.connect(_stage.cutscene_skip)
+	_stage.play_cutscene(cutscene)
+	_draw_curtain(0.0)
+	if _stage.is_staging():
+		await _stage.cutscene_finished
+	if state != "dialogue" or _dialogue != dialogue or not is_inside_tree():
+		return
+	await _draw_curtain(1.0).finished
+	if state == "dialogue" and _dialogue == dialogue:
+		_stage.story_dialogue = null
+		dialogue.stop()
+
+
+func _draw_curtain(alpha: float) -> Tween:
+	if _curtain != null:
+		_curtain.kill()
+	_curtain = create_tween()
+	_curtain.tween_property($Backdrop, "modulate:a", alpha, STAGE_FADE_SECONDS)
+	return _curtain
+
+
+func _close_stage() -> void:
+	if _curtain != null:
+		_curtain.kill()
+	$Backdrop.modulate.a = 1.0
+	_stage_key = ""
+	if _stage != null:
+		remove_child(_stage)
+		_stage.queue_free()
+		_stage = null
 
 
 func _play_video(ref_id: String) -> void:
+	_close_stage()
 	var path: Variant = _flow.videos.get(ref_id)
 	# Web 样章的剧情媒体由已校验的资源包挂载，其余来源仅允许本地绝对路径。
 	var packed := embedded and OS.has_feature("web_sample") and path is String \
@@ -226,6 +318,7 @@ func _follow_route() -> void:
 
 
 func _finish_group() -> void:
+	_close_stage()
 	if _visited.size() == 1 and not _group_options.is_empty() and not _payload.get("skipFirst", false):
 		first_group_finished.emit()
 	if _group_options.is_empty():
@@ -304,6 +397,7 @@ func _on_panel_action(action: String, payload: Dictionary) -> void:
 func _fail(message: String) -> void:
 	state = "error"
 	_clear_video()
+	_close_stage()
 	printerr("[story-flow-preview] ", message)
 	_show_panel("开场播放失败" if embedded else "无法完成预览", message)
 

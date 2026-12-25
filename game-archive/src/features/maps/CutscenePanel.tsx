@@ -18,7 +18,8 @@ import { getStory, getStoryChapterSource, type StoryChapter, type StoryChapterSo
 import type { BattlefieldDocument } from "./shared"
 import type { ApplyEdit } from "./useMapEditor"
 
-const TRIGGER_LABELS: Record<string, string> = { manual: "手动（测试 / 后续事件触发）", on_enter: "首次进入场景时" }
+const TRIGGER_LABELS: Record<string, string> = { manual: "手动（测试 / 后续事件触发）", on_enter: "首次进入场景时", story: "章回流程播到所选幕时" }
+const TRIGGER_BADGES: Record<string, string> = { manual: "手动", on_enter: "进入时", story: "章回" }
 const OP_HELP = [
   ["cinematic", "{ on }", "黑边与隐藏界面"],
   ["camera", "{ focus, seconds? }", "镜头移到演员或 [x, y]"],
@@ -28,6 +29,8 @@ const OP_HELP = [
   ["say", "{ line | text, actor?, style? }", "气泡 bubble / 对话框 box"],
   ["wait", "{ seconds }", "停顿"],
   ["join", "{}", "等待 async 走位"],
+  ["place", "{ actor, to | null }", "直接落位 / 退场"],
+  ["weather", "{ mode }", "clear / rain / snow"],
 ] as const
 
 interface CutscenePanelProps {
@@ -181,7 +184,7 @@ export function CutscenePanel({ projectId, document, applyEdit, selectedCell, is
               >
                 <span className="truncate">{cutscene.title || cutscene.id}</span>
                 <span className="shrink-0 text-xs text-muted-foreground">
-                  {cutscene.steps.length} 步 · {cutscene.trigger === "on_enter" ? "进入时" : "手动"}
+                  {cutscene.steps.length} 步 · {TRIGGER_BADGES[cutscene.trigger ?? "manual"]}
                 </span>
               </button>
             ))}

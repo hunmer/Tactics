@@ -2,8 +2,9 @@
 ##
 ## 数据源：地图文档顶层可选字段 `cutscenes`（game-archive 地图编辑器「剧场」面板
 ## 编写，battlefield_loader 透传为 chapter.cutscenes）。一张地图可挂多个剧场：
-##   { id, title?, trigger?: "manual"|"on_enter", captions?: {chapter, scene},
+##   { id, title?, trigger?: "manual"|"on_enter"|"story", captions?: {chapter, scene},
 ##     cast?: {角色键: 单位引用}, steps: [ {op, ...} ] }
+## trigger=story：章回流程播到 captions 指定的幕时，在这张地图上演出（台词默认走底部对话框）。
 ## 单位引用：`@leader`（场景主角）或 assetId / characterId / 显示名，可带 `#n`
 ## 取第 n 个同名单位（0 起）。步骤里的 actor 先查 cast 键，查不到按单位引用处理。
 ## 台词不在这里重写：say.line 引用 captions 幕的第 N 行（story/captions 仍是唯一
@@ -13,8 +14,9 @@
 ## 纯表现数据：不参与地形/素材确定性快照与任何随机种子。
 extends RefCounted
 
-const OPS: Array[String] = ["cinematic", "camera", "follow", "move", "face", "say", "wait", "join"]
-const TRIGGERS: Array[String] = ["manual", "on_enter"]
+const OPS: Array[String] = ["cinematic", "camera", "follow", "move", "face", "say", "wait", "join", "place", "weather"]
+const TRIGGERS: Array[String] = ["manual", "on_enter", "story"]
+const WEATHERS: Array[String] = ["clear", "rain", "snow"]
 const STYLES: Array[String] = ["bubble", "box"]
 const LEADER_REF := "@leader"
 const NARRATOR := "narrator"
@@ -174,6 +176,18 @@ static func parse_step(raw: Variant, has_captions := false) -> Dictionary:
 			if seconds < 0.0:
 				return {"error": "wait.seconds 必须是 0..%d 的数值" % int(MAX_SECONDS)}
 			step.seconds = seconds
+		"place":
+			if not _valid_ref(source.get("actor")):
+				return {"error": "place.actor 必须是演员引用"}
+			var to: Variant = _target(source.get("to"))
+			if source.get("to") != null and not to is Vector2i:
+				return {"error": "place.to 必须是 [x, y] 或 null（退场）"}
+			step.merge({"actor": String(source.actor), "to": to})
+		"weather":
+			var mode := _text(source.get("mode"))
+			if not WEATHERS.has(mode):
+				return {"error": "weather.mode 只支持 %s" % "/".join(WEATHERS)}
+			step.mode = mode
 	return step
 
 
@@ -191,13 +205,14 @@ static func unit_ref(cutscene: Dictionary, actor_key: String) -> String:
 
 
 ## say 步骤展开为可播放台词：
-## {actor_key, speaker_key, speaker（captions 说话人条目，可空）, speaker_name, text, emotion, style}。
+## {actor_key, speaker_key, speaker（captions 说话人条目，可空）, speaker_name, text, emotion, style,
+## line（captions 行号，自写台词为 -1）}。
 ## captions 为 StoryCaptions 解析产物（可空）；line 越界或幕不存在返回 {}。
-## 未显式给 style 时：有演员 → bubble，旁白/无演员 → box。actor 写 "narrator" 即
+## 未显式给 style 时：有演员 → bubble，旁白/无演员或 story 剧场 → box。actor 写 "narrator" 即
 ## 自写旁白（text 台词、无说话人名）。
 static func expand_say(cutscene: Dictionary, step: Dictionary, captions: Dictionary) -> Dictionary:
 	var said := {"actor_key": String(step.get("actor", "")), "speaker_key": "", "speaker": {}, "speaker_name": "",
-		"text": String(step.get("text", "")), "emotion": "neutral", "style": String(step.get("style", ""))}
+		"text": String(step.get("text", "")), "emotion": "neutral", "style": String(step.get("style", "")), "line": int(step.get("line", -1))}
 	if said.actor_key == NARRATOR:
 		said.actor_key = ""
 		said.speaker_key = NARRATOR
@@ -217,7 +232,7 @@ static func expand_say(cutscene: Dictionary, step: Dictionary, captions: Diction
 		said.speaker = speaker
 		said.speaker_name = String(speaker.get("name", ""))
 	if said.style.is_empty():
-		said.style = "box" if said.actor_key.is_empty() else "bubble"
+		said.style = "box" if said.actor_key.is_empty() or cutscene.get("trigger") == "story" else "bubble"
 	return said
 
 

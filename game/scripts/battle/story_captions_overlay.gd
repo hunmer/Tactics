@@ -7,6 +7,9 @@ extends CanvasLayer
 
 signal finished
 signal choice_selected(choice_id: String)
+## 地图舞台模式：本句已推进，以及玩家要求跳过整幕。
+signal line_finished
+signal skip_requested
 
 const DialogueView = preload("res://ui/srpg/views/srpg_dialogue_view.gd")
 const Captions := preload("res://scripts/story/story_captions.gd")
@@ -33,6 +36,8 @@ const EXPRESSION_CELLS := {
 }
 
 var battle_mode := false
+## 地图舞台模式：背景是地图，台词由剧场逐句送来。两句之间对话框保留在底部，只停用推进。
+var staged := false
 var _background: TextureRect
 var _previous: TextureRect
 var _veil: ColorRect
@@ -66,11 +71,39 @@ func play(captions: Dictionary, scene: Dictionary, end_label: String = "继续",
 	_preview_options = preview_options
 	_view = DialogueView.new()
 	add_child(_view)
-	if not battle_mode:
+	if not battle_mode and not staged:
 		_build_background()
 	_view.action_requested.connect(_on_action)
 	_swap_bgm(str(scene.get("bgm", "")))
-	_show_line()
+	if staged:
+		_view.hide()
+	else:
+		_show_line()
+
+
+func captions() -> Dictionary:
+	return _captions
+
+
+## 显示一句并等待推进（地图舞台模式）。said 来自 CutsceneScript.expand_say。
+func say(said: Dictionary) -> void:
+	if _done:
+		return
+	var lines: Array = _scene.get("lines", [])
+	_index = said.line if said.line >= 0 else -1
+	var line: Dictionary = lines[_index] if _index >= 0 else {"speaker": said.speaker_key, "text": said.text, "emotion": said.emotion}
+	var speaker: Dictionary = said.speaker
+	if speaker.is_empty() and said.get("handle") is UnitSprite3D:
+		speaker = {"name": str(said.handle.unit.get("name", "")), "side": "left"}
+	_view.show()
+	_present(line, speaker)
+	await line_finished
+	if not _done:
+		_view.pause_advance()
+
+
+func cancel_line() -> void:
+	line_finished.emit()
 
 
 func _build_background() -> void:
@@ -93,12 +126,15 @@ func _show_line() -> void:
 		_finish()
 		return
 	var line: Dictionary = lines[_index]
+	_present(line, _captions.get("speakers", {}).get(str(line.get("speaker", "")), {}))
+
+
+func _present(line: Dictionary, speaker: Dictionary) -> void:
 	_end_transition()
-	if not battle_mode and line.has("background"):
+	if _background != null and line.has("background"):
 		_change_background(line.background, line.get("transition", {}))
-	var speakers: Dictionary = _captions.get("speakers", {})
+	var last: bool = _index == _scene.get("lines", []).size() - 1
 	var speaker_key := str(line.get("speaker", ""))
-	var speaker: Dictionary = speakers.get(speaker_key, {}) if speakers.has(speaker_key) else {}
 	var model := {
 		"typewriter": true,
 		"history_portrait": speaker.get("portrait", ""),
@@ -109,13 +145,13 @@ func _show_line() -> void:
 		"can_skip": true,
 		"battle_mode": battle_mode,
 		"fade_portraits": not battle_mode,
-		"advance_text": _end_label if _index == lines.size() - 1 else "继续",
+		"advance_text": _end_label if last else "继续",
 	}
 	if not _preview_options.is_empty():
 		model["show_back"] = false
-		if _index == lines.size() - 1:
+		if last:
 			model["choices"] = _preview_options.get("choices", [])
-	elif _index == lines.size() - 1 and _scene.has("choices"):
+	elif last and _scene.has("choices"):
 		model["choices"] = _scene["choices"]
 		model["show_skip"] = false
 	var color: Variant = speaker.get("color", null)
@@ -208,6 +244,9 @@ func _on_action(action: String, payload: Dictionary) -> void:
 		return
 	match action:
 		"dialogue.skip":
+			if staged:
+				skip_requested.emit()
+				return
 			# 抉择幕不能跳过抉择本身：直接翻到末行给出选项。
 			if _preview_options.is_empty() and _scene.has("choices"):
 				_index = (_scene["lines"] as Array).size() - 1
@@ -217,6 +256,9 @@ func _on_action(action: String, payload: Dictionary) -> void:
 		"dialogue.advance":
 			if not (_view.model.get("choices", []) as Array).is_empty():
 				return
+			if staged:
+				line_finished.emit()
+				return
 			_index += 1
 			_show_line()
 		"dialogue.choice":
@@ -224,6 +266,9 @@ func _on_action(action: String, payload: Dictionary) -> void:
 			for choice: Dictionary in _view.model.get("choices", []):
 				if choice["id"] == choice_id:
 					choice_selected.emit(choice_id)
+					if staged:
+						line_finished.emit()
+						return
 					_finish()
 					return
 
@@ -306,6 +351,8 @@ func _finish() -> void:
 	if _done:
 		return
 	_done = true
+	if staged:
+		line_finished.emit()
 	_end_transition()
 	if _voice_player != null:
 		_voice_player.stop()
