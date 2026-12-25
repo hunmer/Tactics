@@ -1,6 +1,6 @@
 # 战场自动化（声明式战场 CLI）
 
-对嵌入式战棋（`scripts/scenes/battle.gd` + `scripts/systems/`）做**无表现、可复现、可断言**的 headless 自动化执行：一份 JSON 场景声明 → 一次确定性对局 → 一份结构化战报 + 退出码。CI / 回归 / 平衡性批量模拟 / bug 最小复现均走这条链路。
+对战棋（`scripts/scenes/battle.gd` + `scripts/systems/`）做**无表现、可复现、可断言**的 headless 自动化执行：一份 JSON 场景声明 → 一次确定性对局 → 一份结构化战报 + 退出码。CI / 回归 / 平衡性批量模拟 / bug 最小复现均走这条链路。
 
 ```
 场景 JSON ──BattleScenarioLoader──▶ scenario ──BattleRunner──▶ events[] + result ──BattleReport──▶ events.jsonl / result.json / summary.txt
@@ -15,13 +15,13 @@
 
 ```powershell
 # 跑内置示例（Godot 4.7 console 版；-- 之后是 CLI 参数）
-& "D:/Godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tools/battle_cli.gd -- --scenario res://tests/fixtures/battle_scenarios/quick_duel.json
+godot --headless --path game --script res://tools/battle_cli.gd -- --scenario res://tests/fixtures/battle_scenarios/quick_duel.json
 
 # 指定 seed 与输出目录
-& "D:/Godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tools/battle_cli.gd -- --scenario res://tests/fixtures/battle_scenarios/deterministic_replay.json --seed 42 --out E:/reports/dr_42
+godot --headless --path game --script res://tools/battle_cli.gd -- --scenario res://tests/fixtures/battle_scenarios/deterministic_replay.json --seed 42 --out E:/reports/dr_42
 
 # 内联场景（不经文件；JSON 用单引号整体包裹，内部双引号原样保留）
-& "D:/Godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tools/battle_cli.gd -- --scenario-json '{"version":1,"id":"tiny","battlefield":"res://data/battlefields/building_demo.json","seed":1,"factions":{"player":{"mode":"ai"},"enemy":{"mode":"ai"}}}'
+godot --headless --path game --script res://tools/battle_cli.gd -- --scenario-json '{"version":1,"id":"tiny","battlefield":"res://tests/fixtures/battlefields/building_demo.json","seed":1,"factions":{"player":{"mode":"ai"},"enemy":{"mode":"ai"}}}'
 ```
 
 退出码（脚本/CI 判定依据）：
@@ -40,7 +40,7 @@
 {
 	"version": 1,                        // 必填，当前只支持 1
 	"id": "my_scenario",                 // 可选，缺省取文件名
-	"battlefield": "res://data/battlefields/building_demo.json",  // 引用预制战场（与 inline 二选一）
+	"battlefield": "res://tests/fixtures/battlefields/building_demo.json",  // 引用预制战场（与 inline 二选一）
 	"inline": { /* 内联战场，字段同 data/battlefields/*.json：rows/map、legend、playerUnits、enemyUnits、victory、reinforcements（按回合增援波次，事件流输出 reinforce 条目） */ },
 	"seed": 7,                           // 整数；命中/必杀/技能/升级成长共用这一条 randf 流
 	"limits": { "max_turns": 50, "max_steps": 1000 },   // 可选，僵持保护
@@ -137,4 +137,4 @@
 - **`scripts/battle/battle_action_resolver.gd`** 是与 `battle.gd` 共享的结算内核（普攻/技能/物品结算 + 死亡 + 经验升级 + hasActed/hasMoved 语义）。**改战斗规则必须改这里**——runner 与真实战斗共用同一实现，不允许出现第二套业务规则。
 - runner（`scripts/battle/automation/battle_runner.gd`）复刻 `turn_director.gd` 的行动驱动（move→终结构动作、敌方行动后无条件 hasActed、无敌人时全员待命），但**不带任何演出**（Tween/timer/精灵均不依赖）。
 - 战报 / 存档边界：战报只写自己的输出目录；`user://settings.cfg` 与 `user://battle_saves/`（玩家进度）不受影响。
-- 战棋 UI 回归（SkillTest.tscn 44 项、battle 契约测试）与 CLI 链路并行有效：resolver 被 battle.gd 与 runner 双向消费，一处改动两侧都要过测。
+- 规则改动要同时核对战斗与 CLI 契约。技能历史场景的适用范围见[技能与物品规则](../rules/skill-item-system.md)。

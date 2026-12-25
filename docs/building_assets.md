@@ -1,6 +1,6 @@
 # 四方向建筑素材
 
-建筑使用独立 `buildings` 层，一栋建筑保存一个实例。普通建筑（例如瞭望塔）整片占地阻挡通行；可进入房屋以室内布局区分地板、门、墙和家具。图片高度与逻辑占地独立；当前仅支持同地图的单层室内，不支持登楼或屋顶站立。
+`buildings` 层每栋建筑保存一个实例。逻辑占地与图像高度分开计算。普通房屋阻挡室外移动，室内使用独立场景地图，通过[出入口](scene_portals.md)连接。桥面与城门等通道的判定见 [BuildingInterior.is_passage](../game/scripts/core/building_interior.gd)。
 
 ## 可选的三维模型
 
@@ -20,7 +20,7 @@
 
 ## 导入与内置列表
 
-在素材面板选择“建筑”，导入完整四方向横排图；服务会解码并校验尺寸，再按内容哈希保存。编辑器启动时自动注册内置 sheet，在【地形】的【建筑】分组显示“中世纪瞭望塔”和6×6的“宽敞单层房屋”。重复启动复用同内容条目，保留用户名称、底座宽度、锚点、缩放和占地；只有从未标定的条目才补初始标定。注册返回 `{ok, asset_id, changed}`，已符合目标态时 `changed=false` 且零写入。
+工作台的[建筑编辑器](../game-archive/src/features/assets/editor/BuildingAssetEditor.tsx)与[占地编辑](../game-archive/src/features/assets/editor/BuildingFootprint.tsx)负责素材配置。Godot 的[内置瞭望塔注册](../game/scripts/assets/builtin_building_assets.gd)按内容寻址，保留已标定的名称、底座宽度、锚点、缩放及占地。重复注册且内容符合要求时返回 `changed=false`。
 
 既有旧单图／正背建筑不满足新格式，库加载时隔离到旧建筑记录，不自动合成四个方向。要继续使用对应建筑，应先准备真实四向 sheet，再重新导入。
 
@@ -56,12 +56,12 @@ var relative_direction := posmod(camera_quadrant - rotation, 4)
 
 ## 地图与生成示例
 
-地图 `buildings` 保存 `{instance_id, asset_id, x, y, rotation}`，`user_assets` 保存该 sheet 的完整描述符快照。`x/y` 是旋转后占地矩形的左上格，渲染锚点落在该矩形中心。放置必须全范围界内、底面等高，并且不与其他建筑重叠；普通建筑不能压单位，可进入房屋只拒绝墙体和家具与单位冲突。
+地图 `buildings` 保存 `{instance_id, asset_id, x, y, rotation}`，`user_assets` 保存该 sheet 的完整描述符快照。`x/y` 是旋转后占地矩形的左上格，渲染锚点落在该矩形中心。放置必须全范围界内、底面等高，并且不与其他建筑重叠；建筑阻挡格不能与单位重叠。
 
-在工程根目录执行：
+在仓库根目录执行：
 
 ```bash
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tools/prepare_building_demo.gd
+godot --headless --path game --script res://tools/prepare_building_demo.gd
 ```
 
 工具直接构造快照，并校验、重写专用生成文件 `data/battlefields/building_demo.json`，不创建素材服务，不读取或修改用户素材库，不回退写入用户战场目录。默认使用工程内置 sheet，示例名称为“建筑视觉验收：中世纪瞭望塔”。`--sheet` 仅接受 `res://assets/buildings/` 内随项目分发的资源，或内置档案中以 `res://game-archive/server/seed/content/buildings/` 标识的内置 sheet（素材实体迁移后默认取后者，旧 `res://tactics-studio/…` 前缀保留兼容，见 `docs/asset_entity_migration.md`）；快照保留该来源路径并核对内容哈希，保证没有用户素材 blob 时仍能离线显示。外部绝对路径、用户目录和通过 `../` 离开建筑目录的路径均会明确拒绝。
@@ -69,22 +69,22 @@ var relative_direction := posmod(camera_quadrant - rotation, 4)
 工具仅接受一个可选格式：
 
 ```bash
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tools/prepare_building_demo.gd -- --sheet=res://game-archive/server/seed/content/buildings/medieval_watchtower/sheet.webp
+godot --headless --path game --script res://tools/prepare_building_demo.gd -- --sheet=res://game-archive/server/seed/content/buildings/medieval_watchtower/sheet.webp
 ```
 
 旧 `--single`、`--back` 和其他参数会明确报错并退出。单帧或双帧图片即使扩展名为 sheet，也会被尺寸校验拒绝。
 
 ## 操作与验收
 
-点击建筑分组中的条目进入连续放置：移动鼠标显示占地预览，单击放置，`T` 切换建筑朝向，`Esc` 退出。越界、建筑重叠、阻挡格压单位或底面不等高时拒绝放置；支持撤销、重做、整栋区域复制与移动。
+放置时分别检查越界、建筑重叠、阻挡格压单位和底面高度。在[地图工作区](../game-archive/src/features/maps/MapWorkspace.tsx)保存后，用相同地图核对游戏端的占地和朝向。
 
 建筑 billboard 的底座中心以下仍有可见像素。渲染时按不透明内容下缘计算沿正交视线的深度偏移，避免这部分穿入地面被裁掉；屏幕投影、逻辑占地与锚点不变，并保持深度测试开启。此偏移只应用于建筑，植物沿用原路径，遮挡淡化代理继承修正后的中心。
 
-编辑器和常规战场通过共享建筑遮挡控制器检测已放置的可见角色：按实际显示比例、绘制平面深度及相交区域的纹理alpha判断。建筑挡住任何角色时缓动到20%不透明度，所有角色离开后恢复；透明留白不触发，地图重建后重放目标，战斗特写锁定优先。`tests/building_occlusion_contract.gd` 覆盖四视角、实际renderer帧驱动、多角色、恢复、透明角、重建与锁定。
+Godot 战场通过建筑遮挡控制器检测已放置的可见角色：按实际显示比例、绘制平面深度及相交区域的纹理alpha判断。建筑挡住任何角色时缓动到20%不透明度，所有角色离开后恢复；透明留白不触发，地图重建后重放目标，战斗特写锁定优先。`tests/building_occlusion_contract.gd` 覆盖四视角、实际renderer帧驱动、多角色、恢复、透明角、重建与锁定。
 
 纯 headless 契约 `tests/builtin_building_assets_contract.gd` 覆盖首次单条注册、重复调用零写入、磁盘往返后的用户标定与改名保留、真实单帧导入拒绝、严格四向元数据和保存失败回滚。测试使用唯一临时素材库目录，不接触用户库。
 
-人工验收时在重新加载脚本的地图编辑器中打开示例：检查四个视角和实例四种旋转均按公式选择对应帧；底座贴地、比例正常、背景透明；保存加载后方向、占地与引用保持一致；进入战场后角色绕开建筑。代码断言已验证方向选择与数据契约；当前未做截图或美术验收，初始锚点与遮挡效果仍需人工确认。
+人工核对四个视角下实例的四种旋转，检查底座贴地、背景透明、保存后方向和占地保持一致。进入战场检查寻路和遮挡。
 
 
 ## 房屋与出入口

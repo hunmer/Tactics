@@ -1,8 +1,6 @@
 # 测试自动化基线台账（2026-11-16）
 
-> ⚠️ 本文件为当时任务时点记录（历史不改写）。**当前口径以 `docs/test_automation.md` §4 为准**：
-> 2026-11-17 五项 known-fail 全部修复清零，80 契约 = pass 75 / known-fail 0 / env-skip 5；
-> 本文件中的 known-fail 4、79 契约等数字均为历史快照。
+> 这是 2026-11 的历史执行记录。当前命令和契约登记差异见[测试选择](../claude/testing-and-quality.md)。
 >
 > 任务：契约测试入口「可选择、可并发、可诊断、可复现」+ 小规模验证纯逻辑基准。
 > 交付：`tests/contract_manifest.json`、`tools/run_contracts.py`、`tools/test_run_contracts.py`、
@@ -262,7 +260,7 @@ python3 tools/run_contracts.py --changed --dry-run          # 预览影响分析
 python3 tools/run_contracts.py --all --run-env-skip --junit --out /tmp/full_run
 tools/run_contract_baseline.sh /tmp/baseline_out            # 兼容包装（内部走 runner）
 
-# gdtest 后端（试点 3 契约；gdtest 二进制按 docs/test_automation.md §1.2 安装）
+# gdtest 后端（当时的 3 项试点契约，当前清单已无对应映射）
 GDTEST=/tmp/gdtest_dl/gdtest-v0.2.7-aarch64-apple-darwin/gdtest \
   python3 tools/run_contracts.py --test cell_state ecology_resolver animal_behavior_registry \
   --backend gdtest --no-warmup
@@ -313,7 +311,7 @@ terrain_sampler + battle_automation、battle_cli）。已知红项不在改动�
 ## 17. 遗留限制与回滚
 
 - **gdtest**：0.2.7 不支持目录目标（须传文件列表）；二进制经 GitHub Release 安装在
-  /tmp 未入库（复现命令见 test_automation.md §1.2）；试点仅 3 契约映射，扩大覆盖需
+  /tmp 未入库；试点仅 3 契约映射，扩大覆盖需
   逐契约写等价用例。
 - **godot-autosim**：vendored 但仅"整场一动作"最小适配；逐回合 bot 决策需
   BattleRunner 暴露增量步进接口（后续工作）。
@@ -325,4 +323,4 @@ terrain_sampler + battle_automation、battle_cli）。已知红项不在改动�
   `godot --headless --path . --script res://tests/x_contract.gd` 逐个跑；②
   `tools/run_contracts.py`、`tests/contract_manifest.json` 等为纯新增，删除不影响任何
   现有契约（契约文件零改动）；③ gdtest/autosim 目录整体移除无副作用（无 autoload、
-  无 project.godot 改动）——详见 `docs/test_automation.md` §5。
+  无 project.godot 改动）。

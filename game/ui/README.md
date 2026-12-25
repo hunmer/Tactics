@@ -1,31 +1,10 @@
 # Tactics · UI 组件库（ui/）
 
-新增的共享 UI 组件层：集中 Theme + 二十三个 `@tool` 自定义控件（按钮 / 页签〔含垂直
-模式〕/ 卡片 +
-输入框 / 下拉 / 开关 / 滑块 / 数值框 / 进度条 / 图片 / 图标 / 多行文本 / 动作菜单 /
-弹层 / 音频容器 / 视频容器 + 六个布局容器），全部复用现有
-`scripts/ui/ui_theme.gd`（配色 / StyleBox）与 `scripts/ui/ui_factory.gd`（工厂方法），
-不改它们的既有行为。设计取值（间距/圆角/字号/边距）以根目录 `DESIGN.md` 为单一事实来源。
+固定控件在 [layouts](layouts/README.md) 或入口场景内排版，动态列表由脚本填充。修改前先查[布局规则](../../rules/ui-layout.md)和[设计规范](../../DESIGN.md)。
 
-- 目录：`ui/theme/component_theme.gd`（ComponentTheme：设计 token + 主题工厂）、
-  `ui/components/`（PixelButton / PixelTabs / PixelTabsVertical / PixelPanel 与六类输入/数值组件、
-  七类媒体/菜单组件、六个布局容器 pixel_v_box / pixel_h_box / pixel_grid /
-  pixel_margin / pixel_center / pixel_scroll）。
-- 交互画廊：`scenes/test/UIComponentGallery.tscn`（脚本 `scripts/scenes/ui_component_gallery.gd`），
-  只展示真实组件、短标签与真实值，不含用法/API/说明文字；在编辑器里 **F6** 独立运行，
-  不依赖战斗参数，不修改默认启动场景；ESC 退出。第 7 页「布局」展示六个布局容器。
-- 只新增文件：未改动 `main.gd`、默认启动、`config/startup.cfg`，也未迁移任何现有业务调用。
-
-> 验证状态（2026-11-14）：T3 已通过 headless 契约（`tests/ui_components_contract.gd`）
-> 与 MCP 画廊运行态验收；T4 为 PixelButton 补充 hover/click 音效并扩展契约；T5 新增
-> 六类组件、精简画廊文字并更新契约（headless 457 checks）；T6 新增七类媒体/菜单组件、
-> 六页画廊与真实 `.ogv` 视频样例（headless 735 checks）。T7（2026-11-15）集中设计
-> token、新增六个布局容器与画廊「布局」页（headless 1062 checks + MCP 运行态断言），
-> 规范详见 `DESIGN.md`。T8（2026-11-15）按验收调整字号层级（辅助 12 / 正文与页签 16 /
-> 标题 28 / 展示 36）与容器默认值（HBox/Grid gap 16、Margin 四向 24），契约与运行态
-> 复验通过（headless 1062 checks + 三档响应式无裁切）。T9（2026-11-17）新增
-> PixelTabsVertical 垂直页签（地图编辑器右侧栏首个使用者，契约扩至 1073 checks +
-> MCP 运行态断言通过）。
+- 通用控件位于 `components/`，设计值由 `theme/component_theme.gd` 提供。预览入口为 [UIComponentGallery](../scenes/test/UIComponentGallery.tscn)。
+- 游戏主题组件位于 `srpg/`，预览入口为 [gameuicomponentgallery](../scenes/test/gameuicomponentgallery.tscn)。
+- 从仓库根运行 `python3 tools/run_contracts.py --test ui ui_components`，检查固定节点与组件契约。
 
 ## 游戏透明 PNG 组件
 
@@ -215,7 +194,7 @@ tabs.tab_changed.connect(_on_tab_changed)
   `UITheme.apply_vertical_tab_button_styles`（选中 = 底色块 + 右缘 ACCENT 2px 指示条），
   组件音效已关闭（防与 `Sfx` autoload 双声）。
 - 固定结构：`TabStrip`（VBox，最小宽 `STRIP_MIN_WIDTH = 72`）+ `Tabs`（PixelTabs，
-  EXPAND_FILL）。地图编辑器用法见 `scripts/scenes/map_editor.gd`（`ToolTabsHost/ToolTabs`）。
+  EXPAND_FILL）。
 
 ```gdscript
 const PixelTabsVerticalScript = preload("res://ui/components/pixel_tabs_vertical.gd")

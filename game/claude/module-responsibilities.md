@@ -1,0 +1,20 @@
+# 场景脚本分工
+
+## 自由漫步
+
+- [campaign_main.gd](../scripts/scenes/campaign_main.gd) 组织切图和转场，[campaign_town.gd](../scripts/scenes/campaign_town.gd) 装配棋盘、居民、交互与入场剧场。正式冒险读战役内的场景，工作室预览跨图用 [workspace_scenes.gd](../scripts/studio/workspace_scenes.gd)。
+- [town_cutscene_host.gd](../scripts/scenes/town_cutscene_host.gd) 为 [cutscene_player.gd](../scripts/story/cutscene_player.gd) 提供寻路、朝向、运镜、气泡和旁白。选项及数据格式见[地图剧场](../../docs/map_cutscenes.md)。
+- [town_journal.gd](../scripts/scenes/town_journal.gd) 显示任务和追踪，[town_markers.gd](../scripts/scenes/town_markers.gd) 显示标记。[town_ambience.gd](../scripts/audio/town_ambience.gd) 按附近居民、水域、营火、树木和昼夜混音，每类音源共用一轨。
+
+## 战斗
+
+| 脚本 | 修改范围 |
+| --- | --- |
+| [battle.gd](../scripts/scenes/battle.gd) | 输入模式、战斗状态、剧情与胜负 |
+| [battle_action_resolver.gd](../scripts/battle/battle_action_resolver.gd) | 调用规则系统结算，输出行动结果 |
+| [battle_action_presentation.gd](../scripts/battle/battle_action_presentation.gd) | 消费已结算事件，刷新角色、移除死者、显示奖励 |
+| [battle_handoff_flow.gd](../scripts/battle/battle_handoff_flow.gd) | 玩家行动交接、Q/E 选人和镜头聚焦 |
+| [battle_rewind_preview.gd](../scripts/battle/battle_rewind_preview.gd) | 临时角色预览和倒放，场景负责提交快照 |
+| [battle_tutorial.gd](../scripts/battle/battle_tutorial.gd)、[battle_talk.gd](../scripts/battle/battle_talk.gd) | 教学卡和剧情身份对白 |
+| [battlefield_stream.gd](../scripts/iso/battlefield_stream.gd) | 战场视觉分块，逻辑格网保留完整 |
+| [srpg_battle_adapter.gd](../scripts/battle/srpg_battle_adapter.gd) | 翻译战斗数据给 HUD，布局查[场景表](../ui/layouts/README.md) |

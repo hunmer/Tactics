@@ -1,54 +1,27 @@
 # 索引变更记录
 
-> 本文件记录 `CLAUDE.md` 索引本身的生成 / 更新，**不是产品 Changelog**。仅保留最近 5 条（倒序）。
+仅保留最近五次扫描。日期和计数表示生成时的状态。
 
-## 2026-12-22（第八轮增量：环境演出/换装/骑乘/世界地图/数值平衡，126 契约口径）
+## 2026-12-25
 
-- **触发**：`/init-project` 增量扫描。自 12-15 基线以来 git 从 3 commits 重写后增至 **130 commits**（HEAD `5c778bf`，工作区干净，旧未提交语音改动已收尾入库）。
-- **架构新增**：①**战场环境演出**（`iso/battle_sky` 云鸟/`battle_weather_audio` 天气音效/`river_course·falls·reflections` 河流三件套/`map_animal` 装饰动物——只共享占格表、不注册战斗单位、不消耗战斗随机数；+battle_falls/puddles/footprint/roof/roof_fade/building_model 六 shader）；②**换装系统**（`characters/outfit_frames.gd` 插件图层按需合成 + `data/outfit_frames.json` 18 职业 338 帧；**外观键只用于渲染**，角色身份仍用于语音/立绘；网页端 OutfitTab 编辑；导入链 import_outfits/import_workshop_outfits/job_outfits）；③**素体 sprite 流水线**（`skills/` 真身目录 character-sprite-actions + 多骨架 mannequin 64px_chibi_f/2h、256px_hd_chibi；`gen/`（gitignored）生成素材输出）；④**骑乘系统**（`characters/riding_frames.gd` + `data/riding_frames.json`：与工坊共用 128px 图集坐标、每方向三行=坐骑/前景/远腿遮罩；**上下坐骑是战棋行动**，同步地形范围与回退状态；骑乘外观在整备/城镇/战斗三处一致）；⑤**职业进化树**（战前六高级兵种分支预览与晋升，武器熟练度解锁五条转职路线）；⑥**世界地图**（`campaign/campaign_world_map.gd` + `scenes/world_map(+_travel).gd` + `WorldMap.tscn`；只解析坐标与关卡引用，**解锁状态由当前战役提供**；shared/worldMap.mjs 坐标归一化 0..1 校验 + 网页端 WorldMapEditor）；⑦**数值平衡工作台**（server/balance.mjs 与 professions.json validateProfessions 联动 + features/balance 三 tsx）；⑧**参数化建筑模型**（`iso/building_models(+_view).gd` 3D 模型挂地形根下自行投影、四向图回退恢复地基代理；game-archive/scripts 配方 export-amber/export-village/export-house/fit-cedar + BuildingSample.tscn 样板间 + bake_building_relief.mjs）；⑨沉浸近战跑至目标前挥击（12-22）。
-- **测试口径**：manifest **118→126 契约 + 5 探针**（+10：amber_walk/village_walk/cedar_pilot/bridge_deck/building_models/map_animal/minimap_preview/official_tree_wind/battle_mount/riding_frames）。**本轮零代码改动，未复测全量**（最近基线仍为 2026-12-15 pass 105/fail 10/env-skip 3，台账见 testing-and-quality.md）。
-- **feature_map**：**14 大类 / 83 功能节点（+6）/ 923 代码文件 = 100% 覆盖**（check 全过，HTML 641430 字节）。新节点：campaign.worldmap / characters.outfit / battle.mount / battle.env / buildings.model / editor.balance；battle.fx +unit_status_fx；ui.srpg tests +minimap_preview；agent_skills 重构（-octopath、+battle_skill_fx/cast_outfit_pipeline/outfit_atlas_transfer/character_sprite_actions/sprite_to_mannequin，22 节点）。
-- **文档更新 11 件**：CLAUDE.md + claude/ 全部定点——overview/module-responsibilities/entrypoints/public-interfaces/data-model/dependencies-and-config/testing-and-quality/file-map/faq/changelog 本条。
-- **环境事实**：scripts 204 .gd（scenes 32→35、iso 20→29、campaign 8→9、characters 2→4、ui_gallery 6→9）；scenes 21 .tscn（+WorldMap/BuildingSample）；shaders 28+2inc（battle_* 13→19）；shared 14→15 模块（+worldMap）；server 54→55（+balance）；features 268→275（+balance/WorldMapEditor/OutfitTab/animals/amberTown）；data +outfit_frames/riding_frames.json；story 22→21 篇 md + 9 资源子目录；handoff 15→21 篇；新根目录 `roadmap/`（16 篇功能路线图）、`skills/`（真身）、`gen/`（gitignored）、`.libtv/`；`.agents/skills/` 18→22（character-sprite-actions/sprite-to-mannequin 为 stub，后者 broken）。
+- 自 `5c778bf` 至 `b741931e` 共 110 次提交。盘点 9,550 条 Git 路径，按入口、契约与配置定点读源码。根索引连接游戏、工作台、自研 SDK 和独立示例四个模块。
+- 归并启动配置、存档作用域、房屋通行与 SDK 排障说明。清理 11 份旧报告、拆分方案、重复配置与迁移说明。保留代码和清单仍引用的历史证据。
+- 图谱更新为 14 类、96 个功能、1,410 条去重路径（含 231 条测试路径与 2 个目录）。shared 69、vendored 5、unmapped 5。技能校验 1,048/1,048（100%），另收录 TypeScript、插件脚本、样式及着色器包含文件等 317 条路径。
+- 技能默认排除仓库顶层 `addons/`，本仓库插件位于 `game/addons/`。保留旧图谱中的第三方路径以满足根目录检查，另按模块登记目录。`unmapped` 为五个外部技能示例。
+- 图谱覆盖、HTML 内嵌数据与主脚本检查通过。运行器 `--list` 显示两项未登记，见[测试选择](testing-and-quality.md)。工作台出入口、落点、剧场和关系排版测试 17 项通过，素材清单工具测试 7 项通过。
 
-## 2026-12-15（第七轮全量：章回剧情/小镇/热重载/内容 SDK/语音，118 契约基线）
+## 2026-12-22
 
-- **触发**：`/init-project` 增量扫描。**git 历史已重写**：仅存 3 commits（e2ee995 init / 3fd1e03 skill_icons webp 404 / 83da3cc 素材列表预览，HEAD caff832，全为 12-15）；旧 4300c4a4 基线不复存在，本轮按工作区现状全量重扫。
-- **架构新增**：①**章回剧情幕**（`scripts/story/` 5 .gd + `data/story_bindings.json`：四类钩子 pre_battle/turn_start/boss_engage/battle_won，`story_captions_overlay` 复用 SRPG 对话视图播 captions，幕标记 sidecar `<stem>.story.json` 幂等落盘）；②**小镇 Hub**（`campaign_town` 只装配棋盘不启战斗；NPC 气泡 = `chapter.user_assets[assetId].profile.dialogues` 按 level/map 条件过滤；居民按素材身份播日语 sample）；③**战斗语音双轨**（`battle_sfx.gd` 218 行：VOICE_REGISTRY + FreeCharacterSheet 选曲，action/reaction 两轨；`assets/audio/voice/voice_registry.json` 已入库但 .ogg 未落盘——未提交改动）；④**参数化舞台** `BattleStage.tscn`（+`battle_environment` 一战一场风场，替换旧 5 群系 *BattleStage.tscn）；⑤**武器视觉层** `iso/weapon_visual`（pixel-space overlay 不动结算）；⑥**battle.gd 流拆分**（history/settlement/sprite/story_flow/test_cheats，2806 行）；⑦**studio live 热重载**（watcher→diff→campaign 热重载三段式，`user://studio_projects.cfg`）；⑧**game_content_sdk 自研 addon**（14 .gd：manifest v2 + RSA 签名 + blob store + 回滚，与 studio 管线双通道）；⑨**技能扩容**（A20 前端 20 技能 + B32 平衡扩展 32 技能，后端 skills.json 仍 8 个、iconId 用 11..53 子集）；⑩campaign.json 退役（配置改由 studio 安装注入 `campaign_config.gd set_context`）。
-- **测试口径**：manifest **118 契约 + 5 探针**（83→118）；**Windows 全量基线 pass 105 / fail 10 / env-skip 3**（`--godot` 指向 D:/Godot console exe；日志 %TEMP%\contract_run_mn6p8w3d）。10 fail 与未提交语音/舞台改动相关度待查（battle_3d/battle_action_chain/battle_automation/battle_ui_components/immersive_stage/battle_levelup_flow/pixel_fx_orientation/studio_live_restart/studio_content_baseline/content_sdk_demo）；旧 3 fail（asset_entity_migration/dialogue_demo/ui_components）已转 pass。
-- **feature_map**：**14 大类 / 77 功能节点 / 719 文件 + 176 测试 = 879/879 100%**（check 全过，HTML 633582 字节）。新增 11 节点（battle.fx/battle.weapon/dialogue.story/campaign.town/studio.live/studio.sdk/editor.content-publish + 4 agent_skills 子节点）；build 移除 18 个消失文件（含 6 旧群系 BattleStage、building_demo.json、campaign.json）；shared 1、vendored 5（9+98+0+14+23）、unmapped 5。
-- **文档更新 13 件**：claude/ 全量——overview/module-responsibilities/entrypoints/public-interfaces/data-model/dependencies-and-config/file-map/testing-and-quality/faq（27 问，+Q26/Q27）/report/conventions 定点 6 处/changelog 本条；CLAUDE.md 全量重写。
-- **环境事实**：Windows；scenes 19 .tscn（+BattleStage/StoryFlowPreview/LuminaGlade 演示，删旧群系）；shaders 22（9 通用 + 13 battle_*）；handoff/ 15 篇（+7）；.agents/skills 18（+5）；根 tools +6 驱动 + weapon_equip 15 件。
+补入环境演出、换装、坐骑、职业晋升、世界地图、数值平衡和参数化建筑。
 
-## 2026-12-12（第六轮全量：世界生态删除 + game-archive/studio 架构大迁移，83 契约基线）
+## 2026-12-15
 
-- **触发**：`/init-project` 增量扫描。自 11-19 基线（e3df43b）以来 163 commits（HEAD `4300c4a4`+未提交 torchBrush 改动），仓库形态巨变。
-- **架构巨变**：①**世界生态子系统整体删除**（main.gd/map_editor.gd/scripts/world 大部/ecology/animals/editor/debug、CharacterMovementTest、pixelfx addon、config/ecology、8 个旧示例战场 JSON——scripts .gd 206→162）；②**编辑器迁 game-archive 网页端**（Node 22 本地服务端口 4318：server 40+ 路由模块 + shared 共享 schema + cli + src/features/maps 83 文件 + 插件协议）；③**studio 内容管线**（`game/scripts/studio/` 12 .gd：REST catalog/manifest/blob + installer + seed_content_resolver，素材迁 server/seed/content/ 固定档案 UUID）；④**SRPG UI**（`ui/srpg/` 14 组件 + views 13 + srpg_battle_adapter 只读翻译）；⑤对话系统（data/dialogue + studio_dialogue_overlay + DialogueEditor）；⑥ audio autoload（Sfx/Bgm）与 shaders 8。
-- **测试口径**：manifest **83 契约 + 5 探针**（旧 110 大量清理）；**Windows 全量基线 pass 76 / fail 3 / env-skip 4**（Godot 4.7.2，`.tmp/init_baseline_2026-12-12/`）；3 fail=asset_entity_migration（watchtower 迁移中间态）/dialogue_demo（立绘断言）/ui_components（外部类常量解析），疑与未提交改动相关，台账见 `testing-and-quality.md`。
-- **feature_map**：**14 大类 / 66 功能节点 / 722 文件 = 100%**（check 全过，HTML 615476 字节）。新增顶级类 **studio 📡 / vendored 🧩（5 插件展开 170 文件）/ agent_skills 🤖（.agents 39 + gen/ 6）**；删除 world 大类；editor 扩容改名"game-archive 网页工作台"（+server/shared/cli/test/web/tooling 6 子节点）；iso/sunlight/材质渲染残留 26 文件归 battle.render/battle.load；shared 1、unmapped 5（.claude/.tmp 残留已随 build 清理重置）。
-- **文档更新 13 件**：claude/ 全量——overview/module-responsibilities/entrypoints/public-interfaces/dependencies-and-config/data-model/file-map/report/testing-and-quality/faq（25 问重写）重写；conventions 定点 9 处（83+5 口径、基线行、编辑器段、组件 28、dbg_launch scene 等）；changelog 本条；CLAUDE.md 全量重写。
-- **report.md 重写**：新头号风险=跨端 schema 一致性（game-archive/shared ↔ battlefield_loader）；battle.gd 2590/134、campaign_session.gd 1248/52 持续观察；复用计数刷新（ui_theme 58/component_theme 50/ui_factory 28/seed_content_resolver 14/EquipmentDataScript 7/BuildingLayout 4/resolver 3）。
-- **环境事实**：Windows 开发机（godot 4.7.2 在 D:/Godot/）；`config/startup.cfg` last_scene=Campaign.tscn；handoff/ 增至 8 篇（+srpg-ui-prototype/game-archive/ch01-silver-tear-ford-map）。
+补入章回剧情、小镇、战斗语音、内容 SDK 和实时更新。
 
-## 2026-11-19（第五轮增量：装备系统 + 免费角色包/移动测试 + 沉浸舞台，110 契约基线）
+## 2026-12-12
 
-- **触发**：`/init-project` 增量扫描。自 11-18 基线（e7ed380）以来 253 文件 +11770/−1275，四大主题：①装备系统（四槽 + campaign 装备屏）②免费角色包与职业切片工具 ③人物移动测试场景 ④ImmersiveStage 沉浸舞台 + 物品/装备图标两目录。
-- **代码事实**：`core/equipment.gd`(456, EquipmentDataScript 全静态单一权威) + `data/equipment.json`(11 条) + `campaign_equipment.gd`(397 弹层)；`scripts/characters/`（FreeCharacterSheet 169 + Animator 124，20 角色 002..021）+ `tools/slice_profession_sheets.py`(+test)；`scenes/CharacterMovementTest.tscn`（extends main.gd 测试台 + terrain_3d/fauna_streamer 两个子类）；`battle/immersive_stage.gd`(528)+`layout`(208)+`ImmersiveStage.tscn`（SubViewport own_world_3d，battle.gd 2186→2273 接线，`Settings.battle_immersive_presentation` 开关）；图标 `item_icons`(01..08)/`equipment_icons`(01..11) 沿用 skill_icons 模式；campaign_session 973→1044（equip_item@512/unequip_item@540）。
-- **feature_map**：新增顶级类 **characters 🧍**（pack + movement）；battle.present/battle.data/battle.icons/campaign.hub/campaign.session/debug.pipeline 扩容；**收录 447/447 = 100%**（`feature_map.py all` check 全过，HTML 582305 字节）。
-- **测试口径**：manifest **103→110 项**（+equipment/equipment_integration/equipment_icons/item_icons/free_character_sheet/immersive_stage/character_movement_test，全过）；**macOS 全量基线 pass 105 / fail 0 / env-skip 5 / timeout 0**（Godot 4.7.1，HEAD e3df43b，`.tmp/init_baseline_2026-11-19/`）。**发现：盘上 119 个契约中 8 个未录 manifest**（清单见 faq.md Q34，runner 每次告警；campaign_battle_integration 在 probes 区属误报）。
-- **report.md 重写**：装备单一权威零复写（8 文件消费）、新代码无 ≥100 行函数（最长 present 60）；观察项 battle.gd 2273/122 函数（连续两轮 +100 行级）、campaign_session 1044/_settle_win 93 建议抽 campaign_settlement；复用计数刷新（ui_factory 40、resolver 10、BuildingLayout 9、EquipmentDataScript 8、FreeCharacterSheet 5）。
-- **文档更新 12 件**：file-map / testing-and-quality / report / data-model / public-interfaces / dependencies-and-config / entrypoints / module-responsibilities / overview / faq(+Q30-Q34) / conventions / CLAUDE.md；feature_map.json+.html。
-- **环境事实**：`config/startup.cfg` last_scene=CharacterMovementTest.tscn；`handoff/immersive-battle-presentation.md` 已重写为舞台权威交接；`docs/roadmap.md` 11-19 清理版（P0-1/3、P1-3/4 前半、P3-13 第一波归档）。
+按工作室制作和游戏消费的边界整理文档，移除旧生态运行时的导航。
 
-## 2026-11-18（第四轮增量：冒险模式 + 建筑子系统入册，103 契约基线）
+## 2026-11-19
 
-- **触发**：自上轮（11-17）起 36+ commits / 302 文件变更，最大两项=冒险模式子系统落地（主入口改 `Campaign.tscn`、autoload 8→9）与建筑/室内子系统。
-- **后续补记（11-19）**：`docs/roadmap.md` 按本轮事实清理——P0-1/P0-3、P1-3（收口 103 项 pass 98/fail 0/env-skip 5）、P1-4 前半（3→7）、P1-6 大半、P2-10 战役结构、P3-13 第一波拆分**归档**；P2-10 改写为"战役扩容 6→15 章"、P3-13 改写为"装配层持续治理（battle.gd 2186 / campaign_session 973）"、P3-15 收敛为剩余 battle_ui/HUD 迁移面；新增暂不立项项（campaign 是否加 B1 变体）。
-
-- **触发**：`/init-project` 增量扫描。自 2026-11-17 起 36+ commits（302 文件变更）：冒险模式（campaign 六件 + 七屏 + bridge + data）、建筑/室内子系统、背击/夹击规则、行动历史【记录】Tab、升级演出、九键成长、技能/状态图标、图鉴 SkillList、UI 组件 22→27、ui_gallery 六模块拆分、编辑器建筑摆放/角色编辑。
-- **主入口变更**：`project.godot` main_scene → `res://scenes/Campaign.tscn`；autoload 8→9（第 3 位 CampaignSession）。全部文档口径同步（Game.tscn 降为开发入口）。
-- **feature_map**：新增顶级类 campaign 🏕️（4 子节点）+ buildings 🏰（4 子节点）+ battle.icons + editor.units + ui.components +5 + ui.gallery +6 + assets.tooling +4；**收录 421/421 = 100%**（unmapped 18 条 = .tmp/ 等；`feature_map.py all` build/render/check 全过，HTML 578166 字节）。
-- **测试口径**：manifest **103 项**（campaign 4 + 建筑 3 + 战斗规则/演出/图标约 15 新增）；**macOS 全量基线 pass 98 / fail 0 / env-skip 5 / timeout 0**（Godot 4.7.1，HEAD e7ed380，`.tmp/init_baseline_2026-11-18/`）。
-- **report.md 重写**：四组自检实测——观察项 battle.gd 2186/116 函数（回涨）、campaign_session 973/38；复用计数刷新（ui_factory 38 文件、resolver 10 文件、BuildingLayout 10 文件）；新列 BattleThreatData/BattleActionHistory 为"可复用未消费"；复用守则 6 条。
-- **文档更新 13 件**：overview/entrypoints/module-responsibilities/file-map 全文重写（新数据流 C=Campaign 主链、场景表 16 tscn、scripts 791 .gd 实测地图）；data-model（+冒险档案模型/facing/buildings 层/九键）、public-interfaces（+CampaignSession 接口表/建筑素材契约/图标 ID 契约/信号表）、dependencies-and-config（+campaign.json/shop.json/battlefields 8/buildings）、testing-and-quality（103 分类表+基线行）、conventions（+冒险磁盘安全约定+建筑/图标契约）、faq（+Q27-Q29）、CLAUDE.md。
-- **环境事实**：本机 Godot 4.7.1（跨机 E:\Tactics 同步开发）；docs/campaign_loop.md 与 docs/building_assets.md 为两新子系统权威文档。
+补入装备、角色图集和沉浸舞台，区分战斗加成与容量加成。

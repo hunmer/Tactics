@@ -71,7 +71,7 @@
 从仓库根目录执行。基准与重启测试使用临时服务，换场测试直接改写隔离目录。需 Node.js、Python 3 和 Godot 4.7。采用默认串行执行，避免共享游戏设置及测试目录的冲突。
 
 ```sh
-node --test game-archive/server/{live-sync,releases,content_routes}.test.mjs
+node --test game-archive/server/live-sync.test.mjs game-archive/server/releases.test.mjs game-archive/server/content_routes.test.mjs
 node --test game-archive/cli/content-publish.test.mjs
 python3 tools/test_run_contracts.py RunContractTests
 python3 tools/run_contracts.py --test studio_live_restart studio_content_baseline studio_live_diff studio_live_watcher studio_local_sync battle_live_session battle_hot_reload_ui battle_hot_reload
@@ -84,7 +84,7 @@ python3 tools/test_content_release_gate.py --template /path/to/godot_macos_relea
 
 ## 故障处置
 
-- 本地读取异常时，启动前将 `STUDIO_SYNC_LEGACY_PROJECTS` 设为需要回退的项目 UUID，多项以逗号分隔。清除此变量后重新启动即可恢复默认读取路径。两条路径均校验哈希。
+- 本地读取异常时先核对 `STUDIO_SYNC_ROOT`、服务器发布目录和清单身份，再按报错检查缺失文件、大小与哈希。修复来源后重新选档。数字版本和 live 均走 SDK。
 - 监听异常时在工作室关闭战场热更新。仍在旧局时可正常退出续战，重新选档后再加载最新内容。
 - 若发现旧回调覆盖新场景、正式包监听草稿、串项目或损坏版本被激活，停止发布并保留日志和目录快照。保留当前版与上一版，排查期间避免清理缓存。
 - 远程异常时先将推荐版切到已验证的兼容版本。本机可执行 `rollback()`，确认返回 `ok` 后重新读取资源。游戏独立判断玩家存档是否兼容，避免旧版自动覆盖新版进度。

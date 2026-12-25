@@ -1,58 +1,14 @@
-# 入口与启动
+# 运行入口
 
-> 游戏路径相对 `game/`；宿主命令相对仓库根。
+从仓库根运行 `godot --path game`。[project.godot](../game/project.godot) 指定 `Campaign.tscn`。冷启动的项目恢复、标题菜单和战斗返回路径见[游戏启动流程](../game/claude/entrypoints.md)。
 
-## 引擎入口
-
-- **主场景**：`res://scenes/Campaign.tscn`（`project.godot` run/main_scene；冒险模式默认入口）。
-- 运行：`godot --path game`。macOS：`/Applications/Godot.app/Contents/MacOS/Godot`（实测 4.7.1，不在 PATH）；Windows：`D:/Godot/Godot_v4.7.2-stable_win64.exe`（console 版 stdout 全缓冲：管道无输出 ≠ 没输出）。
-- **autoload（10 个，project.godot [autoload]）**：SceneArgs、GameSession、CampaignSession、Settings、GameCursor、Sfx（scripts/audio/game_sfx.gd）、Bgm（scripts/audio/game_bgm.gd）、BreakpointRuntimeBridge（addons/breakpoint_mcp，uid 引用）、Panku（addons/panku_console）、LoadingScreen（scenes/LoadingScreen.tscn）。
-
-## 调试启动配置（`config/startup.cfg`）
-
-F5 直跳最近场景；`scripts/scenes/startup_config.gd` 消费。带参运行：`scripts/core/cmd_args.gd` 解析 `--key / --key=value / --no-key`（如 `--battlefield <file>` 显式进某战场、重置战旗档案）。
-
-## 场景表（scenes/ 21 个 .tscn）
-
-| 场景 | 脚本 | 用途 |
+| 目标 | 入口 | 前提 |
 | --- | --- | --- |
-| Campaign.tscn | campaign_main.gd | **主入口**：存档选择 → 营地 Hub → 关卡 → 出征 → 结算 |
-| Game.tscn | game_entry.gd | 战旗会话路由（开发入口）：startup.cfg / 固定战场列表 / 继续与重置 |
-| Battle.tscn | battle.gd | 战棋 B2（无参单挑示例 + 沉浸演出，可切演出背景） |
-| BattleStage.tscn | battle/battle_stage_scene.gd | **群系参数化演出舞台**（2026-12-14 起单一场景，替代旧 5 个分群系场景） |
-| WorldMap.tscn | scenes/world_map.gd(+_travel) | **世界地图**（2026-12-21）：campaign_world_map 解析坐标与关卡引用，world_map_travel 处理旅行/解锁（解锁状态由当前战役提供） |
-| test/BuildingSample.tscn | scenes/building_sample.gd | **参数化建筑样板间**：BuildingSample 3D 模型挂地形根下自行投影，四向图回退恢复地基代理 |
-| StudioProjects.tscn | studio_projects.gd(+_view) | 工作室项目：下载 / 本地同步 / 离线安装记录 / 战斗转场 |
-| ImmersiveStage.tscn / test/ImmersiveStagePreview.tscn | battle/immersive_stage.gd 等 | 沉浸舞台与预览 |
-| test/SkillTest.tscn | — | 技能自测（64/64） |
-| StoryFlowPreview.tscn | story_flow_preview.gd | 章回剧情幕流程预览（四类钩子触发） |
-| LoadingScreen.tscn | — | autoload 加载屏 |
-| test/UIComponentGallery.tscn | ui_component_gallery.gd + `scripts/ui_gallery/` 9 页拆分 | UI 组件画廊 |
+| 玩家主流程 | [Campaign](../game/scenes/Campaign.tscn) | 无可用战役时先选工作室项目 |
+| 项目与版本管理 | [StudioProjects](../game/scenes/StudioProjects.tscn) | 本地来源、远程下载或导入包见[内容流程](../docs/archive_flow.md) |
+| 会话路由、单战场列表 | [Game](../game/scenes/Game.tscn) | 冷启动、携项目参数和战斗返回走不同分支 |
+| 战斗场景 | [Battle](../game/scenes/Battle.tscn) | 正常出征由桥接脚本组装参数，独立调试见 [AGENTS](../AGENTS.md) |
+| 制作与发布 | [工作台启动](../game-archive/claude/entrypoints.md) | 从 `game-archive/` 运行 npm 命令 |
+| 内容接入示例 | [Tide Pool](../examples/content_sdk_demo/CLAUDE.md) | 由 `tools/test_content_sdk_demo.mjs` 创建临时工程 |
 
-> 已删除：旧 5 群系 `*BattleStage.tscn`（AncientGrove/BroadleafPath/FlowerMeadow/Forest/PineClearing，2026-12-14 并入 BattleStage.tscn）。另有演示场景 `scenes/LuminaGlade.tscn`（pixelfx 命中特效演示，非场景表主链）。
-
-## 冒险模式启动链（默认主链）
-
-Campaign.tscn 冷启动 → campaign_save_select（多档案）→ campaign_hub（营地）→ campaign_levels（6 关 + 难度）→ campaign_shop / campaign_equipment → 出征：CampaignSession.prepare_battle（先落盘快照+attempt）→ SceneArgs.battle_args{campaign_token} → Battle.tscn → settle_battle(token) 幂等结算 → 回营地。
-
-## game-archive 服务端启动（Node 22.12+）
-
-```bash
-cd game-archive && npm ci && npm run dev
-# http://localhost:5173（Vite 代理 /api → 默认端口 4318）
-# npm run build && npm start：Node 同端口提供页面 + API
-```
-
-- `.env`（复制 `.env.example`）：`STUDIO_PORT`（API 端口+代理目标）、`STUDIO_DATABASE`（projects.json 绝对路径）、`STUDIO_MAPS_ROOT`、`STUDIO_PLUGINS_ROOT`。进程环境变量优先。
-- 数据根：系统用户数据目录 `Tactics/game-archive/`（Windows `%APPDATA%%`、macOS `~/Library/Application Support/`）；默认根未创建且仓库有 `server_data/projects.json` 时自动复制。服务仅监听本机，单进程独占写。
-- 档案按 UUID 隔离；地图草稿/关卡写 `projects/<projectId>/maps|levels/`。
-
-## 构建导出
-
-`game/export_presets.cfg` 存在；导出流程未在本轮扫描验证（见 docs/roadmap.md）。
-
-## 运行时初始化注意
-
-- 运行态验证先确认已加载新代码；编辑器旧脚本缓存问题 → 清 `.godot/editor` 并重启编辑器（纯 headless/文档改动无需）。
-- `dbg_launch` 必传 `scene`（Godot MCP，见根 AGENTS.md 与 `rules/godot-tools-map.md`）。
-- game-archive 网页与 API 分属 5173/4318 两端口，联调时确认 Vite 代理生效。
+调试用的 [startup.cfg](../game/config/startup.cfg) 记录最近场景。当前两个入口都未调用 `StartupConfig.launch_scene()`，修改 `last_scene` 无法改变默认启动路径。
