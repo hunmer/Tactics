@@ -1,0 +1,5459 @@
+{
+	"id": "1f6a0c52-7b0e-4d0a-9c1e-5a3d00c0a100",
+	"name": "序章 · 纯白祭坛（剧情舞台）",
+	"revision": 4,
+	"updatedAt": "2026-12-25T14:52:17.249Z",
+	"document": {
+		"id": "ch00_white_altar_stage",
+		"name": "序章 · 纯白祭坛（剧情舞台）",
+		"description": "序章三幕的演出地图：北侧为合卷仪式的纯白祭坛，南侧为石化后的烬海边缘。",
+		"hosting": false,
+		"mapType": "scene",
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"time_of_day": 22,
+		"buildings": [
+			{
+				"instance_id": "in_elsath_sanctum_holy_gate_1",
+				"asset_id": "in_elsath_sanctum_holy_gate",
+				"x": 8,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_altar_2",
+				"asset_id": "in_elsath_sanctum_altar",
+				"x": 9,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_3",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 3,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_4",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 3,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_5",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 3,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_6",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 16,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_7",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 16,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_column_8",
+				"asset_id": "in_elsath_sanctum_column",
+				"x": 16,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_candelabrum_9",
+				"asset_id": "in_elsath_sanctum_candelabrum",
+				"x": 7,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_candelabrum_10",
+				"asset_id": "in_elsath_sanctum_candelabrum",
+				"x": 12,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_candelabrum_11",
+				"asset_id": "in_elsath_sanctum_candelabrum",
+				"x": 6,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_elsath_sanctum_candelabrum_12",
+				"asset_id": "in_elsath_sanctum_candelabrum",
+				"x": 13,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch09_petrified_house_ruin_13",
+				"asset_id": "ch09_petrified_house_ruin",
+				"x": 15,
+				"y": 32,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch09_standing_pillar_14",
+				"asset_id": "ch09_standing_pillar",
+				"x": 4,
+				"y": 33,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch09_standing_pillar_15",
+				"asset_id": "ch09_standing_pillar",
+				"x": 21,
+				"y": 39,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch09_petrified_villager_16",
+				"asset_id": "ch09_petrified_villager",
+				"x": 7,
+				"y": 34,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch09_petrified_villager_17",
+				"asset_id": "ch09_petrified_villager",
+				"x": 9,
+				"y": 33,
+				"rotation": 1
+			},
+			{
+				"instance_id": "ch09_petrified_villager_18",
+				"asset_id": "ch09_petrified_villager",
+				"x": 11,
+				"y": 35,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch09_petrified_villager_19",
+				"asset_id": "ch09_petrified_villager",
+				"x": 13,
+				"y": 34,
+				"rotation": 2
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_petri_statue_20",
+				"asset_id": "fr_ashfolk_camp_petri_statue",
+				"x": 6,
+				"y": 37,
+				"rotation": 1
+			},
+			{
+				"instance_id": "ch09_petrified_villager_21",
+				"asset_id": "ch09_petrified_villager",
+				"x": 9,
+				"y": 37,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch09_petrified_villager_22",
+				"asset_id": "ch09_petrified_villager",
+				"x": 13,
+				"y": 38,
+				"rotation": 3
+			},
+			{
+				"instance_id": "fr_ashfolk_camp_petri_statue_23",
+				"asset_id": "fr_ashfolk_camp_petri_statue",
+				"x": 16,
+				"y": 38,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch09_petrified_villager_24",
+				"asset_id": "ch09_petrified_villager",
+				"x": 3,
+				"y": 36,
+				"rotation": 2
+			},
+			{
+				"instance_id": "ch09_petrified_villager_25",
+				"asset_id": "ch09_petrified_villager",
+				"x": 19,
+				"y": 39,
+				"rotation": 1
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 1,
+				"x": 22,
+				"y": 48
+			}
+		],
+		"enemyUnits": [],
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_elder",
+				"name": "前代圣座",
+				"x": 9,
+				"y": 6
+			},
+			{
+				"class": "soldier",
+				"asset_id": "char_hierarch",
+				"name": "年轻圣座",
+				"x": 8,
+				"y": 8
+			},
+			{
+				"class": "soldier",
+				"asset_id": "char_priest",
+				"name": "年轻祭司",
+				"x": 11,
+				"y": 8
+			},
+			{
+				"class": "soldier",
+				"asset_id": "char_elf_companion",
+				"name": "精灵族长",
+				"x": 9,
+				"y": 17
+			},
+			{
+				"class": "soldier",
+				"asset_id": "unit_theocracy_lancer",
+				"name": "圣裁守卫",
+				"x": 8,
+				"y": 12
+			},
+			{
+				"class": "soldier",
+				"asset_id": "unit_theocracy_lancer",
+				"name": "圣裁守卫",
+				"x": 11,
+				"y": 12
+			},
+			{
+				"class": "soldier",
+				"asset_id": "unit_theocracy_cleric",
+				"name": "圣裁司祭",
+				"x": 6,
+				"y": 10
+			},
+			{
+				"class": "soldier",
+				"asset_id": "unit_theocracy_cleric",
+				"name": "圣裁司祭",
+				"x": 13,
+				"y": 10
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_nun",
+				"name": "祈祷的修女",
+				"x": 6,
+				"y": 13
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "信徒",
+				"x": 7,
+				"y": 14
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_nun",
+				"name": "祈祷的修女",
+				"x": 12,
+				"y": 14
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_villager",
+				"name": "信徒",
+				"x": 13,
+				"y": 13
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "被俘的异端",
+				"x": 5,
+				"y": 14
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_scholar",
+				"name": "抄卷学者",
+				"x": 14,
+				"y": 14
+			}
+		],
+		"torches": [
+			{
+				"x": 8,
+				"y": 3,
+				"light_style": 3,
+				"light_color": "#bfe9ff",
+				"light_energy": 3.2,
+				"light_range": 7
+			},
+			{
+				"x": 11,
+				"y": 3,
+				"light_style": 3,
+				"light_color": "#bfe9ff",
+				"light_energy": 3.2,
+				"light_range": 7
+			},
+			{
+				"x": 5,
+				"y": 11,
+				"light_style": 6,
+				"light_color": "#8fd0ff",
+				"light_energy": 2,
+				"light_range": 5
+			},
+			{
+				"x": 14,
+				"y": 11,
+				"light_style": 6,
+				"light_color": "#8fd0ff",
+				"light_energy": 2,
+				"light_range": 5
+			},
+			{
+				"x": 2,
+				"y": 14,
+				"light_style": 6,
+				"light_color": "#8fd0ff",
+				"light_energy": 2,
+				"light_range": 5
+			},
+			{
+				"x": 17,
+				"y": 14,
+				"light_style": 6,
+				"light_color": "#8fd0ff",
+				"light_energy": 2,
+				"light_range": 5
+			}
+		],
+		"user_assets": {
+			"ch09_altar_stair": {
+				"id": "ch09_altar_stair",
+				"name": "祭坛三面石阶砖",
+				"kind": "terrain",
+				"image": "tiles/ch09_altar_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4350,
+				"sha256": "356183272dd72dd3d00e587147b7b2e89d05c05d416a525077995629afb282d7",
+				"saved": true,
+				"tags": [
+					"altar",
+					"stairs"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "浅灰色石阶砖方块，呈水平条层状错缝砌筑，色调偏冷灰。"
+			},
+			"ch09_ash_crust": {
+				"id": "ch09_ash_crust",
+				"name": "烬海板结灰石壳",
+				"kind": "terrain",
+				"image": "tiles/ch09_ash_crust.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4634,
+				"sha256": "b9bb3c3df00e17fa27564a3f163c15a2ecab7494ccc0fdd3f76e384267fc81ed",
+				"saved": true,
+				"tags": [
+					"ash",
+					"plain"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "浅灰色板结灰壳方块，顶面为灰白斑驳的结壳质感，侧面为浅灰。"
+			},
+			"ch09_dead_snow_dust": {
+				"id": "ch09_dead_snow_dust",
+				"name": "死雪石粉积洼",
+				"kind": "terrain",
+				"image": "tiles/ch09_dead_snow_dust.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 2646,
+				"sha256": "710614f3292aa47444159b6f909b3d54307648c7c135fbe223ee4934b33fd521",
+				"saved": true,
+				"tags": [
+					"ash",
+					"dust"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "近白浅灰的平整积尘方块，表面素净光滑，仅有极淡的灰斑。"
+			},
+			"ch09_petrified_house_ruin": {
+				"id": "ch09_petrified_house_ruin",
+				"name": "石化废村断壁房屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch09_petrified_house_ruin_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 476638,
+				"sha256": "57be86aaeb691570f1acd6e61ed5a89bb1240195b21cead1b71db87841b2a821",
+				"saved": true,
+				"tags": [
+					"ch09",
+					"village",
+					"ruin"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 4
+					},
+					"ground_width_px": 455.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"ch09_petrified_rubble": {
+				"id": "ch09_petrified_rubble",
+				"name": "灰岩石化碎石坡",
+				"kind": "terrain",
+				"image": "tiles/ch09_petrified_rubble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4442,
+				"sha256": "de226a0e2312dddec56e0193b635674126786cb248b73fa857a7e29cfcec1228",
+				"saved": true,
+				"tags": [
+					"rocky",
+					"rubble"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "浅灰色石化碎砾坡方块，顶面粗糙密布细碎石粒，侧面为灰色碎屑层。"
+			},
+			"ch09_petrified_villager": {
+				"id": "ch09_petrified_villager",
+				"name": "灰白石化村民雕像",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch09_petrified_villager_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 269270,
+				"sha256": "2a61d47ed0661f9985b01f34a4b9cf327f7497f50121a8b90133cfa7742b58cf",
+				"saved": true,
+				"tags": [
+					"ch09",
+					"statue",
+					"villager"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 203,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8516
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"ch09_ruin_cobble": {
+				"id": "ch09_ruin_cobble",
+				"name": "石化废村碎砖",
+				"kind": "terrain",
+				"image": "tiles/ch09_ruin_cobble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4300,
+				"sha256": "6b7153e0666811a3cd985e8826b81c69f0358e37baee66241b816845a6fe7dac",
+				"saved": true,
+				"tags": [
+					"village",
+					"ruin"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "浅灰白色碎石砖地面块，深色砖缝勾出破碎砖块轮廓，风化残破。"
+			},
+			"ch09_standing_pillar": {
+				"id": "ch09_standing_pillar",
+				"name": "北缘石林灰白石柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch09_standing_pillar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 203778,
+				"sha256": "5ffc2b44087570a788d2a7e6b0fdb69337897be6fd9f625de5a859ae68f5ac57",
+				"saved": true,
+				"tags": [
+					"ch09",
+					"pillar",
+					"wall"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 168,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8379
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"ch09_white_altar_stone": {
+				"id": "ch09_white_altar_stone",
+				"name": "纯白祭坛灰岩砖",
+				"kind": "terrain",
+				"image": "tiles/ch09_white_altar_stone.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 2346,
+				"sha256": "b7218e5635ee4078d079cd8f65302835e700cfb0a8d8b55debaf8b125e4309b8",
+				"saved": true,
+				"tags": [
+					"altar",
+					"fort"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"description": "近乎纯白的平整石块立方体，表面光滑干净少纹理，色调冷白。"
+			},
+			"char_elf_companion": {
+				"id": "char_elf_companion",
+				"kind": "character",
+				"name": "elf_companion",
+				"image": "res://assets/characters/story_cast/elf_companion.png",
+				"sha256": "bf60be2d758ddf8a8fccf84f62b3fde8843046697290af5d278f545ef2a32736",
+				"bytes": 215578,
+				"width": 384,
+				"height": 1600,
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 8
+						},
+						"run": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"attack": {
+							"frames": [
+								132,
+								133,
+								134,
+								135,
+								136,
+								137,
+								138,
+								139,
+								140,
+								141,
+								142,
+								143,
+								144,
+								145,
+								146,
+								147
+							],
+							"fps": 24
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"tags": [
+					"story_cast"
+				],
+				"profile": {
+					"avatar": {
+						"sha256": "08d9a9baf45c13ad6689c79fc4e7176c52f495fcfbf8d937b2dd8e36367ea64a",
+						"bytes": 999902,
+						"width": 1035,
+						"height": 1320,
+						"source_file": "content/characters/busts/elf_companion.webp"
+					},
+					"turnaround": {
+						"sha256": "1cb00f70856351a06e7eba09ac15e20c22b21777dab3a5661f1ea9613ce87c6d",
+						"bytes": 632992,
+						"width": 3136,
+						"height": 1344,
+						"source_file": "content/characters/turnarounds/elf_companion.webp"
+					},
+					"expressions": {
+						"sheet": {
+							"sha256": "9246d4d5c0ca4e161ea7d524963f23136e6b5a11839d3544d3302cb1308367b8",
+							"bytes": 625434,
+							"width": 2048,
+							"height": 1536,
+							"source_file": "content/characters/expressions/elf_companion.webp"
+						}
+					},
+					"voices": {
+						"sample": {
+							"sha256": "fbe12c4eb98a905bae7646dcd06a79eb7613a23ccf197a15091a6ac41c3b2ec2",
+							"bytes": 59195,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/voice_elf_companion_sample_ja.ogg"
+						},
+						"sample_2": {
+							"sha256": "c1d85395c640603cca91ac57eafdc6ee20d55befeb80ccf6e265d57d09e84068",
+							"bytes": 74793,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/sample.ogg"
+						},
+						"attack": {
+							"sha256": "d41fc854c8e9f43a9b4478f2297ec8494f7a3e81e604bead90156ccb06d5829f",
+							"bytes": 12815,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "1ab95a733cf6c1e8e7a384d22afe188da25cba2a0acef55dd3177dbade601d39",
+							"bytes": 7029,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/hurt.ogg"
+						},
+						"death": {
+							"sha256": "b0ceac6413fc4d7b228dfb0c34fb5040360e1d2dc49965c7f9b1e52f0ec17242",
+							"bytes": 17217,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/death.ogg"
+						},
+						"victory": {
+							"sha256": "a40d5ec23e48b421eb2ef0cb9e79e8ecd75fb3a1741b3f5d6113761314b5e21c",
+							"bytes": 18930,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/victory.ogg"
+						},
+						"confused": {
+							"sha256": "3ba2987ccc5ac1806a439688415492c24294462e15eba91e390d6487e5e85a4d",
+							"bytes": 10802,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/confused.ogg"
+						},
+						"laugh": {
+							"sha256": "49b98c3e55e5cbe266fc120a6524e16f860d6d64256ac145126b42d8f277220a",
+							"bytes": 10212,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/laugh.ogg"
+						},
+						"shy": {
+							"sha256": "58ee1243278fca4a4de0085e596189f42cb87aa92b6bf76ca8ec6de59243eba1",
+							"bytes": 13230,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/shy.ogg"
+						},
+						"cry": {
+							"sha256": "6ea34f4dbf5d8bc61e071ac56aa207b31f4e50920de194f944fd8a1a32675c6c",
+							"bytes": 15400,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/cry.ogg"
+						},
+						"panic": {
+							"sha256": "de326fe3de7de5e7c854f70dd1d569bd6dc24f159169a3ab227a60c9ac72bcce",
+							"bytes": 8374,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/panic.ogg"
+						},
+						"critical": {
+							"sha256": "5135a8ad0569531e85ea67ac649cb42ea61e31909789eafc32831a8f303783ad",
+							"bytes": 9104,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/critical.ogg"
+						},
+						"dodge": {
+							"sha256": "1bf7d74ffaf5a0863e47ddbf68a233a83433d4197017def728c897c200b2af8e",
+							"bytes": 10489,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/dodge.ogg"
+						},
+						"question": {
+							"sha256": "c7a95d6c5d47f6a3931f43306264e08521b53712ed2d9fd7a8b3470966e12710",
+							"bytes": 10470,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/question.ogg"
+						},
+						"surprise": {
+							"sha256": "a726848469b900fcb63b1ef5d53959c189b8ea97298c3bf0705a95c018990813",
+							"bytes": 8714,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/surprise.ogg"
+						},
+						"sorry": {
+							"sha256": "b55059c817b6fa8bcc10e2adf9c0f5f5503c620bc20c17a62de0ac6fd3ebd9c2",
+							"bytes": 10304,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/sorry.ogg"
+						},
+						"thinking": {
+							"sha256": "abc1f4fee61253ee5c82e317c22254fe22a67c4e4741eb7feb260a6522a5aec3",
+							"bytes": 8022,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/thinking.ogg"
+						},
+						"understand": {
+							"sha256": "f0c6e82eccbd6aaa75e7b551ec3926914c0eb34f1fae51fd91f87f7c704f6415",
+							"bytes": 10489,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/understand.ogg"
+						},
+						"select": {
+							"sha256": "6d45ef7b8311ce9dbfb609f2b0f3c7c07fa460473571b3bef2fdabac2182e9bf",
+							"bytes": 12197,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/select.ogg"
+						},
+						"select_2": {
+							"sha256": "a4f9828cc266d2912d8a62ce4b475aadeddd3adf5f4e7d97414c88e8e5cba351",
+							"bytes": 13328,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/select_2.ogg"
+						},
+						"level_up": {
+							"sha256": "7688bc3d148d7a7975ee4d54a68f60c78edd30391fb22b2b5f0c48f8cd4587ee",
+							"bytes": 20820,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/level_up.ogg"
+						},
+						"level_up_2": {
+							"sha256": "dd195dbf293e3ad8fcef1d2f478d1761e4b0765e30ff2b87bc643f720d9e0190",
+							"bytes": 20839,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_elf_companion/level_up_2.ogg"
+						}
+					}
+				},
+				"normal_map": {
+					"sha256": "b32105cdaba6d3bc080d40cf38766c7f7e5f388a67fd3b019a869c5c2284d210",
+					"bytes": 63768,
+					"width": 384,
+					"height": 1600,
+					"mime": "image/webp",
+					"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
+					"source_file": "content/characters/char_elf_companion/normal.webp"
+				}
+			},
+			"char_hierarch": {
+				"id": "char_hierarch",
+				"kind": "character",
+				"name": "hierarch",
+				"image": "res://assets/characters/story_cast/hierarch.png",
+				"sha256": "957fc1a5a549722466f427a76e9d951cf141bf73e9836104954aac1972a32199",
+				"bytes": 202270,
+				"width": 384,
+				"height": 1600,
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 8
+						},
+						"run": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"attack": {
+							"frames": [
+								132,
+								133,
+								134,
+								135,
+								136,
+								137,
+								138,
+								139,
+								140,
+								141,
+								142,
+								143,
+								144,
+								145,
+								146,
+								147
+							],
+							"fps": 24
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"tags": [
+					"story_cast"
+				],
+				"profile": {
+					"avatar": {
+						"sha256": "0579b3559e3ce253e4fab92b3d05b66960466acce750ebbd023bb65fec0a0d38",
+						"bytes": 765074,
+						"width": 1145,
+						"height": 1297,
+						"source_file": "content/characters/busts/hierarch.webp"
+					},
+					"turnaround": {
+						"sha256": "e68035dfd728a5862da0066aa201b8b5d9b224c09751d24c28433e52fd32d6be",
+						"bytes": 537342,
+						"width": 3136,
+						"height": 1344,
+						"source_file": "content/characters/turnarounds/hierarch.webp"
+					},
+					"expressions": {
+						"sheet": {
+							"sha256": "ca2e92510f1a82f26aeab97098efa427fc27d9ede510f71600b15ec9eb9d13e3",
+							"bytes": 653454,
+							"width": 2048,
+							"height": 1536,
+							"source_file": "content/characters/expressions/hierarch.webp"
+						}
+					},
+					"voices": {
+						"sample": {
+							"sha256": "339af8725e93b7a4aad727c262a5e44dbd17594c9c48f5887c3f848ea9992711",
+							"bytes": 51495,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/voice_hierarch_sample_ja.ogg"
+						},
+						"sample_2": {
+							"sha256": "f59c1c01ddc77ea03f3d64a43176113e43e9c0d32ccdd313c3eb4f6da7b96445",
+							"bytes": 75124,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/sample.ogg"
+						},
+						"attack": {
+							"sha256": "8d589783ee26b5cdd564e6375bda1287d30c0453c6b78785babe38b32e9ae1a1",
+							"bytes": 11130,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "adc3be739469e4b5ec91f2be2cf5491ff9e191396e84db71f582d82f5e45c8dd",
+							"bytes": 12513,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/hurt.ogg"
+						},
+						"death": {
+							"sha256": "14cf0c652cfe0dc1cd8122f502e835f8d768ab44a3fbbf55ae93e7563bd2c77b",
+							"bytes": 30003,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/death.ogg"
+						},
+						"victory": {
+							"sha256": "01d0bd35fd73ff97a8d94e367d31c50478fa7eb6ff9158313268e2c476387c4c",
+							"bytes": 20142,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/victory.ogg"
+						},
+						"confused": {
+							"sha256": "c7e7872f3600c14c64dd44c39db2ee4996da0eb4454a7e77686b8de51e54d50c",
+							"bytes": 17889,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/confused.ogg"
+						},
+						"laugh": {
+							"sha256": "dfee210c2bb0c2ad4e2297fa873481a954e9a7ff2c028f1e9677b4a96f6caffd",
+							"bytes": 13947,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/laugh.ogg"
+						},
+						"shy": {
+							"sha256": "9bb5c3e1e386d1c970e2d128a7eefb2e39bd3a88fb2535bb6739d972e10be228",
+							"bytes": 18532,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/shy.ogg"
+						},
+						"cry": {
+							"sha256": "7b89324354ace7fa39f39216b23fcabf3083c792a579cec6c03a6c33ae58faa1",
+							"bytes": 27184,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/cry.ogg"
+						},
+						"panic": {
+							"sha256": "823de7e575ae5004a2d6c63c59f2f308a67b3ce42e135a5cc17670c90fe43f2d",
+							"bytes": 16050,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/panic.ogg"
+						},
+						"critical": {
+							"sha256": "bc30f278ccb6476489eb1027a749ec615a106435b2fc17c68ba4576fcbce2742",
+							"bytes": 13186,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/critical.ogg"
+						},
+						"dodge": {
+							"sha256": "d7c44dd1ef8b30cf50e69ac2e8077cd2708fb7cc4b2c3ff0e66882098500e45e",
+							"bytes": 12105,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/dodge.ogg"
+						},
+						"question": {
+							"sha256": "c8a8fa1a2448b372ed929731ab3ec9d84cd031d2a850633c499cfee2dc78a276",
+							"bytes": 12241,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/question.ogg"
+						},
+						"surprise": {
+							"sha256": "128c023b3372140bd1ae13200fc2f174046b6dccb9f3785875a329b1329b5f41",
+							"bytes": 11924,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/surprise.ogg"
+						},
+						"sorry": {
+							"sha256": "ace6a98344fa9dbdc1b0f41284140c5ffabce2bccde7ee1193845a392db78cb5",
+							"bytes": 11258,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/sorry.ogg"
+						},
+						"thinking": {
+							"sha256": "11db989370504c61c00b08799d747b27fc8e9863a6640800c9cd39628076cb0b",
+							"bytes": 10677,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/thinking.ogg"
+						},
+						"understand": {
+							"sha256": "7796a9a766402c73c9b7fb714013b485216fe61da0330d764568860a6b6e9810",
+							"bytes": 11982,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/understand.ogg"
+						},
+						"select": {
+							"sha256": "85fff871c993274f65045bc137492c46a366221857f6703ef197cd7f545650c0",
+							"bytes": 13710,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/select.ogg"
+						},
+						"select_2": {
+							"sha256": "899b7205fbb68628c7dfbfddd28a1d8c82b31a9d85392a361890d2c20e63ca18",
+							"bytes": 19402,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/select_2.ogg"
+						},
+						"level_up": {
+							"sha256": "dfac775f5ae546380a09140ecb02f0c8cb8e241b5f3b276201c44db739aac6b8",
+							"bytes": 23167,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/level_up.ogg"
+						},
+						"level_up_2": {
+							"sha256": "9aea98743ae5abfaf35ece960a94b751d53546c8f04d631f0d14ca02f5fe6352",
+							"bytes": 16557,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_hierarch/level_up_2.ogg"
+						}
+					}
+				},
+				"normal_map": {
+					"sha256": "40c0b95dd45c35e873eb02db3897321623decaf55b3aa81fba20eb67a5dce7f5",
+					"bytes": 59508,
+					"width": 384,
+					"height": 1600,
+					"mime": "image/webp",
+					"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
+					"source_file": "content/characters/char_hierarch/normal.webp"
+				}
+			},
+			"char_priest": {
+				"id": "char_priest",
+				"kind": "character",
+				"name": "priest",
+				"image": "res://assets/characters/story_cast/priest.png",
+				"sha256": "974be60465dcfaded84fc3596bb80fee3c740a9aa307c565ba70422ab8489c78",
+				"bytes": 206474,
+				"width": 384,
+				"height": 1600,
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 8
+						},
+						"run": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"attack": {
+							"frames": [
+								132,
+								133,
+								134,
+								135,
+								136,
+								137,
+								138,
+								139,
+								140,
+								141,
+								142,
+								143,
+								144,
+								145,
+								146,
+								147
+							],
+							"fps": 24
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"tags": [
+					"story_cast"
+				],
+				"profile": {
+					"avatar": {
+						"sha256": "1ff44883924a4fef02a5cb51c00766cf546b3ad7cb46f61937f6e9854ed7fab2",
+						"bytes": 863446,
+						"width": 1033,
+						"height": 1326,
+						"source_file": "content/characters/busts/priest.webp"
+					},
+					"turnaround": {
+						"sha256": "342f1738f4376dac2c9a5fe621db5be176d98fe9e7b8569d671b9ee5c0065eb4",
+						"bytes": 508894,
+						"width": 3136,
+						"height": 1344,
+						"source_file": "content/characters/turnarounds/priest.webp"
+					},
+					"expressions": {
+						"sheet": {
+							"sha256": "2aa062c109ce0106f6198383ddb53188d4b81fd44f938864f2248da58d8ad1e6",
+							"bytes": 598300,
+							"width": 2048,
+							"height": 1536,
+							"source_file": "content/characters/expressions/priest.webp"
+						}
+					},
+					"voices": {
+						"sample": {
+							"sha256": "762a03f8290fba1263607a86ae0b74d9b130c1bf35fc4f14f943f460f7a72e5a",
+							"bytes": 51387,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/voice_priest_sample_ja.ogg"
+						},
+						"sample_2": {
+							"sha256": "8acedf5dab29d6a00eba29a5ed2539e938a06072d2fe98c249c5f2f99afd25d0",
+							"bytes": 48763,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/sample.ogg"
+						},
+						"attack": {
+							"sha256": "e57cedb0caff9be13be8c09434f04ef5ef97a3813cb34cc50251cefad85bcffa",
+							"bytes": 13659,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "bc0027ddc4ead880deeec70424b3c56c53b1bbfa8910a97b0c0bcfde97c482a6",
+							"bytes": 6927,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/hurt.ogg"
+						},
+						"death": {
+							"sha256": "03b44679c3c564cd5e90ee7cbaa517dffc3d85c20d783cdb216952811d588d2f",
+							"bytes": 15768,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/death.ogg"
+						},
+						"victory": {
+							"sha256": "260d4d43772bd31e25cd9a6a007643c1ec82bf277398c730af4284a6fc3643b4",
+							"bytes": 17748,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/victory.ogg"
+						},
+						"confused": {
+							"sha256": "203576ce7fca6074647a87888ccbe0a107339048303982dcb80fe607894e92cb",
+							"bytes": 15641,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/confused.ogg"
+						},
+						"laugh": {
+							"sha256": "debede188094dbdb83f86cc748eaf2efba59e798120dcfe860f05f6eb4150b9c",
+							"bytes": 14142,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/laugh.ogg"
+						},
+						"shy": {
+							"sha256": "771eedc8d7370fa09b28627e9dd970539772e0740dc8d61a7853621c0825bdf7",
+							"bytes": 12632,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/shy.ogg"
+						},
+						"cry": {
+							"sha256": "b6526002c43ee14d131122f9e2b1385d896a0c4e3daa961b094c3cc9e32106b9",
+							"bytes": 16875,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/cry.ogg"
+						},
+						"panic": {
+							"sha256": "acd7b6f37a38c1326aa1a8ebe54c600d1cc5e3666db578f59add2e678ac2162e",
+							"bytes": 11446,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/panic.ogg"
+						},
+						"critical": {
+							"sha256": "dc42ba2fc67ee52db158cb56d0118eef4c207b8b3cbd1a63b93302ce1f0bb52d",
+							"bytes": 14545,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/critical.ogg"
+						},
+						"dodge": {
+							"sha256": "65415243f0d7b11421f3f51af736cb64db816ca9fe263ff80e6dc8bf3e3cc29a",
+							"bytes": 10915,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/dodge.ogg"
+						},
+						"question": {
+							"sha256": "95b7e45968bd0f5f58befe7a7edbcefae9873c07c499f2bbdec9a8452f59d2c1",
+							"bytes": 9996,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/question.ogg"
+						},
+						"surprise": {
+							"sha256": "74520099cdfc86d1d640fd59b26013ba7a7c51a19a08082aa9925ebf04093e2b",
+							"bytes": 12953,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/surprise.ogg"
+						},
+						"sorry": {
+							"sha256": "0120a2174e9ca720436e43b6d8c92e3900fc4106d9ca83ce63e028d1d05a1457",
+							"bytes": 10308,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/sorry.ogg"
+						},
+						"thinking": {
+							"sha256": "2cac3084c80743fcc04988a9319b76fd73727edaa5beb3197d36363195535ab3",
+							"bytes": 9775,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/thinking.ogg"
+						},
+						"understand": {
+							"sha256": "538b792803fddb2a4cdf4ef806a7be7ae3f968235a429e2748c3c849f6b78228",
+							"bytes": 9575,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/understand.ogg"
+						},
+						"select": {
+							"sha256": "15fa22f047b368d7c32adf888f6410273ff160de6e9c0cc2f172d4a990d5ceab",
+							"bytes": 12542,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/select.ogg"
+						},
+						"select_2": {
+							"sha256": "69dfe42d86a89d99fa568b86f31e6e9da8958c049327037ba8f8094f2766176b",
+							"bytes": 13782,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/select_2.ogg"
+						},
+						"level_up": {
+							"sha256": "a318c2f21c959d24fe607203958d6463fd2f2111e736f86d127c503498bd739a",
+							"bytes": 19576,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/level_up.ogg"
+						},
+						"level_up_2": {
+							"sha256": "5999e9bdf2ed96e52a7e4ff21bdf77110de1bc368cdebe28db450bc50e46a9ba",
+							"bytes": 15844,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/char_priest/level_up_2.ogg"
+						}
+					}
+				},
+				"normal_map": {
+					"sha256": "5e9661e69ed1f3a2ebe10a907c44d3a7723160db2bf2daabe763d37063b4049a",
+					"bytes": 59640,
+					"width": 384,
+					"height": 1600,
+					"mime": "image/webp",
+					"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
+					"source_file": "content/characters/char_priest/normal.webp"
+				}
+			},
+			"fr_ashfolk_camp_petri_statue": {
+				"id": "fr_ashfolk_camp_petri_statue",
+				"name": "石化人像",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/fr_ashfolk_camp_petri_statue_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 419205,
+				"sha256": "b5887df7086491fb5e948a621bd07decd5d0f02361a6fd5e339494429698bd84",
+				"saved": true,
+				"tags": [
+					"free_roam"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 203,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8516
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_altar": {
+				"id": "in_elsath_sanctum_altar",
+				"name": "白石祭坛",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_altar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 668768,
+				"sha256": "f954e8545dbf35544be731a1e1cf0be057939e4a6d0b9b016fa7d599fa5d5ecc",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6973
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_candelabrum": {
+				"id": "in_elsath_sanctum_candelabrum",
+				"name": "金色烛台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_candelabrum_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 234796,
+				"sha256": "6ae3990cd1a87fb2d9aa34be6b55dabba48b3cada687b35481e70ba2b7aa3f0b",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 123,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8984
+					},
+					"pivot_space": "frame",
+					"scale": 0.4896440823327616
+				}
+			},
+			"in_elsath_sanctum_column": {
+				"id": "in_elsath_sanctum_column",
+				"name": "白石圆柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_column_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 287154,
+				"sha256": "27e2f19876122400849b0696bf7d3ce21082784218ec361f765f1607c8d4db04",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 158.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8496
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_goldcarpet": {
+				"id": "in_elsath_sanctum_goldcarpet",
+				"name": "淡金织毯",
+				"kind": "terrain",
+				"image": "tiles/in_elsath_sanctum_goldcarpet.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10636,
+				"sha256": "6fcf0a8b0194705de618dea0f3fdbded69cf5db3cd423310026643ede79062b9",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_holy_gate": {
+				"id": "in_elsath_sanctum_holy_gate",
+				"name": "圣门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_elsath_sanctum_holy_gate_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 658611,
+				"sha256": "5472f9265034bdcd8ec6453a70a4900c5e74f5ae5a0451794e8cd7277e96950c",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 308,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7949
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_elsath_sanctum_imarble": {
+				"id": "in_elsath_sanctum_imarble",
+				"name": "殿内白石",
+				"kind": "terrain",
+				"image": "tiles/in_elsath_sanctum_imarble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8964,
+				"sha256": "ccbd1ed21844ab904cb31168bfc30a0357b0ce4fd77bd82611266828c4185441",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"npc_elder": {
+				"id": "npc_elder",
+				"name": "老村长",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_elder_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "1b8a1098a6450173117475d6bdf40add75f1cbdcec080267f44043cc3eb27c7e",
+				"bytes": 13246,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "e66c8643b26c47c9616548089bcebcd5b521de586641f1d2cb3bf1d29a2e95fa",
+							"bytes": 77276,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_elder/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "闻见松脂香了吧？顺着风走就到溪边了。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这棵松还是我小时候亲手栽的。"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.elder",
+							"name": "放河灯的老人·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "一盏，两盏……"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.elder.talk",
+							"name": "放河灯的老人·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "那天以后，我每晚往溪里放一盏灯。一盏一个名字。"
+								},
+								{
+									"senderId": "",
+									"text": "灯漂到哪儿去？顺着溪进银泪河，再到海里。人走的路，大概也是这样。"
+								},
+								{
+									"senderId": "",
+									"text": "你也放一盏吧。不用写名字，心里记着就行。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.elder",
+							"name": "岩族长老·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "熔岩又涨了一指，山在说话。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.elder.talk",
+							"name": "岩族长老·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "地上的人总以为我们躲在山里。不，我们是守在山里，守着源脉离地面最近的地方。"
+								},
+								{
+									"senderId": "",
+									"text": "第一纪元的编织者用意志改写山河，最后亲手把世界撕开。我们的祖先见过那道裂口。"
+								},
+								{
+									"senderId": "",
+									"text": "灰潮石化不了岩族的骨头，却把我们的子孙困在这里。抗性有时也是牢笼。"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.greymother",
+							"name": "灰母·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "风往北吹了。灰也会往北走。"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.greymother.talk",
+							"name": "灰母·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "诸国说我们是瘟疫。可灰潮从哪里来，烬民比谁都清楚。那天的白光，我亲眼看见了。"
+								},
+								{
+									"senderId": "",
+									"text": "我们不求原谅，只求有块地能种。灰地上能长东西，就说明世界还没死透。"
+								},
+								{
+									"senderId": "",
+									"text": "走得远的人，回来时记得带点种子。"
+								}
+							]
+						},
+						{
+							"id": "fr_imperial_border_town.mother",
+							"name": "旧友的母亲·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_imperial_border_town"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这件冬衣，等开春给他捎去。"
+								}
+							]
+						},
+						{
+							"id": "fr_imperial_border_town.mother.talk",
+							"name": "旧友的母亲·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_imperial_border_town"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我儿子在骑兵团，是个好孩子。小时候去南边游学，交过几个朋友，他总提起他们。"
+								},
+								{
+									"senderId": "",
+									"text": "要是你们在路上遇见他，告诉他娘身子还好，让他别惦记。"
+								},
+								{
+									"senderId": "",
+									"text": "他们说南边的人都是野蛮人。可我儿子写信说，他在那边吃过最好吃的面饼。"
+								}
+							]
+						}
+					]
+				},
+				"description": "白发白须的老村长，深灰色长袍。"
+			},
+			"npc_nun": {
+				"id": "npc_nun",
+				"name": "修女",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_nun_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "9e217a7e4914a861d82f567303d1aed1e4301bff04e7a56c83243c24e6880d62",
+				"bytes": 12994,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "2f1e7ca19842cc277a92a0f394e2736a9d7c094fd0a2ca21b0200bfb621b9546",
+							"bytes": 62807,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_nun/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+							"bytes": 7442,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/hurt.ogg"
+						},
+						"death": {
+							"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+							"bytes": 15177,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_female/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "愿远行的人，夜里都能望见灯火。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "还有一截白线，够补一只袖口了。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.nun",
+							"name": "施粥修女·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "排好队，每人一碗，都有。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.nun.talk",
+							"name": "施粥修女·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "愿新世之光照着您。来，先喝碗粥，信不信神都一样会饿。"
+								},
+								{
+									"senderId": "",
+									"text": "教典说人人平等，所以我给每个人盛一样多。圣裁骑士来了也一样。"
+								},
+								{
+									"senderId": "",
+									"text": "听说烬海的灰潮是精灵招来的……您从外面来，那是真的吗？"
+								}
+							]
+						}
+					]
+				},
+				"description": "黑白修女服，黑色白边头巾罩黑色长袍。"
+			},
+			"npc_refugee": {
+				"id": "npc_refugee",
+				"name": "战乱难民",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_refugee_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "f239f4a9e753a0fec14ee4732865b0743c24149a9010c151737c0dd4d8325863",
+				"bytes": 14948,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "280f474ff788c78da1204a97dd43c8266df1ea86882f27953818c57dfe0af2f7",
+							"bytes": 62184,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_refugee/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这几天总算能睡个整觉了。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "包袱里还剩一把菜籽，开春就能种。"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.aunt",
+							"name": "难民大娘·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "今晚还是睡马厩……"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.aunt.talk",
+							"name": "难民大娘·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我们从河东过来，村子烧了。门不开，就在门外等，等到开为止。"
+								},
+								{
+									"senderId": "",
+									"text": "孩子他爹说先去探路，三天没回来。你们路上要是见到一个瘸腿的男人，就说家里人都在。"
+								},
+								{
+									"senderId": "",
+									"text": "谢谢你们的面饼。我留半块，等他回来。"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.mother",
+							"name": "抱孩子的妇人·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "嘘……别哭，别哭。"
+								}
+							]
+						},
+						{
+							"id": "fr_greystone_pass_inn.mother.talk",
+							"name": "抱孩子的妇人·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_greystone_pass_inn"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "嘘……他刚睡着。哭了一夜，嗓子都哑了。"
+								},
+								{
+									"senderId": "",
+									"text": "听说碎月湾那边收人做工。只要能进城，什么活我都干。"
+								},
+								{
+									"senderId": "",
+									"text": "墙里面的人，也会怕吗？我总觉得他们比我们还怕。"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.farmchild",
+							"name": "种田的孩子·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "走开！这一垄不准啄！"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.farmchild.talk",
+							"name": "种田的孩子·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "看！这一垄冒芽了！灰母说，这是烬海二十年来第一棵麦子。"
+								},
+								{
+									"senderId": "",
+									"text": "我每天浇三次水。水闸是哥哥们修的，我负责不让鸟吃。"
+								},
+								{
+									"senderId": "",
+									"text": "等收了麦子，第一碗饭给你们。说好了！"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.fireboy",
+							"name": "守火塘的少年·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "火不能灭。灭了，夜里会冻死人。"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.fireboy.talk",
+							"name": "守火塘的少年·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "火塘是全营的命。我守了三年夜，一次都没让它灭过。"
+								},
+								{
+									"senderId": "",
+									"text": "外面的人说我们是石头人。你摸摸我的手，还是热的。"
+								},
+								{
+									"senderId": "",
+									"text": "你们路过别的游群，就告诉他们，这里有火，也有田。"
+								}
+							]
+						},
+						{
+							"id": "fr_elf_hidden_village.scarred",
+							"name": "失去额晶的精灵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elf_hidden_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "今夜的月亮……很亮。"
+								}
+							]
+						},
+						{
+							"id": "fr_elf_hidden_village.scarred.talk",
+							"name": "失去额晶的精灵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elf_hidden_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我的额头？……他们在净世祭上取走了它。我还活着，只是比别人活得短一点。"
+								},
+								{
+									"senderId": "",
+									"text": "我不恨所有人类。我只是记得，那天台下有很多人在欢呼。"
+								},
+								{
+									"senderId": "",
+									"text": "月见花一年只开一夜。今年那一夜，我想看完。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.pilgrims",
+							"name": "朝圣者老夫妇·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "再近一点……再离高台近一点。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.pilgrims.talk",
+							"name": "朝圣者老夫妇·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我们从灰潮边上走来，走了四十天，就为了在净世祭上离圣座近一点。"
+								},
+								{
+									"senderId": "",
+									"text": "老头子的腿已经开始发白了。神父说，只要信得够诚，灰潮就碰不到我们。"
+								},
+								{
+									"senderId": "",
+									"text": "你们也是来朝圣的吗？那就一起祈祷吧。多一个人，神就多听见一点。"
+								}
+							]
+						},
+						{
+							"id": "fr_shattered_moon_camp.wounded",
+							"name": "伤兵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_shattered_moon_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "……火真暖和。"
+								}
+							]
+						},
+						{
+							"id": "fr_shattered_moon_camp.wounded.talk",
+							"name": "伤兵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_shattered_moon_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "腿还在，就是不听使唤。军医说，过几天就能站起来。"
+								},
+								{
+									"senderId": "",
+									"text": "我老家在银泪河边。打完仗，我想回去打鱼。你说，还来得及吗？"
+								},
+								{
+									"senderId": "",
+									"text": "队长，谢谢你把我背回来。"
+								}
+							]
+						}
+					]
+				},
+				"description": "棕发少年难民，灰褐粗布旧衣颈系灰巾。"
+			},
+			"npc_scholar": {
+				"id": "npc_scholar",
+				"name": "学院学者",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_scholar_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "69f7eaaf2f3c5984a1bda6f31eadaf969e4334749ecb73e5a1ec28e6a6ade586",
+				"bytes": 14644,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "4ee14e5058590f021747f7af95723f08cdd4d3f3267ee2417e671e58ff430efa",
+							"bytes": 47668,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_scholar/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这卷旧地图上，松溪还叫鹿饮川呢。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我的笔呢？哦，耳朵上。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.muralist",
+							"name": "壁画守者·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这一道刻痕……又浅了一点。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.muralist.talk",
+							"name": "壁画守者·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我看不见，但每一道刻痕我都摸过。这面墙讲的是第一纪元的大碎裂。"
+								},
+								{
+									"senderId": "",
+									"text": "最后一幅壁画是空的。祖先说，留给下一个改写世界的人。"
+								},
+								{
+									"senderId": "",
+									"text": "你们也想在上面刻点什么吗？想好了再说。石头不会替你们撒谎。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.scribe",
+							"name": "抄经学徒·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "第七卷，第三章，第……又抄错了。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.scribe.talk",
+							"name": "抄经学徒·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "《新世典》第七卷我已经抄了十二遍，每一遍都觉得它在讲不同的事。"
+								},
+								{
+									"senderId": "",
+									"text": "上个月有一页被撕掉重写了。师父说那是「更正」，我没敢问更正了什么。"
+								},
+								{
+									"senderId": "",
+									"text": "你识字吗？那你一定知道，同一句话，换个人抄，意思就不一样了。"
+								}
+							]
+						}
+					]
+				},
+				"description": "绿袍白须的学者，戴绿色圆帽与圆框眼镜，袍缘金饰。"
+			},
+			"npc_villager": {
+				"id": "npc_villager",
+				"name": "村民",
+				"kind": "character",
+				"tags": [
+					"NPC",
+					"非战斗"
+				],
+				"image": "npc_villager_384x576.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"run_down": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								12,
+								13,
+								14,
+								15,
+								16,
+								17
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"walk_left": {
+							"frames": [
+								24,
+								25,
+								26,
+								27,
+								28,
+								29
+							],
+							"fps": 7
+						},
+						"walk_up": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 7
+						},
+						"run": {
+							"frames": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5
+							],
+							"fps": 10
+						},
+						"walk": {
+							"frames": [
+								18,
+								19,
+								20,
+								21,
+								22,
+								23
+							],
+							"fps": 7
+						},
+						"idle_down": {
+							"frames": [
+								36,
+								37,
+								38,
+								39,
+								40,
+								41
+							],
+							"fps": 2.8
+						},
+						"idle_left": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 2.8
+						},
+						"idle_up": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 2.8
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "3ce665f4b70aedb6b90958eecaaa89328989a769e220c9683e210c0e2c2d6c87",
+				"bytes": 15728,
+				"width": 384,
+				"height": 576,
+				"profile": {
+					"voices": {
+						"sample": {
+							"sha256": "4ca40a6cfc9b6b769fbed6b877137e5202bbbfc0225fb2df4d36da45206cc3fb",
+							"bytes": 46417,
+							"mime": "audio/ogg",
+							"source_file": "content/characters/npc_villager/voices/sample.ogg"
+						},
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					},
+					"dialogues": [
+						{
+							"id": "pinebrook_daily",
+							"name": "营中日常",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "今年麦穗沉，压得秆子都弯了。"
+								}
+							]
+						},
+						{
+							"id": "pinebrook_chat",
+							"name": "随口闲谈",
+							"conditions": [],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "谁瞧见我家那只花母鸡了？"
+								}
+							]
+						},
+						{
+							"id": "fr_moonbay_freeport.widow",
+							"name": "卖鱼寡妇·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_moonbay_freeport"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "鲭鱼，今早的鲭鱼——"
+								}
+							]
+						},
+						{
+							"id": "fr_moonbay_freeport.widow.talk",
+							"name": "卖鱼寡妇·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_moonbay_freeport"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "鱼价又涨了。河那边打仗，鱼倒是越来越肥，真不知道它们吃的是什么。"
+								},
+								{
+									"senderId": "",
+									"text": "我男人在河谷要塞那年没回来。他的网我还留着，补补还能用。"
+								},
+								{
+									"senderId": "",
+									"text": "要买就挑最上面那条。我不骗打过仗的人。"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.headwoman",
+							"name": "村长寡妇·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "东头那家的瓦，明天就能上齐。"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.headwoman.talk",
+							"name": "村长寡妇·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "两户房顶补上了，还差三户。冬天之前，得让每家都有个屋檐。"
+								},
+								{
+									"senderId": "",
+									"text": "你们在这儿打的那一仗，我都记着。倒在村口的人里也有帝国的孩子，我们一起埋在后山了。"
+								},
+								{
+									"senderId": "",
+									"text": "村里人想给你们立块碑。我说不用，你们活着回来比什么都强。"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.miller",
+							"name": "磨坊主·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "吱——呀——总算又转起来了。"
+								}
+							]
+						},
+						{
+							"id": "fr_pinewind_village.miller.talk",
+							"name": "磨坊主·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_pinewind_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "水车转起来了！第一袋面给你们留着。"
+								},
+								{
+									"senderId": "",
+									"text": "磨盘裂了道缝，是那天被投石砸的。能转，就是声音难听。"
+								},
+								{
+									"senderId": "",
+									"text": "粮食比去年少了一半。可人也少了，算下来……唉，不说了。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.widow",
+							"name": "叛首遗孀·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "……又梦见太阳了。"
+								}
+							]
+						},
+						{
+							"id": "fr_stoneborn_deep_city.widow.talk",
+							"name": "叛首遗孀·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_stoneborn_deep_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "他带人反叛，是因为不想再守这座地底城。他想让孩子们看看太阳。"
+								},
+								{
+									"senderId": "",
+									"text": "长老说他是叛徒。可我知道，他只是比我们更早累了。"
+								},
+								{
+									"senderId": "",
+									"text": "你们见过太阳。……它是什么颜色的？"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.poet",
+							"name": "半石化的诗人·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "白光落下的那夜……"
+								}
+							]
+						},
+						{
+							"id": "fr_ashfolk_camp.poet.talk",
+							"name": "半石化的诗人·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_ashfolk_camp"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "我的腿已经是石头了。不疼，就是只能坐着看日落。"
+								},
+								{
+									"senderId": "",
+									"text": "「白光落下的那夜，祈祷的人和逃跑的人，变成了同一种颜色。」这是我写的第一句。"
+								},
+								{
+									"senderId": "",
+									"text": "你还会来吗？来的话，我念下一句给你听。"
+								}
+							]
+						},
+						{
+							"id": "fr_elf_hidden_village.weaver",
+							"name": "织布的精灵·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elf_hidden_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "经线、纬线……再过一个月就织完了。"
+								}
+							]
+						},
+						{
+							"id": "fr_elf_hidden_village.weaver.talk",
+							"name": "织布的精灵·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elf_hidden_village"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这块布要织三个月。织完了，给要出远门的人做斗篷。"
+								},
+								{
+									"senderId": "",
+									"text": "斗篷里缝一片银叶，林子会认得回家的人。"
+								},
+								{
+									"senderId": "",
+									"text": "我织得很慢。慢一点好，手上有活，就不会一直想。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.washer",
+							"name": "下城洗衣妇·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "这水……怎么又是红的。"
+								}
+							]
+						},
+						{
+							"id": "fr_elsath_lower_city.washer.talk",
+							"name": "下城洗衣妇·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_elsath_lower_city"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "高台上那块红的洗不掉。我们每年都去洗，每年都洗不掉。"
+								},
+								{
+									"senderId": "",
+									"text": "我不看净世祭。我在河边洗衣服，听着欢呼声，手一直在抖。"
+								},
+								{
+									"senderId": "",
+									"text": "你的斗篷沾了外面的灰。给我，我帮你洗。在这里，太显眼反而危险。"
+								}
+							]
+						},
+						{
+							"id": "fr_imperial_border_town.wife",
+							"name": "等丈夫的妻子·漫步",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_imperial_border_town"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "军驿的马……今天也没停。"
+								}
+							]
+						},
+						{
+							"id": "fr_imperial_border_town.wife.talk",
+							"name": "等丈夫的妻子·交谈",
+							"conditions": [
+								{
+									"type": "map",
+									"value": "fr_imperial_border_town"
+								}
+							],
+							"messages": [
+								{
+									"senderId": "",
+									"text": "他在南征的军团里，三个月没来信了。每回军驿的马经过，我都出来看。"
+								},
+								{
+									"senderId": "",
+									"text": "门口挂黑布的人家越来越多。我每天把门擦干净，不让它看起来像要挂黑布的样子。"
+								},
+								{
+									"senderId": "",
+									"text": "你们是从南边来的？……那边的人，恨我们吗？"
+								}
+							]
+						}
+					]
+				},
+				"description": "白色头巾的村民，米白衣裙外系深灰围裙。"
+			},
+			"unit_theocracy_cleric": {
+				"id": "unit_theocracy_cleric",
+				"name": "圣裁司祭",
+				"kind": "character",
+				"tags": [
+					"战斗单位",
+					"小兵"
+				],
+				"image": "unit_theocracy_cleric_frames64_384x832.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"run": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10
+						},
+						"attack": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 9
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"run_down": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								54,
+								55,
+								56,
+								57,
+								58,
+								59
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_left": {
+							"frames": [
+								66,
+								67,
+								68,
+								69,
+								70,
+								71
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_up": {
+							"frames": [
+								72,
+								73,
+								74,
+								75,
+								76,
+								77
+							],
+							"fps": 7.142857142857143
+						},
+						"idle_down": {
+							"frames": [
+								78,
+								79,
+								80,
+								81,
+								82,
+								83
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_left": {
+							"frames": [
+								84,
+								85,
+								86,
+								87,
+								88,
+								89
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_up": {
+							"frames": [
+								90,
+								91,
+								92,
+								93,
+								94,
+								95
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_se": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_ne": {
+							"frames": [
+								96,
+								97,
+								98,
+								99,
+								100,
+								101
+							],
+							"fps": 4.545454545454546
+						},
+						"walk_se": {
+							"frames": [
+								102,
+								103,
+								104,
+								105,
+								106,
+								107,
+								108,
+								109
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_ne": {
+							"frames": [
+								110,
+								111,
+								112,
+								113,
+								114,
+								115,
+								116,
+								117
+							],
+							"fps": 7.142857142857143
+						},
+						"run_se": {
+							"frames": [
+								118,
+								119,
+								120,
+								121,
+								122,
+								123,
+								124,
+								125
+							],
+							"fps": 10
+						},
+						"run_ne": {
+							"frames": [
+								126,
+								127,
+								128,
+								129,
+								130,
+								131,
+								132,
+								133
+							],
+							"fps": 10
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "2d9ffc8933b7bd66635f9ce1dcc68352c7e19f0c101482f4d62cddb987f6a4e9",
+				"bytes": 145362,
+				"width": 384,
+				"height": 1472,
+				"profile": {
+					"avatar": {
+						"sha256": "858a0bf3e3c588576b57ca0cf0fe392cfff9d94238b79d52cb82e3fb3c968bf9",
+						"bytes": 850,
+						"width": 128,
+						"height": 128,
+						"source_file": "content/characters/unit_theocracy_cleric/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				},
+				"description": "浅棕发的年轻司祭，素白长袍垂地。"
+			},
+			"unit_theocracy_lancer": {
+				"id": "unit_theocracy_lancer",
+				"name": "圣裁枪兵",
+				"kind": "character",
+				"tags": [
+					"战斗单位",
+					"高难度"
+				],
+				"image": "unit_theocracy_lancer_frames64_384x832.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"run": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10
+						},
+						"attack": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 9
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"run_down": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10
+						},
+						"run_left": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10
+						},
+						"run_up": {
+							"frames": [
+								54,
+								55,
+								56,
+								57,
+								58,
+								59
+							],
+							"fps": 10
+						},
+						"walk_down": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_left": {
+							"frames": [
+								66,
+								67,
+								68,
+								69,
+								70,
+								71
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_up": {
+							"frames": [
+								72,
+								73,
+								74,
+								75,
+								76,
+								77
+							],
+							"fps": 7.142857142857143
+						},
+						"idle_down": {
+							"frames": [
+								78,
+								79,
+								80,
+								81,
+								82,
+								83
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_left": {
+							"frames": [
+								84,
+								85,
+								86,
+								87,
+								88,
+								89
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_up": {
+							"frames": [
+								90,
+								91,
+								92,
+								93,
+								94,
+								95
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_se": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_ne": {
+							"frames": [
+								96,
+								97,
+								98,
+								99,
+								100,
+								101
+							],
+							"fps": 4.545454545454546
+						},
+						"walk_se": {
+							"frames": [
+								102,
+								103,
+								104,
+								105,
+								106,
+								107,
+								108,
+								109
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_ne": {
+							"frames": [
+								110,
+								111,
+								112,
+								113,
+								114,
+								115,
+								116,
+								117
+							],
+							"fps": 7.142857142857143
+						},
+						"run_se": {
+							"frames": [
+								118,
+								119,
+								120,
+								121,
+								122,
+								123,
+								124,
+								125
+							],
+							"fps": 10
+						},
+						"run_ne": {
+							"frames": [
+								126,
+								127,
+								128,
+								129,
+								130,
+								131,
+								132,
+								133
+							],
+							"fps": 10
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "6bb37ab8b1958470a3398e3b07825d4ddd86d7a654ae739d7085be85105cbb2a",
+				"bytes": 200938,
+				"width": 384,
+				"height": 1472,
+				"profile": {
+					"avatar": {
+						"sha256": "0561188b2bf3397186c800ab9f17a25c6555d46b88e9a886c132ecb6e6d05364",
+						"bytes": 846,
+						"width": 128,
+						"height": 128,
+						"source_file": "content/characters/unit_theocracy_lancer/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				},
+				"description": "白盔缀金饰的枪兵，蓝白铠甲配深蓝护腿。"
+			}
+		},
+		"cutscenes": [
+			{
+				"id": "ritual",
+				"title": "第一幕 · 纯白祭坛",
+				"trigger": "story",
+				"captions": {
+					"chapter": "ch00",
+					"scene": "ch00_prologue_ritual"
+				},
+				"cast": {
+					"leader": "@leader",
+					"former_hierarch": "前代圣座",
+					"young_hierarch": "年轻圣座",
+					"young_priest": "年轻祭司",
+					"elf_chieftain": "精灵族长",
+					"guard1": "圣裁守卫",
+					"guard2": "圣裁守卫#1",
+					"cleric1": "圣裁司祭",
+					"cleric2": "圣裁司祭#1",
+					"nun1": "祈祷的修女",
+					"villager1": "信徒",
+					"nun2": "祈祷的修女#1",
+					"villager2": "信徒#1",
+					"captive": "被俘的异端",
+					"scholar": "抄卷学者"
+				},
+				"steps": [
+					{
+						"op": "weather",
+						"mode": "clear"
+					},
+					{
+						"op": "place",
+						"actor": "elf_chieftain",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "leader",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "former_hierarch",
+						"to": [
+							9,
+							6
+						]
+					},
+					{
+						"op": "place",
+						"actor": "young_hierarch",
+						"to": [
+							8,
+							8
+						]
+					},
+					{
+						"op": "place",
+						"actor": "young_priest",
+						"to": [
+							11,
+							8
+						]
+					},
+					{
+						"op": "place",
+						"actor": "guard1",
+						"to": [
+							8,
+							12
+						]
+					},
+					{
+						"op": "place",
+						"actor": "guard2",
+						"to": [
+							11,
+							12
+						]
+					},
+					{
+						"op": "place",
+						"actor": "cleric1",
+						"to": [
+							6,
+							10
+						]
+					},
+					{
+						"op": "place",
+						"actor": "cleric2",
+						"to": [
+							13,
+							10
+						]
+					},
+					{
+						"op": "place",
+						"actor": "nun1",
+						"to": [
+							6,
+							13
+						]
+					},
+					{
+						"op": "place",
+						"actor": "villager1",
+						"to": [
+							7,
+							14
+						]
+					},
+					{
+						"op": "place",
+						"actor": "nun2",
+						"to": [
+							12,
+							14
+						]
+					},
+					{
+						"op": "place",
+						"actor": "villager2",
+						"to": [
+							13,
+							13
+						]
+					},
+					{
+						"op": "place",
+						"actor": "captive",
+						"to": [
+							5,
+							14
+						]
+					},
+					{
+						"op": "place",
+						"actor": "scholar",
+						"to": [
+							14,
+							14
+						]
+					},
+					{
+						"op": "face",
+						"actor": "former_hierarch",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "cleric1",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "cleric2",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "nun1",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "villager1",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "nun2",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "villager2",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "captive",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "scholar",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "guard1",
+						"to": [
+							8,
+							17
+						]
+					},
+					{
+						"op": "face",
+						"actor": "guard2",
+						"to": [
+							11,
+							17
+						]
+					},
+					{
+						"op": "camera",
+						"focus": [
+							9,
+							11
+						],
+						"seconds": 0
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "camera",
+						"focus": [
+							9,
+							8
+						],
+						"seconds": 2.4
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "move",
+						"actor": "former_hierarch",
+						"to": [
+							10,
+							6
+						]
+					},
+					{
+						"op": "face",
+						"actor": "former_hierarch",
+						"to": [
+							10,
+							12
+						]
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "move",
+						"actor": "young_hierarch",
+						"to": [
+							8,
+							7
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": "former_hierarch"
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "move",
+						"actor": "young_priest",
+						"to": [
+							11,
+							6
+						],
+						"run": true
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": [
+							10,
+							4
+						]
+					},
+					{
+						"op": "wait",
+						"seconds": 0.3
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": "young_hierarch"
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "move",
+						"actor": "young_hierarch",
+						"to": [
+							9,
+							7
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": "young_priest"
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "move",
+						"actor": "young_priest",
+						"to": [
+							11,
+							8
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": [
+							10,
+							4
+						]
+					},
+					{
+						"op": "wait",
+						"seconds": 0.4
+					}
+				]
+			},
+			{
+				"id": "fracture",
+				"title": "第二幕 · 断卷之刃",
+				"trigger": "story",
+				"captions": {
+					"chapter": "ch00",
+					"scene": "ch00_prologue_fracture"
+				},
+				"cast": {
+					"leader": "@leader",
+					"former_hierarch": "前代圣座",
+					"young_hierarch": "年轻圣座",
+					"young_priest": "年轻祭司",
+					"elf_chieftain": "精灵族长",
+					"guard1": "圣裁守卫",
+					"guard2": "圣裁守卫#1",
+					"cleric1": "圣裁司祭",
+					"cleric2": "圣裁司祭#1",
+					"nun1": "祈祷的修女",
+					"villager1": "信徒",
+					"nun2": "祈祷的修女#1",
+					"villager2": "信徒#1",
+					"captive": "被俘的异端",
+					"scholar": "抄卷学者"
+				},
+				"steps": [
+					{
+						"op": "weather",
+						"mode": "clear"
+					},
+					{
+						"op": "place",
+						"actor": "leader",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "former_hierarch",
+						"to": [
+							9,
+							6
+						]
+					},
+					{
+						"op": "place",
+						"actor": "young_hierarch",
+						"to": [
+							8,
+							8
+						]
+					},
+					{
+						"op": "place",
+						"actor": "young_priest",
+						"to": [
+							11,
+							8
+						]
+					},
+					{
+						"op": "place",
+						"actor": "guard1",
+						"to": [
+							8,
+							12
+						]
+					},
+					{
+						"op": "place",
+						"actor": "guard2",
+						"to": [
+							11,
+							12
+						]
+					},
+					{
+						"op": "place",
+						"actor": "cleric1",
+						"to": [
+							6,
+							10
+						]
+					},
+					{
+						"op": "place",
+						"actor": "cleric2",
+						"to": [
+							13,
+							10
+						]
+					},
+					{
+						"op": "place",
+						"actor": "nun1",
+						"to": [
+							6,
+							13
+						]
+					},
+					{
+						"op": "place",
+						"actor": "villager1",
+						"to": [
+							7,
+							14
+						]
+					},
+					{
+						"op": "place",
+						"actor": "nun2",
+						"to": [
+							12,
+							14
+						]
+					},
+					{
+						"op": "place",
+						"actor": "villager2",
+						"to": [
+							13,
+							13
+						]
+					},
+					{
+						"op": "place",
+						"actor": "captive",
+						"to": [
+							5,
+							14
+						]
+					},
+					{
+						"op": "place",
+						"actor": "scholar",
+						"to": [
+							14,
+							14
+						]
+					},
+					{
+						"op": "face",
+						"actor": "former_hierarch",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "cleric1",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "cleric2",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "nun1",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "villager1",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "nun2",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "villager2",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "captive",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "scholar",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "guard1",
+						"to": [
+							8,
+							17
+						]
+					},
+					{
+						"op": "face",
+						"actor": "guard2",
+						"to": [
+							11,
+							17
+						]
+					},
+					{
+						"op": "place",
+						"actor": "former_hierarch",
+						"to": [
+							10,
+							6
+						]
+					},
+					{
+						"op": "face",
+						"actor": "former_hierarch",
+						"to": [
+							10,
+							12
+						]
+					},
+					{
+						"op": "place",
+						"actor": "young_hierarch",
+						"to": [
+							9,
+							7
+						]
+					},
+					{
+						"op": "place",
+						"actor": "elf_chieftain",
+						"to": [
+							9,
+							18
+						]
+					},
+					{
+						"op": "camera",
+						"focus": [
+							9,
+							12
+						],
+						"seconds": 0.8
+					},
+					{
+						"op": "move",
+						"actor": "elf_chieftain",
+						"to": [
+							9,
+							14
+						],
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "guard1",
+						"to": [
+							7,
+							12
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "guard2",
+						"to": [
+							12,
+							12
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "elf_chieftain",
+						"to": [
+							9,
+							10
+						],
+						"run": true
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "face",
+						"actor": "guard1",
+						"to": "elf_chieftain"
+					},
+					{
+						"op": "face",
+						"actor": "guard2",
+						"to": "elf_chieftain"
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "camera",
+						"focus": [
+							9,
+							8
+						],
+						"seconds": 0.8
+					},
+					{
+						"op": "move",
+						"actor": "young_hierarch",
+						"to": [
+							7,
+							7
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "elf_chieftain",
+						"to": [
+							9,
+							8
+						],
+						"run": true
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "face",
+						"actor": "elf_chieftain",
+						"to": "former_hierarch"
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": "elf_chieftain"
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": "elf_chieftain"
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "face",
+						"actor": "former_hierarch",
+						"to": "elf_chieftain"
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "move",
+						"actor": "guard1",
+						"to": [
+							8,
+							9
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "guard2",
+						"to": [
+							10,
+							9
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "elf_chieftain",
+						"to": [
+							9,
+							6
+						],
+						"run": true
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "face",
+						"actor": "elf_chieftain",
+						"to": [
+							9,
+							4
+						]
+					},
+					{
+						"op": "face",
+						"actor": "guard1",
+						"to": "elf_chieftain"
+					},
+					{
+						"op": "face",
+						"actor": "guard2",
+						"to": "elf_chieftain"
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "move",
+						"actor": "elf_chieftain",
+						"to": [
+							15,
+							7
+						],
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "elf_chieftain",
+						"to": [
+							19,
+							7
+						],
+						"run": true
+					},
+					{
+						"op": "place",
+						"actor": "elf_chieftain",
+						"to": null
+					},
+					{
+						"op": "move",
+						"actor": "former_hierarch",
+						"to": [
+							13,
+							7
+						],
+						"run": true
+					},
+					{
+						"op": "face",
+						"actor": "former_hierarch",
+						"to": [
+							19,
+							7
+						]
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "weather",
+						"mode": "snow"
+					},
+					{
+						"op": "move",
+						"actor": "cleric1",
+						"to": [
+							1,
+							13
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "cleric2",
+						"to": [
+							18,
+							13
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "nun1",
+						"to": [
+							3,
+							16
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "villager1",
+						"to": [
+							6,
+							17
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "nun2",
+						"to": [
+							14,
+							17
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "villager2",
+						"to": [
+							17,
+							16
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "captive",
+						"to": [
+							1,
+							16
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "move",
+						"actor": "scholar",
+						"to": [
+							19,
+							15
+						],
+						"async": true,
+						"run": true
+					},
+					{
+						"op": "wait",
+						"seconds": 0.9
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "place",
+						"actor": "former_hierarch",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "guard1",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "guard2",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "cleric1",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "cleric2",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "nun1",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "villager1",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "nun2",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "villager2",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "captive",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "scholar",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "young_hierarch",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "young_priest",
+						"to": null
+					},
+					{
+						"op": "camera",
+						"focus": [
+							10,
+							36
+						],
+						"seconds": 2.6
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "wait",
+						"seconds": 0.5
+					}
+				]
+			},
+			{
+				"id": "parting",
+				"title": "第三幕 · 分道扬镳",
+				"trigger": "story",
+				"captions": {
+					"chapter": "ch00",
+					"scene": "ch00_prologue_parting"
+				},
+				"cast": {
+					"leader": "@leader",
+					"former_hierarch": "前代圣座",
+					"young_hierarch": "年轻圣座",
+					"young_priest": "年轻祭司",
+					"elf_chieftain": "精灵族长",
+					"guard1": "圣裁守卫",
+					"guard2": "圣裁守卫#1",
+					"cleric1": "圣裁司祭",
+					"cleric2": "圣裁司祭#1",
+					"nun1": "祈祷的修女",
+					"villager1": "信徒",
+					"nun2": "祈祷的修女#1",
+					"villager2": "信徒#1",
+					"captive": "被俘的异端",
+					"scholar": "抄卷学者"
+				},
+				"steps": [
+					{
+						"op": "weather",
+						"mode": "snow"
+					},
+					{
+						"op": "place",
+						"actor": "leader",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "elf_chieftain",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "former_hierarch",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "guard1",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "guard2",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "cleric1",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "cleric2",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "nun1",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "villager1",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "nun2",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "villager2",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "captive",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "scholar",
+						"to": null
+					},
+					{
+						"op": "place",
+						"actor": "young_hierarch",
+						"to": [
+							10,
+							41
+						]
+					},
+					{
+						"op": "place",
+						"actor": "young_priest",
+						"to": [
+							8,
+							42
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": [
+							10,
+							36
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": [
+							9,
+							37
+						]
+					},
+					{
+						"op": "camera",
+						"focus": [
+							9,
+							37
+						],
+						"seconds": 0
+					},
+					{
+						"op": "wait",
+						"seconds": 0.4
+					},
+					{
+						"op": "camera",
+						"focus": [
+							9,
+							40
+						],
+						"seconds": 2.2
+					},
+					{
+						"op": "say",
+						"line": 0
+					},
+					{
+						"op": "move",
+						"actor": "young_priest",
+						"to": [
+							8,
+							40
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": [
+							9,
+							37
+						]
+					},
+					{
+						"op": "wait",
+						"seconds": 0.3
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": "young_hierarch"
+					},
+					{
+						"op": "say",
+						"line": 1
+					},
+					{
+						"op": "move",
+						"actor": "young_hierarch",
+						"to": [
+							10,
+							40
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": "young_priest"
+					},
+					{
+						"op": "say",
+						"line": 2
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": [
+							10,
+							36
+						]
+					},
+					{
+						"op": "say",
+						"line": 3
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": [
+							8,
+							46
+						]
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "move",
+						"actor": "young_priest",
+						"to": [
+							7,
+							43
+						]
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": "young_priest"
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "face",
+						"actor": "young_priest",
+						"to": "young_hierarch"
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "follow",
+						"actor": null
+					},
+					{
+						"op": "move",
+						"actor": "young_priest",
+						"to": [
+							1,
+							45
+						],
+						"async": true
+					},
+					{
+						"op": "wait",
+						"seconds": 1.2
+					},
+					{
+						"op": "face",
+						"actor": "young_hierarch",
+						"to": [
+							10,
+							36
+						]
+					},
+					{
+						"op": "camera",
+						"focus": [
+							10,
+							36
+						],
+						"seconds": 2.4
+					},
+					{
+						"op": "join"
+					},
+					{
+						"op": "place",
+						"actor": "young_priest",
+						"to": null
+					},
+					{
+						"op": "say",
+						"line": 7
+					}
+				]
+			}
+		]
+	}
+}
