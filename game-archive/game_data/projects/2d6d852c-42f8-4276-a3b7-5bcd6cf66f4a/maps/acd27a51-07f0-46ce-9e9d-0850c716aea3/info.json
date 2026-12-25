@@ -1251,7 +1251,7 @@
 			},
 			{
 				"class": "soldier",
-				"asset_id": "npc_villager",
+				"asset_id": "npc_miller",
 				"name": "磨坊主",
 				"x": 22,
 				"y": 5,

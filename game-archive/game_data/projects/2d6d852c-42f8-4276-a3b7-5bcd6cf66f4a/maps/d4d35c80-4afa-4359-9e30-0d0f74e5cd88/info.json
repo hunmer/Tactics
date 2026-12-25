@@ -1339,7 +1339,7 @@
 			},
 			{
 				"class": "soldier",
-				"asset_id": "npc_coachman",
+				"asset_id": "npc_stable_groom",
 				"name": "马夫老汉",
 				"x": 18,
 				"y": 7,
@@ -1347,7 +1347,7 @@
 			},
 			{
 				"class": "soldier",
-				"asset_id": "npc_refugee",
+				"asset_id": "npc_refugee_aunt",
 				"name": "难民大娘",
 				"x": 6,
 				"y": 16,

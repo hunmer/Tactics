@@ -1,0 +1,7 @@
+{
+  "walk_se": {"row": 1, "center_dx": 0, "split_y": 54, "legs_dx": [0, 0, -1, -3, -2, -1]},
+  "walk_ne": {"row": 2, "center_dx": 4, "split_y": 54, "legs_dx": [-1, 0, 0, -4, -4, -4]},
+  "walk_left": {"row": 3, "center_dx": -3, "split_y": 54, "legs_dx": [-1, 0, 0, 2, 1, 0]},
+  "walk_down": {"row": 4, "center_dx": -5},
+  "walk_up": {"row": 5, "center_dx": 4, "reference": 1, "patch": [26, 42, 38, 46], "head": [25, 31, 39, 46]}
+}

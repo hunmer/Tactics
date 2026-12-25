@@ -86936,6 +86936,2024 @@
 				}
 			},
 			"source_file": "content/weapons/studio_amethyst_staff.webp"
+		},
+		{
+			"id": "npc_ash_mother",
+			"name": "灰母",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_ash_mother_384x384.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"walk_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 8
+					},
+					"run_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"idle_se": {
+						"frames": [
+							0
+						],
+						"fps": 2.8
+					},
+					"walk_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 8
+					},
+					"run_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"idle_ne": {
+						"frames": [
+							1
+						],
+						"fps": 2.8
+					},
+					"walk_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 8
+					},
+					"run_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 10
+					},
+					"idle_left": {
+						"frames": [
+							2
+						],
+						"fps": 2.8
+					},
+					"walk_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"run_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					},
+					"idle_down": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 8
+					},
+					"run_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 10
+					},
+					"idle_up": {
+						"frames": [
+							4
+						],
+						"fps": 2.8
+					},
+					"walk": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"idle": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"run": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "05b31a0b2e7b8be55d93e694624c305fc7eb2821c4197f5f458bbd36ecf1b7a0",
+			"bytes": 14852,
+			"width": 384,
+			"height": 384,
+			"source_file": "content/characters/npc_ash_mother/sheet.webp",
+			"profile": {
+				"dialogues": [
+					{
+						"id": "fr_ashfolk_camp.greymother",
+						"name": "灰母·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_ashfolk_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "风往北吹了。灰也会往北走。"
+							}
+						]
+					},
+					{
+						"id": "fr_ashfolk_camp.greymother.talk",
+						"name": "灰母·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_ashfolk_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "诸国说我们是瘟疫。可灰潮从哪里来，烬民比谁都清楚。那天的白光，我亲眼看见了。"
+							},
+							{
+								"senderId": "",
+								"text": "我们不求原谅，只求有块地能种。灰地上能长东西，就说明世界还没死透。"
+							},
+							{
+								"senderId": "",
+								"text": "走得远的人，回来时记得带点种子。"
+							}
+						]
+					}
+				]
+			},
+			"description": "elderly woman, white bun and ash gray shawl. Hold the SAME hooked cane in ALL frames"
+		},
+		{
+			"id": "npc_troupe_master",
+			"name": "戏班班主",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_troupe_master_384x384.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"walk_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 8
+					},
+					"run_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"idle_se": {
+						"frames": [
+							0
+						],
+						"fps": 2.8
+					},
+					"walk_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 8
+					},
+					"run_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"idle_ne": {
+						"frames": [
+							1
+						],
+						"fps": 2.8
+					},
+					"walk_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 8
+					},
+					"run_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 10
+					},
+					"idle_left": {
+						"frames": [
+							2
+						],
+						"fps": 2.8
+					},
+					"walk_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"run_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					},
+					"idle_down": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 8
+					},
+					"run_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 10
+					},
+					"idle_up": {
+						"frames": [
+							4
+						],
+						"fps": 2.8
+					},
+					"walk": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"idle": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"run": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "8ad983708cac0c13420fbbe6f6e48312579db28224a8fd5552291bec3576e554",
+			"bytes": 13852,
+			"width": 384,
+			"height": 384,
+			"source_file": "content/characters/npc_troupe_master/sheet.webp",
+			"profile": {
+				"dialogues": [
+					{
+						"id": "fr_moonbay_freeport.troupe",
+						"name": "剧团班主·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_moonbay_freeport"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "还缺一个演反派的……"
+							},
+							{
+								"senderId": "npc_innkeeper",
+								"text": "你自己上不就行了。"
+							}
+						]
+					},
+					{
+						"id": "fr_moonbay_freeport.troupe.talk",
+						"name": "剧团班主·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_moonbay_freeport"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "新戏叫《碎月》，讲一个渔夫打退十万铁骑。观众爱看，因为没有一句是真的。"
+							},
+							{
+								"senderId": "",
+								"text": "这戏台搭了三十年，打仗那年也照常开锣。不开锣，大家就只剩下害怕。"
+							},
+							{
+								"senderId": "",
+								"text": "队长有空来看一场？前排给您留着。演砸了不退钱。"
+							}
+						]
+					}
+				]
+			},
+			"description": "burgundy cap and cape, gold trim, moustache. Keep cane and ivory theater mask tied to belt throughout"
+		},
+		{
+			"id": "npc_baker_aunt",
+			"name": "面包铺大娘",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_baker_aunt_384x384.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"walk_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 8
+					},
+					"run_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"idle_se": {
+						"frames": [
+							0
+						],
+						"fps": 2.8
+					},
+					"walk_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 8
+					},
+					"run_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"idle_ne": {
+						"frames": [
+							1
+						],
+						"fps": 2.8
+					},
+					"walk_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 8
+					},
+					"run_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 10
+					},
+					"idle_left": {
+						"frames": [
+							2
+						],
+						"fps": 2.8
+					},
+					"walk_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"run_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					},
+					"idle_down": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 8
+					},
+					"run_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 10
+					},
+					"idle_up": {
+						"frames": [
+							4
+						],
+						"fps": 2.8
+					},
+					"walk": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"idle": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"run": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "5b7b08fb476857648e81f533ae95b98760906c54d91eb2661dca1cd1639fc3ea",
+			"bytes": 13572,
+			"width": 384,
+			"height": 384,
+			"source_file": "content/characters/npc_baker_aunt/sheet.webp",
+			"profile": {
+				"dialogues": []
+			},
+			"description": "white headscarf, cream apron, russet dress. Hold two loaves to chest throughout"
+		},
+		{
+			"id": "npc_wooden_sword_boy",
+			"name": "木剑少年",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_wooden_sword_boy_384x384.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"walk_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 8
+					},
+					"run_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"idle_se": {
+						"frames": [
+							0
+						],
+						"fps": 2.8
+					},
+					"walk_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 8
+					},
+					"run_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"idle_ne": {
+						"frames": [
+							1
+						],
+						"fps": 2.8
+					},
+					"walk_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 8
+					},
+					"run_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 10
+					},
+					"idle_left": {
+						"frames": [
+							2
+						],
+						"fps": 2.8
+					},
+					"walk_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"run_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					},
+					"idle_down": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 8
+					},
+					"run_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 10
+					},
+					"idle_up": {
+						"frames": [
+							4
+						],
+						"fps": 2.8
+					},
+					"walk": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"idle": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"run": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "3a3e5f1b0babe22ac814ba7eae7cebd6c3f12834060ae1e5dc5ccaeea0f18f8a",
+			"bytes": 7028,
+			"width": 384,
+			"height": 384,
+			"source_file": "content/characters/npc_wooden_sword_boy/sheet.webp",
+			"profile": {
+				"dialogues": []
+			},
+			"description": "small boy with messy brown hair, red scarf, moss tunic. Hold the same wooden sword throughout"
+		},
+		{
+			"id": "npc_miller",
+			"name": "磨坊主",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_miller_384x384.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"walk_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 8
+					},
+					"run_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"idle_se": {
+						"frames": [
+							0
+						],
+						"fps": 2.8
+					},
+					"walk_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 8
+					},
+					"run_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"idle_ne": {
+						"frames": [
+							1
+						],
+						"fps": 2.8
+					},
+					"walk_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 8
+					},
+					"run_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 10
+					},
+					"idle_left": {
+						"frames": [
+							2
+						],
+						"fps": 2.8
+					},
+					"walk_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"run_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					},
+					"idle_down": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 8
+					},
+					"run_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 10
+					},
+					"idle_up": {
+						"frames": [
+							4
+						],
+						"fps": 2.8
+					},
+					"walk": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"idle": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"run": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "1ae05763a1e772cb5252b00a300235bc051db095b37290c5050ab5616ad37e70",
+			"bytes": 12778,
+			"width": 384,
+			"height": 384,
+			"source_file": "content/characters/npc_miller/sheet.webp",
+			"profile": {
+				"dialogues": [
+					{
+						"id": "fr_pinewind_village.miller",
+						"name": "磨坊主·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_pinewind_village"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "吱——呀——总算又转起来了。"
+							}
+						]
+					},
+					{
+						"id": "fr_pinewind_village.miller.talk",
+						"name": "磨坊主·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_pinewind_village"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "水车转起来了！第一袋面给你们留着。"
+							},
+							{
+								"senderId": "",
+								"text": "磨盘裂了道缝，是那天被投石砸的。能转，就是声音难听。"
+							},
+							{
+								"senderId": "",
+								"text": "粮食比去年少了一半。可人也少了，算下来……唉，不说了。"
+							}
+						]
+					}
+				]
+			},
+			"description": "stocky miller, flour cap, braces and tied flour sack under arm throughout"
+		},
+		{
+			"id": "npc_mountain_hunter",
+			"name": "山村猎户",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_mountain_hunter_384x384.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"walk_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 8
+					},
+					"run_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"idle_se": {
+						"frames": [
+							0
+						],
+						"fps": 2.8
+					},
+					"walk_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 8
+					},
+					"run_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"idle_ne": {
+						"frames": [
+							1
+						],
+						"fps": 2.8
+					},
+					"walk_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 8
+					},
+					"run_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 10
+					},
+					"idle_left": {
+						"frames": [
+							2
+						],
+						"fps": 2.8
+					},
+					"walk_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"run_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					},
+					"idle_down": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 8
+					},
+					"run_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 10
+					},
+					"idle_up": {
+						"frames": [
+							4
+						],
+						"fps": 2.8
+					},
+					"walk": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"idle": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"run": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "5492ab35758ef6d4af97640169de6d68b51d84df7126044473895b342aaf4b39",
+			"bytes": 13760,
+			"width": 384,
+			"height": 384,
+			"source_file": "content/characters/npc_mountain_hunter/sheet.webp",
+			"profile": {
+				"dialogues": []
+			},
+			"description": "green hood, fur collar, dark cloak, quiver on back. Hold wooden bow throughout"
+		},
+		{
+			"id": "npc_woodcutter",
+			"name": "老樵夫",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_woodcutter_384x384.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"walk_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 8
+					},
+					"run_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"idle_se": {
+						"frames": [
+							0
+						],
+						"fps": 2.8
+					},
+					"walk_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 8
+					},
+					"run_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"idle_ne": {
+						"frames": [
+							1
+						],
+						"fps": 2.8
+					},
+					"walk_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 8
+					},
+					"run_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 10
+					},
+					"idle_left": {
+						"frames": [
+							2
+						],
+						"fps": 2.8
+					},
+					"walk_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"run_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					},
+					"idle_down": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 8
+					},
+					"run_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 10
+					},
+					"idle_up": {
+						"frames": [
+							4
+						],
+						"fps": 2.8
+					},
+					"walk": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"idle": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"run": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "d7401f5d523b99d473a28a17ef709edba8c4df3a07836a0b0a8b5508b9c0d772",
+			"bytes": 12482,
+			"width": 384,
+			"height": 384,
+			"source_file": "content/characters/npc_woodcutter/sheet.webp",
+			"profile": {
+				"dialogues": []
+			},
+			"description": "red cap, white beard and brown vest. Carry the same iron axe over shoulder throughout"
+		},
+		{
+			"id": "npc_stable_groom",
+			"name": "马厩老马夫",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_stable_groom_384x384.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"walk_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 8
+					},
+					"run_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"idle_se": {
+						"frames": [
+							0
+						],
+						"fps": 2.8
+					},
+					"walk_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 8
+					},
+					"run_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"idle_ne": {
+						"frames": [
+							1
+						],
+						"fps": 2.8
+					},
+					"walk_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 8
+					},
+					"run_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 10
+					},
+					"idle_left": {
+						"frames": [
+							2
+						],
+						"fps": 2.8
+					},
+					"walk_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"run_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					},
+					"idle_down": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 8
+					},
+					"run_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 10
+					},
+					"idle_up": {
+						"frames": [
+							4
+						],
+						"fps": 2.8
+					},
+					"walk": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"idle": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"run": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "5cdeeda1c77f08b6e7b7bce2daa4461f5ad523605891b22115171f7905789181",
+			"bytes": 12894,
+			"width": 384,
+			"height": 384,
+			"source_file": "content/characters/npc_stable_groom/sheet.webp",
+			"profile": {
+				"dialogues": [
+					{
+						"id": "fr_greystone_pass_inn.groom",
+						"name": "马夫老汉·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "吁——别抢，一匹一把草。"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.groom.talk",
+						"name": "马夫老汉·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "驿站的马还剩六匹，两匹瘸了，我舍不得杀。"
+							},
+							{
+								"senderId": "",
+								"text": "你们要是有坐骑，交给我喂。草料不多，但马比人好伺候。"
+							},
+							{
+								"senderId": "",
+								"text": "当年我赶车走银泪渡口，一天能跑三个来回。现在听说那边连桥都烧了。"
+							}
+						]
+					}
+				]
+			},
+			"description": "bald elderly man, grey sideburns, indigo shirt and dark apron. Keep coiled rope in hand throughout"
+		},
+		{
+			"id": "npc_refugee_aunt",
+			"name": "难民大娘",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_refugee_aunt_384x384.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"walk_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 8
+					},
+					"run_se": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"idle_se": {
+						"frames": [
+							0
+						],
+						"fps": 2.8
+					},
+					"walk_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 8
+					},
+					"run_ne": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"idle_ne": {
+						"frames": [
+							1
+						],
+						"fps": 2.8
+					},
+					"walk_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 8
+					},
+					"run_left": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 10
+					},
+					"idle_left": {
+						"frames": [
+							2
+						],
+						"fps": 2.8
+					},
+					"walk_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"run_down": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					},
+					"idle_down": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 8
+					},
+					"run_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 10
+					},
+					"idle_up": {
+						"frames": [
+							4
+						],
+						"fps": 2.8
+					},
+					"walk": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 8
+					},
+					"idle": {
+						"frames": [
+							3
+						],
+						"fps": 2.8
+					},
+					"run": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "abc220b480b411352d1ca5dfea16a376780f9509f845012f1c26faad09d64b06",
+			"bytes": 12368,
+			"width": 384,
+			"height": 384,
+			"source_file": "content/characters/npc_refugee_aunt/sheet.webp",
+			"profile": {
+				"dialogues": [
+					{
+						"id": "fr_greystone_pass_inn.aunt",
+						"name": "难民大娘·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "今晚还是睡马厩……"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.aunt.talk",
+						"name": "难民大娘·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "我们从河东过来，村子烧了。门不开，就在门外等，等到开为止。"
+							},
+							{
+								"senderId": "",
+								"text": "孩子他爹说先去探路，三天没回来。你们路上要是见到一个瘸腿的男人，就说家里人都在。"
+							},
+							{
+								"senderId": "",
+								"text": "谢谢你们的面饼。我留半块，等他回来。"
+							}
+						]
+					}
+				]
+			},
+			"description": "woman with purple kerchief, blue gray shawl and brown skirt, hugging a bundle throughout"
 		}
 	]
 }
