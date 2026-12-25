@@ -15,6 +15,8 @@
 
 extends SceneTree
 
+const FaultyStore := preload("res://tests/fixtures/faulty_profile_store.gd")
+
 const SessionScript := preload("res://scripts/campaign/campaign_session.gd")
 const StoreScript := preload("res://scripts/campaign/campaign_profile_store.gd")
 const CampaignFixture := preload("res://tests/fixtures/campaign_fixture.gd")
@@ -584,15 +586,6 @@ func _battle_saves_listing() -> Array:
 	dir.list_dir_end()
 	out.sort()
 	return out
-
-
-class FaultyStore extends "res://scripts/campaign/campaign_profile_store.gd":
-	var fail_saves := true
-
-	func save_profile(record: Dictionary) -> Dictionary:
-		if fail_saves:
-			return {"ok": false, "error": "注入故障：save 失败"}
-		return super.save_profile(record)
 
 
 func _begin(tag: String) -> SessionScript:

@@ -6,7 +6,7 @@
 场景 JSON ──BattleScenarioLoader──▶ scenario ──BattleRunner──▶ events[] + result ──BattleReport──▶ events.jsonl / result.json / summary.txt
                                                     │
                                                     ▼
-                                     BattleActionResolver（与 battle.gd 共享的结算内核）
+                                     BattleActionResolver（与战场行动执行模块共享）
 ```
 
 ## 快速上手
@@ -134,7 +134,7 @@ godot --headless --path game --script res://tools/battle_cli.gd -- --scenario-js
 
 ## 实现边界（改动前必读）
 
-- **`scripts/battle/battle_action_resolver.gd`** 是与 `battle.gd` 共享的结算内核（普攻/技能/物品结算 + 死亡 + 经验升级 + hasActed/hasMoved 语义）。**改战斗规则必须改这里**——runner 与真实战斗共用同一实现，不允许出现第二套业务规则。
+- [共享结算器](../game/scripts/battle/battle_action_resolver.gd) 处理普攻、技能、物品、死亡标记、经验及行动状态。自动化直接调用结算器。战场通过[行动执行模块](../game/scripts/battle/battle_action_execution.gd)调用同一结算器，并等待剧情、演出与奖励展示完成。
 - runner（`scripts/battle/automation/battle_runner.gd`）复刻 `turn_director.gd` 的行动驱动（move→终结构动作、敌方行动后无条件 hasActed、无敌人时全员待命），但**不带任何演出**（Tween/timer/精灵均不依赖）。
 - 战报 / 存档边界：战报只写自己的输出目录；`user://settings.cfg` 与 `user://battle_saves/`（玩家进度）不受影响。
 - 规则改动要同时核对战斗与 CLI 契约。技能历史场景的适用范围见[技能与物品规则](../rules/skill-item-system.md)。

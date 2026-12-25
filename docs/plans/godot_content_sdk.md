@@ -82,14 +82,14 @@ python3 "tools/run_contracts.py" --test campaign_battle_integration campaign_sav
 | 步骤 | 实施位置与动作 | 失败处理 |
 | --- | --- | --- |
 | 1. 锁定 | 战场控制器再次检查空闲状态和候选指纹，冻结重复确认，记录旧 token、场景参数、加载器和存档状态 | 候选已变则刷新摘要，等待再次确认 |
-| 2. 准备 | 在独立副本中读取新清单、关卡及依赖，校验大小、SHA-256、解码结果和战场结构。利用出征前快照重新部署并应用原难度 | 任一失败释放候选，原局继续 |
+| 2. 准备 | 在独立副本中读取新清单、关卡及依赖，校验大小、SHA-256、解码结果和战场结构。按原难度重新部署，从出征前库存的副本领取随身补给 | 任一失败释放候选，原局继续 |
 | 3. 预建 | 复用 [campaign_battle_bridge.gd](../../game/scripts/battle/campaign_battle_bridge.gd) 的参数构造，创建独立新战场。拆开初始化与开局，预建时禁用输入、自动存档、全局音频和结算 | 保留旧节点及其输入恢复能力，禁止先销毁旧局 |
-| 4. 提交 | 在会话中切换到新清单对应的加载器和新出征 token，清除旧续战参数及待结算掉落。新场景就绪后原子保存新出征态，成功后再释放旧场景、开启新回合 | 写盘失败恢复旧会话、参数及输入。提交前崩溃恢复旧档，成功后恢复新档 |
+| 4. 提交 | 候选就绪后切换规则上下文并原子保存新出征态。成功后才替换会话加载器、战中库存和出征令牌，释放旧场景并开启新回合 | 写盘失败恢复旧会话、参数及输入。提交前崩溃恢复旧档，成功后恢复新档 |
 | 5. 清理 | 仅对已被替代的旧场景抑制退出补写，拒绝过期 token 的存档与结算。清理旧计时器、弹窗、音频及纹理引用，重新绑定监听基线 | 后续若又有保存，下一轮只比较最新清单 |
 
-**落地文件**　从 [campaign_session.gd](../../game/scripts/campaign/campaign_session.gd) 的 `prepare_battle()` 提取可在副本上执行的准备逻辑，保留原普通出征语义。通过 [scene_args.gd](../../game/scripts/scenes/scene_args.gd) 传递新参数。处理 [battle_save.gd](../../game/scripts/battle/battle_save.gd) 的 `flush()` 与 `battle.gd._exit_tree()`。检查 [user_asset_visual_adapter.gd](../../game/scripts/assets/user_asset_visual_adapter.gd) 和 [studio_unit_visual.gd](../../game/scripts/studio/studio_unit_visual.gd) 的缓存键，内容哈希或渲染描述变化必须失效。
+**落地文件**　[会话](../../game/scripts/campaign/campaign_session.gd)保留普通出征入口，[热重载事务](../../game/scripts/campaign/campaign_live_reload.gd)负责候选准备、提交与失败回滚。通过 [scene_args.gd](../../game/scripts/scenes/scene_args.gd) 传递新参数。处理 [battle_save.gd](../../game/scripts/battle/battle_save.gd) 的 `flush()` 与 `battle.gd._exit_tree()`。检查 [user_asset_visual_adapter.gd](../../game/scripts/assets/user_asset_visual_adapter.gd) 和 [studio_unit_visual.gd](../../game/scripts/studio/studio_unit_visual.gd) 的缓存键，内容哈希或渲染描述变化必须失效。
 
-**验收**　新增 `battle_hot_reload_contract.gd`，用临时档案自动断言以下结果。
+**验收**　`battle_live_session` 验证库存隔离和失败重试，`battle_hot_reload_ui` 验证场景交接，`battle_hot_reload` 用临时档案验证连续更新。
 
 1. 第 3 回合修改 A 地形、敌方位置和同 ID 图片，确认后进程 ID 不变，仍在 A，第 1 回合，格子、敌方位置和纹理像素均为新值。后续再次开关卡不回到旧清单。
 2. 比较从相同出征前快照正常开局的结果，金币、库存和部署消耗一致。旧 token 写档或结算均被拒绝，新局胜利只发一次奖励。

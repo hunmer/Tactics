@@ -94,8 +94,7 @@ func set_flash(value: Vector2) -> void:
 	for label in ["Puddles", "Falls"]:
 		if _shared.has(label):
 			_shared[label].set_shader_parameter("flash", value.y)
-	for key in _field._glints:
-		_field._glints[key].set_shader_parameter("flash", value.y)
+	_field.water.set_parameter(&"flash", value.y)
 
 
 ## 每两波阵雨只在一处强降雨峰值附近闪一次。按时间跨点触发，重建不重播。

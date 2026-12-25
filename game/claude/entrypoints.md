@@ -14,7 +14,7 @@
 [战斗场景](../scripts/scenes/battle.gd) 在 `_ready` 调用[启动模块](../scripts/battle/battle_startup.gd)。纯地图预览在网格与显示层装配后返回。正式战斗装配核心、渲染、UI 和演出，跨过一帧后连接回合信号并锁定输入。
 
 - 普通开局依次处理工作室对话、序章、章回幕、教学卡和遭遇演出。首次玩家回合初始化或快照恢复完成后才发出 `battle_ready`。恢复快照时跳过回合重置。
-- [热重载控制器](../scripts/battle/battle_hot_reload.gd) 预建候选，收到 `prebuilt_ready` 时存档仍休眠。提交成功才调用 `start_prebuilt` 接管音频、自动存档和监听，然后进入同一开场流程。提交失败保留旧战场。
+- [热重载控制器](../scripts/battle/battle_hot_reload.gd) 在[战役热重载事务](../../docs/campaign_loop.md#战役热重载)准备成功后预建候选，收到 `prebuilt_ready` 时存档仍休眠。提交成功才调用 `start_prebuilt` 接管音频、自动存档和监听，然后进入同一开场流程。提交失败保留旧战场。
 
 ## Game 的其他分支
 

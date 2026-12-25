@@ -26,7 +26,7 @@
 ##
 ## P3 行为（交接事务，apply_candidate 为测试面，异步：调用方 await）：
 ##   1. 复核 token + 通过 diff 再查一次最新 manifest；又有新变化→返回 refresh 不应用。
-##   2. session.prepare_live_reload(token, candidate) → 预构建新出征态（含落盘）。
+##   2. session.prepare_live_reload(token, candidate) → 在副本上准备新出征态，暂不落盘。
 ##   3. 组装并校验 battle_args（尺寸/地图/双方单位/令牌齐全才允许交接）。
 ##   4. 【先预建真实候选战场】（battle.prepare_prebuilt(args)：完整装配链跑完但
 ##      禁输入/存档休眠/无音频，停在就绪态等 prebuilt_ready）。预建失败→释放候选，
@@ -512,7 +512,7 @@ func apply_candidate(candidate: Dictionary) -> Dictionary:
 			_refresh_badge()
 			return {"ok": false, "error": "战场内容又有新的变化，请确认最新内容后重试", "refresh": true}
 
-	# 2. 会话端预构建新出征态（含落盘）。
+	# 2. 会话端在副本上准备新出征态，暂不落盘。
 	_transaction_open = true
 	var prepared: Variant = _session.prepare_live_reload(token, candidate)
 	if not (prepared is Dictionary) or not bool((prepared as Dictionary).get("ok", false)):

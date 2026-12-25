@@ -12,6 +12,8 @@
 
 extends SceneTree
 
+const FaultyStore := preload("res://tests/fixtures/faulty_profile_store.gd")
+
 const SessionScript := preload("res://scripts/campaign/campaign_session.gd")
 const CampaignConfigScript := preload("res://scripts/campaign/campaign_config.gd")
 const CodecScript := preload("res://scripts/campaign/campaign_profile_codec.gd")
@@ -2121,16 +2123,6 @@ func _test_difficulty_chain() -> void:
 # 工具
 # ============================================================
 
-class FaultyStore extends "res://scripts/campaign/campaign_profile_store.gd":
-	var fail_saves := true
-
-	func save_profile(record: Dictionary) -> Dictionary:
-		if fail_saves:
-			return {"ok": false, "error": "注入故障：save 失败"}
-		return super.save_profile(record)
-
-
-## save_record 级故障注入：自愈预检之后、轮换写之前失败——
 func _test_prototype_difficulty_rules() -> void:
 	# 内联夹具复刻原 ambush_reinforce 结构（两波增援），与 campaign 关卡 source 解耦
 	var original: Dictionary = BattlefieldLoaderScript.load_battlefield_inline({

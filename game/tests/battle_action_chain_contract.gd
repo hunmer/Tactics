@@ -70,8 +70,10 @@ func _exercise_actions(battle: Node, label: String) -> void:
 		"%s 未注入敌方/托管 async 普攻入口" % label
 	)
 	_expect(
-		not battle.turn_director.on_resolve_combat_sync.is_valid(),
-		"%s 仍注入旧同步普攻，可能绕过事件演出" % label
+		battle.turn_director.on_resolve_combat_async == battle._resolve_combat_async
+			and battle.turn_director.on_resolve_skill == battle.battle_ui.on_resolve_skill
+			and battle.turn_director.on_resolve_item == battle.battle_ui.on_resolve_item,
+		"%s 敌方、托管和手动行动应共用结算与演出" % label
 	)
 	var attacker := _first_unit(battle, &"player")
 	var defender := _first_unit(battle, &"enemy")
@@ -163,7 +165,8 @@ func _exercise_actions(battle: Node, label: String) -> void:
 	battle.turn_director.set_hosting(true)
 	battle.turn_director.set_hosting_animation(8.0, true)
 	sprite.set_facing_world(-world_aim)
-	await battle.turn_director.on_resolve_combat_async.call(attacker, defender)
+	await battle.turn_director._execute_decision(attacker, {"moveTarget": null, "attackTarget": defender}, true)
+	_expect(battle.mode == battle.Mode.IDLE, "%s 托管普攻结束后应恢复空闲模式" % label)
 	_expect(events.size() == 4, "%s 托管普攻未发出 finished" % label)
 	_expect(sprite.get_facing_world().is_equal_approx(world_aim), "%s 跳过托管演出后应保持面向目标" % label)
 	if events.size() == 4:

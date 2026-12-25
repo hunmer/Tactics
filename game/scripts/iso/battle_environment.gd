@@ -9,14 +9,12 @@ var elapsed := 0.0
 var wind := direction
 var materials: Array[ShaderMaterial] = []
 var air := preload("res://scripts/iso/battle_sky.gd").new()
-const Reflections = preload("res://scripts/iso/river_reflections.gd")
+const Water := preload("res://scripts/iso/battle_water.gd")
 
 class Region:
 	var bounds: Rect2i
 	var layers := {}
 	var drops: Array[Vector3] = []
-	var water: Array[Vector3] = []
-	var reflections := Reflections.new()
 
 # 小地图沿用单批次。大地图按地形块拆分实例，风、光照、天气材质和脚印仍全场共享。
 var _main := Region.new()
@@ -40,15 +38,13 @@ var snow_cover: float:
 var weather_audio: Weather.WeatherAudio:
 	get: return climate.weather_audio
 var _shapes := {}
-var _glints := {}
+var water := Water.new(self)
 var _side := 1
-var banks := Reflections.BankIndex.new()
-const RiverCourse = preload("res://scripts/iso/river_course.gd")
-const RiverFalls = preload("res://scripts/iso/river_falls.gd")
+var banks: Water.Reflections.BankIndex:
+	get: return water.banks
 const TerrainEdgeBlend = preload("res://scripts/iso/terrain_edge_blend.gd")
 const ARC_STEPS := preload("res://scripts/iso/isometric_terrain_3d.gd").ARC_STEPS
 var edge_blend: TerrainEdgeBlend
-var _water_bases := {}
 
 
 func _ready() -> void:
@@ -75,8 +71,7 @@ func _set_tile_edge_blend(enabled: bool) -> void:
 		edge_blend = null
 	for material: ShaderMaterial in grounds.values():
 		_bind_edge_blend(material)
-	for material: ShaderMaterial in _glints.values() + _water_bases.values():
-		_bind_corners(material)
+	water.bind_corners()
 	for label in ["Cliffs", "Puddles"]:
 		if _shared.has(label):
 			_bind_corners(_shared[label])
@@ -130,9 +125,8 @@ func _advance_sky(delta: float) -> void:
 	air.advance(delta, elapsed, _grid_size, wind, night, climate.overcast())
 	if sky != null:
 		air.sync(valley)
-	for key in _glints:
-		# 波纹随风场的累计位移平移，风速变化或入夜时都不重置相位。
-		_glints[key].set_shader_parameter("flow", Vector3(air.travel.x, air.travel.y, elapsed))
+	# 波纹随风场累计位移平移，入夜时保留相位。
+	water.set_parameter(&"flow", Vector3(air.travel.x, air.travel.y, elapsed))
 	if _shared.has("Falls"):
 		_shared.Falls.set_shader_parameter("fall_time", elapsed)
 	# 全阴或夜晚不再重复上传阴影。首次熄灭仍要清掉接收材质的旧影。
@@ -147,8 +141,7 @@ func _advance_sky(delta: float) -> void:
 	for label in SKY_LAYERS:
 		if _shared.has(label):
 			air.sync(_shared[label])
-	for key in _glints:
-		air.sync(_glints[key])
+	water.sync_sky()
 
 
 func _process(delta: float) -> void:
@@ -305,21 +298,13 @@ func populate(renderer: Node) -> void:
 		layer.free()
 	for material in _shared.values():
 		materials.erase(material)
-	for material in _glints.values():
-		materials.erase(material)
 	_regions.clear()
 	_shared.clear()
-	_glints.clear()
 	layers.clear()
 	drops.clear()
-	_main.water.clear()
 	_drop_indices.clear()
 	_side = renderer.stream.SIDE if renderer.stream != null else maxi(1, maxi(_grid_size.x, _grid_size.y))
-	banks = Reflections.BankIndex.new()
-	for cell in _terrain.get_prop_cells():
-		banks.changed[cell] = true
-	banks.flush(renderer, _side)
-	banks.dirty.clear()
+	water.reset(renderer, _side)
 	var counts := {}
 	var total := 0
 	var chunks: Array = renderer.stream._loaded.keys() if renderer.stream != null else [Vector2i.ZERO]
@@ -346,7 +331,7 @@ func sync_chunks(renderer: Node, changed: Dictionary) -> void:
 			_set_region_weather(region)
 			_set_visibility(region)
 		banks.dirty.erase(chunk)
-	_refresh_banks(renderer)
+	water.refresh_banks(renderer)
 	climate.flush_snow()
 
 
@@ -357,9 +342,7 @@ func _release_region(chunk: Vector2i) -> void:
 		steps.release_cell(cell)
 		_drop_indices.erase(cell)
 		climate.remove_ground(cell)
-	if _glints.has(chunk):
-		materials.erase(_glints[chunk])
-		_glints.erase(chunk)
+	water.release(chunk)
 	for layer in region.layers.values():
 		layer.free()
 	_regions.erase(chunk)
@@ -379,8 +362,7 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 	var maple_leaves: Array[Vector3] = []
 	var dust: Array[Vector3] = []
 	var clearings := {}
-	var shore := PackedByteArray()
-	var water_tiles := WaterTiles.new()
+	var water_tiles := Water.WaterTiles.new()
 	var puddles: Array[Vector3] = []
 	var fireflies: Array[Vector3] = []
 	var grains: Array[Vector3] = []
@@ -407,9 +389,7 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 			puddles.append(top + Vector3.UP * 0.003)
 		for block in blocks:
 			if kind == &"water" and block.has("shore_edges"):
-				region.water.append(top - Vector3.UP * (Iso.LEVEL_HEIGHT * 0.5 - 0.008))
-				shore.append(block.shore_edges)
-				water_tiles.add(block)
+				water_tiles.collect(top, block)
 			if block.has("canopy") and block.get("shed_leaves", true):
 				var height: float = -block.render_offset.y * 1.65 / Iso.TILE_PIXELS
 				var crown := top + Vector3.UP * maxf(0.5, height)
@@ -436,36 +416,7 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 		region.layers.MapleLeaves.material_override.set_shader_parameter("maple", true)
 	batch(region, "Dust", dust, Vector2.ONE * 0.028, preload("res://shaders/battle_dust.gdshader"))
 	_build_sunbeams(clearings, region)
-	batch(region, "Glints", region.water, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_glints.gdshader"))
-	if region.layers.has("Glints"):
-		var surface: MultiMesh = region.layers.Glints.multimesh
-		for i in shore.size():
-			surface.set_instance_color(i, _shore_flags(shore[i]))
-			surface.set_instance_custom_data(i, water_tiles.styles[i])
-		var glints: ShaderMaterial = region.layers.Glints.material_override
-		var falls: Array[Vector2i] = []
-		_glints[chunk] = glints
-		var bounds := region.bounds.grow(1).intersection(Rect2i(Vector2i.ZERO, _grid_size))
-		var water := region.water.duplicate()
-		if region != _main:
-			_water_border(renderer, region.bounds, bounds, water, shore, water_tiles)
-		var course := RiverCourse.bake(bounds.size, water, shore, water_tiles.styles, falls, bounds.position)
-		glints.set_shader_parameter("course_origin", bounds.position)
-		glints.set_shader_parameter("flow", Vector3(air.travel.x, air.travel.y, elapsed))
-		glints.set_shader_parameter("river_course", ImageTexture.create_from_image(course))
-		if not water_tiles.frames.is_empty():
-			glints.set_shader_parameter("water_tiles", water_tiles.atlas())
-			glints.set_shader_parameter("face_size", WaterTiles.SIZE)
-			if water_tiles.frames.size() > 1 or water_tiles.has_default:
-				glints.set_shader_parameter("mix_tiles", true)
-				glints.set_shader_parameter("water_settings", water_tiles.settings_map(bounds.size, water, bounds.position))
-		# 透明水面按地形分块绘制，固定叠在它上方，避免转向时各块的波光忽明忽暗。
-		glints.render_priority = 1
-		glints.set_shader_parameter("wave_map", PuddleMap.texture())
-		glints.set_shader_parameter("flash", climate.flash.y)
-		region.reflections.bind(renderer, region.water, glints, region.bounds, banks.buckets.get(chunk, {}))
-		if not falls.is_empty():
-			_build_falls(falls, water_tiles, region, water)
+	water.build(renderer, chunk, region, water_tiles)
 	batch(region, "Puddles", puddles, Vector2.ONE * Iso.GRID_STEP, preload("res://shaders/battle_puddles.gdshader"))
 	if region.layers.has("Puddles"):
 		region.layers.Puddles.visible = wetness > 0.0
@@ -476,130 +427,12 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 	batch(region, "Grass", grass, Vector2(0.25, 0.19), preload("res://shaders/battle_grass.gdshader"))
 
 
-# 一格边界只参与流向、贴图混合和水帘衔接，不额外创建相邻区块的地形或实例。
-func _water_border(renderer: Node, inner: Rect2i, bounds: Rect2i, water: Array[Vector3],
-		shore: PackedByteArray, tiles: WaterTiles) -> void:
-	for y in range(bounds.position.y, bounds.end.y):
-		for x in range(bounds.position.x, bounds.end.x):
-			var cell := Vector2i(x, y)
-			if inner.has_point(cell) or renderer._tile_type(x, y) != &"water" or renderer._inside_passage(cell):
-				continue
-			var level: float = renderer._model_surface(cell, true)
-			if not is_finite(level):
-				continue
-			var block := {}
-			renderer._mark_shore(block, cell)
-			var tile: Dictionary = renderer.stream.tile_at(cell)
-			if not tile.is_empty():
-				var faces = renderer._terrain_override_faces(tile)
-				if faces != null and faces.texture != null:
-					block.water_top = faces.top_image
-					block.water = tile.get("water", {})
-			water.append(Iso.grid_to_world(cell, level) - Vector3.UP * (Iso.LEVEL_HEIGHT * 0.5 - 0.008))
-			shore.append(block.shore_edges)
-			tiles.add(block)
-
-
 func refresh_reflections(renderer: Node) -> void:
-	banks.flush(renderer, _side)
-	if renderer.stream == null:
-		banks.dirty[Vector2i.ZERO] = true
-	_refresh_banks(renderer)
-
-
-# 异步挂入大建筑时，分帧更新已加载的邻岸。新水块在创建时立即绑定。
-func _refresh_banks(renderer: Node) -> void:
-	var budget := 2
-	if banks.dirty.is_empty():
-		return
-	for chunk in banks.dirty.keys():
-		banks.dirty.erase(chunk)
-		if not _glints.has(chunk):
-			continue
-		var region: Region = _regions[chunk]
-		region.reflections.bind(renderer, region.water, _glints[chunk], region.bounds, banks.buckets.get(chunk, {}))
-		budget -= 1
-		if budget == 0:
-			break
+	water.refresh_reflections(renderer, _side)
 
 
 func reflect_torches(torches: Array) -> void:
-	for chunk in _glints:
-		var region: Region = _regions[chunk]
-		region.reflections.update_torches(region.water, torches)
-
-
-func _build_falls(edges: Array[Vector2i], tiles: WaterTiles, region: Region, water: Array[Vector3]) -> void:
-	# bake 按源格遍历，补入的边界格排在最后。水帘只归高处所在块。
-	var joins := RiverFalls.joins(water, edges)
-	while not edges.is_empty() and edges.back().x >= region.water.size():
-		edges.pop_back()
-	if edges.is_empty():
-		return
-	var points: Array[Vector3] = []
-	var faces: Array[Basis] = []
-	for pair in edges:
-		var edge := RiverFalls.transform_for(water[pair.x], water[pair.y])
-		points.append(edge.origin)
-		faces.append(edge.basis)
-	batch(region, "Falls", points, Vector2.ONE, preload("res://shaders/battle_falls.gdshader"), faces)
-	var surface: MultiMesh = region.layers.Falls.multimesh
-	var colors := RiverFalls.palette(tiles.frames)
-	for i in edges.size():
-		var source := tiles.styles[edges[i].x]
-		var target := tiles.styles[edges[i].y]
-		surface.set_instance_color(i, colors[int(source.r)].lerp(colors[int(target.r)], 0.25))
-		surface.set_instance_custom_data(i, Color(joins[i].x, joins[i].y, source.g, source.b))
-	var material: ShaderMaterial = region.layers.Falls.material_override
-	material.render_priority = 2
-	material.set_shader_parameter("wave_map", PuddleMap.texture())
-	material.set_shader_parameter("night", night)
-	material.set_shader_parameter("flash", climate.flash.y)
-
-
-## 复用水柱的四邻掩码。按世界 -X、-Z、+X、+Z 排列，旋转镜头不换岸。
-static func _shore_flags(mask: int) -> Color:
-	return Color(mask & 1, (mask >> 1) & 1, (mask >> 2) & 1, (mask >> 3) & 1)
-
-
-## 一个水面批次共享所有自定义顶面。实例数据依次为图集序号、流速、波幅、动态层不透明度。
-class WaterTiles:
-	const SIZE := preload("res://scripts/iso/terrain_override_faces.gd").FACE_SIZE
-	var frames := {}
-	var styles := PackedColorArray()
-	var has_default := false
-
-	func add(block: Dictionary) -> void:
-		var top: Image = block.get("water_top")
-		if top == null:
-			has_default = true
-			styles.append(Color(0, 1, 1, 0.56))
-			return
-		if not frames.has(top):
-			frames[top] = frames.size() + 1
-		var params: Variant = block.get("water")
-		var settings: Dictionary = params if params is Dictionary else {}
-		styles.append(Color(frames[top], _number(settings.get("speed"), 1.0, 4.0),
-			_number(settings.get("amplitude"), 1.0, 2.0), _number(settings.get("opacity"), 0.78, 1.0)))
-
-	static func _number(value: Variant, fallback: float, limit: float) -> float:
-		return clampf(value, 0.0, limit) if (value is float or value is int) and is_finite(value) else fallback
-
-	# 只给混合水面分配。A 通道用于在陆地边缘归一化插值权重。
-	func settings_map(size: Vector2i, water: Array[Vector3], offset: Vector2i) -> ImageTexture:
-		var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBAH)
-		for i in water.size():
-			var style := styles[i]
-			image.set_pixelv(Iso.world_to_grid(water[i]) - offset, Color(style.g, style.b, style.a, 1.0))
-		return ImageTexture.create_from_image(image)
-
-	func atlas() -> ImageTexture:
-		var columns := ceili(sqrt(frames.size()))
-		var image := Image.create(columns * SIZE, columns * SIZE, false, Image.FORMAT_RGB8)
-		for top: Image in frames:
-			var index: int = frames[top] - 1
-			image.blit_rect(top, Rect2i(0, 0, SIZE, SIZE), Vector2i(index % columns, index / columns) * SIZE)
-		return ImageTexture.create_from_image(image)
+	water.reflect_torches(torches)
 
 
 ## 相邻八格同高才允许光斑跨格。岸边或台阶收进本格的内切圆。
@@ -682,7 +515,7 @@ func batch(region: Region, label: String, points: Array[Vector3], size: Vector2,
 	# 每种效果的基础面片固定，移动时只分配本块的实例数据。
 	if not _shapes.has(label):
 		if label == "Falls":
-			_shapes[label] = RiverFalls.mesh()
+			_shapes[label] = Water.RiverFalls.mesh()
 		elif label == "Weather":
 			_shapes[label] = _layered_quads([0.0, 0.5, 1.0])
 		elif label == "Rays":
@@ -764,13 +597,7 @@ func roof(frame: Texture2D, normal: Texture2D, fading := false, depth := Vector3
 
 func ground(texture: Texture2D, transparent := false) -> ShaderMaterial:
 	if transparent:
-		if not _water_bases.has(texture):
-			var water := ShaderMaterial.new()
-			water.shader = preload("res://shaders/battle_water_base.gdshader")
-			water.set_shader_parameter("tiles", texture)
-			_bind_corners(water)
-			_water_bases[texture] = water
-		return _water_bases[texture]
+		return water.base_material(texture)
 	if not grounds.has(texture):
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://shaders/battle_ground.gdshader")
@@ -898,8 +725,7 @@ func set_night(value: float) -> void:
 	for label in NIGHT_LAYERS:
 		if _shared.has(label):
 			_shared[label].set_shader_parameter("night", night)
-	for key in _glints:
-		_glints[key].set_shader_parameter("night", night)
+	water.set_parameter(&"night", night)
 	if (previous > 0.05) != (night > 0.05) or (previous < 0.999) != (night < 0.999):
 		for region: Region in _regions.values():
 			_set_visibility(region)

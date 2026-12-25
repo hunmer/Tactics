@@ -1,18 +1,18 @@
 ## battle/turn_director.gd — 敌方 AI 回合 + 玩家方托管的回合编排（从 scenes/battle.gd 抽出）
 ##
 ## 职责：
-##   - 敌方回合串行驱动每个 enemy 单位（_run_enemy_phase / _enemy_act）
-##   - 玩家方托管：整方统一开关，自动移动+攻击+技能+物品（_run_player_auto_phase / _player_auto_act）
+##   - 敌方回合串行驱动每个 enemy 单位（start_enemy_phase / _enemy_act）
+##   - 玩家方托管：整方统一开关，自动移动+攻击+技能+物品（start_player_auto_phase / _player_auto_act）
 ##   - 托管偏好数据 hosting_active / _auto_prefs / _hosting_running
 ##   - 手动与自动单位共用战场移动（move_unit）
 ##
 ## 设计：从 battle.gd 抽出的 Node（仿 TurnManager 是 Node 的先例 —— async 编排器需要
 ## get_tree() / create_tween()，所以必须是 Node 而非 RefCounted）。不持有父场景引用；
-## grid/turn/chapter/unit_sprites 由 battle.gd 在 setup() 注入；战斗演出 / 胜负 / mode
+## grid/turn/unit_sprites 由 battle.gd 在 setup() 注入；战斗演出 / 胜负 / mode
 ## 修改通过 Callable 回交 battle.gd（保持状态机核心不外移）。
 ##
 ## 公开 API（battle.gd 调用）：
-##   setup(grid, turn, chapter, unit_sprites)
+##   setup(grid, turn, unit_sprites)
 ##   is_hosting() / set_hosting(active)
 ##   get_prefs() / get_pref(unit_id) / set_pref(unit_id, key, value)
 ##   get_action_anim_options(unit_id)  # -> { anim_speed:float, skip:bool }
@@ -24,12 +24,9 @@
 ##   update_host_btn_text()
 ##
 ## Callable 注入面（battle.gd _ready 时赋值）：
-##   on_resolve_combat(attacker, defender, on_done_cb)
-##   on_resolve_skill(caster, targets, skill_id)
+##   on_resolve_skill(caster, targets, skill_id, center)
 ##   on_resolve_item(user, targets, entry)
-##   on_resolve_combat_sync(attacker, defender)  # 旧敌方同步回退
-##   on_resolve_combat_async(attacker, defender) # 可选：结算+await ActionAnim 的新路径
-##   on_resolve_skill/on_resolve_item 返回 true 表示已自行完成演出，不再追加旧固定等待。
+##   on_resolve_combat_async(attacker, defender)  # 敌方与托管都等待演出完成
 ##   on_check_battle_end() -> bool（已分胜负）
 ##   on_clear_range_highlight()
 ##   on_clear_selection()           # 托管/切开关时清 selected_unit
@@ -43,15 +40,11 @@ const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 # ---- 注入的只读引用（setup 时由 battle.gd 设置）----
 var grid: GridSystem
 var turn: TurnManager
-var chapter: Dictionary
 var unit_sprites: Dictionary   # { unitId -> UnitSprite3D }
 
 # ---- Callable 注入面 ----
-var on_resolve_combat: Callable
 var on_resolve_skill: Callable
 var on_resolve_item: Callable
-var on_resolve_combat_sync: Callable
-## 新演出路径由场景集成者注入；为空时继续使用旧 sync 回调与固定等待。
 var on_resolve_combat_async: Callable
 var on_check_battle_end: Callable
 ## 完整回合结束（敌方相位末尾）时的胜负判定（battle.gd 绑定 end_of_round=true）：
@@ -87,10 +80,9 @@ var _hosting_running: bool = false  # 防止 start_player_auto_phase 重入
 const MODE_IDLE := 0
 
 
-func setup(p_grid: GridSystem, p_turn: TurnManager, p_chapter: Dictionary, p_unit_sprites: Dictionary) -> void:
+func setup(p_grid: GridSystem, p_turn: TurnManager, p_unit_sprites: Dictionary) -> void:
 	grid = p_grid
 	turn = p_turn
-	chapter = p_chapter
 	unit_sprites = p_unit_sprites
 
 
@@ -171,12 +163,6 @@ func get_action_anim_options(unit_id: StringName) -> Dictionary:
 	return { &"anim_speed": speed, &"skip": skipped }
 
 
-func _play_skill(unit: Dictionary, targets: Array, action: Dictionary) -> Variant:
-	if action.has(&"area_center"):
-		return await on_resolve_skill.call(unit, targets, action.skillId, action.area_center)
-	return await on_resolve_skill.call(unit, targets, action.skillId)
-
-
 func _action_delay(unit_id: StringName, seconds: float) -> void:
 	var options := get_action_anim_options(unit_id)
 	if bool(options[&"skip"]):
@@ -196,9 +182,7 @@ func toggle_hosting(can_start_now: bool) -> void:
 
 
 func update_host_btn_text() -> void:
-	# host_btn 由 BattleUI 持有；battle.gd 在注入时会把这个 Callable 也接上，
-	# 但为兼容「host_btn 还没建好」的早期调用，这里通过 on_update_host_btn 注入。
-	# 简化：host_btn 引用由 battle.gd 在 setup 后用 set_host_btn 传入。
+	# BattleUI 装配完按钮后通过 set_host_btn 注入。
 	if _host_btn != null:
 		_host_btn.text = "关闭托管" if hosting_active else "开启托管"
 
@@ -240,7 +224,7 @@ func start_player_auto_phase() -> void:
 		turn.end_turn()
 
 
-## 单个玩家单位的自动行动（镜像 _enemy_act）。攻击走 on_resolve_combat（含经验结算）。
+## 托管单位使用玩家 AI 提供目标和行动。
 func _player_auto_act(u: Dictionary) -> void:
 	var enemies: Array = []
 	for e in grid.units.values():
@@ -255,37 +239,7 @@ func _player_auto_act(u: Dictionary) -> void:
 	# 场级托管难度覆盖单位 pref 的 difficulty（未单独配置时无该键 → 用场级档）
 	pref[&"difficulty"] = host_difficulty
 	var decision := PlayerAI.decide(u, grid, enemies, pref)
-	var us: UnitSprite3D = unit_sprites.get(u.id)
-	if us == null:
-		u.hasActed = true
-		return
-	var move_target = decision.moveTarget
-	if move_target != null and (move_target as Vector2i) != u.position:
-		var path := grid.find_path(u.position, move_target, u.moveType, u.stats.mov)
-		if not path.is_empty():
-			await move_unit(us, path)
-			await _action_delay(u.id, 0.2)
-	# 按 action.type 分发：普攻 / 技能 / 物品
-	var act: Dictionary = decision.get(&"action", { &"type": &"normal" })
-	var act_type: StringName = act.get(&"type", &"normal")
-	var tgts: Array = act.get(&"targets", [])
-	var acted := false
-	if act_type == &"skill" and act.has(&"skillId"):
-		await _play_skill(u, tgts, act)
-		acted = true
-	elif act_type == &"item" and act.has(&"itemId"):
-		await on_resolve_item.call(u, tgts, act.get(&"entry", {}))
-		acted = true
-	elif not decision.attackTarget.is_empty() and not decision.attackTarget.isDead:
-		# 玩家方攻击走 async 版 on_resolve_combat（含经验 + hasActed 设置）
-		await on_resolve_combat.call(u, decision.attackTarget, func():
-			on_set_mode.call(MODE_IDLE)
-			on_check_battle_end.call()
-		)
-		acted = true
-	if not acted:
-		# 没攻击/技能/物品：手动标记已行动（移动也算消耗本回合行动）
-		u.hasActed = true
+	await _execute_decision(u, decision, true)
 
 
 # ============================================================
@@ -331,34 +285,36 @@ func _enemy_act(enemy: Dictionary) -> void:
 	if players.is_empty():
 		return
 	var decision := EnemyAI.decide(enemy, grid, players, enemy_difficulty, [], tactical_enemy_positioning)
-	var us: UnitSprite3D = unit_sprites[enemy.id]
-	if us == null:
+	await _execute_decision(enemy, decision, false)
+
+
+## 两侧共用移动和行动时序。敌方由 start_enemy_phase 统一标记行动并检查胜负。
+func _execute_decision(unit: Dictionary, decision: Dictionary, hosted: bool) -> void:
+	var sprite: UnitSprite3D = unit_sprites.get(unit.id)
+	if sprite == null:
+		if hosted:
+			unit.hasActed = true
 		return
-	var move_target = decision.moveTarget
-	if move_target != null and (move_target as Vector2i) != enemy.position:
-		var path := grid.find_path(enemy.position, move_target, enemy.moveType, enemy.stats.mov)
+	var target: Variant = decision.moveTarget
+	if target != null and target != unit.position:
+		var path := grid.find_path(unit.position, target, unit.moveType, unit.stats.mov)
 		if not path.is_empty():
-			await move_unit(us, path)
-			await _action_delay(enemy.id, 0.2)
-	# 按 action.type 分发：普攻 / 技能 / 物品
-	var act: Dictionary = decision.get(&"action", { &"type": &"normal" })
-	var act_type: StringName = act.get(&"type", &"normal")
-	var tgts: Array = act.get(&"targets", [])
-	if act_type == &"skill" and act.has(&"skillId"):
-		# 新处理器返回 true 表示已 await ActionAnim；旧处理器保留按偏好缩放后的固定停顿。
-		var handled: Variant = await _play_skill(enemy, tgts, act)
-		if not bool(handled):
-			await _action_delay(enemy.id, 0.9)
-	elif act_type == &"item" and act.has(&"itemId"):
-		var handled: Variant = await on_resolve_item.call(enemy, tgts, act.get(&"entry", {}))
-		if not bool(handled):
-			await _action_delay(enemy.id, 0.7)
+			await move_unit(sprite, path)
+			await _action_delay(unit.id, 0.2)
+	var action: Dictionary = decision.get(&"action", {})
+	var kind: StringName = action.get(&"type", &"normal")
+	var targets: Array = action.get(&"targets", [])
+	if kind == &"skill" and action.has(&"skillId"):
+		await on_resolve_skill.call(unit, targets, action.skillId, action.get(&"area_center", Vector2i(-1, -1)))
+	elif kind == &"item" and action.has(&"itemId"):
+		await on_resolve_item.call(unit, targets, action.get(&"entry", {}))
 	elif not decision.attackTarget.is_empty() and not decision.attackTarget.isDead:
-		if on_resolve_combat_async.is_valid():
-			await on_resolve_combat_async.call(enemy, decision.attackTarget)
-		else:
-			on_resolve_combat_sync.call(enemy, decision.attackTarget)
-			await _action_delay(enemy.id, 0.9)
+		await on_resolve_combat_async.call(unit, decision.attackTarget)
+		if hosted and is_inside_tree():
+			on_set_mode.call(MODE_IDLE)
+			on_check_battle_end.call()
+	elif hosted:
+		unit.hasActed = true
 
 
 ## 手动、托管和敌军共用含起点的完整路径。手动移动始终播放，自动移动可跳过。

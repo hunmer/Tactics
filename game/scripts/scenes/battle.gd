@@ -11,6 +11,7 @@
 ##   - RangeOverlay (Node2D)      地形回退铺底 + 移动/攻击范围菱形描边 + 光标金色呼吸框
 ##   - TurnDirector (Node)        敌方 AI 回合 + 玩家方托管编排 + 偏好数据
 ##   - BattleUI    (CanvasLayer)  屏幕空间 UI 装配层（信号/注入面/共用容器/预览面板/演出包装；
+##   - BattleActionExecution (RefCounted) 结算、演出、剧情与行动收尾
 ##     HUD/单位菜单/单位详情/结果横幅再拆为 battle_ui_{hud,unit_menu,unit_detail,banner}.gd 子模块）
 ##   - BattleActionPresentation (Node) 地图与舞台行动演出、死亡收尾和奖励展示
 ##   - BattleFx    (Node)         通用飘字，伤害数字由 ActionAnim 的 HitFeedback 显示
@@ -46,7 +47,6 @@ const BattlefieldStream = preload("res://scripts/iso/battlefield_stream.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const ActionAnimScript = preload("res://scripts/battle/action_anim.gd")
 const ImmersiveCameraScript = preload("res://scripts/battle/immersive_camera.gd")
-const BattleActionResolver = preload("res://scripts/battle/battle_action_resolver.gd")
 const BattleThreatDataScript = preload("res://scripts/battle/battle_threat_data.gd")
 const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 const RangePreview := preload("res://scripts/battle/battle_range_preview.gd")
@@ -69,6 +69,7 @@ const BattleSpriteFlowScript = preload("res://scripts/battle/battle_sprite_flow.
 const WorkspaceScenes = preload("res://scripts/studio/workspace_scenes.gd")
 
 var action_anim: Node = null
+var _actions := preload("res://scripts/battle/battle_action_execution.gd").new(self)
 var _presentation: ActionPresentationScript
 var _immersive_camera: Node = null
 # 独立沉浸舞台（SubViewport 场景；开关开启时战斗演出整体进入舞台）。
@@ -385,7 +386,7 @@ func _configure_battle_core() -> void:
 	add_child(turn)
 	# 1b. 回合编排器（敌方 AI + 玩家方托管）
 	turn_director = TurnDirector.new()
-	turn_director.setup(grid, turn, chapter, _unit_sprites)
+	turn_director.setup(grid, turn, _unit_sprites)
 	turn_director.tactical_enemy_positioning = bool(chapter.get("tactical_enemy_positioning", false))
 	_action_history.rewinds_remaining = int(chapter.get("undo_limit", -1))
 	# AI 难度档：冒险出征注入的档案难度优先（非法/缺失由 validate 拦下）；
@@ -737,7 +738,6 @@ func _pick_battle_cell(screen_pos: Vector2) -> Vector2i:
 ## 把 battle.gd 自己的方法注入 turn_director（让它能回交战斗演出 / 胜负 / 状态机修改，
 ## 而无需持有父场景引用）。
 func _inject_turn_director_callables() -> void:
-	turn_director.on_resolve_combat = _resolve_combat
 	turn_director.on_resolve_skill = _resolve_skill
 	turn_director.on_resolve_item = _resolve_item
 	# 普攻统一在 ActionAnim 完成后再刷新死亡/经验；敌方与托管也走同一入口。
@@ -806,7 +806,7 @@ func _inject_battle_ui_callables() -> void:
 	battle_ui.on_resolve_skill = _resolve_skill
 	battle_ui.on_resolve_item = _resolve_item
 	battle_ui.talk_options = _story_flow.talk_options
-	battle_ui.on_talk = _resolve_talk
+	battle_ui.on_talk = _actions.talk
 	battle_ui.on_finish_player_action = _finish_player_action
 	battle_ui.on_clear_selection = _clear_selection
 	battle_ui.on_clear_pending_move_undo = _clear_pending_move_undo
@@ -919,16 +919,14 @@ func _hud_command(command_id: String, unit_id: String) -> void:
 	if unit.is_empty() or mode != Mode.UNIT_SELECTED:
 		return
 	match command_id:
-		SrpgBattleAdapterScript.CMD_ATTACK, SrpgBattleAdapterScript.CMD_SKILL:
+		SrpgBattleAdapterScript.CMD_ATTACK, SrpgBattleAdapterScript.CMD_SKILL, SrpgBattleAdapterScript.CMD_ITEM:
 			battle_ui.close_unit_detail()
 			if _pending_move_undo.is_empty():
-				_pending_move_undo = { &"unit": unit, &"from": unit.position, &"facing": FacingRules.get_facing(unit) }
-			battle_ui.open_skill_picker(unit)
-		SrpgBattleAdapterScript.CMD_ITEM:
-			battle_ui.close_unit_detail()
-			if _pending_move_undo.is_empty():
-				_pending_move_undo = { &"unit": unit, &"from": unit.position, &"facing": FacingRules.get_facing(unit) }
-			battle_ui.open_item_picker(unit)
+				_remember_move(unit)
+			if command_id == SrpgBattleAdapterScript.CMD_ITEM:
+				battle_ui.open_item_picker(unit)
+			else:
+				battle_ui.open_skill_picker(unit)
 		SrpgBattleAdapterScript.CMD_WAIT:
 			_hud_wait(unit)
 		SrpgBattleAdapterScript.CMD_CANCEL:
@@ -937,34 +935,8 @@ func _hud_command(command_id: String, unit_id: String) -> void:
 			pass
 
 
-func _resolve_talk(actor: Dictionary, option: Dictionary) -> void:
-	battle_ui.close_menu()
-	_clear_pending_move_undo()
-	mode = Mode.ANIMATING
-	await _story_flow.play_entries(option.entries)
-	if not is_inside_tree():
-		return
-	_story_flow.talk.resolve(option, grid)
-	var target: Dictionary = option.target
-	if target.get("surrendered", false):
-		var sprite: UnitSprite3D = _unit_sprites.get(target.id)
-		if sprite != null:
-			sprite.hide()
-	else:
-		battle_ui.update_unit_sprite(target)
-	actor.hasActed = true
-	battle_ui.update_unit_sprite(actor)
-	_finish_player_action(actor, "交谈 · " + String(target.name))
-
-
-## 待机：与行动菜单「等待」同语义（移动生效、不可撤销、记一条行动、可能自动结束回合）。
 func _hud_wait(unit: Dictionary) -> void:
-	battle_ui.close_menu()
-	battle_ui.close_unit_detail()
-	_pending_move_undo.clear()
-	unit.hasActed = true
-	battle_ui.update_unit_sprite(unit)
-	_finish_player_action(unit, "等待 " + String(unit.get(&"name", unit.id)))
+	_actions.wait_unit(unit)
 
 
 ## 行动回溯只打开记录，选定时间点后才消耗次数。
@@ -1601,7 +1573,7 @@ func _on_tile_click(x: int, y: int) -> void:
 			var reach: Array = ProfessionData.unit_attack_range(selected_unit)
 			var distance: int = GridSystem.distance(selected_unit.position, u.position)
 			if distance >= int(reach[0]) and distance <= int(reach[1]):
-				_pending_move_undo = { &"unit": selected_unit, &"from": selected_unit.position, &"facing": FacingRules.get_facing(selected_unit) }
+				_remember_move(selected_unit)
 				battle_ui.open_skill_picker(selected_unit)
 			else:
 				# 红格包含移动后射程，必须先走到合法站位，不能隔空结算。
@@ -1695,12 +1667,16 @@ func _refresh_enemy_danger() -> void:
 # ============================================================
 # 移动
 # ============================================================
+func _remember_move(unit: Dictionary) -> void:
+	_pending_move_undo = { &"unit": unit, &"from": unit.position, &"facing": FacingRules.get_facing(unit) }
+
+
 ## 原地弹出行动菜单：不移动即可攻击/技能/物品/等待。
 ## _pending_move_undo 记录 from == 当前位置，ESC 取消时
 ## _cancel_move 的无位移分支只关菜单并回到选中态，天然兼容。
 func _open_menu_in_place() -> void:
 	var u: Dictionary = selected_unit
-	_pending_move_undo = { &"unit": u, &"from": u.position, &"facing": FacingRules.get_facing(u) }
+	_remember_move(u)
 	battle_ui.open_unit_menu(u, u.position, u.position)
 
 
@@ -1716,7 +1692,7 @@ func _perform_move(u: Dictionary, target: Vector2i) -> void:
 		return
 	mode = Mode.ANIMATING
 	# 取消行动菜单时恢复移动前的位置和朝向。
-	_pending_move_undo = { &"unit": u, &"from": from_pos, &"facing": FacingRules.get_facing(u) }
+	_remember_move(u)
 	var us: UnitSprite3D = _unit_sprites[u.id]
 	await turn_director.move_unit(us, path, true)
 	battle_ui.open_unit_menu(u, target, from_pos)
@@ -1724,69 +1700,25 @@ func _perform_move(u: Dictionary, target: Vector2i) -> void:
 	_range_preview.update_threat_arrows(selected_unit, target)
 
 
-# ============================================================
-# 战斗演出
-# ============================================================
-## 夹击追击结果日志（读 resolver result.pincer，纯表现：结算/死亡已由 resolver
-## 落地，这里只补一条引擎日志，玩家在【日志】Tab 可见追击攻击者与伤害）。
-func _log_pincer_result(tag: String, result: Dictionary) -> void:
-	var pincer: Dictionary = result.get(&"pincer", {})
-	if not bool(pincer.get(&"active", false)):
-		return
-	var partner_id := StringName(pincer.get(&"partner_id", &""))
-	var partner_name := String(partner_id)
-	if grid != null and grid.units.has(partner_id):
-		partner_name = String((grid.units[partner_id] as Dictionary).get(&"name", partner_name))
-	print("[%s-pincer] %s 追击 +%d%s" % [
-		tag, partner_name, int(pincer.get(&"damage", 0)),
-		" 击倒" if bool(pincer.get(&"died", false)) else ""])
-
-
-## 演出会恢复开演时的姿态；先应用结算后的朝向，使收尾时仍面向目标。
-func _sync_attack_facings(attacker: Dictionary, result: Dictionary) -> void:
-	_sync_sprite_facing(attacker)
-	var pincer: Dictionary = result.get(&"pincer", {})
-	if bool(pincer.get(&"active", false)):
-		_sync_sprite_facing(grid.units.get(pincer[&"partner_id"], {}))
-
-
+## 菜单保留完成回调。敌方与托管等待同一个普攻入口。
 func _resolve_combat(attacker: Dictionary, defender: Dictionary, on_done: Callable) -> void:
 	await _resolve_combat_async(attacker, defender)
 	if is_inside_tree() and on_done.is_valid():
 		on_done.call()
 
 
-## 唯一普攻结算入口：先落地 CombatSystem，再完整播放事件，最后统一刷新死亡/经验。
-## TurnDirector 敌方/托管直接 await 本函数；手动路径经上方回调包装保持原状态机。
 func _resolve_combat_async(attacker: Dictionary, defender: Dictionary) -> void:
-	_clear_pending_move_undo()
-	_clear_range_highlight()
-	mode = Mode.ANIMATING
-	await _story_flow.play_duels(attacker, [defender])
-	if not is_inside_tree():
-		return
-	print("[combat] %s → %s atk_hp=%d def_hp=%d" % [
-		attacker.name, defender.name, attacker.hp, defender.hp])
-	# 结算（execute+死亡标志+hasActed+经验）走共享 resolver；演出在结算后播放。
-	var outcome := BattleActionResolver.resolve_attack(attacker, defender, grid, _drop_ctx)
-	var result: Dictionary = outcome[&"combat"]
-	_sync_attack_facings(attacker, result)
-	var event: Dictionary = result.get(&"attack_event", {})
-	var options := turn_director.get_action_anim_options(attacker.id)
-	print("[combat-event] impacts=%d anim_speed=%.2f skip=%s" % [
-		(event.get(&"impacts", []) as Array).size(),
-		float(options.get(&"anim_speed", 1.0)),
-		str(options.get(&"skip", false)),
-	])
-	_log_pincer_result("combat", result)
-	for participant in [attacker, defender]:
-		_story_flow.queue_low(participant)
-	await _presentation.present_attack(attacker, defender, outcome, options)
-	await _story_flow.play_retreats()
-	if not is_inside_tree():
-		return
-	# 双方任一为 boss 都算接战。奖励演出结束后再触发剧情。
-	await _story_flow.boss_engage_act(attacker, defender)
+	await _actions.attack(attacker, defender)
+
+
+func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, center := Vector2i(-1, -1)) -> bool:
+	await _actions.skill(caster, targets, skill_id, center)
+	return true
+
+
+func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> bool:
+	await _actions.item(user, targets, item_entry)
+	return true
 
 
 # ============================================================
@@ -1799,106 +1731,12 @@ func _on_impact_presented(impact: Dictionary) -> void:
 		renderer.atmosphere.impact(impact)
 
 
-# ============================================================
-# 技能 / 物品 演出（统一 ActionAnim；物品保留自身短动画）
-# ============================================================
-## 技能先落地 SkillSystem，再播放其 attack_event；返回 true 告知 TurnDirector 已自行 await。
-func _resolve_skill(caster: Dictionary, targets: Array, skill_id: StringName, center := Vector2i(-1, -1)) -> bool:
-	_clear_pending_move_undo()
-	_clear_range_highlight()
-	if targets.is_empty():
-		caster.hasActed = true
-		return true
-	mode = Mode.ANIMATING
-	await _story_flow.play_duels(caster, targets)
-	if not is_inside_tree():
-		return true
-	# 结算（execute+死亡标志+hasActed+经验）走共享 resolver；演出在结算后播放。
-	# grid 实参启用物理伤害技能的夹击追击（与普攻同规则，见 resolver 文件头）。
-	var outcome := BattleActionResolver.resolve_skill(caster, targets, skill_id, _drop_ctx, grid)
-	var result: Dictionary = outcome[&"skill"]
-	_sync_attack_facings(caster, result)
-	var event: Dictionary = result.get(&"attack_event", {})
-	var options := turn_director.get_action_anim_options(caster.id)
-	print("[skill-event] skill=%s impacts=%d skip=%s" % [
-		String(skill_id),
-		(event.get(&"impacts", []) as Array).size(),
-		str(options.get(&"skip", false)),
-	])
-	_log_pincer_result("skill", result)
-	for participant in [caster] + targets:
-		_story_flow.queue_low(participant)
-	await _presentation.present_skill(caster, targets, skill_id, center, outcome, options)
-	await _story_flow.play_retreats()
-	if not is_inside_tree():
-		return true
-	mode = Mode.IDLE
-	await _story_flow.boss_state_act()
-	_check_battle_end()
-	return true
-
-
-## 物品演出。item_entry 为 {id, uses}。
-func _resolve_item(user: Dictionary, targets: Array, item_entry: Dictionary) -> bool:
-	_clear_pending_move_undo()
-	_clear_range_highlight()
-	if targets.is_empty() or item_entry.is_empty():
-		user.hasActed = true
-		return true
-	mode = Mode.ANIMATING
-	await _story_flow.play_duels(user, targets)
-	if not is_inside_tree():
-		return true
-	# 结算先行（execute+死亡标志+hasActed）走共享 resolver；投掷致死在演出后收尾。
-	var outcome := BattleActionResolver.resolve_item(user, targets, item_entry, _drop_ctx)
-	_sync_sprite_facing(user)
-	# 演出与奖励共用同一次采样（普攻/技能同款：只影响表现，不动结算）。
-	var options := turn_director.get_action_anim_options(user.id)
-	for participant in targets:
-		_story_flow.queue_low(participant)
-	await _presentation.present_item(user, outcome, options)
-	await _story_flow.play_retreats()
-	if not is_inside_tree():
-		return true
-	await _presentation.present_rewards(user, outcome, options)
-	if not is_inside_tree():
-		return true
-	mode = Mode.IDLE
-	await _story_flow.boss_state_act()
-	_check_battle_end()
-	return true
-
-
 func _on_unit_death(u: Dictionary) -> void:
 	_presentation.on_unit_death(u)
 
 
-# ============================================================
-# 玩家行动收尾（菜单UI在 battle_ui；这里只保留状态机收尾）
-# ============================================================
-## 玩家手动行动（攻击/技能/物品/等待）结束后的统一收尾。
-## label：行动记录文案（battle_ui 传入；空则记「行动 · 单位名」）。
 func _finish_player_action(u: Dictionary, label: String = "") -> void:
-	_handoff.cancel()
-	if label.is_empty():
-		label = "行动 · " + String(u.get(&"name", u.id))
-	_record_player_action(label)
-	_clear_range_highlight()
-	selected_unit = {}
-	if _battle_ended:
-		return
-	mode = Mode.IDLE
-	_commit_snapshot()
-	_check_battle_end()
-	if _battle_ended or turn.phase != &"player" or turn_director.is_hosting():
-		return
-	if turn.all_player_acted():
-		# 回合切换停顿与行动演出同节奏（倍速/Shift 采样；手动玩家无 skip）。
-		await turn_director._action_delay(u.id, 0.3)
-		if not _battle_ended and turn.phase == &"player" and turn.all_player_acted() and mode == Mode.IDLE:
-			turn.end_turn()
-		return
-	_handoff.schedule(self, _select_next_ready_unit.bind(u.id))
+	await _actions.finish_player_action(u, label)
 
 
 func _select_next_ready_unit(previous_id: StringName) -> void:

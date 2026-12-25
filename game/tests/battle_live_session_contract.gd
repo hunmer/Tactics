@@ -30,7 +30,7 @@ const TMP := "res://.tmp/battle_live_session_contract_tmp"
 const PID := "5f1e2b3c-1111-4a5b-9c8d-0a1b2c3d4e5f"
 const OTHER_PID := "99999999-8888-7777-6666-abcdefabcdef"
 const LEVEL_ID := "l1"
-const BROKEN_DIR := "/dev/null/battle_live_session_broken"
+const FaultyStore := preload("res://tests/fixtures/faulty_profile_store.gd")
 
 var _checks := 0
 var _fails: Array[String] = []
@@ -93,6 +93,8 @@ func _teardown() -> void:
 	for session in _sessions:
 		if is_instance_valid(session) and session is SessionScript:
 			session.leave_studio_campaign()
+			session.free()
+	_sessions.clear()
 	CacheScript.remove_tree(TMP)
 
 
@@ -303,6 +305,9 @@ func _test_prepare_reload() -> void:
 	if not bool(ctx.get("ok", false)):
 		return
 	_expect(session.create_profile("热更乙").get("ok", false), "S2 建档")
+	# 每次重部署都要从同一份出征前库存领取补给。
+	session._state.inventory = [{"id": "hpPotion", "uses": 1}]
+	session._state.carry_templates[0] = [{"id": "hpPotion", "count": 1}]
 	var prep_a: Dictionary = session.prepare_battle(LEVEL_ID)
 	_expect(prep_a.get("ok", false), "S2 A 代出征：" + str(prep_a.get("error", "")))
 	var token_a := str(prep_a.get("token", ""))
@@ -331,7 +336,10 @@ func _test_prepare_reload() -> void:
 	# 零全局副作用：配置仍是 A 代；旧 attempt 未动；可重复准备；旧令牌仍可存快照
 	_expect(str((session.list_levels()[0] as Dictionary).get("name", "")) == "第一关（A 代）", "S2 准备不切换内容配置")
 	_expect(str(session.get_interrupted_battle().get("token", "")) == token_a, "S2 准备不改旧 attempt")
+	_expect(session._attempt.snapshot.inventory.size() == 1, "S2 准备不能消耗出征前快照中的补给")
 	var prepared_twice: Dictionary = session.prepare_live_reload(token_a, candidate)
+	_expect(prepared_twice.get("chapter", {}).get("playerUnits", [{}])[0].get("items", []).size() == 1,
+		"S2 重复准备仍应发放同一份补给")
 	_expect(prepared_twice.get("ok", false), "S2 准备可重复执行：" + str(prepared_twice.get("error", "")))
 	var saved: Dictionary = session.save_battle_progress(token_a, chapter_a, _battle_state(1))
 	_expect(saved.get("ok", false), "S2 准备后旧令牌仍可存快照：" + str(saved.get("error", "")))
@@ -357,6 +365,7 @@ func _test_prepare_reload() -> void:
 	_expect(session.save_battle_progress(token_a, chapter_a, _battle_state(2)).get("ok", false), "S2 拒绝后原局可继续存快照")
 
 	session.settle_battle(token_a, "abandon", chapter_a)
+	_expect(session.get_profile().inventory.size() == 1, "S2 放弃后恢复准备热更前的补给")
 	session.leave_studio_campaign()
 
 
@@ -444,6 +453,8 @@ func _test_commit_rollback() -> void:
 	if not bool(ctx.get("ok", false)):
 		return
 	_expect(session.create_profile("热更丁").get("ok", false), "S4 建档")
+	session._state.inventory = [{"id": "hpPotion", "uses": 1}]
+	session._state.carry_templates[0] = [{"id": "hpPotion", "count": 1}]
 	var prep_a: Dictionary = session.prepare_battle(LEVEL_ID)
 	_expect(prep_a.get("ok", false), "S4 A 代出征")
 	var token_a := str(prep_a.get("token", ""))
@@ -457,15 +468,17 @@ func _test_commit_rollback() -> void:
 	var prepared: Dictionary = session.prepare_live_reload(token_a, candidate)
 	_expect(prepared.get("ok", false), "S4 准备事务")
 
-	# 注入落盘失败（目录不可写），提交必须失败并回滚
-	var good_dir: String = session.base_dir
-	session.base_dir = BROKEN_DIR
+	# 通过存储层注入写失败，避免依赖特定操作系统上的不可写路径。
+	var faulty := FaultyStore.new()
+	faulty.base_dir = session.base_dir
+	session._store = faulty
 	var committed: Dictionary = session.commit_live_reload(token_a, prepared)
 	_expect(not committed.get("ok", false), "S4 落盘失败时提交返回失败")
 	_expect(str(committed.get("error", "")).contains("回滚"), "S4 失败文案说明已回滚可重试：" + str(committed.get("error", "")))
 
-	# 恢复可写目录后验证原局无损
-	session.base_dir = good_dir
+	_expect(session._attempt.snapshot.inventory.size() == 1 and session.get_profile().inventory.is_empty(),
+		"S4 提交失败后出征快照保留补给，战中库存仍已扣除")
+	faulty.fail_saves = false
 	_expect(str(session.get_interrupted_battle().get("token", "")) == token_a, "S4 回滚后旧 attempt 保留")
 	_expect(str((session.list_levels()[0] as Dictionary).get("name", "")) == "第一关（A 代）", "S4 回滚后配置仍是 A 代")
 	_expect(session.save_battle_progress(token_a, chapter_a, _battle_state(4)).get("ok", false), "S4 回滚后原局可继续存快照")
@@ -478,7 +491,9 @@ func _test_commit_rollback() -> void:
 	_expect(session.save_battle_progress(token_b, prepared.get("chapter", {}), _battle_state(5)).get("ok", false), "S4 重试后新令牌存快照")
 	_expect(str((session.list_levels()[0] as Dictionary).get("name", "")) == "第一关（B 代）", "S4 重试后配置切到 B 代")
 	_expect(not session.settle_battle(token_a, "win", chapter_a).get("ok", false), "S4 重试后旧令牌仍被拒")
+	_expect(session.get_profile().inventory.is_empty(), "S4 重试成功后战中库存不得重复保留已发补给")
 	session.settle_battle(token_b, "abandon", prepared.get("chapter", {}))
+	_expect(session.get_profile().inventory.size() == 1, "S4 交接后放弃仍能恢复出征前补给")
 	session.leave_studio_campaign()
 
 

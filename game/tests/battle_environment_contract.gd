@@ -1,5 +1,6 @@
 extends SceneTree
 
+const Water := preload("res://scripts/iso/battle_water.gd")
 const Field = preload("res://scripts/iso/battle_environment.gd")
 var failures := 0
 
@@ -240,7 +241,7 @@ func _check_river_course() -> void:
 		points.append(Field.Iso.grid_to_world(cell))
 		styles.append(Color(0, 1, 1, 0.56))
 	var size := Vector2i(3, 3)
-	var bend := Field.RiverCourse.bake(size, points, banks, styles)
+	var bend := Water.RiverCourse.bake(size, points, banks, styles)
 	check(bend.get_pixel(1, 0).r > 0.5 and bend.get_pixel(2, 1).g > 0.5, "平水河道顺弯转向")
 	var corner := bend.get_pixel(2, 0)
 	check(corner.r > 0.3 and corner.g > 0.3, "弯角保留两个方向的流动")
@@ -248,10 +249,10 @@ func _check_river_course() -> void:
 	check(pool.r == 0 and pool.g == 0 and pool.a == 1 and bend.get_pixel(1, 1).a == 0, "孤立水格不造急流，陆地不参与混色")
 	points.reverse()
 	banks.reverse()
-	check(bend.get_data() == Field.RiverCourse.bake(size, points, banks, styles).get_data(), "单格重建改变实例顺序仍保持流向")
+	check(bend.get_data() == Water.RiverCourse.bake(size, points, banks, styles).get_data(), "单格重建改变实例顺序仍保持流向")
 	points[1].y = Field.Iso.LEVEL_HEIGHT
 	points[2].y = Field.Iso.LEVEL_HEIGHT
-	var drop := Field.RiverCourse.bake(size, points, banks, styles)
+	var drop := Water.RiverCourse.bake(size, points, banks, styles)
 	check(drop.get_pixel(2, 1).g < 0 and drop.get_pixel(1, 0).r < 0, "水位落差优先于平水段默认流向")
 	points.clear()
 	banks.clear()
@@ -261,7 +262,7 @@ func _check_river_course() -> void:
 			points.append(Field.Iso.grid_to_world(Vector2i(x, y)))
 			banks.append([2, 0, 8][y])
 			styles.append(Color(0, 1, 1, 0.56))
-	var wide := Field.RiverCourse.bake(Vector2i(8, 3), points, banks, styles)
+	var wide := Water.RiverCourse.bake(Vector2i(8, 3), points, banks, styles)
 	var center := wide.get_pixel(4, 1)
 	check(center.r > 0.5 and center.g == 0 and center.b > wide.get_pixel(4, 0).b, "宽河河心顺岸流动，深于两侧")
 
@@ -286,13 +287,13 @@ func _check_falls(renderer: Node) -> void:
 	for cell in [Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(1, 1)]:
 		water.append(Field.Iso.grid_to_world(cell, 4 if cell.y == 0 else 1))
 	var edges: Array[Vector2i] = [Vector2i(0, 1), Vector2i(2, 3)]
-	check(Field.RiverFalls.joins(water, edges) == [Vector2(0, 1), Vector2(1, 0)], "并排瀑布只在外沿收口")
+	check(Water.RiverFalls.joins(water, edges) == [Vector2(0, 1), Vector2(1, 0)], "并排瀑布只在外沿收口")
 	water[3].y -= Field.Iso.LEVEL_HEIGHT
-	check(Field.RiverFalls.joins(water, edges) == [Vector2.ZERO, Vector2.ZERO], "不同落点各自接入低处水面")
-	for side: Vector2i in Field.RiverCourse.SIDES:
+	check(Water.RiverFalls.joins(water, edges) == [Vector2.ZERO, Vector2.ZERO], "不同落点各自接入低处水面")
+	for side: Vector2i in Water.RiverCourse.SIDES:
 		var high := Field.Iso.grid_to_world(Vector2i.ONE, 3.5)
 		var low := Field.Iso.grid_to_world(Vector2i.ONE + side, -0.5)
-		var edge := Field.RiverFalls.transform_for(high, low)
+		var edge := Water.RiverFalls.transform_for(high, low)
 		var half := Vector3(side.x, 0, side.y) * Field.Iso.GRID_STEP * 0.5
 		check(edge.origin.is_equal_approx(high + half) and (edge * Vector3.DOWN).is_equal_approx(low - half),
 			"四向水帘精确对齐上下水位")
@@ -366,7 +367,7 @@ func _check_rounded_banks(renderer: Node) -> void:
 	check(corners.get_pixel(1, 3).r == -1.0 and corners.get_pixel(3, 3).r == 1.0
 		and corners.get_pixel(2, 3).r == 0.0, "河口两岸朝各自陆地收拢，河心保持平直")
 	for material: ShaderMaterial in [field._shared.Cliffs, field._shared.Puddles, field.layers.Glints.material_override,
-			field._water_bases.values()[0], field.ground(renderer._surface_texture(&"grass", &"top"))]:
+			field.water._bases.values()[0], field.ground(renderer._surface_texture(&"grass", &"top"))]:
 		check(material.get_shader_parameter("round_corners") and material.get_shader_parameter("corner_map")
 			== field.edge_blend.corner_texture, "岸边各层共用同一份圆角位置")
 	var pos := Vector2i(1, 1)
@@ -403,7 +404,7 @@ func _check_water_tiles(renderer: Node) -> void:
 	var settings: Image = layer.material_override.get_shader_parameter("water_settings").get_image()
 	check(settings.get_pixel(0, 0).a == 0 and settings.get_pixel(1, 0).r == 0.5 and settings.get_pixel(3, 0).r == 1.0,
 		"流速插值排除岸边陆地")
-	var tiles := Field.WaterTiles.new()
+	var tiles := Water.WaterTiles.new()
 	var shores := []
 	for x in range(1, 5):
 		var surface: Dictionary = renderer.cell_blocks_snapshot(Vector2i(x, 0)).back()
@@ -415,7 +416,7 @@ func _check_water_tiles(renderer: Node) -> void:
 	check(tiles.styles[2].is_equal_approx(Color(0, 1, 1, 0.56)) and tiles.styles[3].is_equal_approx(Color(2, 1, 1, 0.78)),
 		"无配置素材与内建水格分别回退")
 	var atlas: Image = layer.material_override.get_shader_parameter("water_tiles").get_image()
-	var size := Field.WaterTiles.SIZE
+	var size := Water.WaterTiles.SIZE
 	check(atlas.get_size() == Vector2i.ONE * size * 2 and atlas.get_pixel(0, 0).g > 0.95
 		and atlas.get_pixel(size, 0).r > 0.95, "相邻顶面颜色独立")
 	tiles.add({"water_top": source,
@@ -434,8 +435,8 @@ func _check_reflections(renderer: Node) -> void:
 	var water: ShaderMaterial = field.layers.Glints.material_override
 	var atlas: Texture2D = water.get_shader_parameter("bank_atlas")
 	var lookup: Texture2D = water.get_shader_parameter("bank_sources")
-	var data: Image = field._main.reflections._sources
-	check(lookup.get_width() == field._main.reflections.STRIDE and lookup.get_height() == 1, "只为水格分配倒影数据")
+	var data: Image = field.water.surfaces[Vector2i.ZERO].reflections._sources
+	check(lookup.get_width() == field.water.surfaces[Vector2i.ZERO].reflections.STRIDE and lookup.get_height() == 1, "只为水格分配倒影数据")
 	check(data.get_pixel(2, 0).a > 0.0 and data.get_pixel(3, 0).r > 0.0, "近岸树木记录图集序号和显示尺寸")
 	renderer.set_torch_blocks([{"x": 1, "y": 0, "light_color": Color(0.9, 0.4, 0.15), "light_energy": 1.2}])
 	check(data.get_pixel(1, 0).is_equal_approx(Color(0.9, 0.4, 0.15, 1.2)), "火光倒影取自场景灯色和能量")
@@ -681,10 +682,10 @@ func _check_streaming(camera: Camera3D) -> void:
 	var weather: Node = region.layers.Weather
 	var lookup: Texture2D = water.material_override.get_shader_parameter("bank_sources")
 	var mask := field.climate._snow_mask
-	check(region.water.size() == 8 and region.layers.Falls.multimesh.instance_count == 1
+	check(field.water.surfaces[center].points.size() == 8 and region.layers.Falls.multimesh.instance_count == 1
 		and not field._regions[center + Vector2i.RIGHT].layers.has("Falls"), "块边水帘仅在高侧生成一次")
 	check(region.layers.Cliffs.multimesh.instance_count == 16, "只在河道两侧生成岩壁")
-	check(region.reflections._sources.get_pixel(7 * Field.Reflections.STRIDE + 2, 0).a > 0.0,
+	check(field.water.surfaces[center].reflections._sources.get_pixel(7 * Water.Reflections.STRIDE + 2, 0).a > 0.0,
 		"相邻块树木可投影")
 	camera.focus_position = Field.Iso.grid_to_world(Vector2i(100, 83))
 	stream.advance(renderer)
@@ -698,12 +699,13 @@ func _check_streaming(camera: Camera3D) -> void:
 	renderer.set_custom_props([])
 	renderer.refresh_cell(88, 84, false)
 	stream.advance(renderer)
-	check(region.layers.Glints == water and region.reflections._sources.get_pixel(7 * Field.Reflections.STRIDE + 2, 0).a == 0.0,
+	check(region.layers.Glints == water and field.water.surfaces[center].reflections._sources.get_pixel(7 * Water.Reflections.STRIDE + 2, 0).a == 0.0,
 		"树木移除只刷新相邻水块倒影")
 	camera.focus_position = Field.Iso.grid_to_world(Vector2i(202, 203))
 	for i in 16:
 		stream.advance(renderer)
 	check(not is_instance_valid(weather) and not is_instance_valid(water) and not field._regions.has(center)
+		and not field.water.surfaces.has(center)
 		and not field._drop_indices.has(Vector2i(84, 84)) and field.climate._snow_image.get_pixel(84, 84).r == 0.0,
 		"远离后回收水面、降水、积雪和格索引")
 	check(field._regions.size() == stream._loaded.size(), "环境区块跟随地形回收")
@@ -916,8 +918,8 @@ func _run() -> void:
 		"岸线随水面批次传入，波光固定绘制在透明水面上方")
 	check(water_layer.material_override.get_shader_parameter("wave_map") == Field.PuddleMap.texture(),
 		"波纹复用水洼高度图")
-	check(Field._shore_flags(0) == Color(0, 0, 0, 0) and Field._shore_flags(5) == Color(1, 0, 1, 0)
-		and Field._shore_flags(10) == Color(0, 1, 0, 1), "只在陆地接壤的方向生成岸浪")
+	check(Water.shore_flags(0) == Color(0, 0, 0, 0) and Water.shore_flags(5) == Color(1, 0, 1, 0)
+		and Water.shore_flags(10) == Color(0, 1, 0, 1), "只在陆地接壤的方向生成岸浪")
 	camera.presentation_distance = 64.0
 	var rig := preload("res://scripts/battle/immersive_camera.gd").new()
 	root.add_child(rig)

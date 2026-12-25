@@ -10,13 +10,16 @@
 | 桥面与小地图 | `bridge_deck minimap_preview` | 分别检查通行与渲染高度、按压与拖动预览 |
 | 固定布局 | `ui` | 依[布局规则](../rules/ui-layout.md)检查场景唯一节点 |
 | 战斗开场与热重载 | `studio_presentation_scene story_captions battle_hot_reload battle_hot_reload_ui campaign_battle_integration` | 检查对话顺序、教学、预建交接与提交失败回退 |
+| 战役热重载 | `battle_live_session battle_hot_reload_ui battle_hot_reload` | 验证多次准备、库存隔离、写失败重试和场景交接 |
 | 战斗输入与城镇移动 | `battle_key_input battle_turn_visibility campaign_town_movement` | 方向键重复、技能确认、地图缩放和城镇跟随 |
-| 战斗预览与行动 | `battle_movement pincer_marks battle_action_chain` | 检查路径和标记。伤害数字由 `HitFeedback` 显示，治疗与闪避走通用飘字层 |
-| 环境与地块 | `battle_environment official_tree_wind isometric_column_projection building_occlusion` | 检查前景焦界、室内外叠层、天气、脚印、地块投影和建筑遮挡 |
+| 战斗预览与行动 | `battle_movement pincer_marks battle_action_chain battle_levelup_flow battle_talk` | 检查路径和标记。伤害数字由 `HitFeedback` 显示，治疗与闪避走通用飘字层 |
+| 环境与地块 | `battle_environment official_tree_wind isometric_column_projection building_occlusion` | 检查跨块瀑布、倒影回收、前景焦界、天气、脚印、地块投影和建筑遮挡 |
 | 冒险与交易 | `campaign battle_drop shop_catalog campaign_save_recovery` | [接缝测试](../game-archive/claude/testing-and-quality.md) |
 | 内容来源 | `studio_local_sync studio_live_diff` | [SDK 验收](../docs/content_sdk_acceptance.md) |
 
 运行器返回成功后仍需检查日志中的脚本错误和退出泄漏。多个 headless 实例争用调试端口 9081 时，用 `--jobs 1` 复测受影响的契约。
+
+[存档故障夹具](../game/tests/fixtures/faulty_profile_store.gd) 供战役、存档恢复和热重载契约共用。`fail_saves` 默认开启，关闭后使用同一目录重新写入，验证失败回滚与重试。
 
 带音效的战斗契约在销毁场景后调用 [音效清理夹具](../game/tests/fixtures/sfx_cleanup.gd) 停止池中播放器，断言混音线程已释放播放实例。自行创建的 `CampaignSession` 节点由对应契约统一释放。
 

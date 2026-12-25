@@ -2,7 +2,7 @@
   "project": "Tactics",
   "description": "按功能查找游戏、工作台、内容 SDK 和工具源码。测试列在对应功能下，共享文件连接相关功能。",
   "generated": "2026-12-25",
-  "head_commit": "db9e8211",
+  "head_commit": "ddfc5ef5",
   "legend": {
     "types": {
       "gd": "GDScript 源码",
@@ -416,7 +416,7 @@
           "tests": [
             {
               "path": "game/tests/battle_action_chain_contract.gd",
-              "note": "行动链、伤害反馈、F1 教学重看与输入恢复"
+              "note": "普攻、技能、物品、托管分发与教学重看"
             },
             {
               "path": "game/tests/battle_ai_difficulty_contract.gd",
@@ -592,12 +592,12 @@
         {
           "id": "battle.scene",
           "name": "战场编排与行动交接",
-          "desc": "启动模块编排装配、教学、开场和首回合，预建战场等待交接后开局。场景控制回合与胜负，输入模块分发事件，交接流负责选人和聚焦。",
+          "desc": "启动模块调度装配与开场。行动执行模块串联剧情、规则结算、演出和手动行动收尾。场景控制输入状态与胜负，交接流负责选人和聚焦。",
           "files": [
             {
               "path": "game/scripts/scenes/battle.gd",
               "type": "gd",
-              "lines": 2182,
+              "lines": 2020,
               "role": "战场状态、行动响应、场景组件装配与胜负判定。"
             },
             {
@@ -659,12 +659,18 @@
               "type": "gd",
               "role": "战斗装配、预建接管、开场与首回合调度，管理教学卡首看与重看。",
               "lines": 290
+            },
+            {
+              "path": "game/scripts/battle/battle_action_execution.gd",
+              "type": "gd",
+              "role": "串联战斗剧情、规则结算、演出和玩家行动收尾。",
+              "lines": 182
             }
           ],
           "tests": [
             {
               "path": "game/tests/battle_action_chain_contract.gd",
-              "note": "行动链、伤害反馈、F1 教学重看与输入恢复"
+              "note": "普攻、技能、物品、托管分发与教学重看"
             },
             {
               "path": "game/tests/battle_action_history_contract.gd",
@@ -816,8 +822,8 @@
             {
               "path": "game/scripts/iso/battle_environment.gd",
               "type": "gd",
-              "lines": 1015,
-              "role": "管理风场和地形分块，驱动远景、天气、光照和脚步表现。"
+              "lines": 841,
+              "role": "维护风场、地形分块和渲染批次，驱动远景、天气、脚步和水体更新。"
             },
             {
               "path": "game/scenes/BattleStage.tscn",
@@ -938,6 +944,12 @@
               "type": "gd",
               "role": "管理战场远景、雾、移轴景深和雨雪叠层，按镜头与前景变化刷新焦界。",
               "lines": 161
+            },
+            {
+              "path": "game/scripts/iso/battle_water.gd",
+              "type": "gd",
+              "role": "按区块构建水面、河道和瀑布，管理岸边倒影与水面材质。",
+              "lines": 243
             }
           ],
           "tests": [
@@ -1005,7 +1017,7 @@
             {
               "path": "game/tests/battle_environment_contract.gd",
               "type": "gd",
-              "note": "环境分块、雨雪、地表效果、远景复用和前景焦界"
+              "note": "雨雪、前景焦界、河道、跨块瀑布、岸边倒影与区块回收"
             }
           ]
         },
@@ -1243,7 +1255,7 @@
         {
           "id": "battle.present",
           "name": "行动与沉浸演出",
-          "desc": "消费已结算事件，播放动作、命中、死亡、奖励和沉浸舞台演出。",
+          "desc": "敌方和托管共用移动及行动分发。普攻、技能与道具等待结算和演出完成，演出层消费事件并刷新角色、死亡和奖励。",
           "files": [
             {
               "path": "game/scripts/battle/battle_presentation.gd",
@@ -1254,8 +1266,8 @@
             {
               "path": "game/scripts/battle/turn_director.gd",
               "type": "gd",
-              "lines": 395,
-              "role": "敌方 AI 回合 + 玩家方托管的回合编排（从 scenes/battle.gd 抽出）"
+              "lines": 351,
+              "role": "编排敌方与托管回合，共用移动、普攻、技能与物品分发。"
             },
             {
               "path": "game/scripts/battle/action_anim.gd",
@@ -1430,6 +1442,12 @@
               "type": "data",
               "role": "战斗舞台配置",
               "lines": 7
+            },
+            {
+              "path": "game/scripts/battle/battle_action_execution.gd",
+              "type": "gd",
+              "role": "串联战斗剧情、规则结算、演出和玩家行动收尾。",
+              "lines": 182
             }
           ],
           "tests": [
@@ -1787,7 +1805,7 @@
         {
           "id": "battle.env",
           "name": "战场环境演出",
-          "desc": "远景、雾效和景深随镜头更新。天气模块计算降水、雷电和积雪遮蔽，脚步模块按地表生成脚印、扬尘和水波。环境节点驱动天空、风场和河流。",
+          "desc": "天空、风场、天气和脚步表现。远景与景深随镜头变化，水体按区块烘焙流向、生成瀑布并分帧刷新岸边倒影。",
           "files": [
             {
               "path": "game/scripts/iso/battle_sky.gd",
@@ -1810,7 +1828,7 @@
             {
               "path": "game/scripts/iso/battle_weather.gd",
               "type": "gd",
-              "lines": 232,
+              "lines": 231,
               "role": "战场天气。推进降水、融雪、地面积水和雷声，按变化格更新积雪掩码。"
             },
             {
@@ -1902,6 +1920,12 @@
               "type": "gd",
               "role": "管理战场远景、雾、移轴景深和雨雪叠层，按镜头与前景变化刷新焦界。",
               "lines": 161
+            },
+            {
+              "path": "game/scripts/iso/battle_water.gd",
+              "type": "gd",
+              "role": "按区块构建水面、河道和瀑布，管理岸边倒影与水面材质。",
+              "lines": 243
             }
           ],
           "tests": [
@@ -1918,7 +1942,7 @@
             {
               "path": "game/tests/battle_environment_contract.gd",
               "type": "gd",
-              "note": "环境分块、雨雪、地表效果、远景复用和前景焦界"
+              "note": "雨雪、前景焦界、河道、跨块瀑布、岸边倒影与区块回收"
             }
           ]
         }
@@ -6417,6 +6441,12 @@
               "type": "data",
               "role": "火山地形材质夹具 · volcanic_terrain_materials.json",
               "lines": 46
+            },
+            {
+              "path": "game/tests/fixtures/faulty_profile_store.gd",
+              "type": "gd",
+              "role": "战役存档写入故障注入，支持切回真实写入并验证重试。",
+              "lines": 9
             }
           ],
           "tests": [
@@ -6574,7 +6604,7 @@
             {
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
-              "lines": 1303,
+              "lines": 1158,
               "role": "管理当前冒险、出征令牌、档案切换与结算事务。"
             },
             {
@@ -6624,6 +6654,12 @@
               "type": "gd",
               "role": "档案创建、主备选择、复制与安全态读写。由会话决定何时切换当前档案。",
               "lines": 338
+            },
+            {
+              "path": "game/scripts/campaign/campaign_live_reload.gd",
+              "type": "gd",
+              "role": "在出征前快照的副本上部署候选，保存成功后才交接战役会话。",
+              "lines": 152
             }
           ],
           "tests": [
@@ -7075,7 +7111,7 @@
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
               "role": "管理当前冒险、出征令牌、档案切换与结算事务。",
-              "lines": 1303
+              "lines": 1158
             }
           ],
           "tests": [
@@ -7149,7 +7185,7 @@
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
               "role": "管理当前冒险、出征令牌、档案切换与结算事务。",
-              "lines": 1303
+              "lines": 1158
             }
           ],
           "tests": [
@@ -7817,7 +7853,7 @@
         {
           "id": "studio.live",
           "name": "本机热更新",
-          "desc": "监听 live 清单，比较关卡变化，空闲时确认并准备、提交出征状态和场景交接。",
+          "desc": "监听 live 清单并比较关卡变化。在库存副本上部署，预建候选就绪后提交存档与战场交接，失败恢复旧规则。",
           "files": [
             {
               "path": "game/scripts/studio/studio_live_diff.gd",
@@ -7871,13 +7907,19 @@
               "path": "game/scripts/campaign/campaign_session.gd",
               "type": "gd",
               "role": "管理当前冒险、出征令牌、档案切换与结算事务。",
-              "lines": 1303
+              "lines": 1158
             },
             {
               "path": "game/scripts/battle/battle_startup.gd",
               "type": "gd",
               "role": "战斗装配、预建接管、开场与首回合调度，管理教学卡首看与重看。",
               "lines": 290
+            },
+            {
+              "path": "game/scripts/campaign/campaign_live_reload.gd",
+              "type": "gd",
+              "role": "在出征前快照的副本上部署候选，保存成功后才交接战役会话。",
+              "lines": 152
             }
           ],
           "tests": [
@@ -7894,7 +7936,7 @@
             {
               "path": "game/tests/battle_live_session_contract.gd",
               "type": "gd",
-              "note": "新增契约/测试"
+              "note": "重复准备的库存隔离、令牌换代、写失败回滚重试和撤退恢复"
             },
             {
               "path": "game/tests/studio_live_diff_contract.gd",
