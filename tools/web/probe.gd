@@ -167,11 +167,51 @@ func _check(scene: Node, resumed: bool) -> void:
 	if not CampaignSession.get_interrupted_battle().has("chapter"):
 		_fail("save")
 		return
+	if not resumed and not await _attack_checks(scene):
+		_fail("attack effects")
+		return
 	print("WEB_PROBE ", "RESTORED" if resumed else "SAVED")
 	if resumed:
 		_play_to_result.call_deferred(scene)
 	else:
 		set_process(false)
+
+
+## 使用只读命中事件，覆盖模拟器跳过的真实演出路径，不改动快照中的血量或回合。
+func _attack_checks(scene: Node) -> bool:
+	var attacker: Dictionary = scene.chapter.playerUnits[0]
+	var defender: Dictionary = scene.chapter.enemyUnits[0]
+	var hit := AttackEvent.make_impact(attacker, defender, true, 1, 10, 9)
+	var event := AttackEvent.from_combat(attacker, defender, {"attackerDamage": 1}, [hit])
+	var times := {"last": 0, "max": 0, "hits": 0}
+	var sample := func():
+		var now := Time.get_ticks_msec()
+		times.max = maxi(times.max, now - times.last)
+		times.last = now
+	var count_hit := func(_hit): times.hits += 1
+	scene.action_anim.impact_presented.connect(count_hit)
+	scene._immersive_stage.impact_presented.connect(count_hit)
+	await get_tree().create_timer(3.0).timeout
+	await get_tree().process_frame
+	for staged in [false, true]:
+		scene.battle_ui.immersive_presentation_changed.emit(staged)
+		await get_tree().process_frame
+		for i in 2:
+			var start := Time.get_ticks_msec()
+			times.last = start
+			times.max = 0
+			get_tree().process_frame.connect(sample)
+			var played: bool = await scene._presentation._play_event(event, {"skip": false, "anim_speed": 1.0})
+			await get_tree().process_frame
+			get_tree().process_frame.disconnect(sample)
+			print("WEB_PROBE ATTACK ", staged, " ", i, " total=", Time.get_ticks_msec()-start, " max=", times.max)
+			if played != staged or times.max >= 2000 or times.hits != 1:
+				return false
+			times.hits = 0
+	scene.action_anim.impact_presented.disconnect(count_hit)
+	scene._immersive_stage.impact_presented.disconnect(count_hit)
+	scene.battle_ui.immersive_presentation_changed.emit(false)
+	return not scene._immersive_stage.is_presenting()
 
 
 func _play_to_result(scene: Node) -> void:

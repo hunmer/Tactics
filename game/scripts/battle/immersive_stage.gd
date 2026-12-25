@@ -135,6 +135,15 @@ func set_backdrop_scene(index: int, config: Dictionary = {}) -> void:
 	_backdrop_config = config
 
 
+## 提前装配已选舞台，保留节点供首次演出复用，不创建代理单位或发出演出信号。
+func prepare_backdrop() -> void:
+	if not _enabled or _presenting:
+		return
+	_ensure_nodes()
+	_backdrop.apply_scene(_backdrop_scene, _backdrop_config, weapon_chapter)
+	render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
 ## 仅搭建预览站位。传入的单位数据与正式演出共用代理表现。
 func preview_units(ally: Dictionary, enemy: Dictionary) -> void:
 	var preview_ally := ally.duplicate()
@@ -185,6 +194,8 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 		push_error("ImmersiveStage.present: 上一场演出尚未结束")
 		return
 	_presenting = true
+	if OS.has_feature("web_sample"):
+		render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_skip_requested = false
 	_skipped = skipped
 	_speed = clampf(anim_speed, 0.1, 8.0)
@@ -440,6 +451,8 @@ func _teardown_dynamic() -> void:
 
 
 func _teardown() -> void:
+	if OS.has_feature("web_sample"):
+		render_target_update_mode = SubViewport.UPDATE_DISABLED
 	if is_instance_valid(_voice):
 		_voice.stop()
 		_voice = null

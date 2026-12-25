@@ -39,6 +39,30 @@ const DIAGONAL_CLIPS := {
 	POSE_DOWNED: Vector3i(18, 7, 24),
 }
 
+## WebGL 的 get_image 会等 GPU 完成整帧。保留合成时已有的像素，
+## 与不可变图集同寿命，供握柄遮挡和头顶定位使用，不另建全局缓存。
+static func upload(image: Image) -> ImageTexture:
+	var texture := ImageTexture.create_from_image(image)
+	if OS.has_feature("web_sample"):
+		texture.set_meta(&"sprite_pixels", image)
+	return texture
+
+
+static func source_pixels(texture: Texture2D) -> Image:
+	if texture.has_meta(&"sprite_pixels"):
+		return texture.get_meta(&"sprite_pixels")
+	return texture.get_image()
+
+
+## 武器合成会翻转和缩放遮罩，不能改动共用图集。
+static func frame_mask(texture: Texture2D) -> Image:
+	if texture is AtlasTexture and texture.atlas != null and texture.atlas.has_meta(&"sprite_pixels"):
+		return source_pixels(texture.atlas).get_region(Rect2i(texture.region))
+	if texture.has_meta(&"sprite_pixels"):
+		return source_pixels(texture).duplicate()
+	return texture.get_image()
+
+
 static func has_diagonal_atlas(character_id: StringName) -> bool:
 	if Sheet.layered(character_id):
 		return true

@@ -162,7 +162,8 @@ async function test() {
           console.log("Battle animation frames/s",fps.toFixed(2))
           const stages = await page.evaluate(() => window.stages)
           if (firstMapAttempts !== 2 || packs.join() !== 'battle_common,battle_ch01' ||
-              !stages.some(s=>s.includes('重试')) || !stages.some(s=>s.includes('布置地形'))) {
+              !stages.some(s=>s.includes('重试')) || !stages.some(s=>s.includes('布置地形')) ||
+              !stages.some(s=>s.includes('准备攻击特效'))) {
             throw Error('Missing retry or launch UI '+JSON.stringify(stages))
           }
           await page.keyboard.press('F8')

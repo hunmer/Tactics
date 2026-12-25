@@ -89,7 +89,7 @@ static func frame(look: String, action: String, offset: int) -> AtlasTexture:
 			if tile == null:
 				return null
 			strip.blit_rect(tile, Rect2i(0, 0, 64, 64), Vector2i(column * 64, 0))
-		var texture := ImageTexture.create_from_image(strip)
+		var texture := CharacterSheet.upload(strip)
 		var frames: Array[AtlasTexture] = []
 		for column in count:
 			var result := AtlasTexture.new()

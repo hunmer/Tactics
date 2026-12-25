@@ -16,6 +16,7 @@ var _renderer: Node2D
 var _grid: GridSystem
 var _cell_to_screen: Callable
 var _pixel_library: Dictionary = {}
+var _skill_atlases: Dictionary = {}
 var _death_atlas: Dictionary = {}
 
 
@@ -31,6 +32,11 @@ func setup(sprites: Dictionary, anim: ActionAnim, stage: ImmersiveStage, fx: Bat
 	_renderer = renderer
 	_grid = grid
 	_cell_to_screen = cell_to_screen
+	# 仅源码工程可读内置特效库。只为在场单位准备对应图集，随战场释放。
+	if not PixelEffectLibrary.builtin_library_path().is_empty():
+		for unit: Dictionary in grid.units.values():
+			for id: StringName in unit.get("skills", []):
+				skill_atlas(id)
 
 
 func present_attack(attacker: Dictionary, defender: Dictionary, outcome: Dictionary, options: Dictionary) -> void:
@@ -137,11 +143,16 @@ func _effects() -> Dictionary:
 
 
 func skill_atlas(skill_id: StringName) -> Dictionary:
+	if _skill_atlases.has(skill_id):
+		return _skill_atlases[skill_id]
 	var skill := SkillData.get_skill(skill_id)
 	if String(skill.get("effectId", "")).is_empty():
 		return {}
 	var effect := PixelEffectLibrary.resolve_effect(skill, _effects())
-	return {} if effect.is_empty() else PixelEffectLibrary.build_atlas(effect)
+	if effect.is_empty():
+		return {}
+	_skill_atlases[skill_id] = PixelEffectLibrary.build_atlas(effect)
+	return _skill_atlases[skill_id]
 
 
 ## options：{anim_speed: float, skip: bool}（turn_director.get_action_anim_options 采样）。

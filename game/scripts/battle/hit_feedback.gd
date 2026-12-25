@@ -39,6 +39,13 @@ func play(camera: Camera3D, sprite: UnitSprite3D, impact: Dictionary, text: Stri
 	set_process(true)
 
 
+## 仅在网页加载遮罩下绘制一帧，让 WebGL 提前编译命中材质。
+func prepare_flash(body: Sprite3D) -> void:
+	_flash(body)
+	await get_tree().process_frame
+	clear()
+
+
 ## 叠加同 UV 的白色自发光剪影，保留透明区域和原有法线材质。
 func _flash(body: Sprite3D) -> void:
 	if body == null or body.texture == null:

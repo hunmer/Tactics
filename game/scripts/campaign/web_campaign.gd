@@ -115,5 +115,29 @@ func stage(label: String, fraction: float) -> void:
 	await get_tree().process_frame
 
 
+## 单线程导出按帧让出主线程。只处理当前出战单位，资源由动作和武器缓存去重。
+func prepare_attack(battle: Node) -> void:
+	var camera: Camera3D = battle.board.camera
+	var body: Sprite3D
+	var start := Time.get_ticks_msec()
+	for sprite: UnitSprite3D in battle._unit_sprites.values():
+		if not is_instance_valid(sprite) or sprite.portrait == null:
+			continue
+		sprite.prepare_attack_visual()
+		if body == null and camera.is_position_in_frustum(sprite.portrait.global_position):
+			body = sprite.portrait
+		if Time.get_ticks_msec() - start >= 8:
+			await get_tree().process_frame
+			if not is_instance_valid(battle) or not battle.is_inside_tree():
+				return
+			start = Time.get_ticks_msec()
+	var stage_view: ImmersiveStage = battle._immersive_stage
+	stage_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	stage_view.prepare_backdrop()
+	battle.battle_ui.immersive_presentation_changed.connect(stage_view.prepare_backdrop.unbind(1))
+	if is_instance_valid(body):
+		await battle.action_anim.hit_feedback.prepare_flash(body)
+
+
 func finish() -> void:
 	_browser.webStage("", 0)

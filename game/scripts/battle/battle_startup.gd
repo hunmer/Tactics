@@ -53,6 +53,13 @@ func start() -> void:
 		await web.stage("正在准备战斗界面…", 0.85)
 	b._configure_ui_layer()
 	b._configure_action_modules()
+	if web != null:
+		await web.stage("正在准备攻击特效…", 0.93)
+		if not _active():
+			return
+		await web.prepare_attack(b)
+		if not _active():
+			return
 	await b.get_tree().process_frame
 	if web != null:
 		web.finish()

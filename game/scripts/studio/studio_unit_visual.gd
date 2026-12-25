@@ -67,6 +67,13 @@ const MAX_FRAME_SIDE := 4096
 ## 布局与 resolve_frame 相同：blob_root 非空走服务器扁平库 blobs/<sha>，
 ## 否则 <asset_root>/blobs/<sha 前 2 位>/<sha>。返回 { ok, texture } 或 { ok:false, error }。
 static func load_blob_texture(asset_root: String, sha: String, p_blob_root := "") -> Dictionary:
+	var result := load_blob_image(asset_root, sha, p_blob_root)
+	if not result.ok:
+		return result
+	return { "ok": true, "texture": ImageTexture.create_from_image(result.image) }
+
+
+static func load_blob_image(asset_root: String, sha: String, p_blob_root := "") -> Dictionary:
 	if asset_root.is_empty() and p_blob_root.is_empty():
 		return { "ok": false, "error": "asset_root 为空" }
 	if Manifest.validate_sha256(sha) != "":
@@ -84,7 +91,7 @@ static func load_blob_texture(asset_root: String, sha: String, p_blob_root := ""
 	var image := _decode_image(bytes)
 	if image == null or image.is_empty():
 		return { "ok": false, "error": "blob 解码失败: %s" % blob_path }
-	return { "ok": true, "texture": ImageTexture.create_from_image(image) }
+	return { "ok": true, "image": image }
 
 
 static func resolve_frame(asset_root: String, descriptor: Dictionary, p_blob_root := "") -> Dictionary:
@@ -125,11 +132,11 @@ static func resolve_frame(asset_root: String, descriptor: Dictionary, p_blob_roo
 	var cols := 1
 	var rows := 1
 	if frame_w == image.get_width() and frame_h == image.get_height():
-		frame_tex = ImageTexture.create_from_image(image)
+		frame_tex = CharacterSheet.upload(image)
 	else:
 		cols = image.get_width() / frame_w
 		rows = image.get_height() / frame_h
-		atlas_tex = ImageTexture.create_from_image(image)
+		atlas_tex = CharacterSheet.upload(image)
 		var atlas := AtlasTexture.new()
 		atlas.atlas = atlas_tex
 		atlas.region = Rect2i(0, 0, frame_w, frame_h)

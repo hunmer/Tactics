@@ -52,10 +52,10 @@ static func resolve(unit: Dictionary, chapter: Dictionary) -> Dictionary:
 		descriptor = snapshot.get("weapon_" + id, {})
 	var image: Image
 	if descriptor.get("kind") == "weapon":
-		var loaded := StudioUnitVisual.load_blob_texture(chapter.get("studio_asset_root", ""),
+		var loaded := StudioUnitVisual.load_blob_image(chapter.get("studio_asset_root", ""),
 			descriptor.get("sha256", ""), chapter.get("studio_blob_root", ""))
 		if loaded.get("ok", false):
-			image = loaded.texture.get_image()
+			image = loaded.image
 	if image == null:
 		if not _defaults.has(id):
 			return {}
@@ -151,7 +151,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 		return
 	_last_key = key
 	if not _cache.has(key):
-		var body := actor.texture.get_image()
+		var body := CharacterSheet.frame_mask(actor.texture)
 		if body != null and body.get_size() == Vector2i(128, 128):
 			body.resize(64, 64, Image.INTERPOLATE_NEAREST)
 		if body == null or body.get_size() != Vector2i(64, 64):
@@ -325,19 +325,43 @@ static func _mounted_grip(frame: int, mount: String) -> Vector2:
 	return Vector2(36, 34).lerp(Vector2(31, 31), rise) if mount.begins_with("horse") or mount == "pegasus" else Vector2(39, 34).lerp(Vector2(36, 31), rise)
 
 
-func _play_sound(sound: String, volume: float) -> void:
-	if not sound.is_valid_identifier() or volume <= 0:
-		return
+static func _cue_audio(sound: String) -> AudioStream:
+	if not sound.is_valid_identifier():
+		return null
 	var path := "res://assets/weapons/sounds/" + sound + ".wav"
 	if not _media.has(path):
 		_media[path] = Resolver.load_audio(path)
-	if _media[path] == null:
+	return _media[path]
+
+
+static func _cue_texture(effect: String) -> Texture2D:
+	if not effect.replace("-", "_").is_valid_identifier():
+		return null
+	var path := "res://assets/weapons/fx/" + effect + ".png"
+	if not _media.has(path):
+		_media[path] = Resolver.load_texture(path)
+	return _media[path]
+
+
+func prepare_cue() -> void:
+	_cue_texture(equipment.cue.get("effect", ""))
+	var sound := String(equipment.cue.get("sound", ""))
+	_cue_audio(sound)
+	if sound == "spellpulse":
+		_cue_audio("manarise")
+
+
+func _play_sound(sound: String, volume: float) -> void:
+	if volume <= 0:
+		return
+	var stream := _cue_audio(sound)
+	if stream == null:
 		return
 	if _audio == null:
 		_audio = AudioStreamPlayer.new()
 		_audio.bus = &"Effects"
 		add_child(_audio)
-	_audio.stream = _media[path]
+	_audio.stream = stream
 	_audio.volume_db = linear_to_db(volume)
 	_audio.play()
 
@@ -361,14 +385,12 @@ func _sync_cue(frame: int, mount: String, ride_track := {}) -> void:
 			_fx.hide()
 		return
 	if _fx == null:
-		var path := "res://assets/weapons/fx/" + effect + ".png"
-		if not _media.has(path):
-			_media[path] = Resolver.load_texture(path)
-		if _media[path] == null:
+		var strip := _cue_texture(effect)
+		if strip == null:
 			return
 		_fx = Sprite3D.new()
 		_fx.name = "WeaponFX"
-		_fx.texture = _media[path]
+		_fx.texture = strip
 		_fx.hframes = 6
 		_fx.billboard = billboard
 		_fx.texture_filter = texture_filter

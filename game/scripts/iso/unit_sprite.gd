@@ -454,10 +454,10 @@ func _visible_top_world() -> float:
 		var atlas_tex := tex as AtlasTexture
 		if atlas_tex.atlas == null:
 			return _VISIBLE_TOP_FALLBACK
-		image = atlas_tex.atlas.get_image()
+		image = CharacterSheet.source_pixels(atlas_tex.atlas)
 		region = Rect2i(atlas_tex.region)
 	else:
-		image = tex.get_image()
+		image = CharacterSheet.source_pixels(tex)
 	if image == null or image.is_empty() or region.size.x <= 0 or region.size.y <= 0:
 		return _VISIBLE_TOP_FALLBACK
 	var tex_h := tex.get_height()
@@ -887,6 +887,18 @@ func attack_impact() -> int:
 	if _held != null and not _held.mounted_action(_mount).is_empty():
 		return WeaponVisual.MOUNT_IMPACT
 	return _held.impact if _held != null else 6
+
+
+## 只生成图集，不切姿势、不触发武器的声音或命中回调。
+func prepare_attack_visual() -> void:
+	if _held != null:
+		_held.prepare_cue()
+	if is_riding():
+		var strike := _held.mounted_action(_mount) if _held != null else ""
+		Riding.special_frame(_character_id, _mount, Riding.Special.ATTACK, 0, strike)
+	elif _studio_frame.is_empty() and Sheet.layered(_character_id):
+		var action := String(_held.equipment.action) if _held != null else "sword_slash"
+		Sheet.Outfits.frame(_character_id, action, 0)
 
 
 func set_attack_frame(value: float) -> void:

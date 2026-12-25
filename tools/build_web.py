@@ -144,6 +144,10 @@ def package(directory, site):
             name = clip["path"].removeprefix("res://assets/")
             groups["battle_common"]["archive_content/" + name] = Path(SEED_CONTENT_DIR, name)
     groups["base"]["archive_content/weapons/catalog.json"] = Path(SEED_CONTENT_DIR, "weapons/catalog.json")
+    # 骑战轨迹及持械手臂未列入旧媒体清单，必须与默认骑乘图层同时可用。
+    for name in ("weapons/mounted.json", "characters/riding/horse_lance_arm.webp",
+                 "characters/riding/horse_sword_arm.webp", "characters/riding/wyvern_lance_arm.webp"):
+        groups["battle_common"]["archive_content/" + name] = Path(SEED_CONTENT_DIR, name)
     for name, group in media.items():
         target = name if name.startswith("web_data/") else "archive_content/" + name
         if target not in groups.get(group, {}):

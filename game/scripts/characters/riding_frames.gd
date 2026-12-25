@@ -175,7 +175,7 @@ static func _special_strip(look: String, mount: String, action: Special, strike 
 
 static func _cache_strip(key: String, image: Image, count: int) -> void:
 	if image != null:
-		var strip := ImageTexture.create_from_image(image)
+		var strip := CharacterSheet.upload(image)
 		var frames := []
 		for i in count:
 			var cell := AtlasTexture.new()

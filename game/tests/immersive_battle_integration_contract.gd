@@ -282,6 +282,8 @@ func _check_board_fx(battle, caster: Dictionary, defender: Dictionary) -> void:
 
 	# 同次范围命中使用两份视觉、一份音频，跳过不能残留。
 	var atlas: Dictionary = battle._presentation.skill_atlas(&"blizzard")
+	_check(atlas.get("texture") != null and atlas.texture == battle._presentation.skill_atlas(&"blizzard").get("texture"),
+		"同一战场再次施法复用图集纹理")
 	var hits := []
 	for target in [caster, defender]:
 		hits.append({&"source_id": caster.id, &"target_id": target.id, &"hit": true, &"damage": 2})
@@ -336,6 +338,9 @@ func _check_area_picker(battle, caster: Dictionary) -> void:
 		battle.grid.place_unit(units[i], cells[i].x, cells[i].y)
 		battle._unit_sprites[units[i].id].update_state()
 	caster.classId = &"mage"
+	# 夹具主角默认骑马，骑战只允许剑、枪。法师用例按步行形态装备魔法书。
+	caster.moveType = &"foot"
+	caster.mountId = ""
 	caster.skills = [&"blizzard"]
 	caster.weapon = WeaponData.WEAPONS[&"fire"].duplicate()
 	caster.weaponBag = []
@@ -451,6 +456,9 @@ func _check_victory_dialogue(battle) -> void:
 		_check(false, "战后剧情应打开")
 		return
 	var view = flow.get_child(-1)._view
+	if view.is_processing():
+		_click_dialogue(view._advance) # 打字中第一次点击只展开当前句。
+		await process_frame
 	_click_dialogue(view._advance)
 	await process_frame
 	_check(view._text.text == "我们回去吧。", "战后点击继续进入下一句")
