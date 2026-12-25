@@ -42,6 +42,16 @@
       "bytes": 253101
     },
     {
+      "path": "audio/ambience/amb_town_chatter.ogg",
+      "sha256": "bf0e54831d4fd99c99857792d4e28d1968bbb06be00574c7de3749937c9ffbee",
+      "bytes": 239064
+    },
+    {
+      "path": "audio/ambience/amb_town_water.ogg",
+      "sha256": "aa11a897dc2fcf748f5ea0aad9e7165ba9d16b985e0399009a5b8d6df2965899",
+      "bytes": 284409
+    },
+    {
       "path": "audio/ambience/amb_weather_rain.ogg",
       "sha256": "f2a3c5a07b0c3d264dd5cb654843ec53cac3d8757d954c98a89336263bcb6c0d",
       "bytes": 85808

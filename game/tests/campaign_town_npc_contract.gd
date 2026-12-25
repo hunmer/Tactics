@@ -28,7 +28,7 @@ func _run() -> void:
 	main.srpg_ui = true
 	var session := root.get_node("CampaignSession")
 	session._state = {"id": "test", "name": "test", "gold": 400, "inventory": [],
-		"roster": [], "completed_levels": [], "saved_at": 0.0}
+		"roster": [], "completed_levels": [], "story_cursor": {}, "saved_at": 0.0}
 	var town = load("res://scripts/scenes/campaign_town.gd").new()
 	town.chapter = loaded.chapter
 	town.facility_requested.connect(main._use_facility)
@@ -38,6 +38,22 @@ func _run() -> void:
 	main._show_town()
 	await process_frame
 	await process_frame
+	var ambience = town._ambience
+	ambience.advance(Vector2(0, 1), town.chapter, false, 1.0)
+	for layer: AudioStreamPlayer in [ambience.chatter, ambience.water]:
+		_check(layer.playing and layer.stream.loop and layer.bus == &"Effects", "附近环境音在音效总线循环")
+	var distant_water: float = ambience.water.volume_linear
+	ambience.advance(Vector2(4, 2), town.chapter, false, 1.0)
+	_check(ambience.water.volume_linear > distant_water, "走近水边流水增强")
+	var normal: float = ambience.chatter.volume_linear
+	ambience.advance(Vector2(4, 2), town.chapter, true, 1.0)
+	_check(ambience.chatter.volume_linear < normal, "对白期间压低交谈声")
+	ambience.advance(Vector2(4, 2), {"map": town.chapter.map}, false, 1.0)
+	_check(not ambience.chatter.playing and ambience.water.playing, "没有居民时仅保留流水")
+	ambience.advance(Vector2(20, 20), town.chapter, false, 0.1)
+	_check(ambience.water.playing, "远离时逐渐淡出")
+	ambience.advance(Vector2(20, 20), town.chapter, false, 1.0)
+	_check(not ambience.water.playing, "淡出后停播")
 	var camera: Camera3D = town.board.camera
 	for sprite: UnitSprite3D in town._portrait_origins:
 		var foot: Vector2 = camera.unproject_position(sprite.portrait.global_position)
@@ -103,6 +119,7 @@ func _run() -> void:
 	_check(main.srpg_screen_id() == "town" and town.visible and town.hero.position == Vector2i(3, 1), "返回原位置")
 	main._use_facility("inventory")
 	_check(main.srpg_screen_id() == "prep" and not town.visible, "从营地打开整备")
+	_check(not ambience.chatter.playing and not ambience.water.playing, "隐藏营地停止环境音")
 	main._on_srpg_action("prep.shop", {})
 	main._on_srpg_action("shop.back", {})
 	_check(main.srpg_screen_id() == "prep" and not town.visible, "整备中的商店先返回整备")
