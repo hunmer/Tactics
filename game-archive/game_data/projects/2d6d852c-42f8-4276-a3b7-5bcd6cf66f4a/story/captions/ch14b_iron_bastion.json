@@ -107,33 +107,45 @@
         {
           "speaker": "pegasus",
           "emotion": "stern",
-          "text": "回来了？我还是没想通你为什么丢下我们一声不吭地跑掉。但我答应过大家，这仗打完之前，我听你指挥。"
+          "text": "回来了？我还是没想通你为什么丢下我们一声不吭地跑掉。但我答应过大家，这仗打完之前，我听你指挥。",
+          "text_ja": "戻ったの？どうして何も言わずに私たちを置いていったのか、まだ納得してないからね。でもみんなと約束した。この戦が終わるまであなたの指揮に従う。",
+          "voice_ja": "audio/voice/story_ja/ch14b_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
           "text": "对不起。这次是我失职。接下来，我不会再离开阵前一步。",
-          "voice_slot": "sorry"
+          "voice_slot": "sorry",
+          "text_ja": "すまない。俺が務めを怠った。ここからはもう一歩も前線を離れない。",
+          "voice_ja": "audio/voice/story_ja/ch14b_pre_battle_03_hero.ogg"
         },
         {
           "speaker": "shield_vet",
           "emotion": "confident",
-          "text": "行了，叙旧到此为止！前面就是帝国的咽喉——黑铁壁垒！砸开这扇铁门，后面就是通往铁都和世界大树的路！"
+          "text": "行了，叙旧到此为止！前面就是帝国的咽喉——黑铁壁垒！砸开这扇铁门，后面就是通往铁都和世界大树的路！",
+          "text_ja": "よし、再会の挨拶はそこまでだ！目の前は帝国の喉元、黒鉄の砦じゃ！この鉄門を破れば鉄都と世界樹への道が開ける！",
+          "voice_ja": "audio/voice/story_ja/ch14b_pre_battle_04_shield_vet.ogg"
         },
         {
           "speaker": "berserker",
           "emotion": "angry",
-          "text": "帝国人想拿着卷轴当救世主？先问问我这只被灰潮啃了半条的胳膊答不答应！"
+          "text": "帝国人想拿着卷轴当救世主？先问问我这只被灰潮啃了半条的胳膊答不答应！",
+          "text_ja": "帝国の連中が巻物を手に救世主気取りか？灰潮に半分食われたこの腕が黙ってると思うなよ！",
+          "voice_ja": "audio/voice/story_ja/ch14b_pre_battle_05_berserker.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "正面全是黑铁重甲枪阵与连弩台，强冲只会白白送命。必须先用魔法撕开重甲缺口，再抢在内城铁闸落下前杀进去！"
+          "text": "正面全是黑铁重甲枪阵与连弩台，强冲只会白白送命。必须先用魔法撕开重甲缺口，再抢在内城铁闸落下前杀进去！",
+          "text_ja": "正面は黒鉄の重装槍兵と連弩台だらけだ。突っ込めば犬死にだぞ。まず魔法で重装の陣を破り、内城の鉄扉が下りる前に斬り込め！",
+          "voice_ja": "audio/voice/story_ja/ch14b_pre_battle_06_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "全军听令！目标只有一处——攻破黑铁壁垒，全员突进！"
+          "text": "全军听令！目标只有一处——攻破黑铁壁垒，全员突进！",
+          "text_ja": "全軍に告ぐ！目標は一つ、黒鉄の砦を攻め落とす！全員突入！",
+          "voice_ja": "audio/voice/story_ja/ch14b_pre_battle_07_hero.ogg"
         }
       ]
     },
@@ -148,12 +160,16 @@
           "speaker": "merc",
           "emotion": "serious",
           "text": "弓箭手根本打不穿他们的黑铁盾墙！这帮铁罐头一层叠一层，连缝都找不到！",
-          "background": "bg_ch14b_blackiron_gate"
+          "background": "bg_ch14b_blackiron_gate",
+          "text_ja": "弓じゃ黒鉄の盾の壁を貫けない！鉄缶どもが何重にも重なって隙間すら見当たらねえ！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_breach_01_merc.ogg"
         },
         {
           "speaker": "bastion_warden",
           "emotion": "smirk",
-          "text": "就凭你们这群乌合之众，也想啃动帝国的黑铁壁垒？放箭，把他们全钉死在广场上！"
+          "text": "就凭你们这群乌合之众，也想啃动帝国的黑铁壁垒？放箭，把他们全钉死在广场上！",
+          "text_ja": "烏合の衆が帝国の黒鉄の砦を崩せると思ったか！矢を放て！広場に全員縫い止めろ！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_breach_02_bastion_warden.ogg"
         },
         {
           "speaker": "narrator",
@@ -164,17 +180,23 @@
         {
           "speaker": "elf",
           "emotion": "determined",
-          "text": "重甲阵线已破！趁他们重整之前，冲进去！"
+          "text": "重甲阵线已破！趁他们重整之前，冲进去！",
+          "text_ja": "重装の戦列が崩れたわ！立て直される前に突っ込んで！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_breach_04_elf.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "confident",
-          "text": "好样的！缺口打开了！我来清掉城头弩手！"
+          "text": "好样的！缺口打开了！我来清掉城头弩手！",
+          "text_ja": "やった！穴が開いたよ！城壁の上の弩兵は私に任せて！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_breach_05_pegasus.ogg"
         },
         {
           "speaker": "brother",
           "emotion": "serious",
-          "text": "难怪神权国和帝国都拼了命想要精灵的力量……弟弟，跟紧缺口！"
+          "text": "难怪神权国和帝国都拼了命想要精灵的力量……弟弟，跟紧缺口！",
+          "text_ja": "神権国も帝国も血眼でエルフの力を欲しがるわけだ……弟よ、突破口を逃すな！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_breach_06_brother.ogg"
         }
       ]
     },
@@ -195,23 +217,31 @@
         {
           "speaker": "adjutant",
           "emotion": "shock",
-          "text": "不好！铁闸要落下来了！"
+          "text": "不好！铁闸要落下来了！",
+          "text_ja": "まずい！鉄扉が下りるぞ！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_gate_02_adjutant.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "determined",
-          "text": "别慌，交给我！尖刀队，跟我顶进去，用精钢楔卡住绞盘齿槽！"
+          "text": "别慌，交给我！尖刀队，跟我顶进去，用精钢楔卡住绞盘齿槽！",
+          "text_ja": "慌てんな、任せろ！切り込み隊、俺に続け！鋼のくさびを巻き上げ機の歯に打ち込むぞ！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_gate_03_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "shock",
-          "text": "太危险了！上面全是重弩！"
+          "text": "太危险了！上面全是重弩！",
+          "text_ja": "危険すぎる！上は重弩だらけだぞ！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_gate_04_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "confident",
           "sfx": "sfx_metal_jam",
-          "text": "废话少说，掩护我三息就够了！给我——卡住！！"
+          "text": "废话少说，掩护我三息就够了！给我——卡住！！",
+          "text_ja": "いいから三呼吸だけ援護しろ！こいつで……止まれえっ！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_gate_05_best_friend.ogg"
         },
         {
           "speaker": "narrator",
@@ -221,17 +251,23 @@
         {
           "speaker": "hero",
           "emotion": "relieved",
-          "text": "没事吧？！"
+          "text": "没事吧？！",
+          "text_ja": "大丈夫か！？",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_gate_07_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "smirk",
-          "text": "切，擦破点皮而已。真以为我会把命交代在这种铁门底下？我还得留着命看你把后面这仗打完呢！"
+          "text": "切，擦破点皮而已。真以为我会把命交代在这种铁门底下？我还得留着命看你把后面这仗打完呢！",
+          "text_ja": "ちっ、かすり傷だ。こんな鉄門の下で俺がくたばると思ったか？お前がこの先の戦をやり遂げるのを見届けるまで死ねないんだよ！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_gate_08_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "铁门已开！全军突击，拿下黑铁壁垒！"
+          "text": "铁门已开！全军突击，拿下黑铁壁垒！",
+          "text_ja": "鉄門が開いた！全軍突撃！黒鉄の砦を落とせ！",
+          "voice_ja": "audio/voice/story_ja/ch14b_mid_gate_09_hero.ogg"
         }
       ]
     },
@@ -251,17 +287,23 @@
         {
           "speaker": "brother",
           "emotion": "serious",
-          "text": "……灰雪已经飘到这里来了。看北方群山之间，那就是「世界大树」。"
+          "text": "……灰雪已经飘到这里来了。看北方群山之间，那就是「世界大树」。",
+          "text_ja": "……もうここまで灰の雪が舞ってきたか。北の山々の間を見ろ。あれが「世界樹」だ。",
+          "voice_ja": "audio/voice/story_ja/ch14b_post_battle_02_brother.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "calm",
-          "text": "[帝国君主]已经带着「祈光」与「镇岳」两卷残卷，离开铁都向世界大树进发了。他也知道，已经没有时间了。"
+          "text": "[帝国君主]已经带着「祈光」与「镇岳」两卷残卷，离开铁都向世界大树进发了。他也知道，已经没有时间了。",
+          "text_ja": "皇帝はもう「祈光」と「鎮岳」の二巻を持って鉄都を出たわ。世界樹へ向かってる。あの人にも分かってるのよ。もう時間がないって。",
+          "voice_ja": "audio/voice/story_ja/ch14b_post_battle_03_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "休整两个时辰。然后全军北上——去世界大树，终结这二十年的一切。"
+          "text": "休整两个时辰。然后全军北上——去世界大树，终结这二十年的一切。",
+          "text_ja": "四時間休む。それから全軍北上だ。世界樹へ行って、この二十年のすべてを終わらせる。",
+          "voice_ja": "audio/voice/story_ja/ch14b_post_battle_04_hero.ogg"
         }
       ]
     }

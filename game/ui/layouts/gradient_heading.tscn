@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(0.23, 0.19, 0.31, 0.94, 0.32, 0.26, 0.39, 0)
+
+[sub_resource type="GradientTexture2D" id="ribbon"]
+gradient = SubResource("fade")
+
+[sub_resource type="StyleBoxTexture" id="heading"]
+texture = SubResource("ribbon")
+content_margin_left = 10.0
+
+[node name="GradientHeading" type="Label"]
+custom_minimum_size = Vector2(0, 38)
+mouse_filter = 2
+theme_type_variation = &"SrpgText"
+theme_override_styles/normal = SubResource("heading")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+text = "◆   单位资料"
+vertical_alignment = 1
+text_overrun_behavior = 3

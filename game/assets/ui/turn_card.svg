@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="352" viewBox="0 0 60 88">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#fff0ad"/><stop offset=".23" stop-color="#bd853e"/>
+      <stop offset=".5" stop-color="#f6d588"/><stop offset=".78" stop-color="#855026"/><stop offset="1" stop-color="#edc77b"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#110e17" stop-opacity="0"/><stop offset="1" stop-color="#100b0a" stop-opacity=".95"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#shade)" d="M2 55H58V78H2Z"/>
+  <path fill="#21150e" fill-rule="evenodd" d="M6 0H54L60 6V82L54 88H6L0 82V6ZM10 4H50L56 10V75H4V10Z"/>
+  <path fill="none" stroke="url(#gold)" stroke-width="1.5" d="M7 1.5H53L58.5 7V81L53 86.5H7L1.5 81V7Z"/>
+  <path fill="none" stroke="#dcb367" stroke-width=".8" d="M4 74V10L10 4H50L56 10V74M4 76H56"/>
+  <path fill="url(#gold)" d="M2 20V7L7 2H20L12 4L4 12ZM58 20V7L53 2H40L48 4L56 12ZM2 70L9 77H5V82L2 79ZM58 70L51 77H55V82L58 79Z"/>
+  <path fill="#ffecab" d="M6 4L8 6L6 8L4 6ZM54 4L56 6L54 8L52 6Z"/>
+  <path fill="#100e10" stroke="#926639" d="M6.5 78.5H53.5V83.5H6.5Z"/>
+</svg>

@@ -82,7 +82,7 @@ func facing_flip(from_cell, to_cell) -> bool:
 	if _camera.is_position_behind(origin_world) or _camera.is_position_behind(axis_world):
 		return false
 	var dx := _camera.unproject_position(axis_world).x - _camera.unproject_position(origin_world).x
-	return dx < -0.0001
+	return CharacterSheet.needs_flip(dx, CharacterSheet.FX_FACING)
 
 
 ## 沉浸舞台的实际演员站位不是战棋格，直接用两个代理的屏幕投影判定左右。
@@ -94,7 +94,7 @@ func _facing_flip_between_units(source_id: StringName, target_id: StringName) ->
 	if _camera.is_position_behind(source.global_position) or _camera.is_position_behind(target.global_position):
 		return false
 	var dx := _camera.unproject_position(target.global_position).x - _camera.unproject_position(source.global_position).x
-	return dx < -0.0001
+	return CharacterSheet.needs_flip(dx, CharacterSheet.FX_FACING)
 
 
 func _process(_delta: float) -> void:
@@ -163,6 +163,9 @@ func play_area(event: Dictionary, impacts: Array, show_text: Callable) -> bool:
 
 
 func _text_cue(impact: Dictionary, atlas: Dictionary, show_text: Callable) -> Callable:
+	# 格挡在命中帧与盾牌音效同步，不延迟到图集的状态帧。
+	if AttackEvent.is_blocked(impact):
+		return Callable()
 	var kind := "heal" if impact.get(&"healing", 0) > 0 else "damage" if impact.get(&"damage", 0) > 0 else "status"
 	if not impact.get(&"hit", true) or impact.get("resisted", false):
 		kind = "damage"

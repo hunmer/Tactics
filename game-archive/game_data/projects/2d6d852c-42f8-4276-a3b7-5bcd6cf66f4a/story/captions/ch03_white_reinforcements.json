@@ -99,37 +99,51 @@
         {
           "speaker": "pegasus",
           "emotion": "determined",
-          "text": "你们就是从银泪河杀出来的义勇军？帝国那群畜生三天前烧了我们家族的马场，杀光了全家！我要加入你们，把帝国佬赶回北岸！"
+          "text": "你们就是从银泪河杀出来的义勇军？帝国那群畜生三天前烧了我们家族的马场，杀光了全家！我要加入你们，把帝国佬赶回北岸！",
+          "text_ja": "あなたたちが銀涙川を突破した義勇軍？三日前、帝国のけだものどもがうちの牧場を焼いて、家族を皆殺しにしたの！私も仲間に入れて！帝国の連中を北岸に追い返すんだ！",
+          "voice_ja": "audio/voice/story_ja/ch03_pre_pegasus_join_02_pegasus.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "gentle",
-          "text": "欢迎加入。我们正缺空中侦察的斥候，只是前路只会越来越凶险。"
+          "text": "欢迎加入。我们正缺空中侦察的斥候，只是前路只会越来越凶险。",
+          "text_ja": "歓迎するよ。上空から偵察できる斥候が欲しかったんだ。ただ、この先はますます危険になるぞ。",
+          "voice_ja": "audio/voice/story_ja/ch03_pre_pegasus_join_03_hero.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "hopeful",
-          "text": "怕什么！你们看山谷下面——[神权国]的圣裁军团翻过苍脊山来支援我们了！只要他们去西线顶住帝国铁骑，咱们就能夺回失地！"
+          "text": "怕什么！你们看山谷下面——[神权国]的圣裁军团翻过苍脊山来支援我们了！只要他们去西线顶住帝国铁骑，咱们就能夺回失地！",
+          "text_ja": "怖くないよ！ほら、谷の下を見て！[神権国]の聖裁軍団が蒼脊山を越えて助けに来たよ！西部戦線で帝国の鉄騎を抑えてくれれば、奪われた土地を取り戻せる！",
+          "voice_ja": "audio/voice/story_ja/ch03_pre_pegasus_join_04_pegasus.ogg"
         },
         {
           "speaker": "merc_archer",
           "emotion": "smirk",
-          "text": "小丫头，你是真信天上会掉免费的援军？神权国那群白袍子大老远跑来，图什么？"
+          "text": "小丫头，你是真信天上会掉免费的援军？神权国那群白袍子大老远跑来，图什么？",
+          "text_ja": "お嬢ちゃん、本当にただで援軍が降ってくると思うか？神権国の白装束どもがはるばるここまで来て、何が目当てだと思う？",
+          "voice_ja": "audio/voice/story_ja/ch03_pre_pegasus_join_05_merc_archer.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "教廷的布道书里说过，灰潮是精灵异端惹来的祸端，只有圣光能挡住它！总比帝国那群屠夫强吧！"
+          "text": "教廷的布道书里说过，灰潮是精灵异端惹来的祸端，只有圣光能挡住它！总比帝国那群屠夫强吧！",
+          "text_ja": "教廷の説教集に書いてあったよ。灰潮は異端のエルフが招いた災いで、聖なる光だけが防げるんだって！帝国の人殺しどもよりましでしょ！",
+          "voice_ja": "audio/voice/story_ja/ch03_pre_pegasus_join_06_pegasus.ogg"
         },
         {
           "speaker": "adjutant",
           "emotion": "serious",
-          "text": "不对……他们的行军路线根本不是去西线打帝国，而是直接拐进了我们的东境松风村！而且队列里押着蒙黑布的铁笼囚车！"
+          "text": "不对……他们的行军路线根本不是去西线打帝国，而是直接拐进了我们的东境松风村！而且队列里押着蒙黑布的铁笼囚车！",
+          "text_ja": "おかしい……西部戦線で帝国と戦う進路じゃない。我が国の東境、松風村へ直行しているぞ！しかも列の中に黒布で覆った鉄格子の護送車がある！",
+          "voice_ja": "audio/voice/story_ja/ch03_pre_pegasus_join_07_adjutant.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "全队跟上！如果他们真是援军，绝不会带着囚车进平民村子！"
+          "text": "全队跟上！如果他们真是援军，绝不会带着囚车进平民村子！",
+          "text_ja": "全隊、追うぞ！本当に援軍なら、護送車を連れて民の村に入るはずがない！",
+          "voice_ja": "audio/voice/story_ja/ch03_pre_pegasus_join_08_hero.ogg"
         }
       ]
     },
@@ -149,17 +163,23 @@
         {
           "speaker": "villager",
           "emotion": "panic",
-          "text": "大人饶命啊！我们这儿都是庄稼人，哪见过什么精灵！你们不是来帮我们打帝国军的吗，怎么反倒抄起盟友的村子了？！"
+          "text": "大人饶命啊！我们这儿都是庄稼人，哪见过什么精灵！你们不是来帮我们打帝国军的吗，怎么反倒抄起盟友的村子了？！",
+          "text_ja": "お慈悲を！わしらは皆百姓です。エルフなど見たこともございません！帝国軍と戦いに来てくださったのでは？なぜ味方の村を荒らすんですか！？",
+          "voice_ja": "audio/voice/story_ja/ch03_mid_search_village_02_villager.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "shock",
-          "text": "住手！！西边银泪河的百姓正在被帝国屠杀，你们打着援军的旗号进我[中立国]领土，不去前线打仗，却在这里拿枪指着平民搜捕精灵？！"
+          "text": "住手！！西边银泪河的百姓正在被帝国屠杀，你们打着援军的旗号进我[中立国]领土，不去前线打仗，却在这里拿枪指着平民搜捕精灵？！",
+          "text_ja": "やめて！西の銀涙川じゃ帝国が民を虐殺してるのよ！援軍を名乗って私たちの[中立国]に入っておいて、前線にも行かず民に槍を向けてエルフ狩り！？",
+          "voice_ja": "audio/voice/story_ja/ch03_mid_search_village_03_pegasus.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "angry",
-          "text": "这里是[中立国]境内，不是你们圣裁庭的刑场。立刻放开村民，退出松风村！"
+          "text": "这里是[中立国]境内，不是你们圣裁庭的刑场。立刻放开村民，退出松风村！",
+          "text_ja": "ここは[中立国]の領内だ。お前たちの聖裁廷の処刑場じゃない。今すぐ村人を解放して松風村から出ていけ！",
+          "voice_ja": "audio/voice/story_ja/ch03_mid_search_village_04_hero.ogg"
         }
       ]
     },
@@ -174,33 +194,45 @@
           "speaker": "young_paladin",
           "emotion": "calm",
           "text": "退下。诸位便是中立国义勇军吧？请勿误会，圣裁军团东来，确是为了拯救这片正在被灰潮吞噬的大陆。",
-          "background": "bg_ch03_pinewind_gate"
+          "background": "bg_ch03_pinewind_gate",
+          "text_ja": "下がれ。中立国の義勇軍の方々ですね？誤解なさらぬよう。聖裁軍団が東から参ったのは、確かに灰潮に呑まれゆくこの大陸を救うためです。",
+          "voice_ja": "audio/voice/story_ja/ch03_mid_young_paladin_01_young_paladin.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "angry",
-          "text": "拯救大陆就是跑来欺压百姓、拿着画像到处抓精灵？帝国军就在西边，你们为什么不去打他们？！"
+          "text": "拯救大陆就是跑来欺压百姓、拿着画像到处抓精灵？帝国军就在西边，你们为什么不去打他们？！",
+          "text_ja": "民を虐げて、人相書きを片手にエルフを捕まえて回るのが大陸を救うってこと？帝国軍は西よ！どうして戦いに行かないの！？",
+          "voice_ja": "audio/voice/story_ja/ch03_mid_young_paladin_02_pegasus.ogg"
         },
         {
           "speaker": "young_paladin",
           "emotion": "determined",
-          "text": "帝国的刀剑只能夺走一城一池，唯有灰潮会毁灭一切。二十年前正是精灵异端窃走「灵语残卷」、打断净世圣典，才引来今日天罚。寻回圣卷与精灵血脉，是拯救世人必经的阵痛。"
+          "text": "帝国的刀剑只能夺走一城一池，唯有灰潮会毁灭一切。二十年前正是精灵异端窃走「灵语残卷」、打断净世圣典，才引来今日天罚。寻回圣卷与精灵血脉，是拯救世人必经的阵痛。",
+          "text_ja": "帝国の剣が奪えるのは城や町だけです。すべてを滅ぼすのは灰潮です。二十年前、異端のエルフが「霊語の残巻」を盗み、浄世の聖儀を妨げたために今の天罰が下った。聖巻とエルフの血を引く者を捜す苦痛は、救済のため避けられないのです。",
+          "voice_ja": "audio/voice/story_ja/ch03_mid_young_paladin_03_young_paladin.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "sad",
-          "text": "……二十年过去了，他们还是用这套说辞，骗着一代又一代最虔诚的年轻人。"
+          "text": "……二十年过去了，他们还是用这套说辞，骗着一代又一代最虔诚的年轻人。",
+          "text_ja": "……二十年経っても、同じ口上で信心深い若者たちを何代も欺き続けておる。",
+          "voice_ja": "audio/voice/story_ja/ch03_mid_young_paladin_04_priest.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "我不懂你们的《新世典》。我只知道，打着盟友旗号潜入他国村镇、拿刀逼问无辜平民的人，绝不是援军！"
+          "text": "我不懂你们的《新世典》。我只知道，打着盟友旗号潜入他国村镇、拿刀逼问无辜平民的人，绝不是援军！",
+          "text_ja": "俺にはあんたたちの『新世典』は分からない。ただ、同盟を口実によその村に入り込み、罪のない民に刃を突きつけて問い詰める奴らを援軍とは呼ばない！",
+          "voice_ja": "audio/voice/story_ja/ch03_mid_young_paladin_05_hero.ogg"
         },
         {
           "speaker": "young_paladin",
           "emotion": "serious",
           "sfx": "sfx_lance_ready",
-          "text": "……执迷不悟。既然你们执意阻挡神旨，圣裁队，列阵！清扫迷障！"
+          "text": "……执迷不悟。既然你们执意阻挡神旨，圣裁队，列阵！清扫迷障！",
+          "text_ja": "……頑なな。どうしても神意に逆らうというなら、聖裁隊、布陣せよ！迷いの霧を払え！",
+          "voice_ja": "audio/voice/story_ja/ch03_mid_young_paladin_06_young_paladin.ogg"
         }
       ]
     },
@@ -215,27 +247,37 @@
           "speaker": "young_paladin",
           "emotion": "serious",
           "text": "撤退！今日之战我记住了你们的脸。但你们很快就会明白——靠凡人那点微末的怜悯，挡不住正在北上的灰潮。",
-          "background": "bg_ch03_pinewind_gate"
+          "background": "bg_ch03_pinewind_gate",
+          "text_ja": "撤退！今日戦ったあなた方の顔は覚えました。じきに分かるでしょう。人のささやかな憐れみでは、北上する灰潮を止められないと。",
+          "voice_ja": "audio/voice/story_ja/ch03_post_battle_01_young_paladin.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "sad",
-          "text": "……我真蠢，还以为东边来了救星。西边是帝国铁骑，东边是渗透进来的白袍子……我们[中立国]，根本是在两头饿狼嘴里讨活路。"
+          "text": "……我真蠢，还以为东边来了救星。西边是帝国铁骑，东边是渗透进来的白袍子……我们[中立国]，根本是在两头饿狼嘴里讨活路。",
+          "text_ja": "……私、馬鹿だな。東から救世主が来たと思ってた。西には帝国の鉄騎、東からは白装束が忍び込む……私たちの[中立国]は飢えた狼二頭の牙の間でもがいてるんだね。",
+          "voice_ja": "audio/voice/story_ja/ch03_post_battle_02_pegasus.ogg"
         },
         {
           "speaker": "shield_veteran",
           "emotion": "angry",
-          "text": "小子，出事了！村长说前几天路过的西境流民里失踪了十来个人，有人亲眼看见黑布囚车把他们往东境那片无人密林里拉！"
+          "text": "小子，出事了！村长说前几天路过的西境流民里失踪了十来个人，有人亲眼看见黑布囚车把他们往东境那片无人密林里拉！",
+          "text_ja": "小僧、大変だ！村長の話じゃ数日前に通った西の流民が十人ばかり消えたそうだ。黒布の護送車が東境の無人の密林へ連れ去るのを見た者がいる！",
+          "voice_ja": "audio/voice/story_ja/ch03_post_battle_03_shield_veteran.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "serious",
-          "text": "……密林上方飘着安息香的烟味。那是教廷举行血祭前，用来掩盖血腥味的熏香。"
+          "text": "……密林上方飘着安息香的烟味。那是教廷举行血祭前，用来掩盖血腥味的熏香。",
+          "text_ja": "……密林の上に安息香の煙が漂っておる。教廷が血の儀式の前に血の臭いを隠すために焚く香です。",
+          "voice_ja": "audio/voice/story_ja/ch03_post_battle_04_priest.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "不管是失踪的难民，还是神权国藏在密林里的秘密——全队出发，去把真相撕开！"
+          "text": "不管是失踪的难民，还是神权国藏在密林里的秘密——全队出发，去把真相撕开！",
+          "text_ja": "消えた難民も、神権国が密林に隠してる秘密も、全部明るみに出すぞ！全隊、出発！",
+          "voice_ja": "audio/voice/story_ja/ch03_post_battle_05_hero.ogg"
         }
       ]
     }

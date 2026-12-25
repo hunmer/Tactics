@@ -251,10 +251,19 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	_expect(battle._unit_sprite_at_screen(target_pos) == sprite, "目标点必须命中角色立绘")
 	_expect(not ui.is_over_ui(target_pos), "测试目标立绘应位于可点击战场区域")
 	battle._refresh_pointer_hover(target_pos)
+	_expect(sprite._hp_bar.texture.get_image().get_pixel(0, 0).a == 1.0, "悬停血条应完全不透明")
+	var outline := sprite.portrait.get_node_or_null("HoverOutline") as Sprite3D
+	for i in 10:
+		sprite._process(0.15)
+		battle._refresh_pointer_hover(target_pos)
+		_expect(outline != null and outline.is_visible_in_tree() and sprite._outline_source == sprite.portrait.texture
+			and outline.texture.get_image().get_used_rect().has_area(), "鼠标静止时每帧应保持有效描边")
 	var hover_card: Control = ui.srpg_hud.get_node("BattleHoverUnit")
 	var hover_name := hover_card.find_child("HoverUnitName", true, false) as Label
 	_expect(hover_card.visible and hover_name.text == target.name, "悬停立绘应在左下角显示该角色信息")
 	battle._refresh_pointer_hover(Vector2(1, 1))
+	_expect(absf(sprite._hp_bar.texture.get_image().get_pixel(0, 0).a - 0.65) < 0.005, "移开血条应恢复 65% 不透明度")
+	_expect(outline != null and not outline.visible, "移开鼠标应隐藏描边")
 	_expect(not hover_card.visible, "鼠标离开立绘后应收起角色信息")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT

@@ -1,258 +1,507 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="margin"]
-[ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="panel"]
-[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
-[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
-[ext_resource type="Script" path="res://ui/components/pixel_progress_bar.gd" id="progress_bar"]
-[ext_resource type="Script" path="res://ui/components/pixel_grid.gd" id="grid"]
-[ext_resource type="Script" path="res://ui/components/pixel_button.gd" id="button"]
+[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="layout"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_paper_decor.gd" id="decor"]
+[ext_resource type="Texture2D" path="res://assets/ui/backgrounds/kraft_paper.png" id="paper"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
 
-[node name="UnitDetailPanel" type="MarginContainer"]
-layout_mode = 3
-anchor_left = 0.25
-anchor_right = 0.75
-anchor_top = 0.08
-anchor_bottom = 0.92
+[sub_resource type="StyleBoxFlat" id="portrait"]
+bg_color = Color(0.78, 0.69, 0.56, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.4, 0.2, 0.75)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="ruled"]
+draw_center = false
+border_width_bottom = 1
+border_color = Color(0.31, 0.22, 0.15, 0.42)
+content_margin_bottom = 7.0
+content_margin_top = 3.0
+
+[sub_resource type="StyleBoxFlat" id="parchment"]
+bg_color = Color(0.98, 0.96, 0.88, 1)
+
+[node name="UnitDetailPanel" type="Control"]
+z_index = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("layout")
 mouse_filter = 2
-script = ExtResource("margin")
 
-[node name="UnitDetailCard" parent="." instance=ExtResource("panel")]
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.035, 0.02, 0.07, 0.42)
+mouse_filter = 2
+
+[node name="UnitDetailCard" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+theme_override_styles/panel = SubResource("parchment")
+
+[node name="Paper" type="TextureRect" parent="UnitDetailCard"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+self_modulate = Color(1, 1, 1, 0.11)
+texture = ExtResource("paper")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Ornaments" type="Control" parent="UnitDetailCard"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("decor")
+floral_opacity = 0.042
+shadow_opacity = 0.21
+
+[node name="Banner" type="ColorRect" parent="UnitDetailCard"]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 58.0
+color = Color(0.15, 0.11, 0.21, 0.98)
+
+[node name="Header" type="HBoxContainer" parent="UnitDetailCard"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 5.0
+offset_right = -16.0
+offset_bottom = 53.0
+theme_override_constants/separation = 8
+
+[node name="Crest" type="TextureRect" parent="UnitDetailCard/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(36, 36)
+self_modulate = Color(1, 0.8, 0.43, 1)
+texture = ExtResource("shield")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UnitDetailTitle" type="Label" parent="UnitDetailCard/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 0)
-size_flags_horizontal = 3
-mouse_filter = 0
-
-[node name="UnitDetailTitle" type="Label" parent="UnitDetailCard/VBox/ContentSlot"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 28
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 0.93, 0.76, 1)
 text = "阵营 · 单位名称"
+size_flags_horizontal = 3
+text_overrun_behavior = 3
 
-[node name="Summary" type="Label" parent="UnitDetailCard/VBox/ContentSlot"]
+[node name="Categories" type="HBoxContainer" parent="UnitDetailCard/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Skills" type="Button" parent="UnitDetailCard/Header/Categories"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(128, 46)
+theme_override_font_sizes/font_size = 20
+theme_type_variation = &"SrpgTabActive"
+text = "技能"
+script = ExtResource("button")
+skin = &"SrpgTabActive"
+
+[node name="Gear" type="Button" parent="UnitDetailCard/Header/Categories"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(128, 46)
+theme_override_font_sizes/font_size = 20
+theme_type_variation = &"SrpgTab"
+text = "装备"
+script = ExtResource("button")
+skin = &"SrpgTab"
+
+[node name="Items" type="Button" parent="UnitDetailCard/Header/Categories"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(128, 46)
+theme_override_font_sizes/font_size = 20
+theme_type_variation = &"SrpgTab"
+text = "背包"
+script = ExtResource("button")
+skin = &"SrpgTab"
+
+[node name="Close" type="Button" parent="UnitDetailCard/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(128, 46)
+theme_override_font_sizes/font_size = 20
+theme_type_variation = &"SrpgPlaqueSecondary"
+text = "返回  Esc"
+script = ExtResource("button")
+skin = &"SrpgPlaqueSecondary"
+
+[node name="Body" type="HBoxContainer" parent="UnitDetailCard"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 74.0
+offset_right = -24.0
+offset_bottom = -18.0
+theme_override_constants/separation = 20
+
+[node name="Profile" type="VBoxContainer" parent="UnitDetailCard/Body"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
-theme_override_font_sizes/font_size = 12
+custom_minimum_size = Vector2(396, 0)
+theme_override_constants/separation = 12
+
+[node name="Identity" parent="UnitDetailCard/Body/Profile" instance=ExtResource("heading")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "◆   单位资料"
+
+[node name="Summary" type="Label" parent="UnitDetailCard/Body/Profile"]
+theme_override_styles/normal = SubResource("ruled")
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
 text = "职业 · 等级 · 行动状态"
+text_overrun_behavior = 3
 
-[node name="UnitDetailScroll" type="ScrollContainer" parent="UnitDetailCard/VBox/ContentSlot"]
+[node name="Vitals" type="HBoxContainer" parent="UnitDetailCard/Body/Profile"]
 layout_mode = 2
-script = ExtResource("scroll")
+size_flags_vertical = 3
+theme_override_constants/separation = 14
 
-[node name="UnitDetailContent" type="VBoxContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll"]
+[node name="Medallion" type="Panel" parent="UnitDetailCard/Body/Profile/Vitals"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 200)
+size_flags_vertical = 4
+clip_children = 2
+theme_override_styles/panel = SubResource("portrait")
+
+[node name="Portrait" type="TextureRect" parent="UnitDetailCard/Body/Profile/Vitals/Medallion"]
 unique_name_in_owner = true
-layout_mode = 2
-script = ExtResource("v_box")
-gap = 8
-size_flags_horizontal = 3
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = -2.0
+expand_mode = 1
+stretch_mode = 5
 
-[node name="UnitResourcesCard" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent" instance=ExtResource("panel")]
-unique_name_in_owner = true
-layout_mode = 2
-custom_minimum_size = Vector2(0, 0)
-size_flags_horizontal = 3
-texture_filter = 1
-title = "状态"
-
-[node name="Hp" type="VBoxContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
-layout_mode = 2
-script = ExtResource("v_box")
-gap = 4
-
-[node name="HpText" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Hp"]
-unique_name_in_owner = true
+[node name="Resources" type="VBoxContainer" parent="UnitDetailCard/Body/Profile/Vitals"]
 layout_mode = 2
 size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="HpText" type="Label" parent="UnitDetailCard/Body/Profile/Vitals/Resources"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
 text = "HP —/—"
 
-[node name="UnitDetailHp" type="ProgressBar" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Hp"]
+[node name="UnitDetailHp" type="ProgressBar" parent="UnitDetailCard/Body/Profile/Vitals/Resources"]
 unique_name_in_owner = true
 layout_mode = 2
+custom_minimum_size = Vector2(0, 12)
+theme_type_variation = &"SrpgHpBar"
 show_percentage = false
-custom_minimum_size = Vector2(0, 8)
-size_flags_horizontal = 3
-script = ExtResource("progress_bar")
 
-[node name="Mp" type="VBoxContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
-layout_mode = 2
-script = ExtResource("v_box")
-gap = 4
-
-[node name="MpText" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Mp"]
+[node name="MpText" type="Label" parent="UnitDetailCard/Body/Profile/Vitals/Resources"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
 text = "MP —/—"
 
-[node name="UnitDetailMp" type="ProgressBar" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Mp"]
+[node name="UnitDetailMp" type="ProgressBar" parent="UnitDetailCard/Body/Profile/Vitals/Resources"]
 unique_name_in_owner = true
 layout_mode = 2
+custom_minimum_size = Vector2(0, 12)
+theme_type_variation = &"SrpgMpBar"
 show_percentage = false
-custom_minimum_size = Vector2(0, 8)
-size_flags_horizontal = 3
-script = ExtResource("progress_bar")
 
-[node name="Exp" type="VBoxContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
-layout_mode = 2
-script = ExtResource("v_box")
-gap = 4
-
-[node name="ExpText" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Exp"]
+[node name="ExpText" type="Label" parent="UnitDetailCard/Body/Profile/Vitals/Resources"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
 text = "EXP —/—"
 
-[node name="UnitDetailExp" type="ProgressBar" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/Exp"]
+[node name="UnitDetailExp" type="ProgressBar" parent="UnitDetailCard/Body/Profile/Vitals/Resources"]
 unique_name_in_owner = true
 layout_mode = 2
+custom_minimum_size = Vector2(0, 12)
+theme_type_variation = &"SrpgExpBar"
 show_percentage = false
-custom_minimum_size = Vector2(0, 8)
-size_flags_horizontal = 3
-script = ExtResource("progress_bar")
 
-[node name="UnitDetailStats" type="GridContainer" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
+[node name="Weapon" type="Label" parent="UnitDetailCard/Body/Profile"]
+theme_override_styles/normal = SubResource("ruled")
 unique_name_in_owner = true
 layout_mode = 2
-columns = 3
-script = ExtResource("grid")
-h_gap = 8
-v_gap = 8
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "武器 · —"
+text_overrun_behavior = 3
 
-[node name="str" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
+[node name="AttackRange" type="Label" parent="UnitDetailCard/Body/Profile"]
+theme_override_styles/normal = SubResource("ruled")
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
-text = "力 —"
-
-[node name="mag" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
-text = "魔 —"
-
-[node name="skl" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
-text = "技 —"
-
-[node name="spd" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
-text = "速 —"
-
-[node name="def" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
-text = "防 —"
-
-[node name="res" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
-text = "魔防 —"
-
-[node name="luk" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
-text = "运 —"
-
-[node name="mov" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot/UnitDetailStats"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
-text = "移动 —"
-
-[node name="AttackRange" type="Label" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard/VBox/ContentSlot"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
 text = "攻击射程 —"
 
-[node name="UnitWeaponsCard" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent" instance=ExtResource("panel")]
+[node name="Attributes" parent="UnitDetailCard/Body/Profile" instance=ExtResource("heading")]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 0)
-size_flags_horizontal = 3
-texture_filter = 1
-title = "武器背包"
+text = "◆   能力值"
 
-[node name="UnitSkillsCard" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent" instance=ExtResource("panel")]
+[node name="UnitDetailStats" type="GridContainer" parent="UnitDetailCard/Body/Profile"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 0)
-size_flags_horizontal = 3
-texture_filter = 1
-title = "技能"
+columns = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 10
 
-[node name="BattleBagCard" parent="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent" instance=ExtResource("panel")]
-unique_name_in_owner = true
+[node name="str" type="Label" parent="UnitDetailCard/Body/Profile/UnitDetailStats"]
+theme_override_styles/normal = SubResource("ruled")
 layout_mode = 2
-custom_minimum_size = Vector2(0, 0)
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "力量     —"
 size_flags_horizontal = 3
-texture_filter = 1
-title = "背包"
 
-[node name="Close" type="Button" parent="UnitDetailCard/VBox/ContentSlot"]
+[node name="mag" type="Label" parent="UnitDetailCard/Body/Profile/UnitDetailStats"]
+theme_override_styles/normal = SubResource("ruled")
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "魔力     —"
+size_flags_horizontal = 3
+
+[node name="skl" type="Label" parent="UnitDetailCard/Body/Profile/UnitDetailStats"]
+theme_override_styles/normal = SubResource("ruled")
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "技巧     —"
+size_flags_horizontal = 3
+
+[node name="spd" type="Label" parent="UnitDetailCard/Body/Profile/UnitDetailStats"]
+theme_override_styles/normal = SubResource("ruled")
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "速度     —"
+size_flags_horizontal = 3
+
+[node name="def" type="Label" parent="UnitDetailCard/Body/Profile/UnitDetailStats"]
+theme_override_styles/normal = SubResource("ruled")
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "防御     —"
+size_flags_horizontal = 3
+
+[node name="res" type="Label" parent="UnitDetailCard/Body/Profile/UnitDetailStats"]
+theme_override_styles/normal = SubResource("ruled")
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "魔防     —"
+size_flags_horizontal = 3
+
+[node name="luk" type="Label" parent="UnitDetailCard/Body/Profile/UnitDetailStats"]
+theme_override_styles/normal = SubResource("ruled")
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "幸运     —"
+size_flags_horizontal = 3
+
+[node name="mov" type="Label" parent="UnitDetailCard/Body/Profile/UnitDetailStats"]
+theme_override_styles/normal = SubResource("ruled")
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "移动     —"
+size_flags_horizontal = 3
+
+[node name="Divider" type="ColorRect" parent="UnitDetailCard/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(1, 0)
+color = Color(0.36, 0.25, 0.16, 0.4)
+
+[node name="Details" type="VBoxContainer" parent="UnitDetailCard/Body"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.85
+theme_override_constants/separation = 10
+
+[node name="Section" parent="UnitDetailCard/Body/Details" instance=ExtResource("heading")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "◆   技能"
+
+[node name="UnitDetailScroll" type="ScrollContainer" parent="UnitDetailCard/Body/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Pages" type="VBoxContainer" parent="UnitDetailCard/Body/Details/UnitDetailScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UnitSkillsCard" type="VBoxContainer" parent="UnitDetailCard/Body/Details/UnitDetailScroll/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="UnitWeaponsCard" type="VBoxContainer" parent="UnitDetailCard/Body/Details/UnitDetailScroll/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+visible = false
+
+[node name="BattleBagCard" type="VBoxContainer" parent="UnitDetailCard/Body/Details/UnitDetailScroll/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+visible = false
+
+[node name="Overview" type="HBoxContainer" parent="UnitDetailCard/Body/Details"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="WeaponInfo" type="VBoxContainer" parent="UnitDetailCard/Body/Details/Overview"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="WeaponInfoHeading" parent="UnitDetailCard/Body/Details/Overview/WeaponInfo" instance=ExtResource("heading")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "◆   武器性能"
+
+[node name="WeaponMight" type="Label" parent="UnitDetailCard/Body/Details/Overview/WeaponInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("ruled")
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "威力       —"
+
+[node name="WeaponHit" type="Label" parent="UnitDetailCard/Body/Details/Overview/WeaponInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("ruled")
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "命中       —"
+
+[node name="WeaponCrit" type="Label" parent="UnitDetailCard/Body/Details/Overview/WeaponInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("ruled")
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "必杀       —"
+
+[node name="Ground" type="VBoxContainer" parent="UnitDetailCard/Body/Details/Overview"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="GroundHeading" parent="UnitDetailCard/Body/Details/Overview/Ground" instance=ExtResource("heading")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "◆   地形效果"
+
+[node name="TerrainName" type="Label" parent="UnitDetailCard/Body/Details/Overview/Ground"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("ruled")
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "地形       —"
+
+[node name="TerrainDefense" type="Label" parent="UnitDetailCard/Body/Details/Overview/Ground"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("ruled")
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "防御       —"
+
+[node name="TerrainAvoid" type="Label" parent="UnitDetailCard/Body/Details/Overview/Ground"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("ruled")
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+text = "回避       —"
+
+[node name="Condition" parent="UnitDetailCard/Body/Details" instance=ExtResource("heading")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "◆   临时状态"
+
+[node name="StatusScroll" type="ScrollContainer" parent="UnitDetailCard/Body/Details"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 58)
+horizontal_scroll_mode = 0
+
+[node name="Status" type="Label" parent="UnitDetailCard/Body/Details/StatusScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+theme_override_colors/font_color = Color(0.18, 0.13, 0.19, 1)
+theme_override_font_sizes/font_size = 22
+text = "暂无临时状态"
 size_flags_horizontal = 3
 autowrap_mode = 3
-text = "关闭 (ESC)"
-script = ExtResource("button")
-semantic = 1
-hover_sfx_enabled = false
-click_sfx_enabled = false
-
-[editable path="UnitDetailCard"]
-[editable path="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitResourcesCard"]
-[editable path="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitWeaponsCard"]
-[editable path="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/UnitSkillsCard"]
-[editable path="UnitDetailCard/VBox/ContentSlot/UnitDetailScroll/UnitDetailContent/BattleBagCard"]

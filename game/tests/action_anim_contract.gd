@@ -106,6 +106,18 @@ func _run() -> void:
 	anim.finished.connect(func(event: Dictionary, skipped: bool): finishes.append({&"event": event, &"skipped": skipped}))
 	anim.setup({&"attacker": attacker, &"target": target}, camera, Callable())
 
+	var block := {target_id = &"target", hit = true, damage = 0}
+	anim._present_float_text(block)
+	_expect(anim.hit_feedback.get_child_count() == 1 and anim.hit_feedback.get_child(0).text == "【格挡】",
+		"零伤命中在受击者头顶显示一次格挡")
+	_expect(target.portrait.material_overlay == null, "格挡不闪白")
+	anim._present_float_text(block.merged({support_action = true}))
+	anim._present_float_text(block.merged({hit = false}, true))
+	_expect(floats.size() == 2 and floats[1].text == "MISS", "辅助不格挡，闪避仍显示 MISS")
+	anim.hit_feedback.clear()
+	await process_frame
+	floats.clear()
+
 	var normal := _event(&"slash")
 	_expect(anim.duration_seconds(normal) <= 1.2, "普攻完整时间轴不超过 1.2s")
 	var old_floats := []
@@ -140,12 +152,81 @@ func _run() -> void:
 	await process_frame
 	_expect(anim._effect_root.get_child_count() == 0, "临时斩击/高亮/盾裂节点清理")
 
+	var striker := UnitSprite3D.new()
+	var guard := UnitSprite3D.new()
+	root.add_child(striker)
+	root.add_child(guard)
+	striker.setup_stage(attacker_unit, camera, Vector3.RIGHT)
+	guard.setup_stage(target_unit, camera, Vector3.LEFT)
+	striker.global_position = attacker_position
+	guard.global_position = target_position
+	anim.setup({&"attacker": striker, &"target": guard}, camera, Callable())
+	var guarded := _event(&"slash")
+	guarded.impacts[0].merge(block, true)
+	guarded.impacts[0].hp_after = 20
+	guarded.impacts[0].hp_delta = 0
+	var initial_pose := guard.get_pose()
+	var reactions := []
+	anim.impact_presented.connect(func(_hit):
+		_expect(guard.get_pose() == CharacterSheet.POSE_HURT and striker.get_pose() == CharacterSheet.POSE_ATTACK,
+			"格挡帧仅防守方做迎击动作")
+		await create_timer(0.06).timeout
+		reactions.append(guard.global_position.x > target_position.x and guard.portrait.material_overlay == null)
+	, CONNECT_ONE_SHOT)
+	await anim.play(guarded)
+	_expect(reactions == [true], "格挡短促后倾且不闪白")
+	_expect(guard.get_pose() == initial_pose and guard.global_position.is_equal_approx(target_position),
+		"格挡结束恢复姿态和位置")
+	anim.setup({&"attacker": attacker, &"target": target}, camera, Callable())
+	striker.free()
+
 	for spec in [&"slash", &"projectile:fire", &"burst:ice", &"beam:dark"]:
 		var event := _event(spec, &"skill")
 		_expect(ActionAnimScript.template_for(event) == String(spec).split(":")[0], "%s 模板选择" % spec)
 		_expect(anim.duration_seconds(event) <= 2.0, "%s 技能时间轴不超过2s" % spec)
 		await anim.play(event, 8.0, false)
 		_expect(camera.size == camera_size and attacker.global_position.is_equal_approx(attacker_position), "%s 倍速播放后状态恢复" % spec)
+
+	var archer := UnitSprite3D.new()
+	root.add_child(archer)
+	var archer_unit := attacker_unit.duplicate(true)
+	archer_unit.classId = &"archer"
+	archer_unit.weapon = {"type": &"bow"}
+	archer.setup_stage(archer_unit, camera, Vector3.RIGHT)
+	archer.global_position = attacker_position
+	anim.setup({&"attacker": archer, &"target": guard}, camera, Callable())
+	var shots: Array = []
+	var on_arrow := func(node: Node):
+		if node is Polygon2D:
+			shots.append(archer._attack_frame)
+			var left := guard.global_position.x < archer.global_position.x
+			_expect(archer.global_position.is_equal_approx(target_position if left else attacker_position), "弓手原地放箭")
+			_expect(archer.portrait.flip_h == left and archer._held.flip_h == left and archer._held._fx.flip_h == left,
+				"身体、弓和放箭特效面向目标 left=%s" % left)
+			_expect((cos(node.rotation) < 0) == left, "箭头面向目标")
+			_expect(archer.portrait.texture == FreeCharacterSheet.Outfits.frame(archer._character_id, "bow_shoot", archer.attack_impact()), "放箭时使用拉弓动作")
+	anim._effect_root.child_entered_tree.connect(on_arrow)
+	var shot := _event(&"projectile:arrow")
+	_expect(anim.duration_seconds(shot) > anim.duration_seconds(_event(&"projectile:fire")), "弓箭保留拉弓和飞行时间")
+	_expect(ActionAnimScript._hurt_hold(guarded) == 0.0, "格挡不增加受伤硬直")
+	var held_frames := []
+	anim.impact_presented.connect(func(_hit):
+		await create_timer(0.10).timeout
+		var hurt := guard.portrait.texture
+		await create_timer(0.10).timeout
+		held_frames.append(guard.get_pose() == CharacterSheet.POSE_HURT and guard.portrait.texture == hurt)
+	, CONNECT_ONE_SHOT)
+	await anim.play(shot)
+	_expect(held_frames == [true] and guard.get_pose() == initial_pose, "伤害命中后保持后仰帧并恢复待机")
+	# 交换站位，保留向右的舞台默认朝向，右侧弓手应向左射击。
+	archer.global_position = target_position
+	guard.global_position = attacker_position
+	await anim.play(shot, 4.0)
+	anim._effect_root.child_entered_tree.disconnect(on_arrow)
+	_expect(shots == [archer.attack_impact(), archer.attack_impact()], "左右弓手各在松弦帧发射一支箭")
+	anim.setup({&"attacker": attacker, &"target": target}, camera, Callable())
+	archer.free()
+	guard.free()
 
 	var finish_count := finishes.size()
 	anim.play(normal, 1.0, true)

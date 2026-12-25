@@ -16,6 +16,7 @@ const ZOOM_MIN := 0.5
 const ZOOM_MAX := 4.0
 ## 平滑缩放速率（1/s）：指数趋近时间常数 ≈ 1/ZOOM_SMOOTH_RATE 秒。
 const ZOOM_SMOOTH_RATE := 8.0
+var zoom_limits := Vector2(ZOOM_MIN, ZOOM_MAX)
 var _target_zoom: float = ZOOM_LEVELS[DEFAULT_ZOOM_INDEX]
 ## 缩放动画期间锚定的屏幕点（视口坐标）：逐帧保持该点下的世界坐标不动。
 var _zoom_anchor: Vector2 = Vector2.INF
@@ -74,7 +75,10 @@ func pan(dx_screen: float, dy_screen: float, start := Vector2.INF) -> void:
 func zoom_by(factor: float, anchor_screen: Vector2, _viewport_size: Vector2) -> void:
 	# factor<1 = 放大（调用方约定：滚轮上/捏合张开传 1/factor<1），与世界 _zoom_step(+1) 同向。
 	# 连续倍率 + 指数缓动：捏合小 delta 累积为平滑缩放，滚轮一档约 ±10%。
-	_target_zoom = clampf(_target_zoom / factor, ZOOM_MIN, ZOOM_MAX)
+	var next_zoom := clampf(_target_zoom / factor, zoom_limits.x, zoom_limits.y)
+	if next_zoom == _target_zoom:
+		return
+	_target_zoom = next_zoom
 	_zoom_anchor = anchor_screen
 
 func pick_cell(screen_pos: Vector2, _viewport_size: Vector2) -> Vector2i:

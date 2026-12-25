@@ -181,9 +181,8 @@ func play_impact(impact: Dictionary) -> void:
 		_play_voice(_reaction_voice, _voice_id(target), "hurt")
 	if impact.get(&"hit", false) and impact.get(&"damage", 0) > 0 and impact.get(&"weakness", false):
 		Sfx.play(&"shield", 0.10)
-	if impact.get(&"hit", false) and impact.get(&"damage", -1) == 0 and impact.get(&"healing", 0) == 0 \
-			and impact.get(&"statuses", []).is_empty() and not impact.get(&"support_action", false):
-		Sfx.play(&"zero", 0.07)
+	if AttackEvent.is_blocked(impact):
+		Sfx.play(&"shield", 0.07)
 		return
 	if impact.get(&"has_pixel_audio", false):
 		return

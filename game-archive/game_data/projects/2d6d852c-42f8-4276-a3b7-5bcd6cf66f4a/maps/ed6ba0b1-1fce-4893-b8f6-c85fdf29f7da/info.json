@@ -1547,7 +1547,7 @@
 			},
 			{
 				"class": "soldier",
-				"asset_id": "npc_noble",
+				"asset_id": "npc_troupe_master",
 				"name": "剧团班主",
 				"x": 8,
 				"y": 13,

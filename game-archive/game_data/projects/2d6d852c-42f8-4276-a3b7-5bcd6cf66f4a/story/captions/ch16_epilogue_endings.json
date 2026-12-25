@@ -98,7 +98,9 @@
         {
           "speaker": "hero",
           "emotion": "calm",
-          "text": "……爸，灰潮停下来了。虽然没能把失去的一切变回来，但至少以后，再也没有人需要为了某个人的愿望去死了。"
+          "text": "……爸，灰潮停下来了。虽然没能把失去的一切变回来，但至少以后，再也没有人需要为了某个人的愿望去死了。",
+          "text_ja": "……父さん、灰潮が止まったよ。失ったものを全部取り戻すことはできなかったけど、少なくとももう誰かの願いのために人が死ななくていいんだ。",
+          "voice_ja": "audio/voice/story_ja/ending_1_broken_vein_03_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -108,17 +110,23 @@
         {
           "speaker": "merc",
           "emotion": "smirk",
-          "text": "行吧，以后大魔法师老爷们都没神迹可玩了，老子手里的弓箭倒更值钱了。"
+          "text": "行吧，以后大魔法师老爷们都没神迹可玩了，老子手里的弓箭倒更值钱了。",
+          "text_ja": "まあいいか。これからは大魔法使い様も奇跡で遊べない。俺の弓矢の値打ちはかえって上がったな。",
+          "voice_ja": "audio/voice/story_ja/ending_1_broken_vein_05_merc.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "gentle",
-          "text": "废土还在，要修的城墙多得数不过来……以后的日子，肯定还是很难熬。"
+          "text": "废土还在，要修的城墙多得数不过来……以后的日子，肯定还是很难熬。",
+          "text_ja": "荒れ地は残ったし、直す城壁も数え切れない……これからもきっと苦労するぜ。",
+          "voice_ja": "audio/voice/story_ja/ending_1_broken_vein_06_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "relieved",
-          "text": "……但至少，再也没人能替全世界许愿了。"
+          "text": "……但至少，再也没人能替全世界许愿了。",
+          "text_ja": "……でも、もう誰も世界中の人に代わって願いをかけることはできない。",
+          "voice_ja": "audio/voice/story_ja/ending_1_broken_vein_07_hero.ogg"
         }
       ]
     },
@@ -143,12 +151,16 @@
         {
           "speaker": "pegasus",
           "emotion": "sad",
-          "text": "……灰雾真的全散了。昨天我飞过碎月湾，海面是蓝的，一片灰雪也没有。她要是能看见就好了。"
+          "text": "……灰雾真的全散了。昨天我飞过碎月湾，海面是蓝的，一片灰雪也没有。她要是能看见就好了。",
+          "text_ja": "……灰色の霧、本当に全部晴れたね。昨日砕月湾の上を飛んだら、海が青かったよ。灰の雪はひとひらもなかった。あの子にも見せたかったな。",
+          "voice_ja": "audio/voice/story_ja/ending_2_glimmer_price_03_pegasus.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "sad",
-          "text": "阳光很暖……可我却一直没能回答自己——我究竟是成全了她，还是辜负了她的选择？"
+          "text": "阳光很暖……可我却一直没能回答自己——我究竟是成全了她，还是辜负了她的选择？",
+          "text_ja": "日差しが温かい……でも俺はまだ自分に答えを出せずにいる。彼女の選択を生かせたのか、それとも裏切ってしまったのか？",
+          "voice_ja": "audio/voice/story_ja/ending_2_glimmer_price_04_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -173,12 +185,16 @@
         {
           "speaker": "pegasus",
           "emotion": "sad",
-          "text": "……结束了吗？"
+          "text": "……结束了吗？",
+          "text_ja": "……終わったの？",
+          "voice_ja": "audio/voice/story_ja/ending_3_fractured_pact_02_pegasus.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "没有，只是暂时打不动了。"
+          "text": "没有，只是暂时打不动了。",
+          "text_ja": "いや、今はもう戦う力が残ってないだけだ。",
+          "voice_ja": "audio/voice/story_ja/ending_3_fractured_pact_03_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -203,18 +219,24 @@
         {
           "speaker": "hero",
           "emotion": "stern",
-          "text": "灰潮已除，诸国归流。从今天起，大陆再不会有内耗，也不会有第二个二十年。你们留在这里，是为了见证新秩序的开始。"
+          "text": "灰潮已除，诸国归流。从今天起，大陆再不会有内耗，也不会有第二个二十年。你们留在这里，是为了见证新秩序的开始。",
+          "text_ja": "灰潮は消え、諸国は一つになった。今日から大陸に内紛はなく、あの二十年が繰り返されることもない。お前たちがここに残ったのは新たな秩序の始まりを見届けるためだ。",
+          "voice_ja": "audio/voice/story_ja/ending_4_lonely_king_02_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "angry",
           "sfx": "sfx_sword_half_draw",
-          "text": "我们没人走，不是因为服了你这个新王。你明知道她会死，还是踩着她的骨灰坐上了这张椅子。"
+          "text": "我们没人走，不是因为服了你这个新王。你明知道她会死，还是踩着她的骨灰坐上了这张椅子。",
+          "text_ja": "誰も去らなかったのは、新王のお前に屈したからじゃない。あの子が死ぬと知りながら、その遺灰を踏んでお前はその椅子に座ったんだ。",
+          "voice_ja": "audio/voice/story_ja/ending_4_lonely_king_03_best_friend.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "stern",
-          "text": "碎月营火那天我立过誓——「你负责扛下大局，我负责在你变成怪物之前把你打醒」。你现在坐稳了，我就站在这台阶底下看着你。只要你敢再越过半步，下一个拔剑砍向王座的人，就是我。"
+          "text": "碎月营火那天我立过誓——「你负责扛下大局，我负责在你变成怪物之前把你打醒」。你现在坐稳了，我就站在这台阶底下看着你。只要你敢再越过半步，下一个拔剑砍向王座的人，就是我。",
+          "text_ja": "砕月の焚き火で誓ったよな。お前が大局を背負い、俺はお前が化け物になる前に殴って目を覚まさせるって。さあ、そこにしっかり座ってろ。俺はこの階段の下から見てる。もう半歩でも踏み越えたら、次に剣を抜いて玉座に斬りかかるのは俺だ。",
+          "voice_ja": "audio/voice/story_ja/ending_4_lonely_king_04_best_friend.ogg"
         },
         {
           "speaker": "narrator",

@@ -24,6 +24,9 @@ func play(camera: Camera3D, sprite: UnitSprite3D, impact: Dictionary, text: Stri
 	var height := sprite.visible_body_height()
 	var point := sprite.global_position + Vector3.UP * height
 	var anchor := camera.unproject_position(point)
+	if impact.damage == 0:
+		_number(anchor, text, 0, 1, 1, false)
+		return
 	var pixels := absf(camera.unproject_position(sprite.global_position).y - anchor.y)
 	var critical := bool(impact.get("critical", false))
 	var index := int(impact.get("damage_index", 1))
@@ -113,7 +116,8 @@ func clear() -> void:
 func _number(anchor: Vector2, text: String, amount: int, index: int, count: int, strong: bool) -> void:
 	var viewport := get_viewport().get_visible_rect().size
 	var factor := clampf(viewport.y / 720.0, 0.65, 1.6)
-	var value := "-%d" % amount
+	var value := "【格挡】" if amount == 0 else "-%d" % amount
+	var tint := Color("#96e4ff") if amount == 0 else Color("#ff574b")
 	var label := UI.outline_label(value, roundi((48 if strong else 38) * factor), Color.WHITE, 7)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_color_override("font_outline_color", Color("#340811"))
@@ -151,7 +155,7 @@ func _number(anchor: Vector2, text: String, amount: int, index: int, count: int,
 		center.x = clampf(center.x, margin, viewport.x - margin)
 		label.position = (center - label.pivot_offset).round()
 		label.scale = Vector2(1.0 + 0.18 * squash, 1.0 - 0.25 * squash) * (1.3 - 0.3 * smoothstep(0.03, 0.13, t))
-		label.self_modulate = Color.WHITE.lerp(Color("#ff574b"), smoothstep(0.04, 0.10, t))
+		label.self_modulate = Color.WHITE.lerp(tint, smoothstep(0.04, 0.10, t))
 		label.modulate.a = 1.0 - smoothstep(life - 0.21, life, t)
 	animate.call(0.0)
 	var tween := label.create_tween()

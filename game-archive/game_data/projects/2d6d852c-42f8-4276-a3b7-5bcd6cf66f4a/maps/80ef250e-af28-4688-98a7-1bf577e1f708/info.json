@@ -914,7 +914,7 @@
 		"npcUnits": [
 			{
 				"class": "soldier",
-				"asset_id": "npc_elder",
+				"asset_id": "npc_ash_mother",
 				"name": "灰母",
 				"x": 13,
 				"y": 11,

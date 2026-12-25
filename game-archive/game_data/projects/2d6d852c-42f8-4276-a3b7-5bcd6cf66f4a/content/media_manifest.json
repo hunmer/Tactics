@@ -6260,6 +6260,2421 @@
       "path": "weapons/studio_amethyst_staff.webp",
       "sha256": "630483b85e22559465f17a9a71d1e09e451e2f9a90c287386704f1d34fe67de6",
       "bytes": 632
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_ritual_03_former_hierarch.ogg",
+      "sha256": "fad3a26dd5b543143f7461fa99d857eff990f81dc1e8685bc0150d106a766e39",
+      "bytes": 108451
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_ritual_04_young_hierarch.ogg",
+      "sha256": "bddab6f49db90875b6ef654975941d51b2b71bc43d7e2700fcb0f8916a4aaec8",
+      "bytes": 59192
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_ritual_05_young_priest.ogg",
+      "sha256": "f53116a912f2bf46a84b0f91030959789cc532c2bb627fa3a9601fd47187756a",
+      "bytes": 88203
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_ritual_06_young_hierarch.ogg",
+      "sha256": "39c4c261a04b19e91979fd309c54d000d1ef9eecb715ca332f99c84bb07c6d59",
+      "bytes": 40153
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_fracture_02_elf_chieftain.ogg",
+      "sha256": "d4d274a48d6c2f1e6b21fb56ffba4b2f361a979f3980a09fa38c6545dec80130",
+      "bytes": 64566
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_fracture_03_former_hierarch.ogg",
+      "sha256": "27d16b0fbc13209c94bc877b64b28189d16dd6c6a9df3a81ee1e687b45571eff",
+      "bytes": 39803
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_fracture_05_former_hierarch.ogg",
+      "sha256": "eb0c182778930e3c6083a056e70b2f4108862d2003c24ed32bf02490f1b6732b",
+      "bytes": 19960
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_parting_02_young_priest.ogg",
+      "sha256": "533d1f15e5ccfe969ca79c39b0b2e8fc919e9d436c69dc43ea007526e9f4fac8",
+      "bytes": 111046
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_parting_03_young_hierarch.ogg",
+      "sha256": "ad516feff1c9402d9e938871917cfb39d83f89604eb754d6383652867b0f3645",
+      "bytes": 120001
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_parting_04_young_hierarch.ogg",
+      "sha256": "e12078710d4d9114b20b3218c067ca1d798a0b4d72254bf983ac87b5c8c784a7",
+      "bytes": 77133
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_parting_06_young_hierarch.ogg",
+      "sha256": "2056611afd3c489a0881eaf5e6811d55ab0bc4b8e03148f7dcdba86d9574adac",
+      "bytes": 14065
+    },
+    {
+      "path": "audio/voice/story_ja/ch00_prologue_parting_07_young_priest.ogg",
+      "sha256": "3e5020cef24e9fc7becef1a21d830364ff6179760fc0bebc1eeb10bebfa5a9f3",
+      "bytes": 82561
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_02_hero.ogg",
+      "sha256": "83e2929b53a1a07b9600804a255bb58b1934ff33200f8d713976279ecf34b174",
+      "bytes": 74299
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_04_messenger.ogg",
+      "sha256": "252c5a92ade9a9dd94aa09db4421f6b350c1c78b6fb1081085cd7638a3a7e5ca",
+      "bytes": 94485
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_05_hero.ogg",
+      "sha256": "7d02e7f2d6f233e4b2691b50e8af7b79a112f6fc1dd9e9793267e898a0e7e33b",
+      "bytes": 32745
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_06_messenger.ogg",
+      "sha256": "62680fdb7b587c0ed88e26ab66cb77d16977b5f6bdfd324ebe79f8f16b5cc3c6",
+      "bytes": 107981
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_07_hero.ogg",
+      "sha256": "d1771da9979fab178c0e71e7b96ee4408b0af8e24103e91e6e13fd951e3747ba",
+      "bytes": 85485
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_09_best_friend.ogg",
+      "sha256": "eecb1c07f23d6a26faffcfd9c5c9e2aa329adc67aaf0d60286daffbf74b4c222",
+      "bytes": 35617
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_10_hero.ogg",
+      "sha256": "e5c6d7c46f6253aad78c75847725fbc02ef8c98223574eba5d97c53c78222f00",
+      "bytes": 42048
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_11_best_friend.ogg",
+      "sha256": "8fd639026d77f89266484ef8151cf12ba49f06c41dd70bd630f3408b1e36199e",
+      "bytes": 80722
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_12_hero.ogg",
+      "sha256": "26821c2915b25a8342ac8c03d0286a73897eaec50a2e5cadad42c6218725f953",
+      "bytes": 13212
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_pre_battle_13_best_friend.ogg",
+      "sha256": "d1fa8da8c5848819e5f86a07ed0cf662dc7caf16753e05df03e8f9d2a50419f8",
+      "bytes": 74166
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_rally_01_adjutant.ogg",
+      "sha256": "dc049d038c086d1a6c69fb61576bdc211b3e0f9029779ce31000895aaf90fd9a",
+      "bytes": 85754
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_rally_02_best_friend.ogg",
+      "sha256": "d54a33497dd8f3e68f19685c1a57973cb066f3d262268fc8b67981636d5f092c",
+      "bytes": 29802
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_rally_03_adjutant.ogg",
+      "sha256": "b262c9e676c7610644f112eb3640d7ddd64477a35412a3be783652de355164ef",
+      "bytes": 80308
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_rally_04_best_friend.ogg",
+      "sha256": "e35560954c6e2eb9240df2c80109529f3d30105e4fd1a1951cba722ae0389d24",
+      "bytes": 49482
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_rally_05_adjutant.ogg",
+      "sha256": "29add31940a969ad6f792dd55a44b34aa33cdb697524b1265f26337b194d16d9",
+      "bytes": 83483
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_rally_06_hero.ogg",
+      "sha256": "9e6898349e14aa8aa2723162e1e59ae58548ae5015a2fda135eec0dbdc929a1f",
+      "bytes": 108322
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_rally_07_adjutant.ogg",
+      "sha256": "2770e09816e5291178f260d8c74ea03993f10a01b2416cf4f00a6dd6d6587324",
+      "bytes": 45756
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_old_friend_02_hero.ogg",
+      "sha256": "f1e15f03e568d3d7158180e45817fad1bf5d0890509a60c778a0c9f9bf82da9d",
+      "bytes": 13594
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_old_friend_03_best_friend.ogg",
+      "sha256": "637788e5aa6b77f8600f3be7520f8da92084611ec96b6a4af8e5b6beb144089e",
+      "bytes": 82486
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_old_friend_04_imperial_friend.ogg",
+      "sha256": "525b15d8708206e8d0de218797957a1e98f39efc999ded1a1627e9a845a9fb2e",
+      "bytes": 129437
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_old_friend_05_imperial_friend.ogg",
+      "sha256": "699bd5e46dffc1d8123ffdfe05a42c214f7a71a240fd00c8676a020456919176",
+      "bytes": 87748
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_old_friend_06_hero.ogg",
+      "sha256": "08a3d74da1ad554863c8452e23855705231b4f6620168ad0f9ee269c6c52efc8",
+      "bytes": 121027
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_old_friend_07_imperial_friend.ogg",
+      "sha256": "94becc5826c1eafa9a3122690e8f359f6c7f304e881ae24dfd16e399a0731ae2",
+      "bytes": 45103
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_mid_old_friend_08_imperial_friend.ogg",
+      "sha256": "4523b29923ae847f792235b293d5df4e509cd36e700df9946abef35ce3e9459b",
+      "bytes": 42546
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_post_battle_02_adjutant.ogg",
+      "sha256": "ac097dd70ef7ca0088dccdb40e9e6e4049216dc77ba8ada453509f2f8637ed35",
+      "bytes": 60417
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_post_battle_03_hero.ogg",
+      "sha256": "b1d23b8f9bbc6818a99fa77e78b1215b3a3f8566c76c55b8f75989d560d377cb",
+      "bytes": 61259
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_post_battle_04_adjutant.ogg",
+      "sha256": "546088ec18d34f23448ac7e85e4477a33cb4f701ca7055b24d3d9e59a6b2fc87",
+      "bytes": 87461
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_post_battle_05_best_friend.ogg",
+      "sha256": "c2001dfb76fed93b79af84e300f65567c43e38f66e60e66d4c104981072b33dd",
+      "bytes": 58495
+    },
+    {
+      "path": "audio/voice/story_ja/ch01_post_battle_06_hero.ogg",
+      "sha256": "ef419f7c83a6e9a24fc7d0119602fef2ff62dfdc46e08a76c48e6d4990f35feb",
+      "bytes": 61136
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_02_council_envoy.ogg",
+      "sha256": "fdd44b4f79dc2fcf85d52435608f27656e7ee64beac07d52413ccbf9ec84072b",
+      "bytes": 73855
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_03_hero.ogg",
+      "sha256": "cbbd14cfc9c265727650dd1032bf82f7b24e946ee444ab161cf61fc5ea56d198",
+      "bytes": 67583
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_04_brother.ogg",
+      "sha256": "bf96bfd9bc84ba3406cd07543017f2e8678f7d5411a2f1852d0338be6bd8bbcc",
+      "bytes": 90731
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_05_hero.ogg",
+      "sha256": "ed2a755e46f5983a7a57e990cf140a5e4a1a2b264d5d3edefd2ee683e3a5e05d",
+      "bytes": 9486
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_06_brother.ogg",
+      "sha256": "854fd7e72d18132654abaf2eed68538dbb4dae92227f1a027c7cf12c4ed588ed",
+      "bytes": 116658
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_07_hero.ogg",
+      "sha256": "69f449508fa060981a434a6d0f83d03c3174635b3a440b2be360893c0fb614ca",
+      "bytes": 77812
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_08_brother.ogg",
+      "sha256": "5c8dee33f39aff823d0cdd1c37cfddb80437775b653604ea7478d42aeafd06e9",
+      "bytes": 89498
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_09_adjutant.ogg",
+      "sha256": "9a642b1b9872f25d434aa44717fa0b8f86e0ac9dd451ad77af3837f326fe748d",
+      "bytes": 24774
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_10_brother.ogg",
+      "sha256": "c6258acb4343c1f86125f1d61b6cc46083878d9313ed5808f96a1bcdbb4fbf0d",
+      "bytes": 68383
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_brothers_rift_11_hero.ogg",
+      "sha256": "e46922077b9338aea87e7ed9f4760ecc2c51f9701b46a9062e7f75f2646b86d7",
+      "bytes": 56629
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_hire_allies_01_adjutant.ogg",
+      "sha256": "939dcfe45af5724e769a36bff4debcb8384b4a00be432460393c06d852fd615b",
+      "bytes": 79101
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_hire_allies_02_merc_archer.ogg",
+      "sha256": "d40b98c9868102fc218e96bd1d1c11847aca88ad242dc2f4d5b125e72da06d88",
+      "bytes": 90659
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_hire_allies_03_hero.ogg",
+      "sha256": "16fb7ad16cc8baa7be508e06d124b3ad69fcb2ab7746d7ad93ac2eb00ad2468c",
+      "bytes": 67582
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_hire_allies_04_merc_archer.ogg",
+      "sha256": "943b62d435b74dd081a974d1feaa66834ab53e496a7c4455783b625e6a511335",
+      "bytes": 73433
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_hire_allies_05_priest.ogg",
+      "sha256": "1b0a3802e15f642aa09087cb7f447a528b87835b4ade700cc6d464c3f782229d",
+      "bytes": 105909
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_pre_hire_allies_06_hero.ogg",
+      "sha256": "6cfd580339c411efcf7312f5711fe924c7780d0f82e488c750968d216c67f869",
+      "bytes": 74254
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_mid_shield_veteran_01_shield_veteran.ogg",
+      "sha256": "240051900abb3c585bd274a8de0329a7448ed1794e16cb697f919bc3f40c5388",
+      "bytes": 93184
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_mid_shield_veteran_02_adjutant.ogg",
+      "sha256": "fa69e4462b8e311e68809af1aa69e28e779ececc1b317d62f4093f9bf3bd3bd0",
+      "bytes": 68553
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_mid_shield_veteran_03_shield_veteran.ogg",
+      "sha256": "d144d58e3b823b4ba4683b58a7d4873bc9e2de470413502434260067812e6ce9",
+      "bytes": 75580
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_mid_shield_veteran_04_hero.ogg",
+      "sha256": "ec6f335e2acf010b5d08df8cdb3a977e635c517ed536eddc05adadb89b8a5bc5",
+      "bytes": 58175
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_post_battle_02_shield_veteran.ogg",
+      "sha256": "96dfe4ad06c9f26cef6d87d2c4a4b61e0bb59088b0e66013d0f1eb86c06175c0",
+      "bytes": 93442
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_post_battle_03_priest.ogg",
+      "sha256": "662bb348d2e906051d7f153c7b73f792f115753af566b3a1abfb689b470443de",
+      "bytes": 40655
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_post_battle_04_hero.ogg",
+      "sha256": "4e83ed4810c1a003560946ccc11b62350d8d50360ecb874f25e80cc3ac065bef",
+      "bytes": 76136
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_post_battle_06_best_friend.ogg",
+      "sha256": "83b2b01473ca8fa57bb84e542c3f00f9bd17064b18672beb9babca88141ad18e",
+      "bytes": 58543
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_pre_pegasus_join_02_pegasus.ogg",
+      "sha256": "5f422d400cf368700fc22bb6b9adb94fb60f7a04f243474408d388b08461c8d1",
+      "bytes": 97729
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_pre_pegasus_join_03_hero.ogg",
+      "sha256": "dccf65f30441b2d3c088760d33563a8b426e211150d7fa3e1a6adef24c9cc6f7",
+      "bytes": 58462
+    },
+    {
+      "path": "audio/voice/story_ja/ch02_post_battle_05_merc_archer.ogg",
+      "sha256": "a3f88f43217edf9fe18e5c21d60f6f01bb0b51b510303c7ffd4f11f977ee3729",
+      "bytes": 103375
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_pre_pegasus_join_04_pegasus.ogg",
+      "sha256": "ae33d0573a62db78204488843d85a754261492c7b8e8b107f61a0d941d6b7ee9",
+      "bytes": 91181
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_pre_pegasus_join_05_merc_archer.ogg",
+      "sha256": "1eba07306c7260a93c27b29d47aa039566c9ffb25a8f0562263dfab5a1739275",
+      "bytes": 67451
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_pre_pegasus_join_06_pegasus.ogg",
+      "sha256": "9685308b39878caac062516c76f57fa276e0adda786f087cff0f5206a21c5e94",
+      "bytes": 78094
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_pre_pegasus_join_07_adjutant.ogg",
+      "sha256": "c28a6836b754a3fc323e0abd052c098f133a616fa9566c650ce76b0ae89b5859",
+      "bytes": 84416
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_pre_pegasus_join_08_hero.ogg",
+      "sha256": "f73dc11a31e6ba7e4a3a1c6e7cfd0cfe415e236950c1d66d6bf3ea313b601918",
+      "bytes": 43654
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_mid_search_village_02_villager.ogg",
+      "sha256": "da2b64e3c22d983ee6a011e89e28e34a3a2dcf789781d16972563b264ea47a82",
+      "bytes": 95858
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_mid_search_village_03_pegasus.ogg",
+      "sha256": "6dcda982d529701c89791efe15f10068a778fb9c2172b87fee9748992025f39c",
+      "bytes": 86682
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_mid_search_village_04_hero.ogg",
+      "sha256": "3331fb8f58f398b9589c9655206e5eca61395558f0d848a8197522cc48885778",
+      "bytes": 66771
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_mid_young_paladin_01_young_paladin.ogg",
+      "sha256": "f9856be2ae3ae6d20a419294da25218a22fa08baa21af016ab766bf2bf110ff4",
+      "bytes": 79717
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_mid_young_paladin_02_pegasus.ogg",
+      "sha256": "4301069a9ebc91d53d16b2f755cbe69978d07a3c4143116d0d95fab7b2006783",
+      "bytes": 87383
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_mid_young_paladin_03_young_paladin.ogg",
+      "sha256": "3b72f7f5622ad0cf88d905dbb4073461da06542acde3ac5f1068185d269a093f",
+      "bytes": 129096
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_mid_young_paladin_04_priest.ogg",
+      "sha256": "ab44db07c8bb7064a9bda2cc653c4cdf69dc34836be95f329062aac1654fa491",
+      "bytes": 46308
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_mid_young_paladin_05_hero.ogg",
+      "sha256": "2c5449517537d61f13a0db8abfd4e0024ad10c6d31c3b360b9bda51463c51ed1",
+      "bytes": 91756
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_mid_young_paladin_06_young_paladin.ogg",
+      "sha256": "9deda58c2151a718e2cd83dc89c21edab3c74143a918066e29fae0760843b695",
+      "bytes": 45120
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_post_battle_01_young_paladin.ogg",
+      "sha256": "6a1687ff04eeb2eccd36fe6c0f77490be3b8babed6b14ce1c18d57c84c1972c7",
+      "bytes": 72992
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_post_battle_02_pegasus.ogg",
+      "sha256": "5617b59dbf380dac50e057f88d93b88abf583c63ee24c702b2b199951b003a76",
+      "bytes": 112914
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_post_battle_03_shield_veteran.ogg",
+      "sha256": "6e3c65dc397ce36c985e7c4ac1ec5af5ab1daab0db2411a18f5d7f158d5ce4c9",
+      "bytes": 78938
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_post_battle_04_priest.ogg",
+      "sha256": "6793e61171a5bf966cb2375a1deca7bcb6f5cf94ecc484944593b847783d3426",
+      "bytes": 58799
+    },
+    {
+      "path": "audio/voice/story_ja/ch03_post_battle_05_hero.ogg",
+      "sha256": "f1ed448605b6b94a282bbba25e4f3f1e666f0ffbad123c6cd6e6cdd70647aa10",
+      "bytes": 59894
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_pre_blood_altar_02_inquisitor.ogg",
+      "sha256": "11e69ee21c3c7c603e796bea8f60ac052de90f5f074b928787ab02f4a36889ef",
+      "bytes": 77975
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_pre_blood_altar_04_inquisitor.ogg",
+      "sha256": "bec4ff75f08e466cf3b5cbf4011b0ff2dd08b50955fccb9d6d93d4e829bde5c9",
+      "bytes": 84595
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_pre_blood_altar_05_pegasus.ogg",
+      "sha256": "b66586d32d6cada2381e24277b7c890272a5cdf5ec57e9793939a66c8f45f5d1",
+      "bytes": 47884
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_pre_blood_altar_06_merc_archer.ogg",
+      "sha256": "1dacd76f30eac939ef2809204ac289b93c50ba3afcd0a57b9737cd97a9fb797f",
+      "bytes": 59414
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_pre_blood_altar_07_priest.ogg",
+      "sha256": "e5363dc5bb09a18ad35b50962b7fe7990cbc13b7452eafcb35afe85717059b0a",
+      "bytes": 46314
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_pre_blood_altar_08_hero.ogg",
+      "sha256": "428d0cc674de75dc064adbb77adb2133930eca38fc514f03e8996aea69099812",
+      "bytes": 67190
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_mid_open_cage_02_hero.ogg",
+      "sha256": "29e0465328caadf6848795cd324f9e363ec8ce33234b94a687e995a70d0fb486",
+      "bytes": 55912
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_mid_open_cage_03_elf.ogg",
+      "sha256": "e11e9b12621b39cfb4b1240c6a2373f1f7d3bd94fb9292b36622a7ead03e7b72",
+      "bytes": 42033
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_mid_open_cage_04_hero.ogg",
+      "sha256": "88afb9d7799d772bf3b2b93b18f8505b3019418224eb715165564ffd812457ff",
+      "bytes": 62495
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_mid_open_cage_05_elf.ogg",
+      "sha256": "05976ea46338e7d634ed476a8cd03258ad8f7f48cad3708811732c97d2a25921",
+      "bytes": 63205
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_post_unmask_02_priest.ogg",
+      "sha256": "e151d81744eb8ee4eae99591a01bf72615208d1a2658a850215cc4af205a60ac",
+      "bytes": 29803
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_post_unmask_03_pegasus.ogg",
+      "sha256": "72b3dd56c22e6790f39fe8d16fee38e4a0fe8aab91c6aff125558782f48e90fb",
+      "bytes": 83374
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_post_unmask_04_hero.ogg",
+      "sha256": "60c8ed0abc73d99958c6e57e9b9c177ca989a43c85a51b7c70d3fde3ca8dba83",
+      "bytes": 35803
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_post_unmask_05_pegasus.ogg",
+      "sha256": "bca3fa36ceee24674c6093fea4ff92a676374d802869ca22dda87bb6acd2b518",
+      "bytes": 76986
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_post_unmask_06_elf.ogg",
+      "sha256": "e36236263ff496cac8d9916355bd5d4572ee8a8ecdacc057ebc6048601b5fdd0",
+      "bytes": 78576
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_post_unmask_07_hero.ogg",
+      "sha256": "e10364aa9379eaf568b391b0b1aed8c408549a73429aea888b321a44cd8f7bc6",
+      "bytes": 85859
+    },
+    {
+      "path": "audio/voice/story_ja/ch04_post_unmask_08_elf.ogg",
+      "sha256": "d3114f67b440dad562704bd19f940370cf03a133fb5dcdc707dd3aa14410d759",
+      "bytes": 109821
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_pre_battle_02_pegasus.ogg",
+      "sha256": "90da37b341cd3c8d5d16dcc3ade2c7302722989deb73385b7932a376c4800d46",
+      "bytes": 64837
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_pre_battle_03_pegasus.ogg",
+      "sha256": "915a7ff9c2783515235e99b5a56508a567169d02f0a334e98ecc6bd78fee378e",
+      "bytes": 99084
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_pre_battle_04_mercenary.ogg",
+      "sha256": "536d0a7751611aa639b348e0210b32c1bf2983850bf1c848504c22f9dca34d0d",
+      "bytes": 100755
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_pre_battle_05_adjutant.ogg",
+      "sha256": "19f84466ec65bbf710a666d99bb3a3bd41a0f2d5e8516f3cd7fd99885f82a242",
+      "bytes": 83913
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_pre_battle_06_veteran_shield.ogg",
+      "sha256": "92ee8dfebec3ce4ef459dd6bdd7bea7405fb0d3c7afca8c0d75fd9f7ffbff8d8",
+      "bytes": 61966
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_pre_battle_07_young_inquisitor.ogg",
+      "sha256": "32399c28537a652a6a2b9a0ca5f2957f3bc4e7d952d7947ee6b09d9b7b8f308c",
+      "bytes": 67839
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_pre_battle_08_imperial_friend.ogg",
+      "sha256": "ffe53cfe14bea28ac93da1e9e129f7bd5f7b3cd39628ed8e591ca865ea8e4588",
+      "bytes": 84799
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_pre_battle_09_elf.ogg",
+      "sha256": "8f205b3c9cecacd7a8477733709b0607c2f9ab5a8a5d8c66d93173de55c192aa",
+      "bytes": 67276
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_pre_battle_10_hero.ogg",
+      "sha256": "c536c864923d7308e05891c9402e421c4722182e20f30e2d09cf547c36f612d7",
+      "bytes": 69727
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_wolves_clash_02_young_inquisitor.ogg",
+      "sha256": "c3ed2a2c5ea563d3e216e19d493b07312627d37ede24607b66e5e59ab0097f84",
+      "bytes": 63880
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_wolves_clash_03_imperial_friend.ogg",
+      "sha256": "cff948ae38f4ac048d16387a0447bf495ba2cc16d2840e321fce32eea855046a",
+      "bytes": 75603
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_wolves_clash_04_young_inquisitor.ogg",
+      "sha256": "55522926b842a7f7c2ee5be82a08e4a231976b2a002126e66774dd02937d2969",
+      "bytes": 70956
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_wolves_clash_05_imperial_friend.ogg",
+      "sha256": "d5de93fe71143e289602ebef0ceaacbbcc140c2f4f475fc4713e3877b07fd952",
+      "bytes": 101973
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_wolves_clash_06_mercenary.ogg",
+      "sha256": "3015cb959bf5b560c4083d2a92de48c761ff1f6c30cd20384e1f27032eaeeb3d",
+      "bytes": 56302
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_wolves_clash_07_priest.ogg",
+      "sha256": "1c73a415ab82e53f6496258da54373647922bc04721f5b12b9baceca0b443362",
+      "bytes": 92891
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_wolves_clash_08_hero.ogg",
+      "sha256": "b4d4dd29b4e2247a677d8392774f5bb502ac61f638690c9bb195bf4430f4c427",
+      "bytes": 73888
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_blue_lantern_02_shopkeeper.ogg",
+      "sha256": "e427b25e4d60fc81d1e43e9156a263dd3a5651a5cf6fcb6a2205dabe95a8f6b6",
+      "bytes": 123955
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_blue_lantern_03_best_friend.ogg",
+      "sha256": "90b3403348d6e3a1e13a4eb2e228234bb24c9cf9049ba6f0a4d44c9ac2af7989",
+      "bytes": 26173
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_blue_lantern_04_shopkeeper.ogg",
+      "sha256": "ca992ad8375f5dd1ee7d183f7c17f6679769b54f91da816795e7c763f5804117",
+      "bytes": 79987
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_blue_lantern_05_mercenary.ogg",
+      "sha256": "21ed58c21efc9509d4446f54e188b261fa813ca08d046db8060aed6ce2662cce",
+      "bytes": 66850
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_blue_lantern_06_shopkeeper.ogg",
+      "sha256": "eadff8f0780a61c7d3257f2357b3fb79653c496a45364812e6bcf15083d8c4ce",
+      "bytes": 48214
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_blue_lantern_07_shopkeeper.ogg",
+      "sha256": "1ba93874ebf10d709e761adbd26740cb0139fac18fd17426f7cde9be82bb6998",
+      "bytes": 46573
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_blue_lantern_08_hero.ogg",
+      "sha256": "516cc0a762747128427b61e1fc5ca17d7e078da4bdf8318667dbd7830569b98a",
+      "bytes": 20075
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_mid_blue_lantern_09_shopkeeper.ogg",
+      "sha256": "5abe3c286c7b7dd642cc9816ecbfa61933e8c1a1ad4d3d777a6f615ca513f60f",
+      "bytes": 112354
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_post_battle_02_best_friend.ogg",
+      "sha256": "ca5b4aac15ed6d43e7936e4231e9252674019d10edf2afd8065af9c4ca26744f",
+      "bytes": 55988
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_post_battle_03_hero.ogg",
+      "sha256": "3d810ec36184f97c72156ef81bedc0a1ececf6802a8b4bf4959329dfc4b21977",
+      "bytes": 90471
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_post_battle_04_adjutant.ogg",
+      "sha256": "4ceb797a3cceb49cd42ff72c1fa821cf47013e7f27bd0934d542eeced6632583",
+      "bytes": 74234
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_post_battle_05_hero.ogg",
+      "sha256": "1e27ca44667cdc48f9bdbf7933c7f1ead3aad090829dc79343d4ba0747f06aa6",
+      "bytes": 82623
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_post_battle_06_elf.ogg",
+      "sha256": "dadc4e19de9778e73de008b0d1f3af8f89311719f232d4463ab6b0f84ea4c2c8",
+      "bytes": 42230
+    },
+    {
+      "path": "audio/voice/story_ja/ch05_post_battle_07_hero.ogg",
+      "sha256": "54f44999e8de15e07a7bd597e9638e394bac4dc1e43f48119cb8613dd1ac0ef8",
+      "bytes": 52868
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_pre_battle_02_pegasus.ogg",
+      "sha256": "2d52d3a63ddd980524111ddea010dfef5ec10531cd35d727b3272ff18874d153",
+      "bytes": 84374
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_pre_battle_03_best_friend.ogg",
+      "sha256": "23944ad0911b7e8c5f31ce9a6f182c1265ba94d2425ccafd1c56148e09477810",
+      "bytes": 78780
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_pre_battle_04_mercenary.ogg",
+      "sha256": "d431c0e0008c661067016f8b6b44c03ec819cfdbd3c3aa9fdb7676a09ba664c1",
+      "bytes": 94167
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_pre_battle_05_adjutant.ogg",
+      "sha256": "8334f73fcc243803991828c6a1de706dffc069f5a5363ca16ca5d4ba757333c6",
+      "bytes": 79463
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_pre_battle_06_hero.ogg",
+      "sha256": "25d30bca71347a1e4fd79fc93c125e2930ff9ed94bf8c1a0fbc75c2bfe4460ab",
+      "bytes": 32075
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_01_oligarch.ogg",
+      "sha256": "7f95e4610e987ffdccaf118c92e8fb8d63b52d70d61a35ca9f0089aee38f5d68",
+      "bytes": 83227
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_02_thief.ogg",
+      "sha256": "eb14961f85e24f72167b709ab2cb23cd200ed515238c783a26100b0ccd228d6d",
+      "bytes": 69880
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_03_oligarch.ogg",
+      "sha256": "57ac7d4f9c91521a5740f811bcc3eeae8f020645c082d7e3425dc068893840e9",
+      "bytes": 35089
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_04_thief.ogg",
+      "sha256": "04a53a6b6412205e0c5ebfa2f26dd6eb155273d02fd7991690dc538ec58eb288",
+      "bytes": 79884
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_05_best_friend.ogg",
+      "sha256": "2d048d74c65e7803e6cdf9328bc9633b06308c6ab892f5c1bee083b98a746934",
+      "bytes": 32480
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_06_thief.ogg",
+      "sha256": "cd621303f191e1955fa3145aebe262dd3946cb25f326084235b775f96f1ca939",
+      "bytes": 102768
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_07_mercenary.ogg",
+      "sha256": "21dcbcb8175fec21da719d0083d90daa15089e56c0fbf1c9990279a9ac0b392e",
+      "bytes": 41723
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_08_thief.ogg",
+      "sha256": "eabd1a33e205daee3fb2f6d43dbcaa1998739759b9934c2b1435619f2aa1fce3",
+      "bytes": 81480
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_09_hero.ogg",
+      "sha256": "aba591d12111c1609800c606a9e0ad8fe7043ccdc321bcb324495b84c3030c99",
+      "bytes": 55736
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_thief_defects_10_thief.ogg",
+      "sha256": "48d4b9fcf94ed1b8d55c3bb90eb59c0f193eef7915694a4f76d874c71d612d4e",
+      "bytes": 58160
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_vault_breach_01_oligarch.ogg",
+      "sha256": "85fd7933cafaa64d1072774cd6e80eafb1bb6ac3d3681066bee831976b6d25aa",
+      "bytes": 60407
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_vault_breach_02_thief.ogg",
+      "sha256": "055ab3f9c37f6eefad70e63660f4126ee8b6569504064b6e75ec805fa2ce64ac",
+      "bytes": 77341
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_vault_breach_03_oligarch.ogg",
+      "sha256": "18bb65ae4a6dc5338c987f0ed60e3c9cba4d43ea658a689dfa121dc49f36d91d",
+      "bytes": 57850
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_vault_breach_04_elf.ogg",
+      "sha256": "ae013eb5e77e31f8e34c15217bb92feaccb7f53fdd5ea23e7382bbe3b413f5fa",
+      "bytes": 38718
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_mid_vault_breach_05_best_friend.ogg",
+      "sha256": "2ee937d5e276c879daba5bdd3ce5ea371e070a9cd000dd384a041e9331407338",
+      "bytes": 23156
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_post_battle_02_mercenary.ogg",
+      "sha256": "b5922008cbfbca02335e4222c5b25c6a00e6bdee444ae6acbd9640016c4e2283",
+      "bytes": 60361
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_post_battle_03_pegasus.ogg",
+      "sha256": "7712840fded1ec14191ce054669c0faacdcc7060b1734bd983ae83a69ebdbad0",
+      "bytes": 49279
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_post_battle_04_priest.ogg",
+      "sha256": "ba6927fbd10a3d6c62bf95c8f056b36df170fb259ab36e3bfebfd7df5192e55d",
+      "bytes": 102597
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_post_battle_05_hero.ogg",
+      "sha256": "01aa9149f7ffd404273b4dc9f9b1a4b0755e3f09f8f63a72425d54cd6c7a56bd",
+      "bytes": 37978
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_post_battle_06_priest.ogg",
+      "sha256": "5a68b7dde8d022dd293c28a680b9fafec456800d6c25306cd4c0c5f8aeb92dea",
+      "bytes": 151713
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_post_battle_07_adjutant.ogg",
+      "sha256": "2a31eeffd77607c23826992bd9e4991db2b473d6d5dcae1e116f3e240f3982b9",
+      "bytes": 60086
+    },
+    {
+      "path": "audio/voice/story_ja/ch06_post_battle_08_hero.ogg",
+      "sha256": "5f85264ce633fcca5cb7d46e82b3306fcb3fda8c9f0864cf1edcd08eff0fe818",
+      "bytes": 69424
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_pre_battle_02_pegasus.ogg",
+      "sha256": "023d2139ff96eec0f1635c766bb4624d478a2d5d2112eb87710a1d05c85f2916",
+      "bytes": 87987
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_pre_battle_03_veteran_shield.ogg",
+      "sha256": "92b6ce608689465786cb19834a3e9a908f81b4309e2fb1fabf3cf3c6d53c5697",
+      "bytes": 30367
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_pre_battle_04_captive_general.ogg",
+      "sha256": "35974eec4af59d6d50dda4f04589d0abf27562377d93b2485b0ebc3fc86110d0",
+      "bytes": 88241
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_pre_battle_05_adjutant.ogg",
+      "sha256": "cd3502ba2840d2665416fcd0c6a378182fb3d34d325478af94fe400672dcdd11",
+      "bytes": 78578
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_pre_battle_06_hero.ogg",
+      "sha256": "5f60284b6c264b1ae8cdf5736bcbe160a695a7b420edeb99d5596b0db6c645e3",
+      "bytes": 56206
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_mid_capture_02_captive_general.ogg",
+      "sha256": "317651a5400dbce76d278b653a8c09f428ffe7e60fcea4db332acf9ac47ef226",
+      "bytes": 94470
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_mid_capture_03_captive_general.ogg",
+      "sha256": "59cfb2856a8c36af2b976a737b1c7a7d978073d3b59bb8ea82cf92acdbe4d27c",
+      "bytes": 33038
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_mid_capture_04_thief.ogg",
+      "sha256": "6435626d39c06590bd4b5e4896afca7857cc1cb9f18428aab2598598262ac83e",
+      "bytes": 86385
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_mid_capture_05_hero.ogg",
+      "sha256": "a17f7f02079dfd26972c1e71bae54310febf23756e00479ea6d94ffddc8094a6",
+      "bytes": 35208
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_choice_captive_02_adjutant.ogg",
+      "sha256": "97124ffb9546e958c2cba5866b7503080a21c63b67078311ecb66a87691f6f19",
+      "bytes": 107608
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_choice_captive_03_mercenary.ogg",
+      "sha256": "64d963ed6bba9f95f1940a614cd21b12cb2c0dc642b0fa7f7756cf325a251280",
+      "bytes": 123924
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_choice_captive_05_pegasus.ogg",
+      "sha256": "015c166facee9460ac7a56f5efe322d5aa612689f9efe511a5db0b27935c6057",
+      "bytes": 71721
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_choice_captive_06_captive_general.ogg",
+      "sha256": "8c6b98165395e4e6e0b3b0c7b731709c526615b050015453fc5b53bc301eb82f",
+      "bytes": 45414
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_choice_captive_07_pegasus.ogg",
+      "sha256": "1945cfd2f856b6558a24cc8e68536b69b3a52c907db3a03ae551009519fafb4b",
+      "bytes": 86951
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_choice_captive_08_adjutant.ogg",
+      "sha256": "d03b280e5d26c395fc3a9d21ef1e92499909e480339960d033422f51e5a4f8ab",
+      "bytes": 53752
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_choice_captive_09_elf.ogg",
+      "sha256": "50fc2b1f3677fdd7210896ec8e51bae94a5c78c47968780cdfbb633f500f0a56",
+      "bytes": 43713
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_choice_captive_10_best_friend.ogg",
+      "sha256": "05aa6480deebc7cb2888cfc9445331eb14f6a00a94bbca917a66f1c6efd9cc64",
+      "bytes": 73818
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_execute_01_hero.ogg",
+      "sha256": "e276dc54c6c8f1b43ce7c952d7521d499af24cffcedab96b98c8eaef3e908be0",
+      "bytes": 40283
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_execute_02_captive_general.ogg",
+      "sha256": "4a72ccb8b73dc4da278c53eabc23a998ea328c1a43efbf48f8aa166c87a5adee",
+      "bytes": 62174
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_execute_03_adjutant.ogg",
+      "sha256": "096a47451e49b2a9001729241684b84315c15b935d73fe44df9baaab4143e9de",
+      "bytes": 31023
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_execute_05_mercenary.ogg",
+      "sha256": "d4eedca8f09daeee8846544cafc1577721100f5b5c862516d5a4636d170b8dc9",
+      "bytes": 69137
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_execute_06_adjutant.ogg",
+      "sha256": "44020fc288c262a707476feab585859c88249dec766e0893de096b2b7e95f61f",
+      "bytes": 53594
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_execute_07_pegasus.ogg",
+      "sha256": "24a9d4c8eaa2403ca5be9b3bff920e225b3a7cf98db54704a78fe43aae3b7757",
+      "bytes": 58568
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_execute_08_best_friend.ogg",
+      "sha256": "fcf088b4803781d164d5611fff4b0907b7d41c6265903dcb47ed4b30f7d1e89a",
+      "bytes": 30255
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_spare_01_hero.ogg",
+      "sha256": "2b441234ddcb5cdf48dee83bd3790bf20cd01570ef1b9be6f06ebf0122107efe",
+      "bytes": 76978
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_spare_02_adjutant.ogg",
+      "sha256": "2a7f850f5cd7ca67236d3e85989e308dd43965ddb138a5e3b1625785f8be3e41",
+      "bytes": 77969
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_spare_03_hero.ogg",
+      "sha256": "01354f036e1c4f608090dc986c9e65f3aef63954edf87432e7276a182cdec914",
+      "bytes": 71636
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_spare_04_captive_general.ogg",
+      "sha256": "c0c7f89e149db009ef05f0f2aee05882a4b9d2a98b5fb6fbff53e07f475d3af1",
+      "bytes": 64412
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_spare_05_pegasus.ogg",
+      "sha256": "95908c7b5480847835655adffbc7f9f7eee70bf16b4139730ab3b177a1654aed",
+      "bytes": 67224
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_spare_06_elf.ogg",
+      "sha256": "5d882f254c1641e9224957f08da736a0d74cd803a4acd399f9fcb749f15b06d4",
+      "bytes": 47153
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_spare_07_adjutant.ogg",
+      "sha256": "366c8e03a14678dbb01277a797ed625fafb4bb8d945d2dd635186de2cee9e0ca",
+      "bytes": 88654
+    },
+    {
+      "path": "audio/voice/story_ja/ch07_branch_spare_08_mercenary.ogg",
+      "sha256": "cfbf86b55a60a8fda7da6db582908f913e7bbc36dd7f40cd50b13864582180ac",
+      "bytes": 66113
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_campfire_healing_02_pegasus.ogg",
+      "sha256": "76fd9acfda4954a26169e4a92416f0b7769313290566f17aeaebed70e651ddb5",
+      "bytes": 60016
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_campfire_healing_03_elf.ogg",
+      "sha256": "3beff957af3ae2bd3d89c210352cd913da46fdc49fd41548a3ca912419d877da",
+      "bytes": 54290
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_campfire_healing_04_pegasus.ogg",
+      "sha256": "a61ea80d01e9a3687afd73192da9417855a440bac4c1081716ea3510eff12559",
+      "bytes": 62392
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_campfire_healing_05_pegasus.ogg",
+      "sha256": "63f9da49b1becedae95b93b11127c290d15a127af02b4378c66382cb9e46f9a0",
+      "bytes": 118711
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_campfire_healing_07_pegasus.ogg",
+      "sha256": "4fb509c7aaa9ee8957823fb809d4c6fe35c2d90f057de566964a923e71279275",
+      "bytes": 81584
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_campfire_healing_08_elf.ogg",
+      "sha256": "0abe31bf9f9bfecdaf28cac7a4a1d0a432ed81b1e442c7eb48e666399570ac85",
+      "bytes": 49278
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_campfire_healing_09_pegasus.ogg",
+      "sha256": "e02a1a4ce3951813f1098047ea002cf2835ed436f17f866b2696e303961431ed",
+      "bytes": 29560
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_campfire_healing_10_elf.ogg",
+      "sha256": "cde3dbcbc418c223f4ff54b17f04a4512b56edf6cff523404d1aa565ebeb4427",
+      "bytes": 65479
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_moonlight_talk_02_hero.ogg",
+      "sha256": "d2b0b0ef23d7a3edc7c70008cd78e8099ac4ded58fe8546b6939b4e740ef818c",
+      "bytes": 43091
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_moonlight_talk_03_elf.ogg",
+      "sha256": "299d75b9a0006273ba84bd79e28f7c516f8ac7a8b9208346e4265fe1e6ffeed6",
+      "bytes": 73203
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_moonlight_talk_04_hero.ogg",
+      "sha256": "507b6592d89797b8ba98e22302a37af6e2a62d14eaa651b8a5580b8bf12abfb5",
+      "bytes": 108280
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_moonlight_talk_05_elf.ogg",
+      "sha256": "e7d737daf5c2fd01b14e383e0b0eb09ebffa022014675151ce6c624e50dd9044",
+      "bytes": 55722
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_moonlight_talk_06_elf.ogg",
+      "sha256": "12946fe5a36c986342c54e3ff521f16964a9e64702cb54cf2517399f960d4c63",
+      "bytes": 77799
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_moonlight_talk_07_hero.ogg",
+      "sha256": "02bd61defecd9f9e5691e502db380cb4a851b20be46c98d30bbaf338eab6a446",
+      "bytes": 69906
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_moonlight_talk_08_elf.ogg",
+      "sha256": "d0bc4cd7be029e9deb220971fefeae9be6a61ebbb88107559781ecb105541b80",
+      "bytes": 83053
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_moonlight_talk_09_hero.ogg",
+      "sha256": "56dc8c07bee2ced4ec935c5c4a7b1339e402bc5eba61a48b2e06046fdb5c7830",
+      "bytes": 25179
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_moonlight_talk_10_elf.ogg",
+      "sha256": "fd08e74501d6fc6a44bc82d6715e026cc63dba60c12080eb2677bde6bc3407d3",
+      "bytes": 54721
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_hilltop_promise_02_best_friend.ogg",
+      "sha256": "f208c209ff3b1b14f9716a3f3800abacd0867663a7065e57d39d3b191baefa34",
+      "bytes": 57550
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_hilltop_promise_03_hero.ogg",
+      "sha256": "aa813e4a18c01eab403f4c31c27ddfaf293e9a92a653c01de4433120dc2251f4",
+      "bytes": 116829
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_hilltop_promise_05_best_friend.ogg",
+      "sha256": "840e3d136f1a41319efa1a829858e495090b90996fb2a41fe0f3e0353ec3c176",
+      "bytes": 87983
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_hilltop_promise_06_best_friend.ogg",
+      "sha256": "acc537ccf03e8b924eb7e42c8dec58be84f38f38fa1eb01099ce78c877dc4503",
+      "bytes": 64787
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_hilltop_promise_07_hero.ogg",
+      "sha256": "5b67b08631831d4cde933081d13c24095d0185cbde8e8ad9292300e516cc7054",
+      "bytes": 23232
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_hilltop_promise_08_best_friend.ogg",
+      "sha256": "0273549534badbb5fca185d44b3ee6570f3f5ed3cf11b61d6e62e6e0b7f61fbc",
+      "bytes": 89668
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_hilltop_promise_09_hero.ogg",
+      "sha256": "f29cd3b3e206cd6df9c30a23334bb305f99405591480bc0b76bddecb9f1453fb",
+      "bytes": 33701
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_priest_recognition_03_priest.ogg",
+      "sha256": "9981bcd946f65e596e54269195a242356b9313830a153d0c9661cc7cc7470285",
+      "bytes": 78843
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_priest_recognition_04_elf.ogg",
+      "sha256": "546e7c899e43c0210c94681a2545ecb050a75ce743abc93b019bfb9d096eeebf",
+      "bytes": 11692
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_priest_recognition_05_priest.ogg",
+      "sha256": "867daa0d7dd3508e261b17ec2e0300c0f3100ee7bc4748534037a57d766b5d25",
+      "bytes": 73671
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_priest_recognition_06_elf.ogg",
+      "sha256": "de245db679e1ae6d5c8a5591dbb4a2885a3cc9d0b9d4524b4b76e9f59b9767ac",
+      "bytes": 32422
+    },
+    {
+      "path": "audio/voice/story_ja/ch08_priest_recognition_07_priest.ogg",
+      "sha256": "70851b9e93777023fc38e21e5099cef634a36a03ca32aa3efd854d156dd393ec",
+      "bytes": 69829
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_pre_battle_02_pegasus.ogg",
+      "sha256": "4ab308c7ca21f5da0f6650dbfa2fac6bc55fb1ac00a0f87d87843729fdd17b9a",
+      "bytes": 37124
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_pre_battle_03_berserker.ogg",
+      "sha256": "44151633bfafdaa651d09506f146fbbd8330f32761e20331280f8d44c57a0685",
+      "bytes": 78631
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_pre_battle_04_hero.ogg",
+      "sha256": "5ba48617b98a6831151508e4341df58e8d1863b58308bc29a68a7e68d2f76a7b",
+      "bytes": 83938
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_pre_battle_05_ash_mother.ogg",
+      "sha256": "5938d511ca3d29609961548324dae9de421135b768bc396fbf6302851815b7c2",
+      "bytes": 93424
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_pre_battle_07_young_inquisitor.ogg",
+      "sha256": "4c40826bae2fbe25f4fee20c3f7d14c8d45ca10a5b4ceb03be25d9e66c841a1f",
+      "bytes": 105461
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_pre_battle_08_berserker.ogg",
+      "sha256": "430e08936236e6e18bb13c693ea268aa333edbf6d60d5c4736a303a02ed71563",
+      "bytes": 80054
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_pre_battle_09_hero.ogg",
+      "sha256": "2556737f8b2db8bd86e271163d47136d743d59a534dc73efd733c7e652a60949",
+      "bytes": 52122
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_mid_truth_02_young_inquisitor.ogg",
+      "sha256": "89182ac583f70a61ec7657d7a297d678392e84b391ac366b7d1f09759bf76bd4",
+      "bytes": 72574
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_mid_truth_03_ash_mother.ogg",
+      "sha256": "ed7fc563c8334d72b8453475205c1d80dadbc3115367eee7b70be4fee74d9a41",
+      "bytes": 80880
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_mid_truth_04_ash_mother.ogg",
+      "sha256": "c860545c23b5395089168f2aaeb74eda3fda1d3922423d508cce3092bcfd2138",
+      "bytes": 105394
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_mid_truth_05_young_inquisitor.ogg",
+      "sha256": "23ea207f9b185b11130a92b72622c9a0af622a2d7ae1b8f104154156a78c612a",
+      "bytes": 140699
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_mid_truth_06_priest.ogg",
+      "sha256": "e66a51bf5f6a8220ca522d354d87ec7897c40d789da5fa1a9311d416758e7e3a",
+      "bytes": 99071
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_mid_truth_08_young_inquisitor.ogg",
+      "sha256": "8f30cca51561cefde5214087e16a868faab372ddb7cf078f727f437a7371ac95",
+      "bytes": 72723
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_post_battle_01_best_friend.ogg",
+      "sha256": "604f855bbe8732e156a9a3966234adc449a67b117a9454071cc3ba885b9df106",
+      "bytes": 92807
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_post_battle_03_elf.ogg",
+      "sha256": "07742fdeb688cc6ba3e051a843c2409c08856fd44a8a49d9bd8d061ae4217d0f",
+      "bytes": 92036
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_post_battle_04_elf.ogg",
+      "sha256": "1c18734dbda1beced409b806f082ea2f3aa1d3f02386aca221bf0fa7d4139c88",
+      "bytes": 93774
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_post_battle_05_hero.ogg",
+      "sha256": "de5a80cc54adf5964b6c2f9c6df3ca0eca1c980ff4afed5d4a11fcba53977b96",
+      "bytes": 45580
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_post_battle_06_elf.ogg",
+      "sha256": "341e0c42abd96168c4c60308c64c85b9fbacb2e3f735dd7860372587ceaf5ad9",
+      "bytes": 77825
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_post_battle_07_hero.ogg",
+      "sha256": "51c31be0da3d6ced5a69562120209354c23087743847c642f92247856c0e79ab",
+      "bytes": 64290
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_post_battle_08_pegasus.ogg",
+      "sha256": "cc95328eae8a7461ff3f10855e6309ec003f70ae98edc14fd775efe43ea6d6b8",
+      "bytes": 51770
+    },
+    {
+      "path": "audio/voice/story_ja/ch09_post_battle_09_berserker.ogg",
+      "sha256": "ebebe504bebf1e36f5c3b550ccc4fe43de88c95b34d04e3ee42c36a54459a438",
+      "bytes": 49593
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_pre_choice_02_thief.ogg",
+      "sha256": "b79573843942e0618c341975b129043094c4a071a2524ce56625d12ca3edd92b",
+      "bytes": 80660
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_pre_choice_03_thief.ogg",
+      "sha256": "452926b7c60de945b976e4e634b8e52818e2f18a25930a7c8b8c9a84282de1d1",
+      "bytes": 90439
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_pre_choice_04_pegasus.ogg",
+      "sha256": "a97ad0e66a8c47300fd8e09108c8af773578a52cf6ecdb44c8b7c7892c93bec5",
+      "bytes": 70228
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_pre_choice_05_adjutant.ogg",
+      "sha256": "fe8bbe80e6019992848e72416445d9caaea9e5544e0d65784bb4a537a80f0af4",
+      "bytes": 91484
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_pre_choice_06_mercenary.ogg",
+      "sha256": "dcc15eaff87ea4886c80fbf722abdb014e6e6066b855e933d73a37773845b01d",
+      "bytes": 75561
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_pre_choice_07_best_friend.ogg",
+      "sha256": "f2a488ebb9038c094b00f917e02185d05059811961db994c863e0c8cc3901525",
+      "bytes": 76468
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_allow_01_hero.ogg",
+      "sha256": "d02621ff9593c5f511070a9e92fb1e898d23a13fde7ce8fa1258776ed1e89a54",
+      "bytes": 59373
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_allow_02_pegasus.ogg",
+      "sha256": "86404e740ba81e115c19a5328afd48bba1c28e2257d0ff19cf76081660307566",
+      "bytes": 39198
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_allow_04_imperial_friend.ogg",
+      "sha256": "6bad4dac5bd046109611ed1c3e11433ab52f3c50baa95ab1de017a5ff4c4d474",
+      "bytes": 93781
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_allow_06_pegasus.ogg",
+      "sha256": "7dfb97f982f4887f6c422cb7c64ba6d211b7b0ea6c6849f5911121ea0184ecb3",
+      "bytes": 70067
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_allow_07_best_friend.ogg",
+      "sha256": "ed95d85801236a96d00118d6af777c22b41e4facf5b5ec196a49f2eaab2ad405",
+      "bytes": 43169
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_intercept_01_hero.ogg",
+      "sha256": "1ca0c88877ac3d51a764397099dca9efb516cf5c0f2c50aed3328a7d06f91f93",
+      "bytes": 32230
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_intercept_02_thief.ogg",
+      "sha256": "5bbe40492a42e66de2499ddb319b95a9d6986b1702c87125508da8a547c3c4b6",
+      "bytes": 60798
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_intercept_03_pegasus.ogg",
+      "sha256": "a1692623c2ad43dae2dc44a02f5ad641589dbeedd62d012d957e47d476a70371",
+      "bytes": 30731
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_intercept_05_imperial_friend.ogg",
+      "sha256": "4477510161038c3b641eceb8159f163f005f6028c5f6fdd77c59ca27d4d0eddf",
+      "bytes": 72595
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_intercept_06_hero.ogg",
+      "sha256": "3bd8a987c4cd25ba3b14eeaaf464308d14da64f55a030b9c4d0dd0df37337a3c",
+      "bytes": 89047
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_intercept_07_imperial_friend.ogg",
+      "sha256": "ef66afda9d1f0003732fb9be8f69e469f8369eade447829c709c2d2a812ba5d9",
+      "bytes": 78933
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_intercept_post_02_imperial_friend.ogg",
+      "sha256": "8b9b72a59eeb4cf751c4df1bb1dafc9a469e4e84c407890f8bebf12f12ecf250",
+      "bytes": 76998
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_intercept_post_03_pegasus.ogg",
+      "sha256": "37bd385979860e2cc67b3043ec556b570c107bf33e972f81c8797becc9dfff87",
+      "bytes": 50724
+    },
+    {
+      "path": "audio/voice/story_ja/ch10_branch_intercept_post_04_adjutant.ogg",
+      "sha256": "a35c6ed64960fddc3cbcf74bd70a98d7cbf91f3fc2c783a86b48b0b07c9b584b",
+      "bytes": 76707
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_pre_battle_02_pegasus.ogg",
+      "sha256": "7786713dbf050cf7edf22c597f14da202cef36d28ac9349a51f61936fb820694",
+      "bytes": 95433
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_pre_battle_03_pegasus.ogg",
+      "sha256": "63ec1a3d19064cad8d364fd87aaf2a681bab7792af3de3256ec5ae431ac15e44",
+      "bytes": 87819
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_pre_battle_04_adjutant.ogg",
+      "sha256": "62b1fea8c0cd8f336062debf7783881825d6dd9247bdda1818af15acfa052696",
+      "bytes": 97210
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_pre_battle_05_priest.ogg",
+      "sha256": "6a7a9437b33c515853aabd6d8ccafdf2faf097b10c5c4f6870a4d4e775cc8487",
+      "bytes": 82047
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_pre_battle_06_elf.ogg",
+      "sha256": "53b3ec26499f622b1a231bce253c0a5faa918a06ab19ab2ad4545ae4ec1deda7",
+      "bytes": 69624
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_pre_battle_07_best_friend.ogg",
+      "sha256": "640d3d5087b95ddafe5ac9c0a52659e01dc2295e71236e47a9d4d97efd9051f3",
+      "bytes": 38016
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_a_clash_01_hero.ogg",
+      "sha256": "b79f983d637107af5c9fe0f4fbc222f00b8b87350b12e9469865c06e8dec5e08",
+      "bytes": 57579
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_a_clash_02_best_friend.ogg",
+      "sha256": "0f0f10794084b1cd0431586c2d11a84d6febfcf0ed2df0ff15bb8d5796ad8b9b",
+      "bytes": 29428
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_a_end_02_hierarch.ogg",
+      "sha256": "ee74bd4bb13800f7e8c50c82b131a783e0376a3d6ee508a1471b689c8cd39859",
+      "bytes": 81464
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_a_end_03_hierarch.ogg",
+      "sha256": "942564ba3f99aad82e17e2ad65425c4920ede750ab3c2eeb59843b489d51275c",
+      "bytes": 71176
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_a_end_04_priest.ogg",
+      "sha256": "38e9081c1751a7dcc9e0c89bc09aa45f95fce41395175d5b1b15b7bef09a68c8",
+      "bytes": 60111
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_a_end_05_hero.ogg",
+      "sha256": "282acfeb16e838c65dce9d00885a1fa0a7f662e0c6bd367723de078dd27d2fcd",
+      "bytes": 73053
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_b_clash_01_hero.ogg",
+      "sha256": "d784bbf53933442d3829c51b62aa1cfb798b5e02cab9d2c7456b6d81abf4f519",
+      "bytes": 54070
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_b_clash_02_pegasus.ogg",
+      "sha256": "9ab39e13d8512c0d17e99aaf6a4c1b4c47d4e592de803c048e8320e45e34323e",
+      "bytes": 42714
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_b_end_02_emperor.ogg",
+      "sha256": "3b08448875f9cb0324ed25365c4de31e102a71779a9b4a462c80cd9680854f12",
+      "bytes": 72174
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_b_end_03_emperor.ogg",
+      "sha256": "009ed341d743059c007e53fafd2958eb1a1b774d45a96af36f7409fa057928a7",
+      "bytes": 99239
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_b_end_04_adjutant.ogg",
+      "sha256": "76069be11cfcfb519479c5db35ba3c2512062b0fbed31eec6415e9612abda646",
+      "bytes": 68789
+    },
+    {
+      "path": "audio/voice/story_ja/ch11_branch_route_b_end_05_hero.ogg",
+      "sha256": "d58b27fe04306849f6d127cb21d2b2ccfd323e5edbdada0f24f489ec6ecde794",
+      "bytes": 56073
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_pre_battle_02_adjutant.ogg",
+      "sha256": "58f8b9dda413b0825a5eec53201bd754ee29e5236b98cab382d4186e43c8e73d",
+      "bytes": 86961
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_pre_battle_03_merc.ogg",
+      "sha256": "2a68967de2b48ce3893ca77e1e3cf4c9080d4d586d478b0b9ae2004d9518e18a",
+      "bytes": 69196
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_pre_battle_04_veteran_shield.ogg",
+      "sha256": "9212fff5cd0d60f2f2fb4a0efac1953431f14b3f04907e16194308c224d3ae0b",
+      "bytes": 86068
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_pre_battle_05_hero.ogg",
+      "sha256": "54fa5dc3a5c23b6ad4e6409beaad773b08ab01ed5affa6d20c511bdd35fc8e4b",
+      "bytes": 28108
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_pre_battle_07_elf.ogg",
+      "sha256": "b961e2666f82323c20f0f081e84bdac8fd1f5638b0e55ef04cb8528a97cd2e4d",
+      "bytes": 9327
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_pre_battle_08_pegasus.ogg",
+      "sha256": "df3ca43a2a90c5ed2c5eb0060a9e903081ab566eefe48025d56882f2592ee83f",
+      "bytes": 29090
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_pre_battle_09_priest.ogg",
+      "sha256": "6d5ce95a029425e8e83b027c35cb71a012a4480d41c4965be4076d214bc259f0",
+      "bytes": 59456
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_pre_battle_10_elf.ogg",
+      "sha256": "05473a989cbe5d7b0985c43298396f15e1c19db8802b478be9dce6a37226683d",
+      "bytes": 60602
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_pre_battle_11_hero.ogg",
+      "sha256": "ac6ed1d9cc26e558f79f1a8a56a97d10f05e97f88f867faaf4db3735d9ec20e2",
+      "bytes": 47658
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_mid_assault_01_adjutant.ogg",
+      "sha256": "bbbdb61a26fc81f667ca023c3109a1af6f4a3d4bbf6143547cb830775fbee727",
+      "bytes": 65642
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_mid_assault_02_veteran_shield.ogg",
+      "sha256": "1815230fdf4f553091c4a041c51b8c5178666a00ffc667e1a842cba837da658d",
+      "bytes": 47044
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_mid_assault_04_pegasus.ogg",
+      "sha256": "7f0bfd36b4fdb9a780de2444b7d44737cd97c5b882c97d72030188612a6ea970",
+      "bytes": 90696
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_mid_assault_05_young_inquisitor.ogg",
+      "sha256": "3eeeb0209fa3a604807bc83add529156fd00a18d139427d52e310f793ff735be",
+      "bytes": 81420
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_mid_assault_06_young_inquisitor.ogg",
+      "sha256": "6af69649d24dbb065aed056d53b2dfde93e41845fd9103c59070c96b33b23c0a",
+      "bytes": 89671
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_mid_assault_07_hero.ogg",
+      "sha256": "d10ac143ddface2cb029e60f2520c1deb7f92b2e6328abb01ebaf3a124e302f7",
+      "bytes": 42088
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_post_battle_02_adjutant.ogg",
+      "sha256": "9b9ea3213d7b7d7083dc403819c2ba7817e081dc2452714e3405b787d5351ad3",
+      "bytes": 82860
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_post_battle_03_merc.ogg",
+      "sha256": "c5737c0e08125e3372b6bafb77f615a50c010d3aabeedf2a70ec64a08cab43da",
+      "bytes": 97445
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_post_battle_04_hero.ogg",
+      "sha256": "0bdf0493e2da1e5a4f4813e0391d97bf73a2166826ce788826180a3654e39c09",
+      "bytes": 43631
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_02_hero.ogg",
+      "sha256": "1b4ff9d8bbb9b70f41de967ddde9d1e59c2b5ad0964e90bea8d66cf7e8271ddd",
+      "bytes": 33959
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_03_elf.ogg",
+      "sha256": "b04a395e436530fce111b562b583dda8af17c8d3469b23810f012162068a9a30",
+      "bytes": 58053
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_04_hero.ogg",
+      "sha256": "b05624669276e441ec7b879ba0b7d9eca4b65013086969250246e32b4fcae117",
+      "bytes": 58506
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_05_elf.ogg",
+      "sha256": "7d5d646e776f7aa1f1f1f1f54f484efdeaa152e4ce2f04038e3dc382839f9cbf",
+      "bytes": 89166
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_06_elf.ogg",
+      "sha256": "107b95dfb247403fd1fc5c1d64591f27f84f03a51050c17bd9061496ba1fc8de",
+      "bytes": 149586
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_07_hero.ogg",
+      "sha256": "e7df0831ecdddd123053df202a803027cbb508a0ec04bd2737e1a2bab61266ed",
+      "bytes": 85253
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_08_elf.ogg",
+      "sha256": "a3126a3b156591a79725c028bf9884ae7cd165a881753602f5f0c8f967d07f17",
+      "bytes": 166180
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_09_hero.ogg",
+      "sha256": "81ff5b0b95aa1ce03e2c1b1c3e6d383ed40fb3f12c8ff3e567ca478ebe028376",
+      "bytes": 75220
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_10_elf.ogg",
+      "sha256": "2898d657fd544982f49df4243d7b26d56e0999fc3e37cd57635ddc6c6c34f75f",
+      "bytes": 76262
+    },
+    {
+      "path": "audio/voice/story_ja/ch12a_farewell_night_11_elf.ogg",
+      "sha256": "5a9358a72a9d41d0615b8fece066456334c37e766a423d2c1e2b8e31eb683492",
+      "bytes": 113833
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_pre_battle_02_imperial_envoy.ogg",
+      "sha256": "9cb6676603e5e47b74f195cd46f56f5ea5ace534acee9a8f17d53f508e08a942",
+      "bytes": 72301
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_pre_battle_03_pegasus.ogg",
+      "sha256": "860d1e64731349a21ee1fe4169883f4dfce2d2e90b38a39cefc3e413cca4bf31",
+      "bytes": 32155
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_pre_battle_04_adjutant.ogg",
+      "sha256": "d295319f861e89d9356602141fe332d447d894f12f7d264a270c338588567d6d",
+      "bytes": 76448
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_pre_battle_05_imperial_envoy.ogg",
+      "sha256": "661672ffa9089108725c442868c0b20b12cde3d1bbc76086df6900d119dac0c8",
+      "bytes": 120980
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_pre_battle_06_merc.ogg",
+      "sha256": "825d331219577002bc89cfa3bd360982a34afab62c578237bbdf72e8282bce1c",
+      "bytes": 54165
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_pre_battle_07_elf.ogg",
+      "sha256": "5281e16ec18998dc3f6cf1bb1f9ff2fa0b1d6e162eac46b3ce969d50d887bd84",
+      "bytes": 41819
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_pre_battle_08_hero.ogg",
+      "sha256": "dae58bbcff3a7d2d74ac33e3cc8cf686e12cb72113d5cdd7301fc9edbdd2d4a8",
+      "bytes": 57082
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_pre_battle_09_best_friend.ogg",
+      "sha256": "084f3ded2b9ec16ca3db7db7afec5704a4f63d9eb14c190166d6f3ad96064524",
+      "bytes": 59752
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_mid_brother_02_hero.ogg",
+      "sha256": "507f1e0b111afcfcf2757bf9beef7acd15e9f709813b0d555ca03213dca66671",
+      "bytes": 9632
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_mid_brother_03_best_friend.ogg",
+      "sha256": "f8a13021b73521ed34b89849182a0b7a87170b5570a4d5f11a18211fb1da5c8e",
+      "bytes": 63923
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_mid_brother_04_brother.ogg",
+      "sha256": "820b4edaaa04cd67d2a65ef70d3c5824342541364030c3242e5cc30183f158c2",
+      "bytes": 42822
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_mid_brother_05_hero.ogg",
+      "sha256": "ff3c08d5a50a6873651a79a6158d31bf439c2bee7b3cd49e5e99fb4e2f8c8b92",
+      "bytes": 25677
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_mid_brother_06_brother.ogg",
+      "sha256": "90b7d856011d5945848cbcf82cb4d6f6fb8ee2fc9b318c36ddde0206ff1db030",
+      "bytes": 120533
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_mid_brother_07_brother.ogg",
+      "sha256": "6876d216f2423f37cccc4378abb799baddc68e82a2ecc5815a5f4f9a894cb755",
+      "bytes": 130895
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_mid_brother_08_young_inquisitor.ogg",
+      "sha256": "ec0b11bdd293076c480f8c45685fbfdf01ffd74221b34e03a6f5866a5df6840b",
+      "bytes": 42199
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_mid_brother_09_hero.ogg",
+      "sha256": "e455fdb3e952b39cdfad2d55f5003060863d63267177e50f8cd3b76b0f8a2dac",
+      "bytes": 46021
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_mid_brother_10_brother.ogg",
+      "sha256": "ba5bb19a312b8dda8f1bcf8697b30272cc7d1080fa8ae0b7254a4fa1301a9e61",
+      "bytes": 64296
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_post_battle_01_adjutant.ogg",
+      "sha256": "6c722d9d83c82f82755b3a82410c6cac1cb7119b90d668ab3a5fe21107214e05",
+      "bytes": 59189
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_post_battle_02_brother.ogg",
+      "sha256": "7edc755430c7120cb9671c55afecc3e5f5fc29e8a0f41f6dc1f4a95617ad09a7",
+      "bytes": 84853
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_post_battle_03_priest.ogg",
+      "sha256": "655493a3825cc68710f8f443a0e7a216c4ed23df130c7ee2f2cb4b192eabd045",
+      "bytes": 67885
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_post_battle_04_priest.ogg",
+      "sha256": "36601645aebeaf7b94b4aa0d9d07011a8e8277d51c28b2120f41bcf0b5c385d5",
+      "bytes": 65675
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_post_battle_05_brother.ogg",
+      "sha256": "c00324e6f4f69e176faba547a0d0a80e813963b4dc881000aeabb5dfd4143fb7",
+      "bytes": 51354
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_post_battle_06_hero.ogg",
+      "sha256": "4ee0cf0777a84ecb4ae5e92dbbd3bb078e1d0f65b9386d59a298c2806cb42c5b",
+      "bytes": 26899
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_02_hero.ogg",
+      "sha256": "4c5abcc9cea0c2ead31daa8726fabd97f690b7ffea8d8340e38331da6c4a7dd0",
+      "bytes": 51943
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_03_elf.ogg",
+      "sha256": "765574db29ef3678ed085bbf3b77752354425e8a9fe890a20d2b81deb9c8e52d",
+      "bytes": 18772
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_04_hero.ogg",
+      "sha256": "c260baea6551d6def02ef50b31b03b9ab9ce620c71040c781867cf4096d056fe",
+      "bytes": 39530
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_05_elf.ogg",
+      "sha256": "0e6f7ab294f17f4ae3da2a5e688f262f610e65df4a1506708fa25e714a435618",
+      "bytes": 53684
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_06_hero.ogg",
+      "sha256": "fd1cbb99f9c1f79c03195d84412ffb9c54ed01724d7dbb8e3dac9a65b8dc07eb",
+      "bytes": 40933
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_07_elf.ogg",
+      "sha256": "eb159ba6828d38ef231429044c083b20c079bcc4fceeb767f292aa1c0693acc5",
+      "bytes": 92445
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_08_elf.ogg",
+      "sha256": "0b944afa4fb4bef08d4489e8a5a11903031ede6c662b785c19e46c1f8d56edf7",
+      "bytes": 123596
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_09_elf.ogg",
+      "sha256": "c5ce8975a01aa1b9fd72ff6bf5afbb51e29b02b2b423c5a65a85778ec5fa4727",
+      "bytes": 93056
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_10_hero.ogg",
+      "sha256": "ede8f115a30a3962f542010eb4c6990dfe1c6c15d898e790def66c34970ee86e",
+      "bytes": 70674
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_11_elf.ogg",
+      "sha256": "fd4da92f44a45c7637531c876bf065796a001e0d90fb18ea69176c750bd8ebb4",
+      "bytes": 43098
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_12_elf.ogg",
+      "sha256": "31818ddcc0feb1eb54fa91e962e71e249313a11bf307b2aaaece7ed6ba357cff",
+      "bytes": 93562
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_13_hero.ogg",
+      "sha256": "de6904937c8f8b7bb7d8463dbda0e31561a1f215c78ffa6cbd0444b7d4f66f4e",
+      "bytes": 8964
+    },
+    {
+      "path": "audio/voice/story_ja/ch12b_farewell_night_14_elf.ogg",
+      "sha256": "650df2685d468b0560123812d74f334684ead9eb44ccfebb6a2580a63c91b253",
+      "bytes": 76252
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_pre_battle_02_pegasus.ogg",
+      "sha256": "2eae66163c0ef2a7baa5159f674b6bb275fc371c4b8f46bca28d75dfa1a62309",
+      "bytes": 90507
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_pre_battle_03_merc.ogg",
+      "sha256": "0361cb203159f558111823088bd2265967aa4f43e9546c95a923c36130ab2c7c",
+      "bytes": 66975
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_pre_battle_04_pegasus.ogg",
+      "sha256": "6e51efce16637627d3275c5755fa2cd127473c83bb79b6e32926c0cdbc367c46",
+      "bytes": 85730
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_pre_battle_05_elf.ogg",
+      "sha256": "024cbc334c762f2aa596b1ffa191b1df1196d440397bc3a45a23b5632b024f90",
+      "bytes": 16820
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_pre_battle_06_pegasus.ogg",
+      "sha256": "47cc176ea48aa75ca4a01a3a6fe0625915c4c6d771720d49c8389095c029c4c8",
+      "bytes": 87119
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_pre_battle_07_adjutant.ogg",
+      "sha256": "d2c95cff4883ad8acd0d155e04f73babdc3711ab39e40b16eaa18d38d7b1b347",
+      "bytes": 74227
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_pre_battle_08_best_friend.ogg",
+      "sha256": "1501826315328281526a8ff2f24722e73e34ce4c887d3b45817fe6d314e0d865",
+      "bytes": 62224
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_mid_trial_02_hierarch.ogg",
+      "sha256": "fb34fa13ddcbbf8a8616e0f061caab1d2075f34c813f567474fdbafa94e3685a",
+      "bytes": 78172
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_mid_trial_03_hierarch.ogg",
+      "sha256": "c656d82088757d29581d29b0e13bf82c260bad12035e821b74ed050e056224e3",
+      "bytes": 136070
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_mid_trial_04_veteran_shield.ogg",
+      "sha256": "d4b5be03d8ab1de322ff6f14a337761caa1e19df3d64fd435cf66214bc75739d",
+      "bytes": 49958
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_mid_trial_05_adjutant.ogg",
+      "sha256": "db86d9bdc84d0ab3a0d750019205f905b8ee45274cbcdb1fdf0430d8edcfdace",
+      "bytes": 35551
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_mid_trial_07_priest.ogg",
+      "sha256": "ab2faaa29502c1ce7d5a7247eef1f75128269998b9ef0a22209387272ae1e0e8",
+      "bytes": 81894
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_mid_trial_08_priest.ogg",
+      "sha256": "67cbdb2d6160ffb84655e94db9890086a01c068e29a60c429b2d827929eaaee9",
+      "bytes": 134654
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_mid_trial_09_elf.ogg",
+      "sha256": "962ecd35edffe3106e71968043a8202d9630a1b1fdd0a5c20688907bc26ac4f3",
+      "bytes": 78867
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_mid_trial_10_merc.ogg",
+      "sha256": "5b6ceeeaf9c578adfc07da2e3b3901ffcf2b9b95704f43f5e3ba9f7d533af9dd",
+      "bytes": 67819
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_mid_trial_11_adjutant.ogg",
+      "sha256": "117a3de3e68ad61207c85d3e383aca6c5f8b2a2fff0d1a5e74e3326cfaecc773",
+      "bytes": 52891
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_find_hero_02_hero.ogg",
+      "sha256": "bc053596304352577a062d20860fc30a517379c02a629b447561a781b67ff06c",
+      "bytes": 74275
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_find_hero_04_best_friend.ogg",
+      "sha256": "365bc8879983a1afac8f08551f6bdc46c083e467c8303236234a411274447f0f",
+      "bytes": 83602
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_find_hero_05_best_friend.ogg",
+      "sha256": "e861e5f8614ea51c153256a955cde447461f4d42d3c7dcd8d008d4082e46d5ab",
+      "bytes": 73282
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_find_hero_06_hero.ogg",
+      "sha256": "6fbe72aebbcd453d495f3e5870d1a9eb2a7f5aa793e659424474973ea2b96577",
+      "bytes": 58097
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_find_hero_07_best_friend.ogg",
+      "sha256": "4a337ea886a68c4f49bfd99974bee141441a55bc0952b0a9338f2078466dcdbd",
+      "bytes": 116300
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_find_hero_08_hero.ogg",
+      "sha256": "38d610e23f422b7afcf08c9a1cbfd0cc4f52f786d85dd95b469924a051d6e6b8",
+      "bytes": 16430
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_post_battle_02_pegasus.ogg",
+      "sha256": "b9164c42563d0865893ba0063a00f49beb127858643af2485b0345da829ff471",
+      "bytes": 43167
+    },
+    {
+      "path": "audio/voice/story_ja/ch13a_post_battle_03_elf.ogg",
+      "sha256": "44aed3b3aac217974eb71b863924592e459d34b320f10db96fbef687c569dd02",
+      "bytes": 40928
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_pre_battle_02_pegasus.ogg",
+      "sha256": "34b41384ca2e254328dc446ccac612a9b4a8fedbdfc280b9e1c665473f45100d",
+      "bytes": 75711
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_pre_battle_03_adjutant.ogg",
+      "sha256": "60923b6110ac84cd3ba3c8cde8a48b6975c0f1eb932a35b55fb33882ffcfd65a",
+      "bytes": 57286
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_pre_battle_04_elf.ogg",
+      "sha256": "552cec5e570381febda970b4a10fb6638b2ba6432383ace6106391c8dca499b8",
+      "bytes": 15435
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_pre_battle_05_pegasus.ogg",
+      "sha256": "74bfaf3c72f0a35e9fada11a50ddde12e94ccfdcd55b181e3c6eb3af1553f2d1",
+      "bytes": 49996
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_pre_battle_06_brother.ogg",
+      "sha256": "7d41aeb68f4beab2f6c6c56d2113acfb4255f573a5ed9ed3836a9d1e37d8cbfc",
+      "bytes": 68368
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_pre_battle_07_best_friend.ogg",
+      "sha256": "43981fadc0745ff3a674b5beb4457c9b847022d7087d70749ce867ef5b7abce8",
+      "bytes": 76530
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_pre_battle_08_adjutant.ogg",
+      "sha256": "105a9ec83fbb75c7442be4d6b02ab26c819d87e6c8eaa9d51e36e8e76c1cb2c1",
+      "bytes": 57127
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_mid_propaganda_02_imperial_officer.ogg",
+      "sha256": "b7309e36dfa369ae6dfc554f862702ed01ed4a49fa076be54c5bbf961d64b606",
+      "bytes": 125861
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_mid_propaganda_03_imperial_officer.ogg",
+      "sha256": "5e98b84d703cb4ee697b142f7340b29752a03de459f337ef3db11d9f44e4d30c",
+      "bytes": 64643
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_mid_propaganda_04_priest.ogg",
+      "sha256": "d9251b5b931199554ca6d41a5d1a1c10fd3f49b074313b76a924712e977d1b36",
+      "bytes": 34012
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_mid_propaganda_05_pegasus.ogg",
+      "sha256": "3fb6076bba9ff6c83dfb036b17e87d447d5f94ff5c36f0832bc8371387517805",
+      "bytes": 35360
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_mid_propaganda_06_adjutant.ogg",
+      "sha256": "33b2eaf43af3a0e20fd3ad8cfed416a53a8def9fd9c3559a97d700665dfa9031",
+      "bytes": 81930
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_mid_propaganda_07_merc.ogg",
+      "sha256": "581c7f9005e9393d6dec7e36f3dae3ca1990928de52333d0a7ccfdf322486a28",
+      "bytes": 86293
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_find_hero_02_best_friend.ogg",
+      "sha256": "cdab1e64a9984e6d1e411c3bf678359db6fd44f0db4d9e7a04246f95fc974319",
+      "bytes": 22270
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_find_hero_04_best_friend.ogg",
+      "sha256": "4ec0998b5b08d7d1665336ea7d9d3bba1a439641243b86c920fbeebb23f419d8",
+      "bytes": 77019
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_find_hero_05_hero.ogg",
+      "sha256": "80f4de9b711b3295931284c6b279bf67a5569b23b52e61dad83176fb99dd27f6",
+      "bytes": 73738
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_find_hero_06_best_friend.ogg",
+      "sha256": "22c6db44cf5a4b78277d377802f92eb3176e66f03b5eccd58f51748624e131c8",
+      "bytes": 76861
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_find_hero_07_best_friend.ogg",
+      "sha256": "730ba4a4b70f82b5c94dbf9b3e973e1b5dee09df48236d7a0b0397022369b856",
+      "bytes": 78435
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_find_hero_08_hero.ogg",
+      "sha256": "d057caa17b279be3904183004d42340ddd8d3a4265e29fc26f4678434c538ecb",
+      "bytes": 59462
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_post_battle_02_merc.ogg",
+      "sha256": "43bf5a379a049e4aaab6c7c87eec0270a044366a5b6759b427cc1f37b571d59a",
+      "bytes": 76340
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_post_battle_03_pegasus.ogg",
+      "sha256": "4ac541c72be4678ff676e9c916213b01d3e3bf6076fa4680baac67989d1ff00d",
+      "bytes": 86487
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_post_battle_04_adjutant.ogg",
+      "sha256": "beb1e370171096dd66c6fda5bf2dfb61923febe0097506feccbb75be074e7837",
+      "bytes": 47494
+    },
+    {
+      "path": "audio/voice/story_ja/ch13b_post_battle_05_brother.ogg",
+      "sha256": "0f53666149004a8583d62b2b90b3e24742007ad6a828e189f4631767238874fe",
+      "bytes": 40257
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_pre_battle_02_pegasus.ogg",
+      "sha256": "7e28e21e3cfd5af38aa077315a83e0a2fbf84f5962027c27d02ea7a6129baa3a",
+      "bytes": 63895
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_pre_battle_03_hero.ogg",
+      "sha256": "30cfca09879269ce7d13cc95c074ce35d2c4ea02e308370e4c39d36932f49479",
+      "bytes": 47922
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_pre_battle_06_adjutant.ogg",
+      "sha256": "d9d64c0f8760859f0743d31584f88c50d48800fb28eb6856029d0a19355eea46",
+      "bytes": 42234
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_pre_battle_07_hero.ogg",
+      "sha256": "45505b79c5886ae449324fd8804cb5f1c6a84e7365ff416a8961f3608bbe5242",
+      "bytes": 47099
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_coercion_01_hierarch.ogg",
+      "sha256": "2858818dc62b2ac4da65dd23f3ac2976f6a13cdbd54e1af23bf249b30e52e90d",
+      "bytes": 121082
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_coercion_02_pegasus.ogg",
+      "sha256": "a2b7ec9ac2805c3be20070298d4ebd96668ff3aacff83ba7594fad5be04fe414",
+      "bytes": 57056
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_coercion_04_priest.ogg",
+      "sha256": "5b415934522538b6a469fc68dac8947f280d6fd367944ebab43a7d4a60752549",
+      "bytes": 83296
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_coercion_06_hierarch.ogg",
+      "sha256": "52c7dabb53bf02f547c8454aa828b8ab913a65a1be13ae6d18ae89c78de42be4",
+      "bytes": 88946
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_sacrifice_01_hero.ogg",
+      "sha256": "ed44547914df69b22d5a998e731df324767a2040af5735fa850163c7027586ff",
+      "bytes": 54361
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_sacrifice_02_pegasus.ogg",
+      "sha256": "2b6c318feeb80fb652df57eaacc9035bdd7f24d603db35d54ddef42a778e0f14",
+      "bytes": 57634
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_sacrifice_04_elf.ogg",
+      "sha256": "908d07a7f8a84854e022c80632127fb0b066308793fcd90497f4888837aab114",
+      "bytes": 40659
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_sacrifice_05_elf.ogg",
+      "sha256": "7b518091f4b693346593ed1bcdb1495780448881f56ffb02a30dfec859933dfe",
+      "bytes": 111870
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_sacrifice_06_pegasus.ogg",
+      "sha256": "68598a20cdb75bd3a181e317f51ef809aa9d410bc9cbb260672dded9222b855c",
+      "bytes": 38962
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_sacrifice_07_hierarch.ogg",
+      "sha256": "f2f31f53901fe8b2b0ea1c9a0083e392f3e0f10bbf16f615ccc55351ca66decc",
+      "bytes": 51119
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_mid_sacrifice_08_priest.ogg",
+      "sha256": "87fd9eccb5f384fde5c9056b13dbfd3feb0fbdbd8335c30731291afc33f93993",
+      "bytes": 51489
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_post_battle_02_pegasus.ogg",
+      "sha256": "0911137e93dcb8588c2186168a5dc78962cca8b555913631a29d5984d3d1e6a7",
+      "bytes": 56234
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_post_battle_03_priest.ogg",
+      "sha256": "a86694e490b1958610e795082a9ceb45777e405a5f61b67e64029ae79fd64ffc",
+      "bytes": 90043
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_post_battle_04_pegasus.ogg",
+      "sha256": "b711e320ff8c1fff36850593449b49f9aeccdecd79abac24c66c31deb972a03b",
+      "bytes": 122250
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_post_battle_05_elf.ogg",
+      "sha256": "1789ecc1d502317cf340a3c6c2b0c12f61a3551623510d3a14c78ffe8393b587",
+      "bytes": 46124
+    },
+    {
+      "path": "audio/voice/story_ja/ch14a_post_battle_06_elf.ogg",
+      "sha256": "4a3f60f04502be493050584232b1303e71cd9fa2243d0682064cb975e47bdd87",
+      "bytes": 47905
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_pre_battle_02_pegasus.ogg",
+      "sha256": "34297e595597222672aee2a3b66fc81d9999de84a0de41a06d3a16c25ede31ae",
+      "bytes": 85204
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_pre_battle_03_hero.ogg",
+      "sha256": "9bea0b9357653e2f7bbca8bfd426ae41dcda3d2f00db22fe1ba3bc5b79029721",
+      "bytes": 44338
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_pre_battle_04_shield_vet.ogg",
+      "sha256": "442a60ea83ee203409bc5b2d8b021adee69aaaedbcff8222c2cdb245c73dd4fe",
+      "bytes": 65122
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_pre_battle_05_berserker.ogg",
+      "sha256": "e86c21ae11428c411a7881565e5500d73053291db339bd308b9e11d71a33220d",
+      "bytes": 52877
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_pre_battle_06_adjutant.ogg",
+      "sha256": "a04dbeb00136db6ced5d82c6118d255347b2ebed4563884bce67dec3478849d4",
+      "bytes": 72916
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_pre_battle_07_hero.ogg",
+      "sha256": "c6b18da189c8bb2cebe90a3c868f52d0210ef77a859d1a091bfa223c768aa50c",
+      "bytes": 44740
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_breach_01_merc.ogg",
+      "sha256": "570725a6f929aecdf5123fac702b72431f015da59092b46fc5d05035514cf84d",
+      "bytes": 54188
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_breach_02_bastion_warden.ogg",
+      "sha256": "4103cebb8c37df2f3ab8cde5c931180c1716e50b900218f6ab5fd0df47202edd",
+      "bytes": 50693
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_breach_04_elf.ogg",
+      "sha256": "85be605fa2f8ed72832ef9794c6ea75ef852d621cf656ecfed14f5b6c74b9eba",
+      "bytes": 35544
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_breach_05_pegasus.ogg",
+      "sha256": "a2e18f6f0e9103a764dd36678ba443fad46d88045a4facc35e3ec6b523b08e69",
+      "bytes": 40682
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_breach_06_brother.ogg",
+      "sha256": "f2c566d607d4f513e74651faa7e18461163844b6fd9ddce42451bd700433793a",
+      "bytes": 46698
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_gate_02_adjutant.ogg",
+      "sha256": "a7ddc493cc3e21ae8fa42ba089dc716450beae85ea5b1ba95064a70b60ee2f8c",
+      "bytes": 21866
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_gate_03_best_friend.ogg",
+      "sha256": "f51eef160a338a240da4352aa325f84db2588a61a69f13237692ed6debb60670",
+      "bytes": 50995
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_gate_04_hero.ogg",
+      "sha256": "9b0ae3090c714f7f2f6483075d46408f7382bf901c43685574ec40b97b54bc05",
+      "bytes": 23943
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_gate_05_best_friend.ogg",
+      "sha256": "9e714552eb8b00ff2828bacc9dcd146c1640f5fc2b4ec35003db61e4d474781d",
+      "bytes": 36938
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_gate_07_hero.ogg",
+      "sha256": "e8953065caa8a8dbbad6055faa4472b37d3699eae0833953623838d9c38ef50c",
+      "bytes": 8761
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_gate_08_best_friend.ogg",
+      "sha256": "6c35f16a534f27f844e3b369c3221cccb5d3dad0d8644df2c255f25c14888db7",
+      "bytes": 75525
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_mid_gate_09_hero.ogg",
+      "sha256": "9ece4d7a159b74d066f98509adb85c9a8b539f95e825e3b7e1854f9db9174666",
+      "bytes": 34902
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_post_battle_02_brother.ogg",
+      "sha256": "df8857a95ac8b34013117ae35eebf3c20a94297bb088c007c80cb7863efc7447",
+      "bytes": 47380
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_post_battle_03_elf.ogg",
+      "sha256": "d5a72b5fb756be959c0631576130f93ac5e0950773a0c6ee87de1aa1ee70b504",
+      "bytes": 72411
+    },
+    {
+      "path": "audio/voice/story_ja/ch14b_post_battle_04_hero.ogg",
+      "sha256": "8ea8c7fd72f2cc7dad75b97f150a00970a17824a4cb3b714efdf60762353f075",
+      "bytes": 53338
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_pre_battle_02_pegasus.ogg",
+      "sha256": "0d002203e18c46bd2400e51306d5c35e696c565bfc0d01cf4f1fae1a0e7652c0",
+      "bytes": 66190
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_pre_battle_03_merc.ogg",
+      "sha256": "804ae272e7dbe7cc2d714611decc3034edc75363ac8160ab1da95a4c71924e61",
+      "bytes": 59983
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_pre_battle_04_berserker.ogg",
+      "sha256": "a14deb539015048408c190ed22c173417988709bcad64aafaabc84ad97fe4ea7",
+      "bytes": 57820
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_pre_battle_05_priest.ogg",
+      "sha256": "65ae7f2aaa2123faf5e6516662526dcabda771274bfe2db7f9bef363251c8363",
+      "bytes": 48865
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_pre_battle_06_best_friend.ogg",
+      "sha256": "a54d908c118093ee84e4e5ed9b4a5662f4c14a59215cc35710cf1265bc33ac4e",
+      "bytes": 38484
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_mid_brother_duel_02_hero.ogg",
+      "sha256": "91b3fa6f4da58ee4986015aad7b0bb3b3550e7461c0651055291d683805b0a3d",
+      "bytes": 67080
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_mid_brother_duel_03_brother.ogg",
+      "sha256": "1b88b57eb03bcb6dda2e911b02952574efcb74b96e41a4b433ef731a20c533e1",
+      "bytes": 109113
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_mid_brother_duel_04_hero.ogg",
+      "sha256": "9619b4ebe54752043fe626ee3e9ee40ae4df56d831c626929f2ed1a62f514915",
+      "bytes": 36726
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_mid_brother_duel_05_brother.ogg",
+      "sha256": "c822bb8497a5b877518d82fa9c3e64d63a853fd3bf5888e7f2e3527eae3ee26a",
+      "bytes": 45230
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_mid_brother_duel_07_brother.ogg",
+      "sha256": "2cd6c837854f9a80184638c6137bd4f3e648ac5f1e889bf0e31c7f34fe45c6aa",
+      "bytes": 98737
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_mid_hierarch_01_hierarch.ogg",
+      "sha256": "e481c15eec7fda17495b79adbe340c97db129cf846f06643f545d144dbefeeb8",
+      "bytes": 65468
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_mid_hierarch_02_priest.ogg",
+      "sha256": "4b048fc669c983c7cc8c630c2986ce3b485a8a94ceb99390a00f33b6d49df37f",
+      "bytes": 66456
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_mid_hierarch_03_hierarch.ogg",
+      "sha256": "eb0b26602b7b30badb7ea85c32cb5781a72f77e6191639c40323ee9eee50c981",
+      "bytes": 100644
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_mid_hierarch_04_hero.ogg",
+      "sha256": "08d8007f6caecb06d61aa39b26c01b73e6f01d257c5ab9ba8d8e1604ebb97710",
+      "bytes": 93849
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_post_battle_choice_01_hierarch.ogg",
+      "sha256": "8152cfabb2243e34651c60e33bb1b27f76f31ff9c2db13b336c60a2833587a23",
+      "bytes": 35473
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_post_battle_choice_03_priest.ogg",
+      "sha256": "49562d347e24e5eb8eff5a5099a38264ab762819edbb756ff3743058a8d9c489",
+      "bytes": 112440
+    },
+    {
+      "path": "audio/voice/story_ja/ch15a_post_battle_choice_04_best_friend.ogg",
+      "sha256": "2e7eb5ea7900039faa03a40752ab365438d5f95958c3b48a74dafc3ee78ea877",
+      "bytes": 57072
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_pre_battle_02_adjutant.ogg",
+      "sha256": "917362686a5e639b54333e7f1e6cea5b524060aaf2995a95526a2a925da19b05",
+      "bytes": 54384
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_pre_battle_04_emperor.ogg",
+      "sha256": "28510e080d17583d425c82767135221a24b0f37101da22dee3f925d355567913",
+      "bytes": 77638
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_pre_battle_05_hero.ogg",
+      "sha256": "e869342c4cd83dc8e4d6604cf6c0b01a9a1ee04ea855cb74d0c5c691e61e020d",
+      "bytes": 49620
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_pre_battle_06_emperor.ogg",
+      "sha256": "56bad5eb5118bdc7b1368e9c0fb47f77b76873cb75181ab6e4611e126d24744e",
+      "bytes": 97078
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_emperor_01_emperor.ogg",
+      "sha256": "ab6be15c2a96afa3a031af38ee29044bc46f977b784cbc4ffc5a620b99a79c9d",
+      "bytes": 71443
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_emperor_02_hero.ogg",
+      "sha256": "96d92efeb48991ae7d12ad95d4b84081fb7d78b9cc046b41a61d8e6a9e09442e",
+      "bytes": 108636
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_emperor_03_emperor.ogg",
+      "sha256": "88b889e65eca11804ad91809ed9977c210b916f306a458bbfe5876789bbb115c",
+      "bytes": 38417
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_02_best_friend.ogg",
+      "sha256": "39b084089dba9188f6c4847d4b9bc542f7227c8b623d2c4ec92406801c8a3614",
+      "bytes": 21724
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_04_hero.ogg",
+      "sha256": "4df2530ae2748bfe3accd19ed46cfa3fee953972cc71157eca85697e4fdc6121",
+      "bytes": 18202
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_05_elf.ogg",
+      "sha256": "9aacbdef871024d30c1568b77a8a17eb972a491b76b5404952fa049bddd184da",
+      "bytes": 65381
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_07_priest.ogg",
+      "sha256": "e3c83fdab88d122f8c89ab8b38373ffb5ca458e656fa365ed10aff1702f3a8fc",
+      "bytes": 102489
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_08_pegasus.ogg",
+      "sha256": "d818c3c7a3d382df44e0be1dd0dc4fd328e33672c590577d5d0e7faf98131ac5",
+      "bytes": 80506
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_09_hero.ogg",
+      "sha256": "1e7250b2c3225c0a2b1d39763eed2f50a656db4e45723a5aeb4bf0035f4a7059",
+      "bytes": 64108
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_10_elf.ogg",
+      "sha256": "678fa7adf6715686a0b1e9cc8619debefea26a8b2e63cdcfc79730beb342a807",
+      "bytes": 85134
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_mid_elf_sacrifice_12_best_friend.ogg",
+      "sha256": "9aea5808dd8d4f4bb6c9a1ff83324d33155237b2067ab83d91952c75cd0e7488",
+      "bytes": 50231
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_post_battle_02_adjutant.ogg",
+      "sha256": "9d0d86b999bccfad02fc796bfc813725bd3573dbabc3c812aaa3ebaea91f87c6",
+      "bytes": 53127
+    },
+    {
+      "path": "audio/voice/story_ja/ch15b_post_battle_03_hero.ogg",
+      "sha256": "76ba14b2863d1ab3364205ecd06b0ec65e048dc6684bbea5075a95d135308c8a",
+      "bytes": 53439
+    },
+    {
+      "path": "audio/voice/story_ja/ending_1_broken_vein_03_hero.ogg",
+      "sha256": "2a60a9a61889c4462e2a57d8484d1d96fc959986e40fd03cb6180f4ee10a0141",
+      "bytes": 78624
+    },
+    {
+      "path": "audio/voice/story_ja/ending_1_broken_vein_05_merc.ogg",
+      "sha256": "892c555cb6d557c1563e2f1782c94332e28c991ca2505ad6f3f44ad17d5e3613",
+      "bytes": 58569
+    },
+    {
+      "path": "audio/voice/story_ja/ending_1_broken_vein_06_best_friend.ogg",
+      "sha256": "20bbebf5d661942437b157340a395b135dfd589487e91bdfa86b6153d8979905",
+      "bytes": 43533
+    },
+    {
+      "path": "audio/voice/story_ja/ending_1_broken_vein_07_hero.ogg",
+      "sha256": "73da6f34d0ab0fd9c64d757ada3b55acc26b9df8b545666f67312c01a9e38dbb",
+      "bytes": 50955
+    },
+    {
+      "path": "audio/voice/story_ja/ending_2_glimmer_price_03_pegasus.ogg",
+      "sha256": "f851162397b797800b837c417f65227df38cf7f211df2fd66d66afe449628224",
+      "bytes": 79419
+    },
+    {
+      "path": "audio/voice/story_ja/ending_2_glimmer_price_04_hero.ogg",
+      "sha256": "78ddc5801b489dc7325b9f3f142aea2b7a235168510203bf8bfbb7323ff6557b",
+      "bytes": 68643
+    },
+    {
+      "path": "audio/voice/story_ja/ending_3_fractured_pact_02_pegasus.ogg",
+      "sha256": "ae94c361f4ab6d207b8992c15d423b27016c34c578e3575933ac0d280e02f57f",
+      "bytes": 9489
+    },
+    {
+      "path": "audio/voice/story_ja/ending_3_fractured_pact_03_hero.ogg",
+      "sha256": "a200a29013d644f3b8eced1978641deacf966e591157793ccb49bcec43e11554",
+      "bytes": 35897
+    },
+    {
+      "path": "audio/voice/story_ja/ending_4_lonely_king_02_hero.ogg",
+      "sha256": "3e2cde71a8a3a33f62787fd832a974cfd2234f10e55e021da786f5d3a73cf981",
+      "bytes": 94755
+    },
+    {
+      "path": "audio/voice/story_ja/ending_4_lonely_king_03_best_friend.ogg",
+      "sha256": "2e2c7a6a8fee7e21254d3c263e41aad02841d3e99b95f95af30a2875038700ec",
+      "bytes": 71205
+    },
+    {
+      "path": "audio/voice/story_ja/ending_4_lonely_king_04_best_friend.ogg",
+      "sha256": "a86888db041091767232ca2d78ca44af084d3d086e57c83763b55503a7a24bcf",
+      "bytes": 130241
+    },
+    {
+      "path": "characters/riding/horse_idle.webp",
+      "sha256": "0de90d38d68c3a19017d6b4909c7f0af5606ba92aea6708e21348da0e0a661f6",
+      "bytes": 255112
+    },
+    {
+      "path": "characters/riding/horse02_idle.webp",
+      "sha256": "8c03141c495ae8974722fab1779e192771a83b5332b33b058f9180af85e2101c",
+      "bytes": 246558
+    },
+    {
+      "path": "characters/riding/horse03_idle.webp",
+      "sha256": "2f619f8257aa6157d8f9865b7b98da677e03ee558cd68d61f998bf4662927424",
+      "bytes": 300598
+    },
+    {
+      "path": "characters/riding/horse08_idle.webp",
+      "sha256": "be1daf226bcbed78aa0aa0645b930c1d96c571547f998f46e5c068f505152a17",
+      "bytes": 249028
+    },
+    {
+      "path": "characters/riding/horse09_idle.webp",
+      "sha256": "228ae4dde6c3f93736ca6c2c985aa755f8ddba2371188c7e9076faede59526d0",
+      "bytes": 291760
     }
   ]
 }

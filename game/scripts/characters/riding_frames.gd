@@ -10,7 +10,9 @@ const LABELS := {
 	"wyvern01": "飞龙 01 · 赤焰", "wyvern03": "飞龙 03 · 夜紫",
 	"wyvern07": "飞龙 07 · 辉金", "wyvern08": "飞龙 08 · 幽骨",
 }
-const FPS := [12, 20, 6, 14]
+const HORSE_IDLE := 4
+const FPS := [12, 20, 6, 14, 6]
+const IDLE_HEAD_Y := [0, -1, -1, -1, -1, 0, 0, 1, 1, 1, 0, 0]
 # 天马图集以 64px 逻辑像素记录鞍位，骑手和手持武器共用起伏。
 const PEGASUS_BOB := [0, 1, 2, 2, 2, 1, 0, -1, -2, -2, -2, -1]
 # 工坊的 16 帧循环中，上下坐骑和倒地的后半段会逆放复位。战斗只播单程。
@@ -94,22 +96,31 @@ static func _layer(key: String) -> Image:
 
 static func compose(look: String, gait: int, facing: int, mount_id := "") -> Image:
 	if mount_id.is_empty():
-		mount_id = "horse" if gait < 2 else "wyvern"
-	if not LABELS.has(mount_id) or is_horse(mount_id) != (gait < 2):
+		mount_id = "horse" if gait < 2 or gait == HORSE_IDLE else "wyvern"
+	if not LABELS.has(mount_id) or is_horse(mount_id) != (gait < 2 or gait == HORSE_IDLE):
 		return null
 	var actor := look.get_slice("@", 0)
 	var job := look.get_slice("@", 1) if look.contains("@") else ""
 	var suit := "job_" + job if FreeCharacterSheet.Outfits.JOBS.has(job) else actor
-	var mount := _layer(mount_id)
+	var mount := _layer(mount_id + "_idle" if gait == HORSE_IDLE else mount_id)
 	var head := _layer(actor + "_head")
 	var outfit := _layer(suit + "_outfit")
 	if mount == null or head == null or outfit == null:
 		return null
 	# 天马使用战马腾空帧的骑姿，避免套用飞龙鞍位。
 	var rider_gait := 1 if mount_id == "pegasus" else gait
+	if gait == HORSE_IDLE:
+		rider_gait = 0
 	var region := Rect2i(0, (8 * rider_gait + facing) * 128, 1536, 128)
 	var rider := outfit.get_region(region)
-	rider.blend_rect(head, region, Vector2i.ZERO)
+	if gait == HORSE_IDLE:
+		# 鞍座、手和武器共用固定握点，头部跟随呼吸轻微起伏。
+		region.size.x = SIZE
+		for i in 12:
+			rider.blit_rect(outfit, region, Vector2i(i * SIZE, 0))
+			rider.blend_rect(head, region, Vector2i(i * SIZE, IDLE_HEAD_Y[i]))
+	else:
+		rider.blend_rect(head, region, Vector2i.ZERO)
 	if mount_id == "pegasus":
 		var seat := rider.get_region(Rect2i(0, 0, SIZE, SIZE))
 		rider.fill(Color.TRANSPARENT)
@@ -128,7 +139,7 @@ static func compose(look: String, gait: int, facing: int, mount_id := "") -> Ima
 
 static func frame(look: String, gait: int, facing: int, index: int, mount_id := "") -> Texture2D:
 	if mount_id.is_empty():
-		mount_id = "horse" if gait < 2 else "wyvern"
+		mount_id = "horse" if gait < 2 or gait == HORSE_IDLE else "wyvern"
 	var key := "%s/%s/%d/%d" % [look, mount_id, gait, facing]
 	if not _strips.has(key):
 		_cache_strip(key, compose(look, gait, facing, mount_id), 12)

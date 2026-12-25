@@ -131,7 +131,7 @@ var _building_pilot := {}
 var _perspective_models := false
 
 ## 纯表现时钟：不写战斗回合、地图、存档或随机种子。
-const LIGHTING_CYCLE_SECONDS := 180.0
+const LIGHTING_CYCLE_SECONDS := 360.0
 var _lighting_progress := 0.35
 var _landscape := &""
 var _night_audio := false
@@ -429,6 +429,7 @@ func _configure_battle_core() -> void:
 func _configure_render_layer() -> void:
 
 	_setup_b2_render()
+	board.zoom_limits = Vector2(1.0, 3.0)
 	renderer.building_fade_enabled = false
 	# 2b. 演出音效/结算视觉模块（_build_ui 的信号连接走 battle 侧委托，先建实例与别名）
 	_sfx = BattleSfxScript.new()
@@ -1423,6 +1424,7 @@ func _refresh_pointer_hover(mouse: Vector2) -> void:
 				engage_defender = sprite.unit
 		var is_selected: bool = sprite.unit.id == selected_id
 		sprite.show_profession_icon = is_selected
+		sprite.set_pointer_hovered(sprite == candidate and not menu_target)
 		sprite.set_hovered(is_selected or sprite == candidate, attack_target and not is_selected)
 	if engage_defender.is_empty() and not preview_pair.is_empty():
 		engage_defender = preview_pair.get(&"defender", {})
@@ -1516,7 +1518,7 @@ func _on_cancel() -> void:
 	if _cheats != null and _cheats.cancel_teleport():
 		return
 	if battle_ui != null and battle_ui.is_intel_modal_open():
-		battle_ui.set_sidebar_visible(false)
+		battle_ui.back_from_intel()
 		return
 	if turn_director.is_hosting():
 		return

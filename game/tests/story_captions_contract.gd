@@ -61,6 +61,7 @@ func _run() -> void:
 	_group_d_bindings()
 	_group_e_parse_tolerance()
 	await _test_typewriter()
+	_test_auto_advance()
 	await _group_f_overlay_flow()
 	await _background_changes()
 	await _expression_changes()
@@ -384,6 +385,33 @@ func _test_typewriter() -> void:
 	overlay.stop()
 
 
+func _test_auto_advance() -> void:
+	var overlay := OverlayScript.new()
+	root.add_child(overlay)
+	overlay.play({}, {"lines": [{"text": "第一句。"}, {"text": "第二句。"}, {"text": "请选择。"}],
+		"choices": [{"id": "yes", "label": "确定"}]})
+	var view = overlay._view
+	var button := view.find_child("DialogueAuto", true, false) as Button
+	view._process(3.0)
+	_expect(button.text == "自动·关" and not view.is_processing(), "默认手动推进")
+	button.pressed.emit()
+	view._open_history()
+	view._process(3.0)
+	_expect(overlay._index == 0, "自动模式回看历史时暂停")
+	view._close_history()
+	view._process(2.1)
+	_expect(overlay._index == 1 and button.text == "自动·开", "自动推进后保留开关状态")
+	view._process(3.0)
+	_expect(overlay._index == 1 and view._text.visible_characters == -1, "自动等待打字完成后再计时")
+	button.pressed.emit()
+	_expect(not view.is_processing(), "关闭自动取消等待")
+	button.pressed.emit()
+	view._advance.pressed.emit()
+	view._process(3.0)
+	_expect(overlay._index == 2 and view._choices.visible and not view.is_processing(), "自动模式允许手动翻页并等待选择")
+	overlay.stop()
+
+
 func _group_f_overlay_flow() -> void:
 	if _captions.is_empty():
 		_expect(false, "F0 前置：A 组解析失败，跳过 F 组")
@@ -464,13 +492,16 @@ func _group_f_overlay_flow() -> void:
 	# 使用第一章实际标注，在同一帧快速推进，验证每次换行都切断上一句。
 	var voiced := OverlayScript.new()
 	root.add_child(voiced)
-	var sample := {"lines": [lines[4], lines[9], lines[0], lines[4],
+	var fallback: Dictionary = lines[9].duplicate()
+	fallback.erase("voice_ja")
+	var sample := {"lines": [lines[4], fallback, lines[0], lines[4],
 		{"speaker": "hero", "text": "未知语音", "voice_slot": "missing"}, lines[9]]}
 	voiced.play(_captions, sample)
 	var player := voiced._voice_player
-	_expect(player != null and player.playing and player.stream.resource_path.ends_with("/char_hero/surprise.ogg"), "F12 主角惊讶自动播放")
+	_expect(player != null and player.playing and not lines[4].get("text_ja", "").is_empty()
+		and player.stream.resource_path.ends_with("/" + lines[4].voice_ja), "F12 优先播放主角日语整句并保留译文")
 	voiced._on_action("dialogue.advance", {})
-	_expect(player != null and player.playing and player.stream.resource_path.ends_with("/char_hero/question.ogg"), "F13 翻页切换到询问")
+	_expect(player != null and player.playing and player.stream.resource_path.ends_with("/char_hero/question.ogg"), "F13 无日语整句时回退到询问槽")
 	voiced._on_action("dialogue.advance", {})
 	_expect(player != null and not player.playing, "F14 无标注行停止语音")
 	voiced._on_action("dialogue.advance", {})

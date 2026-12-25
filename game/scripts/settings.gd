@@ -30,8 +30,8 @@ const ANIM_SPEED_VALID: Array[int] = [1, 2, 4]
 var enemy_ai_difficulty: String = "normal"
 ## 玩家托管 AI 难度档（同上）
 var host_ai_difficulty: String = "normal"
-## 沉浸式交战镜头：默认关闭，保留原战术推近；战斗中也可切换。
-var battle_immersive_presentation: bool = false
+## 沉浸式交战镜头：默认开启；战斗中也可切换。
+var battle_immersive_presentation: bool = true
 ## 战斗演出倍速（1/2/4，缺省 1=原速）
 var battle_anim_speed: int = 1
 ## 跳过敌方行动演出（默认关闭）
@@ -39,7 +39,7 @@ var skip_enemy_anim: bool = false
 
 
 var fullscreen := false
-var tile_edge_blend := false:
+var tile_edge_blend := true:
 	set(value):
 		if tile_edge_blend != value:
 			tile_edge_blend = value
@@ -97,11 +97,12 @@ func _load() -> void:
 		if value is int or value is float:
 			_volumes[key] = clampi(int(value), 0, 100)
 	fullscreen = bool(cfg.get_value(SECTION_DISPLAY, "fullscreen", false))
-	var blend: Variant = cfg.get_value(SECTION_DISPLAY, "tile_edge_blend", false)
-	tile_edge_blend = blend is bool and blend
+	var blend: Variant = cfg.get_value(SECTION_DISPLAY, "tile_edge_blend", true)
+	tile_edge_blend = blend if blend is bool else true
 	enemy_ai_difficulty = _clamp_difficulty(cfg.get_value(SECTION_BATTLE, KEY_ENEMY_AI_DIFFICULTY, "normal"))
 	host_ai_difficulty = _clamp_difficulty(cfg.get_value(SECTION_BATTLE, KEY_HOST_AI_DIFFICULTY, "normal"))
-	battle_immersive_presentation = bool(cfg.get_value(SECTION_BATTLE, KEY_IMMERSIVE_PRESENTATION, false))
+	var immersive: Variant = cfg.get_value(SECTION_BATTLE, KEY_IMMERSIVE_PRESENTATION, true)
+	battle_immersive_presentation = immersive if immersive is bool else true
 	battle_anim_speed = _clamp_anim_speed(cfg.get_value(SECTION_BATTLE, KEY_ANIM_SPEED, 1))
 	var skip_raw: Variant = cfg.get_value(SECTION_BATTLE, KEY_SKIP_ENEMY_ANIM, false)
 	skip_enemy_anim = skip_raw if typeof(skip_raw) == TYPE_BOOL else false
@@ -227,11 +228,11 @@ func _apply_display() -> void:
 func reset_defaults() -> void:
 	enemy_ai_difficulty = "normal"
 	host_ai_difficulty = "normal"
-	battle_immersive_presentation = false
+	battle_immersive_presentation = true
 	battle_anim_speed = 1
 	skip_enemy_anim = false
 	fullscreen = false
-	tile_edge_blend = false
+	tile_edge_blend = true
 	_volumes.clear()
 	for key: String in VOLUME_BUSES:
 		_apply_volume(key)

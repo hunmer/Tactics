@@ -299,7 +299,7 @@ func _check_game_ui_gallery() -> void:
 	var gallery := preload("res://scenes/test/gameuicomponentgallery.tscn").instantiate()
 	var tabs := gallery.get_node("%Tabs") as TabContainer
 	var toggle := gallery.get_node("%DisableSamples") as Button
-	_expect(tabs.get_tab_count() == 8, "游戏 UI 画廊预置八个分类")
+	_expect(tabs.get_tab_count() == 9, "游戏 UI 画廊预置九个分类")
 	root.add_child(gallery)
 	for page: String in ["按钮", "面板", "图标", "分隔与装饰", "星盘与法阵", "纸张装饰", "技能与物品", "资源与状态"]:
 		var samples := tabs.get_node(page + "/Samples") as HFlowContainer
@@ -307,6 +307,12 @@ func _check_game_ui_gallery() -> void:
 		for card in samples.get_children():
 			var file := (card.get_node("Body/File") as Label).tooltip_text
 			_expect(ResourceLoader.exists(file) or StatusIcons.Resolver.exists(file), "画廊素材存在 " + file)
+	var heading := tabs.get_node("分隔与装饰/Samples").get_child(0).preview as Label
+	_expect(heading != null and heading.scene_file_path == "res://ui/layouts/gradient_heading.tscn", "画廊展示共用渐变标题栏")
+	if heading != null:
+		var style := heading.get_theme_stylebox("normal") as StyleBoxTexture
+		var fade := (style.texture as GradientTexture2D).gradient
+		_expect(fade.sample(0).a > 0.9 and fade.sample(1).a == 0, "标题栏从左向右淡出")
 	var buttons := tabs.get_node("按钮").find_children("*", "Button", true, false)
 	_expect(not buttons.is_empty(), "画廊包含示例按钮")
 	var sfx := root.get_node("Sfx")
@@ -353,6 +359,18 @@ func _check_game_ui_gallery() -> void:
 		await process_frame
 		await process_frame
 		var scroll := tabs.get_current_tab_control() as ScrollContainer
+		if scroll.name == "双栏卡片":
+			var sheet := gallery.get_node("%SheetSample")
+			var profile := sheet.get_node("%Profile") as Control
+			var details := sheet.get_node("%Details") as Control
+			_expect(profile.get_global_rect().end.x < details.global_position.x, "画廊双栏分开排版")
+			_expect(sheet.get_node("%Identity").text.contains("单位资料") and sheet.get_node("%TerrainName").text.contains("森林"), "双栏卡片展示多标题和地形")
+			for tab in sheet.get_node("%Categories").get_children():
+				tab.pressed.emit()
+				var page := sheet.get_node("%Pages").get_child(tab.get_index()) as Control
+				_expect(profile.is_visible_in_tree() and page.is_visible_in_tree() and page.get_child_count() > 0, "画廊卡片切换 " + tab.text)
+			gallery._reset_variants()
+			_expect(sheet.get_node("%UnitSkillsCard").visible, "重置双栏卡片恢复技能页")
 		if scroll.name == "星盘与法阵":
 			_check_circle_centers(scroll.get_node("Samples"))
 		_expect(scroll.size.y > 0 and scroll.get_child(0).size.x <= scroll.size.x, "画廊分类宽度适配 " + scroll.name)

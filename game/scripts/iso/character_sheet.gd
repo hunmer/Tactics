@@ -3,6 +3,12 @@ class_name CharacterSheet
 extends RefCounted
 
 const Sheet = preload("res://scripts/characters/free_character_sheet.gd")
+# 屏幕向右为正。原图朝向与目标方向相反时才镜像。
+enum Facing { LEFT = -1, RIGHT = 1 }
+const FOOT_ATTACK_FACING := Facing.RIGHT
+const MOUNT_ATTACK_FACING := Facing.LEFT
+const FX_FACING := Facing.RIGHT
+
 const FRAME_FRONT := 0
 const FRAME_SIDE := 1
 const FRAME_BACK := 2
@@ -127,14 +133,14 @@ static func resolve_facing(screen_delta: Vector2) -> Dictionary:
 	var dx := screen_delta.x
 	var dy := screen_delta.y
 	if absf(dy) <= 0.0001:
-		return { &"frame": FRAME_SIDE, &"flip": dx > 0.0 }
+		return { &"frame": FRAME_SIDE, &"flip": needs_flip(dx, Facing.LEFT) }
 	if absf(dx) <= 0.0001:
 		return { &"frame": FRAME_FRONT if dy > 0.0 else FRAME_BACK, &"flip": false }
 	if (dx > 0.0) == (dy > 0.0):
 		# 同号：朝向/远离相机轴。dy>0 = 屏幕下方 = 朝向相机。
 		return { &"frame": FRAME_FRONT if dy > 0.0 else FRAME_BACK, &"flip": false }
 	# 异号：横切轴，side 按屏幕水平方向镜像。
-	return { &"frame": FRAME_SIDE, &"flip": dx > 0.0 }
+	return { &"frame": FRAME_SIDE, &"flip": needs_flip(dx, Facing.LEFT) }
 
 
 ## 姿态+屏幕位移 → 帧与镜像（调用方统一入口）。
@@ -166,11 +172,15 @@ static func pose_frame(pose: StringName) -> int:
 	return FRAME_FRONT
 
 
+static func needs_flip(screen_dx: float, source: Facing) -> bool:
+	return screen_dx * source < -0.0001
+
+
 ## 侧向姿态原图朝左，dx>0 时翻转。
 static func pose_flip(pose: StringName, screen_dx: float) -> bool:
 	match pose:
 		POSE_RUN, POSE_DOWNED, POSE_ATTACK, POSE_HURT:
-			return screen_dx > 0.0
+			return needs_flip(screen_dx, Facing.LEFT)
 	return false
 
 

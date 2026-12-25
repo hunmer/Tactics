@@ -64,22 +64,30 @@
           "speaker": "former_hierarch",
           "emotion": "fanatic",
           "sfx": "sfx_leyline_surge",
-          "text": "看啊，诸神遗落的权柄终于重归尘世！以四卷之名，我向源脉立誓——愿新世界降临，愿一切不信神者皆化作尘土！"
+          "text": "看啊，诸神遗落的权柄终于重归尘世！以四卷之名，我向源脉立誓——愿新世界降临，愿一切不信神者皆化作尘土！",
+          "text_ja": "見よ！神々の遺せし権能がついに地上に戻った！四巻の名において源脈に誓う。新たな世が訪れ、神を信じぬ者がことごとく塵と化さんことを！",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_ritual_03_former_hierarch.ogg"
         },
         {
           "speaker": "young_hierarch",
           "emotion": "awe",
-          "text": "成了……师尊真的叩开了神明之门。等光柱落下，世间便再无苦难与异端。"
+          "text": "成了……师尊真的叩开了神明之门。等光柱落下，世间便再无苦难与异端。",
+          "text_ja": "やった……お師様が本当に神の扉を開かれた。光の柱が降りれば、世から苦しみも異端も消える。",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_ritual_04_young_hierarch.ogg"
         },
         {
           "speaker": "young_priest",
           "emotion": "shock",
-          "text": "不对……师兄，你看阵眼边缘！源脉的共鸣在反噬！「灵语残卷」根本没有回应祈祷，它在排斥——！"
+          "text": "不对……师兄，你看阵眼边缘！源脉的共鸣在反噬！「灵语残卷」根本没有回应祈祷，它在排斥——！",
+          "text_ja": "違う……兄弟子、陣の核の縁を見てください！源脈の共鳴が逆流してる！「霊語の残巻」は祈りに応えてなんかいない。拒んでるんだ！",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_ritual_05_young_priest.ogg"
         },
         {
           "speaker": "young_hierarch",
           "emotion": "stern",
-          "text": "住口！凡人怎能揣度神迹的代价？低头祈祷！"
+          "text": "住口！凡人怎能揣度神迹的代价？低头祈祷！",
+          "text_ja": "黙れ！神の御業の代償が人の身に分かるものか！頭を垂れて祈れ！",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_ritual_06_young_hierarch.ogg"
         }
       ]
     },
@@ -100,12 +108,16 @@
         {
           "speaker": "elf_chieftain",
           "emotion": "angry",
-          "text": "疯子！四卷根本不是给凡人用来屠戮异己的兵器！你们强行扭曲灵语之律，会把整片大陆拖进死地！"
+          "text": "疯子！四卷根本不是给凡人用来屠戮异己的兵器！你们强行扭曲灵语之律，会把整片大陆拖进死地！",
+          "text_ja": "正気か！四巻は人が異を唱える者を殺すための武器じゃない！霊語の理をねじ曲げれば、大陸全土が死の地になるぞ！",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_fracture_02_elf_chieftain.ogg"
         },
         {
           "speaker": "former_hierarch",
           "emotion": "angry",
-          "text": "异端竟敢亵渎神迹！杀了他！绝不能让他靠近阵眼！"
+          "text": "异端竟敢亵渎神迹！杀了他！绝不能让他靠近阵眼！",
+          "text_ja": "異端の分際で神の御業を冒すか！殺せ！陣の核に近づけるな！",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_fracture_03_former_hierarch.ogg"
         },
         {
           "speaker": "narrator",
@@ -116,7 +128,9 @@
         {
           "speaker": "former_hierarch",
           "emotion": "panic",
-          "text": "不——！！还我圣卷！！"
+          "text": "不——！！还我圣卷！！",
+          "text_ja": "よせえっ！聖巻を返せ！",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_fracture_05_former_hierarch.ogg"
         },
         {
           "speaker": "narrator",
@@ -143,17 +157,23 @@
         {
           "speaker": "young_priest",
           "emotion": "sad",
-          "text": "……全死了。信徒、俘虏、圣座……全都变成了石头。神没有降临，降下的只有诅咒。那些灰雾还在往外爬……我们到底释放了什么怪物？！"
+          "text": "……全死了。信徒、俘虏、圣座……全都变成了石头。神没有降临，降下的只有诅咒。那些灰雾还在往外爬……我们到底释放了什么怪物？！",
+          "text_ja": "……みんな死んだ。信徒も、捕虜も、猊下も……みんな石になった。神は降りてこなかった。降ったのは呪いだけだ。まだ灰色の霧が広がってる……僕らはいったい何を解き放ったんだ！？",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_parting_02_young_priest.ogg"
         },
         {
           "speaker": "young_hierarch",
           "emotion": "calm",
-          "text": "你错了，师弟。这不是诅咒。愿望之所以扭曲，是因为那个精灵异端玷污了阵眼、盗走了「灵语残卷」。而这片灰潮，正是神明对世间不洁与背叛的净化。"
+          "text": "你错了，师弟。这不是诅咒。愿望之所以扭曲，是因为那个精灵异端玷污了阵眼、盗走了「灵语残卷」。而这片灰潮，正是神明对世间不洁与背叛的净化。",
+          "text_ja": "違うぞ、弟弟子よ。これは呪いではない。願いが歪んだのは、あの異端のエルフが陣の核を汚し、「霊語の残巻」を盗んだからだ。この灰潮こそ、世の穢れと裏切りを清める神の御業だ。",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_parting_03_young_hierarch.ogg"
         },
         {
           "speaker": "young_hierarch",
           "emotion": "determined",
-          "text": "先师没能走完的路，由我来走完。我会找回散落的四卷，揪出精灵血脉，补完这场未竟的净世之愿。"
+          "text": "先师没能走完的路，由我来走完。我会找回散落的四卷，揪出精灵血脉，补完这场未竟的净世之愿。",
+          "text_ja": "亡き師が歩み切れなかった道を、私が歩もう。散った四巻を集め、エルフの血を引く者を捜し出し、今度こそ世を清めるという悲願を果たす。",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_parting_04_young_hierarch.ogg"
         },
         {
           "speaker": "narrator",
@@ -163,12 +183,16 @@
         {
           "speaker": "young_hierarch",
           "emotion": "serious",
-          "text": "……你要去哪儿？"
+          "text": "……你要去哪儿？",
+          "text_ja": "……どこへ行く？",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_parting_06_young_hierarch.ogg"
         },
         {
           "speaker": "young_priest",
           "emotion": "serious",
-          "text": "去西边，去[中立国]。既然你决意替神明清算世界，那总得有人活下来，记住今夜真正发生过什么。"
+          "text": "去西边，去[中立国]。既然你决意替神明清算世界，那总得有人活下来，记住今夜真正发生过什么。",
+          "text_ja": "西へ。[中立国]へ行きます。あなたが神に代わって世を裁くと決めたのなら、誰かが生き残って、今夜本当は何があったのかを覚えていなくちゃ。",
+          "voice_ja": "audio/voice/story_ja/ch00_prologue_parting_07_young_priest.ogg"
         },
         {
           "speaker": "narrator",

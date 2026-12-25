@@ -4,6 +4,7 @@ extends "res://ui/srpg/screen_layout.gd"
 const Ui := preload("res://ui/srpg/srpg_ui.gd")
 const Palette := preload("res://scripts/ui/ui_theme.gd")
 const Sample := preload("res://ui/layouts/game_ui_sample.tscn")
+const Heading := preload("res://ui/layouts/gradient_heading.tscn")
 const PRESS_TIME := 0.055
 const PRESS_SCALE := Vector2.ONE * 0.96
 const SCALES := [1.0, 0.8, 1.2, 1.5]
@@ -64,6 +65,7 @@ const ICONS := {
 	"check": "确认", "close": "关闭", "lock": "锁定", "settings": "设置",
 }
 
+var _sheet := BattleUiUnitDetail.new()
 var _battle_presets: Array[Callable] = []
 var _buttons: Array[Button] = []
 var _press_tweens: Dictionary[BaseButton, Tween] = {}
@@ -105,6 +107,9 @@ func _ready() -> void:
 	for key: String in ICONS:
 		var file := "icon_%s.png" % key
 		_sample("图标", ICONS[key], file, Ui.icon(file, Palette.SRPG_DARK_GOLD, 48), 192, 72)
+	var heading := Heading.instantiate() as Label
+	heading.custom_minimum_size.x = 288
+	_sample("分隔与装饰", "渐变标题栏", Heading.resource_path, heading, 320, 80)
 	for id in ["01", "02", "03", "04", "05", "07", "08"]:
 		var file := "divider_%s.png" % id
 		var divider := Ui.divider(file, Palette.SRPG_DARK_GOLD, Vector2(288, 32))
@@ -144,6 +149,7 @@ func _ready() -> void:
 	_apply_paper_variants()
 
 	_build_battle_samples()
+	_build_sheet_sample()
 	%BattleStateChoice.item_selected.connect(_apply_battle_preset)
 	for choice: OptionButton in $Body/Parameters.get_children():
 		choice.item_selected.connect(_apply_variants)
@@ -191,6 +197,20 @@ func _reset_button_scale(button: BaseButton) -> void:
 		_press_tweens[button].kill()
 		_press_tweens.erase(button)
 		button.scale = Vector2.ONE
+
+
+func _build_sheet_sample() -> void:
+	var unit := {
+		name = "帝国西岸弓手", faction = &"enemy", classId = &"archer", assetId = "unit_crossbowman",
+		level = 2, hp = 11, mp = 8, exp = 48, attackRange = [2, 3],
+		stats = {hp = 18, mp = 12, str = 6, mag = 0, skl = 8, spd = 7, def = 3, res = 1, luk = 5, mov = 5},
+		weapon = WeaponData.WEAPONS[&"ironBow"], weaponBag = [{id = &"ironBow", uses = 41}],
+		skills = [&"piercing_arrow", &"venom_arrow"],
+		items = [{id = &"hpPotion", uses = 2}, {id = &"shuriken", uses = 4}],
+		buffs = [{label = "防御", value = 2, turns = 3}],
+	}
+	_sheet.bind_sheet(%SheetSample, unit, TerrainData.get_tile(&"forest"))
+	%SheetSample.get_node("%Close").hide()
 
 
 func _build_battle_samples() -> void:
@@ -288,6 +308,7 @@ func _apply_paper_variants() -> void:
 
 
 func _reset_variants() -> void:
+	%SheetSample.get_node("%Skills").pressed.emit()
 	for choice: OptionButton in $Body/Parameters.get_children():
 		choice.select(0)
 	_apply_battle_preset(0)
@@ -313,6 +334,7 @@ func _toggle_buttons(disabled: bool) -> void:
 
 
 func _on_tab_changed(index: int) -> void:
+	$Body/Parameters.visible = index != 8
 	%DisableSamples.visible = index == 0
 	%AlignChoice.visible = index == 0
 	%BackgroundChoice.visible = index in [1, 5]
@@ -335,6 +357,8 @@ func _on_tab_changed(index: int) -> void:
 		%Status.text = "点击技能进入冷却，点击物品消耗一次。切换战斗预设或重置可恢复。"
 	elif index == 7:
 		%Status.text = "切换战斗预设，对比资源余量、状态回合和任务进度。"
+	elif index == 8:
+		%Status.text = "双栏卡片 · 左侧固定资料，右侧切换技能、装备和背包。布局文件 unit_detail.tscn"
 	else:
 		%Status.text = Ui.Assets.UI_DIR
 

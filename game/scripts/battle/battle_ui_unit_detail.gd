@@ -2,9 +2,8 @@
 class_name BattleUiUnitDetail
 extends RefCounted
 
-const Widgets = preload("res://scripts/battle/battle_ui_status_widgets.gd")
+const Entry = preload("res://ui/layouts/unit_detail_entry.tscn")
 const Tokens = preload("res://ui/theme/component_theme.gd")
-const Palette = preload("res://scripts/ui/ui_theme.gd")
 
 var _ui = null
 var _panel: Control = null
@@ -13,39 +12,106 @@ const FACTION_NAME := {player = "我方", enemy = "敌方", ally = "友军", oth
 func setup(p_ui) -> void:
 	_ui = p_ui
 
-## 详情的宽高由视口锚点限定，内容只纵向滚动，关闭按钮固定在滚动区之外。
+## 左栏保留单位资料，右栏独立切换列表。
 func open_unit_detail(u: Dictionary) -> void:
 	close_unit_detail()
 	var frame := preload("res://ui/layouts/unit_detail.tscn").instantiate() as Control
 	frame.theme = Tokens.create()
 	_ui.preview_container.add_child(frame)
+	var tile: Dictionary = {}
+	if _ui.grid != null:
+		var cell: Vector2i = u.get(&"position", Vector2i.ZERO)
+		tile = _ui.grid.tile_at(cell.x, cell.y)
+	bind_sheet(frame, u, tile)
+	frame.get_node("%Close").pressed.connect(close_unit_detail)
+
+
+## 战斗与画廊共用同一份布局和数据绑定，宿主负责关闭行为。
+func bind_sheet(frame: Control, u: Dictionary, tile: Dictionary) -> void:
 	_panel = frame
+	frame.resized.connect(_fit_sheet)
+	_fit_sheet()
 	frame.get_node("%UnitDetailTitle").text = "%s · %s" % [String(FACTION_NAME.get(u.get(&"faction", &""), "单位")), String(u.get(&"name", ""))]
 	frame.get_node("%Summary").text = "%s · Lv.%d · %s" % [ProfessionData.profession_name(u.get(&"classId", &"")), int(u.get(&"level", 1)), "已行动" if bool(u.get(&"hasActed", false)) else "未行动"]
-	var column := frame.get_node("%UnitDetailContent") as VBoxContainer
+	var portrait: String = SrpgBattleAdapter.portrait_for(u, true).portrait
+	var picture := frame.get_node("%Portrait") as TextureRect
+	picture.texture = SrpgAssets.portrait(portrait, true)
+	picture.flip_h = SrpgAssets.should_flip(portrait, "left")
 	var stats: Dictionary = u.get(&"stats", {})
-	var resources := (frame.get_node("%UnitResourcesCard") as PixelPanel).get_content_slot()
 	_set_bar("Hp", int(u.get(&"hp", 0)), maxi(1, EquipmentData.capacity_hp(u)))
 	_set_bar("Mp", int(u.get(&"mp", 0)), maxi(0, EquipmentData.capacity_mp(u)))
 	_set_bar("Exp", int(u.get(&"exp", 0)), WeaponData.exp_to_next(int(u.get(&"level", 1))))
 	var grid := frame.get_node("%UnitDetailStats") as GridContainer
 	for label: Label in grid.get_children():
 		label.text = label.text.replace("—", str(int(stats.get(label.name, 0))))
-	frame.get_node("%AttackRange").text = "攻击射程 %s" % str(ProfessionData.unit_attack_range(u))
-	var weapon = WeaponData.unit_weapon(u)
-	if weapon is Dictionary and not weapon.is_empty():
-		resources.add_child(Widgets.label("武器 · %s" % String(weapon.get(&"name", weapon.get(&"id", ""))), true, Palette.ACCENT))
-	var weapons := (frame.get_node("%UnitWeaponsCard") as PixelPanel).get_content_slot()
-	weapons.add_child(Widgets.label(WeaponData.mastery_text(u), true, Palette.ACCENT))
+	frame.get_node("%AttackRange").text = "攻击射程 %s" % _range_text(ProfessionData.unit_attack_range(u))
+	var weapon := WeaponData.unit_weapon(u)
+	if not weapon.is_empty():
+		frame.get_node("%WeaponMight").text = "威力       %d" % weapon.get("might", 0)
+		frame.get_node("%WeaponHit").text = "命中       %d" % weapon.get("hit", 0)
+		frame.get_node("%WeaponCrit").text = "必杀       %d" % weapon.get("crit", 0)
+		frame.get_node("%Weapon").text = "武器 · %s" % weapon.get(&"name", weapon.get(&"id", ""))
+	_build_skills(u)
+	_build_equipment(u)
+	_build_bag(u)
+	_build_status(u, tile)
+	for button: SrpgButton in frame.get_node("%Categories").get_children():
+		button.pressed.connect(_select_page.bind(button.get_index()))
+	_select_page(0)
+
+
+func _range_text(value: Variant) -> String:
+	if value is Array:
+		if value.is_empty():
+			return "—"
+		if value.size() == 2 and value[0] != value[1]:
+			return "%s–%s 格" % [value[0], value[1]]
+		value = value[0] if value.size() <= 2 else "、".join(value)
+	return "%s 格" % value
+
+
+func _fit_sheet() -> void:
+	var card := _panel.get_node("%UnitDetailCard") as Control
+	var available := _panel.size - 2.0 * card.position
+	var ratio := minf(available.x / 1160.0, available.y / 760.0)
+	if ratio > 0.0:
+		card.scale = Vector2.ONE * ratio
+		card.size = available / ratio
+
+
+func _select_page(index: int) -> void:
+	var tabs := _panel.get_node("%Categories")
+	for button: SrpgButton in tabs.get_children():
+		button.skin = Tokens.SRPG_TAB_ACTIVE if button.get_index() == index else Tokens.SRPG_TAB
+	var pages := _panel.get_node("%Pages")
+	for page: Control in pages.get_children():
+		page.visible = page.get_index() == index
+	_panel.get_node("%Section").text = "◆   " + tabs.get_child(index).text
+	_panel.get_node("%UnitDetailScroll").scroll_vertical = 0
+
+
+func _add_entry(parent: Node, title: String, meta := "", description := "", icon: Texture2D = null) -> Control:
+	var row := Entry.instantiate() as Control
+	row.get_node("%Name").text = title
+	row.get_node("%Icon").texture = icon
+	row.get_node("%Icon").visible = icon != null
+	row.get_node("%Meta").text = meta
+	row.get_node("%Meta").visible = not meta.is_empty()
+	row.get_node("%Description").text = description
+	row.get_node("%Description").visible = not description.is_empty()
+	parent.add_child(row)
+	return row
+
+
+func _build_equipment(u: Dictionary) -> void:
+	var gear := _panel.get_node("%UnitWeaponsCard")
+	var mastery := _add_entry(gear, "武器熟练度", WeaponData.mastery_text(u), "", SrpgAssets.ui_texture("icon_swords.png"))
+	mastery.get_node("%Icon").self_modulate = Color("795239")
 	for entry in u.get(&"weaponBag", []):
-		weapons.add_child(Widgets.label("%s · 耐久 %s" % [WeaponData.display_name(entry), WeaponData.durability_text(entry)], true, Palette.TEXT_DIM))
+		_add_entry(gear, WeaponData.display_name(entry), "耐久 " + WeaponData.durability_text(entry))
 	for item_id in u.get(&"equipped", []):
 		var definition: Dictionary = ItemData.get_item(StringName(item_id))
-		resources.add_child(Widgets.label("已装备 · %s · %s" % [ItemData.item_name(StringName(item_id)), String(definition.get(&"desc", ""))], true, Palette.ACCENT))
-	_build_skills(u)
-	_build_bag(u)
-	_build_status(column, u)
-	frame.get_node("%Close").pressed.connect(close_unit_detail)
+		_add_entry(gear, ItemData.item_name(item_id), "已装备", definition.get(&"desc", ""), ItemData.item_icon(item_id))
 
 
 func _set_bar(key: String, current: int, maximum: int) -> void:
@@ -57,53 +123,52 @@ func _set_bar(key: String, current: int, maximum: int) -> void:
 
 func _build_skills(u: Dictionary) -> void:
 	var skills: Array = u.get(&"skills", [])
-	var card := _panel.get_node("%UnitSkillsCard") as PixelPanel
-	card.title = "技能 · %d" % skills.size()
-	var slot := card.get_content_slot()
+	var slot := _panel.get_node("%UnitSkillsCard")
+	_panel.get_node("%Skills").text = "技能 · %d" % skills.size()
 	if skills.is_empty():
-		slot.add_child(Widgets.label("未习得技能", true, Palette.TEXT_DIM))
+		_add_entry(slot, "未习得技能")
 		return
 	var cooldowns: Dictionary = u.get(&"skillCooldowns", {})
 	for sid in skills:
 		var definition: Dictionary = SkillData.get_skill(StringName(sid))
-		var skill := Widgets.card(slot, SkillData.skill_name(StringName(sid)), "Skill_" + String(sid), SkillData.skill_icon(StringName(sid)))
 		var remaining := int(cooldowns.get(sid, 0))
 		var cost := int(definition.get(&"mpCost", 0))
 		var availability := "冷却 %d 回合" % remaining if remaining > 0 else "MP 不足" if int(u.get(&"mp", 0)) < cost else "就绪"
-		skill.add_child(Widgets.label("MP %d · 射程 %s · %s" % [cost, str(definition.get(&"range", [])), availability], true, Palette.TEXT_DIM))
-		skill.add_child(Widgets.label(String(definition.get(&"desc", "")), true))
+		var meta := "MP %d · 射程 %s · %s" % [cost, _range_text(definition.get(&"range", [])), availability]
+		var skill := _add_entry(slot, SkillData.skill_name(sid), meta, definition.get(&"desc", ""), SkillData.skill_icon(sid))
+		skill.name = "Skill_" + String(sid)
 
-## 背包只展示运行时条目，不补画廊演示空槽，也不提供绕过行动流程的使用按钮。
+
 func _build_bag(u: Dictionary) -> void:
 	var items: Array = u.get(&"items", [])
-	var card := _panel.get_node("%BattleBagCard") as PixelPanel
-	card.title = "背包 · %d 件" % items.size()
-	var bag := card.get_content_slot()
+	var bag := _panel.get_node("%BattleBagCard")
+	_panel.get_node("%Items").text = "背包 · %d" % items.size()
 	if items.is_empty():
-		bag.add_child(Widgets.label("背包为空", true, Palette.TEXT_DIM))
-		return
+		_add_entry(bag, "背包为空")
 	for index in items.size():
 		var entry: Dictionary = items[index]
 		var item_id := StringName(entry.get(&"id", &""))
 		var definition: Dictionary = ItemData.get_item(item_id)
-		var item := Widgets.card(bag, ItemData.item_name(item_id), "BattleBagSlot%d" % index)
-		item.add_child(Widgets.label("剩余 %d/%d" % [int(entry.get(&"uses", 0)), int(definition.get(&"uses", 0))], true, Palette.TEXT_DIM))
-		item.add_child(Widgets.label(String(definition.get(&"desc", "")), true))
+		var meta := "剩余 %d/%d" % [int(entry.get(&"uses", 0)), int(definition.get(&"uses", 0))]
 		if definition.has(&"range"):
-			item.add_child(Widgets.label("射程 %s" % str(definition[&"range"]), true, Palette.TEXT_DIM))
+			meta += " · 射程 " + _range_text(definition[&"range"])
+		var item := _add_entry(bag, ItemData.item_name(item_id), meta, definition.get(&"desc", ""), ItemData.item_icon(item_id))
+		item.name = "BattleBagSlot%d" % index
 
-func _build_status(parent: Node, u: Dictionary) -> void:
-	var buffs: Array = u.get(&"buffs", [])
-	if not buffs.is_empty():
-		var slot := Widgets.card(parent, "临时状态", "UnitBuffsCard")
-		for buff: Dictionary in buffs:
-			slot.add_child(Widgets.label("%s %+d · 剩余 %d 回合" % [String(buff.get(&"label", buff.get(&"stat", ""))), int(buff.get(&"value", 0)), int(buff.get(&"turns", 0))], true))
-	if _ui.grid != null:
-		var cell: Vector2i = u.get(&"position", Vector2i.ZERO)
-		var tile: Dictionary = _ui.grid.tile_at(cell.x, cell.y)
-		if not tile.is_empty():
-			var terrain := Widgets.card(parent, "地形", "UnitTerrainCard")
-			terrain.add_child(Widgets.label("%s · 防御 +%d · 回避 +%d" % [String(tile.get("type", "")), int(tile.get("def_bonus", 0)), int(tile.get("avoid_bonus", 0))], true))
+
+func _build_status(u: Dictionary, tile: Dictionary) -> void:
+	var lines := PackedStringArray()
+	if not tile.is_empty():
+		var kind := String(tile.get("type", ""))
+		_panel.get_node("%TerrainName").text = "地形       %s" % SrpgCampaignAdapter.TERRAIN_LABELS.get(kind, kind)
+		_panel.get_node("%TerrainDefense").text = "防御       %+d" % tile.get("def_bonus", 0)
+		_panel.get_node("%TerrainAvoid").text = "回避       %+d" % tile.get("avoid_bonus", 0)
+	for buff: Dictionary in u.get(&"buffs", []):
+		lines.append("%s %+d · 剩余 %d 回合" % [buff.get(&"label", buff.get(&"stat", "")), buff.get(&"value", 0), buff.get(&"turns", 0)])
+	if u.get(&"buffs", []).is_empty():
+		lines.append("暂无临时状态")
+	_panel.get_node("%Status").text = "\n".join(lines)
+
 
 func close_unit_detail() -> void:
 	if is_instance_valid(_panel):

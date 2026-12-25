@@ -69,23 +69,31 @@
         {
           "speaker": "pegasus",
           "emotion": "hesitant",
-          "text": "……喂。你别紧张，我不是来找茬的。刚才我都看见了……你额头那里，是不是很痛？"
+          "text": "……喂。你别紧张，我不是来找茬的。刚才我都看见了……你额头那里，是不是很痛？",
+          "text_ja": "……ねえ。身構えないで、喧嘩しに来たんじゃないよ。さっき見ちゃったんだけど……おでこ、すごく痛むの？",
+          "voice_ja": "audio/voice/story_ja/ch08_campfire_healing_02_pegasus.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "cold",
-          "text": "与你无关。伤员的高烧已经退了，天亮前别让他着凉。"
+          "text": "与你无关。伤员的高烧已经退了，天亮前别让他着凉。",
+          "text_ja": "あなたには関係ないわ。負傷者の高熱は下がったから、夜明けまで体を冷やさないであげて。",
+          "voice_ja": "audio/voice/story_ja/ch08_campfire_healing_03_elf.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "flustered",
-          "text": "怎么无关！你明明自己痛得手都在抖，却还在替一个素不相识的人类士兵疗伤……"
+          "text": "怎么无关！你明明自己痛得手都在抖，却还在替一个素不相识的人类士兵疗伤……",
+          "text_ja": "関係あるよ！自分だって痛くて手が震えてるのに、見ず知らずの人間の兵士を治療して……",
+          "voice_ja": "audio/voice/story_ja/ch08_campfire_healing_04_pegasus.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "sincere",
           "text": "……对不起。刚救你出来那会儿，我一直用看异类的眼神看你。小时候听东境那些白袍神父说精灵冷血傲慢，是招来灾祸的异端……以前是我混蛋，信了教廷的鬼话。",
-          "voice_slot": "sorry"
+          "voice_slot": "sorry",
+          "text_ja": "……ごめんね。助け出したばかりの頃、ずっとあなたを異質なものを見る目で見てた。子供の頃、東の白衣の神父様たちに、エルフは冷酷で傲慢で災いを招いた異端だって聞かされて……教廷の嘘を信じて、私、ひどい奴だった。",
+          "voice_ja": "audio/voice/story_ja/ch08_campfire_healing_05_pegasus.ogg"
         },
         {
           "speaker": "narrator",
@@ -95,22 +103,30 @@
         {
           "speaker": "pegasus",
           "emotion": "determined",
-          "text": "从今往后，只要在战场上，谁敢把刀剑指向你——不管是帝国的重骑，还是神权国的审判官，都得先过我手里这杆长枪！"
+          "text": "从今往后，只要在战场上，谁敢把刀剑指向你——不管是帝国的重骑，还是神权国的审判官，都得先过我手里这杆长枪！",
+          "text_ja": "これからは戦場であなたに刃を向ける奴がいたら、帝国の重騎兵だろうと神権国の審判官だろうと、まず私のこの槍を越えてもらうから！",
+          "voice_ja": "audio/voice/story_ja/ch08_campfire_healing_07_pegasus.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "surprised",
-          "text": "……蠢货。枪法还没练稳，就敢替别人立誓。"
+          "text": "……蠢货。枪法还没练稳，就敢替别人立誓。",
+          "text_ja": "……馬鹿ね。槍先もまだぶれるくせに、人のために誓いを立てるなんて。",
+          "voice_ja": "audio/voice/story_ja/ch08_campfire_healing_08_elf.ogg"
         },
         {
           "speaker": "pegasus",
           "emotion": "flustered",
-          "text": "喂！我枪法哪里不稳了？！"
+          "text": "喂！我枪法哪里不稳了？！",
+          "text_ja": "ちょっと！私の槍のどこがぶれるって！？",
+          "voice_ja": "audio/voice/story_ja/ch08_campfire_healing_09_pegasus.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "下次突击别飞那么低，弓手最喜欢打你这种直愣愣冲上去的靶子。……汤很热，谢谢。"
+          "text": "下次突击别飞那么低，弓手最喜欢打你这种直愣愣冲上去的靶子。……汤很热，谢谢。",
+          "text_ja": "次は低く飛びすぎないで。一直線に突っ込むあなたみたいな的は弓兵の大好物よ。……スープ、熱々ね。ありがとう。",
+          "voice_ja": "audio/voice/story_ja/ch08_campfire_healing_10_elf.ogg"
         }
       ]
     },
@@ -130,47 +146,65 @@
         {
           "speaker": "hero",
           "emotion": "gentle",
-          "text": "还没睡？伤兵那边已经安顿好了，你也该歇会儿。"
+          "text": "还没睡？伤兵那边已经安顿好了，你也该歇会儿。",
+          "text_ja": "まだ起きてたのか？負傷兵も落ち着いたし、君も休んだほうがいい。",
+          "voice_ja": "audio/voice/story_ja/ch08_moonlight_talk_02_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "calm",
-          "text": "睡不着。今晚的风是从东南边吹过来的，灰潮的味道……比上个月又浓了。你父亲当年，就是死在那边的防线上吧。"
+          "text": "睡不着。今晚的风是从东南边吹过来的，灰潮的味道……比上个月又浓了。你父亲当年，就是死在那边的防线上吧。",
+          "text_ja": "眠れないの。今夜の風は南東から。灰潮の臭いが……先月より濃い。あなたのお父さんが亡くなったのも、あの辺りの防衛線よね。",
+          "voice_ja": "audio/voice/story_ja/ch08_moonlight_talk_03_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "嗯。我哥觉得父亲死得不值，所以去投靠了神权国。可我忘不了父亲临行前说的话——如果连眼前的人都不护着，就算活到新世界，也不过是行尸走肉。"
+          "text": "嗯。我哥觉得父亲死得不值，所以去投靠了神权国。可我忘不了父亲临行前说的话——如果连眼前的人都不护着，就算活到新世界，也不过是行尸走肉。",
+          "text_ja": "ああ。兄さんは父さんが無駄死にしたと思って神権国に行った。でも俺は出発前の父さんの言葉が忘れられない。目の前の人さえ守れないなら、新しい世まで生きても生ける屍だって。",
+          "voice_ja": "audio/voice/story_ja/ch08_moonlight_talk_04_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "你总是这样，想护住所有人。可这世上有些锁，不是光靠善良就能拧开的。"
+          "text": "你总是这样，想护住所有人。可这世上有些锁，不是光靠善良就能拧开的。",
+          "text_ja": "いつもそうね。みんなを守ろうとする。でも世の中には優しさだけじゃ開かない錠もあるの。",
+          "voice_ja": "audio/voice/story_ja/ch08_moonlight_talk_05_elf.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "melancholy",
-          "text": "[主角]，有些门从一开始就只有一把钥匙。等将来走到那扇门前的时候……你只要负责往前走就行了，别回头看门轴是怎么碎的。"
+          "text": "[主角]，有些门从一开始就只有一把钥匙。等将来走到那扇门前的时候……你只要负责往前走就行了，别回头看门轴是怎么碎的。",
+          "text_ja": "ねえ、最初から鍵が一つしかない扉もあるの。いつかその前に立ったら……あなたは前に進めばいい。蝶番がどう砕けたかなんて振り返らないで。",
+          "voice_ja": "audio/voice/story_ja/ch08_moonlight_talk_06_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "serious",
-          "text": "别说这种话。不管前面是什么门，我们一起想办法。我答应过救你出来，就绝不会让任何人把你当成钥匙去消耗。"
+          "text": "别说这种话。不管前面是什么门，我们一起想办法。我答应过救你出来，就绝不会让任何人把你当成钥匙去消耗。",
+          "text_ja": "そんな言い方はよせよ。どんな扉でも一緒に考えよう。助け出すと約束したんだ。君を鍵にして使い捨てになんかさせない。",
+          "voice_ja": "audio/voice/story_ja/ch08_moonlight_talk_07_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "gentle",
-          "text": "……真是个笨蛋。不过，如果有一天我的光熄灭了——记住，那一定不是因为谁逼了我，而是我自己选的路。所以……别替我难过太久，好吗？"
+          "text": "……真是个笨蛋。不过，如果有一天我的光熄灭了——记住，那一定不是因为谁逼了我，而是我自己选的路。所以……别替我难过太久，好吗？",
+          "text_ja": "……本当に馬鹿ね。でもいつか私の光が消えたら覚えていて。誰かに強いられたんじゃない。私が選んだ道よ。だから……あまり長く悲しまないでね？",
+          "voice_ja": "audio/voice/story_ja/ch08_moonlight_talk_08_elf.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "surprised",
-          "text": "什么叫你的光熄灭了？你到底——"
+          "text": "什么叫你的光熄灭了？你到底——",
+          "text_ja": "光が消えるって何だよ？君は一体……",
+          "voice_ja": "audio/voice/story_ja/ch08_moonlight_talk_09_hero.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "calm",
-          "text": "没什么。夜凉了，去歇着吧。明天开始，恐怕就没有这样安静的夜晚了。"
+          "text": "没什么。夜凉了，去歇着吧。明天开始，恐怕就没有这样安静的夜晚了。",
+          "text_ja": "何でもない。冷えてきたわ、休んで。明日からはもうこんな静かな夜は来ないかもしれない。",
+          "voice_ja": "audio/voice/story_ja/ch08_moonlight_talk_10_elf.ogg"
         }
       ]
     },
@@ -190,12 +224,16 @@
         {
           "speaker": "best_friend",
           "emotion": "smirk",
-          "text": "眉头皱得都能夹死苍蝇了，大统帅。怎么，刚和精灵小姐聊完人生，又开始替全大陆发愁了？"
+          "text": "眉头皱得都能夹死苍蝇了，大统帅。怎么，刚和精灵小姐聊完人生，又开始替全大陆发愁了？",
+          "text_ja": "眉間のしわでハエが潰せるぜ、大将。エルフのお嬢さんと人生を語った次は、大陸全部の心配か？",
+          "voice_ja": "audio/voice/story_ja/ch08_hilltop_promise_02_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "tired",
-          "text": "……昨天处置降将的时候，我第一次觉得，不管怎么选，手都会沾上洗不掉的脏东西。再这样走下去，我怕自己迟早会变成和帝国君主、和圣座一样的人。"
+          "text": "……昨天处置降将的时候，我第一次觉得，不管怎么选，手都会沾上洗不掉的脏东西。再这样走下去，我怕自己迟早会变成和帝国君主、和圣座一样的人。",
+          "text_ja": "……昨日、降将の処遇を決めるとき、初めて思ったよ。どう選んでも手に洗い落とせない汚れがつく。このまま進んだら、いつか俺も皇帝や猊下と同じになるんじゃないかって怖いんだ。",
+          "voice_ja": "audio/voice/story_ja/ch08_hilltop_promise_03_hero.ogg"
         },
         {
           "speaker": "narrator",
@@ -205,28 +243,38 @@
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "你会怕，就说明你现在还是个人。听好了，小子——那些三国博弈、残卷真相、几万人的死活，我听着就头疼，也没你那副操心命。"
+          "text": "你会怕，就说明你现在还是个人。听好了，小子——那些三国博弈、残卷真相、几万人的死活，我听着就头疼，也没你那副操心命。",
+          "text_ja": "怖いならまだ人間だ。いいか、三国の駆け引きだの残巻の真相だの何万人の命だの、俺は聞くだけで頭が痛い。お前ほど心配性でもないしな。",
+          "voice_ja": "audio/voice/story_ja/ch08_hilltop_promise_05_best_friend.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "determined",
           "sfx": "sfx_scabbard_tap",
-          "text": "所以咱们分个工。你负责扛下那些狗屁大局，我负责在你变成怪物之前把你打醒。"
+          "text": "所以咱们分个工。你负责扛下那些狗屁大局，我负责在你变成怪物之前把你打醒。",
+          "text_ja": "だから分担しようぜ。お前がそのクソ面倒な大局を背負う。俺はお前が化け物になる前にぶん殴って目を覚まさせる。",
+          "voice_ja": "audio/voice/story_ja/ch08_hilltop_promise_06_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "relieved",
-          "text": "……打醒？你确定你打得过我？"
+          "text": "……打醒？你确定你打得过我？",
+          "text_ja": "……殴る？俺に勝てるつもりか？",
+          "voice_ja": "audio/voice/story_ja/ch08_hilltop_promise_07_hero.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "confident",
-          "text": "少臭美了，从小切磋你哪次不是被我挑飞木剑？记住我的话，哪天你真敢把同伴当棋子扔出去，老子第一个把你揍回原形！"
+          "text": "少臭美了，从小切磋你哪次不是被我挑飞木剑？记住我的话，哪天你真敢把同伴当棋子扔出去，老子第一个把你揍回原形！",
+          "text_ja": "うぬぼれんな。ガキの頃から稽古のたびに木剣を弾き飛ばされてたのは誰だ？覚えとけ。仲間を駒みたいに捨てたら、真っ先に俺が殴って元のお前に戻してやる！",
+          "voice_ja": "audio/voice/story_ja/ch08_hilltop_promise_08_best_friend.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "一言为定。如果真有那一天，别手下留情。"
+          "text": "一言为定。如果真有那一天，别手下留情。",
+          "text_ja": "約束だぞ。本当にそんな日が来たら、手加減するなよ。",
+          "voice_ja": "audio/voice/story_ja/ch08_hilltop_promise_09_hero.ogg"
         }
       ]
     },
@@ -252,28 +300,38 @@
         {
           "speaker": "priest",
           "emotion": "shock",
-          "text": "（内心）……这枚银白母晶的脉纹……绝不会错。是二十年前，在纯白祭坛上斩断仪式的那个男人……他女儿的血脉！"
+          "text": "（内心）……这枚银白母晶的脉纹……绝不会错。是二十年前，在纯白祭坛上斩断仪式的那个男人……他女儿的血脉！",
+          "text_ja": "……この銀白の母晶の脈紋……間違いない。二十年前、純白の祭壇で儀式を断ち切ったあの男……その娘の血筋じゃ！",
+          "voice_ja": "audio/voice/story_ja/ch08_priest_recognition_03_priest.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "alert",
-          "text": "……司祭先生？"
+          "text": "……司祭先生？",
+          "text_ja": "……司祭様？",
+          "voice_ja": "audio/voice/story_ja/ch08_priest_recognition_04_elf.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "calm",
-          "text": "深夜露重，孩子。你的魔力透支太甚，这瓶安神药水拿去敷在眉心，能压住水晶反噬的灼痛。"
+          "text": "深夜露重，孩子。你的魔力透支太甚，这瓶安神药水拿去敷在眉心，能压住水晶反噬的灼痛。",
+          "text_ja": "夜露が深いぞ、お嬢さん。魔力を使いすぎじゃ。この鎮静薬を眉間に塗りなさい。水晶の反動で焼けつくような痛みも和らぐ。",
+          "voice_ja": "audio/voice/story_ja/ch08_priest_recognition_05_priest.ogg"
         },
         {
           "speaker": "elf",
           "emotion": "suspicious",
-          "text": "……你怎么知道水晶会反噬？"
+          "text": "……你怎么知道水晶会反噬？",
+          "text_ja": "……どうして水晶に反動があると知ってるの？",
+          "voice_ja": "audio/voice/story_ja/ch08_priest_recognition_06_elf.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "sad",
           "text": "活得久了，在旧卷里见过些往事罢了。二十年了……原来，那把火终究还是烧回我们眼前了。",
-          "voice_slot": "understand"
+          "voice_slot": "understand",
+          "text_ja": "長く生きて、古い巻物で昔の話を少し読んだだけじゃ。二十年か……あの火はとうとうわしらの目の前まで燃え戻ってきたか。",
+          "voice_ja": "audio/voice/story_ja/ch08_priest_recognition_07_priest.ogg"
         }
       ]
     }

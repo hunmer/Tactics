@@ -11,7 +11,7 @@
 ## ④头顶节点（headless Node3D）：槽位数量/顺序/签名、素材缺失槽位隐藏、
 ##   数字文本与右下角右对齐补偿、头顶锚点、hover 指针避让不重叠、
 ##   重复 update_state 不重建节点、tick 到期/cleanse 后槽位回收、
-##   fade_alpha 淡出联动、显示尺寸按纹理宽度归一（native 64px 恒显 20px）、
+##   fade_alpha 淡出联动、显示尺寸按纹理宽度归一（native 64px 恒显 15px）、
 ##   屏幕空间排布在等距 4 正交相机角下 offset/position 不变、
 ##   battle_result_stage 递归捕获 restore 复原、死亡清理不残留
 ## ⑤素材纹理性：6 文件齐全时 64×64 正方形（当前规格）、缓存同实例；
@@ -196,8 +196,8 @@ func _run_head_badges() -> void:
 	root.add_child(enemy)
 	enemy.setup(reinforcement, board)
 	enemy.update_state()
-	var mark := enemy._hp_bar.get_node_or_null("ReinforcementMark") as Label3D
-	_expect(mark != null and mark.text == "援" and mark.is_visible_in_tree(), "援军血条附带标识")
+	var mark := enemy._hp_bar.get_node_or_null("ReinforcementMark") as Sprite3D
+	_expect(mark != null and mark.texture != null and mark.is_visible_in_tree(), "援军血条显示图标")
 	enemy.set_persistent_bar_visible(false)
 	_expect(not mark.is_visible_in_tree(), "援军标识随血条隐藏")
 	enemy.queue_free()
@@ -205,6 +205,7 @@ func _run_head_badges() -> void:
 	var sprite := UnitSprite3D.new()
 	root.add_child(sprite)
 	sprite.setup(u, board)
+	_expect(not sprite._hp_bar.has_node("ReinforcementMark"), "普通单位不显示援军图标")
 	var badges: UnitStatusBadges = sprite._status_badges
 	_expect(badges != null, "UnitSprite3D 应创建状态行子模块")
 	if badges == null:
@@ -300,19 +301,19 @@ func _run_head_badges() -> void:
 		"多位数数字节点 position 不得漂移（右缘补偿只动 offset）")
 	_expect(is_equal_approx((badges._labels[1].offset as Vector2).x, center_px + UnitStatusBadges.STATUS_DIGIT_ANCHOR_PX.x - UnitStatusBadges.STATUS_DIGIT_W_PX * 0.5),
 		"两位数 offset.x 应右缘补偿 -半个字宽，实际 %s" % str((badges._labels[1].offset as Vector2).x))
-	# 素材装载与显示归一：native 64px 素材也恒定显示 20px（换算按纹理实际宽度）。
+	# 素材装载与显示归一：native 64px 素材也恒定显示 15px（换算按纹理实际宽度）。
 	var tex := StatusIcons.get_texture(&"power_up")
 	if Resolver.exists(StatusIcons.icon_path(&"power_up")):
 		_expect(tex != null and badges._sprites[0].texture == tex, "素材存在时槽位应装载真实纹理")
 		var tex_w := float(tex.get_width())
 		_expect(is_equal_approx(badges._sprites[0].pixel_size, UnitStatusBadges.STATUS_ICON_SIZE_PX / (tex_w * 32.0)),
-			"pixel_size 应按纹理宽度归一（20px 显示），实际 %s" % str(badges._sprites[0].pixel_size))
-		_expect(is_equal_approx(badges._sprites[0].pixel_size * tex_w, 20.0 / 32.0),
-			"图标 quad 世界宽应恒为 20/32≈0.625，实际 %s" % str(badges._sprites[0].pixel_size * tex_w))
-		# 行内水平排布在屏幕空间：Sprite3D.offset 单位为纹理像素，换算 = 期望屏幕px × tex_w/20。
+			"pixel_size 应按纹理宽度归一（15px 显示），实际 %s" % str(badges._sprites[0].pixel_size))
+		_expect(is_equal_approx(badges._sprites[0].pixel_size * tex_w, 15.0 / 32.0),
+			"图标 quad 世界宽应恒为 15/32，实际 %s" % str(badges._sprites[0].pixel_size * tex_w))
+		# 行内水平排布在屏幕空间：Sprite3D.offset 单位为纹理像素，换算 = 期望屏幕px × tex_w/15。
 		var want_x := (0.0 - 1.5) * (UnitStatusBadges.STATUS_ICON_SIZE_PX + UnitStatusBadges.STATUS_ICON_GAP_PX) * tex_w / UnitStatusBadges.STATUS_ICON_SIZE_PX
 		_expect(is_equal_approx((badges._sprites[0].offset as Vector2).x, want_x) and is_equal_approx((badges._sprites[0].offset as Vector2).y, 0.0),
-			"槽 0 屏幕偏移应为 center×tex_w/20=%s，实际 %s" % [str(want_x), str(badges._sprites[0].offset)])
+			"槽 0 屏幕偏移应为 center×tex_w/15=%s，实际 %s" % [str(want_x), str(badges._sprites[0].offset)])
 		_expect(badges._sprites[0].alpha_cut == SpriteBase3D.ALPHA_CUT_DISABLED,
 			"图标必须 ALPHA_CUT_DISABLED（DISCARD 裁半透明像素会破坏 modulate 淡出）")
 		for s in badges._sprites:
@@ -328,10 +329,10 @@ func _run_head_badges() -> void:
 	u[&"buffs"][0][&"turns"] = 5  # 签名变化触发刷新（不重建节点）
 	sprite.update_state()
 	_expect(badges._sprites[0].texture == StatusIcons._cache[&"power_up"], "注入纹理后槽 0 应换装临时纹理")
-	_expect(is_equal_approx(badges._sprites[0].pixel_size, 20.0 / (24.0 * 32.0)),
-		"24px 纹理 pixel_size 应为 20/(24×32)，实际 %s" % str(badges._sprites[0].pixel_size))
-	_expect(is_equal_approx((badges._sprites[0].offset as Vector2).x, -34.5 * 24.0 / 20.0),
-		"24px 纹理 offset.x 应按 tex_w/20 换算，实际 %s" % str(badges._sprites[0].offset.x))
+	_expect(is_equal_approx(badges._sprites[0].pixel_size, 15.0 / (24.0 * 32.0)),
+		"24px 纹理 pixel_size 应为 15/(24×32)，实际 %s" % str(badges._sprites[0].pixel_size))
+	_expect(is_equal_approx((badges._sprites[0].offset as Vector2).x, -25.5 * 24.0 / 15.0),
+		"24px 纹理 offset.x 应按 tex_w/15 换算，实际 %s" % str(badges._sprites[0].offset.x))
 	StatusIcons.clear_cache()
 	u[&"buffs"][0][&"turns"] = 3  # 还原并重载真实素材
 	sprite.update_state()
@@ -466,7 +467,7 @@ func _run_textures() -> void:
 		_expect(tex.resource_path == path, "%s 应加载自真实路径而非伪装" % path)
 		var size := tex.get_size()
 		_expect(size.x == size.y, "%s 应为正方形，实际 %s" % [path, str(size)])
-		_expect(size.x == 64.0, "%s 应为 64×64（当前素材规格；显示由 STATUS_ICON_SIZE_PX 归一 20px，规格变更须随断言更新），实际 %s" % [path, str(size)])
+		_expect(size.x == 64.0, "%s 应为 64×64（当前素材规格；显示由 STATUS_ICON_SIZE_PX 归一 15px，规格变更须随断言更新），实际 %s" % [path, str(size)])
 	var a: Texture2D = StatusIcons.get_texture(&"buff")
 	var b: Texture2D = StatusIcons.get_texture(&"buff")
 	_expect(a != null and a == b, "get_texture 同一 ID 应返回同一缓存实例")

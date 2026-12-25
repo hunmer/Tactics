@@ -108,27 +108,37 @@
         {
           "speaker": "pegasus",
           "emotion": "determined",
-          "text": "别露出那种表情。她的那一份，还有我欠你的一句对不起……今天一起在大殿里讨回来。"
+          "text": "别露出那种表情。她的那一份，还有我欠你的一句对不起……今天一起在大殿里讨回来。",
+          "text_ja": "そんな顔しないで。あの子の分も、あなたにちゃんと謝れてない分も……今日、あの大広間でまとめて取り返そう。",
+          "voice_ja": "audio/voice/story_ja/ch15a_pre_battle_02_pegasus.ogg"
         },
         {
           "speaker": "merc",
           "emotion": "smirk",
-          "text": "事先说好啊，老大。圣城这趟买卖太血腥，雇主又穷得叮当响——这一单，我免费。"
+          "text": "事先说好啊，老大。圣城这趟买卖太血腥，雇主又穷得叮当响——这一单，我免费。",
+          "text_ja": "先に言っとくぞ、大将。聖都の仕事は血なまぐさすぎるし、雇い主はすっからかんだ。今回だけは、ただでいい。",
+          "voice_ja": "audio/voice/story_ja/ch15a_pre_battle_03_merc.ogg"
         },
         {
           "speaker": "berserker",
           "emotion": "angry",
-          "text": "灰潮已经漫到圣城脚下了。砸碎里面那群白袍疯子，给死掉的人一个交代！"
+          "text": "灰潮已经漫到圣城脚下了。砸碎里面那群白袍疯子，给死掉的人一个交代！",
+          "text_ja": "灰潮がもう聖都の足元まで来てる。中の白衣の狂人どもを叩き潰して、死んだ連中に報いるぞ！",
+          "voice_ja": "audio/voice/story_ja/ch15a_pre_battle_04_berserker.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "serious",
-          "text": "二十年前从烬海开始的罪孽，该由我们亲手在这里画上句号了。"
+          "text": "二十年前从烬海开始的罪孽，该由我们亲手在这里画上句号了。",
+          "text_ja": "二十年前、燼海で始まった罪の連鎖に、わしらの手でここでけりをつけましょう。",
+          "voice_ja": "audio/voice/story_ja/ch15a_pre_battle_05_priest.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "determined",
-          "text": "走吧。把剩下的两卷拿回来，彻底结束这一切。"
+          "text": "走吧。把剩下的两卷拿回来，彻底结束这一切。",
+          "text_ja": "行こう。残りの二巻を取り戻して、何もかも終わらせようぜ。",
+          "voice_ja": "audio/voice/story_ja/ch15a_pre_battle_06_best_friend.ogg"
         }
       ]
     },
@@ -148,22 +158,30 @@
         {
           "speaker": "hero",
           "emotion": "sad",
-          "text": "……哥。让开吧。二十年前就是神权国强行催动卷轴才酿成灰潮，圣座根本不是在救世！"
+          "text": "……哥。让开吧。二十年前就是神权国强行催动卷轴才酿成灰潮，圣座根本不是在救世！",
+          "text_ja": "……兄さん、どいてくれ。二十年前、神権国が無理に巻物を動かしたせいで灰潮が生まれた。猊下は世界を救おうとなんかしてない！",
+          "voice_ja": "audio/voice/story_ja/ch15a_mid_brother_duel_02_hero.ogg"
         },
         {
           "speaker": "brother",
           "emotion": "angry",
-          "text": "那你告诉我，谁能救世？！父亲提着你手里那柄剑死在了防线上，灰潮一寸都没有停！凡人的刀剑根本挡不住灰潮——唯有神权与完整卷轴的净世之愿，才能让这片大陆活下去！"
+          "text": "那你告诉我，谁能救世？！父亲提着你手里那柄剑死在了防线上，灰潮一寸都没有停！凡人的刀剑根本挡不住灰潮——唯有神权与完整卷轴的净世之愿，才能让这片大陆活下去！",
+          "text_ja": "なら誰が救えると言うんだ！？父上はお前の持つその剣を手に防衛線で死んだ。灰潮は一寸も止まらなかった！人の剣では防げん！神の権威と完全な巻物による浄世の願いだけが、この大陸を生かせるんだ！",
+          "voice_ja": "audio/voice/story_ja/ch15a_mid_brother_duel_03_brother.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "determined",
-          "text": "所有人都退后。哥……这是我最后一次叫你。"
+          "text": "所有人都退后。哥……这是我最后一次叫你。",
+          "text_ja": "みんな下がってくれ。兄さん……そう呼ぶのはこれが最後だ。",
+          "voice_ja": "audio/voice/story_ja/ch15a_mid_brother_duel_04_hero.ogg"
         },
         {
           "speaker": "brother",
           "emotion": "serious",
-          "text": "来吧。让我看看，你手里父亲的剑，究竟能不能斩断我的信念！"
+          "text": "来吧。让我看看，你手里父亲的剑，究竟能不能斩断我的信念！",
+          "text_ja": "来い！お前の握る父上の剣が、私の信念を断ち切れるか見せてみろ！",
+          "voice_ja": "audio/voice/story_ja/ch15a_mid_brother_duel_05_brother.ogg"
         },
         {
           "speaker": "narrator",
@@ -174,7 +192,9 @@
         {
           "speaker": "brother",
           "emotion": "pain",
-          "text": "……父亲的剑……原来还是你握得更稳啊……到底是我走错了，还是这个世界……本就没有对的路……"
+          "text": "……父亲的剑……原来还是你握得更稳啊……到底是我走错了，还是这个世界……本就没有对的路……",
+          "text_ja": "……父上の剣は……やはりお前が握ったほうがぶれないな……道を誤ったのは私か、それともこの世界には……初めから正しい道などなかったのか……",
+          "voice_ja": "audio/voice/story_ja/ch15a_mid_brother_duel_07_brother.ogg"
         },
         {
           "speaker": "narrator",
@@ -194,22 +214,30 @@
           "speaker": "hierarch",
           "emotion": "calm",
           "text": "你们终于把最后两卷送来了。我的旧同门，你还是带着异端踏进了圣殿。",
-          "background": "bg_ch15a_elsath_hall_altar"
+          "background": "bg_ch15a_elsath_hall_altar",
+          "text_ja": "ついに最後の二巻を届けてくれましたね。かつての同門よ、とうとう異端を連れて聖殿に足を踏み入れましたか。",
+          "voice_ja": "audio/voice/story_ja/ch15a_mid_hierarch_01_hierarch.ogg"
         },
         {
           "speaker": "priest",
           "emotion": "stern",
-          "text": "二十年前你在废墟边缘发誓，我看着石像逃亡。今天，该看看究竟是谁错了。"
+          "text": "二十年前你在废墟边缘发誓，我看着石像逃亡。今天，该看看究竟是谁错了。",
+          "text_ja": "二十年前、そなたは廃墟の端で誓いを立て、わしは石像を見ながら逃げた。今日こそ、どちらが間違っていたか確かめようぞ。",
+          "voice_ja": "audio/voice/story_ja/ch15a_mid_hierarch_02_priest.ogg"
         },
         {
           "speaker": "hierarch",
           "emotion": "determined",
-          "text": "我何错之有？！灰潮就是神的净化！二十年前若不是精灵打断仪式，无垢的新世界早已降临！凡人愚昧，本就需要牧羊人替他们许愿！"
+          "text": "我何错之有？！灰潮就是神的净化！二十年前若不是精灵打断仪式，无垢的新世界早已降临！凡人愚昧，本就需要牧羊人替他们许愿！",
+          "text_ja": "私の何が間違っている！？灰潮は神の浄化だ！二十年前、エルフが儀式を妨げなければ無垢なる新世界はとうに訪れていた！愚かな人間には代わりに願いを告げる羊飼いが必要なのだ！",
+          "voice_ja": "audio/voice/story_ja/ch15a_mid_hierarch_03_hierarch.ogg"
         },
         {
           "speaker": "hero",
           "emotion": "angry",
-          "text": "你口中的救赎，是用精灵一族的血、用被屠杀的城邦、用我兄长和无数人的命堆出来的。全员突击——终结这二十年的噩梦！"
+          "text": "你口中的救赎，是用精灵一族的血、用被屠杀的城邦、用我兄长和无数人的命堆出来的。全员突击——终结这二十年的噩梦！",
+          "text_ja": "お前の言う救いは、エルフの一族の血、虐殺された都市の民、兄さんや数え切れない人たちの命を積み上げて作ったものだ。全員突撃！二十年の悪夢を終わらせるぞ！",
+          "voice_ja": "audio/voice/story_ja/ch15a_mid_hierarch_04_hero.ogg"
         }
       ]
     },
@@ -224,7 +252,9 @@
           "speaker": "hierarch",
           "emotion": "pain",
           "text": "……神啊……为什么……只差最后一步……净世的微光……",
-          "background": "bg_ch15a_elsath_hall_altar"
+          "background": "bg_ch15a_elsath_hall_altar",
+          "text_ja": "……神よ……なぜ……あと一歩で……浄世の光が……",
+          "voice_ja": "audio/voice/story_ja/ch15a_post_battle_choice_01_hierarch.ogg"
         },
         {
           "speaker": "narrator",
@@ -235,12 +265,16 @@
         {
           "speaker": "priest",
           "emotion": "serious",
-          "text": "四卷已经集齐了。那个精灵孩子自愿燃烧生命点燃的母晶余晖，此刻仍在灵语残卷里跳动着。你已经拥有了改写一切的资格——该如何落笔，全在你一念之间。"
+          "text": "四卷已经集齐了。那个精灵孩子自愿燃烧生命点燃的母晶余晖，此刻仍在灵语残卷里跳动着。你已经拥有了改写一切的资格——该如何落笔，全在你一念之间。",
+          "text_ja": "四巻が揃いました。あのエルフの娘が自ら命を燃やして灯した母晶の残光が、今も霊語の残巻の中で脈打っておる。あなたにはすべてを書き換える資格がある。どう筆を下ろすかは、あなたの心ひとつじゃ。",
+          "voice_ja": "audio/voice/story_ja/ch15a_post_battle_choice_03_priest.ogg"
         },
         {
           "speaker": "best_friend",
           "emotion": "serious",
-          "text": "不管你怎么选，记住你一路走来是谁，也记住是谁把卷轴交到你手里的。"
+          "text": "不管你怎么选，记住你一路走来是谁，也记住是谁把卷轴交到你手里的。",
+          "text_ja": "どう選ぶにせよ、ここまで歩いてきた自分を忘れるなよ。それに、誰がお前の手に巻物を託したかもな。",
+          "voice_ja": "audio/voice/story_ja/ch15a_post_battle_choice_04_best_friend.ogg"
         }
       ],
       "choices": [

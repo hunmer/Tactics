@@ -286,21 +286,29 @@ func _run() -> void:
 		ui.toggle_sidebar()
 		await _settle()
 		var intel := ui.get_sidebar() as Control
-		var intel_panel := intel.get_node_or_null("BattleIntelPanel") as Control
-		_expect(intel_panel != null and Rect2(Vector2.ZERO, Vector2(viewport)).encloses(intel_panel.get_global_rect()),
-			"情报弹窗留在视口内 %s" % viewport)
-		var intel_tabs := intel.find_child("InfoTabs", true, false) as TabContainer
+		var categories := intel.get_node("%IntelMenu") as VBoxContainer
+		var bounds := Rect2(Vector2.ZERO, Vector2(viewport))
+		_expect(categories.is_visible_in_tree() and bounds.encloses(categories.get_global_rect())
+			and categories.global_position.x > viewport.x / 2.0, "情报菜单应在右侧 %s" % viewport)
+		var intel_panel := intel.get_node("%BattleIntelPanel") as Control
+		var intel_tabs := intel.get_node("%InfoTabs") as TabContainer
+		for i in range(6):
+			var category := categories.get_child(i) as Button
+			category.pressed.emit()
+			await _settle()
+			_expect(intel_panel.is_visible_in_tree() and bounds.encloses(intel_panel.get_global_rect())
+				and intel_panel.global_position.x > viewport.x / 2.0 and intel_tabs.current_tab == i
+				and intel.get_node("%IntelTitle").text == category.text, "右侧详情 %s %s" % [category.text, viewport])
+			if i < 5:
+				ui.back_from_intel()
+				_expect(category.has_focus(), "返回聚焦原分类")
 		if intel_tabs != null:
-			var active_skin := intel_tabs.get_tab_bar().get_theme_stylebox("tab_selected") as StyleBoxFlat
-			_expect(active_skin != null and active_skin.border_width_bottom == 2
-				and active_skin.border_color.is_equal_approx(Color("c9a227")), "情报页签使用金色高亮底边")
-			intel_tabs.current_tab = 5
 			ui.refresh_action_history(long_loot.map(func(entry: Dictionary) -> String: return entry.name))
 			await _settle()
 			var history_scroll := intel_tabs.get_tab_control(5) as ScrollContainer
 			history_scroll.scroll_vertical = int(history_scroll.get_v_scroll_bar().max_value)
 			await _settle()
-			_expect(history_scroll.scroll_vertical > 0, "情报弹窗长记录可纵向滚动")
+			_expect(history_scroll.scroll_vertical > 0, "情报长记录可纵向滚动")
 		ui.toggle_sidebar()
 		ui.open_unit_menu(player, player.position, player.position)
 		await _settle()
@@ -343,10 +351,24 @@ func _run() -> void:
 		var detail_hp: ProgressBar = ui.preview_container.find_child("UnitDetailHp", true, false)
 		_expect(detail_hp != null and detail_hp.value == player.hp, "详情读取真实HP")
 		for sid: StringName in player.skills:
-			var skill_card: PanelContainer = ui.preview_container.find_child("Skill_" + String(sid), true, false)
-			_expect(skill_card != null and skill_card.get("icon") == SkillData.skill_icon(sid), "单位详情显示技能图标 %s" % sid)
-		_expect(_text(ui.preview_container).contains("剩余 0/"), "详情显示耗尽物品")
-		ui.close_unit_detail()
+			var skill_card: Control = ui.preview_container.find_child("Skill_" + String(sid), true, false)
+			_expect(skill_card != null and skill_card.get_node("%Icon").texture == SkillData.skill_icon(sid), "单位详情显示技能图标 %s" % sid)
+		var portrait := detail.get_node("%Portrait") as TextureRect
+		_expect(portrait.texture != null and portrait.texture.resource_path == hero_bust, "单位详情应显示主角立绘")
+		_expect(portrait.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and portrait.position.y > 0,
+			"半身像应等比完整显示并保留头顶间距")
+		var profile := detail.get_node("%Profile") as Control
+		var details := detail.get_node("%Details") as Control
+		_expect(profile.get_global_rect().end.x < details.global_position.x and detail.get_global_rect().encloses(profile.get_global_rect())
+			and detail.get_global_rect().encloses(details.get_global_rect()), "单位详情双栏适配 %s" % viewport)
+		for tab: SrpgButton in detail.get_node("%Categories").get_children():
+			tab.pressed.emit()
+			await _settle()
+			var page := detail.get_node("%Pages").get_child(tab.get_index()) as Control
+			_expect(page.is_visible_in_tree() and tab.skin == &"SrpgTabActive" and profile.is_visible_in_tree(), "切换详情 %s" % tab.text)
+		_expect(_text(detail.get_node("%BattleBagCard")).contains("剩余 0/"), "详情显示耗尽物品")
+		detail.get_node("%Close").pressed.emit()
+		_expect(not ui.is_unit_detail_open(), "返回战场")
 		await _settle()
 		ui.result_presentation.show()
 		ui.result_presentation.play_result(&"win", {loot = long_loot, exp = 90, gold = 30})

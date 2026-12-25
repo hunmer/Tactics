@@ -53,7 +53,7 @@
 ##   on_record_action(label) / on_rewind_action(index)  # 【记录】Tab
 ##
 ## SRPG 全幅 HUD（ui/srpg/srpg_battle_hud.gd，默认开启 `srpg_ui`）：
-##   战场情报在居中弹窗中展示（含日志、记录、托管和设置），
+##   战场情报在右侧菜单中展示（含日志、记录、托管和设置），
 ##   行动序、指令、角落信息和底部预测条由 SrpgBattleHud 渲染。
 ##   模型由 battle.gd 经 on_build_hud_model 提供并以 on_hud_signature 变化检测增量刷新；
 ##   预测条数值只来自 CombatSystem/SkillSystem.preview（SrpgBattleAdapter 翻译）。
@@ -128,7 +128,7 @@ var on_build_hud_model: Callable
 var on_hud_select_unit: Callable
 var on_hud_command: Callable
 var on_hud_undo: Callable
-## 新 UI 开关：默认全幅 HUD + 情报弹窗；置 false 回旧常驻侧栏布局。
+## 新 UI 开关：默认全幅 HUD + 右侧情报菜单；置 false 回旧常驻侧栏布局。
 var srpg_ui := true
 var srpg_hud: Control = null
 ## 新布局：旧详情卡默认收起（预测条为主），置 true 恒展开。
@@ -318,11 +318,19 @@ func set_sidebar_visible(visible: bool) -> void:
 
 func open_action_history() -> void:
 	var tabs: TabContainer = get_sidebar().get_node("%InfoTabs")
-	tabs.current_tab = tabs.get_tab_idx_from_control(tabs.get_node("记录Scroll"))
+	var index := tabs.get_tab_idx_from_control(tabs.get_node("记录Scroll"))
 	set_sidebar_visible(true)
+	if srpg_ui:
+		_hud.show_intel_page(index, true)
+	else:
+		tabs.current_tab = index
 	var latest := _hud.history_list.get_node_or_null("RewindLatest") as Button
 	if latest != null and not latest.disabled:
 		latest.grab_focus()
+
+
+func back_from_intel() -> void:
+	_hud.back_from_intel()
 
 
 func toggle_sidebar() -> void:
@@ -351,10 +359,13 @@ func _on_intel_visibility_changed() -> void:
 	var open := is_intel_modal_open()
 	if open:
 		_intel_previous_focus = get_viewport().gui_get_focus_owner()
+	srpg_hud.set_intel_open(open)
+	menu_container.visible = not open
 	for background: Control in [srpg_hud, menu_container, preview_container]:
+		background.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED if open else Control.MOUSE_BEHAVIOR_INHERITED
 		background.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED if open else Control.FOCUS_BEHAVIOR_INHERITED
 	if open:
-		_hud.modal_close_button.grab_focus()
+		_hud.show_intel_menu()
 	elif is_instance_valid(_intel_previous_focus):
 		if _intel_previous_focus.is_visible_in_tree():
 			_intel_previous_focus.grab_focus()
@@ -495,8 +506,6 @@ func attack_targets_for(u: Dictionary, from_pos: Vector2i) -> Array:
 # 鼠标命中 UI 检测（_input 用）
 # ============================================================
 func is_over_ui(screen_pos: Vector2) -> bool:
-	if is_intel_modal_open():
-		return true
 	for child in get_children():
 		if _hit_ui(child, screen_pos):
 			return true

@@ -1,4 +1,4 @@
-## battle/battle_ui_hud.gd — 战场情报弹窗与兼容侧栏
+## battle/battle_ui_hud.gd — 战场情报菜单与兼容侧栏
 ##
 ## 职责：
 ##   - 情报容器：标题行 + TabContainer + 底部提示行
@@ -42,6 +42,10 @@ var _ui = null
 
 # ---- 本模块持有的控件（battle_ui 侧别名的本体） ----
 var sidebar: Control = null
+var _intel_menu: VBoxContainer
+var _intel_panel: Control
+var _intel_tabs: TabContainer
+var _direct_history := false
 var modal_close_button: SrpgButton = null
 var _forecast_summary: Label
 ## 【托管】Tab 内容盒（battle_ui.set_exit_callback 按需往里追加「退出战斗」按钮）
@@ -100,12 +104,18 @@ func build(end_turn_cb: Callable, toggle_hosting_cb: Callable, open_pref_cb: Cal
 	if _ui.srpg_ui:
 		sidebar.hide()
 		modal_close_button = sidebar.get_node("%BattleIntelClose")
-		modal_close_button.pressed.connect(func() -> void: _ui.set_sidebar_visible(false))
+		modal_close_button.pressed.connect(back_from_intel)
+		_intel_menu = sidebar.get_node("%IntelMenu")
+		_intel_panel = sidebar.get_node("%BattleIntelPanel")
+		_intel_tabs = sidebar.get_node("%InfoTabs")
+		for button: Button in _intel_menu.get_children():
+			SrpgBattleHud.add_action_background(button)
+			if button.name == &"Back":
+				button.pressed.connect(back_from_intel)
+			else:
+				button.pressed.connect(show_intel_page.bind(button.get_index()))
 		_forecast_summary = sidebar.get_node("%BattleIntelForecast")
-		sidebar.resized.connect(_fit_intel)
 	_ui.add_child(sidebar)
-	if _ui.srpg_ui:
-		_fit_intel()
 	phase_label = sidebar.get_node("%BattleHudPhase")
 	_objective_label = sidebar.get_node("%BattleHudObjective")
 	_add_turn_status_rows(phase_label.get_parent())
@@ -132,11 +142,27 @@ func build(end_turn_cb: Callable, toggle_hosting_cb: Callable, open_pref_cb: Cal
 	_attach_panku_logger()
 
 
-func _fit_intel() -> void:
-	var frame := sidebar.get_node("%BattleIntelPanel") as Control
-	var available := sidebar.size - Vector2.ONE * (2 * Tokens.SRPG_SCREEN_MARGIN)
-	frame.size = available.clamp(Vector2.ZERO, Vector2(760, 620))
-	frame.position = (sidebar.size - frame.size) * 0.5
+func show_intel_menu(index := 0) -> void:
+	_direct_history = false
+	_intel_panel.hide()
+	_intel_menu.show()
+	_intel_menu.get_child(index).grab_focus()
+
+
+func show_intel_page(index: int, direct_history := false) -> void:
+	_direct_history = direct_history
+	_intel_menu.hide()
+	_intel_tabs.current_tab = index
+	sidebar.get_node("%IntelTitle").text = _intel_tabs.get_tab_title(index)
+	_intel_panel.show()
+	modal_close_button.grab_focus()
+
+
+func back_from_intel() -> void:
+	if _intel_panel.visible and not _direct_history:
+		show_intel_menu(_intel_tabs.current_tab)
+	else:
+		_ui.set_sidebar_visible(false)
 
 
 func _label(text: String, caption := false, color := TEXT_MAIN) -> Label:

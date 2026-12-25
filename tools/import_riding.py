@@ -137,6 +137,7 @@ def main():
         actors.add(actor)
     meta = dict(actors=[a for a in cast if a in actors], columns=12, size=128,
                 rows=["horse_walk", "horse_run", "wyvern_idle", "wyvern_fly"],
+                horse_idle=dict(suffix="_idle", fps=6, rider_column=0),
                 directions=["s", "se", "e", "ne", "n", "nw", "w", "sw"])
     for path in (META, SOURCE / "riding.json"):
         path.write_text(json.dumps(meta, indent=2) + "\n")
