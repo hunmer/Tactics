@@ -361,7 +361,7 @@ func _build_region(renderer: Node, chunk: Vector2i, region: Region, counts: Dict
 			if block.get("occluder_class") == &"terrain":
 				footprint[cell] = int(block.level) - 1
 				break
-		if blocks.is_empty() or renderer._inside_enterable_house(cell):
+		if blocks.is_empty() or renderer._inside_passage(cell):
 			continue
 		var kind: StringName = renderer._tile_type(cell.x, cell.y)
 		counts[kind] = int(counts.get(kind, 0)) + 1
@@ -451,7 +451,7 @@ func _water_border(renderer: Node, inner: Rect2i, bounds: Rect2i, water: Array[V
 	for y in range(bounds.position.y, bounds.end.y):
 		for x in range(bounds.position.x, bounds.end.x):
 			var cell := Vector2i(x, y)
-			if inner.has_point(cell) or renderer._tile_type(x, y) != &"water" or renderer._inside_enterable_house(cell):
+			if inner.has_point(cell) or renderer._tile_type(x, y) != &"water" or renderer._inside_passage(cell):
 				continue
 			var level: float = renderer._model_surface(cell, true)
 			if not is_finite(level):

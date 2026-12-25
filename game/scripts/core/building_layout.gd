@@ -140,10 +140,10 @@ static func occupancy(entries: Array, assets: Dictionary) -> Dictionary:
 	return result
 
 
-## 与 footprint 占地分离：旧建筑全阻挡，可进入建筑仅墙/家具阻挡。
+## 与 footprint 占地分离：房屋整块阻挡，桥面和城门保留通道。
 static func blocking_cells(entry: Dictionary, assets: Dictionary) -> Array[Vector2i]:
 	var descriptor: Dictionary = assets.get(String(entry.get("asset_id", "")), {})
-	if Interior.enabled(descriptor):
+	if Interior.is_passage(descriptor):
 		var render: Dictionary = descriptor.get("render", {})
 		if Interior.validate(render.get("interior"), render.get("footprint", {})).is_empty():
 			return Interior.blocking_cells(entry, descriptor)
@@ -237,10 +237,10 @@ static func validate_entries(
 	return ""
 
 
-## 进入式房屋必须整体位于同一实际站立高度；不替换底层地形通行属性。
+## 桥梁与城门必须整体位于同一实际站立高度；不替换底层地形通行属性。
 static func validate_interior_ground(entries: Array, assets: Dictionary, level_for_cell: Callable) -> String:
 	for entry: Dictionary in entries:
-		if not Interior.enabled(assets.get(String(entry.get("asset_id", "")), {})):
+		if not Interior.is_passage(assets.get(String(entry.get("asset_id", "")), {})):
 			continue
 		var first: Variant = null
 		for cell: Vector2i in occupied_cells(entry, assets):
@@ -248,5 +248,5 @@ static func validate_interior_ground(entries: Array, assets: Dictionary, level_f
 			if first == null:
 				first = level
 			elif int(first) != level:
-				return "可进入建筑 %s 底面站立高度不等" % String(entry.get("instance_id", "?"))
+				return "通道 %s 底面站立高度不等" % String(entry.get("instance_id", "?"))
 	return ""

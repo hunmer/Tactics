@@ -318,6 +318,14 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 		chapter["reinforcements"] = reinforcements["waves"]
 	if not (buildings["entries"] as Array).is_empty():
 		chapter["buildings"] = buildings["entries"]
+	if d.has("indoor"):
+		if not d.indoor is bool:
+			return {"ok": false, "error": "indoor 必须为布尔值"}
+		chapter.indoor = d.indoor
+	if d.has("doors"):
+		var problem := _read_doors(d, chapter, user_assets)
+		if not problem.is_empty():
+			return {"ok": false, "error": problem}
 	# 演出背景：仅允许引用当前关卡快照中的场景素材。
 	if d.has("backdrop"):
 		if typeof(d["backdrop"]) != TYPE_STRING:
@@ -856,6 +864,47 @@ static func _parse_buildings(
 	if not err.is_empty():
 		return { "ok": false, "error": err }
 	return { "ok": true, "entries": entries }
+
+
+static func _read_doors(doc: Dictionary, chapter: Dictionary, assets: Dictionary) -> String:
+	if not doc.doors is Array or not doc.get("doorMaps", {}) is Dictionary or not doc.get("mapKey", "") is String:
+		return "地图出入口数据格式错误"
+	var buildings: Array = chapter.get("buildings", [])
+	var blocked := BuildingLayoutScript.blocking_occupancy(buildings, assets)
+	var ids := {}
+	var cells := {}
+	for door in doc.doors:
+		if not door is Dictionary or not door.get("id") is String or door.id.strip_edges().is_empty() or ids.has(door.id):
+			return "出入口名称不能为空或重复"
+		ids[door.id] = true
+		for field in ["x", "y", "arrivalX", "arrivalY"]:
+			if BuildingLayoutScript.as_json_int(door.get(field)) == null:
+				return "出入口 %s 坐标必须是整数" % door.id
+		var trigger := Vector2i(door.x, door.y)
+		if cells.has(trigger):
+			return "出入口触发格重复"
+		cells[trigger] = true
+		for p: Vector2i in [trigger, Vector2i(door.arrivalX, door.arrivalY)]:
+			if not Rect2i(0, 0, chapter.width, chapter.height).has_point(p) or not _is_standable(chapter.map[p.y][p.x]) \
+					or BlockLayoutScript.is_empty_cell(doc.get("block_layout", {}), p, chapter.width) or blocked.has("%d,%d" % [p.x, p.y]):
+				return "出入口 %s 的触发格和抵达格必须可站立" % door.id
+		if door.has("buildingId"):
+			var found := false
+			for entry in buildings:
+				if entry.instance_id == door.buildingId:
+					for cell in BuildingLayoutScript.occupied_cells(entry, assets):
+						if GridSystem.distance(cell, trigger) == 1:
+							found = true
+			if not found:
+				return "出入口 %s 触发格必须紧邻绑定的房屋" % door.id
+		if door.has("targetMapId") or door.has("targetDoorId"):
+			for field in ["targetMapId", "targetDoorId"]:
+				if not door.get(field) is String or door[field].strip_edges().is_empty():
+					return "出入口 %s 缺少目标地图或目标入口" % door.id
+	chapter.doors = doc.doors
+	chapter.mapKey = doc.get("mapKey", String(chapter.id))
+	chapter.doorMaps = doc.get("doorMaps", {})
+	return ""
 
 
 ## terrain 是否可站立

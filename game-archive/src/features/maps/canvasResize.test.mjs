@@ -247,3 +247,11 @@ test("校验：调整后过小 / 面积超限 / 非整数均抛错", () => {
 		"size", "整数",
 	)
 })
+
+test("画布平移同步移动触发格与抵达格，裁掉任一落点前提示", () => {
+	const doc = { ...rowsDraft, doors: [{ id: "正门", x: 1, y: 0, arrivalX: 0, arrivalY: 0 }] }
+	const plan = { mode: "edges", left: 1, right: 0, top: 2, bottom: 0 }
+	const result = resizeCanvas(doc, plan)
+	assert.deepEqual(result.document.doors, [{ id: "正门", x: 2, y: 2, arrivalX: 1, arrivalY: 2 }])
+	assert.throws(() => resizeCanvas(doc, { ...plan, left: -1, right: 1 }), /出入口/)
+})

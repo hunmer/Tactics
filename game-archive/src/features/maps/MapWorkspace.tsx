@@ -1166,6 +1166,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
             </>
           }
           onTabChange={(tab) => {
+            if (tab === "doors") setTool("select")
             if (tool === "animal" && tab !== "units") setTool("select")
             setEditorTab(tab)
             if (tab !== "region") {

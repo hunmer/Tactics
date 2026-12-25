@@ -98,26 +98,16 @@ var _terrain_faces: Dictionary = {}
 ## 只挂在占地包围矩形 origin 格，grid_anchor 指向整片占地中心，绝不逐格复制。
 var _building_visuals: Array = []
 var _buildings_by_origin := {}
-var _interior_cells := {}
-var active_room := ""
-const RoomMap = preload("res://scripts/iso/room_map.gd")
-var room_map: RoomMap
-var separate_rooms := false
+var _passage_cells := {}
 var _building_ground := {}
 var _model_origins := {}
 var _building_models := preload("res://scripts/iso/building_models.gd").new()
 var _camera_quadrant := 0
 var building_fade_enabled := true
 var _building_occlusion := preload("res://scripts/iso/building_occlusion_controller.gd").new()
-var _interior_view: Node3D = null
-var _interior_dirty: bool = true
-var _interior_revealed: Dictionary = {}
 var _torch_lights: Array[OmniLight3D] = []
 var _torch_blocks: Array[Dictionary] = []
 var _torch_night_amount := 1.0
-## 调试断言入口：缩放展示状态不会写回地图或修改碰撞。
-var interior_revealed_count: int = 0
-
 ## ---- 材质/贴图缓存（battle 与 editor 场景共享，静态避免重复加载） ----
 static var _shared_registry: TerrainMaterialRegistry = null
 static var _shared_textures: Dictionary = {}   # surface_id -> {top: Texture2D, column: Texture2D, underwater: Texture2D}
@@ -152,7 +142,6 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	if stream != null and grid != null and _terrain_3d != null:
 		stream.advance(self)
-	_sync_interiors()
 	if _terrain_3d == null:
 		return
 	var targets: Array[Sprite3D] = []
@@ -166,56 +155,6 @@ func _process(delta: float) -> void:
 	_building_occlusion.update(delta, _terrain_3d, camera, targets)
 	if not _building_models.instances.is_empty():
 		_building_models.advance(delta, camera, targets, atmosphere)
-
-
-## 缩放带滞回：放大至 reveal_zoom 展开，缩小至 hide_zoom 合上。
-## 只在状态变化时重建外观 origin，格子碰撞始终由 BuildingInterior 决定。
-func _sync_interiors() -> void:
-	var camera := _active_camera()
-	if camera == null or grid == null:
-		return
-	if _interior_view == null:
-		_interior_view = preload("res://scripts/iso/building_interior_view.gd").new()
-		_interior_view.name = "BuildingInteriors"
-		add_child(_interior_view)
-	if _interior_dirty:
-		var previews := _building_visuals
-		if separate_rooms:
-			previews = _building_visuals.filter(func(e): return e.visual.get("outdoor_passage", false))
-		_interior_view.rebuild(previews, self)
-		_interior_dirty = false
-	if _interior_cells.is_empty() and _interior_revealed.is_empty():
-		return
-	var zoom_value: Variant = camera.get("zoom")
-	var zoom := float(zoom_value) if zoom_value != null else 1.0
-	var next: Dictionary = {}
-	var affected: Dictionary = {}
-	interior_revealed_count = 0
-	for raw in _building_visuals:
-		var entry: Dictionary = raw
-		var interior: Dictionary = entry.get("visual", {}).get("interior", {})
-		var id := String(entry.get("instance_id", ""))
-		if not bool(interior.get("enabled", false)) or _building_models.instances.has(id):
-			if bool(_interior_revealed.get(id, false)):
-				affected[_building_cell(entry)] = true
-			continue
-		var was := bool(_interior_revealed.get(id, false))
-		var reveal := zoom > float(interior.get("hide_zoom", 1.5)) if was else zoom >= float(interior.get("reveal_zoom", 1.8))
-		if separate_rooms and not entry.visual.get("outdoor_passage", false):
-			reveal = false
-		next[id] = reveal
-		if reveal:
-			interior_revealed_count += 1
-		if reveal != was:
-			affected[_building_cell(entry)] = true
-			print_verbose("[building-interior] %s revealed=%s zoom=%.2f" % [id, reveal, zoom])
-	_interior_revealed = next
-	_interior_view.set_revealed(next)
-	_refresh_cells(affected)
-
-
-func interior_states_snapshot() -> Dictionary:
-	return _interior_revealed.duplicate()
 
 
 func _ensure_terrain_3d() -> void:
@@ -248,7 +187,6 @@ func enable_environment() -> void:
 
 func setup(p_grid: GridSystem) -> void:
 	grid = p_grid
-	_interior_dirty = true
 	_clear_columns()
 	if grid == null:
 		return
@@ -510,18 +448,17 @@ func _model_surface(cell: Vector2i, allow_water: bool) -> float:
 func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 	_building_models.clear()
 	_model_origins.clear()
-	var affected := _interior_cells.duplicate()
+	var affected := _passage_cells.duplicate()
 	for cell in _buildings_by_origin:
 		affected[cell] = true
 	_building_visuals = []
 	_buildings_by_origin.clear()
-	_interior_cells.clear()
+	_passage_cells.clear()
 	_building_ground = {}
-	_interior_dirty = true
 	_append_building_visuals(entries.duplicate(true))
 	if not refresh_existing or grid == null:
 		return
-	affected.merge(_interior_cells)
+	affected.merge(_passage_cells)
 	for cell in _buildings_by_origin:
 		affected[cell] = true
 	_refresh_cells(affected)
@@ -531,13 +468,12 @@ func _append_building_visuals(entries: Array) -> void:
 	if stream != null:
 		# 地基更新需要与地形层持有的上一版占地对比。
 		_building_ground = _building_ground.duplicate()
-	var previous_size := _interior_cells.size()
 	for new_entry in entries:
 		if new_entry is Dictionary:
 			_building_visuals.append(new_entry)
 			var origin := _building_cell(new_entry)
 			_buildings_by_origin.get_or_add(origin, []).append(new_entry)
-			_mark_interior_cells(origin, new_entry)
+			_mark_passage_cells(origin, new_entry)
 			var visual: Dictionary = new_entry.get("visual", {})
 			if visual.get("directions", []).size() != 4:
 				continue
@@ -553,12 +489,9 @@ func _append_building_visuals(entries: Array) -> void:
 					_model_origins[cell] = origin
 	if _terrain_3d != null:
 		_terrain_3d.set_building_ground(_building_ground)
-	if previous_size != _interior_cells.size():
-		_interior_dirty = true
 
 
 func _remove_stream_buildings(expired: Dictionary) -> void:
-	var previous_size := _interior_cells.size()
 	_building_ground = _building_ground.duplicate()
 	for i in range(_building_visuals.size() - 1, -1, -1):
 		var entry: Dictionary = _building_visuals[i]
@@ -570,16 +503,13 @@ func _remove_stream_buildings(expired: Dictionary) -> void:
 		if _buildings_by_origin[origin].is_empty():
 			_buildings_by_origin.erase(origin)
 		_building_models.remove(entry.instance_id)
-		_mark_interior_cells(origin, entry, true)
-		_interior_revealed.erase(entry.instance_id)
+		_mark_passage_cells(origin, entry, true)
 		var placement := {"asset_id": entry.asset_id, "x": origin.x, "y": origin.y,
 			"rotation": entry.rotation, "scale": entry.scale}
 		for cell in BuildingLayout.occupied_cells(placement, {entry.asset_id: {"render": entry.visual}}):
 			_building_ground.erase(cell)
 			_model_origins.erase(cell)
 			_terrain_3d.set_modelled(cell, false)
-	if previous_size != _interior_cells.size():
-		_interior_dirty = true
 	_terrain_3d.set_building_ground(_building_ground)
 
 
@@ -774,13 +704,6 @@ func stand_level(x: int, y: int) -> int:
 ## 屏幕坐标 → 格子。共享真实顶面射线，按正向距离而非高度顺序选择遮挡面。
 func pick_cell(screen_pos: Vector2, _viewport_size: Vector2) -> Vector2i:
 	var camera := _active_camera()
-	if room_map != null:
-		var point: Variant = IsoProjection.screen_to_world(camera, screen_pos, room_map.level)
-		if point != null:
-			var cell := IsoProjection.world_to_grid(point)
-			if room_map.selectable(cell):
-				return cell
-		return Vector2i(-1, -1)
 	if camera != null:
 		var hit := IsoProjection.pick_top_face(
 			camera, screen_pos, 0, PICK_MAX_LEVEL + 1, _surface_level, _in_bounds, true
@@ -951,8 +874,8 @@ func _terrain_override_faces(visual: Dictionary) -> TerrainOverrideFaces:
 
 
 func _commit_column(cell: Vector2i, blocks: Array[Dictionary], height: int) -> void:
-	if _inside_enterable_house(cell):
-		# 房屋覆盖地面的植物只隐藏显示，地图中的原始数据保留。
+	if _inside_passage(cell):
+		# 通道覆盖地面的植物只隐藏显示，地图中的原始数据保留。
 		for index in range(blocks.size() - 1, -1, -1):
 			if StringName(blocks[index].get("occluder_class", &"")) == &"prop":
 				blocks.remove_at(index)
@@ -1168,57 +1091,29 @@ func _asset_block_for(cell: Vector2i, visual: Dictionary, top_aligned := false) 
 	return block
 
 
-func _mark_interior_cells(origin: Vector2i, entry: Dictionary, remove := false) -> void:
+func _mark_passage_cells(origin: Vector2i, entry: Dictionary, remove := false) -> void:
 	var visual: Dictionary = entry.get("visual", {})
 	if not bool(visual.get("interior", {}).get("enabled", false)):
 		return
 	var footprint: Dictionary = visual.get("footprint", {})
 	var size := Vector2i(int(footprint.get("w", 1)), int(footprint.get("h", 1)))
-	var layout := {"x": origin.x, "y": origin.y, "rotation": entry.get("rotation", 0)}
-	var rows: Array = visual.interior.get("rows", [])
-	var room: bool = mini(size.x, size.y) >= 3 and not visual.get("outdoor_passage", false) and not visual.get("bridge_deck", false)
+	if posmod(int(entry.get("rotation", 0)), 2) == 1:
+		size = Vector2i(size.y, size.x)
 	for y in size.y:
 		for x in size.x:
-			var cell := BuildingInterior.cell_at(layout, Vector2i(x, y), size)
+			var cell := origin + Vector2i(x, y)
 			if stream != null and _columns.has(cell):
 				stream.invalidate_surface(cell)
 			if remove:
-				_interior_cells.erase(cell)
+				_passage_cells.erase(cell)
 			else:
-				var inside: bool = room and y < rows.size() and x < rows[y].length() and rows[y][x] in [".", "D"]
-				_interior_cells[cell] = entry.get("instance_id", "") if inside else ""
+				_passage_cells[cell] = true
 				if stream != null and cell != origin and _columns.has(cell):
 					_build_column(cell)
 
 
-func room_at(cell: Vector2i) -> String:
-	return _interior_cells.get(cell, "")
-
-
-func switch_room(id: String) -> void:
-	if id == active_room:
-		return
-	if room_map != null:
-		room_map.hide()
-		room_map.queue_free()
-		room_map = null
-	active_room = ""
-	if not id.is_empty():
-		for entry: Dictionary in _building_visuals:
-			if entry.get("instance_id") == id:
-				var origin := _building_cell(entry)
-				room_map = RoomMap.new()
-				room_map.build(entry, origin, visual_top_level(origin.x, origin.y))
-				add_child(room_map)
-				active_room = id
-				break
-	_terrain_3d.visible = room_map == null
-	if _interior_view != null:
-		_interior_view.visible = room_map == null
-
-
-func _inside_enterable_house(cell: Vector2i) -> bool:
-	return _interior_cells.has(cell)
+func _inside_passage(cell: Vector2i) -> bool:
+	return _passage_cells.has(cell)
 
 
 ## 建筑只追加在 origin 列，并保留列里已有地形 blocks。
@@ -1274,8 +1169,6 @@ func _append_building_blocks(cell: Vector2i, blocks: Array[Dictionary]) -> void:
 				_terrain_3d.set_building_ground(_building_ground)
 			if placed:
 				continue
-		if bool(_interior_revealed.get(String(entry.get("instance_id", "")), false)):
-			continue
 		var visual: Dictionary = directions[relative]
 		var block := _building_block_for(cell, visual, front, entry, rotation)
 		if not block.is_empty():

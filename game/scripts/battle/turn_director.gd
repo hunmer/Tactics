@@ -37,8 +37,6 @@
 class_name TurnDirector
 extends Node
 
-signal movement_cell(cell: Vector2i)
-
 # 显式 preload（class_name 全局注册在编辑器缓存未刷新时可能 unknown identifier）。
 const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 
@@ -375,7 +373,6 @@ func move_unit(us: UnitSprite3D, path: Array, manual := false) -> void:
 	var options := get_action_anim_options(unit.id)
 	var camera := us._active_camera() if unit.faction == &"enemy" else null
 	if not manual and options.skip:
-		movement_cell.emit(target)
 		var end := us._b2_cell_world(target)
 		us.set_facing_world(end - us._b2_cell_world(previous))
 		if camera != null:
@@ -387,7 +384,6 @@ func move_unit(us: UnitSprite3D, path: Array, manual := false) -> void:
 			await focus.finished
 		var tween := us.create_tween().set_speed_scale(get_action_anim_options(unit.id).anim_speed)
 		var on_step := func(cell: Vector2i) -> void:
-			movement_cell.emit(cell)
 			Sfx.play_step(StringName(grid.tile_at(cell.x, cell.y).get(&"type", &"plain")))
 			# 每格重新采样 Shift 倍速。
 			tween.set_speed_scale(get_action_anim_options(unit.id).anim_speed)

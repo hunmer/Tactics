@@ -48,7 +48,7 @@ func _run() -> void:
 	_expect(service.asset_count() == 1, "只注册一栋房屋")
 	var descriptor: Dictionary = service.find_by_id(id)
 	_expect(descriptor["render"]["footprint"] == {"w": 6, "h": 6}, "6x6宽敞占地")
-	_expect(descriptor["render"]["interior"] == House.INTERIOR, "室内布局与缩放阈值持久化")
+	_expect(not descriptor.render.has("interior"), "房屋素材不内嵌室内地图")
 	var before: PackedByteArray = FileAccess.get_file_as_bytes(tmp_root + "/library.json")
 	var again: Dictionary = House.ensure(service)
 	_expect(again.get("ok", false) and not again.get("changed", true), "重复注册零改动")

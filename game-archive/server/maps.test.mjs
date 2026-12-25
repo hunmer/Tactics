@@ -751,3 +751,33 @@ test("地图原图按草稿目录读取，保存新修订仍保留原图", async
     await studio.cleanup()
   }
 })
+
+test("预览从项目内读取独立房间，双向门不会重复嵌套，删除入口后拒绝启动", async () => {
+  const previews = []
+  const studio = await startStudio({ launchMapPreview: async doc => previews.push(doc) })
+  try {
+    const projectId = await createProject(studio.base)
+    const door = { id: "门外", x: 1, y: 1, arrivalX: 0, arrivalY: 1 }
+    const outside = await createMap(studio.base, projectId, { ...rowsDocument, doors: [door] })
+    const inside = await createMap(studio.base, projectId, {
+      ...rowsDocument, indoor: true, mapType: "scene", enemyUnits: [],
+      doors: [{ ...door, id: "门内", targetMapId: outside.id, targetDoorId: "门外" }],
+    })
+    const path = mapsPath(projectId, "/" + outside.id)
+    const document = { ...rowsDocument, doors: [{ ...door, targetMapId: inside.id, targetDoorId: "门内" }] }
+    assert.equal((await request(studio.base, "PUT", path, { document, revision: 1 })).status, 200)
+    const saved = await (await request(studio.base, "GET", path)).json()
+    assert.deepEqual(saved.document, document)
+    const preview = () => request(studio.base, "POST", path + "/godot-preview", { document: saved.document })
+    assert.equal((await preview()).status, 204)
+    assert.equal(previews[0].mapKey, outside.id)
+    assert.deepEqual(Object.keys(previews[0].doorMaps), [inside.id])
+    assert.equal(previews[0].doorMaps[inside.id].indoor, true)
+    assert.equal((await request(studio.base, "PUT", mapsPath(projectId, "/" + inside.id),
+      { document: { ...inside.document, doors: [] }, revision: 1 })).status, 200)
+    assert.equal((await preview()).status, 400)
+    assert.equal(previews.length, 1)
+  } finally {
+    await studio.cleanup()
+  }
+})

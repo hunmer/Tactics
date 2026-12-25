@@ -1,121 +1,173 @@
-## 仅跟随行动单位。遮罩完全合拢时切换房屋和环境，快速折返以最新落点为准。
+## 门只按地图和出入口 ID 跳转。保留原场景及其回合状态，目标使用独立 World3D。
 extends CanvasLayer
 
-signal map_changed
-
-const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
-const Animal = preload("res://scripts/iso/map_animal.gd")
-var _hidden: Array[Node3D] = []
-var _outside_zoom: float
-var _outside_target: float
+signal returned
+const Loader = preload("res://scripts/core/battlefield_loader.gd")
 const HALF_SECONDS := 0.23
-var _renderer: BattlefieldRenderer
-var _camera: Camera3D
-var _sun: DirectionalLight3D
-var _outside: Environment
-var _inside := Environment.new()
+var host: Node
+var current: Node
+var busy := false
+var _traveller: Dictionary
+var _container: SubViewportContainer
+var _viewport: SubViewport
 var _mask := ShaderMaterial.new()
+var _cover: ColorRect
 var _rng := RandomNumberGenerator.new()
 var _style := -1
-var _target := ""
-var _playing := false
+var _previous_mode: ProcessMode
+var _home_door := ""
 
 
-func setup(renderer: BattlefieldRenderer, camera: Camera3D, sun: DirectionalLight3D) -> void:
-	_renderer = renderer
-	_renderer.separate_rooms = true
-	_renderer._interior_dirty = true
-	set_process(false)
-	_camera = camera
-	_sun = sun
-	_inside.background_mode = Environment.BG_COLOR
-	_inside.background_color = Color("14121b")
-	_inside.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_inside.ambient_light_color = Color("fff1dd")
-	_inside.ambient_light_energy = 1.0
+func setup(source: Node) -> void:
+	host = source
+	current = source
+	process_mode = PROCESS_MODE_ALWAYS
 	layer = 100
-	visible = false
-	var rect := ColorRect.new()
-	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_container = SubViewportContainer.new()
+	_container.stretch = true
+	_container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_container.hide()
+	if host.get("studio_preview") == false:
+		# 冒险菜单和任务对话框属于外层 Control，保持在房间视口之上。
+		_container.process_mode = PROCESS_MODE_ALWAYS
+		host.add_child(_container)
+		host.visibility_changed.connect(_sync_visibility)
+	else:
+		add_child(_container)
+	_cover = ColorRect.new()
+	_cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_mask.shader = preload("res://shaders/room_transition.gdshader")
-	rect.material = _mask
-	add_child(rect)
+	_cover.material = _mask
+	_cover.hide()
+	add_child(_cover)
 
 
-func initialize_at(cell: Vector2i) -> void:
-	_target = _renderer.room_at(cell)
-	if not _target.is_empty():
-		_switch_room()
-
-
-func follow(cell: Vector2i, flying := false) -> void:
-	_target = "" if flying else _renderer.room_at(cell)
-	if _playing or _target == _renderer.active_room:
+func _sync_visibility() -> void:
+	if current == host:
 		return
-	_playing = true
-	visible = true
-	while _target != _renderer.active_room:
-		_style = _rng.randi_range(0, 2) if _style < 0 else (_style + _rng.randi_range(1, 2)) % 3
-		_mask.set_shader_parameter("style", _style)
-		_mask.set_shader_parameter("opening", false)
-		var tween := create_tween().set_trans(Tween.TRANS_SINE)
-		tween.tween_method(_cover, 0.0, 1.0, HALF_SECONDS)
-		tween.tween_callback(_switch_room)
-		tween.tween_method(_cover, 1.0, 0.0, HALF_SECONDS)
-		await tween.finished
-	visible = false
-	_playing = false
+	if host.is_visible_in_tree():
+		host.process_mode = PROCESS_MODE_DISABLED
+		_container.process_mode = PROCESS_MODE_ALWAYS
+	else:
+		_container.process_mode = PROCESS_MODE_DISABLED
 
 
-func _cover(amount: float) -> void:
-	_mask.set_shader_parameter("cover", amount)
+func at(cell: Vector2i) -> Dictionary:
+	for door: Dictionary in current.chapter.get("doors", []):
+		if Vector2i(door.x, door.y) == cell and door.has("targetMapId"):
+			return door
+	return {}
 
 
-func _switch_room() -> void:
-	_mask.set_shader_parameter("opening", true)
-	var was_inside := _renderer.room_map != null
-	_renderer.switch_room(_target)
-	_target = _renderer.active_room
-	var indoor := _renderer.room_map != null
-	if indoor:
-		_camera.focus_position = _renderer.room_map.center()
-	if indoor != was_inside:
-		var board := _camera.get_parent() as IsoBoard
-		if indoor:
-			_outside = _camera.environment
-			_outside_zoom = _camera.zoom
-			if board != null:
-				_outside_target = board._target_zoom
-		_camera.zoom = 3.8 if indoor else _outside_zoom
-		if board != null:
-			board._target_zoom = _camera.zoom if indoor else _outside_target
-			board._zoom_anchor = Vector2.INF
-		_camera.environment = _inside if indoor else _outside
-		_sun.visible = not indoor
-		_renderer.atmosphere.set_indoors(indoor)
-	set_process(indoor)
-	_sync_actors()
-	map_changed.emit()
+func _destination(door: Dictionary) -> Dictionary:
+	var id: String = door.targetMapId
+	var home: bool = id == host.chapter.mapKey
+	var doc: Variant = host.chapter if home else host.chapter.doorMaps.get(id)
+	if not doc is Dictionary or not doc.get("doors") is Array:
+		return {"error": "找不到目标地图 " + id}
+	for entry in doc.doors:
+		if not entry is Dictionary or entry.get("id") != door.targetDoorId:
+			continue
+		if not home:
+			# 目标地图不要求另放玩家。只将当前行动角色带到指定入口。
+			var draft: Dictionary = doc.duplicate()
+			draft.mapKey = id
+			draft.mapType = "scene"
+			draft.playerUnits = [{"class": "swordsman", "x": entry.get("arrivalX"), "y": entry.get("arrivalY")}]
+			draft.user_assets = doc.get("user_assets", {}).duplicate()
+			draft.user_assets.merge(host.chapter.get("user_assets", {}), true)
+			var loaded := Loader.load_battlefield_inline(draft, id)
+			if not loaded.ok:
+				return {"error": loaded.error}
+			var chapter: Dictionary = loaded.chapter
+			var guest := _traveller.duplicate(true)
+			guest.position = chapter.playerUnits[0].position
+			chapter.playerUnits = [guest]
+			for key in ["studio_asset_root", "studio_blob_root"]:
+				if host.chapter.has(key):
+					chapter[key] = host.chapter[key]
+			return {"chapter": chapter}
+		var pos := Vector2i(entry.arrivalX, entry.arrivalY)
+		var occupant: Dictionary = host.grid.unit_at(pos.x, pos.y)
+		if not occupant.is_empty() and occupant.id != _traveller.id:
+			return {"error": "返回落点被占用"}
+		return {"position": pos}
+	return {"error": "找不到目标出入口 " + str(door.targetDoorId)}
 
 
-func _process(_delta: float) -> void:
-	_sync_actors()
-
-
-func _sync_actors() -> void:
-	var room := _renderer.room_map
-	for i in range(_hidden.size() - 1, -1, -1):
-		var actor := _hidden[i]
-		if not is_instance_valid(actor):
-			_hidden.remove_at(i)
-		elif room == null or (actor is UnitSprite3D and room.contains(Iso.world_to_grid(actor.global_position))):
-			actor.show()
-			_hidden.remove_at(i)
-	if room == null:
+func travel(door: Dictionary, unit: Dictionary) -> void:
+	if busy or door.is_empty():
 		return
-	for actor in _renderer.get_parent().get_children():
-		if actor is Animal or actor is UnitSprite3D:
-			if actor.visible and (actor is Animal or not room.contains(Iso.world_to_grid(actor.global_position))):
-				actor.hide()
-				_hidden.append(actor)
+	if current == host:
+		_traveller = unit
+		_home_door = door.id
+	var dest := _destination(door)
+	if dest.has("error"):
+		push_warning(dest.error)
+		if current.get("_hint") != null:
+			current._hint.text = dest.error
+		elif host.battle_ui != null:
+			host.battle_ui.show_toast(dest.error)
+		return
+	busy = true
+	if current == host:
+		_previous_mode = host.process_mode
+		host.process_mode = PROCESS_MODE_DISABLED
+	else:
+		current.process_mode = PROCESS_MODE_DISABLED
+	_style = _rng.randi_range(0, 2) if _style < 0 else (_style + _rng.randi_range(1, 2)) % 3
+	_mask.set_shader_parameter("style", _style)
+	_cover.show()
+	await _wipe(false)
+	if _viewport != null:
+		_container.remove_child(_viewport)
+		_viewport.queue_free()
+		_viewport = null
+	if dest.has("position"):
+		_container.hide()
+		current = host
+		var pos: Vector2i = dest.position
+		host.grid.place_unit(_traveller, pos.x, pos.y)
+		var sprite: UnitSprite3D = host._unit_sprites[_traveller.id]
+		sprite.global_position = sprite._b2_cell_world(pos)
+		host.board.camera.focus_position = sprite.global_position
+		sprite.update_state()
+		if host.has_method("_update_hint"):
+			host._update_hint()
+	else:
+		_viewport = SubViewport.new()
+		_viewport.own_world_3d = true
+		_container.add_child(_viewport)
+		if _container.get_parent() == host:
+			_container.move_to_front()
+		_container.show()
+		current = load("res://scripts/scenes/campaign_town.gd").new()
+		current.chapter = dest.chapter
+		current._room_transition = self
+		current.studio_preview = host.turn_director != null or host.get("studio_preview") == true
+		if not current.studio_preview:
+			current.party_roster = host.party_roster.duplicate(true)
+			current.dialogue_mount = host.dialogue_mount
+			current.input_blocked = host.input_blocked
+			current.facility_requested.connect(host.facility_requested.emit)
+		_viewport.add_child(current)
+		await get_tree().process_frame
+	await _wipe(true)
+	_cover.hide()
+	busy = false
+	if current == host:
+		host.process_mode = _previous_mode
+		returned.emit()
+
+
+func _wipe(opening: bool) -> void:
+	_mask.set_shader_parameter("opening", opening)
+	var tween := create_tween().set_trans(Tween.TRANS_SINE)
+	tween.tween_method(func(amount: float): _mask.set_shader_parameter("cover", amount),
+		1.0 if opening else 0.0, 0.0 if opening else 1.0, HALF_SECONDS)
+	await tween.finished
+
+
+func go_back() -> void:
+	if current != host and not busy:
+		travel({"targetMapId": host.chapter.mapKey, "targetDoorId": _home_door}, _traveller)

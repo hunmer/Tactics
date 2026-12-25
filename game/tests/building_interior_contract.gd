@@ -51,53 +51,20 @@ func _run() -> void:
 		var entry: Dictionary = {"instance_id": "house1", "asset_id": "house", "x": 2, "y": 2, "rotation": rotation}
 		expect(Layout.occupied_cells(entry, assets).size() == 36, "四向保持完整36格占地")
 		var blocks: Array[Vector2i] = Layout.blocking_cells(entry, assets)
-		expect(blocks.size() == 20, "四向仅19墙+1家具阻挡")
-		var door: Vector2i = Interior.cell_at(entry, Vector2i(2, 5), Vector2i(6, 6))
-		var floor: Vector2i = Interior.cell_at(entry, Vector2i(2, 4), Vector2i(6, 6))
-		var furniture: Vector2i = Interior.cell_at(entry, Vector2i(2, 2), Vector2i(6, 6))
-		expect(not blocks.has(door) and not blocks.has(floor) and blocks.has(furniture), "门地板可走家具阻挡")
-		var expected_doors: Array[Vector2i] = [Vector2i(4, 7), Vector2i(2, 4), Vector2i(5, 2), Vector2i(7, 5)]
-		expect(door == expected_doors[rotation], "门按顺时针旋转映射")
-		var rows: Array[String] = []
-		rows.resize(12)
-		rows.fill("............")
-		var json := {
-			"rows": rows,
-			"block_layout": BlockLayout.create(12, 12),
-			"user_assets": assets,
-			"buildings": [entry],
-			"playerUnits": [{"class": "swordsman", "x": floor.x, "y": floor.y}],
-			"enemyUnits": [{"class": "berserker", "x": 11, "y": 11}],
-		}
-		var loaded: Dictionary = Loader.load_battlefield_inline(JSON.parse_string(JSON.stringify(json)), "interior_test")
-		expect(loaded.get("ok", false), "含室内角色地图可加载: %s" % loaded.get("error", ""))
-		if not loaded.get("ok", false):
-			continue
-		var chapter: Dictionary = loaded["chapter"]
-		expect(chapter["user_assets"]["house"]["render"]["interior"] == interior, "室内元数据JSON往返保留")
-		var grid := Grid.new(12, 12, chapter["map"])
-		grid.apply_buildings(chapter["buildings"], chapter["user_assets"])
-		var outside: Vector2i = door + (door - floor)
-		var path: Array = grid.find_path(outside, floor, &"foot", 30)
-		expect(not path.is_empty(), "角色经门进入室内寻路")
-		expect(grid.find_path(outside, furniture, &"foot", 30).is_empty(), "家具不可成为寻路终点")
-		var changed_json: Dictionary = json.duplicate(true)
-		changed_json["user_assets"]["house"]["render"]["interior"]["rows"][0] = "......"
-		expect(not Loader.load_battlefield_inline(changed_json, "invalid_interior").get("ok", true), "地图加载严格拒绝非法室内快照")
-		var overlapping := json.duplicate(true)
-		overlapping["buildings"].append({"instance_id": "house2", "asset_id": "house", "x": 3, "y": 3, "rotation": 0})
-		expect(not Loader.load_battlefield_inline(overlapping).get("ok", true), "全占地建筑重叠仍拒绝")
-		var nonflat := json.duplicate(true)
-		nonflat.erase("block_layout")
-		var first_row: String = nonflat.rows[2]
-		nonflat.rows[2] = first_row.substr(0, 2) + "m" + first_row.substr(3)
-		expect(not Loader.load_battlefield_inline(nonflat).get("ok", true), "无显式高度时检测实际地形站立高度不平")
-		var blocked := json.duplicate(true)
-		blocked["playerUnits"][0]["x"] = furniture.x
-		blocked["playerUnits"][0]["y"] = furniture.y
-		expect(not Loader.load_battlefield_inline(blocked).get("ok", true), "拒绝角色压家具")
-		BlockLayout.set_z(json["block_layout"], Vector2i(2, 2), 1)
-		expect(not Loader.load_battlefield_inline(json).get("ok", true), "可进入房屋拒绝不平底面")
+		expect(blocks.size() == 36, "旧室内数据不再打开房屋占地")
+		var grid := Grid.new(12, 12, _terrain())
+		grid.apply_buildings([entry], assets)
+		var floor_cell := Interior.cell_at(entry, Vector2i(2, 4), Vector2i(6, 6))
+		expect(not grid.can_stand(floor_cell.x, floor_cell.y), "旧地板不可直接进入")
+	var demo := preload("res://tools/house_demo.gd").document()
+	var loaded := Loader.load_battlefield_inline(JSON.parse_string(JSON.stringify(demo)))
+	expect(loaded.ok, "门绑定随 JSON 往返 " + str(loaded.get("error", "")))
+	for change in [{"arrivalX": -1}, {"x": 2}, {"x": 7, "y": 7}, {"targetDoorId": ""}, {"buildingId": "missing"}]:
+		var bad := demo.duplicate(true)
+		bad.doors[0].merge(change, true)
+		expect(not Loader.load_battlefield_inline(bad).ok, "拒绝非法房门 " + str(change))
+	demo.doors.append(demo.doors[0].duplicate())
+	expect(not Loader.load_battlefield_inline(demo).ok, "拒绝重复门")
 	var old: Dictionary = descriptor.duplicate(true)
 	old["render"].erase("interior")
 	var entry: Dictionary = {"instance_id": "old", "asset_id": "old", "x": 0, "y": 0, "rotation": 0}
@@ -107,3 +74,12 @@ func _run() -> void:
 	expect(Layout.blocking_cells(entry, {"old": disabled}).size() == 36, "关闭入内恢复旧行为")
 	print("BUILDING_INTERIOR_CONTRACT %s checks=%d" % ["PASS" if failures == 0 else "FAIL", checks])
 	quit(0 if failures == 0 else 1)
+
+func _terrain() -> Array:
+	var rows := []
+	for y in 12:
+		var row := []
+		row.resize(12)
+		row.fill(&"plain")
+		rows.append(row)
+	return rows

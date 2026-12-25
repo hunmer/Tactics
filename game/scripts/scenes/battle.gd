@@ -98,6 +98,8 @@ var _result_visual_states: Dictionary = {}
 var grid: GridSystem
 var turn: TurnManager
 var chapter: Dictionary
+const RoomTransition = preload("res://scripts/battle/room_transition.gd")
+var _room_transition: RoomTransition
 var return_to_scene: String = BATTLE_LIST_SCENE
 ## 战斗是否已结束（胜利/败北）。置位后不再推进回合，防止 turn_director 循环空转。
 var _battle_ended: bool = false
@@ -129,8 +131,6 @@ var _perspective_models := false
 const LIGHTING_CYCLE_SECONDS := 180.0
 var _lighting_progress := 0.35
 var _sunlight: Node3D = null
-const RoomTransition = preload("res://scripts/battle/room_transition.gd")
-var _room_transition: RoomTransition
 var _battle_bgm_player: AudioStreamPlayer
 var _battle_bgm_previous_stream: AudioStream
 var _battle_bgm_previous_playing := false
@@ -361,7 +361,8 @@ func start_prebuilt() -> void:
 	battle_ui.visible = true
 	if not _save_notice.is_empty():
 		battle_ui.show_toast(_save_notice)
-	renderer.atmosphere.enable_weather_audio()
+	if not chapter.get("indoor", false):
+		renderer.atmosphere.enable_weather_audio()
 	_apply_battle_bgm(String(chapter.get("bgm", "")))
 	# 候选成为现役战场：挂自己的热重载控制器（新监听基线 = 本次提交后的指纹）。
 	_setup_hot_reload()
@@ -691,10 +692,6 @@ func _configure_battle_core() -> void:
 func _configure_render_layer() -> void:
 
 	_setup_b2_render()
-	if _room_transition != null:
-		turn_director.movement_cell.connect(_room_transition.follow)
-		_room_transition.map_changed.connect(_refresh_room_range)
-		range_overlay.cell_filter = _on_current_map
 	renderer.building_fade_enabled = false
 	# 2b. 演出音效/结算视觉模块（_build_ui 的信号连接走 battle 侧委托，先建实例与别名）
 	_sfx = BattleSfxScript.new()
@@ -956,15 +953,21 @@ func _setup_b2_render() -> void:
 	renderer.atmosphere.units = _unit_sprites
 	renderer.atmosphere.use_sky(_sunlight.world_environment.environment)
 	renderer.setup(grid)
-	renderer.atmosphere.set_weather(chapter.get("weather", "clear"))
-	if not chapter.get("buildings", []).is_empty():
+	if chapter.get("indoor", false):
+		_sunlight.sun.hide()
+		var ambient := Environment.new()
+		ambient.background_mode = Environment.BG_COLOR
+		ambient.background_color = Color("14121b")
+		ambient.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		ambient.ambient_light_color = Color("fff1dd")
+		board.camera.environment = ambient
+		renderer.atmosphere.set_indoors(true)
+	else:
+		renderer.atmosphere.set_weather(chapter.get("weather", "clear"))
+	if _room_transition == null and not chapter.get("doors", []).is_empty():
 		_room_transition = RoomTransition.new()
 		add_child(_room_transition)
-		_room_transition.setup(renderer, board.camera, _sunlight.sun)
-		for unit: Dictionary in chapter.playerUnits:
-			if not unit.get("isDead", false):
-				_room_transition.initialize_at(unit.position)
-				break
+		_room_transition.setup(self)
 	renderer.set_torch_blocks(chapter.get("torches", []))
 	var animal_cells := {}
 	for entry: Dictionary in chapter.get("animals", []):
@@ -979,7 +982,8 @@ func _setup_b2_render() -> void:
 	# 预建候选不接管全局音频（旧战场 BGM 仍在放；此刻换歌还会打架），
 	# start_prebuilt（旧局已释放）时才应用。
 	if not _prebuilt_mode:
-		renderer.atmosphere.enable_weather_audio()
+		if not chapter.get("indoor", false):
+			renderer.atmosphere.enable_weather_audio()
 		_apply_battle_bgm(String(chapter.get("bgm", "")))
 	_sync_building_view()
 	# 单位 sprite 流水线模块（本函数为预览/完整两条路径共用段，模块在此就位；
@@ -995,9 +999,7 @@ func _setup_b2_render() -> void:
 		Callable(renderer, "sort_for"),
 		Callable(renderer, "unit_level")
 	)
-	if renderer.room_map != null:
-		board.camera.focus_position = renderer.room_map.center()
-	elif renderer.stream == null:
+	if renderer.stream == null:
 		board.center_on_map(chapter.width, chapter.height)
 	else:
 		var cell := IsoProjection.world_to_grid(board.camera.focus_position)
@@ -1038,15 +1040,6 @@ func _b2_camera() -> Camera3D:
 ## renderer.pick_cell 逐层尝试柱顶投影，支持高低起伏地形。
 func _pick_battle_cell(screen_pos: Vector2) -> Vector2i:
 	return renderer.pick_cell(screen_pos, get_viewport().get_visible_rect().size)
-
-
-func _on_current_map(cell: Vector2i) -> bool:
-	return renderer.room_map == null or renderer.room_map.selectable(cell)
-
-
-func _refresh_room_range() -> void:
-	if mode == Mode.UNIT_SELECTED and not selected_unit.is_empty():
-		range_overlay.highlight_range(current_move_range, current_attack_tiles, selected_unit)
 
 
 ## 把 battle.gd 自己的方法注入 turn_director（让它能回交战斗演出 / 胜负 / 状态机修改，
@@ -1881,7 +1874,7 @@ func _unit_sprite_at_screen(screen_pos: Vector2) -> UnitSprite3D:
 	var closest := INF
 	for raw_sprite in _unit_sprites.values():
 		var sprite := raw_sprite as UnitSprite3D
-		if not is_instance_valid(sprite) or not sprite.is_visible_in_tree() or not sprite.hit_test_screen(screen_pos):
+		if not is_instance_valid(sprite) or not sprite.hit_test_screen(screen_pos):
 			continue
 		var camera := sprite._active_camera()
 		var distance := camera.global_position.distance_squared_to(sprite.global_position)
@@ -1893,6 +1886,8 @@ func _unit_sprite_at_screen(screen_pos: Vector2) -> UnitSprite3D:
 
 ## 供调试和契约冻结在指定时刻；仅驱动表现层。
 func set_lighting_cycle_progress(progress: float) -> void:
+	if chapter.get("indoor", false):
+		return
 	_lighting_progress = fposmod(progress, 1.0)
 	var night := SunlightSystemScript.night_amount_for_progress(_lighting_progress)
 	if is_instance_valid(_sunlight):
@@ -1945,8 +1940,7 @@ func _restore_battle_bgm() -> void:
 
 ## 鼠标静止时也更新指针，保证镜头移动、死亡和演出切换后不会留下旧目标。
 func _process(delta: float) -> void:
-	if renderer == null or renderer.active_room.is_empty():
-		set_lighting_cycle_progress(_lighting_progress + delta / LIGHTING_CYCLE_SECONDS)
+	set_lighting_cycle_progress(_lighting_progress + delta / LIGHTING_CYCLE_SECONDS)
 	_refresh_pointer_hover(get_viewport().get_mouse_position())
 
 
@@ -2147,8 +2141,6 @@ func _move_cursor(dx: int, dy: int) -> void:
 		return
 	var target := cursor_pos + _camera_relative_direction(Vector2i(dx, dy))
 	target = target.clamp(Vector2i.ZERO, Vector2i(grid.width - 1, grid.height - 1))
-	if not _on_current_map(target):
-		return
 	var aiming := battle_ui.is_picking_area()
 	if not aiming and battle_ui.has_open_menu():
 		return
@@ -2236,8 +2228,6 @@ func _on_end_turn() -> void:
 # 点击逻辑（与 TS 版一致）
 # ============================================================
 func _on_tile_click(x: int, y: int) -> void:
-	if not _on_current_map(Vector2i(x, y)):
-		return
 	if turn_director.is_hosting():
 		return
 	if mode == Mode.ENEMY_TURN or mode == Mode.ANIMATING:
@@ -2285,8 +2275,6 @@ func _on_tile_click(x: int, y: int) -> void:
 # 选中 & 范围高亮
 # ============================================================
 func _select_unit(u: Dictionary) -> void:
-	if _room_transition != null:
-		_room_transition.follow(u.position)
 	_handoff.cancel()
 	_clear_attack_preview_targets()
 	var selection_changed: bool = selected_unit.get(&"id") != u.id
@@ -2372,7 +2360,7 @@ func _update_hover_path(hover_cell: Vector2i) -> void:
 		_clear_attack_preview_targets()
 		var stand := _find_attack_stand(hover_cell)
 		if stand.x >= 0:
-			var atk_path := _movement_path(selected_unit, stand)
+			var atk_path := grid.find_path(selected_unit.position, stand, selected_unit.moveType, selected_unit.stats.mov)
 			if not atk_path.is_empty() and atk_path.size() >= 2:
 				range_overlay.show_path(atk_path, Color(1.0, 0.25, 0.25))
 				range_overlay.clear_threat_arrows()
@@ -2383,7 +2371,7 @@ func _update_hover_path(hover_cell: Vector2i) -> void:
 	# 移动路径：hover 移动范围内的空格 → 蓝色路径 + 所有威胁该落点的敌人抛物线。
 	if current_move_range.has(key):
 		_update_threat_arrows(hover_cell)
-		var path := _movement_path(selected_unit, hover_cell)
+		var path := grid.find_path(selected_unit.position, hover_cell, selected_unit.moveType, selected_unit.stats.mov)
 		if not path.is_empty() and path.size() >= 2:
 			range_overlay.show_path(path, Color(0.25, 0.55, 1.0))   # 蓝
 		else:
@@ -2509,7 +2497,7 @@ func _find_attack_stand(target_cell: Vector2i) -> Vector2i:
 		var attack_dist := absi(stand.x - target_cell.x) + absi(stand.y - target_cell.y)
 		if attack_dist < min_range or attack_dist > max_range:
 			continue
-		var path := _movement_path(selected_unit, stand)
+		var path := grid.find_path(selected_unit.position, stand, selected_unit.moveType, selected_unit.stats.mov)
 		if not path.is_empty() and path.size() < best_len:
 			best_len = path.size()
 			best = stand
@@ -2528,16 +2516,9 @@ func _open_menu_in_place() -> void:
 	battle_ui.open_unit_menu(u, u.position, u.position)
 
 
-func _movement_path(u: Dictionary, target: Vector2i) -> Array:
-	if renderer.room_map != null and renderer.room_map.contains(u.position):
-		var route: Array = renderer.room_map.path(u.position, target, grid)
-		return route if route.size() <= u.stats.mov + 1 else []
-	return grid.find_path(u.position, target, u.moveType, u.stats.mov)
-
-
 func _perform_move(u: Dictionary, target: Vector2i) -> void:
 	var from_pos: Vector2i = u.position
-	var path := _movement_path(u, target)
+	var path := grid.find_path(from_pos, target, u.moveType, u.stats.mov)
 	_clear_range_highlight()
 	if path.is_empty():
 		_select_unit(u)
@@ -2550,6 +2531,13 @@ func _perform_move(u: Dictionary, target: Vector2i) -> void:
 	_pending_move_undo = { &"unit": u, &"from": from_pos, &"facing": FacingRules.get_facing(u) }
 	var us: UnitSprite3D = _unit_sprites[u.id]
 	await turn_director.move_unit(us, path, true)
+	if _room_transition != null:
+		var door := _room_transition.at(target)
+		if not door.is_empty():
+			await _room_transition.travel(door, u)
+			if _room_transition.current != self:
+				await _room_transition.returned
+			target = u.position
 	battle_ui.open_unit_menu(u, target, from_pos)
 	_update_attack_preview_targets(target)
 	_update_threat_arrows(target)

@@ -146,7 +146,11 @@ func _show_town() -> void:
 	_srpg_screen_id = "town"
 	for child in _screens.get_children():
 		child.visible = child == _town
-	_town.process_mode = Node.PROCESS_MODE_INHERIT
+	_town.process_mode = Node.PROCESS_MODE_DISABLED if _town_in_door_map() else Node.PROCESS_MODE_INHERIT
+
+
+func _town_in_door_map() -> bool:
+	return _town != null and _town._room_transition != null and (_town._room_transition.busy or _town._room_transition.current != _town)
 
 
 func _home_or_map() -> void:
@@ -208,7 +212,7 @@ func _use_facility(action: String) -> void:
 
 
 func _on_town_click(event: InputEvent) -> void:
-	if _town == null or not _town.visible or _creating_adventure or _loading_town or modal_open():
+	if _town == null or not _town.visible or _town_in_door_map() or _creating_adventure or _loading_town or modal_open():
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		# 地图剧场演出中：点击只推进台词，不寻路。
@@ -1213,6 +1217,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _modal_layer.get_child_count() > 0:
 		return  # 弹层自行处理输入。
+	if _town_in_door_map() and _town.visible:
+		return  # 房间使用独立视口处理移动、对话和返回。
 	if _town != null and _town.visible and _town.is_staging():
 		return  # 剧场播放器自行处理推进 / Esc 跳过，其余按键演出期间无效。
 	if _town != null and _town.visible and event is InputEventKey and event.pressed and not event.echo:

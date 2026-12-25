@@ -27,6 +27,7 @@ import { readAnimals, setAnimal, type Species } from "./animals"
 import { UnitsPanel } from "./UnitsPanel"
 import { SelectedPanel, type SelectedMapItem } from "./SelectedPanel"
 import { CutscenePanel } from "./CutscenePanel"
+import { DoorPanel } from "./DoorPanel"
 import type { ApplyEdit } from "./useMapEditor"
 import type { DocumentBuildingRef, DocumentPropRef } from "./useDocumentProjections"
 import type { BattlefieldDocument, BatchCommand } from "./shared"
@@ -255,6 +256,7 @@ export function MapEditorPanels(props: MapEditorPanelsProps) {
     <Tabs value={editorTab} onValueChange={onTabChange} className="min-h-0 lg:flex-1">
       <TabsList className="grid w-full shrink-0 auto-cols-fr grid-flow-col [&>button]:px-0 [&>button]:text-xs" aria-label="编辑面板">
         <TabsTrigger value="map">地图</TabsTrigger>
+        <TabsTrigger value="doors">房门</TabsTrigger>
         <TabsTrigger value="units">单位</TabsTrigger>
         <TabsTrigger value="region">区域</TabsTrigger>
         <TabsTrigger value="preset">预设</TabsTrigger>
@@ -265,6 +267,9 @@ export function MapEditorPanels(props: MapEditorPanelsProps) {
       </TabsList>
       <TabsContent value="map" className="min-w-0 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
         <MapInfoPanel key={props.mapId} {...props} />
+      </TabsContent>
+      <TabsContent value="doors" forceMount className="min-w-0 data-[state=inactive]:hidden lg:min-h-0 lg:overflow-y-auto lg:pr-1">
+        <DoorPanel key={props.mapId} {...props} />
       </TabsContent>
       <TabsContent value="units" className="grid content-start gap-4 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
       <UnitsPanel
@@ -394,6 +399,7 @@ export function MapEditorPanels(props: MapEditorPanelsProps) {
         />
       </TabsContent>
       <TabsContent value="selected" className="grid content-start gap-4 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
+        {selectedBuilding && <button className="rounded-md border p-2 text-sm" onClick={() => onTabChange("doors")}>设置房门与出入口</button>}
         <SelectedPanel
           projectId={projectId}
           selection={selectedMapItem}

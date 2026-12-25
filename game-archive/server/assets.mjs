@@ -848,6 +848,11 @@ export function collectReferencedAssetIds(document) {
   const record = (assetId, path) => {
     if (assetId !== "" && !references.has(assetId)) references.set(assetId, path)
   }
+  for (const [id, map] of Object.entries(document?.doorMaps ?? {})) {
+    for (const [asset, path] of collectReferencedAssetIds({ ...map, doorMaps: undefined })) {
+      record(asset, `doorMaps.${id}.${path}`)
+    }
+  }
 
   if (Array.isArray(document?.buildings)) {
     document.buildings.forEach((entry, index) => {

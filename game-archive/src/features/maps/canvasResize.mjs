@@ -188,6 +188,12 @@ export function resizeCanvas(document, plan, options = {}) {
 	}
 
 	let shifted = { ...document }
+	if (Array.isArray(document.doors)) {
+		shifted.doors = document.doors.map(d => ({ ...d, x: d.x + dx, y: d.y + dy,
+			arrivalX: d.arrivalX + dx, arrivalY: d.arrivalY + dy }))
+		if (shifted.doors.some(d => [d.x, d.arrivalX].some(x => x < 0 || x >= width) ||
+			[d.y, d.arrivalY].some(y => y < 0 || y >= height))) throw new BattlefieldError("请先移动或删除裁剪区域内的出入口", "doors")
+	}
 	const nextTerrain = shiftTerrain(document, terrain, width, height, dx, dy)
 	if (terrain.shape === "rows") {
 		shifted.rows = nextTerrain.rows

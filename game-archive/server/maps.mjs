@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto"
+import { attachDoorMaps } from "./door-maps.mjs"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { deleteMapEnvelope, mapPath, readMapEnvelope, saveMapEnvelope } from "./map-storage.mjs"
 import { dirname, join, resolve } from "node:path"
@@ -311,6 +312,17 @@ export function registerMapRoutes(app, { mapsRoot, assetsRoot, launchMapPreview,
     const result = prepareMapPreview(draft, level, request.body.mapType, assetsRoot, projectId)
     if (result.error) return response.status(400).json(result)
     const { document } = result
+    try {
+      attachDoorMaps(document, request.params.mapId, mapsRoot, projectId)
+      if (document.doorMaps && assetsRoot) {
+        const refs = collectReferencedAssetIds(document)
+        const assets = readLibrary(assetsRoot, projectId).assets
+        document.user_assets = { ...document.user_assets, ...Object.fromEntries(assets.filter(a => refs.has(a.id)).map(a => [a.id, a])) }
+      }
+    } catch (error) {
+      if (error instanceof BattlefieldError) return response.status(400).json({ error: error.message, path: error.path })
+      throw error
+    }
     const cutscene = request.body.cutscene
     if (cutscene !== undefined) {
       if (typeof cutscene !== "string" || !(document.cutscenes ?? []).some(({ id }) => id === cutscene)) {
@@ -357,7 +369,9 @@ export function prepareMapPreview(draft, level, mapType, assetsRoot, projectId) 
     mapType === "scene" ? { ...previewLevel, mapType: "scene" } : previewLevel,
   )
   if (document.mapType === "scene" && !document.playerUnits?.length) {
-    return { error: "场景测试需要在地图上放置一个我方角色作为出生点。", path: "playerUnits" }
+    const spawn = document.doors?.[0]
+    if (!spawn) return { error: "场景测试需要在地图上放置一个我方角色作为出生点。", path: "playerUnits" }
+    document.playerUnits = [{ class: "swordsman", x: spawn.arrivalX, y: spawn.arrivalY }]
   }
   const hasPlayers = document.playerUnits?.length || (document.deploymentLimit && document.initialRoster?.length)
   if (!hasPlayers || !document.enemyUnits?.length) {

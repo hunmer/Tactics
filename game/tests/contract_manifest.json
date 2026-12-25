@@ -133,7 +133,7 @@
    "known_status": "pass",
    "parallel_safe": false,
    "fast_flag_safe": false,
-   "evidence": "室内描述符、战场 JSON 加载、建筑占用与四向寻路（纯逻辑）"
+   "evidence": "旧建筑四向阻挡、房门 JSON 加载和坐标校验"
   },
   {
    "name": "building_interior_visual",
@@ -146,7 +146,7 @@
    "known_status": "pass",
    "parallel_safe": false,
    "fast_flag_safe": false,
-   "evidence": "2026-11-18 PASS 209项：真实房屋4旋转×4相机、真实地板低墙家具、门格对齐、外观移除恢复、zoom1.8/1.5滞回与重建清理"
+   "evidence": "房屋放大保持外观，独立地图、命名房门往返、天气及落点恢复"
   },
   {
    "name": "building_occlusion",

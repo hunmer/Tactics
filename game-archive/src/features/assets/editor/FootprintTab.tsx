@@ -81,7 +81,7 @@ export function FootprintTab({
             <NumberInput value={render.ground_width_px as number | undefined} min={0} step={1} onChange={(ground) => patchRender({ ground_width_px: ground ?? 0 })} />
           </Field>
           {render.interior !== undefined && (
-            <Field label="室内配置（保留原值，P3 后续开放编辑）">
+            <Field label="旧通道数据（房门请在地图编辑器中绑定）">
               <pre className="max-h-32 overflow-auto rounded-md border bg-muted/30 p-2 font-mono text-[11px] leading-relaxed">
                 {JSON.stringify(render.interior, null, 2)}
               </pre>

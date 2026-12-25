@@ -176,6 +176,7 @@ export function applyMapType(compiled, level) {
 export function inspectBattlefield(document, { allowEmptySides = false } = {}) {
   assertDocument(document)
   const terrain = parseTerrain(document)
+  inspectDoors(document, terrain)
   const hasReserves = Array.isArray(document.initialRoster) && document.initialRoster.length > 0
   const units = parseUnits(document, terrain, { strict: !allowEmptySides, hasReserves })
   const variants = document.difficultyUnits ?? {}
@@ -209,6 +210,33 @@ export function inspectBattlefield(document, { allowEmptySides = false } = {}) {
     warnings.push("同时存在 \"rows\" 与 \"map\"：按 Godot 优先级使用 rows 编辑，\"map\" 原样保留")
   }
   return { grid: terrain.grid, warnings, terrainReadOnly }
+}
+
+function inspectDoors(doc, { grid }) {
+  if (doc.indoor !== undefined && typeof doc.indoor !== "boolean") throw fail("室内标记必须是布尔值", "indoor")
+  if (doc.doors === undefined) return
+  if (!Array.isArray(doc.doors)) throw fail("出入口必须是数组", "doors")
+  const ids = new Set(), cells = new Set()
+  for (const [index, door] of doc.doors.entries()) {
+    const path = `doors[${index}]`
+    if (!isPlainObject(door) || typeof door.id !== "string" || !door.id.trim() || ids.has(door.id))
+      throw fail("出入口名称不能为空或重复", path)
+    ids.add(door.id)
+    const key = `${door.x},${door.y}`
+    if (cells.has(key)) throw fail("同一格不能放置多个出入口", path)
+    cells.add(key)
+    for (const [x, y] of [[door.x, door.y], [door.arrivalX, door.arrivalY]]) {
+      if (![x, y].every(Number.isSafeInteger) || !grid[y]?.[x] || NON_STANDABLE.has(grid[y][x]) || isBlockCellEmpty(doc.block_layout, x, y))
+        throw fail("触发格和抵达格必须在可站立的地形上", path)
+    }
+    if (door.buildingId !== undefined && (!Array.isArray(doc.buildings) || !doc.buildings.some(b => b?.instance_id === door.buildingId)))
+      throw fail("绑定的房屋不存在", path)
+    if (door.targetMapId !== undefined || door.targetDoorId !== undefined) {
+      if (typeof door.targetMapId !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(door.targetMapId)
+          || typeof door.targetDoorId !== "string" || !door.targetDoorId.trim())
+        throw fail("请选择目标地图和目标出入口", path)
+    }
+  }
 }
 
 /**
@@ -977,7 +1005,8 @@ function parseUnits(document, terrain, { strict = true, hasReserves = false } = 
   for (const side of SIDES) {
     const raw = document[side]
     const autoDeploy = side === "playerUnits" && hasReserves && document.deploymentLimit !== undefined
-    const required = strict && side !== "npcUnits" && !autoDeploy && !(side === "enemyUnits" && document.mapType === "scene")
+    const roomEntry = document.indoor === true && document.doors?.length && document.mapType === "scene"
+    const required = strict && !roomEntry && side !== "npcUnits" && !autoDeploy && !(side === "enemyUnits" && document.mapType === "scene")
     let list
     if (raw === undefined) {
       if (required) throw fail(`"${side}" 为空（双方至少各 1 个单位）`, side)

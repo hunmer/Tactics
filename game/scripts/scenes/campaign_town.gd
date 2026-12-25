@@ -98,7 +98,7 @@ func _sync_lantern() -> void:
 
 
 func _ready() -> void:
-	set_process_unhandled_input(studio_preview)
+	set_process_unhandled_input(studio_preview or _room_transition != null)
 	visibility_changed.connect(_reset_pan)
 	hero = chapter.playerUnits[0]
 	if party_roster.is_empty():
@@ -247,6 +247,9 @@ func _setup_environment_controls() -> void:
 	var panel := preload("res://ui/layouts/town_environment.tscn").instantiate() as PanelContainer
 	add_child(panel)
 	var row := panel.get_node("Rows/Row")
+	if chapter.get("indoor", false):
+		for control in ["clear", "rain", "snow", "Time", "Clock"]:
+			row.get_node(control).hide()
 	row.get_node("Cinematic").pressed.connect(_set_cinematic.bind(true))
 	for mode: String in ["clear", "rain", "snow"]:
 		var button := row.get_node(mode) as Button
@@ -398,11 +401,14 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _talking or _staging:
+	if _talking or _staging or (_room_transition != null and _room_transition.busy) or (input_blocked.is_valid() and input_blocked.call()):
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
-			get_tree().quit()
+			if _room_transition != null and _room_transition.host != self:
+				_room_transition.go_back()
+			elif studio_preview:
+				get_tree().quit()
 		elif event.keycode in [KEY_E, KEY_ENTER]:
 			interact()
 		elif CURSOR_KEY_DIRECTIONS.has(event.keycode):
@@ -512,8 +518,16 @@ func _update_hint() -> void:
 			nearby = {"npc": npc, "label": "交谈 · %s%s" % [npc.name, trade]}
 			break
 	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
+	if _room_transition != null and not actor.rides_wyvern():
+		for door: Dictionary in chapter.get("doors", []):
+			if door.has("targetMapId") and GridSystem.distance(hero.position, Vector2i(door.x, door.y)) == 1:
+				prompt = "走到 %s (%d, %d) 进入 %s" % [door.id, door.x, door.y, door.targetDoorId]
+				break
 	var view := "透视" if board.camera.map_perspective else "正交"
-	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
+	var escape := "退出" if studio_preview else "菜单"
+	if _room_transition != null and _room_transition.host != self:
+		escape = "返回原图"
+	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, escape, prompt, view]
 	_hint.text += "  ·  P 换装与队列  ·  F 队伍跟随（%s）" % ("无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关"))
 	if actor.is_riding() or not _paused_mount.is_empty():
 		_hint.text += "  ·  G " + ("下坐骑" if actor.is_riding() else "上坐骑")
@@ -580,8 +594,6 @@ func _can_cross(origin: Vector2i, target: Vector2i) -> bool:
 func _walking_path(goal: Vector2i) -> Array:
 	if actor.rides_wyvern():
 		return grid.find_path(hero.position, goal, &"town_flight", grid.width * grid.height)
-	if renderer.room_map != null and renderer.room_map.contains(hero.position):
-		return renderer.room_map.path(hero.position, goal, grid)
 	return grid.find_path(hero.position, goal, &"foot", grid.width * grid.height, true, _can_cross)
 
 
@@ -904,15 +916,14 @@ func _track_portrait(sprite: UnitSprite3D) -> void:
 
 
 func _start_step(direction: Vector2i, sprint := false) -> bool:
+	if _room_transition != null and (_room_transition.busy or _room_transition.current != self):
+		return false
 	if _talking or _staging or moving or direction not in CURSOR_KEY_DIRECTIONS.values():
 		return false
 	var target: Vector2i = hero.position + direction
 	var flying := actor.rides_wyvern()
 	if flying:
 		if not _flight_cell(target):
-			return false
-	elif renderer.room_map != null and renderer.room_map.contains(hero.position):
-		if not renderer.room_map.can_step(hero.position, target) or not _free_cell(target):
 			return false
 	elif not _free_cell(target) or not _can_cross(hero.position, target):
 		return false
@@ -928,6 +939,12 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 	actor.move_along_path([target], func() -> void:
 		moving = false
 		actor.set_flight_overlay(requires_flight())
+		if not flying and _room_transition != null:
+			var door := _room_transition.at(target)
+			if not door.is_empty():
+				cancel_route()
+				_room_transition.travel(door, hero)
+				return
 		if _route.size() <= 1:
 			var target_npc := _target_npc
 			cancel_route()
@@ -972,11 +989,8 @@ func _follow_camera(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	# 大地图可能在队长到达后才加载房屋。飞越屋顶不进屋。
-	if _room_transition != null:
-		_room_transition.follow(hero.position, actor.rides_wyvern())
 	# 正式场景由冒险主界面轮询，独立测试自行处理长按和寻路。
-	if studio_preview:
+	if studio_preview or (_room_transition != null and _room_transition.host != self):
 		poll_movement(delta)
 	if not moving and actor.get_pose() == &"run":
 		actor.set_pose(&"idle")
@@ -991,6 +1005,10 @@ func _process(delta: float) -> void:
 
 
 func poll_movement(delta := 0.0) -> void:
+	if _room_transition != null and (_room_transition.busy or _room_transition.current != self):
+		return
+	if input_blocked.is_valid() and input_blocked.call():
+		return
 	if _talking or _staging or has_node("Wardrobe"):
 		return
 	_wander(delta)

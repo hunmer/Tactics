@@ -113,15 +113,15 @@ func _run() -> void:
 		check(Vector2i(x, 15) in route, "实际经过桥面 %d" % x)
 	battle._toggle_building_pilot()
 	camera.zoom = 2.0
-	r._sync_interiors()
+	r._process(0.0)
 	check(models.instances.is_empty() and _sprites(r) == 12, "全部切回原图")
 	check(occupied == grid.building_cells and route == _route(grid, unit), "切换前后占地与寻路一致")
 	camera.zoom = 4.0
-	r._sync_interiors()
-	check(r.interior_states_snapshot().get(BRIDGE, false), "原图仍支持桥面揭露")
+	r._process(0.0)
+	check(_sprites(r) == 12, "放大不切成室内剖面")
 	battle._toggle_building_pilot()
-	r._sync_interiors()
-	check(models.instances.size() == 12 and _sprites(r) == 0 and r._interior_view.visible_room_count == 0, "满倍率只显示三维桥")
+	r._process(0.0)
+	check(models.instances.size() == 12 and _sprites(r) == 0, "满倍率只显示三维桥")
 	if failed:
 		battle.free()
 		quit(1)

@@ -9,6 +9,16 @@ static func enabled(descriptor: Dictionary) -> bool:
 	return interior is Dictionary and interior.get("enabled", false) == true
 
 
+## 旧版桥梁与城门复用格局数据，普通房屋的内部不再参与室外通行。
+static func is_passage(descriptor: Dictionary) -> bool:
+	if not enabled(descriptor):
+		return false
+	var render: Dictionary = descriptor.render
+	var footprint: Dictionary = render.get("footprint", {})
+	return bool(render.interior.get("bridge_deck", false)) or "bridge" in descriptor.get("tags", []) \
+		or descriptor.get("id") == "ac_gate" or mini(int(footprint.get("w", 0)), int(footprint.get("h", 0))) < 3
+
+
 static func validate(raw: Variant, footprint: Dictionary) -> String:
 	if not raw is Dictionary:
 		return "render.interior 必须是对象"

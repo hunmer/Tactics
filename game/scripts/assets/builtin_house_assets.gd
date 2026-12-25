@@ -1,4 +1,4 @@
-## builtin_house_assets.gd — 内置6×6单层可进入房屋，源图由建筑CLI真实生成。
+## builtin_house_assets.gd — 内置6×6单层房屋外观，源图由建筑CLI真实生成。
 ## sheet 实体由战棋工作室服务端种子内容持有，由 FileAccess 读取同仓库目录或边车包。
 const Catalog = preload("res://scripts/assets/user_asset_catalog.gd")
 const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
@@ -13,14 +13,6 @@ const FOOTPRINT := {"w": 6, "h": 6}
 ## CLI prefabStats 原点(257.289914,342.914093)，8.24米方台基投影宽404.910107px。
 const GROUND_WIDTH_PX := 404.91010711440094
 const PIVOT := {"x": 0.5025193634904326, "y": 0.6697540881141923}
-const INTERIOR := {
-	"enabled": true,
-	"rows": ["######", "#....#", "#.F..#", "#....#", "#....#", "##DD##"],
-	"reveal_zoom": 1.8,
-	"hide_zoom": 1.5,
-}
-
-
 ## 注册与重入收敛；保留已有用户标定和改名，不修改其他条目。
 static func ensure(service) -> Dictionary:
 	if service == null:
@@ -38,9 +30,6 @@ static func ensure(service) -> Dictionary:
 	var render: Dictionary = descriptor.get("render", {}).duplicate(true)
 	if float(render.get("ground_width_px", 0.0)) <= 0.0:
 		render = default_render()
-	elif not render.has("interior"):
-		# 已自行导入同一真实房屋时补室内布局；不覆盖已有室内编辑。
-		render["interior"] = INTERIOR.duplicate(true)
 	descriptor["render"] = render
 	var changed: bool = descriptor != before
 	if changed:
@@ -60,7 +49,7 @@ static func default_render() -> Dictionary:
 	render.merge({
 		"direction_mode": "four_directions", "mode": "full", "crop": null,
 		"footprint": FOOTPRINT.duplicate(), "pivot": PIVOT.duplicate(), "pivot_space": "frame",
-		"ground_width_px": GROUND_WIDTH_PX, "scale": 1.0, "interior": INTERIOR.duplicate(true),
+		"ground_width_px": GROUND_WIDTH_PX, "scale": 1.0,
 	}, true)
 	return render
 
