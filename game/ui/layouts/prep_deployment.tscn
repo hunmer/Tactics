@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/views/prep_deployment.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="2"]
+
+[ext_resource type="Script" path="res://scripts/sunlight_system.gd" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.105, 0.08, 0.06, 1)
+border_width_left = 3
+border_color = Color(0.78, 0.61, 0.31, 1)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 24.0
+content_margin_bottom = 20.0
+
+[node name="PrepDeployment" type="HBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+script = ExtResource("1")
+
+[node name="Map" type="SubViewportContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="World" type="SubViewport" parent="Map"]
+own_world_3d = true
+size = Vector2i(960, 720)
+render_target_update_mode = 4
+
+[node name="Sunlight" type="Node3D" parent="Map/World"]
+script = ExtResource("3")
+
+[node name="Tiles" type="Control" parent="Map"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+clip_contents = true
+
+[node name="Sidebar" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Column" type="VBoxContainer" parent="Sidebar"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Sidebar/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.54, 1)
+theme_override_font_sizes/font_size = 24
+text = "编队配置"
+
+[node name="Hint" type="Label" parent="Sidebar/Column"]
+layout_mode = 2
+text = "点击蓝色地块，再选择角色。\n右键拖动地图，滚轮缩放。"
+autowrap_mode = 3
+
+[node name="Selected" type="Label" parent="Sidebar/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.54, 1)
+text = "请选择部署位置"
+
+[node name="Scroll" type="ScrollContainer" parent="Sidebar/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Roster" type="VBoxContainer" parent="Sidebar/Column/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Confirm" parent="Sidebar/Column" instance=ExtResource("2")]
+layout_mode = 2
+text = "确认编队"
+hotkey = "A"
+
+[node name="Cancel" parent="Sidebar/Column" instance=ExtResource("2")]
+layout_mode = 2
+text = "取消"
+hotkey = "B"

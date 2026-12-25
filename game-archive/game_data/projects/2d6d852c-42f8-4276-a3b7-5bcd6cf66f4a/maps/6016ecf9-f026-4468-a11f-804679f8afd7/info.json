@@ -1,0 +1,494 @@
+{
+	"id": "6016ecf9-f026-4468-a11f-804679f8afd7",
+	"name": "新王城 · 石砌王座厅",
+	"revision": 1,
+	"updatedAt": "2026-12-24T18:29:30.696Z",
+	"document": {
+		"indoor": true,
+		"id": "in_throne_room",
+		"name": "新王城 · 石砌王座厅",
+		"description": "新王城的王座厅：黑石方柱、深紫长毯与高台上的黑铁王座，空旷得只剩脚步声。结局四「孤王之愿」舞台。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_throne_room_throne_1",
+				"asset_id": "in_throne_room_throne",
+				"x": 9,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_banner_2",
+				"asset_id": "in_throne_room_banner",
+				"x": 7,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_banner_3",
+				"asset_id": "in_throne_room_banner",
+				"x": 12,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_arch_4",
+				"asset_id": "in_throne_room_arch",
+				"x": 8,
+				"y": 15,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_stone_pillar_5",
+				"asset_id": "in_throne_room_stone_pillar",
+				"x": 5,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_stone_pillar_6",
+				"asset_id": "in_throne_room_stone_pillar",
+				"x": 14,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_stone_pillar_7",
+				"asset_id": "in_throne_room_stone_pillar",
+				"x": 5,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_stone_pillar_8",
+				"asset_id": "in_throne_room_stone_pillar",
+				"x": 14,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_stone_pillar_9",
+				"asset_id": "in_throne_room_stone_pillar",
+				"x": 5,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_stone_pillar_10",
+				"asset_id": "in_throne_room_stone_pillar",
+				"x": 14,
+				"y": 13,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_brazier_11",
+				"asset_id": "in_throne_room_brazier",
+				"x": 5,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_brazier_12",
+				"asset_id": "in_throne_room_brazier",
+				"x": 14,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_brazier_13",
+				"asset_id": "in_throne_room_brazier",
+				"x": 5,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_brazier_14",
+				"asset_id": "in_throne_room_brazier",
+				"x": 14,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_armor_stand_15",
+				"asset_id": "in_throne_room_armor_stand",
+				"x": 1,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_armor_stand_16",
+				"asset_id": "in_throne_room_armor_stand",
+				"x": 1,
+				"y": 10,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_armor_stand_17",
+				"asset_id": "in_throne_room_armor_stand",
+				"x": 18,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_throne_room_armor_stand_18",
+				"asset_id": "in_throne_room_armor_stand",
+				"x": 18,
+				"y": 10,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 9,
+				"y": 13
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_throne_room_throne": {
+				"id": "in_throne_room_throne",
+				"name": "黑铁王座",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_throne_room_throne_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 447647,
+				"sha256": "ab516d26675591bb44844eb5fc0403b60b494a6328381a7517c9294302a18d9f",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 275,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7891
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_throne_room_banner": {
+				"id": "in_throne_room_banner",
+				"name": "深紫立旗",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_throne_room_banner_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 220181,
+				"sha256": "679aa36ba6a01f8def3c9a6266344e1075ce5cbb409ba6d5446dbbae622efa52",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 96.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8594
+					},
+					"pivot_space": "frame",
+					"scale": 0.4782776137242496
+				}
+			},
+			"in_throne_room_stone_pillar": {
+				"id": "in_throne_room_stone_pillar",
+				"name": "黑石方柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_throne_room_stone_pillar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 418175,
+				"sha256": "39dc817503a24c88e4bd71ed186e9a9c71a9f82a64775c2b8fbf059f9d5ead3c",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 197,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8281
+					},
+					"pivot_space": "frame",
+					"scale": 1.0944444444444446
+				}
+			},
+			"in_throne_room_armor_stand": {
+				"id": "in_throne_room_armor_stand",
+				"name": "空盔甲架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_throne_room_armor_stand_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 342372,
+				"sha256": "2128cf5b38802497be4e7bedea88627da5812dd9ab197804c6e5466789c2ef6d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 181,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8281
+					},
+					"pivot_space": "frame",
+					"scale": 0.5502106303307677
+				}
+			},
+			"in_throne_room_brazier": {
+				"id": "in_throne_room_brazier",
+				"name": "火盆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_throne_room_brazier_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 593763,
+				"sha256": "68839bd69a8e4e4caf5e2184fbc1751ca93cbae9a6098c6372ebad075fe04a38",
+				"saved": true,
+				"tags": [
+					"interior",
+					"fire"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 366,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.75
+					},
+					"pivot_space": "frame",
+					"scale": 0.80560168997669
+				}
+			},
+			"in_throne_room_arch": {
+				"id": "in_throne_room_arch",
+				"name": "王座厅拱门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_throne_room_arch_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 480135,
+				"sha256": "8da00ddd3cc22144fb869876a83b7054ea36269b2993a6b3167766cffc8f41f8",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								3,
+								0
+							]
+						]
+					},
+					"ground_width_px": 319,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.791
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_throne_room_darkwall": {
+				"id": "in_throne_room_darkwall",
+				"name": "深灰石矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_throne_room_darkwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9353,
+				"sha256": "1efd0bc10ae972a108b7d4a16c8b67bf3fd0d83d5cb4b550155420bf80ec01dc",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_throne_room_blackstone": {
+				"id": "in_throne_room_blackstone",
+				"name": "黑石地面",
+				"kind": "terrain",
+				"image": "tiles/in_throne_room_blackstone.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10020,
+				"sha256": "5e47fa2c401254bb03f4107e40de093faf112caab5e47527b7dabe65bc223cf9",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_throne_room_purplecarpet": {
+				"id": "in_throne_room_purplecarpet",
+				"name": "深紫长毯",
+				"kind": "terrain",
+				"image": "tiles/in_throne_room_purplecarpet.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9955,
+				"sha256": "b34e05cb72ad5b4e9614b349fc5b226e2354f1301ff107424a2a4eed45e25fab",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_guard",
+				"name": "沉默的王座卫兵",
+				"x": 7,
+				"y": 6
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_messenger",
+				"name": "等候召见的信使",
+				"x": 12,
+				"y": 11
+			}
+		],
+		"mapType": "scene"
+	}
+}

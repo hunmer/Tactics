@@ -17,8 +17,11 @@ async function fixtureRoot(directory) {
 	const root = join(directory, "game")
 	const fields = join(root, "data/battlefields")
 	const fixtures = join(sourceRoot, "tests/fixtures")
-	await cp(join(fixtures, "battlefields"), fields, { recursive: true })
-	for (const dir of ["tiles", "assets"]) await symlink(join(sourceRoot, dir), join(root, dir), "dir")
+	await mkdir(fields, { recursive: true })
+	for (const name of ["building_demo.json", "lumina_glade.json"]) {
+		await cp(join(fixtures, "battlefields", name), join(fields, name))
+	}
+	await symlink(join(sourceRoot, "assets"), join(root, "assets"), "dir")
 	const campaign = JSON.parse(readFileSync(join(fixtures, "campaign/legacy_campaign.json")))
 	for (const level of campaign.levels) {
 		const field = JSON.parse(readFileSync(join(fields, "building_demo.json")))

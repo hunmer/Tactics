@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
+import { useEffect, useRef, useState, type RefObject } from "react"
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   PointerEvent as ReactPointerEvent,
@@ -12,7 +12,7 @@ import { cellKeyOf, dragProjection } from "./geometry"
 import { terrainHitCell } from "./terrainChunks"
 import { canEdgePan } from "./edgePan.mjs"
 import { portraitUvCenter, updateBuildingHover, visibleSceneryHit } from "./entityVisuals"
-import type { BuildingView, Cell, GridDimensions, InteractionState, Map3DViewProps, SceneBundle, SceneRef } from "./types"
+import type { BuildingView, Cell, GridDimensions, InteractionState, Map3DViewProps, SceneRef } from "./types"
 import type { CanvasPlant, SceneryTarget } from "../types"
 
 const EDGE_PAN_MARGIN = 28
@@ -113,7 +113,7 @@ export function useMap3DInteraction(
     if (click) {
       const start = state.regionStart
       const withinClickDistance = Math.hypot(event.clientX - click.x, event.clientY - click.y) < 4
-      const end = !withinClickDistance && start ? cellFromPointer(event.clientX, event.clientY, false) : null
+      const end = !withinClickDistance && start ? pickPointer(event.clientX, event.clientY).cell : null
       state.regionStart = null
       state.regionRect = null
       setRegionDrag(null)
@@ -137,7 +137,7 @@ export function useMap3DInteraction(
           const bounds = bundleRef.current?.renderer.domElement.getBoundingClientRect()
           const inside = bounds && event.clientX >= bounds.left && event.clientX < bounds.right &&
             event.clientY >= bounds.top && event.clientY < bounds.bottom
-          const end = inside ? cellFromPointer(event.clientX, event.clientY, false) : null
+          const end = inside ? pickPointer(event.clientX, event.clientY).cell : null
           if (end?.x === x && end.y === y) onActivateRef.current(x, y)
         } else if (state.downBuildingId) onSelectBuildingRef.current?.(state.downBuildingId)
         else onActivateRef.current(x, y)
@@ -172,63 +172,46 @@ export function useMap3DInteraction(
     setRegionDrag(null)
   }
 
-  /** 指针 → 文档格。选取头像和擦除素材可直接命中可见贴图。 */
-  const cellFromPointer = useCallback(
-    (clientX: number, clientY: number, includeEntities: boolean): { x: number; y: number } | null => {
-      const bundle = bundleRef.current
-      if (!bundle || !bundle.terrain) return null
-      const canvas = bundle.renderer.domElement
-      const rect = canvas.getBoundingClientRect()
-      if (rect.width === 0 || rect.height === 0) return null
-      const ndc = new THREE.Vector2(
-        ((clientX - rect.left) / rect.width) * 2 - 1,
-        -((clientY - rect.top) / rect.height) * 2 + 1,
-      )
-      bundle.raycaster.setFromCamera(ndc, bundle.camera)
-      const hits = bundle.raycaster.intersectObject(bundle.terrain, true)
-      if (includeEntities && pickPortraits) {
-        for (const hit of bundle.raycaster.intersectObjects(bundle.unitsGroup.children, false)) {
-          if (hits[0] && hits[0].distance < hit.distance) break
-          // Sprite raycast 返回矩形命中，过滤透明边角。
-          if (hit.uv && hit.uv.distanceToSquared(portraitUvCenter) > 0.25) continue
-          return hit.object.userData.cell as { x: number; y: number }
-        }
-      }
-      if (includeEntities && pickScenery) {
-        const scenery = [...bundle.trees.children, ...bundle.buildingsGroup.children]
-        for (const hit of bundle.raycaster.intersectObjects(scenery, false)) {
-          if (hits[0] && hits[0].distance < hit.distance) break
-          if (visibleSceneryHit(hit)) return hit.object.userData.cell as { x: number; y: number }
-        }
-      }
-      return hits[0] ? terrainHitCell(hits[0]) : null
-    },
-    [pickPortraits, pickScenery],
-  )
-
-  function sceneryFromPointer(bundle: SceneBundle, clientX: number, clientY: number): THREE.Object3D | null {
-    if (!bundle.terrain) return null
-    const canvas = bundle.renderer.domElement
-    const rect = canvas.getBoundingClientRect()
-    if (rect.width === 0 || rect.height === 0) return null
-    const ndc = new THREE.Vector2(
+  // 同一次指针事件只取一次地形深度，头像、场景遮挡、建筑高亮和格子共用结果。
+  function pickPointer(clientX: number, clientY: number, includeEntities = false, wantScenery = false) {
+    const bundle = bundleRef.current
+    if (!bundle?.terrain) return { cell: null, scenery: null, building: null }
+    const { renderer, raycaster, camera, terrain, unitsGroup, trees, buildingsGroup } = bundle
+    const rect = renderer.domElement.getBoundingClientRect()
+    if (!rect.width || !rect.height) return { cell: null, scenery: null, building: null }
+    camera.updateWorldMatrix(true, false)
+    raycaster.setFromCamera(new THREE.Vector2(
       ((clientX - rect.left) / rect.width) * 2 - 1,
-      -((clientY - rect.top) / rect.height) * 2 + 1,
-    )
-    bundle.raycaster.setFromCamera(ndc, bundle.camera)
-    const terrainHit = bundle.raycaster.intersectObject(bundle.terrain, true)[0]
-    const objects = [...bundle.trees.children, ...bundle.buildingsGroup.children]
-    for (const hit of bundle.raycaster.intersectObjects(objects, false)) {
-      if (terrainHit && terrainHit.distance < hit.distance) break
-      if (visibleSceneryHit(hit)) return hit.object
+      1 - ((clientY - rect.top) / rect.height) * 2,
+    ), camera)
+    const ground = raycaster.intersectObject(terrain, true)[0]
+    let cell: Cell | null = null
+    if (includeEntities && pickPortraits) {
+      for (const hit of raycaster.intersectObjects(unitsGroup.children, false)) {
+        if (ground && ground.distance < hit.distance) break
+        if (hit.uv && hit.uv.distanceToSquared(portraitUvCenter) > 0.25) continue
+        cell = hit.object.userData.cell
+        break
+      }
     }
-    return null
-  }
-
-  function buildingFromPointer(bundle: SceneBundle, clientX: number, clientY: number): BuildingView | null {
-    const object = sceneryFromPointer(bundle, clientX, clientY)
-    const building = object?.parent === bundle.buildingsGroup ? object.userData.cell as BuildingView : null
-    return building?.locked ? null : building
+    let scenery: THREE.Object3D | null = null
+    if (wantScenery || (includeEntities && pickScenery && !cell)) {
+      const hits = raycaster.intersectObjects(trees.children, false)
+      raycaster.intersectObjects(buildingsGroup.children, false, hits)
+      for (const hit of hits) {
+        if (ground && ground.distance < hit.distance) break
+        if (!visibleSceneryHit(hit)) continue
+        scenery = hit.object
+        if (includeEntities && pickScenery && !cell) cell = scenery.userData.cell
+        break
+      }
+    }
+    const building = scenery?.parent === buildingsGroup ? scenery.userData.cell as BuildingView : null
+    return {
+      cell: cell ?? (ground ? terrainHitCell(ground) : null),
+      scenery,
+      building: building?.locked ? null : building,
+    }
   }
 
   function handleKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
@@ -279,13 +262,12 @@ export function useMap3DInteraction(
     state.downBuildingId = null
     const ctrlSelect = event.ctrlKey && !isTerrainShortcutHeld?.()
     const regionModifier = !placingShape && (ctrlSelect || event.metaKey)
-    const cell = cellFromPointer(event.clientX, event.clientY, !regionModifier)
+    const wantScenery = regionModifier
+      ? ctrlSelect && Boolean(onCopyBuilding || onToggleScenery)
+      : Boolean(onSelectBuildingRef.current || pickBuildingForMove)
+    const { cell, scenery, building } = pickPointer(event.clientX, event.clientY, !regionModifier, wantScenery)
     if (regionModifier) {
-      const scenery = ctrlSelect && bundle && (onCopyBuilding || onToggleScenery)
-        ? sceneryFromPointer(bundle, event.clientX, event.clientY)
-        : null
-      const hitBuilding = scenery && scenery.parent === bundle?.buildingsGroup ? scenery.userData.cell as BuildingView : null
-      const source = hitBuilding?.locked ? null : hitBuilding
+      const source = building
       const plant = scenery && scenery.parent === bundle?.trees ? (scenery.userData.cell as CanvasPlant).documentProp : undefined
       const footprintBuilding = !scenery && ctrlSelect && onToggleScenery && cell ? buildingAtCell(buildings, cell.x, cell.y) : undefined
       const instanceId = source?.instanceId ?? footprintBuilding?.instanceId
@@ -313,9 +295,7 @@ export function useMap3DInteraction(
       setRegionDrag(state.regionRect)
       return
     }
-    const clickedBuilding = bundle && (onSelectBuildingRef.current || pickBuildingForMove)
-      ? buildingFromPointer(bundle, event.clientX, event.clientY)
-      : null
+    const clickedBuilding = wantScenery ? building : null
     const dragBuilding = pickBuildingForMove
       ? clickedBuilding ?? (cell ? buildingAtCell(buildings, cell.x, cell.y) : undefined)
       : undefined
@@ -338,7 +318,7 @@ export function useMap3DInteraction(
   function copyDestination(event: ReactPointerEvent<HTMLDivElement>, drag: NonNullable<typeof buildingCopy.current>) {
     const bounds = event.currentTarget.getBoundingClientRect()
     if (event.clientX < bounds.left || event.clientX >= bounds.right || event.clientY < bounds.top || event.clientY >= bounds.bottom) return null
-    const cell = cellFromPointer(event.clientX, event.clientY, false)
+    const cell = pickPointer(event.clientX, event.clientY).cell
     if (!cell) return null
     const x = cell.x - drag.offsetX
     const y = cell.y - drag.offsetY
@@ -398,10 +378,9 @@ export function useMap3DInteraction(
     }
     const regionModifier = (event.ctrlKey && !isTerrainShortcutHeld?.()) || event.metaKey
     const includeEntities = !placingShape && !state.regionStart && !regionModifier
-    if (bundle) {
-      updateBuildingHover(bundle, includeEntities ? buildingFromPointer(bundle, event.clientX, event.clientY) : null)
-    }
-    const cell = cellFromPointer(event.clientX, event.clientY, includeEntities)
+    const { cell, building } = pickPointer(event.clientX, event.clientY, includeEntities,
+      includeEntities && Boolean(bundle?.buildingsGroup.children.length))
+    if (bundle) updateBuildingHover(bundle, building)
     setHovered((previous) => previous?.x === cell?.x && previous?.y === cell?.y ? previous : cell)
     if (bundle) {
       if (cell) {
@@ -526,9 +505,7 @@ export function useMap3DInteraction(
   function handleDoubleClick(event: ReactMouseEvent<HTMLDivElement>) {
     if (placingShape || event.ctrlKey || event.metaKey) return
     event.preventDefault()
-    const building = bundleRef.current
-      ? buildingFromPointer(bundleRef.current, event.clientX, event.clientY)
-      : null
+    const { building } = pickPointer(event.clientX, event.clientY, false, true)
     if (building?.instanceId) {
       if (onOpenBuildingActions) onOpenBuildingActions(building.instanceId, event.clientX, event.clientY)
       else onSelectBuildingRef.current?.(building.instanceId)

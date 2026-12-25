@@ -7,6 +7,10 @@ const Assets = preload("res://ui/srpg/srpg_assets.gd")
 
 var _title_tween: Tween
 var _fills: Dictionary
+var _from_right := false
+var _slide := 0.0
+@onready var _banner: Panel = $SkillBanner
+@onready var _banner_top := _banner.position.y
 
 
 func _ready() -> void:
@@ -21,19 +25,32 @@ func _fit() -> void:
 	var factor := clampf((size.x - 52.0) / 800.0, 0.1, 1.0)
 	$Left.scale = Vector2.ONE * factor
 	$Right.scale = Vector2.ONE * factor
-	$SkillBanner.scale = Vector2.ONE * minf(1.0, size.x / 440.0)
+	_banner.scale = Vector2.ONE * factor
+	_banner.position.y = $Left.position.y + (_banner_top - $Left.position.y) * factor
+	_slide_card(_slide)
+
+
+func _slide_card(progress: float) -> void:
+	_slide = progress
+	var width := _banner.size.x * _banner.scale.x
+	var x := lerpf(-width - 10.0, $Left.position.x, progress)
+	_banner.position.x = size.x - width - x if _from_right else x
 
 
 func reset() -> void:
 	if _title_tween != null:
 		_title_tween.kill()
-	$SkillBanner.hide()
+	_banner.hide()
 	hide()
 
 
 func show_pair(units: Dictionary, impact: Dictionary) -> void:
 	var left: Dictionary = units.get(impact.get("source_id"), {})
 	var right: Dictionary = units.get(impact.get("target_id"), {})
+	_from_right = Layout.side_of(left) == Layout.SIDE_ENEMY
+	var portrait: String = Adapter.portrait_for(left).portrait
+	%SkillPortrait.texture = Assets.portrait(portrait)
+	%SkillPortrait.flip_h = Assets.should_flip(portrait, "right" if _from_right else "left")
 	if Layout.side_of(left) == Layout.SIDE_ENEMY and Layout.side_of(right) == Layout.SIDE_ALLY:
 		var swap := left
 		left = right
@@ -90,9 +107,21 @@ func announce(strike: Dictionary) -> void:
 	%SkillName.text = title if not title.is_empty() else "普通攻击"
 	if _title_tween != null:
 		_title_tween.kill()
-	$SkillBanner.modulate.a = 1.0
-	$SkillBanner.show()
+	_banner.layout_direction = Control.LAYOUT_DIRECTION_RTL if _from_right else Control.LAYOUT_DIRECTION_LTR
+	$SkillBanner/Wash.flip_h = _from_right
+	$SkillBanner/Wash.self_modulate = Color("c13541") if _from_right else Color("176ebd")
+	%SkillName.add_theme_font_size_override("font_size", clampi(260 / maxi(1, %SkillName.text.length()), 18, 32))
+	_slide_card(0.0)
+	_banner.show()
 	_title_tween = create_tween()
-	_title_tween.tween_interval(0.52)
-	_title_tween.tween_property($SkillBanner, "modulate:a", 0.0, 0.18)
-	_title_tween.tween_callback($SkillBanner.hide)
+	_title_tween.tween_method(_slide_card, 0.0, 1.0, 0.10).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+# 语音和跑位时长不固定，实际出手后再倒计时退场。
+func finish_announcement() -> void:
+	_title_tween.kill()
+	_slide_card(1.0)
+	_title_tween = create_tween()
+	_title_tween.tween_interval(0.48)
+	_title_tween.tween_method(_slide_card, 1.0, 0.0, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_title_tween.tween_callback(_banner.hide)

@@ -89,6 +89,39 @@ export function visibleSceneryHit(hit: THREE.Intersection): boolean {
   return visual.alpha[y * visual.widthPx + x] / 255 >= SPRITE_ALPHA_TEST
 }
 
+/** 相同帧、相同材质合并提交。原网格仍供射线拾取、焦点跟随、选区裁切使用。 */
+export function batchScenery(world: THREE.Group, group: THREE.Group) {
+  const groups = new Map<string, THREE.Mesh[]>()
+  for (const node of group.children) {
+    if (!(node instanceof THREE.Mesh) || Array.isArray(node.material) || node.material.transparent) continue
+    const key = `${node.geometry.id}:${node.material.id}`
+    const members = groups.get(key)
+    if (members) members.push(node)
+    else groups.set(key, [node])
+  }
+  const batches: THREE.InstancedMesh[] = []
+  for (const members of groups.values()) {
+    if (members.length < 2) continue
+    const { geometry, material } = members[0]
+    const batch = new THREE.InstancedMesh(geometry, material, members.length)
+    for (let i = 0; i < members.length; i++) {
+      const source = members[i]
+      source.updateMatrix()
+      source.matrixAutoUpdate = false
+      source.visible = false
+      batch.setMatrixAt(i, source.matrix)
+    }
+    world.add(batch)
+    batches.push(batch)
+  }
+  return () => {
+    for (const batch of batches) {
+      batch.removeFromParent()
+      batch.dispose()
+    }
+  }
+}
+
 function disposeBuildingHighlight(highlight: THREE.Object3D) {
   highlight.traverse((node) => {
     if (!(node instanceof THREE.Mesh)) return
@@ -123,29 +156,27 @@ export function syncBuildingHighlights(bundle: SceneBundle) {
     bundle.buildingHighlights.delete(source)
     disposeBuildingHighlight(highlight)
   }
-  const tint = new THREE.Color("#8bdcff")
+  function tintMaterial(material: THREE.Material) {
+    const copy = material.clone()
+    const color = (copy as THREE.Material & { color?: THREE.Color }).color
+    if (color instanceof THREE.Color) color.lerp(new THREE.Color("#8bdcff"), 0.58)
+    copy.transparent = true
+    copy.opacity = 0.86
+    copy.depthWrite = false
+    copy.polygonOffset = true
+    copy.polygonOffsetFactor = -1
+    copy.polygonOffsetUnits = -1
+    return copy
+  }
   for (const source of sources) {
-    if (bundle.buildingHighlights.has(source)) continue
-    const highlight = source.clone()
-    highlight.traverse((node) => {
-      if (!(node instanceof THREE.Mesh)) return
-      const tintMaterial = (material: THREE.Material) => {
-        const copy = material.clone()
-        const color = (copy as THREE.Material & { color?: THREE.Color }).color
-        if (color instanceof THREE.Color) color.lerp(tint, 0.58)
-        copy.transparent = true
-        copy.opacity = 0.86
-        copy.depthWrite = false
-        copy.polygonOffset = true
-        copy.polygonOffsetFactor = -1
-        copy.polygonOffsetUnits = -1
-        return copy
-      }
-      node.material = Array.isArray(node.material)
-        ? node.material.map(tintMaterial)
-        : tintMaterial(node.material)
-      node.renderOrder = 10
-    })
+    if (bundle.buildingHighlights.has(source) || !(source instanceof THREE.Mesh)) continue
+    // Object3D.clone 会 JSON 深拷贝 userData，包括整张图集的逐像素 alpha。
+    const material = Array.isArray(source.material) ? source.material.map(tintMaterial) : tintMaterial(source.material)
+    const highlight = new THREE.Mesh(source.geometry, material)
+    highlight.position.copy(source.position)
+    highlight.quaternion.copy(source.quaternion)
+    highlight.scale.copy(source.scale)
+    highlight.renderOrder = 10
     bundle.buildingHighlights.set(source, highlight)
     bundle.buildingHighlightGroup.add(highlight)
   }

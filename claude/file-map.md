@@ -46,7 +46,7 @@
 | `ui/` | components 27 + srpg 27 + theme | Pixel* 组件库 / SRPG 子库（SrpgUi 工厂 + views 并入 + wardrobe_dialog）/ component_theme（token 唯一实现）；`ui/README.md` |
 | `scenes/` | 21 .tscn | 见 entrypoints.md 场景表（+WorldMap/BuildingSample；另有演示 LuminaGlade.tscn） |
 | `tests/` | 141 .gd | 126 契约（manifest）+ contract_manifest.json + gdtest/ + 探针（live_visual 等） |
-| `tools/` | — | battle_cli / run_simulations + simulation_batch / autosim_* / export_studio_terrain(+_atlas) / prepare_building_demo / prepare_house_demo / studio_live_probe / run_studio_content_baseline |
+| `tools/` | — | battle_cli / run_simulations + simulation_batch / autosim_* / export_studio_terrain(+_atlas) / prepare_building_demo / record_house / studio_live_probe / run_studio_content_baseline |
 | `data/` | — | campaign_difficulties / professions / skills / items / equipment / shop / story_bindings / battle_stages / outfit_frames / riding_frames .json + dialogue/ + battlefields/（仅 README；campaign.json 与 building_demo.json 已退役） |
 | `config/` | — | startup.cfg / battlefield_materials.json / sunlight.json / README.md |
 | `shaders/` | 28 .gdshader + 2 .inc | 9 通用（day_night_overlay / encounter_warp / flower_meadow_wind / forest_stage_wind / isometric_terrain_rotate / tilt_shift_dof / torch_halo / underwater_animal / weather_overlay）+ 19 battle_*（沉浸舞台环境特效：萤火/光柱/天气/屋顶/瀑布/水洼/脚印/建筑模型）+ battle_roof.gdshaderinc / battle_sky.gdshaderinc |

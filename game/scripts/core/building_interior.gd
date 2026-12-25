@@ -70,12 +70,6 @@ static func validate(raw: Variant, footprint: Dictionary) -> String:
 				queue.append(next)
 	if visited.size() != walkable.size() or (not passage and walkable.size() <= doors.size()):
 		return "interior 所有室内通路必须连通到门且有室内地板"
-	for key: String in ["reveal_zoom", "hide_zoom"]:
-		var value: Variant = interior.get(key, null)
-		if typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value)) or float(value) < 0.5 or float(value) > 4.0:
-			return "interior.%s 必须是0.5..4.0的有限数字" % key
-	if float(interior["hide_zoom"]) >= float(interior["reveal_zoom"]):
-		return "interior.hide_zoom 必须小于 reveal_zoom"
 	return ""
 
 

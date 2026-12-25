@@ -132,7 +132,7 @@ function resolveStorySteps(mapsRoot, resourcesRoot, projectId, steps, assetsRoot
   return { chapters, videos, backgrounds }
 }
 
-// 从开场沿跨章连线收集剧情，遇到地图交还战役。分支共享后续分组，环路只收集一次。
+// 发布所有由入口可达的章节。地图是播放暂停点，胜利后仍需沿该组的连线继续。
 export function campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot = join(mapsRoot, "..", "assets")) {
   const flows = readStoryEnvelope(storyPath(mapsRoot, projectId))?.document?.flows ?? []
   const story = packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flows)
@@ -176,14 +176,15 @@ function worldMarkers(points, flows) {
 
 function packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flows) {
   const playable = node => node.kind === "scene" || node.kind === "video"
-  const flow = flows.find(group => group.nodes.some(playable))
+  const incoming = new Set(flows.flatMap(group => (group.transitions ?? []).map(edge => edge.to)))
+  const isEntry = group => group.nodes.some(node => playable(node) || node.kind === "map") || group.transitions?.length
+  const flow = flows.find(group => !incoming.has(group.id) && isEntry(group)) ?? flows.find(isEntry)
   const files = []
   const blobs = []
   if (!flow) return { files, blobs, fingerprint: "" }
   const groups = new Map(flows.map(group => [group.id, group]))
   const reachable = new Map([[flow.id, flow]])
   for (const group of reachable.values()) {
-    if (group.nodes.some(node => node.kind === "map")) continue
     for (const { to } of group.transitions ?? []) {
       if (!groups.has(to)) return { error: `找不到后续章节：${to}` }
       reachable.set(to, groups.get(to))

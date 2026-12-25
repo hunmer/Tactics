@@ -195,10 +195,10 @@ func _refresh() -> void:
 	_next_mount.disabled = mounts.disabled
 	var locked: bool = require_flight and unit.townLeader
 	for i in mounts.item_count:
-		mounts.set_item_disabled(i, locked and not String(Riding.MOUNTS[i]).begins_with("wyvern"))
+		mounts.set_item_disabled(i, locked and not Riding.is_flying_mount(Riding.MOUNTS[i]))
 	if require_flight:
-		leader.disabled = unit.townLeader or not mount.begins_with("wyvern")
-		summary.text += "   空中队长须骑飞龙，请先飞到空地再卸下"
+		leader.disabled = unit.townLeader or not Riding.is_flying_mount(mount)
+		summary.text += "   空中队长须骑飞龙或天马，请先飞到空地再卸下"
 	_dismount.disabled = locked or mount.is_empty()
 	mounts.select(Riding.MOUNTS.find(mount))
 	_ride_timer.stop()

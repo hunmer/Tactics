@@ -6,10 +6,13 @@ const LABELS := {
 	"": "徒步", "horse": "战马", "wyvern": "飞龙",
 	"horse02": "战马 02 · 赤缨玄甲", "horse03": "战马 03 · 栗鬃驮马",
 	"horse08": "战马 08 · 霜晶白马", "horse09": "战马 09 · 紫金王骑",
+	"pegasus": "天马 · 霜羽",
 	"wyvern01": "飞龙 01 · 赤焰", "wyvern03": "飞龙 03 · 夜紫",
 	"wyvern07": "飞龙 07 · 辉金", "wyvern08": "飞龙 08 · 幽骨",
 }
 const FPS := [12, 20, 6, 14]
+# 天马图集以 64px 逻辑像素记录鞍位，骑手和手持武器共用起伏。
+const PEGASUS_BOB := [0, 1, 2, 2, 2, 1, 0, -1, -2, -2, -2, -1]
 # 工坊的 16 帧循环中，上下坐骑和倒地的后半段会逆放复位。战斗只播单程。
 enum Special { ATTACK, MOUNT, DISMOUNT, FALL }
 const LAST_FRAME := [15, 11, 8, 11]
@@ -28,6 +31,10 @@ static var _strips := {}
 
 static func is_horse(mount: String) -> bool:
 	return mount.begins_with("horse") and LABELS.has(mount)
+
+
+static func is_flying_mount(mount: String) -> bool:
+	return mount == "pegasus" or mount.begins_with("wyvern")
 
 
 static func uses_default_horse(unit: Dictionary) -> bool:
@@ -98,9 +105,16 @@ static func compose(look: String, gait: int, facing: int, mount_id := "") -> Ima
 	var outfit := _layer(suit + "_outfit")
 	if mount == null or head == null or outfit == null:
 		return null
-	var region := Rect2i(0, (8 * gait + facing) * 128, 1536, 128)
+	# 天马使用战马腾空帧的骑姿，避免套用飞龙鞍位。
+	var rider_gait := 1 if mount_id == "pegasus" else gait
+	var region := Rect2i(0, (8 * rider_gait + facing) * 128, 1536, 128)
 	var rider := outfit.get_region(region)
 	rider.blend_rect(head, region, Vector2i.ZERO)
+	if mount_id == "pegasus":
+		var seat := rider.get_region(Rect2i(0, 0, SIZE, SIZE))
+		rider.fill(Color.TRANSPARENT)
+		for i in 12:
+			rider.blit_rect(seat, Rect2i(0, 0, SIZE, SIZE), Vector2i(i * SIZE, PEGASUS_BOB[i] * 2))
 	var y := (8 * (gait % 2) + facing) * 384
 	var result := mount.get_region(Rect2i(0, y, 1536, 128))
 	# 前景和远腿遮罩有像素处，保留坐骑原图。
@@ -132,7 +146,7 @@ static func special_frame(look: String, mount: String, action: Special, index: i
 
 static func _special_strip(look: String, mount: String, action: Special, strike := "") -> Image:
 	var actor := look.get_slice("@", 0)
-	var horse := is_horse(mount)
+	var horse := is_horse(mount) or mount == "pegasus"
 	var row := int(action) + (0 if horse else 4)
 	var rect := Rect2i(0, row * 128, 2048, 128)
 	var skin := _layer("special_" + mount)
@@ -150,6 +164,10 @@ static func _special_strip(look: String, mount: String, action: Special, strike 
 		var arm := _layer(strike + "_arm")
 		if arm != null:
 			rider.blend_rect(arm, Rect2i(0, 0, 2048, SIZE), Vector2i.ZERO)
+	# 附加的四行只记录前景遮罩，翅膀已画在坐骑帧里。
+	if skin.get_height() == 8 * SIZE:
+		var mask := skin.get_region(Rect2i(0, (int(action) + 4) * SIZE, 2048, SIZE))
+		rider.blit_rect_mask(Image.create_empty(2048, SIZE, false, Image.FORMAT_RGBA8), mask, Rect2i(0, 0, 2048, SIZE), Vector2i.ZERO)
 	# 骑手与坐骑共用工坊原始帧坐标。
 	result.blend_rect(rider, Rect2i(0, 0, 2048, 128), Vector2i.ZERO)
 	return result

@@ -102,6 +102,7 @@ func _show_node(id: String) -> void:
 	for index in range(choices.size()):
 		options.append({"id": str(index), "label": choices[index]["text"]})
 	var model := {
+		"typewriter": true,
 		"battle_mode": true,
 		"chapter_title": _title, "speaker": node["speaker"], "text": node["text"],
 		"choices": options, "show_back": false, "can_skip": true,

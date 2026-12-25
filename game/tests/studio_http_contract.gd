@@ -199,6 +199,8 @@ func _run() -> void:
 	_expect(none.projects.is_empty(), "未知 server 过滤为空")
 	await _test_campaign_startup_update(client, stub, base, temp_dir, m3, t3)
 
+	await _test_on_demand(stub, base, temp_dir)
+
 	# ---- 收尾 ----
 	process_frame.disconnect(stub.poll_step)
 	stub.stop()
@@ -283,6 +285,202 @@ func _test_campaign_startup_update(client: StudioClient, stub: StubServer, base:
 	await process_frame
 	session.leave_studio_campaign()
 	session.configure_store_dir(session.DEFAULT_STORE_DIR)
+
+
+## 真实工作室入口 + 两关共用素材库，只有第二关使用演出背景。
+func _test_on_demand(stub: StubServer, base: String, temp_dir: String) -> void:
+	var second := "campaign/levels/2.json"
+	var campaign: Dictionary = JSON.parse_string(_campaign_text("first"))
+	# 发布按修改时间排序，开场实际指向列表中靠后的关卡。
+	campaign.levels.push_front({"id": "second", "name": "第二关", "source": second})
+	campaign.opening = {
+		"flow": {"id": "prologue", "nodes": [], "transitions": [{"to": "chapter"}]},
+		"nextFlows": [
+			{"id": "last", "nodes": [{"kind": "map", "refId": "second_map"}]},
+			{"id": "chapter", "nodes": [{"kind": "map", "refId": "first_map"}], "transitions": [{"to": "fork"}]},
+			{"id": "fork", "nodes": [], "transitions": [{"to": "last"}, {"to": "again"}]},
+			{"id": "again", "nodes": [{"kind": "map", "refId": "first_map"}], "transitions": [{"to": "last"}]},
+		],
+	}
+	var png := Image.create(2, 2, false, Image.FORMAT_RGBA8).save_png_to_buffer()
+	var sha := StudioManifest.sha256_hex(png)
+	var texture := "blobs/%s/%s" % [sha.left(2), sha]
+	var asset := {"id": "sky", "kind": "stage", "stage": {"preset": "plain", "textures": {"sky": sha}}}
+	var level: Dictionary = JSON.parse_string(CampaignFixture.level_text())
+	level.user_assets = {"sky": asset}
+	var first_text := JSON.stringify(level)
+	level.backdrop = "sky"
+	level.playerUnits[0]["class"] = "knight"
+	var second_text := JSON.stringify(level)
+	var library := JSON.stringify({"version": 1, "assets": [asset]})
+	var manifest := _manifest_for(JSON.stringify(campaign), "2")
+	manifest.levels = [{"path": second, "mapId": "second_map"}, {"path": CampaignFixture.LEVEL_PATH, "mapId": "first_map"}]
+	manifest.requires.append("user_assets.v1")
+	manifest.files[1] = CampaignFixture.file_record(CampaignFixture.LEVEL_PATH, first_text)
+	manifest.files.append(CampaignFixture.file_record(second, second_text))
+	manifest.files.append(CampaignFixture.file_record("assets/library.json", library))
+	manifest.files.append({"path": texture, "sha256": sha, "size": png.size(), "mediaType": "image/png"})
+	var manifest_url := StudioClient.MANIFEST_PATH_FMT % [PROJECT_A, "2"]
+	var image_url := StudioClient.BLOB_PATH_FMT % sha
+	stub.handlers = {StudioClient.CATALOG_PATH: _json_handler(_catalog_body()), manifest_url: _json_handler(manifest)}
+	for content: String in [JSON.stringify(campaign), first_text, second_text, library]:
+		stub.handlers[StudioClient.BLOB_PATH_FMT % StudioManifest.sha256_hex(content.to_utf8_buffer())] = _json_handler_bytes(content)
+
+	var scene := (load("res://scenes/StudioProjects.tscn") as PackedScene).instantiate()
+	var prefs_path := temp_dir.path_join("partial.cfg")
+	var prefs := ConfigFile.new()
+	prefs.set_value("catalog", "url", base)
+	prefs.save(prefs_path)
+	scene.set("preferences_path", prefs_path)
+	var client: StudioClient = scene.get("_client")
+	client.configure(temp_dir.path_join("partial"), temp_dir.path_join("partial_cache"))
+	root.add_child(scene)
+	await scene.call("_refresh_catalog", base)
+	var view: Control = scene.get("_view")
+	var bar := view.get("_progress") as ProgressBar
+	var stages := []
+	client.install_progress.connect(func(stage: String, done: int, total: int) -> void:
+		if bar.visible and (bar.indeterminate if total == 0 else bar.max_value == total and bar.value == done):
+			stages.append(stage))
+	var cancel_write := func(stage: String, _done: int, _total: int) -> void:
+		if stage == "写入文件":
+			view.cancel_requested.emit()
+	client.install_progress.connect(cancel_write)
+	var cancelled: Dictionary = await scene.call("_install", PROJECT_A, "2")
+	client.install_progress.disconnect(cancel_write)
+	_expect(not cancelled.ok and cancelled.error.contains("取消") and not bar.visible
+		and not view.get("_refresh").disabled and client.list_installed().projects.is_empty(), "写入时取消不激活，界面恢复可重试")
+	client.installer.cache.clear()
+	stub.requests.clear()
+	var installed: Dictionary = await scene.call("_install", PROJECT_A, "2")
+	_expect(installed.get("ok", false) and stub.requests.size() == 3, "初装只请求清单、入口和素材索引")
+	_expect("读取清单" in stages and "写入文件" in stages and "复核文件" in stages and not bar.visible, "安装各阶段进度可见，结束收起")
+	var reloaded := client.load_installed_chapter(SERVER_ID, PROJECT_A, "2")
+	_expect(reloaded.get("ok", false) and reloaded.has("deferred_sources"), "按需版本重启时不依赖关卡文件")
+	if not reloaded.get("ok", false):
+		scene.queue_free()
+		return
+	var dir: String = reloaded.version_dir
+	var session := root.get_node("CampaignSession")
+	session.configure_store_dir(temp_dir.path_join("partial_saves"))
+	_expect(session.open_installed_campaign(client.installer, reloaded).ok, "关卡尚未下载可以打开战役目录")
+	var map := preload("res://scripts/campaign/srpg_campaign_adapter.gd").worldmap_model(session)
+	_expect(map.chapters.size() == 2 and not FileAccess.file_exists(dir.path_join(second)), "浏览地图不加载关卡")
+	var levels: Array = session.list_levels()
+	_expect(CampaignConfig.first_level_id() == "first" and levels[1].id == "first" and levels[1].unlocked
+		and levels[0].id == "second" and not levels[0].unlocked, "不重排发布列表，按开场目标建档和解锁")
+	stub.requests.clear()
+	var first := await client.ensure_level(base, reloaded, CampaignFixture.LEVEL_PATH)
+	_expect(first.ok and stub.requests.size() == 1 and not FileAccess.file_exists(dir.path_join(texture)), "首关只下载正文，不拉整库")
+	_expect(session.create_profile("按需下载").ok, "补齐首关后可创建档案")
+	var campaign_scene := (load("res://scenes/Campaign.tscn") as PackedScene).instantiate()
+	campaign_scene.set("studio_installer", client.installer)
+	campaign_scene.set("studio_preferences_path", prefs_path)
+	root.add_child(campaign_scene)
+	DirAccess.remove_absolute(dir.path_join(CampaignFixture.LEVEL_PATH))
+	client.installer.cache.clear()
+	stub.requests.clear()
+	await campaign_scene.call("_enter_adventure", session, session.campaign_opening())
+	_expect(campaign_scene.srpg_screen_id() == "prep" and stub.requests == [StudioClient.BLOB_PATH_FMT % manifest.files[1].sha256],
+		"剧情进入首战时只补齐首战正文后进入整备")
+	campaign_scene.call("show_srpg", "title")
+	await campaign_scene.call("_enter_adventure", session, session.campaign_opening())
+	_expect("chain_done" in session.story_seen_scenes("@opening") and campaign_scene.srpg_screen_id() == "prep"
+		and not campaign_scene.modal_open(), "已看完开场但未出征的档案可接回首战")
+	var profile_id: String = session.get_profile().id
+	var battle: Dictionary = session.prepare_battle("first")
+	_expect(battle.ok and session.settle_battle(battle.token, &"lose", battle.chapter).ok
+		and session.story_position().stage == "battle", "战败不推进剧情")
+	battle = session.prepare_battle("first")
+	_expect(battle.ok and session.settle_battle(battle.token, &"win", battle.chapter).ok
+		and session.story_position().stage == "after", "首战胜利将剧情出口和结算一同保存")
+	session.leave_profile()
+	_expect(session.load_profile(profile_id).ok and session.story_position().stage == "after", "结算后读档恢复到章节出口")
+	campaign_scene.call("_enter_adventure", session, session.campaign_opening())
+	for i in 10:
+		await process_frame
+		if session.story_position().flow == "fork":
+			break
+	var picker := campaign_scene.get_node_or_null("ModalLayer/StoryFlowPreview")
+	_expect(picker != null and picker.state == "chapter_choice" and not session.list_levels()[0].unlocked,
+		"经中间章节到分支，选择前不会按发布顺序解锁")
+	if picker != null:
+		picker.call("_on_panel_action", "dialogue.choice", {"choice_id": "again"})
+		for i in 20:
+			await process_frame
+			if not campaign_scene.modal_open():
+				break
+	_expect(session.story_position().flow == "again" and session.story_position().stage == "battle"
+		and not FileAccess.file_exists(dir.path_join(second)), "按所选章节再次进入同一战场，未选关卡不下载")
+	session.leave_profile()
+	_expect(session.load_profile(profile_id).ok and session.story_position().flow == "again", "同地图不同章节独立存档")
+	battle = session.prepare_battle("first")
+	var win: Dictionary = session.settle_battle(battle.token, &"win", battle.chapter)
+	_expect(win.ok and not win.first_clear and session.story_position().level_id == "second",
+		"重复地图沿新章节出口推进，不重复发首胜")
+	stub.requests.clear()
+	var failed := await client.ensure_level(base, reloaded, second)
+	_expect(not failed.ok and failed.error.contains("404") and not FileAccess.file_exists(dir.path_join(texture)), "缺少素材阻止进入且可重试")
+	stub.handlers[image_url] = {hold = true}
+	client.request_timeout = 0.15
+	var stalled := await client.ensure_level(base, reloaded, second)
+	_expect(not stalled.ok and stalled.error.contains("超时"), "下载停滞会超时退出")
+	client.request_timeout = StudioClient.TIMEOUT_SECONDS
+	stub.handlers[image_url] = {code = 200, body = png}
+	stub.requests.clear()
+	var retry := await client.ensure_level(base, reloaded, second)
+	_expect(retry.ok and stub.requests == [image_url], "重试只下载未完成素材")
+	var target := dir.path_join(texture)
+	stub.requests.clear()
+	DirAccess.remove_absolute(target)
+	var repaired := await client.ensure_level("", reloaded, second)
+	_expect(repaired.ok and stub.requests.is_empty() and FileAccess.get_sha256(target) == sha, "断网从缓存修复缺失文件")
+	var broken := png.duplicate()
+	broken[0] ^= 1
+	for path: String in [target, client.installer.cache.path_for(sha)]:
+		var handle := FileAccess.open(path, FileAccess.WRITE)
+		handle.store_buffer(broken)
+		handle.close()
+	repaired = await client.ensure_level(base, reloaded, second)
+	_expect(repaired.ok and stub.requests == [image_url] and FileAccess.get_sha256(target) == sha, "同大小损坏也能识别并单独重下")
+	await campaign_scene.call("_continue_results", session)
+	_expect(campaign_scene.srpg_screen_id() == "prep" and campaign_scene.get("_srpg_state").chapter_id == "second"
+		and session.story_position().flow == "last", "结算继续沿连线进入后续战场")
+	battle = session.prepare_battle("first")
+	_expect(battle.ok and session.settle_battle(battle.token, &"win", battle.chapter).ok
+		and session.story_position().flow == "last" and session.story_position().stage == "battle", "重打已通关地图不改变主线")
+	battle = session.prepare_battle("second")
+	_expect(battle.ok and session.settle_battle(battle.token, &"win", battle.chapter).ok
+		and session.story_position().stage == "end", "无出口的章节结束，不跳回列表首关")
+	# 开场本身有两个战场出口时，等玩家选定才加载相应名册。
+	session.leave_profile()
+	var split := reloaded.duplicate()
+	split.campaign_document = campaign.duplicate(true)
+	split.campaign_document.opening.flow.transitions = [{"to": "chapter"}, {"to": "last"}]
+	_expect(session.open_installed_campaign(client.installer, split).ok and CampaignConfig.first_level_id().is_empty(),
+		"首战分支未选择时不指定默认关卡")
+	DirAccess.remove_absolute(dir.path_join(CampaignFixture.LEVEL_PATH))
+	stub.requests.clear()
+	campaign_scene.call("show_srpg", "title")
+	campaign_scene.call("_create_adventure", session, "squire", {})
+	await process_frame
+	await process_frame
+	picker = campaign_scene.get_node_or_null("ModalLayer/StoryFlowPreview")
+	_expect(picker != null and picker.state == "chapter_choice" and session.get_profile().is_empty(), "选择首战前不创建错误队伍")
+	if picker != null:
+		picker.call("_on_panel_action", "dialogue.choice", {"choice_id": "last"})
+		var deadline := Time.get_ticks_msec() + 5000
+		while campaign_scene.srpg_screen_id() != "prep" and Time.get_ticks_msec() < deadline:
+			await process_frame
+	_expect(campaign_scene.srpg_screen_id() == "prep" and session.story_position().get("flow") == "last"
+		and session.get_profile().roster[0].classId == &"knight" and stub.requests.is_empty()
+		and not FileAccess.file_exists(dir.path_join(CampaignFixture.LEVEL_PATH)), "按所选分支建队，不补未选地图")
+	campaign_scene.queue_free()
+	await process_frame
+	session.leave_studio_campaign()
+	session.configure_store_dir(session.DEFAULT_STORE_DIR)
+	scene.queue_free()
+	await process_frame
 
 
 func _finish() -> void:
@@ -399,7 +597,7 @@ class StubServer:
 
 
 	func _handle(c: Dictionary, path: String) -> void:
-		var h: Dictionary = handlers.get(path)
+		var h: Variant = handlers.get(path)
 		if h == null:
 			_respond(c, 404, "{\"error\":\"missing\"}".to_utf8_buffer())
 		elif h.get("hold", false):

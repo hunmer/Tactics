@@ -26,8 +26,10 @@ const LEGACY_ASSETS_ROOT := "res://assets/"
 ## 归一化为种子内容相对键：res://assets/<rel>、SEED_ROOT/<rel>、历史
 ## LEGACY_SEED_ROOT/<rel> 与裸相对路径（如 "characters/busts/hero.png"、
 ## "combat/sfx_axe_swing.mp3"）→ <rel>；其余前缀（markers / music /
-## sound_effect / tiles 等保留域）返回 ""。
+## sound_effect 等保留域）返回 ""。
 static func relative_key(path: String) -> String:
+	if path.begins_with("res://tiles/") and path.get_slice("/", 3) in ["terrain", "plants", "trees", "decorations", "animals", "heroes"]:
+		return path.trim_prefix("res://")
 	if path.begins_with(LEGACY_ASSETS_ROOT):
 		return path.substr(LEGACY_ASSETS_ROOT.length())
 	if path.begins_with(SEED_ROOT + "/"):
@@ -68,6 +70,9 @@ static func exists(path: String) -> bool:
 ## 加载纹理（png/webp/jpg/jpeg）。res:// 已导入资源优先导入管线；种子原始
 ## 字节走 FileAccess 解码。缺失/解码失败返回 null，调用方自行降级。
 static func load_texture(path: String) -> Texture2D:
+	# 解码后由 take_over_path 保留旧资源身份，同一贴图供渲染、预览和动物实例共享。
+	if path.begins_with("res://tiles/") and ResourceLoader.has_cached(path):
+		return ResourceLoader.get_cached_ref(path) as Texture2D
 	var resolved := resolve(path)
 	if resolved == "":
 		return null
@@ -76,6 +81,15 @@ static func load_texture(path: String) -> Texture2D:
 		if imported is Texture2D:
 			return imported
 	return _decode_texture(resolved, path)
+
+
+static func load_video(path: String) -> VideoStreamTheora:
+	var resolved := resolve(path)
+	if resolved.is_empty() or resolved.get_extension().to_lower() != "ogv":
+		return null
+	var stream := VideoStreamTheora.new()
+	stream.file = resolved
+	return stream
 
 
 ## 加载音频（mp3/wav/ogg）。res:// 已导入资源优先导入管线；种子原始字节

@@ -93,8 +93,9 @@ autowrap_mode = 3
 
 [node name="CloseButton" type="Button" parent="ModalCenter/SrpgModalPanel/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
+size_flags_vertical = 4
 tooltip_text = "关闭"
 theme_type_variation = &"SrpgTab"
 theme_override_constants/icon_max_width = 18

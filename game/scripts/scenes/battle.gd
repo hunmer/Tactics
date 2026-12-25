@@ -65,6 +65,7 @@ const ActionPresentationScript = preload("res://scripts/battle/battle_action_pre
 const BattleHistoryFlowScript = preload("res://scripts/battle/battle_history_flow.gd")
 const BattleSettlementFlowScript = preload("res://scripts/battle/battle_settlement_flow.gd")
 const BattleSpriteFlowScript = preload("res://scripts/battle/battle_sprite_flow.gd")
+const WorkspaceScenes = preload("res://scripts/studio/workspace_scenes.gd")
 
 var action_anim: Node = null
 var _presentation: ActionPresentationScript
@@ -244,12 +245,7 @@ func _ready() -> void:
 		set_process(false)
 		set_process_input(false)
 		set_process_unhandled_input(false)
-		var town = load("res://scripts/scenes/campaign_town.gd").new()
-		town.name = "Town"
-		town.chapter = chapter
-		town.studio_preview = true
-		add_child(town)
-		get_window().title = "场景测试 · %s" % chapter.name
+		_open_preview_town(chapter)
 		return
 	_configure_battle_grid()
 	if _studio_map_preview:
@@ -632,6 +628,38 @@ func _configure_scene_args() -> bool:
 	return true
 
 
+## 场景测试：漫步当前地图；走进出入口时从工作区读取目标地图并换图。
+func _open_preview_town(target: Dictionary, arrival := Vector2i(-1, -1)) -> void:
+	if _room_transition == null:
+		_room_transition = RoomTransition.new()
+		add_child(_room_transition)
+	var town = load("res://scripts/scenes/campaign_town.gd").new()
+	town.input_blocked = func(): return _room_transition.busy
+	var maps_root := CmdArgs.get_string("studio-maps", "")
+	town.chapter = target
+	town.studio_preview = true
+	town.arrival_cell = arrival
+	town.portal_open = WorkspaceScenes.has.bind(maps_root)
+	town.portal_requested.connect(func(portal: Dictionary) -> void:
+		if _room_transition.busy:
+			return
+		await _room_transition.close()
+		var loaded := WorkspaceScenes.load_scene(portal.map, maps_root)
+		if not loaded.ok:
+			push_error("场景切换失败：%s" % loaded.error)
+			await _room_transition.reveal()
+			return
+		loaded.chapter["studio_asset_root"] = target.get("studio_asset_root", "")
+		remove_child(town)
+		town.queue_free()
+		_open_preview_town(loaded.chapter, portal.arrival)
+		await _room_transition.reveal()
+	, CONNECT_DEFERRED)
+	town.name = "Town"
+	add_child(town)
+	get_window().title = "场景测试 · %s" % target.name
+
+
 ## _ready 拆分件②：网格 + 单位 + 回合 + 回合编排器 + 战旗持久化 + 托管接管。
 func _configure_battle_grid() -> void:
 	# 死亡单位只在恢复局出现，跳过入格。
@@ -927,12 +955,10 @@ func _setup_b2_render() -> void:
 	var blob_root := String(chapter.get("studio_blob_root", ""))
 	var visual_adapter: RefCounted = UserAssetVisualAdapterScript.new() if asset_root.is_empty() else UserAssetVisualAdapterScript.new(asset_root, blob_root)
 	var snapshot: Dictionary = chapter.get("user_assets", {})
-	_building_pilot = BuildingModels.PILOTS.get(String(chapter.get("id", "")), {})
-	if not _building_pilot.is_empty():
+	_building_pilot = BuildingModels.discover(chapter)
+	_perspective_models = chapter.get("id", "") == "amber_city" and not _building_pilot.is_empty()
+	if not _perspective_models and not _building_pilot.is_empty():
 		renderer.set_building_models(_building_pilot)
-	else:
-		_building_pilot = BuildingModels.city_mapping(chapter)
-		_perspective_models = not _building_pilot.is_empty()
 	if grid.width * grid.height >= BattlefieldStream.MIN_AREA:
 		var focus := Vector2i(grid.width, grid.height) / 2
 		for unit: Dictionary in chapter.playerUnits + chapter.enemyUnits:
@@ -944,7 +970,7 @@ func _setup_b2_render() -> void:
 	else:
 		renderer.set_custom_assets(visual_adapter.visual_for_entries(
 			chapter.get("props", []), chapter.get("tile_overrides", {}),
-			{} if asset_root.is_empty() else snapshot))
+			snapshot, not asset_root.is_empty()))
 		renderer.set_building_visuals(visual_adapter.visual_for_buildings(
 			chapter.get("buildings", []), snapshot, not asset_root.is_empty()), false)
 	renderer.set_block_layout(chapter.get("block_layout", {}))
@@ -964,10 +990,6 @@ func _setup_b2_render() -> void:
 		renderer.atmosphere.set_indoors(true)
 	else:
 		renderer.atmosphere.set_weather(chapter.get("weather", "clear"))
-	if _room_transition == null and not chapter.get("doors", []).is_empty():
-		_room_transition = RoomTransition.new()
-		add_child(_room_transition)
-		_room_transition.setup(self)
 	renderer.set_torch_blocks(chapter.get("torches", []))
 	var animal_cells := {}
 	for entry: Dictionary in chapter.get("animals", []):
@@ -976,6 +998,7 @@ func _setup_b2_render() -> void:
 			board.add_child(animal)
 		else:
 			animal.free()
+	board.add_child(preload("res://scripts/iso/ambient_animals.gd").new(renderer, board.camera, animal_cells))
 	if chapter.has("time_of_day"):
 		_lighting_progress = float(chapter["time_of_day"]) / 24.0
 	set_lighting_cycle_progress(_lighting_progress)
@@ -2531,13 +2554,6 @@ func _perform_move(u: Dictionary, target: Vector2i) -> void:
 	_pending_move_undo = { &"unit": u, &"from": from_pos, &"facing": FacingRules.get_facing(u) }
 	var us: UnitSprite3D = _unit_sprites[u.id]
 	await turn_director.move_unit(us, path, true)
-	if _room_transition != null:
-		var door := _room_transition.at(target)
-		if not door.is_empty():
-			await _room_transition.travel(door, u)
-			if _room_transition.current != self:
-				await _room_transition.returned
-			target = u.position
 	battle_ui.open_unit_menu(u, target, from_pos)
 	_update_attack_preview_targets(target)
 	_update_threat_arrows(target)

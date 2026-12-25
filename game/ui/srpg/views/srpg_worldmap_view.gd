@@ -6,6 +6,7 @@ const Palette = preload("res://scripts/ui/ui_theme.gd")
 
 var _topology: SrpgMapTopology
 var _briefing: PixelVBox
+var _enter: Button
 var _funds: Label
 
 
@@ -14,6 +15,8 @@ func _init() -> void:
 	screen_id = "worldmap"
 	var layout := preload("res://ui/layouts/worldmap.tscn").instantiate()
 	add_child(layout)
+	_enter = layout.get_node("%EnterChapterButton")
+	_enter.pressed.connect(func() -> void: emit_action("map.enter", {"chapter_id": str(_selected_chapter().get("id", ""))}))
 	_funds = layout.get_node("%Funds")
 	_topology = layout.get_node("%WorldMap")
 	_briefing = layout.get_node("%Briefing")
@@ -68,11 +71,13 @@ func _rebuild_briefing() -> void:
 		_briefing.add_child(picker)
 	var chapter := _selected_chapter()
 	if chapter.is_empty():
+		_enter.disabled = true
 		_briefing.add_child(Ui.placeholder("选择章节查看简报"))
 		return
 	var chapter_id := str(chapter.get("id", ""))
 	var status := str(chapter.get("status", "locked"))
 	var unlocked := bool(chapter.get("unlocked", status != "locked"))
+	_enter.disabled = not unlocked
 	var heading := Ui.hbox(12)
 	_briefing.add_child(heading)
 	var banner := Ui.icon("banner_04.png", Palette.SRPG_DARK_GOLD, 42)
@@ -110,12 +115,6 @@ func _rebuild_briefing() -> void:
 	boss_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	boss.add_child(boss_name)
 	intel_body.add_child(Ui.label("地形情报 · %s" % str(chapter.get("terrain_note", "—")), ComponentThemeScript.SRPG_CAPTION, true))
-	_briefing.add_child(Ui.spacer())
-	var enter := Ui.button("前往战前整备 ▸" if unlocked else "需先攻克前置章节", "icon_helmet.png" if unlocked else "icon_lock.png")
-	enter.name = "EnterChapterButton"
-	enter.disabled = not unlocked
-	enter.pressed.connect(func() -> void: emit_action("map.enter", {"chapter_id": chapter_id}))
-	_briefing.add_child(enter)
 
 
 func _add_fact(grid: PixelGrid, caption: String, value: String, tint: Color) -> void:

@@ -1,6 +1,6 @@
 ## campaign_session.gd — 冒险模式会话服务（autoload CampaignSession）
 ##
-## 职责：多档案管理（创建/加载/重命名/删除/列表）、公共库存、线性关卡解锁、
+## 职责：多档案管理（创建/加载/重命名/删除/列表）、公共库存、剧情连线与无剧情战役的线性解锁、
 ## 出征部署（prepare_battle，防重复出征）与战后结算（settle_battle，win/lose/abandon；
 ## 胜利 receipt 附 level_ups 升级差分，按 id 对位出征前快照，等级提升才列）、
 ## 商店购买（list_shop/buy_item，限购周期 = completed_levels.size()，先落盘后切内存）、
@@ -23,6 +23,7 @@ signal changed(reason: String)
 const DEFAULT_STORE_DIR := "user://campaign_saves"
 
 const CampaignConfigScript := preload("res://scripts/campaign/campaign_config.gd")
+const Route := preload("res://scripts/campaign/campaign_route.gd")
 const Codec := preload("res://scripts/campaign/campaign_profile_codec.gd")
 const Roster := preload("res://scripts/campaign/campaign_roster.gd")
 const StoreScript := preload("res://scripts/campaign/campaign_profile_store.gd")
@@ -60,6 +61,56 @@ var _studio_source: Dictionary = {}
 var _builtin_store_dir := ""
 
 
+static func _set_campaign_context(installed: Dictionary, scope: String, loader: Callable) -> Dictionary:
+	var options := {"source_loader": loader, "manifest_levels": installed.get("manifest", {}).get("levels", [])}
+	if installed.has("deferred_sources"):
+		options["deferred_sources"] = installed.deferred_sources
+	var document: Dictionary = installed.campaign_document
+	if installed.has("story_source"):
+		document = document.duplicate()
+		document.opening = installed.story_source.campaign_document.opening
+	return CampaignConfigScript.set_context(document, scope, options)
+
+
+## 仅在旧包确实断线时补读。已发布的剧情、地图与存档身份不跟随工作室草稿变化。
+static func _story_supplement(installed: Dictionary) -> Dictionary:
+	if installed.version == StudioLocalSyncScript.LIVE_VERSION:
+		return {}
+	var packed: Dictionary = installed.campaign_document.get("opening", {})
+	var old := Route.groups_for(packed)
+	if not packed.is_empty() and Route.missing_groups(old).is_empty():
+		return {}
+	var path := str(installed.get("root", ""))
+	var local := StudioLocalSyncScript.new(path if not path.is_empty() else StudioLocalSyncScript.studio_root())
+	if packed.is_empty():
+		return local.live_opening_source(installed.server_id, installed.project_id)
+	var supplement := local.published_story_source(installed.server_id, installed.project_id, str(installed.version))
+	if supplement.is_empty():
+		return {}
+	var candidate: Dictionary = supplement.campaign_document.opening
+	var groups := Route.groups_for(candidate)
+	if candidate.get("flow") != packed.flow or not Route.missing_groups(groups).is_empty():
+		return {}
+	for id in old:
+		if groups.get(id) != old[id]:
+			return {}
+	for chapter in packed.get("chapters", []):
+		if not candidate.get("chapters", []).has(chapter):
+			return {}
+	for kind in ["videos", "backgrounds"]:
+		for id in packed.get(kind, {}):
+			if candidate.get(kind, {}).get(id) != packed[kind][id]:
+				return {}
+	var maps := {}
+	for entry: Dictionary in installed.manifest.get("levels", []):
+		maps[entry.get("mapId", "")] = true
+	for group: Dictionary in groups.values():
+		for node: Dictionary in group.get("nodes", []):
+			if node.get("kind") == "map" and not maps.has(node.get("refId")):
+				return {}
+	return supplement
+
+
 ## 先验证固定版本的关卡，再切换配置与档案根目录。
 func open_studio_campaign(installed: Dictionary, level_loader: Callable) -> Dictionary:
 	if not installed.get("ok", false) or installed.get("kind") != "campaign" or not level_loader.is_valid():
@@ -67,6 +118,10 @@ func open_studio_campaign(installed: Dictionary, level_loader: Callable) -> Dict
 	var identity := [str(installed.get("server_id", "")), str(installed.get("project_id", "")), str(installed.get("version", ""))]
 	if identity.has("") or not installed.get("campaign_document") is Dictionary:
 		return {"ok": false, "error": "战役版本标识不完整。"}
+	var supplement := _story_supplement(installed)
+	if not supplement.is_empty():
+		installed = installed.duplicate()
+		installed["story_source"] = supplement
 	var scope := _studio_scope(identity)
 	var store_root := _builtin_store_dir if is_studio_campaign() else base_dir
 	var migration := _migrate_saves(store_root, identity)
@@ -74,7 +129,7 @@ func open_studio_campaign(installed: Dictionary, level_loader: Callable) -> Dict
 		return migration
 	var snapshot: Dictionary = installed.get("content_snapshot", {})
 	var result := GameContentContext.with_snapshot(snapshot, scope, func() -> Dictionary:
-		return CampaignConfigScript.set_context(installed.campaign_document, scope, {"source_loader": level_loader})
+		return _set_campaign_context(installed, scope, level_loader)
 	, true)
 	if not result.get("ok", false):
 		return result
@@ -85,6 +140,13 @@ func open_studio_campaign(installed: Dictionary, level_loader: Callable) -> Dict
 	_studio_identity = identity
 	_studio_source = installed.duplicate()
 	return {"ok": true}
+
+
+## 仅按需安装的远程战役由界面在切换关卡前补齐文件。
+func studio_download_source(story := false) -> Dictionary:
+	if story and _studio_source.has("story_source"):
+		return _studio_source.story_source
+	return _studio_source if _studio_source.has("deferred_sources") else {}
 
 
 func studio_identity() -> Array:
@@ -113,7 +175,7 @@ func open_installed_campaign(installer: StudioInstaller, installed: Dictionary) 
 
 
 ## 只恢复用户选过的档案。来源失效时交还选择页，不从其他档案猜测。
-func restore_installed_campaign(installer: StudioInstaller = null, preferred: Array = [], local_root := "") -> void:
+func restore_installed_campaign(installer: StudioInstaller = null, preferred: Array = [], local_root := "", remote := false) -> void:
 	if is_studio_campaign() or has_campaign_content() or preferred.size() != 3 or not preferred.all(func(v: Variant) -> bool: return v is String and not v.is_empty()):
 		return
 	if not local_root.is_empty():
@@ -128,7 +190,7 @@ func restore_installed_campaign(installer: StudioInstaller = null, preferred: Ar
 		installer = StudioInstaller.new()
 	var cleaned := clean_installed_versions(installer, preferred[0], preferred[1])
 	if cleaned.ok:
-		open_installed_campaign(installer, installer.load_entry_chapter(preferred[0], preferred[1]))
+		open_installed_campaign(installer, installer.load_entry_chapter(preferred[0], preferred[1], "", remote))
 
 
 func clean_installed_versions(installer: StudioInstaller, server: String, project: String) -> Dictionary:
@@ -163,19 +225,9 @@ func campaign_world_map() -> Dictionary:
 
 
 func campaign_opening() -> Dictionary:
-	var source := _studio_source
+	var source: Dictionary = _studio_source.get("story_source", _studio_source)
 	if source.is_empty():
 		return {}
-	var packed: Dictionary = source.campaign_document.get("opening", {})
-	var missing_next: bool = not packed.has("nextFlows") and not packed.get("flow", {}).get("transitions", []).is_empty()
-	if (packed.is_empty() or missing_next) and source.version != StudioLocalSyncScript.LIVE_VERSION:
-		var path := str(source.get("root", ""))
-		if path.is_empty():
-			path = StudioLocalSyncScript.studio_root()
-		var local := StudioLocalSyncScript.new(path)
-		var live := local.live_opening_source(source.server_id, source.project_id)
-		if not live.is_empty() and (packed.is_empty() or live.campaign_document.opening.flow.id == packed.flow.id):
-			source = live
 	var raw: Variant = source.get("campaign_document", {}).get("opening")
 	if not raw is Dictionary or raw.is_empty() or not raw.get("videos", {}) is Dictionary:
 		return {}
@@ -201,6 +253,7 @@ func campaign_opening() -> Dictionary:
 		for id in opening.backgrounds:
 			backgrounds[id] = paths.get(opening.backgrounds[id], "")
 	opening.backgrounds = backgrounds
+	opening["battle_maps"] = CampaignConfigScript.load_config().get("config", {}).get("battle_maps", {})
 	return opening
 
 
@@ -213,6 +266,62 @@ func story_map_target(map_id: String) -> Dictionary:
 			if level.source == entry.get("path"):
 				return level
 	return {}
+
+
+## 剧情进度与主存档一同保存。已完成的战场可以重打，但不会改变当前路线。
+func story_position() -> Dictionary:
+	var route := CampaignConfigScript.story_route()
+	if route.is_empty() or _state.get("story_cursor", {}).is_empty():
+		return {}
+	var cursor: Dictionary = _state.story_cursor
+	var group: Dictionary = route.groups.get(cursor.flow, {})
+	var position := cursor.duplicate()
+	position["level_id"] = Route.target(route, cursor)
+	if group.is_empty() or (cursor.stage == "battle" and position.level_id.is_empty()):
+		position["error"] = "当前版本缺少存档对应的剧情章节 %s，请更新档案。" % cursor.flow
+	elif cursor.stage == "after" and group.get("transitions", []).is_empty():
+		position.stage = "end"
+		if group.get("legacy", false):
+			position["error"] = "此版本没有打包后续剧情，请更新工作室档案。"
+	return position
+
+
+func battle_story_group(level_id: String) -> Dictionary:
+	var route := CampaignConfigScript.story_route()
+	var flow: String = _state.get("story_cursor", {}).get("flow", "")
+	if route.is_empty() or route.battles.get(flow) != level_id:
+		return {}
+	return route.groups[flow]
+
+
+func save_story_position(flow: String, stage: String, step := "", next := "") -> String:
+	var route := CampaignConfigScript.story_route()
+	if route.is_empty() or _state.is_empty():
+		return ""
+	var current: Dictionary = _state.story_cursor
+	if not _attempt.is_empty() or not route.groups.has(flow) or stage not in ["play", "battle", "end"]:
+		return "无法更新剧情进度。"
+	if flow != current.flow:
+		var exits: Array = route.groups.get(current.flow, {}).get("transitions", [])
+		if stage != "play" or current.stage not in ["play", "after"] or current.get("next", "") not in ["", flow] \
+				or not exits.any(func(edge): return edge.to == flow):
+			return "当前剧情没有通向该章节的连线。"
+	elif current.stage == stage and (step.is_empty() or (current.get("step") == step and current.get("next", "") == next)):
+		return ""
+	elif current.stage != "play" or (stage == "battle" and not route.battles.has(flow)):
+		return "当前剧情尚未到达该战场。"
+	var staged := _state.duplicate()
+	staged.story_cursor = {"flow": flow, "stage": stage}
+	if not step.is_empty():
+		staged.story_cursor.step = step
+	if not next.is_empty():
+		staged.story_cursor.next = next
+	staged.saved_at = Time.get_unix_time_from_system()
+	var saved := _persist(staged)
+	if not saved.ok:
+		return "剧情进度保存失败：%s" % saved.error
+	_state = staged
+	return ""
 
 
 func has_campaign_content() -> bool:
@@ -272,6 +381,7 @@ func get_profile() -> Dictionary:
 		"roster": _state.roster.duplicate(true),
 		"inventory": _state.inventory.duplicate(true),
 		"completed_levels": _state.completed_levels.duplicate(true),
+		"story_cursor": _state.story_cursor.duplicate(),
 		"sidequests": _state.get("sidequests", {}).duplicate(true),
 		"supports": _state.get("supports", {}).duplicate(true),
 		"tracked_quest": Sidequests.tracked_id(_state),
@@ -295,7 +405,7 @@ func get_last_opened_level() -> Dictionary:
 	if level.is_empty():
 		return {}
 	var completed: Array = _state.completed_levels if _state.completed_levels is Array else []
-	if not _level_unlocked(int(level.index), completed):
+	if not _level_unlocked(level, completed):
 		return {}
 	return {
 		"id": str(level.id),
@@ -418,19 +528,30 @@ func scene_maps() -> Array:
 	return CampaignConfigScript.load_config().get("config", {}).get("scenes", [])
 
 
+## 出入口的目标场景：按地图文档 id 查本战役已发布的场景，没有则返回 {}。
+func scene_for_map(map_id: String) -> Dictionary:
+	for entry: Dictionary in scene_maps():
+		if entry.get("map_id", "") == map_id:
+			return entry
+	return {}
+
+
 func has_home_map() -> bool:
 	return not CampaignConfigScript.load_config().get("config", {}).get("home", {}).is_empty()
 
 
-func load_scene_map(scene_id := "") -> Dictionary:
+func scene_map_entry(scene_id := "") -> Dictionary:
 	var config: Dictionary = CampaignConfigScript.load_config().get("config", {})
-	var target: Dictionary = config.get("home", {})
-	if not scene_id.is_empty():
-		target = {}
-		for entry: Dictionary in scene_maps():
-			if entry.id == scene_id:
-				target = entry
-				break
+	if scene_id.is_empty():
+		return config.get("home", {})
+	for entry: Dictionary in config.get("scenes", []):
+		if entry.id == scene_id:
+			return entry
+	return {}
+
+
+func load_scene_map(scene_id := "") -> Dictionary:
+	var target := scene_map_entry(scene_id)
 	if target.is_empty() or _state.is_empty():
 		return {}
 	var loaded := CampaignConfigScript.load_level_source(target.source)
@@ -468,7 +589,8 @@ func list_levels() -> Array:
 			"id": level_id,
 			"name": str(level.name),
 			"source": str(level.source),
-			"unlocked": _level_unlocked(int(level.index), completed),
+			"unlocked": _level_unlocked(level, completed),
+			"on_demand": _studio_source.has("deferred_sources"),
 			"completed": completed.has(level_id),
 			"reward_gold": int(first_rewards.gold),
 			"reward_items": reward_items,
@@ -494,7 +616,7 @@ func clear_last_result() -> void:
 
 ## 创建新档案。接受五档冒险预设及覆盖项，同时兼容旧入口的四档 AI 难度。
 ## 创建后即成为当前档案；难度持久化并在出征时注入战斗。
-func create_profile(profile_name: String, difficulty: Variant = AIDifficultyScript.DEFAULT, overrides: Dictionary = {}) -> Dictionary:
+func create_profile(profile_name: String, difficulty: Variant = AIDifficultyScript.DEFAULT, overrides: Dictionary = {}, first_flow := "") -> Dictionary:
 	var name_check := _validate_name(profile_name)
 	if not name_check.get("ok", false):
 		return {"ok": false, "error": str(name_check.error)}
@@ -505,7 +627,16 @@ func create_profile(profile_name: String, difficulty: Variant = AIDifficultyScri
 		return {"ok": false, "error": "未知难度档：%s" % str(difficulty)}
 	if not CampaignDifficultyScript.validate_overrides(preset_id, overrides):
 		return {"ok": false, "error": "冒险难度规则非法"}
+	var route := CampaignConfigScript.story_route()
 	var first_level := CampaignConfigScript.first_level_id()
+	var cursor := {}
+	if not route.is_empty():
+		cursor = {"flow": route.start, "stage": "play"}
+		if not first_flow.is_empty():
+			first_level = route.first.get(first_flow, "")
+			cursor = {"flow": first_flow, "stage": "battle"}
+		if first_level.is_empty():
+			return {"ok": false, "error": "请先沿剧情选择首战。"}
 	if first_level == "":
 		return {"ok": false, "error": "未安装战役内容：请先通过 game-archive 工作台发布并安装战役，再创建冒险档案"}
 	var built: Dictionary = Roster.build_initial(first_level, preset_id)
@@ -519,6 +650,7 @@ func create_profile(profile_name: String, difficulty: Variant = AIDifficultyScri
 		"roster": built.roster,
 		"inventory": CampaignDifficultyScript.initial_inventory(built.inventory, preset_id),
 		"completed_levels": [],
+		"story_cursor": cursor,
 		"carry_templates": built.templates,
 		"shop_purchases": {"clear_index": 0, "counts": {}},
 		"created_at": now,
@@ -595,6 +727,9 @@ func load_profile(profile_id: String) -> Dictionary:
 		state["last_opened_level"] = interrupted_level
 	state.erase("attempt")
 	_state = state
+	var route := CampaignConfigScript.story_route()
+	if not route.is_empty() and _state.story_cursor.is_empty():
+		_state.story_cursor = Route.recover(route, state.completed_levels, story_seen_scenes("@opening"), state.last_opened_level)
 	_last_result = {}
 	_last_settled_token = ""
 	_mark_latest(str(state.id))
@@ -1162,7 +1297,7 @@ func _templates_cover(templates: Array, item_id: StringName) -> bool:
 ## 落盘出征前快照 + attempt 标记（失败则回滚并取消出征）。返回 {ok, chapter,
 ## token, level_id, deployed_count, extra_ids, sit_out_ids(恒空), difficulty
 ## (档案难度档，出征注入战斗)}。chapter 为深拷贝，可直传战斗。
-func prepare_battle(level_id: String) -> Dictionary:
+func prepare_battle(level_id: String, plan: Array = []) -> Dictionary:
 	if _state.is_empty():
 		return {"ok": false, "error": "尚未加载冒险档案"}
 	if not _attempt.is_empty():
@@ -1170,8 +1305,11 @@ func prepare_battle(level_id: String) -> Dictionary:
 	var level: Dictionary = CampaignConfigScript.get_level(level_id)
 	if level.is_empty():
 		return {"ok": false, "error": "未知关卡：%s" % level_id}
-	if not _level_unlocked(int(level.index), _state.completed_levels):
+	if not _level_unlocked(level, _state.completed_levels):
 		return {"ok": false, "error": "关卡未解锁：%s" % str(level.name)}
+	var position := story_position()
+	if not position.is_empty() and position.stage != "battle" and level_id not in _state.completed_levels:
+		return {"ok": false, "error": "请先完成当前章节的战前剧情。"}
 	var probe: Dictionary = CampaignConfigScript.load_level_source(str(level.source))
 	if not probe.get("ok", false):
 		return {"ok": false, "error": "战场装载失败：%s" % str(probe.error)}
@@ -1181,7 +1319,7 @@ func prepare_battle(level_id: String) -> Dictionary:
 		"inventory": _state.inventory.duplicate(true),
 		"completed": _state.completed_levels.duplicate(true),
 	}
-	var deployment: Dictionary = Roster.deploy(probe.chapter, _state.roster, _state.inventory, _state.carry_templates, str(_state.get("difficulty_preset", "")))
+	var deployment: Dictionary = Roster.deploy(probe.chapter, _state.roster, _state.inventory, _state.carry_templates, str(_state.get("difficulty_preset", "")), plan)
 	if not deployment.get("ok", false):
 		_state["inventory"] = snapshot.inventory
 		return {"ok": false, "error": "队伍部署失败：%s" % str(deployment.error)}
@@ -1195,6 +1333,7 @@ func prepare_battle(level_id: String) -> Dictionary:
 		"prepared_at": Time.get_unix_time_from_system(),
 		"snapshot": snapshot,
 		"initial_chapter": deployment.chapter.duplicate(true),
+		"plan": plan.duplicate(true),
 		"loot_seed": randi(),
 	}
 	# 出征前快照必须落盘成功：失败则回滚出征扣减与挂起态，阻止进入战斗
@@ -1269,7 +1408,7 @@ func restart_interrupted_battle() -> Dictionary:
 		"completed_levels": snapshot.completed.duplicate(true),
 	}, true)
 	_attempt = {}
-	var prepared: Dictionary = prepare_battle(str(previous_attempt.level_id))
+	var prepared: Dictionary = prepare_battle(str(previous_attempt.level_id), previous_attempt.get("plan", []))
 	if not bool(prepared.get("ok", false)):
 		_state = previous_state
 		_attempt = previous_attempt
@@ -1376,7 +1515,7 @@ func commit_live_reload(token: String, prepared: Dictionary) -> Dictionary:
 	var old_source: Dictionary = _studio_source
 	var old_attempt: Dictionary = _attempt
 	var switched: Dictionary = GameContentContext.with_snapshot(installed.content_snapshot, scope, func() -> Dictionary:
-		return CampaignConfigScript.set_context(installed.campaign_document, scope, {"source_loader": new_loader})
+		return _set_campaign_context(installed, scope, new_loader)
 	, true)
 	if not bool(switched.get("ok", false)):
 		return {"ok": false, "error": "新代战役校验失败，原局继续（可重试）：%s" % str(switched.get("error", ""))}
@@ -1418,7 +1557,7 @@ func _studio_loader_for(installed: Dictionary) -> Callable:
 ## _studio_source（含旧 content_snapshot/campaign_document）。
 func _restore_live_context(old_source: Dictionary, scope: String, old_loader: Callable) -> Dictionary:
 	return GameContentContext.with_snapshot(old_source.get("content_snapshot", {}), scope, func() -> Dictionary:
-		return CampaignConfigScript.set_context(old_source.get("campaign_document", {}), scope, {"source_loader": old_loader})
+		return _set_campaign_context(old_source, scope, old_loader)
 	, true)
 
 
@@ -1503,10 +1642,11 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 	if first_clear:
 		completed_new.append(level_id)
 	# 首胜入队：仅战役首章首通且存在次章时执行，入队信息随同一次 staged 落盘。
-	# 任何装载 / 素材缺失都退化为不入队，不影响结算本身。
+	# 按需安装时次章可能还没下载，先保存入队资格，不阻塞首胜结算。
+	var staged := _state.duplicate()
 	var recruits: Array = []
 	if first_clear:
-		recruits = _recruit_next_chapter_healer(level_id, imported.roster_new)
+		recruits = _recruit_next_chapter_healer(level_id, imported.roster_new, staged)
 	var roster_final: Array = imported.roster_new
 	var templates_final: Array = _templates_for_survivors(imported.roster_new).duplicate()
 	var recruit_receipts: Array = []
@@ -1524,7 +1664,6 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 				"name": String(recruit["unit"].get("name", "")),
 				"level": int(recruit["unit"].get("level", 1)),
 			})
-	var staged := _state.duplicate()
 	staged.merge({
 		"gold": gold_before + int(rewards.gold),
 		"roster": roster_final,
@@ -1534,6 +1673,12 @@ func _settle_win(token: String, level_id: String, level_name: String, chapter: D
 		"carry_templates": templates_final,
 		"saved_at": Time.get_unix_time_from_system(),
 	}, true)
+	# 剧情前进和胜利奖励原子提交。重打其他地图、战败和撤退都不改路线。
+	var route := CampaignConfigScript.story_route()
+	if not route.is_empty():
+		var cursor: Dictionary = _state.story_cursor
+		if cursor.stage == "battle" and route.battles.get(cursor.flow) == level_id:
+			staged.story_cursor = {"flow": cursor.flow, "stage": "after", "next": cursor.get("next", "")}
 	var persisted := _persist(staged)
 	if not persisted.get("ok", false):
 		return {
@@ -1578,7 +1723,7 @@ func _difficulty_rewards(level_id: String, first_clear: bool) -> Dictionary:
 
 
 ## 首胜入队（官方样章限定）：刚结算的关卡是官方样章首章（CH01 UUID）且次章
-## 仍是官方样章（CH02 UUID、次序位）时，把次章候补名册里的第一个「随军司祭」
+## 仍是官方样章（CH02 UUID、后继章节）时，把次章候补名册里的第一个「随军司祭」
 ## 编入队伍——次章开战前即有治疗可用。返回 [{unit, template, items}]（空=无入队）。
 ## 设计约束：
 ## - UUID 门控：自定义 / 换皮战役（含 priest 的）一律不招，先校验再装载次章；
@@ -1589,23 +1734,57 @@ func _difficulty_rewards(level_id: String, first_clear: bool) -> Dictionary:
 ## - ID 冲突：新单位序号取战前与战后两份队伍 r_N 最大值 +1，队尾老兵阵亡被
 ##   剔除时也不复用其 id；weaponBag owner 同步改指新 id；
 ## - 库存：候补初始携带按模板数从 ItemData 满充生成；template 对齐队尾；
-## - 原子性：任何失败在改动 _state 前返回空数组，入队只随结算 staged 落盘提交；
-## - 安全退化：次章装载失败 / 构建失败 / 无随军司祭候补 → 空数组，结算不受影响。
-func _recruit_next_chapter_healer(level_id: String, roster: Array) -> Array:
-	# UUID 门控：只有官方样章首章首胜、且次章仍是官方样章（CH02 位于次序位）才执行。
+## - 无法读取按需名册时只保留序号，随次章整备原子提交，重打不重复领取。
+func _recruit_next_chapter_healer(level_id: String, roster: Array, staged: Dictionary) -> Array:
+	# UUID 门控：只有官方样章首章首胜、且剧情指向官方次章才执行。
 	if level_id != STORY_CH01_ID:
 		return []
 	var next_level: Dictionary = CampaignConfigScript.get_level(STORY_CH02_ID)
-	if next_level.is_empty() or int(next_level.get("index", -1)) != 1:
+	var route := CampaignConfigScript.story_route()
+	if next_level.is_empty():
+		return []
+	if route.is_empty():
+		if next_level.index != 1:
+			return []
+	elif STORY_CH02_ID not in Route.destinations(route, _state.story_cursor.flow, true).values():
 		return []
 	# 防重复：战前或战后队伍已存在同身份司祭（含本次战斗阵亡被剔除的）都不招。
 	if _identity_in_entries(_state.roster, STORY_RECRUIT_CLASS, STORY_RECRUIT_NAME) \
 			or _identity_in_entries(roster, STORY_RECRUIT_CLASS, STORY_RECRUIT_NAME):
 		return []
+	var index := maxi(_next_roster_index(_state.roster), _next_roster_index(roster))
 	var probe: Dictionary = CampaignConfigScript.load_level_source(str(next_level.get("source", "")))
 	if not probe.get("ok", false):
+		if _studio_source.has("deferred_sources"):
+			staged.pending_healer_index = index
 		return []
-	var chapter: Dictionary = probe.get("chapter", {})
+	return _healer_from_chapter(probe.chapter, index)
+
+
+## 只兑现本档首胜时明确留下的资格，旧档或阵亡角色不会凭通关记录被重新添加。
+func complete_pending_recruit(level_id: String) -> String:
+	var reserved := int(_state.get("pending_healer_index", -1))
+	if reserved < 0 or level_id != STORY_CH02_ID or not _attempt.is_empty():
+		return ""
+	var loaded := CampaignConfigScript.load_level_source(CampaignConfigScript.get_level(level_id).source)
+	if not loaded.ok:
+		return loaded.error
+	var staged := _state.duplicate(true)
+	staged.pending_healer_index = -1
+	if not _identity_in_entries(staged.roster, STORY_RECRUIT_CLASS, STORY_RECRUIT_NAME):
+		for recruit: Dictionary in _healer_from_chapter(loaded.chapter, maxi(reserved, _next_roster_index(staged.roster))):
+			staged.roster.append(recruit.unit)
+			staged.carry_templates.append(recruit.template)
+			staged.inventory.append_array(recruit.items)
+	staged.saved_at = Time.get_unix_time_from_system()
+	var saved := _persist(staged)
+	if not saved.ok:
+		return "入队进度保存失败：%s" % saved.error
+	_state = staged
+	return ""
+
+
+func _healer_from_chapter(chapter: Dictionary, index: int) -> Array:
 	var reserve: Array = chapter.get("initialRoster", [])
 	# 只把候补名册中首个「随军司祭」当入队来源：其余候参与次章固定出场位
 	# （playerUnits）都留在次章战场。浅复制战场，只替换出场位与候补名册。
@@ -1635,7 +1814,7 @@ func _recruit_next_chapter_healer(level_id: String, roster: Array) -> Array:
 	var old_id := String(unit.get("id", ""))
 	# r_N 序号取战前与战后队伍最大值 +1：队尾老兵阵亡被剔除（permadeath 档）时
 	# 不复用其 id。
-	var new_id := StringName("r_%d" % maxi(_next_roster_index(_state.roster), _next_roster_index(roster)))
+	var new_id := StringName("r_%d" % index)
 	unit["id"] = new_id
 	for entry: Variant in unit.get("weaponBag", []):
 		if entry is Dictionary and String((entry as Dictionary).get("owner", "")) == old_id:
@@ -1912,7 +2091,11 @@ func _persist_safe(override_name := "") -> Dictionary:
 	return persisted
 
 
-func _level_unlocked(index: int, completed: Array) -> bool:
+func _level_unlocked(level: Dictionary, completed: Array) -> bool:
+	var route := CampaignConfigScript.story_route()
+	if not route.is_empty():
+		return level.id in completed or level.id == Route.target(route, _state.get("story_cursor", {}))
+	var index: int = level.index
 	if index <= 0:
 		return true
 	var levels: Array = CampaignConfigScript.levels()

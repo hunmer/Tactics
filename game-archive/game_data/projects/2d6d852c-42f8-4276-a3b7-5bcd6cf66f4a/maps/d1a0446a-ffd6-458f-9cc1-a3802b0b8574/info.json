@@ -1,8 +1,8 @@
 {
 	"id": "d1a0446a-ffd6-458f-9cc1-a3802b0b8574",
 	"name": "支线 · 旧宅庄园",
-	"revision": 2,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T18:31:03.797Z",
 	"document": {
 		"id": "sq_old_manor",
 		"name": "支线 · 旧宅庄园",
@@ -900,7 +900,7 @@
 					{
 						"op": "camera",
 						"focus": "patrol_captain",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "wait",
@@ -909,7 +909,7 @@
 					{
 						"op": "camera",
 						"focus": "hero",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "say",
@@ -921,6 +921,19 @@
 						"on": false
 					}
 				]
+			}
+		],
+		"portals": [
+			{
+				"id": "account_house",
+				"label": "进入账房",
+				"x": 14,
+				"y": 4,
+				"to": {
+					"map": "in_manor_countinghouse",
+					"x": 7,
+					"y": 9
+				}
 			}
 		]
 	}

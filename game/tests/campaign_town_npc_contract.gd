@@ -65,6 +65,12 @@ func _run() -> void:
 	modal = main._modal_layer.get_child(0)
 	_check(modal.model.advance_text == "继续" and not modal.model.text.is_empty(), "支援会话首句")
 	modal._advance.pressed.emit()
+	modal._advance.pressed.emit()
+	modal = main._modal_layer.get_child(0)
+	modal._open_history()
+	_check(modal.history_lines.size() == 2 and modal.history_lines[0].avatar == null
+		and modal.history_lines[1].avatar != null, "支援会话保留旁白，按角色 ID 显示第二句头像")
+	modal._close_history()
 	main._modal_layer.get_child(0).close("cancel")
 	_check(not main.modal_open() and session.available_supports().size() == 1, "中途退出不标已读")
 	session._state.roster = []

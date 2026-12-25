@@ -1,7 +1,8 @@
 extends SceneTree
 
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
-const Sample = preload("res://scenes/BuildingSample.tscn")
+const Models = preload("res://scripts/iso/building_models.gd")
+const Sample = preload("res://scenes/test/BuildingSample.tscn")
 var failures := 0
 
 
@@ -69,11 +70,11 @@ func _run() -> void:
 	print("1280×800 / 48 views / max error = %.6f px" % error)
 	check(error <= 2.0 and camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "台基误差 ≤ 2 px 并切回正交")
 	for key in ["path", "sha256", "asset_id"]:
-		var bad: Dictionary = sample.SAMPLE.duplicate(true)
+		var bad: Dictionary = sample.sample_models.duplicate(true)
 		bad.house[key] = "res://absent.glb"
 		r.set_building_models(bad)
 		check(models.instances.is_empty() and sprite_count(r) == 1, "映射失效回退一次 " + key)
-	r.set_building_models(sample.SAMPLE)
+	r.set_building_models(sample.sample_models)
 	r.grid.tiles[6][6] = TerrainData.get_tile(&"mountain")
 	r.refresh_cell(6, 6)
 	check(models.instances.is_empty() and sprite_count(r) == 1, "跨高度回退")
@@ -88,15 +89,15 @@ func _run() -> void:
 	second.rotation = 1
 	r.set_building_visuals([entries[0], second])
 	check(models.instances.size() == 1 and r.cell_blocks_snapshot(second.cell).any(func(b): return b.get("building", false)), "同素材仅映射指定实例")
-	r.set_building_models({"house": sample.SAMPLE.house, "other": sample.SAMPLE.house})
+	r.set_building_models({"house": sample.sample_models.house, "other": sample.sample_models.house})
 	check(models.instances.size() == 2 and models.instances.other.basis.z.normalized().is_equal_approx(Vector3.LEFT), "共享素材独立旋转")
 	entries[0].cell = sample.ORIGIN
 	r.set_building_visuals(entries)
 	r.set_building_models({})
 	check(models.instances.is_empty() and sprite_count(r) == 1 and not is_instance_valid(model), "关闭后无残影")
 	check(occupied == r.grid.building_cells and path == r.grid.find_path(Vector2i(4, 8), Vector2i(11, 8), &"foot", 40), "占地与路径一致")
-	# 独立检查反推 GLB 的实际导入结果，松风村试投见 cedar_pilot_contract。
-	var cedar := load("res://assets/buildings/ch03_cedar_cottage/cedar.glb") as PackedScene
+	# 独立检查反推 GLB 的档案加载结果，松风村试投见 cedar_pilot_contract。
+	var cedar := models.load_model("buildings/ch03_cedar_cottage/model.glb") as PackedScene
 	check(cedar != null, "杉木屋 GLB 可加载")
 	if cedar != null:
 		var instance := cedar.instantiate()
@@ -110,5 +111,20 @@ func _run() -> void:
 				check(mat != null and mat.albedo_texture != null, "杉木屋内嵌纹理")
 		check(roles == 9 and triangles == 398, "杉木屋 398 个三角面和 9 个材质")
 		instance.free()
+	# 新地图、新实例和未标定素材，无需手写映射。
+	var asset := String(sample.sample_models.house.asset_id)
+	var chapter := {
+		"buildings": [{"instance_id": "house", "asset_id": asset},
+			{"instance_id": "absent", "asset_id": "no_such_building"},
+			{"instance_id": "unsafe", "asset_id": "../spacious_house"}],
+		"user_assets": {asset: {"sha256": sample.sample_models.house.sha256}},
+	}
+	var auto_models := Models.discover(chapter)
+	check(auto_models.keys() == ["house"] and auto_models.house.path == "buildings/spacious_house/model.glb", "自动发现同目录模型")
+	r.set_building_models(auto_models)
+	check(models.instances.has("house") and sprite_count(r) == 0, "未标定模型自动适配占地")
+	for key: String in Models.CALIBRATION:
+		var specs := Models.discover({"buildings": [{"asset_id": key, "instance_id": "test"}]})
+		check(specs.has("test") and models.load_model(specs.test.path) != null, "已有模型仍能加载 " + key)
 	viewport.free()
 	quit(1 if failures else 0)

@@ -92,6 +92,7 @@ func _run() -> void:
 	_test_difficulty_chain()
 	_test_prototype_difficulty_rules()
 	_test_first_two_chapters_recruit()
+	_test_deferred_chapter_recruit()
 	_test_recruit_identity_gated()
 	_test_builtin_retired()
 	_cleanup_root()
@@ -310,6 +311,34 @@ func _test_first_two_chapters_recruit() -> void:
 					priests_lose += 1
 			_expect(priests_lose == 1, "first-two: 失败后队伍不应变化")
 	# 恢复 legacy 上下文，避免影响后续用例。
+	CampaignFixture.setup()
+
+
+func _test_deferred_chapter_recruit() -> void:
+	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FIXTURE_PATH))
+	var files := {doc.levels[0].source: true, doc.levels[1].source: true}
+	var session := _begin("deferred_recruit")
+	var available := {doc.levels[0].source: true}
+	var loaded := session.open_studio_campaign({
+		"ok": true, "kind": "campaign", "server_id": "test", "project_id": "first-two",
+		"version": "1", "campaign_document": doc, "deferred_sources": files,
+	}, func(path: String) -> Dictionary:
+		return BattlefieldLoaderScript.load_battlefield(path) if available.has(path) else {"ok": false, "error": "尚未下载"})
+	_expect(loaded.ok and session.create_profile("按需入队").ok, "次章未下载即可创建首章队伍")
+	var pid: String = session.get_profile().id
+	var battle := session.prepare_battle(CH01_ID)
+	_expect(battle.ok and session.settle_battle(battle.token, &"win", battle.chapter).ok
+		and session.get_profile().roster.size() == 5, "名册尚未下载时正常结算首胜")
+	session.leave_profile()
+	_expect(session.load_profile(pid).ok and not session.complete_pending_recruit(CH02_ID).is_empty(),
+		"中途读档保留入队资格，次章缺失可重试")
+	available[doc.levels[1].source] = true
+	_expect(session.complete_pending_recruit(CH02_ID).is_empty() and session.get_profile().roster.size() == 6
+		and session.get_profile().roster[5].name == "随军司祭", "第二章整备兑现首胜资格")
+	session.leave_profile()
+	_expect(session.load_profile(pid).ok and session.complete_pending_recruit(CH02_ID).is_empty()
+		and session.get_profile().roster.size() == 6, "重新读档不重复入队")
+	session.leave_studio_campaign()
 	CampaignFixture.setup()
 
 

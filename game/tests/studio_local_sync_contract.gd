@@ -34,6 +34,7 @@ func _initialize() -> void:
 func _run_and_quit() -> void:
 	_setup()
 	_run()
+	await _test_story_supplement()
 	await _test_fixed_project_campaign_entry()
 	_teardown()
 	if _fails.is_empty():
@@ -61,6 +62,50 @@ func _expect(cond: bool, msg: String) -> void:
 	if not cond:
 		_fails.append(msg)
 		push_error("STUDIO_LOCAL_SYNC_CONTRACT_FAIL: " + msg)
+
+
+func _test_story_supplement() -> void:
+	var local := _sync()
+	var old := local.load_project(PID, "2")
+	var first := {"id": "first", "nodes": [{"kind": "map", "refId": "ford"}], "transitions": [{"to": "later"}]}
+	old.campaign_document.opening = {"flow": first, "nextFlows": []}
+	old.manifest.levels = [{"mapId": "ford", "path": "campaign/levels/1.json"}]
+	var clip := "contract clip".to_utf8_buffer()
+	var video_path := "campaign/videos/%s.ogv" % _serve_blob(clip)
+	var later := {"id": "later", "nodes": [{"kind": "video", "refId": "ending"}, {"kind": "map", "refId": "ford"}]}
+	var entry := JSON.stringify({"opening": {"flow": first, "nextFlows": [later], "videos": {"ending": video_path}}}).to_utf8_buffer()
+	_serve_blob(entry)
+	var path := "campaign/campaign.json"
+	_write_json(_release_dir("4").path_join("manifest.json"), {
+		"schemaVersion": 1, "projectId": PID, "version": "4", "requires": ["campaign.v1"],
+		"entry": {"kind": "campaign", "path": path},
+		"files": [_file_row(path, entry), _file_row(video_path, clip, "video/ogg")],
+	})
+	_write_json(_root.path_join("releases").path_join(PID).path_join("catalog.json"), {
+		"projectId": PID, "recommendedVersion": "4", "releases": {"4": {"kind": "campaign"}},
+	})
+	var session := root.get_node("CampaignSession")
+	var previous: String = session.base_dir
+	session.configure_store_dir(TMP.path_join("supplement_saves"))
+	var loader := func(source: String): return local.load_level(old, source)
+	_expect(session.open_studio_campaign(old, loader).ok and CampaignConfig.story_route().groups.has("later"),
+		"旧版已含首章但缺后续时，补读同项目较新发布的连线")
+	_expect(session.studio_identity()[2] == "2" and session.campaign_opening().nextFlows.size() == 1
+		and old.campaign_document.opening.nextFlows.is_empty(), "战役版本和已安装入口保持不变")
+	var reader: Dictionary = session.studio_download_source(true)
+	_expect(reader.has("story_reader") and session.studio_download_source().is_empty(), "剧情和关卡使用各自的固定来源")
+	if reader.has("story_reader"):
+		var client := StudioClient.new()
+		root.add_child(client)
+		_write_bytes(_flat_blob(ManifestScript.sha256_hex(clip)), "tampered clip".to_utf8_buffer())
+		_expect((await client.ensure_opening("", reader, "first")).ok
+			and not (await client.ensure_opening("", reader, "later")).ok, "到相应章节才校验补充媒体，拒绝损坏字节")
+		client.queue_free()
+	first.nodes[0].refId = "changed"
+	_expect(session.open_studio_campaign(old, loader).ok and not session.studio_download_source(true).has("story_reader"),
+		"已发布的开场不一致时不拼接剧情")
+	session.leave_studio_campaign()
+	session.configure_store_dir(previous)
 
 
 func _test_fixed_project_campaign_entry() -> void:

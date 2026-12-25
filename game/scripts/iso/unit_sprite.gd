@@ -178,8 +178,16 @@ func _refresh_map_weapon() -> void:
 
 
 func _sync_held_weapon() -> void:
-	if _board != null and (_pose == CharacterSheet.POSE_RUN or not _switch_mount.is_empty()):
+	var face_left := _stage_camera != null and _pose == CharacterSheet.POSE_IDLE and portrait.flip_h
+	if _board != null and not _switch_mount.is_empty():
 		_held.sync(portrait, &"hidden", 0)
+	elif _board != null and _pose == CharacterSheet.POSE_RUN:
+		var camera := _active_camera()
+		var delta := _map_direction(camera, _facing_world) if _last_map_perspective else CharacterSheet.facing_screen_delta(camera, global_position, _facing_world)
+		# 武器与身体共用镜像，挂点按未翻转的源帧计算。
+		if portrait.flip_h:
+			delta.x = -delta.x
+		_held.sync(portrait, _pose, 0, _mount, "back", Riding.direction(delta))
 	elif _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN] and _ride_gait >= 0:
 		_held.sync(portrait, _pose, 0, _mount, "ride", _ride_direction)
 	elif (_pose == CharacterSheet.POSE_IDLE and _animator != null
@@ -187,9 +195,9 @@ func _sync_held_weapon() -> void:
 		# 换装待机是独立的六帧横条，直接取身体当前列。
 		var strip := portrait.texture as AtlasTexture
 		var column := int(strip.region.position.x / strip.region.size.x)
-		_held.sync(portrait, _pose, column, "", _idle_action)
+		_held.sync(portrait, _pose, column, "", _idle_action, 0, face_left)
 	else:
-		_held.sync(portrait, _pose, _attack_frame, _mount)
+		_held.sync(portrait, _pose, _attack_frame, _mount, "", 0, face_left)
 
 
 func _equip_weapon(chapter: Dictionary) -> void:
@@ -379,6 +387,18 @@ func _build_visual() -> void:
 		portrait.shaded = portrait_receives_battle_light and _stage_camera == null
 		add_child(portrait)
 		_head_y = _visible_top_world() + _HP_BAR_GAP_PX / 32.0
+	else:
+		var texture := ProfessionVisual.static_texture(unit.get(&"classId", &""))
+		if texture != null:
+			portrait = Sprite3D.new()
+			portrait.texture = texture
+			portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / float(texture.get_height())
+			var bottom := texture.get_image().get_used_rect().end.y
+			portrait.position.y = (bottom - texture.get_height() * 0.5) * portrait.pixel_size
+			_configure_billboard(portrait)
+			portrait.shaded = portrait_receives_battle_light and _stage_camera == null
+			add_child(portrait)
+			_head_y = _visible_top_world() + _HP_BAR_GAP_PX / 32.0
 	if portrait != null:
 		_native_pixel_size = Sheet.pixel_size() if _ride_gait >= 0 else portrait.pixel_size
 	_hp_bar = Sprite3D.new()
@@ -804,7 +824,7 @@ func set_facing_world(facing_dir: Vector3) -> void:
 		return
 	_facing_world = flat.normalized()
 	_refresh_pose_texture()
-	if _held != null and _pose == CharacterSheet.POSE_IDLE:
+	if _held != null and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN]:
 		_sync_held_weapon()
 
 ## 透视地图移动与待机使用同一朝向，其余姿态优先使用双斜向动画。

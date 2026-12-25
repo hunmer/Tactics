@@ -2,6 +2,9 @@ extends RefCounted
 ## iso/torch_block.gd — 四向火把块的资源描述与 3D 局部光工厂。
 
 const TORCH_SHEET := "res://assets/props/torch_four_direction.png"
+const LIGHT_SHEET := "res://assets/props/map_lights.png"
+# 0 保留给原四向火把。其余帧号与地图笔刷的 light_style 一致。
+const LIGHT_STYLE_COUNT := 10
 const TORCH_NORMAL_SHEET := "res://assets/props/torch_four_direction_normal.png"
 const DEFAULT_LIGHT_COLOR := Color(1.0, 0.48, 0.14)
 const DEFAULT_LIGHT_ENERGY := 1.8

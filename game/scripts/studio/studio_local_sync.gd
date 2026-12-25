@@ -126,11 +126,28 @@ func _require_root() -> String:
 # 战棋业务
 # ============================================================
 
-## 旧发布包未携带开场时，只补读同服务器、同项目的实时剧情。清单读取沿用开发构建限制。
+## 未带开场的旧包沿用开发环境的本地预览。
 func live_opening_source(server: String, project: String) -> Dictionary:
+	return _story_source(server, project, LIVE_VERSION)
+
+
+## 只有开发环境允许从本机同项目的较新推荐发布中补读断线章节，不能混入未发布草稿。
+func published_story_source(server: String, project: String, installed_version: String) -> Dictionary:
+	if not OS.is_debug_build() or not OS.has_feature("editor") or OS.has_feature("template") or OS.has_feature("standalone"):
+		return {}
+	if not _is_uuid(project) or not _is_release_version(installed_version) or server_id() != server:
+		return {}
+	var catalog := _read_json(releases_directory().path_join(project).path_join("catalog.json"))
+	var version := str(catalog.get("json", {}).get("recommendedVersion", ""))
+	if not _is_release_version(version) or version.to_int() <= installed_version.to_int():
+		return {}
+	return _story_source(server, project, version)
+
+
+func _story_source(server: String, project: String, version: String) -> Dictionary:
 	if not _is_uuid(project) or server_id() != server:
 		return {}
-	var result := _read_manifest(project, LIVE_VERSION)
+	var result := _read_manifest(project, version)
 	if not result.get("ok", false):
 		return {}
 	var manifest: Dictionary = result.manifest
@@ -143,11 +160,14 @@ func live_opening_source(server: String, project: String) -> Dictionary:
 	var doc: Variant = JSON.parse_string(entry.get_string_from_utf8())
 	if not doc is Dictionary or not doc.get("opening") is Dictionary:
 		return {}
-	for file: Dictionary in manifest.files:
-		if (file.path.begins_with("campaign/videos/") or file.path.begins_with("campaign/backgrounds/")) and not _sdk_get_verified(file).ok:
-			return {}
+	# 固定本次读取的清单。媒体只在进入相应剧情时按清单校验。
 	return {"campaign_document": doc, "manifest": manifest, "local": true,
-		"root": root, "version": LIVE_VERSION, "version_dir": _asset_blob_root(manifest)}
+		"root": root, "version": version, "version_dir": _asset_blob_root(manifest),
+		"story_reader": self}
+
+
+func verify_story_file(file: Dictionary) -> bool:
+	return _sdk_get_verified(file).ok
 
 
 ## 原位加载战役（通用管线在 SDK local_source.load_project；此处附加战棋

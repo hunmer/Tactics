@@ -10,7 +10,7 @@
 extends SceneTree
 
 const SCRIPT_PATH := "res://tests/studio_effect_preview_contract.gd"
-const PREVIEW_SCENE := preload("res://scenes/ImmersiveStagePreview.tscn")
+const PREVIEW_SCENE := preload("res://scenes/test/ImmersiveStagePreview.tscn")
 ## 子进程模式 / 用例名经环境变量传递（父进程 OS.set_environment 继承）；
 ## 生产参数 --studio-effect-preview= 则完全走真实命令行用户参数链路。
 const CHILD_ENV := "PIXEL_STUDIO_EFFECT_PREVIEW_CHILD"

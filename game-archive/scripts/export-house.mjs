@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
-import { BUILTIN_CONTENT_ROOT, GAME_ROOT } from "../game-paths.mjs"
+import { BUILTIN_CONTENT_ROOT } from "../game-paths.mjs"
 
 const plugin = new URL("../game_data/plugins/parametric-topdown-pixel-architecture/js/", import.meta.url)
 for (const name of ["util", "catalog", "atlases", "materials", "geometry", "glb"]) {
@@ -11,7 +11,7 @@ for (const name of ["util", "catalog", "atlases", "materials", "geometry", "glb"
 }
 const { TB } = globalThis
 const hash = bytes => createHash("sha256").update(bytes).digest("hex")
-const directory = join(GAME_ROOT, "assets/buildings/spacious_house")
+const directory = join(BUILTIN_CONTENT_ROOT, "buildings/spacious_house")
 const source = await readFile(join(directory, "recipe.json"))
 const recipe = JSON.parse(source)
 const mesh = TB.buildBuilding(recipe.profile)
@@ -27,9 +27,9 @@ const bytes = await TB.exportGlb(mesh, tiles, ({ data, w, h }) => convert(data, 
 	"-f", "rawvideo", "-pix_fmt", "rgba", "-s", w + "x" + h, "-i", "pipe:0", "-f", "image2pipe", "-c:v", "png"
 ]), {
 	profile: recipe.profile, recipeSha256: hash(source),
-	sheetSha256: hash(await readFile(join(BUILTIN_CONTENT_ROOT, "buildings/spacious_house/sheet.webp"))),
+	sheetSha256: hash(await readFile(join(directory, "sheet.webp"))),
 	substituteAtlas: atlas.id, atlasSha256: hash(png),
 	geometrySha256: hash(await readFile(new URL("geometry.js", plugin)))
 })
-await writeFile(join(directory, "sample.glb"), bytes)
+await writeFile(join(directory, "model.glb"), bytes)
 console.log("spacious_house", mesh.footprint, Object.keys(mesh.roles), hash(bytes))

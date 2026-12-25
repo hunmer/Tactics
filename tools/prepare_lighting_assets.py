@@ -2,12 +2,6 @@ from PIL import Image, ImageDraw
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-asset_dir = root / "game/assets/buildings/medieval_watchtower"
-src = Image.open(root / "game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/buildings/medieval_watchtower/sheet.webp").convert("RGBA")
-ai = Image.open(asset_dir / "normal.png").convert("RGBA").resize(src.size, Image.Resampling.LANCZOS)
-ai.putalpha(src.getchannel("A"))
-ai.save(asset_dir / "normal.png", format="PNG", optimize=True)
-
 props = root / "game/assets/props"
 props.mkdir(parents=True, exist_ok=True)
 size = 64
@@ -28,4 +22,4 @@ sheet.save(props / "torch_four_direction.png", format="PNG", optimize=True)
 normal = Image.new("RGBA", sheet.size, (128, 128, 255, 0))
 normal.putalpha(sheet.getchannel("A"))
 normal.save(props / "torch_four_direction_normal.png", format="PNG", optimize=True)
-print("prepared", asset_dir / "normal.png", props / "torch_four_direction.png")
+print("prepared", props / "torch_four_direction.png")

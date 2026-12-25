@@ -51,10 +51,6 @@ static func objective(title: String, progress: int, target: int) -> SrpgInfoRow:
 
 static func campaign_page_margin() -> PixelMargin:
 	var margin := PixelMargin.new()
-	var font := SystemFont.new()
-	font.font_names = ["Noto Serif SC", "Songti SC", "STSong", "SimSun"]
-	margin.theme = Theme.new()
-	margin.theme.default_font = font
 	margin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	full_rect(margin)
 	return margin

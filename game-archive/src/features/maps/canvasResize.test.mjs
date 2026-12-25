@@ -248,10 +248,14 @@ test("校验：调整后过小 / 面积超限 / 非整数均抛错", () => {
 	)
 })
 
-test("画布平移同步移动触发格与抵达格，裁掉任一落点前提示", () => {
-	const doc = { ...rowsDraft, doors: [{ id: "正门", x: 1, y: 0, arrivalX: 0, arrivalY: 0 }] }
+test("出入口随画布移动，只平移本图落点，裁切前阻止丢失", () => {
+	const portal = { id: "door", label: "正门", x: 1, y: 0, to: { map: "inn", x: 0, y: 0 } }
+	const doc = { ...rowsDraft, id: "street", portals: [portal] }
 	const plan = { mode: "edges", left: 1, right: 0, top: 2, bottom: 0 }
-	const result = resizeCanvas(doc, plan)
-	assert.deepEqual(result.document.doors, [{ id: "正门", x: 2, y: 2, arrivalX: 1, arrivalY: 2 }])
-	assert.throws(() => resizeCanvas(doc, { ...plan, left: -1, right: 1 }), /出入口/)
+	assert.deepEqual(resizeCanvas(doc, plan).document.portals, [{ ...portal, x: 2, y: 2 }])
+	assert.throws(() => resizeCanvas(doc, { ...plan, left: -2, right: 2 }), /出入口/)
+	const same = { ...doc, id: "inn" }
+	assert.deepEqual(resizeCanvas(same, plan).document.portals[0].to, { map: "inn", x: 1, y: 2 })
+	assert.throws(() => resizeCanvas(same, { ...plan, left: -1, right: 1 }), /出入口/)
+	assert.throws(() => inspectBattlefield({ ...doc, indoor: "true" }), /室内/)
 })

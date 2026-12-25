@@ -1,5 +1,4 @@
 import { readSource } from "./asset-files.mjs"
-import { attachDoorMaps } from "./door-maps.mjs"
 import { activeBalance } from "./balance.mjs"
 import { archiveSkillTable } from "../shared/battle_skill.mjs"
 import { campaignOpening } from "./story.mjs"
@@ -533,7 +532,6 @@ export function registerReleaseRoutes(app, { releasesRoot, mapsRoot, resourcesRo
       let compiled
       try {
         compiled = compileLevel(mapEnvelope.document, levelDocument)
-        attachDoorMaps(compiled, levelDocument.mapId, mapsRoot, projectId)
         const dialogueIssue = validateDialogue(compiled.dialogues, `levels[${index}].dialogues`)
         if (dialogueIssue) return response.status(400).json(dialogueIssue)
         inspectBattlefield(compiled)
@@ -604,9 +602,8 @@ export function registerReleaseRoutes(app, { releasesRoot, mapsRoot, resourcesRo
     if (story.error) return response.status(422).json({ error: story.error })
     const levelsKey = entries
       .map(
-        (entry, i) =>
-          `${entry.levelId}@lvl${entry.levelRevision}@${entry.mapId}@${entry.mapRevision}@${entry.campaignId ?? ""}` +
-          (documents[i].doorMaps ? "@" + createHash("sha256").update(documentBytes(documents[i].doorMaps)).digest("hex") : ""),
+        (entry) =>
+          `${entry.levelId}@lvl${entry.levelRevision}@${entry.mapId}@${entry.mapRevision}@${entry.campaignId ?? ""}`,
       )
       .join("|")
     const published = Object.entries(catalog.releases ?? {}).find(

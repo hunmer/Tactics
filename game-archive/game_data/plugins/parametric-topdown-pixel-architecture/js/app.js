@@ -2400,7 +2400,7 @@ async function syncCity() {
 	const { kind, building } = state.cfg.params;
 	const name = TB.AmberCity.names[kind];
 	button.disabled = true;
-	status.textContent = name + " · 正在生成模型并导入 Godot…";
+	status.textContent = name + " · 正在生成模型并写入建筑档案…";
 	const channel = new MessageChannel();
 	let timer;
 	try {

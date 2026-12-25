@@ -23,6 +23,7 @@ var _import_package: PixelButton
 var _cancel: PixelButton
 var _back: PixelButton
 var _status: Label
+var _progress: ProgressBar
 var _catalog: PixelVBox
 var _local: PixelVBox
 var _local_panel: PixelPanel
@@ -45,6 +46,8 @@ func _ready() -> void:
 	_hot_reload = layout.get_node("%HotReload")
 	_hot_reload_hint = layout.get_node("%HotReloadHint")
 	_status = layout.get_node("%Status")
+	_progress = layout.get_node("%InstallProgress")
+	_progress.hide()
 	_local_panel = layout.get_node("%LocalPanel")
 	_local = layout.get_node("%Local")
 	_installed = layout.get_node("%Installed")
@@ -114,8 +117,19 @@ func set_status(message: String) -> void:
 	_status.visible = not message.is_empty()
 
 
+func show_install_progress(version: String, stage: String, current: int, total: int) -> void:
+	_progress.show()
+	_progress.indeterminate = total <= 0
+	_progress.max_value = maxi(1, total)
+	_progress.value = current
+	set_status("版本 %s · %s" % [version, StudioClient.progress_text(stage, current, total)])
+
+
 func set_busy(busy: bool) -> void:
 	var focused := get_viewport().gui_get_focus_owner()
+	if not busy:
+		_progress.hide()
+		_progress.indeterminate = false
 	_address.editable = not busy
 	_refresh.disabled = busy
 	_local_sync.disabled = busy
@@ -142,6 +156,7 @@ func show_catalog(projects: Array) -> void:
 		var version: Variant = project.get("recommendedVersion")
 		if version is String and not version.is_empty():
 			var action := _add_row(_catalog, project_name, version, "下载战役")
+			action.tooltip_text = "先安装战役基础文件，进入关卡时自动下载所需内容。"
 			action.pressed.connect(func() -> void: install_requested.emit(project_id, version))
 	if _catalog.get_child_count() == 0:
 		_catalog.add_child(_label("没有可下载的版本", UIThemeScript.TEXT_DIM))

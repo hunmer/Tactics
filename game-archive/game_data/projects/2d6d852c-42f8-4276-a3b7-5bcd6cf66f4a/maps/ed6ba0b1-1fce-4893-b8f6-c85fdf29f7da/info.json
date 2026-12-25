@@ -1,8 +1,8 @@
 {
 	"id": "ed6ba0b1-1fce-4893-b8f6-c85fdf29f7da",
 	"name": "碎月自由港",
-	"revision": 3,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 4,
+	"updatedAt": "2026-12-24T18:31:02.878Z",
 	"document": {
 		"id": "fr_moonbay_freeport",
 		"name": "碎月自由港",
@@ -1605,7 +1605,7 @@
 					{
 						"op": "camera",
 						"focus": "foreman",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "move",
@@ -1761,6 +1761,30 @@
 						"on": false
 					}
 				]
+			}
+		],
+		"portals": [
+			{
+				"id": "tavern",
+				"label": "进入老酒馆",
+				"x": 24,
+				"y": 8,
+				"to": {
+					"map": "in_moonbay_tavern",
+					"x": 8,
+					"y": 9
+				}
+			},
+			{
+				"id": "guild_hall",
+				"label": "进入宴会厅",
+				"x": 10,
+				"y": 3,
+				"to": {
+					"map": "in_council_banquet",
+					"x": 17,
+					"y": 7
+				}
 			}
 		]
 	}

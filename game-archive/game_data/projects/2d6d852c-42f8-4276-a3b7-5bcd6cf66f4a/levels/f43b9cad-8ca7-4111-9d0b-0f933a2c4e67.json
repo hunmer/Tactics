@@ -1,8 +1,8 @@
 {
 	"id": "f43b9cad-8ca7-4111-9d0b-0f933a2c4e67",
 	"name": "第十章 · 苍脊南麓 · 黑松峡谷",
-	"revision": 2,
-	"updatedAt": "2026-12-12T18:11:29.107Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T15:35:15.506Z",
 	"document": {
 		"mapId": "d494be62-be1b-4e06-8afd-599c62d7b5ff",
 		"name": "第十章 · 苍脊南麓 · 黑松峡谷",
@@ -14,6 +14,7 @@
 				"event": "ch10_branch_intercept",
 				"protect_convoy_escape": true
 			}
-		}
+		},
+		"published": true
 	}
 }

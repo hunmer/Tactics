@@ -10,7 +10,12 @@ const INK := Color("#26202b")
 const GOLD := Color("#ffcf59")
 const MINT := Color("#79e5c1")
 
+const DOOR := Color("#7cc4ff")
+const DOOR_LIFT := 1.6 # 门牌悬在门口格地面上方的世界高度。
+
 var icons := {}
+## 可用出入口的地面中心（世界坐标）。
+var doors: Array[Vector3] = []
 var camera: Camera3D
 var bubble: Bubble
 
@@ -54,6 +59,16 @@ func _draw() -> void:
 			draw_arc(p + Vector2.UP * 3, 4, PI, TAU, 12, MINT, 2, true)
 			draw_rect(Rect2(p + Vector2(-7, -3), Vector2(14, 10)), MINT)
 			draw_line(p + Vector2(-4, 0), p + Vector2(4, 0), INK, 2)
+
+
+	for ground in doors:
+		var anchor := ground + Vector3.UP * DOOR_LIFT
+		if camera.is_position_behind(anchor):
+			continue
+		var p := camera.unproject_position(anchor).round()
+		_badge(p, DOOR)
+		draw_rect(Rect2(p + Vector2(-5, -7), Vector2(10, 14)), DOOR)
+		draw_circle(p + Vector2(2, 1), 1.5, INK)
 
 
 func _badge(p: Vector2, tint: Color) -> void:

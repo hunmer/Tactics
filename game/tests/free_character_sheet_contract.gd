@@ -53,7 +53,7 @@ func _run() -> void:
 		_expect(texture != null, "%s sheet loads" % character_id)
 		if texture == null:
 			continue
-		var expected_height := CharacterSheet.DIAGONAL_ATLAS_HEIGHT if entry.has("class_id") else 832
+		var expected_height := CharacterSheet.DIAGONAL_ATLAS_HEIGHT
 		_expect(texture.get_width() == 384 and texture.get_height() == expected_height,
 			"%s sheet dimensions are 384x%d" % [character_id, expected_height])
 		var image := texture.get_image()

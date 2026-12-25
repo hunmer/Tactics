@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never;
 #include "battle_sky.gdshaderinc"
+#include "terrain_corner.gdshaderinc"
 uniform sampler2D wave_map : filter_linear, repeat_enable;
 uniform sampler2D water_tiles : source_color, filter_nearest, repeat_disable;
 uniform ivec2 course_origin = ivec2(0);
@@ -36,6 +37,9 @@ void vertex() {
 	pitch = vec2(INV_VIEW_MATRIX[2].y, INV_VIEW_MATRIX[1].y);
 	// 无岸的边给出足够大的距离，相邻水格不会各自描边。
 	tile_uv = VERTEX.xz / 0.70710678 + 0.5;
+	vec2 offset = corner_offset(stream.xz);
+	VERTEX.xz += offset;
+	stream.xz += offset;
 	shore = mix(vec4(1.0), vec4(tile_uv, 1.0 - tile_uv), COLOR);
 	style = INSTANCE_CUSTOM;
 	course_cell = ivec2(round(MODEL_MATRIX[3].xz / 0.70710678)) - course_origin;
@@ -172,6 +176,15 @@ void fragment() {
 	vec2 distortion = vec2(0.074 * wave + 0.10 * (chop - 0.5), 0.095 * (swell - 0.5) + 0.025 * wave) * amplitude;
 
 	float bank = min(min(shore.x, shore.y), min(shore.z, shore.w));
+	if (round_corners) {
+		// 同一弯道的三个水格共用圆心，避免泡沫和浅水色在格边突然截断。
+		ivec2 corner = course_cell + course_origin + ivec2(step(vec2(0.5), tile_uv));
+		vec2 axis = texelFetch(corner_map, corner, 0).rg;
+		if (axis.x != 0.0) {
+			vec2 local = stream.xz / CORNER_STEP - vec2(corner) + 0.5;
+			bank = abs(length(max(vec2(CORNER_RADIUS) - local * axis, vec2(0.0))) - CORNER_RADIUS);
+		}
+	}
 	float foam = 1.0 - smoothstep(0.012, 0.055, abs(bank - 0.036 - swell * 0.069));
 	foam *= smoothstep(0.18, 0.68, chop + 0.16 * wave) * amplitude;
 	float shallow = 1.0 - smoothstep(0.0, 0.30, bank);

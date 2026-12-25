@@ -1,8 +1,8 @@
 {
 	"id": "d87a2be8-74ee-4ed1-acf4-c36b149af7cd",
 	"name": "支线 · 蓝灯废村钟楼",
-	"revision": 2,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 3,
+	"updatedAt": "2026-12-24T18:31:04.113Z",
 	"document": {
 		"id": "sq_belltower",
 		"name": "支线 · 蓝灯废村钟楼",
@@ -733,7 +733,7 @@
 					{
 						"op": "camera",
 						"focus": "bandit_boss",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "say",
@@ -743,7 +743,7 @@
 					{
 						"op": "camera",
 						"focus": "hero",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "say",
@@ -779,6 +779,19 @@
 						"on": false
 					}
 				]
+			}
+		],
+		"portals": [
+			{
+				"id": "bell_tower",
+				"label": "登上钟楼",
+				"x": 2,
+				"y": 3,
+				"to": {
+					"map": "in_belltower",
+					"x": 4,
+					"y": 8
+				}
 			}
 		]
 	}

@@ -7,6 +7,8 @@
 
 extends Node
 
+signal tile_edge_blend_changed(enabled: bool)
+
 const PATH := "user://settings.cfg"
 const PREVIEW_PATH := "user://studio_preview_window.cfg"
 const SECTION_BATTLE := "battle"
@@ -38,6 +40,11 @@ var skip_enemy_anim: bool = false
 
 
 var fullscreen := false
+var tile_edge_blend := false:
+	set(value):
+		if tile_edge_blend != value:
+			tile_edge_blend = value
+			tile_edge_blend_changed.emit(value)
 var _volumes := {}
 
 
@@ -91,6 +98,8 @@ func _load() -> void:
 		if value is int or value is float:
 			_volumes[key] = clampi(int(value), 0, 100)
 	fullscreen = bool(cfg.get_value(SECTION_DISPLAY, "fullscreen", false))
+	var blend: Variant = cfg.get_value(SECTION_DISPLAY, "tile_edge_blend", false)
+	tile_edge_blend = blend is bool and blend
 	enemy_ai_difficulty = _clamp_difficulty(cfg.get_value(SECTION_BATTLE, KEY_ENEMY_AI_DIFFICULTY, "normal"))
 	host_ai_difficulty = _clamp_difficulty(cfg.get_value(SECTION_BATTLE, KEY_HOST_AI_DIFFICULTY, "normal"))
 	battle_immersive_presentation = bool(cfg.get_value(SECTION_BATTLE, KEY_IMMERSIVE_PRESENTATION, false))
@@ -109,6 +118,7 @@ func save() -> void:
 	for key: String in VOLUME_BUSES:
 		cfg.set_value(SECTION_AUDIO, key, get_volume(key))
 	cfg.set_value(SECTION_DISPLAY, "fullscreen", fullscreen)
+	cfg.set_value(SECTION_DISPLAY, "tile_edge_blend", tile_edge_blend)
 	var err := cfg.save(PATH)
 	if err != OK:
 		push_warning("[Settings] 保存失败: %s (%d)" % [PATH, err])
@@ -207,6 +217,12 @@ func set_fullscreen(value: bool) -> void:
 		save()
 
 
+func set_tile_edge_blend(value: bool) -> void:
+	if tile_edge_blend != value:
+		tile_edge_blend = value
+		save()
+
+
 func _apply_display() -> void:
 	if DisplayServer.get_name() != "headless":
 		get_window().mode = Window.MODE_FULLSCREEN if fullscreen else Window.MODE_WINDOWED
@@ -219,6 +235,7 @@ func reset_defaults() -> void:
 	battle_anim_speed = 1
 	skip_enemy_anim = false
 	fullscreen = false
+	tile_edge_blend = false
 	_volumes.clear()
 	for key: String in VOLUME_BUSES:
 		_apply_volume(key)

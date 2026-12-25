@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises"
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { join } from "node:path"
-import { GAME_ROOT, REPO_ROOT, BUILTIN_CONTENT_ROOT } from "../game-paths.mjs"
+import { REPO_ROOT, BUILTIN_CONTENT_ROOT } from "../game-paths.mjs"
 
 const plugin = new URL("../game_data/plugins/parametric-topdown-pixel-architecture/", import.meta.url)
 for (const name of ["util","catalog","materials","geometry","glb","amber","amber-city"]) await import(new URL("js/"+name+".js",plugin))
@@ -36,7 +36,7 @@ for (const town of ["amber_steps_town","amber_city"]) {
     const mesh = city ? TB.AmberCity.build(kind,params) : TB.Amber.build(kind,params)
     const tiles = Object.fromEntries(Object.keys(mesh.roles).map(role=>[role,role]))
     const glb = await TB.exportGlb(mesh,tiles,role=>texture(role,(city ? TB.AmberCity : TB.Amber).paint),{assetId:id,params,sheetSha256:createHash("sha256").update(source).digest("hex")})
-    const dir = join(stage || GAME_ROOT,"assets/buildings",id)
+    const dir = join(stage || BUILTIN_CONTENT_ROOT,"buildings",id)
     await mkdir(dir,{recursive:true})
     await writeFile(join(dir,"model.glb"),glb)
     console.log(id,mesh.triangles/3,Object.keys(mesh.roles).length,mesh.footprint,mesh.bounds.size.map(n=>+n.toFixed(2)))

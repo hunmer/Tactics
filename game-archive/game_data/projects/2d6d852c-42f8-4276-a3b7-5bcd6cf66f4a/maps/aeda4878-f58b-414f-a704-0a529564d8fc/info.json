@@ -1,0 +1,605 @@
+{
+	"id": "aeda4878-f58b-414f-a704-0a529564d8fc",
+	"name": "军营主帐",
+	"revision": 3,
+	"updatedAt": "2026-12-24T18:33:33.184Z",
+	"document": {
+		"indoor": true,
+		"id": "in_command_tent",
+		"name": "军营主帐",
+		"description": "主帅大帐内部：沙盘桌居中，行军床、书案与盔甲架靠着帆布帐壁。第 12B、13B 章「前哨主帐」与支援会话「营地 · 主帐」用景。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_command_tent_sand_table_1",
+				"asset_id": "in_command_tent_sand_table",
+				"x": 4,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_command_tent_camp_bed_2",
+				"asset_id": "in_command_tent_camp_bed",
+				"x": 1,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_command_tent_travel_chest_3",
+				"asset_id": "in_command_tent_travel_chest",
+				"x": 1,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_command_tent_scroll_barrel_4",
+				"asset_id": "in_command_tent_scroll_barrel",
+				"x": 1,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_command_tent_map_desk_5",
+				"asset_id": "in_command_tent_map_desk",
+				"x": 5,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_command_tent_armor_rack_6",
+				"asset_id": "in_command_tent_armor_rack",
+				"x": 9,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_command_tent_crates_7",
+				"asset_id": "in_command_tent_crates",
+				"x": 9,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_command_tent_tent_door_8",
+				"asset_id": "in_command_tent_tent_door",
+				"x": 5,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_command_tent_tent_post_9",
+				"asset_id": "in_command_tent_tent_post",
+				"x": 3,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_command_tent_tent_post_10",
+				"asset_id": "in_command_tent_tent_post",
+				"x": 8,
+				"y": 4,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 6,
+				"y": 9
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_command_tent_sand_table": {
+				"id": "in_command_tent_sand_table",
+				"name": "沙盘桌",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_command_tent_sand_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 661348,
+				"sha256": "0d10f69df83851557b3f126ac36076ed9ca713282afcbd9d32f4ce2a3c0fb08a",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								2,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							],
+							[
+								2,
+								1
+							]
+						]
+					},
+					"ground_width_px": 430.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_command_tent_camp_bed": {
+				"id": "in_command_tent_camp_bed",
+				"name": "行军床",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_command_tent_camp_bed_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 412463,
+				"sha256": "80712ea5bd590736aa5fe86c7e4a8e6950d9fdf742828fc131013139ec61e265",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 3,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							]
+						]
+					},
+					"ground_width_px": 458.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7188
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_command_tent_map_desk": {
+				"id": "in_command_tent_map_desk",
+				"name": "军帐书案",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_command_tent_map_desk_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 763749,
+				"sha256": "c6050c038dfcf3cc4df9284b939a4a2e6ef72ea3bdb837cfe2074016b8a38e36",
+				"saved": true,
+				"tags": [
+					"interior",
+					"tent"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 427.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7207
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_command_tent_armor_rack": {
+				"id": "in_command_tent_armor_rack",
+				"name": "盔甲与剑架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_command_tent_armor_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 698059,
+				"sha256": "f8f2e906b24bad0b9603b59496e08c5862f1dfb22aca548d86be83a45f254459",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 394.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7402
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_command_tent_scroll_barrel": {
+				"id": "in_command_tent_scroll_barrel",
+				"name": "卷轴木桶",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_command_tent_scroll_barrel_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 639495,
+				"sha256": "f4e91a16e08f16effdaffb0c9c01d70e9d28da527524b2cd5d2f994624c7767d",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 354,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7246
+					},
+					"pivot_space": "frame",
+					"scale": 0.8279220779220778
+				}
+			},
+			"in_command_tent_travel_chest": {
+				"id": "in_command_tent_travel_chest",
+				"name": "旅行木箱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_command_tent_travel_chest_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 857069,
+				"sha256": "123bcd39213c7bf0f0d6e8411aee214795abb04f9be0a5b1635d0504c0286011",
+				"saved": true,
+				"tags": [
+					"interior",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 445.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6953
+					},
+					"pivot_space": "frame",
+					"scale": 0.7869696969696971
+				}
+			},
+			"in_command_tent_tent_post": {
+				"id": "in_command_tent_tent_post",
+				"name": "帐中立柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_command_tent_tent_post_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 259744,
+				"sha256": "7cdd7422b3df9409f6eb0378aa87dc2ddebc0e06ab34d36f4f55d061b12d5138",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 64,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8926
+					},
+					"pivot_space": "frame",
+					"scale": 0.33131313131313134
+				}
+			},
+			"in_command_tent_tent_door": {
+				"id": "in_command_tent_tent_door",
+				"name": "营帐门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_command_tent_tent_door_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 515283,
+				"sha256": "3dbe1efcff0db60165c2461fbdfabde5b9d8bddb0cca13b99fd9a78463a44612",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 347,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7676
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_command_tent_crates": {
+				"id": "in_command_tent_crates",
+				"name": "军械木箱堆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_command_tent_crates_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 708194,
+				"sha256": "ad7aa05f016980cb525b275b49c95352db83d56238381285cf129db84280b64a",
+				"saved": true,
+				"tags": [
+					"interior",
+					"crates"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 420,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7715
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				}
+			},
+			"in_command_tent_tentwall": {
+				"id": "in_command_tent_tentwall",
+				"name": "帆布矮帐壁",
+				"kind": "terrain",
+				"image": "tiles/in_command_tent_tentwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10851,
+				"sha256": "369b21fdbe9bad890ac688e1b96562be007abd25e1d4b1727ce754f0ce6331b7",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_command_tent_dirt": {
+				"id": "in_command_tent_dirt",
+				"name": "夯土地面",
+				"kind": "terrain",
+				"image": "tiles/in_command_tent_dirt.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 10067,
+				"sha256": "f49b5aa37dc34ca99e334839d1f8711b2dc0575538d4fec0db5a5fb9d4803386",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_command_tent_woolrug": {
+				"id": "in_command_tent_woolrug",
+				"name": "砖红旧毯",
+				"kind": "terrain",
+				"image": "tiles/in_command_tent_woolrug.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9809,
+				"sha256": "90f8289aa7d7b3d2087cbd386c59edcdc3ac5e1581e142fc29918e25b0d9acb2",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_drill_instructor",
+				"name": "值帐的教官",
+				"x": 8,
+				"y": 6
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_messenger",
+				"name": "候命的信使",
+				"x": 3,
+				"y": 9
+			}
+		],
+		"mapType": "scene",
+		"portals": [
+			{
+				"id": "exit",
+				"label": "走出主帐",
+				"x": 6,
+				"y": 10,
+				"to": {
+					"map": "pinebrook_camp_56",
+					"x": 16,
+					"y": 21
+				}
+			}
+		]
+	}
+}

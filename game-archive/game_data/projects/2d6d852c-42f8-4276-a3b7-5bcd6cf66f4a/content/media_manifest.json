@@ -782,6 +782,286 @@
       "bytes": 2045086
     },
     {
+      "path": "buildings/building_relief.png",
+      "sha256": "cf2e5641eef614aa60fcc051b97f2255b76f2ccba2b6f9829a1e4a19d0db4a4f",
+      "bytes": 1420703
+    },
+    {
+      "path": "buildings/cottage_normals.png",
+      "sha256": "e111ee62665b804c4ad6c9cfae9356678c512e962104227c7bdf6b509712ac8d",
+      "bytes": 1440227
+    },
+    {
+      "path": "buildings/ac_arch/model.glb",
+      "sha256": "e4cd900bd4a83e01c27757e7b94b89b64b32fc541282df4781d135802e23e858",
+      "bytes": 155312
+    },
+    {
+      "path": "buildings/ac_bastion/model.glb",
+      "sha256": "2d5576f5e1fe014ad31103c9ef76cc3709e5e664a97c5779d6632fdeb80c0394",
+      "bytes": 156992
+    },
+    {
+      "path": "buildings/ac_bench/model.glb",
+      "sha256": "ef72451b6827e4c70c02f96d6e571a81d0229a3d7b779e18bd5973b66a274791",
+      "bytes": 27640
+    },
+    {
+      "path": "buildings/ac_boat/model.glb",
+      "sha256": "83397ce2179f9aca25147d9975b24bffb410df30aa57b77c74b7674e0983d6ee",
+      "bytes": 205564
+    },
+    {
+      "path": "buildings/ac_booth/model.glb",
+      "sha256": "287c56fd79ea83364ee70ba3fe12df9b0a5906af9fd5b5fc8d0aa1dfffc8db08",
+      "bytes": 116756
+    },
+    {
+      "path": "buildings/ac_cargo/model.glb",
+      "sha256": "8309d144f3511d7a9c24ccd2003eea01e3e5d96c04467f83a50ca411cfcfa94c",
+      "bytes": 190516
+    },
+    {
+      "path": "buildings/ac_clay/model.glb",
+      "sha256": "5b1ae90973bd3ce44b3e4fbcb9c992d84ea70801b98fbf2c648d27da35140c98",
+      "bytes": 283892
+    },
+    {
+      "path": "buildings/ac_crane/model.glb",
+      "sha256": "9e5a5bda59c09c163ac83586557575460b06831d4848bff61e84c4ef3011de8b",
+      "bytes": 192876
+    },
+    {
+      "path": "buildings/ac_fish/model.glb",
+      "sha256": "2d4fe3e2c327fa6f47fdc13f2667327e03d50fc899c416967f01d8f4482e79e0",
+      "bytes": 179196
+    },
+    {
+      "path": "buildings/ac_flagwall/model.glb",
+      "sha256": "49cf76e7ef7900ce923f211992459046317e33d7ea20a9051f537a85e20657f0",
+      "bytes": 145200
+    },
+    {
+      "path": "buildings/ac_fountain/model.glb",
+      "sha256": "b4e7114712c35ca8fbc1e3844da6946b3c5000f7049926fec2780afb64c84de4",
+      "bytes": 79568
+    },
+    {
+      "path": "buildings/ac_gate/model.glb",
+      "sha256": "5b7adb4a1cd2f9a3c04ae105c24bd3cf1918e9f571f27f1f47a2aeca440e1e6b",
+      "bytes": 211676
+    },
+    {
+      "path": "buildings/ac_guide/model.glb",
+      "sha256": "82031173889fc55be4b46c699852cf71775fa7ba5a0d5b85abc7633ab58497a3",
+      "bytes": 53556
+    },
+    {
+      "path": "buildings/ac_lamp/model.glb",
+      "sha256": "81842f1eaf30814ddd324a2cb8b5383f0d9c7849944bf69a1b7bc214862e050e",
+      "bytes": 38368
+    },
+    {
+      "path": "buildings/ac_pier/model.glb",
+      "sha256": "9ee8579167e0968eac4ff858dede33cb7f991d1aea76a0b24d6bd63bc320bd7e",
+      "bytes": 103972
+    },
+    {
+      "path": "buildings/ac_rail/model.glb",
+      "sha256": "3faba79ce133ade32072b58486740accf5fcf2e54bde34a75c7b64cadbe546c8",
+      "bytes": 59616
+    },
+    {
+      "path": "buildings/ac_slate/model.glb",
+      "sha256": "6f83e4e5a590aeac4eb7a61b223c693662ce1f923b58beca766298739b1bba84",
+      "bytes": 361616
+    },
+    {
+      "path": "buildings/ac_sluice/model.glb",
+      "sha256": "32d57ed2393029d722dff8e3db7d7f433bc54de2b10f01f194be9452de36daf1",
+      "bytes": 208988
+    },
+    {
+      "path": "buildings/ac_tower/model.glb",
+      "sha256": "1e2d2bdcabd3329f1bf7ec9aaffecfff742a4829146684c8ee67e44d5374107f",
+      "bytes": 233928
+    },
+    {
+      "path": "buildings/ac_twins/model.glb",
+      "sha256": "cccb8277e2d8f7cbb2fc91c64f7d9c15c10bb9b175c5a78b9380160b9e7fc229",
+      "bytes": 381020
+    },
+    {
+      "path": "buildings/ac_wagon/model.glb",
+      "sha256": "0d50147d72dea0bad9f4701e535e2ed56c55422fb4a555e06b22743845e8ddcf",
+      "bytes": 151356
+    },
+    {
+      "path": "buildings/ac_wall/model.glb",
+      "sha256": "938661be84c4413f3a2e5f555f46da6aee0517d8bedc819bc6f79547684a42f6",
+      "bytes": 129828
+    },
+    {
+      "path": "buildings/ac_well/model.glb",
+      "sha256": "a6fa4bfb20513c33091782e7d39a44ba16cedce4598e71cf88cdf466dfd03f3a",
+      "bytes": 64360
+    },
+    {
+      "path": "buildings/ac_wine/model.glb",
+      "sha256": "cdd5f5bc010bf0baf84fff043f34a8b609dd25f3bd62daa788d4e2159c43b0e0",
+      "bytes": 354440
+    },
+    {
+      "path": "buildings/amber_bakery/model.glb",
+      "sha256": "cec4c69d6a4d0c888a7fcee2fbfb2fd98daa4144aa17104c7f8de1c04ff16466",
+      "bytes": 104712
+    },
+    {
+      "path": "buildings/amber_chapel/model.glb",
+      "sha256": "219f4acea380185bfc0a5c1c214c2bd1f43041cddb83333b5705feb64631178e",
+      "bytes": 119596
+    },
+    {
+      "path": "buildings/amber_depot/model.glb",
+      "sha256": "ce7bfc39d988c46a88b2c3d8a050b52c2680370ef7516c182ccd4d49ca355853",
+      "bytes": 91784
+    },
+    {
+      "path": "buildings/amber_inn/model.glb",
+      "sha256": "408f61ff5b96d802fd7a37b88c4cd6feb70267aebf4956d047f5253560c5f7ef",
+      "bytes": 202692
+    },
+    {
+      "path": "buildings/amber_shop/model.glb",
+      "sha256": "7be49e99ff3dd6c368c7726a399496fe07748bad22385b9c977dcd305c5065bf",
+      "bytes": 149860
+    },
+    {
+      "path": "buildings/amber_stall/model.glb",
+      "sha256": "31df9a2ea89e6dec138bafb6f585234e91d576b3054ac67a78cbd200044b27f3",
+      "bytes": 97352
+    },
+    {
+      "path": "buildings/amber_trough/model.glb",
+      "sha256": "0deaa6e617ff51cec9bc907f213f9591660a4a7640143fd0b84158885ab989fa",
+      "bytes": 22692
+    },
+    {
+      "path": "buildings/ch03_cedar_cottage/model.glb",
+      "sha256": "465e80d6e5ed408c6f39070381f6610f1b8df981d9a505201972a2cbb01fd9a8",
+      "bytes": 373848
+    },
+    {
+      "path": "buildings/ch03_iron_cage_wagon/model.glb",
+      "sha256": "f744ee331c7cded1aa4d57f5044aab201a92bf628762e64affc3aeb65765acad",
+      "bytes": 202832
+    },
+    {
+      "path": "buildings/ch03_low_fieldstone_wall/model.glb",
+      "sha256": "449f2ba386bc93e1188302fa120e34f29bcfa7eaff0a9fd28e774818f3b1d7a7",
+      "bytes": 52464
+    },
+    {
+      "path": "buildings/ch03_plaza_grain_crates/model.glb",
+      "sha256": "8bbc27ed916260ee344f63afbf5963e987383be358577b1cee86e61d50da064d",
+      "bytes": 151852
+    },
+    {
+      "path": "buildings/ch03_slate_cottage/model.glb",
+      "sha256": "c050221112ea5074621eab5cb2988bb0bc36d027564832e01d99de994da13948",
+      "bytes": 207960
+    },
+    {
+      "path": "buildings/ch03_village_stone_bridge/model.glb",
+      "sha256": "ec3c62e9cd4b0b4336659558fd220ad4d6361407ad2b39692a1286e1a94a08ff",
+      "bytes": 209668
+    },
+    {
+      "path": "buildings/spacious_house/model.glb",
+      "sha256": "83945bafc53d9e7be5687b1d4ac914bd187ad2418f072f582d179b407d12b0a0",
+      "bytes": 488080
+    },
+    {
+      "path": "buildings/ch01_bridgehead_palisade/sheet.webp",
+      "sha256": "62cf3f0d6ed1d79aa13eee9d2ce88b64e7b9b1667abd5eb3501f9e032c0bea5b",
+      "bytes": 343986
+    },
+    {
+      "path": "buildings/ch01_burned_granary_ruin/sheet.webp",
+      "sha256": "ea5c9afd4f2d78bd05176a26cccb31ea33f9f3752905f21e92e2ee483f00fd7c",
+      "bytes": 393444
+    },
+    {
+      "path": "buildings/ch01_iron_crate_barricade/sheet.webp",
+      "sha256": "ec7fcc5989ef6893399930826203f7da048abe8e295f2f00b2a18dfd58f8f253",
+      "bytes": 277568
+    },
+    {
+      "path": "buildings/ch01_rope_wooden_causeway/sheet.webp",
+      "sha256": "dc84ffc5aee67829e200b41cdab744ecc08533e75dc21feced65943593b8d397",
+      "bytes": 285732
+    },
+    {
+      "path": "buildings/ch01_stone_arch_bridge/sheet.webp",
+      "sha256": "a9f16eef18515631f3314c9f98bc62647da1fa5e71f3cbc6518bf59ed4614290",
+      "bytes": 347988
+    },
+    {
+      "path": "buildings/ch01_watchtower_ruin/sheet.webp",
+      "sha256": "a2ffc58f4981d0bcdc451a2d0726352ec90ca9306124cee0c66d2ac5eed2b070",
+      "bytes": 473422
+    },
+    {
+      "path": "buildings/ch02_broken_caravan_cart/sheet.webp",
+      "sha256": "7287cca427a5f8c6f899f1a8c1282ded238d92c8c17ec0cad4cb6e26c8c092dd",
+      "bytes": 361978
+    },
+    {
+      "path": "buildings/ch02_greystone_gate_ruin/sheet.webp",
+      "sha256": "cdff8be4bd138851abcf668543b2d0da59ffa074b6297dee3d11f433787094e0",
+      "bytes": 403648
+    },
+    {
+      "path": "buildings/ch02_stone_arch_bridge/sheet.webp",
+      "sha256": "38c710ece625fde908ab4de0b348a7eb72ed230de328f2a81ea492b9e55a100b",
+      "bytes": 220456
+    },
+    {
+      "path": "buildings/ch02_supply_crate_stack/sheet.webp",
+      "sha256": "5a44dcd36b77b3c09204d3de71386d8cdcaed3eef4c00f67c8cd516e56b77794",
+      "bytes": 429546
+    },
+    {
+      "path": "buildings/ch03_cedar_cottage/sheet.webp",
+      "sha256": "03cb5ffc02bc797cfd799835ddd3c815ad5807047f010d8056ec158d4fbb13f1",
+      "bytes": 543846
+    },
+    {
+      "path": "buildings/ch03_iron_cage_wagon/sheet.webp",
+      "sha256": "7a791a6ab75900f77e87e2d8deb7439cab18ac0ad991c28c7495cae0f7010ef6",
+      "bytes": 397522
+    },
+    {
+      "path": "buildings/ch03_low_fieldstone_wall/sheet.webp",
+      "sha256": "4c34dc36e009f54dbb7959d888a2adece3384a0de73ae3600ccb19183cb784d3",
+      "bytes": 232820
+    },
+    {
+      "path": "buildings/ch03_plaza_grain_crates/sheet.webp",
+      "sha256": "f869c666e484e6c7551ff2bba4e5ab5c3a0fa72f4d95a296e5fea7820a770260",
+      "bytes": 397228
+    },
+    {
+      "path": "buildings/ch03_slate_cottage/sheet.webp",
+      "sha256": "548fb7c587d24123a4c24e62492c630af15cc32888859f9483cb12b950a5f774",
+      "bytes": 548578
+    },
+    {
+      "path": "buildings/ch03_village_stone_bridge/sheet.webp",
+      "sha256": "03f265e0ffa9cf33be6f7f08ac5a52d7f5b04992df5ae202ff2bfed132752390",
+      "bytes": 348440
+    },
+    {
       "path": "buildings/medieval_watchtower/sheet.webp",
       "sha256": "b98bc46c377871d856f052c34c3234a0716a01680bcac3197948562efc83435e",
       "bytes": 503628
@@ -1170,6 +1450,106 @@
       "path": "characters/turnarounds/young_crusader.webp",
       "sha256": "adbe6c7d75e67376d0552ed6a0be777a188373f0dae3d1d95d6d76d6a6eab672",
       "bytes": 627850
+    },
+    {
+      "path": "ui/cursors/cursor_arrow_blue.png",
+      "sha256": "40f6c05ee1b172c3c9a0321bc37b8c95f3026fd45456598c9bedb5561208a473",
+      "bytes": 1794
+    },
+    {
+      "path": "ui/cursors/cursor_arrow_gold.png",
+      "sha256": "02c8c6bed55d2a0609c1e3bafba0971c0656b4531d12a80e996caa58b3a9d072",
+      "bytes": 2011
+    },
+    {
+      "path": "ui/cursors/cursor_arrow_white.png",
+      "sha256": "3fecc8930dd83a0c0c0ab4a65cf0e68327741ae0e67401fab6dd69fadf69c565",
+      "bytes": 1852
+    },
+    {
+      "path": "ui/cursors/cursor_banned.png",
+      "sha256": "0ca863978ad44cd35f63f5dac3e10ea7048704807360f207cdb72121c39d3cca",
+      "bytes": 2531
+    },
+    {
+      "path": "ui/cursors/cursor_beam.png",
+      "sha256": "58e9d89bd0d20ed0806f62e902eb90740657eb97d46f7ab1ef44651d54b49eb8",
+      "bytes": 1170
+    },
+    {
+      "path": "ui/cursors/cursor_crosshair_red.png",
+      "sha256": "a012fdbdbbd5d44226856d46ddd4dbb2646945c270af322a3d5c34e6aea0d1ab",
+      "bytes": 1723
+    },
+    {
+      "path": "ui/cursors/cursor_crosshair_white.png",
+      "sha256": "384e31b7273929cd63986c1d1469d5aa49d4c06273d49728419452b09f50406e",
+      "bytes": 1835
+    },
+    {
+      "path": "ui/cursors/cursor_grab_white.png",
+      "sha256": "ec43b5b8e71bc9b6fb9e6299f2657a97dc274ae7ed4959ece07f776ecc641c09",
+      "bytes": 1821
+    },
+    {
+      "path": "ui/cursors/cursor_hand_white.png",
+      "sha256": "ea0014255f7c65700d0a55a32a6def7a8fbd9204bfd55736b9d9f02fe0f5459f",
+      "bytes": 1954
+    },
+    {
+      "path": "ui/cursors/cursor_help.png",
+      "sha256": "2cab9631cf48884dd9f5321efc80b85bec3afa80744ec63957bb1ba9aee0e829",
+      "bytes": 2339
+    },
+    {
+      "path": "ui/cursors/cursor_link.png",
+      "sha256": "644cd8b78e70897e9d2cbb264348eaa7b24423df93cfa33f979a430df67df5a3",
+      "bytes": 1856
+    },
+    {
+      "path": "ui/cursors/cursor_move.png",
+      "sha256": "ff96354cf614c5eda67674c73fd8fa4940a85f7989c8bd31e4c54285f7edf04a",
+      "bytes": 1794
+    },
+    {
+      "path": "ui/cursors/cursor_paint.png",
+      "sha256": "bb95bad626c4345fffe91eb378619c52b7f7b706e0266ec0996aa2f1354fd559",
+      "bytes": 1071
+    },
+    {
+      "path": "ui/cursors/cursor_resize_diag.png",
+      "sha256": "f22786de2f199abad7725f2c782069494caa9091419fd0db2615151528fde193",
+      "bytes": 1833
+    },
+    {
+      "path": "ui/cursors/cursor_resize_h.png",
+      "sha256": "6050bf991c07694e5a258467f585541469e3bda6d63b552a439b83fbbb06fef3",
+      "bytes": 917
+    },
+    {
+      "path": "ui/cursors/cursor_resize_v.png",
+      "sha256": "27742ed618ca84650cd53bc745a59f828d5955a6723a0c89e1fb895810bacec9",
+      "bytes": 1052
+    },
+    {
+      "path": "ui/cursors/cursor_sword.png",
+      "sha256": "32c96e697d74b6c19ecaf40812399531bd3f513c0657407d566ae4565eefcf23",
+      "bytes": 1648
+    },
+    {
+      "path": "ui/cursors/cursor_talk.png",
+      "sha256": "5a731a931930769efdc931a3bf7bde810144a5533b480484c96b48f16a8c7125",
+      "bytes": 1740
+    },
+    {
+      "path": "ui/cursors/cursor_target.png",
+      "sha256": "9f62d11514195f257a06e2f7050ff2d2a06a4c1449cb831a504ce0fd5756a817",
+      "bytes": 2422
+    },
+    {
+      "path": "ui/video/ui_demo.ogv",
+      "sha256": "05aa8c66162ac9541c6ee5a236a7d8373768f3835bf97513f7d3459ee24b186d",
+      "bytes": 147114
     },
     {
       "path": "ui/equipment/01.webp",

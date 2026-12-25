@@ -33,12 +33,19 @@ func _run() -> void:
 
 	var chain := {
 		"flow": {"id": "prologue", "nodes": [{"id": "a", "kind": "scene", "refId": "left"}], "edges": [], "transitions": [{"to": "first"}]},
-		"nextFlows": [{"id": "first", "name": "第一章", "nodes": [{"id": "b", "kind": "scene", "refId": "right"}, {"id": "m", "kind": "map", "refId": "ford"}], "edges": []}],
+		"nextFlows": [{"id": "first", "name": "第一章", "nodes": [
+			{"id": "b", "kind": "scene", "refId": "right"},
+			{"id": "m", "kind": "map", "refId": "ford"},
+			{"id": "battle", "kind": "scene", "refId": "dialogue"},
+		], "edges": []}],
+		"battle_maps": {"ford": true},
 		"chapters": payload.chapters,
 	}
 	for skip in [false, true]:
 		var run: Player = Preview.instantiate()
 		run.embedded = true
+		var seen := []
+		run.scene_finished.connect(func(chapter: String, scene: String): seen.append([chapter, scene]))
 		root.add_child(run)
 		chain.skipFirst = skip
 		run.start_preview(chain)
@@ -49,7 +56,36 @@ func _run() -> void:
 		await process_frame
 		_check(run.state == "dialogue" and run.chapter_name == "第一章" and run.current_step == "b", "序章结束或旧档接续后进入第一章")
 		_check(run.destination_map == "ford", "沿用第一章地图")
+		run._dialogue.get_child(0).emit_action("dialogue.skip" if skip else "dialogue.advance", {})
+		await process_frame
+		await process_frame
+		_check(run.state == "finished" and seen == ([["chapter", "right"]] if skip else [["chapter", "left"], ["chapter", "right"]]),
+			"正常播放和跳过均在战前结束，战中对白留给战斗调度器")
 		run.free()
+
+	var branch := _payload()
+	branch.flow.nodes = branch.flow.nodes.filter(func(node): return node.kind == "scene")
+	branch.flow.edges = branch.flow.edges.slice(2)
+	branch.flow.transitions = [{"to": "north"}, {"to": "south"}]
+	branch.nextFlows = [{"id": "north", "nodes": [{"kind": "map", "refId": "ford"}]},
+		{"id": "south", "nodes": [{"kind": "map", "refId": "road"}]}]
+	branch.chapters[0].scenes[0].choices[0].effects = {"next_chapter": "south"}
+	var route: Player = Preview.instantiate()
+	route.embedded = true
+	var choices := []
+	route.choice_made.connect(func(chapter: String, choice: String): choices.append([chapter, choice]))
+	root.add_child(route)
+	route.start_preview(branch)
+	route._dialogue.get_child(0).emit_action("dialogue.advance", {})
+	route._dialogue.get_child(0).emit_action("dialogue.choice", {"choice_id": "left"})
+	await process_frame
+	await process_frame
+	route._dialogue.get_child(0).emit_action("dialogue.advance", {})
+	await process_frame
+	await process_frame
+	_check(route.state == "finished" and route.destination_map == "road" and choices == [["chapter", "left_choice"]],
+		"对白选项指向已连线章节时记录原选项并直达，无需二次选择")
+	route.free()
 
 	# Use a process-specific external path as the archive endpoint does; don't load an imported resource.
 	var temp_path := ProjectSettings.globalize_path("user://story-flow-preview-test-%s.ogv" % OS.get_process_id())

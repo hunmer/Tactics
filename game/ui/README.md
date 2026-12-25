@@ -11,7 +11,7 @@
   `ui/components/`（PixelButton / PixelTabs / PixelTabsVertical / PixelPanel 与六类输入/数值组件、
   七类媒体/菜单组件、六个布局容器 pixel_v_box / pixel_h_box / pixel_grid /
   pixel_margin / pixel_center / pixel_scroll）。
-- 交互画廊：`scenes/UIComponentGallery.tscn`（脚本 `scripts/scenes/ui_component_gallery.gd`），
+- 交互画廊：`scenes/test/UIComponentGallery.tscn`（脚本 `scripts/scenes/ui_component_gallery.gd`），
   只展示真实组件、短标签与真实值，不含用法/API/说明文字；在编辑器里 **F6** 独立运行，
   不依赖战斗参数，不修改默认启动场景；ESC 退出。第 7 页「布局」展示六个布局容器。
 - 只新增文件：未改动 `main.gd`、默认启动、`config/startup.cfg`，也未迁移任何现有业务调用。
@@ -29,7 +29,7 @@
 
 ## 游戏透明 PNG 组件
 
-在 `scenes/gameuicomponentgallery.tscn` 按 F6 可预览。尺寸、色调和不透明度对全部示例生效，分类参数在切换页签时保留。重置会还原所有分类。
+在 `scenes/test/gameuicomponentgallery.tscn` 按 F6 可预览。尺寸、色调和不透明度对全部示例生效，分类参数在切换页签时保留。重置会还原所有分类。
 
 | 组件 | 创建入口 | 可调参数 |
 | --- | --- | --- |
@@ -327,7 +327,7 @@ volume.value_changed.connect(_on_volume_changed)
   「播放/暂停/停止」三个 `PixelButton`；空 `stream` 的播放请求被安全忽略；编辑器
   `@tool` 不自动播放；`_process` 只在播放时刷新进度。
 - 视频格式：Godot 内置 `VideoStreamTheora`，使用 `.ogv`（Theora 编码）。仓库样例
-  `assets/video/ui/ui_demo.ogv` 由 ffmpeg（`testsrc2` + `libtheora`）合成，无第三方素材；
+  内置档案的 `content/ui/video/ui_demo.ogv` 由 ffmpeg（`testsrc2` + `libtheora`）合成，无第三方素材；
   `.mp4/.webm` 需额外插件，不在支持范围。
 - 音频容器沿用 `PixelButton` 的总线约定：默认 `Master`，业务侧可建 bus 后自行切换。
 

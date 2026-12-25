@@ -53,6 +53,8 @@ export function readSeedPlaceables(contentRoot = BUILTIN_CONTENT_ROOT) {
     return readdirSync(directory, { withFileTypes: true })
       .filter((entry) => entry.isFile() && !entry.name.startsWith(".") && /\.(png|webp)$/.test(entry.name))
       .map((entry) => entry.name)
+      // 原生 PNG 与工作室 WebP 共存时，同一素材 ID 只播种一次。
+      .filter(file => !file.endsWith(".png") || !existsSync(join(directory, file.slice(0, -4) + ".webp")))
       .sort()
       .map((file) => {
         const key = file.slice(0, file.lastIndexOf("."))

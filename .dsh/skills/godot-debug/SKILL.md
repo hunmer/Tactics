@@ -57,7 +57,7 @@ mcp_connector_session_tools({action:"activate", connectionKey:"json-godot", publ
 | --- | --- |
 | 游戏会话 / 启动路由 | `res://scenes/Game.tscn` |
 | 世界生态、表现、B1 集成 | `res://main.tscn` |
-| 技能 / 物品场景自测 | `res://scenes/SkillTest.tscn` |
+| 技能 / 物品场景自测 | `res://scenes/test/SkillTest.tscn` |
 | 地图编辑器 | `res://scenes/MapEditor.tscn` |
 | 标题 / 主菜单 | `res://scenes/Campaign.tscn` |
 | 契约测试 | 不用 `dbg_launch`，走 headless |

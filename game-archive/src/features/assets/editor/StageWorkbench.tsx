@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react"
 import { Button } from "@/components/ui/button"
 import type { StageConfig } from "../../../../shared/stages.mjs"
-import grassUrl from "../../../../../game/tiles/plants/grass_tuft_lush.png"
+import grassUrl from "../../../../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/tiles/plants/grass_tuft_lush.png"
 import type { AssetsController } from "../useAssets"
 import { stageProjection, STAGE_ASPECT, previewCount } from "../stageProjection"
 import { useStageImage } from "../StageBackdropPreview"

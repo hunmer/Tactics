@@ -40,7 +40,6 @@ const TERRAIN_LABELS := {
 
 ## 占位系统统一提示（UI 原样显示；不触发任何消费）。
 const NOTICE_SKILLTREE := "此处展示已学技能。转职请前往战前整备，查看武器熟练度要求。"
-const NOTICE_DEPLOY := "剧情角色优先出场，其余队员按队伍顺序自动补位。"
 const NOTICE_UIKIT := "素材与立绘来自 srpg-ui-prototype 原型目录；设置为游戏真实设置。"
 
 ## 可由设置屏修改的真实 Settings 键 → {label, kind, options?}。
@@ -54,6 +53,7 @@ const SETTINGS_KEYS := {
 	"enemy_ai_difficulty": {"label": "敌方 AI 难度", "kind": "option", "tab": "game", "description": "设置自由战斗的敌方 AI。冒险关卡使用档案记录的难度。"},
 	"host_ai_difficulty": {"label": "托管 AI 难度", "kind": "option", "tab": "game", "description": "设置自动战斗时玩家队伍的 AI 难度。"},
 	"fullscreen": {"label": "显示模式", "kind": "bool", "tab": "general", "description": "在窗口与全屏模式之间切换。"},
+	"tile_edge_blend": {"label": "方块融边", "kind": "bool", "tab": "general", "description": "让同高度的相邻地块自然过渡，保留高差和水岸轮廓。"},
 }
 
 
@@ -155,12 +155,13 @@ static func worldmap_model(session: Node, current_chapter_id := "") -> Dictionar
 		if raw is not Dictionary:
 			continue
 		var level: Dictionary = raw
-		var chapter := _chapter_model(level, chapters.size(), profile)
+		var chapter := _chapter_model(level, chapters.size(), profile, true)
 		chapters.append(chapter)
 		if next_id == "" and chapter.unlocked and not chapter.completed:
 			next_id = String(chapter.id)
 	if current_chapter_id == "" or not _has_chapter(chapters, current_chapter_id):
-		current_chapter_id = next_id if next_id != "" else _first_available_id(chapters)
+		var target := str(CampaignFormatScript.call_raw_dict(session, "story_position").get("level_id", ""))
+		current_chapter_id = target if not target.is_empty() else (next_id if next_id != "" else _first_available_id(chapters))
 	return {
 		"travel_look": FreeCharacterSheet.look_for_unit(profile.roster[0]) if not profile.get("roster", []).is_empty() else &"hero",
 		"chapters": chapters,
@@ -200,7 +201,7 @@ static func _first_available_id(chapters: Array) -> String:
 
 
 ## 单关卡模型（worldmap 行项；prep 屏的 chapter 也复用）。
-static func chapter_model(session: Node, chapter_id: String) -> Dictionary:
+static func chapter_model(session: Node, chapter_id: String, preview := false) -> Dictionary:
 	var levels: Array = CampaignFormatScript.call_array(session, "list_levels")
 	var index := 0
 	for raw: Variant in levels:
@@ -209,12 +210,20 @@ static func chapter_model(session: Node, chapter_id: String) -> Dictionary:
 		var level: Dictionary = raw
 		if String(level.get("id", "")) == chapter_id:
 			var profile := CampaignFormatScript.call_raw_dict(session, "get_profile")
-			return _chapter_model(level, index, profile)
+			return _chapter_model(level, index, profile, preview)
 		index += 1
 	return {}
 
 
-static func _chapter_model(level: Dictionary, position_index: int, profile: Dictionary) -> Dictionary:
+static func _chapter_model(level: Dictionary, position_index: int, profile: Dictionary, preview: bool) -> Dictionary:
+	# 选图不逐关打开文件。未下载的关卡仍可按正常解锁规则进入整备。
+	if preview and level.get("on_demand", false):
+		var row := level.duplicate()
+		row["number"] = position_index + 1
+		row["position"] = _chapter_position(position_index, CampaignConfigScript.level_count())
+		row["status"] = "completed" if level.completed else ("available" if level.unlocked else "locked")
+		row["summary"] = "进入整备时自动检查并下载本关内容。"
+		return row
 	var level_id := String(level.get("id", ""))
 	var formation := Loader.select_formation(_load_chapter(level), str(profile.get("difficulty_preset", "")))
 	var chapter: Dictionary = formation.get("chapter", formation)
@@ -445,18 +454,17 @@ static func prep_model(session: Node, chapter_id: String, selected_unit_id := ""
 		"selected_unit": selected,
 		"deployment_limit": chapter.get("deployment_limit", units.size()),
 		"deployed_count": chapter.get("player_count", units.size()),
-		"active_tab": active_tab if active_tab != "" else "units",
-		"tabs": ["deploy", "units", "inventory", "wardrobe", "promotions"],
+		"active_tab": active_tab if active_tab not in ["", "deploy"] else "units",
+		"tabs": ["units", "inventory", "wardrobe", "promotions"],
 		"wardrobe_roster": roster if active_tab == "wardrobe" else [],
 		"inventory": inventory,
 		"selected_entry_id": String(selected_entry.get("id", "")),
 		"selected_entry": selected_entry,
 		"promotions": selected.get("promotions", []),
-		"deployment_notice": NOTICE_DEPLOY,
 		"funds": CampaignFormatScript.as_int(profile.get("gold", 0), 0),
 		"profile_name": CampaignFormatScript.profile_name(profile) if not profile.is_empty() else "",
 		"has_profile": not profile.is_empty(),
-		"placeholder_notice": NOTICE_DEPLOY,
+		"placeholder_notice": "",
 		"can_launch": not chapter.is_empty() and bool(chapter.get("unlocked", false)),
 	}
 
@@ -1088,6 +1096,8 @@ static func apply_setting(settings: Node, key: String, value: Variant) -> Dictio
 	match key:
 		"fullscreen":
 			settings.call("set_fullscreen", value)
+		"tile_edge_blend":
+			settings.call("set_tile_edge_blend", value)
 		"battle_immersive_presentation":
 			settings.call("set_battle_immersive_presentation", value)
 		"battle_anim_speed":

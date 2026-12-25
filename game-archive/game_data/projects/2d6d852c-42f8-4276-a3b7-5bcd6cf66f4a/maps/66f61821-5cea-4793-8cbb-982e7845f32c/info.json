@@ -1,0 +1,637 @@
+{
+	"id": "66f61821-5cea-4793-8cbb-982e7845f32c",
+	"name": "碎月湾 · 老酒馆内",
+	"revision": 3,
+	"updatedAt": "2026-12-24T18:33:32.864Z",
+	"document": {
+		"indoor": true,
+		"id": "in_moonbay_tavern",
+		"name": "碎月湾 · 老酒馆内",
+		"description": "港口老酒馆：长吧台与酒架、石壁炉、三张圆桌，西角活板门通往酒窖。支线「碎月湾的酒账」用景，也可作其他城镇酒馆内景。",
+		"hosting": false,
+		"victory": {
+			"type": "rout"
+		},
+		"defeat": {
+			"type": "all_players_dead"
+		},
+		"buildings": [
+			{
+				"instance_id": "in_moonbay_tavern_liquor_shelf_1",
+				"asset_id": "in_moonbay_tavern_liquor_shelf",
+				"x": 1,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_bar_2",
+				"asset_id": "in_moonbay_tavern_bar",
+				"x": 3,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_fireplace_3",
+				"asset_id": "in_moonbay_tavern_fireplace",
+				"x": 7,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_cask_rack_4",
+				"asset_id": "in_moonbay_tavern_cask_rack",
+				"x": 11,
+				"y": 1,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_cellar_hatch_5",
+				"asset_id": "in_moonbay_tavern_cellar_hatch",
+				"x": 1,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_door_6",
+				"asset_id": "in_moonbay_tavern_door",
+				"x": 8,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_round_table_7",
+				"asset_id": "in_moonbay_tavern_round_table",
+				"x": 7,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_round_table_8",
+				"asset_id": "in_moonbay_tavern_round_table",
+				"x": 5,
+				"y": 8,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_round_table_9",
+				"asset_id": "in_moonbay_tavern_round_table",
+				"x": 10,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_stool_10",
+				"asset_id": "in_moonbay_tavern_stool",
+				"x": 4,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_stool_11",
+				"asset_id": "in_moonbay_tavern_stool",
+				"x": 4,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_stool_12",
+				"asset_id": "in_moonbay_tavern_stool",
+				"x": 4,
+				"y": 5,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_barrel_13",
+				"asset_id": "in_moonbay_tavern_barrel",
+				"x": 1,
+				"y": 6,
+				"rotation": 0
+			},
+			{
+				"instance_id": "in_moonbay_tavern_barrel_14",
+				"asset_id": "in_moonbay_tavern_barrel",
+				"x": 10,
+				"y": 1,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "队长",
+				"level": 1,
+				"x": 8,
+				"y": 9
+			}
+		],
+		"enemyUnits": [],
+		"user_assets": {
+			"in_moonbay_tavern_bar": {
+				"id": "in_moonbay_tavern_bar",
+				"name": "长木吧台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_moonbay_tavern_bar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 574975,
+				"sha256": "aefae029e81b94d75a35698b96e7997117821f0c70946ab83d7235377fb2bab4",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 5,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							],
+							[
+								0,
+								4
+							]
+						]
+					},
+					"ground_width_px": 458.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7148
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_moonbay_tavern_liquor_shelf": {
+				"id": "in_moonbay_tavern_liquor_shelf",
+				"name": "三联酒架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_moonbay_tavern_liquor_shelf_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 800774,
+				"sha256": "5ed2490cce0aa33c018328ef5da64a4326359dea8304e726c210a81264352cfd",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 4,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								0,
+								3
+							]
+						]
+					},
+					"ground_width_px": 418.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7363
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_moonbay_tavern_fireplace": {
+				"id": "in_moonbay_tavern_fireplace",
+				"name": "酒馆石壁炉",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_moonbay_tavern_fireplace_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 609484,
+				"sha256": "507c6455bbe20477c5198566a04726571ab91ed53c4bacbe22f769270135d1ae",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 285,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7695
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_moonbay_tavern_round_table": {
+				"id": "in_moonbay_tavern_round_table",
+				"name": "圆酒桌与木凳",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_moonbay_tavern_round_table_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 553364,
+				"sha256": "042695c1f7bf7306fe33865a2b2c51bee7bbf51db153953687afe4ea4717a853",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 397,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.791
+					},
+					"pivot_space": "frame",
+					"scale": 1.1
+				}
+			},
+			"in_moonbay_tavern_cask_rack": {
+				"id": "in_moonbay_tavern_cask_rack",
+				"name": "酒桶架",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_moonbay_tavern_cask_rack_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 807204,
+				"sha256": "cbdfa4407db3d9d7beba7011cde81b860468de2aeacc588849158deb546fae51",
+				"saved": true,
+				"tags": [
+					"interior",
+					"stores"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 393,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7461
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_moonbay_tavern_cellar_hatch": {
+				"id": "in_moonbay_tavern_cellar_hatch",
+				"name": "酒窖活板门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_moonbay_tavern_cellar_hatch_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 613883,
+				"sha256": "7c90e355d96958b34966ec5c18cc8d7352c2d6ecb03748685674c126331ef7e4",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							],
+							[
+								0,
+								1
+							],
+							[
+								1,
+								1
+							]
+						]
+					},
+					"ground_width_px": 456.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.707
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_moonbay_tavern_stool": {
+				"id": "in_moonbay_tavern_stool",
+				"name": "圆木高凳",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_moonbay_tavern_stool_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 431515,
+				"sha256": "ddabd232a37b44866fcb13c44581b38f315fb0208f121679bcc0cebf6c72af0a",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 315,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7715
+					},
+					"pivot_space": "frame",
+					"scale": 0.45738636363636365
+				}
+			},
+			"in_moonbay_tavern_barrel": {
+				"id": "in_moonbay_tavern_barrel",
+				"name": "木酒桶",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_moonbay_tavern_barrel_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 587801,
+				"sha256": "f0db99faa897a44bab3eec55e1c8a9a804ba3f59d7a8e96c87303301ec6995f8",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							]
+						]
+					},
+					"ground_width_px": 330,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7324
+					},
+					"pivot_space": "frame",
+					"scale": 0.6875
+				}
+			},
+			"in_moonbay_tavern_door": {
+				"id": "in_moonbay_tavern_door",
+				"name": "酒馆大门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/in_moonbay_tavern_door_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 343316,
+				"sha256": "733b01a5956bad5a36f7f2268b976363a5e482bd7a674c77f5f948f7014107bc",
+				"saved": true,
+				"tags": [
+					"interior",
+					"gate"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1,
+						"cells": [
+							[
+								0,
+								0
+							],
+							[
+								1,
+								0
+							]
+						]
+					},
+					"ground_width_px": 239.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8203
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				}
+			},
+			"in_moonbay_tavern_timberwall": {
+				"id": "in_moonbay_tavern_timberwall",
+				"name": "木筋灰泥矮墙",
+				"kind": "terrain",
+				"image": "tiles/in_moonbay_tavern_timberwall.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9196,
+				"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			},
+			"in_moonbay_tavern_darkwood": {
+				"id": "in_moonbay_tavern_darkwood",
+				"name": "旧木地板",
+				"kind": "terrain",
+				"image": "tiles/in_moonbay_tavern_darkwood.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 9911,
+				"sha256": "e4beb0aaf50a3a79f22d7eaf903b4b8efbde6688594def0f2a390de7851eb172",
+				"saved": true,
+				"tags": [
+					"interior"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				}
+			}
+		},
+		"npcUnits": [
+			{
+				"class": "soldier",
+				"asset_id": "npc_innkeeper",
+				"name": "酒馆老板",
+				"x": 2,
+				"y": 3
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_coachman",
+				"name": "歇脚的车夫",
+				"x": 7,
+				"y": 8
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_traveling_peddler",
+				"name": "贩消息的行脚商",
+				"x": 11,
+				"y": 4
+			},
+			{
+				"class": "soldier",
+				"asset_id": "npc_refugee",
+				"name": "灰斗篷的生面孔",
+				"x": 12,
+				"y": 7
+			}
+		],
+		"mapType": "scene",
+		"portals": [
+			{
+				"id": "exit",
+				"label": "回到自由港",
+				"x": 8,
+				"y": 10,
+				"to": {
+					"map": "fr_moonbay_freeport",
+					"x": 23,
+					"y": 8
+				}
+			}
+		]
+	}
+}

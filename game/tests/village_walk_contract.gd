@@ -148,6 +148,8 @@ func _run() -> void:
 	move.pause()
 	var frames := route.size() * FRAMES_PER_CELL + 48
 	var switches := 0
+	# 战斗默认关闭遮挡淡化，本段专门验证启用后的模型表现。
+	r.building_fade_enabled = true
 	var faded := {}
 	for frame in frames:
 		if frame >= 18 and not finished:

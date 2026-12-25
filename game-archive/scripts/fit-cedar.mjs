@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { readFile, writeFile, mkdir } from "node:fs/promises"
 import { join } from "node:path"
-import { GAME_ROOT, REPO_ROOT, BUILTIN_CONTENT_ROOT } from "../game-paths.mjs"
+import { REPO_ROOT, BUILTIN_CONTENT_ROOT } from "../game-paths.mjs"
 
 const plugin = new URL("../game_data/plugins/parametric-topdown-pixel-architecture/", import.meta.url)
 for (const name of ["util", "catalog", "materials", "geometry", "cedar", "view", "renderer", "glb"]) {
@@ -14,7 +14,7 @@ for (const name of ["util", "catalog", "materials", "geometry", "cedar", "view",
 const { TB } = globalThis
 const id = "ch03_cedar_cottage"
 const sample = new URL("samples/" + id + "/recipe.json", plugin)
-const folder = join(GAME_ROOT, "assets/buildings", id)
+const folder = join(BUILTIN_CONTENT_ROOT, "buildings", id)
 const out = join(REPO_ROOT, ".tmp/cedar")
 await mkdir(out, { recursive: true })
 const hash = data => createHash("sha256").update(data).digest("hex")
@@ -107,4 +107,4 @@ await writeFile(join(out,"angles.png"),encode(other))
 await writeFile(join(out,"comparison.png"),encode({width:2048,height:1536,data:Buffer.concat([rgba,Buffer.from(row.data),Buffer.from(other.data)])}))
 console.log({metrics, triangles:mesh.triangles/3, footprint:mesh.footprint, yaws:view.yaws})
 if (metrics.some(m => m.iou<0.90 || m.meanPx>4)) throw Error("未通过四向轮廓 / 地基门槛")
-await writeFile(join(folder,"cedar.glb"),glb)
+await writeFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"model.glb"),glb)

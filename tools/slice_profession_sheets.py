@@ -15,9 +15,9 @@
         --grid 2x4 \
         --ids swordmaster,soldier,recruit_knight,paladin,pegasus_knight,sniper,sage,bishop \
         --only swordmaster,soldier,sniper,sage,bishop \
-        --canvas 128 --pad 4 \
-        --out-dir game/tiles/heroes \
-        --manifest game/tiles/heroes/professions_static_manifest.json
+        --canvas 128 --pad 4
+
+默认写入内置档案 content/tiles/heroes/，可用 --out-dir 和 --manifest 指定其他路径。
 
 退出码: 0=全部通过; 1=空格/越界/相邻格重叠/缩放超限/缺 id 等失败。只读源图。
 """
@@ -30,6 +30,7 @@ from pathlib import Path
 
 from PIL import Image
 
+CONTENT_ROOT = Path(__file__).resolve().parents[1] / "game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content"
 ALPHA_TH = 8          # 不透明阈值，与 tools/slice_class_sheets.py 一致
 MIN_COMPONENT = 8     # 小于该像素数的连通域视为噪点丢弃（记录）
 DEFAULT_PAD = 4
@@ -186,11 +187,11 @@ def slice_sheet(args):
             "content_size": [nw, nh],
             "anchor": "bottom-center", "pad": args.pad,
             "paste_xy": [px, py], "alpha_min": amin,
-            "out": str(out),
+            "out": out.relative_to(CONTENT_ROOT).as_posix() if out.is_relative_to(CONTENT_ROOT) else str(out),
         })
         print(f"[ok] {pid}: 格(row{r},col{c}) bbox{x1 - x0 + 1}x{y1 - y0 + 1} -> {out} ({nw}x{nh}@{px},{py})")
 
-    mf_path = Path(args.manifest)
+    mf_path = Path(args.manifest) if args.manifest else out_dir / "professions_static_manifest.json"
     mf = {"sheets": {}, "files": []}
     if mf_path.exists():
         mf = json.loads(mf_path.read_text())
@@ -214,8 +215,8 @@ def main():
     ap.add_argument("--only", default="", help="仅输出这些 id（默认全部）")
     ap.add_argument("--canvas", type=int, required=True)
     ap.add_argument("--pad", type=int, default=DEFAULT_PAD)
-    ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--out-dir", default=CONTENT_ROOT / "tiles/heroes")
+    ap.add_argument("--manifest")
     args = ap.parse_args()
     slice_sheet(args)
 

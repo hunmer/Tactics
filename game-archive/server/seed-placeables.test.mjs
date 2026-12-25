@@ -1,5 +1,5 @@
 // seed-placeables.test.mjs — 固定档案可摆放地皮/植物播种契约。
-// 真实生产种子目录（固定档案 content/、terrain/ 与 game/tiles/）+ 隔离 createApp：
+// 真实生产种子目录（固定档案 content/tiles/ 与 terrain/）+ 隔离 createApp：
 // ① 全新播种收录 terrain_×11 与 plant_<组>_<文件>，描述符哈希与磁盘字节一致、blob 可取；
 // ② 旧固定档案（includePlaceables:false 模拟）补齐 placeables 且不动已有资产/地图/发布；
 // ③ 走 Web 画笔同款 helper（shared/battlefield.mjs）摆 tile_overrides + props 并发布，

@@ -4,9 +4,12 @@ extends SrpgView
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 
+const CutscenePlayer := preload("res://scripts/story/cutscene_player.gd")
+const HISTORY_AVATAR_SIZE := 72
 const PORTRAIT_FADE_OUT := 0.10
 const PORTRAIT_FADE_IN := 0.15
 
+var _reveal_elapsed := 0.0
 var _portrait_fade: Tween
 var _target_left: Texture2D
 var _target_right: Texture2D
@@ -23,6 +26,13 @@ var _choices: HFlowContainer
 var _hint: Label
 var _advance: SrpgButton
 var _skip: SrpgButton
+var history_lines: Array[Dictionary] = []
+var _dialogue: Control
+var _history_button: Button
+var _history: Control
+var _history_text: RichTextLabel
+var _history_close: Button
+var _previous_focus: Control
 
 
 func _init() -> void:
@@ -40,10 +50,19 @@ func _init() -> void:
 	_back = layout.get_node("%Back")
 	_text_scroll = layout.get_node("%DialogueTextScroll")
 	_text = layout.get_node("%DialogueText")
+	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	set_process(false)
 	_choices = layout.get_node("%Choices")
 	_hint = layout.get_node("%DialogueHint")
 	_advance = layout.get_node("%DialogueAdvance")
 	_skip = layout.get_node("%Skip")
+	_dialogue = layout.get_node("MarginContainer")
+	_history_button = layout.get_node("%DialogueHistory")
+	_history = layout.get_node("%HistoryOverlay")
+	_history_text = layout.get_node("%HistoryText")
+	_history_close = layout.get_node("%CloseHistory")
+	_history_button.pressed.connect(_open_history)
+	_history_close.pressed.connect(_close_history)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.resized.connect(_layout_portraits)
 	_back.pressed.connect(_request.bind("dialogue.back"))
@@ -126,6 +145,8 @@ func _rebuild_portraits() -> void:
 
 
 func _rebuild() -> void:
+	if _history.visible:
+		_close_history()
 	var battle_mode := bool(model.get("battle_mode", false))
 	# 战斗中隐藏立绘，名牌仍按发言人站位换边。
 	_speaker_row.alignment = BoxContainer.ALIGNMENT_END if model.get("active_side") == "right" else BoxContainer.ALIGNMENT_BEGIN
@@ -146,17 +167,27 @@ func _rebuild() -> void:
 		_heading.remove_theme_color_override("font_color")
 	_back.visible = not battle_mode and bool(model.get("show_back", true))
 	_text.text = str(model.get("text", model.get("placeholder_notice", "对话数据未接入")))
-	set_text_reveal(int(model.get("visible_characters", -1)))
+	_history_button.visible = model.get("show_history", true) and not _text.text.is_empty()
+	if _history_button.visible:
+		# 按本句的发言侧记录，淡出中的立绘可能仍是上一位角色。
+		var side := str(model.get("active_side", "left"))
+		history_lines.append({
+			"speaker": _heading.text if not speaker.is_empty() else "旁白",
+			"text": _text.text,
+			"avatar": model.get(side + "_texture"),
+			"portrait": str(model.get("history_portrait", model.get(side + "_portrait", ""))),
+		})
+	_reveal_elapsed = 0.0
+	var typing := bool(model.get("typewriter", false)) and _text.text.length() > 1 and not model.has("visible_characters")
+	_text.visible_characters = 1 if typing else int(model.get("visible_characters", -1))
+	set_process(typing)
 	_text_scroll.scroll_vertical = 0
-	_hint.text = str(model.get("hint", ""))
-	_advance.text = str(model.get("advance_text", "继续"))
+	set_hint(str(model.get("hint", "")))
 	_skip.text = "退出对话" if battle_mode else "跳过"
 	_skip.visible = bool(model.get("show_skip", true))
 	_skip.disabled = not bool(model.get("can_skip", false))
 	var choices: Array = model.get("choices", [])
-	_advance.disabled = not bool(model.get("can_advance", choices.is_empty()))
 	Ui.clear_children(_choices)
-	_choices.visible = not choices.is_empty()
 	for value: Variant in choices:
 		var choice: Dictionary = value if value is Dictionary else {"id": str(value), "label": str(value)}
 		var choice_id := str(choice.get("id", ""))
@@ -165,22 +196,127 @@ func _rebuild() -> void:
 		button.disabled = not bool(choice.get("enabled", true))
 		button.pressed.connect(func() -> void: emit_action("dialogue.choice", {"choice_id": choice_id}))
 		_choices.add_child(button)
+	_sync_reveal_controls()
+
+
+func _history_avatar(line: Dictionary) -> Texture2D:
+	# 战场对话不显示立绘，等打开记录时才加载对应头像。
+	if line.avatar == null and not line.portrait.is_empty():
+		line.avatar = Assets.portrait(line.portrait)
+	var texture: Texture2D = line.avatar
+	if texture != null and texture.get_width() != texture.get_height():
+		# 竖版半身像取上方脸部，横图居中裁剪，避免压扁。
+		var size := mini(texture.get_width(), texture.get_height())
+		var head := AtlasTexture.new()
+		head.atlas = texture
+		head.region = Rect2((texture.get_width() - size) * 0.5, 0, size, size)
+		line.avatar = head
+	return line.avatar
+
+
+func _open_history() -> void:
+	if _history.visible or history_lines.is_empty():
+		return
+	_previous_focus = get_viewport().gui_get_focus_owner()
+	_dialogue.hide()
+	_history.show()
+	_history_text.clear()
+	for index in history_lines.size():
+		var line := history_lines[index]
+		if index > 0:
+			_history_text.add_text("\n\n")
+		var avatar := _history_avatar(line)
+		if avatar != null:
+			_history_text.push_table(2)
+			_history_text.set_table_column_expand(1, true)
+			_history_text.push_cell()
+			_history_text.set_cell_padding(Rect2(0, 0, 12, 0))
+			_history_text.add_image(avatar, HISTORY_AVATAR_SIZE, HISTORY_AVATAR_SIZE)
+			_history_text.pop()
+			_history_text.push_cell()
+		_history_text.push_color(_title.get_theme_color("font_color"))
+		_history_text.add_text(line.speaker + "\n")
+		_history_text.pop()
+		var content: String = line.text
+		if index == history_lines.size() - 1 and _text.visible_characters >= 0:
+			content = content.left(_text.visible_characters)
+		_history_text.add_text(content)
+		if avatar != null:
+			_history_text.pop()
+			_history_text.pop()
+	_history_text.scroll_to_line(_history_text.get_line_count() - 1)
+	_history_close.grab_focus()
+
+
+func _close_history() -> void:
+	_history.hide()
+	_dialogue.show()
+	if is_instance_valid(_previous_focus) and _previous_focus != _history_button:
+		_focus_if_visible(_previous_focus)
+	else:
+		focus_first()
+	_previous_focus = null
+
+
+func _input(event: InputEvent) -> void:
+	if _history.is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_close_history()
+
+
+func _process(delta: float) -> void:
+	if _history.visible or not is_visible_in_tree():
+		return
+	_reveal_elapsed += delta
+	var count := 1 + floori(_reveal_elapsed * CutscenePlayer.REVEAL_CHARS_PER_SECOND)
+	if count >= _text.text.length():
+		set_text_reveal(-1)
+	else:
+		_text.visible_characters = count
 
 
 func set_text_reveal(count: int) -> void:
+	set_process(false)
 	_text.visible_characters = count
+	_sync_reveal_controls()
+
+
+func _sync_reveal_controls() -> void:
+	var typing := is_processing()
+	var has_choices := _choices.get_child_count() > 0
+	var focus_choice := not typing and has_choices and _advance.has_focus()
+	_choices.visible = not typing and has_choices
+	_advance.text = "显示全文" if typing else str(model.get("advance_text", "继续"))
+	_advance.disabled = not typing and not bool(model.get("can_advance", not has_choices))
+	if focus_choice:
+		_focus_if_visible.call_deferred(_first_focusable(_choices))
+
+
+func focus_first() -> void:
+	if model.get("typewriter", false) and not _advance.disabled:
+		_focus_if_visible.call_deferred(_advance)
+	else:
+		super.focus_first()
 
 
 func set_hint(text: String) -> void:
-	_hint.text = text
+	_hint.text = text if not text.is_empty() else ("选择回应" if not model.get("choices", []).is_empty() else "推进对话")
 
 
 func _request(action: String) -> void:
+	if _history.visible:
+		return
+	if action == "dialogue.advance":
+		if is_processing():
+			set_text_reveal(-1)
+			return
+		if _advance.disabled:
+			return
 	emit_action(action, {"chapter_id": str(model.get("chapter_id", ""))})
 
 
 func _on_text_input(event: InputEvent) -> void:
-	if not bool(model.get("advance_on_text_click", false)):
+	if not bool(model.get("advance_on_text_click", model.get("typewriter", false))):
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and event.device != InputEvent.DEVICE_ID_EMULATION:
 		_text_scroll.accept_event()

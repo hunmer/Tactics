@@ -57,6 +57,7 @@ extends RefCounted
 const BlockLayoutScript = preload("res://scripts/core/block_layout.gd")
 const BuildingLayoutScript = preload("res://scripts/core/building_layout.gd")
 const CutsceneScript = preload("res://scripts/story/cutscene_script.gd")
+const ScenePortals = preload("res://scripts/core/scene_portals.gd")
 const ItemDataScript = preload("res://scripts/core/items.gd")
 
 ## 战场 JSON 目录
@@ -257,6 +258,18 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 		for warning: String in cutscenes.warnings:
 			push_warning("[cutscene] %s" % warning)
 		chapter["cutscenes"] = cutscenes.cutscenes
+	if d.has("indoor"):
+		if not d.indoor is bool:
+			return {"ok": false, "error": "indoor 必须为布尔值"}
+		chapter.indoor = d.indoor
+	# 6c) 场景出入口（可选 "portals"）：只对场景地图生效，战斗忽略。
+	if scene_map and d.has("portals"):
+		var portals := ScenePortals.parse(d["portals"], width, height)
+		if not bool(portals.ok):
+			return {"ok": false, "error": portals.error}
+		for warning: String in portals.warnings:
+			push_warning("[portal] %s" % warning)
+		chapter["portals"] = portals.portals
 	if d.get("cutscene_captions") is Dictionary:
 		chapter["cutscene_captions"] = d["cutscene_captions"]
 	if d.has("deploymentLimit"):
@@ -318,14 +331,6 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 		chapter["reinforcements"] = reinforcements["waves"]
 	if not (buildings["entries"] as Array).is_empty():
 		chapter["buildings"] = buildings["entries"]
-	if d.has("indoor"):
-		if not d.indoor is bool:
-			return {"ok": false, "error": "indoor 必须为布尔值"}
-		chapter.indoor = d.indoor
-	if d.has("doors"):
-		var problem := _read_doors(d, chapter, user_assets)
-		if not problem.is_empty():
-			return {"ok": false, "error": problem}
 	# 演出背景：仅允许引用当前关卡快照中的场景素材。
 	if d.has("backdrop"):
 		if typeof(d["backdrop"]) != TYPE_STRING:
@@ -481,6 +486,9 @@ static func _parse_torches(raw: Variant, width: int, height: int) -> Array:
 		var energy: Variant = entry.get("light_energy")
 		var radius: Variant = entry.get("light_range")
 		var torch := {"x": int(x), "y": int(y)}
+		var style: Variant = entry.get("light_style")
+		if (style is int or style is float) and style > 0 and style < preload("res://scripts/iso/torch_block.gd").LIGHT_STYLE_COUNT and style == floorf(style):
+			torch["light_style"] = int(style)
 		if color is String and color.length() == 7 and color.begins_with("#") and Color.html_is_valid(color):
 			torch["light_color"] = color
 		if (energy is float or energy is int) and is_finite(energy) and energy >= 0.0:
@@ -512,7 +520,7 @@ static func _parse_props(d: Dictionary, width: int, height: int) -> Array:
 		if tex.is_empty() or x < 0 or y < 0 or x >= width or y >= height:
 			push_warning("[battlefield_loader] 跳过非法植物条目: %s" % str(p))
 			continue
-		if not FileAccess.file_exists(tex):
+		if not preload("res://scripts/studio/seed_content_resolver.gd").exists(tex):
 			push_warning("[battlefield_loader] 植物贴图不存在，跳过: %s" % tex)
 			continue
 		out.append({ "x": x, "y": y, "texture": tex })
@@ -864,47 +872,6 @@ static func _parse_buildings(
 	if not err.is_empty():
 		return { "ok": false, "error": err }
 	return { "ok": true, "entries": entries }
-
-
-static func _read_doors(doc: Dictionary, chapter: Dictionary, assets: Dictionary) -> String:
-	if not doc.doors is Array or not doc.get("doorMaps", {}) is Dictionary or not doc.get("mapKey", "") is String:
-		return "地图出入口数据格式错误"
-	var buildings: Array = chapter.get("buildings", [])
-	var blocked := BuildingLayoutScript.blocking_occupancy(buildings, assets)
-	var ids := {}
-	var cells := {}
-	for door in doc.doors:
-		if not door is Dictionary or not door.get("id") is String or door.id.strip_edges().is_empty() or ids.has(door.id):
-			return "出入口名称不能为空或重复"
-		ids[door.id] = true
-		for field in ["x", "y", "arrivalX", "arrivalY"]:
-			if BuildingLayoutScript.as_json_int(door.get(field)) == null:
-				return "出入口 %s 坐标必须是整数" % door.id
-		var trigger := Vector2i(door.x, door.y)
-		if cells.has(trigger):
-			return "出入口触发格重复"
-		cells[trigger] = true
-		for p: Vector2i in [trigger, Vector2i(door.arrivalX, door.arrivalY)]:
-			if not Rect2i(0, 0, chapter.width, chapter.height).has_point(p) or not _is_standable(chapter.map[p.y][p.x]) \
-					or BlockLayoutScript.is_empty_cell(doc.get("block_layout", {}), p, chapter.width) or blocked.has("%d,%d" % [p.x, p.y]):
-				return "出入口 %s 的触发格和抵达格必须可站立" % door.id
-		if door.has("buildingId"):
-			var found := false
-			for entry in buildings:
-				if entry.instance_id == door.buildingId:
-					for cell in BuildingLayoutScript.occupied_cells(entry, assets):
-						if GridSystem.distance(cell, trigger) == 1:
-							found = true
-			if not found:
-				return "出入口 %s 触发格必须紧邻绑定的房屋" % door.id
-		if door.has("targetMapId") or door.has("targetDoorId"):
-			for field in ["targetMapId", "targetDoorId"]:
-				if not door.get(field) is String or door[field].strip_edges().is_empty():
-					return "出入口 %s 缺少目标地图或目标入口" % door.id
-	chapter.doors = doc.doors
-	chapter.mapKey = doc.get("mapKey", String(chapter.id))
-	chapter.doorMaps = doc.get("doorMaps", {})
-	return ""
 
 
 ## terrain 是否可站立

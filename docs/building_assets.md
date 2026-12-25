@@ -2,14 +2,21 @@
 
 建筑使用独立 `buildings` 层，一栋建筑保存一个实例。普通建筑（例如瞭望塔）整片占地阻挡通行；可进入房屋以室内布局区分地板、门、墙和家具。图片高度与逻辑占地独立；当前仅支持同地图的单层室内，不支持登楼或屋顶站立。
 
-## 唯一输入格式
+## 可选的三维模型
+
+将内嵌纹理的模型放到内置档案的 `content/buildings/<asset_id>/model.glb`，重新加载战场即可。所有地图按素材查找模型，工作室带指纹后缀的素材也会查找原始目录。双钟河市仅在透视视角默认启用模型。
+
+普通模型根据包围盒居中、贴地并按占地等比缩放，建议使用 +Y 向上、+Z 朝前。已有建筑保留尺寸标定和桥面规则。共用模型的建筑优先使用自身目录的文件。模型缺失时回退四向图。发布时重新生成 `seed_content.pck`，构建脚本自动收录新增的 `model.glb`。
+
+共用的浮雕图 `building_relief.png` 和法线图 `cottage_normals.png` 位于档案的 `content/buildings/`，随边车包发布。房屋配方 `spacious_house/recipe.json` 仅供制作和测试使用。切图命令为 `python3 tools/pack_building_sheet.py "输入.png" "输出.png"`。
+
+## 四向图输入格式
 
 建筑只接受 **4:1 横排精灵图**，由四个等大正方形帧组成，从左到右为方向 0、1、2、3。描述符必须声明 `render.direction_mode="four_directions"`，并使用 `mode="full"`、`crop=null`。单图、正背两张图片、单张方向图和裁切成单帧的输入均不符合建筑契约。旧石墙正背图不再自动注册成内置建筑，也不会复制帧冒充四向。
 
-工程内置“中世纪瞭望塔”的 sheet 实体由战棋工作室内置档案持有（`game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/buildings/medieval_watchtower/sheet.png`，见 `docs/asset_entity_migration.md`），尺寸2048×512，每帧512×512。它由 `parametric-topdown-pixel-architecture` CLI 基于原配方重新导出，yaw=45°、pitch=30°、正交、四方向；材质、参数、种子与抗锯齿设置保持原配方。`assets/buildings/medieval_watchtower/recipe.json` 保存本次导出配方（历史留档，运行时不读）。旧45°版本的用户库记录保留，但内置建筑分组隐藏它，使用新的30°版本。
+工程内置“中世纪瞭望塔”的 sheet 实体由战棋工作室内置档案持有（`game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/buildings/medieval_watchtower/sheet.webp`，见 `docs/asset_entity_migration.md`），尺寸2048×512，每帧512×512。它由 `parametric-topdown-pixel-architecture` CLI 基于原配方重新导出，yaw=45°、pitch=30°、正交、四方向；材质、参数、种子与抗锯齿设置保持原配方。旧45°版本的用户库记录保留，但内置建筑分组隐藏它，使用新的30°版本。
 
-- sheet SHA-256：`3a44869debc92e0d7bbdd3811320e1500611cb549021b355ca9eeee60cb5a377`
-- recipe SHA-256：`aab5f39cd0ea17159c47df0914b7c37502cc050ab9b107be2e88787d6e079fa4`
+前三章的 16 张建筑原稿保存在内置档案 `content/buildings/<建筑目录>/sheet.png`。工作室和战场沿用同目录的 `sheet.webp`，避免原稿改变已有地图的素材指纹。
 
 ## 导入与内置列表
 
@@ -62,7 +69,7 @@ var relative_direction := posmod(camera_quadrant - rotation, 4)
 工具仅接受一个可选格式：
 
 ```bash
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tools/prepare_building_demo.gd -- --sheet=res://game-archive/server/seed/content/buildings/medieval_watchtower/sheet.png
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tools/prepare_building_demo.gd -- --sheet=res://game-archive/server/seed/content/buildings/medieval_watchtower/sheet.webp
 ```
 
 旧 `--single`、`--back` 和其他参数会明确报错并退出。单帧或双帧图片即使扩展名为 sheet，也会被尺寸校验拒绝。
@@ -80,31 +87,6 @@ var relative_direction := posmod(camera_quadrant - rotation, 4)
 人工验收时在重新加载脚本的地图编辑器中打开示例：检查四个视角和实例四种旋转均按公式选择对应帧；底座贴地、比例正常、背景透明；保存加载后方向、占地与引用保持一致；进入战场后角色绕开建筑。代码断言已验证方向选择与数据契约；当前未做截图或美术验收，初始锚点与遮挡效果仍需人工确认。
 
 
-## 可进入的单层房屋
+## 房屋与出入口
 
-【地形 → 建筑】选择“宽敞单层房屋”后可连续放置，`T` 旋转。可直接把角色放在室内地板或门格；墙体和家具格拒绝角色。整栋占地仍用于建筑重叠、选择、复制与移动，保存时只记录一个建筑实例。
-
-室内示例 `data/battlefields/house_interior_demo.json` 已删（目录只留 `building_demo.json`）；室内布局能力由契约内联夹具覆盖。需要示例图时可用下方脚本重新生成（房屋原点 `(4,3)`、室内友军 `(7,6)`、门外敌军 `(7,9)`，角色通过门在同一张地图内进出，不切场景）：
-
-```bash
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tools/prepare_house_demo.gd
-```
-
-室内由素材的 `render.interior` 保存，随描述符快照离线加载；在素材面板调整名称、锚点和缩放会保留室内布局。第一版布局通过数据配置，暂未添加房间绘制面板：
-
-```json
-"interior": {
-  "enabled": true,
-  "rows": ["######", "#....#", "#.F..#", "#....#", "#....#", "##DD##"],
-  "reveal_zoom": 1.8,
-  "hide_zoom": 1.5
-}
-```
-
-`.` 是可走地板，`D` 是可走门口，`#` 是墙，`F` 是阻挡家具（目前表现为桌子）。布局宽高必须等于 footprint，边界封墙、非角落门口连通全部地板，禁止非法字符和无门房间；放置在同一站立高度的平地上。底层地形的通行规则保留，例如水地形不会因画出地板而自动变得可走。门、家具和阻挡格均随建筑旋转，寻路使用同一份布局。
-
-相机倍率达到1.8时隐藏完整外观，显示真实格子木地板、低墙和桌子；缩小到1.5时恢复整栋外观，中间区间保持原状态避免抖动。地板贴当前真实柱顶，不将单位抬高一层；占地内植物在显示层隐藏。此切换只影响渲染，角色位置、寻路和存档不受缩放影响。当前切换为直接显隐，低墙均为剖面高度，尚无分层屋顶、室内灯光或多楼层。
-
-房屋由建筑工具CLI的 `castle_medieval house` 导出：单层、8×8米、无门廊/阳台，yaw45°、pitch30°、正交、四方向512px、关闭抗锯齿。sheet 实体在内置档案 `game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/buildings/spacious_house/`（生成配方 `recipe.json` 随游戏留档）；地基投影宽404.910107px，单帧锚点 `(257.289914,342.914093)`，逻辑占地6×6。完整源图保留，不提前缩小。
-
-新增契约分别验证布局/旋转/寻路/文档往返、真实房屋注册24项、真实渲染及缩放滞回209项；独立MCP编辑器实例已成功加载示例，并自动断言远景隐藏与近景展开，无新增运行时错误。未重启正在使用的编辑器或截图；重新加载脚本后即可试用。
+普通房屋占地阻挡移动，缩放仅改变相机视野。桥面与城门仍保留通行格。室内使用单独编辑的场景地图，按[场景出入口](scene_portals.md)配置门口格和目标落点。

@@ -5,13 +5,14 @@ const PROJECT_PATH := "res://config/startup.cfg"
 const USER_PATH := "user://startup.cfg"
 const GAME_SCENE := "res://scenes/Game.tscn"
 const BATTLE_SCENE := "res://scenes/Battle.tscn"
-const RETIRED_SCENES := ["res://scenes/Title.tscn", "res://main.tscn", "res://scenes/CharacterMovementTest.tscn"]
+const RETIRED_SCENES := ["res://scenes/Title.tscn", "res://main.tscn", "res://scenes/CharacterMovementTest.tscn",
+	"res://scenes/SkillList.tscn", "res://scenes/LightingTest.tscn"]
 const SECTION := "startup"
 
 var path: String
 var auto_open_last_scene: bool = true
 var last_scene: String = BATTLE_SCENE
-var excluded_scenes: Array[String] = ["res://scenes/SkillTest.tscn"]
+var excluded_scenes: Array[String] = ["res://scenes/test/SkillTest.tscn"]
 var _config: ConfigFile = ConfigFile.new()
 var _writable: bool = true
 
@@ -33,7 +34,7 @@ func reload() -> void:
 	auto_open_last_scene = _config.get_value(SECTION, "auto_open_last_scene", true) == true
 	var value: Variant = _config.get_value(SECTION, "last_scene", BATTLE_SCENE)
 	last_scene = String(value).strip_edges() if value is String else ""
-	excluded_scenes = ["res://scenes/SkillTest.tscn"]
+	excluded_scenes = ["res://scenes/test/SkillTest.tscn"]
 	var excluded: Variant = _config.get_value(SECTION, "excluded_scenes", excluded_scenes)
 	if excluded is Array or excluded is PackedStringArray:
 		excluded_scenes = []

@@ -92,20 +92,31 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 		seen_ids[level_id] = true
 		if level_name.strip_edges() == "":
 			return fail.call("关卡 %s 缺少 name" % level_id)
-		if not source_loader.is_valid():
-			if source == "" or not source.begins_with("res://"):
-				if not (allow_user_sources and source.begins_with("user://")):
-					var prefix_hint := "res:// 或 user://" if allow_user_sources else "res://"
-					return fail.call("关卡 %s source 必须是 %s 路径" % [level_id, prefix_hint])
-			if not FileAccess.file_exists(source):
-				return fail.call("关卡 %s source 文件不存在：%s" % [level_id, source])
-		var probe: Dictionary = source_loader.call(source) if source_loader.is_valid() \
-			else BattlefieldLoaderScript.load_battlefield(source)
-		if not probe.get("ok", false):
-			return fail.call("关卡 %s source 无法装载：%s" % [level_id, str(probe.get("error", ""))])
-		var chapter: Dictionary = probe.get("chapter", {})
-		if chapter.get("playerUnits", []).is_empty() and chapter.get("initialRoster", []).is_empty():
-			return fail.call("关卡 %s 没有玩家单位槽位，无法作为冒险关卡" % level_id)
+		var scene_map_id := ""
+		# 按需安装时只核对清单内的 JSON 路径，实际内容在进入该关时校验。
+		if opts.has("deferred_sources"):
+			if not opts.deferred_sources.has(source):
+				return fail.call("关卡 %s 未登记为 JSON 文件：%s" % [level_id, source])
+			for record: Dictionary in opts.get("manifest_levels", []):
+				if record.get("path") == source:
+					scene_map_id = str(record.get("mapId", ""))
+					break
+		else:
+			if not source_loader.is_valid():
+				if source == "" or not source.begins_with("res://"):
+					if not (allow_user_sources and source.begins_with("user://")):
+						var prefix_hint := "res:// 或 user://" if allow_user_sources else "res://"
+						return fail.call("关卡 %s source 必须是 %s 路径" % [level_id, prefix_hint])
+				if not FileAccess.file_exists(source):
+					return fail.call("关卡 %s source 文件不存在：%s" % [level_id, source])
+			var probe: Dictionary = source_loader.call(source) if source_loader.is_valid() \
+				else BattlefieldLoaderScript.load_battlefield(source)
+			if not probe.get("ok", false):
+				return fail.call("关卡 %s source 无法装载：%s" % [level_id, str(probe.get("error", ""))])
+			var chapter: Dictionary = probe.get("chapter", {})
+			scene_map_id = str(chapter.get("id", ""))
+			if chapter.get("playerUnits", []).is_empty() and chapter.get("initialRoster", []).is_empty():
+				return fail.call("关卡 %s 没有玩家单位槽位，无法作为冒险关卡" % level_id)
 		var level := {
 			"index": levels.size(),
 			"id": level_id,
@@ -113,6 +124,7 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 			"source": source,
 		}
 		if entry.get("mapType", "battle") == "scene":
+			level["map_id"] = scene_map_id
 			scenes.append(level)
 			if entry.get("isDefault", false):
 				if not home.is_empty():
@@ -131,6 +143,8 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 
 	if levels.is_empty():
 		return fail.call("战役缺少可出征的战斗地图")
+	var battle_maps := _battle_maps(levels, opts.get("manifest_levels", []))
+	var route := preload("res://scripts/campaign/campaign_route.gd").build(data, battle_maps)
 	var raw_rewards: Variant = data.get("rewards", {})
 	if raw_rewards is not Dictionary:
 		return fail.call("rewards 必须是对象")
@@ -144,11 +158,30 @@ static func parse_config(data: Dictionary, opts: Dictionary = {}) -> Dictionary:
 		"config": {
 			"version": version,
 			"levels": levels,
+			"battle_maps": battle_maps,
+			"route": route,
 			"scenes": scenes,
 			"home": home,
 			"rewards": reward_check.rewards,
 		},
 	}
+
+
+## 剧情使用 mapId，战役使用关卡 id。只通过清单路径关联已发布的战斗关卡。
+static func _battle_maps(levels: Array, records: Array) -> Dictionary:
+	var by_path := {}
+	for level: Dictionary in levels:
+		by_path[level.source] = level
+	var by_map := {}
+	for record: Dictionary in records:
+		var map_id := str(record.get("mapId", ""))
+		if not map_id.is_empty() and not by_map.has(map_id) and by_path.has(record.get("path")):
+			by_map[map_id] = by_path[record.path]
+	return by_map
+
+
+static func story_route() -> Dictionary:
+	return load_config().get("config", {}).get("route", {})
 
 
 ## 关卡列表（已校验、含 index）。配置无效时为空数组。
@@ -182,6 +215,9 @@ static func level_index(level_id: String) -> int:
 
 ## 第一关 id；配置无效返回 ""。
 static func first_level_id() -> String:
+	var route := story_route()
+	if not route.is_empty():
+		return preload("res://scripts/campaign/campaign_route.gd").target(route, {})
 	var all := levels()
 	if all.is_empty():
 		return ""

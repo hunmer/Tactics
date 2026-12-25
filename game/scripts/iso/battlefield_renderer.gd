@@ -172,6 +172,7 @@ func enable_environment() -> void:
 	if atmosphere == null:
 		atmosphere = preload("res://scripts/iso/battle_environment.gd").new()
 		atmosphere.name = "BattleEnvironment"
+		atmosphere.lamps_advanced.connect(_animate_lamps)
 		for surface in [&"grass", &"sparse_grass", &"sand", &"snow"]:
 			var tex := _surface_texture(surface, &"top")
 			if tex != null:
@@ -332,6 +333,11 @@ func set_torch_blocks(torch_entries: Array) -> void:
 			color = Color.from_string(color, TorchBlockScript.DEFAULT_LIGHT_COLOR)
 		var block := TorchBlockScript.descriptor(cell, level, int(entry.get("rotation", 0)),
 			energy, radius, color if color is Color else TorchBlockScript.DEFAULT_LIGHT_COLOR)
+		var style := int(entry.get("light_style", 0))
+		if style > 0 and style < TorchBlockScript.LIGHT_STYLE_COUNT:
+			block["light_style"] = style
+			block["texture_path"] = TorchBlockScript.LIGHT_SHEET
+			block["direction_mode"] = "billboard"
 		_torch_blocks.append(block)
 		affected[cell] = true
 		if _terrain_3d != null:
@@ -339,7 +345,7 @@ func set_torch_blocks(torch_entries: Array) -> void:
 			_torch_lights.append(TorchBlockScript.make_light(_terrain_3d, world,
 				float(block["light_energy"]) * _torch_night_amount, block["light_range"], block["light_color"]))
 			if atmosphere != null:
-				atmosphere.attach_glow(_torch_lights.back())
+				atmosphere.attach_glow(_torch_lights.back(), block.get("light_style", 0))
 	if grid != null:
 		for cell: Vector2i in affected:
 			if _in_bounds(cell) and (stream == null or _columns.has(cell)):
@@ -348,6 +354,20 @@ func set_torch_blocks(torch_entries: Array) -> void:
 			_terrain_3d.flush()
 			if atmosphere != null:
 				atmosphere.reflect_torches(_torch_blocks)
+
+
+func _animate_lamps() -> void:
+	if _torch_night_amount <= 0.0:
+		return
+	for index in _torch_lights.size():
+		var entry := _torch_blocks[index]
+		var style := int(entry.get("light_style", 0))
+		var light := _torch_lights[index]
+		if style <= 0 or not is_instance_valid(light) or entry.light_energy <= 0.0:
+			continue
+		var glow := light.get_node_or_null("Glow") as MeshInstance3D
+		if glow != null:
+			atmosphere.animate_lamp(light, glow.material_override, style, entry.light_energy * _torch_night_amount)
 
 
 ## 仅缩放火把的局部光，不改贴图或已配置的亮度上限。
@@ -363,6 +383,8 @@ func set_torch_night_amount(amount: float) -> void:
 			var glow := light.get_node_or_null("Glow") as MeshInstance3D
 			if glow != null:
 				glow.material_override.set_shader_parameter("energy", light.light_energy)
+	if atmosphere != null:
+		_animate_lamps()
 
 
 ## 建筑为避免底座穿地会沿视线前移。按脚点和地基判断前后，
@@ -813,6 +835,8 @@ func _build_column(cell: Vector2i) -> void:
 				block["asset_id"] = String(tile_visual.get("asset_id", ""))
 				block["terrain_override_faces"] = true
 				blocks.append(block)
+			if not blocks.is_empty():
+				blocks.back()["top_image"] = faces.top_image
 			if has_explicit_block_layout() and tile_type != &"water" and not blocks.is_empty():
 				var profile := _stair_profile(cell)
 				if not profile.is_empty():
@@ -1124,16 +1148,19 @@ func _append_torch_block(cell: Vector2i, blocks: Array[Dictionary]) -> void:
 		var texture := load(String(torch["texture_path"])) as Texture2D
 		if texture == null:
 			continue
-		var direction := posmod(_camera_quadrant - int(torch.get("rotation", 0)), 4)
+		var style := int(torch.get("light_style", 0))
+		var frame := style if style > 0 else posmod(_camera_quadrant - int(torch.get("rotation", 0)), 4)
 		var frame_size := int(texture.get_height())
 		var atlas := AtlasTexture.new()
 		atlas.atlas = texture
-		atlas.region = Rect2(Vector2(direction * frame_size, 0), Vector2(frame_size, frame_size))
+		atlas.region = Rect2(Vector2(frame * frame_size, 0), Vector2(frame_size, frame_size))
 		var frame_texture: Texture2D = atlas
 		var top_level := int(torch.get("level", visual_top_level(cell.x, cell.y)))
 		var block := _block(frame_texture, top_level, Color.WHITE, 3)
 		block["occluder_class"] = &"prop"
 		block["torch"] = true
+		block["light_style"] = style
+		block["lamp_active"] = torch.light_energy > 0.0
 		block["emissive"] = true
 		block["display_scale"] = 0.8
 		block["render_offset"] = Vector2(0.0, -12.0)
@@ -1293,10 +1320,10 @@ func _water_tex(face: StringName) -> Texture2D:
 	return _shared_water.get(face, null)
 
 
-func _prop_texture(path: String) -> Texture2D:
+static func _prop_texture(path: String) -> Texture2D:
 	if _shared_props.has(path):
 		return _shared_props[path]
-	var tex: Texture2D = load(path)
+	var tex := preload("res://scripts/studio/seed_content_resolver.gd").load_texture(path)
 	_shared_props[path] = tex
 	return tex
 
@@ -1425,7 +1452,7 @@ static func _preview_prop(terrain: StringName, level: int) -> Dictionary:
 	var candidates: Array = TERRAIN_PROPS.get(terrain, [])
 	if candidates.is_empty():
 		return {}
-	var tex: Texture2D = load(String(candidates[0]))
+	var tex := _prop_texture(String(candidates[0]))
 	if tex == null:
 		return {}
 	var lift := (tex.get_size().y - TOP_TEXTURE_BASE) * 0.5

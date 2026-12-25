@@ -69,11 +69,11 @@ func _run() -> void:
 	_expect(not bool(builtin_visual.get("missing", true)) and builtin_visual.get("directions", []).size() == 4,
 		"内置示例在空素材库中离线读取原图并拆成四方向")
 	var builtin_building_entries: Array = adapter.visual_for_buildings([{
-		"instance_id": "watchtower-normal-test", "asset_id": String(builtin.get("id", "")), "x": 1, "y": 1,
+		"instance_id": "watchtower-sheet-test", "asset_id": String(builtin.get("id", "")), "x": 1, "y": 1,
 	}], {String(builtin.get("id", "")): builtin})
 	var normal_directions: Array = builtin_building_entries[0]["visual"].get("directions", []) if not builtin_building_entries.is_empty() else []
-	_expect(normal_directions.size() == 4 and normal_directions[0].get("normal_texture") is Texture2D,
-		"瞭望塔生成法线图按四方向帧附着到建筑 visual")
+	_expect(normal_directions.size() == 4 and normal_directions.all(func(frame): return frame.get("normal_texture") == null),
+		"未配置法线的瞭望塔仅使用档案四向图")
 	_test_large_map_stream(adapter, builtin)
 	var builtin_frames: Array = builtin_visual.get("directions", [])
 	for direction: int in builtin_frames.size():
@@ -199,6 +199,18 @@ func _run() -> void:
 	_expect(lights.size() == 2 and is_equal_approx(lights[0].light_energy, 0.75)
 		and is_zero_approx(sunlight.sun.light_energy), "午夜用火把配置亮度替代日光")
 	sunlight.free()
+	demo["torches"] = [{"x": 1, "y": 1, "light_style": 9, "light_energy": 3.2, "light_range": 5.2},
+		{"x": 2, "y": 2, "light_style": 99}]
+	loaded = preload("res://scripts/core/battlefield_loader.gd").load_battlefield_inline(demo)
+	renderer.set_torch_blocks(loaded.chapter.torches)
+	_expect(renderer._torch_blocks[1].texture_path.ends_with("torch_four_direction.png"), "未知灯具回退为火把")
+	var lamp_found := false
+	for lamp in renderer.cell_blocks_snapshot(Vector2i(1, 1)):
+		if lamp.get("torch", false):
+			var frame := lamp.texture as AtlasTexture
+			lamp_found = frame != null and frame.region == Rect2(576, 0, 64, 64) and frame.atlas.get_width() == 640
+	_expect(lamp_found and is_equal_approx(renderer._torch_lights[0].light_energy, 3.2)
+		and is_equal_approx(renderer._torch_lights[0].omni_range, 5.2), "日耀灯塔使用独立图集帧和强光参数")
 	var actor := UnitSprite3D.new()
 	actor.portrait_receives_battle_light = true
 	actor.set_studio_frame({"texture": ImageTexture.create_from_image(_solid_image(8, 8, Color.WHITE))})

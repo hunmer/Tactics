@@ -60,6 +60,7 @@ func _run() -> void:
 	_group_c_progress_sidecar()
 	_group_d_bindings()
 	_group_e_parse_tolerance()
+	await _test_typewriter()
 	await _group_f_overlay_flow()
 	await _background_changes()
 	await _expression_changes()
@@ -339,6 +340,50 @@ func _check_speaker_plaque(view: Control, right: bool) -> void:
 		and heading.get_global_rect().get_center().distance_to(rect.get_center()) <= 0.75, "发言名居中并带深色描边")
 
 
+func _test_typewriter() -> void:
+	var overlay := OverlayScript.new()
+	root.add_child(overlay)
+	overlay.play({}, {"lines": [{"text": "这一句台词应该逐字显示。"}, {"text": "第二句重新开始。"}],
+		"choices": [{"id": "yes", "label": "确定"}]})
+	var view = overlay._view
+	_expect(view._text.visible_characters == 1, "剧情首字立即显示")
+	view._process(0.1)
+	_expect(view._text.visible_characters == 5, "剧情每秒显示 40 字")
+	view._advance.pressed.emit()
+	_expect(overlay._index == 0 and view._text.visible_characters == -1 and not view.is_processing(), "首次继续只补全当前句")
+	view._advance.pressed.emit()
+	_expect(overlay._index == 1 and view._text.visible_characters == 1 and not view._choices.visible, "换句重置且不提前显示选项")
+	view._advance.grab_focus()
+	var key := InputEventKey.new()
+	key.keycode = KEY_H
+	key.pressed = true
+	root.push_input(key)
+	await process_frame
+	await process_frame
+	_expect(view._history.is_visible_in_tree() and view._history_close.has_focus(), "H 打开历史并聚焦返回")
+	_expect(view._history_text.get_parsed_text() == "旁白\n这一句台词应该逐字显示。\n\n旁白\n第", "历史按顺序记录，当前句不剧透")
+	view._process(1.0)
+	_expect(view._text.visible_characters == 1 and overlay._index == 1, "回看时暂停打字和推进")
+	key.keycode = KEY_ESCAPE
+	root.push_input(key)
+	_expect(not view._history.visible and view._advance.has_focus(), "Esc 返回对话并恢复原焦点")
+	view._process(1.0)
+	_expect(view._text.visible_characters == -1 and view._choices.visible and view._advance.disabled, "自然打完后等待选择")
+	for i in 32:
+		view.set_model({"speaker": "队长", "left_portrait": "elwin", "text": "第 %d 条消息" % i})
+	view._history_button.pressed.emit()
+	await process_frame
+	await process_frame
+	var bar: VScrollBar = view._history_text.get_v_scroll_bar()
+	_expect(bar.max_value > bar.page and is_equal_approx(bar.value, bar.max_value - bar.page), "长记录可滚动且定位到最新一句")
+	bar.value = 0
+	view._history_close.pressed.emit()
+	view._history_button.pressed.emit()
+	await process_frame
+	_expect(is_equal_approx(bar.value, bar.max_value - bar.page), "回看旧消息后重新打开仍定位到最新一句")
+	overlay.stop()
+
+
 func _group_f_overlay_flow() -> void:
 	if _captions.is_empty():
 		_expect(false, "F0 前置：A 组解析失败，跳过 F 组")
@@ -397,6 +442,10 @@ func _group_f_overlay_flow() -> void:
 	await _check_speaker_plaque(battle._view, false)
 	_expect(not battle._view.model.has("left_texture") and not battle._view.find_child("Stage", true, false).visible,
 		"战斗对话保留名牌且不加载立绘")
+	battle._view._open_history()
+	_expect(battle._view.history_lines[0].avatar == null and battle._view.history_lines[1].avatar != null,
+		"战场历史按发言人加载头像，缺图不继承上一位")
+	battle._view._close_history()
 	battle._on_action("dialogue.skip", {})
 	await process_frame
 	# 跳过：另开一幕直接 skip 也到 finished
@@ -545,6 +594,10 @@ func _expression_changes() -> void:
 	overlay._on_action("dialogue.advance", {})
 	view._portrait_fade.custom_step(0.2)
 	_expect(view._left.texture == null and view._right.texture == null, "旁白清空表情")
+	view._open_history()
+	_expect(view.history_lines[0].avatar == first and view.history_lines[1].avatar == angry
+		and view.history_lines.back().avatar == null, "历史保留发言时的表情，旁白不借用人物头像")
+	_expect(view._history_text.get_parsed_text().contains("angry"), "头像旁保留台词")
 	overlay.stop()
 	await process_frame
 

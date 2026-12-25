@@ -93,6 +93,18 @@ func _add_card(entry: Dictionary) -> void:
 	card.add_theme_stylebox_override("pressed", selected_style)
 	card.add_theme_stylebox_override("hover_pressed", selected_style)
 
+	# 纸纹内缩两像素，保留悬停描边与选中光晕。
+	var paper := Panel.new()
+	paper.name = "CardPaper"
+	paper.theme_type_variation = ComponentThemeScript.SRPG_PANEL_BG
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper.self_modulate.a = 0.82
+	card.add_child(Ui.full_rect(paper))
+	paper.offset_left = 2
+	paper.offset_top = 2
+	paper.offset_right = -2
+	paper.offset_bottom = -2
+
 	var content := Ui.vbox(3)
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(Ui.full_rect(content))
@@ -260,6 +272,7 @@ func _detail_style(accent: Color) -> StyleBox:
 			_detail_frame_texture = ImageTexture.create_from_image(image)
 	var frame := StyleBoxTexture.new()
 	frame.texture = _detail_frame_texture
+	frame.draw_center = false
 	frame.modulate_color = Color(accent, 0.74)
 	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 		frame.set_texture_margin(side, DETAIL_FRAME_PATCH)

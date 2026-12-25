@@ -305,6 +305,80 @@ func _check_falls(renderer: Node) -> void:
 	check(not field.layers.has("Falls"), "抹平地形后回收瀑布")
 
 
+func _check_edge_blend(renderer: Node) -> void:
+	var settings := root.get_node("Settings")
+	var saved: bool = settings.tile_edge_blend
+	settings.tile_edge_blend = false
+	var field: Field = renderer.atmosphere
+	var terrain: Node = renderer._terrain_3d
+	renderer.setup(GridSystem.new(5, 1, [[&"plain", &"sand", &"snow", &"water", &"mountain"]]))
+	var grass := field.ground(renderer._surface_texture(&"grass", &"top"))
+	var chunk: Node = terrain.get_child(0)
+	check(grass.shader.get_shader_uniform_list().any(func(u): return u.name == "blend_edges"), "地表着色器包含融边开关")
+	check(field.edge_blend == null and not grass.get_shader_parameter("blend_edges"), "关闭时不生成融边图集")
+	settings.tile_edge_blend = true
+	var lookup: Texture2D = grass.get_shader_parameter("blend_cells")
+	check(grass.get_shader_parameter("blend_edges") and terrain.get_child(0) == chunk, "开启方块融边即时生效且不重建地形")
+	var cells := lookup.get_image()
+	check(cells.get_pixel(0, 0).a == 3 and cells.get_pixel(1, 0).a == 1 and cells.get_pixel(2, 0).a == 2,
+		"跨分块的草、沙、雪保留各自着色")
+	check(cells.get_pixel(1, 0).b == cells.get_pixel(2, 0).b and cells.get_pixel(3, 0).b == 0.0
+		and cells.get_pixel(4, 0).b > cells.get_pixel(2, 0).b, "同高顶面可混合，保留水岸和高差")
+	var source := Image.create(16, 16, false, Image.FORMAT_RGB8)
+	source.fill(Color.ORANGE)
+	renderer.set_custom_assets([{"x": 2, "y": 0, "layer": "tile", "visual": {"texture": ImageTexture.create_from_image(source)}}])
+	renderer.refresh_cell(2, 0, false)
+	# headless 的 ImageTexture.update 不更新读回副本，增量更新检查上传源图和材质绑定。
+	var tile := field.edge_blend.cells.get_pixel(2, 0)
+	var atlas: Image = field.edge_blend._tiles
+	check(tile.a == -1.0 and atlas.get_pixel(int(tile.r), int(tile.g)).r > 0.95, "同高替换后融边使用自定义顶面")
+	check(grass.get_shader_parameter("blend_cells") == lookup
+		and grass.get_shader_parameter("blend_tiles") == field.edge_blend.tile_texture, "增量更新复用材质绑定")
+	terrain.set_column_hidden(Vector2i(2, 0), true)
+	terrain.flush()
+	check(field.edge_blend.cells.get_pixel(2, 0).b == 0.0, "临时隐藏的柱子不参与融边")
+	renderer.setup(GridSystem.new(3, 1, [[&"sand", &"plain", &"plain"]]))
+	var resized: Image = grass.get_shader_parameter("blend_cells").get_image()
+	check(resized.get_width() == 3 and resized.get_pixel(2, 0).a == -1.0, "换图后按新尺寸和当前偏好绑定融边")
+	renderer.set_custom_assets([])
+	_check_rounded_banks(renderer)
+	settings.tile_edge_blend = false
+	check(field.edge_blend == null and grass.get_shader_parameter("blend_tiles") == null, "关闭融边释放绑定")
+	check(not grass.get_shader_parameter("round_corners") and not field._shared.Cliffs.get_shader_parameter("round_corners")
+		and not field.layers.Glints.material_override.get_shader_parameter("round_corners"), "关闭后岸线、地面和岩壁同时恢复方角")
+	settings.tile_edge_blend = saved
+
+
+func _check_rounded_banks(renderer: Node) -> void:
+	renderer.setup(GridSystem.new(4, 3, [
+		[&"plain", &"plain", &"plain", &"plain"],
+		[&"plain", &"plain", &"water", &"plain"],
+		[&"plain", &"water", &"water", &"plain"],
+	]))
+	var field: Field = renderer.atmosphere
+	var terrain: Node = renderer._terrain_3d
+	var corners := field.edge_blend.corners
+	check(corners.get_size() == Vector2i(5, 4) and corners.get_pixel(0, 0).r == 1.0
+		and corners.get_pixel(4, 0).r == -1.0 and corners.get_pixel(4, 3).g == -1.0
+		and corners.get_pixel(0, 3).g == -1.0, "地图四个外角向内收拢")
+	check(corners.get_pixel(2, 1).r == 1.0 and corners.get_pixel(2, 2).r == -1.0
+		and corners.get_pixel(3, 2).r == 0.0 and corners.get_pixel(1, 1).r == 0.0, "跨分块河湾凹凸互补，直岸和内部不弯曲")
+	check(corners.get_pixel(1, 3).r == -1.0 and corners.get_pixel(3, 3).r == 1.0
+		and corners.get_pixel(2, 3).r == 0.0, "河口两岸朝各自陆地收拢，河心保持平直")
+	for material: ShaderMaterial in [field._shared.Cliffs, field._shared.Puddles, field.layers.Glints.material_override,
+			field._water_bases.values()[0], field.ground(renderer._surface_texture(&"grass", &"top"))]:
+		check(material.get_shader_parameter("round_corners") and material.get_shader_parameter("corner_map")
+			== field.edge_blend.corner_texture, "岸边各层共用同一份圆角位置")
+	var pos := Vector2i(1, 1)
+	var blocks: Array = terrain._cells[pos].blocks.duplicate(true)
+	blocks.back().stair = {"axis": Vector2i.RIGHT, "up": true, "down": false}
+	terrain.set_cell(pos, blocks, 2.0)
+	terrain.flush()
+	check(corners.get_pixel(2, 2).r == 0.0, "同高度换成楼梯后转角恢复平直")
+	renderer.refresh_cell(1, 1, false)
+	check(corners.get_pixel(2, 2).r == -1.0, "移除楼梯后恢复圆角")
+
+
 func _check_water_tiles(renderer: Node) -> void:
 	renderer.set_torch_blocks([])
 	var adapter := preload("res://scripts/assets/user_asset_visual_adapter.gd").new()
@@ -377,11 +451,10 @@ func _check_roof(renderer: Node) -> void:
 	var tower := Vector2i(3, 3)
 	var entry: Dictionary = terrain.get_prop_block_occlusion_data(tower)[0]
 	var roof: ShaderMaterial = entry.multimesh.mesh.material
-	var normal: Vector4 = roof.get_shader_parameter("normal_rect")
 	check(field._drips.has(tower) and field._drips[tower].a > 0.0, "瞭望塔两侧屋檐提供滴水源")
 	check(field._drips.values().any(func(source: Color) -> bool: return source.a < 0.0), "树冠提供独立叶尖滴水源")
 	check(field.weather_audio != null and field.roofs.size() == 1, "主战场接入天气声音和建筑材质")
-	check(roof.get_shader_parameter("lit") and normal.z == 0.25, "单独采样瞭望塔当前朝向法线")
+	check(not roof.get_shader_parameter("lit") and roof.get_shader_parameter("facade") is Texture2D, "瞭望塔直接使用四向立面")
 	field.set_weather("snow")
 	field.advance(15.0)
 	check(field._shelter.has(tower + Vector2i.RIGHT), "常风向下塔后形成背风积雪区")
@@ -706,6 +779,38 @@ func _run() -> void:
 		if node.multimesh.mesh is QuadMesh and node.multimesh.mesh.material == renderer.atmosphere.brazier:
 			found_brazier = true
 	check(found_brazier, "火把批次使用动态火盆")
+	for style in range(1, 10):
+		renderer.set_torch_blocks([{"x": 1, "y": 0, "light_style": style, "light_energy": 1.8}])
+		var lamp: OmniLight3D = renderer._torch_lights[0]
+		var halo: ShaderMaterial = lamp.get_node("Glow").material_override
+		check(halo.shader == preload("res://shaders/lamp_glow.gdshader") and halo.get_shader_parameter("style") == style, "灯具光晕与火星 %d" % style)
+		var animated := false
+		for batch in renderer._terrain_3d.find_children("*", "MultiMeshInstance3D", true, false):
+			var mesh: Mesh = batch.multimesh.mesh
+			if mesh is QuadMesh and mesh.material is ShaderMaterial and mesh.material.shader == preload("res://shaders/map_lamp.gdshader"):
+				animated = mesh.material.get_shader_parameter("style") == style
+				if animated:
+					break
+		check(animated, "灯具动态材质 %d" % style)
+		renderer.set_torch_night_amount(0.0)
+		check(is_zero_approx(halo.get_shader_parameter("energy")), "白天关闭光晕和火星")
+		renderer.set_torch_night_amount(1.0)
+		var env: Field = renderer.atmosphere
+		var initial := lamp.light_energy
+		check(initial > 0.0 and initial <= 1.8, "夜间灯光不超过配置上限")
+		env.advance(0.37)
+		check(not is_equal_approx(initial, lamp.light_energy) and is_equal_approx(halo.get_shader_parameter("energy"), lamp.light_energy), "地面与光晕同步呼吸 %d" % style)
+		var clear_energy := lamp.light_energy
+		env.set_weather("rain")
+		env.advance(0.0)
+		var exposed := style == 1 or style >= 6
+		check((lamp.light_energy < clear_energy) == exposed and (halo.get_shader_parameter("damping") > 0.0) == exposed, "降雨只压低露天火焰 %d" % style)
+		env.set_weather("clear")
+		env.strength = 4.0
+		env.advance(0.0)
+		check(is_equal_approx(lamp.light_energy, clear_energy) and halo.get_shader_parameter("wind") == env.wind and env.wind.length() > 1.5, "雨停恢复与强风传递 %d" % style)
+		env.strength = 1.0
+	renderer.set_torch_blocks([{"x": 1, "y": 0}])
 	renderer.atmosphere.set_night(1.0)
 	check(renderer.atmosphere.brazier.get_shader_parameter("night") == 1.0, "夜间火盆明暗")
 	check(not renderer.atmosphere.layers.Rays.visible and renderer.atmosphere.layers.Glints.visible, "午夜关闭日光束，保留月光")
@@ -830,6 +935,7 @@ func _run() -> void:
 	_check_puddle_steps(renderer)
 	_check_storm(renderer)
 	_check_weather_audio(renderer)
+	_check_edge_blend(renderer)
 	_check_river_course()
 	_check_water_tiles(renderer)
 	_check_falls(renderer)
@@ -859,6 +965,8 @@ func _run() -> void:
 	check(terrain.atmosphere.layers.Cliffs.multimesh.instance_count == 56, "林间渡口完整外缘")
 	_check_roof(terrain)
 	_check_sky(demo.battle)
+	var tower_before: Dictionary = terrain._terrain_3d.get_prop_block_occlusion_data(Vector2i(3, 3))[0]
+	var facade: Texture2D = tower_before.multimesh.mesh.material.get_shader_parameter("facade")
 	var original_grass: Node = terrain.atmosphere.layers.Grass
 	var river: ShaderMaterial = terrain.atmosphere.layers.Glints.material_override
 	var original_atlas: Texture2D = river.get_shader_parameter("bank_atlas")
@@ -866,7 +974,8 @@ func _run() -> void:
 	demo.battle._sync_building_view()
 	terrain._terrain_3d.flush()
 	var rotated: Dictionary = terrain._terrain_3d.get_prop_block_occlusion_data(Vector2i(3, 3))[0]
-	check(rotated.multimesh.mesh.material.get_shader_parameter("normal_rect").x != 0.0, "转向后屋顶法线切至对应帧")
+	var rotated_facade: Texture2D = rotated.multimesh.mesh.material.get_shader_parameter("facade")
+	check(rotated_facade != null and rotated_facade != facade, "转向后瞭望塔立面切至对应帧")
 	check(terrain.atmosphere.layers.Glints.material_override == river and river.get_shader_parameter("bank_atlas") != original_atlas,
 		"转向时更新建筑倒影，保留水面批次")
 	check(terrain.atmosphere.layers.Grass == original_grass, "转向只更新建筑，不重建草丛")

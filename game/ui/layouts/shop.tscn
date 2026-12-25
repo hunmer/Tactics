@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_0i6tb"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_05.png" id="2_2iuy3"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_magic_circle.gd" id="3_uvyqr"]
@@ -9,10 +10,7 @@
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="7_pjake"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_trophy.png" id="8_8vel2"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/portraits/hilde_bust.png" id="9_hpjg3"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_check.png" id="10_vmmms"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="11_546pn"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crystal.png" id="12_h77mo"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_close.png" id="13_henke"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_mail.png" id="14_7hnbg"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_02.png" id="15_ntumi"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="16_futtq"]
@@ -38,12 +36,6 @@ gradient = SubResource("Gradient_2lyne")
 fill = 1
 fill_from = Vector2(0.28, 0.58)
 fill_to = Vector2(0.95, 0.95)
-
-[sub_resource type="SystemFont" id="SystemFont_ug2n7"]
-font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
-
-[sub_resource type="Theme" id="Theme_115hq"]
-default_font = SubResource("SystemFont_ug2n7")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0futy"]
 content_margin_left = 12.0
@@ -78,66 +70,6 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_ed56f"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_208fw"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-border_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbbde"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-border_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlkvo"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-border_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nljmr"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-border_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7owkl"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-border_color = Color(0.9490196, 0.92941177, 0.8784314, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 
 [node name="ShopLayout" type="Control"]
 layout_mode = 3
@@ -234,7 +166,6 @@ texture_filter = 2
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme = SubResource("Theme_115hq")
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 18
 theme_override_constants/margin_right = 40
@@ -365,50 +296,6 @@ texture = ExtResource("9_hpjg3")
 expand_mode = 1
 stretch_mode = 5
 flip_h = true
-
-[node name="ShopCommands" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer3/VBoxContainer2"]
-custom_minimum_size = Vector2(226, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/separation = 4
-script = ExtResource("6_hb6p4")
-gap = 4
-
-[node name="ShopBuy" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3/VBoxContainer2/ShopCommands"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 39)
-layout_mode = 2
-theme_type_variation = &"SrpgBladeButton"
-theme_override_constants/icon_max_width = 18
-text = "购买  BUY"
-icon = ExtResource("10_vmmms")
-alignment = 0
-script = ExtResource("11_546pn")
-skin = &"SrpgBladeButton"
-
-[node name="ShopSell" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3/VBoxContainer2/ShopCommands"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 39)
-layout_mode = 2
-theme_type_variation = &"SrpgBladeButton"
-theme_override_constants/icon_max_width = 18
-text = "卖出  SELL"
-icon = ExtResource("12_h77mo")
-alignment = 0
-script = ExtResource("11_546pn")
-skin = &"SrpgBladeButton"
-
-[node name="ShopBack" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3/VBoxContainer2/ShopCommands"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 39)
-layout_mode = 2
-theme_type_variation = &"SrpgBladeButton"
-theme_override_constants/icon_max_width = 18
-text = "离开  EXIT"
-icon = ExtResource("13_henke")
-alignment = 0
-script = ExtResource("11_546pn")
-skin = &"SrpgBladeButton"
 
 [node name="ShopCatalog" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
 layout_mode = 2
@@ -722,118 +609,37 @@ theme_type_variation = &"SrpgCaption"
 text = "余额  —"
 horizontal_alignment = 2
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
-script = ExtResource("7_pjake")
-gap = 10
-
-[node name="Footer" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SrpgCaption"
-autowrap_mode = 3
-text = "商品说明"
-
-[node name="PanelContainer3" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_208fw")
-
-[node name="Label5" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/PanelContainer3"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
-text = "↑↓"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label6" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-text = "选择"
-vertical_alignment = 1
-
-[node name="PanelContainer4" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cbbde")
-
-[node name="Label7" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/PanelContainer4"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
-text = "←→"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label8" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-text = "分类"
-vertical_alignment = 1
-
-[node name="PanelContainer5" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_wlkvo")
-
-[node name="Label9" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/PanelContainer5"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
-text = "A"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label10" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-text = "确认"
-vertical_alignment = 1
-
-[node name="SellShortcut" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-custom_minimum_size = Vector2(24, 24)
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_nljmr")
-
-[node name="Label11" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/SellShortcut"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
-text = "X"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SellHint" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-text = "卖出"
-vertical_alignment = 1
-
-[node name="PanelContainer7" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7owkl")
-
-[node name="Label13" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/PanelContainer7"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.14117648, 1)
-text = "B"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label14" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-text = "返回"
-vertical_alignment = 1
-
 [node name="NoticeTimer" type="Timer" parent="."]
 unique_name_in_owner = true
 wait_time = 1.8
 one_shot = true
+[node name="ShopCommands" type="HBoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Footer" type="Label" parent="MarginContainer/VBoxContainer/ShopCommands"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "选择商品查看详情"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ShopBuy" parent="MarginContainer/VBoxContainer/ShopCommands" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "购买"
+hotkey = "A"
+
+[node name="ShopSell" parent="MarginContainer/VBoxContainer/ShopCommands" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "卖出"
+hotkey = "X"
+
+[node name="ShopBack" parent="MarginContainer/VBoxContainer/ShopCommands" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回"
+hotkey = "B"

@@ -3,6 +3,7 @@ import type { DocumentPropRef } from "./useDocumentProjections"
 export type UnitSide = "playerUnits" | "enemyUnits" | "npcUnits"
 
 export interface MapMeta {
+  documentId?: string
   id: string
   name: string
   revision: number

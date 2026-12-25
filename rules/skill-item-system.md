@@ -19,7 +19,7 @@
 | `scripts/systems/buff_system.gd`（`BuffSystem`） | buff 工具（`effective_stat` / `apply_buff` / `tick_buffs` / `cleanse`），零依赖，打破 CombatSystem↔SkillSystem 循环 |
 | `scripts/core/enums.gd` | `SKILL_*`（L49-53）/ `ITEM_*`（L59-62）/ `TARGET_*`（L68-73）常量 |
 | `scripts/core/unit.gd`（`UnitFactory`） | 单位创建与默认技能/物品装配（`create_random_unit` L40、`_apply_default_skills_and_items` L54） |
-| `scripts/tests/test_skills.gd` | 自测脚本，挂在 `scenes/SkillTest.tscn` 上 |
+| `scripts/tests/test_skills.gd` | 自测脚本，挂在 `scenes/test/SkillTest.tscn` 上 |
 
 ## UnitData 扩展字段（`unit.gd:_base_unit` 起）
 
@@ -98,7 +98,7 @@ unit[&"items"].append({ id = &"potion", uses = 3 })
 
 优先执行相关契约 / headless 夹具，直接调用技能、物品、冷却与 AI 接口并断言结果；战斗流程复现优先 CLI / 自动模拟。测试入口见 `docs/test_automation.md`。
 
-**历史场景自测**：`scenes/SkillTest.tscn` → `scripts/tests/test_skills.gd`，覆盖数据加载、伤害/治疗/AOE、冷却、MP、buff、物品和 AI。历史实现只打印汇总、不设置退出码且不自动退出；因此不能直接当作自动化测试通过的证据，也不要为了看汇总默认打开游戏。需要复用时先检查当前实现，使用能自动断言结果并正确退出的测试夹具；随机用例应固定种子或断言不变量。
+**历史场景自测**：`scenes/test/SkillTest.tscn` → `scripts/tests/test_skills.gd`，覆盖数据加载、伤害/治疗/AOE、冷却、MP、buff、物品和 AI。历史实现只打印汇总、不设置退出码且不自动退出；因此不能直接当作自动化测试通过的证据，也不要为了看汇总默认打开游戏。需要复用时先检查当前实现，使用能自动断言结果并正确退出的测试夹具；随机用例应固定种子或断言不变量。
 
 仅场景集成无法由代码测试覆盖时，才按 `godot-debug` 启动对应场景，通过函数 / API 驱动并自动断言；读取日志必须带 `levels`，有序号后用 `since_seq` 增量读取。
 

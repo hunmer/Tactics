@@ -2,6 +2,8 @@
 extends "res://scripts/scenes/battle.gd"
 
 signal facility_requested(action: String)
+## 主角进入出入口；由冒险主界面或场景测试切换地图。
+signal portal_requested(portal: Dictionary)
 ## 地图剧场播完（含跳过）。
 signal cutscene_finished(id: String)
 
@@ -67,6 +69,13 @@ var _roofs := {}
 var _highest_roof := 0
 var nearby := {}
 var _facilities: Array[Dictionary] = []
+## 可用出入口（chapter.portals 中目标可达的部分）。portal_open(map_id) 由宿主注入；
+## 未注入或目标没有随战役发布时，该入口不显示。
+var portal_open: Callable
+## 从别的地图走进来时的落脚格；(-1, -1) 表示用地图自带的主角位置。
+var arrival_cell := Vector2i(-1, -1)
+var _portals: Array[Dictionary] = []
+var _target_portal := {}
 var _hint: Label
 var _tracker: SrpgFrame
 var _cinematic := false
@@ -98,7 +107,7 @@ func _sync_lantern() -> void:
 
 
 func _ready() -> void:
-	set_process_unhandled_input(studio_preview or _room_transition != null)
+	set_process_unhandled_input(studio_preview)
 	visibility_changed.connect(_reset_pan)
 	hero = chapter.playerUnits[0]
 	if party_roster.is_empty():
@@ -126,6 +135,7 @@ func _ready() -> void:
 	_party_enabled = _party_enabled and not party_roster.is_empty()
 	chapter.playerUnits = [hero]
 	_configure_battle_grid()
+	_place_arrival()
 	_setup_b2_render()
 	_sprites.show_idle_weapons = false
 	# 漫步时从东侧看主街，向北上楼在屏幕上向右移动。仅启用街景的地图使用此角度。
@@ -163,6 +173,7 @@ func _ready() -> void:
 	_markers.bubble = _bubbles._bubble
 	_markers.z_index = 49
 	add_child(_markers)
+	_setup_portals()
 	_refresh_markers()
 	var assets: Dictionary = chapter.get("user_assets", {})
 	for entry: Dictionary in chapter.get("buildings", []):
@@ -195,7 +206,8 @@ func _ready() -> void:
 		_refresh_tracker("loaded")
 	if studio_preview:
 		var requested := CmdArgs.get_string("cutscene", "")
-		if not requested.is_empty():
+		# 经出入口换图后不重播启动参数指定的剧场。
+		if not requested.is_empty() and arrival_cell == Vector2i(-1, -1):
 			play_cutscene.call_deferred(requested)
 
 
@@ -401,14 +413,11 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _talking or _staging or (_room_transition != null and _room_transition.busy) or (input_blocked.is_valid() and input_blocked.call()):
+	if _talking or _staging or (input_blocked.is_valid() and input_blocked.call()):
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
-			if _room_transition != null and _room_transition.host != self:
-				_room_transition.go_back()
-			elif studio_preview:
-				get_tree().quit()
+			get_tree().quit()
 		elif event.keycode in [KEY_E, KEY_ENTER]:
 			interact()
 		elif CURSOR_KEY_DIRECTIONS.has(event.keycode):
@@ -517,17 +526,16 @@ func _update_hint() -> void:
 			var trade := " · 商店" if str(npc.get("assetId", "")) in Residents.VENDORS else ""
 			nearby = {"npc": npc, "label": "交谈 · %s%s" % [npc.name, trade]}
 			break
-	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
-	if _room_transition != null and not actor.rides_wyvern():
-		for door: Dictionary in chapter.get("doors", []):
-			if door.has("targetMapId") and GridSystem.distance(hero.position, Vector2i(door.x, door.y)) == 1:
-				prompt = "走到 %s (%d, %d) 进入 %s" % [door.id, door.x, door.y, door.targetDoorId]
+	# 门口优先于附近设施；与居民相邻时，站到门口格上才优先进门。
+	for portal in _portals:
+		var gap := GridSystem.distance(hero.position, portal.cell)
+		if gap == 0 or (gap == 1 and not nearby.has("npc")):
+			nearby = {"portal": portal, "label": portal.label}
+			if gap == 0:
 				break
+	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
 	var view := "透视" if board.camera.map_perspective else "正交"
-	var escape := "退出" if studio_preview else "菜单"
-	if _room_transition != null and _room_transition.host != self:
-		escape = "返回原图"
-	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, escape, prompt, view]
+	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
 	_hint.text += "  ·  P 换装与队列  ·  F 队伍跟随（%s）" % ("无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关"))
 	if actor.is_riding() or not _paused_mount.is_empty():
 		_hint.text += "  ·  G " + ("下坐骑" if actor.is_riding() else "上坐骑")
@@ -672,8 +680,9 @@ func _support_dialogue(supports: Array) -> void:
 			continue
 		if choice != "play":
 			return
+		var history: Array[Dictionary] = []
 		for line: Dictionary in scene.lines:
-			if await _conversation(scene.names[line.speaker], line.text, "", [], true).chosen != "advance":
+			if await _conversation(scene.names[line.speaker], line.text, "", [], line.speaker, history).chosen != "advance":
 				return
 		if not get_node("/root/CampaignSession").finish_support(scene.id):
 			await _conversation("支援会话", "进度保存失败，请重试。").chosen
@@ -712,7 +721,7 @@ func _quest_dialogue(speaker: String, asset_id: String, id: String, context: Dic
 		await _conversation(speaker, text).chosen
 
 
-func _conversation(speaker: String, text: String, trade_label := "", options := [], reading := false):
+func _conversation(speaker: String, text: String, trade_label := "", options := [], speaker_id := "", history: Array[Dictionary] = []):
 	var dialog := preload("res://scripts/scenes/town_dialogue.gd").new()
 	if dialogue_mount.is_valid():
 		dialogue_mount.call(dialog)
@@ -721,7 +730,8 @@ func _conversation(speaker: String, text: String, trade_label := "", options := 
 		add_child(layer)
 		layer.add_child(dialog)
 		dialog.chosen.connect(func(_choice): layer.queue_free())
-	dialog.present(chapter.name, speaker, text, trade_label, options, reading)
+	dialog.history_lines = history
+	dialog.present(chapter.name, speaker, text, trade_label, options, speaker_id)
 	return dialog
 
 
@@ -737,6 +747,7 @@ func _draw_route() -> void:
 
 func cancel_route() -> void:
 	_target_npc = {}
+	_target_portal = {}
 	_route.clear()
 	_draw_route()
 
@@ -753,7 +764,10 @@ func walk_to_screen(screen_pos: Vector2) -> void:
 		return
 	cancel_route()
 	_update_hint()
+	var portal := _portal_at(goal)
 	if goal == hero.position:
+		if not portal.is_empty() and not moving:
+			_enter_portal(portal)
 		return
 	var npc := grid.unit_at(goal.x, goal.y)
 	if npc.get("id") in _homes:
@@ -765,6 +779,7 @@ func walk_to_screen(screen_pos: Vector2) -> void:
 	if _route.is_empty():
 		_hint.text += "  ·  这里无法到达"
 		return
+	_target_portal = portal
 	_draw_route()
 
 
@@ -916,8 +931,6 @@ func _track_portrait(sprite: UnitSprite3D) -> void:
 
 
 func _start_step(direction: Vector2i, sprint := false) -> bool:
-	if _room_transition != null and (_room_transition.busy or _room_transition.current != self):
-		return false
 	if _talking or _staging or moving or direction not in CURSOR_KEY_DIRECTIONS.values():
 		return false
 	var target: Vector2i = hero.position + direction
@@ -939,17 +952,14 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 	actor.move_along_path([target], func() -> void:
 		moving = false
 		actor.set_flight_overlay(requires_flight())
-		if not flying and _room_transition != null:
-			var door := _room_transition.at(target)
-			if not door.is_empty():
-				cancel_route()
-				_room_transition.travel(door, hero)
-				return
 		if _route.size() <= 1:
 			var target_npc := _target_npc
+			var target_portal := _target_portal
 			cancel_route()
 			if not target_npc.is_empty():
 				_talk(target_npc)
+			elif target_portal.get("cell") == hero.position:
+				_enter_portal(target_portal)
 		elif not _route.is_empty():
 			_draw_route()
 		_update_hint()
@@ -967,8 +977,41 @@ func interact() -> void:
 	_update_hint()
 	if nearby.has("npc"):
 		_talk(nearby.npc)
+	elif nearby.has("portal"):
+		_enter_portal(nearby.portal)
 	elif nearby.has("action"):
 		_use_shortcut(nearby.action)
+
+
+func _place_arrival() -> void:
+	if arrival_cell == Vector2i(-1, -1) or arrival_cell == hero.position:
+		return
+	var taken: bool = chapter.get("npcUnits", []).any(func(npc): return npc.position == arrival_cell)
+	if taken or not grid.in_bounds(arrival_cell.x, arrival_cell.y) or not _free_cell(arrival_cell):
+		push_warning("[portal] %s 的到达格 %s 不可站立，改用默认位置" % [chapter.get("id", ""), arrival_cell])
+		return
+	grid.place_unit(hero, arrival_cell.x, arrival_cell.y)
+
+
+func _setup_portals() -> void:
+	for portal: Dictionary in chapter.get("portals", []):
+		if portal_open.is_valid() and portal_open.call(portal.map):
+			_portals.append(portal)
+			var cell: Vector2i = portal.cell
+			_markers.doors.append(IsoProjection.grid_to_world(cell, renderer.visual_top_level(cell.x, cell.y)))
+
+
+func _portal_at(cell: Vector2i) -> Dictionary:
+	for portal in _portals:
+		if portal.cell == cell:
+			return portal
+	return {}
+
+
+func _enter_portal(portal: Dictionary) -> void:
+	_set_cinematic(false)
+	cancel_route()
+	portal_requested.emit(portal)
 
 
 ## 临界阻尼跟随。跨格时保留速度，折返和停步时连续减速，楼梯沿平滑坡线取样。
@@ -990,7 +1033,7 @@ func _follow_camera(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	# 正式场景由冒险主界面轮询，独立测试自行处理长按和寻路。
-	if studio_preview or (_room_transition != null and _room_transition.host != self):
+	if studio_preview:
 		poll_movement(delta)
 	if not moving and actor.get_pose() == &"run":
 		actor.set_pose(&"idle")
@@ -1005,11 +1048,7 @@ func _process(delta: float) -> void:
 
 
 func poll_movement(delta := 0.0) -> void:
-	if _room_transition != null and (_room_transition.busy or _room_transition.current != self):
-		return
-	if input_blocked.is_valid() and input_blocked.call():
-		return
-	if _talking or _staging or has_node("Wardrobe"):
+	if _talking or _staging or has_node("Wardrobe") or (input_blocked.is_valid() and input_blocked.call()):
 		return
 	_wander(delta)
 	_bubbles.tick(delta)

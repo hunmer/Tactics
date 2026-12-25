@@ -68,6 +68,12 @@ func _run() -> void:
 				continue
 			var bounds := Rect2(Vector2.ZERO, Vector2(viewport))
 			_check(bounds.grow(1.0).encloses(view.get_global_rect()), "Root view out of bounds: %s @ %s (%s)" % [id, viewport, view.get_global_rect()])
+			if id not in ["battle", "new_adventure"]:
+				_assert_footer(view, id, bounds)
+			if id != "battle" and viewport.x == 1024:
+				for control in view.find_children("*", "Control", true, false):
+					if control is Label or control is Button:
+						_check(control.get_theme_font("font") == preload("res://assets/fonts/Nightgazer12.ttf"), id + " 字体不一致 " + str(control.name))
 			_assert_scroll_direction(view, id)
 			await _assert_regions(view, id, viewport, bounds)
 		_stop_audio(screen)
@@ -79,7 +85,20 @@ func _run() -> void:
 	routing_screen.action_requested.connect(func(action: String, payload: Dictionary) -> void: _actions.append({"action": action, "payload": payload}))
 	routing_screen.show_screen("title", _model("title"))
 	_silence_buttons(routing_screen.get_view("title"))
-	routing_screen.get_view("title").emit_action("title.start", {})
+	await process_frame
+	var key := InputEventKey.new()
+	key.keycode = KEY_A
+	key.pressed = true
+	root.push_input(key)
+	key.echo = true
+	root.push_input(key)
+	key.echo = false
+	var start := routing_screen.get_view("title").find_child("StartButton", true, false) as Button
+	start.disabled = true
+	root.push_input(key)
+	start.disabled = false
+	key.ctrl_pressed = true
+	root.push_input(key)
 	_check(_actions.size() == 1, "Screen did not forward view action")
 	if _actions.size() == 1:
 		_check(_actions[0]["action"] == "title.start", "Wrong forwarded action")
@@ -93,6 +112,36 @@ func _run() -> void:
 	if sfx != null and not node_added.is_connected(Callable(sfx, "_on_node_added")):
 		node_added.connect(Callable(sfx, "_on_node_added"))
 	call_deferred("_finish")
+
+
+func _assert_paper(panel: Control, label: String) -> void:
+	var style := panel.get_theme_stylebox("panel") as StyleBoxTexture
+	_check(style != null and style.texture == preload("res://assets/ui/backgrounds/kraft_paper.png")
+		and panel.mouse_filter == Control.MOUSE_FILTER_IGNORE, "难度纸纹不应拦截操作 " + label)
+
+
+func _assert_footer(view: Control, id: String, bounds: Rect2) -> void:
+	var row: HBoxContainer
+	for candidate in get_nodes_in_group("action_footer"):
+		if view.is_ancestor_of(candidate):
+			row = candidate
+			break
+	_check(row != null and view.is_ancestor_of(row), id + " 缺少底栏")
+	if row == null:
+		return
+	var rect := row.get_global_rect()
+	if id == "results":
+		bounds = view.find_child("ResultsPanel", true, false).get_global_rect()
+	_check(bounds.grow(1).encloses(rect) and rect.position.y > bounds.position.y + bounds.size.y * 0.7, id + " 底栏位置 " + str(rect))
+	var description := row.get_child(0) as Label
+	_check(description != null and not description.text.is_empty() and description.size.x > 60, id + " 左侧说明")
+	var keys := []
+	for child in row.get_children():
+		if child is Button and child.visible:
+			_check(child.hotkey not in keys and child.get_node("Keycap/Key").text == child.hotkey, id + " 快捷键冲突或标注不一致")
+			keys.append(child.hotkey)
+			_check(child.global_position.x >= description.get_global_rect().end.x, id + " 按钮应在说明右侧")
+	_check(not keys.is_empty(), id + " 缺少操作按钮")
 
 
 func _assert_world_map() -> void:
@@ -214,12 +263,14 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_assert_inside(view, "CustomDifficultyButton", bounds, label)
 			if cards != null and detail != null and confirm != null:
 				_check(cards.get_child_count() == 5, "Difficulty must show all five prototype cards: " + label)
+				_assert_paper(detail.get_parent(), label)
 				var baseline := cards.get_global_rect().end.y
 				var common_top := -1.0
 				for preset_id in ["squire", "regular", "veteran", "hero", "legend"]:
 					var card := _assert_inside(view, "Difficulty_" + preset_id, bounds, label) as Button
 					if card == null:
 						continue
+					_assert_paper(card.get_node("CardPaper"), label)
 					var rect := card.get_global_rect()
 					_check(absf(rect.end.y - baseline) <= 1.0, "Difficulty cards should share a baseline: " + label)
 					_check(card.tooltip_text != "" and card.get_child_count() >= 2, "Difficulty card lost its emblem or ribbon")
@@ -248,7 +299,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				var facts := detail.find_child("ChapterFacts", true, false) as GridContainer
 				_check(facts != null and facts.columns == 2 and facts.get_child_count() == 4, "Chapter fact cards missing: " + label)
 			await _scroll_to_end(detail)
-			_assert_inside(view, "EnterChapterButton", _scroll_rect(detail), label)
+			_assert_inside(view, "EnterChapterButton", bounds, label)
 		"shop":
 			var catalog := _assert_inside(view, "ShopCatalog", bounds, label)
 			var keeper := _assert_inside(view, "ShopKeeper", bounds, label) as TextureRect
@@ -257,7 +308,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_assert_inside(view, "ShopFunds", bounds, label)
 			if catalog != null and keeper != null and inspector != null and commands != null:
 				_check(keeper.texture == Assets.portrait("hilde", true), "Shop keeper should use prototype art")
-				_check(commands.get_global_rect().end.x < catalog.get_global_rect().position.x, "Shop commands should sit left of shelf")
+				_check(commands.global_position.y >= inspector.get_global_rect().end.y, "商店操作应在详情下方")
 				_check(inspector.get_global_rect().position.y >= catalog.get_global_rect().end.y, "Shop details should sit below the shelf")
 				_assert_inside(view, "ShopBuy", commands.get_global_rect(), label)
 				_assert_inside(view, "ShopSell", commands.get_global_rect(), label)
@@ -271,17 +322,9 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var header := view.find_child("Frame", true, false) as Control
 			var inner := header.get_global_rect().grow(-12)
 			_assert_inside(view, "Chapter", inner, label)
+			var footer := _assert_inside(view, "ActionFooter", bounds, label)
 			for button_name in ["Back", "SkillTreeButton", "ShopButton", "PrepLaunchButton"]:
-				var action := _assert_inside(view, button_name, inner, label)
-				_check(action.size.y <= 48, "备战页顶部按钮过高：" + button_name)
-			var launch := view.find_child("PrepLaunchButton", true, false) as Button
-			if launch != null:
-				_check(launch.icon != null, "Prep launch icon missing: " + label)
-				for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled"]:
-					var plaque := launch.get_theme_stylebox(state) as StyleBoxTexture
-					_check(plaque != null and plaque.content_margin_left >= plaque.texture_margin_left
-						and plaque.content_margin_right >= plaque.texture_margin_right,
-						"Prep launch content overlaps plaque ends (%s): %s" % [state, label])
+				_assert_inside(view, button_name, footer.get_global_rect(), label)
 			var roster := _assert_inside(view, "PrepRoster", bounds, label)
 			var detail := _assert_inside(view, "PrepDetail", bounds, label)
 			_check(view.find_child("PrepInspector", true, false) == null, "备战页应移除右栏")
@@ -392,8 +435,8 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				_assert_inside(controls, "DialogueAdvance", controls.get_global_rect(), label)
 			var heading := view.find_child("DialogueHeading", true, false) as Label
 			var body := view.find_child("DialogueText", true, false) as Label
-			_check(heading != null and heading.get_theme_font_size("font_size") == 18, "Dialogue heading font size: " + label)
-			_check(body != null and body.get_theme_font_size("font_size") == 14, "Dialogue body font size: " + label)
+			_check(heading != null and heading.get_theme_font_size("font_size") == 24, "Dialogue heading font size: " + label)
+			_check(body != null and body.get_theme_font_size("font_size") == 24, "Dialogue body font size: " + label)
 			if scroll != null and controls != null:
 				_check(scroll.size.y >= 80 and scroll.get_global_rect().end.y <= controls.get_global_rect().position.y,
 					"Dialogue body has no usable scroll area: " + label)
@@ -526,11 +569,12 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var skills := _assert_inside(view, "ForecastSkills_attacker", forecast.get_global_rect() if forecast != null else bounds, label)
 			var skill := _assert_inside(view, "ForecastSkill_attacker_flame", _scroll_rect(skills), label) as PixelButton
 			if skill != null:
+				_check(skill.text.is_empty() and skill.icon != null, "战技使用图标")
 				_check(skill.get_node("../SkillCost").text == "MP 3", "战技预览显示魔力消耗")
 				_check(skill.disabled, "Preview skill slot must not fake selection")
 				_check(skill.tooltip_text.contains("左侧战技菜单"), "Preview skill slot missing navigation hint")
 			var cooling := view.find_child("ForecastSkill_attacker_crystal", true, false) as PixelButton
-			_check(cooling != null and cooling.disabled and cooling.tooltip_text == "冷却 1 回合", "Cooldown skill state/hint mismatch: " + label)
+			_check(cooling != null and cooling.disabled and cooling.tooltip_text.contains("冷却 1 回合"), "Cooldown skill state/hint mismatch: " + label)
 			if cooling:
 				_check(cooling.get_node("../SkillCost").text == "MP 6\n冷却 1", "冷却和消耗同时可见")
 			var defender_skills := _assert_inside(view, "ForecastSkills_defender", forecast.get_global_rect() if forecast != null else bounds, label)

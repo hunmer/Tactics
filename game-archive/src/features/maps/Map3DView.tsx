@@ -15,6 +15,7 @@ import { Sprite, SpriteMaterial, TextureLoader, NearestFilter, SRGBColorSpace, B
 import { Map3DCoordinateLayer } from "./map3d/Map3DCoordinateLayer"
 import { Map3DRegionHandles } from "./map3d/Map3DRegionHandles"
 import { Map3DStatusBar } from "./map3d/Map3DStatusBar"
+import lightSheet from "../../../../game/assets/props/map_lights.png"
 import { createTorchMarkers } from "./map3d/torchMarkers.mjs"
 import type { Map3DViewProps, SceneBundle } from "./map3d/types"
 import { useMap3DEntities, useMap3DSpriteAssets } from "./map3d/useMap3DEntities"
@@ -88,7 +89,8 @@ export function Map3DView({
   const hasGrid = rows > 0 && cols > 0
 
   const dimensions = { rows, cols, hasGrid }
-  const lazy = !onPreviewCapture && rows * cols >= 128 * 128
+  const interactive = !onPreviewCapture
+  const lazy = interactive && rows * cols >= 128 * 128
 
   const terrain = useMap3DTerrainState(bundleRef, { grid, tileOverrides, movementCosts, movementPath, flatColor })
   const { gridRef, topListRef, columnTop, surfaceTop, applyMovementColors } = terrain
@@ -114,7 +116,7 @@ export function Map3DView({
   useEffect(() => {
     const world = bundleRef.current?.world
     if (!world || !hasGrid || !torches?.length) return
-    const markers = createTorchMarkers(torches, cols, rows, topListRef.current)
+    const markers = createTorchMarkers(torches, cols, rows, topListRef.current, () => new TextureLoader().load(lightSheet))
     if (!markers) return
     world.add(markers.group)
     return markers.dispose
@@ -157,7 +159,7 @@ export function Map3DView({
     }
   }, [animals, hasGrid, cols, rows, grid, blockLayout, surfaceTop, topListRef])
   useMap3DShapePresetPreview(bundleRef, topListRef, {
-    ...dimensions, grid, blockLayout, hovered, shapePresetPreview,
+    ...dimensions, grid, blockLayout, hovered: shapePresetPreview ? hovered : null, shapePresetPreview,
   })
   const { neededSpriteIds, spriteTick } = useMap3DSpriteAssets(bundleRef, { ...dimensions, lazy, topListRef, propsList, buildings, buildingBrush, assetSources })
   const occupied = useMemo(() => selectedBuildingIds && !buildingMoveFootprint
@@ -165,14 +167,16 @@ export function Map3DView({
     : [], [buildings, selectedBuildingIds, buildingMoveFootprint])
   useSelectedFootprint(bundleRef, topListRef, occupied, { ...dimensions, grid, blockLayout })
   useMap3DOverlays(bundleRef, topListRef, {
-    ...dimensions, hovered, buildingBrush, plantBrush, brushPreviewSize, strokeKeys,
+    ...dimensions, buildingBrush, plantBrush, brushPreviewSize, strokeKeys,
+    hovered: buildingBrush || plantBrush || brushPreviewSize > 1 ? hovered : null,
     bandRect: regionDrag ?? bandRect, regionRect: visibleRegionRect, pasteRect, grid, blockLayout, selectedSceneryCells,
     buildingMoveFootprint,
   })
+  const buildingDragPreview = useMemo(() => copyPreview ? [copyPreview] : buildingMovePreview, [copyPreview, buildingMovePreview])
   useMap3DEntities(bundleRef, interactionRef, {
     ...dimensions, grid, blockLayout, quadrant, propsList, buildings, buildingBrush, assetSources, units, portraits, selection,
-    targetCell, selectedBuildingIds, columnTop, flatColor, spriteTick, preserveRotationCenter: Boolean(onRotate), hovered,
-    buildingDragPreview: copyPreview ? [copyPreview] : buildingMovePreview,
+    targetCell, selectedBuildingIds, columnTop, flatColor, spriteTick, preserveRotationCenter: Boolean(onRotate),
+    interactive, buildingDragPreview, hovered: buildingBrush && !buildingDragPreview ? hovered : null,
   })
   useEffect(() => {
     const bundle = bundleRef.current

@@ -49,3 +49,17 @@ theme_type_variation = &"SrpgCaption"
 text = "开启后，攻击与技能使用近平视交战镜头；反击、多段与范围目标完整演出后恢复原视角。"
 size_flags_horizontal = 3
 autowrap_mode = 3
+
+[node name="TerrainHeading" type="Label" parent="Body"]
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "地图显示"
+
+[node name="TileEdgeBlendToggle" type="CheckButton" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+tooltip_text = "让同高度的相邻地块自然过渡，保留高差和水岸轮廓。"
+text = "方块融边"
+script = ExtResource("check_button")

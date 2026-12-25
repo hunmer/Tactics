@@ -275,9 +275,9 @@ test('正式包 online：下载安装、真实战斗落盘、A→B→A（PCK + �
 			prof_name_b: process.env.RA_PROF_NAME_B || '验收乙剑士',
 			pack_excluded: [
 				'res://scenes/MapEditor.tscn',
-				'res://scenes/SkillTest.tscn',
+				'res://scenes/test/SkillTest.tscn',
 				'res://scenes/HomeEntry.tscn',
-				'res://scenes/DialogueDemo.tscn',
+				'res://scenes/test/DialogueDemo.tscn',
 				'res://tests/studio_campaign_probe.gd',
 				'res://tools/battle_cli.gd',
 			],

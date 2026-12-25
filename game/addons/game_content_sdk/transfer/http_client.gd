@@ -4,7 +4,7 @@
 ##   GET /api/v1/catalog/:projectId/releases/:version/manifest       → 不可变清单
 ##   GET /api/v1/blobs/:sha256                                       → 原始字节
 ## 设计：下载与安装分层——优先复用哈希缓存和旧版文件，异步下载其余 blob（限大小/超时/可取消），
-## 再调用同步 installer.install；其 fetch Callable 只从缓存取字节，网络层永不进入安装层。
+## 再从已校验缓存分帧安装，网络层永不进入安装层。
 ## installer 为注入的 ContentSdkInstaller（宿主配置策略），类型由宿主保证。
 ## UI 约定接口：await fetch_catalog(base_url)、await install_release(...)、cancel()；
 ## 离线接口：list_installed(server_id)、load_installed_chapter(server_id, project_id, version)。
@@ -15,12 +15,15 @@ extends Node
 const SdkManifest := preload("res://addons/game_content_sdk/storage/manifest.gd")
 
 signal download_progress(current: int, total: int, path: String)
+## 当前阶段进度。下载时为单文件字节数，其余为条目数，total 为 0 表示不定进度。
+signal install_progress(stage: String, current: int, total: int)
 
 const CATALOG_PATH := "/api/v1/catalog"
 const MANIFEST_PATH_FMT := "/api/v1/catalog/%s/releases/%s/manifest"
 const BLOB_PATH_FMT := "/api/v1/blobs/%s"
 const TIMEOUT_SECONDS := 15
 const AWAIT_TIMEOUT_MS := 20000
+const WORK_SLICE_MS := 8
 const JSON_BODY_LIMIT := 262144
 const PREFERENCES := "user://studio_projects.cfg"
 
@@ -34,6 +37,7 @@ var request_timeout := float(TIMEOUT_SECONDS)
 var _http: HTTPRequest
 var _cancelled := false
 var _result: Array = []
+var _slice_start := 0
 
 
 func _ready() -> void:
@@ -97,8 +101,16 @@ static func available_update(catalog: Dictionary, server_id: String, project_id:
 	return {}
 
 
+static func progress_text(stage: String, current: int, total: int) -> String:
+	if total <= 0:
+		return stage + "…"
+	if stage.begins_with("下载文件"):
+		return "%s · %s / %s" % [stage, String.humanize_size(current), String.humanize_size(total)]
+	return "%s  %d/%d" % [stage, current, total]
+
+
 static func update_message(project_name: String, current: String, latest: String) -> String:
-	return "「%s」已发布 v%s，当前使用 v%s。更新只下载本机缺少的文件。" % [project_name, latest, current]
+	return "「%s」已发布 v%s，当前使用 v%s。先更新基础文件，进入关卡时再补齐所需内容。" % [project_name, latest, current]
 
 
 static func update_actions(latest: String) -> Array:
@@ -110,7 +122,7 @@ static func update_actions(latest: String) -> Array:
 
 ## 下载并安装指定发布版本：{ok:true, reused, version, entry_path, campaign_document, ...} /
 ## {ok:false, stage: "manifest"|"download"|<installer 阶段>, error}。网络失败不改变旧安装。
-func install_release(base_url: String, server_id: String, project_id: String, version: String, previous: Dictionary = {}) -> Dictionary:
+func install_release(base_url: String, server_id: String, project_id: String, version: String, previous: Dictionary = {}, on_demand := false) -> Dictionary:
 	_begin()
 	var base := _normalize_base_url(base_url)
 	if base.is_empty():
@@ -122,6 +134,7 @@ func install_release(base_url: String, server_id: String, project_id: String, ve
 	if not _VERSION_RE.search(version):
 		return _err("版本号必须是不带前导零的正整数。")
 	# 1) 读取发布清单并校验协议/能力/路径/大小。
+	install_progress.emit("读取清单", 0, 0)
 	var got := await _get_json(base + (MANIFEST_PATH_FMT % [project_id, version]))
 	if not got.ok:
 		return got
@@ -133,42 +146,79 @@ func install_release(base_url: String, server_id: String, project_id: String, ve
 	if not v.ok:
 		return {ok = false, stage = "manifest", error = "清单校验失败：" + v.error}
 	var m: Dictionary = v.manifest
+	if on_demand:
+		m["on_demand"] = true
 	var installed_files := {}
 	if previous.get("ok", false) and previous.get("server_id") == server_id and previous.get("project_id") == project_id:
 		for file: Dictionary in previous.manifest.files:
 			installed_files[file.sha256] = previous.version_dir.path_join(file.path)
-	# 3) 受限预取 blob：缓存命中跳过；逐个下载并复核哈希；可取消；发进度信号。
-	for i in m.files.size():
-		var f: Dictionary = m.files[i]
-		var sha: String = f.sha256
-		if installer.cache.has_blob(sha):
-			download_progress.emit(i + 1, m.files.size(), f.path)
-			continue
-		if _cancelled:
+	var prepared := await _prepare_files(base, installer.installation_files(m), installed_files)
+	if not prepared.ok:
+		return prepared
+	return await installer.install_cached(server_id, raw, m, _checkpoint)
+
+
+## 初装只准备缓存。关卡补齐时先核对版本目录，再尝试缓存，最后才访问服务器。
+func _prepare_files(base: String, files: Array, installed_files := {}, version_dir := "") -> Dictionary:
+	for i in files.size():
+		if not await _checkpoint("检查文件", i, files.size()):
 			return _err_cancelled()
-		if installed_files.has(sha) and FileAccess.file_exists(installed_files[sha]):
-			var local_bytes := FileAccess.get_file_as_bytes(installed_files[sha])
-			if installer.cache.store(sha, local_bytes).get("ok", false):
-				download_progress.emit(i + 1, m.files.size(), f.path)
-				continue
-		var bg := await _get_bytes(base + (BLOB_PATH_FMT % sha))
-		if not bg.ok:
-			return {ok = false, stage = "download", error = bg.error}
-		if SdkManifest.sha256_hex(bg.bytes) != sha:
-			return {ok = false, stage = "download", error = "文件 %s 校验失败。" % f.path}
-		var stored: Dictionary = installer.cache.store(sha, bg.bytes)
-		if not stored.ok:
-			return {ok = false, stage = "download", error = "缓存写入失败：" + stored.error}
-		download_progress.emit(i + 1, m.files.size(), f.path)
-	if _cancelled:
-		return _err_cancelled()
-	# 4) 同步安装：fetch 只从缓存取字节，失败不触碰已有安装。
-	var fetch := func(sha: String) -> Dictionary:
-		return installer.cache.get_bytes(sha)
-	var report: Dictionary = installer.install(server_id, raw, fetch)
-	if not report.ok:
-		return {ok = false, stage = report.stage, error = report.error}
-	return report
+		var f: Dictionary = files[i]
+		var path := version_dir.path_join(f.path)
+		if version_dir.is_empty() or not _matches_file(path, f):
+			var ready := await _cache_file(base, f, installed_files, i, files.size())
+			if not ready.ok:
+				return {ok = false, stage = "download", error = "%s：%s" % [f.path, ready.error]}
+			if not version_dir.is_empty():
+				var tmp := path + ".part"
+				if DirAccess.make_dir_recursive_absolute(path.get_base_dir()) != OK \
+						or DirAccess.copy_absolute(installer.cache.path_for(f.sha256), tmp) != OK \
+						or not _matches_file(tmp, f) or DirAccess.rename_absolute(tmp, path) != OK:
+					DirAccess.remove_absolute(tmp)
+					return _err("无法写入关卡文件：%s" % f.path)
+		download_progress.emit(i + 1, files.size(), f.path)
+	if not files.is_empty():
+		install_progress.emit("文件就绪", files.size(), files.size())
+	return _err_cancelled() if _cancelled else {ok = true}
+
+
+func _matches_file(path: String, file: Dictionary) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var bytes := FileAccess.get_file_as_bytes(path)
+	return bytes.size() == int(file["size"]) and SdkManifest.sha256_hex(bytes) == file.sha256
+
+
+func _cache_file(base: String, f: Dictionary, installed_files: Dictionary, i: int, total: int) -> Dictionary:
+	var sha: String = f.sha256
+	if installer.cache.has_blob(sha):
+		return {ok = true}
+	if installed_files.has(sha) and FileAccess.file_exists(installed_files[sha]):
+		var local_bytes := FileAccess.get_file_as_bytes(installed_files[sha])
+		if installer.cache.store(sha, local_bytes).get("ok", false):
+			return {ok = true}
+	if base.is_empty():
+		return _err("缺少下载地址，请重新读取服务器目录。")
+	var stage := "下载文件 %d/%d" % [i + 1, total]
+	var bg := await _get_bytes(base + (BLOB_PATH_FMT % sha), func(received: int) -> void:
+		install_progress.emit(stage, received, int(f["size"])))
+	if not bg.ok:
+		return bg
+	if bg.bytes.size() != int(f["size"]):
+		return _err("文件大小与清单不符。")
+	# store 在落盘前校验哈希。
+	return installer.cache.store(sha, bg.bytes)
+
+
+## 阶段切换或耗尽本帧预算时让出主线程，缓存全命中也能刷新界面和取消。
+func _checkpoint(stage: String, current: int, total: int) -> bool:
+	if _cancelled or not is_inside_tree():
+		return false
+	if current == 0 or Time.get_ticks_msec() - _slice_start >= WORK_SLICE_MS:
+		install_progress.emit(stage, current, total)
+		await get_tree().process_frame
+		_slice_start = Time.get_ticks_msec()
+	return not _cancelled and is_inside_tree()
 
 
 ## 取消进行中的 fetch_catalog / install_release；下一次 await 点返回取消错误。
@@ -204,30 +254,39 @@ func _on_request_completed(result: int, response_code: int, headers: PackedStrin
 	_result = [result, response_code, headers, body]
 
 
-## 异步 GET：帧驱动等待信号，每帧检查取消与总超时；返回 {ok:true, code, body} / {ok:false, error}。
-func _get_raw(url: String, body_limit: int) -> Dictionary:
+## 目录和清单限制总耗时，大文件只在持续无数据时超时，避免慢速连接反复重下。
+func _get_raw(url: String, body_limit: int, progress := Callable()) -> Dictionary:
 	if _cancelled:
 		return _err_cancelled()
 	_result = []
-	_http.timeout = request_timeout
+	_http.timeout = 0.0 if progress.is_valid() else request_timeout
 	_http.body_size_limit = body_limit
 	var err := _http.request(url)
 	if err != OK:
 		return _err("请求发起失败（错误码 %d）。" % err)
+	var received := -1
 	var deadline := Time.get_ticks_msec() + AWAIT_TIMEOUT_MS
 	while _result.is_empty():
 		if _cancelled:
 			_http.cancel_request()
 			return _err_cancelled()
+		if progress.is_valid() and _http.get_downloaded_bytes() > received:
+			received = _http.get_downloaded_bytes()
+			deadline = Time.get_ticks_msec() + (int(request_timeout * 1000) if request_timeout > 0 else AWAIT_TIMEOUT_MS)
+			progress.call(received)
 		if Time.get_ticks_msec() > deadline:
 			_http.cancel_request()
-			return _err("请求等待超时。")
+			return _err("网络请求超时，请检查连接后重试。")
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return _err_cancelled()
 	var result: int = _result[0]
 	var code: int = _result[1]
 	var body: PackedByteArray = _result[3]
+	if _cancelled:
+		return _err_cancelled()
+	if result == HTTPRequest.RESULT_TIMEOUT:
+		return _err("网络请求超时，请检查连接后重试。")
 	if result != HTTPRequest.RESULT_SUCCESS:
 		return _err("网络请求失败（result=%d）。" % result)
 	return {ok = true, code = code, body = body}
@@ -253,8 +312,8 @@ func _get_json(url: String) -> Dictionary:
 const DOWNLOAD_BODY_LIMIT := 256 * 1024 * 1024
 
 
-func _get_bytes(url: String) -> Dictionary:
-	var got := await _get_raw(url, DOWNLOAD_BODY_LIMIT)
+func _get_bytes(url: String, progress: Callable) -> Dictionary:
+	var got := await _get_raw(url, DOWNLOAD_BODY_LIMIT, progress)
 	if not got.ok:
 		return got
 	if int(got.code) != 200:

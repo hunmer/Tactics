@@ -16,7 +16,7 @@ function read(file, size = 256) {
   return ffmpeg(['-i', file, '-vf', `scale=${4 * size}:${size}:flags=area`, '-frames:v', '1', '-pix_fmt', 'rgba', '-f', 'rawvideo', '-'])
 }
 function save(file, width, height, data) {
-  ffmpeg(['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', width + 'x' + height, '-i', '-', '-frames:v', '1', '-y', 'game/assets/buildings/' + file], data)
+  ffmpeg(['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', width + 'x' + height, '-i', '-', '-frames:v', '1', '-y', root + '/' + file], data)
 }
 
 // 两套生成结果的切线 X 方向不同。用朝右墙的采样校正，背景还原为中性法线。

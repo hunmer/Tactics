@@ -329,6 +329,7 @@ func _group_d_overlay_flow() -> void:
 		_expect(String(overlay2._view.model.get("active_side", "")) == "right",
 			"D2 仅右侧立绘 → active_side=right")
 		_expect(overlay2._view._speaker_row.alignment == BoxContainer.ALIGNMENT_END, "战前对话名牌右对齐")
+		_expect(overlay2._view.history_lines[0].avatar == overlay2._view.model.right_texture, "右侧发言人的头像进入历史")
 		overlay2._view.emit_action("dialogue.skip")
 		await process_frame
 	_expect(not is_instance_valid(overlay2), "D2 skip 后 overlay2 释放")

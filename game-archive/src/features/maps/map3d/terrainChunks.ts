@@ -12,13 +12,48 @@ export class TerrainChunk extends THREE.InstancedMesh<THREE.BoxGeometry, THREE.M
   readonly cells: (Cell & { key: string })[] = []
 }
 
-type ChunkPlan = { bounds: THREE.Box3; create: () => TerrainChunk[]; distance: number }
+type ChunkPlan = { origin: number; bounds: THREE.Box3; create: () => TerrainChunk[]; distance: number }
+type Stair = { dx: number; dy: number; up: boolean; down: boolean }
+
+function sameShape(a: TerrainGroup, b: TerrainGroup, x0: number, y0: number, x1: number, y1: number) {
+  if (a.cols !== b.cols || a.rows !== b.rows || a.bottom !== b.bottom) return false
+  const hasStairs = a.stairs.size || b.stairs.size
+  // 邻格决定边缘柱体能否只绘制顶面，分块边界外多比较一圈。
+  for (let y = Math.max(0, y0 - 1); y < Math.min(a.rows, y1 + 1); y++) {
+    const end = y * a.cols + Math.min(a.cols, x1 + 1)
+    for (let i = y * a.cols + Math.max(0, x0 - 1); i < end; i++) {
+      if (a.index.tops[i] !== b.index.tops[i] || a.index.empty[i] !== b.index.empty[i]) return false
+      if (hasStairs) {
+        const old = a.stairs.get(i), next = b.stairs.get(i)
+        if (old?.dx !== next?.dx || old?.up !== next?.up || old?.down !== next?.down) return false
+      }
+    }
+  }
+  return true
+}
 
 export class TerrainGroup extends THREE.Group {
   declare children: TerrainChunk[]
   readonly boundingBox = new THREE.Box3()
 
   readonly pending = new Set<ChunkPlan>()
+  readonly batches = new Map<number, TerrainChunk[]>()
+
+  constructor(
+    readonly rows: number, readonly cols: number, readonly bottom: number,
+    readonly index: TerrainIndex, readonly stairs: Map<number, Stair>,
+  ) {
+    super()
+  }
+
+  attachBatch(origin: number, meshes: TerrainChunk[]) {
+    this.batches.set(origin, meshes)
+    this.add(...meshes)
+  }
+
+  chunksAt(x: number, y: number) {
+    return this.batches.get((y - y % CHUNK_SIZE) * this.cols + x - x % CHUNK_SIZE)
+  }
 
   // 只在相机变动或仍有可见块待创建时调用。按当前投影重新排序，拖动后不追赶旧视窗。
   loadVisible(camera: THREE.Camera, paint?: (chunks: TerrainChunk[]) => void, immediate = false) {
@@ -43,7 +78,7 @@ export class TerrainGroup extends THREE.Group {
     for (const plan of visible) {
       const meshes = plan.create()
       this.pending.delete(plan)
-      this.add(...meshes)
+      this.attachBatch(plan.origin, meshes)
       created.push(...meshes)
       built++
       if (!immediate && (built >= 32 || performance.now() >= deadline)) break
@@ -54,6 +89,7 @@ export class TerrainGroup extends THREE.Group {
 
   dispose() {
     this.pending.clear()
+    this.batches.clear()
     this.removeFromParent()
     for (const chunk of this.children) {
       chunk.geometry.dispose()
@@ -67,18 +103,16 @@ export function terrainHitCell(hit: THREE.Intersection) {
   return hit.object.cells[hit.instanceId] ?? null
 }
 
-type Stair = { dx: number; dy: number; up: boolean; down: boolean }
-
 export function buildTerrain(
   rows: number, cols: number, blockLayout: Map3DViewProps["blockLayout"],
   tileOverrides: Map3DViewProps["tileOverrides"], index: TerrainIndex,
-  material: THREE.MeshBasicMaterial, lazy = false,
+  material: THREE.MeshBasicMaterial, lazy = false, previous?: TerrainGroup | null,
 ) {
-  const terrain = new TerrainGroup()
   const { tops: topList, empty: emptyCells } = index
   const bottom = blockLayout ? -LEVEL : 0
   const matrix = new THREE.Matrix4()
   const stairs = new Map<number, Stair>()
+  const terrain = new TerrainGroup(rows, cols, bottom, index, stairs)
   // 先按全图判定跨格石阶，避免分块边界截断另一半。
   if (blockLayout) for (const [key, id] of tileOverrides) {
     if (id !== "amber_stone_stair_x" && id !== "amber_stone_stair_y") continue
@@ -111,6 +145,14 @@ export function buildTerrain(
     const y1 = Math.min(rows, y0 + CHUNK_SIZE)
     for (let x0 = 0; x0 < cols; x0 += CHUNK_SIZE) {
       const x1 = Math.min(cols, x0 + CHUNK_SIZE)
+      const origin = y0 * cols + x0
+      const cached = previous?.batches.get(origin)
+      if (previous && cached && cached[0].material === material && sameShape(previous, terrain, x0, y0, x1, y1)) {
+        // add 迁移节点，旧组释放时只剩被替换的分块。
+        terrain.attachBatch(origin, cached)
+        terrain.boundingBox.union(cached[0].boundingBox!)
+        continue
+      }
       let count = (x1 - x0) * (y1 - y0)
       let low = bottom, high = bottom
       for (let y = y0; y < y1; y++) {
@@ -129,8 +171,8 @@ export function buildTerrain(
       )
       terrain.boundingBox.union(bounds)
       const create = () => createChunk(x0, y0, x1, y1, count, bounds)
-      if (lazy) terrain.pending.add({ bounds, create, distance: 0 })
-      else terrain.add(...create())
+      if (lazy) terrain.pending.add({ origin, bounds, create, distance: 0 })
+      else terrain.attachBatch(origin, create())
     }
   }
   return { terrain, topList }

@@ -113,45 +113,53 @@ export function useMap3DTerrain(
   { grid, blockLayout, tileOverrides, assetSources, movementCosts, movementPath, rows, cols, hasGrid, lazy }: TerrainOptions,
 ) {
   const terrainFacesCache = useRef(new WeakMap<SceneAssetSource, Promise<ImageData | null>>())
-  const pathKey = useMemo(() => (movementPath ? [...movementPath].sort().join("|") : ""), [movementPath])
+  const painted = useRef<{
+    grid: typeof grid
+    tileOverrides: typeof tileOverrides
+    costs: typeof movementCosts
+    path: typeof movementPath
+    apply: typeof applyMovementColors
+  } | null>(null)
 
-  // —— 地形重建（网格/高度变化；同时重配覆盖层容量并刷移动着色）——
+  // —— 地形重建（网格/高度变化）——
   useEffect(() => {
     const bundle = bundleRef.current
     if (!bundle || !hasGrid) return
     const previous = bundle.terrain
     const index = terrainIndexFor(grid, blockLayout)
-    const { terrain, topList } = buildTerrain(rows, cols, blockLayout, tileOverrides, index, bundle.terrainMaterial, lazy)
+    const { terrain, topList } = buildTerrain(rows, cols, blockLayout, tileOverrides, index, bundle.terrainMaterial, lazy, previous)
     previous?.dispose()
     bundle.terrain = terrain
     topListRef.current = topList
     bundle.world.add(terrain)
     // 编辑时一次补齐当前可见区域，避免笔刷落下后整幅地图重新逐帧出现。
     if (lazy && previous) terrain.loadVisible(bundle.camera, undefined, true)
-
-    const count = rows * cols
-    if (bundle.overlayCapacity < count) {
-      if (bundle.overlay) {
-        bundle.world.remove(bundle.overlay)
-        bundle.overlay.dispose()
-        bundle.overlay = null
-      }
-      const quad = new THREE.PlaneGeometry(0.92, 0.92)
-      quad.rotateX(-Math.PI / 2)
-      const overlay = new THREE.InstancedMesh(quad, bundle.materials[1], count)
-      overlay.count = 0
-      overlay.frustumCulled = false
-      overlay.renderOrder = 1
-      bundle.overlay = overlay
-      bundle.overlayCapacity = count
-      bundle.world.add(overlay)
-    }
   }, [grid, blockLayout, tileOverrides, hasGrid, rows, cols, lazy])
 
-  // —— 移动着色与地块画笔；保留原实例几何及拾取 ——
+  // 高度编辑只给新分块着色，路径预览只刷新新旧路径有差异的分块。
   useEffect(() => {
-    applyMovementColors()
-  }, [grid, blockLayout, tileOverrides, hasGrid, rows, cols, lazy, applyMovementColors, movementCosts, pathKey])
+    const terrain = bundleRef.current?.terrain
+    if (!terrain) return
+    const last = painted.current
+    painted.current = { grid, tileOverrides, costs: movementCosts, path: movementPath, apply: applyMovementColors }
+    if (!last || last.grid !== grid || last.tileOverrides !== tileOverrides ||
+        last.costs !== movementCosts || last.apply !== applyMovementColors) {
+      applyMovementColors()
+      return
+    }
+    const dirty = new Set(terrain.children.filter(chunk => !chunk.instanceColor))
+    const markChanges = (from?: ReadonlySet<string>, to?: ReadonlySet<string>) => {
+      if (!from || from === to) return
+      for (const key of from) {
+        if (to?.has(key)) continue
+        const [x, y] = key.split(",").map(Number)
+        for (const chunk of terrain.chunksAt(x, y) ?? []) dirty.add(chunk)
+      }
+    }
+    markChanges(last.path, movementPath)
+    markChanges(movementPath, last.path)
+    if (dirty.size) applyMovementColors([...dirty])
+  }, [grid, blockLayout, tileOverrides, hasGrid, rows, cols, lazy, applyMovementColors, movementCosts, movementPath])
 
   const terrainOverrideIds = useMemo(() => JSON.stringify([...new Set(tileOverrides.values())].sort()), [tileOverrides])
   useEffect(() => {

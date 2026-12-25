@@ -234,7 +234,7 @@
               "role": "技能/物品/MP/冷却系统自测（headless）"
             },
             {
-              "path": "game/scenes/SkillTest.tscn",
+              "path": "game/scenes/test/SkillTest.tscn",
               "type": "tscn",
               "role": "战棋自测场景（44/44）",
               "lines": 6
@@ -266,7 +266,7 @@
           ],
           "tests": [
             {
-              "path": "game/scenes/SkillTest.tscn",
+              "path": "game/scenes/test/SkillTest.tscn",
               "note": "技能/物品自测（非 headless 契约）"
             },
             {
@@ -1170,7 +1170,7 @@
               "role": "forest_stage_wind.gdshader"
             },
             {
-              "path": "game/scenes/ImmersiveStagePreview.tscn",
+              "path": "game/scenes/test/ImmersiveStagePreview.tscn",
               "type": "tscn",
               "lines": 15,
               "role": "ImmersiveStagePreview.tscn"
@@ -2846,7 +2846,7 @@
               "role": "UI 组件库演示画廊（装配层）"
             },
             {
-              "path": "game/scenes/UIComponentGallery.tscn",
+              "path": "game/scenes/test/UIComponentGallery.tscn",
               "type": "tscn",
               "role": "画廊场景（F6）",
               "lines": 12
@@ -4212,7 +4212,7 @@
               "role": "新增文件（本轮归类）"
             },
             {
-              "path": "game/scenes/BuildingSample.tscn",
+              "path": "game/scenes/test/BuildingSample.tscn",
               "type": "tscn",
               "lines": 6,
               "role": "新增文件（本轮归类）"

@@ -1,6 +1,8 @@
 extends Node3D
 ## 一个战场一个风场，避免编辑器和独立演出视口互相修改参数。
 
+signal lamps_advanced
+
 var direction := Vector2(1.0, 0.35).normalized()
 var strength := 1.0
 var elapsed := 0.0
@@ -31,6 +33,53 @@ var _snow_image: Image
 var _snow_dirty := {}
 const RiverCourse = preload("res://scripts/iso/river_course.gd")
 const RiverFalls = preload("res://scripts/iso/river_falls.gd")
+const TerrainEdgeBlend = preload("res://scripts/iso/terrain_edge_blend.gd")
+const ARC_STEPS := preload("res://scripts/iso/isometric_terrain_3d.gd").ARC_STEPS
+var edge_blend: TerrainEdgeBlend
+var _water_bases := {}
+
+
+func _ready() -> void:
+	var settings := get_node("/root/Settings")
+	settings.tile_edge_blend_changed.connect(_set_tile_edge_blend)
+	_set_tile_edge_blend(settings.tile_edge_blend)
+
+
+func _set_tile_edge_blend(enabled: bool) -> void:
+	if _terrain == null or _grid_size.x <= 0 or _grid_size.y <= 0:
+		return
+	if enabled:
+		if edge_blend != null and edge_blend.cells.get_size() == _grid_size:
+			return
+		edge_blend = TerrainEdgeBlend.new(_grid_size)
+		for cell: Vector2i in _terrain._cells:
+			edge_blend.write_cell(_terrain, cell)
+		for point: Vector2i in _terrain._rounded_corners:
+			edge_blend.write_corner(point, _terrain._rounded_corners[point])
+		edge_blend.flush()
+	else:
+		if edge_blend == null:
+			return
+		edge_blend = null
+	for material: ShaderMaterial in grounds.values():
+		_bind_edge_blend(material)
+	for material: ShaderMaterial in _glints.values() + _water_bases.values():
+		_bind_corners(material)
+	for label in ["Cliffs", "Puddles"]:
+		if _shared.has(label):
+			_bind_corners(_shared[label])
+
+
+func _bind_corners(material: ShaderMaterial) -> void:
+	material.set_shader_parameter("round_corners", edge_blend != null)
+	material.set_shader_parameter("corner_map", edge_blend.corner_texture if edge_blend != null else null)
+
+
+func _bind_edge_blend(material: ShaderMaterial) -> void:
+	_bind_corners(material)
+	material.set_shader_parameter("blend_cells", edge_blend.cell_texture if edge_blend != null else null)
+	material.set_shader_parameter("blend_tiles", edge_blend.tile_texture if edge_blend != null else null)
+	material.set_shader_parameter("blend_edges", edge_blend != null)
 
 
 func set_indoors(indoor: bool) -> void:
@@ -77,6 +126,9 @@ func advance(delta: float) -> void:
 	_advance_tracks()
 	for material in materials:
 		material.set_shader_parameter("wind", wind)
+	for style in _lamp_materials:
+		_sync_lamp_material(_lamp_materials[style], style)
+	lamps_advanced.emit()
 
 
 func _advance_sky(delta: float) -> void:
@@ -254,6 +306,8 @@ func populate(renderer: Node) -> void:
 	_snow_mask = null
 	_grid_size = Vector2i(renderer.grid.width, renderer.grid.height)
 	_terrain = renderer._terrain_3d
+	if is_inside_tree():
+		_set_tile_edge_blend(get_node("/root/Settings").tile_edge_blend)
 	for patches: Array in _ground_grass.values():
 		for patch in patches:
 			_pressed.erase(patch)
@@ -659,6 +713,10 @@ func batch(region: Region, label: String, points: Array[Vector3], size: Vector2,
 		else:
 			var quad := QuadMesh.new()
 			quad.size = size
+			if label in ["Glints", "Puddles", "Cliffs"]:
+				quad.subdivide_width = ARC_STEPS - 1
+				if label != "Cliffs":
+					quad.subdivide_depth = ARC_STEPS - 1
 			_shapes[label] = quad
 	mesh.mesh = _shapes[label]
 	mesh.instance_count = points.size()
@@ -680,6 +738,8 @@ func batch(region: Region, label: String, points: Array[Vector3], size: Vector2,
 	if material == null:
 		material = ShaderMaterial.new()
 		material.shader = shader
+		if label in ["Glints", "Puddles", "Cliffs"]:
+			_bind_corners(material)
 		if label in NIGHT_LAYERS:
 			material.set_shader_parameter("night", night)
 		if label != "Glints":
@@ -696,6 +756,7 @@ func batch(region: Region, label: String, points: Array[Vector3], size: Vector2,
 
 var grounds := {}
 var roofs := {}
+var _building_relief: Texture2D
 
 
 ## 四向建筑每帧共用一份材质。法线可能是整张图集中的一个方向。
@@ -709,11 +770,12 @@ func roof(frame: Texture2D, normal: Texture2D, fading := false, depth := Vector3
 		material.set_shader_parameter("facade", frame)
 		material.set_shader_parameter("snow_cover", snow_cover)
 		material.set_shader_parameter("night", night)
-		if relief_frame >= 0:
-			var relief := preload("res://assets/buildings/building_relief.png")
-			var row_height := 0.25 * relief.get_width() / relief.get_height()
+		if relief_frame >= 0 and _building_relief == null:
+			_building_relief = preload("res://scripts/studio/seed_content_resolver.gd").load_texture("buildings/building_relief.png")
+		if relief_frame >= 0 and _building_relief != null:
+			var row_height := 0.25 * _building_relief.get_width() / _building_relief.get_height()
 			var rect := Vector4((relief_frame % 4) * 0.25, floorf(relief_frame * 0.25) * row_height, 0.25, row_height)
-			material.set_shader_parameter("relief_map", relief)
+			material.set_shader_parameter("relief_map", _building_relief)
 			material.set_shader_parameter("relief_rect", rect)
 		if normal is AtlasTexture:
 			var size: Vector2 = normal.atlas.get_size()
@@ -726,11 +788,20 @@ func roof(frame: Texture2D, normal: Texture2D, fading := false, depth := Vector3
 	return roofs[key]
 
 
-func ground(texture: Texture2D) -> ShaderMaterial:
+func ground(texture: Texture2D, transparent := false) -> ShaderMaterial:
+	if transparent:
+		if not _water_bases.has(texture):
+			var water := ShaderMaterial.new()
+			water.shader = preload("res://shaders/battle_water_base.gdshader")
+			water.set_shader_parameter("tiles", texture)
+			_bind_corners(water)
+			_water_bases[texture] = water
+		return _water_bases[texture]
 	if not grounds.has(texture):
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://shaders/battle_ground.gdshader")
 		material.set_shader_parameter("tiles", texture)
+		_bind_edge_blend(material)
 		_bind_snow(material)
 		air.bind(material)
 		grounds[texture] = material
@@ -890,7 +961,58 @@ func install_focus() -> void:
 	layer.add_child(veil)
 
 
-func attach_glow(light: OmniLight3D) -> void:
+# 64 像素图集中的发光中心，0 为原程序火把。
+const LAMP_CENTERS := [Vector2.ZERO, Vector2(32, 21), Vector2(32, 37), Vector2(32, 21),
+	Vector2(34, 24), Vector2(32, 22), Vector2(32, 22), Vector2(32, 17), Vector2(32, 21), Vector2(32, 11)]
+var _lamp_materials := {}
+
+# 露天火焰受雨最明显，魔焰更耐雨。封闭灯罩和冰晶不压低焰高。
+func lamp_damping(style: int) -> float:
+	if weather != "rain":
+		return 0.0
+	match style:
+		1: return intensity * 0.66
+		7, 9: return intensity * 0.55
+		6, 8: return intensity * 0.32
+	return 0.0
+
+
+func _sync_lamp_material(material: ShaderMaterial, style: int) -> void:
+	material.set_shader_parameter("lamp_time", elapsed)
+	material.set_shader_parameter("damping", lamp_damping(style))
+
+
+func animate_lamp(light: OmniLight3D, halo: ShaderMaterial, style: int, peak: float) -> void:
+	# 从地图亮度上限重算，避免反复乘衰减。与图集着色器共享世界坐标相位。
+	var pos := light.global_position
+	var phase := pos.x * 3.7 + pos.z * 9.2
+	var pulse := sin(elapsed * (1.7 + style * 0.21) + phase)
+	var flutter := sin(elapsed * 12.0 + phase) * 0.6 + sin(elapsed * 19.0 - phase) * 0.4
+	var exposed := style == 1 or style >= 6
+	var brightness := 0.70 + 0.22 * pulse + 0.08 * flutter if exposed else 0.84 + 0.16 * pulse
+	var damping := lamp_damping(style)
+	light.light_energy = peak * brightness * (1.0 - damping * 0.82)
+	halo.set_shader_parameter("energy", light.light_energy)
+	halo.set_shader_parameter("lamp_time", elapsed)
+	halo.set_shader_parameter("wind", wind)
+	halo.set_shader_parameter("damping", damping)
+
+
+func lamp_material(style: int, atlas: Texture2D) -> ShaderMaterial:
+	if not _lamp_materials.has(style):
+		var material := ShaderMaterial.new()
+		material.shader = preload("res://shaders/map_lamp.gdshader")
+		material.set_shader_parameter("sheet", atlas)
+		material.set_shader_parameter("style", style)
+		material.set_shader_parameter("night", night)
+		material.set_shader_parameter("wind", wind)
+		_sync_lamp_material(material, style)
+		_lamp_materials[style] = material
+		materials.append(material)
+	return _lamp_materials[style]
+
+
+func attach_glow(light: OmniLight3D, style := 0) -> void:
 	var glow := MeshInstance3D.new()
 	glow.name = "Glow"
 	var quad := QuadMesh.new()
@@ -900,7 +1022,16 @@ func attach_glow(light: OmniLight3D) -> void:
 	glow.position.y = 22.0 / Iso.TILE_PIXELS - 0.55
 	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var material := ShaderMaterial.new()
-	material.shader = preload("res://shaders/torch_halo.gdshader")
+	if style > 0:
+		var center: Vector2 = LAMP_CENTERS[style]
+		quad.size = Vector2.ONE * 2.0
+		glow.position.y = 12.0 / (Iso.TILE_PIXELS * cos(Iso.CAMERA_ELEVATION)) - 0.55
+		material.shader = preload("res://shaders/lamp_glow.gdshader")
+		material.set_shader_parameter("style", style)
+		material.set_shader_parameter("center", (center - Vector2(32, 32)) * Vector2(0.8, -0.8) / Iso.TILE_PIXELS)
+		material.set_shader_parameter("radius", clampf(light.omni_range * 6.0, 8.0, 32.0))
+	else:
+		material.shader = preload("res://shaders/torch_halo.gdshader")
 	material.set_shader_parameter("tint", light.light_color)
 	material.set_shader_parameter("energy", light.light_energy)
 	glow.material_override = material
@@ -918,6 +1049,8 @@ func set_night(value: float) -> void:
 	for key in roofs:
 		roofs[key].set_shader_parameter("night", night)
 	brazier.set_shader_parameter("night", night)
+	for material in _lamp_materials.values():
+		material.set_shader_parameter("night", night)
 	if sky != null:
 		valley.set_shader_parameter("night", night)
 		sky.fog_light_color = Color("c3d5df").lerp(Color("253452"), night)

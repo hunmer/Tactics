@@ -15,6 +15,19 @@ func _expect(condition: bool, message: String) -> void:
 
 
 func _run() -> void:
+	for id: StringName in [&"bishop", &"sage", &"sniper", &"soldier", &"swordmaster"]:
+		var texture := ProfessionVisual.static_texture(id)
+		_expect(texture != null and texture.get_size() == Vector2(128, 128), "职业静态图可读取 " + String(id))
+		_expect(texture == ProfessionVisual.static_texture(id), "职业静态图复用缓存")
+	_expect(ProfessionVisual.static_texture(&"../sage") == null, "拒绝越界职业路径")
+	var fallback := UnitSprite3D.new()
+	fallback.setup_placed({"classId": &"sage"}, null)
+	_expect(fallback.portrait != null and fallback.portrait.texture == ProfessionVisual.static_texture(&"sage"), "无动画时使用职业静态图")
+	fallback.free()
+	var animated := UnitSprite3D.new()
+	animated.setup_placed({"classId": &"soldier"}, null)
+	_expect(animated.portrait != null and animated.portrait.texture is AtlasTexture, "职业静态图不替换已有动画")
+	animated.free()
 	for raw in ProfessionData.PROFESSION_LIST:
 		var class_id: StringName = raw[&"id"]
 		var tex := CharacterSheet.sheet_texture(class_id)

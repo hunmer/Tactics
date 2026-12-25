@@ -136,7 +136,7 @@ export function useCellActivation(ctx: CellActivationContext) {
       }
       if (tool === "asset") {
         if (torchLight !== null) {
-          applyEdit("摆放火把", (doc) => setMapTorch(doc, x, y, torchLight))
+          applyEdit("摆放灯火", (doc) => setMapTorch(doc, x, y, torchLight))
           return
         }
         if (selectedAsset === null) {

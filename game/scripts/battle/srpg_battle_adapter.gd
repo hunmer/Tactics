@@ -68,8 +68,8 @@ static func _objective_description(victory: Dictionary, turn_number: int) -> Str
 
 
 ## 角色半身像优先，未绑定角色的单位使用职业默认图。
-static func portrait_for(unit: Dictionary) -> Dictionary:
-	var path := ProfessionVisualScript.unit_portrait_path(unit)
+static func portrait_for(unit: Dictionary, allow_avatar := false) -> Dictionary:
+	var path := ProfessionVisualScript.unit_portrait_path(unit, allow_avatar)
 	if not path.is_empty():
 		return {"portrait": path, "portrait_placeholder": false}
 	return {"portrait": String(PLACEHOLDER_PORTRAIT.get(team_of(unit), "elwin")), "portrait_placeholder": true}
@@ -77,7 +77,7 @@ static func portrait_for(unit: Dictionary) -> Dictionary:
 
 ## HUD 行动序列用单位摘要。
 static func unit_hud_model(unit: Dictionary) -> Dictionary:
-	var portrait := portrait_for(unit)
+	var portrait := portrait_for(unit, true)
 	return {
 		"id": String(unit.get(&"id", "")),
 		"name": String(unit.get(&"name", "")),
@@ -228,6 +228,7 @@ static func _terrain_model(grid, unit: Dictionary) -> Dictionary:
 
 static func _combatant_model(grid, unit: Dictionary, damage: int, hit: int, crit: int, remaining_hp: int) -> Dictionary:
 	var weapon: Dictionary = WeaponDataScript.unit_weapon(unit)
+	var equipment := EquipmentDataScript.get_entry(weapon.get(&"id", &""))
 	var hp := int(unit.get(&"hp", 0))
 	var portrait := portrait_for(unit)
 	return {
@@ -245,6 +246,7 @@ static func _combatant_model(grid, unit: Dictionary, damage: int, hit: int, crit
 		"hit": hit,
 		"crit": crit,
 		"weapon": String(weapon.get(&"name", "")),
+		"weapon_icon": EquipmentIcons.get_texture(equipment.icon_id) if not equipment.is_empty() else null,
 		"portrait": portrait.portrait,
 		"portrait_placeholder": portrait.portrait_placeholder,
 		"terrain": _terrain_model(grid, unit),

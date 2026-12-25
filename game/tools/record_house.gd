@@ -1,27 +1,36 @@
-## 仅录制时固定随机序列，走城镇原有逐格移动和进屋流程。
+## 自由港与老酒馆的工作台预览。固定随机种子，使用原有寻路与出入口信号。
 extends "res://tools/record_game.gd"
 
-const Demo = preload("res://tools/house_demo.gd")
-const Loader = preload("res://scripts/core/battlefield_loader.gd")
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
+const Paths = preload("res://scripts/studio/archive_paths.gd")
+const Workspace = preload("res://scripts/studio/workspace_scenes.gd")
+
 
 func _record(_args: PackedStringArray) -> void:
-	var loaded := Loader.load_battlefield_inline(Demo.document())
+	var loaded := Workspace.load_scene("fr_moonbay_freeport")
 	if not loaded.ok:
-		push_error(str(loaded))
+		push_error(loaded.error)
 		quit(1)
 		return
-	var town = load("res://scripts/scenes/campaign_town.gd").new()
-	town.chapter = loaded.chapter
-	town.studio_preview = true
-	root.add_child(town)
-	town._hint.get_parent().hide()
-	town.get_node("EnvironmentControls").hide()
-	town.board.set_process(false)
-	var camera = town.board.camera
-	camera.focus_position = Iso.grid_to_world(Vector2i(8, 7)) + Vector3.UP * 0.58
-	camera.zoom = 1.47
-	var transition = town._room_transition
+	# 与工作台预览使用同一素材索引，临时目录由录制工具清理。
+	var data := Paths.data_root()
+	var project := data.path_join("projects").path_join(Paths.BUILTIN_PROJECT_ID)
+	var library: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
+		data.path_join("assets").path_join(Paths.BUILTIN_PROJECT_ID).path_join("library.json")))
+	var sources := {}
+	for asset in library.assets:
+		if asset.has("source_file") and asset.has("sha256"):
+			sources[asset.sha256] = project.path_join(asset.source_file)
+	var index := FileAccess.open(preview.path_join("sources.json"), FileAccess.WRITE)
+	index.store_string(JSON.stringify(sources))
+	index.close()
+	loaded.chapter.studio_asset_root = preview
+	var battle = load("res://scenes/Battle.tscn").instantiate()
+	battle._studio_map_preview = true
+	battle.chapter = loaded.chapter
+	battle.chapter.playerUnits[0].position = Vector2i(23, 8)
+	root.add_child(battle)
+	var transition = battle._room_transition
 	var rng := RandomNumberGenerator.new()
 	for i in 1000:
 		rng.seed = i
@@ -35,21 +44,18 @@ func _record(_args: PackedStringArray) -> void:
 	for crossing in 4:
 		var entering := crossing % 2 == 0
 		for tick in 3 * fps:
-			var active = transition.current
+			var active = battle.get_node("Town")
 			active._hint.get_parent().hide()
 			active.get_node("EnvironmentControls").hide()
-			active.board.set_process(false)
-			active._follow_actor = false
-			if active == town:
-				camera.focus_position = Iso.grid_to_world(Vector2i(8, 7)) + Vector3.UP * 0.58
+			if active.chapter.get("indoor", false):
+				active._follow_actor = false
+				active.board.camera.focus_position = Iso.grid_to_world(Vector2i(7, 6)) + Vector3.UP * 0.5
+				active.board.camera.zoom = 2.4
 			else:
-				active.board.camera.focus_position = Iso.grid_to_world(Vector2i(4, 3))
-				active.board.camera.zoom = 3.4
-			if tick == fps or (crossing == 0 and tick == fps / 2):
-				if not active._start_step(Vector2i.UP if entering else Vector2i.DOWN):
-					push_error("移动失败 %s" % active.hero.position)
-					quit(1)
-					return
+				active.board.camera.zoom = 1.8
+			if tick == fps:
+				var cell := Vector2i(24, 8) if entering else Vector2i(8, 10)
+				active.walk_to_screen(active.renderer.top_center_for(cell.x, cell.y))
 			if transition._style != last:
 				last = transition._style
 				print("ROOM style=", last, " frame=", frame)
@@ -59,10 +65,11 @@ func _record(_args: PackedStringArray) -> void:
 				count += 1
 			if not await capture_frame():
 				return
-		var arrived = transition.current
-		var expected := Vector2i(4, 4) if entering else Vector2i(8, 10)
-		if arrived.hero.position != expected or (arrived == town) == entering or arrived._sunlight.sun.visible == entering:
-			push_error("地图或出入口错误")
+		var arrived = battle.get_node("Town")
+		var expected := Vector2i(8, 9) if entering else Vector2i(23, 8)
+		var target := "in_moonbay_tavern" if entering else "fr_moonbay_freeport"
+		if str(arrived.chapter.id) != target or arrived.hero.position != expected or arrived._sunlight.sun.visible == entering or transition.busy:
+			push_error("地图或出入口错误 %s %s" % [arrived.chapter.id, arrived.hero.position])
 			quit(1)
 			return
 	if count != 4:

@@ -5,8 +5,7 @@ import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { isDeepStrictEqual, promisify } from "node:util"
-import { FIXED_PROJECT_ID, GAME_ROOT } from "../game-paths.mjs"
-import { ensureModelImports } from "./godot-preview.mjs"
+import { BUILTIN_CONTENT_ROOT, FIXED_PROJECT_ID, GAME_ROOT } from "../game-paths.mjs"
 
 const run = promisify(execFile)
 const plugins = fileURLToPath(new URL("../game_data/plugins", import.meta.url))
@@ -30,7 +29,7 @@ function validEdit(original, edit) {
   })
 }
 
-export async function syncCity({ kind, building }, { gameRoot, godotBin, recipeFile = recipePath }) {
+export async function syncCity({ kind, building }, { contentRoot = BUILTIN_CONTENT_ROOT, recipeFile = recipePath }) {
   const before = await readFile(recipeFile, "utf8")
   const recipe = JSON.parse(before)
   if (typeof kind !== "string" || !Object.hasOwn(recipe.buildings, kind) || !validEdit(recipe.buildings[kind], building)) {
@@ -38,8 +37,8 @@ export async function syncCity({ kind, building }, { gameRoot, godotBin, recipeF
   }
   recipe.buildings[kind] = building
   const after = JSON.stringify(recipe, null, 2) + "\n"
-  const relative = join("assets/buildings", "ac_" + kind, "model.glb")
-  const model = join(gameRoot, relative)
+  const relative = join("buildings", "ac_" + kind, "model.glb")
+  const model = join(contentRoot, relative)
   const previous = await readFile(model)
   const stage = await mkdtemp(join(tmpdir(), "amber-city-"))
   let step = "生成 GLB"
@@ -50,8 +49,6 @@ export async function syncCity({ kind, building }, { gameRoot, godotBin, recipeF
     step = "写入模型"
     try {
       await writeFile(model, bytes)
-      step = "Godot 导入"
-      await ensureModelImports(gameRoot, godotBin, [model])
       step = "保存配方"
       await writeFile(recipeFile, after)
     } catch (error) {
@@ -62,8 +59,7 @@ export async function syncCity({ kind, building }, { gameRoot, godotBin, recipeF
     return recipe
   } catch (error) {
     console.error(step, error.message.slice(-1200))
-    const reason = error.code === "ENOENT" && step === "Godot 导入" ? "请检查 GODOT_BIN" :
-      error.killed ? "执行超时" : error.message.split("\n").find(line => line.startsWith("Error:")) || error.message.split("\n")[0]
+    const reason = error.killed ? "执行超时" : error.message.split("\n").find(line => line.startsWith("Error:")) || error.message.split("\n")[0]
     throw new Error(step + "失败，请检查参数和工作室日志。" + reason.slice(0, 180))
   } finally {
     await rm(stage, { recursive: true, force: true })

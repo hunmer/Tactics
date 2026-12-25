@@ -56,6 +56,7 @@ var root: String = "user://custom_assets"
 
 ## asset_id -> visual（LRU 缓存；missing 占位也缓存，键前缀区分）
 var _cache: Dictionary = {}
+var _cottage_normals: Texture2D
 var _lru: Array = []
 
 ## 本地同步模式的服务器扁平 blob 库根（…/releases，blob 位于 blobs/<sha>）。
@@ -322,11 +323,14 @@ func _upload_building(descriptor: Dictionary, frames: Array[Dictionary]) -> Dict
 			frame.erase("normal_image")
 			frame["normal_map"] = true
 		elif int(frame.get("relief_frame", -1)) in range(8):
-			var atlas := AtlasTexture.new()
-			atlas.atlas = preload("res://assets/buildings/cottage_normals.png")
-			atlas.region = Rect2(frame.direction * 512, 0, 512, 512)
-			frame["normal_texture"] = atlas
-			frame["normal_map"] = true
+			if _cottage_normals == null:
+				_cottage_normals = preload("res://scripts/studio/seed_content_resolver.gd").load_texture("buildings/cottage_normals.png")
+			if _cottage_normals != null:
+				var atlas := AtlasTexture.new()
+				atlas.atlas = _cottage_normals
+				atlas.region = Rect2(frame.direction * 512, 0, 512, 512)
+				frame["normal_texture"] = atlas
+				frame["normal_map"] = true
 		if frame.has("shadow_image"):
 			frame["alpha_shadow"] = ImageTexture.create_from_image(frame.shadow_image)
 			var strips: Array[Transform3D] = frame.strips
@@ -514,11 +518,58 @@ func placeholder_visual(asset_id: String) -> Dictionary:
 	return visual
 
 
+## 发布地图锁定快照。编辑器优先本地素材，缺失时由地图内的地形描述符定位档案。
+func resolve_tile(id: String, snapshots: Dictionary, pinned: bool) -> Dictionary:
+	var descriptor: Dictionary = snapshots.get(id, {})
+	if pinned and not descriptor.is_empty():
+		return resolve_snapshot(descriptor)
+	var visual := resolve(id)
+	if not visual.get("missing", false):
+		return visual
+	if descriptor.get("kind") == Catalog.KIND_TERRAIN:
+		return resolve_snapshot(descriptor)
+	# 只有 ID 的旧地图没有快照指纹，优先运行版 WebP，再找 PNG。
+	var name := id.trim_prefix("terrain_")
+	if not descriptor.is_empty() or not name.begins_with("ch") or not name.is_valid_filename():
+		return visual
+	var key := "terrain:" + id
+	if not _cache.has(key):
+		var image := _chapter_terrain_image({"id": id}, null)
+		if image != null:
+			visual = build_visual({"id": id, "kind": Catalog.KIND_TERRAIN, "render": {}}, image)
+		_put(key, visual)
+	_touch(key)
+	return _cache[key]
+
+
+## 编辑器有本地版本时优先使用；只有官方植物 ID 时，直接从档案加载。
+func resolve_prop(id: String, snapshots: Dictionary, pinned: bool) -> Dictionary:
+	var descriptor: Dictionary = snapshots.get(id, {})
+	if pinned and not descriptor.is_empty():
+		return resolve_snapshot(descriptor)
+	var visual := resolve(id)
+	if not visual.get("missing", false):
+		return visual
+	if not descriptor.is_empty():
+		return resolve_snapshot(descriptor) if descriptor.get("kind") == Catalog.KIND_PLANT else visual
+	if not id.begins_with("plant_"):
+		return visual
+	var key := "plant:" + id
+	if not _cache.has(key):
+		var image := _official_plant_image({"id": id}, null)
+		if image != null:
+			visual = build_visual({"id": id, "kind": Catalog.KIND_PLANT, "render": {}}, image)
+		_put(key, visual)
+	_touch(key)
+	return _cache[key]
+
+
 ## 把 chapter.props（asset_id 条目）与 tile_overrides 翻译成渲染层条目列表：
 ##   [{ x:int, y:int, layer:"prop"|"tile", visual:Dictionary }]
 ## 坏条目（坐标非法/asset_id 空）直接跳过。
-func visual_for_entries(props: Array, tile_overrides: Dictionary, snapshots: Dictionary = {}) -> Array:
+func visual_for_entries(props: Array, tile_overrides: Dictionary, snapshots: Dictionary = {}, pinned := true) -> Array:
 	var out: Array = []
+	var plants := {}
 	for p in props:
 		if not (p is Dictionary):
 			continue
@@ -528,7 +579,10 @@ func visual_for_entries(props: Array, tile_overrides: Dictionary, snapshots: Dic
 		var cell := Vector2i(int(p.get("x", -1)), int(p.get("y", -1)))
 		if cell.x < 0 or cell.y < 0:
 			continue
-		out.append({ "x": cell.x, "y": cell.y, "layer": "prop", "visual": resolve_snapshot(snapshots[aid]) if snapshots.has(aid) else resolve(aid) })
+		if not plants.has(aid):
+			plants[aid] = resolve_prop(aid, snapshots, pinned)
+		out.append({ "x": cell.x, "y": cell.y, "layer": "prop", "visual": plants[aid] })
+	var tiles := {}
 	for key in tile_overrides.keys():
 		var entry: Dictionary = tile_overrides[key] if tile_overrides[key] is Dictionary else {}
 		var aid := String(entry.get("asset_id", ""))
@@ -540,7 +594,9 @@ func visual_for_entries(props: Array, tile_overrides: Dictionary, snapshots: Dic
 		var cell := Vector2i(int(parts[0]), int(parts[1]))
 		if cell.x < 0 or cell.y < 0:
 			continue
-		out.append({ "x": cell.x, "y": cell.y, "layer": "tile", "visual": resolve_snapshot(snapshots[aid]) if snapshots.has(aid) else resolve(aid) })
+		if not tiles.has(aid):
+			tiles[aid] = resolve_tile(aid, snapshots, pinned)
+		out.append({ "x": cell.x, "y": cell.y, "layer": "tile", "visual": tiles[aid] })
 	return out
 
 
@@ -669,22 +725,6 @@ func _building_entry(entry: Dictionary, source: Dictionary, resolved: Dictionary
 	visual["source_sha256"] = String(source.get("sha256", ""))
 	visual["footprint"] = source.get("render", {}).get("footprint", {"w": 1, "h": 1})
 	visual["direction_mode"] = "four_directions"
-	if aid.begins_with("medieval_watchtower") and not visual.has("normal_texture"):
-		var normal_texture := load("res://assets/buildings/medieval_watchtower/normal.png") as Texture2D
-		var normal_frames: Array = []
-		if normal_texture != null:
-			var frame_size := int(normal_texture.get_height())
-			for direction: int in 4:
-				var atlas := AtlasTexture.new()
-				atlas.atlas = normal_texture
-				atlas.region = Rect2(Vector2(direction * frame_size, 0), Vector2(frame_size, frame_size))
-				normal_frames.append(atlas)
-			var directions: Array = visual.get("directions", [])
-			for direction: int in mini(directions.size(), normal_frames.size()):
-				var frame: Dictionary = directions[direction]
-				frame["normal_texture"] = normal_frames[direction]
-				frame["normal_map"] = true
-				visual["directions"][direction] = frame
 	if bool(visual.get("missing", false)):
 		var frames: Array[Dictionary] = []
 		for direction: int in 4:
@@ -746,6 +786,11 @@ static func seed_content_building_path(image: String) -> String:
 		suffix = image.substr(LEGACY_SEED_BUILDINGS.length() + 1)
 	else:
 		return ""
+	# PNG 原稿和运行用 WebP 共存时，与工作室 seed-builtin 的快照指纹保持一致。
+	if suffix.ends_with("/sheet.png"):
+		var webp := SeedPack.readable_path("buildings/" + suffix.get_basename() + ".webp")
+		if not webp.is_empty():
+			return webp
 	return SeedPack.readable_path("buildings/" + suffix)
 
 
@@ -754,9 +799,48 @@ func _load_descriptor_image(descriptor: Dictionary) -> Image:
 	var image: Image = _load_blob_image(sha)
 	if image != null:
 		return image
+	if descriptor.get("kind") == Catalog.KIND_TERRAIN:
+		return _chapter_terrain_image(descriptor, sha)
+	if descriptor.get("kind") == Catalog.KIND_PLANT:
+		return _official_plant_image(descriptor, sha)
 	# 内置示例兜底：不依赖用户库已初始化，从服务端种子内容原位读取；
 	# 旧存档/旧战场描述符仍带历史 res:// 路径，仍核对快照内容哈希。
 	return _read_image(seed_content_building_path(String(descriptor.get("image", ""))), sha)
+
+
+## 同一地形可同时有 WebP 和旧 PNG，只有和地图指纹一致的文件才能用于该快照。
+func _chapter_terrain_image(descriptor: Dictionary, sha: Variant) -> Image:
+	if sha != null and sha.length() != 64:
+		return null
+	var source := String(descriptor.get("source_file", ""))
+	var legacy := String(descriptor.get("image", ""))
+	var id := String(descriptor.get("id", "")).trim_prefix("terrain_")
+	if source.get_base_dir() == "terrain":
+		id = source.get_file().get_basename()
+	elif legacy.begins_with("res://assets/tiles/"):
+		id = legacy.get_file().get_basename()
+	if not id.begins_with("ch") or not id.is_valid_filename():
+		return null
+	return _archive_tile_image("terrain/" + id, sha)
+
+
+func _official_plant_image(descriptor: Dictionary, sha: Variant) -> Image:
+	for group: String in ["plants", "trees", "decorations"]:
+		var name := _official_plant_name(descriptor, String(descriptor.get("id", "")), group)
+		if name.is_valid_filename() and name not in [".", ".."]:
+			return _archive_tile_image("tiles/" + group + "/" + name, sha)
+	return null
+
+
+func _archive_tile_image(key: String, sha: Variant) -> Image:
+	for ext: String in ["webp", "png"]:
+		var path := SeedPack.readable_path(key + "." + ext)
+		if path.get_extension() != ext:
+			continue
+		var image := _read_image(path, sha)
+		if image != null:
+			return image
+	return null
 
 
 func _image_path(sha: String) -> String:

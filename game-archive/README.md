@@ -16,11 +16,11 @@
 
 打开档案，在「插件」中选择「参数化建筑编辑器」。默认公共插件目录已包含[工坊](game_data/plugins/parametric-topdown-pixel-architecture/plugin.json)。如果已覆盖插件根目录，可通过「加载插件文件夹」选择这个清单所在的目录。
 
-用「导入配方 · JSON / PNG」打开[旧住宅配方](../game/assets/buildings/spacious_house/recipe.json)，调整宽度或屋顶坡度，再点「导出 3D 模型 · GLB」。四向图、配方和 Godot 2D 预制体仍可单独导出。插件在沙箱中运行，离开前请下载配方和自定义风格包。素材不会自动写入档案或地图。[样板校准与验证](../handoff/2026-12-15-parametric-buildings.md#首轮实施记录)
+用「导入配方 · JSON / PNG」打开[旧住宅配方](game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/buildings/spacious_house/recipe.json)，调整宽度或屋顶坡度，再点「导出 3D 模型 · GLB」。四向图、配方和 Godot 2D 预制体仍可单独导出。插件在沙箱中运行，离开前请下载配方和自定义风格包。素材不会自动写入档案或地图。[样板校准与验证](../handoff/2026-12-15-parametric-buildings.md#首轮实施记录)
 
-在公共插件中点击「双钟河市建筑」，选建筑、调整参数后点「一键更新游戏」。工作室会保存这栋建筑的配方、生成 GLB 并让 Godot 重新导入。看到更新成功后再切换建筑。已打开的游戏场景需重新加载才能使用新模型。
+在公共插件中点击「双钟河市建筑」，选建筑、调整参数后点「一键更新游戏」。工作室会保存这栋建筑的配方、把 GLB 写到内置档案的 `content/buildings/<模型目录>/`，由游戏按需加载。看到更新成功后再切换建筑。已打开的游戏场景需重新加载才能使用新模型。
 
-点击「杉木屋反推」加载自带的纹理和四向标记。可叠加[原图](../game/assets/buildings/ch03_cedar_cottage/sheet.png)，调整门窗位置、石基高度和屋顶坡度，导出 JSON 后能再次编辑。[校准方法与误差](../handoff/2026-12-15-parametric-buildings.md#杉木屋反推记录)
+点击「杉木屋反推」加载自带的纹理和四向标记。可叠加[原图](game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/buildings/ch03_cedar_cottage/sheet.png)，调整门窗位置、石基高度和屋顶坡度，导出 JSON 后能再次编辑。[校准方法与误差](../handoff/2026-12-15-parametric-buildings.md#杉木屋反推记录)
 
 ## 启动
 

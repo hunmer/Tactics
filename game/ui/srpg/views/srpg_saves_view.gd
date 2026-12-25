@@ -149,6 +149,7 @@ func select_profile(id: String) -> void:
 		_summary.text = "新建冒险后，档案会出现在这里。"
 	else:
 		_summary.text = str(profile.get("name", "")) + ("   ·   " + notice if not notice.is_empty() else "   ·   ↑ / ↓ 选择   ·   Enter 读取")
+	_summary.tooltip_text = _summary.text
 
 
 func focus_first() -> void:

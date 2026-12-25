@@ -51,10 +51,17 @@ func _run() -> void:
 			var facing := Vector3.BACK.rotated(Vector3.UP, board.camera.rotation.y + direction * PI / 4.0)
 			map_sprite.set_pose(&"idle", facing)
 			_check(map_weapon.visible and map_weapon.texture.get_image().get_used_rect().has_area(), "%s 地图朝向 %d" % [prof.id, direction])
+			var held_texture := map_weapon.texture
+			map_sprite.set_pose(&"run", facing)
+			map_sprite._process(0.1)
+			_check(map_weapon.visible and map_weapon.texture != held_texture and map_weapon.texture.get_image().get_used_rect().has_area()
+				and map_weapon.flip_h == map_sprite.portrait.flip_h, "%s 移动背武器 %d" % [prof.id, direction])
+			map_sprite.set_pose(&"idle", facing)
+			_check(map_weapon.texture == held_texture, "%s 停步恢复持武器 %d" % [prof.id, direction])
 		for pose in [&"idle", &"run", &"hurt", &"attack", &"idle"]:
 			map_sprite.set_pose(pose)
 			map_sprite._process(0.0)
-			_check(map_sprite._held == map_weapon and map_weapon.visible == (pose in [&"idle", &"attack"]), "%s map %s" % [prof.id, pose])
+			_check(map_sprite._held == map_weapon and map_weapon.visible == (pose in [&"idle", &"run", &"attack"]), "%s map %s" % [prof.id, pose])
 		var sprite := UnitSprite3D.new()
 		root.add_child(sprite)
 		var id := Visual.weapon_id(unit)
@@ -100,7 +107,18 @@ func _run() -> void:
 		_check(actor.flip_h and layer.flip_h, "left-facing attack")
 		sprite.set_pose(&"idle")
 		if not sprite.is_riding():
-			_check(actor.flip_h and layer.flip_h and layer.texture == first, "镜像收招 " + id)
+			_check(actor.flip_h and layer.flip_h, "镜像收招 " + id)
+			if float(sprite._held.equipment.track.bakedFrames[0].x) < 32.0:
+				var shift := layer.texture.get_image().get_used_rect().position.x - first.get_image().get_used_rect().position.x
+				_check(shift > 8, "右侧收招后武器应随镜像移至画面左手 " + id)
+				if spec.action == "sword_slash":
+					var blade := layer.texture.get_image()
+					blade.flip_x()
+					var grip := Visual.idle_grip(sprite._held.equipment.look, false, true, 0)
+					var tip := blade.get_used_rect().position.y
+					_check(blade.get_region(Rect2i(0, tip, blade.get_width(), 3)).get_used_rect().end.x < blade.get_width() / 2.0 + 32 - grip.x, "右侧待机剑尖朝左 " + id)
+			else:
+				_check(layer.texture == first, "已在目标手的武器保持原位 " + id)
 		_check(is_equal_approx(actor.pixel_size, original) and actor.offset == Vector2.ZERO, "reset attack pose")
 		sprite.free()
 		_check(map_sprite._held == map_weapon and map_weapon.visible, "%s after stage" % prof.id)
@@ -185,6 +203,8 @@ func _check_idle_mask() -> void:
 	# 第 4 帧握点 (26,50)，只遮住配置的像素，旧握点仍绘制武器。
 	var front := Visual.render_layer(data, body, 4, false, Vector2.ZERO, "idle_se")
 	_check(front.get_pixel(58, 82).a == 0 and front.get_pixel(58, 81) == Color.RED, "待机握点遮罩")
+	var other := Visual.render_layer(data, body, 4, false, Vector2.ZERO, "idle_se", true)
+	_check(other.get_used_rect() == Rect2i(65, 75, 12, 12) and other.get_pixel(71, 81).a == 0, "换手后握点和手指遮罩同步")
 	pose.zOrder = "behind"
 	body.set_pixel(26, 49, Color.TRANSPARENT)
 	var back := Visual.render_layer(data, body, 4, false, Vector2.ZERO, "idle_se")

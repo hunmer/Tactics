@@ -133,7 +133,7 @@
    "known_status": "pass",
    "parallel_safe": false,
    "fast_flag_safe": false,
-   "evidence": "旧建筑四向阻挡、房门 JSON 加载和坐标校验"
+   "evidence": "旧建筑四向阻挡与通道校验"
   },
   {
    "name": "building_interior_visual",
@@ -146,7 +146,7 @@
    "known_status": "pass",
    "parallel_safe": false,
    "fast_flag_safe": false,
-   "evidence": "房屋放大保持外观，独立地图、命名房门往返、天气及落点恢复"
+   "evidence": "自由港与老酒馆独立地图往返、转场、室内环境和落点"
   },
   {
    "name": "building_occlusion",
@@ -1233,18 +1233,6 @@
    "evidence": "tests/victory_conditions_contract.gd 无 tscn/帧等待/计时信号（纯逻辑）"
   },
   {
-   "name": "skill_list",
-   "path": "tests/skill_list_contract.gd",
-   "group": "ui",
-   "tags": [
-    "scene"
-   ],
-   "known_status": "pass",
-   "parallel_safe": true,
-   "fast_flag_safe": false,
-   "evidence": "技能图鉴真实场景：8 技能选择、图标与字段同步、键盘焦点、未知技能拒绝、三档视口布局及标题入口接线。"
-  },
-  {
    "name": "simulation",
    "path": "tests/simulation_contract.gd",
    "group": "simulation",
@@ -1591,6 +1579,18 @@
    "parallel_safe": false,
    "fast_flag_safe": false,
    "evidence": "小镇场景地图剧场真实演出：灰石关驿站地图 → campaign_town 预览，旁白框、队长走到议员身旁且两人对面时气泡显示、驿站长异步走近、演出锁输入、结束解锁与镜头回队长、#1 引用 + Esc 跳过（预览不退出）、on_enter 只播一次且播放前落盘已看标记。2026-12-24 新增，Linux headless exit=0（TOWN_CUTSCENE_CONTRACT_OK，约 45s）"
+  },
+  {
+   "name": "scene_portals",
+   "path": "tests/scene_portals_contract.gd",
+   "group": "campaign",
+   "tags": [
+    "scene"
+   ],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "场景地图出入口：解析宽容规则、工作区每个入口的门口格可达 / 到达格可站立 / 能走回来、冒险模式点击进门与按 E 返回（目标未发布时不显示）、工作台场景测试跨图往返。2026-12-24 新增，Linux headless exit=0（SCENE_PORTALS_CONTRACT_OK）"
   }
  ],
  "probes": [

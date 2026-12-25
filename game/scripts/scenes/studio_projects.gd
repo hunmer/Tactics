@@ -20,12 +20,16 @@ var _server_id := ""
 var _projects: Array = []
 var _local: StudioLocalSync = null
 var _update_prompted: Dictionary = {}
+var _install_version := ""
+var _leaving := false
 ## 偏好文件路径（测试可指向隔离目录，默认 user://studio_projects.cfg）。
 var preferences_path := PREFERENCES
 
 
 func _ready() -> void:
 	add_child(_client)
+	_client.install_progress.connect(func(stage: String, current: int, total: int) -> void:
+		_view.show_install_progress(_install_version, stage, current, total))
 	_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_view.package_requested.connect(_import_package)
 	add_child(_view)
@@ -165,10 +169,14 @@ func _install_from_catalog(project_id: String, version: String) -> void:
 
 func _install(project_id: String, version: String, previous: Dictionary = {}) -> Dictionary:
 	_view.set_busy(true)
-	_view.set_status("正在安装版本 %s…" % version)
-	var result: Dictionary = await _client.install_release(_catalog_url, _server_id, project_id, version, previous)
+	_install_version = version
+	var result: Dictionary = await _client.install_release(_catalog_url, _server_id, project_id, version, previous, true)
+	_install_version = ""
 	if not is_inside_tree():
 		return {}
+	if _leaving:
+		_back()
+		return result
 	_view.set_busy(false)
 	if _show_error(result):
 		return result
@@ -177,7 +185,7 @@ func _install(project_id: String, version: String, previous: Dictionary = {}) ->
 			_preferences.set_value("project_names", _name_key(_server_id, project_id), str(project.get("name", project_id)))
 			_preferences.save(preferences_path)
 			break
-	_view.set_status("已安装版本 %s" % version)
+	_view.set_status("已安装版本 %s，进入关卡时自动补齐所需文件。" % version)
 	_refresh_installed()
 	return result
 
@@ -243,12 +251,14 @@ func _prompt_update(project_name: String, project_id: String, current: String, l
 
 
 func _update_project(project_id: String, current: String, latest: String) -> void:
-	var previous := _client.load_installed_chapter(_server_id, project_id, current)
+	var previous: Dictionary = _client.installer.read_installed_manifest(_server_id, project_id, current)
 	await _install(project_id, latest, previous)
 
 
 func _play(server_id: String, project_id: String, version: String) -> void:
-	var installed: Dictionary = _client.load_installed_chapter(server_id, project_id, version)
+	# 旧安装没有按需标记，有原服务器记录时也可在进关前修复文件。
+	var remote := _preferences.has_section_key("servers", server_id.sha256_text())
+	var installed: Dictionary = _client.installer.load_entry_chapter(server_id, project_id, version, remote)
 	if _show_error(installed):
 		return
 	var installer = _client.installer
@@ -270,6 +280,9 @@ func _open_campaign(installed: Dictionary, load_level: Callable) -> bool:
 
 func _back() -> void:
 	_client.cancel()
+	if not _install_version.is_empty():
+		_leaving = true
+		return
 	get_tree().change_scene_to_file(CAMPAIGN_SCENE)
 
 

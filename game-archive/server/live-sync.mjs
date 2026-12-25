@@ -29,7 +29,6 @@ import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { collectReferencedAssetIds } from "./assets.mjs"
-import { attachDoorMaps } from "./door-maps.mjs"
 import { BattlefieldError, inspectBattlefield } from "../shared/battlefield.mjs"
 import { validateDialogue } from "../shared/dialogue.mjs"
 import { mapPath, readMapEnvelope } from "./map-storage.mjs"
@@ -201,7 +200,6 @@ export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRo
       let compiled
       try {
         compiled = compileLevel(mapEnvelope.document, levelDocument)
-        attachDoorMaps(compiled, levelDocument.mapId, mapsRoot, projectId)
         const dialogueIssue = validateDialogue(compiled.dialogues, `levels[${index}].dialogues`)
         if (dialogueIssue) {
           skip(`对话校验失败：${dialogueIssue.error}`)

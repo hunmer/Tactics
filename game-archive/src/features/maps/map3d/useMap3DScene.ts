@@ -207,6 +207,7 @@ export function useMap3DScene({
       const height = mount.clientHeight || 420
       fitMapCamera(camera, basePosition, gridRows, gridCols, width / Math.max(height, 1), fixedPreviewCamera)
       renderer.setSize(width, height)
+      lastZoom = 0
       applyCameraTransform()
     }
 
@@ -224,7 +225,9 @@ export function useMap3DScene({
     function onWheel(event: WheelEvent) {
       event.preventDefault()
       const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12
-      camera.zoom = clampZoom(camera.zoom * factor)
+      const zoom = clampZoom(camera.zoom * factor)
+      if (zoom === camera.zoom) return
+      camera.zoom = zoom
       applyCameraTransform()
       setZoomPct(Math.round(camera.zoom * 100))
     }
@@ -236,6 +239,7 @@ export function useMap3DScene({
     let lastFrameTime = performance.now()
     const lastPosition = new THREE.Vector3()
     let lastZoom = 0, lastYaw = 0
+    let lastCoordinateTops: ArrayLike<number> | null = null
     const coordinatePoint = new THREE.Vector3()
     const cornerPoint = new THREE.Vector3()
     const cameraRight = new THREE.Vector3()
@@ -258,18 +262,26 @@ export function useMap3DScene({
       if (!bundle.needsRender && !marker.visible) return
       bundle.needsRender = bundle.terrain?.loadVisible(camera, applyMovementColors) ?? false
       // 首批立即显示。静止加载时合并中间帧，相机移动和最后一批及时绘制。
-      if (bundle.needsRender && direction.lengthSq() === 0 &&
-          camera.position.distanceToSquared(lastPosition) < 1e-12 && camera.zoom === lastZoom && world.rotation.y === lastYaw) return
+      const viewChanged = camera.position.distanceToSquared(lastPosition) >= 1e-12 ||
+        camera.zoom !== lastZoom || world.rotation.y !== lastYaw
+      if (bundle.needsRender && direction.lengthSq() === 0 && !viewChanged) return
       lastPosition.copy(camera.position)
       lastZoom = camera.zoom
       lastYaw = world.rotation.y
       marker.rotation.y += 0.02
       const handles = regionHandlesRef.current
+      // 目标点动画或高亮变化不影响边缘坐标，避免每帧重排全部标签。
+      const coordinateLayer = coordinateLayerRef.current
+      const tops = showCoordinatesRef.current && coordinateLayer ? topListRef.current : null
+      const projectLabels = tops && (viewChanged || tops !== lastCoordinateTops)
+      lastCoordinateTops = tops
+      if ((regionBox.visible && handles) || projectLabels) {
+        world.updateWorldMatrix(true, false)
+        camera.updateWorldMatrix(true, false)
+      }
       if (regionBox.visible && handles) {
         const width = mount.clientWidth
         const height = mount.clientHeight
-        world.updateMatrixWorld(true)
-        camera.updateMatrixWorld(true)
         for (const button of handles.children) {
           if (!(button instanceof HTMLButtonElement)) continue
           const { cornerX, cornerY } = button.dataset
@@ -283,16 +295,14 @@ export function useMap3DScene({
           button.style.visibility = "visible"
         }
       }
-      const coordinateLayer = coordinateLayerRef.current
-      if (showCoordinatesRef.current && coordinateLayer) {
+      if (projectLabels && coordinateLayer) {
         const canvasWidth = mount.clientWidth
         const canvasHeight = mount.clientHeight
         const currentGrid = gridRef.current
         const gridRows = currentGrid.length
         const gridCols = gridRows > 0 ? currentGrid[0].length : 0
-        world.updateMatrixWorld(true)
-        camera.updateMatrixWorld(true)
         const projectedByEdge = new Map<string, Array<{ index: number; element: HTMLElement; x: number; y: number }>>()
+        const outside: HTMLElement[] = []
         for (const element of coordinateLayer.children) {
           if (!(element instanceof HTMLElement)) continue
           const index = Number(element.dataset.index)
@@ -318,19 +328,16 @@ export function useMap3DScene({
           coordinatePoint.applyMatrix4(world.matrixWorld).project(camera)
           const visible = Math.abs(coordinatePoint.z) <= 1 &&
             Math.abs(coordinatePoint.x) <= 1 + 48 / canvasWidth && Math.abs(coordinatePoint.y) <= 1 + 24 / canvasHeight
-          element.hidden = !visible
           if (visible) {
             const x = ((coordinatePoint.x + 1) / 2) * canvasWidth
             const y = ((1 - coordinatePoint.y) / 2) * canvasHeight
-            element.style.left = `${x}px`
-            element.style.top = `${y}px`
             const entries = projectedByEdge.get(edgeKey) ?? []
             entries.push({ index, element, x, y })
             projectedByEdge.set(edgeKey, entries)
-          }
+          } else outside.push(element)
         }
+        // DOM 顺序已按边和序号排列。先读尺寸再统一写样式，隐藏时保留可测量宽度。
         for (const entries of projectedByEdge.values()) {
-          entries.sort((a, b) => a.index - b.index)
           const widestLabel = entries.reduce((width, entry) => Math.max(width, entry.element.offsetWidth), 0)
           const minSpacing = Math.max(20, widestLabel + 4)
           const crowded = entries.some((entry, index) => {
@@ -338,7 +345,16 @@ export function useMap3DScene({
             return next !== undefined && next.index === entry.index + 1 && Math.hypot(next.x - entry.x, next.y - entry.y) < minSpacing
           })
           if (crowded) {
-            for (const entry of entries) entry.element.hidden = true
+            for (const entry of entries) outside.push(entry.element)
+            entries.length = 0
+          }
+        }
+        for (const element of outside) element.style.visibility = "hidden"
+        for (const entries of projectedByEdge.values()) {
+          for (const { element, x, y } of entries) {
+            element.style.visibility = "visible"
+            element.style.left = `${x}px`
+            element.style.top = `${y}px`
           }
         }
       }
@@ -360,6 +376,7 @@ export function useMap3DScene({
       bundle.terrain?.dispose()
       if (bundle.overlay) {
         world.remove(bundle.overlay)
+        bundle.overlay.geometry.dispose()
         bundle.overlay.dispose()
       }
       for (const material of bundle.materials) material.dispose()

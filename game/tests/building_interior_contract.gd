@@ -3,8 +3,6 @@ extends SceneTree
 const Interior = preload("res://scripts/core/building_interior.gd")
 const Layout = preload("res://scripts/core/building_layout.gd")
 const Catalog = preload("res://scripts/assets/user_asset_catalog.gd")
-const BlockLayout = preload("res://scripts/core/block_layout.gd")
-const Loader = preload("res://scripts/core/battlefield_loader.gd")
 const Grid = preload("res://scripts/systems/grid_system.gd")
 
 var checks: int = 0
@@ -23,14 +21,14 @@ func house() -> Dictionary:
 	var render: Dictionary = Catalog.default_render()
 	render["direction_mode"] = "four_directions"
 	render["footprint"] = {"w": 6, "h": 6}
-	render["interior"] = {"enabled": true, "rows": ["######", "#....#", "#.F..#", "#....#", "#....#", "##D###"], "reveal_zoom": 1.8, "hide_zoom": 1.5}
+	render["interior"] = {"enabled": true, "rows": ["######", "#....#", "#.F..#", "#....#", "#....#", "##D###"]}
 	return Catalog.make_descriptor("house", "building", "房屋", [], "sheet.png", "a".repeat(64), 100, 2048, 512, render)
 
 func _run() -> void:
 	var descriptor: Dictionary = house()
 	var interior: Dictionary = descriptor["render"]["interior"]
 	expect(Catalog.validate_descriptor(descriptor, "house").is_empty(), "合法房屋描述符")
-	for kind: String in ["rows_missing", "row_count", "row_width", "character", "open_edge", "door_missing", "inner_door", "corner_door", "disconnected", "nan", "inverted", "enabled_type"]:
+	for kind: String in ["rows_missing", "row_count", "row_width", "character", "open_edge", "door_missing", "inner_door", "corner_door", "disconnected", "enabled_type"]:
 		var bad: Dictionary = interior.duplicate(true)
 		match kind:
 			"rows_missing": bad.erase("rows")
@@ -42,8 +40,6 @@ func _run() -> void:
 			"inner_door": bad["rows"][1] = "#D...#"
 			"corner_door": bad["rows"][0] = "D#####"
 			"disconnected": bad["rows"][4] = "######"
-			"nan": bad["reveal_zoom"] = NAN
-			"inverted": bad["hide_zoom"] = 2.0
 			"enabled_type": bad["enabled"] = "yes"
 		expect(not Interior.validate(bad, {"w": 6, "h": 6}).is_empty(), "拒绝非法室内 " + kind)
 	var assets: Dictionary = {"house": descriptor}
@@ -56,15 +52,6 @@ func _run() -> void:
 		grid.apply_buildings([entry], assets)
 		var floor_cell := Interior.cell_at(entry, Vector2i(2, 4), Vector2i(6, 6))
 		expect(not grid.can_stand(floor_cell.x, floor_cell.y), "旧地板不可直接进入")
-	var demo := preload("res://tools/house_demo.gd").document()
-	var loaded := Loader.load_battlefield_inline(JSON.parse_string(JSON.stringify(demo)))
-	expect(loaded.ok, "门绑定随 JSON 往返 " + str(loaded.get("error", "")))
-	for change in [{"arrivalX": -1}, {"x": 2}, {"x": 7, "y": 7}, {"targetDoorId": ""}, {"buildingId": "missing"}]:
-		var bad := demo.duplicate(true)
-		bad.doors[0].merge(change, true)
-		expect(not Loader.load_battlefield_inline(bad).ok, "拒绝非法房门 " + str(change))
-	demo.doors.append(demo.doors[0].duplicate())
-	expect(not Loader.load_battlefield_inline(demo).ok, "拒绝重复门")
 	var old: Dictionary = descriptor.duplicate(true)
 	old["render"].erase("interior")
 	var entry: Dictionary = {"instance_id": "old", "asset_id": "old", "x": 0, "y": 0, "rotation": 0}

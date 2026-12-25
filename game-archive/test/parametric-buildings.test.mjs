@@ -3,7 +3,7 @@ import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { createHash } from "node:crypto"
-import { BUILTIN_CONTENT_ROOT, GAME_ROOT } from "../game-paths.mjs"
+import { BUILTIN_CONTENT_ROOT } from "../game-paths.mjs"
 
 const plugin = new URL("../game_data/plugins/parametric-topdown-pixel-architecture/", import.meta.url)
 for (const name of ["util", "catalog", "materials", "geometry", "glb", "amber", "amber-city"]) {
@@ -29,8 +29,31 @@ function parse(bytes) {
 
 for (const [id, triangles, roles, side] of [["spacious_house", 768, 9, 8.24], ["medieval_watchtower", 1850, 8, 4.24]]) {
 	test(id + " 顶点、材质、绕序与可编辑配方", async () => {
-		const source = await readFile(join(GAME_ROOT, "assets/buildings", id, "recipe.json"))
-		const { profile } = JSON.parse(source)
+		const source = id === "spacious_house" ? await readFile(join(BUILTIN_CONTENT_ROOT, "buildings", id, "recipe.json")) : null
+		// 瞭望塔仅用于网格回归测试，不依赖客户端留档。
+		const profile = source ? JSON.parse(source).profile : {
+		  "style": "castle_medieval",
+		  "typeId": "watchtower",
+		  "kind": 0,
+		  "categoryId": "defense",
+		  "shapeSeed": 60421,
+		  "detailSeed": 101,
+		  "appearanceSeed": 101,
+		  "params": {
+		    "width": 4,
+		    "depth": 4,
+		    "floors": 3,
+		    "pitch": 32,
+		    "eave": 0.55,
+		    "windows": 2,
+		    "roof": 0,
+		    "porch": true,
+		    "balcony": true,
+		    "ornament": true,
+		    "height": 8,
+		    "bays": 3
+		  }
+		}
 		const mesh = TB.buildBuilding(profile)
 		assert.deepEqual(mesh.footprint, [side, side])
 		assert.equal(mesh.bounds.min[1], 0)
@@ -39,7 +62,7 @@ for (const [id, triangles, roles, side] of [["spacious_house", 768, 9, 8.24], ["
 		const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=", "base64")
 		const encode = m => TB.exportGlb(m, tiles, () => png)
 		const bytes = id === "spacious_house"
-			? await readFile(join(GAME_ROOT, "assets/buildings/spacious_house/sample.glb"))
+			? await readFile(join(BUILTIN_CONTENT_ROOT, "buildings/spacious_house/model.glb"))
 			: await encode(mesh)
 		const { doc, read } = parse(bytes)
 		const { extras, primitives } = doc.meshes[0]
@@ -92,7 +115,7 @@ test("杉木屋保留四向帧序、独立门窗、原图指纹与可编辑网�
 	for (const name of ["cedar", "view", "renderer", "pngmeta"]) await import(new URL("js/" + name + ".js", plugin))
 	const recipe = JSON.parse(await readFile(new URL("samples/ch03_cedar_cottage/recipe.json",plugin)))
 	const { params, view, calibration, partOverrides } = recipe.config
-	const dir = join(GAME_ROOT,"assets/buildings/ch03_cedar_cottage")
+	const dir = join(BUILTIN_CONTENT_ROOT,"buildings/ch03_cedar_cottage")
 	assert.equal(calibration.sourceSha256,createHash("sha256").update(await readFile(join(dir,"sheet.png"))).digest("hex"))
 	assert.deepEqual(TB.Cedar.fit(calibration.points,calibration.primary),{params,view})
 	assert.notEqual(TB.Cedar.fit(calibration.points,3).params.windowX,params.windowX)
@@ -100,7 +123,7 @@ test("杉木屋保留四向帧序、独立门窗、原图指纹与可编辑网�
 	const camera = TB.prepareView(mesh.bounds,view)
 	assert.deepEqual(camera.yaws,[45,-45,-135,135])
 	assert.equal(mesh.entrance,"+X")
-	const { doc,read } = parse(await readFile(join(dir,"cedar.glb")))
+	const { doc,read } = parse(await readFile(join(BUILTIN_CONTENT_ROOT,"buildings/ch03_cedar_cottage/model.glb")))
 	assert.equal(doc.meshes[0].extras.entrance,mesh.entrance)
 	assert.deepEqual(doc.meshes[0].extras.footprint,mesh.footprint)
 	assert.deepEqual(doc.meshes[0].extras.profile.params,params)
@@ -133,7 +156,7 @@ test("松风村五种新模型与地图原图一致，石板屋门在山墙、�
 		ch03_village_stone_bridge:[5,4], ch03_low_fieldstone_wall:[4,1],
 	}
 	for (const [id,size] of Object.entries(footprints)) {
-		const {doc,read} = parse(await readFile(join(GAME_ROOT,"assets/buildings",id,"model.glb")))
+		const {doc,read} = parse(await readFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"model.glb")))
 		const {extras,primitives} = doc.meshes[0]
 		const sheet = await readFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"sheet.webp"))
 		assert.equal(extras.sheetSha256,createHash("sha256").update(sheet).digest("hex"))
@@ -160,7 +183,7 @@ test("双钟河市 24 种模型与配方、地图原图一致，参数可编辑"
 	assert.deepEqual(Object.keys(recipe.buildings).sort(),[...TB.AmberCity.order].sort())
 	for (const [kind,params] of Object.entries(recipe.buildings)) {
 		const id = "ac_"+kind, mesh = TB.AmberCity.build(kind,params)
-		const {doc,read} = parse(await readFile(join(GAME_ROOT,"assets/buildings",id,"model.glb")))
+		const {doc,read} = parse(await readFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"model.glb")))
 		const {extras,primitives} = doc.meshes[0]
 		const sheet = await readFile(join(BUILTIN_CONTENT_ROOT,"buildings",id,"sheet.png"))
 		assert.equal(extras.sheetSha256,createHash("sha256").update(sheet).digest("hex"),id)

@@ -18,6 +18,7 @@ const MANIFEST_NAME = "media_manifest.json"
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const SHA256_PATTERN = /^[0-9a-f]{64}$/
 const MEDIA_MIME_TYPES = {
+	".glb": "model/gltf-binary",
 	".png": "image/png",
 	".webp": "image/webp",
 	".jpg": "image/jpeg",
@@ -30,6 +31,7 @@ const MEDIA_MIME_TYPES = {
 	".opus": "audio/ogg",
 	".flac": "audio/flac",
 	".m4a": "audio/mp4",
+	".ogv": "video/ogg",
 	".mp4": "video/mp4",
 	".m4v": "video/mp4",
 	".webm": "video/webm",

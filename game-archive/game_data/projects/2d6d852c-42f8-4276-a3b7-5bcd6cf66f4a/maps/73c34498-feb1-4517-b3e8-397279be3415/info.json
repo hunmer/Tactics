@@ -1,8 +1,8 @@
 {
 	"id": "73c34498-feb1-4517-b3e8-397279be3415",
 	"name": "圣城艾尔萨 · 下城区",
-	"revision": 3,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 5,
+	"updatedAt": "2026-12-24T18:33:32.984Z",
 	"document": {
 		"id": "fr_elsath_lower_city",
 		"name": "圣城艾尔萨 · 下城区",
@@ -1488,7 +1488,7 @@
 					{
 						"op": "camera",
 						"focus": "nun",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "say",
@@ -1532,7 +1532,7 @@
 					{
 						"op": "camera",
 						"focus": "gate_guard",
-						"seconds": 1.0
+						"seconds": 1
 					},
 					{
 						"op": "wait",
@@ -1648,6 +1648,19 @@
 						"on": false
 					}
 				]
+			}
+		],
+		"portals": [
+			{
+				"id": "cathedral",
+				"label": "穿过门楼进入白色大殿",
+				"x": 14,
+				"y": 8,
+				"to": {
+					"map": "in_elsath_sanctum",
+					"x": 9,
+					"y": 13
+				}
 			}
 		]
 	}

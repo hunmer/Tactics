@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_back, depth_draw_never, fog_disabled;
+#include "terrain_corner.gdshaderinc"
 uniform int landscape;
 uniform float night;
 varying vec3 world;
@@ -13,6 +14,9 @@ float grain(vec2 p) {
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
+	vec2 offset = corner_offset(world.xz);
+	VERTEX += transpose(mat3(MODEL_MATRIX)) * vec3(offset.x, 0.0, offset.y);
+	world.xz += offset;
 	face = MODEL_MATRIX[2].x;
 }
 

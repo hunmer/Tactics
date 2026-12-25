@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_thquv"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_b5j6v"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_r0hyw"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_ypcyl"]
-[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="5_dwdf1"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="6_2g26h"]
 [ext_resource type="Script" path="res://ui/srpg/views/srpg_skill_graph.gd" id="7_3hw7v"]
 
@@ -72,16 +72,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
 text = "已学技能 —"
-
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(128, 44)
-layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
-text = "返回"
-script = ExtResource("5_dwdf1")
-skin = &"SrpgPlaqueSecondary"
 
 [node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer"]
 self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
@@ -319,3 +309,21 @@ theme_type_variation = &"SrpgText"
 text = "选择技能查看说明"
 horizontal_alignment = 1
 autowrap_mode = 3
+[node name="ActionFooter" type="HBoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FooterDescription" type="Label" parent="MarginContainer/VBoxContainer/ActionFooter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgCaption"
+text = "选择星盘节点，查看技能详情"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回"
+hotkey = "B"

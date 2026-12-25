@@ -219,6 +219,7 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 				if striker.has_weapon_audio():
 					pseudo[&"weapon_audio"] = true
 			_hud.show_pair(_stage_units, impact)
+			_hud.announce(pseudo)
 			strike_scheduled.emit(pseudo)
 			if not _skip_requested and strike_voice.is_valid():
 				_voice = strike_voice.call(pseudo)
@@ -407,7 +408,7 @@ func _ensure_nodes() -> void:
 	_anim.setup(_sprites, _camera, Callable(self, "_on_float_text"))
 	_anim.phase_started.connect(func(phase, strike):
 		if phase == ActionAnimScript.PHASE_STRIKE:
-			_hud.announce(strike)
+			_hud.finish_announcement()
 			if ActionAnimScript.template_for(strike) == &"slash":
 				strike_audio.emit(strike))
 	_anim.impact_presented.connect(_on_impact_presented)

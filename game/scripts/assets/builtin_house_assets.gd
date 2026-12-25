@@ -5,8 +5,6 @@ const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 const Service = preload("res://scripts/assets/user_asset_service.gd")
 
 const SHEET_PNG := "res://archive_content/buildings/spacious_house/sheet.png"
-## 历史来源标识（生成配方随 Godot 仓库留档，运行时不读）。
-const RECIPE_PATH := "res://assets/buildings/spacious_house/recipe.json"
 const DISPLAY_NAME := "宽敞单层房屋"
 const SHEET_SHA256 := "32ae0d2fd9182cc3e22e75e3e4825f7395a0e115ec89eb27eb400d1f7ac967b6"
 const FOOTPRINT := {"w": 6, "h": 6}

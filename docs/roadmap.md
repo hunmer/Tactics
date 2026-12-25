@@ -99,7 +99,7 @@ graph LR
 ### 6. 职业扩 12→13 收尾
 
 - **做什么**：按映射表补最后 1+ 个职业进 `data/professions.json` + 武器/成长（九键 growths 契约就绪：缺键逐键回退 `_GROWTH_FALLBACK`）；职业素材映射按现有 ch01/ch02/ch03 切片目录约定（旧 `tiles/heroes/` 24 png 口径已过时）。
-- **前置**：3。**验收**：新职业过 `scenes/SkillTest.tscn` + 契约；studio 战场可引用。**规模**：小–中。
+- **前置**：3。**验收**：新职业过 `scenes/test/SkillTest.tscn` + 契约；studio 战场可引用。**规模**：小–中。
 
 ### 7. 技能/道具后端扩容（8→27/25）
 

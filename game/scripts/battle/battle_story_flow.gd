@@ -50,10 +50,18 @@ func _session() -> Node:
 func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 	var campaign_level_id := String(SceneArgs.battle_args.get("campaign_level_id", "")) if not campaign_token.is_empty() else ""
 	var binding: Dictionary = StoryBindingsScript.match(chapter, campaign_level_id)
-	talk.setup(chapter, binding.get("chapter_id", ""))
-	if campaign_token.is_empty() or binding.is_empty():
+	var session := _session()
+	var group := {}
+	if not campaign_token.is_empty() and session != null and session.has_method("battle_story_group"):
+		group = session.battle_story_group(campaign_level_id)
+	if campaign_token.is_empty() or (binding.is_empty() and group.is_empty()):
+		talk.setup(chapter, binding.get("chapter_id", ""))
 		return
-	var loaded: Dictionary = StoryCaptionsLoaderScript.load_for_binding(binding)
+	var loaded := _load_chapter(session, binding, group)
+	var active_id: String = loaded.get("captions", {}).get("chapter_id", binding.get("chapter_id", ""))
+	talk.setup(chapter, active_id)
+	if active_id != binding.get("chapter_id"):
+		binding = {}
 	if not bool(loaded.get("ok", false)):
 		push_warning("[story] 章回剧情幕禁用：%s" % String(loaded.get("error", "")))
 		return
@@ -65,9 +73,14 @@ func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 	scheduler.setup(captions, binding.get("trigger_overrides", {}), binding.get("required_scenes", []))
 	_enemies = chapter.get("enemyUnits", [])
 	# 幂等底座：战役侧已看标记注入调度器（读档/重试不重播）。
-	var session := _session()
 	if session != null and session.has_method("story_seen_scenes"):
-		scheduler.mark_seen(session.story_seen_scenes(chapter_id))
+		var seen: Array = session.story_seen_scenes(chapter_id)
+		scheduler.mark_seen(seen)
+		# 旧版只记录整段开场完成，没有逐幕标记。保留战中、战后事件。
+		if chapter_id == "ch01" and seen.is_empty() and "chain_done" in session.story_seen_scenes("@opening"):
+			for scene: Dictionary in captions.scenes:
+				if scene.trigger in StoryActSchedulerScript.PRE_TRIGGERS:
+					scheduler.mark_seen([scene.id])
 	if session != null and session.has_method("story_choices"):
 		scheduler.add_choices(session.story_choices(chapter_id))
 	_captions = captions
@@ -75,6 +88,32 @@ func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 	_chapter_id = chapter_id
 	print("[story] 章回剧情幕已装配 chapter=%s scenes=%d" % [
 		chapter_id, (captions.get("scenes", []) as Array).size()])
+
+
+## 开场移交的战中、战后幕继续使用同一发布版本，未打包的章回沿用工作区来源。
+func _load_chapter(session: Node, binding: Dictionary, group: Dictionary) -> Dictionary:
+	if session != null and session.has_method("campaign_opening"):
+		var opening: Dictionary = session.campaign_opening()
+		var refs := {}
+		for node: Dictionary in group.get("nodes", []):
+			if node.kind == "scene":
+				refs[node.refId] = true
+		for chapter: Variant in opening.get("chapters", []):
+			if chapter is not Dictionary:
+				continue
+			var source: Dictionary = chapter.duplicate()
+			if refs.is_empty():
+				if chapter.get("chapter_id") != binding.get("chapter_id"):
+					continue
+			else:
+				source.scenes = chapter.scenes.filter(func(scene): return refs.has(scene.id))
+				if source.scenes.is_empty():
+					continue
+			var parsed := StoryCaptions.parse_document(source)
+			if parsed.ok:
+				parsed.captions.backgrounds = opening.get("backgrounds", {})
+				return parsed
+	return StoryCaptionsLoaderScript.load_for_binding(binding)
 
 
 ## 表现接线：HUD 遮挡与 mode 锁经回调（状态机仍属 battle.gd；animating_mode
@@ -264,7 +303,7 @@ func _prologue_payload(campaign_level_id: String) -> Dictionary:
 		return empty
 	if session.has_method("list_levels") and _level_completed(session, campaign_level_id):
 		return empty
-	if not (session.story_seen_scenes("ch01") as Array).is_empty():
+	if not (session.story_seen_scenes("ch01") as Array).is_empty() or "done" in session.story_seen_scenes("@opening"):
 		return empty
 	var binding: Dictionary = bindings.get(PROLOGUE_CHAPTER_ID, {})
 	if binding.is_empty():

@@ -1,0 +1,19 @@
+{
+  "basePreset": "teacup_piggy",
+  "name": "teacup_piggy",
+  "palette": "semantic",
+  "sliders": {
+    "headScale": 1.0,
+    "bodyLength": 1.0,
+    "bodyChub": 1.0,
+    "legLength": 0.6,
+    "muzzleScale": 1.0,
+    "earScale": 0.4,
+    "tailScale": 0.01
+  },
+  "boundaryClips": 0,
+  "nb3Grid2x4": [
+    200,
+    150
+  ]
+}

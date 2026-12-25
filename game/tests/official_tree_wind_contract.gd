@@ -1,5 +1,6 @@
 extends SceneTree
 
+const Resolver = preload("res://scripts/studio/seed_content_resolver.gd")
 const Adapter = preload("res://scripts/assets/user_asset_visual_adapter.gd")
 const Renderer = preload("res://scripts/iso/battlefield_renderer.gd")
 const Field = preload("res://scripts/iso/battle_environment.gd")
@@ -25,7 +26,7 @@ func _run() -> void:
 	camera.make_current()
 	root.add_child(renderer)
 	var adapter := Adapter.new()
-	var image := preload("res://tiles/trees/autumn_maple_tree.png").get_image()
+	var image := Resolver.load_texture("res://tiles/trees/autumn_maple_tree.png").get_image()
 	var maple := adapter.build_visual({"kind": "plant", "id": "plant_trees_autumn_maple_tree"}, image)
 	var cell := Vector2i.ZERO
 	check(not renderer._asset_block_for(cell, maple).has("canopy"), "编辑器保持静态")
@@ -37,18 +38,18 @@ func _run() -> void:
 	check(Field.tree_rig("cherry_blossom_tree") == Rig.CHERRY and Field.tree_rig("banyan_tree") == Rig.BANYAN,
 		"樱花与榕树使用不同骨架")
 	var row := [&"plain"]
-	for file in DirAccess.get_files_at("res://tiles/trees"):
+	for file in DirAccess.get_files_at(Resolver.SeedPack.source_dir().path_join("tiles/trees")):
 		if not file.ends_with(".png") or file == "autumn_maple_tree.png":
 			continue
 		var path := "res://tiles/trees/" + file
-		var texture := load(path) as Texture2D
+		var texture := Resolver.load_texture(path)
 		var rig := Field.tree_rig(file)
 		check(rig != Rig.NONE, file + " 有专属骨架")
 		expected[texture] = rig
 		renderer.set_cell_prop(Vector2i(row.size(), 0), path)
 		row.append(&"plain")
 	check(expected.size() == 25, "覆盖全部官方树木")
-	var agave := preload("res://tiles/plants/agave_small.png")
+	var agave := Resolver.load_texture("res://tiles/plants/agave_small.png")
 	for descriptor in [
 		{"kind": "plant", "id": "plant_plants_agave_small"},
 		{"kind": "plant", "source_file": "official/tiles/plants/agave_small.webp"},
@@ -63,11 +64,11 @@ func _run() -> void:
 	renderer.set_cell_prop(Vector2i(row.size(), 0), "res://tiles/plants/agave_small.png")
 	row.append(&"plain")
 	var plants := {}
-	for file in DirAccess.get_files_at("res://tiles/plants"):
+	for file in DirAccess.get_files_at(Resolver.SeedPack.source_dir().path_join("tiles/plants")):
 		if not file.ends_with(".png"):
 			continue
 		var name := file.get_basename()
-		var texture := load("res://tiles/plants/" + file) as Texture2D
+		var texture := Resolver.load_texture("res://tiles/plants/" + file)
 		var visual := adapter.build_visual({
 			"kind": "plant", "source_file": "official/tiles/plants/%s.webp" % name,
 		}, texture.get_image())

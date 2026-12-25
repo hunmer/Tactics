@@ -866,25 +866,3 @@ test("数值体系按档案保存，发布只固化启用的职业和经验表",
   const snapshot = await (await request(base, "GET", blobPath(file.sha256))).json()
   assert.deepEqual(snapshot.professions, table)
 })
-
-test("发布携带独立室内图，仅修改目标地图也会生成新版本", async t => {
-  const studio = await startStudio()
-  t.after(studio.cleanup)
-  const projectId = await createProject(studio.base)
-  const door = { id: "south", x: 1, y: 2, arrivalX: 1, arrivalY: 1 }
-  const inside = await createMap(studio.base, projectId, {
-    rows: ["...", "...", "..."], mapType: "scene", indoor: true, doors: [door],
-  })
-  const outside = await createMap(studio.base, projectId, {
-    ...rowsDocument, doors: [{ ...door, targetMapId: inside.id, targetDoorId: "south" }],
-  })
-  const level = await createLevel(studio.base, projectId, outside.id)
-  const first = await publish(studio.base, projectId, level.id)
-  assert.equal(first.status, 201)
-  const file = fileAt((await first.json()).manifest, CHAPTER_PATH)
-  const levelDoc = await (await request(studio.base, "GET", blobPath(file.sha256))).json()
-  assert.deepEqual(levelDoc.doorMaps[inside.id].rows, inside.document.rows)
-  assert.equal((await publish(studio.base, projectId, level.id)).status, 200)
-  await saveMap(studio.base, projectId, inside.id, 1, { ...inside.document, rows: ["...", "...", "...", "..."] })
-  assert.equal((await publish(studio.base, projectId, level.id)).status, 201)
-})

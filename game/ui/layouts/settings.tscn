@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_5i5e5"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_05.png" id="2_vgenv"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/corner_04.png" id="3_ygxoa"]
@@ -12,25 +13,7 @@
 
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_settings.png" id="heading"]
 
-[sub_resource type="SystemFont" id="SystemFont_0yfan"]
-font_names = PackedStringArray("Noto Serif SC", "Songti SC", "STSong", "SimSun")
-
-[sub_resource type="Theme" id="Theme_nob4b"]
-default_font = SubResource("SystemFont_0yfan")
-
 [sub_resource type="ButtonGroup" id="ButtonGroup_ag43n"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ofjc"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
-bg_color = Color(0.101960786, 0.101960786, 0.14117648, 0.72)
-border_width_left = 3
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.7882353, 0.63529414, 0.15294118, 0.5)
 
 [node name="SettingsLayout" type="Control"]
 layout_mode = 3
@@ -121,7 +104,6 @@ anchor_right = 0.82
 offset_left = -160.0
 offset_right = 160.0
 anchor_bottom = 1.0
-theme = SubResource("Theme_nob4b")
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
@@ -270,42 +252,27 @@ theme_override_constants/separation = 8
 script = ExtResource("5_wkgxq")
 gap = 8
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="ActionFooter" type="HBoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
 layout_mode = 2
-theme_override_constants/separation = 8
-script = ExtResource("6_xk6j4")
-gap = 8
+theme_override_constants/separation = 12
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/ActionFooter"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_6ofjc")
-
-[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3/PanelContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgText"
-autowrap_mode = 3
+theme_type_variation = &"SrpgCaption"
 text = "选择设置项查看说明"
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="ResetSettingsButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
+[node name="ResetSettingsButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(152, 48)
-size_flags_vertical = 4
 layout_mode = 2
-theme_type_variation = &"SrpgPlaqueSecondary"
-theme_override_constants/icon_max_width = 18
 text = "恢复默认"
-script = ExtResource("8_hbjj8")
-skin = &"SrpgPlaqueSecondary"
+hotkey = "X"
 
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
+[node name="BackButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(152, 48)
-size_flags_vertical = 4
 layout_mode = 2
-theme_type_variation = &"SrpgPlaqueButton"
-theme_override_constants/icon_max_width = 18
 text = "返回"
-script = ExtResource("8_hbjj8")
-skin = &"SrpgPlaqueButton"
+hotkey = "B"

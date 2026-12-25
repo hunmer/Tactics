@@ -8,6 +8,7 @@ import { billboardPlacement, depthLift, frameForDirection, loadSpriteSheet } fro
 import { loadAmberModel } from "./amberTown"
 import { unitKey } from "../unitPortraits"
 import {
+  batchScenery,
   clearBuildingHighlights,
   contentWidthPxOf,
   createPortraitMaterial,
@@ -164,6 +165,7 @@ type EntityOptions = GridDimensions & Pick<Map3DViewProps, "grid" | "blockLayout
   columnTop: (x: number, y: number) => number
   flatColor: boolean
   spriteTick: number
+  interactive: boolean
   preserveRotationCenter: boolean
   hovered: Cell | null
   buildingDragPreview: readonly BuildingView[] | undefined
@@ -174,7 +176,7 @@ export function useMap3DEntities(
   interactionRef: RefObject<InteractionState>,
   {
     grid, blockLayout, quadrant, propsList, buildings, buildingBrush, assetSources, units, portraits, selection, targetCell, selectedBuildingIds,
-    rows, cols, hasGrid, columnTop, flatColor, spriteTick, preserveRotationCenter, hovered, buildingDragPreview,
+    rows, cols, hasGrid, columnTop, flatColor, spriteTick, interactive, preserveRotationCenter, hovered, buildingDragPreview,
   }: EntityOptions,
 ) {
   const rotationFocus = useRef<{
@@ -217,12 +219,17 @@ export function useMap3DEntities(
     const worldYaw = (quadrant * Math.PI) / 2
     const rightLocal = WORLD_RIGHT.clone().applyAxisAngle(UP_AXIS, -worldYaw)
     const spriteYaw = Math.PI / 4 - worldYaw
+    const placements = new Map<string, ReturnType<typeof billboardPlacement>>()
     for (const prop of propsList) {
       if (prop.x < 0 || prop.x >= cols || prop.y < 0 || prop.y >= rows) continue
       const top = columnTop(prop.x, prop.y)
       const visual = prop.assetId ? bundle.sprites.get(prop.assetId) : undefined
       if (visual) {
-        const placement = billboardPlacement(toLayoutInput(visual, 0), PITCH_COS, contentWidthPxOf(visual))
+        let placement = placements.get(visual.assetId)
+        if (!placement) {
+          placement = billboardPlacement(toLayoutInput(visual, 0), PITCH_COS, contentWidthPxOf(visual))
+          placements.set(visual.assetId, placement)
+        }
         const sprite = new THREE.Mesh(visual.geometries[0], visual.material)
         sprite.userData = { cell: prop, visual }
         sprite.scale.set(placement.worldW, placement.worldH, 1)
@@ -239,7 +246,9 @@ export function useMap3DEntities(
       tree.position.set(prop.x + 0.5 - cols / 2, top + 0.02, prop.y + 0.5 - rows / 2)
       bundle.trees.add(tree)
     }
-  }, [propsList, grid, blockLayout, hasGrid, rows, cols, columnTop, quadrant, spriteTick, assetSources])
+    // 离屏导出沿用独立网格，保持原有裁切和像素取样。
+    if (interactive) return batchScenery(bundle.world, bundle.trees)
+  }, [propsList, grid, blockLayout, hasGrid, rows, cols, columnTop, quadrant, spriteTick, assetSources, interactive])
 
   const drawBuilding = useCallback((
     bundle: SceneBundle,
@@ -337,7 +346,8 @@ export function useMap3DEntities(
     bundle.buildingsGroup.clear()
     for (const building of buildings) drawBuilding(bundle, bundle.buildingsGroup, building)
     syncBuildingHighlights(bundle)
-  }, [buildings, grid, blockLayout, hasGrid, drawBuilding, spriteTick])
+    if (interactive) return batchScenery(bundle.world, bundle.buildingsGroup)
+  }, [buildings, grid, blockLayout, hasGrid, drawBuilding, spriteTick, interactive])
 
   useEffect(() => {
     const bundle = bundleRef.current

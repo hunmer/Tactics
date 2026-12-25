@@ -68,6 +68,7 @@ const SRPG_ICON_BUTTON: StringName = &"SrpgIconButton"
 const SRPG_NODE_UNLOCKED: StringName = &"SrpgNodeUnlocked"
 const SRPG_NODE_AVAILABLE: StringName = &"SrpgNodeAvailable"
 const SRPG_NODE_LOCKED: StringName = &"SrpgNodeLocked"
+const SRPG_DIALOGUE_TEXT: StringName = &"SrpgDialogueText"
 const SRPG_TEXT: StringName = &"SrpgText"
 const SRPG_MUTED: StringName = &"SrpgMuted"
 const SRPG_CAPTION: StringName = &"SrpgCaption"
@@ -147,6 +148,7 @@ const CORNER_CARD: int = 8
 ## （标题层级 28–36、正文 16–18、辅助 12–14；正文/控件文字用 FONT_BODY，辅助文字用 FONT_CAPTION）。
 const FONT_CAPTION: int = 12
 const FONT_BODY: int = 16
+const FONT_DIALOGUE: int = 24
 const FONT_TAB: int = 16
 const FONT_TITLE: int = 28
 const FONT_DISPLAY: int = 36
@@ -746,6 +748,7 @@ static func _define_srpg(theme: Theme) -> void:
 
 	var labels: Dictionary = {
 		SRPG_TEXT: [FONT_BODY, parchment],
+		SRPG_DIALOGUE_TEXT: [FONT_DIALOGUE, parchment],
 		SRPG_MUTED: [FONT_BODY, Color(parchment, 0.64)],
 		SRPG_CAPTION: [FONT_CAPTION, Color(parchment, 0.72)],
 		SRPG_TITLE: [FONT_TITLE, bone],

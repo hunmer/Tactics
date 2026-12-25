@@ -1,4 +1,4 @@
-import { isBlockCellEmpty, type BlockLayoutLike } from "../../../shared/battlefield.mjs"
+import type { BlockLayoutLike } from "../../../shared/battlefield.mjs"
 import { LEVEL_HEIGHT_3D as LEVEL, standLevelAt } from "./isoProjection.mjs"
 import { tryInspectEditor, type InspectOutcome } from "./shared"
 import type { MapRecord } from "./types"
@@ -7,12 +7,25 @@ export function indexTerrain(grid: string[][], layout: BlockLayoutLike | undefin
   const cols = grid[0]?.length ?? 0
   const tops = new Float64Array(grid.length * cols)
   const empty = new Uint8Array(tops.length)
+  const base = typeof layout?.default_z === "number" ? layout.default_z : 0
   for (let y = 0; y < grid.length; y++) {
     for (let x = 0; x < cols; x++) {
       const index = y * cols + x
-      tops[index] = (standLevelAt(grid, layout, x, y) - (grid[y][x] === "water" ? 0.5 : 0)) * LEVEL
-      empty[index] = Number(isBlockCellEmpty(layout, x, y))
+      const z = layout ? base : standLevelAt(grid, layout, x, y)
+      tops[index] = (z - (grid[y][x] === "water" ? 0.5 : 0)) * LEVEL
     }
+  }
+  // 直接写行优先索引，避免每次拖动高度时为全图构造字符串坐标表。
+  // 与 blockLayoutLevelAt 一致，重复坐标以第一项为准。
+  const cells = layout?.cells
+  if (Array.isArray(cells)) for (let i = cells.length - 1; i >= 0; i--) {
+    const cell = cells[i]
+    if (!Number.isInteger(cell?.x) || !Number.isInteger(cell?.y)) continue
+    const { x, y } = cell
+    if (x < 0 || x >= cols || y < 0 || y >= grid.length) continue
+    const index = y * cols + x
+    tops[index] = ((cell.z ?? base) - (grid[y][x] === "water" ? 0.5 : 0)) * LEVEL
+    empty[index] = Number(cell.empty === true)
   }
   return { tops, empty }
 }

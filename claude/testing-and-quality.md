@@ -13,7 +13,7 @@
 | gdtest 后端 | `python tools/run_contracts.py --backend gdtest` | Rust CLI 持久 worker 试点（tests/gdtest/） |
 | Node 单测 | `node --test`（game-archive/server、shared、cli 的 *.test.mjs；根 tools/*.test.mjs） | 服务端/共享 schema/工具链 |
 | Python 单测 | `python -m unittest`/`node --test`（tools/slice_*.test.*） | 切片/清单工具 |
-| 战棋自测场景 | `scenes/SkillTest.tscn` | 64/64（技能池扩容后口径）；自动验收限制见 `rules/skill-item-system.md` |
+| 战棋自测场景 | `scenes/test/SkillTest.tscn` | 64/64（技能池扩容后口径）；自动验收限制见 `rules/skill-item-system.md` |
 
 ## 基线台账（历史不改写）
 

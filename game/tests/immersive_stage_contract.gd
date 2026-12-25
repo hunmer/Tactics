@@ -327,6 +327,12 @@ func _test_approach() -> void:
 		unit.characterId = &"hero"
 		unit.stats = {&"hp": unit.hp}
 	units.e1.buffs = [{stat = "poison", turns = 2, value = -1}]
+	stage.strike_scheduled.connect(func(event):
+		var hud: Control = stage._hud
+		var banner: Control = hud.get_node("SkillBanner")
+		_expect(banner.visible and (banner.position.x >= hud.size.x if event.attacker_id == &"e1" else banner.position.x < 0)
+			and hud.get_node("%SkillName").text == ["普通攻击", "反击", "追击"][strikes.size()],
+			"语音及跑位前应从发动者一侧开始滑入本次行动卡"))
 	stage._anim.phase_started.connect(func(phase, event):
 		if phase != &"strike":
 			return
@@ -341,9 +347,13 @@ func _test_approach() -> void:
 			and hud.get_node("Right/Name").text == "e1", "反击不换边，追击替换我方角色")
 		_expect(hud.get_node("Right/Status").text.contains("中毒"), "显示目标状态")
 		var banner: Control = hud.get_node("SkillBanner")
-		_expect(banner.visible and banner.get_rect().get_center().is_equal_approx(hud.size * 0.5)
+		var from_right: bool = event.attacker_id == &"e1"
+		var face: TextureRect = hud.get_node("%SkillPortrait")
+		_expect(banner.visible and hud.get_global_rect().encloses(banner.get_global_rect())
+			and face.texture == (right.texture if from_right else left.texture)
+			and face.flip_h == (right.flip_h if from_right else left.flip_h)
 			and hud.get_node("%SkillName").text == ["普通攻击", "反击", "追击"][strikes.size()],
-			"出招时应在画面中央显示本次行动名")
+			"出招卡应从发动者一侧滑入并显示头像及行动名")
 		strikes.append(event.anim)
 		_expect(actor.get_pose() == &"attack", "出手时应进入攻击姿态")
 		if event.anim == &"slash":
@@ -766,7 +776,7 @@ const FRAME_HEAD := 1.45
 
 ## 固定林地背景与演出站位。
 func _run_forest_preview() -> void:
-	var preview: SubViewportContainer = load("res://scenes/ImmersiveStagePreview.tscn").instantiate()
+	var preview: SubViewportContainer = load("res://scenes/test/ImmersiveStagePreview.tscn").instantiate()
 	root.add_child(preview)
 	await process_frame
 	var stage = preview.stage

@@ -87,6 +87,8 @@ static func capture(state: Dictionary) -> Dictionary:
 		"roster": state.roster.duplicate(true),
 		"inventory": state.inventory.duplicate(true),
 		"completed_levels": state.completed_levels.duplicate(true),
+		"story_cursor": state.get("story_cursor", {}).duplicate(),
+		"pending_healer_index": state.get("pending_healer_index", -1),
 		"sidequests": state.get("sidequests", {}).duplicate(true),
 		"supports": state.get("supports", {}).duplicate(true),
 		"tracked_quest": Sidequests.tracked_id(state),
@@ -140,7 +142,15 @@ static func restore(record: Variant) -> Dictionary:
 	var completed: Variant = data.get("completed_levels", [])
 	if completed is not Array:
 		return {"ok": false, "newer": false, "error": "completed_levels 不是数组"}
+	var cursor: Variant = data.get("story_cursor", {})
+	if not cursor is Dictionary or (not cursor.is_empty() and (not cursor.get("flow") is String \
+			or not cursor.get("step", "") is String or not cursor.get("next", "") is String \
+			or cursor.get("stage") not in ["play", "battle", "after", "end"])):
+		return {"ok": false, "newer": false, "error": "剧情进度无效"}
 	var completed_out: Array = []
+	var pending_healer: Variant = data.get("pending_healer_index", -1)
+	if pending_healer is not int or pending_healer < -1:
+		return {"ok": false, "newer": false, "error": "待入队角色序号无效"}
 	for level_id: Variant in completed:
 		var id_str := str(level_id).strip_edges()
 		if id_str != "" and not completed_out.has(id_str):
@@ -176,6 +186,8 @@ static func restore(record: Variant) -> Dictionary:
 			"roster": roster,
 			"inventory": inventory,
 			"completed_levels": completed_out,
+			"story_cursor": cursor.duplicate(),
+			"pending_healer_index": pending_healer,
 			"sidequests": data.get("sidequests", {}).duplicate(true),
 			"supports": data.get("supports", {}).duplicate(true),
 			"tracked_quest": Sidequests.tracked_id(data),

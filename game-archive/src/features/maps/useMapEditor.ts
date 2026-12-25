@@ -42,22 +42,26 @@ function withName(document: BattlefieldDocument, name: string): BattlefieldDocum
   return { ...(document as unknown as Record<string, unknown>), name } as unknown as BattlefieldDocument
 }
 
-function slugify(name: string): string {
+function newMapId(name: string, maps: MapMeta[] | null): string {
   const slug = name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_+|_+$/g, "")
     .slice(0, 40)
-  return slug || "custom_map"
+  const base = slug || "custom_map"
+  const used = new Set(maps?.map(m => m.documentId))
+  let id = base
+  for (let n = 2; used.has(id); n++) id = base + "_" + n
+  return id
 }
 
-function starterDocument({ name, width, height }: NewMapInput): BattlefieldDocument {
+function starterDocument({ name, width, height }: NewMapInput, maps: MapMeta[] | null): BattlefieldDocument {
   const enemyClass = listProfessions().some((profession) => profession.id === "soldier")
     ? "soldier"
     : defaultProfessionId()
   const midY = Math.floor(height / 2)
   return {
-    id: slugify(name),
+    id: newMapId(name, maps),
     name,
     rows: Array.from({ length: height }, () => ".".repeat(width)),
     block_layout: { version: 1, default_z: 0, cells: [] },
@@ -254,7 +258,7 @@ export function useMapEditor(projectId: string, initialMapId: string | null, onM
   async function saveAs(name: string): Promise<boolean> {
     if (!document) return false
     try {
-      const created = await createMap(projectId, withName(document, name))
+      const created = await createMap(projectId, { ...withName(document, name), id: newMapId(name, maps) })
       adopt(created)
       await refreshMaps()
       feedback.notify("success", `已另存为新地图「${name}」。`)
@@ -307,7 +311,7 @@ export function useMapEditor(projectId: string, initialMapId: string | null, onM
 
   async function createNewMap(input: NewMapInput): Promise<boolean> {
     try {
-      const created = await createMap(projectId, starterDocument(input))
+      const created = await createMap(projectId, starterDocument(input, maps))
       adopt(created)
       await refreshMaps()
       feedback.notify("success", `已创建地图「${input.name}」。`)

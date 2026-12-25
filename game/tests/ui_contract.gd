@@ -50,9 +50,9 @@ func _check_source(path: String, must_have: Array, must_not_have: Array) -> void
 # 固定布局单独打开时必须可实例化，关键节点在入树及注入数据前就存在。
 func _check_layouts() -> void:
 	var required := {
-		"title": "%StartButton", "prep": "%PrepLaunchButton", "dialogue": "%DialogueAdvance",
+		"title": "%StartButton", "prep": "%PrepLaunchButton", "prep_deployment": "Sidebar/Column/Confirm", "dialogue": "%DialogueAdvance",
 		"prep_equipment": "%PrepPickerClose", "prep_promotion": "%PromotionBranches",
-		"immersive_hud": "%SkillName",
+		"immersive_hud": "%SkillName", "studio": "%InstallProgress",
 		"battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
 		"unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel",
 		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
@@ -68,6 +68,8 @@ func _check_layouts() -> void:
 		var layout := packed.instantiate()
 		_expect(layout is Control, file + " 根节点为 Control")
 		var key := file.get_basename()
+		if key == "immersive_hud":
+			_expect(layout.has_node("%SkillPortrait"), "出招卡应预置发动者头像")
 		if required.has(key):
 			_expect(layout.has_node(required[key]), file + " 缺少固定控件 " + required[key])
 			required.erase(key)
@@ -75,7 +77,28 @@ func _check_layouts() -> void:
 	_expect(required.is_empty(), "缺少固定布局 %s" % [required.keys()])
 
 
+func _check_skill_card() -> void:
+	var hud = preload("res://ui/layouts/immersive_hud.tscn").instantiate()
+	root.add_child(hud)
+	var banner: Control = hud.get_node("SkillBanner")
+	var portrait: Control = hud.get_node("%SkillPortrait")
+	for enemy in [false, true]:
+		hud._from_right = enemy
+		hud.announce({"impacts": [{}], "skill_name": "暴风雪"})
+		hud._title_tween.custom_step(0.10)
+		var rect := banner.get_global_rect()
+		_expect(rect.position.x >= 0 and rect.end.x <= hud.size.x and not rect.has_point(hud.size * 0.5),
+			"出招卡停在屏幕内且避开交战中心")
+		_expect((rect.get_center().x > hud.size.x / 2) == enemy and (portrait.position.x > banner.size.x / 2) == enemy,
+			"出招卡与头像均靠近发动者一侧")
+		hud.finish_announcement()
+		hud._title_tween.custom_step(0.7)
+		_expect(not banner.visible, "出招卡应自动退场")
+	hud.free()
+
+
 func _run() -> void:
+	_check_skill_card()
 	_check_layouts()
 	# ---- 1. UITheme ----
 	_expect(UIThemeScript.BG is Color and UIThemeScript.BG.a < 1.0,
@@ -272,7 +295,7 @@ func _check_circle_centers(samples: Node) -> void:
 
 
 func _check_game_ui_gallery() -> void:
-	var gallery := preload("res://scenes/gameuicomponentgallery.tscn").instantiate()
+	var gallery := preload("res://scenes/test/gameuicomponentgallery.tscn").instantiate()
 	var tabs := gallery.get_node("%Tabs") as TabContainer
 	var toggle := gallery.get_node("%DisableSamples") as Button
 	_expect(tabs.get_tab_count() == 8, "游戏 UI 画廊预置八个分类")

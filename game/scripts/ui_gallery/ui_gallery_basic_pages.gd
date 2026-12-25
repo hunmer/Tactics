@@ -296,7 +296,7 @@ func _build_media_page() -> void:
 	var video_card := UiGalleryWidgets.make_card("视频", "")
 	_demo_video = PixelVideoPlayerScript.new() as Control
 	_demo_video.name = "DemoVideoPlayer"
-	_demo_video.set("stream", load("res://assets/video/ui/ui_demo.ogv"))
+	_demo_video.set("stream", preload("res://scripts/studio/seed_content_resolver.gd").load_video("ui/video/ui_demo.ogv"))
 	_demo_video.set("video_size", Vector2i(320, 180))
 	UiGalleryWidgets.card_slot(video_card).add_child(_demo_video)
 	page.add_child(video_card)

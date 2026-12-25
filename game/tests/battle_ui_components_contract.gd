@@ -53,6 +53,7 @@ func _run() -> void:
 	var swordsman := ProfessionData.get_profession(&"swordsman")
 	var player := UnitScript.create_random_unit(&"ui_player", "组件测试我方", &"player", 3, Vector2i(1, 1), swordsman)
 	var enemy := UnitScript.create_random_unit(&"ui_enemy", "组件测试敌方", &"enemy", 3, Vector2i(2, 1), swordsman)
+	enemy.assetId = &"unit_imperial_soldier"
 	player.characterId = &"hero"
 	var hero_bust := String(FreeCharacterSheet.character_entry(&"hero")["bust"])
 	player.skills = [&"fireball", &"smite"]
@@ -240,6 +241,11 @@ func _run() -> void:
 	var loss := forecast_bar.find_child("ForecastHpRight", true, false) as SrpgForecastGauge
 	_expect(forecast_bar.find_child("ForecastSkillName", true, false).text == "技能  %s" % SkillData.get_skill(&"fireball").name, "预测显示所选技能")
 	_expect(forecast_bar.find_child("ForecastWeapon", true, false).text == "武器  %s" % forecast_bar.model.attacker.weapon, "预测显示攻击方武器")
+	var title := forecast_bar.find_child("ForecastWeapon", true, false) as Label
+	for side in ["attacker", "defender"]:
+		var weapon_icon := forecast_bar.find_child("Weapon_" + side, true, false) as Button
+		_expect(weapon_icon.text.is_empty() and weapon_icon.icon != null and weapon_icon.icon == forecast_bar.model[side].weapon_icon, "预测显示实际武器图标 " + side)
+		_expect(weapon_icon.get_global_rect().end.x <= title.global_position.x if side == "attacker" else weapon_icon.global_position.x >= title.get_global_rect().end.x, "武器图标分列标题两侧 " + side)
 	_expect(loss.is_processing(), "预计损血段应持续闪烁")
 	var phase := loss._phase
 	await _settle()
@@ -263,6 +269,10 @@ func _run() -> void:
 	_expect(avatar != null and avatar.get_node("Window/Portrait").texture != null
 		and avatar.get_node("Window/Portrait").texture.resource_path == hero_bust,
 		"行动序应优先显示绑定角色图，不能使用职业或阵营占位图")
+	var npc_card := ui.srpg_hud.find_child("TurnUnit_ui_enemy", true, false) as SrpgRingAvatar
+	_expect(npc_card != null and npc_card.get_node("Window/Portrait").texture != null
+		and npc_card.get_node("Window/Portrait").texture.resource_path == "res://assets/characters/unit_imperial_soldier/avatar.webp",
+		"行动序中没有半身像的普通士兵应显示专属头像")
 	for viewport in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1640, 800)]:
 		root.content_scale_size = viewport
 		root.size = viewport

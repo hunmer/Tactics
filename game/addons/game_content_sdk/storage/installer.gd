@@ -78,12 +78,23 @@ func install(server_id: String, manifest_d: Dictionary, fetch: Callable) -> Dict
 		var sv: Dictionary = cache.store(sha, bytes)
 		if not bool(sv.get("ok", false)):
 			return {"ok": false, "stage": "blob", "error": String(sv.get("error", ""))}
+	# 离线安装没有分帧回调，整个调用同步返回，保留原有 install 接口。
+	return install_cached.call(server_id, manifest_d, m)
+
+
+## 宿主可按已登记的安装模式选择启动所需文件，完整清单仍随版本保留。
+func installation_files(m: Dictionary) -> Array:
+	return m.files
+
+
+## 只供已完成清单校验和逐文件哈希检查的安装流程调用。远程安装可在各阶段分帧并取消。
+func install_cached(server_id: String, manifest_d: Dictionary, m: Dictionary, checkpoint := Callable()) -> Dictionary:
 	# 2) 入口验证：mediaType 必须 JSON → 缓存取字节 → JSON.parse → 宿主 entry_validator。
-	var ev := _validate_entry_from_cache(m)
+	var ev := await _validate_entry_from_cache(m, checkpoint)
 	if not bool(ev.get("ok", false)):
 		return {"ok": false, "stage": "entry", "error": String(ev.get("error", ""))}
 	# 3) 物化版本目录（tmp → 全量复核 → 转正；失败只清 tmp）
-	var mat := _materialize(server_id, manifest_d, m)
+	var mat := await _materialize(server_id, manifest_d, m, checkpoint)
 	if not bool(mat.get("ok", false)):
 		return {"ok": false, "stage": "materialize", "error": String(mat.get("error", ""))}
 	# 4) 原子登记 + 激活
@@ -107,7 +118,7 @@ func _assemble_result(entry_data: Dictionary, manifest: Dictionary, server_id: S
 
 
 ## 入口验证（install 路径，字节来自缓存）：JSON 校验后交给宿主 entry_validator。
-func _validate_entry_from_cache(m: Dictionary) -> Dictionary:
+func _validate_entry_from_cache(m: Dictionary, checkpoint: Callable) -> Dictionary:
 	if not entry_validator.is_valid():
 		return {"ok": false, "error": "未配置 entry_validator（宿主必须提供入口解析）"}
 	var entry: Dictionary = m["entry"]
@@ -125,7 +136,11 @@ func _validate_entry_from_cache(m: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "entry JSON 解析失败: %s" % json.get_error_message()}
 	if not (json.data is Dictionary):
 		return {"ok": false, "error": "entry 顶层必须是 JSON 对象"}
-	return entry_validator.call(m, json.data, func(file: Dictionary) -> PackedByteArray:
+	# 支持分帧的宿主可以声明可选的第四个参数，原三参数校验器保持同步。
+	var validate := entry_validator
+	if checkpoint.is_valid() and validate.get_argument_count() >= 4:
+		validate = validate.bind(checkpoint)
+	return await validate.call(m, json.data, func(file: Dictionary) -> PackedByteArray:
 		return cache.get_bytes(file["sha256"]).get("bytes", PackedByteArray()))
 
 
@@ -142,14 +157,16 @@ func _file_entry(m: Dictionary, path: String) -> Dictionary:
 
 ## 版本目录物化。已有目录校验一致 → 直接复用（幂等）；不一致/损坏 →
 ## 写 tmp 全量复核后，旧目录轮换 .old 再转正删除。失败只清 tmp。
-func _materialize(server_id: String, manifest_d: Dictionary, m: Dictionary) -> Dictionary:
+func _materialize(server_id: String, manifest_d: Dictionary, m: Dictionary, checkpoint: Callable) -> Dictionary:
 	var versions_root := _project_root(server_id, String(m["project_id"])).path_join("versions")
 	var version_dir := versions_root.path_join(safe_dir_name(String(m["version"])))
 	var e := DirAccess.make_dir_recursive_absolute(versions_root)
 	if e != OK:
 		return {"ok": false, "error": "无法创建版本根目录 %s: %s" % [versions_root, error_string(e)]}
 	if DirAccess.dir_exists_absolute(version_dir):
-		var iv := _verify_version_dir(version_dir, m)
+		var iv := await _verify_version_dir(version_dir, m, checkpoint)
+		if iv.get("cancelled", false):
+			return iv
 		if bool(iv.get("ok", false)):
 			return {"ok": true, "version_dir": version_dir, "reused": true}
 	var tmp_dir := versions_root.path_join(".tmp-%s-%d" % [safe_dir_name(String(m["version"])), Time.get_ticks_msec()])
@@ -157,7 +174,12 @@ func _materialize(server_id: String, manifest_d: Dictionary, m: Dictionary) -> D
 	if w_err != "":
 		SdkCache.remove_tree(tmp_dir)
 		return {"ok": false, "error": w_err}
-	for f in m["files"]:
+	var files := installation_files(m)
+	for i in files.size():
+		if checkpoint.is_valid() and not await checkpoint.call("写入文件", i, files.size()):
+			SdkCache.remove_tree(tmp_dir)
+			return {"ok": false, "error": "已取消。"}
+		var f: Dictionary = files[i]
 		var gb: Dictionary = cache.get_bytes(String(f["sha256"]))
 		if not bool(gb.get("ok", false)):
 			SdkCache.remove_tree(tmp_dir)
@@ -166,9 +188,11 @@ func _materialize(server_id: String, manifest_d: Dictionary, m: Dictionary) -> D
 		if w_err != "":
 			SdkCache.remove_tree(tmp_dir)
 			return {"ok": false, "error": w_err}
-	var vv := _verify_version_dir(tmp_dir, m)
+	var vv := await _verify_version_dir(tmp_dir, m, checkpoint)
 	if not bool(vv.get("ok", false)):
 		SdkCache.remove_tree(tmp_dir)
+		if vv.get("cancelled", false):
+			return vv
 		return {"ok": false, "error": "物化复核失败: %s" % String(vv.get("error", ""))}
 	# 转正（旧目录最后才轮换删除：转正失败时旧安装保持原样）
 	if DirAccess.dir_exists_absolute(version_dir):
@@ -192,12 +216,16 @@ func _materialize(server_id: String, manifest_d: Dictionary, m: Dictionary) -> D
 	return {"ok": true, "version_dir": version_dir}
 
 
-## 复核版本目录：manifest.json 存在 + 每个发布文件存在且 size/sha256 与清单一致。
-func _verify_version_dir(dir: String, m: Dictionary) -> Dictionary:
+## 复核版本目录：manifest.json 存在 + 本次安装所需文件的 size/sha256 与清单一致。
+func _verify_version_dir(dir: String, m: Dictionary, checkpoint := Callable()) -> Dictionary:
 	var mf := dir.path_join(MANIFEST_FILE)
 	if not FileAccess.file_exists(mf):
 		return {"ok": false, "error": "缺少 %s" % MANIFEST_FILE}
-	for f in m["files"]:
+	var files := installation_files(m)
+	for i in files.size():
+		if checkpoint.is_valid() and not await checkpoint.call("复核文件", i, files.size()):
+			return {"ok": false, "cancelled": true, "error": "已取消。"}
+		var f: Dictionary = files[i]
 		var path := dir.path_join(String(f["path"]))
 		if not FileAccess.file_exists(path):
 			return {"ok": false, "error": "缺少文件 %s" % String(f["path"])}
@@ -228,6 +256,8 @@ func _register(server_id: String, m: Dictionary) -> Dictionary:
 		"entry": m["entry"],
 		"installed_at": Time.get_unix_time_from_system(),
 	}
+	if m.get("on_demand", false):
+		versions[m.version]["on_demand"] = true
 	d["active_version"] = String(m["version"])
 	d["updated_at"] = Time.get_unix_time_from_system()
 	return _write_registry(server_id, String(m["project_id"]), d)
@@ -360,7 +390,7 @@ func set_active_version(server_id: String, project_id: String, version: String) 
 
 
 ## 从登记表加载已安装版本，并重新验证清单和文件。返回结构同 install()（reused=true）。
-func load_entry_chapter(server_id: String, project_id: String, version := "") -> Dictionary:
+func load_entry_chapter(server_id: String, project_id: String, version := "", on_demand := false) -> Dictionary:
 	if not entry_validator.is_valid():
 		return {"ok": false, "error": "未配置 entry_validator（宿主必须提供入口解析）"}
 	var reg := _read_registry(server_id, project_id)
@@ -373,7 +403,7 @@ func load_entry_chapter(server_id: String, project_id: String, version := "") ->
 		return {"ok": false, "error": "没有已安装的战役版本"}
 	if not versions.has(v):
 		return {"ok": false, "error": "战役版本未登记: %s" % v}
-	var checked := verify_installed_version(server_id, project_id, v)
+	var checked := verify_installed_version(server_id, project_id, v, on_demand)
 	if not checked.ok:
 		return checked
 	var m: Dictionary = checked.manifest
@@ -392,7 +422,22 @@ func load_entry_chapter(server_id: String, project_id: String, version := "") ->
 
 
 ## 仅检查安装包身份与字节完整性，供清理旧版本时复用。
-func verify_installed_version(server_id: String, project_id: String, v: String) -> Dictionary:
+func verify_installed_version(server_id: String, project_id: String, v: String, on_demand := false) -> Dictionary:
+	var installed := read_installed_manifest(server_id, project_id, v)
+	if not installed.ok:
+		return installed
+	var registry: Dictionary = _read_registry(server_id, project_id).get("registry", {})
+	if on_demand or registry.get("versions", {}).get(v, {}).get("on_demand", false):
+		installed.manifest["on_demand"] = true
+	# 同步读取和清理旧版时不传分帧回调，仍须完整复核。
+	var verified: Dictionary = _verify_version_dir.call(installed.version_dir, installed.manifest)
+	if not verified.ok:
+		return verified
+	return installed
+
+
+## 更新时只取复用候选路径。未核对文件内容，不可据此启动或清理已安装版本。
+func read_installed_manifest(server_id: String, project_id: String, v: String) -> Dictionary:
 	var version_dir := _project_root(server_id, project_id).path_join("versions").path_join(safe_dir_name(v))
 	var mf := version_dir.path_join(MANIFEST_FILE)
 	if not FileAccess.file_exists(mf):
@@ -406,10 +451,7 @@ func verify_installed_version(server_id: String, project_id: String, v: String) 
 	var m: Dictionary = mv["manifest"]
 	if m["project_id"] != project_id or m["version"] != v:
 		return {"ok": false, "error": "已安装清单与项目或版本不一致"}
-	var verified := _verify_version_dir(version_dir, m)
-	if not verified["ok"]:
-		return verified
-	return {"ok": true, "manifest": m, "version_dir": version_dir}
+	return {"ok": true, "server_id": server_id, "project_id": project_id, "manifest": m, "version_dir": version_dir}
 
 
 # ============================================================

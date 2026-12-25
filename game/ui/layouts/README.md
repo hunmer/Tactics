@@ -5,7 +5,7 @@
 | 界面 | 场景文件名（省略 .tscn） |
 | --- | --- |
 | 战役标题、难度、存档、设置 | title、new_adventure、saves、settings |
-| 世界地图、整备、技能星盘、商店 | worldmap、prep、skilltree、shop |
+| 世界地图、整备、技能星盘、商店 | worldmap、prep、prep_deployment、skilltree、shop |
 | 装备替换、进化树 | prep_equipment、prep_promotion |
 | 城镇快捷栏、任务日志、任务追踪、交互提示、环境、电影黑边、换装 | town_shortcuts、town_journal、town_tracker、town_hint、town_environment、town_letterbox、wardrobe |
 | 剧情、背景、结算、胜负横幅 | dialogue、story_background、results、result_banner |
@@ -16,6 +16,7 @@
 | 教学、胜负条件、升级、结果横幅、提示 | tutorial、battle_objectives、level_up、battle_banner、battle_toast |
 | 节点光环头像 | node_portrait |
 | 战斗行动序半身卡片 | turn_card |
+| 战役底栏快捷键按钮 | footer_button |
 | 游戏按钮牛皮纸底纹 | button_paper |
 | 技能槽、物品格 | action_slot |
 | 生命、魔力、经验条 | resource_meter |
@@ -25,7 +26,7 @@
 | 兼容战役页 | campaign_save_select、campaign_hub、campaign_levels、campaign_shop、campaign_equipment |
 | 通用弹窗、边框、帧率、组件展示 | modal、pixel_modal、frame、fps、uikit |
 
-游戏 UI 组件画廊入口为 `res://scenes/gameuicomponentgallery.tscn`，按 F6 查看游戏主题下的透明 PNG 控件。
+游戏 UI 组件画廊入口为 `res://scenes/test/gameuicomponentgallery.tscn`，按 F6 查看游戏主题下的透明 PNG 控件。
 
 战场列表和剧情视频控件分别在 `res://scenes/Game.tscn`、`res://scenes/StoryFlowPreview.tscn`。战斗 HUD、设置和结算外层在同目录的 `BattleHud.tscn`、`BattleSettings.tscn`、`BattleResult.tscn`。
 

@@ -39,8 +39,8 @@ func _run() -> void:
 	await battle.battle_ready
 	await process_frame
 	var flying: UnitSprite3D = battle._unit_sprites[pegasus.id]
-	_expect(pegasus.moveType == &"flying" and flying.is_riding() and flying._mount == "horse",
-		"天马骑士入场骑马并保留飞行移动")
+	_expect(pegasus.moveType == &"flying" and flying.is_riding() and flying._mount == "pegasus" and flying._ride_gait == 2,
+		"天马骑士入场悬停并保留飞行移动")
 	var cavalry: UnitSprite3D = battle._unit_sprites[enemy.id]
 	_expect(cavalry.is_riding() and cavalry.portrait.texture == Riding.frame(
 		FreeCharacterSheet.look_for_unit(enemy), 0, cavalry._ride_direction, 0, "horse"),
@@ -112,7 +112,7 @@ func _run() -> void:
 	var anim: ActionAnim = battle.action_anim
 	var origin := sprite.global_position
 	var event := {attacker_id = rider.id, primary_target_id = enemy.id, impacts = [], anim = &"slash"}
-	for mount in ["horse09", "wyvern03"]:
+	for mount in ["horse09", "wyvern03", "pegasus"]:
 		rider.mountId = mount
 		sprite.refresh_outfit()
 		var seen := false
@@ -123,7 +123,7 @@ func _run() -> void:
 			stable = stable and sprite.global_position.is_equal_approx(origin) and sprite.scale == Vector3.ONE
 			if sprite.get_pose() == CharacterSheet.POSE_ATTACK and sprite._attack_frame > 0:
 				weapon_seen = weapon_seen or (sprite._held != null and sprite._held.visible)
-				var strike := "horse_lance" if mount == "horse09" else "wyvern_lance"
+				var strike := "" if mount == "pegasus" else ("horse_lance" if mount == "horse09" else "wyvern_lance")
 				seen = sprite.portrait.texture == Riding.special_frame("hero", mount, Riding.Special.ATTACK, sprite._attack_frame, strike)
 			await process_frame
 		_expect(weapon_seen and sprite._held != null and sprite._held.visible and sprite._held.texture.get_image().get_used_rect().has_area(), "地图骑乘攻击收招后继续持武器")

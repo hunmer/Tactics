@@ -1,9 +1,15 @@
 ## 装饰动物只共享自己的占格表，不注册到战斗单位，也不消耗战斗随机数。
 extends Sprite3D
 
+const Resolver = preload("res://scripts/studio/seed_content_resolver.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 const FISH := ["goldfish", "blue_goldfish", "calico_goldfish", "crucian_carp", "salmon"]
-const LAND := ["dog", "husky", "fox", "wolf", "pig", "bird", "frog"]
+const LAND_STRIPS := ["bird", "calico_cat", "rabbit", "squirrel", "fawn",
+		"hedgehog", "raccoon", "boar", "duck", "egret"]
+const ALERT_DISTANCE_SQUARED := 4
+const FLEE_STEP := 0.28
+const LAND := ["dog", "husky", "fox", "wolf", "pig", "frog"] + LAND_STRIPS
+const FADE_SECONDS := 1.2
 
 var species: String
 var cell: Vector2i
@@ -17,6 +23,9 @@ var _move: Texture2D
 var _wait: float
 var _elapsed := 0.0
 var _duration: float
+var _age := 0.0
+var _lifetime := 0.0
+var _scan_delay := 0.0
 
 
 func setup(id: String, start: Vector2i, renderer: BattlefieldRenderer, reserved: Dictionary) -> bool:
@@ -30,15 +39,16 @@ func setup(id: String, start: Vector2i, renderer: BattlefieldRenderer, reserved:
 		return false
 	var base := "res://tiles/animals/%s/" % id
 	var action := "swim" if _fish else ("jump" if id == "frog" else "walk")
-	_move = load(base + action + ".png")
-	_idle = _move if _fish or id == "bird" else load(base + "idle.png")
+	_move = Resolver.load_texture(base + action + ".png")
+	var strip := _fish or id in LAND_STRIPS
+	_idle = _move if strip else Resolver.load_texture(base + "idle.png")
 	if not _move or not _idle:
 		return false
 	_reserved[cell] = true
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	hframes = 8 if _fish or id == "bird" else 3
+	hframes = 8 if strip else 3
 	vframes = 1 if hframes == 8 else 3
 	pixel_size = 0.012 if id == "frog" or _fish or id == "bird" else 0.019
 	offset.y = 4 if _fish else (10 if id == "frog" else 12)
@@ -50,6 +60,8 @@ func setup(id: String, start: Vector2i, renderer: BattlefieldRenderer, reserved:
 
 func _available(at: Vector2i) -> bool:
 	var grid := _renderer.grid
+	if _renderer.stream != null and not _renderer._columns.has(at):
+		return false
 	if _reserved.has(at) or not grid.in_bounds(at.x, at.y) or not grid.unit_at(at.x, at.y).is_empty():
 		return false
 	if not is_finite(_renderer._model_surface(at, _fish)):
@@ -63,38 +75,92 @@ func _point(at: Vector2i) -> Vector3:
 	return IsoProjection.grid_to_world(at, _renderer._surface_level(at) + 0.06)
 
 
-func _choose_step() -> void:
+func _nearest_unit_squared(at: Vector2i) -> int:
+	var nearest := 2147483647
+	for unit: Dictionary in _renderer.grid.units.values():
+		nearest = mini(nearest, at.distance_squared_to(unit.position))
+	return nearest
+
+
+func _choose_step(distance: int) -> void:
 	var choices: Array[Vector2i] = []
+	var fleeing := distance <= ALERT_DISTANCE_SQUARED
+	var best := distance
 	for dir: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 		var next := cell + dir
 		if _available(next) and absf(_renderer._surface_level(next) - _renderer._surface_level(cell)) <= 1.0:
+			var safety := _nearest_unit_squared(next)
+			if fleeing:
+				if safety <= distance or safety < best:
+					continue
+				if safety > best:
+					choices.clear()
+					best = safety
+			elif safety <= ALERT_DISTANCE_SQUARED:
+				continue
 			choices.append(next)
 	if choices.is_empty():
 		_wait = 1.0
 		return
 	target = choices[_rng.randi_range(0, choices.size() - 1)]
 	_reserved[target] = true
-	_duration = 0.55 if species == "frog" else _rng.randf_range(0.75, 1.25)
+	match species:
+		"frog", "rabbit": _duration = 0.55
+		"squirrel": _duration = 0.45
+		_: _duration = _rng.randf_range(0.75, 1.25)
+	if fleeing:
+		_duration = FLEE_STEP
 	_elapsed = 0.0
 	texture = _move
 
 
+func make_temporary(seconds: float) -> void:
+	_lifetime = seconds
+	alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	modulate.a = 0.0
+
+
 func _process(delta: float) -> void:
+	if _lifetime > 0.0:
+		_age += delta
+		modulate.a = smoothstep(0.0, FADE_SECONDS, minf(_age, _lifetime - _age))
+		if _age >= _lifetime:
+			_reserved.erase(cell)
+			_reserved.erase(target)
+			queue_free()
+			return
 	_elapsed += delta
+	_scan_delay -= delta
 	if target == cell:
-		frame = 0 if species == "bird" else int(_elapsed * 5.0) % 8
+		frame = 0 if species in LAND_STRIPS else int(_elapsed * 5.0) % 8
 		_wait -= delta
-		if _wait <= 0.0:
-			_choose_step()
+		if _wait <= 0.0 or _scan_delay <= 0.0:
+			_scan_delay = 0.15
+			var distance := _nearest_unit_squared(cell)
+			if _wait <= 0.0 or distance <= ALERT_DISTANCE_SQUARED:
+				_choose_step(distance)
 		return
 	var t := minf(_elapsed / _duration, 1.0)
+	if _scan_delay <= 0.0:
+		_scan_delay = 0.15
+		var here := _nearest_unit_squared(cell)
+		var ahead := _nearest_unit_squared(target)
+		if mini(here, ahead) <= ALERT_DISTANCE_SQUARED:
+			# 途中遇人时调头，交换两端并保留当前世界位置。
+			if ahead < here:
+				var previous := cell
+				cell = target
+				target = previous
+				t = 1.0 - t
+			_duration = FLEE_STEP
+			_elapsed = t * _duration
 	var from := _point(cell)
 	var to := _point(target)
 	var camera := get_viewport().get_camera_3d()
 	if camera:
 		flip_h = (to - from).dot(camera.global_basis.x) > 0
 	position = from.lerp(to, t)
-	if species == "frog":
+	if species in ["frog", "rabbit"]:
 		position.y += sin(t * PI) * 0.16
 	frame = mini(int(t * 8), 7)
 	if t >= 1.0:
@@ -103,4 +169,5 @@ func _process(delta: float) -> void:
 		texture = _idle
 		frame = 0
 		_elapsed = 0.0
+		_scan_delay = 0.0
 		_wait = _rng.randf_range(0.3, 1.0) if _fish else _rng.randf_range(1.0, 3.5)

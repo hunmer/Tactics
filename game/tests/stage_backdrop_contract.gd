@@ -148,7 +148,7 @@ func _test_studio_whitelist_parity() -> void:
 
 
 func _test_stage_preview() -> void:
-	var preview = load("res://scenes/ImmersiveStagePreview.tscn").instantiate()
+	var preview = load("res://scenes/test/ImmersiveStagePreview.tscn").instantiate()
 	preview.stretch = false
 	preview.get_node("ImmersiveStage").size = Vector2i(1640, 800)
 	root.add_child(preview)
