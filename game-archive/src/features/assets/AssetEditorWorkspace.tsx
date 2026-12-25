@@ -612,7 +612,7 @@ function AssetEditorWorkspaceInner({ projectId, assetId }: AssetEditorWorkspaceP
         </aside>
 
         <section className="min-w-0 md:min-h-0 md:scroll-area md:pr-1">
-          {showMounts ? <MountPreview key={mount.id} mount={mount} /> : panel === "world" ? <WorldMapEditor key={projectId} projectId={projectId} /> : showVideos ? video && (
+          {showMounts ? <MountPreview mount={mount} /> : panel === "world" ? <WorldMapEditor key={projectId} projectId={projectId} /> : showVideos ? video && (
             <div className="space-y-3 rounded-xl border bg-card p-4">
               <h2 className="font-semibold">{video.description || video.name}</h2>
               <video key={video.path} className="max-h-[60vh] w-full rounded-lg bg-black" controls preload="metadata"

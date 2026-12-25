@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react"
+import { characters } from "../../../../../game/assets/character_art_registry.json"
 import frames from "../../../../../game/data/outfit_frames.json?raw"
 import workshop from "../../../../game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/workshop.json"
 import riding from "../../../../game_data/plugins/.projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/outfit-preview/riding.json"
@@ -105,12 +106,16 @@ const ridingMotions = riding.rows.flatMap((name, gait) =>
       (gait * riding.directions.length + facing) * riding.columns + i),
   })))
 
-function ridingStrip(motion: Motion, images: HTMLImageElement[], isSpecial: boolean) {
+const riders = riding.actors.filter(id => special.actors.includes(id))
+const riderNames: Record<string, { name_cn: string }> = characters
+const pegasusBob = [0, 1, 2, 2, 2, 1, 0, -1, -2, -2, -2, -1]
+
+function ridingStrip(motion: Motion, images: HTMLImageElement[], isSpecial: boolean, mountId?: string) {
   const { size, columns } = isSpecial ? special : riding
   const row = Math.floor(motion.frames[0] / columns)
   const rowsPerMount = isSpecial ? 4 : 2 * riding.directions.length
-  const [outfit, head, horse, wyvern] = images
-  const mount = row < rowsPerMount ? horse : wyvern
+  const mount = images[mountId || row < rowsPerMount ? 0 : 1]
+  const [outfit, head] = images.slice(mountId ? 1 : 2)
   const base = (row % rowsPerMount) * (isSpecial ? 1 : 3)
   const canvas = document.createElement("canvas")
   canvas.width = columns * size
@@ -118,9 +123,19 @@ function ridingStrip(motion: Motion, images: HTMLImageElement[], isSpecial: bool
   const ctx = canvas.getContext("2d")!
   const draw = (image: HTMLImageElement, y: number) =>
     ctx.drawImage(image, 0, y * size, canvas.width, size, 0, 0, canvas.width, size)
-  draw(outfit, row)
-  draw(head, row)
-  if (!isSpecial) {
+  if (outfit && head) {
+    if (!isSpecial && mountId === "pegasus") {
+      // 与 RidingFrames.compose 一致，战马奔跑首帧按天马鞍位上下移动。
+      const y = (riding.directions.length + row % riding.directions.length) * size
+      for (const layer of [outfit, head]) {
+        pegasusBob.forEach((dy, i) => ctx.drawImage(layer, 0, y, size, size, i * size, dy * 2, size, size))
+      }
+    } else {
+      draw(outfit, row)
+      draw(head, row)
+    }
+  }
+  if (!isSpecial && outfit) {
     // 普通坐骑每三行依次为底图、前景遮罩和远腿遮罩。
     ctx.globalCompositeOperation = "destination-out"
     draw(mount, base + 1)
@@ -132,70 +147,70 @@ function ridingStrip(motion: Motion, images: HTMLImageElement[], isSpecial: bool
 }
 
 function useRidingLayer(name: string) {
-  return useAssetImage(builtinMediaFileUrl(project, `characters/riding/${name}.webp`))
+  return useAssetImage(name ? builtinMediaFileUrl(project, `characters/riding/${name}.webp`) : null)
 }
 
-const RidingGrid = memo(function RidingGrid({ actor, isSpecial = false }: { actor: string; isSpecial?: boolean }) {
+type Mount = typeof mounts[number]
+
+function mountActions(mount: Mount, isSpecial: boolean) {
+  if (isSpecial) {
+    const start = mount.id.startsWith("wyvern") ? 4 : 0
+    return special.actions.slice(start, start + 4).map(m => ({
+      ...m, label: m.label.replace(/战马|飞龙/g, mount.label.split(" ")[0]),
+    }))
+  }
+  const start = mount.id.startsWith("horse") ? 0 : 2 * directions.length
+  return ridingMotions.slice(start, start + 2 * directions.length).map(m => ({
+    ...m, label: m.label.replace(/^骑[马龙]/, ""),
+  }))
+}
+
+const RidingGrid = memo(function RidingGrid({ actor, mount, isSpecial = false }: {
+  actor: string; mount?: Mount; isSpecial?: boolean
+}) {
   const prefix = isSpecial ? "special_" : ""
-  const outfit = useRidingLayer(prefix + actor + "_outfit")
-  const head = useRidingLayer(prefix + actor + "_head")
-  const horse = useRidingLayer(prefix + "horse")
-  const wyvern = useRidingLayer(prefix + "wyvern")
-  const actions = isSpecial ? special.actions : ridingMotions
+  const first = useRidingLayer(prefix + (mount?.id ?? "horse"))
+  const second = useRidingLayer(mount ? "" : prefix + "wyvern")
+  const outfit = useRidingLayer(actor && prefix + actor + "_outfit")
+  const head = useRidingLayer(actor && prefix + actor + "_head")
+  const actions = mount ? mountActions(mount, isSpecial) : isSpecial ? special.actions : ridingMotions
   const [images, setImages] = useState<HTMLImageElement[] | null>()
   useEffect(() => {
-    if (!outfit || !head || !horse || !wyvern) return
+    if (!first || (!mount && !second) || (actor && (!outfit || !head))) return
     let active = true
-    decodeLayers([outfit, head, horse, wyvern]).then(layers => {
+    const urls = [first]
+    if (second) urls.push(second)
+    if (outfit && head) urls.push(outfit, head)
+    decodeLayers(urls).then(layers => {
       if (active) setImages(layers)
     }).catch(() => { if (active) setImages(null) })
     return () => { active = false }
-  }, [outfit, head, horse, wyvern])
+  }, [first, second, outfit, head, actor, mount])
   return <>
-    <h3 className="text-sm font-medium">{isSpecial ? special.label : "骑乘动作"} · {actions.length}</h3>
-    {images ? <MotionGrid actor={actor} motions={actions} size={isSpecial ? special.size : riding.size}
-      strip={motion => ridingStrip(motion, images, isSpecial)} /> :
+    <h3 className="text-sm font-medium">{isSpecial ? (mount ? "特殊动作" : special.label) : actor ? "骑乘动作" : "坐骑动作"} · {actions.length}</h3>
+    {images ? <MotionGrid actor={mount ? undefined : actor} motions={actions} size={isSpecial ? special.size : riding.size}
+      strip={motion => ridingStrip(motion, images, isSpecial, mount?.id)} /> :
       <p>{images === null ? "骑乘图层加载失败" : "正在加载骑乘图层…"}</p>}
   </>
 })
 
-export function MountPreview({ mount }: { mount: typeof mounts[number] }) {
-  const normal = useRidingLayer(mount.id)
-  const extra = useRidingLayer("special_" + mount.id)
-  const [images, setImages] = useState<HTMLImageElement[] | null>()
-  useEffect(() => {
-    if (!normal || !extra) return
-    let active = true
-    decodeLayers([normal, extra]).then(layers => {
-      if (active) setImages(layers)
-    }).catch(() => { if (active) setImages(null) })
-    return () => { active = false }
-  }, [normal, extra])
-
-  // 天马采用飞行动作和战马的特殊动作。单独预览只取底图，跳过两行遮罩。
-  const start = mount.id.startsWith("horse") ? 0 : 2 * directions.length
-  const attack = mount.id.startsWith("wyvern") ? 4 : 0
-  const motions = ridingMotions.slice(start, start + 2 * directions.length).map(m => ({
-    ...m, label: m.label.replace(/^骑[马龙]/, ""),
-  }))
-  const actions = special.actions.slice(attack, attack + 4).map(m => ({
-    ...m, label: m.label.replace(/战马|飞龙/g, mount.label.split(" ")[0]),
-  }))
-  function strip(image: HTMLImageElement, row: number) {
-    const canvas = document.createElement("canvas")
-    canvas.width = image.width
-    canvas.height = riding.size
-    canvas.getContext("2d")!.drawImage(image, 0, -row * riding.size)
-    return canvas
-  }
+export function MountPreview({ mount }: { mount: Mount }) {
+  const [actor, setActor] = useState(riders[0] ?? "")
   return <div className="space-y-4 rounded-xl border bg-card p-4">
-    <h2 className="font-semibold">{mount.label}</h2>
-    {images ? <>
-      <MotionGrid motions={motions} size={riding.size} strip={m =>
-        strip(images[0], (Math.floor(m.frames[0] / riding.columns) % (2 * riding.directions.length)) * 3)} />
-      <h3 className="text-sm font-medium">特殊动作</h3>
-      <MotionGrid motions={actions} size={special.size} strip={m => strip(images[1], actions.indexOf(m))} />
-    </> : <p>{images === null ? "坐骑图集加载失败" : "正在加载坐骑图集…"}</p>}
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h2 className="font-semibold">{mount.label}</h2>
+      <label className="flex items-center gap-2 text-sm">
+        预览角色
+        <select className="h-9 rounded-md border bg-background px-2" value={actor} onChange={e => setActor(e.target.value)}>
+          <option value="">仅坐骑</option>
+          {riders.map(id => <option key={id} value={id}>{riderNames[id]?.name_cn ?? id}</option>)}
+        </select>
+      </label>
+    </div>
+    <div key={mount.id + ":" + actor} className="space-y-4">
+      <RidingGrid actor={actor} mount={mount} />
+      <RidingGrid actor={actor} mount={mount} isSpecial />
+    </div>
   </div>
 }
 
