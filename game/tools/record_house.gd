@@ -59,12 +59,26 @@ func _record(_args: PackedStringArray) -> void:
 					return
 				count += 1
 			var indoor: bool = town.renderer.active_room == "home"
-			camera.zoom = 3.1 if indoor else 1.47
-			camera.focus_position = Iso.grid_to_world(Vector2i(8, 6 if indoor else 7)) + Vector3.UP * (0.15 if indoor else 0.58)
+			if indoor and (town.renderer.room_map == null or town.renderer.room_map.grid == town.grid or town.renderer._terrain_3d.visible):
+				push_error("室内地图未独立")
+				quit(1)
+				return
+			if not indoor:
+				camera.focus_position = Iso.grid_to_world(Vector2i(8, 7)) + Vector3.UP * 0.58
 			if not await capture_frame():
 				return
 		if town.renderer.active_room != ("home" if crossing % 2 == 0 else "") or town._sunlight.sun.visible != (crossing % 2 == 1):
 			push_error("房屋环境切换失败")
+			quit(1)
+			return
+		if crossing % 2 == 0:
+			var route: Array = town._walking_path(Vector2i(8, 9))
+			if route.is_empty() or route.back() != Vector2i(8, 9) or not town._walking_path(Vector2i(8, 11)).is_empty():
+				push_error("室内寻路未限制在房间和出口")
+				quit(1)
+				return
+		elif town.hero.position != Vector2i(8, 11) or not town.renderer._terrain_3d.visible:
+			push_error("未返回室外起点")
 			quit(1)
 			return
 	if count != 4:

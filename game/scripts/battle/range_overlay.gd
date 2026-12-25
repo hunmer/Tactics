@@ -17,6 +17,7 @@ const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 # ---- 注入的只读引用（setup 时由 battle.gd 设置）----
 var board: IsoBoard                     # B2 模式：IsoBoard 实例（保留兼容）
 var grid: GridSystem
+var cell_filter := Callable()
 var block_titles: Array = []
 # B1 就地模式注入：marker 挂载点 + 坐标/sort 转换函数（B2 时为 null，走 board 路径）
 var _parent: Node2D = null              # marker 挂哪（B1=main.gd；B2=注入 renderer 坐标时=board）
@@ -388,6 +389,8 @@ func _free_tile_layer(markers: Array[Node2D]) -> void:
 
 
 func _has_visible_cell(x: int, y: int) -> bool:
+	if cell_filter.is_valid() and not cell_filter.call(Vector2i(x, y)):
+		return false
 	if block_titles.is_empty():
 		return grid.in_bounds(x, y)
 	if y < 0 or y >= block_titles.size():

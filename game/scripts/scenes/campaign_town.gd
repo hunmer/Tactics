@@ -580,6 +580,8 @@ func _can_cross(origin: Vector2i, target: Vector2i) -> bool:
 func _walking_path(goal: Vector2i) -> Array:
 	if actor.rides_wyvern():
 		return grid.find_path(hero.position, goal, &"town_flight", grid.width * grid.height)
+	if renderer.room_map != null and renderer.room_map.contains(hero.position):
+		return renderer.room_map.path(hero.position, goal, grid)
 	return grid.find_path(hero.position, goal, &"foot", grid.width * grid.height, true, _can_cross)
 
 
@@ -908,6 +910,9 @@ func _start_step(direction: Vector2i, sprint := false) -> bool:
 	var flying := actor.rides_wyvern()
 	if flying:
 		if not _flight_cell(target):
+			return false
+	elif renderer.room_map != null and renderer.room_map.contains(hero.position):
+		if not renderer.room_map.can_step(hero.position, target) or not _free_cell(target):
 			return false
 	elif not _free_cell(target) or not _can_cross(hero.position, target):
 		return false

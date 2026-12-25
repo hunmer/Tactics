@@ -1,6 +1,13 @@
 ## 仅跟随行动单位。遮罩完全合拢时切换房屋和环境，快速折返以最新落点为准。
 extends CanvasLayer
 
+signal map_changed
+
+const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
+const Animal = preload("res://scripts/iso/map_animal.gd")
+var _hidden: Array[Node3D] = []
+var _outside_zoom: float
+var _outside_target: float
 const HALF_SECONDS := 0.23
 var _renderer: BattlefieldRenderer
 var _camera: Camera3D
@@ -16,6 +23,9 @@ var _playing := false
 
 func setup(renderer: BattlefieldRenderer, camera: Camera3D, sun: DirectionalLight3D) -> void:
 	_renderer = renderer
+	_renderer.separate_rooms = true
+	_renderer._interior_dirty = true
+	set_process(false)
 	_camera = camera
 	_sun = sun
 	_inside.background_mode = Environment.BG_COLOR
@@ -64,12 +74,48 @@ func _cover(amount: float) -> void:
 
 func _switch_room() -> void:
 	_mask.set_shader_parameter("opening", true)
-	var indoor := not _target.is_empty()
-	if indoor != (not _renderer.active_room.is_empty()):
+	var was_inside := _renderer.room_map != null
+	_renderer.switch_room(_target)
+	_target = _renderer.active_room
+	var indoor := _renderer.room_map != null
+	if indoor:
+		_camera.focus_position = _renderer.room_map.center()
+	if indoor != was_inside:
+		var board := _camera.get_parent() as IsoBoard
 		if indoor:
 			_outside = _camera.environment
+			_outside_zoom = _camera.zoom
+			if board != null:
+				_outside_target = board._target_zoom
+		_camera.zoom = 3.8 if indoor else _outside_zoom
+		if board != null:
+			board._target_zoom = _camera.zoom if indoor else _outside_target
+			board._zoom_anchor = Vector2.INF
 		_camera.environment = _inside if indoor else _outside
 		_sun.visible = not indoor
 		_renderer.atmosphere.set_indoors(indoor)
-	_renderer.active_room = _target
-	_renderer._sync_interiors()
+	set_process(indoor)
+	_sync_actors()
+	map_changed.emit()
+
+
+func _process(_delta: float) -> void:
+	_sync_actors()
+
+
+func _sync_actors() -> void:
+	var room := _renderer.room_map
+	for i in range(_hidden.size() - 1, -1, -1):
+		var actor := _hidden[i]
+		if not is_instance_valid(actor):
+			_hidden.remove_at(i)
+		elif room == null or (actor is UnitSprite3D and room.contains(Iso.world_to_grid(actor.global_position))):
+			actor.show()
+			_hidden.remove_at(i)
+	if room == null:
+		return
+	for actor in _renderer.get_parent().get_children():
+		if actor is Animal or actor is UnitSprite3D:
+			if actor.visible and (actor is Animal or not room.contains(Iso.world_to_grid(actor.global_position))):
+				actor.hide()
+				_hidden.append(actor)

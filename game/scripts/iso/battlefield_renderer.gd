@@ -100,6 +100,9 @@ var _building_visuals: Array = []
 var _buildings_by_origin := {}
 var _interior_cells := {}
 var active_room := ""
+const RoomMap = preload("res://scripts/iso/room_map.gd")
+var room_map: RoomMap
+var separate_rooms := false
 var _building_ground := {}
 var _model_origins := {}
 var _building_models := preload("res://scripts/iso/building_models.gd").new()
@@ -176,7 +179,10 @@ func _sync_interiors() -> void:
 		_interior_view.name = "BuildingInteriors"
 		add_child(_interior_view)
 	if _interior_dirty:
-		_interior_view.rebuild(_building_visuals, self)
+		var previews := _building_visuals
+		if separate_rooms:
+			previews = _building_visuals.filter(func(e): return e.visual.get("outdoor_passage", false))
+		_interior_view.rebuild(previews, self)
 		_interior_dirty = false
 	if _interior_cells.is_empty() and _interior_revealed.is_empty():
 		return
@@ -195,8 +201,8 @@ func _sync_interiors() -> void:
 			continue
 		var was := bool(_interior_revealed.get(id, false))
 		var reveal := zoom > float(interior.get("hide_zoom", 1.5)) if was else zoom >= float(interior.get("reveal_zoom", 1.8))
-		if id == active_room and not id.is_empty():
-			reveal = true
+		if separate_rooms and not entry.visual.get("outdoor_passage", false):
+			reveal = false
 		next[id] = reveal
 		if reveal:
 			interior_revealed_count += 1
@@ -768,6 +774,13 @@ func stand_level(x: int, y: int) -> int:
 ## 屏幕坐标 → 格子。共享真实顶面射线，按正向距离而非高度顺序选择遮挡面。
 func pick_cell(screen_pos: Vector2, _viewport_size: Vector2) -> Vector2i:
 	var camera := _active_camera()
+	if room_map != null:
+		var point: Variant = IsoProjection.screen_to_world(camera, screen_pos, room_map.level)
+		if point != null:
+			var cell := IsoProjection.world_to_grid(point)
+			if room_map.selectable(cell):
+				return cell
+		return Vector2i(-1, -1)
 	if camera != null:
 		var hit := IsoProjection.pick_top_face(
 			camera, screen_pos, 0, PICK_MAX_LEVEL + 1, _surface_level, _in_bounds, true
@@ -1180,6 +1193,28 @@ func _mark_interior_cells(origin: Vector2i, entry: Dictionary, remove := false) 
 
 func room_at(cell: Vector2i) -> String:
 	return _interior_cells.get(cell, "")
+
+
+func switch_room(id: String) -> void:
+	if id == active_room:
+		return
+	if room_map != null:
+		room_map.hide()
+		room_map.queue_free()
+		room_map = null
+	active_room = ""
+	if not id.is_empty():
+		for entry: Dictionary in _building_visuals:
+			if entry.get("instance_id") == id:
+				var origin := _building_cell(entry)
+				room_map = RoomMap.new()
+				room_map.build(entry, origin, visual_top_level(origin.x, origin.y))
+				add_child(room_map)
+				active_room = id
+				break
+	_terrain_3d.visible = room_map == null
+	if _interior_view != null:
+		_interior_view.visible = room_map == null
 
 
 func _inside_enterable_house(cell: Vector2i) -> bool:
