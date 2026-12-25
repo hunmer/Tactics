@@ -20,6 +20,9 @@ var _rng := RandomNumberGenerator.new()
 var _fish: bool
 var _idle: Texture2D
 var _move: Texture2D
+var _idle_normal: Texture2D
+var _move_normal: Texture2D
+var _material := ShaderMaterial.new()
 var _wait: float
 var _elapsed := 0.0
 var _duration: float
@@ -44,6 +47,11 @@ func setup(id: String, start: Vector2i, renderer: BattlefieldRenderer, reserved:
 	_idle = _move if strip else Resolver.load_texture(base + "idle.png")
 	if not _move or not _idle:
 		return false
+	_move_normal = Resolver.load_texture(base + action + "_normal.png")
+	_idle_normal = _move_normal if strip else Resolver.load_texture(base + "idle_normal.png")
+	shaded = true
+	_material.shader = preload("res://shaders/map_animal.gdshader")
+	material_override = _material
 	_reserved[cell] = true
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
@@ -52,10 +60,16 @@ func setup(id: String, start: Vector2i, renderer: BattlefieldRenderer, reserved:
 	vframes = 1 if hframes == 8 else 3
 	pixel_size = 0.012 if id == "frog" or _fish or id == "bird" else 0.019
 	offset.y = 4 if _fish else (10 if id == "frog" else 12)
-	texture = _idle
+	_set_sheet(_idle, _idle_normal)
 	position = _point(cell)
 	_wait = _rng.randf_range(0.2, 1.8)
 	return true
+
+
+func _set_sheet(sheet: Texture2D, normal: Texture2D) -> void:
+	texture = sheet
+	_material.set_shader_parameter("albedo", sheet)
+	_material.set_shader_parameter("normals", normal)
 
 
 func _available(at: Vector2i) -> bool:
@@ -66,8 +80,14 @@ func _available(at: Vector2i) -> bool:
 		return false
 	if not is_finite(_renderer._model_surface(at, _fish)):
 		return false
+	# 出生、闲逛与逃跑都与建筑留一格空隙，包含斜角和可通行的门洞。
+	for y in range(at.y - 1, at.y + 2):
+		for x in range(at.x - 1, at.x + 2):
+			var cell := Vector2i(x, y)
+			if grid.is_building_cell(x, y) or _renderer._building_ground.has(cell) or _renderer._inside_passage(cell):
+				return false
 	if _fish:
-		return grid.tile_at(at.x, at.y).type == &"water" and not grid.is_building_cell(at.x, at.y)
+		return grid.tile_at(at.x, at.y).type == &"water"
 	return grid.can_stand(at.x, at.y)
 
 
@@ -111,7 +131,7 @@ func _choose_step(distance: int) -> void:
 	if fleeing:
 		_duration = FLEE_STEP
 	_elapsed = 0.0
-	texture = _move
+	_set_sheet(_move, _move_normal)
 
 
 func make_temporary(seconds: float) -> void:
@@ -159,6 +179,7 @@ func _process(delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera:
 		flip_h = (to - from).dot(camera.global_basis.x) > 0
+		_material.set_shader_parameter("flipped", flip_h)
 	position = from.lerp(to, t)
 	if species in ["frog", "rabbit"]:
 		position.y += sin(t * PI) * 0.16
@@ -166,7 +187,7 @@ func _process(delta: float) -> void:
 	if t >= 1.0:
 		_reserved.erase(cell)
 		cell = target
-		texture = _idle
+		_set_sheet(_idle, _idle_normal)
 		frame = 0
 		_elapsed = 0.0
 		_scan_delay = 0.0

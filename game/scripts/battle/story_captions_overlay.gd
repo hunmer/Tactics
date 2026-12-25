@@ -227,6 +227,7 @@ func _play_voice(speaker: String, slot: String, voice_ja: String = "") -> void:
 		_voice_player = AudioStreamPlayer.new()
 		_voice_player.bus = &"Effects"
 		add_child(_voice_player)
+		_view.voice_player = _voice_player
 		if FileAccess.file_exists(VOICE_REGISTRY):
 			var registry: Variant = JSON.parse_string(FileAccess.get_file_as_string(VOICE_REGISTRY))
 			if registry is Dictionary and registry.get("characters") is Dictionary:

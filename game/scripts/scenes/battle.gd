@@ -1423,6 +1423,7 @@ func _refresh_pointer_hover(mouse: Vector2) -> void:
 				engage_defender = sprite.unit
 		var is_selected: bool = sprite.unit.id == selected_id
 		sprite.show_profession_icon = is_selected
+		sprite.set_pointer_hovered(sprite == candidate and not menu_target)
 		sprite.set_hovered(is_selected or sprite == candidate, attack_target and not is_selected)
 	if engage_defender.is_empty() and not preview_pair.is_empty():
 		engage_defender = preview_pair.get(&"defender", {})

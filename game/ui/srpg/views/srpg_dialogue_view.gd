@@ -9,6 +9,13 @@ const HISTORY_AVATAR_SIZE := 72
 const PORTRAIT_FADE_OUT := 0.10
 const PORTRAIT_FADE_IN := 0.15
 
+const AUTO_DELAY := 2.0
+
+var voice_player: AudioStreamPlayer
+var _auto_button: SrpgButton
+var _auto_enabled := false
+var _auto_elapsed := 0.0
+var _typing := false
 var _reveal_elapsed := 0.0
 var _portrait_fade: Tween
 var _target_left: Texture2D
@@ -61,6 +68,8 @@ func _init() -> void:
 	_choices = layout.get_node("%Choices")
 	_hint = layout.get_node("%DialogueHint")
 	_advance = layout.get_node("%DialogueAdvance")
+	_auto_button = layout.get_node("%DialogueAuto")
+	_auto_button.pressed.connect(_toggle_auto)
 	_skip = layout.get_node("%Skip")
 	_dialogue = layout.get_node("MarginContainer")
 	_history_button = layout.get_node("%DialogueHistory")
@@ -189,9 +198,8 @@ func _rebuild() -> void:
 			"portrait": str(model.get("history_portrait", model.get(side + "_portrait", ""))),
 		})
 	_reveal_elapsed = 0.0
-	var typing := bool(model.get("typewriter", false)) and _text.text.length() > 1 and not model.has("visible_characters")
-	_text.visible_characters = 1 if typing else int(model.get("visible_characters", -1))
-	set_process(typing)
+	_typing = bool(model.get("typewriter", false)) and _text.text.length() > 1 and not model.has("visible_characters")
+	_text.visible_characters = 1 if _typing else int(model.get("visible_characters", -1))
 	_text_scroll.scroll_vertical = 0
 	set_hint(str(model.get("hint", "")))
 	_skip.text = "退出对话" if battle_mode else "跳过"
@@ -278,6 +286,14 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if _history.visible or not is_visible_in_tree():
 		return
+	if not _typing:
+		if not _auto_enabled or _advance.disabled or _choices.visible:
+			return
+		_auto_elapsed += delta
+		if _auto_elapsed >= AUTO_DELAY and (voice_player == null or not voice_player.playing):
+			set_process(false)
+			_request("dialogue.advance")
+		return
 	_reveal_elapsed += delta
 	var count := 1 + floori(_reveal_elapsed * CutscenePlayer.REVEAL_CHARS_PER_SECOND)
 	if count >= _text.text.length():
@@ -289,21 +305,33 @@ func _process(delta: float) -> void:
 
 
 func set_text_reveal(count: int) -> void:
-	set_process(false)
+	_typing = false
 	_text.visible_characters = count
 	_sync_reveal_controls()
 
 
 func _sync_reveal_controls() -> void:
-	var typing := is_processing()
+	var typing := _typing
 	var has_choices := _choices.get_child_count() > 0
 	var focus_choice := not typing and has_choices and _advance.has_focus()
 	_choices.visible = not typing and has_choices
 	_advance.text = "显示全文" if typing else str(model.get("advance_text", "继续"))
 	_advance.disabled = not typing and not bool(model.get("can_advance", not has_choices))
 	_advance_mark.visible = not typing and not _advance.disabled
+	_reset_auto_delay()
 	if focus_choice:
 		_focus_if_visible.call_deferred(_first_focusable(_choices))
+
+
+func _toggle_auto() -> void:
+	_auto_enabled = not _auto_enabled
+	_auto_button.text = "自动·开" if _auto_enabled else "自动·关"
+	_reset_auto_delay()
+
+
+func _reset_auto_delay() -> void:
+	_auto_elapsed = 0.0
+	set_process(_typing or (_auto_enabled and not _advance.disabled and not _choices.visible))
 
 
 ## 地图舞台在两句之间走位：保留上一句，停用推进和选项，避免点击落空。
@@ -329,7 +357,7 @@ func _request(action: String) -> void:
 	if _history.visible:
 		return
 	if action == "dialogue.advance":
-		if is_processing():
+		if _typing:
 			set_text_reveal(-1)
 			return
 		if _advance.disabled:

@@ -61,6 +61,7 @@ func _run() -> void:
 	_group_d_bindings()
 	_group_e_parse_tolerance()
 	await _test_typewriter()
+	_test_auto_advance()
 	await _group_f_overlay_flow()
 	await _background_changes()
 	await _expression_changes()
@@ -381,6 +382,33 @@ func _test_typewriter() -> void:
 	view._history_button.pressed.emit()
 	await process_frame
 	_expect(is_equal_approx(bar.value, bar.max_value - bar.page), "回看旧消息后重新打开仍定位到最新一句")
+	overlay.stop()
+
+
+func _test_auto_advance() -> void:
+	var overlay := OverlayScript.new()
+	root.add_child(overlay)
+	overlay.play({}, {"lines": [{"text": "第一句。"}, {"text": "第二句。"}, {"text": "请选择。"}],
+		"choices": [{"id": "yes", "label": "确定"}]})
+	var view = overlay._view
+	var button := view.find_child("DialogueAuto", true, false) as Button
+	view._process(3.0)
+	_expect(button.text == "自动·关" and not view.is_processing(), "默认手动推进")
+	button.pressed.emit()
+	view._open_history()
+	view._process(3.0)
+	_expect(overlay._index == 0, "自动模式回看历史时暂停")
+	view._close_history()
+	view._process(2.1)
+	_expect(overlay._index == 1 and button.text == "自动·开", "自动推进后保留开关状态")
+	view._process(3.0)
+	_expect(overlay._index == 1 and view._text.visible_characters == -1, "自动等待打字完成后再计时")
+	button.pressed.emit()
+	_expect(not view.is_processing(), "关闭自动取消等待")
+	button.pressed.emit()
+	view._advance.pressed.emit()
+	view._process(3.0)
+	_expect(overlay._index == 2 and view._choices.visible and not view.is_processing(), "自动模式允许手动翻页并等待选择")
 	overlay.stop()
 
 

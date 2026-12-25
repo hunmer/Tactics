@@ -760,7 +760,9 @@ func _test_difficulty_formation() -> void:
 	var doc := {
 		"rows": ["....", "...."], "playerUnits": [], "enemyUnits": [enemy],
 		"initialRoster": [{"class": "swordsman", "name": "甲"}], "deploymentLimit": 3,
-		"difficultyUnits": {"hero": {"playerUnits": [fixed], "deploymentLimit": 2,
+		"difficultyUnits": {"squire": {"enemyHpPercent": 70,
+			"reinforcements": [{"turn": 3, "units": [{"class": "soldier"}], "positions": [{"x": 2, "y": 1}]}]},
+			"hero": {"playerUnits": [fixed], "deploymentLimit": 2,
 			"enemyUnits": [enemy, {"class": "soldier", "x": 1, "y": 0}]}},
 	}
 	var loaded := BattlefieldLoaderScript.load_battlefield_inline(doc)
@@ -778,6 +780,14 @@ func _test_difficulty_formation() -> void:
 		_expect(players[1].position == Vector2i(0, 1), "自动补位避开敌人")
 	var base := RosterScript.deploy(loaded.chapter, roster, [], [], "veteran")
 	_expect(base.ok and base.deployed_count == 3 and base.chapter.enemyUnits.size() == 1, "默认阵容独立且自动出场")
+	var easy := RosterScript.deploy(loaded.chapter, roster, [], [], "squire")
+	_expect(easy.ok and easy.chapter.get("reinforcements", []).size() == 1, "简易独立增援")
+	if easy.ok and easy.chapter.get("reinforcements", []).size() == 1:
+		var expected := roundi(easy.chapter.enemyUnits[0].stats.hp * 0.7)
+		DifficultyScript.apply_chapter(easy.chapter, "squire", {})
+		for unit: Dictionary in [easy.chapter.enemyUnits[0], easy.chapter.reinforcements[0].units[0]]:
+			_expect(unit.hp == expected and unit.stats.hp == expected, "简易初始敌军和增援同步降低当前及最大生命")
+		_expect(not loaded.chapter.has("reinforcements"), "简易增援不改变原图")
 
 
 func _test_guest_survival() -> void:

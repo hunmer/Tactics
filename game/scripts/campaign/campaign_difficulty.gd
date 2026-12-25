@@ -61,17 +61,25 @@ static func apply_chapter(chapter: Dictionary, preset_id: String, overrides: Dic
 		chapter["defeat"] = defeat
 	chapter["tactical_enemy_positioning"] = bool(entry["tactical"])
 	var level_delta: int = ENEMY_LEVEL[int(rules["enemyLevel"])]
+	var hp_percent := int(chapter.get("enemyHpPercent", 100))
 	for unit: Dictionary in chapter.get("enemyUnits", []):
-		_adjust_level(unit, level_delta)
+		_adjust_enemy(unit, level_delta, hp_percent)
 	for wave: Dictionary in chapter.get("reinforcements", []):
 		wave["turn"] = maxi(1, int(wave["turn"]) - int(entry.get("reinforcement_advance", 0)))
 		for unit: Dictionary in wave.get("units", []):
-			_adjust_level(unit, level_delta)
+			_adjust_enemy(unit, level_delta, hp_percent)
 	var turn_limit := int(entry.get("turn_limit", 0))
 	if turn_limit > 0:
 		var victory: Dictionary = chapter.get("victory", {&"type": &"rout"})
 		victory[&"turn_limit"] = maxi(turn_limit, int(victory.get(&"turns", 0)))
 		chapter["victory"] = victory
+
+
+static func _adjust_enemy(unit: Dictionary, delta: int, hp_percent: int) -> void:
+	_adjust_level(unit, delta)
+	if hp_percent != 100:
+		unit.stats.hp = maxi(1, roundi(unit.stats.hp * hp_percent / 100.0))
+		unit.hp = unit.stats.hp
 
 
 static func _adjust_level(unit: Dictionary, delta: int) -> void:

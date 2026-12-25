@@ -259,6 +259,12 @@ layout_mode = 2
 text = "继续"
 hotkey = "A"
 
+[node name="DialogueAuto" parent="MarginContainer/DialoguePanel/DialogueControls" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "自动·关"
+hotkey = "U"
+
 [node name="DialogueHistory" parent="MarginContainer/DialoguePanel/DialogueControls" instance=ExtResource("footer")]
 unique_name_in_owner = true
 layout_mode = 2

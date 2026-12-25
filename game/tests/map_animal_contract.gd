@@ -15,6 +15,16 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 
+func _check_material(animal: Animal, normal: Texture2D) -> void:
+	var material := animal.material_override as ShaderMaterial
+	check(animal.shaded and material != null, animal.species + " 使用受光材质")
+	if not material:
+		return
+	check(material.get_shader_parameter("albedo") == animal.texture, animal.species + " 动作底图同步")
+	check(normal != null and normal.get_size() == animal.texture.get_size()
+			and material.get_shader_parameter("normals") == normal, animal.species + " 动作法线同步")
+
+
 func _run() -> void:
 	var result := Loader.load_battlefield_inline({
 		"rows": ["..ww.."],
@@ -36,6 +46,12 @@ func _run() -> void:
 		var end := Vector2i(3 if id in Animal.FISH else 0, 0)
 		root.add_child(animal)
 		check(animal.setup(id, start, renderer, reserved), id + " 初始化")
+		_check_material(animal, animal._idle_normal)
+		var key := "%d,%d" % [end.x, end.y]
+		renderer.grid.building_cells[key] = "house"
+		animal._choose_step(2147483647)
+		check(animal.target == start and not reserved.has(end), id + " 不进入建筑阻挡格")
+		renderer.grid.building_cells.erase(key)
 		for sheet: Texture2D in [animal._idle, animal._move]:
 			var img := sheet.get_image()
 			var size := Vector2i(img.get_width() / animal.hframes, img.get_height() / animal.vframes)
@@ -43,12 +59,14 @@ func _run() -> void:
 				var p := Vector2i(i % animal.hframes, i / animal.hframes) * size
 				check(img.get_region(Rect2i(p, size)).get_used_rect().has_area(), sheet.resource_path + str(i))
 		animal._process(2.0)
+		_check_material(animal, animal._move_normal)
 		check(animal.target == end and reserved.size() == 2, id + " 水陆与占位")
 		animal._process(0.25)
 		check(animal.position != animal._point(start), id + " 平滑移动")
 		if id == "rabbit":
 			check(animal.position.y > animal._point(start).y, "兔子跳跃离地")
 		animal._process(2.0)
+		_check_material(animal, animal._idle_normal)
 		check(animal.cell == end and reserved.size() == 1, id + " 到达")
 		reserved[start] = true
 		animal._process(4.0)
@@ -89,11 +107,29 @@ func _run() -> void:
 	check("boar" in woods and "raccoon" in woods and "duck" not in woods, "林缘出现野猪和浣熊")
 	check("calico_cat" in ambient._species_at(Vector2i(5, 0)), "村庄出现三花猫")
 	_test_flee(renderer)
+	_test_building_clearance(renderer)
 	ambient.free()
 	camera.free()
 	renderer.free()
 	print("MAP_ANIMAL_CONTRACT_", "OK" if not failures else "FAIL")
 	quit(0 if not failures else 1)
+
+
+func _test_building_clearance(renderer: BattlefieldRenderer) -> void:
+	renderer.grid = GridSystem.new(3, 2, [[&"plain", &"plain", &"plain"], [&"plain", &"plain", &"plain"]])
+	renderer.grid.building_cells["2,1"] = "house"
+	var animal := Animal.new()
+	var reserved := {}
+	check(not animal.setup("dog", Vector2i(2, 0), renderer, reserved), "建筑邻格不能生成动物")
+	check(not animal.setup("dog", Vector2i(1, 0), renderer, reserved), "建筑斜角不能生成动物")
+	check(animal.setup("dog", Vector2i.ZERO, renderer, reserved), "隔一格可以生成动物")
+	reserved[Vector2i.DOWN] = true
+	animal._choose_step(2147483647)
+	check(animal.target == Vector2i.ZERO, "闲逛时不进入建筑斜角")
+	renderer.grid.building_cells.clear()
+	animal._choose_step(2147483647)
+	check(animal.target == Vector2i.RIGHT, "移除建筑后邻格恢复可用")
+	animal.free()
 
 
 func _test_flee(renderer: BattlefieldRenderer) -> void:
@@ -104,7 +140,11 @@ func _test_flee(renderer: BattlefieldRenderer) -> void:
 	animal._wait = 3.0
 	var unit := {&"position": Vector2i(-1, -1), &"id": "walker"}
 	renderer.grid.place_unit(unit, 0, 0)
+	renderer.grid.building_cells["4,0"] = "house"
 	animal._process(0.1)
+	check(animal.target == animal.cell, "逃跑时也不进入建筑邻格")
+	renderer.grid.building_cells.clear()
+	animal._process(0.2)
 	check(animal.target == Vector2i(3, 0), "两格内打断等待并远离角色")
 	animal._process(0.3)
 	check(animal.cell == Vector2i(3, 0), "加速逃跑")

@@ -1665,6 +1665,30 @@
 		"deploymentLimit": 5,
 		"difficultyUnits": {
 			"squire": {
+				"enemyHpPercent": 70,
+				"reinforcements": [
+					{
+						"turn": 3,
+						"units": [
+							{
+								"class": "lancer",
+								"name": "帝国增援游骑",
+								"level": 2,
+								"asset_id": "unit_imperial_cavalry"
+							},
+							{
+								"class": "archer",
+								"name": "帝国增援弓手",
+								"level": 1,
+								"asset_id": "unit_crossbowman"
+							}
+						],
+						"positions": [
+							{"x": 2, "y": 8},
+							{"x": 1, "y": 9}
+						]
+					}
+				],
 				"playerUnits": [
 					{
 						"class": "swordsman",
@@ -1682,14 +1706,6 @@
 						"x": 3,
 						"y": 5,
 						"is_boss": true
-					},
-					{
-						"class": "knight",
-						"name": "帝国先锋重骑",
-						"level": 2,
-						"x": 4,
-						"y": 4,
-						"asset_id": "unit_imperial_cavalry"
 					},
 					{
 						"class": "lancer",

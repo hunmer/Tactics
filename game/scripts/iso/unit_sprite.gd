@@ -34,6 +34,8 @@ var _hp_bar: Sprite3D
 var _name_label: Label3D
 var _hp_bar_y: float = 0.06
 var _head_y: float = _VISIBLE_TOP_FALLBACK
+var _pointer_hovered := false
+var _hover_outline: Sprite3D
 var _hover_marker: Node3D
 var _hover_material: StandardMaterial3D
 var _hover_phase := 0.0
@@ -111,6 +113,7 @@ const FACTION_NAME := {
 }
 const _HP_BAR_W := 18
 const _HP_BAR_H := 2
+const _HP_BAR_OPACITY := 0.65
 const _HP_BAR_TRACK := Color(0.07, 0.07, 0.07)
 ## 血条与"可见头顶"的间距（像素，32px=1 世界单位）。血条 Y 不再用整张画布高度
 ## 定位，而是按立绘 alpha 实际可见范围计算。
@@ -475,7 +478,7 @@ static func _hp_bar_texture(fill_width: int, faction_color: Color) -> Texture2D:
 	var textures: Dictionary = _hp_bar_textures.get_or_add(faction_color, {})
 	if not textures.has(fill_width):
 		var image := Image.create(_HP_BAR_W, _HP_BAR_H, false, Image.FORMAT_RGBA8)
-		image.fill(_HP_BAR_TRACK)
+		image.fill(Color(_HP_BAR_TRACK, faction_color.a))
 		if fill_width > 0:
 			image.fill_rect(Rect2i(0, 0, fill_width, _HP_BAR_H), faction_color)
 		textures[fill_width] = ImageTexture.create_from_image(image)
@@ -530,6 +533,8 @@ func _process(delta: float) -> void:
 		portrait.modulate = tint
 	if _held != null:
 		_sync_held_weapon()
+	if _hover_outline != null and _hover_outline.visible:
+		_sync_hover_outline()
 	if _hover_marker != null and _hover_marker.visible:
 		_hover_phase += delta * TAU
 		# 指针跳动基准锚在有状态图标时抬到状态行上方，指针不遮挡图标/数字。
@@ -568,6 +573,51 @@ func set_attack_preview(value: bool) -> void:
 
 func is_attack_preview_active() -> bool:
 	return _attack_preview_active
+
+
+## 独立绘制轮廓，避免占用受击闪白的 material_overlay。
+func set_pointer_hovered(value: bool) -> void:
+	value = value and not bool(unit.get(&"isDead", false))
+	if value == _pointer_hovered:
+		return
+	_pointer_hovered = value
+	_refresh_hp_bar()
+	if not value or portrait == null:
+		if _hover_outline != null:
+			_hover_outline.hide()
+		return
+	if _hover_outline == null:
+		_hover_outline = Sprite3D.new()
+		_hover_outline.name = "HoverOutline"
+		_hover_outline.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var material := ShaderMaterial.new()
+		material.shader = preload("res://shaders/unit_hover_outline.gdshader")
+		_hover_outline.material_override = material
+		portrait.add_child(_hover_outline)
+		_sync_hover_outline()
+	elif not _hover_outline.visible:
+		_sync_hover_outline()
+		_hover_outline.show()
+
+
+func _sync_hover_outline() -> void:
+	_hover_outline.pixel_size = portrait.pixel_size
+	_hover_outline.flip_h = portrait.flip_h
+	_hover_outline.offset = portrait.offset
+	var tex := portrait.texture
+	if _hover_outline.texture == tex:
+		return
+	_hover_outline.texture = tex
+	var bounds := Vector4(0, 0, 1, 1)
+	if tex is AtlasTexture:
+		var region: Rect2 = tex.region
+		tex = tex.atlas
+		var start := region.position / tex.get_size()
+		var end := region.end / tex.get_size()
+		bounds = Vector4(start.x, start.y, end.x, end.y)
+	var material := _hover_outline.material_override as ShaderMaterial
+	material.set_shader_parameter("sheet", tex)
+	material.set_shader_parameter("frame_uv", bounds)
 
 
 ## 复用体素路径箭头，立起后尖端朝下；只在第一次悬浮时创建。
@@ -686,6 +736,7 @@ func _refresh_hp_bar() -> void:
 	if hp < max_hp:
 		width = clampi(roundi(float(hp) / max_hp * _HP_BAR_W), 1, _HP_BAR_W - 1)
 	var faction_color: Color = FACTION_COLOR.get(unit.get(&"faction", &"other"), Color.WHITE)
+	faction_color.a = 1.0 if _pointer_hovered else _HP_BAR_OPACITY
 	_hp_bar.texture = _hp_bar_texture(width, faction_color)
 
 ## 常驻血条位于脚底；伤害数字与指针使用独立头顶锚点。

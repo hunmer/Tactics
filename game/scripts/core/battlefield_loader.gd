@@ -367,9 +367,17 @@ static func select_formation(chapter: Dictionary, preset: String) -> Dictionary:
 			data[key] = group.get(key, data.get(key))
 		if data.deploymentLimit == null:
 			data.erase("deploymentLimit")
+		if group.has("reinforcements"):
+			data["reinforcements"] = group.reinforcements
+		var percent: Variant = group.get("enemyHpPercent", 100)
+		if not _is_json_int(percent) or percent <= 0:
+			return {"ok": false, "error": "enemyHpPercent 必须是正整数"}
+		result["enemyHpPercent"] = int(percent)
 		var parsed := _build_chapter(data, str(chapter.id))
 		if not parsed.ok:
 			return parsed
+		if group.has("reinforcements"):
+			result["reinforcements"] = parsed.chapter.get("reinforcements", [])
 		for key in ["playerUnits", "enemyUnits", "deploymentLimit", "victory"]:
 			if parsed.chapter.has(key):
 				result[key] = parsed.chapter[key]
