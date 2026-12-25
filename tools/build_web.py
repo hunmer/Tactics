@@ -1,0 +1,122 @@
+"""Build a self-contained, subpath-safe Godot Pages export from an isolated project."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import zipfile
+
+from build_player_pack import REPO, SEED_CONTENT_DIR, read_media_manifest
+
+ROOT = Path(REPO)
+WEB = ROOT / "tools/web"
+OUTPUT = ROOT / ".tmp/export/web"
+
+
+def seed_group(name):
+    if name.startswith(("audio/ambience/", "characters/turnarounds/")):
+        return None
+    if name.startswith("audio/bgm/") and not name.endswith("bgm_menu_main.mp3"):
+        return None
+    if name.startswith(("characters/busts/", "characters/expressions/", "backgrounds/", "audio/voice/")):
+        return "cast"
+    if name.startswith(("terrain/", "buildings/")) and not re.match(r"(terrain|buildings)/ch0[12]_", name):
+        return None
+    if name.startswith(("characters/riding/", "characters/outfits/", "buildings/", "terrain/",
+                        "bg/battle_", "weapons/", "tiles/")):
+        return "battle"
+    return "base"
+
+
+def package(directory, site):
+    subprocess.run(["node", "game-archive/scripts/web-sample.mjs", directory], cwd=ROOT, check=True)
+    groups = {p.name: {f.relative_to(p).as_posix(): f for f in p.rglob("*") if f.is_file()}
+              for p in directory.iterdir() if p.is_dir()}
+    files, _ = read_media_manifest()
+    for name, path in files:
+        group = seed_group(str(name))
+        if group:
+            groups.setdefault(group, {})["archive_content/" + str(name)] = path
+    groups["base"]["archive_content/weapons/catalog.json"] = Path(SEED_CONTENT_DIR, "weapons/catalog.json")
+    packs = {}
+    for group in sorted(groups, key=lambda k: k == "base"):
+        target = site / (group + ".zip")
+        with zipfile.ZipFile(target, "w") as archive:
+            for name, path in sorted(groups[group].items()):
+                entry = zipfile.ZipInfo(name)
+                if name.endswith(".json"):
+                    entry.compress_type = zipfile.ZIP_DEFLATED
+                archive.writestr(entry, path.read_bytes())
+            if group == "base":
+                # Web's JS bridge can round large numeric arguments to float32.
+                index = {k: dict(v, bytes=str(v["bytes"])) for k, v in packs.items()}
+                archive.writestr(zipfile.ZipInfo("web_data/packs.json"), json.dumps(index))
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        path = target.rename(site / f"{group}-{digest[:16]}.zip")
+        packs[group] = dict(file=path.name, bytes=path.stat().st_size, sha256=digest)
+    return packs
+
+
+def stage_project(stage, packs, template, probe):
+    shutil.copytree(ROOT / "game", stage, ignore=shutil.ignore_patterns(
+        ".godot", ".tmp", "build", "exports", "tests", "tools", "startup.cfg", "breakpoint_mcp"))
+    project = stage / "project.godot"
+    settings = project.read_text(encoding="utf-8")
+    settings = re.sub(r"^(BreakpointRuntimeBridge|Panku|enabled)=.*$", "", settings, flags=re.M)
+    settings = settings.replace("[autoload]", '[autoload]\nWebCampaign="*res://scripts/campaign/web_campaign.gd"')
+    # Keep nested scene ownership and unique nodes in hand-authored UI layouts.
+    settings += "\n[editor]\nexport/convert_text_resources_to_binary=false\n"
+    if probe:
+        shutil.copyfile(WEB / "probe.gd", stage / "web_probe.gd")
+        settings = settings.replace("[display]", 'WebProbe="*res://web_probe.gd"\n\n[display]')
+    for marker in (stage / "assets/markers").glob("*.png.import"):
+        marker.write_text(marker.read_text().replace("compress/mode=2", "compress/mode=0"))
+    project.write_text(settings, encoding="utf-8")
+    preset = (WEB / "export_presets.cfg").read_text(encoding="utf-8")
+    if template:
+        preset = preset.replace('custom_template/release=""', f'custom_template/release="{template.resolve().as_posix()}"')
+    (stage / "export_presets.cfg").write_text(preset, encoding="utf-8")
+    shell = (WEB / "shell.html").read_text(encoding="utf-8").replace("$BASE_PACK", json.dumps(packs["base"]))
+    (stage / "web_shell.html").write_text(shell, encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
+    parser.add_argument("--template", type=Path, help="Optional matching web_nothreads_release.zip")
+    parser.add_argument("--probe", action="store_true", help="Build isolated browser test site")
+    args = parser.parse_args()
+    output = OUTPUT.with_name("web-probe") if args.probe else OUTPUT
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=ROOT / ".tmp") as tmp:
+        stage, site = Path(tmp, "game"), Path(tmp, "site")
+        site.mkdir()
+        packs = package(Path(tmp, "sample"), site)
+        stage_project(stage, packs, args.template, args.probe)
+        cmd = [args.godot, "--headless", "--path", stage]
+        # The pixel theme needs the imported font. Enable it after the clean import.
+        project = stage / "project.godot"
+        settings = project.read_text(encoding="utf-8")
+        project.write_text(re.sub(r"^theme/custom=.*$", "", settings, flags=re.M), encoding="utf-8")
+        subprocess.run([*cmd, "--import"], check=True)
+        project.write_text(settings, encoding="utf-8")
+        subprocess.run([*cmd, "--export-release", "Web Sample", site / "index.html"], check=True)
+        for ext in ("html", "js", "pck", "wasm"):
+            if not (site / ("index." + ext)).stat().st_size:
+                raise RuntimeError(f"Empty export: {ext}")
+        (site / "manifest.json").write_text(json.dumps(packs, indent=2), encoding="utf-8")
+        (site / ".nojekyll").touch()
+        if sum(p.stat().st_size for p in site.rglob("*") if p.is_file()) > 1_000_000_000:
+            raise RuntimeError("Exceeds GitHub Pages site size limit")
+        if output.exists():
+            output.rename(Path(tmp, "previous"))
+        site.rename(output)
+    print("Web sample:", output)
+
+
+if __name__ == "__main__":
+    main()

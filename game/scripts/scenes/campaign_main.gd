@@ -87,6 +87,9 @@ func _show_transfer(stage: String, current: int, total: int) -> void:
 
 ## 只有按需安装需要异步准备。离线包、本地同步和内置关卡保持原有同步路径。
 func _ensure_content(level_id: String, kind := "battle") -> String:
+	var web := get_node_or_null("/root/WebCampaign")
+	if web != null:
+		return await web.ensure_content(level_id, kind, _loading_screen)
 	var sess := session()
 	var installed := CampaignFormatScript.call_raw_dict(sess, "studio_download_source", [kind == "opening"])
 	if installed.is_empty():
@@ -366,6 +369,12 @@ func _ready() -> void:
 	add_child(_modal_layer)
 
 	var sess := session()
+	var web := get_node_or_null("/root/WebCampaign")
+	if web != null and not sess.is_studio_campaign():
+		var opened: Dictionary = web.open_sample(sess)
+		if not opened.ok:
+			open_error("样章加载失败", opened.error)
+			return
 	if srpg_ui and sess != null and sess.has_method("restore_installed_campaign"):
 		var already_open: bool = sess.call("is_studio_campaign")
 		var preferences := ConfigFile.new()
@@ -598,6 +607,11 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 	match screen_id:
 		"title":
 			var model := SrpgAdapter.title_model(sess)
+			if OS.has_feature("web_sample"):
+				model.title = "银泪烽烟"
+				model.subtitle = "战棋样章 · 序章至第二章"
+				model.status_text = "进度保存在本机浏览器" if OS.is_userfs_persistent() else "浏览器未启用持久存储，关闭页面可能丢失进度"
+				return model
 			if sess != null and sess.has_method("studio_identity"):
 				var identity: Array = sess.call("studio_identity")
 				if identity.size() == 3:
@@ -680,6 +694,8 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 		"saves.copy", "saves.rename", "saves.delete":
 			_open_save_action(action, str(payload.get("profile_id", "")))
 		"studio.projects":
+			if OS.has_feature("web_sample"):
+				return
 			if get_tree().change_scene_to_file("res://scenes/StudioProjects.tscn") == OK and sess != null and sess.has_method("leave_studio_campaign"):
 				sess.call("leave_studio_campaign")
 		"title.settings", "title.uikit":

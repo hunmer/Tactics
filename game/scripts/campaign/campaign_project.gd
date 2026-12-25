@@ -167,7 +167,7 @@ func campaign_opening() -> Dictionary:
 			if source.version == StudioLocalSyncScript.LIVE_VERSION:
 				root = source.version_dir
 			physical = root.path_join("blobs").path_join(file.sha256)
-		paths[path] = ProjectSettings.globalize_path(physical)
+		paths[path] = physical if physical.begins_with("res://web_data/") else ProjectSettings.globalize_path(physical)
 	for kind in ["videos", "backgrounds"]:
 		var resolved := {}
 		if opening.get(kind) is Dictionary:

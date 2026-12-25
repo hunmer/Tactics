@@ -166,8 +166,10 @@ func _play(id: String) -> void:
 
 func _play_video(ref_id: String) -> void:
 	var path: Variant = _flow.videos.get(ref_id)
-	# Only the server-resolved absolute paths in the launch payload can be opened.
-	if not path is String or not path.is_absolute_path() or path.contains("://") \
+	# Web 样章的剧情媒体由已校验的资源包挂载，其余来源仅允许本地绝对路径。
+	var packed := embedded and OS.has_feature("web_sample") and path is String \
+		and str(path).get_base_dir() == "res://web_data/campaign/videos" and str(path).ends_with(".ogv")
+	if not path is String or not path.is_absolute_path() or (path.contains("://") and not packed) \
 			or (not embedded and path.get_extension().to_lower() != "ogv") or not FileAccess.file_exists(path):
 		_fail("找不到可播放的 Ogg Theora 视频：%s" % ref_id)
 		return

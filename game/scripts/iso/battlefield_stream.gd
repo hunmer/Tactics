@@ -157,9 +157,10 @@ func _request(entry: Dictionary) -> Dictionary:
 func _finish_one_decode() -> void:
 	for key in _jobs.keys():
 		var pending: Dictionary = _jobs[key]
-		if not WorkerThreadPool.is_task_completed(pending.task):
-			continue
-		WorkerThreadPool.wait_for_task_completion(pending.task)
+		if pending.task >= 0:
+			if not WorkerThreadPool.is_task_completed(pending.task):
+				continue
+			WorkerThreadPool.wait_for_task_completion(pending.task)
 		_jobs.erase(key)
 		_adapter.finish_building_decode(pending.job)
 		return
@@ -168,7 +169,8 @@ func _finish_one_decode() -> void:
 func shutdown() -> void:
 	# 任务不访问场景节点。退出时收回线程池任务句柄，丢弃尚未上传的图像。
 	for pending: Dictionary in _jobs.values():
-		WorkerThreadPool.wait_for_task_completion(pending.task)
+		if pending.task >= 0:
+			WorkerThreadPool.wait_for_task_completion(pending.task)
 	_jobs.clear()
 
 

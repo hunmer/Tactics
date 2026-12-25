@@ -642,6 +642,9 @@ func start_building_decode(source: Dictionary) -> Dictionary:
 		"fallback": seed_content_building_path(descriptor.get("image", "")),
 		"frames": frames,
 	}
+	if OS.has_feature("web_sample"):
+		_decode_building(job)
+		return {"task": -1, "job": job}
 	var task := WorkerThreadPool.add_task(_decode_building.bind(job), false, "Building " + str(descriptor.id))
 	return {"task": task, "job": job}
 

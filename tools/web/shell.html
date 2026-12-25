@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactics · 银泪烽烟</title>
+$GODOT_HEAD_INCLUDE
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1220;color:#fff4dc;font:16px system-ui;overflow:hidden}
+canvas{display:block;outline:none;width:100vw;height:100vh}
+#cover{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 38%,#28364c,#101827 55%,#090d17)}
+#cover[hidden]{display:none}main{width:min(86vw,420px);padding:44px 20px;border-block:1px solid #b4965a66}
+small{color:#e3c78e;letter-spacing:.36em}h1{font:500 clamp(32px,6vw,54px) serif;letter-spacing:.15em;margin:24px 0}
+p{font-size:14px;color:#d2dbea;line-height:1.7}button{padding:12px 36px;background:#ebd19c;color:#131c2a;border:0;border-radius:3px;cursor:pointer;font:600 16px system-ui}
+button:hover{background:#ffebbf}progress{width:80%;accent-color:#f5d697;height:8px}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">需要支持 WebGL 2 的浏览器。</canvas>
+<section id="cover"><main>
+<small>TACTICS　/　战棋样章</small><h1>银泪烽烟</h1>
+<p id="status">序章至第二章 · 键鼠操作<br>进度保存在当前浏览器，请勿清除站点数据。</p>
+<progress hidden></progress><button id="play">进入游戏</button>
+</main></section>
+<script src="$GODOT_URL"></script>
+<script>
+const config = $GODOT_CONFIG;
+const engine = new Engine(config);
+const play = document.querySelector('#play'), message = document.querySelector('#status');
+const bar = document.querySelector('progress');
+// Use the browser's streaming fetch, independent of the engine frame rate.
+async function fetchPack(file, size, hash, update) {
+  const response = await fetch(file, {cache:'force-cache',signal:AbortSignal.timeout(180000)});
+  if (!response.ok) throw Error(file + ' HTTP ' + response.status);
+  const bytes = new Uint8Array(size), reader = response.body.getReader();
+  let offset = 0;
+  while (true) {
+    const {value,done} = await reader.read();
+    if (done) break;
+    bytes.set(value, offset);
+    offset += value.length;
+    update(offset/size);
+  }
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  const hex = Array.from(digest, b => b.toString(16).padStart(2,'0')).join('');
+  if (offset !== size || hex !== hash) throw Error(file + ' 校验失败');
+  return bytes;
+}
+window.loadSamplePack = (file,path,size,hash) => {
+  const state = {done:false,progress:0,error:''};
+  fetchPack(file,Number(size),hash,value => state.progress=value)
+    .then(bytes => engine.copyToFS(path,bytes))
+    .catch(e => state.error=String(e))
+    .finally(() => state.done=true);
+  return state;
+};
+play.onclick = async () => {
+  play.hidden = true;
+  try {
+    const missing = Engine.getMissingFeatures({threads:false});
+    if (missing.length) throw Error(missing.join(' / '));
+    message.textContent = '正在加载样章…';
+    bar.hidden = false;
+    const base = $BASE_PACK;
+    const data = await fetchPack(base.file,base.bytes,base.sha256,value => bar.value=value);
+    await engine.preloadFile(data, '/base.zip');
+    bar.removeAttribute('value');
+    await engine.startGame({onProgress(current,total){
+      if (total > 0) { bar.max=total; bar.value=current; message.textContent='正在加载样章 '+Math.floor(100*current/total)+'%'; }
+    }});
+    document.querySelector('#cover').hidden = true;
+    document.querySelector('canvas').focus();
+  } catch (e) {
+    message.textContent = '加载失败，请检查网络与浏览器支持。 '+e;
+    bar.hidden=true;play.hidden=false;play.textContent='重新加载';play.onclick=()=>location.reload();
+  }
+};
+</script>
+</body>
+</html>

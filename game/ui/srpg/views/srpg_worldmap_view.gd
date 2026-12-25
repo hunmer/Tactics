@@ -23,6 +23,7 @@ func _init() -> void:
 	var side_frame := layout.get_node("%ChapterDetail") as Control
 	var content := side_frame.get_parent() as PixelHBox
 	var studio := layout.get_node("%MapStudioProjectsButton") as Button
+	studio.visible = not OS.has_feature("web_sample")
 	var settings := layout.get_node("%MapSettingsButton") as Button
 	var back := layout.get_node("%BackButton") as Button
 	content.resized.connect(func() -> void:

@@ -174,7 +174,7 @@ function worldMarkers(points, flows) {
   }))
 }
 
-function packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flows) {
+export function packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flows) {
   const playable = node => node.kind === "scene" || node.kind === "video"
   const incoming = new Set(flows.flatMap(group => (group.transitions ?? []).map(edge => edge.to)))
   const isEntry = group => group.nodes.some(node => playable(node) || node.kind === "map") || group.transitions?.length

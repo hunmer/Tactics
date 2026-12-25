@@ -1,0 +1,66 @@
+name: Web sample
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish the tested sample to GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install archive compiler and browser test dependencies
+        run: |
+          npm ci --prefix game-archive --ignore-scripts --omit=dev
+          npm install --prefix .tmp/browser --no-audit --no-fund playwright-core@1.66.1
+      - name: Install Godot and single-thread Web template
+        working-directory: ${{ runner.temp }}
+        run: |
+          base=https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+          engine=Godot_v4.7.2-stable_linux.x86_64
+          templates=Godot_v4.7.2-stable_export_templates.tpz
+          for file in "$engine.zip" "$templates" SHA512-SUMS.txt; do
+            curl --fail --location --retry 3 "$base/$file" -o "$file"
+          done
+          sha512sum --check --ignore-missing SHA512-SUMS.txt
+          unzip -q "$engine.zip"
+          unzip -q "$templates" templates/web_nothreads_release.zip
+          echo "GODOT=$PWD/$engine" >> "$GITHUB_ENV"
+          echo "TEMPLATE=$PWD/templates/web_nothreads_release.zip" >> "$GITHUB_ENV"
+      - name: Test campaign startup and reload in Chromium
+        run: |
+          python3 tools/build_web.py --probe --template "$TEMPLATE"
+          NODE_PATH="$PWD/.tmp/browser/node_modules" CHROME="$(command -v google-chrome)" node tools/web/smoke.cjs
+      - name: Export without the test driver
+        run: python3 tools/build_web.py --template "$TEMPLATE"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .tmp/export/web
+  publish:
+    if: inputs.deploy && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

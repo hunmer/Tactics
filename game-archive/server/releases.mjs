@@ -216,14 +216,14 @@ export function publishedDocument(document, assets) {
 // P4 战役 campaign.json + campaign/levels/*.json）。不设文件数/单文件/总量预算
 // （内置档案带角色语音样本，预算挡内容）；正确性校验保留（字节缺失报错）。
 // 返回 {files, blobs} 或 {error, path?}。
-export function planAssetFiles({ assetsRoot, projectId, assets, baseFiles }) {
+export function planAssetFiles({ assetsRoot, projectId, assets, baseFiles, updatedMs = Date.now() }) {
   const extraFiles = []
   const assetBlobs = []
   const includedAssets = new Set()
   if (assets.size > 0) {
     const sortedAssets = [...assets.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
     const libraryBytes = Buffer.from(
-      JSON.stringify({ version: 1, updated_ms: Date.now(), settings: {}, assets: sortedAssets }, null, "\t") + "\n",
+      JSON.stringify({ version: 1, updated_ms: updatedMs, settings: {}, assets: sortedAssets }, null, "\t") + "\n",
       "utf8",
     )
     const librarySha = createHash("sha256").update(libraryBytes).digest("hex")

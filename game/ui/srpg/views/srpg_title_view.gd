@@ -16,6 +16,7 @@ func _init() -> void:
 	_layout.get_node("%ContinueButton").pressed.connect(func() -> void: emit_action("title.continue", {"save_id": str(model.get("save_id", ""))}))
 	_layout.get_node("%TitleSavesButton").pressed.connect(func() -> void: emit_action("title.saves"))
 	_layout.get_node("%TitleStudioProjectsButton").pressed.connect(func() -> void: emit_action("studio.projects"))
+	_layout.get_node("%TitleStudioProjectsButton").visible = not OS.has_feature("web_sample")
 	_layout.get_node("%TitleSettingsButton").pressed.connect(func() -> void: emit_action("title.settings"))
 
 
