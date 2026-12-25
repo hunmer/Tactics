@@ -116,12 +116,12 @@
 				"asset_id": "unit_bandit_raider"
 			},
 			{
-				"class": "swordsman",
-				"name": "帝国追击步兵",
+				"class": "archer",
+				"name": "帝国追击弓手",
 				"level": 2,
 				"x": 27,
 				"y": 5,
-				"asset_id": "unit_imperial_soldier"
+				"asset_id": "unit_crossbowman"
 			}
 		],
 		"user_assets": {
@@ -1908,6 +1908,14 @@
 						"x": 16,
 						"y": 16,
 						"asset_id": "unit_bandit_raider"
+					},
+					{
+						"class": "archer",
+						"name": "帝国追击弓手",
+						"level": 2,
+						"x": 27,
+						"y": 5,
+						"asset_id": "unit_crossbowman"
 					}
 				],
 				"deploymentLimit": 6

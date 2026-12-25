@@ -109,20 +109,18 @@
 				"asset_id": "unit_crossbowman"
 			},
 			{
-				"class": "swordsman",
-				"name": "帝国突击步兵",
+				"class": "mage",
+				"name": "帝国突击法师",
 				"level": 1,
 				"x": 5,
-				"y": 6,
-				"asset_id": "unit_imperial_soldier"
+				"y": 6
 			},
 			{
-				"class": "swordsman",
-				"name": "帝国南翼步兵",
+				"class": "mage",
+				"name": "帝国南翼法师",
 				"level": 1,
 				"x": 7,
-				"y": 8,
-				"asset_id": "unit_imperial_soldier"
+				"y": 8
 			}
 		],
 		"user_assets": {
@@ -1770,12 +1768,19 @@
 						"asset_id": "unit_crossbowman"
 					},
 					{
-						"class": "swordsman",
-						"name": "帝国突击步兵",
+						"class": "mage",
+						"name": "帝国突击法师",
 						"level": 1,
 						"x": 5,
-						"y": 6,
-						"asset_id": "unit_imperial_soldier"
+						"y": 6
+					},
+					{
+						"class": "archer",
+						"name": "帝国南翼弓手",
+						"level": 1,
+						"x": 7,
+						"y": 8,
+						"asset_id": "unit_crossbowman"
 					}
 				],
 				"deploymentLimit": 5

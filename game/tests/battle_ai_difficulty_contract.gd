@@ -290,6 +290,23 @@ func _test_pursue() -> void:
 	_expect(d_normal[&"moveTarget"] != null, "normal：够不着也朝最近敌移动")
 	var d_novice: Dictionary = EnemyAI.decide(king, grid, [far], &"novice")
 	_expect(d_novice[&"moveTarget"] == null, "novice：原地待命（pursue=false）")
+	# 直线受阻，必须先向上绕行。死路不能朝墙反复待命。
+	for y in range(2, 9):
+		grid.tiles[y][3] = TerrainData.get_tile(&"wall")
+	_expect(EnemyAI.decide(king, grid, [far]).moveTarget == Vector2i(2, 3), "绕墙追击")
+	_expect(PlayerAI.decide(king, grid, [far], {"strategy": "nearest"}).moveTarget == Vector2i(2, 3), "托管绕墙追击")
+	for y in range(2):
+		grid.tiles[y][3] = TerrainData.get_tile(&"wall")
+	_expect(EnemyAI.decide(king, grid, [far]).moveTarget == king.position, "封闭区域不可穿墙")
+	var other := far.duplicate(true)
+	other.id = &"u_p_other"
+	grid.place_unit(other, 0, 0)
+	_expect(EnemyAI.decide(king, grid, [far, other]).moveTarget != king.position, "跳过被隔断的近敌")
+	var open := _mk_grid([king, far], 9, 9)
+	king.stats.mov = 2
+	open.tiles[4][3] = TerrainData.get_tile(&"forest")
+	_expect(open.pursuit_stop(king, [far], [1, 1]) == Vector2i(3, 4), "森林消耗两点移动力")
+	_expect(open.pursuit_stop(king, [far], [4, 4]) == king.position, "已处在有效射程无需追击")
 
 
 # ============================================================

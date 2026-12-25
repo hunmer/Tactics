@@ -6,7 +6,7 @@
 ## - 其它策略在 EnemyAI 的「枚举可停留格 × 可达敌人」基础上，对 CombatSystem.preview 的伤害
 ##   按 strategy 加权打分，priorityTargetId 命中加绝对权重；难度档的残血集火加分同样生效，
 ##   候选选择按难度档 best/worst（novice 选最差）。
-## 无可攻击目标时，朝优先目标（若存活）或最近敌人移动（复用 EnemyAI fallback）。
+## 无可攻击目标时，按移动消耗追向优先目标或其他敌人的可达攻击格。
 
 class_name PlayerAI
 extends RefCounted
@@ -109,36 +109,10 @@ static func decide(unit: Dictionary, grid: GridSystem, enemies: Array, pref: Dic
 	if not AIDifficultyScoring.should_pursue(prof):
 		return { &"moveTarget": null, &"attackTarget": {}, &"action": { &"type": &"normal" } }
 
-	# 无可攻击目标 → 朝优先目标（若存活）或最近敌人移动
-	var move_target: Dictionary = {}
-	if priority_id != "":
-		for p in enemies:
-			if not p[&"isDead"] and p[&"id"] == priority_id:
-				move_target = p
-				break
-	if move_target.is_empty():
-		var nearest_dist := INF
-		for p in enemies:
-			if p[&"isDead"]:
-				continue
-			var d: int = absi(p[&"position"].x - ep.x) + absi(p[&"position"].y - ep.y)
-			if d < nearest_dist:
-				nearest_dist = d
-				move_target = p
-	if move_target.is_empty():
-		return { &"moveTarget": null, &"attackTarget": {}, &"action": { &"type": &"normal" } }
-
-	# 在移动范围内找最接近 move_target 的格子
-	var closest_stop = null
-	var closest_dist := INF
-	for k in move_range.keys():
-		var parts := (k as String).split(",")
-		var x: int = parts[0].to_int()
-		var y: int = parts[1].to_int()
-		var d: int = absi(x - move_target[&"position"].x) + absi(y - move_target[&"position"].y)
-		if d < closest_dist:
-			closest_dist = d
-			closest_stop = Vector2i(x, y)
+	# 无可攻击目标 → 按移动消耗追向可达攻击格，保留指定目标限制
+	var priority := _find_alive(enemies, priority_id)
+	var targets := [priority] if not priority.is_empty() else enemies
+	var closest_stop := grid.pursuit_stop(unit, targets, attack_range)
 	return { &"moveTarget": closest_stop, &"attackTarget": {}, &"action": { &"type": &"normal" } }
 
 

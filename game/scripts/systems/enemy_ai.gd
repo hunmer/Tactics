@@ -7,7 +7,7 @@
 ##      - 技能：(stop, skill, skill_targets) → 技能效果评分
 ##      - 物品：(stop, item, item_targets) → 物品效果评分
 ##   3. 选全局最高分，返回 {moveTarget, action:{type, ...}}。
-##   4. 无攻击/技能/物品候选时，朝最近敌人移动（novice 档原地待命）。
+##   4. 无攻击/技能/物品候选时，按移动消耗追向可达攻击格（novice 档原地待命）。
 ##
 ## 返回结构：
 ##   { moveTarget: Vector2i|null,
@@ -98,13 +98,10 @@ static func decide(
 			&"action": act,
 		}
 
-	# 无任何行动候选 → 朝最近敌人移动（novice 档原地待命）
+	# 无任何行动候选 → 按移动消耗追向可达攻击格（novice 档原地待命）
 	if not AIDifficultyScoring.should_pursue(prof):
 		return { &"moveTarget": null, &"attackTarget": {}, &"action": { &"type": &"normal" } }
-	var nearest := _nearest_player(ep, players)
-	if nearest.is_empty():
-		return { &"moveTarget": null, &"attackTarget": {}, &"action": { &"type": &"normal" } }
-	var closest := _closest_stop_to(move_range, nearest[&"position"])
+	var closest := grid.pursuit_stop(enemy, players, attack_range)
 	return {
 		&"moveTarget": closest,
 		&"attackTarget": {},
@@ -359,35 +356,6 @@ static func _try_best(best: Dictionary, stop: Vector2i, score: float, action: Di
 		best[&"stop"] = stop
 		best[&"score"] = score
 		best[&"action"] = action
-
-
-## 找最近的存活玩家单位。
-static func _nearest_player(ep: Vector2i, players: Array) -> Dictionary:
-	var nearest: Dictionary = {}
-	var nearest_dist := INF
-	for p in players:
-		if p.get(&"isDead", false):
-			continue
-		var d: int = absi(p[&"position"].x - ep.x) + absi(p[&"position"].y - ep.y)
-		if d < nearest_dist:
-			nearest_dist = d
-			nearest = p
-	return nearest
-
-
-## 在 move_range 内找最接近 goal 的格子。
-static func _closest_stop_to(move_range: Dictionary, goal: Vector2i) -> Vector2i:
-	var closest := goal
-	var closest_dist := INF
-	for k in move_range.keys():
-		var parts := (k as String).split(",")
-		var x: int = parts[0].to_int()
-		var y: int = parts[1].to_int()
-		var d: int = absi(x - goal.x) + absi(y - goal.y)
-		if d < closest_dist:
-			closest_dist = d
-			closest = Vector2i(x, y)
-	return closest
 
 
 ## 决定最终 moveTarget：若 best.stop == 当前位置则不动；否则取 best.stop。

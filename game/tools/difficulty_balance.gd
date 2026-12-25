@@ -66,7 +66,8 @@ func _sample(map_id: String, chapter: Dictionary, preset: Dictionary, count: int
 	var no_attacks := 0
 	var turns := 0
 	var deaths := 0
-	for i in range(1, count + 1):
+	var first := maxi(1, OS.get_environment("BALANCE_FIRST_SEED").to_int())
+	for i in range(first, first + count):
 		var battle := chapter.duplicate(true)
 		var run := Runner.run({
 			"version": 1, "id": map_id, "source": map_id, "seed": i, "chapter": battle,
@@ -80,6 +81,7 @@ func _sample(map_id: String, chapter: Dictionary, preset: Dictionary, count: int
 		var outcome: Dictionary = run.result.outcome
 		if run.exit_code == 3:
 			capped += 1
+			print("%s %s seed=%d %s" % [map_id, preset.name, i, outcome.stop_reason])
 			if not run.events.any(func(event): return event.type == &"attack"):
 				no_attacks += 1
 		elif run.exit_code != 0 or not outcome.battle_over:
@@ -89,8 +91,8 @@ func _sample(map_id: String, chapter: Dictionary, preset: Dictionary, count: int
 		turns += mini(outcome.turns, run.result.limits.max_turns)
 		for unit: Dictionary in battle.playerUnits:
 			deaths += int(unit.isDead)
-	print("%s %s %dv%d 胜 %d/%d (%.0f%%) 负 %d 超限 %d（其中无普攻 %d）平均回合 %.2f 平均阵亡 %.2f" % [
+	print("%s %s %dv%d 种子 %d–%d 胜 %d/%d (%.0f%%) 负 %d 超限 %d（其中无普攻 %d）平均回合 %.2f 平均阵亡 %.2f" % [
 		map_id, preset.name, chapter.playerUnits.size(), chapter.enemyUnits.size(),
-		wins, count, 100.0 * wins / count, count - wins - capped, capped, no_attacks,
+		first, first + count - 1, wins, count, 100.0 * wins / count, count - wins - capped, capped, no_attacks,
 		float(turns) / count, float(deaths) / count])
 	return capped

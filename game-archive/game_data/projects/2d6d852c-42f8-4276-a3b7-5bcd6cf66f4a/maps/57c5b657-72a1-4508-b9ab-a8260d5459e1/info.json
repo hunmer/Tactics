@@ -133,22 +133,6 @@
 				"is_boss": true
 			},
 			{
-				"class": "knight",
-				"name": "帝国重装骑兵甲",
-				"level": 5,
-				"x": 10,
-				"y": 26,
-				"asset_id": "unit_imperial_cavalry"
-			},
-			{
-				"class": "knight",
-				"name": "帝国重装骑兵乙",
-				"level": 5,
-				"x": 10,
-				"y": 30,
-				"asset_id": "unit_imperial_cavalry"
-			},
-			{
 				"class": "recruitKnight",
 				"name": "帝国先锋轻骑",
 				"level": 5,
@@ -170,22 +154,6 @@
 				"x": 42,
 				"y": 22,
 				"asset_id": "unit_theocracy_lancer"
-			},
-			{
-				"class": "lancer",
-				"name": "圣裁枪兵乙",
-				"level": 5,
-				"x": 44,
-				"y": 24,
-				"asset_id": "unit_theocracy_lancer"
-			},
-			{
-				"class": "mage",
-				"name": "圣裁光法",
-				"level": 5,
-				"x": 46,
-				"y": 22,
-				"asset_id": "unit_theocracy_cleric"
 			}
 		],
 		"user_assets": {
@@ -1895,14 +1863,6 @@
 						"level": 5,
 						"x": 42,
 						"y": 22,
-						"asset_id": "unit_theocracy_lancer"
-					},
-					{
-						"class": "lancer",
-						"name": "圣裁枪兵乙",
-						"level": 5,
-						"x": 44,
-						"y": 24,
 						"asset_id": "unit_theocracy_lancer"
 					}
 				],

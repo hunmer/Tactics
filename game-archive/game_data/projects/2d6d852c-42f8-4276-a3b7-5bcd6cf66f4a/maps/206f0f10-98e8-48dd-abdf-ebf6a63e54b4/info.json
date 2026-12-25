@@ -143,22 +143,6 @@
 				"asset_id": "unit_theocracy_lancer"
 			},
 			{
-				"class": "lancer",
-				"name": "圣裁轻骑",
-				"level": 3,
-				"x": 23,
-				"y": 3,
-				"asset_id": "unit_imperial_cavalry"
-			},
-			{
-				"class": "mage",
-				"name": "圣裁光法",
-				"level": 3,
-				"x": 21,
-				"y": 5,
-				"asset_id": "unit_theocracy_cleric"
-			},
-			{
 				"class": "archer",
 				"name": "圣裁弓手",
 				"level": 3,
@@ -1993,12 +1977,12 @@
 						"is_boss": true
 					},
 					{
-						"class": "lancer",
+						"class": "mage",
 						"name": "圣裁小队长",
 						"level": 4,
 						"x": 19,
 						"y": 6,
-						"asset_id": "unit_theocracy_lancer"
+						"asset_id": "unit_theocracy_cleric"
 					},
 					{
 						"class": "lancer",
@@ -2015,22 +1999,6 @@
 						"x": 17,
 						"y": 10,
 						"asset_id": "unit_theocracy_lancer"
-					},
-					{
-						"class": "lancer",
-						"name": "圣裁轻骑",
-						"level": 3,
-						"x": 23,
-						"y": 3,
-						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "mage",
-						"name": "圣裁光法",
-						"level": 3,
-						"x": 21,
-						"y": 5,
-						"asset_id": "unit_theocracy_cleric"
 					}
 				],
 				"deploymentLimit": 7

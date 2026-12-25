@@ -265,7 +265,7 @@
 		],
 		"enemyUnits": [
 			{
-				"class": "bishop",
+				"class": "mage",
 				"name": "圣裁祭司",
 				"level": 6,
 				"x": 33,
@@ -328,14 +328,6 @@
 				"x": 60,
 				"y": 40,
 				"asset_id": "unit_crossbowman"
-			},
-			{
-				"class": "soldier",
-				"name": "奴隶营巡逻兵",
-				"level": 4,
-				"x": 48,
-				"y": 40,
-				"asset_id": "unit_theocracy_lancer"
 			}
 		],
 		"user_assets": {
@@ -2076,7 +2068,7 @@
 				],
 				"enemyUnits": [
 					{
-						"class": "bishop",
+						"class": "mage",
 						"name": "圣裁祭司",
 						"level": 6,
 						"x": 33,
@@ -2147,7 +2139,7 @@
 				],
 				"enemyUnits": [
 					{
-						"class": "bishop",
+						"class": "mage",
 						"name": "圣裁祭司",
 						"level": 6,
 						"x": 33,
@@ -2201,14 +2193,6 @@
 						"level": 4,
 						"x": 52,
 						"y": 52,
-						"asset_id": "unit_crossbowman"
-					},
-					{
-						"class": "archer",
-						"name": "哨塔光箭手乙",
-						"level": 4,
-						"x": 60,
-						"y": 40,
 						"asset_id": "unit_crossbowman"
 					}
 				],

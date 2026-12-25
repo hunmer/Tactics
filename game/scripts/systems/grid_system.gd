@@ -168,6 +168,48 @@ func compute_move_range(
 	return result
 
 
+## 多目标 Dijkstra。追到可出手的格子，允许绕路时暂时远离目标。
+## 按累计移动消耗分桶，每格同时记录本回合能走到的最远路径前缀。
+func pursuit_stop(unit: Dictionary, targets: Array, reach: Array) -> Vector2i:
+	var start: Vector2i = unit.position
+	var budget: int = unit.stats.mov
+	var goals := {}
+	var radius := maxi(1, reach[1])
+	var minimum := maxi(1, reach[0])
+	for target: Dictionary in targets:
+		if target.isDead:
+			continue
+		for dx in range(-radius, radius + 1):
+			var span := radius - absi(dx)
+			for dy in range(-span, span + 1):
+				if absi(dx) + absi(dy) >= minimum:
+					goals[target.position + Vector2i(dx, dy)] = true
+	if goals.is_empty() or goals.has(start):
+		return start
+	var buckets := [[start]]
+	var stops := {start: start}
+	var cost := 0
+	while cost < buckets.size():
+		for cell: Vector2i in buckets[cost]:
+			if goals.has(cell):
+				return stops[cell]
+			for delta in DIRS:
+				var next := cell + Vector2i(delta[0], delta[1])
+				# 入格消耗只取决于目的格，首次从最低成本的邻格发现时已是最短路。
+				if stops.has(next):
+					continue
+				var step := _move_cost(next.x, next.y, unit.moveType)
+				if step >= 99 or step > budget:
+					continue
+				var total := cost + step
+				stops[next] = next if total <= budget else stops[cell]
+				while buckets.size() <= total:
+					buckets.append([])
+				buckets[total].append(next)
+		cost += 1
+	return start
+
+
 ## 计算单位的【移动范围】与【攻击范围】——两个相互独立的概念。
 ## attack_tiles 仅反映"原地能打到哪里"，与移动范围解耦（保留原设计意图）。
 ## 返回 { moveRange:{}, attackTiles:{}(用 set 语义的 Dictionary) }
