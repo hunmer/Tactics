@@ -15,6 +15,7 @@ import { useAssetImage } from "../useAssetImage"
 import type { AssetsController } from "../useAssets"
 import media from "../../../../shared/weapon_media.json"
 import catalog from "../../../../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/weapons/catalog.json?raw"
+import mountedJson from "../../../../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/weapons/mounted.json?raw"
 import { outfitActor, useOutfit } from "./OutfitTab"
 import "./weapon-editor.css"
 
@@ -34,9 +35,20 @@ function actorCells(a?: AssetDescriptor) {
 }
 
 // 动作与重置均使用当前换装轨迹，避免回退到旧素体的握点。
+const mountedTracks = JSON.parse(mountedJson) as Record<string, Track>
+const mountedSheets = import.meta.glob<string>(
+  "../../../../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/characters/riding/{horse_sword,horse_lance,wyvern_lance}_{mount,rider,weapon}.webp",
+  { eager: true, import: "default", query: "?url" },
+)
+const mountedUrls = Object.fromEntries(Object.entries(mountedSheets).map(([path, url]) => [path.split("/").pop()!.split(".")[0], url]))
+const mountedNames: Record<string, string> = { horse_sword: "战马挥剑", horse_lance: "战马刺枪", wyvern_lance: "飞龙刺枪" }
 const actions = Object.entries(stock)
   .filter(([wid]) => !wid.startsWith("studio_"))
   .map(([wid, {name, weapon}]) => ({wid, name, id: weapon.action, tracks: weapon.tracks, cue: weapon.cue}))
+
+for (const [id, track] of Object.entries(mountedTracks)) {
+  actions.push({ id, name: mountedNames[id], wid: id.endsWith("sword") ? "iron_sword" : "iron_lance", tracks: { [id]: track }, cue: undefined })
+}
 
 function useImage(url?: string) {
   const [img, set] = useState<HTMLImageElement>()
@@ -128,7 +140,11 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
   const outfit = useOutfit(outfitId)
   const actorUrl = useAssetImage(actor && !outfitId ? assetBlobUrl(c.projectId, actor.id, actor.sha256) : null)
   const image = useImage(actor ? actorUrl : custom)
-  const body = outfitId ? outfit?.strip?.(id) : image
+  const mounted = !!mountedTracks[id]
+  const mount = useImage(mountedUrls[id + "_mount"])
+  const mountedBody = useImage(mountedUrls[id + "_rider"])
+  const reference = useImage(mountedUrls[id + "_weapon"])
+  const body = mounted ? mountedBody : outfitId ? outfit?.strip?.(id) : image
   const castKey = id + "_cast"
   const trackId = outfitId && outfitId !== "hero" && fallback.tracks[castKey] ? castKey : id
   const resetTrack = original?.tracks[trackId] ?? fallback.tracks[trackId]
@@ -145,8 +161,9 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
   const bind = (patch: Partial<WeaponCue>) => save({cue: {...cue, ...patch}})
   useEffect(() => {
     if (!playing) return
-    if (i === cue.soundFrame) audition()
-    else if (cue.sound === "spellpulse" && i === Math.max(0, cue.soundFrame - 4))
+    const soundFrame = mounted ? clamp(10 + cue.soundFrame - cue.frame, 0, 15) : cue.soundFrame
+    if (i === soundFrame) audition()
+    else if (cue.sound === "spellpulse" && i === Math.max(0, soundFrame - 4))
       audition("manarise", cue.volume * 0.55)
   }, [playing, i])
   useEffect(() => () => { audio.current?.pause() }, [playing, cue.sound])
@@ -221,9 +238,19 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
         target.save()
         target.translate(t.x, t.y)
         target.rotate((t.rot * Math.PI) / 180)
-        target.scale(t.scale * (t.flipX ? -1 : 1), t.scale * (t.flipY ? -1 : 1))
+        target.scale(t.scale * (t.flipX ? -1 : 1) * (mounted && id.endsWith("_lance") ? 0.6 : 1), t.scale * (t.flipY ? -1 : 1))
         target.drawImage(weapon, -data.pivot[0], -data.pivot[1])
         target.restore()
+      }
+    }
+    function drawBody(target: CanvasRenderingContext2D, n: number) {
+      if (mounted) {
+        for (const layer of [mount, mountedBody]) {
+          if (layer) target.drawImage(layer, n * 128, 0, 128, 128, 0, 0, 64, 64)
+        }
+      } else if (body) {
+        const cell = cells?.[n] ?? (actor ? idle : n)
+        target.drawImage(body, cell % cols * 64, Math.floor(cell / cols) * 64, 64, 64, 0, 0, 64, 64)
       }
     }
     for (const n of frames) {
@@ -233,9 +260,7 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
       sheet.beginPath()
       sheet.rect(0, 0, 64, 64)
       sheet.clip()
-      const cell = cells?.[n] ?? (actor ? idle : n)
-      const drawActor = () =>
-        body && sheet.drawImage(body, (cell % cols) * 64, Math.floor(cell / cols) * 64, 64, 64, 0, 0, 64, 64)
+      const drawActor = () => drawBody(sheet, n)
       if (t.zOrder === "front") drawActor()
       drawWeapon(sheet, t)
       if (t.zOrder === "behind") drawActor()
@@ -256,8 +281,8 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
     if (flags["洋葱皮"] && i) ctx.drawImage(timeline.current!, 64 * (i - 1), 0, 64, 64, 0, 0, 64, 64)
     ctx.globalAlpha = 1
     if (flags["原图"] && body) {
-      const cell = cells?.[i] ?? (actor ? idle : i)
-      ctx.drawImage(body, cell % cols * 64, Math.floor(cell / cols) * 64, 64, 64, 0, 0, 64, 64)
+      drawBody(ctx, i)
+      if (mounted && reference) ctx.drawImage(reference, i * 128, 0, 128, 128, 0, 0, 64, 64)
     }
     if (!flags["原图"]) ctx.drawImage(preview.current!, 0, 0)
     // 时间轴和导出仍为 64px，主画布额外显示伸出格子的武器。
@@ -268,9 +293,10 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
     ctx.clip("evenodd")
     if (!flags["原图"]) drawWeapon(ctx, p)
     ctx.restore()
-    const phase = i - cue.frame + 2
+    const impact = mounted ? 10 : cue.frame
+    const phase = i - impact + 2
     if (!flags["原图"] && effect && phase >= 0 && phase < 6) {
-      const t = track.bakedFrames[Math.min(i, cue.frame)]
+      const t = track.bakedFrames[Math.min(i, impact)]
       const bow = id === "bow_shoot"
       const angle = (t.rot - (bow ? 0 : 90)) * Math.PI / 180
       const reach = bow ? 2 : (data.pivot[1] - 1) * t.scale
@@ -330,7 +356,12 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
       pose({ x: snap(x + d.dx), y: snap(y + d.dy) })
     }
   }
+  const availableActions = actions.filter(a => !mountedTracks[a.id] || a.wid === wid)
   function payload() {
+    const tracks = { ...data.tracks }
+    for (const action of availableActions) {
+      if (mountedTracks[action.id]) tracks[action.id] ??= mountedTracks[action.id]
+    }
     return JSON.stringify(
       {
         schemaVersion: 1,
@@ -338,7 +369,7 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
         frameHeight: 64,
         fps,
         weapons: { [wid]: { name: form.name, width: form.width, height: form.height, pivot: data.pivot, cue } },
-        tracks: Object.fromEntries(Object.entries(data.tracks).map(([aid, t]) => [aid + "::" + wid, t])),
+        tracks: Object.fromEntries(Object.entries(tracks).map(([aid, t]) => [aid + "::" + wid, t])),
       },
       null,
       2,
@@ -349,7 +380,7 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
       const json = JSON.parse(await file.text())
       const tracks = { ...data.tracks }
       let count = 0
-      for (const key of actions.flatMap(a => Object.keys(a.tracks))) {
+      for (const key of availableActions.flatMap(a => Object.keys(a.tracks))) {
         const t = json.tracks?.[key + "::" + wid]
         if (t) {
           tracks[key] = bake({ ...t, masks: t.masks ?? {} })
@@ -423,13 +454,16 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
             play(false)
           }}
         >
-          {actions.map((a) => (
+          {availableActions.map((a) => (
             <option key={a.id} value={a.id}>
               {a.name} · {a.id}
-              {a.id === data.action ? " ★" : ""}
+              {a.id === data.action ? " ★" : data.tracks[a.id] ? " ✓" : mountedTracks[a.id] ? "（内置）" : ""}
             </option>
           ))}
         </select>
+        <button disabled={!!data.tracks[trackId]} onClick={() => change({})}>
+          {data.tracks[trackId] ? "已绑定" : "绑定动作"}
+        </button>
         <button
           onClick={() => {
             const frame = fallback.cue?.frame ?? cue.frame
@@ -439,9 +473,9 @@ export default function WeaponEditor({ controller: c }: { controller: AssetsCont
               cue: { ...cue, frame, soundFrame: clamp(frame + cue.soundFrame - cue.frame, 0, 15) },
             })
           }}
-          disabled={data.action === id && !!form.weapon}
+          disabled={mounted || (data.action === id && !!form.weapon)}
         >
-          设为默认动作
+          设为徒步默认动作
         </button>
         <button
           onClick={() => {

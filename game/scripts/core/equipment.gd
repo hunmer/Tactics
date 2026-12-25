@@ -249,13 +249,16 @@ static func slot_of(id: StringName) -> StringName:
 
 ## 该职业可穿的条目摘要（通用 + 显式授权），供营地装卸 UI。
 ## 形状：[{ id:String, name:String, slot:String, icon_id:String, stats:Dictionary, universal:bool }]
-static func catalog_for(class_id: StringName) -> Array:
+static func catalog_for(class_id: StringName, unit := {}) -> Array:
 	_ensure_loaded()
 	var out: Array = []
 	for key in _entries:
 		var e: Dictionary = _entries[key]
 		var allowed: Array = e[&"allowed_professions"]
-		if not allowed.is_empty() and not allowed.has(class_id) and not allowed.has(ProfessionData.base_job(class_id)):
+		if e.slot in [&"weapon", &"staff"] and not WeaponData.mounted_types(unit).is_empty():
+			if not can_equip(unit, key).ok:
+				continue
+		elif not allowed.is_empty() and not allowed.has(class_id) and not allowed.has(ProfessionData.base_job(class_id)):
 			continue
 		out.append({
 			id = String(e[&"id"]),
@@ -276,6 +279,9 @@ static func can_equip(unit: Dictionary, entry_id: StringName) -> Dictionary:
 		return { ok = false, reason = "未知装备：%s" % String(entry_id), slot = &"" }
 	var slot: StringName = e[&"slot"]
 	var class_id := StringName(String(unit.get(&"classId", "")))
+	if slot in [&"weapon", &"staff"] and not WeaponData.mounted_types(unit).is_empty():
+		var legal := WeaponData.form_allows(unit, WeaponData.WEAPONS[e.weapon_id].type)
+		return {ok = legal, reason = "" if legal else "当前骑乘形态无法使用该武器", slot = slot}
 	var allowed: Array = e[&"allowed_professions"]
 	if not allowed.is_empty():
 		if not ProfessionData.has_profession(class_id):
@@ -474,6 +480,15 @@ static func normalize_unit_equipment(unit: Dictionary) -> String:
 	var check := { ok = true, reason = "" }
 	for slot in eq_out:
 		check = can_equip(unit, eq_out[slot])
+		# 切换形态保留另一形态已装备的武器，使用权由 current_slot 决定。
+		if not check.ok and slot in [&"weapon", &"staff"] and (unit.has("mountedMoveType") or not WeaponData.mounted_types(unit).is_empty()):
+			var other := unit.duplicate()
+			if other.has("mountedMoveType"):
+				other.moveType = other.mountedMoveType
+				other.erase("mountedMoveType")
+			else:
+				other.mountedMoveType = unit.get("moveType", &"foot")
+			check = can_equip(other, eq_out[slot])
 		if not bool(check.ok):
 			return "单位 %s 装备授权失效：%s" % [String(unit.get(&"id", "?")), String(check.reason)]
 	unit[&"equipment"] = eq_out

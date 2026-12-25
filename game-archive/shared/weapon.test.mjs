@@ -1,3 +1,4 @@
+import mounted from "../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/weapons/mounted.json" with { type: "json" }
 import test from "node:test"
 import assert from "node:assert/strict"
 import { bake, validateWeapon } from "./weapon.mjs"
@@ -32,4 +33,16 @@ test("声画绑定允许静音，拒绝未知素材、越界帧和无效音量",
   assert.equal(validateWeapon({ ...weapon, cue: { ...cue, sound: "", effect: "" } }), null)
   for (const patch of [{ effect: "../other" }, { sound: "absent" }, { soundFrame: 16 }, { frame: -1 }, { volume: 101 }])
     assert.equal(validateWeapon({ ...weapon, cue: { ...cue, ...patch } }).path, "weapon.cue")
+})
+
+test("骑乘轨迹共存，修改战马刺枪不影响徒步和飞龙", () => {
+  const weapon = { pivot: [4, 28], action: "thrust", tracks: { thrust: track, ...mounted } }
+  assert.equal(validateWeapon(weapon), null)
+  const copy = JSON.parse(JSON.stringify(weapon))
+  copy.tracks.horse_lance.keyframes[5].x += 1
+  copy.tracks.horse_lance = bake(copy.tracks.horse_lance)
+  assert.notDeepEqual(copy.tracks.horse_lance.bakedFrames, mounted.horse_lance.bakedFrames)
+  assert.deepEqual(copy.tracks.wyvern_lance, mounted.wyvern_lance)
+  assert.deepEqual(copy.tracks[copy.action], track)
+  assert.deepEqual(bake(mounted.horse_sword), mounted.horse_sword)
 })

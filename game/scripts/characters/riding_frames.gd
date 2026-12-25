@@ -117,16 +117,16 @@ static func frame(look: String, gait: int, facing: int, index: int, mount_id := 
 	return _strips[key][index % 12] if _strips.has(key) else null
 
 
-static func special_frame(look: String, mount: String, action: Special, index: int) -> Texture2D:
+static func special_frame(look: String, mount: String, action: Special, index: int, strike := "") -> Texture2D:
 	if mount.is_empty() or not LABELS.has(mount):
 		return null
-	var key := "%s/%s/special/%d" % [look, mount, action]
+	var key := "%s/%s/special/%d/%s" % [look, mount, action, strike]
 	if not _strips.has(key):
-		_cache_strip(key, _special_strip(look, mount, action), 16)
+		_cache_strip(key, _special_strip(look, mount, action, strike), 16)
 	return _strips[key][clampi(index, 0, 15)] if _strips.has(key) else null
 
 
-static func _special_strip(look: String, mount: String, action: Special) -> Image:
+static func _special_strip(look: String, mount: String, action: Special, strike := "") -> Image:
 	var actor := look.get_slice("@", 0)
 	var horse := is_horse(mount)
 	var row := int(action) + (0 if horse else 4)
@@ -141,6 +141,11 @@ static func _special_strip(look: String, mount: String, action: Special) -> Imag
 	var result := skin.get_region(Rect2i(0, int(action) * 128, 2048, 128))
 	var rider := suit.get_region(rect)
 	rider.blend_rect(head, rect, Vector2i.ZERO)
+	# 在现有头部、职业装与坐骑皮肤上叠加按骑战握点制作的持械手臂。
+	if not strike.is_empty():
+		var arm := _layer(strike + "_arm")
+		if arm != null:
+			rider.blend_rect(arm, Rect2i(0, 0, 2048, SIZE), Vector2i.ZERO)
 	# 骑手与坐骑共用工坊原始帧坐标。
 	result.blend_rect(rider, Rect2i(0, 0, 2048, 128), Vector2i.ZERO)
 	return result

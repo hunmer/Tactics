@@ -518,7 +518,7 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		}
 	var catalog: Array = []
 	var listed := {}
-	for item: Variant in EquipmentDataScript.catalog_for(class_id):
+	for item: Variant in EquipmentDataScript.catalog_for(class_id, unit):
 		if item is not Dictionary:
 			continue
 		var entry: Dictionary = item

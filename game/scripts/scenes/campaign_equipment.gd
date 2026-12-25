@@ -215,7 +215,7 @@ func _make_bonus_label(unit: Dictionary) -> Label:
 ## 可装备清单：catalog_for（通用 + 显式授权）按固定槽序分组展示；
 ## 已装备条目按钮置灰「已装备」，其余可点击安装（同槽即替换）。
 func _append_catalog(unit: Dictionary, equipped: Dictionary) -> void:
-	var catalog: Array = EquipmentDataScript.catalog_for(_class_id_of(unit))
+	var catalog: Array = EquipmentDataScript.catalog_for(_class_id_of(unit), unit)
 	var appended := false
 	for slot: StringName in EquipmentDataScript.SLOTS:
 		var group: Array = []

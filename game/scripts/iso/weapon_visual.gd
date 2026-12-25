@@ -15,6 +15,8 @@ const BY_TYPE := {
 const IMPACT := {"axe_sweep": 10, "hammer_slam": 10, "bow_shoot": 12,
 	"staff_cast": 10, "greatsword_cleave": 3, "shield_bash": 10}
 static var _defaults: Dictionary = {}
+static var _mounted_tracks := {}
+const MOUNT_IMPACT := 10
 var equipment: Dictionary
 var impact := 6
 var _cache := {}
@@ -33,6 +35,8 @@ static func weapon_id(unit: Dictionary) -> String:
 
 
 static func resolve(unit: Dictionary, chapter: Dictionary) -> Dictionary:
+	if not WeaponData.form_allows(unit, WeaponData.active_type(unit)):
+		return {}
 	var id := weapon_id(unit)
 	if id.is_empty():
 		return {}
@@ -68,7 +72,7 @@ static func resolve(unit: Dictionary, chapter: Dictionary) -> Dictionary:
 	var track := attack_track(spec, look)
 	if track.get("bakedFrames", []).size() != 16 or spec.get("pivot", []).size() != 2:
 		return {}
-	return {"id": id, "action": action, "image": image, "track": track, "look": String(look),
+	return {"id": id, "action": action, "kind": String(WeaponData.active_type(unit)), "tracks": spec.tracks, "image": image, "track": track, "look": String(look),
 		"cue": spec.get("cue", _defaults.get(id, {}).get("weapon", {}).get("cue", {})),
 		"pivot": Vector2(spec.pivot[0], spec.pivot[1])}
 
@@ -80,6 +84,26 @@ static func attack_track(spec: Dictionary, look: StringName) -> Dictionary:
 	if look != &"hero" and not String(look).contains("@") and FreeCharacterSheet.layered(look):
 		return tracks.get(action + "_cast", tracks.get(action, {}))
 	return tracks.get(action, {})
+
+
+func mounted_action(mount: String) -> String:
+	if mount.is_empty():
+		return ""
+	var kind := String(equipment.get("kind", ""))
+	if mount.begins_with("horse") and kind in ["sword", "lance"]:
+		return "horse_" + kind
+	return "wyvern_lance" if mount.begins_with("wyvern") and kind == "lance" else ""
+
+
+func mounted_track(action: String) -> Dictionary:
+	var custom: Dictionary = equipment.get("tracks", {}).get(action, {})
+	if custom.get("bakedFrames", []).size() == 16:
+		return custom
+	if _mounted_tracks.is_empty():
+		var path := Seed.readable_path("weapons/mounted.json")
+		if not path.is_empty():
+			_mounted_tracks = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return _mounted_tracks.get(action, {})
 
 
 func setup(data: Dictionary, actor: Sprite3D) -> void:
@@ -108,14 +132,16 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 	flip_h = actor.flip_h
 	modulate = actor.modulate
 	var attacking := pose == &"attack"
-	# Weapon tracks face right. Mounted art is left-facing and uses the saddle grip.
 	var mounted := attacking and not mount.is_empty()
 	# 侧身待机原图朝左，背向时左右手互换；遮罩与武器一同镜像。
-	var mirror := mounted or idle in ["idle_sw", "idle_back"] or (idle == "ride" and direction > 4)
+	var action := mounted_action(mount) if mounted else ""
+	var ride_track := mounted_track(action) if not action.is_empty() else {}
+	# 骑战轨迹按左向原图存储，和坐骑一起翻转。
+	var mirror := (mounted and ride_track.is_empty()) or idle in ["idle_sw", "idle_back"] or (idle == "ride" and direction > 4)
 	if mirror:
 		flip_h = not actor.flip_h
 	if attacking and not equipment.cue.is_empty():
-		_sync_cue(frame, mount if mounted else "")
+		_sync_cue(frame, mount if mounted else "", ride_track)
 	var region := (actor.texture as AtlasTexture).region if actor.texture is AtlasTexture else Rect2()
 	var key := "%s:%s:%d:%s:%d" % [pose, idle, frame if attacking or not idle.is_empty() else 0, region.position, actor.texture.get_instance_id()]
 	if key == _last_key:
@@ -131,11 +157,16 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 		var grip := Vector2.ZERO
 		if mirror:
 			body.flip_x()
-		if mounted:
+		var data := equipment
+		if not ride_track.is_empty():
+			data = equipment.duplicate()
+			data.track = ride_track
+			data.shaft_scale = 0.6 if action.ends_with("_lance") else 1.0
+		elif mounted:
 			grip = _mounted_grip(frame, mount)
 		elif idle == "ride":
 			grip = _rider_idle_grip(mount, direction, int(region.position.x / 128))
-		_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame, attacking, grip, idle))
+		_cache[key] = ImageTexture.create_from_image(render_layer(data, body, frame, attacking, grip, idle))
 	texture = _cache[key]
 
 
@@ -229,6 +260,7 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 	for pair in data.track.get("masks", {}).get(str(sample), []):
 		mask[Vector2i(pair[0], pair[1]) + shift] = true
 	var axes := Vector2(-1 if tf.flipX else 1, -1 if tf.flipY else 1) * factor
+	axes.x *= float(data.get("shaft_scale", 1.0))
 	if absf(factor) < 0.01:
 		return layer
 	var transform := Transform2D(deg_to_rad(angle), axes, 0, pos).affine_inverse()
@@ -271,10 +303,11 @@ func _play_sound(sound: String, volume: float) -> void:
 	_audio.play()
 
 
-func _sync_cue(frame: int, mount: String) -> void:
+func _sync_cue(frame: int, mount: String, ride_track := {}) -> void:
 	var cue: Dictionary = equipment.cue
 	# Tween 可能跨帧，命中停顿时又会重复同步同一帧。
-	var at := int(cue.get("soundFrame", impact))
+	var hit := impact if ride_track.is_empty() else MOUNT_IMPACT
+	var at := clampi(int(cue.get("soundFrame", impact)) + hit - impact, 0, 15)
 	var sound := String(cue.get("sound", ""))
 	var volume := clampf(float(cue.get("volume", 80)) / 100.0, 0, 1)
 	if _last_frame < at and frame >= at:
@@ -282,7 +315,7 @@ func _sync_cue(frame: int, mount: String) -> void:
 	elif sound == "spellpulse" and _last_frame < maxi(0, at - 4) and frame >= maxi(0, at - 4):
 		_play_sound("manarise", volume * 0.55)
 	_last_frame = maxi(_last_frame, frame)
-	var phase := frame - impact + 2
+	var phase := frame - hit + 2
 	var effect := String(cue.get("effect", ""))
 	if phase < 0 or phase >= 6 or not effect.replace("-", "_").is_valid_identifier():
 		if _fx != null:
@@ -302,8 +335,10 @@ func _sync_cue(frame: int, mount: String) -> void:
 		_fx.texture_filter = texture_filter
 		_fx.render_priority = 2
 		add_child(_fx)
-	var index := mini(frame, impact)
-	var pose: Dictionary = equipment.track.bakedFrames[index]
+	var index := mini(frame, hit)
+	var pose: Dictionary = equipment.track.bakedFrames[index] if ride_track.is_empty() else ride_track.bakedFrames[index]
+	if not ride_track.is_empty():
+		mount = ""
 	var grip := Vector2(pose.x, pose.y) if mount.is_empty() else _mounted_grip(index, mount)
 	var bow: bool = equipment.action == "bow_shoot"
 	var angle := deg_to_rad(float(pose.rot) - (0.0 if bow else 90.0))

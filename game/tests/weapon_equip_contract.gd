@@ -31,6 +31,7 @@ func _run() -> void:
 	var chapter: Dictionary = result.chapter
 	_check_grips(chapter.user_assets)
 	_check_idle_mask()
+	_check_mounted(chapter)
 	var camera := Camera3D.new()
 	root.add_child(camera)
 	camera.position.z = 5
@@ -188,3 +189,40 @@ func _check_idle_mask() -> void:
 	body.set_pixel(26, 49, Color.TRANSPARENT)
 	var back := Visual.render_layer(data, body, 4, false, Vector2.ZERO, "idle_se")
 	_check(back.get_used_rect() == Rect2i(58, 81, 1, 1), "后层武器只透过角色透明像素")
+
+
+func _check_mounted(chapter: Dictionary) -> void:
+	var rider := UnitFactory.create_random_unit(&"mounted", "主角", &"player", 1, Vector2i.ZERO, ProfessionData.get_profession(&"swordsman"))
+	rider.characterId = &"hero"
+	rider.weaponBag = []
+	for id in WeaponData.WEAPONS:
+		WeaponData.add_weapon(rider, id)
+	for mount in ["horse09", "wyvern03"]:
+		rider.mountId = mount
+		for id in WeaponData.WEAPONS:
+			var kind: StringName = WeaponData.WEAPONS[id].type
+			var legal: bool = kind == &"lance" or (mount == "horse09" and kind == &"sword")
+			_check(WeaponData.can_wield(rider, id) == legal, mount + " 初始武器/背包 " + String(id))
+			_check(EquipmentData.can_equip(rider, id).ok == legal, mount + " 装备 " + String(id))
+		for slot in rider.weaponBag.size():
+			var id: StringName = rider.weaponBag[slot].id
+			rider.weaponSlot = slot
+			var legal := WeaponData.can_wield(rider, id)
+			_check((WeaponData.remaining(rider) > 0) == legal, "指定背包槽遵守骑乘限制")
+			if not legal:
+				continue
+			var held := Visual.new()
+			held.equipment = Visual.resolve(rider, chapter)
+			var action := held.mounted_action(mount)
+			var expected := "wyvern_lance" if mount == "wyvern03" else "horse_" + String(WeaponData.WEAPONS[id].type)
+			_check(action == expected, "按坐骑与武器类型选动作")
+			var track := held.mounted_track(action)
+			_check(track.get("bakedFrames", []).size() == 16, "骑乘轨迹帧数 " + expected)
+			held.equipment.tracks = {action: track.duplicate(true)}
+			held.equipment.tracks[action].bakedFrames[0].x = 11
+			_check(held.mounted_track(action).bakedFrames[0].x == 11 and track.bakedFrames[0].x != 11, "编辑轨迹覆盖内置且不污染默认值")
+			held.free()
+		rider.erase("weaponSlot")
+	_check(WeaponData.active_type(rider) == &"lance", "飞龙从背包选枪")
+	rider.mountedMoveType = &"flying"
+	_check(WeaponData.active_type(rider) == &"sword" and not WeaponData.can_wield(rider, &"ironLance"), "下龙恢复徒步授权")

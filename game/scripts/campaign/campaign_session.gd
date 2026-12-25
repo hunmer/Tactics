@@ -1080,6 +1080,11 @@ func configure_party(members: Array) -> Dictionary:
 			if mount not in riding.MOUNTS or not riding.supports(unit):
 				return {ok = false, error = "坐骑不可用"}
 			unit.mountId = mount
+		# 更换坐骑可能使上一形态的装备失效，武器仍保留在背包。
+		var gear := EquipmentDataScript.equipment_of(unit)
+		for slot in [&"weapon", &"staff"]:
+			if gear.has(slot) and not EquipmentDataScript.can_equip(unit, gear[slot]).ok:
+				EquipmentDataScript.unequip(unit, slot)
 		unit.jobOutfit = member.get("jobOutfit", false)
 		unit.erase("outfitId")
 		if unit.jobOutfit:

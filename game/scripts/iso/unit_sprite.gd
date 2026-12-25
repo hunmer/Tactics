@@ -164,7 +164,7 @@ func _refresh_map_weapon() -> void:
 	if portrait.texture.get_size() != Vector2(64, 64) and not is_riding():
 		return
 	# 换装、换武器和回溯均可能保留原节点。只有外观变化才重新解析快照与纹理。
-	var key := "%s:%s" % [_character_id, WeaponVisual.weapon_id(unit)]
+	var key := "%s:%s:%s" % [_character_id, _mount, WeaponVisual.weapon_id(unit)]
 	if key == _weapon_key:
 		return
 	_weapon_key = key
@@ -858,6 +858,8 @@ func has_weapon_audio() -> bool:
 
 
 func attack_impact() -> int:
+	if _held != null and not _held.mounted_action(_mount).is_empty():
+		return WeaponVisual.MOUNT_IMPACT
 	return _held.impact if _held != null else 6
 
 
@@ -980,7 +982,8 @@ func _apply_special_ride() -> bool:
 		index = _fall_index
 	elif _pose != CharacterSheet.POSE_ATTACK:
 		return false
-	var tex := Riding.special_frame(_character_id, mount, action, index)
+	var strike := _held.mounted_action(mount) if action == Riding.Special.ATTACK and _held != null else ""
+	var tex := Riding.special_frame(_character_id, mount, action, index, strike)
 	if tex == null:
 		return false
 	var facing := _facing_world if _stage_visual_facing == Vector3.ZERO else _stage_visual_facing

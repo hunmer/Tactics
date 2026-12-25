@@ -209,14 +209,39 @@ static func normalize_bag(unit: Dictionary) -> String:
 	return ""
 
 
+## 骑乘时按形态授权。下马后恢复原职业和初始武器规则。
+static func mounted_types(unit: Dictionary) -> Array:
+	if unit.has("mountedMoveType"):
+		return []
+	var mount := String(unit.get("mountId", ""))
+	if mount.begins_with("wyvern"):
+		return [&"lance"]
+	if mount.begins_with("horse") or unit.get("moveType") == &"cavalry":
+		return [&"sword", &"lance"]
+	return []
+
+
+static func form_allows(unit: Dictionary, kind: StringName) -> bool:
+	var types := mounted_types(unit)
+	return types.is_empty() or types.has(kind)
+
+
 static func current_slot(unit: Dictionary) -> int:
 	var bag: Array = unit.get(&"weaponBag", [])
 	if unit.has(&"weaponSlot"):
 		var slot := int(unit.weaponSlot)
-		return slot if slot >= 0 and slot < bag.size() and owner_matches(unit, bag[slot]) else -1
+		if slot < 0 or slot >= bag.size() or not owner_matches(unit, bag[slot]):
+			return -1
+		return slot if form_allows(unit, WEAPONS[bag[slot].id].type) else -1
 	var id := EquipmentData.equipped_weapon_id(unit)
 	if id == &"":
 		id = unit.get(&"weapon", {}).get(&"id", &"")
+	# 换坐骑时不丢弃原装备；优先临时使用背包中完好的合法武器。
+	if (unit.has("mountedMoveType") or not mounted_types(unit).is_empty()) and not can_wield(unit, id):
+		for i in bag.size():
+			if bag[i].uses > 0 and owner_matches(unit, bag[i]) and can_wield(unit, bag[i].id):
+				return i
+		return -1
 	var first := -1
 	for i in bag.size():
 		if bag[i].id == id and owner_matches(unit, bag[i]):
@@ -229,13 +254,16 @@ static func current_slot(unit: Dictionary) -> int:
 
 static func remaining(unit: Dictionary) -> int:
 	if not unit.has(&"weaponBag"):
-		return int(unit.get(&"weapon", {}).get(&"uses", 2147483647))
+		var weapon := unit_weapon(unit)
+		return int(weapon.get("uses", 2147483647)) if form_allows(unit, weapon.get("type", &"")) else 0
 	var slot := current_slot(unit)
 	return int(unit.weaponBag[slot].uses) if slot >= 0 and slot < unit.weaponBag.size() else 0
 
 
 static func spend(unit: Dictionary) -> void:
 	if not unit.has(&"weaponBag"):
+		if remaining(unit) <= 0:
+			return
 		if not unit.get(&"weapon", {}).has(&"uses"):
 			return
 		normalize_bag(unit)
@@ -256,6 +284,8 @@ const PRICES := {&"ironSword": 120, &"steelSword": 200, &"ironLance": 140, &"iro
 
 
 static func can_wield(unit: Dictionary, id: StringName) -> bool:
+	if not WEAPONS.has(id) or not form_allows(unit, WEAPONS[id].type):
+		return false
 	return id == unit.get(&"weapon", {}).get(&"id") or EquipmentData.can_equip(unit, id).ok
 
 
@@ -265,7 +295,7 @@ static func repair_price(entry: Dictionary) -> int:
 
 
 static func emergency_replacement(unit: Dictionary, id: StringName, gold: int) -> bool:
-	if id != unit.get(&"weapon", {}).get(&"id") or not stock(unit, id).depleted:
+	if id != unit.get(&"weapon", {}).get(&"id") or not can_wield(unit, id) or not stock(unit, id).depleted:
 		return false
 	for entry in unit.weaponBag:
 		if owner_matches(unit, entry) and can_wield(unit, entry.id) and (entry.uses > 0 or repair_price(entry) <= gold):

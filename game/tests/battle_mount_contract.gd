@@ -123,7 +123,8 @@ func _run() -> void:
 			stable = stable and sprite.global_position.is_equal_approx(origin) and sprite.scale == Vector3.ONE
 			if sprite.get_pose() == CharacterSheet.POSE_ATTACK and sprite._attack_frame > 0:
 				weapon_seen = weapon_seen or (sprite._held != null and sprite._held.visible)
-				seen = sprite.portrait.texture == Riding.special_frame("hero", mount, Riding.Special.ATTACK, sprite._attack_frame)
+				var strike := "horse_lance" if mount == "horse09" else "wyvern_lance"
+				seen = sprite.portrait.texture == Riding.special_frame("hero", mount, Riding.Special.ATTACK, sprite._attack_frame, strike)
 			await process_frame
 		_expect(weapon_seen and sprite._held != null and sprite._held.visible and sprite._held.texture.get_image().get_used_rect().has_area(), "地图骑乘攻击收招后继续持武器")
 		_expect(stable and seen, mount + " 原地攻击使用专属动作")
