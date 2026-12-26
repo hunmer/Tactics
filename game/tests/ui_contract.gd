@@ -74,7 +74,12 @@ func _check_layouts() -> void:
 		if packed == null:
 			continue
 		var layout := packed.instantiate()
-		_expect(layout is Control, file + " 根节点为 Control")
+		if file == "boss_card.tscn":
+			_expect(layout is CanvasLayer and layout.get_node_or_null("Panel") is PanelContainer, "首领卡片应在独立画布层显示面板")
+			for field in ["%Name", "%Title", "%Health"]:
+				_expect(layout.get_node_or_null(field) is Label, "首领卡片缺少 " + field)
+		else:
+			_expect(layout is Control, file + " 根节点为 Control")
 		var key := file.get_basename()
 		if key == "immersive_hud":
 			_expect(layout.has_node("%SkillPortrait"), "出招卡应预置发动者头像")
