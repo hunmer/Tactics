@@ -21,6 +21,7 @@ func _init() -> void:
 	screen_id = "settings"
 	var layout := preload("res://ui/layouts/settings.tscn").instantiate()
 	add_child(layout)
+	_touch_size(layout.get_node("%Description"), 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 	_rows = layout.get_node("%Rows")
 	_description = layout.get_node("%Description")
 	_reset = layout.get_node("%ResetSettingsButton")
@@ -38,6 +39,7 @@ func _init() -> void:
 			(_tabs[next] as Button).grab_focus()
 		)
 		_tabs[id] = tab
+		_touch_size(tab, 84, 0, ComponentThemeScript.FONT_DIALOGUE)
 	_reset.pressed.connect(func() -> void: emit_action("settings.reset"))
 	layout.get_node("%BackButton").pressed.connect(func() -> void: emit_action("settings.back"))
 
@@ -91,6 +93,8 @@ func _add_binding(id: String) -> void:
 	pad.custom_minimum_size.x = 152
 	pad.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(pad)
+	_touch_size(key, 84, 0, ComponentThemeScript.FONT_DIALOGUE)
+	_touch_size(pad, 84, 0, ComponentThemeScript.FONT_DIALOGUE)
 
 
 func _input(event: InputEvent) -> void:
@@ -148,6 +152,8 @@ func _add_row(entry: Dictionary) -> void:
 		row.add_child(meter)
 	var value := Ui.label(options[index]["label"], ComponentThemeScript.SRPG_GOLD)
 	value.custom_minimum_size.x = 136
+	_touch_size(label, 0, 0, ComponentThemeScript.FONT_TITLE)
+	_touch_size(value, 0, 0, ComponentThemeScript.FONT_TITLE)
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_add_arrow(row, "◂", id + "_previous", description, entry, index, -1)
@@ -162,6 +168,7 @@ func _add_arrow(row: Container, glyph: String, control_id: String, description: 
 	var arrow := Ui.button(glyph, "", ComponentThemeScript.SRPG_TAB)
 	arrow.name = "Setting_" + control_id
 	arrow.custom_minimum_size.x = 52
+	_touch_size(arrow, 84, 100, ComponentThemeScript.FONT_DISPLAY)
 	arrow.disabled = not bool(model.get("can_change", false))
 	arrow.tooltip_text = description
 	arrow.focus_entered.connect(func() -> void:

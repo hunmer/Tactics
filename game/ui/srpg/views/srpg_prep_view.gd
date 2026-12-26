@@ -43,15 +43,18 @@ func _init() -> void:
 	screen_id = "prep"
 	var layout := preload("res://ui/layouts/prep.tscn").instantiate()
 	add_child(layout)
+	_touch_size(layout.get_node("%FooterDescription"), 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 	_chapter = layout.get_node("%Chapter")
 	_back = layout.get_node("%Back")
 	_deploy = layout.get_node("%PrepDeployButton")
 	_deploy.pressed.connect(func(): emit_action("prep.deploy"))
 	_launch = layout.get_node("%PrepLaunchButton")
 	_deployment = layout.get_node("%Deployment")
+	_touch_size(_deployment, 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 	_roster = layout.get_node("%Roster")
 	_tabs = layout.get_node("%Tabs")
 	for button: SrpgButton in _tabs.get_children():
+		_touch_size(button, 80, 0, ComponentThemeScript.FONT_DIALOGUE)
 		button.pressed.connect(_select_tab.bind(str(button.name)))
 	_tab_content = layout.get_node("%TabContent")
 	_item_detail = layout.get_node("%ItemDetail")
@@ -63,9 +66,7 @@ func _init() -> void:
 		"chapter_id": str(model.get("chapter", {}).get("id", "")),
 		"unit_ids": _deployed_ids(),
 	}))
-	content.resized.connect(func() -> void:
-		roster_frame.custom_minimum_size.x = clampf(content.size.x * 0.214, 208.0, 265.0)
-	)
+	content.resized.connect(_layout_body)
 	_back.pressed.connect(func() -> void: emit_action("prep.back"))
 	skilltree.pressed.connect(func() -> void: emit_action("prep.skilltree", {"unit_id": str(model.get("selected_unit_id", ""))}))
 	shop.pressed.connect(func() -> void: emit_action("prep.shop", {"chapter_id": str(model.get("chapter", {}).get("id", ""))}))
@@ -75,6 +76,12 @@ func _init() -> void:
 func animate_in() -> void:
 	_finish_content_transition()
 	super.animate_in()
+
+
+func _layout_body() -> void:
+	var frame := _roster.get_node("%PrepRoster") as Control
+	var body := frame.get_parent() as HBoxContainer
+	frame.custom_minimum_size.x = 360.0 if _phone else clampf(body.size.x * 0.214, 208.0, 265.0)
 
 
 func refresh_content(value: Dictionary, reduced: bool) -> void:
@@ -156,6 +163,7 @@ func _rebuild_roster() -> void:
 		var button := Ui.button("", "", skin)
 		button.name = "PrepUnit_%s" % unit_id
 		button.custom_minimum_size.y = 58
+		_touch_size(button, 104)
 		button.tooltip_text = str(unit.get("name", unit_id))
 		var critical: bool = unit.get("critical", false) and unit.get("deployed", false)
 		if critical:
@@ -189,9 +197,11 @@ func _rebuild_roster() -> void:
 			ComponentThemeScript.SRPG_GOLD if selected else ComponentThemeScript.SRPG_TEXT)
 		unit_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		labels.add_child(unit_name)
+		_touch_size(unit_name, 0, 0, ComponentThemeScript.FONT_TITLE)
 		var profession := Ui.label("Lv.%s · %s" % [unit.get("level", "—"), unit.get("class_name", "—")], ComponentThemeScript.SRPG_CAPTION)
 		profession.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		labels.add_child(profession)
+		_touch_size(profession, 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 
 
 func _roster_face(unit: Dictionary) -> Texture2D:
@@ -258,6 +268,7 @@ func _rebuild_tabs() -> void:
 				_add_job_change(unit)
 			_rebuild_stats(unit)
 			_add_skill_section(unit)
+			_touch_labels(_tab_content)
 
 
 func _rebuild_stats(unit: Dictionary) -> void:

@@ -25,6 +25,7 @@ func _init() -> void:
 	screen_id = "saves"
 	var layout := preload("res://ui/layouts/saves.tscn").instantiate()
 	add_child(layout)
+	_touch_size(layout.get_node("%Summary"), 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 	_scroll = layout.get_node("%SaveSlotsScroll")
 	_list = layout.get_node("%List")
 	_summary = layout.get_node("%Summary")
@@ -70,6 +71,7 @@ func _add_slot(profile: Dictionary) -> Button:
 	var slot := Ui.button("", "", ComponentThemeScript.SRPG_ROSTER_ROW)
 	slot.name = "SaveSlot_" + id
 	slot.custom_minimum_size.y = 105
+	_touch_size(slot, 168)
 	slot.toggle_mode = true
 	slot.button_group = _group
 	slot.add_theme_stylebox_override("normal", Palette.flat_style(Color("241d19"), Color("716451"), 1, 0, 0.0))
@@ -114,6 +116,7 @@ func _add_slot(profile: Dictionary) -> Button:
 		tag.theme_type_variation = ComponentThemeScript.SRPG_RED
 	tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(tag)
+	_touch_labels(row)
 	return slot
 
 

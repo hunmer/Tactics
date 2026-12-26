@@ -470,6 +470,7 @@ script = ExtResource("6_hb6p4")
 gap = 4
 
 [node name="ShopDetails" type="Control" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 132)
 layout_mode = 2
 

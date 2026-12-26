@@ -37,6 +37,7 @@ func _init() -> void:
 	screen_id = "shop"
 	var layout := preload("res://ui/layouts/shop.tscn").instantiate()
 	add_child(layout)
+	_touch_size(layout.get_node("%Footer"), 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 	_astrolabe = layout.get_node("%Astrolabe")
 	_funds = layout.get_node("%ShopFunds")
 	_bubble = layout.get_node("%ShopFeedback")
@@ -63,6 +64,17 @@ func _init() -> void:
 		tab.pressed.connect(_change_category.bind(category, false))
 		tab.gui_input.connect(_on_navigation.bind(tab, false))
 		_tabs[category] = tab
+		_touch_size(tab, 80, 0, ComponentThemeScript.FONT_DIALOGUE)
+	_touch_size(layout.get_node("%ShopDetails"), 162)
+	_touch_size(_bubble, 0, 0, ComponentThemeScript.FONT_DIALOGUE)
+	_touch_labels(_detail)
+
+
+func _layout_body() -> void:
+	var bubble := _bubble.get_parent() as PanelContainer
+	var keeper := bubble.get_parent() as VBoxContainer
+	bubble.size_flags_horizontal = SIZE_EXPAND_FILL if _phone else SIZE_SHRINK_BEGIN
+	keeper.size_flags_stretch_ratio = 0.36 if _phone else 0.56
 
 
 func _rebuild() -> void:
@@ -117,6 +129,7 @@ func _make_row(entry: Dictionary) -> Button:
 	button.set_meta("shop_item_id", id)
 	button.tooltip_text = str(entry["name"]) + "\n" + str(entry.get("description", ""))
 	button.custom_minimum_size.y = 62
+	_touch_size(button, 86)
 	button.pressed.connect(_select.bind(id))
 	button.focus_entered.connect(_select.bind(id))
 	button.mouse_entered.connect(_select.bind(id))
@@ -173,6 +186,7 @@ func _make_row(entry: Dictionary) -> Button:
 func _row_label(caption: String, variation := ComponentThemeScript.SRPG_TEXT) -> Label:
 	var label := Ui.label(caption, variation)
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_touch_size(label, 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 	return label
 
 

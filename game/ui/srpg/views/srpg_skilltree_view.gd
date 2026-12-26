@@ -16,6 +16,8 @@ func _init() -> void:
 	add_child(_layout)
 	_graph = _layout.get_node("%SkillGraph")
 	_details = _layout.get_node("%Details")
+	_touch_size(_layout.get_node("%Frame2"), 0, 400)
+	_touch_labels(_details)
 	var back := _layout.get_node("%BackButton") as Button
 	back.pressed.connect(func() -> void: emit_action("skilltree.back", {"unit_id": str(model.get("unit_id", ""))}))
 	_graph.node_selected.connect(_on_node_selected)

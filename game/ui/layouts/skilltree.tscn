@@ -186,6 +186,7 @@ mouse_filter = 2
 script = ExtResource("7_3hw7v")
 
 [node name="Frame2" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(306, 0)
 layout_mode = 2
 size_flags_vertical = 3

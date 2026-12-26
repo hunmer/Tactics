@@ -233,7 +233,7 @@ func _assert_world_map() -> void:
 
 func _finish() -> void:
 	if _failures.is_empty():
-		print("SRPG_UI_CONTRACT PASS: %d screens × 4 sizes; named bounds; scrolling; 16-unit horizontal scrolling; forecast skill slots; 137 UI + 18 portraits; prep.equip/action routing" % Screen.SCREEN_IDS.size())
+		print("SRPG_UI_CONTRACT PASS: %d screens × 4 sizes; mobile reflow and rotation; named bounds; scrolling; 16-unit horizontal scrolling; forecast skill slots; 137 UI + 18 portraits; prep.equip/action routing" % Screen.SCREEN_IDS.size())
 		quit(0)
 	else:
 		print("SRPG_UI_CONTRACT FAIL: %d failures" % _failures.size())
@@ -746,7 +746,7 @@ func _assert_phone_actions() -> void:
 	var screen := Screen.new()
 	root.add_child(screen)
 	screen.transition_enabled = false
-	for pixels: Vector2i in [Vector2i(844, 390), Vector2i(1688, 780), Vector2i(390, 844), Vector2i(1024, 640), Vector2i(1920, 1080)]:
+	for pixels: Vector2i in [Vector2i(667, 375), Vector2i(844, 390), Vector2i(1688, 780), Vector2i(390, 844), Vector2i(1024, 640), Vector2i(1920, 1080)]:
 		root.size = pixels
 		var phone := pixels.x < 1024
 		for id: String in Screen.SCREEN_IDS:
@@ -766,6 +766,7 @@ func _assert_phone_actions() -> void:
 			_check(row != null, "缺少操作栏 " + label)
 			if row == null:
 				continue
+			_assert_body_layout(view, id, pixels, row)
 			var stack := pixels.y > pixels.x and id not in ["battle", "dialogue"]
 			_check(row.vertical == (stack if phone else id == "battle"), "操作方向 " + label)
 			var previous := Rect2()
@@ -782,6 +783,58 @@ func _assert_phone_actions() -> void:
 				if not button.disabled:
 					button.grab_focus()
 					_check(button.has_focus(), "焦点 " + label)
+	screen.show_screen("shop", _model("shop"))
+	var shop := screen.get_view("shop")
+	_silence_buttons(shop)
+	await process_frame
+	await process_frame
+	shop.restore_trade_selection("item_2")
+	var selected := shop.find_child("ShopItem_item_2", true, false) as Button
+	for pixels in [Vector2i(390, 844), Vector2i(844, 390), Vector2i(1920, 1080)]:
+		root.size = pixels
+		await process_frame
+		await process_frame
+		_check(selected.has_focus() and selected.button_pressed, "旋转时保留商品选择和焦点 %s" % pixels)
 	_stop_audio(screen)
 	screen.queue_free()
 	await process_frame
+
+
+func _assert_body_layout(view: Control, id: String, pixels: Vector2i, footer: Control) -> void:
+	var phone := mini(pixels.x, pixels.y) <= 540
+	if pixels.y > pixels.x:
+		return
+	var label := "%s @ %s" % [id, pixels]
+	var regions := {
+		"prep": ["PrepRoster", "PrepDetail"],
+		"shop": ["ShopFeedback", "ShopCatalog", "ShopDetails"],
+		"worldmap": ["WorldMap", "ChapterDetail"],
+		"skilltree": ["SkillGraph", "DetailScroll"],
+		"saves": ["SaveSlotsScroll"],
+		"settings": ["SettingsBoard"],
+	}
+	if not regions.has(id):
+		return
+	var previous := Rect2()
+	for name: String in regions[id]:
+		var panel := _assert_inside(view, name, view.get_global_rect(), label)
+		if panel == null:
+			continue
+		var rect := panel.get_global_rect()
+		_check(rect.has_area() and rect.end.y <= footer.global_position.y + 1, "主体不能遮挡底栏 " + label)
+		if previous.has_area():
+			if name == "ShopDetails":
+				_check(previous.end.y <= rect.position.y + 1, "上下排列 " + label)
+			else:
+				_check(previous.end.x <= rect.position.x + 1, "左右排列 " + label)
+		previous = rect
+	if id == "prep":
+		var roster := view.find_child("PrepRoster", true, false) as Control
+		_check(roster.size.x == 360 if phone else roster.size.x <= 265, "整备名册宽度 " + label)
+	if id == "shop":
+		_check(view.find_child("ShopKeeper", true, false).is_visible_in_tree(), "店员立绘 " + label)
+	if phone:
+		var targets := {"prep": "PrepUnit_u0", "shop": "ShopItem_item_0", "saves": "SaveSlot_profile_1", "settings": "Setting_music_volume_next"}
+		if targets.has(id):
+			var target := _assert_inside(view, targets[id], view.get_global_rect(), label)
+			_check(target != null and target.size.y >= 80, "主体触控高度 " + label)

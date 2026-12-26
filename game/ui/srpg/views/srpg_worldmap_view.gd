@@ -26,14 +26,18 @@ func _init() -> void:
 	studio.visible = not OS.has_feature("web_sample")
 	var settings := layout.get_node("%MapSettingsButton") as Button
 	var back := layout.get_node("%BackButton") as Button
-	content.resized.connect(func() -> void:
-		side_frame.custom_minimum_size.x = minf((content.size.x - content.gap) / 2.62, 460.0)
-	)
+	content.resized.connect(_layout_body)
 	studio.pressed.connect(func() -> void: emit_action("studio.projects"))
 	settings.pressed.connect(func() -> void: emit_action("map.settings"))
 	back.pressed.connect(func() -> void: emit_action("map.back"))
 	_topology.chapter_selected.connect(_on_chapter_selected)
 	_topology.chapter_entered.connect(func(id: String) -> void: emit_action("map.enter", {"chapter_id": id}))
+
+
+func _layout_body() -> void:
+	var side := _briefing.get_node("%ChapterDetail") as Control
+	var body := side.get_parent() as PixelHBox
+	side.custom_minimum_size.x = 540.0 if _phone else clampf((body.size.x - body.gap) / 2.62, 0.0, 460.0)
 
 
 func _rebuild() -> void:
@@ -116,6 +120,7 @@ func _rebuild_briefing() -> void:
 	boss_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	boss.add_child(boss_name)
 	intel_body.add_child(Ui.label("地形情报 · %s" % str(chapter.get("terrain_note", "—")), ComponentThemeScript.SRPG_CAPTION, true))
+	_touch_labels(_briefing)
 
 
 func _add_fact(grid: PixelGrid, caption: String, value: String, tint: Color) -> void:

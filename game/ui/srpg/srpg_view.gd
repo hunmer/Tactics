@@ -10,11 +10,63 @@ var screen_id: String = ""
 var model: Dictionary = {}
 var reduce_motion: bool = false
 var _transition: Tween
+var _touch_controls := {}
+var _phone := false
 
 
 func _init() -> void:
 	theme = ComponentThemeScript.create()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+func _ready() -> void:
+	var window := get_window()
+	window.size_changed.connect(_update_layout)
+	tree_exiting.connect(func() -> void: window.size_changed.disconnect(_update_layout), CONNECT_ONE_SHOT)
+	_update_layout()
+
+
+func _update_layout() -> void:
+	var pixels := get_window().size
+	var phone := pixels.x >= pixels.y and preload("res://ui/srpg/responsive_actions.gd").is_phone(pixels)
+	if _phone == phone:
+		return
+	_phone = phone
+	_layout_body()
+	for control: Control in _touch_controls:
+		_apply_touch_size(control)
+
+
+func _layout_body() -> void:
+	pass
+
+
+## 只改变尺寸和字号，旋转时保留动态列表的节点、焦点和选择。
+func _touch_size(control: Control, height: float, width := 0.0, font_size := 0) -> void:
+	_touch_controls[control] = {
+		"desktop": control.custom_minimum_size,
+		"mobile": control.custom_minimum_size.max(Vector2(width, height)),
+		"font": font_size,
+		"original": control.get_theme_font_size("font_size") if control.has_theme_font_size_override("font_size") else 0,
+	}
+	control.tree_exiting.connect(func() -> void: _touch_controls.erase(control), CONNECT_ONE_SHOT)
+	if _phone:
+		_apply_touch_size(control)
+
+
+func _touch_labels(container: Control) -> void:
+	for label: Label in container.find_children("*", "Label", true, false):
+		_touch_size(label, 0, 0, maxi(ComponentThemeScript.FONT_DIALOGUE, label.get_theme_font_size("font_size")))
+
+
+func _apply_touch_size(control: Control) -> void:
+	var sizes: Dictionary = _touch_controls[control]
+	control.custom_minimum_size = sizes.mobile if _phone else sizes.desktop
+	if sizes.font > 0:
+		if _phone or sizes.original > 0:
+			control.add_theme_font_size_override("font_size", sizes.font if _phone else sizes.original)
+		else:
+			control.remove_theme_font_size_override("font_size")
 
 
 func set_model(value: Dictionary) -> void:

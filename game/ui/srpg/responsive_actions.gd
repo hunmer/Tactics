@@ -23,13 +23,19 @@ func _ready() -> void:
 				"flags": child.size_flags_horizontal,
 				"font": child.get_theme_font_size("font_size") if child.has_theme_font_size_override("font_size") else 0,
 			}
-	get_window().size_changed.connect(_adapt)
+	var window := get_window()
+	window.size_changed.connect(_adapt)
+	tree_exiting.connect(func() -> void: window.size_changed.disconnect(_adapt), CONNECT_ONE_SHOT)
 	_adapt()
+
+
+static func is_phone(pixels: Vector2i) -> bool:
+	return OS.has_feature("mobile") or mini(pixels.x, pixels.y) <= 540
 
 
 func _adapt() -> void:
 	var pixels := get_window().size
-	var phone := OS.has_feature("mobile") or mini(pixels.x, pixels.y) <= 540
+	var phone := is_phone(pixels)
 	var stack := phone and stack_in_portrait and pixels.y > pixels.x
 	var mode := Layout.DESKTOP
 	if phone:
