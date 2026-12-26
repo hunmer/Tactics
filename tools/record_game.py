@@ -1,6 +1,7 @@
-"""Record a Godot scene or scripted demo as a silent MP4."""
+"""Record a Godot scene or scripted demo as an MP4, optionally with the game mix."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, wait
+import json
 import os
 from pathlib import Path
 import shutil
@@ -17,6 +18,8 @@ def recording_parser(description):
     parser.add_argument("--game-root", type=Path, default=ROOT / "game")
     parser.add_argument("--progress", action="store_true", help="emit Studio progress lines on stdout")
     parser.add_argument("--fps", type=int, choices=(24, 30, 60), default=30)
+    parser.add_argument("--resolution", choices=("1280x800", "1920x1080"), default="1280x800")
+    parser.add_argument("--audio", action="store_true", help="mix Godot audio on the fixed frame clock")
     parser.add_argument("--window", choices=("hidden", "visible"),
                         default="hidden" if os.name == "nt" else "visible",
                         help="Windows defaults to a private desktop, other platforms to visible")
@@ -48,6 +51,21 @@ def run_godot(args, work, options):
                   file=sys.stderr if args.progress else sys.stdout)
 
 
+def verify_streams(movie, args, count, flags):
+    result = subprocess.run([
+        "ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,duration",
+        "-of", "json", str(movie),
+    ], check=True, capture_output=True, creationflags=flags, timeout=20)
+    streams = json.loads(result.stdout)["streams"]
+    if [stream["codec_name"] for stream in streams] != (["h264", "aac"] if args.audio else ["h264"]):
+        raise SystemExit("Unexpected movie tracks")
+    video = streams[0]
+    if f"{video['width']}x{video['height']}" != args.resolution:
+        raise SystemExit("Movie resolution mismatch")
+    if any(abs(float(stream["duration"]) * args.fps - count) > 1 for stream in streams):
+        raise SystemExit("Movie duration mismatch")
+
+
 def record(args, driver, params):
     def progress(phase, frames):
         if args.progress:
@@ -55,6 +73,10 @@ def record(args, driver, params):
 
     if not shutil.which("ffmpeg") or not shutil.which(args.godot):
         raise SystemExit("Install ffmpeg and specify --godot PATH")
+    # Keep the original silent recording path usable on machines with ffmpeg alone.
+    verify_tracks = args.audio or args.resolution != "1280x800"
+    if verify_tracks and not shutil.which("ffprobe"):
+        raise SystemExit("Install ffprobe to verify audio and resolution")
     output = args.output.resolve()
     if output.exists() or output.suffix.lower() != ".mp4":
         raise SystemExit("Choose a new .mp4 output path")
@@ -64,15 +86,22 @@ def record(args, driver, params):
         work = Path(folder)
         options = [
             "--path", str(args.game_root.resolve()), "--fixed-fps", fps,
-            "--disable-vsync", "--audio-driver", "Dummy", "--resolution", "1280x800",
-            "--script", driver, "--", folder, fps, *params,
+            "--disable-vsync", "--resolution", args.resolution,
+            *(["--write-movie", str(work / "capture.avi")] if args.audio else ["--audio-driver", "Dummy"]),
+            "--script", driver, "--", folder, fps, "--record-size=" + args.resolution, *params,
         ]
         if args.progress:
             progress("recording", 0)
             with ThreadPoolExecutor(max_workers=1) as pool:
                 job = pool.submit(run_godot, args, work, options)
                 while not wait([job], timeout=1).done:
-                    progress("recording", len(list(work.glob("*.jpg"))))
+                    if args.audio:
+                        try:
+                            progress("recording", int((work / "progress.txt").read_text()))
+                        except (OSError, ValueError):
+                            pass  # No full second yet, or the driver is updating the count.
+                    else:
+                        progress("recording", len(list(work.glob("*.jpg"))))
                 job.result()
         else:
             run_godot(args, work, options)
@@ -80,20 +109,29 @@ def record(args, driver, params):
         if not marker.exists():
             raise SystemExit("Recording stopped before the driver finished")
         count = int(marker.read_text())
-        if count <= 0 or count != len(list(work.glob("*.jpg"))):
-            raise SystemExit("Incomplete frame sequence")
+        if count <= 0:
+            raise SystemExit("Empty recording")
+        if args.audio:
+            # Movie Maker also captures the quit frame. Trim both streams at the driver marker.
+            source = ["-i", str(work / "capture.avi"), "-t", str(count / args.fps),
+                      "-map", "0:v:0", "-map", "0:a:0", "-c:a", "aac", "-b:a", "192k"]
+        else:
+            if count != len(list(work.glob("*.jpg"))):
+                raise SystemExit("Incomplete frame sequence")
+            source = ["-framerate", fps, "-i", str(work / "%06d.jpg"), "-an"]
         movie = work / "video.mp4"
         flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
         progress("encoding", count)
         subprocess.run([
-            "ffmpeg", "-v", "error", "-xerror", "-n", "-framerate", fps,
-            "-i", str(work / "%06d.jpg"), "-an", "-c:v", "libx264",
+            "ffmpeg", "-v", "error", "-xerror", "-n", *source, "-c:v", "libx264",
             "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(movie),
         ], check=True, creationflags=flags, timeout=300 if args.progress else None)
         progress("verifying", count)
+        if verify_tracks:
+            verify_streams(movie, args, count, flags)
         result = subprocess.run([
             "ffmpeg", "-v", "error", "-xerror", "-progress", "pipe:1",
-            "-i", str(movie), "-map", "0:v:0", "-f", "null", "-",
+            "-i", str(movie), "-map", "0:v:0", *(["-map", "0:a:0"] if args.audio else []), "-f", "null", "-",
         ], check=True, stdout=subprocess.PIPE, text=True, creationflags=flags, timeout=120 if args.progress else None)
         if f"frame={count}" not in result.stdout.splitlines():
             raise SystemExit("Decoded frame count mismatch")

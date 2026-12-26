@@ -5,6 +5,7 @@ import type { BattlefieldDocument } from "../maps/shared"
 import { difficulties, difficultyView, type Difficulty } from "../maps/unitDifficulty"
 import { getStory, playStoryFlow } from "../story/api"
 import { isDebugPngDataUrl } from "../../../shared/debugPng.mjs"
+import { movieRouteGraph, type MovieRouteGraph } from "../../../shared/movieRoute.mjs"
 import { studioFetch } from "../../studioFetch.mjs"
 
 type Step = { index: number; op: "camera" | "follow" | "say"; focus?: string; actor?: string; text?: string; line?: number }
@@ -26,7 +27,8 @@ export type DebugTarget = { key: string; label: string } & (
   | { kind: "battle" | "walk" | "cutscene"; mapId: string; revision: number; difficulty?: Difficulty; cutscene?: string }
   | { kind: "replay"; mapId: string; revision: number; cutscene: string; steps: Step[] }
   | { kind: "replay"; flowId: string; revision: number; nodeId: string; chapterId: string; sceneId: string; lineCount: number }
-  | { kind: "flow" | "scene" | "video"; flowId: string; revision: number; nodeId?: string }
+  | { kind: "flow"; flowId: string; revision: number; nodeId?: never; graph: MovieRouteGraph }
+  | { kind: "scene" | "video"; flowId: string; revision: number; nodeId: string }
   | { kind: "world"; image: string; pointsVersion?: string; startIndex?: number }
   | { kind: "effect" | "stage" | "outcome" | "frameStep"; assetId: string }
   | { kind: "live" | "portals" | "branches" | "diff" | "media" }
@@ -43,10 +45,14 @@ export type DebugMovie = {
   phase: "recording" | "encoding" | "verifying" | "done" | "failed"
   frames: number
   fps: number
+  resolution: "1280x800" | "1920x1080"
+  audio: boolean
+  route?: string[]
   bytes?: number
   error?: string
   expiresAt?: number
 }
+export type MovieOptions = Pick<DebugOptions, "start"> & Partial<Pick<DebugMovie, "resolution" | "audio" | "route">>
 
 function catalogTargets(catalog: Catalog) {
   const targets: DebugTarget[] = [
@@ -83,9 +89,10 @@ async function storyTargets(projectId: string) {
   const { document, source, revision } = await getStory(projectId)
   const scenes = new Map(source.chapters.flatMap(ch => ch.scenes.map(scene => [scene.id, { ...scene, chapterId: ch.id }] as const)))
   const targets: DebugTarget[] = []
-  for (const { id: flowId, name, nodes } of document.flows) {
+  for (const flow of document.flows) {
+    const { id: flowId, name, nodes } = flow
     if (!nodes.some(node => node.kind === "scene" || node.kind === "video")) continue
-    targets.push({ kind: "flow", key: `flow:${flowId}`, label: name, flowId, revision })
+    targets.push({ kind: "flow", key: `flow:${flowId}`, label: name, flowId, revision, graph: movieRouteGraph(flow, source.chapters) })
     for (const { id: nodeId, kind, refId } of nodes) {
       if (kind !== "scene" && kind !== "video") continue
       const scene = kind === "scene" ? scenes.get(refId) : undefined
@@ -140,7 +147,9 @@ export function createGodotDebugSdk(projectId: string) {
     return state
   }
 
-  async function exportMovie(target: DebugTarget, options: DebugOptions = {}, signal?: AbortSignal) {
+  async function exportMovie(target: DebugTarget, options: MovieOptions = {}, signal?: AbortSignal) {
+    const { resolution, audio, route } = options
+    if (route !== undefined && target.kind !== "flow") throw new Error("只有完整故事流程可以指定录制路线。")
     let body
     if (target.kind === "cutscene" || (target.kind === "replay" && "mapId" in target)) {
       const startStep = target.kind === "replay" ? options.start ?? target.steps[0].index : undefined
@@ -152,7 +161,7 @@ export function createGodotDebugSdk(projectId: string) {
       throw new Error("请选择可播放的剧情或镜头。")
     }
     return requestJson<DebugMovie>(`${path}/movies`, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, resolution, audio, route }), signal,
     })
   }
 

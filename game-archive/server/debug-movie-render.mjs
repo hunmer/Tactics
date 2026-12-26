@@ -15,6 +15,9 @@ function diagnostic(line) {
   const message = line.match(/\[studio-record\]\s*(.+)/)?.[1]?.trim()
   if (message) return /[\\/]|[a-z]:/i.test(message) ? "Godot 无法读取录制所需的文件。" : message.slice(0, 240)
   if (line.includes("Hidden recording requires Windows")) return "隐藏录制仅支持 Windows。"
+  if (line.includes("Install ffprobe")) return "原声或 1080p 导出需要 FFprobe，请检查 FFmpeg 工具安装。"
+  if (line.includes("Movie resolution mismatch")) return "录制尺寸与所选分辨率不符，请检查图形环境。"
+  if (line.includes("Movie duration mismatch") || line.includes("Unexpected movie tracks")) return "音视频轨道或时长校验失败，请检查剧情媒体。"
   if (line.includes("Install ffmpeg") || line.includes("Specify the Godot GUI")) return "请检查 FFmpeg 和 GODOT_BIN 配置。"
   if (line.includes("subprocess.TimeoutExpired:")) return "录制超时，请缩短片段。"
   if (line.includes("SCRIPT ERROR:")) return "Godot 录制脚本发生错误。"
@@ -47,8 +50,11 @@ async function record(args, onProgress, launch) {
   return done
 }
 
-export async function renderDebugMovie({ gameRoot, godotBin, assetsRoot, projectId, directory, mode, payload, onProgress }, launch = spawn) {
+export async function renderDebugMovie({
+  gameRoot, godotBin, assetsRoot, projectId, directory, mode, payload, onProgress, resolution = "1280x800", audio = false,
+}, launch = spawn) {
   if (!isUUID(projectId) || !["story", "cutscene"].includes(mode)) throw new MovieError("录制档案或模式无效。")
+  if (typeof audio !== "boolean" || !["1280x800", "1920x1080"].includes(resolution)) throw new MovieError("录制参数无效。")
   const folder = resolve(directory)
   const input = join(folder, "input.json")
   const output = join(folder, "output.mp4")
@@ -60,6 +66,7 @@ export async function renderDebugMovie({ gameRoot, godotBin, assetsRoot, project
     privateFiles.push(input)
     const frames = await record([
       output, "--progress", "--window", "hidden", "--fps", String(FPS), "--game-root", resolve(gameRoot),
+      "--resolution", resolution, ...(audio ? ["--audio"] : []),
       ...(godotBin ? ["--godot", godotBin] : []),
       "--driver", "res://tools/record_studio_story.gd", "--arg", mode, "--arg", input, "--arg=--studio-assets-root=" + folder,
     ], onProgress, launch)

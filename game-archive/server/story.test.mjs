@@ -194,6 +194,55 @@ test("故事试玩保存视频引用，按修订启动整组或单个节点", as
   assert.deepEqual(launches[1].videos, {})
 })
 
+test("剧情录制只解析指定路线的资源，保留原流程且不影响未指定路线的预览", async t => {
+  const launches = []
+  const { base, mapsRoot, resourcesRoot } = await startStudio(t, payload => launches.push(payload))
+  const projectId = await createProject(base)
+  await seedStorySource(mapsRoot, projectId)
+  const file = join(resourcesRoot, projectId, "intro.ogv")
+  await mkdir(join(resourcesRoot, projectId), { recursive: true })
+  await writeFile(file, "fixture")
+  const node = (id, kind, refId) => ({ id, kind, refId, position: { x: 0, y: 0 } })
+  const flow = {
+    id: "story", name: "分支",
+    nodes: [
+      node("start", "scene", "ch01_pre_battle"), node("middle", "chapter", "ch02"),
+      node("video", "video", "intro.ogv"), node("dialogue", "scene", "ch02_pre_battle"),
+      node("end", "scene", "ch03_pre_battle"),
+    ],
+    edges: [["start", "video"], ["start", "middle"], ["middle", "dialogue"], ["dialogue", "start"],
+      ["dialogue", "end"], ["video", "end"]].map(([from, to], i) => ({ id: "e" + i, from, to })),
+  }
+  const api = `/api/v1/projects/${projectId}/story`
+  const saved = await request(base, "PUT", api, { revision: 0, document: { flows: [flow] } })
+  assert.equal(saved.status, 200, await saved.text())
+  const options = { mapsRoot, resourcesRoot, projectId, revision: 1, flowId: flow.id }
+  const video = prepareStoryRecording({ ...options, route: ["start", "video", "end"] })
+  assert.deepEqual(video.flow, flow)
+  assert.deepEqual(video.route, ["start", "video", "end"])
+  assert.deepEqual(video.chapters.map(chapter => chapter.chapter_id), ["ch01", "ch03"])
+  assert.deepEqual(Object.keys(video.videos), ["intro.ogv"])
+  const route = ["start", "dialogue", "end"]
+  const preview = await request(base, "POST", api + "/play", { revision: 1, flowId: flow.id, route })
+  assert.equal(preview.status, 204)
+  assert.deepEqual(launches[0], prepareStoryRecording(options))
+  assert.equal(launches[0].route, undefined)
+  assert.ok(launches[0].videos["intro.ogv"])
+  for (const input of [
+    { route: null }, { route: [] }, { route: "start" }, { route: ["end"] }, { route: ["start", "end"] },
+    { route: ["start", "middle", "dialogue", "end"] }, { route: ["start", "dialogue"] },
+    { route: ["start", "dialogue", "start", "video", "end"] }, { route, nodeId: "start" }, { route, startLine: 0 },
+  ]) assert.throws(() => prepareStoryRecording({ ...options, ...input }), { status: 400 })
+  await rm(file)
+  assert.throws(() => prepareStoryRecording(options), /视频资源已不存在/)
+  const selected = prepareStoryRecording({ ...options, route })
+  assert.deepEqual(selected.route, route)
+  assert.deepEqual(selected.videos, {})
+  assert.deepEqual(selected.flow, flow)
+  assert.deepEqual(selected.chapters.map(chapter => chapter.chapter_id), ["ch01", "ch02", "ch03"])
+  assert.deepEqual((await (await request(base, "GET", api)).json()).document.flows, [flow])
+})
+
 test("故事档案：虚拟信封首读 → 首存（0→1）→ 修订自增与 409 乐观锁", async (t) => {
   const { base, mapsRoot } = await startStudio(t)
   const projectId = await createProject(base)

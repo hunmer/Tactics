@@ -10,23 +10,25 @@ import { renderDebugMovie } from "./debug-movie-render.mjs"
 // 只接收目标标识。快照、素材目录、录制驱动和输出路径全部由服务端指定。
 function prepare(roots, projectId, body) {
   const map = body?.mapId !== undefined
-  const fields = map ? ["mapId", "revision", "cutscene", "startStep"] : ["flowId", "revision", "nodeId", "startLine"]
-  if (!body || Object.keys(body).some(key => !fields.includes(key))) {
+  const fields = map ? ["mapId", "cutscene", "startStep"] : ["flowId", "nodeId", "startLine", "route"]
+  const { resolution = "1280x800", audio = false, ...target } = body ?? {}
+  if (typeof audio !== "boolean" || !["1280x800", "1920x1080"].includes(resolution)
+    || Object.keys(target).some(key => key !== "revision" && !fields.includes(key))) {
     throw Object.assign(new Error("录制参数无效。"), { status: 400 })
   }
-  const options = { ...body, ...roots, projectId }
+  const options = { ...target, ...roots, projectId }
   if (map) {
     const payload = prepareCutsceneRecording(options)
     const script = payload.document.cutscenes.find(item => item.id === payload.cutscene)
     const start = body.startStep === undefined ? "" : ` · 第 ${body.startStep + 1} 步`
-    return { mode: "cutscene", payload, title: (script.title || script.id) + start }
+    return { mode: "cutscene", payload, resolution, audio, title: (script.title || script.id) + start }
   }
   const payload = prepareStoryRecording(options)
   const { flow, nodeId, chapters, startLine } = payload
   const node = flow.nodes.find(item => item.id === nodeId)
   const name = node ? chapters[0]?.scenes[0]?.title || node.refId.split("/").pop() : flow.name
   const start = startLine === undefined ? "" : ` · 第 ${startLine + 1} 句`
-  return { mode: "story", payload, title: name + start }
+  return { mode: "story", payload, resolution, audio, title: name + start }
 }
 
 function remove(directory) {
@@ -48,7 +50,7 @@ export function registerDebugMovies(app, { render = renderDebugMovie, ...roots }
     const { state, projectId, directory } = job
     try {
       const { frames, fps } = await render({
-        ...roots, directory, projectId, mode, payload,
+        ...roots, directory, projectId, mode, payload, resolution: state.resolution, audio: state.audio,
         onProgress: ({ phase, frames }) => Object.assign(state, { phase, frames }),
       })
       const file = lstatSync(join(directory, "output.mp4"), { throwIfNoEntry: false })
@@ -75,7 +77,10 @@ export function registerDebugMovies(app, { render = renderDebugMovie, ...roots }
       const projectId = req.params.id
       const input = prepare(roots, projectId, req.body)
       const directory = mkdtempSync(join(tmpdir(), "studio-godot-preview-"))
-      const state = { id: randomUUID(), title: input.title, phase: "recording", frames: 0, fps: 30 }
+      const state = {
+        id: randomUUID(), title: input.title, phase: "recording", frames: 0, fps: 30,
+        resolution: input.resolution, audio: input.audio, route: input.payload.route,
+      }
       const job = { projectId, directory, state }
       busy = true
       jobs.set(state.id, job)

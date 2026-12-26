@@ -11,6 +11,7 @@ const BUBBLE_HOLD_SECONDS := 2.2
 var story: Player
 var town: Node2D
 var _hold := 0.0
+var _next_step := {}
 
 
 # 脚本异常不会自动让 Godot 以非零码退出。录制时也不能把剧场跳过的坏步骤当作成片。
@@ -36,6 +37,9 @@ func _record(args: PackedStringArray) -> void:
 	if not payload is Dictionary:
 		_fail("无法读取剧情录制快照。")
 		return
+	if payload.has("route") and (args[0] != "story" or payload.has("nodeId")):
+		_fail("只有完整剧情流程可以指定路线。")
+		return
 	for layer in root.find_children("*", "CanvasLayer", true, false):
 		if str(layer.get_path()).to_lower().begins_with("/root/panku"):
 			layer.hide()
@@ -46,7 +50,7 @@ func _record(args: PackedStringArray) -> void:
 	while failure.is_empty() and errors.message.is_empty():
 		if story != null:
 			if story.state == "choice":
-				story._on_panel_action("dialogue.choice", {"choice_id": story._allowed_choices.keys()[0]})
+				story._on_panel_action("dialogue.choice", {"choice_id": _next_step[story.current_step]})
 			if story.state == "finished":
 				break
 			if story.state == "error":
@@ -75,23 +79,46 @@ func _record(args: PackedStringArray) -> void:
 	finish_recording()
 
 
-func _start_story(payload: Dictionary) -> String:
+# 空键对应起点，其余键是已播放的节点。选择面板和对白末行共用同一份路线。
+func _plan_route(payload: Dictionary) -> String:
 	var flow := Player.FlowData.new(payload)
 	if not flow.error.is_empty():
 		return flow.error
-	# 播放器允许重复访问节点。按录制选用的第一条路线预检，避免循环到时长上限。
+	var custom := payload.has("route")
+	var route: Variant = payload.get("route")
+	if custom and (not route is Array or route.is_empty()):
+		return "剧情路线必须为非空节点列表。"
+	var allowed := flow.starts.duplicate()
 	var seen := {}
-	var id := flow.starts[0]
-	while not id.is_empty():
+	var previous := ""
+	while not allowed.is_empty():
+		if custom and seen.size() == route.size():
+			return "剧情路线提前结束，请选择到流程终点。"
+		var id: Variant = route[seen.size()] if custom else allowed[0]
+		if not id is String or id not in allowed:
+			return "剧情路线起点无效。" if previous.is_empty() else "剧情路线中存在未连接的步骤。"
 		if seen.has(id):
 			return "剧情路线存在循环，请检查步骤连线。"
+		_next_step[previous] = id
 		seen[id] = true
-		var options := flow.next_for(id)
-		id = options[0].id if not options.is_empty() else ""
+		previous = id
+		allowed.clear()
+		for option in flow.next_for(id):
+			allowed.append(option.id)
+	if custom and seen.size() != route.size():
+		return "剧情路线在终点之后仍有步骤。"
+	return ""
+
+
+func _start_story(payload: Dictionary) -> String:
+	var failure := _plan_route(payload)
+	if not failure.is_empty():
+		return failure
 	story = load("res://scenes/StoryFlowPreview.tscn").instantiate()
 	root.add_child(story)
 	# 静音导出必须在设置视频流前禁用音轨，否则 Theora 会等待音频时钟，拉长固定帧率的影片。
-	story._video.audio_track = -1
+	if not OS.has_feature("movie"):
+		story._video.audio_track = -1
 	# 保留预览分支响应，隐藏起点选择、结束提示和视频跳过按钮。
 	story._panel.modulate.a = 0.0
 	story._video_toolbar.modulate.a = 0.0
@@ -175,12 +202,15 @@ func _advance_dialogue() -> void:
 	_hold += 1.0 / fps
 	if _hold < 0.9 + str(view.model.text).length() * 0.07:
 		return
+	if OS.has_feature("movie") and view.voice_player != null and view.voice_player.playing:
+		return
 	_hold = 0.0
 	var choices: Array = view.model.get("choices", [])
 	if choices.is_empty():
 		view.emit_action("dialogue.advance", {})
 	else:
-		view.emit_action("dialogue.choice", {"choice_id": choices[0].id})
+		var id: String = _next_step[story.current_step] if story != null else choices[0].id
+		view.emit_action("dialogue.choice", {"choice_id": id})
 
 
 func _fail(message: String) -> void:

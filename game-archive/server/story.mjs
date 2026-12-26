@@ -1,5 +1,6 @@
 import { validateSupports } from "./supports.mjs"
 import { validWorldPoints } from "../shared/worldMap.mjs"
+import { movieRouteError, movieRouteGraph } from "../shared/movieRoute.mjs"
 import { isDeepStrictEqual } from "node:util"
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, readdirSync, statSync } from "node:fs"
@@ -222,7 +223,7 @@ export function packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flow
   return { opening, files, blobs, fingerprint }
 }
 
-function prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, revision, flowId, nodeId, startLine }) {
+function prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, revision, flowId, nodeId, startLine, route }) {
   if (!Number.isSafeInteger(revision) || revision < 0) {
     return { status: 400, error: "revision 必须是不小于 0 的整数。", path: "revision" }
   }
@@ -240,7 +241,16 @@ function prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, r
   }
   const flow = envelope?.document?.flows?.find((entry) => entry.id === flowId)
   if (!flow) return { status: 404, error: "找不到已保存的流程。", path: "flowId" }
-  const steps = flow.nodes.filter((node) => (node.kind === "video" || node.kind === "scene") && (nodeId === undefined || node.id === nodeId))
+  let steps
+  if (route !== undefined) {
+    // 录制保留整张流程图供 Godot 复核，但只收集本次路线上的视频、对白、背景和舞台。
+    const graph = movieRouteGraph(flow)
+    const error = movieRouteError(graph, route)
+    if (error) return { status: 400, error, path: "route" }
+    steps = route.map(id => graph.steps.get(id))
+  } else {
+    steps = flow.nodes.filter((node) => (node.kind === "video" || node.kind === "scene") && (nodeId === undefined || node.id === nodeId))
+  }
   if (steps.length === 0) {
     return { status: 400, error: "没有可试玩的视频或对话节点。", path: nodeId === undefined ? "flowId" : "nodeId" }
   }
@@ -254,6 +264,7 @@ function prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, r
   const payload = { flow, chapters, videos: Object.fromEntries(videos) }
   if (result.backgrounds.size) payload.backgrounds = Object.fromEntries(result.backgrounds)
   if (nodeId !== undefined) payload.nodeId = nodeId
+  if (route !== undefined) payload.route = [...route]
   if (startLine !== undefined) {
     const lines = chapters[0]?.scenes[0]?.lines
     if (!Array.isArray(lines) || startLine >= lines.length) {
@@ -281,10 +292,13 @@ function prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, r
 }
 
 export function prepareStoryRecording(options) {
-  const { flowId, nodeId } = options ?? {}
+  const { flowId, nodeId, route } = options ?? {}
   const validId = id => typeof id === "string" && id.trim() && id.length <= 64 && !/[\\/\0]/.test(id) && id !== "." && id !== ".."
   if (!validId(flowId) || (nodeId !== undefined && !validId(nodeId))) {
     throw Object.assign(new Error("请选择有效的流程或节点。"), { status: 400 })
+  }
+  if (route !== undefined && nodeId !== undefined) {
+    throw Object.assign(new Error("单节点录制不能同时指定流程路线。"), { status: 400 })
   }
   return recordingSnapshot(options, () => prepareStoryPreview(options))
 }

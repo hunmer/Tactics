@@ -172,6 +172,7 @@ func _check_recording(payload: Dictionary) -> void:
 	var trace := _record_snapshot("story", payload)
 	_check(trace.get("video", 0) > 2 and trace.steps == ["video", "dialogue", "left"]
 		and trace.lines == ["1st line", "2nd line", "Left"], "录制完整视频、逐句对白和首条分支")
+	_check_recording_route(payload)
 	# 短夹具不含音轨。内置 cv02 同时含 Theora 和 Vorbis，视频轨时长 46.083 秒。
 	var paths := preload("res://scripts/studio/archive_paths.gd")
 	var video := paths.source_path("game_data/resources/%s/videos/cv02_ch01_silver_tear_fire_hw_3danime_480p.ogv" % paths.BUILTIN_PROJECT_ID)
@@ -203,6 +204,29 @@ func _check_recording(payload: Dictionary) -> void:
 	_record_snapshot("story", {"flow": payload.flow}, "视频")
 	_record_snapshot("story", payload, "超过 10 分钟", "near-limit.json")
 	_record_snapshot("cutscene", {"document": document, "cutscene": "absent"}, "起始步骤")
+
+
+func _check_recording_route(payload: Dictionary) -> void:
+	# 次起点 → 视频后第二项（经旧地图节点）→ 末句第二项。字幕自带的 choice.id 不参与寻路。
+	var branch := payload.duplicate(true)
+	branch.flow.nodes.push_front({"kind": "scene", "id": "other", "refId": "left"})
+	branch.flow.edges.push_front({"from": "video", "to": "left"})
+	branch.route = ["video", "dialogue", "right"]
+	var trace := _record_snapshot("story", branch)
+	_check(trace.get("steps") == branch.route and trace.lines == ["1st line", "2nd line", "Right"],
+		"自订录制路线控制起点、视频出口和对白分支")
+	for invalid in [
+		[[], "非空节点列表"], [["dialogue", "right"], "起点无效"], [["video", "right"], "未连接"],
+		[["video"], "提前结束"], [["video", "left", "right"], "终点之后"],
+	]:
+		branch.route = invalid[0]
+		_record_snapshot("story", branch, invalid[1])
+	branch.flow.edges.append({"from": "right", "to": "right"})
+	branch.route = ["video", "dialogue", "right", "right"]
+	_record_snapshot("story", branch, "循环")
+	branch.nodeId = "dialogue"
+	branch.route = ["dialogue"]
+	_record_snapshot("story", branch, "完整剧情流程")
 
 
 func _record_snapshot(kind: String, payload: Dictionary, failure := "", filename := "input.json") -> Dictionary:

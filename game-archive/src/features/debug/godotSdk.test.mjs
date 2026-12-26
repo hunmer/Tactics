@@ -12,6 +12,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { createServer } from "vite"
 import { createApp } from "../../../server/app.mjs"
 import { createDebugCaptures } from "../../../server/debug-capture.mjs"
+import { movieRouteGraph, selectMovieRoute } from "../../../shared/movieRoute.mjs"
 import { findStageBackdrop, stageFromPreset } from "../../../shared/stages.mjs"
 import { studioFetch, TOKEN_STORAGE_KEY } from "../../studioFetch.mjs"
 
@@ -21,9 +22,10 @@ const vite = await createServer({
   server: { middlewareMode: true, watch: null, hmr: false },
   optimizeDeps: { noDiscovery: true },
 })
-const [{ createGodotDebugSdk }, { DebugWorkspace, DemoGroups }] = await Promise.all([
+const [{ createGodotDebugSdk }, { DebugWorkspace, DemoGroups }, { MovieRouteControls }] = await Promise.all([
   vite.ssrLoadModule("/src/features/debug/godotSdk.ts"),
   vite.ssrLoadModule("/src/features/debug/DebugWorkspace.tsx"),
+  vite.ssrLoadModule("/src/features/debug/MovieExport.tsx"),
 ]).finally(() => vite.close())
 
 test("调试总台按组展示 18 项操作，空目标不可执行，搜索可匹配演示名称", () => {
@@ -56,6 +58,67 @@ test("调试总台按组展示 18 项操作，空目标不可执行，搜索可�
   assert.match(movies, /导出 MP4 定点回放 · 开场 · 第 1 句/)
   assert.doesNotMatch(movies, /分支遍历|战场试玩/)
   assert.match(movies, /静音/)
+})
+
+test("录制选项按分组搜索，完整流程可按起点和分支选择，循环只禁用流程导出", () => {
+  const scenes = ["序幕", "营地", "东门", "渡口", "后记"].map((title, i) => ({ title, id: `s${i}` }))
+  const flow = {
+    nodes: scenes.map(({ id }, i) => ({ id: `n${i}`, kind: "scene", refId: id })),
+    edges: [
+      { from: "n0", to: "n1" }, { from: "n1", to: "n2", label: "走陆路" },
+      { from: "n1", to: "n3", label: "乘船" },
+    ],
+  }
+  const graph = movieRouteGraph(flow, [{ scenes }])
+  const target = { kind: "flow", key: "flow:f", label: "启程", graph }
+  const render = props => renderToStaticMarkup(createElement(DemoGroups, { targets: [target], query: "自订分支", ...props }))
+  const initial = render({})
+  assert.match(initial, /value="1280x800" selected=""/)
+  assert.match(initial, /1920 × 1080 · 1080p/)
+  assert.match(initial, /游戏原声/)
+  assert.doesNotMatch(initial, /checked=""|disabled=""|定点回放|回放起点/)
+  assert.match(initial, /value="auto" selected=""/)
+  assert.match(initial, /序幕 → 营地 → 东门/)
+  assert.doesNotMatch(render({ group: "战场与探索" }), /导出分辨率/)
+  assert.match(render({ query: "1080p" }), /导出 MP4 故事流程/)
+  const running = render({ running: "flow:f" })
+  for (const label of ["导出分辨率", "故事录制路线"]) assert.match(running, new RegExp(`<select[^>]*aria-label="${label}"[^>]*disabled=""`))
+  assert.match(running, /<input[^>]*disabled=""/)
+  const choices = preferred => renderToStaticMarkup(createElement(MovieRouteControls, {
+    graph, plan: selectMovieRoute(graph, preferred), custom: true, disabled: false, choose() {},
+  }))
+  const branch = choices(["n0", "n1", "n3"])
+  assert.match(branch, /起点/)
+  assert.match(branch, /走陆路/)
+  assert.match(branch, /乘船/)
+  assert.match(branch, /序幕 → 营地 → 渡口/)
+  assert.doesNotMatch(choices(["n4"]), /走陆路|乘船|营地/)
+  flow.edges.push({ from: "n2", to: "n1" })
+  const bad = render({ targets: [{ ...target, graph: movieRouteGraph(flow, [{ scenes }]) }] })
+  assert.match(bad, /录制路线存在循环/)
+  assert.match(bad, /<button(?=[^>]*disabled="")(?=[^>]*aria-label="导出 MP4 故事流程)/)
+  assert.doesNotMatch(bad, /<button(?=[^>]*disabled="")(?=[^>]*aria-label="启动故事流程)/)
+})
+
+test("导出 SDK 仅发送选中的路线 ID 与录制参数，定点回放不带路线", async t => {
+  const sdk = createGodotDebugSdk("demo")
+  const send = t.mock.method(globalThis, "fetch", async () => Response.json({ id: "task" }))
+  const body = () => JSON.parse(send.mock.calls.at(-1).arguments[1].body)
+  const flow = { kind: "flow", flowId: "first", revision: 7 }
+  const video = { resolution: "1920x1080", audio: true }
+  const route = ["start", "right"]
+  await sdk.exportMovie(flow)
+  assert.deepEqual(body(), { flowId: "first", revision: 7 })
+  await sdk.exportMovie(flow, { ...video, route, start: 10, extra: "ignore" })
+  assert.deepEqual(body(), { flowId: "first", revision: 7, ...video, route })
+  const line = { ...flow, kind: "replay", nodeId: "talk" }
+  await sdk.exportMovie(line, { ...video, start: 1 })
+  assert.deepEqual(body(), { flowId: "first", revision: 7, nodeId: "talk", startLine: 1, ...video })
+  const step = { kind: "replay", mapId: "square", revision: 3, cutscene: "gate", steps: [{ index: 2 }] }
+  await sdk.exportMovie(step, video)
+  assert.deepEqual(body(), { mapId: "square", revision: 3, cutscene: "gate", startStep: 2, ...video })
+  for (const target of [line, step, { ...line, kind: "scene" }]) await assert.rejects(sdk.exportMovie(target, { route }), /完整故事流程/)
+  assert.equal(send.mock.callCount(), 4)
 })
 
 async function save(path, content) {
@@ -235,11 +298,18 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     assert.equal(movieTargets.length, 6)
     const ids = []
     for (const target of movieTargets) {
-      const task = await sdk.exportMovie(target, { start: 1 })
+      const config = target.kind === "flow" ? {
+        resolution: "1920x1080", audio: true, route: selectMovieRoute(target.graph).route,
+      } : {}
+      if (target.kind === "flow") assert.deepEqual(config.route, ["clip", "talk"])
+      const task = await sdk.exportMovie(target, { start: 1, ...config })
       ids.push(task.id)
-      const [{ mode, payload, projectId }] = render.mock.calls.at(-1).arguments
+      const [{ mode, payload, projectId, resolution, audio }] = render.mock.calls.at(-1).arguments
       assert.equal(projectId, id)
       assert.equal(mode, target.mapId ? "cutscene" : "story")
+      assert.equal(resolution, config.resolution ?? "1280x800")
+      assert.equal(audio, config.audio ?? false)
+      assert.deepEqual(payload.route, config.route)
       if (target.mapId) {
         assert.equal(payload.cutscene, "gate")
         assert.equal(payload.document.previewStartStep, target.kind === "replay" ? 1 : undefined)
@@ -250,6 +320,11 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
       }
       const latest = await sdk.movieStatus()
       assert.equal(latest.id, task.id)
+      for (const state of [task, latest]) {
+        assert.equal(state.resolution, resolution)
+        assert.equal(state.audio, audio)
+        assert.deepEqual(state.route, config.route)
+      }
       assert.equal((await sdk.movieStatus(task.id)).phase, "done")
       assert.equal((await sdk.movieStatus(task.id)).frames, 45)
       assert.equal(await (await sdk.downloadMovie(task.id)).text(), "movie")
@@ -264,7 +339,13 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     await writeFile(join(movieFiles.at(-1), "output.mp4"), "changed")
     await assert.rejects(sdk.downloadMovie(last), /已失效/)
     await assert.rejects(sdk.exportMovie(targets.find(item => item.kind === "branches")), /可播放/)
-    for (const body of [{ mapId: map.id, flowId: "first" }, { flowId: "first", revision: 1, directory: dir }, { document: {} }]) {
+    const flow = { flowId: "first", revision: story.revision }
+    for (const body of [
+      { mapId: map.id, flowId: "first" }, { ...flow, directory: dir }, { document: {} },
+      { ...flow, resolution: "1080p" }, { ...flow, audio: "false" }, { ...flow, route: ["talk"] },
+      { ...flow, route: ["clip", "talk"], nodeId: "clip" }, { ...flow, route: Array(500).fill("长".repeat(64)) },
+      { mapId: map.id, revision: map.revision, cutscene: "gate", route: ["talk"] },
+    ]) {
       const result = await studioFetch(`/api/v1/projects/${id}/debug/movies`, {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
       })

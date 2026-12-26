@@ -228,6 +228,8 @@ export function createApp({
     authorize,
   })
 
+  // 完整路线最多含 500 个节点 ID，单个 ID 可含 64 个需 JSON 转义的字符。
+  app.post("/api/v1/projects/:id/debug/movies", express.json({ limit: "200kb" }))
   app.use("/api/v1", express.json({ limit: "16kb" }))
 
   const checkLive = checkGodotLive ?? createGodotCheck({ gameRoot, godotBin, database, releasesRoot: releaseDirectory })

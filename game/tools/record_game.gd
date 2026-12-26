@@ -4,6 +4,19 @@ extends SceneTree
 var fps: int
 var frame := 0
 var preview: String
+var _size: Vector2i
+
+
+func _init() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() < 3 or not args[2].begins_with("--record-size="):
+		return
+	var dims := args[2].trim_prefix("--record-size=").split("x")
+	_size = Vector2i(int(dims[0]), int(dims[1]))
+	if OS.has_feature("movie"):
+		# 引擎在初始化场景树之前从项目设置读取影片尺寸，须跟随本次 --resolution。
+		ProjectSettings.set_setting("display/window/size/window_width_override", _size.x)
+		ProjectSettings.set_setting("display/window/size/window_height_override", _size.y)
 
 
 func _initialize() -> void:
@@ -19,6 +32,10 @@ func _start() -> void:
 	root.get_node("FpsDisplay").hide()
 	preview = args[0].replace("\\", "/")
 	fps = int(args[1])
+	if _size != Vector2i.ZERO:
+		args.remove_at(2)
+		# Windows 可能限制启动窗口高度，创建后再设置客户区尺寸。
+		root.size = _size
 	# 录制切换场景时只更新临时副本，不改变开发者下次启动的场景。
 	var config = root.get_node("SceneArgs").startup_config
 	var config_path := preview.path_join("startup.cfg")
@@ -43,11 +60,18 @@ func _record(args: PackedStringArray) -> void:
 
 func capture_frame() -> bool:
 	await RenderingServer.frame_post_draw
-	var path := preview.path_join("%06d.jpg" % frame)
-	if root.get_texture().get_image().save_jpg(path, 0.97) != OK:
-		push_error("写帧失败 " + path)
-		quit(1)
-		return false
+	# 有声录制由引擎按同一固定时钟写出画面和混音，避免再从视口复制一份。
+	if OS.has_feature("movie"):
+		if (frame + 1) % fps == 0:
+			var marker := FileAccess.open(preview.path_join("progress.txt"), FileAccess.WRITE)
+			if marker != null:
+				marker.store_string(str(frame + 1))
+	else:
+		var path := preview.path_join("%06d.jpg" % frame)
+		if root.get_texture().get_image().save_jpg(path, 0.97) != OK:
+			push_error("写帧失败 " + path)
+			quit(1)
+			return false
 	frame += 1
 	await process_frame
 	return true

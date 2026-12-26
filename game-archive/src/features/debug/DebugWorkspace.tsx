@@ -108,7 +108,7 @@ interface GroupsProps {
 }
 
 export function DemoGroups({ targets, projectId, group, query, running, latest, onRun, onReport, aiKey, chooseAi, seed, setSeed }: GroupsProps) {
-  const movie = useMovieExport(projectId)
+  const movie = useMovieExport(projectId, !!running)
   const [selected, select] = useState<Partial<Record<Kind, string>>>({})
   const [outcome, setOutcome] = useState<keyof typeof outcomes>("critical")
   const [replay, setReplay] = useState<{ key: string; index: number }>()
@@ -116,12 +116,17 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
   const matches = (text: string) => text.toLocaleLowerCase().includes(keyword)
   const sections = groups.map(({ name, kinds, icon: Icon, color }) => {
     if (group && name !== group) return null
+    let showMovieSettings = false
     const rows = kinds.map(kind => {
       const [title, description, empty] = actions[kind]
-      const showAll = matches(name) || matches(title) || matches(description) || (movieKinds.has(kind) && matches("导出 MP4"))
+      const showAll = matches(name) || matches(title) || matches(description)
+        || (movieKinds.has(kind) && matches("导出 MP4 1080p 分辨率 游戏原声 静音"))
+        || (kind === "flow" && matches("录制路线 自订分支 起点"))
       const choices = targets.filter(item => item.kind === kind && (showAll || matches(item.label)))
       if (!showAll && !choices.length) return null
       const target = choices.find(item => item.key === (kind === "autoBattle" ? aiKey : selected[kind])) ?? choices[0]
+      if (target && movieKinds.has(kind)) showMovieSettings = true
+      const route = target?.kind === "flow" && target.graph ? movie.routeFor(target.graph) : undefined
       const active = target && running === target.key
       const check = checks.has(kind)
       const verb = kind === "live" ? "校验" : kind === "diff" ? "对比" : check ? "检查" : kind === "autoBattle" ? "运行" : "启动"
@@ -180,8 +185,8 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
           ) : <p className="text-[13px] text-muted-foreground">{target?.label ?? empty}</p>}
           <div className="flex flex-col-reverse gap-2 @min-[660px]:flex-row">
             {target && movieKinds.has(kind) && (
-              <Button variant="outline" className="rounded-xl text-[13px]" disabled={!!running || movie.busy}
-                aria-label={`导出 MP4 ${runLabel(target, options)}`} onClick={() => movie.start(target, options)}>
+              <Button variant="outline" className="rounded-xl text-[13px]" disabled={movie.disabled || !!route?.error}
+                aria-label={`导出 MP4 ${runLabel(target, options)}`} onClick={() => movie.start(target, { start: options.start, route: route?.ids })}>
                 <Film aria-hidden />导出 MP4
               </Button>
             )}
@@ -195,6 +200,7 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
               {verb}{active && "中"}
             </Button>
           </div>
+          {route?.view}
           {!running && latest && latest.key === target?.key && (
             <p className={cn("col-span-full text-xs", statusColor(latest))}>
               {latest.status} · {latest.detail}
@@ -211,6 +217,7 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
           <span className={cn("grid size-8 place-items-center rounded-xl", color)}><Icon className="size-4" /></span>
           {name}
         </h2>
+        {showMovieSettings && movie.settings}
         {kinds.includes("cutscene") && movie.panel}
         <div className="divide-y">{rows}</div>
       </section>
