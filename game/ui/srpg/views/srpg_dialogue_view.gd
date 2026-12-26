@@ -1,6 +1,8 @@
 ## 可滚动的 SRPG 对话框与左右立绘，推进和分支通过 action 回传。
 extends SrpgView
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 
@@ -180,7 +182,7 @@ func _rebuild() -> void:
 	if not battle_mode:
 		_rebuild_portraits()
 	_title.text = str(model.get("chapter_title", "剧情"))
-	var speaker := str(model.get("speaker", "未知")).strip_edges().replace("\n", " ")
+	var speaker := CharacterNames.display(str(model.get("speaker", "未知"))).strip_edges().replace("\n", " ")
 	var speaker_title := str(model.get("speaker_title", "")).strip_edges().replace("\n", " ")
 	_heading.text = speaker if speaker_title.is_empty() else "%s · %s" % [speaker, speaker_title]
 	_speaker_row.visible = not speaker.is_empty()
@@ -191,7 +193,7 @@ func _rebuild() -> void:
 	else:
 		_heading.remove_theme_color_override("font_color")
 	_back.visible = not battle_mode and bool(model.get("show_back", true))
-	_text.text = str(model.get("text", model.get("placeholder_notice", "对话数据未接入")))
+	_text.text = CharacterNames.expand(str(model.get("text", model.get("placeholder_notice", "对话数据未接入"))))
 	_history_button.visible = model.get("show_history", true) and not _text.text.is_empty()
 	if _history_button.visible:
 		# 按本句的发言侧记录，淡出中的立绘可能仍是上一位角色。

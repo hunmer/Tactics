@@ -1,6 +1,8 @@
 ## battle/battle_ui_preview.gd — 使用组件库呈现真实攻守双方与技能预测。
 extends RefCounted
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const Tokens = preload("res://ui/theme/component_theme.gd")
 const Palette = preload("res://scripts/ui/ui_theme.gd")
 const Factory = preload("res://scripts/ui/ui_factory.gd")
@@ -62,7 +64,7 @@ func show_skill(caster: Dictionary, target: Dictionary, skill_id: StringName) ->
 	var skill: Dictionary = SkillData.get_skill(skill_id)
 	var preview: Dictionary = SkillSystem.preview(caster, target, skill_id, _ui.grid)
 	var slot: Container = _shell("技能预测", "BattleSkillPreviewCard", SkillData.skill_icon(skill_id))
-	_line(slot, "%s → %s" % [String(caster.name), String(target.name)])
+	_line(slot, "%s → %s" % [CharacterNames.display(String(caster.name)), CharacterNames.display(String(target.name))])
 	_line(slot, "%s · MP %d" % [String(skill.get(&"name", skill_id)), SkillData.mp_cost(caster, skill)], Palette.ACCENT)
 	var row: HBoxContainer = HBox.new()
 	slot.add_child(row)
@@ -104,7 +106,7 @@ func _combatant(unit: Dictionary, role: String, node_name: String) -> VBoxContai
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.custom_minimum_size.x = Tokens.SPACE_MD * 8
 	_line(column, role, Palette.TEXT_DIM)
-	_line(column, String(unit.name))
+	_line(column, CharacterNames.display(String(unit.name)))
 	var bar: ProgressBar = Bar.new()
 	bar.name = node_name + "Hp"
 	var cap_hp := maxi(1, EquipmentData.capacity_hp(unit))
@@ -129,5 +131,5 @@ func _line(parent: Node, text: String, color: Color = Palette.TEXT_MAIN) -> Labe
 func _partner_display_name(pincer_info: Dictionary) -> String:
 	var uid := StringName(pincer_info.get(&"partner_id", &""))
 	if uid != &"" and _ui.grid != null and _ui.grid.units.has(uid):
-		return String((_ui.grid.units[uid] as Dictionary).get(&"name", "友军"))
+		return CharacterNames.display(String((_ui.grid.units[uid] as Dictionary).get(&"name", "友军")))
 	return "友军"

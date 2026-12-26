@@ -14,6 +14,8 @@
 ## 纯表现数据：不参与地形/素材确定性快照与任何随机种子。
 extends RefCounted
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const OPS: Array[String] = ["cinematic", "camera", "follow", "move", "face", "say", "wait", "join", "place", "weather"]
 const TRIGGERS: Array[String] = ["manual", "on_enter", "story"]
 const WEATHERS: Array[String] = ["clear", "rain", "snow", "fog", "sandstorm"]
@@ -240,7 +242,8 @@ static func expand_say(cutscene: Dictionary, step: Dictionary, captions: Diction
 			said.actor_key = said.speaker_key
 		var speaker: Dictionary = captions.get("speakers", {}).get(said.speaker_key, {})
 		said.speaker = speaker
-		said.speaker_name = String(speaker.get("name", ""))
+		said.speaker_name = CharacterNames.display(String(speaker.get("name", "")))
+	said.text = CharacterNames.expand(said.text)
 	if said.style.is_empty():
 		said.style = "box" if said.actor_key.is_empty() or cutscene.get("trigger") == "story" else "bubble"
 	return said

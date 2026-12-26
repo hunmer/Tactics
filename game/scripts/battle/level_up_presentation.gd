@@ -25,6 +25,8 @@
 class_name BattleLevelUpPresentation
 extends Control
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 signal finished(skipped: bool)
 signal sound_requested(cue: StringName)
 signal voice_requested(unit: Dictionary)
@@ -147,7 +149,7 @@ func _ensure_widgets() -> void:
 
 func _show(unit: Dictionary, levels: Array) -> void:
 	_ensure_widgets()
-	var display_name := String(unit.get(&"name", unit.get(&"id", "未知单位")))
+	var display_name := CharacterNames.display(String(unit.get(&"name", unit.get(&"id", "未知单位"))))
 	_title_label.text = "%s 升级！" % display_name
 	_level_label.text = level_range_text(levels)
 	_gains_label.text = "\n".join(gain_lines(levels))
@@ -344,7 +346,7 @@ func show_rewards(unit: Dictionary, info: Dictionary, gold: int,
 			var cap := WeaponData.exp_to_next(lv)
 			var target := int(unit.exp) if lv == int(unit.level) else cap
 			var line := "%s   Lv.%d     经验 +%d     %d / %d" % [
-				unit.name, lv, amount, target, cap]
+				CharacterNames.display(unit.name), lv, amount, target, cap]
 			tween.tween_property(strip, "text", line.strip_edges(), 0.0)
 			tween.tween_property(bar, "max_value", float(cap), 0.0)
 			if target > start_exp:

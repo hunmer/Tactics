@@ -1,0 +1,22 @@
+{
+  "hero": {"role": "主角", "zh": "洛伊德", "ja": "ロイド"},
+  "best_friend": {"role": "主角挚友", "zh": "雷因", "ja": "レイン"},
+  "elf_companion": {"role": "精灵同伴", "zh": "艾露希娅", "ja": "エルシア"},
+  "knight_officer": {"role": "骑士团副官", "zh": "格兰特", "ja": "グラント"},
+  "mercenary": {"role": "佣兵弓手", "zh": "杰克", "ja": "ジャック"},
+  "pegasus": {"role": "天马斥候", "zh": "莉洁", "ja": "リーゼ"},
+  "priest": {"role": "随军司祭", "zh": "西蒙", "ja": "シモン"},
+  "young_crusader": {"role": "年轻圣裁骑士", "zh": "尤里安", "ja": "ユリアン"},
+  "imperial_friend": {"role": "帝国旧友", "zh": "奥斯卡", "ja": "オスカー"},
+  "bridge_lancer": {"role": "守桥长枪兵", "zh": "托马", "ja": "トマ"},
+  "ford_archer": {"role": "渡口弓手", "zh": "露卡", "ja": "ルカ"},
+  "veteran_shieldbearer": {"role": "老将盾卫", "zh": "巴尔德", "ja": "バルド"},
+  "thief": {"role": "黑市窃贼", "zh": "奇诺", "ja": "キノ"},
+  "ash_berserker": {"role": "烬民狂战士", "zh": "加尔姆", "ja": "ガルム"},
+  "hero_brother": {"role": "主角兄长", "zh": "阿德里安", "ja": "アドリアン"},
+  "mystery_merchant": {"role": "神秘商店店主", "zh": "薇奥拉", "ja": "ヴィオラ"},
+  "ash_mother": {"role": "灰母", "zh": "摩拉", "ja": "モーラ"},
+  "chief_inquisitor": {"role": "圣裁长", "zh": "马蒂亚斯", "ja": "マティアス"},
+  "hierarch": {"role": "神权国圣座", "zh": "梅尔基奥尔", "ja": "メルキオール"},
+  "emperor": {"role": "帝国君主", "zh": "贝尔加特", "ja": "ベルガート"}
+}

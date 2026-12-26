@@ -50,6 +50,7 @@ var _preview_options: Dictionary
 var _done := false
 var _portrait_cache: Dictionary
 var _expressions: Dictionary
+var _voice_queue: Array[AudioStream] = []
 var _voice_player: AudioStreamPlayer
 var _voices: Dictionary
 var _bgm_player: GameBgm
@@ -107,6 +108,7 @@ func say(said: Dictionary) -> void:
 
 
 func cancel_line() -> void:
+	_stop_voice()
 	line_finished.emit()
 
 
@@ -173,7 +175,7 @@ func _present(line: Dictionary, speaker: Dictionary) -> void:
 		model["active_side"] = "right"
 	# center（含旁白）：无立绘、双侧不高亮。
 	_view.set_model(model)
-	_play_voice(speaker_key, str(line.get("voice_slot", "")), str(line.get("voice_ja", "")))
+	_play_voice(speaker_key, line)
 	_view.focus_first()
 
 
@@ -222,13 +224,30 @@ func _end_transition() -> void:
 	_veil.hide()
 
 
-func _play_voice(speaker: String, slot: String, voice_ja: String = "") -> void:
+func _play_next_voice() -> void:
+	if not _voice_queue.is_empty():
+		_voice_player.stream = _voice_queue.pop_front()
+		_voice_player.play()
+
+
+func _stop_voice() -> void:
+	_voice_queue.clear()
 	if _voice_player != null:
 		_voice_player.stop()
-	if speaker == "narrator" or (slot.is_empty() and voice_ja.is_empty()):
+
+
+func _play_voice(speaker: String, line: Dictionary) -> void:
+	var slot := str(line.get("voice_slot", ""))
+	var voice_ja := str(line.get("voice_ja", ""))
+	var parts: Variant = line.get("voice_ja_parts", [])
+	if not parts is Array:
+		parts = []
+	_stop_voice()
+	if speaker == "narrator" or (slot.is_empty() and voice_ja.is_empty() and parts.is_empty()):
 		return
 	if _voice_player == null:
 		_voice_player = AudioStreamPlayer.new()
+		_voice_player.finished.connect(_play_next_voice)
 		_voice_player.bus = &"Effects"
 		add_child(_voice_player)
 		_view.voice_player = _voice_player
@@ -236,6 +255,21 @@ func _play_voice(speaker: String, slot: String, voice_ja: String = "") -> void:
 			var registry: Variant = JSON.parse_string(FileAccess.get_file_as_string(VOICE_REGISTRY))
 			if registry is Dictionary and registry.get("characters") is Dictionary:
 				_voices = registry["characters"]
+	# 先验证整组，缺段时回退原整句，避免说半句再重播。
+	var loaded := {}
+	for part in parts:
+		if not part is String or not part.begins_with("audio/voice/story_ja/") or ".." in part or "\\" in part:
+			_voice_queue.clear()
+			break
+		if not loaded.has(part):
+			loaded[part] = Resolver.load_audio("res://assets/" + part)
+		if loaded[part] == null:
+			_voice_queue.clear()
+			break
+		_voice_queue.append(loaded[part])
+	if not _voice_queue.is_empty():
+		_play_next_voice()
+		return
 	_voice_player.stream = null
 	if voice_ja.begins_with("audio/voice/story_ja/") and not voice_ja.contains(".."):
 		_voice_player.stream = Resolver.load_audio("res://assets/" + voice_ja)
@@ -253,6 +287,7 @@ func _on_action(action: String, payload: Dictionary) -> void:
 	match action:
 		"dialogue.skip":
 			if staged:
+				_stop_voice()
 				skip_requested.emit()
 				return
 			# 抉择幕不能跳过抉择本身：直接翻到末行给出选项。
@@ -265,7 +300,7 @@ func _on_action(action: String, payload: Dictionary) -> void:
 			if not (_view.model.get("choices", []) as Array).is_empty():
 				return
 			if staged:
-				line_finished.emit()
+				cancel_line()
 				return
 			_index += 1
 			_show_line()
@@ -341,8 +376,7 @@ func _finish() -> void:
 	if staged:
 		line_finished.emit()
 	_end_transition()
-	if _voice_player != null:
-		_voice_player.stop()
+	_stop_voice()
 	if _view != null:
 		_view.hide()
 	_restore_bgm()

@@ -105,6 +105,7 @@ export interface StoryLine {
   background?: string
   text_ja?: string
   voice_ja?: string
+  voice_ja_parts?: string[]
   voice_slot?: string
   speaker?: string
   emotion?: string

@@ -12,6 +12,8 @@
 ## ⑥设置：设置页写入真实 Settings，支持恢复默认。
 extends SceneTree
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const CampaignScene = preload("res://scenes/Campaign.tscn")
 const SessionScript = preload("res://scripts/campaign/campaign_session.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
@@ -787,7 +789,9 @@ func _test_campaign_to_battle(session: Node) -> void:
 	var f_def: Dictionary = forecast.get("defender", {})
 	_expect(SrpgAssets.portrait(String(f_atk.get("portrait", ""))) != null,
 		"预测条应能加载角色或阵营立绘（实际 %s）" % str(f_atk.get("portrait", "")))
-	_expect(String(f_atk.get("name", "")) == String(player.get(&"name", "")) and int(f_atk.get("hp", -1)) == int(player.get(&"hp", -2)),
+	var player_label := CharacterNames.display(String(player.name))
+	_expect(String(f_atk.get("name", "")) == player_label, "预测条显示角色实名")
+	_expect(int(f_atk.get("hp", -1)) == int(player.get(&"hp", -2)),
 		"预测条攻方 HP 应取真实单位")
 	_expect(int(f_atk.get("remaining_hp", -1)) >= 0 and int(f_atk.get("remaining_hp", -1)) <= int(player.get(&"hp", 0)), "攻方剩余 HP 应在 [0, hp]")
 	_expect(int(f_def.get("remaining_hp", -1)) >= 0 and int(f_def.get("remaining_hp", -1)) <= int(enemy.get(&"hp", 0)), "目标剩余 HP 应在 [0, hp]")
@@ -844,7 +848,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 	categories.get_node("Info").pressed.emit()
 	_expect(tabs.is_visible_in_tree() and tabs.current_tab == 1, "点击情报显示对应内容")
 	var summary := intel_modal.find_child("BattleIntelForecast", true, false) as Label
-	_expect(summary != null and summary.visible and summary.text.contains(String(player.name)), "情报菜单显示真实预测")
+	_expect(summary != null and summary.visible and summary.text.contains(player_label), "情报菜单显示真实预测")
 	_expect((ui.get("preview_container") as Node).get_child_count() == 0, "打开情报菜单时保持旧预测卡收起")
 	var close := intel_modal.find_child("BattleIntelClose", true, false) as Button
 	_expect(close != null and close.has_focus(), "进入情报详情时聚焦返回按钮")

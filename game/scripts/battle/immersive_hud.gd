@@ -1,6 +1,8 @@
 ## 舞台代理是演出期间的 HP 来源，真实单位已提前结算。
 extends Control
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const Layout = preload("res://scripts/battle/immersive_stage_layout.gd")
 const Adapter = preload("res://scripts/battle/srpg_battle_adapter.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
@@ -68,7 +70,7 @@ func _card(card: Panel, unit: Dictionary, side: String) -> void:
 	var face := card.get_node("Portrait") as TextureRect
 	face.texture = Assets.portrait(portrait)
 	face.flip_h = Assets.should_flip(portrait, side)
-	card.get_node("Name").text = unit.get("name", String(unit.id))
+	card.get_node("Name").text = CharacterNames.display(unit.get("name", String(unit.id)))
 	var hp := int(unit.hp)
 	var maximum := maxi(1, maxi(EquipmentData.capacity_hp(unit), int(unit.get("maxHp", hp))))
 	var bar := card.get_node("Health") as ProgressBar

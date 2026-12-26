@@ -1,6 +1,8 @@
 ## battle_action_execution.gd — 串联战斗剧情、规则结算、演出和玩家行动收尾。
 extends RefCounted
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const BattleActionResolver = preload("res://scripts/battle/battle_action_resolver.gd")
 
 var _battle: Node2D
@@ -162,7 +164,7 @@ func wait_unit(unit: Dictionary) -> void:
 	_battle._movement.clear()
 	unit.hasActed = true
 	_battle.battle_ui.update_unit_sprite(unit)
-	finish_player_action(unit, "等待 " + String(unit.get(&"name", unit.id)))
+	finish_player_action(unit, "等待 " + CharacterNames.display(String(unit.get(&"name", unit.id))))
 
 
 ## 玩家手动行动（攻击/技能/物品/等待）结束后的统一收尾。
@@ -173,7 +175,7 @@ func finish_player_action(u: Dictionary, label: String = "") -> void:
 	if not _active():
 		return
 	if label.is_empty():
-		label = "行动 · " + String(u.get(&"name", u.id))
+		label = "行动 · " + CharacterNames.display(String(u.get(&"name", u.id)))
 	_battle._record_player_action(label)
 	_battle._clear_range_highlight()
 	_battle.selected_unit = {}

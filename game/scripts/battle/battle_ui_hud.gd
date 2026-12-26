@@ -25,6 +25,8 @@
 class_name BattleUiHud
 extends RefCounted
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const BattleAdapter = preload("res://scripts/battle/srpg_battle_adapter.gd")
 const Widgets = preload("res://scripts/battle/battle_ui_status_widgets.gd")
@@ -246,7 +248,7 @@ func set_forecast_summary(forecast: Dictionary) -> void:
 		return
 	var attacker: Dictionary = forecast.get("attacker", {})
 	var defender: Dictionary = forecast.get("defender", {})
-	var lines := PackedStringArray(["交锋预测 · %s → %s" % [str(attacker.get("name", "")), str(defender.get("name", ""))]])
+	var lines := PackedStringArray(["交锋预测 · %s → %s" % [CharacterNames.display(str(attacker.get("name", ""))), CharacterNames.display(str(defender.get("name", "")))]])
 	if forecast.get("kind") == "combat":
 		lines.append("攻方预计伤害 %d · 命中 %d%% · 必杀 %d%%" % [int(attacker.get("damage", 0)), int(attacker.get("hit", 0)), int(attacker.get("crit", 0))])
 		var triangle: Dictionary = forecast.get("triangle", {})
@@ -312,7 +314,7 @@ func refresh_turn_status() -> void:
 	var signature := "%d:%s" % [_ui.turn.turn_number, String(_ui.turn.phase)]
 	for u: Dictionary in _ui.turn.units:
 		signature += "|%s:%s:%s:%d:%d:%s:%s" % [
-			String(u.get(&"id", &"")), String(u.get(&"name", "")),
+			String(u.get(&"id", &"")), CharacterNames.display(String(u.get(&"name", ""))),
 			String(u.get(&"faction", &"")), int(u.get(&"hp", 0)),
 			EquipmentData.capacity_hp(u),
 			str(bool(u.get(&"hasActed", false))), str(bool(u.get(&"isDead", false)))
@@ -337,7 +339,7 @@ func refresh_turn_status() -> void:
 			var cap_hp := EquipmentData.capacity_hp(u)
 			max_hp += cap_hp
 			parts.append("%s %s HP%d/%d" % [
-				String(u.get(&"name", "")), "已行动" if bool(u.get(&"hasActed", false)) else "未行动",
+				CharacterNames.display(String(u.get(&"name", ""))), "已行动" if bool(u.get(&"hasActed", false)) else "未行动",
 				int(u.get(&"hp", 0)), cap_hp
 			])
 		var label: Label = turn_status_labels[faction]
@@ -376,7 +378,7 @@ func show_info_at(x: int, y: int) -> void:
 	else:
 		var s: Dictionary = u.stats
 		var lines := PackedStringArray()
-		lines.append("%s [%s] Lv%d" % [u.name, ProfessionData.profession_name(u.classId), u.level])
+		lines.append("%s [%s] Lv%d" % [CharacterNames.display(u.name), ProfessionData.profession_name(u.classId), u.level])
 		lines.append("HP %d/%d  MP %d/%d" % [u.hp, s.hp, int(u.get(&"mp", 0)), int(s.get(&"mp", 0))])
 		lines.append("力%d 速%d 防%d 魔防%d 射程%s" % [
 			s.get(&"str", 0) + s.get(&"mag", 0), s.spd, s.def, s.res,

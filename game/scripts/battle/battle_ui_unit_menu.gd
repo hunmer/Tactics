@@ -23,6 +23,8 @@
 class_name BattleUiUnitMenu
 extends RefCounted
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const Riding = preload("res://scripts/characters/riding_frames.gd")
 
 const ACTION_MENU_WIDTH := 384.0
@@ -65,7 +67,7 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 	if _ui.srpg_ui and not u.get(&"weaponBag", []).is_empty():
 		has_items = true
 	var trade_targets: Array = TradeSystemScript.adjacent_trade_targets(u, _ui.grid)
-	var title := ("行动指令 · " if _ui.srpg_ui else "行动菜单 · ") + String(u.name)
+	var title := ("行动指令 · " if _ui.srpg_ui else "行动菜单 · ") + CharacterNames.display(String(u.name))
 	var summary := "HP %d/%d · MP %d/%d" % [int(u.hp), EquipmentData.capacity_hp(u),
 		int(u.get(&"mp", 0)), EquipmentData.capacity_mp(u)]
 	var on_foot := u.has("mountedMoveType")
@@ -129,7 +131,7 @@ func _wait(u: Dictionary) -> void:
 	_ui.on_clear_pending_move_undo.call()
 	u.hasActed = true
 	_ui.update_unit_sprite(u)
-	_ui.on_finish_player_action.call(u, "等待 " + String(u.name))
+	_ui.on_finish_player_action.call(u, "等待 " + CharacterNames.display(String(u.name)))
 
 
 func _add_action(list: VBoxContainer, id: String, caption: String, icon: String, shortcut: Key,
@@ -610,7 +612,7 @@ func _open_item_picker(u: Dictionary, beside_menu := false) -> void:
 		_item_action = menu.find_child("BattleActionItem", true, false)
 	elif beside_menu:
 		_ui.close_menu()
-	var vbox := _picker_list("物品 · " + String(u.name), "%d 件物品 · %d 项可使用" % [count, ItemData.usable_items(u).size()], count, "icon_potion.png",
+	var vbox := _picker_list("物品 · " + CharacterNames.display(String(u.name)), "%d 件物品 · %d 项可使用" % [count, ItemData.usable_items(u).size()], count, "icon_potion.png",
 		Callable(), 1 if _item_action != null else 0)
 	for ie in usable:
 		var entry: Dictionary = ie[&"entry"]

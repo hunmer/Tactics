@@ -155,7 +155,7 @@ func _group_a_parse_real_ch01() -> void:
 	_expect(str((speakers.get("narrator", {}) as Dictionary).get("side", "")) == "center", "A10 narrator 居中")
 	var hero: Dictionary = speakers.get("hero", {})
 	_expect(str(hero.get("side", "")) == "left", "A11 hero 左侧")
-	_expect(str(hero.get("name", "")) == "[主角]", "A12 hero 名字面 [主角]（运行时无主角名机制）")
+	_expect(str(hero.get("name", "")) == "[主角]", "A12 保留说话人原始称谓")
 	_expect((hero.get("color", null) is Color) and (hero.get("color") as Color).is_equal_approx(Color("#66DBD8")), "A13 hero 颜色解析")
 	_expect(str((speakers.get("imperial_friend", {}) as Dictionary).get("side", "")) == "right", "A14 imperial_friend 右侧")
 	_expect(str((speakers.get("messenger", {}) as Dictionary).get("portrait", "")) == "", "A15 messenger 无立绘（空字符串）")
@@ -309,9 +309,14 @@ func _group_e_parse_tolerance() -> void:
 		_expect((speakers.get("b", {}) as Dictionary).get("color", true) == null, "E4 非十六进制 color 降级 null")
 		var lines: Array = ((captions.get("scenes", []) as Array)[0] as Dictionary).get("lines", [])
 		_expect(str((lines[0] as Dictionary).get("emotion", "")).length() == Captions.EMOTION_MAX_LEN, "E5 超长 emotion 截断 32")
-	# display name：旁白与 [主角] 字面
+	# display name：旁白与角色姓名
 	_expect(Captions.speaker_display_name({"name": ""}) == "旁白", "E6 空名显示旁白")
-	_expect(Captions.speaker_display_name({"name": "[主角]"}) == "[主角]", "E7 方括号称谓按字面")
+	_expect(Captions.speaker_display_name({"name": "[主角]"}) == "洛伊德", "E7 旧称谓显示实名")
+	var names := Captions.CharacterNames
+	_expect(names.template("[精灵同伴]与[主角]") == "{elf_companion}与{hero}", "旧称谓转角色 ID")
+	_expect(names.CATALOG.data.size() == 20, "20 人实名")
+	_expect(names.expand("{hero}、[主角挚友]和{elf_companion}，[中立国]{unknown}") == "洛伊德、雷因和艾露希娅，[中立国]{unknown}", "中日文以外的标记保留")
+	_expect(names.expand("{hierarch}と{emperor}", "ja") == "メルキオールとベルガート", "双终局日文名")
 	# trigger 语法
 	_expect(Captions.trigger_turn_number("turn_2_start") == 2, "E8 turn_2_start -> 2")
 	_expect(Captions.trigger_boss_turn_number("boss_engage_or_turn_4") == 4, "E9 boss_engage_or_turn_4 -> 4")
@@ -504,6 +509,29 @@ func _group_f_overlay_flow() -> void:
 	overlay2._on_action("dialogue.skip", {})
 	await process_frame
 	_expect(done2[0], "F11 skip 直接收尾发 finished")
+
+	# 用现有整句作为测试片段，模拟姓名前后多段及缺段回退。
+	var segmented := OverlayScript.new()
+	root.add_child(segmented)
+	var split: Dictionary = lines[4].duplicate()
+	split.text = "{hero}，等一下！"
+	split.voice_ja_parts = [lines[9].voice_ja, lines[4].voice_ja, lines[9].voice_ja]
+	var broken := split.duplicate()
+	broken.voice_ja_parts = [lines[9].voice_ja, "../missing.ogg"]
+	var parsed := Captions._parse_lines([split, broken, split], _captions.speakers, "segments")
+	segmented.play(_captions, parsed)
+	var audio := segmented._voice_player
+	await process_frame
+	_expect(segmented._view._text.text == "洛伊德，等一下！", "占位姓名 %s" % segmented._view._text.text)
+	_expect(audio.stream.resource_path.ends_with(lines[9].voice_ja), "第一段 %s" % audio.stream.resource_path)
+	audio.finished.emit()
+	_expect(audio.stream.resource_path.ends_with(lines[4].voice_ja) and segmented._voice_queue.size() == 1, "接续姓名片段")
+	segmented._on_action("dialogue.advance", {})
+	_expect(audio.stream.resource_path.ends_with(lines[4].voice_ja) and segmented._voice_queue.is_empty(), "换行清队列、缺段回退整句")
+	segmented._on_action("dialogue.advance", {})
+	segmented._on_action("dialogue.skip", {})
+	_expect(not audio.playing and segmented._voice_queue.is_empty(), "跳过清空分段")
+	await process_frame
 
 	# 使用第一章实际标注，在同一帧快速推进，验证每次换行都切断上一句。
 	var voiced := OverlayScript.new()

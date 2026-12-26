@@ -12,6 +12,8 @@
 ## 按钮一律 UIFactory（禁直预加载 pixel_button，全局 Sfx 发声）。
 extends Control
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 signal closed
 
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
@@ -157,7 +159,7 @@ func _rebuild(unit: Dictionary) -> void:
 func _unit_title(unit: Dictionary) -> String:
 	if unit.is_empty():
 		return "未知单位"
-	return String(unit.get("name", CampaignFormatScript.unit_label(unit)))
+	return CharacterNames.display(String(unit.get("name", CampaignFormatScript.unit_label(unit))))
 
 
 func _summary_text(unit: Dictionary) -> String:

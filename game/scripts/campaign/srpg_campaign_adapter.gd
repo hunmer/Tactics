@@ -13,6 +13,8 @@ extends RefCounted
 
 class_name SrpgCampaignAdapter
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const Roster := preload("res://scripts/campaign/campaign_roster.gd")
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const CampaignFormatScript := preload("res://scripts/scenes/campaign_format.gd")
@@ -266,7 +268,7 @@ static func _chapter_model(level: Dictionary, position_index: int, profile: Dict
 		"victory": victory_text(victory),
 		"victory_type": String((chapter.get("victory", {}) as Dictionary).get("type", &"rout")),
 		"defeat": defeat_text(victory, chapter.get("defeat", {})),
-		"boss": String(victory["boss_name"]) if victory.has("boss_name") else _boss_name(enemy_units),
+		"boss": CharacterNames.display(String(victory["boss_name"])) if victory.has("boss_name") else _boss_name(enemy_units),
 		"region": _region_name(chapter.get("map", [])),
 		"terrain_note": _terrain_note(chapter.get("map", [])),
 		"position": _chapter_position(position_index, CampaignConfigScript.level_count()),
@@ -342,9 +344,9 @@ static func victory_text(victory: Variant) -> String:
 				goal = "守住%s%d回合" % [dest, v.hold_turns]
 			return prerequisite + goal + ("或击败%s" % v.or_defeat if v.has("or_defeat") else "")
 		"boss_hp":
-			return "击退%s（生命 ≤ %d%%）" % [v.get("boss_name", "首领"), roundi(v.fraction * 100.0)]
+			return "击退%s（生命 ≤ %d%%）" % [CharacterNames.display(v.get("boss_name", "首领")), roundi(v.fraction * 100.0)]
 		"defeat_boss":
-			var target := "击败首领「%s」" % String(v["boss_name"]) if v.has("boss_name") else "击败敌方首领"
+			var target := "击败首领「%s」" % CharacterNames.display(String(v["boss_name"])) if v.has("boss_name") else "击败敌方首领"
 			return prerequisite + target + ("或歼敌%d%%" % roundi(v.rout_fraction * 100) if v.has("rout_fraction") else "")
 		"defend_turns":
 			return "坚守 %d 回合" % CampaignFormatScript.as_int(v.get("turns", 0), 0)
@@ -398,7 +400,7 @@ static func _boss_name(enemy_units: Array) -> String:
 
 
 static func _unit_display_name(u: Dictionary) -> String:
-	var name := String(u.get("name", ""))
+	var name := CharacterNames.display(String(u.get("name", "")))
 	if name == "":
 		name = ProfessionDataScript.profession_name(StringName(String(u.get("classId", ""))))
 	return "%s Lv%d" % [name, CampaignFormatScript.as_int(u.get("level", 1), 1)] if name != "" else ""
@@ -645,7 +647,7 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 	var level := CampaignFormatScript.as_int(unit.get("level", 1), 1)
 	return {
 		"id": uid,
-		"name": CampaignFormatScript.as_text(unit.get("name", uid), uid),
+		"name": CharacterNames.display(CampaignFormatScript.as_text(unit.get("name", uid), uid)),
 		"class_id": String(class_id),
 		"promotions": ProfessionDataScript.promotion_options(unit),
 		"weapon_mastery": unit.get("weaponMastery", {}).duplicate(),
@@ -730,18 +732,18 @@ static func shop_model(session: Node) -> Dictionary:
 		for offer in session.call("weapon_offers"):
 			var unit: Dictionary = roster[offer.unit_id]
 			var w: Dictionary = WeaponDataScript.WEAPONS[offer.weapon_id]
-			var title := "%s · %s" % [unit.name, w.name]
+			var title := "%s · %s" % [CharacterNames.display(unit.name), w.name]
 			var detail := ""
 			var quality := int(offer.get("quality", 0))
 			if offer.category == "weapons":
 				title += " · " + WeaponDataScript.QUALITIES[offer.quality]
 				detail = "威力 %d · 命中 %d · 耐久 %d" % [w.might + offer.quality, w.hit, w.uses]
 				if offer.quality == 2:
-					detail += " · 仅限%s使用" % unit.name
+					detail += " · 仅限%s使用" % CharacterNames.display(unit.name)
 			else:
 				var entry: Dictionary = unit.weaponBag[offer.slot]
 				quality = int(entry.get("quality", 0))
-				title = "%s #%d · %s" % [unit.name, offer.slot + 1, WeaponDataScript.display_name(entry)]
+				title = "%s #%d · %s" % [CharacterNames.display(unit.name), offer.slot + 1, WeaponDataScript.display_name(entry)]
 				if offer.category == "repairs":
 					detail = "耐久 %s → %d/%d" % [WeaponDataScript.durability_text(entry), w.uses, w.uses]
 				else:
@@ -834,7 +836,7 @@ static func _skilltree_branch(skill_type: String) -> Dictionary:
 static func skilltree_model(session: Node, unit_id: String, selected_node_id := "") -> Dictionary:
 	var profile: Dictionary = CampaignFormatScript.call_raw_dict(session, "get_profile")
 	var unit := _unit_by_id(profile.get("roster", []), unit_id)
-	var unit_name := CampaignFormatScript.as_text(unit.get("name", unit_id), unit_id)
+	var unit_name := CharacterNames.display(CampaignFormatScript.as_text(unit.get("name", unit_id), unit_id))
 	var class_id := StringName(String(unit.get("classId", "")))
 	var class_label := ProfessionDataScript.profession_name(class_id) if not unit.is_empty() else ""
 	var nodes: Array = []
@@ -991,7 +993,7 @@ static func results_model(session: Node) -> Dictionary:
 		if raw is Dictionary:
 			unit_gains.append({
 				"id": String((raw as Dictionary).get("id", "")),
-				"name": String((raw as Dictionary).get("name", "")),
+				"name": CharacterNames.display(String((raw as Dictionary).get("name", ""))),
 				"level_before": CampaignFormatScript.as_int((raw as Dictionary).get("from_level", 0), 0),
 				"level_after": CampaignFormatScript.as_int((raw as Dictionary).get("to_level", 0), 0),
 				"level_up": true,
@@ -1003,7 +1005,7 @@ static func results_model(session: Node) -> Dictionary:
 		"win":
 			summary = "胜利：首通奖励已入账。" if bool(receipt.get("first_clear", false)) else "胜利：重复通关奖励已入账。"
 			for recruit: Dictionary in receipt.get("recruits", []):
-				summary += "  %s加入队伍。" % recruit.name
+				summary += "  %s加入队伍。" % CharacterNames.display(recruit.name)
 			for departing: String in receipt.get("departures", []):
 				summary += "  %s已离队。" % departing
 		"lose":

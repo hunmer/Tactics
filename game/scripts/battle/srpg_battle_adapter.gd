@@ -9,6 +9,8 @@
 class_name SrpgBattleAdapter
 extends RefCounted
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const EquipmentDataScript = preload("res://scripts/core/equipment.gd")
 const ProfessionDataScript = preload("res://scripts/core/professions.gd")
 const WeaponDataScript = preload("res://scripts/core/weapons.gd")
@@ -84,7 +86,7 @@ static func unit_hud_model(unit: Dictionary) -> Dictionary:
 	var portrait := portrait_for(unit, true)
 	return {
 		"id": String(unit.get(&"id", "")),
-		"name": String(unit.get(&"name", "")) + (" · 关键" if unit.get("critical", false) else ""),
+		"name": CharacterNames.display(String(unit.get(&"name", ""))) + (" · 关键" if unit.get("critical", false) else ""),
 		"class_name": class_name_of(unit),
 		"level": int(unit.get(&"level", 1)),
 		"hp": int(unit.get(&"hp", 0)),
@@ -265,7 +267,7 @@ static func _combatant_model(grid, unit: Dictionary, damage: int, hit: int, crit
 	var portrait := portrait_for(unit)
 	return {
 		"id": String(unit.get(&"id", "")),
-		"name": String(unit.get(&"name", "")),
+		"name": CharacterNames.display(String(unit.get(&"name", ""))),
 		"team": team_of(unit),
 		"class_name": class_name_of(unit),
 		"level": int(unit.get(&"level", 1)),
@@ -382,7 +384,7 @@ static func forecast_combat(attacker: Dictionary, defender: Dictionary, prev: Di
 		var partner_name := "友军"
 		var partner_id = pincer.get(&"partner_id", null)
 		if grid != null and partner_id != null and (grid.units as Dictionary).has(partner_id):
-			partner_name = String((grid.units as Dictionary)[partner_id].get(&"name", "友军"))
+			partner_name = CharacterNames.display(String((grid.units as Dictionary)[partner_id].get(&"name", "友军")))
 		if pincer_applied:
 			notes.append("夹击追击 · %s" % partner_name)
 		else:

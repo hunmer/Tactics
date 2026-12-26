@@ -2,6 +2,8 @@
 class_name BattleUiUnitDetail
 extends RefCounted
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const Entry = preload("res://ui/layouts/unit_detail_entry.tscn")
 const Tokens = preload("res://ui/theme/component_theme.gd")
 
@@ -31,7 +33,7 @@ func bind_sheet(frame: Control, u: Dictionary, tile: Dictionary) -> void:
 	_panel = frame
 	frame.resized.connect(_fit_sheet)
 	_fit_sheet()
-	frame.get_node("%UnitDetailTitle").text = "%s · %s" % [String(FACTION_NAME.get(u.get(&"faction", &""), "单位")), String(u.get(&"name", ""))]
+	frame.get_node("%UnitDetailTitle").text = "%s · %s" % [String(FACTION_NAME.get(u.get(&"faction", &""), "单位")), CharacterNames.display(String(u.get(&"name", "")))]
 	frame.get_node("%Summary").text = "%s · Lv.%d · %s" % [ProfessionData.profession_name(u.get(&"classId", &"")), int(u.get(&"level", 1)), "已行动" if bool(u.get(&"hasActed", false)) else "未行动"]
 	var portrait: String = SrpgBattleAdapter.portrait_for(u, true).portrait
 	var picture := frame.get_node("%Portrait") as TextureRect

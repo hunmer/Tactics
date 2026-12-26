@@ -6,10 +6,11 @@
 ##
 ## 解析严格、呈现容错：结构/字段错误返回 {ok:false,error}（上层禁用剧情演出并
 ## 记日志，不阻断战斗）；side/color 等纯表现字段非法时降级（center/无色）而不
-## 拒绝整份文件。主角方括号称谓（如 "[主角]"）按字面保留——运行时尚无主角名
-## 机制（campaign 档案名是存档名，不是主角名），不做运行时替换。
+## 拒绝整份文件。角色称谓与 {character_id} 在展示时解析。
 class_name StoryCaptions
 extends RefCounted
+
+const CharacterNames := preload("res://scripts/story/character_names.gd")
 
 ## 支持的触发器语法见 FIXED_TRIGGERS / NUMBERED_TRIGGERS（另有 choice_<选项id>）。
 ## 解析只认语法；何时播放由 StoryActScheduler 决定，没有对应战斗事件的触发器
@@ -43,7 +44,7 @@ const EMOTION_MAX_LEN := 32
 
 ## JSON 文本 -> {ok, error, captions}。captions 结构：
 ## {chapter_id, chapter_title, stage_name, speakers:{key:{name,title,side,portrait,expression_sheet,color(Color|null)}},
-##  scenes:[{id,title,trigger,location,bgm,choices?:[{id,label,next_scene}],lines:[{speaker,emotion,text,text_ja?,voice_ja?,voice_slot?,background?,transition?:{type,duration_ms}}]}]}
+##  scenes:[{id,title,trigger,location,bgm,choices?:[{id,label,next_scene}],lines:[{speaker,emotion,text,text_ja?,voice_ja?,voice_ja_parts?,voice_slot?,background?,transition?:{type,duration_ms}}]}]}
 static func parse_text(json_text: String) -> Dictionary:
 	if json_text.strip_edges().is_empty():
 		return {"ok": false, "error": "captions 文本为空"}
@@ -80,12 +81,12 @@ static func parse_document(raw: Variant) -> Dictionary:
 	return {"ok": true, "error": "", "captions": captions}
 
 
-## 说话人 -> 展示名：空名（旁白）返回“旁白”，否则按字面返回（含 [主角] 占位）。
+## 说话人 -> 展示名：空名（旁白）返回“旁白”，兼容旧称谓与姓名占位符。
 static func speaker_display_name(speaker: Dictionary) -> String:
 	var name := str(speaker.get("name", ""))
 	if name.is_empty():
 		return "旁白"
-	return name
+	return CharacterNames.display(name)
 
 
 ## 十六进制颜色 -> Color；空/非法返回 null（呈现层降级为默认色，不拒绝）。
@@ -205,11 +206,14 @@ static func _parse_lines(raw: Variant, speakers: Dictionary, scene_id: String) -
 		if emotion.length() > EMOTION_MAX_LEN:
 			# 表现字段：超长情绪名截断，不拒绝（未知情绪使用默认表情）。
 			emotion = emotion.substr(0, EMOTION_MAX_LEN)
-		var parsed := {"speaker": speaker, "emotion": emotion, "text": text}
+		var parsed := {"speaker": speaker, "emotion": emotion, "text": CharacterNames.template(text)}
 		for field in ["text_ja", "voice_ja"]:
 			var localized: Variant = line.get(field)
 			if localized is String and not localized.strip_edges().is_empty():
 				parsed[field] = localized.strip_edges()
+		var parts: Variant = line.get("voice_ja_parts")
+		if parts is Array and not parts.is_empty():
+			parsed["voice_ja_parts"] = parts
 		var slot: Variant = line.get("voice_slot")
 		if slot is String and not slot.strip_edges().is_empty():
 			parsed["voice_slot"] = slot.strip_edges()

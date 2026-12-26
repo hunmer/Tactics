@@ -8,6 +8,8 @@
 ## level_up_lines 把胜利 receipt 的 level_ups 差分转成中文升级行。
 extends RefCounted
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const WeaponDataScript = preload("res://scripts/core/weapons.gd")
 const CampaignDifficultyScript := preload("res://scripts/campaign/campaign_difficulty.gd")
@@ -160,7 +162,7 @@ static func saved_later_than(a: Dictionary, b: Dictionary) -> bool:
 ## 带有效 exp（等级为数字）时追加 EXP 当前/阈值，阈值 = WeaponData.exp_to_next(level)；
 ## 无 exp 键的旧形状单位不显示，保证向后兼容。
 static func unit_label(unit: Dictionary) -> String:
-	var label := as_text(unit.get("name", unit.get("id", null)), "未命名单位")
+	var label := CharacterNames.display(as_text(unit.get("name", unit.get("id", null)), "未命名单位"))
 	var parts: Array[String] = []
 	var level: Variant = unit.get("level", null)
 	if level != null:
@@ -219,7 +221,7 @@ static func level_up_lines(level_ups: Variant) -> Array[String]:
 		if entry is not Dictionary:
 			continue
 		var dict: Dictionary = entry
-		var unit_name := as_text(dict.get("name", dict.get("id", null)), "未知单位")
+		var unit_name := CharacterNames.display(as_text(dict.get("name", dict.get("id", null)), "未知单位"))
 		var from_level := as_int(dict.get("from_level", 0), 0)
 		var to_level := as_int(dict.get("to_level", 0), 0)
 		var growths: Array[String] = stat_growth_labels(dict.get("stat_deltas", {}))

@@ -103,7 +103,7 @@ func _check_say() -> void:
 	_check(envoy.style == "bubble" and envoy.actor_key == "envoy" and envoy.emotion == "angry" and envoy.speaker_name == "[议员]",
 		"cast 里的说话人走气泡")
 	var uncast := Cutscene.expand_say(cutscene, {"line": 2, "actor": "", "style": ""}, captions)
-	_check(uncast.style == "box" and uncast.speaker_name == "[主角]", "未入 cast 的说话人降级对话框")
+	_check(uncast.style == "box" and uncast.speaker_name == "洛伊德", "未入 cast 的说话人降级对话框")
 	var forced := Cutscene.expand_say(cutscene, {"line": 1, "actor": "", "style": "box"}, captions)
 	_check(forced.style == "box" and forced.actor_key == "envoy", "显式 style 优先")
 	_check(Cutscene.expand_say(cutscene, {"line": 9, "actor": "", "style": ""}, captions).is_empty(), "行号越界返回空")

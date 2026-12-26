@@ -17,6 +17,8 @@
 class_name BattlePrefPanel
 extends Node
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
+
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 
@@ -70,7 +72,7 @@ func open() -> void:
 		list.add_child(row)
 
 		var name_lbl := UIFactoryScript.label(
-			"%s [%s]" % [String(u.name), String(ProfessionData.profession_name(u.classId))],
+			"%s [%s]" % [CharacterNames.display(String(u.name)), String(ProfessionData.profession_name(u.classId))],
 			16, UIThemeScript.TEXT_MAIN)
 		name_lbl.custom_minimum_size = Vector2(150, 0)
 		row.add_child(name_lbl)
