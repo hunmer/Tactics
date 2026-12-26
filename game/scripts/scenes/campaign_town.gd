@@ -278,14 +278,16 @@ func _setup_environment_controls() -> void:
 	var panel := preload("res://ui/layouts/town_environment.tscn").instantiate() as PanelContainer
 	add_child(panel)
 	var row := panel.get_node("Rows/Row")
-	if chapter.get("indoor", false):
-		for control in ["clear", "rain", "snow", "Time", "Clock"]:
+	var indoor: bool = chapter.get("indoor", false)
+	if indoor:
+		for control in ["Time", "Clock"]:
 			row.get_node(control).hide()
 	row.get_node("Cinematic").pressed.connect(_set_cinematic.bind(true))
-	for mode: String in ["clear", "rain", "snow"]:
+	for mode in CutsceneScript.WEATHERS:
 		var button := row.get_node(mode) as Button
+		button.visible = not indoor
 		button.button_pressed = renderer.atmosphere.weather == mode
-		button.pressed.connect(renderer.atmosphere.set_weather.bind(mode))
+		button.pressed.connect(set_weather.bind(mode))
 	var clock := row.get_node("Clock") as Label
 	var slider := row.get_node("Time") as HSlider
 	slider.value = roundi(_lighting_progress * 1440.0)
@@ -305,6 +307,12 @@ func _setup_environment_controls() -> void:
 	get_viewport().size_changed.connect(layout)
 	panel.reset_size()
 	layout.call()
+
+
+func set_weather(mode: String) -> void:
+	renderer.atmosphere.set_weather(mode)
+	# 剧场也能改变天气，返回漫步时选中项应与地图一致。
+	$EnvironmentControls/Rows/Row.get_node(renderer.atmosphere.weather).button_pressed = true
 
 
 func _bind_lantern_controls(row: HBoxContainer) -> void:

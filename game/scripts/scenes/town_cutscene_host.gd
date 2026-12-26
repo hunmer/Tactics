@@ -154,7 +154,7 @@ func place_actor(sprite: UnitSprite3D, to: Variant) -> void:
 
 
 func set_weather(mode: String) -> void:
-	town.renderer.atmosphere.set_weather(mode)
+	town.set_weather(mode)
 
 
 ## 跳过：进行中的走位与镜头补间直接快进到终点（回调照常触发）。

@@ -1,4 +1,4 @@
-## battle_landscape.gd — 管理战场远景、雾、移轴景深和雨雪叠层，按镜头与前景变化刷新焦界。
+## battle_landscape.gd — 管理战场远景、雾、移轴景深和天气叠层，按镜头与前景变化刷新焦界。
 extends RefCounted
 
 const Iso := preload("res://scripts/iso/iso_projection_3d.gd")
@@ -68,6 +68,7 @@ func use_sky(host: Node, environment: Environment, air: BattleSky, night: float)
 			_overlay(_focus, focus_material, preload("res://shaders/tilt_shift_dof.gdshader"))
 			focus_material.set_shader_parameter("focus_feather", 0.19)
 		_weather_overlay = _overlay(_focus, weather_material, preload("res://shaders/weather_overlay.gdshader"))
+		weather_material.set_shader_parameter("cloud_map", BattleSky.clouds())
 	if _backdrop == null:
 		_backdrop = _layer(host, "Valley", -2)
 		var target: Node = _web_backdrop() if OS.has_feature("web_sample") else _backdrop
@@ -78,7 +79,6 @@ func use_sky(host: Node, environment: Environment, air: BattleSky, night: float)
 	sky.background_canvas_max_layer = -2
 	sky.fog_enabled = true
 	sky.fog_mode = Environment.FOG_MODE_DEPTH
-	sky.fog_density = 0.22
 	sky.fog_sky_affect = 0.0
 	set_night(night)
 
@@ -87,6 +87,7 @@ func set_night(night: float) -> void:
 	if sky != null:
 		valley.set_shader_parameter("night", night)
 		sky.fog_light_color = Color("c3d5df").lerp(Color("253452"), night)
+		weather_material.set_shader_parameter("fog_color", sky.fog_light_color)
 
 
 ## CanvasLayer 独立于 3D 父节点，进入室内时同步隐藏。
@@ -97,7 +98,7 @@ func set_indoors(indoor: bool) -> void:
 		_focus.visible = not indoor
 
 
-func update_haze(camera: Camera3D, units: Dictionary) -> void:
+func update_haze(camera: Camera3D, units: Dictionary, foggy: bool, travel: Vector2) -> void:
 	var focus := float(camera.get("presentation_distance"))
 	var closeup := 1.0 - smoothstep(8.0, 35.0, focus)
 	# 同一缩放下大窗口的相机距离更远，按地图倍率保留透视模式的前后景层次。
@@ -112,8 +113,12 @@ func update_haze(camera: Camera3D, units: Dictionary) -> void:
 		focus_material.set_shader_parameter("max_blur_lod", lerpf(0.85, 2.1, closeup))
 		focus_material.set_shader_parameter("focus_half_height", lerpf(0.33, 0.22, closeup))
 		_update_foreground(camera, closeup, units)
-	sky.fog_depth_begin = focus + 1.5
-	sky.fog_depth_end = focus + 15.0
+	# 浓雾仍从焦点后方开始。近处薄雾随镜头平移、旋转和风场缓慢流动。
+	sky.fog_depth_begin = focus + (0.5 if foggy else 1.5)
+	sky.fog_depth_end = focus + (10.0 if foggy else 15.0)
+	if foggy:
+		var origin := Vector2(target.x, target.z) * 0.022 - travel * 0.04
+		weather_material.set_shader_parameter("fog_view", Vector4(origin.x, origin.y, axis.x, axis.z))
 
 
 ## 仅上传一排焦界高度。角色脚下及光标所在列向下延伸清晰区，侧边柔和过渡。

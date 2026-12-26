@@ -233,6 +233,52 @@ func _check_weather_audio(renderer: Node) -> void:
 	check(not sound.active and not sound.thunder.playing and not sound.rain.playing and not sound.winter.playing, "放晴后停播")
 
 
+func _check_fog(renderer: Node, camera: Camera3D) -> void:
+	var field: Field = renderer.atmosphere
+	var sky := Environment.new()
+	field.use_sky(sky)
+	field.set_night(0.0)
+	field.update_haze(camera)
+	var clear_density := sky.fog_density
+	var clear_end := sky.fog_depth_end
+	var overlay := field.weather_material
+	check(overlay.shader.get_shader_uniform_list().any(func(u): return u.name == "fog_view"), "天气着色器包含雾层视角")
+	field.set_weather("rain")
+	field.advance(4.5)
+	var rain_material: ShaderMaterial = field.layers.Weather.material_override
+	field.set_weather("fog")
+	field.update_haze(camera)
+	check(field.weather == "fog" and sky.fog_density > clear_density
+		and sky.fog_depth_begin > camera.presentation_distance and sky.fog_depth_end < clear_end, "迷雾加深远景，保留焦点")
+	check(field._view._weather_overlay.visible and overlay.get_shader_parameter("fog_enabled") and overlay.get_shader_parameter("rain_amount") == 0.0
+		and overlay.get_shader_parameter("cloud_map") == field.valley.get_shader_parameter("cloud_map"), "迷雾复用云图并清除雨幕")
+	check(not field.layers.has("Weather") and field._drop_indices.is_empty() and not field.materials.has(rain_material)
+		and field.climate.flash == Vector2.ZERO, "转雾立即撤销闪电和降水批次")
+	var day_color: Color = overlay.get_shader_parameter("fog_color")
+	var view: Vector4 = overlay.get_shader_parameter("fog_view")
+	field.set_night(1.0)
+	field.advance(6.0)
+	field.update_haze(camera)
+	check(overlay.get_shader_parameter("fog_color") == sky.fog_light_color and sky.fog_light_color != day_color
+		and overlay.get_shader_parameter("fog_view") != view, "夜雾随昼夜变色并继续随风移动")
+	check(field.intensity == 0.0 and field.climate.fall_time == 0.0 and field.wetness == 0.0
+		and not field.weather_audio.active, "雾中积水退干，不再推进降水和雷雨声")
+	field.set_weather("snow")
+	field.advance(2.0)
+	var cover := field.snow_cover
+	check(not overlay.get_shader_parameter("fog_enabled") and field.layers.has("Weather"), "雾转雪恢复降水")
+	field.set_weather("fog")
+	renderer.rebuild_all()
+	field.advance(1.0)
+	check(field.snow_cover < cover and overlay.get_shader_parameter("snow_amount") == 0.0
+		and not field.layers.has("Weather") and not field.layers.Dust.visible, "重建后保持雾天，残雪继续消融")
+	field.set_weather("clear")
+	field.set_night(0.0)
+	field.update_haze(camera)
+	check(not field._view._weather_overlay.visible and not overlay.get_shader_parameter("fog_enabled") and sky.fog_density == clear_density
+		and sky.fog_depth_end == clear_end and field.layers.Dust.visible, "放晴恢复原雾距和微尘")
+
+
 func _check_river_course() -> void:
 	var points: Array[Vector3] = []
 	var banks := PackedByteArray([11, 10, 6, 5, 13, 15])
@@ -950,6 +996,7 @@ func _run() -> void:
 	_check_puddle_steps(renderer)
 	_check_storm(renderer)
 	_check_weather_audio(renderer)
+	_check_fog(renderer, camera)
 	_check_edge_blend(renderer)
 	_check_river_course()
 	_check_water_tiles(renderer)

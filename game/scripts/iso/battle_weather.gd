@@ -6,6 +6,8 @@ const WeatherAudio = preload("res://scripts/iso/battle_weather_audio.gd")
 var weather_audio: WeatherAudio
 var flash := Vector2.ZERO
 var weather := "clear"
+var precipitating: bool:
+	get: return weather == "rain" or weather == "snow"
 var wetness := 0.0
 var intensity := 0.0
 var snow_cover := 0.0
@@ -46,9 +48,9 @@ func remove_ground(cell: Vector2i) -> void:
 
 
 func advance(delta: float) -> void:
-	if weather != "clear" or snow_cover > 0.0:
+	if precipitating or snow_cover > 0.0:
 		_advance_weather(delta)
-	if weather_audio != null and (weather != "clear" or weather_audio.active):
+	if weather_audio != null and (precipitating or weather_audio.active):
 		weather_audio.advance(weather, intensity, delta)
 	if weather == "rain":
 		_advance_lightning(delta)
@@ -65,14 +67,14 @@ func advance(delta: float) -> void:
 
 
 func set_mode(mode: String) -> void:
-	var next := mode if mode in ["snow", "rain"] else "clear"
+	var next := mode if mode in ["snow", "rain", "fog"] else "clear"
 	if next != weather:
 		if flash.y > 0.0:
 			set_flash(Vector2.ZERO)
 		weather = next
 		_weather_age = 0.0
 		fall_time = 0.0
-		intensity = 0.0 if weather == "clear" else 0.32
+		intensity = 0.32 if precipitating else 0.0
 
 
 func sync_materials() -> void:
@@ -187,6 +189,8 @@ func _sync_snow() -> void:
 
 
 func overcast() -> float:
+	if weather == "fog":
+		return 0.82
 	return 0.0 if weather == "clear" else 0.58 + intensity * 0.42
 
 
@@ -200,15 +204,23 @@ func _sync_storm(update_sky := true) -> void:
 	if _shared.has("Puddles"):
 		_shared.Puddles.set_shader_parameter("intensity", intensity)
 	if _field.sky != null:
-		_field.valley.set_shader_parameter("overcast", overcast())
-		_field.weather_material.set_shader_parameter("rain_amount", intensity if weather == "rain" else 0.0)
-		_field.weather_material.set_shader_parameter("snow_amount", intensity if weather == "snow" else 0.0)
-		_field.sky.fog_density = 0.22 if weather == "clear" else 0.33 + intensity * 0.22
+		sync_sky()
+
+
+func sync_sky() -> void:
+	_field.valley.set_shader_parameter("overcast", overcast())
+	_field.weather_material.set_shader_parameter("rain_amount", intensity if weather == "rain" else 0.0)
+	_field.weather_material.set_shader_parameter("snow_amount", intensity if weather == "snow" else 0.0)
+	_field.weather_material.set_shader_parameter("fog_enabled", weather == "fog")
+	if precipitating:
+		_field.sky.fog_density = 0.33 + intensity * 0.22
+	else:
+		_field.sky.fog_density = 0.64 if weather == "fog" else 0.22
 
 
 func _advance_weather(delta: float) -> void:
 	var previous_cover := snow_cover
-	if weather != "clear":
+	if precipitating:
 		# 对强度曲线积分，变速不跳帧，积雪量不依赖渲染帧率。
 		var previous_intensity := intensity
 		var start := _weather_age * 0.62

@@ -115,10 +115,12 @@ func _check_say() -> void:
 func _check_story_stage() -> void:
 	var parsed := Cutscene.parse([{"id": "a", "trigger": "story", "captions": {"chapter": "ch", "scene": "s"}, "steps": [
 		{"op": "place", "actor": "a", "to": [2, 3]}, {"op": "place", "actor": "a", "to": null},
-		{"op": "weather", "mode": "snow"}, {"op": "place", "actor": "a", "to": "b"}, {"op": "weather", "mode": "fog"}]}])
+		{"op": "weather", "mode": "snow"}, {"op": "weather", "mode": "fog"},
+		{"op": "place", "actor": "a", "to": "b"}, {"op": "weather", "mode": "storm"}]}])
 	_check(parsed.ok and parsed.cutscenes[0].trigger == "story" and parsed.warnings.size() == 2, "章回触发合法，坏的落位和天气各警告一次")
 	var steps: Array = parsed.cutscenes[0].steps
-	_check(steps.size() == 3 and steps[0].to == Vector2i(2, 3) and steps[1].to == null and steps[2].mode == "snow", "出场、退场和天气")
+	_check(steps.size() == 4 and steps[0].to == Vector2i(2, 3) and steps[1].to == null
+		and steps[2].mode == "snow" and steps[3].mode == "fog", "出场、退场和天气")
 	var said := Cutscene.expand_say(parsed.cutscenes[0], {"text": "你好", "actor": "a", "style": ""}, {})
 	_check(said.style == "box" and said.line == -1, "章回剧场的台词默认走底部对话框")
 

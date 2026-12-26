@@ -7,6 +7,16 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 
+func _click_weather(button: Button) -> void:
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = button.get_global_rect().get_center()
+	click.pressed = true
+	root.push_input(click, true)
+	click.pressed = false
+	root.push_input(click, true)
+
+
 func _run() -> void:
 	if not _check_preview_window():
 		push_error("测试窗口尺寸未恢复或未适配小屏幕")
@@ -18,6 +28,7 @@ func _run() -> void:
 	file.store_string(JSON.stringify({
 		"name": "场景测试", "mapType": "scene", "rows": ["....", "....", "...."],
 		"weather": "rain", "time_of_day": 10,
+		"cutscenes": [{"id": "mist", "steps": [{"op": "weather", "mode": "fog"}]}],
 		"playerUnits": [{"classId": "swordsman", "x": 0, "y": 1}],
 		"enemyUnits": [{"classId": "berserker", "x": 3, "y": 1}],
 	}))
@@ -34,13 +45,7 @@ func _run() -> void:
 	var controls = town.get_node("EnvironmentControls/Rows/Row")
 	var environment_ok: bool = controls.get_node("rain").button_pressed and controls.get_node("Clock").text.ends_with("10:00")
 	environment_ok = environment_ok and root.get_visible_rect().encloses(controls.get_global_rect())
-	var click := InputEventMouseButton.new()
-	click.button_index = MOUSE_BUTTON_LEFT
-	click.position = controls.get_node("snow").get_global_rect().get_center()
-	click.pressed = true
-	root.push_input(click, true)
-	click.pressed = false
-	root.push_input(click, true)
+	_click_weather(controls.get_node("snow"))
 	environment_ok = environment_ok and town._route.is_empty() and controls.get_node("snow").button_pressed
 	controls.get_node("Time").value = 1320
 	if not environment_ok or town.renderer.atmosphere.weather != "snow" or town.renderer.atmosphere.night < 0.99 or not controls.get_node("Clock").text.ends_with("22:00"):
@@ -49,6 +54,17 @@ func _run() -> void:
 			town.renderer.atmosphere.night, controls.get_node("Clock").text])
 		quit(1)
 		return
+	if not await town.play_cutscene("mist") or town.renderer.atmosphere.weather != "fog" \
+			or not controls.get_node("fog").button_pressed or controls.get_node("snow").button_pressed:
+		push_error("剧场切换迷雾后应同步漫步面板")
+		quit(1)
+		return
+	for mode in ["clear", "fog"]:
+		_click_weather(controls.get_node(mode))
+		if town.renderer.atmosphere.weather != mode or not controls.get_node(mode).button_pressed or not town._route.is_empty():
+			push_error("天气按钮应切换效果且不触发寻路 " + mode)
+			quit(1)
+			return
 	var lights := town.get_node("EnvironmentControls/Rows/Lantern") as HBoxContainer
 	var lamp: OmniLight3D = town._lantern
 	var fade := controls.get_node("BuildingFade") as CheckButton
@@ -108,7 +124,7 @@ func _run() -> void:
 
 	file = FileAccess.open(SNAPSHOT, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
-		"name": "地图测试", "rows": ["....", "....", "...."],
+		"name": "地图测试", "rows": ["....", "....", "...."], "weather": "fog",
 		"playerUnits": [], "initialRoster": [{"classId": "swordsman", "name": "队长"}],
 		"deploymentLimit": 1, "enemyUnits": [{"classId": "berserker", "x": 3, "y": 1}],
 		"victory": {"type": "defend_turns", "turns": 3},
@@ -123,6 +139,7 @@ func _run() -> void:
 		return
 	await battle.battle_ready
 	var ok: bool = battle.grid.units.size() == 2 and battle.chapter.playerUnits[0].name == "队长" \
+		and battle.renderer.atmosphere.weather == "fog" and not battle.renderer.atmosphere.layers.has("Weather") \
 		and battle.turn.victory.type == &"defend_turns" and battle.turn.victory.turns == 3 \
 		and battle.is_processing_unhandled_input() and battle._save_identity.is_empty()
 	if not ok:

@@ -32,9 +32,13 @@ import {
 
 // 旧内置地图已迁至归档，避免依赖正在编辑的项目草稿。
 const fixtureDir = join(REPO_ROOT, "game-archive", "server_data", "projects", FIXED_PROJECT_ID, "maps")
-const fixtures = readdirSync(fixtureDir).filter((file) => file.endsWith(".json"))
-  .map((file) => JSON.parse(readFileSync(join(fixtureDir, file), "utf8")).document)
-const readFixture = (name) => structuredClone(fixtures.find((doc) => doc.id === name))
+let fixtures
+function readFixture(name) {
+  // 天气等纯字段校验可以独立运行，不依赖旧地图目录。
+  fixtures ??= readdirSync(fixtureDir).filter((file) => file.endsWith(".json"))
+    .map((file) => JSON.parse(readFileSync(join(fixtureDir, file), "utf8")).document)
+  return structuredClone(fixtures.find((doc) => doc.id === name))
+}
 
 function isPlainObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -181,8 +185,9 @@ test("战场环境字段校验 ID、天气与 0..23 小时时间", () => {
     time_of_day: 21,
   }
   assert.equal(inspectBattlefield(document).grid[0].length, 3)
+  assert.doesNotThrow(() => inspectBattlefield({ ...document, weather: "fog" }))
   assertBattlefieldError(() => inspectBattlefield({ ...document, bgm: "../escape" }), "bgm", "BGM")
-  assertBattlefieldError(() => inspectBattlefield({ ...document, weather: "fog" }), "weather", "天气")
+  assertBattlefieldError(() => inspectBattlefield({ ...document, weather: "storm" }), "weather", "天气")
   assertBattlefieldError(() => inspectBattlefield({ ...document, time_of_day: 24 }), "time_of_day", "time_of_day")
 })
 

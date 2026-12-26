@@ -62,7 +62,10 @@ test("环境设置往返并在关卡预览中覆盖地图配置", () => {
     { bgm: "bgm_battle_boss", weather: "rain", time_of_day: 21 },
   )
   assert.equal(levelFormToDocument({ ...form, bgm: "../escape" }).path, "level.bgm")
-  assert.equal(levelFormToDocument({ ...form, weather: "fog" }).path, "level.weather")
+  const fog = levelFormToDocument({ ...form, weather: "fog" }).document
+  assert.equal(levelDocumentToForm(fog).weather, "fog")
+  assert.equal(compileLevelPreview(mapDocument, fog).weather, "fog")
+  assert.equal(levelFormToDocument({ ...form, weather: "storm" }).path, "level.weather")
   assert.equal(levelFormToDocument({ ...form, timeOfDay: "24" }).path, "level.time_of_day")
 })
 

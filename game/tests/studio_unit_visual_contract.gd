@@ -185,7 +185,7 @@ func _group_a_environment_config() -> void:
 		_expect(chapter.get("time_of_day") is int and chapter.time_of_day == 21, "A6 JSON 小时还原为整数")
 	for invalid in [
 		{"bgm": "../escape"},
-		{"weather": "fog"},
+		{"weather": "storm"},
 		{"time_of_day": 24},
 		{"time_of_day": 12.5},
 		{"time_of_day": "12"},

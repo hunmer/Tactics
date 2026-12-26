@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import {
   CUTSCENE_TRIGGERS,
+  CUTSCENE_WEATHERS,
   cutsceneProblem,
   cutscenesProblem,
   cutsceneTemplate,
@@ -30,7 +31,7 @@ const OP_HELP = [
   ["wait", "{ seconds }", "停顿"],
   ["join", "{}", "等待 async 走位"],
   ["place", "{ actor, to | null }", "直接落位 / 退场"],
-  ["weather", "{ mode }", "clear / rain / snow"],
+  ["weather", "{ mode }", CUTSCENE_WEATHERS.join(" / ")],
 ] as const
 
 interface CutscenePanelProps {

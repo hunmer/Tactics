@@ -18,12 +18,12 @@
 //   wait      { seconds }
 //   join      {}                                  等待所有 async 走位结束
 //   place     { actor, to: [x,y]|null }           直接落位（出场）；null 退场
-//   weather   { mode: "clear"|"rain"|"snow" }     切换天气
+//   weather   { mode: "clear"|"rain"|"snow"|"fog" } 切换天气
 // 纯表现数据：不参与任何确定性哈希与随机种子。
 
 export const CUTSCENE_OPS = Object.freeze(["cinematic", "camera", "follow", "move", "face", "say", "wait", "join", "place", "weather"])
 export const CUTSCENE_TRIGGERS = Object.freeze(["manual", "on_enter", "story"])
-export const CUTSCENE_WEATHERS = Object.freeze(["clear", "rain", "snow"])
+export const CUTSCENE_WEATHERS = Object.freeze(["clear", "rain", "snow", "fog"])
 export const CUTSCENE_STYLES = Object.freeze(["bubble", "box"])
 export const LEADER_REF = "@leader"
 /** say.actor 写 "narrator" = 自写旁白（对话框、无说话人名），不是地图单位。 */

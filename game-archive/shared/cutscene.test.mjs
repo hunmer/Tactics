@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import {
   CUTSCENE_OPS,
+  CUTSCENE_WEATHERS,
   cutsceneActorKeys,
   cutsceneProblem,
   cutscenesProblem,
@@ -20,10 +21,12 @@ const GREYSTONE = new URL(
 )
 const readJson = (name) => JSON.parse(readFileSync(fileURLToPath(new URL(name, GREYSTONE)), "utf8"))
 
-test("op 白名单与 Godot cutscene_script.gd OPS 对齐", () => {
+test("指令和天气白名单与 Godot cutscene_script.gd 对齐", () => {
   const godot = readFileSync(fileURLToPath(new URL("../../game/scripts/story/cutscene_script.gd", import.meta.url)), "utf8")
-  const ops = godot.match(/^const OPS: Array\[String\] = \[(.*)\]$/m)[1].split(",").map((s) => s.trim().replaceAll('"', ""))
-  assert.deepEqual([...CUTSCENE_OPS], ops)
+  const ops = godot.match(/^const OPS: Array\[String\] = (\[.*\])$/m)
+  const weathers = godot.match(/^const WEATHERS: Array\[String\] = (\[.*\])$/m)
+  assert.deepEqual(CUTSCENE_OPS, JSON.parse(ops[1]))
+  assert.deepEqual(CUTSCENE_WEATHERS, JSON.parse(weathers[1]))
 })
 
 test("缺省合法、非数组与重复 id 拒绝", () => {
@@ -62,7 +65,7 @@ test("步骤错误带精确路径", () => {
     [{ op: "wait", seconds: 99 }, "seconds"],
     [{ op: "place", actor: "a" }, "to"],
     [{ op: "place", actor: "a", to: "b" }, "to"],
-    [{ op: "weather", mode: "fog" }, "mode"],
+    [{ op: "weather", mode: "storm" }, "mode"],
   ]
   for (const [step, path] of cases) {
     const found = stepProblem(step)
@@ -76,7 +79,10 @@ test("步骤错误带精确路径", () => {
 })
 
 test("章回剧场要求绑定幕，出退场和天气步骤合法", () => {
-  const steps = [{ op: "place", actor: "a", to: null }, { op: "place", actor: "a", to: [2, 3] }, { op: "weather", mode: "snow" }]
+  const steps = [
+    { op: "place", actor: "a", to: null }, { op: "place", actor: "a", to: [2, 3] },
+    { op: "weather", mode: "snow" }, { op: "weather", mode: "fog" },
+  ]
   assert.equal(cutscenesProblem([{ id: "a", trigger: "story", captions: { chapter: "ch", scene: "s" }, steps }]), null)
   assert.equal(cutsceneProblem({ id: "a", trigger: "story", steps }).path, "captions")
 })

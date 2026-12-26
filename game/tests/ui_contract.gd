@@ -55,6 +55,7 @@ func _check_layouts() -> void:
 		"immersive_hud": "%SkillName", "studio": "%InstallProgress",
 		"battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
 		"unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel",
+		"town_environment": "Rows/Row/fog",
 		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
 	}
 	var directory := "res://ui/layouts/"

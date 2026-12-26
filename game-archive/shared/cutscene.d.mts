@@ -1,5 +1,6 @@
 export type CutsceneCell = [number, number]
 export type CutsceneTarget = string | CutsceneCell
+export type WeatherMode = "clear" | "rain" | "snow" | "fog"
 export type CutsceneStep =
   | { op: "cinematic"; on: boolean }
   | { op: "camera"; focus: CutsceneTarget; seconds?: number }
@@ -10,7 +11,7 @@ export type CutsceneStep =
   | { op: "wait"; seconds: number }
   | { op: "join" }
   | { op: "place"; actor: string; to: CutsceneCell | null }
-  | { op: "weather"; mode: "clear" | "rain" | "snow" }
+  | { op: "weather"; mode: WeatherMode }
 export type CutsceneOp = CutsceneStep["op"]
 export interface Cutscene {
   id: string
@@ -23,7 +24,7 @@ export interface Cutscene {
 export interface CutsceneProblem { message: string; path: string }
 export const CUTSCENE_OPS: readonly CutsceneOp[]
 export const CUTSCENE_TRIGGERS: readonly ("manual" | "on_enter" | "story")[]
-export const CUTSCENE_WEATHERS: readonly ("clear" | "rain" | "snow")[]
+export const CUTSCENE_WEATHERS: readonly WeatherMode[]
 export const CUTSCENE_STYLES: readonly ("bubble" | "box")[]
 export const LEADER_REF: "@leader"
 export const NARRATOR_REF: "narrator"

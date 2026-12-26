@@ -11,7 +11,7 @@
 ##     "description": "……",                # 可选，UI 列表里展示
 ##     "hosting": false,                   # 可选，true=进战斗后玩家方托管自动打
 ##     "bgm": "bgm_battle_boss",           # 可选，音轨 ID；缺省继承游戏默认音乐
-##     "weather": "rain",                  # 可选：clear/rain/snow
+##     "weather": "rain",                  # 可选：clear/rain/snow/fog
 ##     "time_of_day": 21,                   # 可选，开场小时 0..23；之后继续昼夜循环
 ##     "legend": { "f": "forest" },        # 可选，单字符 → 地形名，覆盖默认表
 ##     "rows": [                           # 写法一：字符画（每行等长，缺省图例见 DEFAULT_LEGEND）
@@ -288,8 +288,8 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 	if d.get("landscape") in ["forest", "desert", "alpine", "town"]:
 		chapter["landscape"] = d.landscape
 	if d.has("weather"):
-		if typeof(d["weather"]) != TYPE_STRING or d["weather"] not in ["rain", "snow", "clear"]:
-			return { "ok": false, "error": "weather 必须是 rain、snow 或 clear" }
+		if typeof(d["weather"]) != TYPE_STRING or d["weather"] not in CutsceneScript.WEATHERS:
+			return { "ok": false, "error": "weather 只支持 %s" % "/".join(CutsceneScript.WEATHERS) }
 		chapter["weather"] = d.weather
 	if d.has("time_of_day"):
 		if not _is_json_int(d["time_of_day"]) or d["time_of_day"] < 0 or d["time_of_day"] > 23:

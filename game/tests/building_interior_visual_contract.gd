@@ -48,7 +48,8 @@ func _run() -> void:
 		check(style in [0, 1, 2] and previous != style and not battle._room_transition.busy, "随机转场完成且连续不重复")
 		previous = style
 		check(next._sunlight.sun.visible != entering and next.renderer.atmosphere.visible != entering, "日照与环境恢复")
-		check(next.get_node("EnvironmentControls/Rows/Row/rain").visible != entering, "天气控制随地图切换")
+		for mode in ["rain", "fog"]:
+			check(next.get_node("EnvironmentControls/Rows/Row/" + mode).visible != entering, "天气控制随地图切换 " + mode)
 		if entering:
 			check(next.board.camera.environment.background_mode == Environment.BG_COLOR, "室内无远景")
 			check(not next.renderer.atmosphere.can_process(), "室内天气停止更新")

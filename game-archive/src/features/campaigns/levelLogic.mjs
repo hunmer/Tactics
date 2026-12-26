@@ -11,6 +11,7 @@
 // 本文件纯逻辑 + fetch 注入（Node 测试直接覆盖，不依赖浏览器）。
 
 import { applyMapType, inspectBattlefield } from "../../../shared/battlefield.mjs"
+import { CUTSCENE_WEATHERS } from "../../../shared/cutscene.mjs"
 import { validateDialogue } from "../../../shared/dialogue.mjs"
 
 const LEVEL_NAME_MAX = 80
@@ -376,8 +377,8 @@ function toDocumentInternal(form) {
   }
   const weather = typeof form.weather === "string" ? form.weather : ""
   if (weather) {
-    if (!["clear", "rain", "snow"].includes(weather)) {
-      return { error: "天气必须是 clear、rain 或 snow。", path: "level.weather" }
+    if (!CUTSCENE_WEATHERS.includes(weather)) {
+      return { error: `天气必须是 ${CUTSCENE_WEATHERS.join("/")}。`, path: "level.weather" }
     }
     document.weather = weather
   }

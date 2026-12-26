@@ -460,11 +460,12 @@ var focus_cursor: Node2D:
 
 func use_sky(environment: Environment) -> void:
 	_view.use_sky(self, environment, air, night)
+	climate.sync_sky()
 	_view.set_weather_visible(weather != "clear")
 
 
 func update_haze(camera: Camera3D) -> void:
-	_view.update_haze(camera, units)
+	_view.update_haze(camera, units, weather == "fog", air.travel)
 
 
 var night := 0.0
@@ -554,7 +555,7 @@ func set_weather(mode: String) -> void:
 	climate.set_mode(mode)
 	_view.set_weather_visible(weather != "clear")
 	strength = 1.7 if weather == "rain" else (1.2 if weather == "snow" else 1.0)
-	if weather == "clear":
+	if not climate.precipitating:
 		_drop_indices.clear()
 		if _shared.has("Weather"):
 			materials.erase(_shared.Weather)
@@ -574,7 +575,7 @@ func _set_region_weather(region: Region) -> void:
 			_shared.Puddles.set_shader_parameter("basins", PuddleMap.texture())
 		_shared.Puddles.set_shader_parameter("raining", weather == "rain")
 		_shared.Puddles.set_shader_parameter("intensity", intensity)
-	if weather == "clear":
+	if not climate.precipitating:
 		if region.layers.has("Weather"):
 			region.layers.Weather.free()
 			region.layers.erase("Weather")

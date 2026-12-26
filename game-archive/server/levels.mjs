@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 
 import { dirname, join } from "node:path"
 import express from "express"
 import { applyMapType, BattlefieldError, inspectBattlefield } from "../shared/battlefield.mjs"
+import { CUTSCENE_WEATHERS } from "../shared/cutscene.mjs"
 import { validateDialogue } from "../shared/dialogue.mjs"
 import { readLibrary } from "./assets.mjs"
 import { mapPath, readMapEnvelope } from "./map-storage.mjs"
@@ -160,8 +161,8 @@ export function validateLevelDocument(document, hasStage = () => false) {
   if (document.bgm !== undefined && (typeof document.bgm !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(document.bgm))) {
     return { error: "BGM 必须是音轨 ID（字母、数字、下划线或短横线）。", path: "level.bgm" }
   }
-  if (document.weather !== undefined && !["clear", "rain", "snow"].includes(document.weather)) {
-    return { error: "天气必须是 clear、rain 或 snow。", path: "level.weather" }
+  if (document.weather !== undefined && !CUTSCENE_WEATHERS.includes(document.weather)) {
+    return { error: `天气必须是 ${CUTSCENE_WEATHERS.join("/")}。`, path: "level.weather" }
   }
   if (document.time_of_day !== undefined && (!Number.isInteger(document.time_of_day) || document.time_of_day < 0 || document.time_of_day > 23)) {
     return { error: "时间必须是 0 到 23 的整数小时。", path: "level.time_of_day" }
