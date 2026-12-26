@@ -11,6 +11,7 @@ import { test } from "node:test"
 import { createApp } from "./app.mjs"
 import { createMapPhotoQueue } from "./map-photo.mjs"
 import { mapPath, readMapEnvelope, saveMapEnvelope } from "./map-storage.mjs"
+import { prepareCutsceneRecording } from "./maps.mjs"
 import { compileLevel } from "./levels.mjs"
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
@@ -573,6 +574,53 @@ test("Godot 预览可指定剧场并内嵌其引用的 captions 章节", async (
       assert.equal((await result.json()).path, "startStep")
     }
     assert.equal(previews.length, 5)
+  } finally {
+    await studio.cleanup()
+  }
+})
+
+test("剧场录制只取本档案已保存地图，与场景试玩使用同一关卡、台词和起点", async () => {
+  const launches = []
+  const studio = await startStudio({ launchMapPreview: async (document, _, { cutscene }) => launches.push({ document, cutscene }) })
+  try {
+    const projectId = await createProject(studio.base)
+    const mapsRoot = join(studio.directory, "projects")
+    const document = { ...rowsDocument, initialRoster: [{ classId: "archer", name: "斥候" }], cutscenes: [{
+      id: "intro", captions: { chapter: "ch", scene: "s" },
+      steps: [{ op: "wait", seconds: 1 }, { op: "camera", focus: [0, 0] }, { op: "say", line: 0 }],
+    }] }
+    const { id: mapId, revision } = await createMap(studio.base, projectId, document)
+    const recruits = [{ name: "斥候", when: "before_battle" }]
+    const level = await request(studio.base, "POST", `/api/v1/projects/${projectId}/levels`, { document: { mapId, weather: "rain", recruits } })
+    assert.equal(level.status, 201)
+    const root = join(mapsRoot, projectId, "story", "captions")
+    await mkdir(root, { recursive: true })
+    const ch = { chapter_id: "ch", scenes: [{ id: "s", lines: [{ speaker: "narrator", text: "开场" }] }] }
+    await writeFile(join(root, "ch.json"), JSON.stringify(ch))
+    const file = mapPath(mapsRoot, projectId, mapId)
+    const before = await readFile(file)
+    const args = { mapsRoot, assetsRoot: join(studio.directory, "assets"), projectId, mapId, revision, cutscene: "intro" }
+    for (const startStep of [undefined, 1, 2]) {
+      const path = mapsPath(projectId, `/${mapId}/godot-preview`)
+      const preview = await request(studio.base, "POST", path, { document, mapType: "scene", cutscene: "intro", startStep })
+      assert.equal(preview.status, 204)
+      const output = prepareCutsceneRecording({ ...args, startStep })
+      assert.deepEqual(output, launches.at(-1))
+      assert.deepEqual(output.document.cutscene_captions, { ch })
+      assert.equal(output.document.weather, "rain")
+      assert.equal(output.document.mapType, "scene")
+      assert.equal(output.document.recruits, undefined, "自由移动场景不执行战役入队规则")
+    }
+    for (const [fields, status] of [
+      [{ mapId: "../" }, 400], [{ projectId: "../" }, 400], [{ projectId: await createProject(studio.base, "其他档案") }, 404],
+      [{ revision: revision + 1 }, 409], [{ revision: "1" }, 400], [{ cutscene: undefined }, 400], [{ cutscene: "no" }, 400],
+      [{ startStep: 0 }, 400], [{ startStep: -1 }, 400], [{ startStep: "1" }, 400], [{ startStep: 4 }, 400],
+    ]) assert.throws(() => prepareCutsceneRecording({ ...args, ...fields }), { status })
+    assert.deepEqual(await readFile(file), before)
+    assert.equal(launches.length, 3)
+    const battle = await request(studio.base, "POST", mapsPath(projectId, `/${mapId}/godot-preview`), { document })
+    assert.equal(battle.status, 204)
+    assert.deepEqual(launches.at(-1).document.recruits, recruits)
   } finally {
     await studio.cleanup()
   }

@@ -70,6 +70,17 @@ export function resolveGodotBinary(godotBin) {
   return "godot"
 }
 
+export async function writePreviewSources(directory, assetsRoot, projectId) {
+  const files = {}
+  for (const asset of readLibrary(assetsRoot, projectId).assets) {
+    for (const [, entry] of sourceEntries(asset)) {
+      const path = sourcePath(assetsRoot, projectId, entry)
+      if (path && entry.sha256) files[entry.sha256] = resolve(path)
+    }
+  }
+  await writeFile(join(directory, "sources.json"), JSON.stringify(files), { mode: 0o600, flag: "wx" })
+}
+
 function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argument, assetsRoot, mapsRoot }) {
   return async function launchPreview(document, projectId, { cutscene } = {}) {
     if (!existsSync(join(gameRoot, "project.godot")) || !existsSync(join(gameRoot, scene.slice("res://".length)))) {
@@ -85,14 +96,7 @@ function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argume
       if (mapsRoot && projectId) extraArgs.push("--studio-balance=" + resolve(mapsRoot, projectId, "balance.json"))
       if (mapsRoot && projectId && scene === BATTLE_SCENE) extraArgs.push("--studio-maps=" + resolve(mapsRoot, projectId, "maps"))
       if (assetsRoot && projectId) {
-        const files = {}
-        for (const asset of readLibrary(assetsRoot, projectId).assets) {
-          for (const [, entry] of sourceEntries(asset)) {
-            const path = sourcePath(assetsRoot, projectId, entry)
-            if (path && entry.sha256) files[entry.sha256] = resolve(path)
-          }
-        }
-        await writeFile(join(directory, "sources.json"), JSON.stringify(files), { mode: 0o600 })
+        await writePreviewSources(directory, assetsRoot, projectId)
         extraArgs.push("--studio-assets-root=" + directory)
       }
       if (argument === "studio-world-map-preview") {

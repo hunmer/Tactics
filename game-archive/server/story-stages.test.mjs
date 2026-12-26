@@ -1,12 +1,13 @@
 // 章回舞台：按幕查找地图剧场、自动附带场景地图，以及故事试玩内嵌舞台。
 import assert from "node:assert/strict"
 import { once } from "node:events"
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test } from "node:test"
 import { createApp } from "./app.mjs"
 import { mapPath, saveMapEnvelope } from "./map-storage.mjs"
+import { prepareStoryRecording } from "./story.mjs"
 import { addStoryStages, findStoryStages } from "./story-stages.mjs"
 
 const MAP_A = "aaaaaaaa-0000-4000-8000-000000000001"
@@ -90,6 +91,13 @@ test("故事试玩内嵌舞台地图", async (t) => {
   const response = await post(`/${project.id}/story/play`, { revision: 1, flowId: "f" })
   assert.equal(response.status, 204, await response.text())
   const [payload, projectId] = launches[0]
+  const recording = { mapsRoot: root, resourcesRoot: join(root, "resources"), assetsRoot: join(root, "assets"), projectId, revision: 1, flowId: "f" }
+  assert.deepEqual(prepareStoryRecording(recording), payload)
+  for (const [fields, status] of [
+    [{ revision: 0 }, 409], [{ revision: "1" }, 400], [{ projectId: "../" }, 400],
+    [{ flowId: "missing" }, 404], [{ nodeId: "missing" }, 400], [{ flowId: "../story" }, 400],
+    [{ nodeId: "n", startLine: -1 }, 400], [{ startLine: 1 }, 400],
+  ]) assert.throws(() => prepareStoryRecording({ ...recording, ...fields }), { status })
   assert.equal(projectId, project.id)
   assert.equal(payload.stages.first.cutscene, "a")
   assert.equal(payload.stages.first.document.mapType, "scene")
@@ -105,6 +113,7 @@ test("故事试玩内嵌舞台地图", async (t) => {
   for (const startLine of [0, 1, 2]) {
     assert.equal((await replay(startLine, "n")).status, 204)
     const [snapshot] = launches.at(-1)
+    assert.deepEqual(prepareStoryRecording({ ...recording, nodeId: "n", startLine }), snapshot)
     assert.equal(snapshot.startLine, startLine)
     assert.deepEqual(snapshot.chapters[0].scenes[0].lines, lines)
     if (startLine === 2) assert.equal(snapshot.stages, undefined, "舞台没演这句时回到全屏台词")
@@ -112,4 +121,24 @@ test("故事试玩内嵌舞台地图", async (t) => {
   }
   assert.equal((await post(`/${project.id}/story/play`, { revision: 1, flowId: "f" })).status, 204)
   assert.deepEqual(launches.at(-1)[0], payload, "重新试玩不沿用上次的起点")
+})
+
+test("剧情录制拒绝指向其他档案的链接，不触发地图备份恢复", t => {
+  const { root } = fixture(t)
+  const options = { mapsRoot: root, projectId: MAP_A, revision: 1, flowId: "intro" }
+  const base = join(root, MAP_A)
+  const captions = join(base, "story", "captions")
+  mkdirSync(captions, { recursive: true })
+  writeFileSync(join(captions, "ch01.json"), JSON.stringify(chapters[0]))
+  const flow = { id: "intro", nodes: [{ id: "n", kind: "scene", refId: "first" }], edges: [] }
+  writeFileSync(join(base, "story.json"), JSON.stringify({ revision: 1, document: { flows: [flow] } }))
+  assert.deepEqual(prepareStoryRecording(options).flow, flow)
+  symlinkSync(base, join(root, MAP_B), "junction")
+  assert.throws(() => prepareStoryRecording({ ...options, projectId: MAP_B }), { status: 400 })
+  const dir = join(base, "maps", MAP_A)
+  mkdirSync(dir + ".bak", { recursive: true })
+  writeFileSync(dir + ".json", "{}")
+  assert.throws(() => prepareStoryRecording(options), { status: 400 })
+  assert.equal(existsSync(dir + ".bak"), true)
+  assert.equal(existsSync(dir), false)
 })

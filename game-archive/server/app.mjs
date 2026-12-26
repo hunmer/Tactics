@@ -26,6 +26,7 @@ import { createGodotCheck } from "./godot-check.mjs"
 import { debugCatalog } from "./debug-catalog.mjs"
 import { createDebugBattle } from "./debug-battle.mjs"
 import { createDebugCaptures } from "./debug-capture.mjs"
+import { registerDebugMovies } from "./debug-movies.mjs"
 import { debugReports } from "./debug-reports.mjs"
 import { movePathsToTrash } from "./trash.mjs"
 import { createGodotStagePreview, createGodotEffectPreview, createGodotPreview, createGodotStoryPreview, createGodotWorldMapPreview, resolveGodotProject } from "./godot-preview.mjs"
@@ -64,6 +65,7 @@ export function createApp({
 	launchEffectPreview,
 	launchStagePreview,
 	runDebugBattle,
+	renderDebugMovie,
 	debugCaptures = createDebugCaptures(),
 	checkGodotLive,
 	seedContentRoot,
@@ -236,6 +238,7 @@ export function createApp({
     if (!isUUID(id) || !projectExists(id)) return response.status(404).json({ error: "找不到游戏档案。" })
     if (authorize.preview(request, response, id)) next()
   })
+  registerDebugMovies(app, { ...debugRoots, gameRoot, godotBin, render: renderDebugMovie })
   app.get("/api/v1/projects/:id/debug/catalog", (request, response) => {
     response.set("Cache-Control", "no-store").json(debugCatalog(request.params.id, debugRoots))
   })

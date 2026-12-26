@@ -5,6 +5,7 @@ import type { BattlefieldDocument } from "../maps/shared"
 import { difficulties, difficultyView, type Difficulty } from "../maps/unitDifficulty"
 import { getStory, playStoryFlow } from "../story/api"
 import { isDebugPngDataUrl } from "../../../shared/debugPng.mjs"
+import { studioFetch } from "../../studioFetch.mjs"
 
 type Step = { index: number; op: "camera" | "follow" | "say"; focus?: string; actor?: string; text?: string; line?: number }
 interface Catalog {
@@ -36,6 +37,16 @@ export type DebugReport = { summary: string; issues: number; details: string[]; 
 export type PreviewState = { status: "running" | "closed" | "failed"; error?: string; dataUrl?: string; captureError?: string }
 export type DebugList = { targets: DebugTarget[]; issues: string[] }
 export type LiveReport = { version: "live"; levelCount: number }
+export type DebugMovie = {
+  id: string
+  title: string
+  phase: "recording" | "encoding" | "verifying" | "done" | "failed"
+  frames: number
+  fps: number
+  bytes?: number
+  error?: string
+  expiresAt?: number
+}
 
 function catalogTargets(catalog: Catalog) {
   const targets: DebugTarget[] = [
@@ -129,6 +140,34 @@ export function createGodotDebugSdk(projectId: string) {
     return state
   }
 
+  async function exportMovie(target: DebugTarget, options: DebugOptions = {}, signal?: AbortSignal) {
+    let body
+    if (target.kind === "cutscene" || (target.kind === "replay" && "mapId" in target)) {
+      const startStep = target.kind === "replay" ? options.start ?? target.steps[0].index : undefined
+      body = { mapId: target.mapId, revision: target.revision, cutscene: target.cutscene, startStep }
+    } else if ("flowId" in target) {
+      const startLine = target.kind === "replay" ? options.start ?? 0 : undefined
+      body = { flowId: target.flowId, revision: target.revision, nodeId: target.nodeId, startLine }
+    } else {
+      throw new Error("请选择可播放的剧情或镜头。")
+    }
+    return requestJson<DebugMovie>(`${path}/movies`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
+    })
+  }
+
+  function movieStatus(id?: string, signal?: AbortSignal) {
+    return requestJson<DebugMovie | null>(`${path}/movies${id ? "/" + encodeURIComponent(id) : ""}`, { signal, cache: "no-store" })
+  }
+
+  async function downloadMovie(id: string, signal?: AbortSignal) {
+    const response = await studioFetch(`${path}/movies/${encodeURIComponent(id)}/file`, { signal, cache: "no-store" })
+    if (!response.ok) throw new Error((await response.json().catch(() => null))?.error ?? "视频下载失败，请重试。")
+    const file = await response.blob()
+    if (!file.size || file.type !== "video/mp4") throw new Error("没有收到有效的 MP4 文件。")
+    return file
+  }
+
   async function run(target: DebugTarget, signal?: AbortSignal, options: DebugOptions = {}, captureId?: string): Promise<void | LiveReport | DebugReport> {
     signal?.throwIfAborted()
     switch (target.kind) {
@@ -196,5 +235,5 @@ export function createGodotDebugSdk(projectId: string) {
       }
     }
   }
-  return { list, run, capture }
+  return { list, run, capture, exportMovie, movieStatus, downloadMovie }
 }

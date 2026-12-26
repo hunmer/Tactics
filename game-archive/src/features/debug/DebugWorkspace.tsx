@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import {
-  CircleAlert, CircleCheck, Clapperboard, Database, ExternalLink, History,
+  CircleAlert, CircleCheck, Clapperboard, Database, ExternalLink, Film, History,
   LoaderCircle, Map as MapIcon, Play, RefreshCw, RotateCcw, ShieldCheck, Swords, type LucideIcon,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -8,6 +8,7 @@ import { SearchBox } from "@/features/home/StudioShell"
 import { cn } from "@/lib/utils"
 import { getStoryChapterSource } from "../story/api"
 import { useFailurePanel } from "./FailurePanel"
+import { useMovieExport } from "./MovieExport"
 import { modes, RegressionPanel, type Batch } from "./RegressionPanel"
 import { executeTest, needsReview, previewResult, regressionPlan, runRegression, withEvidence, type RegressionMode, type TestCase } from "./regression"
 import { DebugReportDialog, ExportMenu, type Run } from "./DebugReportDialog"
@@ -57,6 +58,7 @@ const groups: { name: string; icon: LucideIcon; color: string; kinds: Kind[] }[]
 const errorText = (error: unknown) => error instanceof Error ? error.message : String(error)
 const control = "h-9 w-full min-w-0 truncate rounded-xl border bg-card px-3 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
 const checks = new Set<Kind>(["live", "portals", "branches", "diff", "media"])
+const movieKinds = new Set<Kind>(["cutscene", "replay", "flow", "scene", "video"])
 
 function ReplayOptions({ projectId, target }: { projectId: string; target: Extract<DebugTarget, { kind: "replay" }> }) {
   const [lines, setLines] = useState<string[]>([])
@@ -106,6 +108,7 @@ interface GroupsProps {
 }
 
 export function DemoGroups({ targets, projectId, group, query, running, latest, onRun, onReport, aiKey, chooseAi, seed, setSeed }: GroupsProps) {
+  const movie = useMovieExport(projectId)
   const [selected, select] = useState<Partial<Record<Kind, string>>>({})
   const [outcome, setOutcome] = useState<keyof typeof outcomes>("critical")
   const [replay, setReplay] = useState<{ key: string; index: number }>()
@@ -115,7 +118,7 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
     if (group && name !== group) return null
     const rows = kinds.map(kind => {
       const [title, description, empty] = actions[kind]
-      const showAll = matches(name) || matches(title) || matches(description)
+      const showAll = matches(name) || matches(title) || matches(description) || (movieKinds.has(kind) && matches("导出 MP4"))
       const choices = targets.filter(item => item.kind === kind && (showAll || matches(item.label)))
       if (!showAll && !choices.length) return null
       const target = choices.find(item => item.key === (kind === "autoBattle" ? aiKey : selected[kind])) ?? choices[0]
@@ -175,15 +178,23 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
               )}
             </div>
           ) : <p className="text-[13px] text-muted-foreground">{target?.label ?? empty}</p>}
-          <Button
-            className="min-w-20 rounded-xl text-[13px]"
-            disabled={!target || !!running || badSeed}
-            onClick={() => onRun(target, options)}
-            aria-label={kind === "live" ? "校验本机 live 战役快照" : `${verb}${title} ${target?.label ?? ""}`}
-          >
-            <ActionIcon aria-hidden className={active ? "animate-spin" : ""} />
-            {verb}{active && "中"}
-          </Button>
+          <div className="flex flex-col-reverse gap-2 @min-[660px]:flex-row">
+            {target && movieKinds.has(kind) && (
+              <Button variant="outline" className="rounded-xl text-[13px]" disabled={!!running || movie.busy}
+                aria-label={`导出 MP4 ${runLabel(target, options)}`} onClick={() => movie.start(target, options)}>
+                <Film aria-hidden />导出 MP4
+              </Button>
+            )}
+            <Button
+              className="min-w-20 rounded-xl text-[13px]"
+              disabled={!target || !!running || badSeed}
+              onClick={() => onRun(target, options)}
+              aria-label={kind === "live" ? "校验本机 live 战役快照" : `${verb}${title} ${target?.label ?? ""}`}
+            >
+              <ActionIcon aria-hidden className={active ? "animate-spin" : ""} />
+              {verb}{active && "中"}
+            </Button>
+          </div>
           {!running && latest && latest.key === target?.key && (
             <p className={cn("col-span-full text-xs", statusColor(latest))}>
               {latest.status} · {latest.detail}
@@ -195,11 +206,12 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
     }).filter(Boolean)
     if (!rows.length) return null
     return (
-      <section key={name} className="rounded-2xl border bg-card px-4 pt-4 pb-1 shadow-sm sm:px-5">
+      <section key={name} className="@container rounded-2xl border bg-card px-4 pt-4 pb-1 shadow-sm sm:px-5">
         <h2 className="mb-1 flex items-center gap-2.5 font-bold">
           <span className={cn("grid size-8 place-items-center rounded-xl", color)}><Icon className="size-4" /></span>
           {name}
         </h2>
+        {kinds.includes("cutscene") && movie.panel}
         <div className="divide-y">{rows}</div>
       </section>
     )
@@ -383,7 +395,7 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
             {data?.issues.map(issue => <p key={issue} role="alert" className="text-sm text-destructive">{issue}</p>)}
             {data && (
               <fieldset disabled={loading || !!batch?.current} className="grid min-w-0 gap-4">
-                <DemoGroups projectId={projectId} group={group} aiKey={aiKey} chooseAi={chooseAi} seed={seed} setSeed={setSeed} onReport={showReport} targets={data.targets} query={query} running={running?.key}
+                <DemoGroups key={projectId} projectId={projectId} group={group} aiKey={aiKey} chooseAi={chooseAi} seed={seed} setSeed={setSeed} onReport={showReport} targets={data.targets} query={query} running={running?.key}
                   latest={history[0]?.revision === revision ? history[0] : undefined} onRun={run} />
               </fieldset>
             )}

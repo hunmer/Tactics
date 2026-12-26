@@ -1,9 +1,11 @@
 """Record a Godot scene or scripted demo as a silent MP4."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor, wait
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def recording_parser(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--game-root", type=Path, default=ROOT / "game")
+    parser.add_argument("--progress", action="store_true", help="emit Studio progress lines on stdout")
     parser.add_argument("--fps", type=int, choices=(24, 30, 60), default=30)
     parser.add_argument("--window", choices=("hidden", "visible"),
                         default="hidden" if os.name == "nt" else "visible",
@@ -40,10 +44,15 @@ def run_godot(args, work, options):
         run_hidden([binary, "--log-file", str(log), *options], timeout=600)
     finally:
         if log.exists():
-            print(log.read_text(encoding="utf-8", errors="replace"), end="")
+            print(log.read_text(encoding="utf-8", errors="replace"), end="",
+                  file=sys.stderr if args.progress else sys.stdout)
 
 
 def record(args, driver, params):
+    def progress(phase, frames):
+        if args.progress:
+            print(f"STUDIO_MOVIE {phase} {frames}", flush=True)
+
     if not shutil.which("ffmpeg") or not shutil.which(args.godot):
         raise SystemExit("Install ffmpeg and specify --godot PATH")
     output = args.output.resolve()
@@ -53,11 +62,20 @@ def record(args, driver, params):
     fps = str(args.fps)
     with tempfile.TemporaryDirectory(prefix="studio-godot-preview-", dir=str(output.parent)) as folder:
         work = Path(folder)
-        run_godot(args, work, [
-            "--path", str(ROOT / "game"), "--fixed-fps", fps,
+        options = [
+            "--path", str(args.game_root.resolve()), "--fixed-fps", fps,
             "--disable-vsync", "--audio-driver", "Dummy", "--resolution", "1280x800",
             "--script", driver, "--", folder, fps, *params,
-        ])
+        ]
+        if args.progress:
+            progress("recording", 0)
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                job = pool.submit(run_godot, args, work, options)
+                while not wait([job], timeout=1).done:
+                    progress("recording", len(list(work.glob("*.jpg"))))
+                job.result()
+        else:
+            run_godot(args, work, options)
         marker = work / "frames.txt"
         if not marker.exists():
             raise SystemExit("Recording stopped before the driver finished")
@@ -66,19 +84,24 @@ def record(args, driver, params):
             raise SystemExit("Incomplete frame sequence")
         movie = work / "video.mp4"
         flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+        progress("encoding", count)
         subprocess.run([
             "ffmpeg", "-v", "error", "-xerror", "-n", "-framerate", fps,
             "-i", str(work / "%06d.jpg"), "-an", "-c:v", "libx264",
             "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(movie),
-        ], check=True, creationflags=flags)
+        ], check=True, creationflags=flags, timeout=300 if args.progress else None)
+        progress("verifying", count)
         result = subprocess.run([
             "ffmpeg", "-v", "error", "-xerror", "-progress", "pipe:1",
             "-i", str(movie), "-map", "0:v:0", "-f", "null", "-",
-        ], check=True, stdout=subprocess.PIPE, text=True, creationflags=flags)
+        ], check=True, stdout=subprocess.PIPE, text=True, creationflags=flags, timeout=120 if args.progress else None)
         if f"frame={count}" not in result.stdout.splitlines():
             raise SystemExit("Decoded frame count mismatch")
         movie.rename(output)
-    print(f"{output} ({count} frames, {count / args.fps:.2f}s, {fps} fps)")
+    if args.progress:
+        progress("done", count)
+    else:
+        print(f"{output} ({count} frames, {count / args.fps:.2f}s, {fps} fps)")
 
 
 def main():

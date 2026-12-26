@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { once } from "node:events"
 import { randomUUID } from "node:crypto"
+import { writeFileSync } from "node:fs"
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
@@ -48,6 +49,13 @@ test("调试总台按组展示 18 项操作，空目标不可执行，搜索可�
   assert.doesNotMatch(filtered, /战场试玩|disabled=""/)
   assert.match(render({ targets, query: "火焰", running: "effect:fire" }), /启动中/)
   assert.match(render({ targets, query: "无此目标" }), /没有匹配/)
+  const story = ["cutscene", "flow", "scene", "video", "replay", "branches"].map(kind =>
+    ({ kind, key: kind, label: "开场", lineCount: 2 }))
+  const movies = render({ targets: story, query: "mp4" })
+  assert.equal((movies.match(/aria-label="导出 MP4 /g) ?? []).length, 5)
+  assert.match(movies, /导出 MP4 定点回放 · 开场 · 第 1 句/)
+  assert.doesNotMatch(movies, /分支遍历|战场试玩/)
+  assert.match(movies, /静音/)
 })
 
 async function save(path, content) {
@@ -102,9 +110,16 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
   const readCapture = t.mock.method(debugCaptures, "read")
   const middleware = t.mock.method(debugCaptures, "middleware")
   const savedWindow = globalThis.window
+  const movieFiles = []
+  const render = t.mock.fn(async ({ directory, onProgress }) => {
+    movieFiles.push(directory)
+    onProgress({ phase: "encoding", frames: 45 })
+    writeFileSync(join(directory, "output.mp4"), "movie")
+    return { frames: 45, fps: 30 }
+  })
   const server = createApp({
     database: join(dir, "projects.json"), access: "accounts", checkGodotLive: check,
-    runDebugBattle: ai, debugCaptures, launchMapPreview: maps, launchStoryPreview: stories,
+    runDebugBattle: ai, debugCaptures, renderDebugMovie: render, launchMapPreview: maps, launchStoryPreview: stories,
     launchWorldMapPreview: (doc, id) => calls.push([id, doc.points[0].text, doc.startKey]),
     launchStagePreview: stage,
     launchEffectPreview: effects,
@@ -113,6 +128,7 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     if (savedWindow === undefined) delete globalThis.window
     else globalThis.window = savedWindow
     await new Promise(resolve => server.close(resolve))
+    for (const directory of movieFiles) await rm(directory, { recursive: true, force: true })
     await rm(dir, { recursive: true, force: true })
   })
   await once(server, "listening")
@@ -213,6 +229,67 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     assert.match(result.captureError, /格式无效/)
     await assert.rejects(sdk.capture(randomUUID()), /过期/)
   })
+  await t.test("导出使用当前存档，保留指定台词、镜头与单节点，下载按项目隔离", async () => {
+    assert.equal(await sdk.movieStatus(), null)
+    const movieTargets = targets.filter(item => ["cutscene", "flow", "scene", "video", "replay"].includes(item.kind))
+    assert.equal(movieTargets.length, 6)
+    const ids = []
+    for (const target of movieTargets) {
+      const task = await sdk.exportMovie(target, { start: 1 })
+      ids.push(task.id)
+      const [{ mode, payload, projectId }] = render.mock.calls.at(-1).arguments
+      assert.equal(projectId, id)
+      assert.equal(mode, target.mapId ? "cutscene" : "story")
+      if (target.mapId) {
+        assert.equal(payload.cutscene, "gate")
+        assert.equal(payload.document.previewStartStep, target.kind === "replay" ? 1 : undefined)
+      } else {
+        assert.equal(payload.flow.id, "first")
+        assert.equal(payload.nodeId, target.nodeId)
+        assert.equal(payload.startLine, target.kind === "replay" ? 1 : undefined)
+      }
+      const latest = await sdk.movieStatus()
+      assert.equal(latest.id, task.id)
+      assert.equal((await sdk.movieStatus(task.id)).phase, "done")
+      assert.equal((await sdk.movieStatus(task.id)).frames, 45)
+      assert.equal(await (await sdk.downloadMovie(task.id)).text(), "movie")
+      await assert.rejects(createGodotDebugSdk(other).downloadMovie(task.id), /不存在/)
+      await assert.rejects(createGodotDebugSdk(other).movieStatus(task.id), /不存在/)
+    }
+    await assert.rejects(sdk.movieStatus(ids[0]), /过期/)
+    await assert.rejects(sdk.downloadMovie(ids[0]), /过期/)
+    const last = ids.at(-1)
+    assert.ok((await sdk.movieStatus(last)).expiresAt > Date.now())
+    assert.equal(await (await sdk.downloadMovie(last)).text(), "movie")
+    await writeFile(join(movieFiles.at(-1), "output.mp4"), "changed")
+    await assert.rejects(sdk.downloadMovie(last), /已失效/)
+    await assert.rejects(sdk.exportMovie(targets.find(item => item.kind === "branches")), /可播放/)
+    for (const body of [{ mapId: map.id, flowId: "first" }, { flowId: "first", revision: 1, directory: dir }, { document: {} }]) {
+      const result = await studioFetch(`/api/v1/projects/${id}/debug/movies`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      })
+      assert.equal(result.status, 400)
+    }
+    assert.equal(render.mock.callCount(), 6)
+  })
+  await t.test("录制期间拒绝重复请求和提前下载，录制失败不交付残片", async () => {
+    const gate = Promise.withResolvers()
+    render.mock.mockImplementationOnce(async ({ onProgress }) => {
+      onProgress({ phase: "recording", frames: 12 })
+      await gate.promise
+      throw new Error("无法加载剧情舞台。")
+    })
+    const flow = targets.find(t => t.kind === "flow")
+    const task = await sdk.exportMovie(flow)
+    assert.equal((await sdk.movieStatus(task.id)).frames, 12)
+    await assert.rejects(sdk.exportMovie(flow), /正在导出/)
+    await assert.rejects(sdk.downloadMovie(task.id), /尚未/)
+    gate.resolve()
+    const failed = await sdk.movieStatus(task.id)
+    assert.equal(failed.phase, "failed")
+    assert.match(failed.error, /舞台/)
+    await assert.rejects(sdk.downloadMovie(task.id), /尚未/)
+  })
   await t.test("校验返回当前项目的关卡数，引擎失败向上传递", async () => {
     assert.deepEqual(await run("live"), { version: "live", levelCount: 2 })
     assert.deepEqual(check.mock.calls[0].arguments, [id])
@@ -238,6 +315,7 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     await request(`projects/${id}/story`, { revision: story.revision, document: story.document }, "PUT")
     await assert.rejects(run("battle"), /更新|刷新/)
     await assert.rejects(run("flow"), /更新|刷新/)
+    for (const kind of ["cutscene", "flow"]) await assert.rejects(sdk.exportMovie(targets.find(t => t.kind === kind)), /更新|刷新/)
     assert.equal(calls.length, count)
   })
   await t.test("非协作者不能读取目录或执行已有校验目标", async () => {
@@ -248,6 +326,9 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     await assert.rejects(run("autoBattle"), /作者或协作者/)
     await assert.rejects(run("media"), /作者或协作者/)
     await assert.rejects(sdk.capture(randomUUID()), /作者或协作者/)
+    await assert.rejects(sdk.exportMovie(targets.find(t => t.kind === "flow")), /作者或协作者/)
+    await assert.rejects(sdk.movieStatus(), /作者或协作者/)
+    await assert.rejects(sdk.downloadMovie(randomUUID()), /作者或协作者/)
     assert.equal(check.mock.callCount(), count)
   })
 })

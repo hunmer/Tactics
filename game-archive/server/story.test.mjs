@@ -7,7 +7,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test } from "node:test"
 import { convertSupports } from "../scripts/import-supports.mjs"
-import { campaignOpening } from "./story.mjs"
+import { campaignOpening, prepareStoryRecording } from "./story.mjs"
 import { createApp } from "./app.mjs"
 
 // story.test.mjs — 故事分支工作区 API 契约：虚拟信封（revision 0）首读、
@@ -170,6 +170,8 @@ test("故事试玩保存视频引用，按修订启动整组或单个节点", as
   assert.equal(launches.length, 0)
 
   assert.equal((await play(1)).status, 204)
+  const recording = { mapsRoot, resourcesRoot, projectId, revision: 1, flowId: flow.id }
+  assert.deepEqual(prepareStoryRecording(recording), launches[0])
   assert.deepEqual({ ...launches[0], videos: { [refId]: await realpath(launches[0].videos[refId]) } }, {
     flow,
     chapters: [{ ...chaptersFixture[1], scenes: [chaptersFixture[1].scenes[0]] }],
@@ -185,7 +187,9 @@ test("故事试玩保存视频引用，按修订启动整组或单个节点", as
   assert.notEqual(campaignOpening(mapsRoot, resourcesRoot, projectId).fingerprint, packaged.fingerprint)
   await rm(videoFile)
   assert.equal((await play(1)).status, 400)
+  assert.throws(() => prepareStoryRecording(recording), { status: 400 })
   assert.equal((await play(1, "talk")).status, 204)
+  assert.deepEqual(prepareStoryRecording({ ...recording, nodeId: "talk" }), launches[1])
   assert.equal(launches[1].nodeId, "talk")
   assert.deepEqual(launches[1].videos, {})
 })

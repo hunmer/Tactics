@@ -935,7 +935,7 @@
     "known_status": "pass",
     "parallel_safe": true,
     "fast_flag_safe": false,
-    "evidence": "章回流程独立预览。真实 Theora 自然结束触发 SRPG 对话、连线分支、无连线顺序、单步骤隔离、文件缺失报错。Studio 失败截图覆盖临时目录隔离、无窗口预览错误报告、首个脚本错误、PNG 等比编码和报告原子落盘。STORY_FLOW_PREVIEW_CONTRACT_OK"
+    "evidence": "章回流程独立预览。真实 Theora 自然结束触发 SRPG 对话、连线分支、无连线顺序、单步骤隔离、文件缺失报错。Studio 失败截图覆盖临时目录隔离、无窗口预览错误报告、首个脚本错误、PNG 等比编码和报告原子落盘。无窗口录制驱动覆盖视频、首条分支、舞台、指定起点、剧场台词与异常退出。STORY_FLOW_PREVIEW_CONTRACT_OK"
    },
   {
    "name": "encounter_transition",

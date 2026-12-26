@@ -125,6 +125,7 @@ func _run() -> void:
 		await process_frame
 		_check(player.state == "finished", "terminal node ends preview")
 	player.free()
+	_check_recording(payload)
 	DirAccess.remove_absolute(temp_path)
 
 	var isolated := payload.duplicate(true)
@@ -165,6 +166,67 @@ func _run() -> void:
 	if _fails == 0:
 		print("STORY_FLOW_PREVIEW_CONTRACT_OK")
 	quit(0 if _fails == 0 else 1)
+
+
+func _check_recording(payload: Dictionary) -> void:
+	var trace := _record_snapshot("story", payload)
+	_check(trace.get("video", 0) > 2 and trace.steps == ["video", "dialogue", "left"]
+		and trace.lines == ["1st line", "2nd line", "Left"], "录制完整视频、逐句对白和首条分支")
+	# 短夹具不含音轨。内置 cv02 同时含 Theora 和 Vorbis，视频轨时长 46.083 秒。
+	var paths := preload("res://scripts/studio/archive_paths.gd")
+	var video := paths.source_path("game_data/resources/%s/videos/cv02_ch01_silver_tear_fire_hw_3danime_480p.ogv" % paths.BUILTIN_PROJECT_ID)
+	trace = _record_snapshot("story", {"flow": payload.flow, "nodeId": "video", "videos": {"clip": video}})
+	_check(absf(trace.get("video", 0) - 46.083 * 30) < 5, "带音轨的视频以原速导出，时长不受音频时钟影响")
+	var clip := payload.duplicate(true)
+	clip.nodeId = "dialogue"
+	clip.startLine = 1
+	var script := {"id": "talk", "trigger": "story", "captions": {"chapter": "chapter", "scene": "dialogue"},
+		"cast": {"hero": "@leader"}, "steps": [{"op": "say", "line": 0}, {"op": "camera", "focus": "hero", "seconds": 0.2},
+		{"op": "say", "line": 1}, {"op": "move", "actor": "hero", "to": [3, 1]},
+		{"op": "cinematic", "on": true}, {"op": "wait", "seconds": 0.5},
+		{"op": "say", "style": "bubble", "actor": "hero", "text": "到达"}]}
+	var document := {"id": "set", "mapType": "scene", "rows": [".....", ".....", "....."],
+		"playerUnits": [{"class": "swordsman", "x": 0, "y": 1}], "cutscenes": [script]}
+	clip.stages = {"dialogue": {"document": document, "cutscene": "talk", "startStep": 1}}
+	trace = _record_snapshot("story", clip)
+	_check(trace.get("lines") == ["2nd line"] and trace.steps == ["dialogue"] and trace.staged > 170 and trace.bubble > 60,
+		"录制单幕从指定台词起播，保留走位、等待与闭幕渐变")
+	for scene: Dictionary in clip.chapters[0].scenes:
+		scene.trigger = "pre_battle"
+	document.cutscene_captions = {"chapter": clip.chapters[0]}
+	document.previewStartStep = 1
+	trace = _record_snapshot("cutscene", {"document": document, "cutscene": "talk"})
+	_check(trace.get("lines") == ["2nd line"] and trace.staged > 150 and trace.bubble > 60,
+		"地图剧场按指定镜头起播，读取内嵌字幕并播完气泡")
+	_record_snapshot("story", {"flow": {"nodes": [{"kind": "scene", "id": "a", "refId": "left"}],
+		"edges": [{"from": "a", "to": "a"}]}}, "循环")
+	_record_snapshot("story", {"flow": payload.flow}, "视频")
+	_record_snapshot("story", payload, "超过 10 分钟", "near-limit.json")
+	_record_snapshot("cutscene", {"document": document, "cutscene": "absent"}, "起始步骤")
+
+
+func _record_snapshot(kind: String, payload: Dictionary, failure := "", filename := "input.json") -> Dictionary:
+	var folder := DirAccess.create_temp("studio-godot-preview-")
+	var path := folder.get_current_dir()
+	var snapshot := path.path_join(filename)
+	var file := FileAccess.open(snapshot, FileAccess.WRITE)
+	file.store_string(JSON.stringify(payload))
+	file.close()
+	var output := []
+	var log_path := path.path_join("record.log")
+	var status := OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"),
+		"--log-file", log_path, "--fixed-fps", "30", "--quit-after", "1600", "--script", "res://tests/fixtures/record_studio_frames.gd",
+		"--", path, "30", kind, snapshot, "--studio-assets-root=" + path], output, true)
+	var logs := FileAccess.get_file_as_string(log_path) if folder.file_exists("record.log") else "\n".join(output)
+	var ok := status == 0 and folder.file_exists("frames.txt") and folder.file_exists("trace.json")
+	if not failure.is_empty():
+		ok = status == 1 and not folder.file_exists("frames.txt") and logs.contains("[studio-record]") and logs.contains(failure)
+	_check(ok and not logs.contains("SCRIPT ERROR:"), "录制 " + kind + failure + (" 完成" if ok else logs.right(1000)))
+	if ok and failure.is_empty():
+		var trace: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path.path_join("trace.json")))
+		_check(not trace.controls, "录制时姓名与字幕保留，操作按钮隐藏")
+		return trace
+	return {}
 
 
 func _check_failure_capture() -> void:

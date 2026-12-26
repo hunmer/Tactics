@@ -15,7 +15,7 @@ import {
   storySourceFingerprint,
   validateStoryDocument,
 } from "../shared/storyGraph.mjs"
-import { prepareMapPreview } from "./maps.mjs"
+import { prepareMapPreview, recordingSnapshot } from "./maps.mjs"
 import { listLevelEnvelopes } from "./levels.mjs"
 import { mapPath, readMapEnvelope } from "./map-storage.mjs"
 import { resolveProjectVideo } from "./resource-tree.mjs"
@@ -222,6 +222,73 @@ export function packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flow
   return { opening, files, blobs, fingerprint }
 }
 
+function prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, revision, flowId, nodeId, startLine }) {
+  if (!Number.isSafeInteger(revision) || revision < 0) {
+    return { status: 400, error: "revision 必须是不小于 0 的整数。", path: "revision" }
+  }
+  if (typeof flowId !== "string" || !flowId || flowId.length > 64) {
+    return { status: 400, error: "需要提供有效的流程 ID。", path: "flowId" }
+  }
+  if (nodeId !== undefined && (typeof nodeId !== "string" || !nodeId || nodeId.length > 64)) {
+    return { status: 400, error: "需要提供有效的节点 ID。", path: "nodeId" }
+  }
+
+  const envelope = readStoryEnvelope(storyPath(mapsRoot, projectId))
+  const savedRevision = envelope?.revision ?? 0
+  if (revision !== savedRevision) {
+    return { status: 409, error: "故事流程已更新，请刷新后重试。", revision: savedRevision }
+  }
+  const flow = envelope?.document?.flows?.find((entry) => entry.id === flowId)
+  if (!flow) return { status: 404, error: "找不到已保存的流程。", path: "flowId" }
+  const steps = flow.nodes.filter((node) => (node.kind === "video" || node.kind === "scene") && (nodeId === undefined || node.id === nodeId))
+  if (steps.length === 0) {
+    return { status: 400, error: "没有可试玩的视频或对话节点。", path: nodeId === undefined ? "flowId" : "nodeId" }
+  }
+
+  if (startLine !== undefined && (!nodeId || steps[0].kind !== "scene" || !Number.isSafeInteger(startLine) || startLine < 0)) {
+    return { status: 400, error: "请指定单个对话节点和非负整数行号。", path: "startLine" }
+  }
+  const result = resolveStorySteps(mapsRoot, resourcesRoot, projectId, steps, assetsRoot)
+  if (result.error) return { status: result.status, error: result.error }
+  const { chapters, videos } = result
+  const payload = { flow, chapters, videos: Object.fromEntries(videos) }
+  if (result.backgrounds.size) payload.backgrounds = Object.fromEntries(result.backgrounds)
+  if (nodeId !== undefined) payload.nodeId = nodeId
+  if (startLine !== undefined) {
+    const lines = chapters[0]?.scenes[0]?.lines
+    if (!Array.isArray(lines) || startLine >= lines.length) {
+      return { status: 400, error: "所选台词不存在，请刷新目标。", path: "startLine" }
+    }
+    payload.startLine = startLine
+  }
+  const stages = {}
+  const documents = new Map()
+  for (const [scene, { mapId, cutscene, envelope }] of findStoryStages(mapsRoot, projectId, chapters)) {
+    if (!documents.has(mapId)) documents.set(mapId, prepareMapPreview(envelope.document, null, "scene", assetsRoot, projectId))
+    const prepared = documents.get(mapId)
+    if (prepared.error) return { status: 400, error: `剧情舞台《${envelope.name}》无法试玩：${prepared.error}` }
+    const stage = { cutscene, document: prepared.document }
+    if (startLine !== undefined) {
+      // 保留前面的走位和布景供播放器快进。舞台未编排此句时单独播放全屏对白。
+      const script = prepared.document.cutscenes.find(item => item.id === cutscene)
+      stage.startStep = script.steps.findIndex(step => step.op === "say" && step.line === startLine)
+      if (stage.startStep < 0) continue
+    }
+    stages[scene] = stage
+  }
+  if (Object.keys(stages).length) payload.stages = stages
+  return payload
+}
+
+export function prepareStoryRecording(options) {
+  const { flowId, nodeId } = options ?? {}
+  const validId = id => typeof id === "string" && id.trim() && id.length <= 64 && !/[\\/\0]/.test(id) && id !== "." && id !== ".."
+  if (!validId(flowId) || (nodeId !== undefined && !validId(nodeId))) {
+    throw Object.assign(new Error("请选择有效的流程或节点。"), { status: 400 })
+  }
+  return recordingSnapshot(options, () => prepareStoryPreview(options))
+}
+
 export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, live, launchStoryPreview, launchWorldMapPreview, projectExists, authorize = PERMIT_ALL }) {
   const parseStoryBody = express.json({ limit: STORY_BODY_LIMIT })
 
@@ -386,60 +453,11 @@ export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, 
     const { projectId } = request.params
     if (!requireProject(request, response) || !authorize.preview(request, response, projectId)) return
     const { revision, flowId, nodeId, startLine } = request.body ?? {}
-    if (!Number.isSafeInteger(revision) || revision < 0) {
-      return response.status(400).json({ error: "revision 必须是不小于 0 的整数。", path: "revision" })
+    const payload = prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, revision, flowId, nodeId, startLine })
+    if (payload.error) {
+      const { status, ...body } = payload
+      return response.status(status).json(body)
     }
-    if (typeof flowId !== "string" || !flowId || flowId.length > 64) {
-      return response.status(400).json({ error: "需要提供有效的流程 ID。", path: "flowId" })
-    }
-    if (nodeId !== undefined && (typeof nodeId !== "string" || !nodeId || nodeId.length > 64)) {
-      return response.status(400).json({ error: "需要提供有效的节点 ID。", path: "nodeId" })
-    }
-
-    const envelope = readStoryEnvelope(storyPath(mapsRoot, projectId))
-    const savedRevision = envelope?.revision ?? 0
-    if (revision !== savedRevision) {
-      return response.status(409).json({ error: "故事流程已更新，请刷新后重试。", revision: savedRevision })
-    }
-    const flow = envelope?.document?.flows?.find((entry) => entry.id === flowId)
-    if (!flow) return response.status(404).json({ error: "找不到已保存的流程。", path: "flowId" })
-    const steps = flow.nodes.filter((node) => (node.kind === "video" || node.kind === "scene") && (nodeId === undefined || node.id === nodeId))
-    if (steps.length === 0) {
-      return response.status(400).json({ error: "没有可试玩的视频或对话节点。", path: nodeId === undefined ? "flowId" : "nodeId" })
-    }
-
-    if (startLine !== undefined && (!nodeId || steps[0].kind !== "scene" || !Number.isSafeInteger(startLine) || startLine < 0)) {
-      return response.status(400).json({ error: "请指定单个对话节点和非负整数行号。", path: "startLine" })
-    }
-    const result = resolveStorySteps(mapsRoot, resourcesRoot, projectId, steps, assetsRoot)
-    if (result.error) return response.status(result.status).json({ error: result.error })
-    const { chapters, videos } = result
-    const payload = { flow, chapters, videos: Object.fromEntries(videos) }
-    if (result.backgrounds.size) payload.backgrounds = Object.fromEntries(result.backgrounds)
-    if (nodeId !== undefined) payload.nodeId = nodeId
-    if (startLine !== undefined) {
-      const lines = chapters[0]?.scenes[0]?.lines
-      if (!Array.isArray(lines) || startLine >= lines.length) {
-        return response.status(400).json({ error: "所选台词不存在，请刷新目标。", path: "startLine" })
-      }
-      payload.startLine = startLine
-    }
-    const stages = {}
-    const documents = new Map()
-    for (const [scene, { mapId, cutscene, envelope }] of findStoryStages(mapsRoot, projectId, chapters)) {
-      if (!documents.has(mapId)) documents.set(mapId, prepareMapPreview(envelope.document, null, "scene", assetsRoot, projectId))
-      const prepared = documents.get(mapId)
-      if (prepared.error) return response.status(400).json({ error: `剧情舞台《${envelope.name}》无法试玩：${prepared.error}` })
-      const stage = { cutscene, document: prepared.document }
-      if (startLine !== undefined) {
-        // 保留前面的走位和布景供播放器快进。舞台未编排此句时单独播放全屏对白。
-        const script = prepared.document.cutscenes.find(item => item.id === cutscene)
-        stage.startStep = script.steps.findIndex(step => step.op === "say" && step.line === startLine)
-        if (stage.startStep < 0) continue
-      }
-      stages[scene] = stage
-    }
-    if (Object.keys(stages).length) payload.stages = stages
     try {
       await launchStoryPreview(payload, projectId)
       response.status(204).end()

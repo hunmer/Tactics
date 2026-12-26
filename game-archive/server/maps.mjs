@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto"
-import { existsSync, readFileSync, readdirSync } from "node:fs"
+import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs"
 import { deleteMapEnvelope, mapPath, readMapEnvelope, saveMapEnvelope } from "./map-storage.mjs"
 import { dirname, join, resolve } from "node:path"
 import express from "express"
@@ -306,38 +306,92 @@ export function registerMapRoutes(app, { mapsRoot, assetsRoot, launchMapPreview,
     if (!isPlainObject(draft)) {
       return response.status(400).json(inspectDocument(draft))
     }
-    // 当前难度阵容已由编辑器展开。未布阵完成时仍可浏览地形。
-    const level = listLevelEnvelopes(mapsRoot, projectId)
-      .find(({ document }) => document?.mapId === request.params.mapId)
-    const result = prepareMapPreview(draft, level, request.body.mapType, assetsRoot, projectId)
+    const { mapType, cutscene, startStep } = request.body
+    const result = preparePreviewSnapshot({ mapsRoot, assetsRoot, projectId, mapId: request.params.mapId, mapType, cutscene, startStep }, draft)
     if (result.error) return response.status(400).json(result)
-    const { document } = result
-    const { cutscene, startStep } = request.body
-    const script = (document.cutscenes ?? []).find(({ id }) => id === cutscene)
-    if (cutscene !== undefined) {
-      if (typeof cutscene !== "string" || !script) {
-        return response.status(400).json({ error: "要测试的剧场不存在，请先保存剧场。", path: "cutscene" })
-      }
-      if (document.mapType !== "scene") {
-        return response.status(400).json({ error: "剧场目前只能在场景地图（自由移动）上测试。", path: "cutscene" })
-      }
-    }
-    delete document.previewStartStep
-    if (startStep !== undefined) {
-      if (!Number.isSafeInteger(startStep) || !["camera", "follow", "say"].includes(script?.steps[startStep]?.op)) {
-        return response.status(400).json({ error: "请选择剧场中的镜头或台词步骤。", path: "startStep" })
-      }
-      document.previewStartStep = startStep
-    }
-    const captions = cutsceneCaptions(document.cutscenes, join(mapsRoot, projectId, "story", "captions"))
-    if (Object.keys(captions).length) document.cutscene_captions = captions
     try {
-      await launchMapPreview(document, projectId, cutscene === undefined ? {} : { cutscene })
+      await launchMapPreview(result.document, projectId, cutscene === undefined ? {} : { cutscene })
       response.status(204).end()
     } catch (error) {
       response.status(503).json({ error: error.message })
     }
   })
+}
+
+function preparePreviewSnapshot({ mapsRoot, assetsRoot, projectId, mapId, mapType, cutscene, startStep }, draft) {
+  // 当前难度阵容已由编辑器展开。未布阵完成时仍可浏览地形。
+  const level = listLevelEnvelopes(mapsRoot, projectId).find(({ document }) => document?.mapId === mapId)
+  const result = prepareMapPreview(draft, level, mapType, assetsRoot, projectId)
+  if (result.error) return result
+  const { document } = result
+  const script = (document.cutscenes ?? []).find(({ id }) => id === cutscene)
+  if (cutscene !== undefined) {
+    if (typeof cutscene !== "string" || !script) return { error: "要测试的剧场不存在，请先保存剧场。", path: "cutscene" }
+    if (document.mapType !== "scene") return { error: "剧场目前只能在场景地图（自由移动）上测试。", path: "cutscene" }
+  }
+  delete document.previewStartStep
+  if (startStep !== undefined) {
+    if (!Number.isSafeInteger(startStep) || !["camera", "follow", "say"].includes(script?.steps[startStep]?.op)) {
+      return { error: "请选择剧场中的镜头或台词步骤。", path: "startStep" }
+    }
+    document.previewStartStep = startStep
+  }
+  const captions = cutsceneCaptions(document.cutscenes, join(mapsRoot, projectId, "story", "captions"))
+  if (Object.keys(captions).length) document.cutscene_captions = captions
+  return { document, cutscene }
+}
+
+// 录制入口只从本档案读取已保存的素材。拒绝链接跳转，不将本机路径或解析异常返回给客户端。
+export function recordingSnapshot({ mapsRoot, assetsRoot, projectId }, load, mapId) {
+  if (!isUUID(projectId)) throw Object.assign(new Error("档案 ID 无效。"), { status: 400 })
+  function check(path) {
+    if (lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error("录制来源不可为符号链接。")
+    return path
+  }
+  function names(path) {
+    return existsSync(check(path)) ? readdirSync(path) : []
+  }
+  try {
+    const base = check(join(mapsRoot, projectId))
+    if (assetsRoot) check(join(check(join(assetsRoot, projectId)), "library.json"))
+    const captions = join(check(join(base, "story")), "captions")
+    for (const name of names(captions)) if (name.endsWith(".json")) check(join(captions, name))
+    const maps = check(join(base, "maps"))
+    if (mapId) {
+      const levels = join(base, "levels")
+      for (const name of names(levels)) if (name.endsWith(".json")) check(join(levels, name))
+    } else check(join(base, "story.json"))
+    const ids = mapId ? [mapId] : names(maps).map(name => name.replace(/\.json$/, "")).filter(id => id && !id.includes("."))
+    for (const id of ids) {
+      const dir = check(join(maps, id))
+      check(dir + ".json")
+      for (const file of ["info.json", "blocks.json", "thumbnail.svg"]) check(join(dir, file))
+      // findStoryStages 使用的 mapPath 会在缺目录时恢复备份，录制不触发该写操作。
+      if (!mapId && !existsSync(dir) && existsSync(dir + ".bak")) throw new Error("地图待恢复。")
+    }
+    const result = load()
+    if (result.error) throw Object.assign(new Error(result.error), { status: result.status ?? 400, path: result.path })
+    return result
+  } catch (error) {
+    if (error.status) throw error
+    throw Object.assign(new Error("无法读取本档案的录制素材，请检查源文件。", { cause: error }), { status: 400 })
+  }
+}
+
+export function prepareCutsceneRecording(options) {
+  const { mapsRoot, projectId, mapId, revision, cutscene } = options ?? {}
+  if (!isUUID(mapId) || !Number.isSafeInteger(revision) || revision < 1 || typeof cutscene !== "string"
+    || !cutscene.trim() || cutscene.length > 128 || /[\\/\0]/.test(cutscene) || [".", ".."].includes(cutscene)) {
+    throw Object.assign(new Error("请选择有效的地图、修订和剧场。"), { status: 400 })
+  }
+  return recordingSnapshot(options, () => {
+    const directory = join(mapDirectory(mapsRoot, projectId), mapId)
+    const info = join(directory, "info.json")
+    const saved = readMapEnvelope(existsSync(info) ? info : directory + ".json")
+    if (saved?.id !== mapId) return { status: 404, error: MAP_NOT_FOUND }
+    if (saved.revision !== revision) return { status: 409, error: "地图已更新，请刷新后重试。" }
+    return preparePreviewSnapshot({ ...options, mapType: "scene" }, saved.document)
+  }, mapId)
 }
 
 
@@ -370,8 +424,10 @@ export function prepareMapPreview(draft, level, mapType, assetsRoot, projectId) 
   const { difficultyUnits, ...document } = compileLevel(draft,
     mapType === "scene" ? { ...previewLevel, mapType: "scene" } : previewLevel,
   )
-  if (document.mapType === "scene" && !document.playerUnits?.length) {
-    return { error: "场景测试需要在地图上放置一个我方角色作为出生点。", path: "playerUnits" }
+  if (document.mapType === "scene") {
+    if (!document.playerUnits?.length) return { error: "场景测试需要在地图上放置一个我方角色作为出生点。", path: "playerUnits" }
+    // 场景模式已移除 initialRoster，不能再套用战役的入队条件。
+    delete document.recruits
   }
   if (!hasBattleSides(document)) {
     for (const key of ["victory", "defeat", "reinforcements", "dialogues"]) delete document[key]
