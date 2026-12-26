@@ -6783,13 +6783,13 @@
     },
     {
       "path": "audio/voice/story_ja/ch05_pre_battle_02_pegasus.ogg",
-      "sha256": "90da37b341cd3c8d5d16dcc3ade2c7302722989deb73385b7932a376c4800d46",
-      "bytes": 64837
+      "sha256": "9f99c26f136201fe081f27e856bb903a3a5fa1223b40afcb4940661143f07d70",
+      "bytes": 70388
     },
     {
       "path": "audio/voice/story_ja/ch05_pre_battle_03_pegasus.ogg",
-      "sha256": "915a7ff9c2783515235e99b5a56508a567169d02f0a334e98ecc6bd78fee378e",
-      "bytes": 99084
+      "sha256": "542a9e280efb408f682fa7ff5c721ff799a789002455c86c18af7a90694831fa",
+      "bytes": 66418
     },
     {
       "path": "audio/voice/story_ja/ch05_pre_battle_04_mercenary.ogg",
@@ -6798,8 +6798,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch05_pre_battle_05_adjutant.ogg",
-      "sha256": "19f84466ec65bbf710a666d99bb3a3bd41a0f2d5e8516f3cd7fd99885f82a242",
-      "bytes": 83913
+      "sha256": "3459938aeb98c657f0c8f8ba02d72e0ebd48f2fec9ba809e71519b39f7bde2de",
+      "bytes": 86203
     },
     {
       "path": "audio/voice/story_ja/ch05_pre_battle_06_veteran_shield.ogg",
@@ -7083,8 +7083,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch07_pre_battle_05_adjutant.ogg",
-      "sha256": "cd3502ba2840d2665416fcd0c6a378182fb3d34d325478af94fe400672dcdd11",
-      "bytes": 78578
+      "sha256": "a71bb6ae090b65c323fcb869753ad3089bb1fc9f96e457074f557432deb01fab",
+      "bytes": 71859
     },
     {
       "path": "audio/voice/story_ja/ch07_pre_battle_06_hero.ogg",
@@ -7288,8 +7288,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch08_moonlight_talk_06_elf.ogg",
-      "sha256": "12946fe5a36c986342c54e3ff521f16964a9e64702cb54cf2517399f960d4c63",
-      "bytes": 77799
+      "sha256": "92dabf59810684f15aa8e7c5c56fe045477788ea23f79038f9f507bb2405837c",
+      "bytes": 78097
     },
     {
       "path": "audio/voice/story_ja/ch08_moonlight_talk_07_hero.ogg",
@@ -7403,8 +7403,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch09_pre_battle_09_hero.ogg",
-      "sha256": "2556737f8b2db8bd86e271163d47136d743d59a534dc73efd733c7e652a60949",
-      "bytes": 52122
+      "sha256": "f4d6537c0cdac4faa0743d851dbbd840e95ad66625da86118c55ff20a213ca52",
+      "bytes": 46745
     },
     {
       "path": "audio/voice/story_ja/ch09_mid_truth_02_young_inquisitor.ogg",
@@ -7668,8 +7668,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch12a_pre_battle_02_adjutant.ogg",
-      "sha256": "58f8b9dda413b0825a5eec53201bd754ee29e5236b98cab382d4186e43c8e73d",
-      "bytes": 86961
+      "sha256": "3be136a2182b9acc6091bedfbc4c27a3ba3b057c3ebe941c9aa19f162d5baba8",
+      "bytes": 95188
     },
     {
       "path": "audio/voice/story_ja/ch12a_pre_battle_03_merc.ogg",
@@ -7818,8 +7818,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch12b_pre_battle_04_adjutant.ogg",
-      "sha256": "d295319f861e89d9356602141fe332d447d894f12f7d264a270c338588567d6d",
-      "bytes": 76448
+      "sha256": "72d4c4eb7e416480d619cb745c43d700f3b5d02a68c0b89bfa383d7a3f950cb4",
+      "bytes": 93095
     },
     {
       "path": "audio/voice/story_ja/ch12b_pre_battle_05_imperial_envoy.ogg",
@@ -7898,8 +7898,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch12b_post_battle_02_brother.ogg",
-      "sha256": "7edc755430c7120cb9671c55afecc3e5f5fc29e8a0f41f6dc1f4a95617ad09a7",
-      "bytes": 84853
+      "sha256": "a6edace2425bb6a983a7f50fc47a3daac272429323acb859921fe505b6e6822a",
+      "bytes": 90912
     },
     {
       "path": "audio/voice/story_ja/ch12b_post_battle_03_priest.ogg",
@@ -7918,8 +7918,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch12b_post_battle_06_hero.ogg",
-      "sha256": "4ee0cf0777a84ecb4ae5e92dbbd3bb078e1d0f65b9386d59a298c2806cb42c5b",
-      "bytes": 26899
+      "sha256": "8f4d6d641e01e68d4cede5d9aa5560e40e7003dac496ed568c6035d99780b11c",
+      "bytes": 26299
     },
     {
       "path": "audio/voice/story_ja/ch12b_farewell_night_02_hero.ogg",
@@ -7973,8 +7973,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch12b_farewell_night_12_elf.ogg",
-      "sha256": "31818ddcc0feb1eb54fa91e962e71e249313a11bf307b2aaaece7ed6ba357cff",
-      "bytes": 93562
+      "sha256": "c35074b19fcd8dac33031adb0386669f8a19dd1ffc7abac36663d5bfae36c72f",
+      "bytes": 80451
     },
     {
       "path": "audio/voice/story_ja/ch12b_farewell_night_13_hero.ogg",
@@ -8138,13 +8138,13 @@
     },
     {
       "path": "audio/voice/story_ja/ch13b_pre_battle_08_adjutant.ogg",
-      "sha256": "105a9ec83fbb75c7442be4d6b02ab26c819d87e6c8eaa9d51e36e8e76c1cb2c1",
-      "bytes": 57127
+      "sha256": "cc6b73d17133e01f94ecdcfc87ea6c91b20531463ad5685add6dc47f327a9e01",
+      "bytes": 45584
     },
     {
       "path": "audio/voice/story_ja/ch13b_mid_propaganda_02_imperial_officer.ogg",
-      "sha256": "b7309e36dfa369ae6dfc554f862702ed01ed4a49fa076be54c5bbf961d64b606",
-      "bytes": 125861
+      "sha256": "4dabeec1a6624cfb152d1c7946293bed593889a973781b2725c98641936ab2a3",
+      "bytes": 110039
     },
     {
       "path": "audio/voice/story_ja/ch13b_mid_propaganda_03_imperial_officer.ogg",
@@ -8208,8 +8208,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch13b_post_battle_03_pegasus.ogg",
-      "sha256": "4ac541c72be4678ff676e9c916213b01d3e3bf6076fa4680baac67989d1ff00d",
-      "bytes": 86487
+      "sha256": "dc4fe138d815ea2d50ae6b3970a9d8cb852f174116265350fbe34a33312ff47e",
+      "bytes": 75358
     },
     {
       "path": "audio/voice/story_ja/ch13b_post_battle_04_adjutant.ogg",
@@ -8418,8 +8418,8 @@
     },
     {
       "path": "audio/voice/story_ja/ch14b_post_battle_03_elf.ogg",
-      "sha256": "d5a72b5fb756be959c0631576130f93ac5e0950773a0c6ee87de1aa1ee70b504",
-      "bytes": 72411
+      "sha256": "e2f72348426c06e11bb9309c1d98b7465d86c1f3a166ca916fcedd3e4b34c8ce",
+      "bytes": 71470
     },
     {
       "path": "audio/voice/story_ja/ch14b_post_battle_04_hero.ogg",
