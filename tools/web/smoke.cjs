@@ -168,8 +168,15 @@ async function test() {
           packs.length = 0
           cast.length = 0
           await page.reload()
+          // A denied fullscreen request must not prevent restoring a saved game.
+          await page.evaluate(() => {
+            document.documentElement.requestFullscreen = () => Promise.reject(new TypeError("Denied"))
+          })
         }
         await page.click("#play")
+        if (marker === "SAVED") {
+          await page.waitForFunction(() => document.fullscreenElement === document.documentElement)
+        }
         await Promise.race([waitFor(marker === 'SAVED' ? firstRun : ['resume', 'RESTORED']), failedLoad])
         checkCast([...(marker === 'SAVED' ? intro : ['cast_ch00_ch01']), ...first])
         if (errors.length) throw Error(errors.join("\n"))
