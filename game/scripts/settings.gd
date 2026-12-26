@@ -11,6 +11,7 @@ signal tile_edge_blend_changed(enabled: bool)
 signal battle_shake_flash_changed(enabled: bool)
 signal controls_changed
 
+const MobileLayout := preload("res://scripts/ui/mobile_layout.gd")
 const Bindings := preload("res://scripts/input_bindings.gd")
 const TEXT_SPEEDS := [20, 40, 80, 0]
 var text_speed := 40
@@ -59,6 +60,7 @@ var tile_edge_blend := true:
 			tile_edge_blend = value
 			tile_edge_blend_changed.emit(value)
 var _volumes := {}
+var _ui_scale := 1.0
 
 
 func _ready() -> void:
@@ -74,6 +76,17 @@ func _ready() -> void:
 			tree_exiting.connect(_save_preview_window.bind(window, PREVIEW_PATH))
 	else:
 		_apply_display()
+	if self == get_tree().root.get_node_or_null("Settings"):
+		get_window().size_changed.connect(_update_ui_scale)
+		_update_ui_scale()
+
+
+func _update_ui_scale() -> void:
+	var window := get_window()
+	var factor := MobileLayout.scale_for(window)
+	if not is_equal_approx(factor, _ui_scale):
+		_ui_scale = factor
+		window.content_scale_factor = factor
 
 
 ## 网页测试独立于正式游戏的全屏偏好，换屏后限制在可用区域内。

@@ -745,19 +745,26 @@ func _assert_scroll_direction(node: Node, id: String) -> void:
 func _assert_phone_actions() -> void:
 	var screen := Screen.new()
 	root.add_child(screen)
+	screen.action_requested.connect(func(action: String, payload: Dictionary) -> void: _actions.append({"action": action, "payload": payload}))
 	screen.transition_enabled = false
-	for pixels: Vector2i in [Vector2i(667, 375), Vector2i(844, 390), Vector2i(1688, 780), Vector2i(390, 844), Vector2i(1024, 640), Vector2i(1920, 1080)]:
+	for pixels: Vector2i in [Vector2i(800, 500), Vector2i(667, 375), Vector2i(844, 390), Vector2i(1688, 780), Vector2i(390, 844), Vector2i(1024, 640), Vector2i(1920, 1080)]:
 		root.size = pixels
 		var phone := pixels.x < 1024
+		var zoom := 1.25 if phone and pixels.x > pixels.y else 1.0
+		_check(is_equal_approx(root.content_scale_factor, zoom), "横屏缩放比例 %s" % pixels)
+		if pixels.x >= pixels.y:
+			_check(is_equal_approx(screen.size.y, 800.0 / zoom), "横屏逻辑高度 %s @ %s" % [screen.size, pixels])
 		for id: String in Screen.SCREEN_IDS:
-			if id == "new_adventure":
-				continue
 			screen.show_screen(id, _model(id))
 			var view := screen.get_view(id)
 			_silence_buttons(view)
 			await process_frame
 			await process_frame
 			await process_frame
+			if id == "new_adventure":
+				if phone and pixels.x > pixels.y:
+					await _assert_regions(view, id, Vector2i(screen.size), screen.get_global_rect())
+				continue
 			var row := view.find_child("BattleTurnButtons", true, false) as BoxContainer
 			for candidate in get_nodes_in_group("action_footer"):
 				if view.is_ancestor_of(candidate):
@@ -767,6 +774,14 @@ func _assert_phone_actions() -> void:
 			if row == null:
 				continue
 			_assert_body_layout(view, id, pixels, row)
+			if phone and pixels.x > pixels.y and id in ["prep", "shop"]:
+				if id == "shop":
+					var shelf := view.find_child("ShopShelfScroll", true, false) as ScrollContainer
+					_check(shelf.size.y >= 176, "货架应容纳两行 %s %s" % [label, shelf.size])
+				await _assert_regions(view, id, Vector2i(screen.size), screen.get_global_rect())
+				# 区域检查滚动到最后一项，恢复起点再测试下一尺寸。
+				var region := "PrepDetail" if id == "prep" else "ShopCatalog"
+				_first_scroll(view.find_child(region, true, false)).scroll_vertical = 0
 			var stack := pixels.y > pixels.x and id not in ["battle", "dialogue"]
 			_check(row.vertical == (stack if phone else id == "battle"), "操作方向 " + label)
 			var previous := Rect2()

@@ -1,4 +1,4 @@
-## 以窗口像素判断小窗，避免 canvas_items 拉伸后逻辑短边始终 >= 800。
+## 手机操作栏与主体使用相同的窗口断点。
 extends BoxContainer
 
 const ThemeTokens := preload("res://ui/theme/component_theme.gd")
@@ -29,13 +29,9 @@ func _ready() -> void:
 	_adapt()
 
 
-static func is_phone(pixels: Vector2i) -> bool:
-	return OS.has_feature("mobile") or mini(pixels.x, pixels.y) <= 540
-
-
 func _adapt() -> void:
 	var pixels := get_window().size
-	var phone := is_phone(pixels)
+	var phone := preload("res://scripts/ui/mobile_layout.gd").is_phone(pixels)
 	var stack := phone and stack_in_portrait and pixels.y > pixels.x
 	var mode := Layout.DESKTOP
 	if phone:

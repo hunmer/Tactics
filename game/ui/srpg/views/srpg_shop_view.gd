@@ -64,8 +64,8 @@ func _init() -> void:
 		tab.pressed.connect(_change_category.bind(category, false))
 		tab.gui_input.connect(_on_navigation.bind(tab, false))
 		_tabs[category] = tab
-		_touch_size(tab, 80, 0, ComponentThemeScript.FONT_DIALOGUE)
-	_touch_size(layout.get_node("%ShopDetails"), 162)
+		_touch_size(tab, 68, 0, ComponentThemeScript.FONT_DIALOGUE)
+	_touch_size(layout.get_node("%ShopDetails"), 144)
 	_touch_size(_bubble, 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 	_touch_labels(_detail)
 
@@ -73,6 +73,9 @@ func _init() -> void:
 func _layout_body() -> void:
 	var bubble := _bubble.get_parent() as PanelContainer
 	var keeper := bubble.get_parent() as VBoxContainer
+	# 手机页签已标明分类，收起重复标题，给货架留下两行空间。
+	_board_title.get_parent().visible = not _phone
+	_scroll.get_node("../Divider02").visible = not _phone
 	bubble.size_flags_horizontal = SIZE_EXPAND_FILL if _phone else SIZE_SHRINK_BEGIN
 	keeper.size_flags_stretch_ratio = 0.36 if _phone else 0.56
 

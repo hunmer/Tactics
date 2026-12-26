@@ -28,7 +28,7 @@ func _ready() -> void:
 
 func _update_layout() -> void:
 	var pixels := get_window().size
-	var phone := pixels.x >= pixels.y and preload("res://ui/srpg/responsive_actions.gd").is_phone(pixels)
+	var phone := pixels.x >= pixels.y and preload("res://scripts/ui/mobile_layout.gd").is_phone(pixels)
 	if _phone == phone:
 		return
 	_phone = phone
