@@ -16,8 +16,7 @@ const Captions := preload("res://scripts/story/story_captions.gd")
 const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 
 const ImageService := preload("res://scripts/assets/user_asset_service.gd")
-const BGM_PATH_FORMAT := "res://assets/audio/bgm/%s.mp3"
-static var _story_tracks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/story_tracks.json"))
+const GameBgm := preload("res://scripts/audio/game_bgm.gd")
 const VOICE_REGISTRY := "res://assets/audio/voice/voice_registry.json"
 
 ## 表情图按 4 列 × 3 行排列，从左上角开始编号。未知情绪取第 0 格。
@@ -53,10 +52,8 @@ var _portrait_cache: Dictionary
 var _expressions: Dictionary
 var _voice_player: AudioStreamPlayer
 var _voices: Dictionary
-var _bgm_player: AudioStreamPlayer
-var _bgm_prev_stream: AudioStream
-var _bgm_prev_playing := false
-var _bgm_prev_paused := false
+var _bgm_player: GameBgm
+var _bgm_previous := {}
 
 
 ## 播放一幕：captions 为 StoryCaptions 解析产物，scene 为其中一幕 dict。
@@ -310,45 +307,24 @@ func _portrait_texture(path: String) -> Texture2D:
 func _swap_bgm(bgm_id: String) -> void:
 	if bgm_id.is_empty():
 		return
-	var stream: AudioStream = Resolver.load_audio(BGM_PATH_FORMAT % bgm_id)
-	if stream == null and _story_tracks.has(bgm_id):
-		stream = Resolver.load_audio(BGM_PATH_FORMAT % _story_tracks[bgm_id])
-	if stream == null:
-		push_warning("story: 幕 BGM 资产缺失（%s -> %s），保持当前音乐" % [bgm_id, BGM_PATH_FORMAT % bgm_id])
-		return
-	var bgm := _bgm_node()
+	var bgm := get_node_or_null("/root/Bgm") as GameBgm
 	if bgm == null:
 		return
-	_bgm_player = bgm
-	_bgm_prev_stream = bgm.stream
-	_bgm_prev_playing = bgm.playing
-	_bgm_prev_paused = bgm.stream_paused
-	var looping: AudioStream = stream.duplicate()
-	if "loop" in looping:
-		looping.loop = true
-	bgm.stream = looping
-	bgm.stream_paused = false
-	bgm.play()
+	var previous := bgm.capture()
+	if bgm.switch_track(GameBgm.story_track(bgm_id)):
+		_bgm_player = bgm
+		_bgm_previous = previous
 
 
 func _restore_bgm() -> void:
-	if _bgm_player == null:
-		return
-	_bgm_player.stream = _bgm_prev_stream
-	if (_bgm_prev_playing or _bgm_prev_paused) and _bgm_prev_stream != null:
-		_bgm_player.play()
-	else:
-		_bgm_player.stop()
-	_bgm_player.stream_paused = _bgm_prev_paused
+	if is_instance_valid(_bgm_player):
+		_bgm_player.restore(_bgm_previous)
 	_bgm_player = null
+	_bgm_previous = {}
 
 
-func _bgm_node() -> AudioStreamPlayer:
-	var root := get_tree().root if get_tree() != null else null
-	if root == null:
-		return null
-	var node := root.get_node_or_null("Bgm")
-	return node if node is AudioStreamPlayer else null
+func _exit_tree() -> void:
+	_restore_bgm()
 
 
 func _finish() -> void:

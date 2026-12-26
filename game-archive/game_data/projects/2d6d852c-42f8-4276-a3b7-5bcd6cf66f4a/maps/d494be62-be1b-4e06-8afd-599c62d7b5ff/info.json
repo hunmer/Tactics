@@ -1,8 +1,8 @@
 {
 	"id": "d494be62-be1b-4e06-8afd-599c62d7b5ff",
 	"name": "第十章 · 苍脊南麓 · 黑松峡谷",
-	"revision": 5,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 6,
+	"updatedAt": "2026-12-26T02:41:01.374Z",
 	"document": {
 		"id": "map_10_black_pine_gorge",
 		"name": "第十章 · 苍脊南麓 · 黑松峡谷",
@@ -3162,6 +3162,120 @@
 						"y": 32
 					}
 				]
+			}
+		],
+		"torches": [
+			{
+				"x": 23,
+				"y": 46,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 10,
+				"y": 37,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 24,
+				"y": 37,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 38,
+				"y": 37,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 7,
+				"y": 29,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 14,
+				"y": 28,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 24,
+				"y": 27,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 33,
+				"y": 26,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 39,
+				"y": 28,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 48,
+				"y": 24,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 9,
+				"y": 22,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 22,
+				"y": 22,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 28,
+				"y": 22,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 43,
+				"y": 22,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
 			}
 		],
 		"initialRoster": [

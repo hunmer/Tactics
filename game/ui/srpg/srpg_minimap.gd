@@ -16,6 +16,8 @@ var _preview_cell := NO_CELL
 var columns: int = 8
 var rows: int = 7
 var cells: Array = []
+var objective_cell := NO_CELL
+var reinforcement_cells: Array = []
 
 
 func _init() -> void:
@@ -46,8 +48,7 @@ func _process(delta: float) -> void:
 	_elapsed += delta
 	if _elapsed < HOLD_SECONDS:
 		return
-	var cell := Vector2i((_pointer / size * Vector2(columns, rows)).floor())
-	cell = cell.clamp(Vector2i.ZERO, Vector2i(columns - 1, rows - 1))
+	var cell := _cell_at(_pointer)
 	if cell != _preview_cell:
 		_preview_cell = cell
 		preview_changed.emit(cell)
@@ -71,12 +72,50 @@ func set_model(value: Dictionary) -> void:
 	columns = maxi(1, int(value.get("columns", 8)))
 	rows = maxi(1, int(value.get("rows", 7)))
 	cells = value.get("cells", [])
+	objective_cell = value.get("objective_cell", NO_CELL)
+	reinforcement_cells = value.get("reinforcement_cells", [])
 	queue_redraw()
 
 
 func fit_to_edge(edge: float) -> void:
 	var cell_size := minf(ComponentThemeScript.SRPG_MINIMAP_CELL, edge / maxi(columns, rows))
 	custom_minimum_size = Vector2(columns, rows) * cell_size
+
+
+## 大地图单格不足三像素时，按住符号边缘也要预览对应目标。
+func _marker_radius(cell_size: Vector2) -> float:
+	return clampf(minf(cell_size.x, cell_size.y) * 0.45, 4.0, 7.0)
+
+
+func _cell_at(pointer: Vector2) -> Vector2i:
+	var cell_size := size / Vector2(columns, rows)
+	var cell := Vector2i((pointer / cell_size).floor()).clamp(Vector2i.ZERO, Vector2i(columns - 1, rows - 1))
+	var nearest := _marker_radius(cell_size) + 1.0
+	for marker: Vector2i in reinforcement_cells + [objective_cell]:
+		if marker == NO_CELL:
+			continue
+		var distance := pointer.distance_to((Vector2(marker) + Vector2.ONE * 0.5) * cell_size)
+		if distance <= nearest:
+			nearest = distance
+			cell = marker
+	return cell
+
+
+func _draw_marker(cell: Vector2i, cell_size: Vector2, warning: bool) -> void:
+	var center := (Vector2(cell) + Vector2.ONE * 0.5) * cell_size
+	var radius := _marker_radius(cell_size)
+	var points := PackedVector2Array([center + Vector2.UP * radius])
+	if warning:
+		points.append(center + Vector2(1, 0.75) * radius)
+		points.append(center + Vector2(-1, 0.75) * radius)
+	else:
+		points.append(center + Vector2.RIGHT * radius)
+		points.append(center + Vector2.DOWN * radius)
+		points.append(center + Vector2.LEFT * radius)
+	points.append(points[0])
+	var color := UIThemeScript.SRPG_EMBER if warning else UIThemeScript.SRPG_DARK_GOLD.lightened(0.3)
+	draw_polyline(points, UIThemeScript.SRPG_DEEP_INK, 3.5, true)
+	draw_polyline(points, color, 1.8, true)
 
 
 func _draw() -> void:
@@ -113,5 +152,9 @@ func _draw() -> void:
 			draw_circle(center, minf(cell_size.x, cell_size.y) * 0.28, dot_color)
 			if bool(cell.get("selected", false)):
 				draw_arc(center, minf(cell_size.x, cell_size.y) * 0.40, 0.0, TAU, 20, UIThemeScript.SRPG_BONE, 1.5, true)
+	for cell: Vector2i in reinforcement_cells:
+		_draw_marker(cell, cell_size, true)
+	if objective_cell != NO_CELL:
+		_draw_marker(objective_cell, cell_size, false)
 	if _preview_cell != NO_CELL:
 		draw_rect(Rect2(Vector2(_preview_cell) * cell_size, cell_size), UIThemeScript.SRPG_BONE, false, 1.5)

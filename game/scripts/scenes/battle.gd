@@ -62,6 +62,8 @@ const LevelUpPresentationScript = preload("res://scripts/battle/level_up_present
 const SrpgBattleAdapterScript = preload("res://scripts/battle/srpg_battle_adapter.gd")
 const ImmersiveStageScript = preload("res://scenes/ImmersiveStage.tscn")
 const BattleStoryFlowScript = preload("res://scripts/battle/battle_story_flow.gd")
+const BattleMusic := preload("res://scripts/battle/battle_music.gd")
+const GameBgm := preload("res://scripts/audio/game_bgm.gd")
 const ActionPresentationScript = preload("res://scripts/battle/battle_action_presentation.gd")
 const BattleHistoryFlowScript = preload("res://scripts/battle/battle_history_flow.gd")
 const BattleSettlementFlowScript = preload("res://scripts/battle/battle_settlement_flow.gd")
@@ -132,15 +134,14 @@ var _perspective_models := false
 
 ## 纯表现时钟：不写战斗回合、地图、存档或随机种子。
 const LIGHTING_CYCLE_SECONDS := 360.0
-var _lighting_progress := 0.35
+const DEFAULT_LIGHTING_PROGRESS := 0.35
+var _lighting_progress := DEFAULT_LIGHTING_PROGRESS
+var _lighting_turn := 1.0
 var _landscape := &""
 var _night_audio := false
 var _sunlight: Node3D = null
-var _battle_bgm_player: AudioStreamPlayer
-var _battle_bgm_previous_stream: AudioStream
-var _battle_bgm_previous_playing := false
-var _battle_bgm_previous_paused := false
-var _battle_bgm_previous_position := 0.0
+var _battle_bgm_player: GameBgm
+var _battle_bgm_previous := {}
 var _standalone_debug := false
 var _unit_sprites: Dictionary = {}  # unitId -> UnitSprite3D
 # 范围/光标可视化层（地形回退铺底 + 移动/攻击范围菱形墙 + 光标金色呼吸墙）
@@ -597,6 +598,7 @@ func _configure_turn_signals() -> void:
 	# 5. 输入 + 回合
 	turn.condition_tick.connect(_on_condition_tick)
 	turn.forced_strike.connect(func(unit: Dictionary, target: Dictionary, kind: String, hit: bool):
+		_engage_boss_music(unit, [target])
 		_story_flow.queue_duel(unit, target)
 		_fx.spawn_float_text(unit, BuffSystem.CONDITIONS[kind] + " → " + String(target.name), Color.PLUM)
 		if not hit:
@@ -673,9 +675,7 @@ func _setup_b2_render() -> void:
 			animal.free()
 	if _spawns_ambient_animals():
 		board.add_child(preload("res://scripts/iso/ambient_animals.gd").new(renderer, board.camera, animal_cells))
-	if chapter.has("time_of_day"):
-		_lighting_progress = float(chapter["time_of_day"]) / 24.0
-	set_lighting_cycle_progress(_lighting_progress)
+	_set_lighting_turn(1.0)
 	# 预建候选不接管全局音频（旧战场 BGM 仍在放；此刻换歌还会打架），
 	# start_prebuilt（旧局已释放）时才应用。
 	if not _prebuilt_mode:
@@ -853,6 +853,7 @@ func _hud_signature() -> String:
 	parts.append(String(selected_unit.get(&"id", "")))
 	parts.append(str(turn.phase))
 	parts.append(str(turn.turn_number))
+	parts.append(String(battle_ui.map_markers.get("warning", "")))
 	parts.append(str(turn_director.is_hosting()))
 	parts.append(str(_battle_ended))
 	parts.append(str(_action_history.labels().size()))
@@ -885,7 +886,7 @@ func _build_hud_model() -> Dictionary:
 	var hud := SrpgBattleAdapterScript.hud_model(
 		turn, grid, chapter, unit, commands, can_end, can_undo,
 		turn.phase == &"player" and mode == Mode.IDLE and not _battle_ended,
-		turn_director.is_hosting()
+		turn_director.is_hosting(), battle_ui.map_markers
 	)
 	hud["action_menu_open"] = mode == Mode.MENU
 	return hud
@@ -971,6 +972,12 @@ func _on_condition_tick(unit: Dictionary, delta: int) -> void:
 			_check_battle_end()
 
 
+func _refresh_map_markers() -> void:
+	var player_turn := turn.turn_number if turn.phase == &"player" else 0
+	battle_ui.map_markers = SrpgBattleAdapterScript.map_markers(chapter, player_turn, turn_director.enemy_difficulty)
+	range_overlay.show_map_markers(battle_ui.map_markers)
+
+
 func _on_player_phase(turn_num: int) -> void:
 	_handoff.cancel()
 	if _story_flow.has_retreats():
@@ -981,9 +988,11 @@ func _on_player_phase(turn_num: int) -> void:
 		return  # 战斗已分胜负，丢弃后续回合信号
 	# L1 埋点：回合切换（按 AGENTS.md 调试埋点强制原则）
 	print("[turn] === 玩家回合 #%d 开始 ===" % turn_num)
+	_update_battle_music()
 	Sfx.play(&"turn_player")
 	mode = Mode.IDLE
 	battle_ui.set_phase_text("第 %d 轮 · 我方行动" % turn_num, Color(0.29, 0.87, 0.50))
+	_refresh_map_markers()
 	# 章回剧情幕：turn_<N>_start 与 boss 幕的回合兜底（boss_engage_or_turn_<N>，
 	# 两条件先到先播，播过一个即不再播）。播完再刷新单位、记 baseline、提交快照，
 	# 幕期间 mode=ANIMATING 锁输入，玩家无法在对话下行动。
@@ -1018,6 +1027,7 @@ func _on_enemy_phase(turn_num: int) -> void:
 		return  # 战斗已分胜负，丢弃后续回合信号
 	# L1 埋点：回合切换
 	print("[turn] === 敌方回合 #%d 开始 ===" % turn_num)
+	_update_battle_music()
 	Sfx.play(&"turn_enemy")
 	_level_up.show_phase(false, turn_num)
 	battle_ui.set_phase_text("第 %d 轮 · 敌方行动" % turn_num, Color(0.97, 0.44, 0.44))
@@ -1036,6 +1046,7 @@ func _on_enemy_phase(turn_num: int) -> void:
 ## 刷入到点增援并补齐 sprite/快照。恢复局敌方回合重入时同样走这里。
 func _spawn_due_reinforcements(turn_num: int) -> void:
 	var spawned: Array = ReinforcementSpawner.spawn_due(chapter, grid, turn, turn_num)
+	_refresh_map_markers()
 	if spawned.is_empty():
 		return
 	if _cheats != null:
@@ -1064,9 +1075,12 @@ func _commit_snapshot(result: StringName = &"") -> void:
 func _apply_resume_state(state: Dictionary) -> void:
 	var phase: StringName = state.get("phase", &"player")
 	turn.restore_state(phase, int(state.get("turn_number", 1)))
+	if chapter.has("hours_per_turn"):
+		_set_lighting_turn(turn.turn_number)
 	turn_director.restore_prefs(state.get("prefs", {}))
 	turn_director.set_hosting(bool(state.get("hosting", false)))
 	var result: StringName = state.get("result", &"")
+	_update_battle_music(result)
 	print("[battle] Resume turn=%d phase=%s hosting=%s result=%s" % [
 		turn.turn_number, String(phase), str(turn_director.is_hosting()), String(result)])
 	if result == &"win" or result == &"lose":
@@ -1299,6 +1313,14 @@ func _unit_sprite_at_screen(screen_pos: Vector2) -> UnitSprite3D:
 	return candidate
 
 
+## 读档和悔棋直接定位，正常换轮用一秒插值。先算小时再取模，跨午夜仍向前走。
+func _set_lighting_turn(round_number: float) -> void:
+	_lighting_turn = round_number
+	var start := float(chapter.get("time_of_day", DEFAULT_LIGHTING_PROGRESS * 24.0))
+	var hours := (round_number - 1.0) * float(chapter.get("hours_per_turn", 0.0))
+	set_lighting_cycle_progress((start + hours) / 24.0)
+
+
 ## 供调试和契约冻结在指定时刻；仅驱动表现层。
 func set_lighting_cycle_progress(progress: float) -> void:
 	if chapter.get("indoor", false):
@@ -1326,6 +1348,14 @@ func _sync_map_audio() -> void:
 		Sfx.ambience.release(self)
 
 
+func _engage_boss_music(actor: Dictionary, targets: Array) -> void:
+	if BattleMusic.engage(actor, targets):
+		_update_battle_music()
+
+
+func _update_battle_music(result: StringName = &"") -> void:
+	_apply_battle_bgm(BattleMusic.track(chapter, _story_flow.chapter_code(), turn.phase, result))
+
 
 func _apply_battle_bgm(bgm_id: String) -> bool:
 	if not visibility_changed.is_connected(_sync_map_audio):
@@ -1334,44 +1364,34 @@ func _apply_battle_bgm(bgm_id: String) -> bool:
 		_sync_map_audio()
 	if bgm_id.is_empty():
 		return false
-	var stream := preload("res://scripts/studio/seed_content_resolver.gd").load_audio("res://assets/audio/bgm/%s.mp3" % bgm_id)
-	if stream == null:
-		push_warning("Battle: 地图 BGM 缺失（%s），保持当前音乐" % bgm_id)
-		return false
-	var player := get_tree().root.get_node_or_null("Bgm") as AudioStreamPlayer
+	var player := get_tree().root.get_node_or_null("Bgm") as GameBgm
 	if player == null:
 		return false
-	# 主城连续换曲时只记录首次进入前的播放状态。
+	# 主城与战场连续换曲时只记录首次进入前的播放状态。
 	if not is_instance_valid(_battle_bgm_player):
+		var previous := player.capture()
+		if not player.switch_track(bgm_id):
+			return false
 		_battle_bgm_player = player
-		_battle_bgm_previous_stream = player.stream
-		_battle_bgm_previous_playing = player.playing
-		_battle_bgm_previous_paused = player.stream_paused
-		_battle_bgm_previous_position = player.get_playback_position()
-	var looping := stream.duplicate() as AudioStream
-	if looping is AudioStreamMP3:
-		(looping as AudioStreamMP3).loop = true
-	player.stream = looping
-	player.stream_paused = false
-	player.play()
-	return true
+		_battle_bgm_previous = previous
+		return true
+	return player.switch_track(bgm_id)
 
 
 func _restore_battle_bgm() -> void:
 	if not is_instance_valid(_battle_bgm_player):
 		return
-	_battle_bgm_player.stream = _battle_bgm_previous_stream
-	if _battle_bgm_previous_playing and _battle_bgm_previous_stream != null:
-		_battle_bgm_player.play(_battle_bgm_previous_position)
-	else:
-		_battle_bgm_player.stop()
-	_battle_bgm_player.stream_paused = _battle_bgm_previous_paused
+	_battle_bgm_player.restore(_battle_bgm_previous)
+	_battle_bgm_previous = {}
 	_battle_bgm_player = null
 
 
 ## 鼠标静止时也更新指针，保证镜头移动、死亡和演出切换后不会留下旧目标。
 func _process(delta: float) -> void:
-	set_lighting_cycle_progress(_lighting_progress + delta / LIGHTING_CYCLE_SECONDS)
+	if not chapter.has("hours_per_turn"):
+		set_lighting_cycle_progress(_lighting_progress + delta / LIGHTING_CYCLE_SECONDS)
+	elif turn != null and _lighting_turn != turn.turn_number:
+		_set_lighting_turn(minf(_lighting_turn + delta, turn.turn_number))
 	_refresh_pointer_hover(get_viewport().get_mouse_position())
 
 
@@ -1786,6 +1806,10 @@ func _rewind_player_action(index: int) -> void:
 
 ## 快照回写后的状态机复位（battle_history_flow 回调）：回退后回到空闲态，玩家重新选择。
 func _reset_state_after_rewind() -> void:
+	_refresh_map_markers()
+	_update_battle_music()
+	if chapter.has("hours_per_turn"):
+		_set_lighting_turn(turn.turn_number)
 	if battle_ui != null and battle_ui.is_intel_modal_open():
 		battle_ui.set_sidebar_visible(false)
 	_inspected_unit = {}
@@ -1839,6 +1863,7 @@ func _check_battle_end(p_end_of_round: bool = false) -> bool:
 		ctx["turns_survived"] = turn.turn_number
 		ctx["seize_held"] = _settlement.seize_cell_held()
 	var result := turn.check_victory(enemies, ctx)
+	_update_battle_music(result)
 	if result != &"win" and result != &"lose":
 		return false
 	if result == &"win":

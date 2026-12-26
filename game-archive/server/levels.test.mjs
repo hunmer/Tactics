@@ -229,7 +229,8 @@ test("关卡环境覆盖校验 BGM、天气和时间的值域", async (t) => {
   t.after(() => studio.cleanup())
   const projectId = await createProject(studio.base)
   const map = await createMap(studio.base, projectId, rowsDocument)
-  for (const [field, value] of [["bgm", "../escape"], ["weather", "storm"], ["time_of_day", 24]]) {
+  for (const [field, value] of [["bgm", "../escape"], ["weather", "storm"], ["time_of_day", 24],
+    ["hours_per_turn", -1], ["hours_per_turn", "0"], ["hours_per_turn", null]]) {
     const rejected = await createLevel(studio.base, projectId, { mapId: map.id, [field]: value })
     assert.equal(rejected.response.status, 400)
     assert.equal(rejected.body.path, `level.${field}`)
@@ -310,6 +311,7 @@ test("两关同图不同目标：战役发布合成声明式产物，固定修�
     bgm: "bgm_battle_boss",
     weather: "rain",
     time_of_day: 21,
+    hours_per_turn: 0.25,
     rewards: { first_clear: { gold: 120, items: [{ id: "hpPotion", count: 2 }] } },
   })
   assert.equal(levelA.response.status, 201)
@@ -317,6 +319,7 @@ test("两关同图不同目标：战役发布合成声明式产物，固定修�
     mapId: map.id,
     name: "坚守战",
     weather: "fog",
+    hours_per_turn: 0,
     weather_level: 2,
     victory: { type: "defend_turns", turns: 3 },
     units: { enemyUnits: [{ class: "berserker", name: "血斧卫", level: 4, x: 2, y: 1 }] },
@@ -369,6 +372,8 @@ test("两关同图不同目标：战役发布合成声明式产物，固定修�
   assert.equal(level1Blob.weather, "rain")
   assert.equal("weather_level" in level1Blob, false)
   assert.equal(level1Blob.time_of_day, 21)
+  assert.equal(level1Blob.hours_per_turn, 0.25)
+  assert.equal(level2Blob.hours_per_turn, 0)
   assert.equal(level2Blob.backdrop, undefined)
   assert.equal(level2Blob.weather, "fog")
   assert.equal(level2Blob.weather_level, 2)

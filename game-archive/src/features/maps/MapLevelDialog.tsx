@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import { studioFetch } from "../../studioFetch.mjs"
 import { supportsWeatherLevel } from "../../../shared/cutscene.mjs"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
@@ -324,8 +325,8 @@ export function MapLevelDialog(props: {
                   地图草稿暂不可用（{mapError}），保存时的深校验将由服务端完成。
                 </p>
               )}
-              <section className={`grid gap-3 rounded-md border p-4 ${showWeatherLevel ? "md:grid-cols-4" : "md:grid-cols-3"}`} aria-label="战场环境设置">
-                <div className="grid min-w-0 gap-1">
+              <section className={`grid items-start gap-3 rounded-md border p-4 sm:grid-cols-2 ${showWeatherLevel ? "lg:grid-cols-6" : "lg:grid-cols-5"}`} aria-label="战场环境设置">
+                <div className="grid min-w-0 gap-1 lg:col-span-2">
                   <Label htmlFor="map-level-bgm">背景音乐（BGM）</Label>
                   <div className="flex min-w-0 items-center gap-1">
                     <AssetPickerDialog
@@ -390,6 +391,16 @@ export function MapLevelDialog(props: {
                       ))}
                     </SelectContent>
                   </Select>
+                </div>
+                <div className="grid content-start gap-1">
+                  <Label htmlFor="map-level-hours-per-turn">每轮小时数</Label>
+                  <Input id="map-level-hours-per-turn" type="number" min={0} step="any" placeholder="继承地图配置"
+                    disabled={saving} value={form.hoursPerTurn} aria-describedby="map-level-clock-help"
+                    onChange={(event) => {
+                      const hoursPerTurn = event.currentTarget.value
+                      setForm((current) => current && ({ ...current, hoursPerTurn }))
+                    }} />
+                  <span id="map-level-clock-help" className="text-xs text-muted-foreground">默认实时，填 0 固定时段</span>
                 </div>
               </section>
               <CampaignLevelForm

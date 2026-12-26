@@ -245,6 +245,7 @@ func _run() -> void:
 	var fx_death := _pincer_fixture()
 	var death_t: Dictionary = fx_death[2]
 	death_t[&"hp"] = 30
+	death_t[&"is_boss"] = true
 	death_t[&"drop_table"] = [{ "id": "ironOre", "count": 1, "weight": 1.0 }]
 	var loot: Array = []
 	var rolled: Dictionary = {}
@@ -254,6 +255,10 @@ func _run() -> void:
 	var death_outcome: Dictionary = Resolver.resolve_attack(
 		fx_death[1], death_t, fx_death[0], { rng = loot_rng, loot = loot, rolled = rolled })
 	var dpc: Dictionary = death_outcome[&"combat"][&"pincer"]
+	var death_event: Dictionary = death_outcome.combat.attack_event
+	_expect(death_event.boss_defeated and death_event.hitstop == 0.15
+		and not death_event.impacts[0].boss_defeated and death_event.impacts.back().boss_defeated,
+		"夹击补刀只在末击标记击破首领，棋盘汇总最大顿帧")
 	_expect(bool(dpc[&"active"]) and bool(dpc[&"died"]), "追击致死 pincer.died=true")
 	_expect(bool(death_t[&"isDead"]), "追击致死 isDead 置位")
 	_expect((death_outcome[&"deaths"] as Array).has(death_t), "追击致死进 deaths（胜负/移除走统一管线）")

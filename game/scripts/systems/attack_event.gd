@@ -11,6 +11,9 @@ const SCHEMA_VERSION := 1
 const NORMAL_BUDGET_SECONDS := 1.2
 const SKILL_BUDGET_SECONDS := 2.0
 const WEAKNESS_HITSTOP_SECONDS := 0.08
+const CRITICAL_HITSTOP_SECONDS := 0.10
+const KILL_HITSTOP_SECONDS := 0.12
+const BOSS_KILL_HITSTOP_SECONDS := 0.15
 
 
 ## 一次实际命中/未命中/治疗/状态的效果快照。knockback 仅供显示，不写回逻辑格位。
@@ -32,8 +35,18 @@ static func make_impact(
 	var weakness := effective or _has_element_weakness(target, element)
 	var backstab := hit and damage > 0 and FacingRules.is_backstab(source_cell, target)
 	var knockback := Vector2i.ZERO
+	var hitstop := 0.0
+	var boss_defeated := false
 	if hit and damage > 0:
 		knockback = Vector2i(signi(delta.x), signi(delta.y))
+		# 每击仅取最强结果。目标仍存活时，即使是首领也按普通命中处理。
+		if hp_before > 0 and hp_after <= 0:
+			boss_defeated = bool(target.get(&"is_boss", false))
+			hitstop = BOSS_KILL_HITSTOP_SECONDS if boss_defeated else KILL_HITSTOP_SECONDS
+		elif critical:
+			hitstop = CRITICAL_HITSTOP_SECONDS
+		elif weakness:
+			hitstop = WEAKNESS_HITSTOP_SECONDS
 	return {
 		&"source_id": StringName(source.get(&"id", &"")),
 		&"target_id": StringName(target.get(&"id", &"")),
@@ -46,6 +59,8 @@ static func make_impact(
 		&"hp_after": hp_after,
 		&"hp_delta": hp_after - hp_before,
 		&"died": hp_after <= 0,
+		&"boss_defeated": boss_defeated,
+		&"hitstop": hitstop,
 		&"critical": critical,
 		&"effective": effective,
 		&"weakness": weakness,
@@ -182,17 +197,7 @@ static func _base_event(
 	element: StringName,
 	impacts: Array
 ) -> Dictionary:
-	var effective := false
-	var weakness := false
-	var backstab := false
-	var statuses: Array = []
-	for raw_impact in impacts:
-		var impact: Dictionary = raw_impact
-		effective = effective or bool(impact.get(&"effective", false))
-		weakness = weakness or bool(impact.get(&"weakness", false))
-		backstab = backstab or bool(impact.get(&"backstab", false))
-		statuses.append_array(impact.get(&"statuses", []))
-	return {
+	var event := {
 		&"version": SCHEMA_VERSION,
 		&"kind": kind,
 		&"attacker_id": StringName(attacker.get(&"id", &"")),
@@ -201,13 +206,29 @@ static func _base_event(
 		&"skill_id": &"",
 		&"anim": anim,
 		&"element": element,
-		&"impacts": impacts.duplicate(true),
-		&"effective": effective,
-		&"weakness": weakness,
-		&"backstab": backstab,
-		&"hitstop": WEAKNESS_HITSTOP_SECONDS if weakness else 0.0,
-		&"statuses": statuses,
+		&"impacts": [],
+		&"effective": false,
+		&"weakness": false,
+		&"backstab": false,
+		&"boss_defeated": false,
+		&"hitstop": 0.0,
+		&"statuses": [],
 	}
+	for impact: Dictionary in impacts:
+		append_impact(event, impact)
+	return event
+
+
+## 棋盘上所有命中共用一次出手，夹击追加的伤害也要计入，沉浸舞台则读取逐击快照。
+static func append_impact(event: Dictionary, impact: Dictionary) -> void:
+	var snapshot := impact.duplicate(true)
+	event.impacts.append(snapshot)
+	event.effective = event.effective or bool(snapshot.get(&"effective", false))
+	event.weakness = event.weakness or bool(snapshot.get(&"weakness", false))
+	event.backstab = event.backstab or bool(snapshot.get(&"backstab", false))
+	event.boss_defeated = event.boss_defeated or bool(snapshot.get(&"boss_defeated", false))
+	event.hitstop = maxf(event.hitstop, float(snapshot.get(&"hitstop", 0.0)))
+	event.statuses.append_array(snapshot.get(&"statuses", []))
 
 
 static func _total_damage(impacts: Array) -> int:

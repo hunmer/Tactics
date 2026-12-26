@@ -321,6 +321,7 @@ func _test_approach() -> void:
 	root.add_child(stage)
 	stage._ensure_nodes()
 	var strikes := []
+	var pauses := []
 	var units := _fixture_units()
 	for unit in units.values():
 		unit.classId = &"swordsman"
@@ -334,6 +335,8 @@ func _test_approach() -> void:
 			and hud.get_node("%SkillName").text == ["普通攻击", "反击", "追击"][strikes.size()],
 			"语音及跑位前应从发动者一侧开始滑入本次行动卡"))
 	stage._anim.phase_started.connect(func(phase, event):
+		if phase == &"hitstop":
+			pauses.append([event.attacker_id, event.hitstop, event.boss_defeated])
 		if phase != &"strike":
 			return
 		var actor = stage._sprites[event.attacker_id]
@@ -361,8 +364,8 @@ func _test_approach() -> void:
 				IsoProjection.GRID_STEP), "近战应先跑至目标前一格再出手")
 		else:
 			var slot := IsoProjection.grid_to_world(actor.unit.position)
-			_expect(is_equal_approx(actor.global_position.distance_to(slot),
-				IsoProjection.GRID_STEP * 0.5), "弓箭反击应保留半格踏步"))
+			_expect(actor.uses_bow() and actor.global_position.is_equal_approx(slot),
+				"弓箭反击应在原站位拉弓"))
 	stage.impact_presented.connect(func(hit):
 		var card := "Left" if hit.target_id == &"p1" else "Right"
 		_expect(stage._hud.get_node(card + "/Health").value == hit.hp_after
@@ -372,7 +375,12 @@ func _test_approach() -> void:
 		_expect(body.material_overlay != null and body.material_overlay.emission_enabled, "受击者命中帧闪白")
 		var numbers: Array = stage._anim.hit_feedback.get_children()
 		_expect(numbers.size() == 1 and numbers[0].text == "-%d" % hit.damage, "每击显示一次真实伤害"))
-	await stage.present_units(_fixture_event(), units, 4.0)
+	var sequence := _fixture_event()
+	sequence.hitstop = 0.10
+	sequence.impacts[1].critical = true
+	sequence.impacts[1].hitstop = 0.10
+	await stage.present_units(sequence, units, 4.0)
+	_expect(pauses == [[&"e1", 0.10, false]], "反击暴击只停一次，主攻和夹击不继承整场顿帧")
 	_expect(is_zero_approx(stage._camera.h_offset) and is_zero_approx(stage._camera.v_offset)
 		and stage._anim.hit_feedback.get_child_count() == 0, "演出结束清除伤害数字并恢复镜头")
 	_expect(strikes == [&"slash", &"projectile:arrow", &"slash"], "应覆盖近战、远程反击和近战追击")
@@ -422,12 +430,14 @@ func _test_strike_position() -> void:
 
 
 func _run() -> void:
+	var settings: Node = root.get_node("Settings")
+	var shake_saved: bool = settings.battle_shake_flash
+	settings.battle_shake_flash = true
 	_test_layout()
 	await _test_strike_position()
 	await _test_approach()
 	await _run_forest_preview()
 	await _run_framing()
-	var settings: Node = root.get_node("Settings")
 	var immersive_saved := bool(settings.get("battle_immersive_presentation"))
 	settings.set("battle_immersive_presentation", true)
 
@@ -435,6 +445,7 @@ func _run() -> void:
 	await _run_b2_plains()
 
 	settings.set("battle_immersive_presentation", immersive_saved)
+	settings.battle_shake_flash = shake_saved
 	if failures == 0:
 		print("IMMERSIVE_STAGE_CONTRACT_OK")
 	quit(0 if failures == 0 else 1)

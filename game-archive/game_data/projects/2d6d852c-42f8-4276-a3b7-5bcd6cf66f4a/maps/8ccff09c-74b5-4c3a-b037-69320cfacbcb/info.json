@@ -1,8 +1,8 @@
 {
 	"id": "8ccff09c-74b5-4c3a-b037-69320cfacbcb",
 	"name": "第九章 · 东南烬海 · 纯白祭坛遗址",
-	"revision": 9,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 10,
+	"updatedAt": "2026-12-26T02:38:34.468Z",
 	"document": {
 		"id": "map_09_ash_sea_altar_ruins",
 		"name": "第九章 · 东南烬海 · 纯白祭坛遗址",
@@ -10,6 +10,7 @@
 		"hosting": false,
 		"victory": {
 			"type": "seize",
+			"label": "纯白祭坛",
 			"cell": [
 				24,
 				25

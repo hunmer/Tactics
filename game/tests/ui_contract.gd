@@ -49,6 +49,13 @@ func _check_source(path: String, must_have: Array, must_not_have: Array) -> void
 
 # 固定布局单独打开时必须可实例化，关键节点在入树及注入数据前就存在。
 func _check_layouts() -> void:
+	var battle_hud := preload("res://scenes/BattleHud.tscn").instantiate()
+	var warning := battle_hud.get_node_or_null("%ReinforcementWarning") as Label
+	_expect(warning != null and not warning.visible, "战场应预置默认隐藏的增援警告")
+	battle_hud.free()
+	var battle_settings := preload("res://scenes/BattleSettings.tscn").instantiate()
+	_expect(battle_settings.get_node_or_null("%BattleShakeFlashToggle") is CheckButton, "战场应预置画面震动与闪光开关")
+	battle_settings.free()
 	var required := {
 		"title": "%StartButton", "prep": "%PrepLaunchButton", "prep_deployment": "Sidebar/Column/Confirm", "dialogue": "%DialogueAdvance",
 		"prep_equipment": "%PrepPickerClose", "prep_promotion": "%PromotionBranches",

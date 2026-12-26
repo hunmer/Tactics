@@ -65,6 +65,9 @@ func _press_shift(pressed: bool) -> void:
 
 func _run() -> void:
 	print("== action_anim_contract ==")
+	var settings := root.get_node("Settings")
+	var previous_shake: bool = settings.battle_shake_flash
+	settings.battle_shake_flash = true
 	var attacker_unit := _unit(&"attacker", &"player", Vector2i(0, 0))
 	var target_unit := _unit(&"target", &"enemy", Vector2i(1, 0))
 	var attacker := _sprite(attacker_unit, Vector3(-0.7, 0.0, 0.0))
@@ -151,6 +154,37 @@ func _run() -> void:
 	_expect(attacker_unit[&"position"] == Vector2i(0, 0) and target_unit[&"position"] == Vector2i(1, 0), "演出不写 unit.position")
 	await process_frame
 	_expect(anim._effect_root.get_child_count() == 0, "临时斩击/高亮/盾裂节点清理")
+	var boss := target_unit.merged({is_boss = true})
+	var lethal := AttackEventScript.make_impact(attacker_unit, boss, true, 14, 14, 0, true, true)
+	var finisher := AttackEventScript.from_combat(attacker_unit, boss, {}, [lethal])
+	_expect(is_equal_approx(anim.duration_seconds(finisher), 1.18), "击破首领的近战慢收招仍在 1.2 秒内")
+	var paused := []
+	var flashes := []
+	var capture_pause := func(phase, event):
+		if phase == &"hitstop":
+			paused.append(event.hitstop)
+			_expect(is_equal_approx(camera.size, camera_size / ActionAnimScript.CAMERA_BOSS_ZOOM_SCALE),
+				"首领击破时推镜强于弱点命中")
+	var capture_flash := func(_color, seconds): flashes.append(seconds)
+	anim.phase_started.connect(capture_pause)
+	anim.flash_requested.connect(capture_flash)
+	var time_scale := Engine.time_scale
+	await anim.play(finisher, 2.0)
+	_expect(flashes.size() == 1 and is_equal_approx(flashes[0], (0.15 + 0.16) / 2.0), "边框闪光随击杀顿帧和倍速变化")
+	settings.battle_shake_flash = false
+	anim.hit_feedback.clear()
+	await process_frame
+	anim.impact_presented.connect(func(_impact):
+		_expect(not anim.hit_feedback.is_processing() and target.portrait.material_overlay == null
+			and not anim._border_root.visible and anim.hit_feedback.get_child_count() == 1,
+			"关闭震动与闪光仍保留伤害数字"), CONNECT_ONE_SHOT)
+	await anim.play(finisher, 4.0)
+	await anim.play(finisher, 4.0, true)
+	_expect(paused == [0.15, 0.15] and flashes.size() == 1, "关闭闪光保留顿帧，跳过演出不触发顿帧")
+	_expect(camera.size == camera_size and Engine.time_scale == time_scale, "首领镜头恢复且全局时钟不变")
+	anim.phase_started.disconnect(capture_pause)
+	anim.flash_requested.disconnect(capture_flash)
+	settings.battle_shake_flash = true
 
 	var striker := UnitSprite3D.new()
 	var guard := UnitSprite3D.new()
@@ -321,5 +355,6 @@ func _run() -> void:
 	camera.queue_free()
 	attacker.queue_free()
 	target.queue_free()
+	settings.battle_shake_flash = previous_shake
 	print("== action_anim_contract: %s ==" % ("PASS" if failures == 0 else "FAIL(%d)" % failures))
 	quit(failures)

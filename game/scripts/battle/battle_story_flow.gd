@@ -55,10 +55,12 @@ func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 	if not campaign_token.is_empty() and session != null and session.has_method("battle_story_group"):
 		group = session.battle_story_group(campaign_level_id)
 	if campaign_token.is_empty() or (binding.is_empty() and group.is_empty()):
-		talk.setup(chapter, binding.get("chapter_id", ""))
+		_chapter_id = binding.get("chapter_id", "")
+		talk.setup(chapter, _chapter_id)
 		return
 	var loaded := _load_chapter(session, binding, group)
 	var active_id: String = loaded.get("captions", {}).get("chapter_id", binding.get("chapter_id", ""))
+	_chapter_id = active_id
 	talk.setup(chapter, active_id)
 	if active_id != binding.get("chapter_id"):
 		binding = {}
@@ -85,9 +87,12 @@ func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 		scheduler.add_choices(session.story_choices(chapter_id))
 	_captions = captions
 	_scheduler = scheduler
-	_chapter_id = chapter_id
 	print("[story] 章回剧情幕已装配 chapter=%s scenes=%d" % [
 		chapter_id, (captions.get("scenes", []) as Array).size()])
+
+
+func chapter_code() -> String:
+	return _chapter_id
 
 
 ## 开场移交的战中、战后幕继续使用同一发布版本，未打包的章回沿用工作区来源。

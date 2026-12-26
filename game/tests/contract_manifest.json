@@ -26,7 +26,7 @@
   "presentation": 2,
   "battle-3d-editor": 10,
   "battle-automation": 2,
-  "battle-presentation": 17,
+  "battle-presentation": 18,
   "battle-persistence": 3,
   "campaign": 16,
   "config": 2,
@@ -882,6 +882,16 @@
    "parallel_safe": false,
    "fast_flag_safe": false,
    "evidence": "2026-12-15 headless BATTLE_STATUS_COMPAT_CONTRACT_OK checks=33（HOME=/tmp/dsh_godot_home /Applications/Godot.app/Contents/MacOS/Godot --headless --path game --script res://tests/battle_status_compat_contract.gd）；覆盖火伤20遇50%/100%火抗/满抗+免疫灼烧实扣10/0/0与灼烧挂载、沉默仅禁技能（行动标志不锁、物品仍可用）、全员眩晕自动结束回合不软锁、持续扣血击杀末敌移网格并 win 结算、旧存档保留 fireball/heal 技能ID与冷却（补齐计划205/206/207/209缺口）"
+  },
+  {
+   "name": "battle_music",
+   "path": "tests/battle_music_contract.gd",
+   "group": "battle-presentation",
+   "tags": ["scene"],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "验证 83 幕和战斗选曲对应的真实音频、战况阈值、交叉淡化、跳幕与复原"
   },
   {
    "name": "story_captions",

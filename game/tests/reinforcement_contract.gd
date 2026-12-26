@@ -23,6 +23,7 @@ func _run() -> void:
 	_test_loader_parse()
 	_test_loader_reject()
 	_test_loader_compat()
+	_test_map_markers()
 	_test_spawner_timing()
 	_test_spawner_displaced()
 	_test_runner_e2e()
@@ -132,6 +133,30 @@ func _test_loader_compat() -> void:
 		var waves: Array = demo["chapter"]["reinforcements"]
 		_expect(waves.size() == 2 and int((waves[1] as Dictionary)[&"turn"]) == 3,
 			"演示战场两波增援（第 2/3 轮）")
+
+
+func _test_map_markers() -> void:
+	var chapter := {
+		"victory": {&"type": &"seize", &"cell": Vector2i(2, 2)},
+		"reinforcements": [
+			{&"turn": 1, &"chance": 0, &"units": [{&"position": Vector2i(0, 3)}]},
+			{&"turn": 2, &"chance": 0.4, &"units": [{&"position": Vector2i(6, 3)}]},
+			{&"turn": 2, &"units": [{&"position": Vector2i(0, 0)}]},
+			{&"turn": 4, &"units": [{&"position": Vector2i(6, 1)}]},
+		],
+	}
+	var first := SrpgBattleAdapter.map_markers(chapter, 1)
+	_expect(first.warning.is_empty() and first.reinforcement_cells.is_empty(), "不预告零概率或未到轮的增援")
+	for difficulty: StringName in [&"novice", &"normal"]:
+		var marks := SrpgBattleAdapter.map_markers(chapter, 2, difficulty)
+		_expect(marks.reinforcement_cells == [Vector2i(6, 3), Vector2i(0, 0)] and "附近" in marks.warning,
+			"%s 预告本轮全部可能落点，不消耗波次" % difficulty)
+	var hard := SrpgBattleAdapter.map_markers(chapter, 2, &"hard")
+	_expect(hard.reinforcement_cells.is_empty() and "第 2 轮" in hard.warning and hard.objective_cell == Vector2i(2, 2),
+		"困难只预告轮数，仍显示占领目标")
+	var enemy := SrpgBattleAdapter.map_markers(chapter)
+	_expect(enemy.warning.is_empty() and enemy.reinforcement_cells.is_empty() and enemy.objective_cell == Vector2i(2, 2),
+		"敌方阶段仅保留目标")
 
 
 ## ---- ReinforcementSpawner：时点与幂等 ---------------------------------------

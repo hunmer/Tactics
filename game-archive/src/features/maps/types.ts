@@ -80,6 +80,7 @@ export interface UnitSelection {
 
 export interface VictoryView {
   type: string
+  label?: string
   turns?: number
   cell?: [number, number]
   editable: boolean

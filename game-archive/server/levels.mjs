@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto"
 import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import express from "express"
-import { applyMapType, BattlefieldError, inspectBattlefield } from "../shared/battlefield.mjs"
+import { applyMapType, BattlefieldError, hoursPerTurnError, inspectBattlefield } from "../shared/battlefield.mjs"
 import { CUTSCENE_WEATHERS, weatherLevelError } from "../shared/cutscene.mjs"
 import { validateDialogue } from "../shared/dialogue.mjs"
 import { readLibrary } from "./assets.mjs"
@@ -36,7 +36,7 @@ const PROJECT_NOT_FOUND = "找不到游戏档案。"
 const LEVEL_NOT_FOUND = "找不到关卡。"
 const MAP_NOT_FOUND = "关卡引用的地图草稿不存在。"
 
-const KNOWN_LEVEL_KEYS = ["mapId", "mapRevision", "name", "published", "testMap", "mapType", "isDefault", "units", "victory", "defeat", "reinforcements", "dialogues", "unlock", "rewards", "backdrop", "bgm", "weather", "weather_level", "time_of_day"]
+const KNOWN_LEVEL_KEYS = ["mapId", "mapRevision", "name", "published", "testMap", "mapType", "isDefault", "units", "victory", "defeat", "reinforcements", "dialogues", "unlock", "rewards", "backdrop", "bgm", "weather", "weather_level", "time_of_day", "hours_per_turn"]
 const KNOWN_UNITS_KEYS = ["playerUnits", "enemyUnits"]
 const KNOWN_REWARD_BRANCH_KEYS = ["first_clear", "repeat"]
 const KNOWN_REWARD_ENTRY_KEYS = ["gold", "items", "loot_table", "loot_rolls"]
@@ -169,6 +169,8 @@ export function validateLevelDocument(document, hasStage = () => false) {
   if (document.time_of_day !== undefined && (!Number.isInteger(document.time_of_day) || document.time_of_day < 0 || document.time_of_day > 23)) {
     return { error: "时间必须是 0 到 23 的整数小时。", path: "level.time_of_day" }
   }
+  const clockError = hoursPerTurnError(document.hours_per_turn)
+  if (clockError) return { error: clockError, path: "level.hours_per_turn" }
   for (const key of ["reinforcements", "unlock"]) {
     if (document[key] !== undefined && !Array.isArray(document[key])) {
       return { error: `${key} 必须是数组。`, path: `level.${key}` }
@@ -272,7 +274,7 @@ export function compileLevel(mapDocument, levelDocument) {
     }
   }
   if (levelDocument.weather !== undefined) delete compiled.weather_level
-  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day"]) {
+  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day", "hours_per_turn"]) {
     if (levelDocument[key] !== undefined) compiled[key] = levelDocument[key]
   }
   return applyMapType(compiled, levelDocument)

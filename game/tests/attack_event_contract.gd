@@ -34,6 +34,26 @@ func _unit(id: StringName, faction: StringName, cell: Vector2i, weapon_type: Str
 	}
 
 
+func _check_hitstop() -> void:
+	var source := _unit(&"source", &"player", Vector2i.ZERO)
+	var target := _unit(&"target", &"enemy", Vector2i.RIGHT)
+	var normal := AttackEventScript.make_impact(source, target, true, 5, 20, 15)
+	var crit := AttackEventScript.make_impact(source, target, true, 5, 15, 10, true, true)
+	var kill := AttackEventScript.make_impact(source, target, true, 10, 10, 0, true, true)
+	_expect(normal.hitstop == 0.0 and crit.hitstop == 0.10 and kill.hitstop == 0.12,
+		"普通命中不停顿，暴击、击杀和弱点重叠仅取最强结果")
+	target.is_boss = true
+	var miss := AttackEventScript.make_impact(source, target, false, 0, 20, 20, false, true)
+	var block := AttackEventScript.make_impact(source, target, true, 0, 20, 20, true, true)
+	var weak := AttackEventScript.make_impact(source, target, true, 10, 20, 10, false, true)
+	var finish := AttackEventScript.make_impact(source, target, true, 10, 10, 0, true, true)
+	var event := AttackEventScript.from_combat(source, target, {}, [miss, block, weak, finish])
+	_expect(miss.hitstop == 0.0 and block.hitstop == 0.0 and weak.hitstop == 0.08 and not weak.boss_defeated,
+		"首领未倒下时，未命中和格挡不停顿，弱点伤害停顿 0.08 秒")
+	_expect(finish.hitstop == 0.15 and finish.boss_defeated and event.hitstop == 0.15 and event.boss_defeated,
+		"首领击杀停顿 0.15 秒，棋盘同时命中取最大值")
+
+
 func _check_on_hit() -> void:
 	var rule := {"id": "drain_blast", "type": "aoe", "name": "汲取冲击", "desc": "命中附加效果",
 		"element": "dark", "targetType": "aoe_enemy", "range": [1, 3], "mpCost": 4, "cooldown": 2, "power": 10,
@@ -67,6 +87,8 @@ func _check_on_hit() -> void:
 	_expect(grid.unit_at(1, 0).is_empty() and grid.unit_at(2, 0).id == target.id and hit.target_cell == Vector2i(1, 0) and hit.destination == target.position, "记录原格并更新实际占位")
 	_expect(target.buffs.size() == 1 and Skills.effective_stat(target, &"def") == -2 and event.statuses.size() == 1, "减益只附加一次")
 	_expect(fragile.hp == 0 and fragile.buffs.is_empty() and fragile.position == Vector2i(1, 1), "致死不击退或附加减益")
+	_expect(event.hitstop == 0.12 and event.impacts[0].hitstop == 0.0 and event.impacts[1].hitstop == 0.12,
+		"范围技能仅在实际击杀的目标记录击杀停顿")
 	_expect(ImmersiveStageLayout.initial_hp_map(event, {mage = mage, pushed = target}).mage.hp == 50, "吸血前舞台生命正确")
 	grid.remove_unit(blocker)
 	grid.building_cells["4,0"] = true
@@ -212,6 +234,7 @@ func _check_conditions(rule: Dictionary) -> void:
 
 func _run() -> void:
 	print("== attack_event_contract ==")
+	_check_hitstop()
 	seed(731)
 	var attacker := _unit(&"attacker", &"player", Vector2i(0, 0))
 	var defender := _unit(&"defender", &"enemy", Vector2i(1, 0), &"staff")

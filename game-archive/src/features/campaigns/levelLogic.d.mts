@@ -27,6 +27,8 @@ export interface SideForm {
 export interface VictoryForm {
   type: "rout" | "seize" | "defend_turns"
   cell: { x: number; y: number }
+  label: string
+  seizeExtras?: Record<string, unknown>
   turns: number
 }
 
@@ -73,6 +75,8 @@ export interface LevelForm {
   weatherLevel?: WeatherLevel
   /** 0..23 小时；空串 = 继承地图配置。 */
   timeOfDay: string
+  /** 0 固定，空串继承地图配置（默认实时循环）。 */
+  hoursPerTurn: string
 }
 
 /** 服务端关卡 document（未知字段宽松保留）。 */

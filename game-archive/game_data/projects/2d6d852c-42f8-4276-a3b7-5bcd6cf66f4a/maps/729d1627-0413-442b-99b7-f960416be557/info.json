@@ -1,8 +1,8 @@
 {
 	"id": "729d1627-0413-442b-99b7-f960416be557",
 	"name": "第四章 · 东境密林 · 精灵奴隶营",
-	"revision": 5,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 6,
+	"updatedAt": "2026-12-26T02:41:01.374Z",
 	"document": {
 		"id": "ch04_elf_slave_camp",
 		"name": "第四章 · 东境密林 · 精灵奴隶营",
@@ -1997,6 +1997,136 @@
 				"source_file": "content/characters/unit_crossbowman/sheet.webp"
 			}
 		},
+		"torches": [
+			{
+				"x": 38,
+				"y": 73,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 43,
+				"y": 71,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 38,
+				"y": 67,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 43,
+				"y": 67,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 39,
+				"y": 59,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 46,
+				"y": 57,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 34,
+				"y": 55,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 25,
+				"y": 49,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 18,
+				"y": 54,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 22,
+				"y": 38,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 28,
+				"y": 40,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 37,
+				"y": 39,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 41,
+				"y": 29,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 27,
+				"y": 26,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 54,
+				"y": 41,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			},
+			{
+				"x": 62,
+				"y": 33,
+				"light_style": 0,
+				"light_color": "#ff7a24",
+				"light_energy": 1.8,
+				"light_range": 3.6
+			}
+		],
 		"initialRoster": [
 			{
 				"class": "knight",

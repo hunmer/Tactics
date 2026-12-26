@@ -16,6 +16,11 @@ from build_player_pack import REPO, SEED_CONTENT_DIR, read_media_manifest
 ROOT = Path(REPO)
 WEB = ROOT / "tools/web"
 OUTPUT = ROOT / ".tmp/export/web"
+# 仅在进入战场时挂载，不占用序章和战前剧情的首载。前两章没有独立敌方曲。
+BATTLE_MUSIC = (
+    "bgm_battle_player_adv", "bgm_battle_player_dis", "bgm_battle_boss",
+    "bgm_result_victory", "bgm_result_defeat",
+)
 
 
 def chapter_media(groups):
@@ -105,7 +110,10 @@ def chapter_media(groups):
                 lines.extend([*recruit["lines"], talk["failure"]])
         for line in lines:
             need(f"audio/voice/battle_talk/{line['clip']}.ogg", chapter)
-    return layers, {path: "cast_" + "_".join(sorted(ids)) for path, ids in owners.items()}, voices["units"]
+    media = {path: "cast_" + "_".join(sorted(ids)) for path, ids in owners.items()}
+    for track in BATTLE_MUSIC:
+        media[f"audio/bgm/{track}.mp3"] = "battle_common"
+    return layers, media, voices["units"]
 
 
 def seed_group(name, riding):

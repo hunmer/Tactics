@@ -242,7 +242,7 @@ static func _apply_pincer(
 			partner, target, true, dmg, hp_before, int(target[&"hp"]))
 	impact[&"pincer"] = true
 	if not event.is_empty():
-		(event[&"impacts"] as Array).append(impact)
+		AttackEventBuilder.append_impact(event, impact)
 		event[&"pincer"] = true
 		event[&"pincer_id"] = StringName(partner.get(&"id", &""))
 	info[&"active"] = true

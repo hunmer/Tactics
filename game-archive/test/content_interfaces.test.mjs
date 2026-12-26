@@ -7,7 +7,7 @@ import { dirname, join } from "node:path"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
 import { BUILTIN_PROJECT_ROOT as project, FIXED_PROJECT_ID, GAME_ROOT, REPO_ROOT } from "../game-paths.mjs"
-import { compileLevel, listLevelEnvelopes } from "../server/levels.mjs"
+import { compileLevel, listLevelEnvelopes, validateRewardsStructure } from "../server/levels.mjs"
 import { readMapEnvelope } from "../server/map-storage.mjs"
 import { resolveProjectVideo } from "../server/resource-tree.mjs"
 import { addStoryStages } from "../server/story-stages.mjs"
@@ -22,6 +22,7 @@ const chapters = readStoryChapters(captions)
 const scenes = storySceneIndex(chapters)
 const story = json(join(project, "story.json")).document
 const levels = listLevelEnvelopes(dirname(project), FIXED_PROJECT_ID)
+const environments = new Map()
 const maps = new Map()
 for (const name of readdirSync(join(project, "maps"))) {
   if (name.includes(".") && !name.endsWith(".json")) continue
@@ -36,7 +37,9 @@ for (const name of readdirSync(join(project, "maps"))) {
     portals: document.portals ?? [], cutscenes: document.cutscenes ?? [],
   })
   for (const level of levels.filter(level => level.document.mapId === envelope.id)) {
-    battle.inspectBattlefield(compileLevel(document, level.document))
+    const compiled = compileLevel(document, level.document)
+    battle.inspectBattlefield(compiled)
+    environments.set(level.id, [compiled.time_of_day, compiled.weather, compiled.hours_per_turn])
   }
 }
 
@@ -79,6 +82,24 @@ test("主线每幕归属唯一，工作台画布与剧本两条路线一致", t 
       t.diagnostic(JSON.stringify({ id: flow.id, title: chapter.stageName, scenes: chapter.scenes.length,
         maps: ids, levels: bound.map(l => l.id), next: flow.transitions?.map(e => e.to) ?? [] }))
     }
+  }
+})
+
+test("主线战场编译后保留章回时段、天气与首胜奖励", () => {
+  const clocks = {
+    ch01: [6, "clear", 0.25], ch02: [16, "clear", 0.25], ch03: [7, "clear", 0],
+    ch04: [23, "clear", 0], ch05: [17, "clear", 0.5], ch07: [6, "rain", 0],
+    ch09: [12, "snow", 0], ch10: [1, "clear", 0], ch12a: [14, "clear", 0.25],
+  }
+  for (const [id, clock] of Object.entries(clocks)) {
+    const flow = story.flows.find(flow => flow.id === id)
+    const mapId = flow.nodes.find(node => node.kind === "map").refId
+    const level = levels.find(level => level.document.mapId === mapId && level.document.published)
+    assert.ok(level, id)
+    assert.deepEqual(environments.get(level.id), clock, id)
+    const result = validateRewardsStructure(level.document.rewards, id + ".rewards")
+    assert.ok(result.rewards?.first_clear?.gold > 0, result.error ?? id)
+    if (id === "ch09") assert.equal(level.document.victory.label, "纯白祭坛")
   }
 })
 

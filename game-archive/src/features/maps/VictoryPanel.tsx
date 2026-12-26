@@ -106,6 +106,15 @@ export function VictoryPanel({ victory, bosses, seizing, onChange, onToggleSeize
                   >
                     {seizing ? "取消选择（Esc）" : "在网格上选择目标格"}
                   </Button>
+                  <label className="flex w-full items-center gap-2 text-sm">
+                    目标名称
+                    <Input
+                      className="min-w-0 flex-1"
+                      value={victory.label ?? ""}
+                      placeholder="留空显示坐标"
+                      onChange={(event) => onChange({ type: "seize", cell: victory.cell ?? [0, 0], label: event.target.value })}
+                    />
+                  </label>
                   {seizing && (
                     <p className="w-full text-xs text-muted-foreground" role="status">
                       点击网格中任意格子设为夺取目标。

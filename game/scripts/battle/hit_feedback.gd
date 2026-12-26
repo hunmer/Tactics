@@ -8,6 +8,7 @@ var _camera: Camera3D
 var _rest := Vector2.ZERO
 var _strength := 0.0
 var _elapsed := 0.0
+var _speed := 1.0
 var _flashes := {}
 
 
@@ -20,7 +21,7 @@ func _exit_tree() -> void:
 	clear()
 
 
-func play(camera: Camera3D, sprite: UnitSprite3D, impact: Dictionary, text: String) -> void:
+func play(camera: Camera3D, sprite: UnitSprite3D, impact: Dictionary, text: String, speed := 1.0) -> void:
 	var height := sprite.visible_body_height()
 	var point := sprite.global_position + Vector3.UP * height
 	var anchor := camera.unproject_position(point)
@@ -33,10 +34,13 @@ func play(camera: Camera3D, sprite: UnitSprite3D, impact: Dictionary, text: Stri
 	var count := int(impact.get("damage_count", 1))
 	var strong := critical or (count > 1 and index == count)
 	_number(anchor, text, impact.damage, index, count, strong)
+	if not get_node("/root/Settings").battle_shake_flash:
+		return
 	if _camera == null:
 		_camera = camera
 		_rest = Vector2(camera.h_offset, camera.v_offset)
 	_strength = clampf(height / maxf(pixels, 1.0) * (10.0 if strong else 6.0), 0.005, 0.16)
+	_speed = maxf(0.1, speed)
 	_elapsed = 0.0
 	_flash(sprite.portrait)
 	set_process(true)
@@ -70,6 +74,7 @@ func _flash(body: Sprite3D) -> void:
 
 
 func _process(delta: float) -> void:
+	delta *= _speed
 	for body in _flashes.keys():
 		var flash: Dictionary = _flashes[body]
 		flash.remaining -= delta

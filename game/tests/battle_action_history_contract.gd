@@ -53,10 +53,12 @@ func _run_b2() -> void:
 		rows.append(row)
 	var chapter := {
 		"id": &"history_contract", "name": "记录契约", "width": 6, "height": 3,
+		"time_of_day": 23, "hours_per_turn": 0.5,
 		"map": rows, "playerUnits": [p1, p2], "enemyUnits": [enemy],
+		"victory": { &"type": &"seize", &"cell": Vector2i(2, 1), &"label": "桥头" },
 		"reinforcements": [{ &"turn": 2, &"units": [rein] }],
 	}
-	root.get_node("SceneArgs").set("battle_args", {"chapter": chapter, "hosting": false})
+	root.get_node("SceneArgs").set("battle_args", {"chapter": chapter, "hosting": false, "difficulty": "normal"})
 	var battle = load("res://scenes/Battle.tscn").instantiate()
 	root.add_child(battle)
 	await battle.battle_ready
@@ -97,6 +99,14 @@ func _run_b2() -> void:
 	battle._finish_player_action(p1, "等待 剑士甲")
 	battle.turn.restore_state(&"player", 2)
 	battle._on_player_phase(2)
+	battle._clear_range_highlight()
+	battle.range_overlay.clear_danger_tiles()
+	var hud: Dictionary = battle._build_hud_model()
+	_expect(battle.range_overlay._map_markers.size() == 2 and hud.minimap.objective_cell == Vector2i(2, 1)
+		and hud.minimap.reinforcement_cells == [Vector2i(5, 1)] and hud.objective == "占领「桥头」",
+		"T2 清除移动和危险范围后，战场与小地图仍保留目标和增援预警")
+	battle._process(1.0)
+	_expect(is_equal_approx(battle._lighting_progress * 24, 23.5), "T2 应推进半小时")
 	_expect(battle._action_history.labels().size() == 1,
 		"新玩家回合开始不应清空整场历史：%s" % str(battle._action_history.labels()))
 	_expect(String(battle._action_history.labels()[0]).contains("T1 · 等待 剑士甲"),
@@ -104,6 +114,8 @@ func _run_b2() -> void:
 
 	# ---- 5) 增援刷入（T2 波次）----
 	battle._spawn_due_reinforcements(2)
+	_expect(battle.range_overlay._map_markers.size() == 1 and battle._build_hud_model().minimap.warning.is_empty(),
+		"刷入后保留目标并撤掉预警")
 	_expect(battle.turn.units.any(func(u): return u[&"id"] == &"hist_rein"),
 		"T2 增援未入 turn.units")
 	_expect((chapter["enemyUnits"] as Array).size() == 2, "增援未并入 enemyUnits")
@@ -120,6 +132,8 @@ func _run_b2() -> void:
 		and ((chapter["reinforcements"] as Array)[0] as Dictionary).get(&"turn", 0) == 2,
 		"增援波次应恢复为未消费")
 	_expect(not battle._unit_sprites.has(&"hist_rein"), "增援 sprite 未清理")
+	_expect(battle.range_overlay._map_markers.size() == 1 and battle._build_hud_model().minimap.reinforcement_cells.is_empty(),
+		"回退 T1 后不再预告 T2 波次")
 	_expect(battle.turn.turn_number == 1 and battle.turn.phase == &"player",
 		"跨回合回退后回合数应恢复为 T1（现在是 %d/%s）" % [battle.turn.turn_number, str(battle.turn.phase)])
 	_expect(not bool(p1[&"hasActed"]) and not bool(p2[&"hasActed"]),
@@ -128,6 +142,7 @@ func _run_b2() -> void:
 		and battle.grid.unit_at(0, 1).get("id", &"") == &"hist_p2",
 		"回退后 grid 占位未恢复")
 	_expect(battle._action_history.labels().is_empty(), "跨回合回退后历史应截断")
+	_expect(is_equal_approx(battle._lighting_progress * 24, 23.0), "跨回合回退后光照立即还原")
 
 	# ---- 7) 记录 Tab UI：有条目时生成按钮，条数一致 ----
 	battle._finish_player_action(p1, "攻击 强盗")
@@ -137,6 +152,14 @@ func _run_b2() -> void:
 		if c is Button:
 			button_count += 1
 	_expect(button_count == 1, "记录 Tab 应渲染 1 个行动按钮，实际 %d" % button_count)
+
+	battle.turn_director.enemy_difficulty = &"hard"
+	battle._apply_resume_state({"phase": &"player", "turn_number": 2})
+	hud = battle._build_hud_model()
+	_expect(battle.range_overlay._map_markers.size() == 1 and hud.minimap.reinforcement_cells.is_empty()
+		and "第 2 轮" in hud.minimap.warning, "困难读档后只预告增援轮数，不泄露位置")
+	battle._apply_resume_state({"phase": &"player", "turn_number": 7})
+	_expect(is_equal_approx(battle._lighting_progress * 24, 2.0), "读档立即定位到 T7 的次日凌晨两点")
 
 	battle.queue_free()
 	await process_frame

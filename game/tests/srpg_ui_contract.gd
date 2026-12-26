@@ -508,6 +508,9 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			if side != null:
 				var inner_bounds := side.get_global_rect().grow(-8.0)
 				_assert_inside(view, "BattleSidePhase", inner_bounds, label)
+				var warning := _assert_inside(view, "ReinforcementWarning", inner_bounds, label) as Label
+				_check(warning != null and warning.visible and "附近" in warning.text, "敌援警告可见 " + label)
+				_check(minimap != null and not side.get_global_rect().intersects(minimap.get_global_rect()), "回合栏不遮挡小地图 " + label)
 				var objective := view.find_child("BattleSideObjective", true, false) as Label
 				_check(objective != null and objective.text_overrun_behavior == TextServer.OVERRUN_TRIM_ELLIPSIS,
 					"Long battle objective must truncate within turn controls: " + label)
@@ -672,7 +675,9 @@ func _model(id: String) -> Dictionary:
 				units.append({"id": "u%d" % index, "name": "单位%02d" % index, "portrait": _characters[index % _characters.size()], "hp": 20, "max_hp": 20, "team": "enemy" if index % 2 else "player"})
 				order.append("u%d" % index)
 				cells.append({"x": index % 8, "y": index % 7, "team": "enemy" if index % 2 else "player", "selected": index == 15})
-			return {"turn": 12, "phase": "玩家阶段", "objective": _long("胜利条件"), "units": units, "turn_order": order, "selected_unit_id": "u15", "commands": [{"id": "attack", "label": "攻击", "enabled": true}, {"id": "skill", "label": "技能", "enabled": true}, {"id": "item", "label": "物品", "enabled": true}, {"id": "wait", "label": "待机", "enabled": true}], "minimap": {"columns": 8, "rows": 7, "cells": cells}, "can_end_turn": true, "can_undo": true, "can_host": true, "forecast": {"kind": "combat", "attacker": _combatant("a", "先攻单位"), "defender": _combatant("d", "后攻单位")}}
+			var minimap := {"columns": 8, "rows": 7, "cells": cells, "objective_cell": Vector2i(3, 2),
+				"warning": "橙色三角附近或有敌方增援", "reinforcement_cells": [Vector2i(7, 6)]}
+			return {"turn": 12, "phase": "玩家阶段", "objective": _long("胜利条件"), "units": units, "turn_order": order, "selected_unit_id": "u15", "commands": [{"id": "attack", "label": "攻击", "enabled": true}, {"id": "skill", "label": "技能", "enabled": true}, {"id": "item", "label": "物品", "enabled": true}, {"id": "wait", "label": "待机", "enabled": true}], "minimap": minimap, "can_end_turn": true, "can_undo": true, "can_host": true, "forecast": {"kind": "combat", "attacker": _combatant("a", "先攻单位"), "defender": _combatant("d", "后攻单位")}}
 		"dialogue":
 			return {"chapter_title": "契约对话", "speaker": "旁白", "speaker_title": "记录者", "text": (_long("长篇对话") + "\n").repeat(3), "left_portrait": "kyle", "right_portrait": "liya", "can_advance": true, "can_skip": true}
 		"results":

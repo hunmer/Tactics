@@ -1,13 +1,14 @@
 {
 	"id": "9d7b6b27-d7ac-45e0-9fcf-f83e60ddd41e",
 	"name": "第九章 · 东南烬海 · 纯白祭坛遗址",
-	"revision": 6,
-	"updatedAt": "2026-12-24T15:35:13.191Z",
+	"revision": 7,
+	"updatedAt": "2026-12-26T02:41:01.374Z",
 	"document": {
 		"mapId": "8ccff09c-74b5-4c3a-b037-69320cfacbcb",
 		"name": "第九章 · 东南烬海 · 纯白祭坛遗址",
 		"victory": {
 			"type": "seize",
+			"label": "纯白祭坛",
 			"cell": [
 				24,
 				25
@@ -19,6 +20,20 @@
 				"protect": "灰母"
 			}
 		},
-		"published": true
+		"weather": "snow",
+		"time_of_day": 12,
+		"hours_per_turn": 0,
+		"published": true,
+		"rewards": {
+			"first_clear": {
+				"gold": 360,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 1
+					}
+				]
+			}
+		}
 	}
 }

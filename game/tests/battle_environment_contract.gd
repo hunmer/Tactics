@@ -15,6 +15,29 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 
+func _check_turn_clock(battle: Node) -> void:
+	# 使用实际预览场景，直接推进显示时钟，不等待真实时间。
+	battle.turn = TurnManager.new()
+	battle.add_child(battle.turn)
+	battle.chapter.time_of_day = 23
+	battle._set_lighting_turn(1)
+	battle._process(15)
+	check(is_zero_approx(battle._lighting_progress), "未设置每轮小时数时每 15 秒走一小时")
+	battle.chapter.hours_per_turn = 0
+	battle._set_lighting_turn(1)
+	battle.turn.restore_state(&"player", 2)
+	battle._process(120)
+	check(is_equal_approx(battle._lighting_progress * 24, 23), "固定深夜不受回合或实时时间影响")
+	battle.chapter.hours_per_turn = 0.5
+	battle._set_lighting_turn(2)
+	battle.turn.restore_state(&"player", 3)
+	battle._process(0.5)
+	check(is_equal_approx(battle._lighting_progress * 24, 23.75), "换轮前半秒向前推进半个时段")
+	battle._process(0.5)
+	battle._process(120)
+	check(is_zero_approx(battle._lighting_progress), "换轮一秒跨过午夜，静置不再前进")
+
+
 func _check_surface_steps(renderer: Node) -> void:
 	renderer.setup(GridSystem.new(3, 1, [[&"snow", &"sand", &"water"]]))
 	var field: Field = renderer.atmosphere
@@ -1243,6 +1266,7 @@ func _run() -> void:
 		var expected := Field.LANDSCAPES.find(theme)
 		check(terrain.atmosphere.valley.get_shader_parameter("landscape") == expected, "背景主题同步")
 		check(terrain.atmosphere.layers.Cliffs.material_override.get_shader_parameter("landscape") == expected, "岩壁主题同步")
+	_check_turn_clock(demo.battle)
 	demo.queue_free()
 	await process_frame
 	print("battle_environment failures=", failures)

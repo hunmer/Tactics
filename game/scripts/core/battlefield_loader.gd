@@ -10,10 +10,11 @@
 ##     "name": "平原前哨战",                 # 可选，缺省用文件名
 ##     "description": "……",                # 可选，UI 列表里展示
 ##     "hosting": false,                   # 可选，true=进战斗后玩家方托管自动打
-##     "bgm": "bgm_battle_boss",           # 可选，音轨 ID；缺省继承游戏默认音乐
+##     "bgm": "bgm_battle_boss",           # 可选，音轨 ID；缺省战场按战况选曲，场景沿用原曲
 ##     "weather": "fog",                   # 可选：clear/rain/snow/fog/sandstorm
 ##     "weather_level": 3,                 # 可选，仅雨、雪、迷雾和沙尘暴，整数 1..5，默认 3
-##     "time_of_day": 21,                   # 可选，开场小时 0..23；之后继续昼夜循环
+##     "time_of_day": 21,                   # 可选，开场小时 0..23
+##     "hours_per_turn": 0.25,              # 可选，每轮前进小时数，0 锁定，省略则实时循环
 ##     "legend": { "f": "forest" },        # 可选，单字符 → 地形名，覆盖默认表
 ##     "rows": [                           # 写法一：字符画（每行等长，缺省图例见 DEFAULT_LEGEND）
 ##       "....f....",
@@ -300,6 +301,11 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 		if not _is_json_int(d["time_of_day"]) or d["time_of_day"] < 0 or d["time_of_day"] > 23:
 			return { "ok": false, "error": "time_of_day 必须是 0..23 的整数小时" }
 		chapter["time_of_day"] = int(d.time_of_day)
+	if d.has("hours_per_turn"):
+		var step: Variant = d.hours_per_turn
+		if not (step is int or step is float) or not is_finite(step) or step < 0:
+			return { "ok": false, "error": "hours_per_turn 必须是非负有限数" }
+		chapter["hours_per_turn"] = float(step)
 	if d.has("bgm"):
 		if typeof(d["bgm"]) != TYPE_STRING or String(d["bgm"]).is_empty() or String(d["bgm"]).length() > 64:
 			return { "ok": false, "error": "bgm 必须是非空音轨 ID（≤64 字符）" }
@@ -452,7 +458,13 @@ static func _parse_victory(d: Dictionary, width: int, height: int, enemies: Arra
 		var y := int((cell as Array)[1])
 		if x < 0 or y < 0 or x >= width or y >= height:
 			return { "ok": false, "error": "victory.seize 的 cell (%d,%d) 越界（地图 %dx%d）" % [x, y, width, height] }
-		return { "ok": true, "victory": { &"type": &"seize", &"cell": Vector2i(x, y) } }
+		if v.get("label", "") is not String:
+			return { "ok": false, "error": "victory.label 必须是字符串" }
+		var seize := { &"type": &"seize", &"cell": Vector2i(x, y) }
+		var label := String(v.get("label", "")).strip_edges()
+		if not label.is_empty():
+			seize[&"label"] = label
+		return { "ok": true, "victory": seize }
 	return { "ok": false, "error": "未知 victory.type \"%s\"（可用: rout/defeat_boss/defend_turns/seize）" % vtype }
 
 

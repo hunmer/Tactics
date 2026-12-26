@@ -77,7 +77,8 @@ export function victoryView(document: BattlefieldDocument): VictoryView {
   ) {
     cell = [record.cell[0], record.cell[1]]
   }
-  return { type, turns, cell, editable: type !== "defeat_boss", hasRaw: true }
+  const label = typeof record.label === "string" ? record.label : undefined
+  return { type, turns, cell, label, editable: type !== "defeat_boss", hasRaw: true }
 }
 
 export function documentShape(document: BattlefieldDocument): GridShape {

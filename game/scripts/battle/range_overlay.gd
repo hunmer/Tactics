@@ -44,6 +44,7 @@ const _RANGE_COLOR_ATTACK: Color = Color(1.0, 0.25, 0.25, 0.4)
 const _RANGE_COLOR_SUPPORT: Color = Color(0.2, 0.9, 0.4, 0.42)
 const _RANGE_COLOR_DANGER: Color = Color(0.75, 0.35, 1.0, 0.32)
 var _danger_markers: Array[Node2D] = []
+var _map_markers: Array[Node2D] = []
 var _support_markers: Array[Node2D] = []
 var _area_markers: Array[Node2D] = []
 # 夹击/背击提示标记：选择攻击目标时自动出现（背击=目标格橙金、追击=对侧友军格青色）。
@@ -61,7 +62,7 @@ const _QUAD_INSET_SCALE := 0.85
 
 ## Camera3D 旋转/缩放只改变屏幕投影；刷新轻量标记，不触碰地形 mesh。
 func _process(_delta: float) -> void:
-	var projected_markers: Array = _danger_markers + _support_markers + _area_markers
+	var projected_markers: Array = _danger_markers + _support_markers + _area_markers + _map_markers
 	for marker: Node2D in projected_markers:
 		if not is_instance_valid(marker) or not marker.has_meta("cell"):
 			continue
@@ -304,6 +305,27 @@ func clear_danger_tiles() -> void:
 	_free_tile_layer(_danger_markers)
 
 
+## 只在换阶段、恢复或回溯时重建，选择、技能和危险范围不会清除战场目标。
+func show_map_markers(markers: Dictionary) -> void:
+	_free_tile_layer(_map_markers)
+	if markers.has("objective_cell"):
+		_add_map_marker(markers.objective_cell, false)
+	for cell: Vector2i in markers.reinforcement_cells:
+		_add_map_marker(cell, true)
+
+
+func _add_map_marker(cell: Vector2i, warning: bool) -> void:
+	if not _has_visible_cell(cell.x, cell.y):
+		return
+	var marker := _MapMark.new()
+	marker.warning = warning
+	marker.set_meta("cell", cell)
+	marker.corners = _cell_corners(cell.x, cell.y)
+	marker.z_index = 7
+	_attach(marker)
+	_map_markers.append(marker)
+
+
 # ============================================================
 # 夹击/背击自动提示标记（选择攻击目标时出现）
 # ============================================================
@@ -416,7 +438,7 @@ func clear_range_highlight() -> void:
 ## marker 挂在外部投影父节点，overlay 退出时须主动回收。
 func _exit_tree() -> void:
 	# 外部父节点也可能正在退树，此时不能同步移除子节点。
-	for layer: Array in [_area_markers, _support_markers, _danger_markers, _engage_markers,
+	for layer: Array in [_area_markers, _support_markers, _danger_markers, _engage_markers, _map_markers,
 			[_cursor_marker, _path_marker, _threat_marker]]:
 		for marker: Node2D in layer:
 			if is_instance_valid(marker):
@@ -614,6 +636,27 @@ class _OutlineDraw:
 			var a: Vector2 = corners[i]
 			var b: Vector2 = corners[(i + 1) % corners.size()]
 			draw_line(a, b, color, width)
+
+
+## 占领目标贴格子外缘；增援警告保持朝上，与常规危险格区分。
+class _MapMark:
+	extends Node2D
+	var warning := false
+	var corners := PackedVector2Array()
+
+	func _draw() -> void:
+		var points := corners.duplicate()
+		var color := UITheme.SRPG_DARK_GOLD.lightened(0.3)
+		if warning:
+			var center := (corners[0] + corners[2]) * 0.5
+			points = PackedVector2Array([center + Vector2(0, -10), center + Vector2(10, 8), center + Vector2(-10, 8)])
+			color = UITheme.SRPG_EMBER
+			draw_colored_polygon(points, UITheme.SRPG_DEEP_INK)
+			draw_line(center + Vector2.UP * 3, center + Vector2.DOWN * 2, color, 2.0)
+			draw_circle(center + Vector2.DOWN * 5, 1.1, color)
+		points.append(points[0])
+		draw_polyline(points, UITheme.SRPG_DEEP_INK, 5.0, true)
+		draw_polyline(points, color, 2.5, true)
 
 
 ## 夹击/背击自动提示标记：双层菱形描边 + 攻击方向箭头（贴地，随投影每帧刷新）。

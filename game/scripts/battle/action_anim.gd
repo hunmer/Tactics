@@ -35,6 +35,8 @@ const FLOAT_FONT_SIZE := 18
 const CRIT_FONT_SIZE := 24
 const CAMERA_ZOOM_SCALE := 1.12
 const CAMERA_EFFECTIVE_ZOOM_SCALE := 1.24
+const CAMERA_BOSS_ZOOM_SCALE := 1.32
+const BOSS_FOLLOW_THROUGH_SPEED := 2.0 / 3.0
 const MAX_ANIM_SPEED := 8.0
 
 const BOW_DRAW_SECONDS := 0.38
@@ -259,7 +261,7 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 		_spawn_template(strike_event, attacker_id, target_id)
 	# 松弦前完成推镜，飞行期间保持屏幕上的起点和落点稳定。
 	var draw_seconds := BOW_DRAW_SECONDS if arrow else strike_seconds
-	_camera_push(attacker, target, draw_seconds, bool(strike_event.get(&"weakness", false)))
+	_camera_push(strike_event, draw_seconds)
 	await _attack_segment(attacker, 0, attacker.attack_impact() if attacker != null else 6, draw_seconds)
 	if arrow and not _skip_requested:
 		_spawn_template(strike_event, attacker_id, target_id)
@@ -268,14 +270,21 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 		finish_event()
 		return
 
+	var hitstop := float(strike_event.get(&"hitstop", 0.0))
 	phase_started.emit(PHASE_HIT, strike_event)
 	_present_impacts(strike_event)
-	if float(strike_event.get(&"hitstop", 0.0)) > 0.0:
+	if hitstop > 0.0:
 		phase_started.emit(PHASE_HITSTOP, strike_event)
-		await _wait(float(strike_event.get(&"hitstop", 0.0)))
-	await _attack_segment(attacker, attacker.attack_impact() if attacker != null else 6, 15,
-		REACTION_SKILL if skill else REACTION_NORMAL)
-	await _wait(_hurt_hold(strike_event))
+		await _wait(hitstop)
+	var reaction := REACTION_SKILL if skill else REACTION_NORMAL
+	var hold := _hurt_hold(strike_event)
+	if strike_event.get(&"boss_defeated", false):
+		# 将部分原地停留换成慢速收招，仍走演出倍速，保持近战普攻总时长不超过 1.2 秒。
+		var extra := minf(hold, reaction / BOSS_FOLLOW_THROUGH_SPEED - reaction)
+		reaction += extra
+		hold -= extra
+	await _attack_segment(attacker, attacker.attack_impact() if attacker != null else 6, 15, reaction)
+	await _wait(hold)
 	if _skip_requested:
 		finish_event()
 		return
@@ -571,6 +580,7 @@ func _spawn_highlight(unit_id: StringName, seconds: float) -> void:
 
 
 func _present_impacts(event: Dictionary) -> void:
+	var hitstop := float(event.get(&"hitstop", 0.0))
 	var atlas: Dictionary = _event.get(&"pixel_fx", {})
 	var audio_started := false
 	var impacts: Array = event.get(&"impacts", [])
@@ -597,7 +607,7 @@ func _present_impacts(event: Dictionary) -> void:
 			# 夹击追击出手：给追击友军一次金色菱形高亮，指明追加攻击者。
 			# （skipped/关闭演出路径不进本函数，天然无表现。）
 			_spawn_highlight(StringName(impact.get(&"source_id", &"")), 0.35)
-		_react_to_impact(impact)
+		_react_to_impact(impact, hitstop)
 		var deferred := bool(impact.get(&"area_text", false))
 		if not area and not atlas.is_empty() and is_instance_valid(pixel_player) and impact.get(&"hit", false) and not impact.get(&"pincer", false):
 			# 音效标志只属于表现层，不写回原始结算事件。
@@ -668,7 +678,7 @@ func _present_float_text(impact: Dictionary) -> void:
 		text += " · " + impact.condition_label
 	float_text_requested.emit(unit_id, text, color, font_size)
 	if blocked or (impact.get("hit", true) and impact.get("damage", 0) > 0 and impact.get("healing", 0) <= 0):
-		if _skip_requested or play_damage(impact, text):
+		if _skip_requested or play_damage(impact, text, _speed):
 			return
 	if _float_text_handler.is_valid():
 		_float_text_handler.call(unit_id, text, color, font_size)
@@ -677,11 +687,11 @@ func _present_float_text(impact: Dictionary) -> void:
 
 
 ## 伤害道具没有出手时间轴，直接复用普通攻击和技能的命中表现。
-func play_damage(impact: Dictionary, text: String) -> bool:
+func play_damage(impact: Dictionary, text: String, speed := 1.0) -> bool:
 	var target := _sprite(impact.target_id)
 	if target == null or not is_instance_valid(_camera):
 		return false
-	hit_feedback.play(_camera, target, impact, text)
+	hit_feedback.play(_camera, target, impact, text, speed)
 	return true
 
 
@@ -706,7 +716,7 @@ func _spawn_float_text(unit_id: StringName, text: String, color: Color, font_siz
 	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.22)
 
 
-func _react_to_impact(impact: Dictionary) -> void:
+func _react_to_impact(impact: Dictionary, hitstop: float) -> void:
 	var blocked := AttackEventScript.is_blocked(impact)
 	if not blocked and (not bool(impact.get(&"hit", false)) or int(impact.get(&"damage", 0)) <= 0):
 		return
@@ -727,11 +737,13 @@ func _react_to_impact(impact: Dictionary) -> void:
 		tween.tween_interval(0.04)
 		tween.tween_property(sprite, "global_position", start, 0.10).set_trans(Tween.TRANS_SINE)
 		return
-	sprite.hold_hurt_frame(HURT_HOLD_SECONDS / _speed)
+	sprite.hold_hurt_frame((HURT_HOLD_SECONDS + hitstop) / _speed)
+	if hitstop > 0.0:
+		tween.tween_interval(hitstop)
 	if weakness:
-		tween.tween_interval(AttackEventScript.WEAKNESS_HITSTOP_SECONDS)
-		_spawn_shield_crack(unit_id)
-		_flash_border()
+		_spawn_shield_crack(unit_id, hitstop)
+		if get_node("/root/Settings").battle_shake_flash:
+			_flash_border(hitstop)
 	if sprite.is_riding():
 		tween.tween_interval(0.18)
 	else:
@@ -751,7 +763,7 @@ func _impact_world_direction(impact: Dictionary) -> Vector3:
 	return Vector3(cell.x, 0.0, cell.y).normalized()
 
 
-func _spawn_shield_crack(unit_id: StringName) -> void:
+func _spawn_shield_crack(unit_id: StringName, hitstop: float) -> void:
 	var crack := Line2D.new()
 	crack.width = 3.0
 	crack.default_color = Color(1.0, 0.94, 0.62)
@@ -764,27 +776,29 @@ func _spawn_shield_crack(unit_id: StringName) -> void:
 	crack.points = points
 	_add_effect(crack)
 	var tween := _effect_tween()
-	tween.tween_interval(AttackEventScript.WEAKNESS_HITSTOP_SECONDS)
+	tween.tween_interval(hitstop)
 	tween.tween_property(crack, "modulate:a", 0.0, 0.20)
 
 
-func _flash_border() -> void:
-	flash_requested.emit(Color.WHITE, 0.16)
+func _flash_border(hitstop: float) -> void:
+	flash_requested.emit(Color.WHITE, (hitstop + 0.16) / _speed)
 	if _border_root == null:
 		return
 	_border_root.visible = true
 	_border_root.modulate.a = 0.85
 	var tween := _effect_tween()
-	tween.tween_interval(AttackEventScript.WEAKNESS_HITSTOP_SECONDS)
+	tween.tween_interval(hitstop)
 	tween.tween_property(_border_root, "modulate:a", 0.0, 0.16)
 
 
 ## 只负责正交 size 推近；位置由 battle.gd 通过 main/IsoCamera 的 additive 通道统一驱动。
 ## 普通 Camera3D 与 null 相机同样安全：没有位置写入，也没有伪 camera_kick 信号。
-func _camera_push(_attacker: UnitSprite3D, _target: UnitSprite3D, seconds: float, effective: bool) -> void:
+func _camera_push(event: Dictionary, seconds: float) -> void:
 	if _camera == null or not is_instance_valid(_camera):
 		return
-	var zoom_scale := CAMERA_EFFECTIVE_ZOOM_SCALE if effective else CAMERA_ZOOM_SCALE
+	var zoom_scale := CAMERA_EFFECTIVE_ZOOM_SCALE if event.get(&"weakness", false) else CAMERA_ZOOM_SCALE
+	if event.get(&"boss_defeated", false):
+		zoom_scale = CAMERA_BOSS_ZOOM_SCALE
 	if _camera_state.is_empty():
 		_camera_state = {
 			&"camera": _camera,

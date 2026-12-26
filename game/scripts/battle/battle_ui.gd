@@ -96,6 +96,7 @@ var unit_sprites: Dictionary
 var turn: TurnManager
 ## 真实战场目标，由场景装配时注入；不从画廊复制示例目标。
 var chapter: Dictionary = {}
+var map_markers: Dictionary = {}
 
 # ---- Callable 注入面 ----
 var can_submit_plan: Callable

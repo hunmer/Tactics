@@ -1,11 +1,14 @@
 {
 	"id": "1d42ffaf-aa46-4293-ad27-bbfe13bf3ca5",
 	"name": "第二章 · 溃兵与商道",
-	"revision": 3,
-	"updatedAt": "2026-12-22T16:18:26.000Z",
+	"revision": 4,
+	"updatedAt": "2026-12-26T02:41:01.374Z",
 	"document": {
 		"mapId": "f71a26f9-56a5-4565-bf89-3c1c467dbb9b",
 		"name": "第二章 · 溃兵与商道",
+		"weather": "clear",
+		"time_of_day": 16,
+		"hours_per_turn": 0.25,
 		"published": true,
 		"rewards": {
 			"first_clear": {

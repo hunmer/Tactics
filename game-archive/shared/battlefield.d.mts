@@ -8,6 +8,7 @@
  * - `legend`: 自定义字形 → 地形 id 映射（可选，覆盖默认表）；
  * - `playerUnits` / `enemyUnits`: 单位数组（class 必填或 characterId，坐标整数）；
  * - `victory`: 胜利条件（rout / defend_turns / seize / defeat_boss）；
+ * - `hours_per_turn`: 每轮前进的小时数，0 固定，省略则实时循环；
  * - `block_layout` / `buildings` / `user_assets`: 建筑相关字段（保留字段，不校验细节）。
  *
  * 所有编辑函数都是**纯函数**：返回新文档，绝不修改输入；未被编辑的数组与嵌套对象
@@ -24,6 +25,8 @@ export class BattlefieldError extends Error {
   path: string
   constructor(message: string, path?: string)
 }
+
+export function hoursPerTurnError(value: unknown): string | null
 
 /** 战棋可用地形 id（11 种），与 `battlefield_loader.gd` 的 `TERRAINS` 同表。 */
 export const TERRAIN_IDS: ReadonlyArray<
@@ -243,7 +246,7 @@ export function setUnitMeta(
 /**
  * 设置或删除胜利条件（纯函数：字段级合并，不整对象替换）。
  *
- * 仅更新已知字段（`type` / `turns` / `cell`）并按新类型移除不再适用的已知字段
+ * 仅更新已知字段（`type` / `turns` / `cell` / `label`）并按新类型移除不再适用的已知字段
  * （如切换到 `rout` 会移除 `cell`）；原 `victory` 的未知字段（自定义备注等）
  * 原样保留、值共享引用；输入里的未知字段不写入（编辑面只认已知字段）。
  * 传入 `null` 删除整个 `victory` 字段（含未知字段）；与现有值等价（键序无关）
@@ -251,7 +254,7 @@ export function setUnitMeta(
  * `seize`（`cell: [x, y]`，越界检查）、`defeat_boss`（要求敌方恰好 1 名 `is_boss` 单位）。
  *
  * @throws {@link BattlefieldError} path `"victory"` / `"victory.type"` / `"victory.turns"` /
- *   `"victory.cell"`，或 `"victory"`（defeat_boss 人数不符）。
+ *   `"victory.cell"` / `"victory.label"`，或 `"victory"`（defeat_boss 人数不符）。
  */
 export function setVictory(document: object, victory: {
   type: "rout"
@@ -261,6 +264,7 @@ export function setVictory(document: object, victory: {
 } | {
   type: "seize"
   cell: [number, number]
+  label?: string
 } | {
   type: "defeat_boss"
 } | null): object

@@ -63,6 +63,7 @@ func _exercise_b2_camera_kick(battle: Node) -> void:
 	var defender := _first_unit(battle, &"enemy")
 	attacker[&"hp"] = 999
 	defender[&"hp"] = 999
+	defender[&"is_boss"] = true
 	battle.turn_director.set_pref(attacker.id, &"anim_speed", 1.0)
 	battle.turn_director.set_pref(attacker.id, &"skip_anim", false)
 	var base_position := camera.global_position
@@ -74,6 +75,7 @@ func _exercise_b2_camera_kick(battle: Node) -> void:
 			_sample_b2_kick(battle, sample, base_position, base_rotation)
 	battle.action_anim.phase_started.connect(on_phase)
 	await battle._resolve_combat(attacker, defender, Callable())
+	_expect(root.get_node("Bgm").track_id == "bgm_battle_boss", "首领实际接战后切曲")
 	battle.action_anim.phase_started.disconnect(on_phase)
 	_expect(float(sample["offset"]) > 0.0001, "B2 ActionAnim strike 未产生 presentation_offset")
 	_expect(float(sample["position_delta"]) > 0.0001, "B2 IsoCamera 未应用攻击附加位移")
@@ -183,6 +185,7 @@ func _exercise_result_skip(battle: Node) -> void:
 		battle.grid.remove_unit(enemy)
 	_expect(battle._units_by_life(&"enemy", false).size() == battle.chapter.enemyUnits.size(), "结果名单丢失已从 grid 移除的死亡单位")
 	battle._check_battle_end()
+	_expect(root.get_node("Bgm").track_id == "bgm_result_victory", "战场结算切换胜利曲")
 	battle.battle_ui.skip_presentation()
 	_expect(cheers[0] > 0, "跳过胜利结果未补发 cheer 钩子")
 	_expect(battle._result_visual_states.is_empty(), "结果完成未恢复/清空视觉状态")
@@ -227,8 +230,10 @@ func _run() -> void:
 		_restore_immersive_presentation()
 		quit(1)
 		return
+	var original_music: AudioStream = root.get_node("Bgm").stream
 	root.add_child(b2)
 	await b2.battle_ready
+	_expect(root.get_node("Bgm").track_id == "bgm_battle_player_adv", "开场切换我方战斗曲")
 	_expect((b2.board.camera.presentation_offset as Vector3).is_zero_approx(), "连续战斗继承上一场相机附加位移")
 	await _exercise_b2_camera_kick(b2)
 	await _exercise_visual_and_sound_hooks(b2)
@@ -236,6 +241,7 @@ func _run() -> void:
 	_exercise_defeat_skip(b2)
 	b2.queue_free()
 	await process_frame
+	_expect(root.get_node("Bgm").stream == original_music, "退出战场还原进入前的曲目")
 	if failures == 0:
 		print("BATTLE_PRESENTATION_HOOKS_CONTRACT_OK")
 	_restore_immersive_presentation()

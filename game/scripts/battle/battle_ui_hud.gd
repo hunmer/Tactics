@@ -351,9 +351,11 @@ func refresh_turn_status() -> void:
 func _refresh_objective() -> void:
 	if _objective_label == null:
 		return
-	_objective_label.text = "目标 · " + BattleAdapter.objective_text(
+	var objective := "目标 · " + BattleAdapter.objective_text(
 		_ui.chapter.get("victory", {}), _ui.turn.turn_number, _ui.chapter.get("defeat", {})
 	)
+	var warning := String(_ui.map_markers.get("warning", ""))
+	_objective_label.text = objective if warning.is_empty() else objective + "\n" + warning
 
 
 ## 悬停单位/地形情报文本（写入【情报】Tab 的 info_label）。

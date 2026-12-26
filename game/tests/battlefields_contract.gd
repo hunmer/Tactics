@@ -31,6 +31,7 @@ func _run() -> void:
 	_test_examples_valid()
 	_test_custom_legend()
 	_test_block_layout()
+	_test_turn_clock()
 	_test_error_cases()
 	# 清理临时目录
 	var dir := DirAccess.open(TMP_DIR)
@@ -52,6 +53,24 @@ func _run() -> void:
 		for failure in failures:
 			push_error(failure)
 		quit(1)
+
+
+func _test_turn_clock() -> void:
+	var doc := {
+		"rows": [".."], "time_of_day": 23,
+		"playerUnits": [{"class": "swordsman", "x": 0, "y": 0}],
+		"enemyUnits": [{"class": "archer", "x": 1, "y": 0}],
+	}
+	var legacy := BattlefieldLoaderScript.load_battlefield_inline(doc)
+	_expect(legacy.ok and not legacy.chapter.has("hours_per_turn"), "省略每轮小时数保留实时循环")
+	for step in [0, 0.25, 1]:
+		doc.hours_per_turn = step
+		var loaded := BattlefieldLoaderScript.load_battlefield_inline(doc)
+		_expect(loaded.ok and loaded.chapter.get("hours_per_turn") == step, "每轮小时数 %s 透传" % step)
+	for step in [-1, null, "0", false, INF, NAN]:
+		doc.hours_per_turn = step
+		var invalid := BattlefieldLoaderScript.load_battlefield_inline(doc)
+		_expect(not invalid.ok and "hours_per_turn" in invalid.error, "拒绝非法的每轮小时数 %s" % step)
 
 
 func _setup_user_battlefield() -> void:

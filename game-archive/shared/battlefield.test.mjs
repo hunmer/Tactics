@@ -1,8 +1,8 @@
 import assert from "node:assert/strict"
-import { readFileSync, readdirSync } from "node:fs"
+import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import { join } from "node:path"
-import { FIXED_PROJECT_ID, REPO_ROOT } from "../game-paths.mjs"
+import { GAME_ROOT } from "../game-paths.mjs"
 import {
   BattlefieldError,
   DEFAULT_LEGEND,
@@ -30,14 +30,22 @@ import {
 //   * 落点/胜利条件校验与 Godot battlefield_loader.gd 同口径；
 //   * 对任意 JSON 输入安全处理（只抛 BattlefieldError，绝不抛原生 TypeError）。
 
-// 旧内置地图已迁至归档，避免依赖正在编辑的项目草稿。
-const fixtureDir = join(REPO_ROOT, "game-archive", "server_data", "projects", FIXED_PROJECT_ID, "maps")
-let fixtures
+// 旧 server_data 草稿已退役。建筑图复用 Godot 夹具，其余三种格式用独立的小图。
 function readFixture(name) {
-  // 天气等纯字段校验可以独立运行，不依赖旧地图目录。
-  fixtures ??= readdirSync(fixtureDir).filter((file) => file.endsWith(".json"))
-    .map((file) => JSON.parse(readFileSync(join(fixtureDir, file), "utf8")).document)
-  return structuredClone(fixtures.find((doc) => doc.id === name))
+  if (name === "building_demo") return JSON.parse(readFileSync(join(GAME_ROOT, "tests/fixtures/battlefields/building_demo.json"), "utf8"))
+  const units = { playerUnits: [{ class: "swordsman", x: 0, y: 1 }], enemyUnits: [{ class: "archer", x: 3, y: 2 }] }
+  if (name === "arena_1v1") return { id: name, rows: Array(5).fill("....."), ...units }
+  if (name === "ambush_reinforce") return {
+    id: name, rows: [".......", "m......", ".......", "..f....", ".......", "......."], ...units,
+    reinforcements: [{ turn: 2, units: [{ class: "archer", x: 5, y: 4 }] }],
+  }
+  assert.equal(name, "river_crossing")
+  const map = Array(11).fill("plain plain plain forest plain water water water forest plain plain plain plain")
+  map[4] = map[4].replace("forest", "village")
+  map[8] = map[8].replace("water forest", "water fort")
+  units.enemyUnits[0].is_boss = true
+  units.enemyUnits.push({ class: "lancer", x: 10, y: 1 })
+  return { id: name, map, ...units, victory: { type: "defeat_boss" }, defeat: { type: "all_players_dead" } }
 }
 
 function isPlainObject(value) {
@@ -141,7 +149,7 @@ const matrixDraft = {
   enemyUnits: [{ class: "lancer", name: "银枪", level: 3, x: 2, y: 1 }],
 }
 
-test("inspect 真实夹具：四张内置战场的网格与警告", () => {
+test("inspect 夹具：四张战场的网格与警告", () => {
   const arena = inspectBattlefield(readFixture("arena_1v1"))
   assert.equal(arena.grid.length, 5)
   assert.equal(arena.grid[0].length, 5)
@@ -190,6 +198,12 @@ test("战场环境字段校验 ID、天气与 0..23 小时时间", () => {
   assertBattlefieldError(() => inspectBattlefield({ ...document, bgm: "../escape" }), "bgm", "BGM")
   assertBattlefieldError(() => inspectBattlefield({ ...document, weather: "storm" }), "weather", "天气")
   assertBattlefieldError(() => inspectBattlefield({ ...document, time_of_day: 24 }), "time_of_day", "time_of_day")
+  for (const hours_per_turn of [0, 0.25, 1]) {
+    assert.doesNotThrow(() => inspectBattlefield({ ...document, hours_per_turn }))
+  }
+  for (const hours_per_turn of [-1, null, "0", false, Infinity, NaN]) {
+    assertBattlefieldError(() => inspectBattlefield({ ...document, hours_per_turn }), "hours_per_turn", "小时")
+  }
 })
 
 test("雨雪、迷雾和沙尘暴的天气等级必须是 1 到 5 的整数", () => {
@@ -360,7 +374,7 @@ test("block_layout：地形只读，单位可编辑，建筑层无损往返", ()
   assertBattlefieldError(() => setTerrain(frozen, 2, 2, "forest"), "block_layout", "只读")
 
   // 单位编辑不受 block_layout 影响。
-  const moved = moveUnit(frozen, "playerUnits", 0, 10, 5)
+  const moved = moveUnit(frozen, "playerUnits", 0, 10, 6)
   const placed = placeUnit(moved, "enemyUnits", "assassin", 2, 2)
   // 建筑层/布局/素材与输入共享引用（未触碰）。
   assert.strictEqual(placed.block_layout, building.block_layout)
@@ -373,7 +387,7 @@ test("block_layout：地形只读，单位可编辑，建筑层无损往返", ()
   // 整文档 JSON 往返：只有被编辑的单位变化（键序与嵌套顺序保真）。
   const expected = readFixture("building_demo")
   expected.playerUnits[0].x = 10
-  expected.playerUnits[0].y = 5
+  expected.playerUnits[0].y = 6
   expected.enemyUnits.push({ class: "assassin", x: 2, y: 2 })
   assert.equal(JSON.stringify(placed), JSON.stringify(expected))
 })
@@ -430,6 +444,12 @@ test("setVictory：四种条件规范化输出与删除", () => {
   const seized = setVictory(arena, { type: "seize", cell: [2, 2] })
   assert.deepEqual(seized.victory, { type: "seize", cell: [2, 2] })
   assert.deepEqual(Object.keys(seized.victory), ["type", "cell"])
+  const labeled = setVictory(seized, { ...seized.victory, label: "纯白祭坛" })
+  assert.equal(labeled.victory.label, "纯白祭坛")
+  assert.equal(setVictory(labeled, { type: "seize", cell: [1, 1] }).victory.label, "纯白祭坛")
+  assert.deepEqual(setVictory(labeled, { ...labeled.victory, label: " " }).victory, seized.victory)
+  assert.deepEqual(setVictory(labeled, { type: "rout" }).victory, { type: "rout" })
+  assertBattlefieldError(() => setVictory(seized, { ...seized.victory, label: 1 }), "victory.label", "字符串")
   const defended = setVictory(seized, { type: "defend_turns", turns: 5 })
   assert.deepEqual(defended.victory, { type: "defend_turns", turns: 5 })
   const ranted = setVictory(defended, { type: "rout" })

@@ -482,7 +482,7 @@ export function CampaignLevelForm(props: {
                   </SelectContent>
                 </Select>
                 {form.victory.type === "seize" && (
-                  <span className="flex items-center gap-2 text-sm">
+                  <span className="flex flex-wrap items-center gap-2 text-sm">
                     目标格
                     <NumberField
                       ariaLabel="目标格 X 坐标"
@@ -503,6 +503,16 @@ export function CampaignLevelForm(props: {
                           victory: { ...current.victory, cell: { ...current.victory.cell, y: value } },
                         }))
                       }
+                    />
+                    <Input
+                      className="w-40"
+                      aria-label="目标名称"
+                      placeholder="目标名称（选填）"
+                      value={form.victory.label}
+                      onChange={(event) => {
+                        const label = event.target.value
+                        onPatch((current) => ({ ...current, victory: { ...current.victory, label } }))
+                      }}
                     />
                   </span>
                 )}

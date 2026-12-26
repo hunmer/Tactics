@@ -48,6 +48,7 @@ const SETTINGS_KEYS := {
 	"effects_volume": {"label": "音效音量", "kind": "volume", "tab": "sound", "description": "调整战斗、地形与环境音效的音量。"},
 	"system_volume": {"label": "系统音量", "kind": "volume", "tab": "sound", "description": "调整菜单操作和存档提示音的音量。"},
 	"battle_immersive_presentation": {"label": "沉浸舞台演出", "kind": "bool", "tab": "game", "description": "开启后在交战时使用沉浸镜头。"},
+	"battle_shake_flash": {"label": "画面震动与闪光", "kind": "bool", "tab": "game", "description": "控制命中时的镜头震动、受击闪白和边框闪光。关闭后仍显示伤害数字。"},
 	"battle_anim_speed": {"label": "演出速度", "kind": "option", "tab": "game", "description": "切换战斗演出倍速（1×/2×/4×）；按住 Shift 可临时加速。"},
 	"skip_enemy_anim": {"label": "跳过敌方演出", "kind": "bool", "tab": "game", "description": "开启后跳过敌方行动演出；按住 Shift 可临时加速。"},
 	"enemy_ai_difficulty": {"label": "敌方 AI 难度", "kind": "option", "tab": "game", "description": "设置自由战斗的敌方 AI。冒险关卡使用档案记录的难度。"},
@@ -324,6 +325,9 @@ static func victory_text(victory: Variant) -> String:
 		"defend_turns":
 			return "坚守 %d 回合" % CampaignFormatScript.as_int(v.get("turns", 0), 0)
 		"seize":
+			var label := String(v.get("label", "")).strip_edges()
+			if not label.is_empty():
+				return "占领「%s」" % label
 			var cell: Variant = v.get("cell", Vector2i.ZERO)
 			if cell is Vector2i:
 				return "占领 (%d, %d)" % [(cell as Vector2i).x, (cell as Vector2i).y]
@@ -1057,6 +1061,8 @@ static func _settings_get(settings: Node, key: String) -> Variant:
 
 
 static func _settings_fallback(key: String) -> Variant:
+	if key == "battle_shake_flash":
+		return true
 	var kind := String(SETTINGS_KEYS[key].get("kind", ""))
 	if kind == "bool":
 		return false
@@ -1103,6 +1109,8 @@ static func apply_setting(settings: Node, key: String, value: Variant) -> Dictio
 			settings.call("set_tile_edge_blend", value)
 		"battle_immersive_presentation":
 			settings.call("set_battle_immersive_presentation", value)
+		"battle_shake_flash":
+			settings.call("set_battle_shake_flash", value)
 		"battle_anim_speed":
 			settings.call("set_battle_anim_speed", int(value))
 		"skip_enemy_anim":

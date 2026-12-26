@@ -8,6 +8,7 @@
 extends Node
 
 signal tile_edge_blend_changed(enabled: bool)
+signal battle_shake_flash_changed(enabled: bool)
 
 const PATH := "user://settings.cfg"
 const PREVIEW_PATH := "user://studio_preview_window.cfg"
@@ -20,6 +21,7 @@ const KEY_HOST_AI_DIFFICULTY := "host_ai_difficulty"
 const KEY_IMMERSIVE_PRESENTATION := "immersive_presentation"
 const KEY_ANIM_SPEED := "battle_anim_speed"
 const KEY_SKIP_ENEMY_ANIM := "skip_enemy_anim"
+const KEY_BATTLE_SHAKE_FLASH := "battle_shake_flash"
 
 const Difficulty := preload("res://scripts/systems/ai_difficulty.gd")
 ## 战斗演出合法倍速
@@ -36,6 +38,11 @@ var battle_immersive_presentation: bool = true
 var battle_anim_speed: int = 1
 ## 跳过敌方行动演出（默认关闭）
 var skip_enemy_anim: bool = false
+var battle_shake_flash := true:
+	set(value):
+		if battle_shake_flash != value:
+			battle_shake_flash = value
+			battle_shake_flash_changed.emit(value)
 
 
 var fullscreen := false
@@ -106,6 +113,8 @@ func _load() -> void:
 	battle_anim_speed = _clamp_anim_speed(cfg.get_value(SECTION_BATTLE, KEY_ANIM_SPEED, 1))
 	var skip_raw: Variant = cfg.get_value(SECTION_BATTLE, KEY_SKIP_ENEMY_ANIM, false)
 	skip_enemy_anim = skip_raw if typeof(skip_raw) == TYPE_BOOL else false
+	var shake_flash: Variant = cfg.get_value(SECTION_BATTLE, KEY_BATTLE_SHAKE_FLASH, true)
+	battle_shake_flash = shake_flash if shake_flash is bool else true
 
 
 func save() -> void:
@@ -115,6 +124,7 @@ func save() -> void:
 	cfg.set_value(SECTION_BATTLE, KEY_IMMERSIVE_PRESENTATION, battle_immersive_presentation)
 	cfg.set_value(SECTION_BATTLE, KEY_ANIM_SPEED, battle_anim_speed)
 	cfg.set_value(SECTION_BATTLE, KEY_SKIP_ENEMY_ANIM, skip_enemy_anim)
+	cfg.set_value(SECTION_BATTLE, KEY_BATTLE_SHAKE_FLASH, battle_shake_flash)
 	for key: String in VOLUME_BUSES:
 		cfg.set_value(SECTION_AUDIO, key, get_volume(key))
 	cfg.set_value(SECTION_DISPLAY, "fullscreen", fullscreen)
@@ -187,6 +197,12 @@ func set_skip_enemy_anim(value: bool) -> void:
 	print("[Settings] 跳过敌方演出 → %s" % ("开启" if value else "关闭"))
 
 
+func set_battle_shake_flash(value: bool) -> void:
+	if battle_shake_flash != value:
+		battle_shake_flash = value
+		save()
+
+
 func get_volume(key: String) -> int:
 	return int(_volumes.get(key, 100))
 
@@ -231,6 +247,7 @@ func reset_defaults() -> void:
 	battle_immersive_presentation = true
 	battle_anim_speed = 1
 	skip_enemy_anim = false
+	battle_shake_flash = true
 	fullscreen = false
 	tile_edge_blend = true
 	_volumes.clear()

@@ -71,6 +71,20 @@ test("环境设置往返并在关卡预览中覆盖地图配置", () => {
   assert.equal(levelFormToDocument({ ...form, timeOfDay: "24" }).path, "level.time_of_day")
 })
 
+test("每轮小时数保留固定与小数，清空后恢复继承", () => {
+  const map = { ...mapDocument, hours_per_turn: 1 }
+  const form = emptyLevelForm("map-1")
+  for (const hours of [0, 0.25]) {
+    const { document } = levelFormToDocument({ ...form, hoursPerTurn: String(hours) })
+    assert.equal(levelDocumentToForm(document).hoursPerTurn, String(hours))
+    assert.equal(compileLevelPreview(map, document).hours_per_turn, hours)
+  }
+  assert.equal(compileLevelPreview(map, levelFormToDocument(form).document).hours_per_turn, 1)
+  for (const hoursPerTurn of ["-0.25", "x", "Infinity"]) {
+    assert.equal(levelFormToDocument({ ...form, hoursPerTurn }).path, "level.hours_per_turn")
+  }
+})
+
 test("天气等级随关卡天气整体覆盖，旧关卡保留省略等级的写法", () => {
   const map = { ...mapDocument, weather: "fog", weather_level: 5 }
   const base = { mapId: "map-1" }
@@ -260,7 +274,7 @@ test("levelDocumentToForm 往返保留全部覆盖信息", () => {
     mapRevision: 4,
     name: "第二章·夜袭",
     units: { playerUnits: [{ class: "swordsman", x: 1, y: 1 }] },
-    victory: { type: "seize", cell: [2, 0] },
+    victory: { type: "seize", cell: [2, 0], label: "纯白祭坛", custom: { event: "ch09_mid_truth" } },
     defeat: { turns: 12 },
     unlock: ["stage-3"],
     rewards: { first_clear: { gold: 200, items: [], loot_table: [], loot_rolls: 0 } },
@@ -276,6 +290,7 @@ test("levelDocumentToForm 往返保留全部覆盖信息", () => {
   assert.equal(form.victoryMode, "override")
   assert.equal(form.victory.type, "seize")
   assert.deepEqual(form.victory.cell, { x: 2, y: 0 })
+  assert.equal(form.victory.label, "纯白祭坛")
   assert.equal(form.json.defeat, "{\n  \"turns\": 12\n}")
   assert.equal(form.json.unlock, "[\n  \"stage-3\"\n]")
   assert.deepEqual(form.rewards.first_clear, { gold: "200", items: [], loot: [], lootRolls: "0" })

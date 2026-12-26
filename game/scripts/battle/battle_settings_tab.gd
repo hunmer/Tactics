@@ -27,13 +27,17 @@ static func populate(tab: VBoxContainer, immersive_enabled: bool, on_changed: Ca
 
 func _ready() -> void:
 	var blend: CheckButton = %TileEdgeBlendToggle
+	var shake_flash: CheckButton = %BattleShakeFlashToggle
 	if not Engine.is_editor_hint():
 		var settings := get_node("/root/Settings")
+		shake_flash.set_pressed_no_signal(settings.battle_shake_flash)
+		shake_flash.toggled.connect(settings.set_battle_shake_flash)
+		settings.battle_shake_flash_changed.connect(shake_flash.set_pressed_no_signal)
 		blend.set_pressed_no_signal(settings.tile_edge_blend)
 		blend.toggled.connect(settings.set_tile_edge_blend)
 		settings.tile_edge_blend_changed.connect(blend.set_pressed_no_signal)
 	theme = %ImmersivePresentationToggle.theme
-	for toggle: CheckButton in [%ImmersivePresentationToggle, blend]:
+	for toggle: CheckButton in [%ImmersivePresentationToggle, shake_flash, blend]:
 		_style_toggle(toggle)
 	if not srpg_ui:
 		remove_theme_stylebox_override("panel")

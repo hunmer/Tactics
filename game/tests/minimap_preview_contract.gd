@@ -27,7 +27,8 @@ func _run() -> void:
 	ui.add_child(hud)
 	hud.action_requested.connect(ui._on_srpg_hud_action)
 	root.add_child(ui)
-	hud.set_model({"minimap": {"columns": 21, "rows": 21}})
+	hud.set_model({"minimap": {"columns": 21, "rows": 21, "objective_cell": Vector2i(10, 10),
+		"reinforcement_cells": [Vector2i(5, 5)]}})
 	await _settle()
 	var board := IsoBoard.new()
 	root.add_child(board)
@@ -66,6 +67,15 @@ func _run() -> void:
 	_expect(distance > 0.0 and distance < original.distance_to(destination), "松开平滑回位")
 	await create_timer(0.20).timeout
 	_expect(board.camera.preview_focus == Vector3.INF and board.camera.position == original, "图外松开恢复镜头")
+	hud.set_model({"minimap": {"columns": 56, "rows": 56, "objective_cell": Vector2i(24, 25),
+		"reinforcement_cells": [Vector2i(37, 7)]}})
+	await _settle()
+	var cell_size := map.size / 56.0
+	_expect(map._cell_at(Vector2(24.5, 25.5) * cell_size + Vector2.UP * 4) == Vector2i(24, 25)
+		and map._cell_at(Vector2(37.5, 7.5) * cell_size + Vector2.UP * 4) == Vector2i(37, 7),
+		"56×56 小地图按住超出格子的符号边缘仍可定位")
+	map.set_model({"columns": 56, "rows": 56})
+	_expect(map.objective_cell == map.NO_CELL and map.reinforcement_cells.is_empty(), "更换模型不遗留标记")
 	ui.board = null
 	board.queue_free()
 	ui.queue_free()

@@ -1,8 +1,8 @@
 {
 	"id": "f43b9cad-8ca7-4111-9d0b-0f933a2c4e67",
 	"name": "第十章 · 苍脊南麓 · 黑松峡谷",
-	"revision": 3,
-	"updatedAt": "2026-12-24T15:35:15.506Z",
+	"revision": 4,
+	"updatedAt": "2026-12-26T02:41:01.374Z",
 	"document": {
 		"mapId": "d494be62-be1b-4e06-8afd-599c62d7b5ff",
 		"name": "第十章 · 苍脊南麓 · 黑松峡谷",
@@ -15,6 +15,20 @@
 				"protect_convoy_escape": true
 			}
 		},
-		"published": true
+		"weather": "clear",
+		"time_of_day": 1,
+		"hours_per_turn": 0,
+		"published": true,
+		"rewards": {
+			"first_clear": {
+				"gold": 380,
+				"items": [
+					{
+						"id": "mpPotion",
+						"count": 1
+					}
+				]
+			}
+		}
 	}
 }

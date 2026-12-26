@@ -1,11 +1,11 @@
-## tests/settings_contract.gd — Settings 持久化契约 + Bgm 不双播契约。
+## tests/settings_contract.gd — Settings 持久化契约 + Bgm 常驻与暂停契约。
 ## 覆盖发布清单第 18 项「声音和设置」的可自动化部分：
 ##   1) user://settings.cfg 缺省/损坏 → 默认值不崩溃；
 ##   2) 文件级与 API 级宽容（音量 clamp 0-100、非数字音量、非法/非字符串难度回 normal）；
 ##   3) save → 新实例 _load 往返（难度×2/沉浸演出/全屏/音量×3）；
 ##   4) set_volume 后 AudioServer Music/Effects/System 三总线 volume_db 实际变化（0 音量静音）；
 ##   5) reset_defaults 回默认并落盘；
-##   6) Bgm 不双播：project.godot 唯一常驻 autoload + Music 总线常驻播放器唯一 +
+##   6) Bgm 唯一常驻 autoload + 淡出播放器初始静默 +
 ##      yield_to_world 暂停 / world_audio 退出恢复 / 双世界嵌套不提前恢复（不依赖默认曲目存在）。
 ## 隔离：PATH 是 const 无法重定向，本契约先按字节备份真实 user://settings.cfg，
 ## 删除后进入测试域，结束前原样恢复（原本不存在则保持不存在），测试值绝不落留用户设置。
@@ -60,7 +60,7 @@ func _run() -> void:
 	_test_reset_defaults()
 	await _test_adapter_and_settings_view()
 	_test_set_volume_bus_application()
-	await _test_bgm_single_player()
+	await _test_bgm_autoload()
 	_restore_user_settings()
 	_finish()
 
@@ -171,6 +171,7 @@ func _test_file_value_tolerance() -> void:
 	cfg.set_value("battle", "immersive_presentation", true)
 	cfg.set_value("battle", "battle_anim_speed", 3)
 	cfg.set_value("battle", "skip_enemy_anim", "true")
+	cfg.set_value("battle", "battle_shake_flash", "false")
 	cfg.set_value("display", "fullscreen", true)
 	cfg.set_value("display", "tile_edge_blend", "false")
 	cfg.save(SETTINGS_PATH)
@@ -184,6 +185,7 @@ func _test_file_value_tolerance() -> void:
 	_expect(fresh.get("battle_immersive_presentation") == true, "沉浸演出 bool 保持")
 	_expect(fresh.get("battle_anim_speed") == 1, "非法倍速 3 回 1×")
 	_expect(fresh.get("skip_enemy_anim") == false, "非 bool 跳过敌方演出回 false")
+	_expect(fresh.battle_shake_flash, "非布尔震动与闪光配置回退为开启")
 	_expect(fresh.get("fullscreen") == true, "fullscreen bool 保持")
 	_expect(fresh.get("tile_edge_blend") == true, "非布尔融边配置回退为开启")
 	fresh.free()
@@ -308,6 +310,7 @@ func _test_reset_defaults() -> void:
 	instance.set("battle_immersive_presentation", false)
 	instance.set("battle_anim_speed", 4)
 	instance.set("skip_enemy_anim", true)
+	instance.battle_shake_flash = false
 	instance.set("fullscreen", true)
 	instance.set("tile_edge_blend", false)
 	instance.call("set_volume", "music_volume", 12)
@@ -324,6 +327,7 @@ func _test_reset_defaults() -> void:
 	loader.call("_load")
 	_expect(loader.get("enemy_ai_difficulty") == "normal", "重置落盘后难度 normal")
 	_expect(loader.get("battle_anim_speed") == 1 and loader.get("skip_enemy_anim") == false, "重置落盘后倍速与跳过默认")
+	_expect(instance.battle_shake_flash and loader.battle_shake_flash, "恢复默认后开启震动与闪光并保存")
 	_expect(loader.call("get_volume", "music_volume") == 100, "重置落盘后音量 100")
 	instance.free()
 	loader.free()
@@ -417,6 +421,11 @@ func _test_adapter_and_settings_view() -> void:
 		skip_next.pressed.emit()
 		await process_frame
 		_expect(settings.get("skip_enemy_anim") == true, "点击跳过敌方演出切换为 true")
+	var shake_next := view.find_child("Setting_battle_shake_flash_next", true, false) as Button
+	_expect(shake_next != null and settings.battle_shake_flash, "游戏页震动与闪光默认开启")
+	if shake_next != null:
+		shake_next.pressed.emit()
+		await process_frame
 	(view.find_child("SettingsTab_general", true, false) as Button).pressed.emit()
 	var blend_next := view.find_child("Setting_tile_edge_blend_next", true, false) as Button
 	_expect(blend_next != null and settings.tile_edge_blend, "通用页方块融边默认开启")
@@ -426,13 +435,23 @@ func _test_adapter_and_settings_view() -> void:
 	var reread := _new_settings()
 	reread.call("_load")
 	_expect(not settings.tile_edge_blend and not reread.tile_edge_blend, "切换方块融边后新实例读回一致")
+	_expect(not settings.battle_shake_flash and not reread.battle_shake_flash, "游戏页关闭命中震动与闪光后新实例读回一致")
 	_expect(reread.get("battle_anim_speed") == 1 and reread.get("skip_enemy_anim") == true,
 		"view 修改落盘后新实例读回一致")
 	var live := root.get_node("Settings")
 	var original: bool = live.tile_edge_blend
 	var card := preload("res://scenes/BattleSettings.tscn").instantiate()
 	var toggle := card.get_node("%TileEdgeBlendToggle") as CheckButton
+	var shake_toggle := card.get_node("%BattleShakeFlashToggle") as CheckButton
+	var original_shake: bool = live.battle_shake_flash
 	root.add_child(card)
+	_expect(shake_toggle.button_pressed == original_shake, "战场读取命中震动与闪光偏好")
+	shake_toggle.button_pressed = not original_shake
+	reread.call("_load")
+	_expect(live.battle_shake_flash != original_shake and reread.battle_shake_flash != original_shake,
+		"战场震动与闪光开关即时更新并保存")
+	live.battle_shake_flash = original_shake
+	_expect(shake_toggle.button_pressed == original_shake, "外部震动与闪光变动同步至战场开关")
 	_expect(toggle.text == "方块融边" and toggle.button_pressed == original, "战场设置读取同一偏好")
 	toggle.button_pressed = not original
 	reread.call("_load")
@@ -487,11 +506,11 @@ func _test_set_volume_bus_application() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Bgm 不双播：常驻单播放器 + yield_to_world 暂停/恢复
+# Bgm 唯一常驻入口 + yield_to_world 暂停/恢复
 # ---------------------------------------------------------------------------
 
-func _test_bgm_single_player() -> void:
-	print("settings_contract: Bgm 不双播（常驻单播放器 + 暂停/恢复）")
+func _test_bgm_autoload() -> void:
+	print("settings_contract: Bgm 常驻入口与暂停恢复")
 	# 1) 声明层：project.godot 把 game_bgm.gd 注册为常驻 autoload
 	var project_text := FileAccess.get_file_as_string("res://project.godot")
 	_expect(project_text.contains('Bgm="*res://scripts/audio/game_bgm.gd"'),
@@ -511,7 +530,9 @@ func _test_bgm_single_player() -> void:
 		if child is AudioStreamPlayer and child.get("bus") == &"Music":
 			music_players.append(child)
 	_expect(music_players.size() == 1 and music_players[0] == bgm,
-		"Music 总线常驻播放器唯一（切场景不双播防线）")
+		"Music 总线根播放器唯一")
+	var tail := bgm.get_node_or_null("FadingOut") as AudioStreamPlayer
+	_expect(tail != null and not tail.playing and tail.stream == null, "淡出播放器初始静默")
 	var silent_headless := DisplayServer.get_name() == "headless" and AudioServer.get_driver_name() == "Dummy"
 	if silent_headless and not OS.has_feature("movie"):
 		_expect(not bgm.has_stream_playback(), "无声 headless 启动不创建 BGM 播放实例")

@@ -131,6 +131,11 @@ func _test_loader_parse() -> void:
 	var sv: Dictionary = r["chapter"]["victory"]
 	_expect(bool(r["ok"]) and sv.get(&"cell", Vector2i(-1, -1)) == Vector2i(4, 0),
 		"victory seize cell 解析（JSON float 坐标归一）")
+	_expect(SrpgBattleAdapter.objective_text(sv, 1) == "占领 (4, 0)", "无名称时目标回退坐标")
+	r = Loader.load_battlefield_inline(_bf(base, { "type": "seize", "cell": [4, 0], "label": " 纯白祭坛 " }))
+	_expect(r.ok and SrpgBattleAdapter.objective_text(r.chapter.victory, 1) == "占领「纯白祭坛」", "优先显示目标名称")
+	r = Loader.load_battlefield_inline(_bf(base, { "type": "seize", "cell": [4, 0], "label": 3 }))
+	_expect(not r.ok, "seize 拒绝非字符串名称")
 
 	r = Loader.load_battlefield_inline(_bf(base, { "type": "escape" }))
 	_expect(not bool(r["ok"]), "未知 type 拒绝")

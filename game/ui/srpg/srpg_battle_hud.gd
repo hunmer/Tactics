@@ -199,7 +199,12 @@ func _rebuild() -> void:
 		)
 		_commands.add_child(button)
 
-	_minimap.set_model(model.get("minimap", {}))
+	var minimap: Dictionary = model.get("minimap", {})
+	_minimap.set_model(minimap)
+	var warning := String(minimap.get("warning", ""))
+	%ReinforcementWarning.text = warning
+	%ReinforcementWarning.visible = not warning.is_empty()
+	%Divider.visible = warning.is_empty()
 	%BattleSidePhase.text = "回合 %s · %s" % [str(model.get("turn", "—")), str(model.get("phase", "未接入"))]
 	%BattleSideObjective.text = str(model.get("objective", "胜利条件未接入"))
 	%BattleSideObjective.tooltip_text = %BattleSideObjective.text

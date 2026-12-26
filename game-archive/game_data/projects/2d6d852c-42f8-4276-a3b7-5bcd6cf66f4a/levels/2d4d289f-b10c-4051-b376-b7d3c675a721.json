@@ -1,11 +1,14 @@
 {
 	"id": "2d4d289f-b10c-4051-b376-b7d3c675a721",
 	"name": "第一章 · 银泪烽烟",
-	"revision": 3,
-	"updatedAt": "2026-12-22T16:18:26.000Z",
+	"revision": 4,
+	"updatedAt": "2026-12-26T02:41:01.374Z",
 	"document": {
 		"mapId": "c52a779c-c28a-446f-88bb-568d2b04f0d5",
 		"name": "第一章 · 银泪烽烟",
+		"weather": "clear",
+		"time_of_day": 6,
+		"hours_per_turn": 0.25,
 		"published": true,
 		"rewards": {
 			"first_clear": {

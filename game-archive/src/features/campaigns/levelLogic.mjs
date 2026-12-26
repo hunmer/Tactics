@@ -10,7 +10,7 @@
 // 是关卡元数据，不进合成战场文档。
 // 本文件纯逻辑 + fetch 注入（Node 测试直接覆盖，不依赖浏览器）。
 
-import { applyMapType, inspectBattlefield } from "../../../shared/battlefield.mjs"
+import { applyMapType, hoursPerTurnError, inspectBattlefield } from "../../../shared/battlefield.mjs"
 import { CUTSCENE_WEATHERS, weatherLevelError } from "../../../shared/cutscene.mjs"
 import { validateDialogue } from "../../../shared/dialogue.mjs"
 
@@ -86,7 +86,7 @@ async function requestJson(fetchImpl, path, init) {
 //   name: string,                     // 空串 = 省略（服务端回退「未命名关卡」/地图名）
 //   sides: { playerUnits: SideForm, enemyUnits: SideForm },
 //   victoryMode: "inherit" | "override",
-//   victory: { type: "rout" | "seize" | "defend_turns", cell: { x, y }, turns: number },
+//   victory: { type: "rout" | "seize" | "defend_turns", cell: { x, y }, label: string, turns: number },
 //   json: { defeat: string, reinforcements: string, dialogues: string, unlock: string },
 //   rewards: { first_clear: RewardBranchForm, repeat: RewardBranchForm },
 // }
@@ -110,7 +110,7 @@ export function emptyLevelForm(mapId) {
       enemyUnits: { mode: "inherit", units: [] },
     },
     victoryMode: "inherit",
-    victory: { type: "rout", cell: { x: 0, y: 0 }, turns: 5 },
+    victory: { type: "rout", cell: { x: 0, y: 0 }, label: "", turns: 5 },
     json: { defeat: "", reinforcements: "", dialogues: "", unlock: "" },
     rewards: {
       first_clear: emptyRewardBranch(),
@@ -120,6 +120,7 @@ export function emptyLevelForm(mapId) {
     bgm: "",
     weather: "",
     timeOfDay: "",
+    hoursPerTurn: "",
   }
 }
 
@@ -163,6 +164,10 @@ export function levelDocumentToForm(document) {
     if (type === "seize" && Array.isArray(document.victory.cell)) {
       form.victory.type = "seize"
       form.victory.cell = { x: Number(document.victory.cell[0]) || 0, y: Number(document.victory.cell[1]) || 0 }
+      form.victory.label = typeof document.victory.label === "string" ? document.victory.label : ""
+      // 第九章的祭坛还带有剧情备注与事件，编辑目标格时保留。
+      const { type: _type, cell: _cell, label: _label, turns: _turns, ...extras } = document.victory
+      form.victory.seizeExtras = extras
     } else if (type === "defend_turns") {
       form.victory.type = "defend_turns"
       form.victory.turns = Number.isInteger(document.victory.turns) ? document.victory.turns : 5
@@ -187,6 +192,7 @@ export function levelDocumentToForm(document) {
   if (typeof document.weather === "string") form.weather = document.weather
   if (Number.isInteger(document.weather_level)) form.weatherLevel = document.weather_level
   if (Number.isInteger(document.time_of_day)) form.timeOfDay = String(document.time_of_day)
+  if (Number.isFinite(document.hours_per_turn)) form.hoursPerTurn = String(document.hours_per_turn)
   return form
 }
 
@@ -330,7 +336,9 @@ function toDocumentInternal(form) {
       if (!Number.isInteger(x) || !Number.isInteger(y)) {
         return { error: "目标格坐标必须是整数。", path: "level.victory.cell" }
       }
-      document.victory = { type: "seize", cell: [x, y] }
+      document.victory = { ...form.victory.seizeExtras, type: "seize", cell: [x, y] }
+      const label = form.victory.label?.trim()
+      if (label) document.victory.label = label
     } else if (form.victory.type === "defend_turns") {
       if (!Number.isInteger(form.victory.turns) || form.victory.turns < 1) {
         return { error: "坚守回合数必须是不小于 1 的整数。", path: "level.victory.turns" }
@@ -394,6 +402,13 @@ function toDocumentInternal(form) {
     }
     document.time_of_day = hour
   }
+  const stepText = form.hoursPerTurn?.trim()
+  if (stepText) {
+    const step = Number(stepText)
+    const error = hoursPerTurnError(step)
+    if (error) return { error, path: "level.hours_per_turn" }
+    document.hours_per_turn = step
+  }
 
   // 发布标记：studio 侧「一个地图就是一个关卡」的发布开关；true 才写入，false 省略。
   if (form.mapType === "scene") {
@@ -428,7 +443,7 @@ export function compileLevelPreview(mapDocument, levelDocument) {
     }
   }
   if (levelDocument.weather !== undefined) delete compiled.weather_level
-  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day"]) {
+  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day", "hours_per_turn"]) {
     if (levelDocument[key] !== undefined) compiled[key] = levelDocument[key]
   }
   return applyMapType(compiled, levelDocument)

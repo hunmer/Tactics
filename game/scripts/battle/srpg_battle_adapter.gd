@@ -125,8 +125,28 @@ static func turn_order_ids(units: Array, phase: StringName) -> Array:
 	return order
 
 
-## 缩略图：地形格（森林/山地/水域着色）+ 单位点；坐标来自 grid 与 chapter 尺寸。
-static func minimap_model(grid, chapter: Dictionary, selected_unit_id: String = "") -> Dictionary:
+## 战场与缩略图共享预警。只看尚未消费的波次，不提前掷概率或决定实际落点。
+static func map_markers(chapter: Dictionary, player_turn := 0, difficulty := &"normal") -> Dictionary:
+	var victory: Dictionary = chapter.get("victory", {})
+	var markers := {"reinforcement_cells": [], "warning": ""}
+	if victory.get("type") == &"seize" and victory.get("cell") is Vector2i:
+		markers["objective_cell"] = victory.cell
+	if player_turn <= 0:
+		return markers
+	for wave: Dictionary in chapter.get("reinforcements", []):
+		if int(wave.turn) != player_turn or float(wave.get("chance", 1.0)) <= 0.0:
+			continue
+		if difficulty == &"hard":
+			markers.warning = "第 %d 轮或有敌方增援" % player_turn
+			break
+		markers.warning = "橙色三角附近或有敌方增援"
+		for unit: Dictionary in wave.units:
+			markers.reinforcement_cells.append(unit.position)
+	return markers
+
+
+## 缩略图：地形格、单位点与独立于格子占用的目标和增援。
+static func minimap_model(grid, chapter: Dictionary, selected_unit_id: String = "", markers: Dictionary = {}) -> Dictionary:
 	var columns := int(chapter.get(&"width", 0)) if not chapter.is_empty() else 0
 	var rows := int(chapter.get(&"height", 0)) if not chapter.is_empty() else 0
 	if grid != null:
@@ -152,7 +172,9 @@ static func minimap_model(grid, chapter: Dictionary, selected_unit_id: String = 
 					cell["unit_id"] = String(unit.get(&"id", ""))
 					cell["selected"] = String(unit.get(&"id", "")) == selected_unit_id
 				cells.append(cell)
-	return {"columns": maxi(columns, 1), "rows": maxi(rows, 1), "cells": cells}
+	var model := {"columns": maxi(columns, 1), "rows": maxi(rows, 1), "cells": cells}
+	model.merge(map_markers(chapter) if markers.is_empty() else markers)
+	return model
 
 
 ## 完整 HUD 模型。commands 由 battle.gd 按状态机生成（[{id,label,icon,enabled}]）。
@@ -165,7 +187,8 @@ static func hud_model(
 	can_end_turn: bool,
 	can_undo: bool,
 	can_host: bool,
-	hosting: bool
+	hosting: bool,
+	markers: Dictionary = {}
 ) -> Dictionary:
 	var units: Array = []
 	for value: Variant in (turn.units if turn != null else []):
@@ -183,7 +206,7 @@ static func hud_model(
 		"turn_order": turn_order_ids(turn.units if turn != null else [], phase),
 		"selected_unit_id": selected_id,
 		"commands": commands,
-		"minimap": minimap_model(grid, chapter, selected_id),
+		"minimap": minimap_model(grid, chapter, selected_id, markers),
 		"can_end_turn": can_end_turn,
 		"can_undo": can_undo,
 		"can_host": can_host,

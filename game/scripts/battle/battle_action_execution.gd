@@ -22,6 +22,7 @@ func _begin(actor: Dictionary, targets: Array) -> bool:
 		actor.hasActed = true
 		return false
 	_battle.mode = _battle.Mode.ANIMATING
+	_battle._engage_boss_music(actor, targets)
 	await _battle._story_flow.play_duels(actor, targets)
 	return _active()
 

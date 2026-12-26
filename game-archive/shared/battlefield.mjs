@@ -133,7 +133,7 @@ export function isStandableTerrain(terrainId) {
 const SIDES = ["playerUnits", "enemyUnits", "npcUnits"]
 const VICTORY_TYPES = "rout/defend_turns/seize/defeat_boss"
 // victory 的已知（可编辑）字段；其余字段视为未知，setVictory 原样保留。
-const VICTORY_KNOWN_FIELDS = new Set(["type", "turns", "cell"])
+const VICTORY_KNOWN_FIELDS = new Set(["type", "turns", "cell", "label"])
 const GLYPH_FALLBACK = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
 /** 返回建筑实例按比例取整后的未旋转占地。 */
@@ -772,8 +772,8 @@ export function setUnitMeta(document, side, index, meta = {}) {
 /**
  * 设置/清除胜利条件（字段级合并，不整对象替换）：
  *   { type: "rout" } | { type: "defend_turns", turns } |
- *   { type: "seize", cell: [x, y] } | { type: "defeat_boss" } | null（删除整个条件）
- * 仅更新已知字段（type/turns/cell）并按新类型移除不再适用的已知字段；
+ *   { type: "seize", cell: [x, y], label? } | { type: "defeat_boss" } | null（删除整个条件）
+ * 仅更新已知字段（type/turns/cell/label）并按新类型移除不再适用的已知字段；
  * 原 victory 的未知字段（如自定义备注）原样保留、值共享引用，输入里的
  * 未知字段不写入（编辑面只认已知字段）。与现有值等价（键序无关）时返回原引用。
  */
@@ -1070,6 +1070,9 @@ function validateVictoryValue(victory, terrain, units) {
     return
   }
   if (type === "seize") {
+    if (victory.label !== undefined && typeof victory.label !== "string") {
+      throw fail("victory.label 必须是字符串", "victory.label")
+    }
     const cell = victory.cell
     if (!Array.isArray(cell) || cell.length !== 2 || !isJsonInt(cell[0]) || !isJsonInt(cell[1])) {
       throw fail("victory.seize 的 \"cell\" 必须是 [x, y] 整数对", "victory.cell")
@@ -1089,13 +1092,18 @@ function validateVictoryValue(victory, terrain, units) {
   throw fail(`未知 victory 类型 ${quoted(type)}（可用: ${VICTORY_TYPES}）`, "victory.type")
 }
 
-// 字段级合并：已知字段（type/turns/cell）按新值写入、不再适用的按类型移除；
+// 字段级合并：已知字段（type/turns/cell/label）按新值写入、不再适用的按类型移除；
 // 原 victory 的未知字段原样保留（值共享引用，不深拷贝）；输入的未知字段不写入。
 function mergeVictory(current, victory) {
   const type = victory.type === undefined ? "rout" : victory.type
   const merged = { type }
   if (type === "defend_turns") merged.turns = victory.turns
-  if (type === "seize") merged.cell = [victory.cell[0], victory.cell[1]]
+  if (type === "seize") {
+    merged.cell = [victory.cell[0], victory.cell[1]]
+    // 只重选坐标时保留名称；显式传入空字符串可恢复坐标显示。
+    const label = victory.label ?? (current?.type === "seize" ? current.label : undefined)
+    if (typeof label === "string" && label.trim()) merged.label = label
+  }
   if (isPlainObject(current)) {
     for (const key of Object.keys(current)) {
       if (!VICTORY_KNOWN_FIELDS.has(key)) merged[key] = current[key]
@@ -1205,8 +1213,17 @@ function inspectPreserved(document) {
   if (document.time_of_day !== undefined && (!isJsonInt(document.time_of_day) || document.time_of_day < 0 || document.time_of_day > 23)) {
     throw fail("time_of_day 必须是 0..23 的整数小时", "time_of_day")
   }
+  const clockError = hoursPerTurnError(document.hours_per_turn)
+  if (clockError) throw fail(clockError, "hours_per_turn")
 
   return { warnings, terrainReadOnly }
+}
+
+export function hoursPerTurnError(value) {
+  if (value !== undefined && (!Number.isFinite(value) || value < 0)) {
+    return "每轮小时数（hours_per_turn）必须是非负有限数。"
+  }
+  return null
 }
 
 // 编辑目标格校验：界内、可通行、无单位占用（skip 指明移动时豁免的自己）。

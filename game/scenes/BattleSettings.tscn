@@ -50,6 +50,15 @@ text = "开启后，攻击与技能使用近平视交战镜头；反击、多段
 size_flags_horizontal = 3
 autowrap_mode = 3
 
+[node name="BattleShakeFlashToggle" type="CheckButton" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+tooltip_text = "关闭命中时的镜头震动、受击闪白和边框闪光，保留伤害数字。"
+text = "画面震动与闪光"
+script = ExtResource("check_button")
+
 [node name="TerrainHeading" type="Label" parent="Body"]
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
