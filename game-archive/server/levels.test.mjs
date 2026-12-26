@@ -234,7 +234,12 @@ test("关卡环境覆盖校验 BGM、天气和时间的值域", async (t) => {
     assert.equal(rejected.response.status, 400)
     assert.equal(rejected.body.path, `level.${field}`)
   }
-  for (const [weather, weather_level] of [[undefined, 3], ["snow", 3], ["fog", "2"], ["sandstorm", 6]]) {
+  for (const [weather, weather_level] of [["rain", 1], ["snow", 5]]) {
+    const saved = await createLevel(studio.base, projectId, { mapId: map.id, weather, weather_level })
+    assert.equal(saved.response.status, 201)
+    assert.equal(saved.body.document.weather_level, weather_level)
+  }
+  for (const [weather, weather_level] of [[undefined, 3], ["clear", 3], ["rain", 6], ["snow", 0], ["fog", "2"], ["sandstorm", 6]]) {
     const rejected = await createLevel(studio.base, projectId, { mapId: map.id, weather, weather_level })
     assert.equal(rejected.response.status, 400)
     assert.equal(rejected.body.path, "level.weather_level")

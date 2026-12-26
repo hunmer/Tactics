@@ -2,8 +2,8 @@ shader_type canvas_item;
 render_mode unshaded, blend_premul_alpha;
 
 // 雨雪粒子由 battle_weather.gdshader 在世界空间绘制。
-uniform float rain_amount : hint_range(0.0, 1.0) = 0.0;
-uniform float snow_amount : hint_range(0.0, 1.0) = 0.0;
+uniform float rain_amount : hint_range(0.0, 1.4) = 0.0;
+uniform float snow_amount : hint_range(0.0, 1.4) = 0.0;
 uniform vec2 lightning; // 落雷横坐标、闪光强度
 uniform float fog_amount = 0.0;
 uniform float sand_amount = 0.0;

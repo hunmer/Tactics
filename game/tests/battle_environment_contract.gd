@@ -158,7 +158,7 @@ func _check_storm(renderer: Node) -> void:
 	split.set_weather("snow")
 	for i in 100:
 		split.advance(0.05)
-	check(is_equal_approx(split.snow_cover, cover) and is_equal_approx(split.climate.fall_time, time), "分帧不改变雪量和飘落进度")
+	check(is_equal_approx(split.snow_cover, cover) and split.climate.fall_time.is_equal_approx(time), "分帧不改变雪量和飘落进度")
 	split.free()
 	check(cover > 0.0 and cover < 1.0 and field.intensity > 0.99, "暴雪逐步堆积")
 	renderer.rebuild_all()
@@ -217,7 +217,7 @@ func _check_weather_audio(renderer: Node) -> void:
 	check(surface.get_shader_parameter("flash") == 0.0, "切雪撤销河面闪光")
 	field.advance(0.1)
 	check(sound.rain.playing and sound.winter.playing and sound.winter.stream.loop, "雨雪交叉淡化")
-	field.advance(1.5)
+	field.advance(1.9)
 	check(not sound.rain.playing and not sound.thunder.playing, "转雪取消待播雷声")
 	field.set_weather("rain")
 	field.advance(4.5)
@@ -247,9 +247,10 @@ func _check_fog(renderer: Node, camera: Camera3D) -> void:
 	field.advance(4.5)
 	var rain_material: ShaderMaterial = field.layers.Weather.material_override
 	field.set_weather("fog")
-	check(not field.layers.has("Weather") and field._drop_indices.is_empty() and not field.materials.has(rain_material)
-		and field.climate.flash == Vector2.ZERO, "转雾立即撤销闪电和降水批次")
+	check(field.layers.has("Weather") and field.climate.flash == Vector2.ZERO, "转雾立即撤销闪电，保留淡出中的雨滴")
 	field.advance(Field.Weather.FADE_SECONDS)
+	check(not field.layers.has("Weather") and field._drop_indices.is_empty() and not field.materials.has(rain_material),
+		"转雾完成后释放降水批次")
 	field.update_haze(camera)
 	check(field.weather == "fog" and sky.fog_density > clear_density
 		and sky.fog_depth_begin > camera.presentation_distance and sky.fog_depth_end < clear_end, "迷雾加深远景，保留焦点")
@@ -262,7 +263,7 @@ func _check_fog(renderer: Node, camera: Camera3D) -> void:
 	field.update_haze(camera)
 	check(overlay.get_shader_parameter("fog_color") == sky.fog_light_color and sky.fog_light_color != day_color
 		and overlay.get_shader_parameter("fog_view") != view, "夜雾随昼夜变色并继续随风移动")
-	check(field.intensity == 0.0 and field.climate.fall_time == 0.0 and field.wetness == 0.0
+	check(field.intensity == 0.0 and field.climate.fall_time == Vector2.ZERO and field.wetness == 0.0
 		and not field.weather_audio.active, "雾中积水退干，不再推进降水和雷雨声")
 	field.set_weather("snow")
 	field.advance(2.0)
@@ -294,7 +295,7 @@ func _check_sandstorm(renderer: Node, camera: Camera3D) -> void:
 	check(field.weather == "sandstorm" and field.layers.has("Sandstorm") and not field.layers.has("Weather")
 		and field._drop_indices.is_empty() and field.climate.flash == Vector2.ZERO, "雨转沙尘暴只保留飞沙批次")
 	check(field.wetness == 0.0 and field.snow_cover == 0.0 and not field.weather_audio.active
-		and field.climate.fall_time == 0.0, "沙尘暴中地面退干，停止降水与雷雨声")
+		and field.climate.fall_time == Vector2.ZERO, "沙尘暴中地面退干，停止降水与雷雨声")
 	var sand: MultiMeshInstance3D = field.layers.Sandstorm
 	var material := sand.material_override as ShaderMaterial
 	check(sand.visible and sand.multimesh.instance_count == field.drops.size()
@@ -381,6 +382,61 @@ func _check_weather_levels(renderer: Node, camera: Camera3D) -> void:
 		field.advance(2.0)
 		check(field.climate.haze == Vector2.ZERO and not field._view._weather_overlay.visible
 			and not field.layers.has("Sandstorm"), mode + " 消散结束无残留")
+
+
+func _check_precipitation_levels(renderer: Node) -> void:
+	var field: Field = renderer.atmosphere
+	var overlay := field.weather_material
+	var clear_density := field.sky.fog_density
+	for mode in ["rain", "snow"]:
+		var player := field.weather_audio.rain if mode == "rain" else field.weather_audio.winter
+		var param := "rain_amount" if mode == "rain" else "snow_amount"
+		for level: int in [1, 2, 3, 4, 5, 1]:
+			var before := field.intensity
+			var rising := level > field.weather_level or field.weather == "clear"
+			field.set_weather(mode, level)
+			check(field.intensity == before and field.weather_level == level, "%s 调至 %d 级不跳变" % [mode, level])
+			var batch: MultiMeshInstance3D = field.layers.Weather
+			var previous := before
+			for tick in 8:
+				field.advance(0.25)
+				check(field.intensity > previous if rising else field.intensity < previous, "%s 调级中不受阵雨起伏干扰" % mode)
+				previous = field.intensity
+			check(field.layers.Weather == batch and batch.material_override.get_shader_parameter("intensity") == previous
+				and overlay.get_shader_parameter(param) == previous and player.playing, mode + " 复用粒子，远景和降水量同步")
+		field.set_weather(mode, 5)
+		field.advance(1.0)
+		var middle := field.intensity
+		var gain := player.volume_linear
+		field.set_weather("clear")
+		check(field.intensity == middle and field.layers.has("Weather"), mode + " 增强中途停止保留降水")
+		field.advance(1.0)
+		check(is_equal_approx(field.intensity, middle * 0.5) and player.volume_linear > 0.0 and player.volume_linear < gain
+			and field._view._weather_overlay.visible and field.sky.fog_density > clear_density, mode + " 停止时画面和声音逐渐减弱")
+		var phase := field.climate.fall_time
+		renderer.rebuild_all()
+		field.set_weather("clear")
+		check(field.layers.Weather.material_override.get_shader_parameter("fall_time") == phase,
+			mode + " 淡出中重建保留粒子和相位")
+		field.advance(1.0)
+		check(field.intensity == 0.0 and overlay.get_shader_parameter(param) == 0.0 and not field._view._weather_overlay.visible
+			and not field.layers.has("Weather") and field._drop_indices.is_empty() and not player.playing
+			and field.sky.fog_density == clear_density and field.strength == 1.0, mode + " 两秒后降水完全停止")
+	field.set_weather("rain", 5)
+	field.advance(2.0)
+	var drops: MultiMeshInstance3D = field.layers.Weather
+	var rain := field.intensity
+	field.set_weather("snow", 5)
+	field.advance(1.0)
+	check(field.layers.Weather == drops and drops.material_override.get_shader_parameter("snow_fraction") == 0.5
+		and is_equal_approx(field.climate.rain, rain * 0.5) and is_equal_approx(field.climate.snow, rain * 0.5)
+		and field.layers.Puddles.material_override.get_shader_parameter("intensity") == field.climate.rain,
+		"雨转雪共用批次，雨雪同时出现，水面只响应雨滴")
+	field.set_weather("rain", 1)
+	field.advance(2.0)
+	check(field.climate.snow == 0.0 and field.climate.rain > 0.0 and field.layers.Weather == drops, "雨雪交替中反向切回小雨")
+	field.set_weather("clear")
+	field.advance(12.0)
 
 
 func _check_river_course() -> void:
@@ -727,8 +783,10 @@ func _check_sunbeams(field: Field) -> void:
 		"林间斜光与地面光斑共用一个网格表面")
 	var layer := field.layers.Rays as MultiMeshInstance3D
 	field.set_weather("snow")
+	field.advance(2.0)
 	check(not layer.visible, "飘雪关闭日光束")
 	field.set_weather("clear")
+	field.advance(2.0)
 	check(layer.visible and field.layers.Rays.multimesh == rays, "放晴复用斜光落点")
 
 
@@ -867,7 +925,10 @@ func _check_streaming(camera: Camera3D) -> void:
 	camera.focus_position = Field.Iso.grid_to_world(Vector2i(84, 83))
 	stream.advance(renderer)
 	check(field._regions[center].layers.Sandstorm.material_override == sand_material
-		and field._drop_indices.is_empty(), "沙尘暴下新加载区块复用飞沙材质，不创建降水索引")
+		and field._regions[center].layers.Weather.material_override == field._regions[Vector2i(25, 25)].layers.Weather.material_override,
+		"过渡中新加载区块同时复用飞沙和残雪材质")
+	field.advance(1.0)
+	check(not field._regions[center].layers.has("Weather") and field._drop_indices.is_empty(), "沙尘暴下所有区块回收降水索引")
 	field.set_weather("snow")
 	check(field._regions[center].layers.has("Sandstorm") and field._regions[center].layers.has("Weather"), "雪花出现时保留消散中的飞沙")
 	field.advance(2.0)
@@ -972,10 +1033,14 @@ func _run() -> void:
 		check(not is_equal_approx(initial, lamp.light_energy) and is_equal_approx(halo.get_shader_parameter("energy"), lamp.light_energy), "地面与光晕同步呼吸 %d" % style)
 		var clear_energy := lamp.light_energy
 		env.set_weather("rain")
-		env.advance(0.0)
+		# 用相同的火焰动画相位比较天气对亮度的影响。
+		env.elapsed -= 2.0
+		env.advance(2.0)
 		var exposed := style == 1 or style >= 6
 		check((lamp.light_energy < clear_energy) == exposed and (halo.get_shader_parameter("damping") > 0.0) == exposed, "降雨只压低露天火焰 %d" % style)
 		env.set_weather("clear")
+		env.elapsed -= 6.0
+		env.advance(6.0)
 		env.strength = 4.0
 		env.advance(0.0)
 		check(is_equal_approx(lamp.light_energy, clear_energy) and halo.get_shader_parameter("wind") == env.wind and env.wind.length() > 1.5, "雨停恢复与强风传递 %d" % style)
@@ -1010,17 +1075,19 @@ func _run() -> void:
 	check(field_rain.drops.has(water_top), "雨滴落点贴合河面")
 	for weather in ["rain", "snow"]:
 		renderer.atmosphere.set_weather(weather)
+		field_rain.advance(2.0)
 		check(renderer.atmosphere.strength > 1.0 and renderer.atmosphere.layers.Weather.multimesh.instance_count == 6, weather)
 		check(field_rain.layers.Weather == precipitation and precipitation.multimesh.mesh == weather_mesh, "雨雪切换复用批次")
-		check(precipitation.material_override.get_shader_parameter("snow") == (weather == "snow"), "切换降水形态")
+		check(precipitation.material_override.get_shader_parameter("snow_fraction") == (1.0 if weather == "snow" else 0.0), "切换降水形态")
 	field_rain.set_night(1.0)
 	check(precipitation.material_override.get_shader_parameter("night") == 1.0, "降水亮度跟随昼夜")
 	field_rain.set_night(0.0)
 	var weather_material := precipitation.material_override
 	renderer.atmosphere.set_weather("clear")
+	field_rain.advance(2.0)
 	check(field_rain._drop_indices.is_empty(), "放晴后回收降水格索引")
 	check(not field_rain.materials.has(weather_material), "放晴后不再更新降水风场")
-	field_rain.advance(3.0)
+	field_rain.advance(1.0)
 	check(puddles.visible and puddles.material_override.get_shader_parameter("raining") == false, "雨停后保留静水")
 	field_rain.advance(3.0)
 	check(not puddles.visible and field_rain.wetness == 0.0, "放晴后退干")
@@ -1069,6 +1136,7 @@ func _run() -> void:
 	check(sky.background_mode == Environment.BG_CANVAS and sky.background_canvas_max_layer == -2, "远景仅位于三维战场之后")
 	field.set_night(1.0)
 	field.set_weather("rain")
+	field.advance(2.0)
 	check(field.valley.get_shader_parameter("night") == 1.0 and field.valley.get_shader_parameter("overcast") > 0.5, "雨夜远景")
 	var wide: float = field.focus_material.get_shader_parameter("max_blur_lod")
 	camera.presentation_distance = 7
@@ -1117,6 +1185,7 @@ func _run() -> void:
 	_check_fog(renderer, camera)
 	_check_sandstorm(renderer, camera)
 	_check_weather_levels(renderer, camera)
+	_check_precipitation_levels(renderer)
 	_check_edge_blend(renderer)
 	_check_river_course()
 	_check_water_tiles(renderer)

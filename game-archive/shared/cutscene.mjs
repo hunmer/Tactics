@@ -18,7 +18,7 @@
 //   wait      { seconds }
 //   join      {}                                  等待所有 async 走位结束
 //   place     { actor, to: [x,y]|null }           直接落位（出场）；null 退场
-//   weather   { mode, level? }                    切换天气，迷雾和沙尘暴可设 1..5 级（默认 3）
+//   weather   { mode, level? }                    切换天气，除晴天外可设 1..5 级（默认 3）
 // 纯表现数据：不参与任何确定性哈希与随机种子。
 
 export const CUTSCENE_OPS = Object.freeze(["cinematic", "camera", "follow", "move", "face", "say", "wait", "join", "place", "weather"])
@@ -57,13 +57,13 @@ const isSeconds = (value) => typeof value === "number" && Number.isFinite(value)
 const problem = (message, path) => ({ message, path })
 
 export function supportsWeatherLevel(mode) {
-  return mode === "fog" || mode === "sandstorm"
+  return mode !== "clear" && CUTSCENE_WEATHERS.includes(mode)
 }
 
 /** 地图、关卡和剧场共用等级规则。省略时由游戏应用默认值。 */
 export function weatherLevelError(mode, level) {
   if (level === undefined) return null
-  if (!supportsWeatherLevel(mode)) return "只有迷雾和沙尘暴可以设置天气等级"
+  if (!supportsWeatherLevel(mode)) return "设置天气等级前请选择雨天、雪天、迷雾或沙尘暴"
   return Number.isInteger(level) && level >= 1 && level <= 5 ? null : "天气等级必须是 1 到 5 的整数"
 }
 

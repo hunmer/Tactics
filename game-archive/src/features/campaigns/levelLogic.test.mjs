@@ -75,19 +75,19 @@ test("天气等级随关卡天气整体覆盖，旧关卡保留省略等级的�
   const map = { ...mapDocument, weather: "fog", weather_level: 5 }
   const base = { mapId: "map-1" }
   assert.deepEqual(compileLevelPreview(map, base), map)
-  for (const weather of ["fog", "sandstorm", "clear"]) {
+  for (const weather of ["clear", "rain", "snow", "fog", "sandstorm"]) {
     const legacy = { ...base, weather }
     assert.deepEqual(levelFormToDocument(levelDocumentToForm(legacy)).document, legacy)
     assert.equal("weather_level" in compileLevelPreview(map, legacy), false)
   }
-  for (const weather of ["fog", "sandstorm"]) {
+  for (const weather of ["rain", "snow", "fog", "sandstorm"]) {
     const form = { ...emptyLevelForm(base.mapId), weather, weatherLevel: 2 }
     const saved = levelFormToDocument(form).document
     assert.deepEqual(saved, { ...base, weather, weather_level: 2 })
     assert.equal(levelDocumentToForm(saved).weatherLevel, 2)
     assert.equal(compileLevelPreview(map, saved).weather_level, 2)
   }
-  for (const [weather, weatherLevel] of [["", 3], ["rain", 1], ["fog", 6], ["sandstorm", 1.5]]) {
+  for (const [weather, weatherLevel] of [["", 3], ["clear", 1], ["rain", 0], ["snow", 6], ["fog", 6], ["sandstorm", 1.5]]) {
     assert.equal(levelFormToDocument({ ...emptyLevelForm(base.mapId), weather, weatherLevel }).path, "level.weather_level")
   }
   assert.equal(map.weather_level, 5)

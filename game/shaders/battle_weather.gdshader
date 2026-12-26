@@ -1,11 +1,12 @@
 shader_type spatial;
 render_mode cull_disabled, unshaded, depth_draw_never;
 
-uniform bool snow;
+uniform float snow_fraction = 0.0;
 uniform vec2 wind;
 uniform float night;
-uniform float intensity = 1.0;
-uniform float fall_time;
+uniform float intensity = 0.0;
+uniform vec2 fall_time;
+varying flat float snow_mix;
 varying flat float opacity;
 varying flat float impact;
 varying flat float drift;
@@ -20,6 +21,10 @@ void vertex() {
 	vec3 pos = MODEL_MATRIX[3].xyz;
 	float band = UV2.x;
 	vec3 seed = random3(vec3(pos.xz, 7.0 + band * 13.0));
+	// 雨雪共用同一批面片。按独立于密度的种子逐片换形，换形瞬间透明。
+	snow_mix = snow_fraction - (0.06 + 0.88 * seed.y);
+	bool snow = snow_mix > 0.0;
+	float clock = snow ? fall_time.y : fall_time.x;
 	bool drip = !snow && ((INSTANCE_CUSTOM.w > 0.0 && band < 0.75)
 		|| (INSTANCE_CUSTOM.w < 0.0 && band < 0.25));
 	bool blowing = band < 0.25 && !drip && seed.z > (snow ? 0.56 : 0.75);
@@ -27,12 +32,12 @@ void vertex() {
 	if (blowing || drip) {
 		speed = (blowing ? 0.34 : 1.03) + 0.29 * seed.y;
 	}
-	float cycle = fall_time * speed + seed.x;
+	float cycle = clock * speed + seed.x;
 	float age = fract(cycle);
 	// 每次落点都变，始终限制在当前格顶面内。
 	vec3 drop = random3(vec3(pos.xz, floor(cycle) + band * 31.0 + 1.0));
 	pos.xz += (drop.xy - 0.5) * 0.61;
-	float size = 0.8 + 0.40 * drop.z;
+	float size = (0.8 + 0.40 * drop.z) * (1.0 + 0.65 * max(0.0, intensity - 1.0));
 	float height = 2.0 + 1.8 * band;
 	// 远景缩放时给细线保留约一个屏幕像素。
 	float w = PROJECTION_MATRIX[3].w + PROJECTION_MATRIX[2].w * (VIEW_MATRIX * vec4(pos, 1.0)).z;
@@ -44,7 +49,7 @@ void vertex() {
 	if (blowing) {
 		// 强风把远层的一部分小颗粒卷成贴地雪粉；低洼处积聚较厚的雨雾。
 		float life = 4.0 * age * (1.0 - age);
-		float gust = 0.5 + 0.5 * sin(fall_time * 2.3 - dot(pos.xz, vec2(1.3, 0.83)));
+		float gust = 0.5 + 0.5 * sin(clock * 2.3 - dot(pos.xz, vec2(1.3, 0.83)));
 		float low = 1.0 - smoothstep(0.35, 1.75, pos.y);
 		float side = dot(breeze, INV_VIEW_MATRIX[0].xz);
 		pos.xz += breeze * (age - 0.5) * (snow ? 0.58 : 0.20);
@@ -108,13 +113,15 @@ void vertex() {
 		opacity = (0.55 + 0.3 * band) * (1.0 - impact * impact);
 	}
 	// 让每一组粒子错开淡入，阵雨和暴雪仍用同一个绘制批次。
-	opacity *= smoothstep(seed.z - 0.24, seed.z, intensity);
+	opacity *= smoothstep(seed.z - 0.24, seed.z, intensity) * smoothstep(0.0, 0.20, intensity);
+	opacity *= smoothstep(0.0, 0.06, abs(snow_mix));
 	MODELVIEW_MATRIX = mat4(1.0);
 	MODELVIEW_MATRIX[3] = VIEW_MATRIX * vec4(pos, 1.0);
 }
 
 void fragment() {
 	vec2 p = abs(UV * 2.0 - 1.0);
+	bool snow = snow_mix > 0.0;
 	float alpha = opacity;
 	vec3 tint;
 	if (drift > 0.0) {

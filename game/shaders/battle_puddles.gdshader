@@ -62,6 +62,7 @@ void fragment() {
 		float radius = length(offset);
 		float d = radius - age * 0.34;
 		float decay = (1.0 - smoothstep(0.1, 1.0, age)) * smoothstep(seed - 0.22, seed, intensity);
+		decay *= smoothstep(0.0, 0.20, intensity);
 		float crest = 1.0 - smoothstep(0.009, 0.048, abs(d));
 		float wake = 1.0 - smoothstep(0.0, 0.06, abs(d + 0.082));
 		ring = (crest + 0.36 * wake) * decay * pool;

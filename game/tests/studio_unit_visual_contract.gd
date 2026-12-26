@@ -183,7 +183,7 @@ func _group_a_environment_config() -> void:
 		_expect(chapter.get("bgm") == "bgm_battle_boss", "A6 BGM 配置透传")
 		_expect(chapter.get("weather") == "rain", "A6 天气配置透传")
 		_expect(chapter.get("time_of_day") is int and chapter.time_of_day == 21, "A6 JSON 小时还原为整数")
-	for mode in ["fog", "sandstorm"]:
+	for mode in ["rain", "snow", "fog", "sandstorm"]:
 		var weather_doc := _battlefield_doc()
 		weather_doc.weather = mode
 		var legacy := BattlefieldLoader.load_battlefield_inline(weather_doc)
@@ -197,7 +197,9 @@ func _group_a_environment_config() -> void:
 		{"bgm": "../escape"},
 		{"weather": "storm"},
 		{"weather_level": 3},
-		{"weather": "rain", "weather_level": 2},
+		{"weather": "clear", "weather_level": 2},
+		{"weather": "rain", "weather_level": 0},
+		{"weather": "snow", "weather_level": 6},
 		{"weather": "fog", "weather_level": 0},
 		{"weather": "sandstorm", "weather_level": 6},
 		{"weather": "fog", "weather_level": 1.5},

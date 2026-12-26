@@ -76,12 +76,11 @@ func build_sunbeams(clearings: Dictionary, region: RefCounted) -> void:
 
 # 露天火焰受雨最明显，魔焰更耐雨。封闭灯罩和冰晶不压低焰高。
 func _lamp_damping(style: int) -> float:
-	if _field.weather != "rain":
-		return 0.0
+	var rain: float = _field.climate.rain
 	match style:
-		1: return _field.intensity * 0.66
-		7, 9: return _field.intensity * 0.55
-		6, 8: return _field.intensity * 0.32
+		1: return rain * 0.66
+		7, 9: return rain * 0.55
+		6, 8: return rain * 0.32
 	return 0.0
 
 

@@ -54,11 +54,10 @@ func _ready() -> void:
 	await get_tree().create_timer(0.72).timeout
 	for mode in ["fog", "sandstorm", "rain", "snow"]:
 		field.set_weather(mode)
-		# 前三张需等起雾、雾转沙和飞沙消散完成。
-		await capture(mode, Weather.FADE_SECONDS + 0.1 if mode != "snow" else 0.72)
+		await capture(mode, Weather.FADE_SECONDS + 0.1)
 	field.set_weather("clear")
 	battle.set_lighting_cycle_progress(0.0)
-	await capture("night")
+	await capture("night", Weather.FADE_SECONDS + 0.1)
 	for theme in ["desert", "alpine", "town"]:
 		show_variant(theme)
 		await capture(theme)

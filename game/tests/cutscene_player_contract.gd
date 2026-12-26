@@ -110,13 +110,16 @@ func _check_stage_ops() -> void:
 		{"op": "place", "actor": "keeper", "to": [1, 2]},
 		{"op": "move", "actor": "hero", "to": [3, 3], "async": true},
 		{"op": "weather", "mode": "snow"},
+		{"op": "weather", "mode": "snow", "level": 5},
+		{"op": "weather", "mode": "rain", "level": 2},
 		{"op": "weather", "mode": "fog"},
 		{"op": "weather", "mode": "fog", "level": 1},
 		{"op": "weather", "mode": "sandstorm", "level": 4},
 		{"op": "place", "actor": "hero", "to": null},
 	]), host, _captions())
 	var expected: Array[String] = ["begin:demo", "place:keeper>(1, 2)", "move:hero>3,3",
-		"weather:snow:3", "weather:fog:3", "weather:fog:1", "weather:sandstorm:4", "arrive:hero", "place:hero><null>", "finish"]
+		"weather:snow:3", "weather:snow:5", "weather:rain:2", "weather:fog:3", "weather:fog:1", "weather:sandstorm:4",
+		"arrive:hero", "place:hero><null>", "finish"]
 	_check(host.log == expected, "落位与天气顺序：%s" % str(host.log))
 	player.queue_free()
 

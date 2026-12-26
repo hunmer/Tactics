@@ -59,12 +59,16 @@ func _run() -> void:
 	var fog_rect: Rect2 = controls.get_node("fog").get_global_rect()
 	var environment_ok: bool = controls.get_node("fog").button_pressed and _shows_level(town, 2)
 	environment_ok = environment_ok and controls.get_node("Clock").text.ends_with("10:00") and root.get_visible_rect().encloses(controls.get_global_rect())
-	_click_weather(controls.get_node("rain"))
+	_click_weather(controls.get_node("clear"))
 	await process_frame
-	environment_ok = environment_ok and controls.get_node("rain").button_pressed and not level.visible \
+	environment_ok = environment_ok and controls.get_node("clear").button_pressed and not level.visible \
 		and controls.get_node("fog").get_global_rect() == fog_rect
-	_click_weather(controls.get_node("snow"))
-	environment_ok = environment_ok and town._route.is_empty() and controls.get_node("snow").button_pressed and not level.visible
+	var adjusted := {"rain": 2, "snow": 4, "fog": 1, "sandstorm": 5}
+	for mode in ["rain", "snow"]:
+		_click_weather(controls.get_node(mode))
+		environment_ok = environment_ok and controls.get_node(mode).button_pressed and _shows_level(town, 3)
+		level.get_node("Slider").value = adjusted[mode]
+		environment_ok = environment_ok and town._route.is_empty() and _shows_level(town, adjusted[mode])
 	controls.get_node("Time").value = 1320
 	if not environment_ok or town.renderer.atmosphere.weather != "snow" or town.renderer.atmosphere.night < 0.99 or not controls.get_node("Clock").text.ends_with("22:00"):
 		push_error("漫步控件初始状态=%s 区域=%s 视口=%s 天气=%s 夜色=%s 时间=%s" % [
@@ -80,15 +84,15 @@ func _run() -> void:
 			push_error("剧场切换天气后应同步漫步面板 " + mode)
 			quit(1)
 			return
-		var target_level := 5 if mode == "sandstorm" else 1
+		var target_level: int = adjusted[mode]
 		level.get_node("Slider").value = target_level
 		if not _shows_level(town, target_level):
 			push_error("滑条未同步天气等级 " + mode)
 			quit(1)
 			return
-	for mode in ["sandstorm", "clear", "fog"]:
+	for mode in ["sandstorm", "rain", "clear", "snow", "fog"]:
 		_click_weather(controls.get_node(mode))
-		var level_ok := not level.visible if mode == "clear" else _shows_level(town, 5 if mode == "sandstorm" else 1)
+		var level_ok := not level.visible if mode == "clear" else _shows_level(town, adjusted[mode])
 		if not level_ok or town.renderer.atmosphere.weather != mode or not controls.get_node(mode).button_pressed or not town._route.is_empty():
 			push_error("天气按钮应分别记住等级且不触发寻路 " + mode)
 			quit(1)

@@ -69,7 +69,7 @@ export interface LevelForm {
   bgm: string
   /** 空串 = 继承地图配置。 */
   weather: "" | WeatherMode
-  /** 迷雾、沙尘暴默认 3 级。 */
+  /** 除晴天外可设 1–5 级，默认 3 级。 */
   weatherLevel?: WeatherLevel
   /** 0..23 小时；空串 = 继承地图配置。 */
   timeOfDay: string

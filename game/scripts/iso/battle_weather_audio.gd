@@ -23,18 +23,18 @@ func _player(key: String, looping: bool) -> AudioStreamPlayer:
 	return player
 
 
-func advance(mode: String, intensity: float, delta: float) -> void:
-	if mode == "rain" and rain == null:
+func advance(rain_amount: float, snow_amount: float, storm: bool, delta: float) -> void:
+	if rain_amount > 0.0 and rain == null:
 		rain = _player("rain", true)
 		thunder = _player("thunder", false)
-	if mode == "snow" and winter == null:
+	if snow_amount > 0.0 and winter == null:
 		winter = _player("winter", true)
 	if rain != null:
-		_fade(rain, 0.44 * intensity if mode == "rain" else 0.0, delta)
-		if mode != "rain" and thunder.playing:
+		_fade(rain, 0.44 * rain_amount, delta)
+		if not storm and thunder.playing:
 			_fade(thunder, 0.0, delta)
 	if winter != null:
-		_fade(winter, 0.34 * intensity if mode == "snow" else 0.0, delta)
+		_fade(winter, 0.34 * snow_amount, delta)
 	active = (rain != null and (rain.playing or thunder.playing)) or (winter != null and winter.playing)
 
 

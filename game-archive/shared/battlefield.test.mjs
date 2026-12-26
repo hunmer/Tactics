@@ -192,8 +192,8 @@ test("战场环境字段校验 ID、天气与 0..23 小时时间", () => {
   assertBattlefieldError(() => inspectBattlefield({ ...document, time_of_day: 24 }), "time_of_day", "time_of_day")
 })
 
-test("天气等级仅适用于迷雾和沙尘暴，且必须是 1 到 5 的整数", () => {
-  for (const weather of ["fog", "sandstorm"]) {
+test("雨雪、迷雾和沙尘暴的天气等级必须是 1 到 5 的整数", () => {
+  for (const weather of ["rain", "snow", "fog", "sandstorm"]) {
     for (const weather_level of [1, 3, 5]) {
       assert.doesNotThrow(() => inspectBattlefield({ ...rowsDraft, weather, weather_level }))
     }
@@ -201,7 +201,7 @@ test("天气等级仅适用于迷雾和沙尘暴，且必须是 1 到 5 的整�
       assertBattlefieldError(() => inspectBattlefield({ ...rowsDraft, weather, weather_level }), "weather_level", "天气等级")
     }
   }
-  for (const weather of [undefined, "clear", "rain", "snow"]) {
+  for (const weather of [undefined, "clear"]) {
     assertBattlefieldError(() => inspectBattlefield({ ...rowsDraft, weather, weather_level: 2 }), "weather_level", "天气等级")
   }
 })

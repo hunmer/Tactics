@@ -11,8 +11,8 @@ export type CutsceneStep =
   | { op: "wait"; seconds: number }
   | { op: "join" }
   | { op: "place"; actor: string; to: CutsceneCell | null }
-  | { op: "weather"; mode: "clear" | "rain" | "snow"; level?: never }
-  | { op: "weather"; mode: "fog" | "sandstorm"; level?: WeatherLevel }
+  | { op: "weather"; mode: "clear"; level?: never }
+  | { op: "weather"; mode: "rain" | "snow" | "fog" | "sandstorm"; level?: WeatherLevel }
 export type CutsceneOp = CutsceneStep["op"]
 export type WeatherMode = Extract<CutsceneStep, { op: "weather" }>["mode"]
 export interface Cutscene {
@@ -27,7 +27,7 @@ export interface CutsceneProblem { message: string; path: string }
 export const CUTSCENE_OPS: readonly CutsceneOp[]
 export const CUTSCENE_TRIGGERS: readonly ("manual" | "on_enter" | "story")[]
 export const CUTSCENE_WEATHERS: readonly WeatherMode[]
-export function supportsWeatherLevel(mode: unknown): mode is "fog" | "sandstorm"
+export function supportsWeatherLevel(mode: unknown): mode is Exclude<WeatherMode, "clear">
 export function weatherLevelError(mode: unknown, level: unknown): string | null
 export const CUTSCENE_STYLES: readonly ("bubble" | "box")[]
 export const LEADER_REF: "@leader"

@@ -31,7 +31,7 @@ const OP_HELP = [
   ["wait", "{ seconds }", "停顿"],
   ["join", "{}", "等待 async 走位"],
   ["place", "{ actor, to | null }", "直接落位 / 退场"],
-  ["weather", "{ mode, level? }", `${CUTSCENE_WEATHERS.join(" / ")}，迷雾和沙尘暴可设 1–5 级，默认 3 级`],
+  ["weather", "{ mode, level? }", `${CUTSCENE_WEATHERS.join(" / ")}，除晴天外可设 1–5 级，默认 3 级`],
 ] as const
 
 interface CutscenePanelProps {
