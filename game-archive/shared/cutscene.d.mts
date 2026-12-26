@@ -1,6 +1,6 @@
 export type CutsceneCell = [number, number]
 export type CutsceneTarget = string | CutsceneCell
-export type WeatherMode = "clear" | "rain" | "snow" | "fog"
+export type WeatherMode = "clear" | "rain" | "snow" | "fog" | "sandstorm"
 export type CutsceneStep =
   | { op: "cinematic"; on: boolean }
   | { op: "camera"; focus: CutsceneTarget; seconds?: number }

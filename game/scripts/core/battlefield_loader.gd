@@ -11,7 +11,7 @@
 ##     "description": "……",                # 可选，UI 列表里展示
 ##     "hosting": false,                   # 可选，true=进战斗后玩家方托管自动打
 ##     "bgm": "bgm_battle_boss",           # 可选，音轨 ID；缺省继承游戏默认音乐
-##     "weather": "rain",                  # 可选：clear/rain/snow/fog
+##     "weather": "rain",                  # 可选：clear/rain/snow/fog/sandstorm
 ##     "time_of_day": 21,                   # 可选，开场小时 0..23；之后继续昼夜循环
 ##     "legend": { "f": "forest" },        # 可选，单字符 → 地形名，覆盖默认表
 ##     "rows": [                           # 写法一：字符画（每行等长，缺省图例见 DEFAULT_LEGEND）

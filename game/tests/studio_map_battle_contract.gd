@@ -28,7 +28,10 @@ func _run() -> void:
 	file.store_string(JSON.stringify({
 		"name": "场景测试", "mapType": "scene", "rows": ["....", "....", "...."],
 		"weather": "rain", "time_of_day": 10,
-		"cutscenes": [{"id": "mist", "steps": [{"op": "weather", "mode": "fog"}]}],
+		"cutscenes": [
+			{"id": "sandstorm", "steps": [{"op": "weather", "mode": "sandstorm"}]},
+			{"id": "fog", "steps": [{"op": "weather", "mode": "fog"}]},
+		],
 		"playerUnits": [{"classId": "swordsman", "x": 0, "y": 1}],
 		"enemyUnits": [{"classId": "berserker", "x": 3, "y": 1}],
 	}))
@@ -54,12 +57,14 @@ func _run() -> void:
 			town.renderer.atmosphere.night, controls.get_node("Clock").text])
 		quit(1)
 		return
-	if not await town.play_cutscene("mist") or town.renderer.atmosphere.weather != "fog" \
-			or not controls.get_node("fog").button_pressed or controls.get_node("snow").button_pressed:
-		push_error("剧场切换迷雾后应同步漫步面板")
-		quit(1)
-		return
-	for mode in ["clear", "fog"]:
+	for mode in ["sandstorm", "fog"]:
+		var previous: String = town.renderer.atmosphere.weather
+		if not await town.play_cutscene(mode) or town.renderer.atmosphere.weather != mode \
+				or not controls.get_node(mode).button_pressed or controls.get_node(previous).button_pressed:
+			push_error("剧场切换天气后应同步漫步面板 " + mode)
+			quit(1)
+			return
+	for mode in ["sandstorm", "clear", "fog"]:
 		_click_weather(controls.get_node(mode))
 		if town.renderer.atmosphere.weather != mode or not controls.get_node(mode).button_pressed or not town._route.is_empty():
 			push_error("天气按钮应切换效果且不触发寻路 " + mode)

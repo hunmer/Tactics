@@ -279,6 +279,53 @@ func _check_fog(renderer: Node, camera: Camera3D) -> void:
 		and sky.fog_depth_end == clear_end and field.layers.Dust.visible, "放晴恢复原雾距和微尘")
 
 
+func _check_sandstorm(renderer: Node, camera: Camera3D) -> void:
+	var field: Field = renderer.atmosphere
+	var overlay := field.weather_material
+	var clear_color := field.sky.fog_light_color
+	var clear_density := field.sky.fog_density
+	field.set_weather("rain")
+	field.advance(4.5)
+	field.set_weather("sandstorm")
+	field.advance(6.0)
+	field.update_haze(camera)
+	check(field.weather == "sandstorm" and field.layers.has("Sandstorm") and not field.layers.has("Weather")
+		and field._drop_indices.is_empty() and field.climate.flash == Vector2.ZERO, "雨转沙尘暴只保留飞沙批次")
+	check(field.wetness == 0.0 and field.snow_cover == 0.0 and not field.weather_audio.active
+		and field.climate.fall_time == 0.0, "沙尘暴中地面退干，停止降水与雷雨声")
+	var sand: MultiMeshInstance3D = field.layers.Sandstorm
+	var material := sand.material_override as ShaderMaterial
+	check(sand.visible and sand.multimesh.instance_count == field.drops.size()
+		and material.shader.get_shader_uniform_list().any(func(u): return u.name == "wind"), "普通地形也有随风飞沙")
+	check(overlay.shader.get_shader_uniform_list().any(func(u): return u.name == "sandstorm")
+		and overlay.get_shader_parameter("sandstorm") and not overlay.get_shader_parameter("fog_enabled")
+		and field.sky.fog_density > clear_density and field.sky.fog_light_color.r > field.sky.fog_light_color.b
+		and field.sky.fog_depth_begin > camera.presentation_distance, "暖色沙墙在焦点后方加深")
+	var view: Vector4 = overlay.get_shader_parameter("fog_view")
+	field.set_weather("sandstorm")
+	field.set_night(1.0)
+	field.advance(0.5)
+	field.update_haze(camera)
+	check(field.layers.Sandstorm == sand and material.get_shader_parameter("night") == 1.0
+		and overlay.get_shader_parameter("fog_color") == field.sky.fog_light_color, "重复切换复用批次，夜间沙尘同步变暗")
+	check(field.strength > 1.7 and material.get_shader_parameter("wind") == field.wind
+		and overlay.get_shader_parameter("sand_wind") == field.wind and overlay.get_shader_parameter("fog_view") != view,
+		"沙墙与飞沙共用阵风，入夜后继续移动")
+	field.set_reduced_effects(true)
+	check(not sand.visible and field._view._weather_overlay.visible, "低画质保留沙墙，隐藏细沙")
+	field.set_reduced_effects(false)
+	field.set_night(0.0)
+	field.set_weather("fog")
+	check(not is_instance_valid(sand) and not field.materials.has(material) and not overlay.get_shader_parameter("sandstorm")
+		and overlay.get_shader_parameter("fog_enabled") and field.sky.fog_light_color == clear_color, "转雾回收飞沙并恢复冷色")
+	field.set_weather("sandstorm")
+	renderer.rebuild_all()
+	check(field.layers.has("Sandstorm") and not field.layers.Dust.visible, "重建地形保留飞沙")
+	field.set_weather("clear")
+	check(not field.layers.has("Sandstorm") and field.strength == 1.0 and field.sky.fog_density == clear_density
+		and field.sky.fog_light_color == clear_color and not field._view._weather_overlay.visible, "放晴恢复风力与远景")
+
+
 func _check_river_course() -> void:
 	var points: Array[Vector3] = []
 	var banks := PackedByteArray([11, 10, 6, 5, 13, 15])
@@ -755,6 +802,17 @@ func _check_streaming(camera: Camera3D) -> void:
 		and not field._drop_indices.has(Vector2i(84, 84)) and field.climate._snow_image.get_pixel(84, 84).r == 0.0,
 		"远离后回收水面、降水、积雪和格索引")
 	check(field._regions.size() == stream._loaded.size(), "环境区块跟随地形回收")
+	field.set_weather("sandstorm")
+	var far_region: Field.Region = field._regions[Vector2i(25, 25)]
+	var sand: MultiMeshInstance3D = far_region.layers.Sandstorm
+	var sand_material := sand.material_override
+	camera.focus_position = Field.Iso.grid_to_world(Vector2i(84, 83))
+	stream.advance(renderer)
+	check(field._regions[center].layers.Sandstorm.material_override == sand_material
+		and field._drop_indices.is_empty(), "沙尘暴下新加载区块复用飞沙材质，不创建降水索引")
+	field.set_weather("snow")
+	check(not is_instance_valid(sand) and not field._regions[center].layers.has("Sandstorm")
+		and field._regions[center].layers.has("Weather"), "切回降雪回收所有区块的飞沙")
 	renderer.free()
 
 
@@ -997,6 +1055,7 @@ func _run() -> void:
 	_check_storm(renderer)
 	_check_weather_audio(renderer)
 	_check_fog(renderer, camera)
+	_check_sandstorm(renderer, camera)
 	_check_edge_blend(renderer)
 	_check_river_course()
 	_check_water_tiles(renderer)

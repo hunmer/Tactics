@@ -356,6 +356,7 @@ export function MapLevelDialog(props: {
                       <SelectItem value="rain">下雨</SelectItem>
                       <SelectItem value="snow">下雪</SelectItem>
                       <SelectItem value="fog">迷雾</SelectItem>
+                      <SelectItem value="sandstorm">沙尘暴</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

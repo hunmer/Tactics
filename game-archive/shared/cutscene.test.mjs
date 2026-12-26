@@ -82,6 +82,7 @@ test("章回剧场要求绑定幕，出退场和天气步骤合法", () => {
   const steps = [
     { op: "place", actor: "a", to: null }, { op: "place", actor: "a", to: [2, 3] },
     { op: "weather", mode: "snow" }, { op: "weather", mode: "fog" },
+    { op: "weather", mode: "sandstorm" },
   ]
   assert.equal(cutscenesProblem([{ id: "a", trigger: "story", captions: { chapter: "ch", scene: "s" }, steps }]), null)
   assert.equal(cutsceneProblem({ id: "a", trigger: "story", steps }).path, "captions")

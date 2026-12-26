@@ -28,6 +28,10 @@ var drops := _main.drops
 var _regions := {}
 var _shared := {}
 const Weather := preload("res://scripts/iso/battle_weather.gd")
+const WEATHER_SHADERS := {
+	"Weather": preload("res://shaders/battle_weather.gdshader"),
+	"Sandstorm": preload("res://shaders/battle_sandstorm.gdshader"),
+}
 var climate := Weather.new(self, _shared)
 var weather: String:
 	get: return climate.weather
@@ -110,7 +114,9 @@ func advance(delta: float) -> void:
 		if _shared.has("Grass"):
 			_shared.Grass.set_shader_parameter("pulse", pulse)
 	var gust := 0.85 + 0.28 * sin(elapsed * 0.79) + 0.12 * sin(elapsed * 1.93)
-	var gale := 1.0 if weather == "clear" else 0.65 + intensity * (1.15 if weather == "snow" else 0.7)
+	var gale := 1.0
+	if climate.precipitating or weather == "fog":
+		gale = 0.65 + intensity * (1.15 if weather == "snow" else 0.7)
 	wind = direction.normalized() * maxf(strength, 0.0) * (gust * gale + pulse.z * 0.65)
 	if sky != null or not grounds.is_empty() or not vegetation.canopies.is_empty() or not roofs.is_empty():
 		_advance_sky(delta)
@@ -153,7 +159,7 @@ func _process(delta: float) -> void:
 
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 const SKY_LAYERS := ["Grass", "Glints", "Falls", "Rays", "Dust"]
-const NIGHT_LAYERS := ["Weather", "Puddles", "Cliffs", "Fireflies", "Rays", "Dust", "Glints", "Falls", "Leaves", "MapleLeaves"]
+const NIGHT_LAYERS := ["Weather", "Sandstorm", "Puddles", "Cliffs", "Fireflies", "Rays", "Dust", "Glints", "Falls", "Leaves", "MapleLeaves"]
 const LANDSCAPES := ["forest", "desert", "alpine", "town"]
 var landscape_override := ""
 var landscape := "forest"
@@ -351,7 +357,7 @@ func batch(region: Region, label: String, points: Array[Vector3], size: Vector2,
 	if not _shapes.has(label):
 		if label == "Falls":
 			_shapes[label] = Water.RiverFalls.mesh()
-		elif label == "Weather":
+		elif label in WEATHER_SHADERS:
 			_shapes[label] = _layered_quads([0.0, 0.5, 1.0])
 		elif label == "Rays":
 			_shapes[label] = _layered_quads([0.0, 1.0])
@@ -375,7 +381,7 @@ func batch(region: Region, label: String, points: Array[Vector3], size: Vector2,
 			mesh.set_instance_custom_data(index, climate.drips.get(cell, Color.TRANSPARENT))
 	layer.multimesh = mesh
 	layer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	layer.extra_cull_margin = 4.5 if label in ["Weather", "Rays"] else 2.0
+	layer.extra_cull_margin = 4.5 if label in WEATHER_SHADERS or label == "Rays" else 2.0
 	var material: ShaderMaterial = _shared.get(label)
 	if material == null:
 		material = ShaderMaterial.new()
@@ -459,13 +465,13 @@ var focus_cursor: Node2D:
 
 
 func use_sky(environment: Environment) -> void:
-	_view.use_sky(self, environment, air, night)
+	_view.use_sky(self, environment, air)
 	climate.sync_sky()
-	_view.set_weather_visible(weather != "clear")
+	_view.set_weather(weather, night)
 
 
 func update_haze(camera: Camera3D) -> void:
-	_view.update_haze(camera, units, weather == "fog", air.travel)
+	_view.update_haze(camera, units, air.travel, wind)
 
 
 var night := 0.0
@@ -501,6 +507,8 @@ func set_reduced_effects(enabled: bool) -> void:
 
 
 func _set_visibility(region: Region) -> void:
+	if region.layers.has("Sandstorm"):
+		region.layers.Sandstorm.visible = not _reduced_effects
 	if region.layers.has("Fireflies"):
 		region.layers.Fireflies.visible = not _reduced_effects and night > 0.05 and weather == "clear"
 	for label in ["Rays", "Dust"]:
@@ -553,13 +561,14 @@ static func _layered_quads(layers_uv: Array[float]) -> ArrayMesh:
 
 func set_weather(mode: String) -> void:
 	climate.set_mode(mode)
-	_view.set_weather_visible(weather != "clear")
-	strength = 1.7 if weather == "rain" else (1.2 if weather == "snow" else 1.0)
+	_view.set_weather(weather, night)
+	strength = Weather.WIND_STRENGTH[weather]
 	if not climate.precipitating:
 		_drop_indices.clear()
-		if _shared.has("Weather"):
-			materials.erase(_shared.Weather)
-			_shared.erase("Weather")
+	for label in WEATHER_SHADERS:
+		if label != climate.particle_layer and _shared.has(label):
+			materials.erase(_shared[label])
+			_shared.erase(label)
 	for region: Region in _regions.values():
 		_set_region_weather(region)
 		_set_visibility(region)
@@ -575,13 +584,16 @@ func _set_region_weather(region: Region) -> void:
 			_shared.Puddles.set_shader_parameter("basins", PuddleMap.texture())
 		_shared.Puddles.set_shader_parameter("raining", weather == "rain")
 		_shared.Puddles.set_shader_parameter("intensity", intensity)
-	if not climate.precipitating:
-		if region.layers.has("Weather"):
-			region.layers.Weather.free()
-			region.layers.erase("Weather")
-	elif not region.drops.is_empty():
-		if not region.layers.has("Weather"):
-			batch(region, "Weather", region.drops, Vector2.ONE, preload("res://shaders/battle_weather.gdshader"))
+	var active := climate.particle_layer
+	for label in WEATHER_SHADERS:
+		if label != active and region.layers.has(label):
+			region.layers[label].free()
+			region.layers.erase(label)
+	if active.is_empty() or region.drops.is_empty():
+		return
+	if not region.layers.has(active):
+		batch(region, active, region.drops, Vector2.ONE, WEATHER_SHADERS[active])
+	if climate.precipitating:
 		_shared.Weather.set_shader_parameter("snow", weather == "snow")
 		_shared.Weather.set_shader_parameter("intensity", intensity)
 		_shared.Weather.set_shader_parameter("fall_time", climate.fall_time)

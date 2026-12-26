@@ -71,6 +71,8 @@ func _check_layouts() -> void:
 		var key := file.get_basename()
 		if key == "immersive_hud":
 			_expect(layout.has_node("%SkillPortrait"), "出招卡应预置发动者头像")
+		if key == "town_environment":
+			_expect(layout.has_node("Rows/Row/sandstorm"), "漫步面板应预置沙尘暴按钮")
 		if required.has(key):
 			_expect(layout.has_node(required[key]), file + " 缺少固定控件 " + required[key])
 			required.erase(key)

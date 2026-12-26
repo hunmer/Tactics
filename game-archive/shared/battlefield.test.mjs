@@ -186,6 +186,7 @@ test("战场环境字段校验 ID、天气与 0..23 小时时间", () => {
   }
   assert.equal(inspectBattlefield(document).grid[0].length, 3)
   assert.doesNotThrow(() => inspectBattlefield({ ...document, weather: "fog" }))
+  assert.doesNotThrow(() => inspectBattlefield({ ...document, weather: "sandstorm" }))
   assertBattlefieldError(() => inspectBattlefield({ ...document, bgm: "../escape" }), "bgm", "BGM")
   assertBattlefieldError(() => inspectBattlefield({ ...document, weather: "storm" }), "weather", "天气")
   assertBattlefieldError(() => inspectBattlefield({ ...document, time_of_day: 24 }), "time_of_day", "time_of_day")

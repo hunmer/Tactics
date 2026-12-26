@@ -16,7 +16,7 @@ extends RefCounted
 
 const OPS: Array[String] = ["cinematic", "camera", "follow", "move", "face", "say", "wait", "join", "place", "weather"]
 const TRIGGERS: Array[String] = ["manual", "on_enter", "story"]
-const WEATHERS: Array[String] = ["clear", "rain", "snow", "fog"]
+const WEATHERS: Array[String] = ["clear", "rain", "snow", "fog", "sandstorm"]
 const STYLES: Array[String] = ["bubble", "box"]
 const LEADER_REF := "@leader"
 const NARRATOR := "narrator"

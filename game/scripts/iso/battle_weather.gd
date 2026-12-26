@@ -3,11 +3,14 @@ extends RefCounted
 
 const PuddleMap := preload("res://scripts/iso/battle_steps.gd").PuddleMap
 const WeatherAudio = preload("res://scripts/iso/battle_weather_audio.gd")
+const WIND_STRENGTH := {"clear": 1.0, "rain": 1.7, "snow": 1.2, "fog": 1.0, "sandstorm": 2.8}
 var weather_audio: WeatherAudio
 var flash := Vector2.ZERO
 var weather := "clear"
 var precipitating: bool:
 	get: return weather == "rain" or weather == "snow"
+var particle_layer: String:
+	get: return "Weather" if precipitating else ("Sandstorm" if weather == "sandstorm" else "")
 var wetness := 0.0
 var intensity := 0.0
 var snow_cover := 0.0
@@ -67,7 +70,7 @@ func advance(delta: float) -> void:
 
 
 func set_mode(mode: String) -> void:
-	var next := mode if mode in ["snow", "rain", "fog"] else "clear"
+	var next := mode if WIND_STRENGTH.has(mode) else "clear"
 	if next != weather:
 		if flash.y > 0.0:
 			set_flash(Vector2.ZERO)
@@ -189,6 +192,8 @@ func _sync_snow() -> void:
 
 
 func overcast() -> float:
+	if weather == "sandstorm":
+		return 0.9
 	if weather == "fog":
 		return 0.82
 	return 0.0 if weather == "clear" else 0.58 + intensity * 0.42
@@ -212,8 +217,11 @@ func sync_sky() -> void:
 	_field.weather_material.set_shader_parameter("rain_amount", intensity if weather == "rain" else 0.0)
 	_field.weather_material.set_shader_parameter("snow_amount", intensity if weather == "snow" else 0.0)
 	_field.weather_material.set_shader_parameter("fog_enabled", weather == "fog")
+	_field.weather_material.set_shader_parameter("sandstorm", weather == "sandstorm")
 	if precipitating:
 		_field.sky.fog_density = 0.33 + intensity * 0.22
+	elif weather == "sandstorm":
+		_field.sky.fog_density = 0.72
 	else:
 		_field.sky.fog_density = 0.64 if weather == "fog" else 0.22
 

@@ -12,6 +12,7 @@ var focus_material := ShaderMaterial.new()
 var _backdrop: CanvasLayer
 var _focus: CanvasLayer
 var _weather_overlay: ColorRect
+var _weather := "clear"
 
 
 func _layer(host: Node, label: String, order: int) -> CanvasLayer:
@@ -55,12 +56,14 @@ func _size_backdrop(output: TextureRect, buffer: SubViewport) -> void:
 		buffer.size = Vector2i(maxi(2, roundi(320.0 * output.size.aspect())), 320)
 
 
-func set_weather_visible(enabled: bool) -> void:
+func set_weather(mode: String, night: float) -> void:
+	_weather = mode
 	if _weather_overlay != null:
-		_weather_overlay.visible = enabled
+		_weather_overlay.visible = mode != "clear"
+		set_night(night)
 
 
-func use_sky(host: Node, environment: Environment, air: BattleSky, night: float) -> void:
+func use_sky(host: Node, environment: Environment, air: BattleSky) -> void:
 	if _focus == null:
 		_focus = _layer(host, "LandscapeFocus", -1)
 		# WebGL 避免为移轴模糊每帧复制屏幕并生成 mipmap。
@@ -80,13 +83,15 @@ func use_sky(host: Node, environment: Environment, air: BattleSky, night: float)
 	sky.fog_enabled = true
 	sky.fog_mode = Environment.FOG_MODE_DEPTH
 	sky.fog_sky_affect = 0.0
-	set_night(night)
 
 
 func set_night(night: float) -> void:
 	if sky != null:
 		valley.set_shader_parameter("night", night)
-		sky.fog_light_color = Color("c3d5df").lerp(Color("253452"), night)
+		if _weather == "sandstorm":
+			sky.fog_light_color = Color("e6aa60").lerp(Color("664739"), night)
+		else:
+			sky.fog_light_color = Color("c3d5df").lerp(Color("253452"), night)
 		weather_material.set_shader_parameter("fog_color", sky.fog_light_color)
 
 
@@ -98,7 +103,7 @@ func set_indoors(indoor: bool) -> void:
 		_focus.visible = not indoor
 
 
-func update_haze(camera: Camera3D, units: Dictionary, foggy: bool, travel: Vector2) -> void:
+func update_haze(camera: Camera3D, units: Dictionary, travel: Vector2, wind: Vector2) -> void:
 	var focus := float(camera.get("presentation_distance"))
 	var closeup := 1.0 - smoothstep(8.0, 35.0, focus)
 	# 同一缩放下大窗口的相机距离更远，按地图倍率保留透视模式的前后景层次。
@@ -113,11 +118,15 @@ func update_haze(camera: Camera3D, units: Dictionary, foggy: bool, travel: Vecto
 		focus_material.set_shader_parameter("max_blur_lod", lerpf(0.85, 2.1, closeup))
 		focus_material.set_shader_parameter("focus_half_height", lerpf(0.33, 0.22, closeup))
 		_update_foreground(camera, closeup, units)
-	# 浓雾仍从焦点后方开始。近处薄雾随镜头平移、旋转和风场缓慢流动。
+	# 雾和沙尘都从焦点后方开始加深，近处随镜头与风场移动。
+	var foggy := _weather == "fog" or _weather == "sandstorm"
 	sky.fog_depth_begin = focus + (0.5 if foggy else 1.5)
 	sky.fog_depth_end = focus + (10.0 if foggy else 15.0)
 	if foggy:
 		var origin := Vector2(target.x, target.z) * 0.022 - travel * 0.04
+		if _weather == "sandstorm":
+			origin = Vector2(target.x, target.z) * 0.045 - travel * 0.19
+			weather_material.set_shader_parameter("sand_wind", wind)
 		weather_material.set_shader_parameter("fog_view", Vector4(origin.x, origin.y, axis.x, axis.z))
 
 

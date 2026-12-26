@@ -51,7 +51,7 @@ func _ready() -> void:
 	await capture("rotated")
 	battle._reset_camera_rotation()
 	await get_tree().create_timer(0.72).timeout
-	for mode in ["fog", "rain", "snow"]:
+	for mode in ["fog", "sandstorm", "rain", "snow"]:
 		field.set_weather(mode)
 		await capture(mode)
 	field.set_weather("clear")

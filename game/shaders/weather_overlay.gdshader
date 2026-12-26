@@ -6,16 +6,42 @@ uniform float rain_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float snow_amount : hint_range(0.0, 1.0) = 0.0;
 uniform vec2 lightning; // 落雷横坐标、闪光强度
 uniform bool fog_enabled = false;
+uniform bool sandstorm = false;
+uniform vec2 sand_wind;
 uniform vec4 fog_color : source_color;
 uniform vec4 fog_view = vec4(0.0, 0.0, 0.707107, -0.707107); // 风场与镜头的相对位移、镜头右向 XZ
 uniform sampler2D cloud_map : filter_linear_mipmap, repeat_enable;
 
-vec4 drifting_fog(vec2 uv, float vignette, float aspect) {
-	// 复用云图的低分辨率层，拉成两层交错的薄雾，棋盘中心保持通透。
+vec2 haze_plane(vec2 uv, float aspect) {
 	vec2 right = fog_view.zw;
 	vec2 down = vec2(-right.y, right.x);
-	vec2 p = right * (uv.x - 0.5) * aspect
+	return right * (uv.x - 0.5) * aspect
 		+ down * (uv.y - 0.5) * 2.2;
+}
+
+vec4 blowing_sand(vec2 uv, vec2 p, float vignette) {
+	// 转到顺风坐标。宽沙墙后面掠过速度更快的窄尘带，镜头转向时风向仍跟随地图。
+	float speed = length(sand_wind);
+	vec2 along = speed > 0.001 ? sand_wind / speed : vec2(1.0, 0.0);
+	vec2 across = vec2(-along.y, along.x);
+	vec2 local = vec2(dot(p, along), dot(p, across));
+	vec2 flow = vec2(dot(fog_view.xy, along), dot(fog_view.xy, across));
+	vec2 bank_uv = (local + flow) * vec2(0.68, 1.25);
+	float bank = textureLod(cloud_map, bank_uv, 2.8).r;
+	vec2 trail_uv = (local + flow * 1.7) * vec2(0.83, 3.9) + vec2(0.32, bank * 0.13);
+	float trail = textureLod(cloud_map, trail_uv, 2.1).r;
+	float streak = textureLod(cloud_map, (local + flow * 2.6) * vec2(1.35, 11.0), 1.8).r;
+	float gust = smoothstep(1.0, 3.5, speed);
+	float dust = bank * 0.32 + trail * 0.22 + streak * (0.05 + gust * 0.09);
+	float distance_fade = 1.0 - smoothstep(0.03, 0.50, uv.y);
+	float alpha = 0.105 + 0.24 * distance_fade + 0.14 * vignette + 0.05 * gust
+		+ dust * (0.4 + 0.45 * vignette + 0.28 * distance_fade);
+	vec3 tint = fog_color.rgb * mix(vec3(0.76, 0.58, 0.42), vec3(1.14, 1.14, 1.18), 0.50 + trail * 0.5 - bank * 0.35);
+	return vec4(tint, 1.0) * min(alpha, 0.76);
+}
+
+vec4 drifting_fog(vec2 uv, vec2 p, float vignette) {
+	// 复用云图的低分辨率层，拉成两层交错的薄雾，棋盘中心保持通透。
 	float bank = textureLod(cloud_map, p * 0.58 + fog_view.xy, 3.0).r;
 	float wisp = textureLod(cloud_map, p + fog_view.xy * 2.2 + vec2(0.43, 0.71), 2.4).r;
 	float far_haze = 1.0 - smoothstep(0.02, 0.48, uv.y);
@@ -54,8 +80,10 @@ vec4 storm_tint(vec2 uv, float vignette) {
 
 void fragment() {
 	float vignette = smoothstep(0.24, 0.82, length(UV - vec2(0.5)));
-	if (fog_enabled) {
-		COLOR = drifting_fog(UV, vignette, SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x);
+	if (sandstorm) {
+		COLOR = blowing_sand(UV, haze_plane(UV, SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x), vignette);
+	} else if (fog_enabled) {
+		COLOR = drifting_fog(UV, haze_plane(UV, SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x), vignette);
 	} else {
 		COLOR = storm_tint(UV, vignette);
 	}
