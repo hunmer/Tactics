@@ -1,0 +1,14 @@
+{
+  "projectId": "<project UUID>",
+  "mapId": "<map UUID>",
+  "reference": "map/source_4k.png",
+  "output": "review",
+  "regions": [
+    {
+      "id": "bridge",
+      "x": 16, "y": 7, "width": 9, "height": 6,
+      "referenceCrop": { "x": 2290, "y": 1040, "width": 1690, "height": 1220 },
+      "protect": [{ "x": 17, "y": 8, "width": 7, "height": 4 }]
+    }
+  ]
+}

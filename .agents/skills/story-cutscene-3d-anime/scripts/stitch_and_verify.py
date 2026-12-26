@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Download LibTV video act nodes, stitch into one MP4 via ffmpeg, and emit a 4x3 QA contact sheet."""
 
+from __future__ import annotations
+
 import argparse
 import json
 import os
@@ -20,8 +22,8 @@ def fetch_video_url(node_key: str, group: str | None) -> str:
     return urls[0]
 
 
-def probe_media(path: str) -> str:
-    return subprocess.check_output(
+def probe_media(path: str) -> dict:
+    return json.loads(subprocess.check_output(
         [
             "ffprobe",
             "-v",
@@ -29,33 +31,30 @@ def probe_media(path: str) -> str:
             "-show_entries",
             "format=duration:stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels",
             "-of",
-            "compact",
+            "json",
             path,
         ],
         text=True,
-    ).strip()
+    ))
 
 
-def probe_duration(path: str) -> float:
-    out = subprocess.check_output(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-show_entries",
-            "format=duration",
-            "-of",
-            "default=noprint_wrappers=1:nokey=1",
-            path,
-        ],
-        text=True,
-    ).strip()
-    return float(out)
+def verify_output(probe: dict, expected_seconds: float) -> float:
+    streams = {stream["codec_type"]: stream for stream in probe["streams"]}
+    video, audio = streams.get("video", {}), streams.get("audio", {})
+    if video.get("codec_name") != "h264":
+        raise ValueError("Expected H.264 video")
+    if audio.get("codec_name") != "aac" or audio.get("channels") != 2:
+        raise ValueError("Expected stereo AAC audio")
+    duration = float(probe["format"]["duration"])
+    # Allow container rounding and final video/audio packet padding.
+    if not (duration > 0 and abs(duration - expected_seconds) <= 0.1):
+        raise ValueError(f"Expected {expected_seconds:.3f}s, got {duration:.3f}s")
+    return duration
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Download, stitch, and verify LibTV cutscene acts.")
-    parser.add_argument("--group", default=None, help="LibTV groupNodeKey or group display name")
+    parser.add_argument("--group", required=True, help="LibTV groupNodeKey or group display name")
     parser.add_argument("--nodes", nargs="+", required=True, help="Ordered list of LibTV video nodeKeys")
     parser.add_argument("--out-dir", required=True, help="Output directory for parts and final MP4")
     parser.add_argument("--output", required=True, help="Filename of stitched final MP4")
@@ -65,6 +64,7 @@ def main() -> None:
 
     os.makedirs(args.out_dir, exist_ok=True)
     downloaded: list[str] = []
+    expected_seconds = 0.0
 
     for idx, key in enumerate(args.nodes, start=1):
         url = fetch_video_url(key, args.group)
@@ -72,7 +72,9 @@ def main() -> None:
         print(f"[{idx}/{len(args.nodes)}] Downloading {key} -> {dst}")
         urllib.request.urlretrieve(url, dst)
         print(f"  Size: {os.path.getsize(dst):,} bytes")
-        print(f"  Probe: {probe_media(dst)}")
+        probe = probe_media(dst)
+        expected_seconds += float(probe["format"]["duration"])
+        print(f"  Probe: {probe}")
         downloaded.append(dst)
 
     final_mp4 = os.path.join(args.out_dir, args.output)
@@ -102,6 +104,8 @@ def main() -> None:
             "yuv420p",
             "-c:a",
             "aac",
+            "-ac",
+            "2",
             "-b:a",
             "192k",
             "-movflags",
@@ -111,9 +115,10 @@ def main() -> None:
     )
     subprocess.check_call(ffmpeg_cmd)
 
-    total_dur = probe_duration(final_mp4)
+    final_probe = probe_media(final_mp4)
+    total_dur = verify_output(final_probe, expected_seconds)
     print(f"\n=== FINAL: {final_mp4} ({os.path.getsize(final_mp4):,} bytes) ===")
-    print(probe_media(final_mp4))
+    print(final_probe)
 
     cols, rows = (int(x) for x in args.tile.lower().split("x"))
     frames = max(1, cols * rows)

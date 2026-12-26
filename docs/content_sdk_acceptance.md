@@ -21,7 +21,7 @@
 | 最终回归 | [18 项 Godot 契约](evidence/content_sdk/contracts.tsv)全部通过，另有 7 项 Python 运行器测试通过。六关重启驱动完成 80 项检查。 |
 | 热更重建（P3） | [四阶段重建报告](evidence/content_sdk/hot_reload_driver_report.json)共 420 项检查，含 Godot 探针 388 项。43 代草稿，进程正常退出。 |
 
-`node tools/sdk_battle_hot_reload_driver.mjs --keep` 直接改写临时目录中的 live 清单。首次应用检查地形、敌位和同 ID 素材解码后的橙色像素。删除候选图片后，旧局仍可存档，恢复字节后重试成功。随后连续保存 20 次，合并为一次应用。最后逐次换场 20 次，检查每一代只有一个战场处理输入、一个监听器和一条更新连接。开场演出结束后再等待 0.5 秒采样，核对播放器和孤儿节点数量。最后一次胜利结算后，旧令牌无法再写档。详见[探针日志](evidence/content_sdk/hot_reload_probe_output.log)。
+`node tools/sdk_battle_hot_reload_driver.mjs --keep` 直接改写临时目录中的 live 清单。首次应用检查地形、敌位和同 ID 素材解码后的橙色像素。删除候选图片后，旧局仍可存档，恢复字节后重试成功。随后连续保存 20 次，合并为一次应用。最后逐次换场 20 次，检查每一代只有一个战场处理输入、一个监听器和一条更新连接。开场演出结束后再等待 0.5 秒采样，核对播放器和孤儿节点数量。最后一次胜利结算后，旧令牌无法再写档。详见[驱动报告](evidence/content_sdk/hot_reload_driver_report.json)。
 
 渲染复验使用 Godot MCP，工程根指定为 `game/`，通过 `dbg_launch` 启动 `res://tests/live_visual_capture.tscn`。该场景自动推进开场、稍后、角标重开和确认，截图写入 `user://live_evidence/<进程号>/`。手动检查可启动 `res://tests/live_visual_probe.tscn`。调试启动会改变项目记录的最近场景，验收后恢复原值。
 

@@ -40,15 +40,9 @@ design practice → `level-design`; 3D grids → `godot-3d-essentials` (GridMap)
    paint in the editor.
 5. **Turn on per-layer collision/navigation** with `collision_enabled` /
    `navigation_enabled` on each `TileMapLayer`.
-6. **Check before you finish.**
-   - Run the `godot-nodes-scenes` skill's `scripts/check_godot_project.py <project-dir>`
-     to catch a TileSet `.tres` whose texture or script path is broken.
-   - Prove the tiles behave with a headless test (Pattern 4): on a fresh checkout run
-     `godot --headless --path . --import` first so the tile texture is imported, then
-     `godot --headless --path . --script res://tests/test_tiles.gd`, and read the exit
-     code. With no Godot binary (`godot`, `godot4` or `$GODOT_BIN`), ask the user to run
-     it and paste the output. For a visual check, ask the user to run
-     `godot --path . --debug-collisions` and report whether walls show shapes.
+6. **Verify TileSet references** with the [scene checker](../godot-nodes-scenes/SKILL.md)
+   and adapt Pattern 4 to a [contract](../godot-gdscript-headless-testing/SKILL.md).
+   For Tactics terrain data use `python3 tools/run_contracts.py --test terrain_material_registry`.
 
 ## Patterns
 

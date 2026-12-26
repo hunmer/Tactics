@@ -158,7 +158,10 @@ try {
 
   const f0 = await cdp.evalJs('(() => { window.__hd2d.renderAt(0); return window.__hd2d.capturePng(); })()');
   const fT = await cdp.evalJs(`(() => { window.__hd2d.renderAt(${SECONDS}); return window.__hd2d.capturePng(); })()`);
-  console.log(`Seam check (t=0 === t=${SECONDS}s): ${f0 === fT ? 'PASS (byte-identical!)' : 'DIFF'}`);
+  if (!f0?.startsWith('data:image/png;base64,') || f0 !== fT) {
+    throw new Error(`Seam check failed: invalid PNG or frames differ at 0 and ${SECONDS}s`);
+  }
+  console.log(`Seam check (t=0 === t=${SECONDS}s): PASS (byte-identical!)`);
 
   const tStart = Date.now();
   for (let i = 0; i < TOTAL; i++) {

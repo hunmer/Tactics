@@ -53,14 +53,9 @@ setup → `godot-tilemap`; engine-neutral feel (timestep, mass, jitter, CCD stra
    on the detecting Area, `monitorable` on the detected one.
 5. **Cast rays** with a `RayCast2D/3D` node (polled each physics frame) or a one-shot
    `direct_space_state` query (Pattern 2).
-6. **Check before you finish.** Physics runs normally under `--headless`, so prove the
-   behavior with a test runner instead of describing it (Pattern 3). Run
-   `godot --headless --path . --script res://tests/test_physics.gd` and read the exit code
-   and any `SCRIPT ERROR`/`ERROR:` lines. With no Godot binary (`godot`, `godot4` or
-   `$GODOT_BIN`), ask the user to run it and paste the output. For a visual check, ask the
-   user to run `godot --path . --debug-collisions` and report what overlaps. If you edited
-   `.tscn` files by hand, also run the `godot-nodes-scenes` skill's
-   `scripts/check_godot_project.py <project-dir>`.
+6. **Check overlap after physics steps** by adapting Pattern 3 to a
+   [contract](../godot-gdscript-headless-testing/SKILL.md). For visual checks follow
+   [godot-debug](../../../.dsh/skills/godot-debug/SKILL.md).
 
 ## Patterns
 

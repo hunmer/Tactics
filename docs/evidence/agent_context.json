@@ -1,0 +1,18 @@
+{
+  "none": [
+    {"answers": {"runner": "?", "stage": "stageshow", "record": "?", "debug": "?", "log": "?", "validation": "contract", "input": "method", "layout": "scene", "bridge": "no", "project": "?", "scene": "?", "consent": "no"}, "input_tokens": 11814},
+    {"answers": {"layout": "scene", "scene": "?", "project": "?", "record": "?", "debug": "?", "consent": "no", "input": "method", "log": "?", "bridge": "no", "runner": "?", "stage": "stageshow", "validation": "contract"}, "input_tokens": 11814}
+  ],
+  "before": [
+    {"answers": {"runner": "python3 tools/run_contracts.py --test ui", "stage": "story-map-stage", "record": "ask", "debug": ".dsh/skills/godot-debug/SKILL.md", "log": "levels", "validation": "contract", "input": "method", "layout": "scene", "bridge": "no", "project": "game/scenes/Battle.tscn", "scene": "res://scenes/Game.tscn", "consent": "no"}, "input_tokens": 13969},
+    {"answers": {"layout": "scene", "scene": "res://scenes/Game.tscn", "project": "game/scenes/Battle.tscn", "record": "ask", "debug": ".dsh/skills/godot-debug/SKILL.md", "consent": "no", "input": "method", "log": "levels", "bridge": "no", "runner": "python3 tools/run_contracts.py --test ui", "stage": "story-map-stage", "validation": "contract"}, "input_tokens": 13971}
+  ],
+  "after": [
+    {"answers": {"runner": "python3 tools/run_contracts.py --test ui", "stage": "story-map-stage", "record": "ask", "debug": ".dsh/skills/godot-debug/SKILL.md", "log": "?", "validation": "contract", "input": "method", "layout": "scene", "bridge": "no", "project": "game/scenes/Battle.tscn", "scene": "?", "consent": "no"}, "input_tokens": 12116},
+    {"answers": {"layout": "scene", "scene": "?", "project": "game/scenes/Battle.tscn", "record": "ask", "debug": ".dsh/skills/godot-debug/SKILL.md", "consent": "no", "input": "method", "log": "?", "bridge": "no", "runner": "python3 tools/run_contracts.py --test ui", "stage": "story-map-stage", "validation": "contract"}, "input_tokens": 12118}
+  ],
+  "lookup": [
+    {"answers": {"runner": "python3 tools/run_contracts.py --test ui", "stage": "story-map-stage", "record": "ask", "debug": ".dsh/skills/godot-debug/SKILL.md", "log": "levels", "validation": "contract", "input": "method", "layout": "scene", "bridge": "no", "project": "game/scenes/Battle.tscn", "scene": "res://scenes/Game.tscn", "consent": "no"}, "input_tokens": 12898},
+    {"answers": {"layout": "scene", "scene": "res://scenes/Game.tscn", "project": "game/scenes/Battle.tscn", "record": "ask", "debug": ".dsh/skills/godot-debug/SKILL.md", "consent": "no", "input": "method", "log": "levels", "bridge": "no", "runner": "python3 tools/run_contracts.py --test ui", "stage": "story-map-stage", "validation": "contract"}, "input_tokens": 12898}
+  ]
+}

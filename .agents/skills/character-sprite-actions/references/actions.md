@@ -1,54 +1,9 @@
-# 工坊正式动作清单
+# 动作行与帧数
 
-常规角色直接使用表中子目录作为动作键。三表行号为分组内行号，当前统一图集分别加 0、15、24，实际以各角色 `atlas.json` 的 `row` 为准。插件 ID 将 `/` 换成 `_`。A 版标记只属于主角挚友。
+现用游戏图集从 [outfit_frames.json](../../../../game/data/outfit_frames.json) 按动作读取起始格和帧数。每行 16 格，行号从 0 开始。运行：
 
-best_friend 的路径相对 `sprite-action-studio/outputs/best_friend/`。每个动作目录下的 `strip64.png` 是横向帧条，`result.gif` 是预览。图集行号从 0 开始，空白补位不计帧。
+```powershell
+node -e "for (const [id,[first,count]] of Object.entries(require('./game/data/outfit_frames.json').actions)) console.log(id,Math.floor(first/16),count)"
+```
 
-31 个独立动作共 266 帧。加上左前奔跑镜像，导出 32 条、274 帧。比较页把镜像放在右前奔跑卡片中。
-
-## 待机与移动 · `uniform/`
-
-| 行 | 动作 | 子目录 | 帧数 | 毫秒/帧 |
-|---:|---|---|---:|---:|
-| 0 | 正面待机 | `idle/front` | 6 | 220 |
-| 1 | 背面待机 | `idle/back` | 6 | 220 |
-| 2 | 左前待机 | `idle/sw` | 6 | 220 |
-| 3 | 右前待机 | `idle/se` | 6 | 220 |
-| 4 | 右后待机 | `idle/ne` | 6 | 220 |
-| 5 | 正面步行 | `walk/front` | 6 | 160 |
-| 6 | 背面步行 | `walk/back` | 6 | 160 |
-| 7 | 左前步行 | `walk/sw` | 8 | 120 |
-| 8 | 右前步行 | `walk/se` | 8 | 120 |
-| 9 | 右后步行 | `walk/ne` | 8 | 120 |
-| 10 | 正面奔跑 | `run/front` | 6 | 120 |
-| 11 | 背面奔跑 | `run/back` | 6 | 120 |
-| 12 | 左前奔跑（右前逐帧镜像） | `run/sw` | 8 | 90 |
-| 13 | 右前奔跑 | `run/se` | 8 | 90 |
-| 14 | 右后奔跑 | `run/ne` | 8 | 90 |
-
-## 战斗与道具 · `combat_1k/`
-
-| 行 | 动作 | 子目录 | 帧数 | 毫秒/帧 |
-|---:|---|---|---:|---:|
-| 0 | 喝药／使用道具 | `use_item` | 7 | 160 |
-| 1 | 后跃闪避 | `dodge_back` | 8 | 100 |
-| 2 | 投掷攻击 | `throw` | 16 | 80 |
-| 3 | 举盾格挡前推 | `shield_bash` | 16 | 85 |
-| 4 | 战锤砸地重击 | `hammer_slam` | 16 | 90 |
-| 5 | 法杖举起施法 | `staff_cast` | 16 | 95 |
-| 6 | 弓箭拉弦射击 | `bow_shoot` | 16 | 90 |
-| 7 | 长枪突刺 | `lance_thrust` | 16 | 80 |
-| 8 | 朝左徒手攻击连招 | `attack_left` | 6 | 100 |
-
-## 受击、倒地与表情 · `combat_1k/extra/`
-
-| 行 | 动作 | 子目录 | 帧数 | 毫秒/帧 |
-|---:|---|---|---:|---:|
-| 0 | 斜右上倒地(背面) | `diag_ne_downed` | 7 | 120 |
-| 1 | 斜右上受击(背面) | `diag_ne_hurt` | 6 | 100 |
-| 2 | 斜右下倒地 | `diag_se_downed` | 7 | 120 |
-| 3 | 斜右下受击 | `diag_se_hurt` | 6 | 100 |
-| 4 | 抛飞吻 | `blow_kiss` | 8 | 140 |
-| 5 | 摇头无语 | `head_shake` | 10 | 130 |
-| 6 | 欢呼跳跃 | `cheer_jump` | 6 | 110 |
-| 7 | 朝左斜45度站姿（A 版） | `pose_left` | 5 | 180 |
+工坊以对应角色 atlas.json 的 row、速度和实际 strip64.png 为准。插件动作 ID 把路径分隔符换为下划线。工坊右前奔跑逐帧镜像得到左前。左前步行独立生成。best_friend 的待机与移动、战斗、附加动作分别在 uniform/、combat_1k/、combat_1k/extra/。旧站姿 A 版仅属于该角色。工坊动作与游戏保留的近战动作范围不同，详见[发布步骤](publish.md)。

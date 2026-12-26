@@ -26,16 +26,10 @@ the bus wiring with a headless check. Targets **Godot 4.7**; check `config/featu
    `AudioServer.set_bus_volume_linear()`, which convert for you.
 5. **Loops are an import setting.** Set loop on the `.ogg`/`.mp3`/`.wav` import (or
    `AudioStreamWAV.loop_mode`), not on the player.
-6. **Verify before you finish** (paths are relative to this skill's folder):
-   - Run `godot --headless --path <project> --script <this skill>/assets/check_audio_buses.gd`.
-     It loads the real bus layout and fails on every `bus = "..."` or `get_bus_index("...")`
-     name it does not define, with file and line.
-   - If `godot-nodes-scenes` is installed, run `python3 ../godot-nodes-scenes/scripts/check_godot_project.py <project>`
-     to catch missing stream files.
-   - Playback logic can be tested headless: the Dummy driver plays in real time, so
-     `playing`, `get_playback_position()` and `finished` behave (see
-     `godot-gdscript-headless-testing` for the runner). Loudness and mix cannot: ask the user
-     to listen and report levels, clipping and anything inaudible.
+6. **Verify bus routing** with `godot --headless --path game --script <absolute-path>`
+   using [check_audio_buses.gd](assets/check_audio_buses.gd). It resolves literal bus names
+   against the loaded layout. For playback and cues run
+   `python3 tools/run_contracts.py --test game_sfx`. Assess loudness and clipping separately.
 
 ## Patterns
 
@@ -129,7 +123,6 @@ Compare `song_time()` against beat times; `audio-design` covers quantizing and p
   API, the effect list, side-chain compression, `AudioStreamPolyphonic`,
   `AudioStreamInteractive` and friends, positional audio settings, and
   `AudioStreamGenerator`.
-- `assets/check_audio_buses.gd` is the headless bus check used in step 6.
 
 ## Related skills
 

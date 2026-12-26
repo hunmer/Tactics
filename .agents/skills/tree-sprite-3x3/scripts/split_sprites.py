@@ -51,7 +51,7 @@ def cuts(arr, n, axis, snap=True):
         if cand:
             out[k] = min(cand, key=lambda c: c[1])[0]
         else:
-            print(f"WARNING: no empty gap near {'x' if axis else 'y'}={ideal}; a sprite crosses the cell border (regenerate?)")
+            raise SystemExit(f"No empty gap near {'x' if axis else 'y'}={ideal}. Regenerate or inspect before --no-snap.")
     return out
 
 

@@ -22,7 +22,7 @@
  },
  "groups": {
   "battle-anim": 3,
-  "battle-logic": 27,
+  "battle-logic": 28,
   "presentation": 2,
   "battle-3d-editor": 10,
   "battle-automation": 2,
@@ -847,6 +847,16 @@
    "parallel_safe": true,
    "fast_flag_safe": true,
    "evidence": "项目内容上下文（P4 §6.3/§6.4）：内置数据自检锚、prepare 零副作用、快照激活/A→B→A/回内置、坏快照保留旧上下文、shop·equipment·class_defaults 跨表闭环、外部 pack 图加载链；PROJECT_CONTENT_CONTEXT_CONTRACT_OK checks=66"
+  },
+  {
+   "name": "game_rules",
+   "path": "tests/game_rules_contract.gd",
+   "group": "battle-logic",
+   "tags": ["pure"],
+   "known_status": "pass",
+   "parallel_safe": true,
+   "fast_flag_safe": true,
+   "evidence": "新建单位装配优先级、职业配置保真、MP 回退、物品消耗与防重复装备、控制状态优先级、范围朝向"
   },
   {
    "name": "skill_expansion",

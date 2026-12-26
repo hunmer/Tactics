@@ -5,35 +5,24 @@ description: 制作、拆分、校准和接入 Tactics 三头身坐骑序列帧�
 
 # 坐骑序列帧
 
-先确定用户要的是新动作、已审稿拆层、游戏接入还是修复。只处理需要的环节。已选定的帧表直接复用。只修尺寸或握点时先测现有资源，跳到[游戏接入和验收](references/runtime.md)。
+核对用户指定骑姿、动作 ID、方向、武器、参考和已验收版本。工坊通常在同级 sprite-action-studio。新一轮使用新目录，定稿直接复用。仅修握点或尺寸跳到[运行时](references/runtime.md)。新增骑战动作不自动改变兵种授权。
 
-## 固定输入与范围
+## 八向循环
 
-- 从仓库根目录运行命令。先检查 Git 暂存区、已有素材和用户授权。按动作记录坐骑、方向、动作 ID、武器、参考路径、审核原图及版本。新一轮放独立输出目录，避免把旧分层套在新稿上。
-- 优先用用户指定的骑姿。工坊常在 E:\sprite-action-studio。先看 outputs、resources/64px_3h/mounts、scripts/build_riding_mounts.py。历史样例见 outputs/mount-original-20261221 下的 source0.png、source4.png，分别为战马扬蹄和飞龙咆哮。先看图再选，路径缺失时按动作搜索。
-- 区分两套格式。当前侧向特殊动作每组 16 帧，朝左原画、向右整体镜像。八向待机、奔跑、飞行每方向 12 帧，按 riding_frames.gd 的 compose 和工坊生成脚本处理，不能用下面的 16 帧工具直接覆盖。
-- 当前骑战映射为 horse_sword、horse_lance、wyvern_lance。新增动作不自动改变兵种授权。用户指定武器规则时再查游戏装备、技能和背包逻辑。
+每向 12 帧，按 [八向操作](references/gaits.md) 选择 [mount_gaits.py](scripts/mount_gaits.py) 的 guides、mounted 或 game。先看同步 GIF，再查逐方向帧条。裸马 idle 和游戏骑马待机不同，后者用 horse_walk 第一帧。避免用侧向工具覆盖。
 
-## 八方向循环 · 每向 12 帧
+## 侧向特殊动作
 
-读[八向制作、换皮与入库](references/gaits.md)。按任务选用 [mount_gaits.py](scripts/mount_gaits.py) 的 guides（隔离生成裸坐骑）、mounted（工坊骑姿与遮挡、导出换皮模板）、game（验证入库后的换装合成）。裸马独立 idle 与游戏骑马待机不同，后者固定 horse_walk 第 1 帧。先检查 8 向同步 GIF，再看每方向帧条。仅做八向时到此分支完成，不走下面的 4×4 流程。
+每组 16 帧，原画向左，右向整体镜像。按 [生成和拆层](references/generation.md) 先做完整持械合成动画。要求先审时停在审核点，获准后只处理定稿。以下步骤按需分别执行，需 Python 和 Pillow 9.1+。
 
-## 侧向特殊动作 · 16 帧
-
-按[生成和拆层模板](references/generation.md)调用 LibTV General Image 3。先交付合成动画，保留完整武器。用户要求先审时停在审核点，通过后只处理已批准的版本。无须重复审核已确认的素材。
-
-以下 PowerShell 示例假定工作目录已有 approved.png 和 Gemini 返回的 panel.png。脚本使用 Python 3 和 Pillow 9.1+，每个输出目录必须是新目录。GIF 仅预览，交付透明 PNG。
-
-~~~powershell
+```powershell
 $tool = '.agents/skills/mount-sprite-actions/scripts/mount_sheet.py'
 $work = '.tmp/ride-v01'
-python $tool review "$work/approved.png" --out "$work/review" --fps 12
-python $tool split "$work/panel.png" --out "$work/raw"
-python $tool verify "$work/approved.png" --layers "$work/aligned" --out "$work/export"
-~~~
+python3 $tool review "$work/approved.png" --out "$work/review" --fps 12
+python3 $tool split "$work/panel.png" --out "$work/raw"
+python3 $tool verify "$work/approved.png" --layers "$work/aligned" --out "$work/export"
+```
 
-1. 检查 review.gif 和原图。确认动作节奏、尾帧衔接、握拳、鞍座、落脚线、翼尖和枪尖。触边警告逐帧复核。实际倒地等单程动作按游戏截点看，不强求循环。
-2. 用 ego-browser 打开 Gemini 拆层。split 按左骑手、中坐骑、右武器原位裁切。无武器动作使用双联图，split 和 verify 都加 --unarmed。若 Gemini 分别输出方图，直接按文件名整理。
-3. 保留 raw。将校准后的 mount.png、rider.png、weapon.png 放在 aligned，同尺寸且与原图同格。若原始拆分已符合条件，直接传 --layers "$work/raw"。校准方法见生成模板。脚本不会推测遮挡区归属。
-4. verify 按坐骑、骑手、武器顺序叠加。透明度或可见 RGB 不同会返回非零、报告帧号并生成 diff.png。核对各层单独使用时有无残片、断杆、错手和缺失的遮挡补绘。合成一致只证明叠加结果。
-5. 通过后按动作 ID 重命名导出的 WebP 帧条。仅在任务包含入库时接入。先验证项目契约，再按用户要求录制实战。报告审核图、独立层、运行时换装的差别和未覆盖方向。
+先查触边、握拳、鞍座、落脚、翼尖、枪尖和起止帧，倒地等单程动作按截点验收。Gemini 拆层时排骑手、坐骑、武器，无武器用双联图且 split、verify 都加 `--unarmed`。保留 raw，校准后同格输出 mount.png、rider.png、weapon.png 到 aligned。
+
+verify 非零时查 diff.png 和帧号。合成一致后仍要逐层检查残片、断杆、错手和遮挡补绘。交付透明 PNG，GIF 用于预览。仅按要求以动作 ID 接入 WebP 帧条，先跑项目契约。说明独立层、合成和游戏换装的覆盖范围。

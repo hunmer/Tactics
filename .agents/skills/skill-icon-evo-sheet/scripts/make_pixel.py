@@ -27,7 +27,10 @@ TEMPLATE = (
 def main():
     for key in sys.argv[1:] or list(SHEETS):
         name, color, rows = SHEETS[key]
-        ref = os.environ.get("PIX_REF", "skill_evo_{key}_10x5_{ver}").format(key=key, ver=FINAL[key])
+        ref = os.environ.get("PIX_REF", "skill_evo_{key}_10x5_{ver}")
+        if "{ver}" in ref and key not in FINAL:
+            raise ValueError(f"Set PIX_REF to a normalized sheet node for {key}")
+        ref = ref.format(key=key, ver=FINAL.get(key))
         rows_txt = "；".join(f"第 {n} 行「{r}」" for n, r in enumerate(rows, 1))
         prompt = TEMPLATE.format(ref=ref, name=name, color=color, rows=rows_txt)
         node = f"pixel_evo_{key}_10x5{SUFFIX}"
@@ -40,6 +43,7 @@ def main():
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                            errors="replace")
         print(r.stdout[-400:], r.stderr[-1500:], flush=True)
+        r.check_returncode()
 
 
 if __name__ == "__main__":

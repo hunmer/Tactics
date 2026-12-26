@@ -248,34 +248,7 @@ description: 游戏设计全流程助手。基于《游戏设计的100个原理�
 
 ## 三、专项知识索引
 
-需要深入某个专项时，加载对应 reference：
-
-| 专项 | Reference 文件 | 何时用 |
-|------|---------------|--------|
-| 用户中心设计 | `references/user-centered-design.md` | 定义目标用户 |
-| 核心循环设计 | `references/game-design-methodology.md` | 设计/评估核心循环 |
-| 心流框架 | `references/flow-state-design-framework.md` | 难度曲线调优 |
-| 动态难度 | `references/dynamic-difficulty-adjustment.md` | 实现自适应难度 |
-| 奖惩系统 | `references/reinforcement-feedback-systems.md` | 设计奖惩机制 |
-| 角色属性 | `references/character-optimization-design.md` | 属性/数值系统 |
-| 谜题设计 | `references/game-competency-puzzle-design.md` | 关卡/谜题设计 |
-| 快速平衡 | `references/doubling-halving-balance.md` | 原型期调参 |
-| 环境叙事 | `references/environmental-storytelling.md` | 世界观叙事 |
-| 节奏控制 | `references/experience-pacing-structure.md` | 游戏节奏设计 |
-| 主题协同 | `references/synergy-thematic-design.md` | 主题一致性 |
-| 视觉引导 | `references/visual-player-guidance.md` | 引导玩家注意力 |
-| Fitts 定律 | `references/fitts-law-ui-aiming.md` | UI/瞄准优化 |
-| Hick 定律 | `references/hicks-law-decision-optimization.md` | 选择界面优化 |
-| 黄金比例 | `references/golden-ratio-design.md` | 美学比例 |
-| 玩家心理 | `references/player-psychology-decisions.md` | 认知偏差/决策 |
-| 错误处理 | `references/player-error-handling.md` | 容错设计 |
-| 归因偏差 | `references/fundamental-attribution-error.md` | 测试反馈分析 |
-| 原型测试 | `references/game-prototyping-testing.md` | 测试方法论 |
-| 团队管理 | `references/game-team-management.md` | 团队协作 |
-| 项目规划 | `references/game-development-planning.md` | 项目管理 |
-| 原理索引 | `references/game-design-principles-reference.md` | 按编号查原理 |
-
----
+按[关键词检索](index.md)加载相关专题。
 
 ## 四、输出规范
 

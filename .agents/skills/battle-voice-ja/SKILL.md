@@ -1,80 +1,48 @@
 ---
 name: battle-voice-ja
-description: 为 Tactics 战斗角色制作或补录日语配音。用 LibTV Seed Audio 1.5 引用角色 sample，每人生成一条带宽松时间提示的九句战斗合辑或七句暴击、闪避和日常对白合辑，结合日语转写和实际停顿切分，核对声线，导入游戏档案与 Godot 图鉴。也适用于盘点旧配音、重切已有合辑和排查语音缺失。
+description: 生成或重切 Tactics 日语战斗九声和七句反应，用原声参考、实际停顿与试听校对，检查档案 OGG、对白及 Godot 图鉴。
 ---
 
 # 日语战斗配音
 
-从仓库根执行。先按用户范围选择角色与步骤。只要清单时只读盘点，已有合辑需要重切时跳过生成。仅在用户要求生成时运行付费任务，未要求替换的已有音频保留。
+先按用户范围选择角色与阶段。清单只读。已有合辑跳过生成，付费任务仅按要求提交，未指定替换的音频保留。Python 3.9+、FFmpeg，从仓库根执行。
 
-## 1. 确定角色、原声和目标
+## 盘点与验收
 
-- 以 `game/assets/character_art_registry.json` 中有 `class_id` 的角色为默认战斗阵容。角色键如 `hero`，档案 ID 为 `char_hero`。按 ID 关联，重名角色不可混用。人物设定读 `story/04_characters.md`。
-- 从 `gen/audio/character_samples/manifest.json` 读取项目 UUID、画布、角色节点、样本槽及 SHA-256。游戏档案 UUID 和 LibTV 画布 ID 分开使用。用 `game-archive/game_data/assets/<项目>/library.json` 核对 `profile.voices`。有些新音色在 `sample_2`，保留旧 `sample`。缺少参考时先查现有档案，若本次包含补样本，按下节先生成一句独白并登记。
-- 下文以 `CONTENT=game-archive/game_data/projects/<项目>/content` 表示项目内容根。虚拟路径 `official/audio/voice/cut/` 对应 `$CONTENT/audio/voice/cut/`。按文件名最后一个下划线拆分旧角色和槽名。需要归档时复制到 `audio/voice/char_<角色>/legacy/<槽>.wav` 并校验哈希。旧 `veteran` 属于骑士团副官 `char_knight_officer`，旧 `demon` 单存 `legacy/demon/`，不绑定帝国君主。未知归属先列出，保留原件。
-- 参考 `gen/audio/character_samples/lines.tsv` 的声线设定和 `gen/audio/battle_ja/lines.tsv` 的日语台词。按人物口吻写短句，区分死亡与哭泣。固定九列依次为攻击、受伤、阵亡、胜利、疑惑、笑声、害羞、哭泣、惊慌。仅补个别槽时只导入所需条目。
-
-## 2. 生成一人一条合辑
-
-使用 `libtv-cli` 技能。LibTV 画布、节点、生成与下载全部走官方 CLI。先用 `libtv model "Seed Audio 1.5"` 和 `libtv node --help` 确认当前参数。查参考节点的实际 WAV 与样本哈希，节点经过重录可能已换音频。若不匹配，用 CLI 上传正确的本地样本作参考。不要把试音台词读进合辑。
-
-下例在仓库根运行。先设置 `CANVAS`、`REF`、`ROLE`、`TAKE`，分别为画布 ID、同画布的参考节点 ID、角色档案 ID、唯一录次名。新写的台词可以用 `prompt --lines "候选台词.tsv"` 读取。
-
-```bash
-V=".agents/skills/battle-voice-ja/scripts/voice.py"
-WORK="$(mktemp -d)"
-NAME="战斗九声·${ROLE}·${TAKE}"
-python3 "$V" prompt "$ROLE" > "$WORK/prompt.txt" || exit 1
-libtv node create "$NAME" -p "$CANVAS" -t audio \
-  -s "scene=Text-to-Speech" -s "model=Seed Audio 1.5" \
-  -s "language=ja" -s "force_instrumental=0" -s "expression=自然" \
-  --left "$REF" --prompt "$(cat "$WORK/prompt.txt")"
-libtv node "$NAME" -p "$CANVAS"
+```powershell
+$V = '.agents/skills/battle-voice-ja/scripts/voice.py'
+$role = 'char_hero'
+python3 $V verify $role
+python3 $V --pack reactions verify $role
 ```
 
-串行建节点，避免并发写画布导致分组丢失。创建带入边的节点可能返回多行 JSON，按唯一名称查回 `nodeKey`，确认 `params.audioList` 只有该角色的参考音，`audioListOrder` 与之相符。新建独白样本时省略入边，提示词只含声线、无配乐干声要求及一句日文。新样本登记在独白清单并写入空闲样本槽。
+省略角色查全部。默认核对当前 OGG、媒体指纹、档案来源、图鉴路径与 reactions 对白槽。`--legacy-wav` 只适用于保留旧录音清单与 blob 的工作区。图鉴播放与自动触发分开验收，按需跑 `python3 tools/run_contracts.py --test battle_voice`。
 
-用查询到的 `NODE` 执行，按会员实际状态设置 `WATERMARK`。先试一名，验证后批量处理。保留 CLI 终态、任务 ID 和原始 WAV。
+用 [角色登记](../../../game/assets/character_art_registry.json) 中的 class_id 选阵容，按 ID 关联档案，人物口吻见 [角色设定](../../../story/04_characters.md)。gen/audio/character_samples/manifest.json 记录项目、画布、角色节点及样本槽，核对 profile.voices 的现用参考。同名、旧 sample 与 sample_2 不可混用。旧 veteran 归 char_knight_officer，旧 demon 保留 legacy/demon，不能绑定帝国君主。未知归属保留原件。
 
-```bash
-libtv node "$NODE" -p "$CANVAS" --run > "$WORK/job.ndjson"
-libtv download -p "$CANVAS" -n "$NODE" --watermark "$WATERMARK" -o "$WORK"
+## 生成
+
+沿用 libtv-cli。核对画布和参考节点，核实样本实际音频。原 WAV 和转码后 OGG 的哈希应分别核对。若需补录参考，先按授权生成一句无伴奏日语独白，登记到空闲样本槽。
+
+```powershell
+# 设置画布 $canvas、样本节点 $ref、唯一录次 $name 和新工作目录 $work
+$prompt = python3 $V prompt $role
+if ($LASTEXITCODE) { throw '台词或样本错误' }
+libtv node create $name -p $canvas -t audio -s scene=Text-to-Speech -s 'model=Seed Audio 1.5' `
+  -s language=ja -s force_instrumental=0 -s expression=自然 --left $ref --prompt ($prompt -join "`n")
+libtv node $name -p $canvas
 ```
 
-等待 CLI 返回终态，确认成功再下载。中断时先查节点已有结果，避免重复计费。失败先定位原因，单次纠正仍无改善时保留候选并报告，避免无界重录。
+一人一条，串行建节点。核对 audioList 和顺序只含正确参考。先试一人，用查询得到的节点键执行 `libtv node $node -p $canvas --run`，成功后按会员状态下载，保留任务 ID 和原始 WAV。中断先查旧任务。纠正一次仍无改善时保留候选并报告。
 
-## 3. 按实际发声切分
+## 切分和导入
 
-脚本使用 Python 3.9+ 和 ffmpeg。将 `WAV` 设为下载的实际路径。时间戳 0、2、4、7、10、13、15、18、21 秒只引导表演。以下八个切点仅为现有主角合辑的实测示例。
-
-```bash
-python3 "$V" inspect "$WAV"
-python3 "$V" split "$WAV" "$WORK/clips" 1.82 3.39 6.60 10.50 12.75 14.75 16.44 19.29
+```powershell
+python3 $V inspect $wav
+# $cuts 为结合试听实测的八个切点，目标目录须为新目录
+python3 $V split $wav "$work/clips" @cuts
 ```
 
-- 对整段做日语转写，优先使用本地 Whisper，指定 `language=ja`、词级时间戳。对齐九句，结合波形和试听核对短喝、喘息、笑声、哭声。转写经常跳过这些声音。检查有无漏句、重复、串读中文和读出时间。
-- `inspect` 的星号仅标记最长八处停顿。主角胜利台词在 8.24 秒有句内停顿，笑声和害羞之间的 14.75 秒才应切开。不要均分录音。把核实后的八个秒数传给 `split`，它会检查静音、裁边、淡入淡出，输出 24 kHz 单声道 16 位 WAV 和含实际起止时间、哈希的 `cuts.json`。使用新目录，切点错误时返回上一步。
-- 对照同一人的样本和相对平静的台词试听。音高、说话人向量相似度只能辅助判断。明显变声时固定参考节点，减弱夸张演绎，读音有误时用假名消歧。优先整条重录再选一版，避免拼接不同声线。无法试听时明确说明自动核验范围。
+时间标签仅提示表演，星号停顿仅做初选。日语词级转写可能漏掉短喝、哭笑和喘息。结合波形、试听检查句内停顿、漏句、串读、声线和发音。优先重录整条，避免拼接不同声线。暴击、闪避和日常短句另做七句合辑，沿用 `--pack reactions` 前缀和六个实测切点，保留原九句。
 
-## 4. 导入和验收
-
-1. 在 `$CONTENT/audio/voice/<档案ID>/` 保存选定的 `sample.wav`、`battle_all.wav` 与九个槽位 WAV。保留旧版和其他角色。将确认的日语台词写回台词表，按 `gen/audio/battle_ja/manifest.json` 现有结构合并参考节点、样本槽、任务 ID、哈希与切点。更新 `$CONTENT/media_manifest.json` 的相对路径、字节数和 SHA-256，同一路径只留一项。
-2. 经本地游戏档案服务读取角色最新槽位，再对空槽执行 `POST /api/v1/projects/{project}/assets/{assetId}/profile/voices/{slot}/blob`，请求体为 WAV 字节，带 `Content-Type: audio/wav` 与 `X-Asset-Sha256`。同哈希跳过，冲突时只替换用户指定的版本。逐条 GET 回读核对。不要直接覆写运行中服务的素材库 JSON。
-3. 图鉴使用角色注册表中的 `voice_id` 关联语音注册表，现行键为去掉 `char_` 的角色名。确认整张台词表、样本清单及所有角色音频已齐，再运行全量生成器 `python3 "tools/audio/gen_voice_registry.py"`。该工具面向当前内置项目。仅处理其他项目时不要改内置图鉴。
-4. 用 `python3 "$V" verify "$ROLE"` 核对指定角色，省略 ID 可查全部。该命令只读检查清单、参考哈希、图鉴路径、媒体文件及档案 blob。按需用 Godot headless 契约通过 `SeedContentResolver.load_audio` 验证可解码性。更新 `gen/audio/battle_ja/index.html` 中受影响的试听链接和台词，报告导入数、跳过数、重录及未验证项。图鉴可播放与战斗自动触发分别验收。
-
-
-## 暴击、闪避和日常短句
-
-保留原九句，在同一角色的样本节点上另建一条合辑。台词用 `gen/audio/battle_ja/reactions.tsv`，按人物口吻调整。顺序为暴击、闪避、询问、惊讶、道歉、思索、领会。前两句短促，后五句回到自然音区。七个起点约为 0 至 12 秒，每隔两秒一句。沿用上面的 LibTV、复核和导入步骤，命令改为
-
-```sh
-python3 "$V" --pack reactions prompt "$ROLE"
-python3 "$V" --pack reactions inspect "$WAV"
-python3 "$V" --pack reactions split "$WAV" "$DEST" "$T1" "$T2" "$T3" "$T4" "$T5" "$T6"
-python3 "$V" --pack reactions verify
-```
-
-六个切点按实测填写。注意句内停顿与短促鼻音。整段存为 `reactions_all.wav`，任务和切点写入 `reactions.json`，与原九句分开校验。导入后运行注册表生成器并同步试听页。
-
-项目 `story/captions/*.json` 的对白行可选填 `voice_slot`，与仓库同名章节保持同步。用 `char_<speaker>` 核对真实角色及其日语短句。仅在语境相符时选用 `question`、`surprise`、`sorry`、`thinking` 或 `understand`。保留正文、情绪和音效，避免给旁白标注。双击归档章节试听，短句只表达角色反应。
+保留 cuts.json、录次与源文件。经授权导入时，按当前档案格式转 OGG，在项目 content/audio/voice/角色ID 下同步槽位和合辑，保留 sample 和旧版。更新 media_manifest.json、resources.index.json、档案 profile.voices 和实际来源。服务运行时通过素材接口读写和回读，哈希相同跳过。同步台词表与试听页。仅内置项目全员素材齐全时运行 [生成器](../../../tools/audio/gen_voice_registry.py)，再跑上方验证。对白 voice_slot 仅用于语境相符的角色反应，保留正文和情绪，避免给旁白标注。报告已导入、跳过、未试听项。

@@ -81,6 +81,7 @@ def main():
         print(">>", node, flush=True)
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         print(r.stdout[-1500:], r.stderr[-1500:], flush=True)
+        r.check_returncode()
 
 
 if __name__ == "__main__":

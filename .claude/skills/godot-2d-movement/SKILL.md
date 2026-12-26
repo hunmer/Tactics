@@ -27,18 +27,9 @@ then prove it with a headless test. Targets **Godot 4.7**; check `config/feature
    `get_slide_collision(i)`. They describe the last `move_and_slide()`, not the current frame.
 5. **Hand off feel.** Coyote time, jump buffering, variable jump height and apex tuning belong
    to `platformer`; this skill supplies the Godot hooks they read (`is_on_floor()`, `velocity`).
-6. **Verify before you finish** (paths are relative to this skill's folder):
-   - If `godot-nodes-scenes` is installed, run `python3 ../godot-nodes-scenes/scripts/check_godot_project.py <project>`
-     after adding or moving scenes and scripts; fix every `ERROR`.
-   - Copy `assets/test_character_controller.gd` to `res://tests/`, set the action names at
-     the top to the project's, and run
-     `godot --headless --path <project> --script res://tests/test_character_controller.gd -- res://player.tscn`.
-     Exit 0 means the body landed, jumped and ran (or, floating, moved on both axes without
-     drifting); each `FAIL` line names the behaviour that broke. On a fresh checkout run
-     `godot --headless --path <project> --import` first. To keep it in CI, use
-     `godot-gdscript-headless-testing`.
-   - If the user wants feel signed off, ask them to play and report jump height and how fast
-     the character stops; the test only proves the mechanics.
+6. **Verify a CharacterBody2D controller** with [test_character_controller.gd](assets/test_character_controller.gd).
+   Match the Input Map constants first. This tests motion and landing, not game feel.
+   For Tactics grid movement use `python3 tools/run_contracts.py --test battle_movement`.
 
 ## Patterns
 
@@ -126,7 +117,6 @@ func _physics_process(delta: float) -> void:
 - Read `references/controller-recipes.md` for one-way platforms (including the 4.7
   `one_way_collision_direction`), moving platforms, `move_and_collide()` bounces, acceleration
   ramps and the main `CharacterBody2D` properties.
-- `assets/test_character_controller.gd` is the headless behaviour test used in step 6.
 
 ## Related skills
 

@@ -84,7 +84,6 @@ npm run dev
 4. 故事源＝每个档案自己的导入目录 `<projectId>/story/captions/*.json`：在网页故事工作区点「导入章节 JSON」选择本地文件建立（同名覆盖，服务端每次请求实时读盘）。服务端不读取仓库 `story/captions` 或其它本机目录。每个档案的连线文档（节点坐标 + 自定义连线）保存在 `<projectId>/story.json`，互不影响。
 
 ## 发布并安装战役
-## 发布并安装战役
 
 1. 在地图页保存草稿，并在战役页选择要发布的关卡。发布会固化战役关卡及项目内容快照；重复发布相同内容会返回已有版本。
 2. 从 Godot 标题页或战略地图打开「工作室项目」，输入服务基础地址。本机默认可用 `http://127.0.0.1:4318`。选择「读取目录」，再下载对应项目的推荐战役版本。
@@ -216,24 +215,7 @@ npm run test:cli
 
 ## 逐区复核 AI 生成的地图
 
-导入地图包后，从编辑页 URL 取 `project` 和 `map`，填写复核计划。`mapId` 是编辑页的草稿 UUID。同名草稿可以并存。计划示例：
-
-```json
-{
-  "projectId": "<project UUID>",
-  "mapId": "<map UUID>",
-  "reference": "map/source_4k.png",
-  "output": "review",
-  "regions": [
-    {
-      "id": "bridge",
-      "x": 16, "y": 7, "width": 9, "height": 6,
-      "referenceCrop": { "x": 2290, "y": 1040, "width": 1690, "height": 1220 },
-      "protect": [{ "x": 17, "y": 8, "width": 7, "height": 4 }]
-    }
-  ]
-}
-```
+导入地图包后，从编辑页 URL 取 `project` 和 `map`，填写复核计划。`mapId` 是编辑页的草稿 UUID。同名草稿可以并存。复制[计划示例](cli/review-plan.example.json)后在自己的目录运行 `node cli/map-review.mjs status --plan <路径>` 检查结构。
 
 `reference` 和 `output` 相对计划文件。选区以 0 为起点，宽高是格数。`referenceCrop` 以原图左上为起点，坐标和宽高单位为像素。先用桥台、道路交点、岸线等对应特征框定原图范围。原图和渲染的角度或比例可能不同，验收时按格子和地标对照。`protect` 可选，用于保护桥面、护栏和桥头接缝。`padding` 默认为 2 格，只为裁图补充邻区上下文。可用 `size: [1920, 1080]` 设置裁切前的画布尺寸。图片渲染需要 Chrome 或 Chromium，可以用 `CHROME_BIN` 指定。
 
@@ -274,7 +256,3 @@ node cli/map-review.mjs inspect --plan "$PLAN"
 - `POST .../generations/:taskId/retry` 重试失败任务（仅 `failed` 可重试，否则 `409`）；`seed` 保留，确定性适配器重试结果与首次一致。
 
 生成结果经与手工上传相同的通道（魔数探测 → 描述符校验 → 内容寻址 blob → 入库）进入草稿库，`id` 由服务端分配（`gen.<任务前缀>.<序号>`），适配器只提供业务字段与字节。生成适配器可注入：`createApp({ generator })`，协议为 `{id, async generate({projectId, taskId, kind, prompt, count, seed, attempt}) → {assets: [{descriptor, bytes}]}}`；默认 `createLocalGenerator()` 是纯本地确定性合成（无网络、不消耗第三方额度），服务端不会自动调用任何外部服务。网页端夹具可直接用默认适配器提交 `{kind:"plant", prompt:"测试", count:1}` 轮询到 `completed`。
-
-## 实施计划
-
-执行顺序、第一阶段工单、API 与测试样例见 [实施与交接计划](../plans/game-archive-execution-plan.md)。新会话可直接使用该文开头的交接提示。

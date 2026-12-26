@@ -1,5 +1,6 @@
 """Prepare a transparent Tactics NPC guide or extract its final 1–5 slots."""
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -32,6 +33,7 @@ def prepare(args):
     lines.append("按图1简化重画，保持同样的像素颗粒、深褐单像素描边、头身比例、低饱和暖色和明暗分块。极简脸，眼睛一两个像素。正面略俯视站立，脚底同行对齐，成人高约格高70%，儿童略矮。输出完整正方形3×3九人精灵表，原生透明RGBA PNG，背景Alpha为零，去掉所有红框，无文字、阴影、网格或棋盘格。")
     guide.save(args.out / "guide.png")
     (args.out / "prompt.txt").write_text("\n".join(lines), encoding="utf-8")
+    (args.out / "targets.json").write_text(json.dumps(args.characters, ensure_ascii=False), encoding="utf-8")
 
 
 def crisp_tile(crop, h):
@@ -66,6 +68,14 @@ def crisp_tile(crop, h):
 
 
 def extract(args):
+    targets = args.out / "targets.json"
+    if targets.exists():
+        count = len(json.loads(targets.read_text(encoding="utf-8")))
+        if count not in range(1, 6) or (args.count is not None and args.count != count):
+            raise ValueError("提取数量与准备的目标角色数不一致")
+        args.count = count
+    elif args.count is None:
+        args.count = 5  # Legacy full sheets have no targets.json.
     sheet = Image.open(args.input).convert("RGBA")
     if sheet.width != sheet.height:
         raise ValueError("需要正方形 3×3 原图")
@@ -93,7 +103,7 @@ if __name__ == "__main__":
     prep.set_defaults(run=prepare)
     cut = modes.add_parser("extract")
     cut.add_argument("--input", required=True)
-    cut.add_argument("--count", type=int, choices=range(1, 6), default=5)
+    cut.add_argument("--count", type=int, choices=range(1, 6), help="自动读取同目录 targets.json，旧批次默认 5")
     cut.add_argument("--heights", type=int, nargs="+")
     cut.set_defaults(run=extract)
     for mode in (prep, cut):

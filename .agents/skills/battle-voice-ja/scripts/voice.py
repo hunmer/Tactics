@@ -111,39 +111,52 @@ def split(path, cuts, dest):
     print(dest / "cuts.json")
 
 
-def verify(role, manifest, master):
-    m = load(BATTLE / manifest)
+def verify(role, manifest, master, legacy=False):
     s = load(SAMPLES / "manifest.json")
-    require((m["project"], m["canvas"]) == (s["project"], s["canvas"]), "项目或画布不一致")
-    project = m["project"]
+    project = s["project"]
+    if legacy:
+        m = load(BATTLE / manifest)
+        require((m["project"], m["canvas"]) == (project, s["canvas"]), "项目或画布不一致")
     assets = {a["id"]: a for a in load(DATA / "assets" / project / "library.json")["assets"]}
     refs = {r["id"]: r for r in s["voices"]}
     content = DATA / "projects" / project / "content"
-    media = {r["path"]: r["sha256"] for r in load(content / "media_manifest.json")["files"]}
+    media = {r["path"]: r for r in load(content / "media_manifest.json")["files"]}
     art = load(ROOT / "game/assets/character_art_registry.json")["characters"]
     registry = load(ROOT / "game/assets/audio/voice/voice_registry.json")["characters"]
     roles = [role] if role else ["char_"+k for k, v in art.items() if v.get("class_id")]
     require(roles, "未找到战斗角色")
     for rid in roles:
-        row, ref = m["characters"][rid], refs[rid]
+        ref = refs[rid]
         entry = registry[art[rid.removeprefix("char_")]["voice_id"]]
         voices = assets[rid]["profile"]["voices"]
-        require((row["reference"], row["sample_slot"], row["sample_sha256"]) ==
-                (ref["node"], ref["slot"], ref["sha256"]), rid+" 音色参考不一致")
+        if legacy:
+            row = m["characters"][rid]
+            require((row["reference"], row["sample_slot"], row["sample_sha256"]) ==
+                    (ref["node"], ref["slot"], ref["sha256"]), rid+" 音色参考不一致")
+            require(set(row["cuts"]) == set(SLOTS), rid+" 语音槽不完整")
+        else:
+            require(entry["sample_slot"] == ref["slot"], rid+" 样本槽不一致")
         folder = content / "audio/voice" / rid
-        require(set(row["cuts"]) == set(SLOTS), rid+" 语音槽不完整")
         for key in ["sample", master, *SLOTS]:
-            f = folder / (key+".wav")
+            f = folder / (key + (".wav" if legacy else ".ogg"))
             rel = f.relative_to(content).as_posix()
             path = entry[key] if key not in SLOTS else entry["voices"][key]["path"]
             h = digest(f)
-            expected = row["cuts"][key]["sha256"] if key in SLOTS else row[
-                "master_sha256" if key == master else "sample_sha256"]
-            require(path == "res://assets/"+rel and media[rel] == h == expected, rel+" 文件或注册表不匹配")
+            require(path == "res://assets/"+rel and media[rel]["sha256"] == h and
+                    media[rel]["bytes"] == f.stat().st_size, rel+" 文件或注册表不匹配")
+            if legacy:
+                expected = row["cuts"][key]["sha256"] if key in SLOTS else row[
+                    "master_sha256" if key == master else "sample_sha256"]
+                require(h == expected, rel+" WAV 原始清单不匹配")
             if key != master:
                 slot = ref["slot"] if key == "sample" else key
-                require(voices[slot]["sha256"] == h == digest(DATA/"assets/blobs"/h[:2]/h),
-                        rel+" 档案哈希不匹配")
+                voice = voices[slot]
+                require(voice["sha256"] == h, rel+" 档案哈希不匹配")
+                if legacy:
+                    require(h == digest(DATA/"assets/blobs"/h[:2]/h), rel+" 旧档案 blob 不匹配")
+                else:
+                    require(voice["source_file"] == "content/"+rel and voice["mime"] == "audio/ogg"
+                            and voice["bytes"] == media[rel]["bytes"], rel+" 档案来源不匹配")
     if SLOTS == EXTRA:
         count = 0
         for chapter in (content.parent / "story/captions").glob("*.json"):
@@ -155,7 +168,7 @@ def verify(role, manifest, master):
                     rid = "char_" + line["speaker"]
                     if role and rid != role:
                         continue
-                    require(rid in roles and slot in EXTRA[2:] and slot in m["characters"][rid]["cuts"],
+                    require(rid in roles and slot in EXTRA[2:],
                             f"{chapter.name} {scene['id']} {rid} 无效短句 {slot}")
                     count += 1
         print(f"已核对 {count} 处对白标注")
@@ -174,7 +187,9 @@ if __name__ == "__main__":
     p.add_argument("file", type=Path)
     p.add_argument("dest", type=Path)
     p.add_argument("cuts", type=float, nargs="+")
-    sub.add_parser("verify").add_argument("role", nargs="?")
+    p = sub.add_parser("verify")
+    p.add_argument("role", nargs="?")
+    p.add_argument("--legacy-wav", action="store_true", help="核对旧 WAV 录音清单与档案 blob，默认检查当前 OGG")
     args = vars(parser.parse_args())
     action = args.pop("action")
     extra = args["pack"] == "reactions"
@@ -188,4 +203,4 @@ if __name__ == "__main__":
         split(args["file"], args["cuts"], args["dest"])
     else:
         verify(args["role"], "reactions.json" if extra else "manifest.json",
-               "reactions_all" if extra else "battle_all")
+               "reactions_all" if extra else "battle_all", args["legacy_wav"])

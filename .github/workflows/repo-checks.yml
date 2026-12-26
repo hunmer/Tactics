@@ -1,0 +1,37 @@
+name: Repository checks
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check project, skills and contract selection
+        run: |
+          python3 tools/check_repo.py
+          python3 .claude/skills/godot-nodes-scenes/scripts/check_godot_project.py game --max-issues 10
+          python3 -m unittest tools.test_check_repo tools.test_run_contracts.SelectionTests tools.test_run_contracts.CliTests
+      - name: Test asset tools offline
+        run: |
+          python3 -m pip install pillow numpy
+          python3 -m unittest tools.test_skill_assets
+      - name: Check UI, skills, content and stage data
+        run: |
+          npm ci --prefix game-archive --ignore-scripts
+          node --test tools/game_rules.test.mjs game-archive/test/content_interfaces.test.mjs .claude/skills/story-map-stage/scripts/stage_builder.test.mjs
+          node game-archive/cli/map-review.mjs status --plan game-archive/cli/review-plan.example.json
+          node .claude/skills/story-map-stage/scripts/example_stage.mjs

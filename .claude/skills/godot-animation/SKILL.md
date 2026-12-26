@@ -24,20 +24,10 @@ headless test. Targets **Godot 4.7**; check `config/features` in `project.godot`
    each physics tick and call `travel()`; set blend positions through `parameters/` paths.
 4. **Events:** `animation_finished` for non-looping clips, Call Method tracks for frame-exact
    hits and footsteps.
-5. **Verify before you finish** (paths are relative to this skill's folder):
-   - If `godot-nodes-scenes` is installed, run `python3 ../godot-nodes-scenes/scripts/check_godot_project.py <project>`
-     after editing `.tscn` files; it catches broken resource paths and `parent=` node paths.
-     The headless test below covers `anim_player`.
-   - Run the scene headless and read the log, because Godot exits 0 after these errors:
-     `godot --headless --path <project> --quit-after 300 res://player.tscn > run.log 2>&1`, then
-     `grep -nE "SCRIPT ERROR|^ERROR:" run.log`. "Animation not found", "No such node" (bad
-     `travel()` target) and "started with no Tweeners" all land there.
-   - Copy `assets/test_animation_states.gd` to `res://tests/`, list the clip and state names
-     the code uses, and run it with `godot --headless --path <project> --script res://tests/test_animation_states.gd`.
-     Exit 0 means every clip exists, the tree is active and wired, and each state is
-     reachable. CI wiring: `godot-gdscript-headless-testing`.
-   - Timing and look need eyes: ask the user to play the scene and report anything that
-     pops, slides or plays at the wrong moment.
+5. **Verify clips and transitions** with [test_animation_states.gd](assets/test_animation_states.gd)
+   after adapting its scene, clip and state constants. For Tactics battle animations, use
+   `python3 tools/run_contracts.py --test action_anim` to check the timeline, camera and
+   restoration. For visual timing follow [godot-debug](../../../.dsh/skills/godot-debug/SKILL.md).
 
 ## Patterns
 
@@ -122,7 +112,6 @@ func pop_in(node: Control) -> void:
 - Read `references/animation-tree-and-tween.md` for transitions and advance conditions, root
   motion, one-shot and blend-tree nodes, Call Method tracks, `SpriteFrames`, and the full
   Tween API including the 4.7 `tween_await()`.
-- `assets/test_animation_states.gd` is the headless test used in step 5.
 
 ## Related skills
 

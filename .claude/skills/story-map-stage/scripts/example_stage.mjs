@@ -22,7 +22,7 @@ const steps = [
   place("messenger", [1, 14]), move("messenger", "hero", { run: true }), face("messenger", "hero"), face("hero", "messenger"),
   say(3), say(4), say(5),
   move("messenger", [1, 14], { async: true, run: true }), move("guard", [2, 13], { async: true }), joinMoves(),
-  say(6), wait(0.4),
+  say(6), say(7), say(8), say(9), say(10), say(11), say(12), wait(0.4),
 ]
 
 map.save(MAP_ID, {

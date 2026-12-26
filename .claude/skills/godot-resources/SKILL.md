@@ -33,15 +33,8 @@ progress, slots and migration → `save-systems`; C# → `godot-csharp`.
    `ResourceLoader.load_threaded_request` for large scenes (see the reference).
 5. **Duplicate before mutating** a shared resource at runtime (Pattern 3); every node that
    loaded the same path holds the same object.
-6. **Check before you finish.**
-   - After adding or moving `.tres`/`.gd` files, run the `godot-nodes-scenes` skill's
-     `scripts/check_godot_project.py <project-dir>` to catch broken `ext_resource` paths,
-     uids and ids. Fix every `ERROR`.
-   - Prove the data loads and copies correctly with a headless test (Pattern 4):
-     `godot --headless --path . --import` once on a fresh checkout (so `class_name` types
-     resolve), then `godot --headless --path . --script res://tests/test_items.gd`, and
-     read the exit code. With no Godot binary (`godot`, `godot4` or `$GODOT_BIN`), ask the
-     user to run both lines and paste the output.
+6. **Check references** after moving files with the [scene checker](../godot-nodes-scenes/SKILL.md).
+   Adapt Pattern 4 to your own resources, then [run the contract](../godot-gdscript-headless-testing/SKILL.md).
 
 ## Patterns
 

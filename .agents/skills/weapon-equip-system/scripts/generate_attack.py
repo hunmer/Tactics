@@ -242,7 +242,7 @@ def main():
     if not 1 <= len(files) <= 16:
         raise ValueError(f"{source} 需要 1–16 张 frame_*.png")
     poses = [Image.open(f).convert("RGBA") for f in files]
-    if any(im.size != (64, 64) or not im.getbbox() for im in poses):
+    if any(im.size != (64, 64) or not im.getbbox() or im.getchannel("A").getextrema()[0] != 0 for im in poses):
         raise ValueError("动作参考必须为非空的 64×64 透明帧")
     label = a.sheet.stem if a.sheet else "mannequin"
     out = (a.out or ROOT / "tools/weapon_equip/samples" / label /

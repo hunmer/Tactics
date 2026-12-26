@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """tools/run_contracts.py — 统一契约测试运行器（可选择、可并发、可诊断、可复现）。
 
-用法（详见 --help / docs/test_automation_results.md）：
+用法（详见 --help / docs/test_automation.md）：
     python3 tools/run_contracts.py --list [子串]
-    python3 tools/run_contracts.py --test ecology_resolver cell_state [--dry-run]
-    python3 tools/run_contracts.py --group ecology --jobs 3
+    python3 tools/run_contracts.py --test game_rules counter_heal_rules [--dry-run]
+    python3 tools/run_contracts.py --group battle-logic --dry-run
     python3 tools/run_contracts.py --changed [文件...]        # 无参数走 git 变更
     python3 tools/run_contracts.py --all --run-env-skip --junit
 
@@ -636,12 +636,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
 		description="Tactics 契约测试统一运行器（元数据见 game/tests/contract_manifest.json）",
 		formatter_class=argparse.RawDescriptionHelpFormatter,
 	)
-	p.add_argument("--test", nargs="+", metavar="NAME", help="按契约名选择（--list 查看）")
-	p.add_argument("--group", nargs="+", metavar="GROUP|TAG", help="按 group 或 tag 选择")
+	p.add_argument("--test", nargs="+", action="extend", metavar="NAME", help="按契约名选择（可重复，取并集）")
+	p.add_argument("--group", nargs="+", action="extend", metavar="GROUP|TAG", help="按 group 或 tag 选择（可重复）")
 	p.add_argument("--changed", nargs="*", metavar="FILE", help="按改动文件选择（game/、res:// 或工程相对路径）；无参数时取 git 工作树变更")
 	p.add_argument("--all", action="store_true", help="选择全部契约")
 	p.add_argument("--list", nargs="?", const="", metavar="子串", default=None,
-				   help="列出契约（可带子串过滤）后退出；与其他选择 flag 互斥")
+				   help="按名称、组、标签或证据说明筛选，仅列出契约")
 	p.add_argument("--dry-run", action="store_true", help="只打印将要执行的命令，不执行")
 	p.add_argument("--jobs", type=int, default=1, metavar="N", help="并发数 1-4（默认 1；仅并发 parallel_safe 契约）")
 	p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, metavar="秒",
@@ -663,7 +663,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 
 def do_list(contracts: list[Contract], pattern: str) -> int:
-	rows = [c for c in contracts if pattern in c.name or pattern in c.group or any(pattern in t for t in c.tags)]
+	rows = [c for c in contracts if pattern in c.name or pattern in c.group or any(pattern in t for t in c.tags)
+	        or pattern in json.dumps(c.evidence, ensure_ascii=False)]
 	print(f"{'name':<34} {'group':<22} {'known_status':<17} {'par':<4} {'fast':<5} tags")
 	for c in rows:
 		par = "yes" if c.parallel_safe else "NO"

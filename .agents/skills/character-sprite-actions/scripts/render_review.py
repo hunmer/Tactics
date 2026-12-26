@@ -17,7 +17,7 @@ out.mkdir(exist_ok=True, parents=True)
 
 def load(name, default=None):
     file = root / name
-    return json.loads(file.read_text()) if file.exists() else default
+    return json.loads(file.read_text(encoding="utf-8-sig")) if file.exists() else default
 
 
 def embed(obj):
@@ -38,17 +38,22 @@ def link(path):
 rows = load("candidates.json")
 units = load("units.json", {})
 compass = load("directions.json", {})
-selected = {r["id"]: r["choice"] for r in load("selected/manifest.json", [])}
+choices = load("selected/manifest.json", [])
+selected = {r["id"]: r["choice"] for r in choices}
+if len(choices) != len(selected):
+    raise ValueError("Duplicate selection id")
 labels = dict(idle="待机", walk="步行", run="奔跑", fly="飞行")
 views = dict(front="正面", back="背面", left="左侧", se="右前", ne="右后")
 data = []
 for row in rows:
     uid, key, i = row["unit"], row["key"], row["id"]
+    if type(i) is not int or i <= 0:
+        raise ValueError("Candidate ids must be positive integers (0 is the original)")
     action, _, direction = key.partition("/")
     folder = source(uid + "/" + key)
     second = (folder / "second.png").exists()
     allowed = "ABCDEF" if second else "ABC"
-    if i in selected and selected[i] not in allowed:
+    if i in selected and selected[i] not in tuple(allowed):
         raise ValueError(f"Invalid choice for {i}")
     for name in ["comparison.gif", "guide.gif", "guide_strip.png", "raw.png"] + [
         k + ext for k in allowed for ext in (".png", ".gif")
@@ -66,15 +71,20 @@ if len(ids) != len(data) or selected.keys() - ids:
     raise ValueError("Duplicate or unknown group id")
 for unit in compass.values():
     for directions in unit["actions"].values():
+        if set(directions) != {"front", "back", "left", "right", "se", "ne", "sw", "nw"}:
+            raise ValueError("Expected all eight compass directions")
         for item in directions.values():
+            if item["group"] != 0 and item["group"] not in ids:
+                raise ValueError(f"Unknown compass group {item['group']}")
             item["source"] = link(source(item["source"]))
             item["chosen"] = selected.get(item["group"])
 if compass:
-    (out / "directions.html").write_text((templates / "compass.html").read_text().replace("__MAP__", embed(compass)))
+    page = (templates / "compass.html").read_text(encoding="utf-8")
+    (out / "directions.html").write_text(page.replace("__MAP__", embed(compass)), encoding="utf-8")
 # New candidate pixels or a new published selection start an independent review.
 digest = hashlib.sha256(embed([str(root), rows, selected]).encode()).hexdigest()[:20]
-page = (templates / "page.html").read_text()
+page = (templates / "page.html").read_text(encoding="utf-8")
 page = page.replace("__STORAGE_KEY__", embed("sprite-review-" + digest))
 page = page.replace("__HIDE_COMPASS__", "" if compass else "hidden")
-(out / "index.html").write_text(page.replace("__DATA__", embed(data)).replace("__SELECTED__", embed(selected)))
+(out / "index.html").write_text(page.replace("__DATA__", embed(data)).replace("__SELECTED__", embed(selected)), encoding="utf-8")
 print(out / "index.html", len(data), len(selected))

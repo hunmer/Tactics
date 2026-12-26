@@ -48,23 +48,18 @@ node properties (as opposed to a `particles` shader) are outside this skill.
    ```
 
    From code: `material.set_shader_parameter("scroll_speed", 0.5)`.
-5. **Check before you finish.**
-   - Compile every shader headless with Pattern 4, then grep the log:
+5. **Compile the changed shader files** from the repository root. The [checker](assets/check_shaders.gd)
+   forces compilation and returns a failing status for compiler errors. In PowerShell, set
+   `GODOT` to the Godot console executable.
 
-     ```bash
-     godot --headless --path . --script res://tests/compile_shaders.gd > shaders.log 2>&1
-     grep -nE "SHADER ERROR|Shader compilation failed" shaders.log   # no output = pass
-     ```
+   ```powershell
+   $checker = (Resolve-Path .claude/skills/godot-shaders/assets/check_shaders.gd).Path
+   & $env:GODOT --headless --path game --script $checker -- res://shaders/weather_overlay.gdshader
+   ```
 
-     Headless uses a dummy renderer that still runs Godot's shader compiler, so syntax,
-     unknown built-ins, wrong output variables and bad hints all show up. It does not run
-     the GPU driver, so ask the user to open the scene with the project's renderer
-     (Forward+, Mobile or Compatibility) and report how it looks and any errors in the
-     Output panel.
-   - If you wired a material in a `.tscn`, also run the `godot-nodes-scenes` skill's
-     `scripts/check_godot_project.py <project-dir>` to confirm the `ext_resource` path.
-   - With no Godot binary (`godot`, `godot4` or `$GODOT_BIN`), ask the user to run the
-     command above and paste `shaders.log`.
+   For embedded shaders, instantiate the owning scene in a contract and query the uniforms.
+   A headless compile cannot verify the GPU driver or appearance. Follow
+   [godot-debug](../../../.dsh/skills/godot-debug/SKILL.md) for visual verification.
 
 ## Patterns
 
@@ -118,35 +113,6 @@ void fragment() {
 }
 ```
 
-### 4. Headless compile check for every `.gdshader`
-
-```gdscript
-# res://tests/compile_shaders.gd
-extends SceneTree
-
-func _initialize() -> void:
-    var paths := _find("res://", "gdshader")
-    for path in paths:
-        print("compiling ", path)                 # a SHADER ERROR prints right after this
-        var shader := load(path) as Shader
-        shader.get_shader_uniform_list()         # forces the compile; load() alone is lazy
-    print("Compiled %d shaders" % paths.size())
-    quit(0)
-
-func _find(dir: String, ext: String) -> PackedStringArray:
-    var found := PackedStringArray()
-    for file in DirAccess.get_files_at(dir):
-        if file.get_extension() == ext:
-            found.append(dir.path_join(file))
-    for sub in DirAccess.get_directories_at(dir):
-        if not sub.begins_with("."):             # skips .godot/ and other hidden folders
-            found.append_array(_find(dir.path_join(sub), ext))
-    return found
-```
-
-Shaders embedded in a `.tscn` (`[sub_resource type="Shader"]`) are not files; cover them
-by smoke-running that scene (`--scene res://... --quit-after 10`) and grepping the same way.
-
 ## Gotchas
 
 - **3.x → 4.x renames.** `SCREEN_TEXTURE` and `DEPTH_TEXTURE` are removed; declare
@@ -168,7 +134,7 @@ by smoke-running that scene (`--scene res://... --quit-after 10`) and grepping t
 - **Effect jumps once an hour** → `TIME` wraps at `rendering/limits/time/time_rollover_secs`
   (3600 by default). Pick periods that divide the rollover, or feed your own time uniform.
 - **`load()` alone does not compile a shader.** The `Shader` creates its GPU-side object on
-  first use, which is why Pattern 4 calls `get_shader_uniform_list()`.
+  first use, which is why the checker calls `get_shader_uniform_list()`.
 - **`discard` breaks early depth testing** and costs more on some GPUs; prefer alpha where
   the blend mode allows.
 
@@ -183,7 +149,7 @@ by smoke-running that scene (`--scene res://... --quit-after 10`) and grepping t
 - `shader-programming` for the effect technique (dissolve, outline, fresnel, vignette).
 - `godot-3d-essentials` for materials, environment and where spatial shaders live.
 - `godot-ui-control` for applying shaders to UI.
-- `godot-gdscript-headless-testing` to run Pattern 4 in CI.
+- [Checker regression tests](tests/test_check_shaders.py) exercise compiler failures in an isolated project.
 
 ## Version notes
 

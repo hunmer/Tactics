@@ -44,20 +44,10 @@ autoload registration → `godot-nodes-scenes`.
 5. **Use groups for broadcast**: `add_to_group()`, then `get_tree().call_group(...)` or
    iterate `get_nodes_in_group(...)`.
 6. **For cross-scene events, put signals on an autoload** (event bus, see the reference).
-7. **Check before you finish.**
-   - If you edited `.tscn` connections, run the `godot-nodes-scenes` skill's
-     `scripts/check_godot_project.py <project-dir>`; it reports `[connection]` entries
-     whose `from`/`to` node does not exist. It does not check method names.
-   - Prove the wiring at runtime with a headless test (Pattern 4), or smoke-run the scene
-     and grep the log:
-
-     ```bash
-     godot --headless --path . --fixed-fps 60 --quit-after 300 --scene res://level.tscn > run.log 2>&1
-     grep -nE "^ *(SCRIPT ERROR|ERROR):" run.log   # signal errors print as ERROR: lines
-     ```
-
-     With no Godot binary (`godot`, `godot4` or `$GODOT_BIN`), ask the user to run it and
-     paste `run.log`.
+7. **Check scene connections** with the [scene checker](../godot-nodes-scenes/SKILL.md).
+   It validates node paths, not handler names. For behaviour emit the signal in a
+   [contract](../godot-gdscript-headless-testing/SKILL.md) and assert the resulting state
+   and invocation count. See [screen action forwarding](../../../game/tests/srpg_ui_contract.gd).
 
 ## Patterns
 
@@ -106,29 +96,6 @@ func pause_all_enemies() -> void:
     get_tree().call_group("enemies", "set_paused", true)   # skips nodes without the method
 ```
 
-### 4. Headless test that a signal reaches its handler once
-
-```gdscript
-# res://tests/test_signals.gd
-extends SceneTree
-
-func _initialize() -> void:
-    var level: Node = load("res://level.tscn").instantiate()
-    root.add_child(level)                          # parent _ready() connects the coins
-    await process_frame
-    var coin: Node = get_first_node_in_group("coins")
-    var failed := 0
-    if coin == null or coin.collected.get_connections().size() != 1:
-        failed += 1
-        push_error("coin.collected should have exactly one connection")
-    print("Results: %d failed" % failed)
-    quit(1 if failed > 0 else 0)
-```
-
-Run it with `godot --headless --path . --script res://tests/test_signals.gd` and read the
-exit code. To check the handler's effect, emit the signal in the test and assert on the
-state it should change.
-
 ## Gotchas
 
 - **3.x connect signature is gone.** `connect("died", self, "_on_died")` →
@@ -166,7 +133,6 @@ state it should change.
 
 - `godot-gdscript` for signal and `await` syntax.
 - `godot-nodes-scenes` for autoloads used as global event buses, and the checker.
-- `godot-gdscript-headless-testing` to keep Pattern 4 in CI.
 - `game-ai` for state machines that drive and consume these events.
 
 ## Version notes

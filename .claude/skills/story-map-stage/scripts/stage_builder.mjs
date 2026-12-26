@@ -4,14 +4,51 @@ import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { inspectBattlefield } from "../../../../game-archive/shared/battlefield.mjs"
-import { cutscenesProblem, missingCutsceneActors } from "../../../../game-archive/shared/cutscene.mjs"
+import { cutscenesProblem, missingCutsceneActors, LEADER_REF } from "../../../../game-archive/shared/cutscene.mjs"
+import { readStoryChapters, storySceneIndex } from "../../../../game-archive/shared/storyGraph.mjs"
+import { FIXED_PROJECT_ID } from "../../../../game-archive/game-paths.mjs"
 import { mapPath, readMapEnvelope, saveMapEnvelope } from "../../../../game-archive/server/map-storage.mjs"
 import { renderMapThumbnail } from "../../../../game-archive/server/mapThumbnail.mjs"
 
 export const REPO = resolve(fileURLToPath(import.meta.url), "../../../../..")
-export const BUILTIN_PROJECT = "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a"
+export const BUILTIN_PROJECT = FIXED_PROJECT_ID
 const DATA = join(REPO, "game-archive/game_data")
 const LEGEND = { ".": "plain", f: "forest", w: "water", "#": "wall", g: "grass", r: "rocky" }
+
+// 仅用于这个舞台生成器。普通 manual / on_enter 剧场可用台词文本、黑边或部分旁白。
+export function validateStages(document, projectId = BUILTIN_PROJECT) {
+  const problem = cutscenesProblem(document.cutscenes)
+  if (problem) throw new Error(`${problem.path}：${problem.message}`)
+  let scenes
+  for (const cut of document.cutscenes) {
+    const missing = missingCutsceneActors(cut, document)
+    if (missing.length) throw new Error(`剧场 ${cut.id} 找不到演员：${missing.join("、")}`)
+    if (cut.trigger !== "story") continue
+    scenes ??= storySceneIndex(readStoryChapters(join(DATA, "projects", projectId, "story/captions")))
+    const ref = scenes.get(cut.captions.scene)
+    if (!ref || ref.chapterId !== cut.captions.chapter) throw new Error(`${cut.id} 的章节或幕不存在`)
+    const cast = cut.cast ?? {}
+    if (!document.playerUnits?.length || !Object.values(cast).includes(LEADER_REF)) {
+      throw new Error(`${cut.id} 需要在 cast 绑定 ${LEADER_REF}，不出场时用 place 退场`)
+    }
+    const unplaced = new Set(Object.keys(cast))
+    let next = 0
+    for (const [index, step] of cut.steps.entries()) {
+      const where = `${cut.id}.steps[${index}]`
+      if (step.op === "cinematic") throw new Error(`${where} 底部对白框与电影黑边冲突`)
+      if (step.op === "place") unplaced.delete(step.actor)
+      if (unplaced.size && (step.op === "say" || [step.actor, step.focus, step.to].some(key => unplaced.has(key)))) {
+        throw new Error(`${where} 开场缺少 place：${[...unplaced].join("、")}`)
+      }
+      if (step.op === "say") {
+        if (step.line !== next) throw new Error(`${where} 应使用 say(${next})`)
+        next++
+      }
+    }
+    if (unplaced.size) throw new Error(`${cut.id} 开场缺少 place：${[...unplaced].join("、")}`)
+    if (next !== ref.scene.lineCount) throw new Error(`${cut.id} 台词行数 ${next}，应为 ${ref.scene.lineCount}`)
+  }
+}
 
 export class StageMap {
   constructor(width, height, baseTile, projectId = BUILTIN_PROJECT) {
@@ -100,12 +137,7 @@ export class StageMap {
   /** 校验并写入 maps/<mapId>。write=false 只校验。重复运行会覆盖该图并递增修订。 */
   save(mapId, meta, { write = true } = {}) {
     const document = this.document(meta)
-    const problem = cutscenesProblem(document.cutscenes)
-    if (problem) throw new Error(`${problem.path}：${problem.message}`)
-    for (const cutscene of document.cutscenes) {
-      const missing = missingCutsceneActors(cutscene, document)
-      if (missing.length) throw new Error(`剧场 ${cutscene.id} 找不到演员：${missing.join("、")}`)
-    }
+    validateStages(document, this.projectId)
     inspectBattlefield(document)
     if (!write) return document
     const path = mapPath(join(DATA, "projects"), this.projectId, mapId)

@@ -42,17 +42,13 @@ read `config/features` in `project.godot` and the CI's Godot version first.
 
 ## Patterns
 
-### 1. Command-line exports
+### 1. Tactics exports
 
-```bash
-mkdir -p build/windows build/linux build/web          # Godot will not create the folder
-godot --headless --export-release "Windows Desktop" build/windows/game.exe
-godot --headless --export-release "Linux"           build/linux/game.x86_64
-godot --headless --export-release "Web"             build/web/index.html
-godot --headless --export-debug   "Windows Desktop" build/windows/game_debug.exe
-godot --headless --export-pack    "Linux"           build/game.pck   # .zip for a ZIP pack
-godot --headless --export-patch   "Linux"           build/patch1.pck --patches build/game.pck
-```
+Use the [Windows Player preset](../../../game/export_presets.cfg) and
+[release checks](../../../game-archive/README.md#正式-windows-包验收).
+The [web sample](../../../docs/web_sample.md) builds in an isolated project. From the repository
+root, `python3 tools/build_web.py --help` shows the build options. The
+[workflow](../../../.github/workflows/web-sample.yml) exercises the probe build before export.
 
 ### 2. Detect the build at runtime
 

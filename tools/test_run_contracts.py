@@ -408,7 +408,7 @@ class CliTests(unittest.TestCase):
 		with tempfile.TemporaryDirectory() as td:
 			self.assertEqual(rc.main(["--list"]), 0)
 			self.assertEqual(
-				rc.main(["--test", "ecology_resolver", "--dry-run", "--out", td]), 0)
+				rc.main(["--test", "game_rules", "--dry-run", "--out", td]), 0)
 
 	def test_manifest_coverage_check(self):
 		with tempfile.TemporaryDirectory() as td:
@@ -552,14 +552,12 @@ class RealGodotSmokeTests(unittest.TestCase):
 		with tempfile.TemporaryDirectory() as td:
 			out = Path(td) / "out"
 			out.mkdir()
-			eco = make_contract("ecology_resolver")
-			eco.path = "res://tests/ecology_resolver_contract.gd"
-			cell = make_contract("cell_state")
-			cell.path = "res://tests/cell_state_contract.gd"
-			r1 = rc.run_contract(eco, godot=REAL_GODOT, timeout=120, out_dir=out)
-			r2 = rc.run_contract(cell, godot=REAL_GODOT, timeout=120, out_dir=out)
-			self.assertEqual((r1.status, r2.status), ("pass", "pass"),
-							 f"logs: {r1.log} / {r2.log}")
+			_, contracts = rc.load_manifest()
+			by_name = {c.name: c for c in contracts}
+			for name in ("game_rules", "counter_heal_rules"):
+				with self.subTest(name=name):
+					result = rc.run_contract(by_name[name], godot=REAL_GODOT, timeout=120, out_dir=out)
+					self.assertEqual(result.status, "pass", Path(result.log).read_text(encoding="utf-8")[-1000:])
 
 	def test_known_fail_contract_reports_fail(self):
 		# 夹具=manifest 里现存的 known-fail 契约（known-fail 保持可见、不吞是 runner 语义）。

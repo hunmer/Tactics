@@ -26,19 +26,11 @@ engine schedules it, then prove every script compiles. Targets **Godot 4.7**; re
    the children, only the first time the node enters the tree (`request_ready()` re-arms
    it). `_physics_process()`: movement and physics. `_process()`: visuals and UI.
 4. **Write coroutines defensively.** Anything after `await` may run frames later, or never.
-5. **Verify before you finish** (paths are relative to this skill's folder):
-   - On a fresh checkout, import first: `godot --headless --path <project> --import`.
-   - Run `godot --headless --path <project> --script <this skill>/assets/check_scripts_compile.gd`.
-     It loads every `.gd` with autoloads and `class_name` types registered; exit 1 lists each
-     `BROKEN` file under the engine's parse error and line. Fix the first error in a file
-     first; later ones are often follow-ons.
-   - Run the main scene briefly and read the log, because Godot exits 0 after runtime errors:
-     `godot --headless --path <project> --quit-after 300 > run.log 2>&1`, then
-     `grep -nE "SCRIPT ERROR|^ERROR:" run.log`.
-   - For behaviour, write a test with `godot-gdscript-headless-testing`. If
-     `godot-nodes-scenes` is installed,
-     `python3 ../godot-nodes-scenes/scripts/check_godot_project.py <project>` catches broken
-     `preload()`/`load()` paths.
+5. **Verify the affected behaviour** with the [contract runner](../godot-gdscript-headless-testing/SKILL.md).
+   If a shared change needs project-wide compile checks, use
+   [check_scripts_compile.gd](assets/check_scripts_compile.gd) after import. Pass its absolute
+   path to `godot --headless --path game --script`. It has access to autoloads, unlike
+   `--check-only`. Start with the first parse error.
 
 ## Patterns
 
@@ -120,7 +112,6 @@ func flash() -> void:
 - Read `references/annotations-and-typing.md` for every `@export_*` variant, the other
   annotations (`@tool`, `@icon`, `@rpc`, `@warning_ignore`, `@export_tool_button`,
   `@export_storage`, `@abstract`), typed collections, and the full lifecycle order.
-- `assets/check_scripts_compile.gd` is the compile check used in step 5.
 
 ## Related skills
 

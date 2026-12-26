@@ -26,10 +26,8 @@ HUD or menu needs) live in `game-ui-ux`; load both for engine UI work.
 ## Core workflow
 
 1. **Read the stretch settings first.** `project.godot` `[display]` holds
-   `window/size/viewport_width`/`viewport_height` (base size, default 1152x648),
-   `window/stretch/mode` (`canvas_items` is the usual choice for UI-heavy games) and
-   `window/stretch/aspect` (`expand` lets UI use extra width or height). Layout bugs on
-   other screens usually start here.
+   `window/size/viewport_width`/`viewport_height`. Tactics uses `canvas_items` and
+   `expand` to accommodate wider or taller windows.
 2. **Use `Control` nodes for UI**, not `Node2D`, and put HUDs under a `CanvasLayer` so the
    game camera does not move them.
 3. **Anchor top-level panels; let Containers place their children.** Outside containers,
@@ -55,18 +53,9 @@ HUD or menu needs) live in `game-ui-ux`; load both for engine UI work.
    `focus_mode = FOCUS_ALL` on anything a gamepad must reach, and set
    `focus_neighbor_*` only where the automatic geometry guess is wrong.
 6. **Connect signals** (`pressed`, `toggled`, `text_submitted`, `value_changed`).
-7. **Check before you finish.**
-   - Run the layout test (Pattern 4) headless:
-     `godot --headless --path . --script res://tests/test_ui_layout.gd` and read the exit
-     code. It flags controls pushed off-screen and menus with nothing focused, at each size.
-   - Run the `godot-nodes-scenes` skill's `scripts/check_godot_project.py <project-dir>` if you edited
-     `.tscn`/`.tres` files (themes, StyleBoxes, fonts).
-   - For a picture, on a machine with a GPU (not `--headless`), capture frames and look
-     at them: `godot --path . --resolution 2560x1080 --write-movie $OUT/menu.png --quit-after 3 --scene res://ui/main_menu.tscn`
-     writes numbered PNGs next to that path. Repeat at 1280x720.
-   - With no Godot binary (`godot`, `godot4` or `$GODOT_BIN`), ask the user to run these
-     and paste the output or screenshots. Ask the user to try the menu with a gamepad
-     and report any button that cannot be reached.
+7. **Test fixed controls and viewport sizes** with `python3 tools/run_contracts.py --test ui srpg_ui`.
+   Keep fixed nodes in the scene. Follow [layout rules](../../../rules/ui-layout.md) for dynamic
+   children and [godot-debug](../../../.dsh/skills/godot-debug/SKILL.md) for visual checks.
 
 ## Patterns
 
@@ -108,43 +97,6 @@ func _ready() -> void:
     $Spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # grows to fill
 ```
 
-### 4. Headless layout test at several sizes
-
-```gdscript
-# res://tests/test_ui_layout.gd
-extends SceneTree
-
-# The sizes the UI really gets. With stretch mode canvas_items and aspect "expand",
-# a 2560x1080 window on a 1152x648 base gives the UI 1536x648, not 2560x1080.
-const SIZES: Array[Vector2i] = [Vector2i(1152, 648), Vector2i(1536, 648), Vector2i(1152, 864)]
-
-func _initialize() -> void:
-    var failed := 0
-    for size in SIZES:
-        var vp := SubViewport.new()
-        vp.size = size
-        root.add_child(vp)
-        var ui: Control = load("res://ui/main_menu.tscn").instantiate()
-        vp.add_child(ui)
-        await process_frame
-        await process_frame                      # containers re-sort a frame later
-        var screen := Rect2(Vector2.ZERO, Vector2(size))
-        for node in ui.find_children("*", "Control", true, false):
-            var c := node as Control
-            if c.is_visible_in_tree() and not screen.encloses(c.get_global_rect()):
-                failed += 1
-                push_error("%s off-screen at %s: %s" % [ui.get_path_to(c), size, c.get_global_rect()])
-        if vp.gui_get_focus_owner() == null:
-            failed += 1
-            push_error("nothing has focus at %s, so a gamepad cannot navigate" % size)
-        vp.free()
-    print("Results: %d failed" % failed)
-    quit(1 if failed > 0 else 0)
-```
-
-Children of a `ScrollContainer` are meant to extend past it; skip them (or check only the
-container) when the menu scrolls.
-
 ## Gotchas
 
 - **Mixing manual position with Containers.** A container child cannot keep its own
@@ -162,7 +114,8 @@ container) when the menu scrolls.
   `MOUSE_FILTER_IGNORE` on decorative panels and HUD roots.
 - **Looks right in the editor, cramped or off-screen on ultrawide or 4:3** → stretch
   `aspect` is `keep` (black bars) or the panel is anchored to a corner instead of the
-  edge it should follow. Test the sizes the UI actually gets (Pattern 4).
+  edge it should follow. Test the effective viewport sizes in [srpg_ui_contract.gd](../../../game/tests/srpg_ui_contract.gd).
+  For scrolling views, check the container bounds and allow clipped content.
 - **Theme vs override.** Per-node `add_theme_*_override` calls beat the inherited `Theme`;
   many of them defeat central theming and make restyling slow.
 - **`rect_*` properties are renamed.** Godot 3's `rect_size`/`rect_position`/`rect_min_size`
@@ -187,9 +140,7 @@ container) when the menu scrolls.
 Last verified: 2026-11-11 against Godot 4.7.2-stable (released 2026-08-18).
 
 - `Control.offset_transform_*` and the `VirtualJoystick` node are new in 4.7.
-- Default base size is 1152x648 and default stretch mode is `disabled`, aspect `keep`.
-- `--write-movie` with a `.png` path writes an image sequence; `--resolution` requests the
-  window size.
+- The engine defaults differ from [the Tactics viewport](../../../game/project.godot).
 
 Sources: [Control @ 4.7.2-stable](https://github.com/godotengine/godot/blob/4.7.2-stable/doc/classes/Control.xml),
 [ProjectSettings @ 4.7.2-stable](https://github.com/godotengine/godot/blob/4.7.2-stable/doc/classes/ProjectSettings.xml),
