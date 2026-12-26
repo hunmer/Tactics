@@ -226,7 +226,8 @@ def compress_engine(site):
     js = js.replace(attempts, "const DOWNLOAD_ATTEMPTS_MAX = 1;")
     loader.write_text(js.replace(hook, hook.replace("fetch(file)", "window.fetchWebExport(file)")), encoding="utf-8")
     html = site / "index.html"
-    html.write_text(html.read_text(encoding="utf-8").replace("$ENGINE_PACKS", json.dumps(assets)), encoding="utf-8")
+    (site / "game.html").write_text(html.read_text(encoding="utf-8").replace("$ENGINE_PACKS", json.dumps(assets)), encoding="utf-8")
+    shutil.copyfile(WEB / "landscape.html", html)
 
 
 def main():

@@ -13,6 +13,9 @@ canvas{display:block;outline:none;width:100vw;height:100vh;height:100dvh}
 small{color:#e3c78e;letter-spacing:.36em}h1{font:500 clamp(32px,6vw,54px) serif;letter-spacing:.15em;margin:24px 0}
 p{font-size:14px;color:#d2dbea;line-height:1.7}button{padding:12px 36px;background:#ebd19c;color:#131c2a;border:0;border-radius:3px;cursor:pointer;font:600 16px system-ui}
 button:hover{background:#ffebbf}progress{width:80%;accent-color:#f5d697;height:12px}#detail{color:#e3c78e;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}#detail:empty{display:none}
+@media (max-height:420px) {
+  main{padding:10px 20px}h1{font-size:32px;margin:8px 0}p{margin:8px 0}
+}
 </style>
 </head>
 <body>
@@ -145,14 +148,23 @@ window.loadSamplePack = (file,path,size,hash,label) => {
     .finally(() => state.done=true);
   return state;
 };
-async function enterFullscreen() {
-  const root = document.documentElement;
-  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+async function enterLandscape() {
+  // Fullscreen the outer document so the iframe keeps its rotation on portrait devices.
+  const host = window.frameElement?.name === 'game' ? window.parent : window;
+  const doc = host.document;
+  const root = doc.documentElement;
   try {
     const request = root.requestFullscreen || root.webkitRequestFullscreen;
-    if (request) await request.call(root, {navigationUI:'hide'});
+    if (request && !doc.fullscreenElement && !doc.webkitFullscreenElement) {
+      await request.call(root, {navigationUI:'hide'});
+    }
   } catch {
     // Embedded pages can deny fullscreen. Keep playing in the browser viewport.
+  }
+  try {
+    await host.screen.orientation?.lock?.('landscape');
+  } catch {
+    // The outer page also handles portrait viewports when locking is unavailable.
   }
 }
 play.onclick = async () => {
@@ -161,7 +173,7 @@ play.onclick = async () => {
     const missing = Engine.getMissingFeatures({threads:false});
     if (missing.length) throw Error(missing.join(' / '));
     // Start while the click still carries user activation, before any downloads.
-    void enterFullscreen();
+    void enterLandscape();
     const data = await download(base,'正在下载基础资源');
     await engine.preloadFile(data, '/base.zip');
     await engine.startGame();

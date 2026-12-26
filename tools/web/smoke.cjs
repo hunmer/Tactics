@@ -28,6 +28,26 @@ const server = createServer((request, response) => {
   createReadStream(file).pipe(response)
 })
 
+async function testLandscape(page) {
+  const game = page.frame({name:'game'})
+  for (const [width,height] of [[390,844],[844,390],[320,568],[1280,800]]) {
+    await page.setViewportSize({width,height})
+    await game.waitForFunction(([w,h]) => innerWidth === Math.max(w,h) && innerHeight === Math.min(w,h), [width,height])
+    const target = await game.evaluate(() => {
+      const r = document.querySelector('#play').getBoundingClientRect()
+      window.hit = false
+      document.querySelector('#play').addEventListener('click', e => {
+        e.stopImmediatePropagation()
+        window.hit = true
+      }, {capture:true,once:true})
+      return [r.x+r.width/2,r.y+r.height/2]
+    })
+    const [x,y] = target
+    await page.mouse.click(...(height > width ? [width-y,x] : [x,y]))
+    if (!await game.evaluate(() => window.hit)) throw Error('Missed play button at '+width+'x'+height)
+  }
+}
+
 async function testFailures(page) {
   // Use a fresh document and shorten only the download timers.
   await page.evaluate(async () => {
@@ -149,14 +169,16 @@ async function test() {
     })
     try {
       await page.goto("http://127.0.0.1:" + server.address().port + "/Tactics/")
-      await testFailures(page)
+      await testLandscape(page)
+      await testFailures(page.frame({name:"game"}))
       await page.reload()
       const waitFor = trackProbe(page, errors)
       // This guard only reports loader failures. Each milestone owns its timeout.
-      const failedLoad = page.locator('#play',{hasText:'重新加载'}).waitFor({timeout:0}).then(async () => {
-        throw Error(await page.locator('#status').innerText())
+      const game = page.frameLocator('iframe[name="game"]')
+      const failedLoad = game.locator('#play',{hasText:'重新加载'}).waitFor({timeout:0}).then(async () => {
+        throw Error(await game.locator('#status').innerText())
       })
-      await page.evaluate(() => {
+      await page.frame({name:"game"}).evaluate(() => {
         window.stages = []
         new MutationObserver(() => {
           const status = document.querySelector('#status').textContent
@@ -173,7 +195,7 @@ async function test() {
             document.documentElement.requestFullscreen = () => Promise.reject(new TypeError("Denied"))
           })
         }
-        await page.click("#play")
+        await game.locator("#play").click()
         if (marker === "SAVED") {
           await page.waitForFunction(() => document.fullscreenElement === document.documentElement)
         }
@@ -194,7 +216,7 @@ async function test() {
             requestAnimationFrame(tick)
           }))
           console.log("Battle animation frames/s",fps.toFixed(2))
-          const stages = await page.evaluate(() => window.stages)
+          const stages = await page.frame({name:"game"}).evaluate(() => window.stages)
           if (firstMapAttempts !== 2 || packs.join() !== 'battle_common,battle_ch01' ||
               !stages.some(s=>s.includes('重试')) || !stages.some(s=>s.includes('布置地形')) ||
               !stages.some(s=>s.includes('准备攻击特效'))) {
@@ -213,7 +235,7 @@ async function test() {
       packs.length = 0
       cast.length = 0
       await page.reload()
-      await page.click("#play")
+      await game.locator("#play").click()
       await Promise.race([waitFor(['resume', 'WARDROBE', 'REPLAY']), failedLoad])
       checkCast(['cast_ch00_ch02','cast_ch01_ch02','cast_ch02'])
       if (errors.length) throw Error(errors.join("\n"))

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactics · 银泪烽烟</title>
+<link rel="icon" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<style>
+html,body{margin:0;overflow:hidden;background:#0d1220}
+iframe{position:fixed;inset:0;border:0;width:100vw;height:100vh;height:100dvh}
+/* Rotate the browsing context so Godot gets landscape dimensions and native input coordinates. */
+@media (orientation:portrait) {
+  iframe{width:100vh;width:100dvh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
+}
+</style>
+</head>
+<body>
+<iframe name="game" title="银泪烽烟" src="game.html" allowfullscreen></iframe>
+</body>
+</html>
