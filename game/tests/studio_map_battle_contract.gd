@@ -32,11 +32,14 @@ func _run() -> void:
 		return
 	CmdArgs._parse_once()
 	CmdArgs._args["studio-map-preview"] = {"value": SNAPSHOT, "explicit": true}
+	CmdArgs._args["cutscene"] = {"value": "replay", "explicit": true}
 	var file := FileAccess.open(SNAPSHOT, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
 		"name": "场景测试", "mapType": "scene", "rows": ["....", "....", "...."],
 		"weather": "fog", "weather_level": 2, "time_of_day": 10,
+		"previewStartStep": 1,
 		"cutscenes": [
+			{"id": "replay", "steps": [{"op": "wait", "seconds": 20}, {"op": "camera", "focus": [1, 1], "seconds": 0}]},
 			{"id": "sandstorm", "steps": [{"op": "weather", "mode": "sandstorm", "level": 4}]},
 			{"id": "fog", "steps": [{"op": "weather", "mode": "fog"}]},
 		],
@@ -53,6 +56,11 @@ func _run() -> void:
 		return
 	await process_frame
 	await process_frame
+	if town.is_staging() or town.chapter.get("previewStartStep") != 1:
+		push_error("地图剧场未从指定镜头起播")
+		quit(1)
+		return
+	CmdArgs._args.erase("cutscene")
 	var controls = town.get_node("EnvironmentControls/Rows/Row")
 	var lights := town.get_node("EnvironmentControls/Rows/Lantern") as HBoxContainer
 	var level := lights.get_node("WeatherLevel") as HBoxContainer

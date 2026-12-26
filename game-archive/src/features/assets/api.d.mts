@@ -41,6 +41,7 @@ export function previewAssetInGodot(
   projectId: string,
   assetId: string,
   document: AssetDescriptor,
+  options?: { debugOutcome: "critical" | "block" | "dodge" } | { debugFrameStep: true },
 ): Promise<void>
 export function uploadAssetBlob(
   projectId: string,

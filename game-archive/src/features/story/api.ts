@@ -202,11 +202,11 @@ export function saveStory(projectId: string, revision: number, document: StoryDo
 }
 
 /** 由本机服务启动 Godot，按已保存的版本试玩指定流程。 */
-export async function playStoryFlow(projectId: string, revision: number, flowId: string, nodeId?: string): Promise<void> {
+export async function playStoryFlow(projectId: string, revision: number, flowId: string, nodeId?: string, startLine?: number): Promise<void> {
   await requestJson<unknown>(`${BASE}/${projectId}/story/play`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ revision, flowId, nodeId }),
+    body: JSON.stringify({ revision, flowId, nodeId, startLine }),
   })
 }
 

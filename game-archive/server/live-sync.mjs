@@ -168,25 +168,16 @@ export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRo
   // campaign 合成：record.levels 给顺序与稳定 ID；字节取当前草稿（关卡信封 + 最新地图）。
   // 与发布路由的差异：不锁 mapRevision（409 语义属于发布）、失败关卡跳过不整包拒绝。
   // ---------------------------------------------------------------------------
-  function buildCampaignLive(projectId, recommended, record) {
-    const releaseManifest = readJsonFile(manifestPath(releasesRoot, projectId, recommended))
-    if (!isPlainObject(releaseManifest)) {
-      throw new Error(`推荐发布清单不可读：${projectId}@${recommended}`)
-    }
-    const contentFile = (Array.isArray(releaseManifest.files) ? releaseManifest.files : []).find(
-      (file) => isPlainObject(file) && file.path === CAMPAIGN_CONTENT_PATH,
-    )
-    if (!isPlainObject(contentFile)) {
-      throw new Error(`推荐发布缺少内容快照（${projectId}@${recommended}）`)
-    }
-
+  // 只读合成，供重建与调试总台对比共用。尚未写入 live 文件或替换清单。
+  function prepareCampaignLevels(projectId, record) {
     const entries = []
     const documents = []
+    const skipped = []
     const levels = Array.isArray(record.levels) ? record.levels : []
     for (const [index, levelEntry] of levels.entries()) {
       if (!isPlainObject(levelEntry) || typeof levelEntry.levelId !== "string") continue
       const label = levelEntry.campaignId ?? levelEntry.levelId
-      const skip = (reason) => warn(`关卡 ${label} 暂时移出实时视图：${reason}`)
+      const skip = (reason) => skipped.push({ levelId: levelEntry.levelId, message: `关卡 ${label} 暂时移出实时视图：${reason}` })
       const envelope = readLevelEnvelope(levelPath(mapsRoot, projectId, levelEntry.levelId))
       if (!isPlainObject(envelope)) {
         skip("关卡草稿不存在")
@@ -241,14 +232,31 @@ export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRo
       })
       documents.push(compiled)
     }
-    if (entries.length === 0) return null
+    if (entries.length === 0) return { entries, documents, skipped }
 
     const story = campaignOpening(mapsRoot, resourcesRoot, projectId, assetsRoot)
     if (story.error) throw new Error(story.error)
-    for (const { name, error } of addStoryStages(mapsRoot, projectId, story.opening, entries, documents)) {
-      warn(`剧情舞台《${name}》暂时改用全屏对话：${error}`)
+    for (const { mapId, name, error } of addStoryStages(mapsRoot, projectId, story.opening, entries, documents)) {
+      skipped.push({ levelId: mapId, message: `剧情舞台《${name}》暂时改用全屏对话：${error}` })
+    }
+    return { entries, documents, skipped, story }
+  }
+
+  function buildCampaignLive(projectId, recommended, record) {
+    const releaseManifest = readJsonFile(manifestPath(releasesRoot, projectId, recommended))
+    if (!isPlainObject(releaseManifest)) {
+      throw new Error(`推荐发布清单不可读：${projectId}@${recommended}`)
+    }
+    const contentFile = (Array.isArray(releaseManifest.files) ? releaseManifest.files : []).find(
+      (file) => isPlainObject(file) && file.path === CAMPAIGN_CONTENT_PATH,
+    )
+    if (!isPlainObject(contentFile)) {
+      throw new Error(`推荐发布缺少内容快照（${projectId}@${recommended}）`)
     }
 
+    const { entries, documents, skipped, story } = prepareCampaignLevels(projectId, record)
+    for (const { message } of skipped) warn(message)
+    if (entries.length === 0) return null
     const dependencies = collectReleaseDependencies(assetsRoot, projectId, documents)
     if (dependencies.error) {
       throw new Error(`依赖解析失败：${dependencies.error}（${dependencies.path ?? ""}）`)
@@ -453,5 +461,5 @@ export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRo
     return results
   }
 
-  return { rebuild, rebuildAll }
+  return { rebuild, rebuildAll, prepareCampaignLevels }
 }

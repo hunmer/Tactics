@@ -53,19 +53,22 @@ var _box_open := false
 
 
 ## 播放一个剧场，播完（或跳过到终态）后发 finished。可 await。
-func play(cutscene: Dictionary, host: Variant, captions: Dictionary = {}) -> void:
+func play(cutscene: Dictionary, host: Variant, captions: Dictionary = {}, start_step := 0) -> void:
 	_host = host
 	_cutscene = cutscene
 	_captions = captions
 	_handles = {}
 	_busy = {}
 	playing = true
-	skipping = false
+	# 预览从中途起播时，沿用跳过逻辑瞬时执行之前的走位、转向、天气与机位。
+	skipping = start_step > 0 and start_step < cutscene.get("steps", []).size()
 	steps_done = 0
 	_host.begin(cutscene)
 	for step: Dictionary in cutscene.get("steps", []):
 		if not is_inside_tree():
 			return
+		if steps_done == start_step:
+			skipping = false
 		await _run(step)
 		steps_done += 1
 	await _join()

@@ -63,13 +63,20 @@ func play(captions: Dictionary, scene: Dictionary, end_label: String = "继续",
 	layer = 40
 	_captions = captions
 	_scene = scene
-	_index = 0
+	_index = maxi(0, int(preview_options.get("start_line", 0)))
 	_end_label = end_label
 	_preview_options = preview_options
 	_view = DialogueView.new()
 	add_child(_view)
 	if not battle_mode and not staged:
 		_build_background()
+		# 直接从某句开始时恢复上一张背景，不触发之前的台词、语音或转场。
+		var lines: Array = scene.get("lines", [])
+		for i in range(mini(_index, lines.size()) - 1, -1, -1):
+			if lines[i].has("background"):
+				_change_background(lines[i].background, {})
+				if _background.texture != null:
+					break
 	_view.action_requested.connect(_on_action)
 	_swap_bgm(str(scene.get("bgm", "")))
 	if staged:

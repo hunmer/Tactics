@@ -140,6 +140,12 @@ func _run() -> void:
 	_check(player.state == "finished", "isolated action never follows graph links")
 	player.free()
 
+	isolated["startLine"] = 1
+	player = _player(isolated)
+	_check(player._dialogue.get_child(0).model.text == "2nd line", "独立回放从指定的台词开始")
+	_check(isolated.chapters[0].scenes[0].lines.size() == 2, "回放保留全部台词及原行号")
+	player.free()
+
 	player = _player(payload)
 	_check(player.state == "error", "missing video reports an error instead of pausing or silently advancing")
 	player.free()
@@ -282,6 +288,16 @@ func _check_stage() -> void:
 	await _until(func(): return view.visible)
 	view._request("dialogue.skip")
 	_check(await _until(func(): return player.current_step == "b"), "跳过整幕直接进入下一幕")
+	player.free()
+
+	payload.nodeId = "a"
+	payload.startLine = 1
+	payload.stages.dialogue.startStep = 3
+	player = _player(payload)
+	_check(await _until(func(): return player._dialogue.get_child(0).model.get("text") == "2nd line"),
+		"从指定台词开始时不播放前面的对白")
+	_check(player._stage != null and not player._stage.actor.visible and player._stage.chapter.npcUnits[0].position == Vector2i(4, 1),
+		"从指定台词开始时恢复舞台和演员落点")
 	player.free()
 
 

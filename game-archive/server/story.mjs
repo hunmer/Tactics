@@ -29,7 +29,7 @@ import { findStoryStages } from "./story-stages.mjs"
 // 传输接口（与网页端 / CLI 约定，勿改）：
 //   GET  /api/v1/projects/:projectId/story → 200 { revision, updatedAt, document, source: { root, chapters, derivedEdges, fingerprint } }
 //   PUT  /api/v1/projects/:projectId/story → 200 与 GET 同结构 / 400 { error, path } / 409 { error, revision }
-//   POST /api/v1/projects/:projectId/story/play { revision, flowId, nodeId? } → 204，启动已保存流程的 Godot 试玩
+//   POST /api/v1/projects/:projectId/story/play { revision, flowId, nodeId?, startLine? } → 204，单幕可指定从第几句开始（从 0 算）
 //   GET  /api/v1/projects/:projectId/story/chapters/:chapterId → 200 { chapter } / 404 { error }（原始章节 JSON：speakers/lines/全字段）
 //   POST /api/v1/projects/:projectId/story/import → 200 { imported, revision, updatedAt, document, source } / 400 { error, path }
 //        （导入本地章节 JSON 到项目源目录，files: [{ name, text }]，同名覆盖；源目录只能由此建立）
@@ -385,7 +385,7 @@ export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, 
   app.post("/api/v1/projects/:projectId/story/play", parseStoryBody, async (request, response) => {
     const { projectId } = request.params
     if (!requireProject(request, response) || !authorize.preview(request, response, projectId)) return
-    const { revision, flowId, nodeId } = request.body ?? {}
+    const { revision, flowId, nodeId, startLine } = request.body ?? {}
     if (!Number.isSafeInteger(revision) || revision < 0) {
       return response.status(400).json({ error: "revision 必须是不小于 0 的整数。", path: "revision" })
     }
@@ -408,21 +408,38 @@ export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, 
       return response.status(400).json({ error: "没有可试玩的视频或对话节点。", path: nodeId === undefined ? "flowId" : "nodeId" })
     }
 
+    if (startLine !== undefined && (!nodeId || steps[0].kind !== "scene" || !Number.isSafeInteger(startLine) || startLine < 0)) {
+      return response.status(400).json({ error: "请指定单个对话节点和非负整数行号。", path: "startLine" })
+    }
     const result = resolveStorySteps(mapsRoot, resourcesRoot, projectId, steps, assetsRoot)
     if (result.error) return response.status(result.status).json({ error: result.error })
     const { chapters, videos } = result
     const payload = { flow, chapters, videos: Object.fromEntries(videos) }
     if (result.backgrounds.size) payload.backgrounds = Object.fromEntries(result.backgrounds)
     if (nodeId !== undefined) payload.nodeId = nodeId
+    if (startLine !== undefined) {
+      const lines = chapters[0]?.scenes[0]?.lines
+      if (!Array.isArray(lines) || startLine >= lines.length) {
+        return response.status(400).json({ error: "所选台词不存在，请刷新目标。", path: "startLine" })
+      }
+      payload.startLine = startLine
+    }
     const stages = {}
     const documents = new Map()
     for (const [scene, { mapId, cutscene, envelope }] of findStoryStages(mapsRoot, projectId, chapters)) {
       if (!documents.has(mapId)) documents.set(mapId, prepareMapPreview(envelope.document, null, "scene", assetsRoot, projectId))
       const prepared = documents.get(mapId)
       if (prepared.error) return response.status(400).json({ error: `剧情舞台《${envelope.name}》无法试玩：${prepared.error}` })
-      stages[scene] = { cutscene, document: prepared.document }
+      const stage = { cutscene, document: prepared.document }
+      if (startLine !== undefined) {
+        // 保留前面的走位和布景供播放器快进。舞台未编排此句时单独播放全屏对白。
+        const script = prepared.document.cutscenes.find(item => item.id === cutscene)
+        stage.startStep = script.steps.findIndex(step => step.op === "say" && step.line === startLine)
+        if (stage.startStep < 0) continue
+      }
+      stages[scene] = stage
     }
-    if (documents.size) payload.stages = stages
+    if (Object.keys(stages).length) payload.stages = stages
     try {
       await launchStoryPreview(payload, projectId)
       response.status(204).end()

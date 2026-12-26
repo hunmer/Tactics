@@ -540,7 +540,9 @@ test("Godot 预览可指定剧场并内嵌其引用的 captions 章节", async (
     await writeFile(join(captionsRoot, "broken.json"), "{")
     const path = mapsPath(projectId, `/${map.id}/godot-preview`)
     const cutscenes = [
-      { id: "talk", captions: { chapter: "ch02", scene: "s" }, steps: [{ op: "say", line: 0 }] },
+      { id: "talk", captions: { chapter: "ch02", scene: "s" }, steps: [
+        { op: "say", line: 0 }, { op: "camera", focus: [0, 0] }, { op: "follow", actor: "@leader" },
+      ] },
       { id: "plain", steps: [{ op: "wait", seconds: 0 }] },
     ]
     const scene = { ...rowsDocument, mapType: "scene", npcUnits: rowsDocument.enemyUnits, enemyUnits: [], cutscenes }
@@ -560,6 +562,17 @@ test("Godot 预览可指定剧场并内嵌其引用的 captions 章节", async (
     assert.equal(invalid.status, 400)
     assert.equal((await invalid.json()).path, "cutscenes[0].steps[0].op")
     assert.equal(previews.length, 2)
+    for (const startStep of [0, 1, 2]) {
+      const result = await request(studio.base, "POST", path, { document: scene, cutscene: "talk", startStep })
+      assert.equal(result.status, 204)
+      assert.deepEqual(previews.at(-1).document, { ...previews[0].document, previewStartStep: startStep })
+    }
+    for (const [cutscene, startStep] of [["talk", -1], ["talk", 0.5], ["talk", 3], ["talk", "1"], ["plain", 0], [undefined, 0]]) {
+      const result = await request(studio.base, "POST", path, { document: scene, cutscene, startStep })
+      assert.equal(result.status, 400)
+      assert.equal((await result.json()).path, "startStep")
+    }
+    assert.equal(previews.length, 5)
   } finally {
     await studio.cleanup()
   }

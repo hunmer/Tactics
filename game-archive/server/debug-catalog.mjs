@@ -19,7 +19,12 @@ export function debugCatalog(projectId, { mapsRoot, assetsRoot, releasesRoot }) 
     })
     return {
       id, name: name || document.name || id, revision, walk, formations,
-      cutscenes: walk ? (document.cutscenes ?? []).map(({ id, title }) => ({ id, title })) : [],
+      cutscenes: walk ? (document.cutscenes ?? []).map(({ id, title, steps }) => ({
+        id, title,
+        steps: (steps ?? []).map(({ op, focus, actor, text, line }, index) => ({
+          index, op, focus: typeof focus === "string" ? focus : undefined, actor, line, text: text?.slice(0, 30),
+        })).filter(step => ["camera", "follow", "say"].includes(step.op)),
+      })) : [],
     }
   }).sort((a, b) => a.name.localeCompare(b.name, "zh-CN", { numeric: true }))
   const assets = readLibrary(assetsRoot, projectId).assets

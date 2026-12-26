@@ -78,6 +78,11 @@ func _run_parent() -> void:
 	_run_child_case("missing_file", [ARG_PREFIX + missing])
 	_run_child_case("garbage_file", [ARG_PREFIX + garbage])
 	_run_child_case("multi_skill", [ARG_PREFIX + multi])
+	for outcome in ["critical", "block", "dodge"]:
+		var path := _write_snapshot("studio_%s.json" % outcome, 1, {"debugOutcome": outcome})
+		_run_child_case(outcome, [ARG_PREFIX + path])
+	var frames := _write_snapshot("studio_frames.json", 1, {"debugFrameStep": true})
+	_run_child_case("frames", [ARG_PREFIX + frames])
 
 
 func _user_dir() -> String:
@@ -86,7 +91,7 @@ func _user_dir() -> String:
 
 ## 合成临时技能库快照：与 godot-preview 路由的包装一致（skill 条目
 ## {id, kind:"skill", name, effectId}，effect 条目内嵌 pngBase64 图集）。
-func _write_snapshot(file_name: String, skill_count: int) -> String:
+func _write_snapshot(file_name: String, skill_count: int, debug := {}) -> String:
 	DirAccess.make_dir_recursive_absolute(_user_dir())
 	var rows := int(ceil(float(FRAME_COUNT) / float(COLUMNS)))
 	var image := Image.create(COLUMNS * FRAME_SIZE, rows * FRAME_SIZE, false, Image.FORMAT_RGBA8)
@@ -108,6 +113,16 @@ func _write_snapshot(file_name: String, skill_count: int) -> String:
 		"pivotY": FRAME_SIZE / 2,
 		"pngBase64": Marshalls.raw_to_base64(FileAccess.get_file_as_bytes(png_path)),
 	}
+	if debug.get("debugFrameStep", false):
+		var audio := AudioStreamWAV.new()
+		audio.mix_rate = 8000
+		var silence := PackedByteArray()
+		silence.resize(8000)
+		audio.data = silence
+		var wav_path := _user_dir().path_join("cue.wav")
+		_expect(audio.save_to_wav(wav_path) == OK, "写入测试音轨")
+		effect.audio = {"frame": 1, "format": "wav", "base64": Marshalls.raw_to_base64(FileAccess.get_file_as_bytes(wav_path))}
+		effect.events = [{"frame": 2, "type": "damage"}]
 	var assets: Array = [
 		{"id": EFFECT_ID, "kind": "effect", "name": "契约·快照特效", "effect": effect},
 	]
@@ -121,7 +136,7 @@ func _write_snapshot(file_name: String, skill_count: int) -> String:
 		})
 	var path := _user_dir().path_join(file_name)
 	var file := FileAccess.open(path, FileAccess.WRITE)
-	file.store_string(JSON.stringify({"version": 1, "assets": assets}))
+	file.store_string(JSON.stringify({"version": 1, "assets": assets}.merged(debug)))
 	file.close()
 	return path
 
@@ -149,7 +164,8 @@ func _run_child_case(case_name: String, user_args: Array) -> void:
 	var marker := "%s %s" % [OK_MARK, case_name]
 	_expect(code == 0, "%s 子进程应零退出（实际 %d）" % [case_name, code])
 	_expect(text.contains(marker), "%s 子进程应回报 OK 标记" % case_name)
-	if code != 0 or not text.contains(marker):
+	_expect(not text.contains("SCRIPT ERROR:"), "%s 子进程不应产生脚本错误" % case_name)
+	if code != 0 or not text.contains(marker) or text.contains("SCRIPT ERROR:"):
 		print("===== %s 子进程输出（尾部 40 行）=====" % case_name)
 		var lines := text.split("\n")
 		for line in lines.slice(maxi(0, lines.size() - 40)):
@@ -165,6 +181,8 @@ func _run_child() -> void:
 			await _child_plain()
 		"studio_arg":
 			await _child_studio(_snapshot_arg_value())
+		"critical", "block", "dodge", "frames":
+			await _child_debug(OS.get_environment(CASE_ENV))
 		"missing_file":
 			await _child_fallback_missing(_snapshot_arg_value())
 		"garbage_file":
@@ -201,6 +219,86 @@ func _boot_preview() -> Node:
 	var preview = PREVIEW_SCENE.instantiate()
 	root.add_child(preview)
 	return preview
+
+
+func _child_debug(mode: String) -> void:
+	var preview = _boot_preview()
+	var impacts := []
+	var texts := []
+	preview.stage.impact_presented.connect(func(hit): impacts.append(hit))
+	preview.stage._anim.float_text_requested.connect(func(_id, text, _color, _size): texts.append(text))
+	var deadline := Time.get_ticks_msec() + 12000
+	while impacts.is_empty() and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_child_expect(impacts.size() == 1, "自动开战应产生一次命中或闪避")
+	if not impacts.is_empty():
+		var hit: Dictionary = impacts[0]
+		match mode:
+			"critical":
+				_child_expect(hit.critical and hit.damage > 0 and hit.hitstop > 0 and str(texts).contains("暴击"), "应有暴击伤害、顿帧和飘字")
+			"block":
+				_child_expect(AttackEvent.is_blocked(hit) and hit.hp_delta == 0 and str(texts).contains("格挡"), "应有格挡飘字且不扣血")
+			"dodge":
+				_child_expect(not hit.hit and hit.hp_delta == 0 and "MISS" in texts, "应显示闪避且不扣血")
+				_child_expect(preview._fx_player.active_count() == 0, "闪避不播放命中特效")
+			"frames":
+				await _check_frames(preview, texts)
+	if preview.stage.is_presenting():
+		preview.stage.request_skip()
+		deadline = Time.get_ticks_msec() + 3000
+		while preview.stage.is_presenting() and Time.get_ticks_msec() < deadline:
+			await process_frame
+	_child_expect(not preview.stage.is_presenting() and not paused, "跳过后应正常收场")
+	preview.queue_free()
+	await process_frame
+	_child_expect(not paused, "退出预览后不可遗留暂停")
+	_child_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "结束时释放音效")
+
+
+func _check_frames(preview: Node, texts: Array) -> void:
+	var sprites: Array = preview._fx_player.active_sprites()
+	_child_expect(sprites.size() == 1 and paused, "首帧暂停")
+	if sprites.size() != 1 or not paused:
+		return
+	var sprite: AnimatedSprite2D = sprites[0]
+	var label: Label = preview.get_node("%FrameInfo")
+	await create_timer(0.25).timeout
+	_child_expect(sprite.frame == 0 and label.is_visible_in_tree() and label.text.contains("命中"), "首帧静止并标出命中")
+	_child_expect(sprite.get_child_count() == 0 and texts.is_empty(), "无提前音效或飘字")
+	for frame in [1, 2]:
+		_press(KEY_RIGHT)
+		var deadline := Time.get_ticks_msec() + 2000
+		while (sprite.frame < frame or not paused) and Time.get_ticks_msec() < deadline:
+			await process_frame
+		_child_expect(sprite.frame == frame and paused, "每次只推进一帧")
+		if frame == 1:
+			_child_expect(sprite.get_child_count() == 1 and sprite.get_child(0) is AudioStreamPlayer
+				and sprite.get_child(0).stream == preview._skill_fx.fx.audio
+				and texts.is_empty() and label.text.contains("音效起点"), "第 2 帧音效启动，无提前飘字")
+		else:
+			_child_expect(texts.size() == 1 and label.text.contains("伤害") and label.text.contains("250 ms"), "第 3 帧显示伤害并同步飘字")
+	_press(KEY_SPACE)
+	await create_timer(0.2).timeout
+	_child_expect(not paused and sprite.frame > 2, "空格恢复播放")
+	_press(KEY_SPACE)
+	await process_frame
+	_child_expect(paused, "空格再次暂停")
+	var player := sprite.get_child(0) as AudioStreamPlayer
+	var pending: WeakRef = weakref(player.get_stream_playback()) if player and player.has_stream_playback() else null
+	_press(KEY_ESCAPE)
+	await process_frame
+	_child_expect(not paused and preview.stage.is_skip_requested(), "Esc 结束演示并解除暂停")
+	var until := Time.get_ticks_msec() + 1000
+	while pending and pending.get_ref() != null and Time.get_ticks_msec() < until:
+		await process_frame
+	_child_expect(not pending or pending.get_ref() == null, "已退出的特效须释放音轨")
+
+
+func _press(key: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode = key
+	event.pressed = true
+	root.push_input(event)
 
 
 ## studio_arg：完整正向链路——快照读取 → 唯一技能选中 → 自动开战 → 命中播放 →

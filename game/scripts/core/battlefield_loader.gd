@@ -253,6 +253,8 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 	if scene_map:
 		chapter["mapType"] = "scene"
 		chapter["npcUnits"] = eu["units"]
+		if allow_empty_sides and _is_json_int(d.get("previewStartStep")):
+			chapter["previewStartStep"] = int(d.previewStartStep)
 	# 6b) 地图剧场（可选 "cutscenes"）：纯表现数据，规范化后透传；坏剧场/坏步骤
 	# 丢弃并 warning（不阻断地图），非数组整体拒绝。预览快照可内嵌引用的
 	# captions（"cutscene_captions"：{章 id: captions JSON}）。不参与任何确定性哈希。

@@ -1,7 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/scenes/immersive_stage_preview.gd" id="1_preview"]
 [ext_resource type="PackedScene" path="res://scenes/ImmersiveStage.tscn" id="2_stage"]
+
+[sub_resource type="StyleBoxFlat" id="FramePanel"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(0.032, 0.04, 0.08, 0.94)
+border_width_top = 2
+border_color = Color(0.88, 0.72, 0.42, 1)
 
 [node name="ImmersiveStagePreview" type="SubViewportContainer"]
 anchors_preset = 15
@@ -13,3 +22,49 @@ stretch = true
 script = ExtResource("1_preview")
 
 [node name="ImmersiveStage" parent="." instance=ExtResource("2_stage")]
+
+[node name="FrameDebug" type="CanvasLayer" parent="."]
+layer = 20
+visible = false
+
+[node name="Panel" type="PanelContainer" parent="FrameDebug"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("FramePanel")
+
+[node name="Bar" type="HBoxContainer" parent="FrameDebug/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FrameInfo" type="Label" parent="FrameDebug/Panel/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.88, 0.64, 1)
+theme_override_font_sizes/font_size = 17
+text = "第 1 / 8 帧  ·  0 ms  ·  命中"
+autowrap_mode = 2
+
+[node name="Toggle" type="Button" parent="FrameDebug/Panel/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "空格  播放"
+
+[node name="Step" type="Button" parent="FrameDebug/Panel/Bar"]
+layout_mode = 2
+focus_mode = 0
+text = "→  下一帧"
+
+[node name="End" type="Button" parent="FrameDebug/Panel/Bar"]
+layout_mode = 2
+focus_mode = 0
+text = "Esc  结束"
+
+[connection signal="pressed" from="FrameDebug/Panel/Bar/Toggle" to="." method="_toggle_frames"]
+[connection signal="pressed" from="FrameDebug/Panel/Bar/Step" to="." method="_step_frame"]
+[connection signal="pressed" from="FrameDebug/Panel/Bar/End" to="." method="_end_frames"]

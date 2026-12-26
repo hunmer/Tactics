@@ -23,15 +23,23 @@ const [{ createGodotDebugSdk }, { DebugWorkspace, DemoGroups }] = await Promise.
   vite.ssrLoadModule("/src/features/debug/DebugWorkspace.tsx"),
 ]).finally(() => vite.close())
 
-test("调试总台按组展示操作和建议，空目标不可执行，搜索可匹配演示名称", () => {
+test("调试总台按组展示 18 项操作，空目标不可执行，搜索可匹配演示名称", () => {
   const render = props => renderToStaticMarkup(createElement(DemoGroups, { targets: [], query: "", ...props }))
   const empty = render({})
   const initial = renderToStaticMarkup(createElement(DebugWorkspace, { projectId: "draft" }))
   for (const name of ["战场与探索", "战斗演出", "剧情与镜头", "内容与同步"]) {
     assert.ok(empty.includes(name) && initial.includes(name))
   }
-  assert.match(initial, /建议新增/)
-  assert.equal((empty.match(/<button[^>]+disabled/g) ?? []).length, 10)
+  assert.doesNotMatch(initial, /建议新增/)
+  assert.equal((empty.match(/<button[^>]+disabled/g) ?? []).length, 18)
+  for (const [group, names] of [
+    ["战场与探索", ["AI 对战", "出入口检查"]], ["战斗演出", ["指定交锋结果", "逐帧检查"]],
+    ["剧情与镜头", ["分支遍历", "定点回放"]], ["内容与同步", ["关卡差异", "缺失引用"]],
+  ]) {
+    const section = render({ group })
+    assert.equal((section.match(/<section/g) ?? []).length, 1)
+    for (const name of names) assert.ok(section.includes(name))
+  }
   const targets = [{ kind: "effect", key: "effect:fire", label: "火焰立柱", assetId: "fire" }]
   const filtered = render({ targets, query: "火焰" })
   assert.match(filtered, /启动技能特效 火焰立柱/)
@@ -52,7 +60,7 @@ async function seed(dir, id, request) {
   const map = await request(api + "maps", { document: {
     id: "camp", name: "营地", rows: ["...", "..."], playerUnits, enemyUnits: [enemy],
     difficultyUnits: { regular: { playerUnits, enemyUnits: [{ ...enemy, name: "斥候" }] } },
-    cutscenes: [{ id: "gate", steps: [{ op: "wait", seconds: 0 }] }],
+    cutscenes: [{ id: "gate", steps: [{ op: "wait", seconds: 0 }, { op: "camera", focus: [0, 0] }] }],
   } })
   const pngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
   const effect = { version: 1, frameWidth: 1, frameHeight: 1, columns: 1, frameCount: 1, fps: 12, pivotX: 0, pivotY: 1, pngBase64 }
@@ -66,7 +74,7 @@ async function seed(dir, id, request) {
   await save(join(resources, "world_map/points.json"), [{ key: "dock", text: "渡口", x: 0.1, y: 0.2, flowId: "first" }])
   await save(join(resources, "videos/开场.ogv"), Buffer.from("fixture"))
   await save(join(dir, "projects", id, "story/captions/ch01.json"), {
-    chapter_id: "ch01", scenes: [{ id: "start", title: "序幕", lines: [{ speaker: "narrator", text: "天亮了。" }] }],
+    chapter_id: "ch01", scenes: [{ id: "start", title: "序幕", lines: [{ speaker: "narrator", text: "天亮了。" }, { speaker: "narrator", text: "启程。" }] }],
   })
   const position = { x: 0, y: 0 }
   const story = await request(api + "story", { revision: 0, document: { flows: [{
@@ -84,14 +92,17 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
   const calls = []
   const check = t.mock.fn(async () => ({ version: "live", levelCount: 2 }))
   const stage = t.mock.fn((doc, id) => calls.push([id, doc.stage.preset]))
+  const ai = t.mock.fn(async () => ({ summary: "我方胜利", issues: 0, details: ["移动"] }))
+  const effects = t.mock.fn(doc => calls.push([doc.assets[1].effectId]))
+  const maps = t.mock.fn((doc, id, options) => calls.push([id, doc.mapType ?? "battle", doc.enemyUnits[0]?.name, options.cutscene]))
+  const stories = t.mock.fn((doc, id) => calls.push([id, doc.flow.id, doc.nodeId]))
   const savedWindow = globalThis.window
   const server = createApp({
     database: join(dir, "projects.json"), access: "accounts", checkGodotLive: check,
-    launchMapPreview: (doc, id, options) => calls.push([id, doc.mapType ?? "battle", doc.enemyUnits[0]?.name, options.cutscene]),
-    launchStoryPreview: (doc, id) => calls.push([id, doc.flow.id, doc.nodeId]),
+    runDebugBattle: ai, launchMapPreview: maps, launchStoryPreview: stories,
     launchWorldMapPreview: (doc, id) => calls.push([id, doc.points[0].text, doc.startKey]),
     launchStagePreview: stage,
-    launchEffectPreview: doc => calls.push([doc.assets[1].effectId]),
+    launchEffectPreview: effects,
   }).listen(0, "127.0.0.1")
   t.after(async () => {
     if (savedWindow === undefined) delete globalThis.window
@@ -120,11 +131,12 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
   const sdk = createGodotDebugSdk(id)
   const { targets, issues } = await sdk.list()
   assert.deepEqual(issues, [])
-  assert.deepEqual((await createGodotDebugSdk(other).list()).targets, [])
+  assert.deepEqual((await createGodotDebugSdk(other).list()).targets.map(t => t.kind), ["portals", "branches", "media"])
   assert.deepEqual(targets.map(item => item.kind).sort(),
-    ["battle", "battle", "cutscene", "effect", "flow", "live", "scene", "stage", "video", "walk", "world", "world"])
+    ["battle", "battle", "cutscene", "effect", "flow", "live", "scene", "stage", "video", "walk", "world", "world",
+      "autoBattle", "autoBattle", "portals", "branches", "outcome", "frameStep", "replay", "replay", "diff", "media"].sort())
   assert.equal(new Set(targets.map(item => item.key)).size, targets.length)
-  const run = kind => sdk.run(targets.find(item => item.kind === kind))
+  const run = (kind, options) => sdk.run(targets.find(item => item.kind === kind), undefined, options)
 
   await t.test("两档阵容、漫步、指定剧场、整段流程、单节点和素材快照均正确分发", async () => {
     for (const target of targets.filter(item => item.kind === "battle")) await sdk.run(target)
@@ -136,6 +148,50 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
       [id, "first", undefined], [id, "first", "talk"], [id, "first", "clip"],
       [id, "ancient_grove"], ["flash"], [id, "渡口", undefined], [id, "渡口", "dock"],
     ])
+  })
+  await t.test("固定种子和只读报告经受保护的项目接口分发", async () => {
+    assert.deepEqual((await run("autoBattle", { seed: 0 })).details, ["移动"])
+    assert.deepEqual(ai.mock.calls[0].arguments, [id, { mapId: map.id, revision: map.revision, difficulty: "veteran", seed: 0 }])
+    ai.mock.mockImplementationOnce(async () => ({ issues: -1 }))
+    await assert.rejects(run("autoBattle"), /有效的检查报告/)
+    assert.equal(ai.mock.calls[1].arguments[1].seed, 42)
+    for (const kind of ["portals", "branches", "media"]) assert.equal((await run(kind)).issues, 0)
+    await assert.rejects(run("diff"), /live 快照清单无效/)
+    const badKind = await studioFetch(`/api/v1/projects/${id}/debug/report`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "constructor" }),
+    })
+    assert.equal(badKind.status, 400)
+  })
+  await t.test("预览按结果、单帧、台词或镜头启动，拒绝错用调试参数", async () => {
+    assert.deepEqual(Object.keys(effects.mock.calls[0].arguments[0]), ["version", "assets"])
+    for (const outcome of ["critical", "block", "dodge"]) {
+      await run("outcome", { outcome })
+      assert.equal(effects.mock.calls.at(-1).arguments[0].debugOutcome, outcome)
+    }
+    await run("frameStep")
+    const snapshot = effects.mock.calls.at(-1).arguments[0]
+    assert.equal(snapshot.debugFrameStep, true)
+    assert.equal(snapshot.debugOutcome, undefined)
+    for (const [document, flags] of [
+      [snapshot.assets[0], { debugOutcome: "other" }], [snapshot.assets[0], { debugFrameStep: 1 }],
+      [snapshot.assets[0], { debugFrameStep: true, debugOutcome: "block" }],
+      [stage.mock.calls[0].arguments[0], { debugFrameStep: true }],
+    ]) {
+      const result = await studioFetch(`/api/v1/projects/${id}/assets/${document.id}/godot-preview`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ document, ...flags }),
+      })
+      assert.equal(result.status, 400)
+    }
+    assert.equal(effects.mock.callCount(), 5)
+    const [step, line] = targets.filter(t => t.kind === "replay")
+    assert.deepEqual(step.steps.map(s => s.index), [1])
+    assert.equal(line.lineCount, 2)
+    await sdk.run(step)
+    await sdk.run(line, undefined, { start: 1 })
+    assert.equal(maps.mock.calls.at(-1).arguments[0].previewStartStep, 1)
+    assert.equal(stories.mock.calls.at(-1).arguments[0].startLine, 1)
+    await assert.rejects(sdk.run(step, undefined, { start: 0 }), /镜头/)
+    await assert.rejects(sdk.run(line, undefined, { start: 2 }))
   })
   await t.test("校验返回当前项目的关卡数，引擎失败向上传递", async () => {
     assert.deepEqual(await run("live"), { version: "live", levelCount: 2 })
@@ -169,6 +225,8 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     token = (await request("users", { name: "旁观者" })).token
     await assert.rejects(sdk.list(), /作者或协作者/)
     await assert.rejects(run("live"), /作者或协作者/)
+    await assert.rejects(run("autoBattle"), /作者或协作者/)
+    await assert.rejects(run("media"), /作者或协作者/)
     assert.equal(check.mock.callCount(), count)
   })
 })

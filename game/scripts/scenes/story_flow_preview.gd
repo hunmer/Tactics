@@ -194,9 +194,10 @@ func _play(id: String) -> void:
 	_dialogue.staged = _stage != null
 	_dialogue.play(captions, captions["scenes"][0], "结束" if options.is_empty() and _group_options.is_empty() else "继续", {
 		"choices": options if options.size() > 1 else [],
+		"start_line": 0 if embedded else int(_payload.get("startLine", 0)),
 	})
 	if _stage != null:
-		_perform(_dialogue, str(stage.cutscene))
+		_perform(_dialogue, str(stage.cutscene), 0 if embedded else int(stage.get("startStep", 0)))
 
 
 ## 找不到地图或剧场时返回 false，这一幕退回全屏对话，不阻断流程。
@@ -232,10 +233,10 @@ func _open_stage(stage: Dictionary) -> bool:
 	return true
 
 
-func _perform(dialogue: Overlay, cutscene: String) -> void:
+func _perform(dialogue: Overlay, cutscene: String, start_step: int) -> void:
 	_stage.story_dialogue = dialogue
 	dialogue.skip_requested.connect(_stage.cutscene_skip)
-	_stage.play_cutscene(cutscene)
+	_stage.play_cutscene(cutscene, start_step)
 	_draw_curtain(0.0)
 	if _stage.is_staging():
 		await _stage.cutscene_finished

@@ -37,6 +37,10 @@ var _fx_waiting: bool:
 ## 快照试玩链路状态：参数识别成功（快照文件存在）为真；自动开战只尝试一次。
 var _studio_preview_requested := false
 var _studio_auto_started := false
+var _debug_outcome := ""
+var _debug_frames := false
+var _frame_sprite: AnimatedSprite2D
+var _stop_on_frame := false
 
 const NO_FX_LABEL := "无特效"
 
@@ -69,6 +73,13 @@ func _ready() -> void:
 	# 快照试玩：面板技能已就绪，选中唯一技能并自动开战一次（普通启动零变化）。
 	if _studio_preview_requested:
 		_select_only_studio_skill()
+		if not _skill_fx.is_empty():
+			_debug_outcome = _skill_library.get("debugOutcome", "")
+			_debug_frames = _skill_library.get("debugFrameStep", false)
+			if _debug_frames:
+				process_mode = Node.PROCESS_MODE_ALWAYS
+				stage.process_mode = Node.PROCESS_MODE_PAUSABLE
+				stage.impact_presented.connect(_inspect_frames)
 		_auto_start_studio_preview()
 
 
@@ -325,6 +336,8 @@ func _start_battle() -> void:
 	for i in range(maxi(allies.size(), enemies.size())):
 		if i < allies.size():
 			impacts.append(_preview_hit(allies[i], enemies[i % enemies.size()], hp))
+			if _debug_frames or not _debug_outcome.is_empty():
+				break # 专项调试只观察第一击。
 		if i < enemies.size():
 			impacts.append(_preview_hit(enemies[i], allies[i % allies.size()], hp))
 	var event := {
@@ -364,6 +377,12 @@ func _units_by_id(units: Array[Dictionary]) -> Dictionary:
 func _preview_hit(attacker: Dictionary, defender: Dictionary, hp: Dictionary) -> Dictionary:
 	# 调试演出让每位角色各出手一次，保留存活的代理以便反复对照站位。
 	var before := int(hp.get(defender.id, defender.hp))
+	match _debug_outcome:
+		"critical":
+			var critical_damage := clampi(before - 1, 0, 8)
+			return AttackEventScript.make_impact(attacker, defender, true, critical_damage, before, before - critical_damage, true)
+		"block", "dodge":
+			return AttackEventScript.make_impact(attacker, defender, _debug_outcome == "block", 0, before, before)
 	var cues: Array = _skill_fx.get("fx", {}).get("events", [])
 	if not cues.is_empty() and cues[0].type == "heal":
 		return AttackEventScript.make_impact(attacker, defender, true, 0, maxi(0, before - 4), before)
@@ -372,6 +391,86 @@ func _preview_hit(attacker: Dictionary, defender: Dictionary, hp: Dictionary) ->
 	var damage := clampi(before - 1, 0, 4)
 	hp[defender.id] = before - damage
 	return AttackEventScript.make_impact(attacker, defender, true, damage, before, before - damage)
+
+
+## 命中时图集和首帧事件都已就绪。步进使用真实播放时钟，音轨、飘字和粒子同步推进。
+func _inspect_frames(_impact: Dictionary) -> void:
+	if not stage.is_presenting() or not is_instance_valid(_fx_player):
+		return
+	var sprites: Array = _fx_player.active_sprites()
+	if sprites.is_empty():
+		return
+	_frame_sprite = sprites[0]
+	_frame_sprite.frame_changed.connect(_update_frame_info)
+	_frame_sprite.tree_exiting.connect(_clear_frames)
+	$FrameDebug.show()
+	_stop_on_frame = true
+	_update_frame_info()
+
+
+func _update_frame_info() -> void:
+	if _stop_on_frame:
+		_stop_on_frame = false
+		_set_frame_pause(true)
+	var fx: Dictionary = _skill_fx.fx
+	var frame := _frame_sprite.frame
+	var items := PackedStringArray(["第 %d / %d 帧" % [frame + 1, fx.frame_count], "%d ms" % roundi(frame * 1000.0 / fx.fps)])
+	if frame == 0:
+		items.append("命中")
+	for cue in fx.events:
+		if cue.frame == frame:
+			items.append({"damage": "伤害", "heal": "治疗", "status": "状态"}[cue.type])
+	if fx.audio == null:
+		items.append("无内嵌音效")
+	elif frame == fx.audio_frame:
+		items.append("音效起点")
+	else:
+		items.append("音效起于第 %d 帧" % (fx.audio_frame + 1))
+	%FrameInfo.text = "   ·   ".join(items)
+
+
+func _set_frame_pause(value: bool) -> void:
+	# 低帧率下，同一次内部更新可能跨多帧。暂停场景树只影响下一次更新。
+	_frame_sprite.speed_scale = 0.0 if value else 1.0
+	get_tree().paused = value
+	%Toggle.text = "空格  播放" if value else "空格  暂停"
+
+
+func _toggle_frames() -> void:
+	_stop_on_frame = false
+	_set_frame_pause(not get_tree().paused)
+
+
+func _step_frame() -> void:
+	_stop_on_frame = true
+	_set_frame_pause(false)
+
+
+func _clear_frames() -> void:
+	if not is_instance_valid(_frame_sprite):
+		return
+	_frame_sprite.frame_changed.disconnect(_update_frame_info)
+	_stop_on_frame = false
+	_frame_sprite = null
+	get_tree().paused = false
+	if has_node("FrameDebug"):
+		$FrameDebug.hide()
+
+
+func _end_frames() -> void:
+	_clear_frames()
+	stage.request_skip()
+
+
+func _input(event: InputEvent) -> void:
+	if not _debug_frames or not $FrameDebug.visible or not event is InputEventKey or not event.pressed or event.echo:
+		return
+	match event.keycode:
+		KEY_SPACE: _toggle_frames()
+		KEY_RIGHT: _step_frame()
+		KEY_ESCAPE: _end_frames()
+		_: return
+	get_viewport().set_input_as_handled()
 
 
 func _unit_for(character_id: StringName, faction: StringName, index: int) -> Dictionary:

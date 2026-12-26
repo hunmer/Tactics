@@ -885,7 +885,7 @@ export function collectReferencedAssetIds(document) {
   return references
 }
 
-function collectReferenceErrors(document, assetsById) {
+export function collectReferenceErrors(document, assetsById) {
   const errors = []
 
   const lookup = (assetId, path, expectedKind) => {
@@ -1176,6 +1176,14 @@ export function registerAssetRoutes(
       document.id = assetId
       const error = validateAssetDescriptor(document)
       if (error) return response.status(400).json(error)
+      const { debugOutcome, debugFrameStep } = request.body
+      if (debugOutcome !== undefined || debugFrameStep !== undefined) {
+        if (document.kind !== "effect" || (debugOutcome !== undefined
+          ? !["critical", "block", "dodge"].includes(debugOutcome) || debugFrameStep !== undefined
+          : debugFrameStep !== true)) {
+          return response.status(400).json(fail("特效仅支持单独指定暴击、格挡、闪避或逐帧模式。", "debugOutcome"))
+        }
+      }
       if (document.kind === "stage") {
         if (!ownsStageTextures(document, existing)) return response.status(409).json(fail("场景纹理已变化，请刷新。", "stage.textures"))
         try {
@@ -1192,6 +1200,8 @@ export function registerAssetRoutes(
       const snapshot = {
         version: 1,
         assets: [document, { id: skillId, kind: "skill", name: document.name, effectId: document.id }],
+        ...(debugOutcome && { debugOutcome }),
+        ...(debugFrameStep && { debugFrameStep }),
       }
       try {
         await launchEffectPreview(snapshot)

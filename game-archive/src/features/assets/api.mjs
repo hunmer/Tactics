@@ -112,11 +112,11 @@ export async function deleteAsset(projectId, assetId) {
 /** 在 Godot 中测试场景或特效（临时快照，不写入档案）：POST {document}。
  *  204 = 已启动（无响应体）；400/404/415/503 返回 {error}。 */
 export const previewEffectInGodot = previewAssetInGodot
-export async function previewAssetInGodot(projectId, assetId, document) {
+export async function previewAssetInGodot(projectId, assetId, document, options) {
   return requestJson(`${assetsPath(projectId, assetId)}/godot-preview`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ document }),
+    body: JSON.stringify({ document, debugOutcome: options?.debugOutcome, debugFrameStep: options?.debugFrameStep }),
   })
 }
 

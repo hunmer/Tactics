@@ -5,6 +5,7 @@ import type { BattlefieldDocument } from "../maps/shared"
 import { difficulties, difficultyView, type Difficulty } from "../maps/unitDifficulty"
 import { getStory, playStoryFlow } from "../story/api"
 
+type Step = { index: number; op: "camera" | "follow" | "say"; focus?: string; actor?: string; text?: string; line?: number }
 interface Catalog {
   maps: {
     id: string
@@ -12,52 +13,77 @@ interface Catalog {
     revision: number
     formations: Difficulty[]
     walk: boolean
-    cutscenes: { id: string; title?: string }[]
+    cutscenes: { id: string; title?: string; steps: Step[] }[]
   }[]
   assets: { id: string; name: string; kind: "effect" | "stage" }[]
   live: boolean
 }
 
 export type DebugTarget = { key: string; label: string } & (
+  | { kind: "autoBattle"; mapId: string; revision: number; difficulty: Difficulty }
   | { kind: "battle" | "walk" | "cutscene"; mapId: string; revision: number; difficulty?: Difficulty; cutscene?: string }
+  | { kind: "replay"; mapId: string; revision: number; cutscene: string; steps: Step[] }
+  | { kind: "replay"; flowId: string; revision: number; nodeId: string; chapterId: string; sceneId: string; lineCount: number }
   | { kind: "flow" | "scene" | "video"; flowId: string; revision: number; nodeId?: string }
   | { kind: "world"; image: string; pointsVersion?: string; startIndex?: number }
-  | { kind: "effect" | "stage"; assetId: string }
-  | { kind: "live" }
+  | { kind: "effect" | "stage" | "outcome" | "frameStep"; assetId: string }
+  | { kind: "live" | "portals" | "branches" | "diff" | "media" }
 )
+export const outcomes = { critical: "暴击", block: "格挡", dodge: "闪避" }
+export type DebugOptions = { seed?: number; outcome?: keyof typeof outcomes; start?: number }
+export type DebugReport = { summary: string; issues: number; details: string[] }
 export type DebugList = { targets: DebugTarget[]; issues: string[] }
 export type LiveReport = { version: "live"; levelCount: number }
 
 function catalogTargets(catalog: Catalog) {
-  const targets: DebugTarget[] = []
+  const targets: DebugTarget[] = [
+    { kind: "portals", key: "portals", label: "全部地图" },
+    { kind: "branches", key: "branches", label: "全部章节与流程" },
+    { kind: "media", key: "media", label: "地图、关卡、剧情与素材库" },
+  ]
   for (const { id: mapId, revision, name, formations, walk, cutscenes } of catalog.maps) {
     for (const difficulty of formations) {
       const label = formations.length === 1 && difficulty === "veteran" ? name : `${name} · ${difficulties[difficulty]}阵容`
       targets.push({ kind: "battle", key: `battle:${mapId}:${difficulty}`, label, mapId, revision, difficulty })
+      targets.push({ kind: "autoBattle", key: `ai:${mapId}:${difficulty}`, label, mapId, revision, difficulty })
     }
     if (walk) targets.push({ kind: "walk", key: `walk:${mapId}`, label: name, mapId, revision })
-    for (const { id, title } of cutscenes) {
-      targets.push({ kind: "cutscene", key: `cutscene:${mapId}:${id}`, label: `${name} · ${title || id}`, mapId, revision, cutscene: id })
+    for (const { id, title, steps } of cutscenes) {
+      const label = `${name} · ${title || id}`
+      targets.push({ kind: "cutscene", key: `cutscene:${mapId}:${id}`, label, mapId, revision, cutscene: id })
+      if (steps.length) targets.push({ kind: "replay", key: `step:${mapId}:${id}`, label: "剧场 · " + label, mapId, revision, cutscene: id, steps })
     }
   }
   for (const { kind, id, name } of catalog.assets) {
     targets.push({ kind, key: `${kind}:${id}`, label: name || id, assetId: id })
+    if (kind === "effect") {
+      targets.push({ kind: "outcome", key: `outcome:${id}`, label: name || id, assetId: id })
+      targets.push({ kind: "frameStep", key: `frameStep:${id}`, label: name || id, assetId: id })
+    }
   }
   if (catalog.live) targets.push({ kind: "live", key: "live", label: "本机 live 快照" })
+  if (catalog.live) targets.push({ kind: "diff", key: "diff", label: "当前草稿与本机 live 快照" })
   return targets
 }
 
 async function storyTargets(projectId: string) {
   const { document, source, revision } = await getStory(projectId)
-  const titles = new Map(source.chapters.flatMap(ch => ch.scenes.map(scene => [scene.id, scene.title] as const)))
+  const scenes = new Map(source.chapters.flatMap(ch => ch.scenes.map(scene => [scene.id, { ...scene, chapterId: ch.id }] as const)))
   const targets: DebugTarget[] = []
   for (const { id: flowId, name, nodes } of document.flows) {
     if (!nodes.some(node => node.kind === "scene" || node.kind === "video")) continue
     targets.push({ kind: "flow", key: `flow:${flowId}`, label: name, flowId, revision })
     for (const { id: nodeId, kind, refId } of nodes) {
       if (kind !== "scene" && kind !== "video") continue
-      const title = kind === "scene" ? titles.get(refId) : refId.split("/").pop()
-      targets.push({ kind, key: JSON.stringify([flowId, nodeId]), label: `${name} · ${title || refId}`, flowId, nodeId, revision })
+      const scene = kind === "scene" ? scenes.get(refId) : undefined
+      const title = kind === "scene" ? scene?.title : refId.split("/").pop()
+      const key = JSON.stringify([flowId, nodeId])
+      const label = `${name} · ${title || refId}`
+      targets.push({ kind, key, label, flowId, nodeId, revision })
+      if (scene?.lineCount) targets.push({
+        kind: "replay", key: "line:" + key, label: "对白 · " + label, flowId, nodeId, revision,
+        sceneId: refId, chapterId: scene.chapterId, lineCount: scene.lineCount,
+      })
     }
   }
   return targets
@@ -75,7 +101,7 @@ async function worldTargets(projectId: string): Promise<DebugTarget[]> {
   ]
 }
 
-/** 绑定当前档案。演示复用编辑器的预览协议，只有 SDK 校验会返回测试报告。 */
+/** 演示复用编辑器的预览协议，自动对战和只读检查返回报告。 */
 export function createGodotDebugSdk(projectId: string) {
   const path = `/api/v1/projects/${encodeURIComponent(projectId)}/debug`
   async function list(): Promise<DebugList> {
@@ -92,17 +118,37 @@ export function createGodotDebugSdk(projectId: string) {
     return { targets, issues }
   }
 
-  async function run(target: DebugTarget, signal?: AbortSignal): Promise<void | LiveReport> {
+  async function run(target: DebugTarget, signal?: AbortSignal, options: DebugOptions = {}): Promise<void | LiveReport | DebugReport> {
     signal?.throwIfAborted()
     switch (target.kind) {
+      case "autoBattle":
+      case "portals":
+      case "branches":
+      case "diff":
+      case "media": {
+        const body = target.kind === "autoBattle"
+          ? { mapId: target.mapId, revision: target.revision, difficulty: target.difficulty, seed: options.seed ?? 42 }
+          : { kind: target.kind }
+        const report = await requestJson<DebugReport>(`${path}/${target.kind === "autoBattle" ? "battle" : "report"}`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
+        })
+        if (typeof report?.summary !== "string" || !Number.isSafeInteger(report.issues) || report.issues < 0
+          || !Array.isArray(report.details) || !report.details.every(s => typeof s === "string")) {
+          throw new Error("未收到有效的检查报告。")
+        }
+        return report
+      }
+      case "replay":
       case "battle":
       case "walk":
       case "cutscene": {
+        if ("flowId" in target) return playStoryFlow(projectId, target.revision, target.flowId, target.nodeId, options.start ?? 0)
         const map = await getMap(projectId, target.mapId, signal)
         signal?.throwIfAborted()
         if (map.revision !== target.revision) throw new Error("地图已更新，请刷新目标后重试。")
-        const draft = difficultyView(map.document as BattlefieldDocument, target.difficulty ?? "veteran")
-        return previewMapInGodot(projectId, map.id, draft, target.kind === "battle" ? undefined : "scene", target.cutscene)
+        const draft = difficultyView(map.document as BattlefieldDocument, target.kind === "battle" ? target.difficulty ?? "veteran" : "veteran")
+        const step = target.kind === "replay" ? options.start ?? target.steps[0].index : undefined
+        return previewMapInGodot(projectId, map.id, draft, target.kind === "battle" ? undefined : "scene", target.cutscene, step)
       }
       case "flow":
       case "scene":
@@ -118,10 +164,14 @@ export function createGodotDebugSdk(projectId: string) {
         return previewWorldMapInGodot(projectId, points, target.startIndex === undefined ? undefined : points[target.startIndex].key)
       }
       case "effect":
+      case "outcome":
+      case "frameStep":
       case "stage": {
         const asset = await getAsset(projectId, target.assetId)
         signal?.throwIfAborted()
-        if (asset.kind !== target.kind) throw new Error("素材类型已变化，请刷新目标后重试。")
+        if (asset.kind !== (target.kind === "stage" ? "stage" : "effect")) throw new Error("素材类型已变化，请刷新目标后重试。")
+        if (target.kind === "outcome") return previewAssetInGodot(projectId, target.assetId, asset, { debugOutcome: options.outcome ?? "critical" })
+        if (target.kind === "frameStep") return previewAssetInGodot(projectId, target.assetId, asset, { debugFrameStep: true })
         return previewAssetInGodot(projectId, target.assetId, asset)
       }
       case "live": {

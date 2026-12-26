@@ -1118,7 +1118,7 @@
    "known_status": "pass",
    "parallel_safe": false,
    "fast_flag_safe": false,
-   "evidence": "网页特效试玩快照→独立场景自动开战（context/testbutton）：父进程合成临时技能库快照（{version:1,assets:[effect+skill]}，pngBase64 内嵌测试生成的真实图集）并以 OS.execute 拉起 5 个子进程，用与生产一致的命令行用户参数（-- --studio-effect-preview=<绝对路径>）驱动真实 ImmersiveStagePreview——studio_arg 全链路（参数识别→临时库加载→唯一技能自动选中→视口就绪自动开战→命中播放→自然播完→收场清零→手动再战可用）；plain 无参数零变化；快照缺失/坏 JSON/多技能安全回退不误播且回退后手动链路可用。子进程用环境变量判定用例、以 STUDIO_PREVIEW_CHILD_* 标记行回报，父进程按退出码+标记验收。并行/加速不安全：真实演出时序 + 5 个子进程引擎实例"
+   "evidence": "工作室特效试玩。父进程按 --studio-effect-preview 传入临时快照，9 个 headless 子进程驱动 ImmersiveStagePreview。验证自动选技能、命中播放、自然收场、手动再战、普通启动及缺失、坏库、多技能回退。调试总台指定暴击、格挡、闪避时检查实际飘字和伤害。逐帧模式检查首帧暂停、真实音轨与伤害事件、空格播放和暂停、方向键步进、Esc 退出。按退出码与标记验收，真实演出时序不宜并行或加速。"
   },
  {
   "name": "isometric_column_projection",

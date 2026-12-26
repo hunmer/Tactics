@@ -67,6 +67,7 @@ func _initialize() -> void:
 func _run() -> void:
 	await _check_sequence()
 	await _check_stage_ops()
+	await _check_replay()
 	await _check_advance()
 	await _check_skip()
 	if _fails == 0:
@@ -179,6 +180,24 @@ func _check_advance() -> void:
 	_check(done[0] and host.bubble == "", "再次推进结束台词并收起气泡")
 	player.queue_free()
 	await process_frame
+
+
+func _check_replay() -> void:
+	var cutscene := _cutscene([
+		{"op": "camera", "focus": "hero"},
+		{"op": "say", "line": 0},
+		{"op": "move", "actor": "hero", "to": [4, 2], "async": true},
+		{"op": "weather", "mode": "rain", "level": 2},
+		{"op": "camera", "focus": "hero"},
+		{"op": "say", "line": 1},
+	])
+	var host := _host()
+	var player := _player()
+	await player.play(cutscene, host, _captions(), 4)
+	var expected: Array[String] = ["begin:demo", "camera:0,0@0", "move:hero>4,2 instant", "arrive:hero",
+		"weather:rain:2", "camera:4,2@t", "bubble:envoy:不准进城", "finish"]
+	_check(host.log == expected and not player.skipping, "复原走位与天气，从所选镜头正常播完 %s" % str(host.log))
+	player.queue_free()
 
 
 ## Esc 跳过：当前气泡立即收起，之后的走位瞬移、台词与等待略过，终态一致。

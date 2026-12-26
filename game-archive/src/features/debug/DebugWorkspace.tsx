@@ -1,16 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import {
-  CircleAlert, CircleCheck, Clapperboard, Database, ExternalLink, History, Lightbulb,
+  CircleAlert, CircleCheck, Clapperboard, Database, ExternalLink, History,
   LoaderCircle, Map as MapIcon, Play, RefreshCw, RotateCcw, ShieldCheck, Swords, type LucideIcon,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SearchBox } from "@/features/home/StudioShell"
 import { cn } from "@/lib/utils"
-import { createGodotDebugSdk, type DebugList, type DebugTarget } from "./godotSdk"
+import { getStoryChapterSource } from "../story/api"
+import { DebugReportDialog, type Run } from "./DebugReportDialog"
+import { createGodotDebugSdk, outcomes, type DebugList, type DebugOptions, type DebugTarget } from "./godotSdk"
 
 type Kind = DebugTarget["kind"]
 const actions: Record<Kind, [title: string, description: string, empty: string]> = {
   battle: ["战场试玩", "检查部署、回合与胜负条件", "请先配置双方阵容"],
+  autoBattle: ["AI 对战", "固定种子，自动对比同地图上次走位", "请先配置双方阵容"],
+  portals: ["出入口检查", "批量检查落点、阻挡与返回路线", "暂无地图"],
+  outcome: ["指定交锋结果", "预览暴击、格挡或闪避", "请先保存特效图集"],
+  frameStep: ["逐帧检查", "对照音效与命中时机，空格播放或暂停，→ 前进一帧", "请先保存特效图集"],
+  branches: ["分支遍历", "追踪章节、选项与连线，定位断线", "暂无剧情"],
+  replay: ["定点回放", "从指定台词或镜头开始播放", "需要含台词的对话或带镜头的剧场"],
+  diff: ["关卡差异", "对比草稿与 live 的修订、绑定和正文", "需先发布战役并生成 live 快照"],
+  media: ["缺失引用", "定位找不到的贴图、语音和背景音乐", "暂无素材"],
   walk: ["场景漫步", "自由移动，调节天气与昼夜", "地图需要我方出生点"],
   world: ["世界地图", "从全图或指定标注开始探索", "请先上传世界地图底图"],
   effect: ["技能特效", "自动开战，查看命中和收尾", "请先保存特效图集"],
@@ -22,60 +32,81 @@ const actions: Record<Kind, [title: string, description: string, empty: string]>
   live: ["战役校验", "用 Godot 内容 SDK 核对清单和文件", "需先发布战役并生成 live 快照"],
 }
 
-const groups: { name: string; icon: LucideIcon; color: string; kinds: Kind[]; suggestions: string[] }[] = [
+const groups: { name: string; icon: LucideIcon; color: string; kinds: Kind[] }[] = [
   {
     name: "战场与探索", icon: MapIcon, color: "bg-teal-500/10 text-teal-700 dark:text-teal-300",
-    kinds: ["battle", "walk", "world"], suggestions: ["固定种子对比 AI 走位", "批量检查出入口与落点"],
+    kinds: ["battle", "autoBattle", "walk", "world", "portals"],
   },
   {
     name: "战斗演出", icon: Swords, color: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
-    kinds: ["effect", "stage"], suggestions: ["指定暴击、格挡或闪避", "逐帧对照音效与命中时机"],
+    kinds: ["effect", "outcome", "frameStep", "stage"],
   },
   {
     name: "剧情与镜头", icon: Clapperboard, color: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
-    kinds: ["cutscene", "flow", "scene", "video"], suggestions: ["遍历分支并定位断线", "从指定台词或镜头开始回放"],
+    kinds: ["cutscene", "replay", "flow", "scene", "video", "branches"],
   },
   {
     name: "内容与同步", icon: Database, color: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
-    kinds: ["live"], suggestions: ["对比草稿与 live 关卡差异", "定位缺失的贴图与音频引用"],
+    kinds: ["live", "diff", "media"],
   },
 ]
 
-type Run = { key: string; revision: number; label: string; time: string; status: "已启动" | "校验通过" | "失败"; detail: string }
 const errorText = (error: unknown) => error instanceof Error ? error.message : String(error)
+const control = "h-9 w-full min-w-0 truncate rounded-xl border bg-card px-3 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+const checks = new Set<Kind>(["live", "portals", "branches", "diff", "media"])
 
-function Suggestions() {
-  return (
-    <section className="rounded-2xl border bg-card p-5">
-      <h2 className="flex items-center gap-2 text-sm font-bold"><Lightbulb className="size-4 text-amber-500" />建议新增</h2>
-      {groups.map(({ name, suggestions, color, icon: Icon }) => (
-        <div key={name} className="mt-4">
-          <h3 className="flex items-center gap-2 text-[13px] font-semibold">
-            <span className={cn("grid size-6 place-items-center rounded-lg", color)}><Icon className="size-3.5" /></span>
-            {name}
-          </h3>
-          <ul className="mt-1 ml-8 list-disc text-xs leading-6 text-muted-foreground marker:text-muted-foreground/50">
-            {suggestions.map(text => <li key={text}>{text}</li>)}
-          </ul>
-        </div>
-      ))}
-    </section>
-  )
+function ReplayOptions({ projectId, target }: { projectId: string; target: Extract<DebugTarget, { kind: "replay" }> }) {
+  const [lines, setLines] = useState<string[]>([])
+  useEffect(() => {
+    if (!("chapterId" in target)) return
+    let current = true
+    getStoryChapterSource(projectId, target.chapterId).then(({ chapter }) => {
+      const scene = chapter.scenes.find(s => s.id === target.sceneId)
+      if (current) setLines(scene?.lines?.map(line => line.text ?? "") ?? [])
+    }).catch(() => { /* 句数来自目录，原文暂不可读时仍能定位。 */ })
+    return () => { current = false }
+  }, [projectId, target])
+  if ("steps" in target) return target.steps.map(({ index, op, focus, actor, text, line }) => (
+    <option key={index} value={index}>
+      第 {index + 1} 步 · {{ camera: "镜头", follow: "跟随", say: "台词" }[op]} {focus || actor} {text || (line === undefined ? "" : `第 ${line + 1} 句`)}
+    </option>
+  ))
+  return Array.from({ length: target.lineCount }, (_, index) =>
+    <option key={index} value={index}>第 {index + 1} 句 {lines[index]}</option>)
+}
+
+function runLabel(target: DebugTarget, options: DebugOptions) {
+  const label = `${actions[target.kind][0]} · ${target.label}`
+  if (options.outcome) return label + " · " + outcomes[options.outcome]
+  if (options.start !== undefined) return label + ` · 第 ${options.start + 1} ${"steps" in target ? "步" : "句"}`
+  if (options.seed !== undefined) return label + " · 种子 " + options.seed
+  return label
+}
+
+function statusColor(item: Run) {
+  return item.status === "失败" ? "text-destructive" : item.status === "需核对" ? "text-amber-700 dark:text-amber-300" : "text-teal-accent"
 }
 
 interface GroupsProps {
+  projectId: string
+  group?: string
+  onReport: (item: Run) => void
   targets: DebugTarget[]
   query: string
   running: string | undefined
   latest?: Run
-  onRun: (target: DebugTarget) => void
+  onRun: (target: DebugTarget, options: DebugOptions) => void
 }
 
-export function DemoGroups({ targets, query, running, latest, onRun }: GroupsProps) {
+export function DemoGroups({ targets, projectId, group, query, running, latest, onRun, onReport }: GroupsProps) {
   const [selected, select] = useState<Partial<Record<Kind, string>>>({})
+  const [seed, setSeed] = useState("42")
+  const [outcome, setOutcome] = useState<keyof typeof outcomes>("critical")
+  const [replay, setReplay] = useState<{ key: string; index: number }>()
   const keyword = query.trim().toLocaleLowerCase()
   const matches = (text: string) => text.toLocaleLowerCase().includes(keyword)
   const sections = groups.map(({ name, kinds, icon: Icon, color }) => {
+    if (group && name !== group) return null
     const rows = kinds.map(kind => {
       const [title, description, empty] = actions[kind]
       const showAll = matches(name) || matches(title) || matches(description)
@@ -83,7 +114,18 @@ export function DemoGroups({ targets, query, running, latest, onRun }: GroupsPro
       if (!showAll && !choices.length) return null
       const target = choices.find(item => item.key === selected[kind]) ?? choices[0]
       const active = target && running === target.key
-      const check = kind === "live"
+      const check = checks.has(kind)
+      const verb = kind === "live" ? "校验" : kind === "diff" ? "对比" : check ? "检查" : kind === "autoBattle" ? "运行" : "启动"
+      const badSeed = kind === "autoBattle" && (!/^\d+$/.test(seed) || Number(seed) > 2147483647)
+      const options: DebugOptions = {}
+      if (kind === "autoBattle") options.seed = Number(seed)
+      if (kind === "outcome") options.outcome = outcome
+      if (target?.kind === "replay") {
+        const index = target.key === replay?.key ? replay.index : -1
+        options.start = "steps" in target
+          ? target.steps.find(step => step.index === index)?.index ?? target.steps[0].index
+          : index >= 0 && index < target.lineCount ? index : 0
+      }
       const ActionIcon = active ? LoaderCircle : check ? ShieldCheck : Play
       return (
         <div key={kind} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 sm:grid-cols-[minmax(10rem,0.9fr)_minmax(0,1.1fr)_auto]">
@@ -94,29 +136,52 @@ export function DemoGroups({ targets, query, running, latest, onRun }: GroupsPro
             <p className="mt-1 text-xs leading-5 text-muted-foreground">{description}</p>
           </div>
           {target && !check ? (
-            <select
-              aria-label={`${title}目标`}
-              title={target.label}
-              value={target.key}
-              disabled={!!active}
-              onChange={event => select({ ...selected, [kind]: event.target.value })}
-              className="h-9 w-full min-w-0 truncate rounded-xl border bg-card px-3 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-            >
-              {choices.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
-            </select>
+            <div className="grid min-w-0 gap-2">
+              <select
+                aria-label={`${title}目标`}
+                title={target.label}
+                value={target.key}
+                disabled={!!active}
+                onChange={event => select({ ...selected, [kind]: event.target.value })}
+                className={control}
+              >
+                {choices.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
+              </select>
+              {kind === "autoBattle" && (
+                <label className="flex items-center gap-2 text-xs whitespace-nowrap text-muted-foreground">
+                  随机种子
+                  <input aria-invalid={badSeed} className={cn(control, "text-foreground")} type="number" min="0" max="2147483647"
+                    disabled={!!active} value={seed} onChange={event => setSeed(event.target.value)} />
+                </label>
+              )}
+              {badSeed && <p className="text-xs text-destructive">请输入 0 到 2147483647 的整数</p>}
+              {kind === "outcome" && (
+                <select aria-label="交锋结果" className={control} disabled={!!active} value={outcome}
+                  onChange={event => setOutcome(event.target.value as keyof typeof outcomes)}>
+                  {Object.entries(outcomes).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+                </select>
+              )}
+              {target.kind === "replay" && (
+                <select aria-label="回放起点" className={control} disabled={!!active} value={options.start}
+                  onChange={event => setReplay({ key: target.key, index: Number(event.target.value) })}>
+                  <ReplayOptions key={target.key} projectId={projectId} target={target} />
+                </select>
+              )}
+            </div>
           ) : <p className="text-[13px] text-muted-foreground">{target?.label ?? empty}</p>}
           <Button
             className="min-w-20 rounded-xl text-[13px]"
-            disabled={!target || !!running}
-            onClick={() => onRun(target)}
-            aria-label={check ? "校验本机 live 战役快照" : `启动${title} ${target?.label ?? ""}`}
+            disabled={!target || !!running || badSeed}
+            onClick={() => onRun(target, options)}
+            aria-label={kind === "live" ? "校验本机 live 战役快照" : `${verb}${title} ${target?.label ?? ""}`}
           >
             <ActionIcon aria-hidden className={active ? "animate-spin" : ""} />
-            {active ? (check ? "校验中" : "启动中") : check ? "校验" : "启动"}
+            {verb}{active && "中"}
           </Button>
           {!running && latest && latest.key === target?.key && (
-            <p className={cn("col-span-full text-xs", latest.status === "失败" ? "text-destructive" : "text-teal-accent")}>
+            <p className={cn("col-span-full text-xs", statusColor(latest))}>
               {latest.status} · {latest.detail}
+              {latest.report && <button type="button" className="ml-2 cursor-pointer underline underline-offset-4" onClick={() => onReport(latest)}>查看报告</button>}
             </p>
           )}
         </div>
@@ -141,6 +206,8 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
   const [data, setData] = useState<DebugList>()
   const [error, setError] = useState("")
   const [query, setQuery] = useState("")
+  const [group, setGroup] = useState("")
+  const [dialog, setDialog] = useState<{ item: Run; trigger: HTMLElement | null }>()
   const [revision, refresh] = useState(0)
   const [loading, setLoading] = useState(true)
   const [running, setRunning] = useState<DebugTarget>()
@@ -166,28 +233,41 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
     }
   }, [sdk, revision])
 
-  async function run(target: DebugTarget) {
+  function showReport(item: Run, trigger = document.activeElement) {
+    setDialog({ item, trigger: trigger instanceof HTMLElement ? trigger : null })
+  }
+
+  async function run(target: DebugTarget, options: DebugOptions) {
     if (loading || active.current) return
+    const trigger = document.activeElement
     const controller = new AbortController()
     active.current = controller
     setRunning(target)
     const entry = {
-      key: target.key, revision, label: `${actions[target.kind][0]} · ${target.label}`,
+      key: target.key, revision, label: runLabel(target, options), options,
+      battleMap: target.kind === "autoBattle" ? target.mapId : undefined,
       time: new Date().toLocaleTimeString("zh-CN", { hour12: false }),
     }
     let result: Run
     try {
-      const report = await sdk.run(target, controller.signal)
-      result = report
-        ? { ...entry, status: "校验通过", detail: `live 快照含 ${report.levelCount} 个关卡` }
-        : { ...entry, status: "已启动", detail: "请在 Godot 窗口查看演示" }
+      const report = await sdk.run(target, controller.signal, options)
+      if (report && "summary" in report) {
+        result = { ...entry, status: report.issues ? "需核对" : "完成", detail: report.summary, report }
+      } else if (report) {
+        result = { ...entry, status: "校验通过", detail: `live 快照含 ${report.levelCount} 个关卡` }
+      } else {
+        result = { ...entry, status: "已启动", detail: "请在 Godot 窗口查看演示" }
+      }
     } catch (cause) {
       result = { ...entry, status: "失败", detail: errorText(cause) }
     } finally {
       active.current = null
       setRunning(undefined)
     }
-    if (!controller.signal.aborted) setHistory(previous => [result, ...previous].slice(0, 4))
+    if (!controller.signal.aborted) {
+      setHistory(previous => [result, ...previous].slice(0, 4))
+      if (result.report) showReport(result, trigger)
+    }
   }
 
   return (
@@ -196,7 +276,7 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">调试总台</h1>
-            <p className="mt-1.5 text-[13px] text-muted-foreground">演示读取当前档案已保存的内容，在 Studio 服务所在电脑打开 Godot。</p>
+            <p className="mt-1.5 text-[13px] text-muted-foreground">使用当前档案已保存的内容。演示在本机 Godot 窗口打开，检查报告在这里查看。</p>
           </div>
           <div className="flex w-full items-center gap-2 sm:w-auto">
             <SearchBox value={query} onChange={setQuery} placeholder="搜索功能或演示目标" />
@@ -205,6 +285,14 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
             </Button>
           </div>
         </div>
+        <nav className="flex flex-wrap gap-2" aria-label="调试分组">
+          {[{ name: "", kinds: groups.flatMap(section => section.kinds) }, ...groups].map(({ name, kinds }) => (
+            <Button key={name} size="sm" variant={group === name ? "default" : "outline"} className="rounded-xl"
+              aria-pressed={group === name} onClick={() => setGroup(name)}>
+              {name || "全部"} <span className="text-xs tabular-nums opacity-70">{kinds.length}</span>
+            </Button>
+          ))}
+        </nav>
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_304px]">
           <div className="grid min-w-0 gap-4">
             {loading && !data && <p role="status" className="p-6 text-sm text-muted-foreground">正在读取可用目标…</p>}
@@ -212,40 +300,41 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
             {data?.issues.map(issue => <p key={issue} role="alert" className="text-sm text-destructive">{issue}</p>)}
             {data && (
               <fieldset disabled={loading} className="grid min-w-0 gap-4">
-                <DemoGroups targets={data.targets} query={query} running={running?.key}
+                <DemoGroups projectId={projectId} group={group} onReport={showReport} targets={data.targets} query={query} running={running?.key}
                   latest={history[0]?.revision === revision ? history[0] : undefined} onRun={run} />
               </fieldset>
             )}
           </div>
-          <aside className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-1">
+          <aside className="min-w-0 xl:sticky xl:top-4">
             <section className="rounded-2xl border bg-card p-5">
               <h2 className="flex items-center gap-2 text-sm font-bold"><History className="size-4 text-navy" />运行记录</h2>
               {!history.length && <p className="mt-3 text-xs leading-5 text-muted-foreground">这里会保留本页最近 4 次结果，可一键重跑。</p>}
               <ol className="mt-2 divide-y">
                 {history.map((item, index) => {
                   const target = data?.targets.find(t => t.key === item.key)
-                  const Icon = item.status === "失败" ? CircleAlert : item.status === "已启动" ? ExternalLink : CircleCheck
+                  const Icon = item.status === "失败" || item.status === "需核对" ? CircleAlert : item.status === "已启动" ? ExternalLink : CircleCheck
                   return (
                     <li key={index} className="py-2 text-xs">
                       <div className="flex items-center gap-2">
-                        <span className={cn("inline-flex items-center gap-1.5 font-semibold", item.status === "失败" ? "text-destructive" : "text-teal-accent")}>
+                        <span className={cn("inline-flex items-center gap-1.5 font-semibold", statusColor(item))}>
                           <Icon className="size-3.5" />{item.status}
                         </span>
                         <span className="text-muted-foreground tabular-nums">{item.time}</span>
                         <Button variant="ghost" size="icon-xs" className="ml-auto" aria-label={`重跑 ${item.label}`} title={target ? "重新运行" : "目标已不可用"}
-                          disabled={loading || !target || !!running} onClick={() => target && run(target)}><RotateCcw /></Button>
+                          disabled={loading || !target || !!running} onClick={() => target && run(target, item.options)}><RotateCcw /></Button>
                       </div>
                       <p className="mt-1 line-clamp-2 leading-5 font-medium break-all" title={item.label}>{item.label}</p>
                       <p className="mt-1 leading-5 break-words text-muted-foreground">{item.detail}</p>
+                      {item.report && <button type="button" className="mt-2 cursor-pointer font-medium text-teal-accent underline underline-offset-4" onClick={() => showReport(item)}>查看报告</button>}
                     </li>
                   )
                 })}
               </ol>
             </section>
-            <Suggestions />
           </aside>
         </div>
       </div>
+      {dialog && <DebugReportDialog {...dialog} history={history} close={() => setDialog(undefined)} />}
       <div role="status" className="sr-only">{running ? `正在执行 ${running.label}` : history[0] && `${history[0].label} ${history[0].status} ${history[0].detail}`}</div>
     </div>
   )

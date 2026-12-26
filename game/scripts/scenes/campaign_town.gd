@@ -224,7 +224,7 @@ func _ready() -> void:
 		var requested := CmdArgs.get_string("cutscene", "")
 		# 经出入口换图后不重播启动参数指定的剧场。
 		if not requested.is_empty() and arrival_cell == Vector2i(-1, -1):
-			play_cutscene.call_deferred(requested)
+			play_cutscene.call_deferred(requested, int(chapter.get("previewStartStep", 0)))
 
 
 func _spawns_ambient_animals() -> bool:
@@ -1136,7 +1136,7 @@ func is_staging() -> bool:
 
 
 ## 播放本图的一个剧场（可 await）；正在交谈/演出或 id 不存在返回 false。
-func play_cutscene(id: String) -> bool:
+func play_cutscene(id: String, start_step := 0) -> bool:
 	if _staging or _talking or not is_inside_tree():
 		return false
 	var cutscene := CutsceneScript.find(cutscenes(), id)
@@ -1147,7 +1147,7 @@ func play_cutscene(id: String) -> bool:
 	_cutscene_player.name = "CutscenePlayer"
 	_cutscene_player.auto_advance_seconds = cutscene_auto_advance
 	add_child(_cutscene_player)
-	await _cutscene_player.play(cutscene, TownCutsceneHost.new(self), _cutscene_captions(cutscene))
+	await _cutscene_player.play(cutscene, TownCutsceneHost.new(self), _cutscene_captions(cutscene), start_step)
 	if is_instance_valid(_cutscene_player):
 		_cutscene_player.queue_free()
 	_cutscene_player = null

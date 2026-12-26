@@ -20,7 +20,7 @@ import { revealInFileExplorer } from "./reveal.mjs"
 //   DELETE /api/v1/projects/:projectId/maps/:mapId      → 204 / 404
 //   GET  /api/v1/projects/:projectId/maps/:mapId/export → attachment，最近保存修订的原文档 JSON
 //   POST /api/v1/projects/:projectId/maps/:mapId/reveal → 204 / 404：在系统资源管理器中定位草稿 JSON
-//   POST /api/v1/projects/:projectId/maps/:mapId/godot-preview { document, mapType?, cutscene? } → 204
+//   POST /api/v1/projects/:projectId/maps/:mapId/godot-preview { document, mapType?, cutscene?, startStep? } → 204
 //        cutscene：剧场 id（须在 document.cutscenes 里），Godot 场景测试载入后直接播放；
 //        剧场引用的 captions 章节内嵌进快照 cutscene_captions（不进发布产物）。
 // thumbnail 为等距缩略图 data URI（列表专用，保存时生成；旧信封列表时懒补全回写）。
@@ -312,14 +312,22 @@ export function registerMapRoutes(app, { mapsRoot, assetsRoot, launchMapPreview,
     const result = prepareMapPreview(draft, level, request.body.mapType, assetsRoot, projectId)
     if (result.error) return response.status(400).json(result)
     const { document } = result
-    const cutscene = request.body.cutscene
+    const { cutscene, startStep } = request.body
+    const script = (document.cutscenes ?? []).find(({ id }) => id === cutscene)
     if (cutscene !== undefined) {
-      if (typeof cutscene !== "string" || !(document.cutscenes ?? []).some(({ id }) => id === cutscene)) {
+      if (typeof cutscene !== "string" || !script) {
         return response.status(400).json({ error: "要测试的剧场不存在，请先保存剧场。", path: "cutscene" })
       }
       if (document.mapType !== "scene") {
         return response.status(400).json({ error: "剧场目前只能在场景地图（自由移动）上测试。", path: "cutscene" })
       }
+    }
+    delete document.previewStartStep
+    if (startStep !== undefined) {
+      if (!Number.isSafeInteger(startStep) || !["camera", "follow", "say"].includes(script?.steps[startStep]?.op)) {
+        return response.status(400).json({ error: "请选择剧场中的镜头或台词步骤。", path: "startStep" })
+      }
+      document.previewStartStep = startStep
     }
     const captions = cutsceneCaptions(document.cutscenes, join(mapsRoot, projectId, "story", "captions"))
     if (Object.keys(captions).length) document.cutscene_captions = captions

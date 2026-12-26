@@ -79,12 +79,14 @@ test("故事试玩内嵌舞台地图", async (t) => {
     { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
   const { project } = await (await post("", { name: "灰谷", description: "舞台试玩" })).json()
   mkdirSync(join(root, project.id, "story", "captions"), { recursive: true })
-  const lines = [{ speaker: "narrator", text: "台词" }]
+  const lines = ["开场", "回放", "只有字幕"].map(text => ({ speaker: "narrator", text }))
   writeFileSync(join(root, project.id, "story", "captions", "ch01.json"),
     JSON.stringify({ chapter_id: "ch01", chapter_title: "第一章", speakers: {}, scenes: [{ id: "first", title: "一", trigger: "pre_battle", lines }] }))
   const flow = { id: "f", name: "开场", nodes: [{ id: "n", kind: "scene", refId: "first", position: { x: 0, y: 0 } }], edges: [] }
   writeFileSync(join(root, project.id, "story.json"), JSON.stringify({ revision: 1, document: { flows: [flow] } }))
-  save(MAP_A, [story("a", "first")], {}, project.id)
+  const cutscene = story("a", "first")
+  cutscene.steps.push({ op: "camera", focus: [0, 0] }, { op: "say", line: 1 })
+  save(MAP_A, [cutscene], {}, project.id)
   const response = await post(`/${project.id}/story/play`, { revision: 1, flowId: "f" })
   assert.equal(response.status, 204, await response.text())
   const [payload, projectId] = launches[0]
@@ -92,4 +94,22 @@ test("故事试玩内嵌舞台地图", async (t) => {
   assert.equal(payload.stages.first.cutscene, "a")
   assert.equal(payload.stages.first.document.mapType, "scene")
   assert.equal(payload.stages.first.document.cutscenes[0].id, "a")
+  const replay = (startLine, nodeId) => post(`/${project.id}/story/play`, { revision: 1, flowId: "f", nodeId, startLine })
+  for (const startLine of [-1, 0.1, "1", 3, null]) {
+    const result = await replay(startLine, "n")
+    assert.equal(result.status, 400)
+    assert.equal((await result.json()).path, "startLine")
+  }
+  assert.equal((await replay(0)).status, 400, "整段流程不支持从某句开始")
+  assert.equal(launches.length, 1)
+  for (const startLine of [0, 1, 2]) {
+    assert.equal((await replay(startLine, "n")).status, 204)
+    const [snapshot] = launches.at(-1)
+    assert.equal(snapshot.startLine, startLine)
+    assert.deepEqual(snapshot.chapters[0].scenes[0].lines, lines)
+    if (startLine === 2) assert.equal(snapshot.stages, undefined, "舞台没演这句时回到全屏台词")
+    else assert.equal(snapshot.stages.first.startStep, startLine * 2)
+  }
+  assert.equal((await post(`/${project.id}/story/play`, { revision: 1, flowId: "f" })).status, 204)
+  assert.deepEqual(launches.at(-1)[0], payload, "重新试玩不沿用上次的起点")
 })

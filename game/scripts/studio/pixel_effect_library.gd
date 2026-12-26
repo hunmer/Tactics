@@ -97,7 +97,13 @@ static func load_skills(path: String = "") -> Dictionary:
 			effects[effect_id] = entry[FIELD_EFFECT]
 	var settings: Variant = library.get("settings", {})
 	var managed: bool = not battle_skills.is_empty() or (settings is Dictionary and settings.get("battleSkills") == true)
-	return {"ok": true, "error": "", "skills": skills, "battle_skills": battle_skills, "managed": managed, "effects": effects}
+	var result := {"ok": true, "error": "", "skills": skills, "battle_skills": battle_skills, "managed": managed, "effects": effects}
+	# 只有独立预览场景消费快照选项，不传给技能或图集。
+	if library.get("debugOutcome") in ["critical", "block", "dodge"]:
+		result.debugOutcome = library.debugOutcome
+	elif library.get("debugFrameStep") == true:
+		result.debugFrameStep = true
+	return result
 
 
 ## 技能 → 特效描述符解析：skill 来自 load_skills().skills；
