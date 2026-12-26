@@ -23,6 +23,7 @@ const scenes = storySceneIndex(chapters)
 const story = json(join(project, "story.json")).document
 const levels = listLevelEnvelopes(dirname(project), FIXED_PROJECT_ID)
 const environments = new Map()
+const missions = new Map()
 const maps = new Map()
 for (const name of readdirSync(join(project, "maps"))) {
   if (name.includes(".") && !name.endsWith(".json")) continue
@@ -40,6 +41,7 @@ for (const name of readdirSync(join(project, "maps"))) {
     const compiled = compileLevel(document, level.document)
     battle.inspectBattlefield(compiled)
     environments.set(level.id, [compiled.time_of_day, compiled.weather, compiled.hours_per_turn])
+    if (level.document.published) missions.set(envelope.id, compiled)
   }
 }
 
@@ -85,11 +87,55 @@ test("主线每幕归属唯一，工作台画布与剧本两条路线一致", t 
   }
 })
 
+test("第九章护送、第十章截停和十二章 A 首领半血撤退已编译为战斗规则", () => {
+  const chapter = id => missions.get(story.flows.find(flow => flow.id === id).nodes.find(n => n.kind === "map").refId)
+  const altar = chapter("ch09")
+  assert.ok(altar.defeat.protect.includes("灰母"))
+  const truth = altar.battle_events.find(event => event.action.act === "ch09_mid_truth")
+  assert.ok(scenes.has(truth.action.act))
+  assert.deepEqual(truth.trigger.zone, [...altar.victory.cell, ...altar.victory.cell])
+  const convoy = chapter("ch10")
+  assert.deepEqual(convoy.defeat.escape.zone, [0, 0, 1, 55])
+  assert.ok(convoy.defeat.escape.start_turn > 1)
+  for (const army of [convoy, ...Object.values(convoy.difficultyUnits)]) {
+    const names = army.enemyUnits.map(u => u.name).filter(name => name.startsWith("车队"))
+    assert.ok(names.length && names.every(name => convoy.defeat.escape.units.includes(name)))
+  }
+  const camp = chapter("ch12a")
+  assert.equal(camp.victory.type, "boss_hp")
+  assert.equal(camp.victory.fraction, 0.5)
+  assert.deepEqual(camp.defeat.escape.zone, [0, 22, 8, 40])
+  assert.ok(camp.defeat.protect.includes("精灵同伴"))
+})
+
+test("九场新增战役的剧情事件、增援、离队和分支目标均已发布到编译文档", () => {
+  const battleFor = key => missions.get(story.flows.find(f => f.id === key).nodes.find(n => n.kind === "map").refId)
+  for (const key of ["ch06", "ch11", "ch12b", "ch13a", "ch13b", "ch14a", "ch14b", "ch15a", "ch15b"]) {
+    const doc = battleFor(key)
+    assert.ok(doc.rows.length <= 84 && doc.rows.every(row => row.length <= 84))
+    assert.ok(doc.battle_events.length && doc.reinforcements.length && doc.buildings.length)
+    assert.ok(doc.enemyUnits.every(u => u.ai))
+    for (const { action } of doc.battle_events) {
+      if (action.type === "story") assert.ok(action.act.startsWith(key + "_") && scenes.has(action.act))
+    }
+  }
+  assert.deepEqual(battleFor("ch06").recruits, [{ name: "黑市窃贼", when: "first_clear" }])
+  const rift = battleFor("ch11")
+  assert.notDeepEqual(rift.victory.zone, rift.route_objectives.ch12b.victory.zone)
+  for (const key of ["ch13a", "ch13b"]) assert.deepEqual(battleFor(key).absent, ["主角"])
+  for (const key of ["ch14a", "ch15b"]) assert.deepEqual(battleFor(key).departures, ["精灵同伴"])
+  assert.equal(battleFor("ch14b").victory.hold_turns, 2)
+  assert.equal(battleFor("ch15a").victory.require_defeated, "主角兄长")
+})
+
 test("主线战场编译后保留章回时段、天气与首胜奖励", () => {
   const clocks = {
     ch01: [6, "clear", 0.25], ch02: [16, "clear", 0.25], ch03: [7, "clear", 0],
     ch04: [23, "clear", 0], ch05: [17, "clear", 0.5], ch07: [6, "rain", 0],
     ch09: [12, "snow", 0], ch10: [1, "clear", 0], ch12a: [14, "clear", 0.25],
+    ch06: [0, "fog", 0.25], ch11: [16, "rain", 0.25], ch12b: [5, "fog", 0.25],
+    ch13a: [8, "snow", 0.25], ch13b: [15, "rain", 0.25], ch14a: [18, "fog", 0.25],
+    ch14b: [20, "rain", 0.25], ch15a: [5, "fog", 0.25], ch15b: [22, "snow", 0],
   }
   for (const [id, clock] of Object.entries(clocks)) {
     const flow = story.flows.find(flow => flow.id === id)

@@ -54,6 +54,20 @@ const rowsDraft = {
 
 const clone = (value) => JSON.parse(JSON.stringify(value))
 
+test("平移任务区域、失守区域、事件区域和增援，裁掉目标则拒绝", () => {
+	const zone = [0, 1, 2, 3]
+	const input = deepFreeze({
+		...rowsDraft, victory: { type: "reach_zone", zone }, defeat: { escape: { zone } },
+		battle_events: [{ id: "aid", trigger: { type: "enter_zone", zone },
+			action: { type: "reinforcement", wave: { units: [{ class: "archer" }], positions: [{ x: 2, y: 1 }] } } }],
+	})
+	const { document } = resizeCanvas(input, { mode: "edges", left: 1, top: 2, right: 0, bottom: 0 })
+	for (const rule of [document.victory, document.defeat.escape, document.battle_events[0].trigger])
+		assert.deepEqual(rule.zone, [1, 3, 3, 5])
+	assert.deepEqual(document.battle_events[0].action.wave.positions, [{ x: 3, y: 3 }])
+	assertBattlefieldError(() => resizeCanvas(input, { mode: "edges", left: -1, top: 0, right: 1, bottom: 0 }), "victory.zone")
+})
+
 test("absolute + top-left：扩出的格补 plain，原内容不动", () => {
 	const result = resizeCanvas(rowsDraft, { mode: "absolute", width: 6, height: 5, anchor: "top-left" })
 	assert.equal(result.width, 6)

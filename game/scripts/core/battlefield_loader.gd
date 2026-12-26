@@ -218,9 +218,12 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 	var victory := _parse_victory(d, width, height, eu["units"])
 	if not bool(victory.get("ok", false)):
 		return { "ok": false, "error": victory.get("error", "") }
-	var defeat := _parse_defeat(d)
+	var defeat := _parse_defeat(d, width, height)
 	if not bool(defeat["ok"]):
 		return defeat
+	var events := _parse_battle_events(d.get("battle_events", []), map, width, height, eu.units)
+	if not events.ok:
+		return events
 	# 5c) 增援波次（可选 "reinforcements"）：与初始单位共享 occupied 做静态重叠检查
 	var reinforcements := _parse_reinforcements(d, map, width, height, occupied)
 	if not bool(reinforcements.get("ok", false)):
@@ -287,6 +290,27 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 		if not d.initialRoster is Array:
 			return {"ok": false, "error": "初始队伍必须是数组"}
 		chapter["initialRoster"] = d.initialRoster
+	for field in ["absent", "departures", "recruits"]:
+		if not d.has(field):
+			continue
+		if d[field] is not Array:
+			return {"ok": false, "error": "%s 必须是数组" % field}
+		var names := {}
+		for entry: Variant in d[field]:
+			var member: Variant = entry
+			if field == "recruits":
+				if entry is not Dictionary or entry.get("when") not in ["before_battle", "first_clear"]:
+					return {"ok": false, "error": "recruits.when 仅支持 before_battle 或 first_clear"}
+				member = entry.get("name")
+				if entry.has("source_level"):
+					if entry.when != "first_clear" or entry.source_level is not String or entry.source_level.strip_edges().is_empty():
+						return {"ok": false, "error": "仅首胜入队可指定 source_level"}
+				elif not d.get("initialRoster", []).any(func(u): return u is Dictionary and u.get("name") == member):
+					return {"ok": false, "error": "recruits 角色不在候补名册中：%s" % str(member)}
+			if not member is String or member.strip_edges().is_empty() or names.has(member):
+				return {"ok": false, "error": "%s 角色名不能为空或重复" % field}
+			names[member] = true
+		chapter[field] = d[field].duplicate(true)
 	if d.get("landscape") in ["forest", "desert", "alpine", "town"]:
 		chapter["landscape"] = d.landscape
 	if d.has("weather"):
@@ -338,6 +362,21 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 		chapter["victory"] = victory["victory"]
 	if d.has("defeat"):
 		chapter["defeat"] = defeat["defeat"]
+	if d.has("route_objectives"):
+		if not d.route_objectives is Dictionary:
+			return {"ok": false, "error": "路线目标必须按后续章节编号配置"}
+		chapter.route_objectives = {}
+		for route: String in d.route_objectives:
+			var rules: Variant = d.route_objectives[route]
+			if route.strip_edges().is_empty() or not rules is Dictionary or not rules.has("victory"):
+				return {"ok": false, "error": "路线目标缺少章节或胜利条件"}
+			var win := _parse_victory(rules, width, height, eu.units)
+			var loss := _parse_defeat(rules, width, height)
+			if not win.ok or not loss.ok:
+				return loss if win.ok else win
+			chapter.route_objectives[route] = {"victory": win.victory, "defeat": loss.defeat}
+	if not events.events.is_empty():
+		chapter["battle_events"] = events.events
 	if not (reinforcements["waves"] as Array).is_empty():
 		chapter["reinforcements"] = reinforcements["waves"]
 	if not (buildings["entries"] as Array).is_empty():
@@ -428,6 +467,36 @@ static func initial_units(chapter: Dictionary) -> Dictionary:
 ## 击败首领时，在初始敌军中用 "is_boss": true 标记唯一目标。
 ## 缺省/空 → rout（不写入 chapter，保持旧行为）。返回 { ok, victory } 或 { ok:false, error }。
 static func _parse_victory(d: Dictionary, width: int, height: int, enemies: Array) -> Dictionary:
+	var result := _victory_goal(d, width, height, enemies)
+	if not result.ok or result.victory.is_empty():
+		return result
+	var raw: Dictionary = d.victory
+	var rule: Dictionary = result.victory
+	for key in ["require_defeated", "or_defeat"]:
+		if not raw.has(key):
+			continue
+		if not _valid_ref(raw[key]) or enemies.filter(func(u): return u.name == raw[key]).size() != 1 \
+				or rule.type not in [&"reach_zone", &"defeat_boss"] or (key == "or_defeat" and rule.type != &"reach_zone"):
+			return {"ok": false, "error": "victory.%s 必须指向唯一的初始敌军" % key}
+		rule[key] = raw[key]
+	for key in ["min_units", "hold_turns"]:
+		if raw.has(key):
+			if rule.type != &"reach_zone" or not _is_json_int(raw[key]) or raw[key] < 1 \
+					or (key == "min_units" and raw.has("unit")):
+				return {"ok": false, "error": "victory.%s 需要区域目标和正整数" % key}
+			rule[key] = int(raw[key])
+	if raw.has("rout_fraction"):
+		if rule.type != &"defeat_boss" or not _valid_fraction(raw.rout_fraction):
+			return {"ok": false, "error": "歼敌比例须在 0 与 1 之间，作为击败首领的备选目标"}
+		rule.rout_fraction = float(raw.rout_fraction)
+	if raw.has("full_duration"):
+		if rule.type != &"defend_turns" or not raw.full_duration is bool:
+			return {"ok": false, "error": "完整坚守仅用于守回合目标"}
+		rule.full_duration = raw.full_duration
+	return result
+
+
+static func _victory_goal(d: Dictionary, width: int, height: int, enemies: Array) -> Dictionary:
 	if not d.has("victory"):
 		return { "ok": true, "victory": {} }
 	var raw = d["victory"]
@@ -437,13 +506,20 @@ static func _parse_victory(d: Dictionary, width: int, height: int, enemies: Arra
 	var vtype := String(v.get("type", "rout"))
 	if vtype == "rout":
 		return { "ok": true, "victory": { &"type": &"rout" } }
-	if vtype == "defeat_boss":
+	if vtype == "reach_zone":
+		if not _valid_zone(v, width, height) or (v.has("unit") and not _valid_ref(v.unit)):
+			return {"ok": false, "error": "victory.reach_zone 需要地图内的矩形区域和可选角色名"}
+		return {"ok": true, "victory": _zone_rule(v, "reach_zone")}
+	if vtype in ["defeat_boss", "boss_hp"]:
 		var bosses := enemies.filter(func(unit: Dictionary) -> bool: return unit.get(&"is_boss", false))
 		if bosses.size() != 1:
-			return { "ok": false, "error": "victory.defeat_boss 需要初始敌军中恰好一名 is_boss 单位" }
-		return { "ok": true, "victory": {
-			&"type": &"defeat_boss", &"boss_id": bosses[0]["id"], &"boss_name": bosses[0]["name"],
-		} }
+			return { "ok": false, "error": "victory.%s 需要初始敌军中恰好一名 is_boss 单位" % vtype }
+		var boss := { &"type": StringName(vtype), &"boss_id": bosses[0]["id"], &"boss_name": bosses[0]["name"] }
+		if vtype == "boss_hp":
+			if not _valid_fraction(v.get("fraction")):
+				return {"ok": false, "error": "victory.fraction 需要大于 0 且小于 1 的血量比例"}
+			boss["fraction"] = float(v.fraction)
+		return { "ok": true, "victory": boss }
 	if vtype == "defend_turns":
 		var turns := int(v.get("turns", 0))
 		if turns < 1:
@@ -465,20 +541,120 @@ static func _parse_victory(d: Dictionary, width: int, height: int, enemies: Arra
 		if not label.is_empty():
 			seize[&"label"] = label
 		return { "ok": true, "victory": seize }
-	return { "ok": false, "error": "未知 victory.type \"%s\"（可用: rout/defeat_boss/defend_turns/seize）" % vtype }
+	return { "ok": false, "error": "未知 victory.type \"%s\"（可用: rout/defeat_boss/defend_turns/seize/reach_zone/boss_hp）" % vtype }
 
 
-static func _parse_defeat(d: Dictionary) -> Dictionary:
+static func _parse_defeat(d: Dictionary, width: int, height: int) -> Dictionary:
 	var raw: Variant = d.get("defeat", {})
 	if not raw is Dictionary or raw.get("type", "all_players_dead") != "all_players_dead":
 		return { "ok": false, "error": "defeat 必须是对象，type 支持 all_players_dead" }
 	var defeat := { &"type": &"all_players_dead" }
+	if raw.has("protect"):
+		if not _valid_refs(raw.protect):
+			return {"ok": false, "error": "defeat.protect 需要非空的保护角色名单"}
+		defeat["protect"] = raw.protect.duplicate()
+	if raw.has("escape"):
+		var escape: Variant = raw.escape
+		if not _valid_zone(escape, width, height) or (escape.has("units") and not _valid_refs(escape.units)):
+			return {"ok": false, "error": "defeat.escape 需要地图内的矩形区域和可选敌军名单"}
+		defeat["escape"] = _zone_rule(escape, "escape")
+		if escape.has("min_units"):
+			if not _is_json_int(escape.min_units) or escape.min_units < 1:
+				return {"ok": false, "error": "失守人数必须是正整数"}
+			defeat.escape.min_units = int(escape.min_units)
+		if escape.has("units"):
+			defeat.escape["units"] = escape.units.duplicate()
+		if escape.has("start_turn"):
+			if not escape.has("units") or not _is_json_int(escape.start_turn) or int(escape.start_turn) < 1:
+				return {"ok": false, "error": "defeat.escape.start_turn 需要指定敌军和正整数回合"}
+			defeat.escape["start_turn"] = int(escape.start_turn)
 	if raw.has("turn_limit"):
 		var limit: Variant = raw["turn_limit"]
 		if not _is_json_int(limit) or int(limit) < 1:
 			return { "ok": false, "error": "defeat.turn_limit 必须是 ≥1 的整数" }
 		defeat[&"turn_limit"] = int(limit)
 	return { "ok": true, "defeat": defeat }
+
+
+static func _valid_ref(value: Variant) -> bool:
+	return value is String and not value.strip_edges().is_empty()
+
+
+static func _valid_refs(values: Variant) -> bool:
+	return values is Array and not values.is_empty() and values.all(_valid_ref)
+
+
+static func _valid_fraction(value: Variant) -> bool:
+	return (value is int or value is float) and value > 0 and value < 1
+
+
+static func _valid_zone(rule: Variant, width: int, height: int) -> bool:
+	if not rule is Dictionary or not rule.get("zone") is Array or not rule.get("label", "") is String:
+		return false
+	var z: Array = rule.zone
+	return z.size() == 4 and z.all(_is_json_int) and z[0] >= 0 and z[1] >= 0 \
+		and z[2] >= z[0] and z[3] >= z[1] and z[2] < width and z[3] < height
+
+
+static func _zone_rule(raw: Dictionary, kind: String) -> Dictionary:
+	var rule := {"type": StringName(kind), "zone": raw.zone.map(func(n): return int(n))}
+	if kind == "reach_zone" and raw.has("unit"):
+		rule["unit"] = raw.unit.strip_edges()
+	if not str(raw.get("label", "")).strip_edges().is_empty():
+		rule["label"] = raw.label.strip_edges()
+	return rule
+
+
+static func _parse_battle_events(raw: Variant, map: Array, width: int, height: int, enemies: Array) -> Dictionary:
+	if not raw is Array:
+		return {"ok": false, "error": "battle_events 必须是数组"}
+	var events: Array = []
+	var ids := {}
+	for i in raw.size():
+		var event: Variant = raw[i]
+		var error := {"ok": false, "error": "battle_events[%d] 的编号、触发条件或动作无效" % i}
+		if not event is Dictionary or not _valid_ref(event.get("id")) or ids.has(event.id) \
+				or not event.get("trigger") is Dictionary or not event.get("action") is Dictionary:
+			return error
+		ids[event.id] = true
+		var trigger: Dictionary = event.trigger
+		match trigger.get("type"):
+			"turn":
+				if not _is_json_int(trigger.get("turn")) or trigger.turn < 1:
+					return error
+			"enter_zone":
+				if not _valid_zone(trigger, width, height) or (trigger.has("unit") and not _valid_ref(trigger.unit)):
+					return error
+			"unit_dead":
+				if not _valid_ref(trigger.get("unit")):
+					return error
+			"boss_hp":
+				if not _valid_fraction(trigger.get("fraction")) or enemies.filter(func(u): return u.get("is_boss", false)).size() != 1:
+					return error
+			_:
+				return error
+		var action: Dictionary = event.action.duplicate()
+		match action.get("type"):
+			"story":
+				if not _valid_ref(action.get("act")):
+					return error
+			"weather":
+				if action.get("weather") not in CutsceneScript.WEATHERS:
+					return error
+			"reinforcement":
+				if not action.get("wave") is Dictionary:
+					return error
+				# 触发时才决定轮数。动态波次可共用入口，刷入时由 spawner 找附近空格。
+				var wave: Dictionary = action.wave.duplicate()
+				wave["turn"] = 1
+				var parsed := _parse_reinforcements({"reinforcements": [wave]}, map, width, height, {}, "u_evt%d_" % i)
+				if not parsed.ok:
+					return {"ok": false, "error": "battle_events[%d] %s" % [i, parsed.error]}
+				action["wave"] = parsed.waves[0]
+			_:
+				return error
+		events.append({"id": event.id, "trigger": trigger.duplicate(true), "action": action})
+	return {"ok": true, "events": events}
 
 
 ## JSON 数字（int/float，float 需整值）是否可当整数坐标用。
@@ -751,6 +927,14 @@ static func _parse_unit_entries(
 		var raw_dialogue_id: Variant = rd.get("dialogue_id", "")
 		if raw_dialogue_id is String and not (raw_dialogue_id as String).is_empty():
 			unit[&"dialogueId"] = String(raw_dialogue_id)
+		if rd.has("ai") or rd.has("guard_radius"):
+			if faction != &"enemy" or rd.get("ai") not in ["hunt", "hold", "guard", "support"]:
+				return {"ok": false, "error": "%s 第 %d 项 ai 必须为敌军追击、驻守、警戒或支援" % [label, i + 1]}
+			unit.ai = rd.ai
+			if rd.has("guard_radius"):
+				if rd.ai != "guard" or not _is_json_int(rd.guard_radius) or rd.guard_radius < 1:
+					return {"ok": false, "error": "%s 第 %d 项 guard_radius 仅支持警戒单位的正整数" % [label, i + 1]}
+				unit.guard_radius = int(rd.guard_radius)
 		if rd.has("is_boss"):
 			if faction != &"enemy" or not rd["is_boss"] is bool:
 				return { "ok": false, "error": "%s 第 %d 项的 is_boss 仅支持敌方单位布尔值" % [label, i + 1] }
@@ -813,7 +997,7 @@ static func _parse_drop_table(raw, label: String, faction: StringName) -> Dictio
 ## 不与初始单位及其他波次单位重叠（静态检查；运行期占位由 spawner 兜底挪格）。
 ## 返回 { ok, waves:[{&"turn":N, &"units":[UnitData...]}] } 或 { ok:false, error }。
 static func _parse_reinforcements(
-		d: Dictionary, map: Array, width: int, height: int, occupied: Dictionary
+		d: Dictionary, map: Array, width: int, height: int, occupied: Dictionary, prefix := "u_r"
 		) -> Dictionary:
 	if not d.has("reinforcements"):
 		return { "ok": true, "waves": [] }
@@ -850,7 +1034,7 @@ static func _parse_reinforcements(
 			e["y"] = int((pd as Dictionary)["y"])
 			entries.append(e)
 		var parsed := _parse_unit_entries(
-			entries, "reinforcements[%d]" % i, &"enemy", map, width, height, occupied, "u_r%d" % i)
+			entries, "reinforcements[%d]" % i, &"enemy", map, width, height, occupied, prefix + str(i))
 		if not bool(parsed.get("ok", false)):
 			return { "ok": false, "error": parsed.get("error", "") }
 		var chance: Variant = w.get("chance", 1.0)

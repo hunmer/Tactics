@@ -15,7 +15,7 @@ var rewinds_remaining := -1
 
 ## 深拷贝单位与掉落（+回合数+未刷的增援波次）。
 ## duplicate(true) 防快照被后续战斗修改污染（同一 baseline 可能被多次回退应用）。
-static func take_snapshot(units: Array, loot: Array, reinforcements: Array, turn_number: int) -> Dictionary:
+static func take_snapshot(units: Array, loot: Array, reinforcements: Array, turn_number: int, chapter: Dictionary = {}) -> Dictionary:
 	var snap_units: Dictionary = {}
 	for u in units:
 		var unit: Dictionary = u
@@ -25,14 +25,18 @@ static func take_snapshot(units: Array, loot: Array, reinforcements: Array, turn
 		&"loot": (loot as Array).duplicate(true),
 		&"reinforcements": (reinforcements as Array).duplicate(true),
 		&"turn": turn_number,
+		&"triggered_events": chapter.get("triggered_events", []).duplicate(),
+		&"held_since": chapter.get("victory", {}).get("held_since"),
+		&"weather": chapter.get("weather"),
+		&"weather_level": chapter.get("weather_level"),
 	}
 
 
 ## 战斗首个玩家回合开始记一次 baseline；后续回合不再重置（整场累积）。
-func ensure_baseline(units: Array, loot: Array, reinforcements: Array, turn_number: int = 1) -> void:
+func ensure_baseline(units: Array, loot: Array, reinforcements: Array, turn_number: int = 1, chapter: Dictionary = {}) -> void:
 	if not baseline.is_empty():
 		return
-	baseline = take_snapshot(units, loot, reinforcements, turn_number)
+	baseline = take_snapshot(units, loot, reinforcements, turn_number, chapter)
 	entries.clear()
 
 
@@ -42,11 +46,11 @@ func clear_all() -> void:
 
 
 ## 记一条已结算行动（在结算完成后调用）。
-func record(label: String, units: Array, loot: Array, reinforcements: Array, turn_number: int) -> void:
+func record(label: String, units: Array, loot: Array, reinforcements: Array, turn_number: int, chapter: Dictionary = {}) -> void:
 	entries.append({
 		"label": label,
 		"turn": turn_number,
-		"snapshot": take_snapshot(units, loot, reinforcements, turn_number),
+		"snapshot": take_snapshot(units, loot, reinforcements, turn_number, chapter),
 	})
 
 

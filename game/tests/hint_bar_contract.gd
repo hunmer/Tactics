@@ -53,6 +53,18 @@ func _run() -> void:
 					and key_label.text == "K3" and action_label.text == "动作3":
 				has_keycap = true
 		_expect(has_keycap, "Keycap/Key/Action 节点结构保持")
+		var settings := root.get_node("Settings")
+		var bindings := preload("res://scripts/input_bindings.gd")
+		bindings.install({"accept": KEY_U})
+		bar.add_action_hint("accept", "确认")
+		var key := flow.get_node("Hint11/Keycap/Key") as Label
+		settings.track_device(InputEventKey.new())
+		_expect(key.text == "U", "键帽采用玩家当前改键")
+		settings.track_device(InputEventJoypadButton.new())
+		_expect(key.text == "A", "手柄输入切换键帽")
+		settings.track_device(InputEventMouseButton.new())
+		_expect(key.text == "U", "鼠标返回键鼠提示")
+		bindings.install(settings.key_bindings)
 		_assert_ignore_tree(bar)
 	bar.queue_free()
 	await process_frame

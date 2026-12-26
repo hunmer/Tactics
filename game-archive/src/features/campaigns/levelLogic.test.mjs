@@ -51,6 +51,39 @@ test("全 inherit + 空字段的表单只产出 mapId", () => {
   assert.deepEqual(document, { mapId: "map-1" })
 })
 
+test("护送、首领和事件覆盖预览与表单往返保留自定义说明", () => {
+  const battle_events = [{ id: "rain", trigger: { type: "turn", turn: 3 }, action: { type: "weather", weather: "rain" } }]
+  const defeat = { protect: ["灰母"], escape: { zone: [1, 1, 2, 2] } }
+  for (const victory of [
+    { type: "reach_zone", zone: [0, 0, 1, 1], unit: "灰母", label: "山口" },
+    { type: "boss_hp", fraction: 0.5, note: "半血时撤退" },
+    { type: "defeat_boss", custom: { event: "old" } },
+  ]) {
+    const document = { mapId: "map-1", victory, defeat, battle_events }
+    const form = levelDocumentToForm(document)
+    assert.deepEqual(levelFormToDocument(form).document, document)
+    const preview = compileLevelPreview(mapDocument, document)
+    assert.deepEqual(preview.battle_events, battle_events)
+    assert.deepEqual(preview.defeat, defeat)
+    form.json.battle_events = "{}"
+    assert.equal(levelFormToDocument(form).path, "level.battle_events")
+  }
+})
+
+test("入队和剧情缺席、离队可往返，重复与错误时机不能保存", () => {
+  const rule = { name: "弓手", when: "before_battle" }
+  const document = { mapId: "map-1", recruits: [rule], absent: ["主角"], departures: ["精灵"] }
+  const form = levelDocumentToForm(document)
+  assert.deepEqual(levelFormToDocument(form).document, document)
+  const map = { ...mapDocument, initialRoster: [{ class: "archer", name: "弓手" }] }
+  const preview = compileLevelPreview(map, document)
+  for (const key of ["recruits", "absent", "departures"]) assert.deepEqual(preview[key], document[key])
+  for (const bad of [[rule, rule], [{ ...rule, when: "bad" }], [{ ...rule, source_level: "next" }]]) {
+    form.json.recruits = JSON.stringify(bad)
+    assert.match(levelFormToDocument(form).path, /^level\.recruits/)
+  }
+})
+
 test("环境设置往返并在关卡预览中覆盖地图配置", () => {
   const form = { ...emptyLevelForm("map-1"), bgm: "bgm_battle_boss", weather: "rain", timeOfDay: "21" }
   const saved = levelFormToDocument(form)

@@ -112,6 +112,8 @@ func _rebuild_wing(box: PixelVBox, unit: Dictionary, attacker: bool, team_color:
 	if not terrain.is_empty():
 		terrain_text += " · 防%s 避%s%%" % [str(terrain.get("def", "—")), str(terrain.get("avoid", "—"))]
 	box.add_child(Ui.label(terrain_text, ComponentThemeScript.SRPG_CAPTION, true))
+	if unit.has("position_bonus"):
+		box.add_child(Ui.label(unit.position_bonus, ComponentThemeScript.SRPG_CAPTION, true))
 	_update_icons(unit, attacker)
 
 

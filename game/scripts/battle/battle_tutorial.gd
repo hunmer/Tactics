@@ -13,6 +13,7 @@ const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const TUTORIAL_LAYER: int = 102
 
 ## 页面文案依据 battle_ui_unit_menu.gd / battle_ui.gd / battle.gd 现有流程撰写，不写死数值。
+const Bindings := preload("res://scripts/input_bindings.gd")
 const PAGES_BY_CHAPTER: Dictionary = {
 	"ch01": {
 		"heading": "第一章 · 基础行动指引",
@@ -103,31 +104,25 @@ func get_page_count() -> int:
 func _input(event: InputEvent) -> void:
 	if _closed or not visible or not is_inside_tree():
 		return
-	if not (event is InputEventKey):
-		return
-	var key_event := event as InputEventKey
-	if not key_event.pressed or key_event.echo:
-		return
-	match key_event.keycode:
-		KEY_ESCAPE:
-			get_viewport().set_input_as_handled()
-			_close()
-		KEY_F1:
-			# 教学卡已打开时吞掉 F1，避免调用方重复叠开第二张卡。
-			get_viewport().set_input_as_handled()
-		KEY_PAGEUP:
-			get_viewport().set_input_as_handled()
-			_go_prev()
-		KEY_PAGEDOWN:
-			get_viewport().set_input_as_handled()
-			_go_next()
+	var pad := event is InputEventJoypadButton
+	if Bindings.pressed(event, "cancel"):
+		get_viewport().set_input_as_handled()
+		_close()
+	elif Bindings.pressed(event, "tutorial"):
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_page_up") or (pad and Bindings.pressed(event, "previous")):
+		get_viewport().set_input_as_handled()
+		_go_prev()
+	elif event.is_action_pressed("ui_page_down") or (pad and Bindings.pressed(event, "next")):
+		get_viewport().set_input_as_handled()
+		_go_next()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _closed or not visible or not is_inside_tree():
 		return
 	# 未被按钮/容器消费的按键不再传给战场（防止在教学背后移动光标或触发战斗快捷键）。
-	if event is InputEventKey and (event as InputEventKey).pressed:
+	if (event is InputEventKey and event.pressed) or event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		get_viewport().set_input_as_handled()
 
 
@@ -180,6 +175,13 @@ func _ensure_built() -> void:
 	_next_btn.pressed.connect(_go_next)
 	_finish_btn.pressed.connect(_close)
 	_skip_btn.pressed.connect(_close)
+	Bindings.watch(_root, _update_hints)
+
+
+func _update_hints() -> void:
+	_root.get_node("%TutorialHintLabel").text = "我方空闲时按 %s 重看 · %s 跳过" % [Bindings.label("tutorial"), Bindings.label("cancel")]
+	if _chapter_id == "ch01" and _page_index == 3:
+		_body_label.text = PAGES_BY_CHAPTER.ch01.pages[3].body.replace("Enter", Bindings.label("accept"))
 
 
 func _refresh_page() -> void:
@@ -194,6 +196,7 @@ func _refresh_page() -> void:
 	_panel.set("title", String(chapter_entry.get("heading", "战术教学")))
 	_page_title.text = String(page.get("title", ""))
 	_body_label.text = String(page.get("body", ""))
+	_update_hints()
 	_page_label.text = "第 %d/%d 页" % [_page_index + 1, pages.size()]
 	_scroll.scroll_vertical = 0
 	var is_last := _page_index >= pages.size() - 1

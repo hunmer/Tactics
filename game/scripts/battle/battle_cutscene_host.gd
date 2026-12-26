@@ -1,0 +1,212 @@
+## 战场剧场只移动表现节点。独立记录落点和占格，行动、存档、随机流始终看到原战局。
+extends RefCounted
+
+const ScriptData := preload("res://scripts/story/cutscene_script.gd")
+const IsoProjection := preload("res://scripts/iso/iso_projection_3d.gd")
+const Bubble := preload("res://scripts/scenes/town_bubble.gd")
+const Dialogue := preload("res://scripts/battle/story_captions_overlay.gd")
+
+var _battle: Node2D
+var _dialogue: Dialogue
+var _camera: Camera3D
+var _focus: Vector3
+var _following: UnitSprite3D
+var _actors := {}
+var _occupied := {}
+var _before := {}
+var _tweens: Array[Tween] = []
+var _weather_changed := false
+var _bubble: Bubble
+
+
+func _init(battle: Node2D, overlay: Dialogue) -> void:
+	_battle = battle
+	_dialogue = overlay
+
+
+func begin(_scene: Dictionary) -> void:
+	_camera = _battle.board.camera
+	_focus = _camera.focus_position
+	for sprite: UnitSprite3D in _battle._unit_sprites.values():
+		if sprite.visible and not sprite.unit.isDead:
+			_actors[sprite] = sprite.unit.position
+			_occupied[sprite.unit.position] = sprite
+
+
+func finish() -> void:
+	for sprite: UnitSprite3D in _before:
+		var state: Dictionary = _before[sprite]
+		sprite.global_transform = state.transform
+		sprite.set_pose(state.pose, state.facing)
+		sprite.visible = state.visible
+	_camera.focus_position = _focus
+	if _weather_changed:
+		set_weather(_battle.chapter.get("weather", "clear"),
+			_battle.chapter.get("weather_level", ScriptData.DEFAULT_WEATHER_LEVEL))
+	if is_instance_valid(_bubble):
+		_bubble.queue_free()
+
+
+func resolve_actor(ref: String) -> Variant:
+	var units := _actors.keys().map(func(sprite): return sprite.unit)
+	var unit := ScriptData.match_unit(units, ref if ref != ScriptData.LEADER_REF else "主角")
+	if unit.is_empty() and ref == ScriptData.LEADER_REF:
+		for candidate: Dictionary in units:
+			if candidate.faction == &"player":
+				unit = candidate
+				break
+	if unit.is_empty():
+		return null
+	var sprite: UnitSprite3D = _battle._unit_sprites[unit.id]
+	if not _before.has(sprite):
+		_before[sprite] = {transform = sprite.global_transform, visible = sprite.visible,
+			pose = sprite._pose, facing = sprite.get_facing_world()}
+	return sprite
+
+
+func actor_world(sprite: UnitSprite3D) -> Vector3:
+	return sprite.global_position
+
+
+func cell_world(cell: Vector2i) -> Vector3:
+	return IsoProjection.grid_to_world(cell, _battle.renderer.unit_level(cell.x, cell.y))
+
+
+func on_screen(sprite: UnitSprite3D) -> bool:
+	return Bubble.head_anchor_visible(_camera, sprite, _battle.get_viewport_rect().size)
+
+
+func set_cinematic(_on: bool) -> void:
+	pass # 整幕遮挡和输入锁由 BattleStoryFlow 管理。
+
+
+func follow(sprite: Variant) -> void:
+	_following = sprite
+	if sprite != null:
+		_camera.focus_position = actor_world(sprite)
+
+
+func focus_camera(world: Vector3, seconds: float) -> void:
+	follow(null)
+	if seconds <= 0.0:
+		_camera.focus_position = world
+		return
+	var tween := _battle.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(_camera, "focus_position", world, seconds)
+	await _play(tween)
+
+
+func _play(tween: Tween) -> void:
+	_tweens.append(tween)
+	await tween.finished
+	_tweens.erase(tween)
+
+
+func hurry() -> void:
+	for tween: Tween in _tweens.duplicate():
+		if tween.is_valid():
+			tween.custom_step(3600.0)
+
+
+func _open(cell: Vector2i) -> bool:
+	return not _occupied.has(cell) and _battle.grid.can_stand(cell.x, cell.y)
+
+
+func _cross(a: Vector2i, b: Vector2i) -> bool:
+	var renderer: Node = _battle.renderer
+	return _open(b) and absi(renderer.unit_level(a.x, a.y) - renderer.unit_level(b.x, b.y)) <= 1
+
+
+func _reserve(sprite: UnitSprite3D, goal: Vector2i) -> void:
+	_occupied.erase(_actors[sprite])
+	_actors[sprite] = goal
+	_occupied[goal] = sprite
+
+
+## 单位常以密集队形出战。按距目标的远近逐圈选点，同圈优先走最短路。
+## 起点被围或已经在最近一圈时就地演出，不跨越角色或建筑。
+func _approach(start: Vector2i, target: Vector2i) -> Array:
+	var grid: GridSystem = _battle.grid
+	if not grid.in_bounds(target.x, target.y):
+		return []
+	for radius in range(4):
+		var best := []
+		for dx in range(-radius, radius + 1):
+			var dy := radius - absi(dx)
+			for y in [0] if dy == 0 else [dy, -dy]:
+				var cell := target + Vector2i(dx, y)
+				if cell == start:
+					return [start]
+				if not _open(cell):
+					continue
+				var path := grid.find_path(start, cell, &"foot", grid.width * grid.height, true, _cross)
+				if not path.is_empty() and (best.is_empty() or best.size() > path.size()):
+					best = path
+		if not best.is_empty():
+			return best
+	return []
+
+
+func move_actor(sprite: UnitSprite3D, to: Variant, run: bool, instant: bool) -> bool:
+	var start: Vector2i = _actors[sprite]
+	var target: Vector2i = _actors[to] if to is UnitSprite3D else to
+	var path := _approach(start, target)
+	if path.is_empty():
+		push_warning("[cutscene] %s 无法靠近 %s，原地演出" % [sprite.unit.name, target])
+		return false
+	if path.size() == 1:
+		return true
+	_reserve(sprite, path.back())
+	if instant:
+		sprite.global_position = cell_world(path.back())
+	else:
+		var tween := sprite.create_tween()
+		sprite.append_path(tween, path.slice(1), Callable(), false,
+			_camera if sprite == _following else null, minf(0.14 if run else 0.24, 2.8 / path.size()))
+		await _play(tween)
+	return true
+
+
+func place_actor(sprite: UnitSprite3D, to: Variant) -> void:
+	if to == null:
+		_occupied.erase(_actors[sprite])
+		_actors[sprite] = Vector2i(-1, -1)
+		sprite.hide()
+	elif _open(to):
+		_reserve(sprite, to)
+		sprite.global_position = cell_world(to)
+		sprite.show()
+
+
+func face(sprite: UnitSprite3D, world: Vector3) -> void:
+	sprite.set_facing_world(world - sprite.global_position)
+
+
+func set_weather(mode: String, level: int) -> void:
+	_weather_changed = true
+	_battle.renderer.atmosphere.set_weather(mode, level)
+
+
+func say_box(said: Dictionary) -> void:
+	await _dialogue.say(said)
+
+
+func cancel_box() -> void:
+	_dialogue.cancel_line()
+
+
+func show_bubble(sprite: UnitSprite3D, text: String) -> void:
+	if _bubble == null:
+		_bubble = Bubble.new()
+		_bubble.town = _battle
+		_battle.add_child(_bubble)
+	_bubble.show_text(text, sprite, _camera)
+	_bubble.displayed = true
+
+
+func reveal_bubble(progress: float) -> void:
+	_bubble.reveal_text(progress)
+
+
+func hide_bubble() -> void:
+	_bubble.displayed = false

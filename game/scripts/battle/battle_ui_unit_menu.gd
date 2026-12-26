@@ -42,6 +42,7 @@ var _plan: Dictionary = {}
 var _area: Dictionary = {}
 var _area_hint: Label
 var _active_list: VBoxContainer
+const Bindings := preload("res://scripts/input_bindings.gd")
 var _submenu_back: Callable
 var _item_action: Button
 var submenu_open := false
@@ -71,7 +72,7 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 	var can_ride: bool = on_foot or u.moveType == &"cavalry" or Riding.selected(u) != ""
 	if can_ride:
 		summary += " · 步兵" if on_foot else " · 乘骑"
-	var list := _action_list(title, summary, u) if _ui.srpg_ui else _menu_list(title, summary + " · Esc 撤销 / 关闭", 5)
+	var list := _action_list(title, summary, u) if _ui.srpg_ui else _menu_list(title, summary + " · %s 撤销 / 关闭" % Bindings.label("cancel"), 5)
 
 	if not _ui.attack_targets_for(u, at_pos).is_empty():
 		_add_action(list, "Attack", "攻击", "icon_swords.png", KEY_1,
@@ -142,9 +143,8 @@ func _add_action(list: VBoxContainer, id: String, caption: String, icon: String,
 		SrpgBattleHudScript.add_action_background(button)
 		button.icon = SrpgUiScript.Assets.ui_texture(icon)
 		button.set_meta("battle_action_key", shortcut)
-		var key_text := OS.get_keycode_string(shortcut) if shortcut != KEY_NONE else ""
-		if shortcut == KEY_ESCAPE:
-			key_text = "Esc"
+		var binding: String = {KEY_1: "attack", KEY_3: "item", KEY_4: "wait", KEY_ESCAPE: "cancel"}.get(shortcut, "")
+		var key_text := Bindings.label(binding) if not binding.is_empty() else ""
 		var hint := SrpgUiScript.label("   ".join(PackedStringArray([note, key_text])).strip_edges(),
 			ComponentThemeScript.SRPG_CAPTION)
 		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -152,6 +152,9 @@ func _add_action(list: VBoxContainer, id: String, caption: String, icon: String,
 		hint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		hint.offset_right = -38
 		button.add_child(hint)
+		if not binding.is_empty():
+			Bindings.watch(hint, func():
+				hint.text = "   ".join(PackedStringArray([note, Bindings.label(binding)])).strip_edges())
 		if not enabled:
 			hint.modulate.a = 0.45
 	else:
@@ -310,7 +313,7 @@ func _open_skill_picker(u: Dictionary, selected := &"") -> void:
 	var skills := SkillData.owned_skills(u)
 	skills.push_front({id = &"", name = "普通攻击", mpCost = 0, desc = "使用武器进行普通攻击"})
 	var show_details := _skill_details() if _ui.srpg_ui else Callable()
-	var list := _picker_list("战技", "MP %d/%d · ↑↓ 选择 · Enter 确认" % [u.mp, EquipmentData.capacity_mp(u)],
+	var list := _picker_list("战技", "MP %d/%d · ↑↓ 选择 · %s 确认" % [u.mp, EquipmentData.capacity_mp(u), Bindings.label("accept")],
 		skills.size(), "icon_flame.png", Callable(), 1)
 	for sk in skills:
 		var id: StringName = sk.id
@@ -490,7 +493,7 @@ func aim_area(cell: Vector2i, confirm := false) -> void:
 	var targets: Array = _area.options.get(cell, [])
 	var title := SkillData.skill_name(skill)
 	var status := "覆盖 %d 人" % targets.size() if valid else "超出射程"
-	_area_hint.text = "%s · %s   蓝框选中心 · 橙色覆盖   点击 / 回车确认 · Esc 返回" % [title, status]
+	_area_hint.text = "%s · %s   蓝框选中心 · 橙色覆盖   %s 确认 · %s 返回" % [title, status, Bindings.label("accept"), Bindings.label("cancel")]
 	_ui.on_area_preview.call(u, skill, cell, valid)
 	if not confirm or targets.is_empty():
 		return
@@ -795,11 +798,10 @@ func _reopen_unit_menu(u: Dictionary) -> void:
 
 func preview_attack(attacker: Dictionary, defender: Dictionary) -> void:
 	_ui.on_set_mode.call(MODE_MENU)
-	var def_tile = _ui.grid.tile_at(defender.position.x, defender.position.y)
 	# 尾参 allies 与 resolver.resolve_attack 同口径（grid.units.values()）：
 	# 预览的 pincer 摘要与真实结算同判定同公式。
 	var allies: Array = _ui.grid.units.values()
-	var prev := CombatSystem.preview(attacker, defender, def_tile.avoid_bonus, def_tile.def_bonus, allies)
+	var prev := CombatSystem.preview_at(attacker, defender, _ui.grid, allies)
 	_ui._show_preview_panel(attacker, defender, prev)
 
 

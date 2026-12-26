@@ -1,8 +1,8 @@
 {
 	"id": "d494be62-be1b-4e06-8afd-599c62d7b5ff",
 	"name": "第十章 · 苍脊南麓 · 黑松峡谷",
-	"revision": 6,
-	"updatedAt": "2026-12-26T02:41:01.374Z",
+	"revision": 7,
+	"updatedAt": "2026-12-26T03:11:37.350Z",
 	"document": {
 		"id": "map_10_black_pine_gorge",
 		"name": "第十章 · 苍脊南麓 · 黑松峡谷",
@@ -23,6 +23,30 @@
 			"custom": {
 				"escape_x": 1,
 				"turn_limit": 15
+			},
+			"protect": [
+				"主角"
+			],
+			"turn_limit": 15,
+			"escape": {
+				"zone": [
+					0,
+					0,
+					1,
+					55
+				],
+				"units": [
+					"车队护卫亲卫1",
+					"车队护卫亲卫2",
+					"车队护卫亲卫3",
+					"车队护卫亲卫4",
+					"车队护卫亲卫5",
+					"车队护卫亲卫6",
+					"车队护卫亲卫7",
+					"车队护卫亲卫8"
+				],
+				"start_turn": 7,
+				"label": "西南口"
 			}
 		},
 		"buildings": [
@@ -1313,8 +1337,8 @@
 				"class": "swordsman",
 				"name": "主角",
 				"level": 10,
-				"x": 24,
-				"y": 48
+				"x": 12,
+				"y": 32
 			}
 		],
 		"enemyUnits": [
@@ -1324,7 +1348,8 @@
 				"level": 10,
 				"x": 10,
 				"y": 24,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "knight",
@@ -1332,7 +1357,8 @@
 				"level": 10,
 				"x": 13,
 				"y": 28,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "knight",
@@ -1340,7 +1366,8 @@
 				"level": 10,
 				"x": 18,
 				"y": 24,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "knight",
@@ -1348,7 +1375,8 @@
 				"level": 10,
 				"x": 21,
 				"y": 28,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "knight",
@@ -1356,7 +1384,8 @@
 				"level": 10,
 				"x": 28,
 				"y": 25,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "knight",
@@ -1364,7 +1393,8 @@
 				"level": 10,
 				"x": 30,
 				"y": 28,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "knight",
@@ -1372,7 +1402,8 @@
 				"level": 10,
 				"x": 37,
 				"y": 24,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "knight",
@@ -1380,7 +1411,8 @@
 				"level": 10,
 				"x": 40,
 				"y": 28,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -1388,7 +1420,8 @@
 				"level": 10,
 				"x": 11,
 				"y": 28,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -1396,7 +1429,8 @@
 				"level": 10,
 				"x": 16,
 				"y": 32,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -1404,7 +1438,8 @@
 				"level": 10,
 				"x": 19,
 				"y": 23,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -1412,7 +1447,8 @@
 				"level": 10,
 				"x": 22,
 				"y": 27,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -1420,7 +1456,8 @@
 				"level": 10,
 				"x": 27,
 				"y": 24,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -1428,7 +1465,8 @@
 				"level": 10,
 				"x": 28,
 				"y": 32,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -1436,7 +1474,9 @@
 				"level": 10,
 				"x": 30,
 				"y": 25,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "soldier",
@@ -1444,7 +1484,9 @@
 				"level": 10,
 				"x": 31,
 				"y": 32,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "soldier",
@@ -1452,7 +1494,9 @@
 				"level": 10,
 				"x": 35,
 				"y": 23,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "soldier",
@@ -1460,7 +1504,9 @@
 				"level": 10,
 				"x": 36,
 				"y": 32,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "soldier",
@@ -1468,7 +1514,8 @@
 				"level": 10,
 				"x": 39,
 				"y": 23,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -1476,7 +1523,8 @@
 				"level": 10,
 				"x": 42,
 				"y": 32,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "archer",
@@ -1484,7 +1532,8 @@
 				"level": 10,
 				"x": 15,
 				"y": 19,
-				"asset_id": "unit_crossbowman"
+				"asset_id": "unit_crossbowman",
+				"ai": "hold"
 			},
 			{
 				"class": "archer",
@@ -1492,7 +1541,8 @@
 				"level": 10,
 				"x": 29,
 				"y": 18,
-				"asset_id": "unit_crossbowman"
+				"asset_id": "unit_crossbowman",
+				"ai": "hold"
 			},
 			{
 				"class": "archer",
@@ -1500,7 +1550,8 @@
 				"level": 10,
 				"x": 43,
 				"y": 19,
-				"asset_id": "unit_crossbowman"
+				"asset_id": "unit_crossbowman",
+				"ai": "hold"
 			},
 			{
 				"class": "archer",
@@ -1508,7 +1559,8 @@
 				"level": 10,
 				"x": 48,
 				"y": 16,
-				"asset_id": "unit_crossbowman"
+				"asset_id": "unit_crossbowman",
+				"ai": "hold"
 			},
 			{
 				"class": "knight",
@@ -1516,7 +1568,9 @@
 				"level": 12,
 				"x": 45,
 				"y": 27,
-				"is_boss": true
+				"is_boss": true,
+				"ai": "guard",
+				"guard_radius": 4
 			},
 			{
 				"class": "knight",
@@ -1524,7 +1578,9 @@
 				"level": 11,
 				"x": 43,
 				"y": 24,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 5
 			},
 			{
 				"class": "knight",
@@ -1532,7 +1588,9 @@
 				"level": 11,
 				"x": 47,
 				"y": 29,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 5
 			}
 		],
 		"user_assets": {
@@ -3323,8 +3381,8 @@
 						"class": "swordsman",
 						"name": "主角",
 						"level": 10,
-						"x": 24,
-						"y": 48
+						"x": 12,
+						"y": 32
 					}
 				],
 				"enemyUnits": [
@@ -3334,7 +3392,8 @@
 						"level": 10,
 						"x": 10,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3342,7 +3401,8 @@
 						"level": 10,
 						"x": 13,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3350,7 +3410,8 @@
 						"level": 10,
 						"x": 18,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3358,7 +3419,8 @@
 						"level": 10,
 						"x": 21,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3366,7 +3428,8 @@
 						"level": 10,
 						"x": 28,
 						"y": 25,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3374,23 +3437,8 @@
 						"level": 10,
 						"x": 30,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "车队护卫亲卫7",
-						"level": 10,
-						"x": 37,
-						"y": 24,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "车队护卫亲卫8",
-						"level": 10,
-						"x": 40,
-						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3398,23 +3446,8 @@
 						"level": 10,
 						"x": 11,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐2",
-						"level": 10,
-						"x": 16,
-						"y": 32,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐3",
-						"level": 10,
-						"x": 19,
-						"y": 23,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3422,82 +3455,33 @@
 						"level": 10,
 						"x": 22,
 						"y": 27,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐5",
-						"level": 10,
-						"x": 27,
-						"y": 24,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐6",
-						"level": 10,
-						"x": 28,
-						"y": 32,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐7",
-						"level": 10,
-						"x": 30,
-						"y": 25,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐8",
-						"level": 10,
-						"x": 31,
-						"y": 32,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
 						"name": "黑漆甲突袭精锐9",
 						"level": 10,
-						"x": 35,
+						"x": 19,
 						"y": 23,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐10",
-						"level": 10,
-						"x": 36,
-						"y": 32,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
 						"name": "帝国旧友",
 						"level": 12,
-						"x": 45,
-						"y": 27,
-						"is_boss": true
-					},
-					{
-						"class": "knight",
-						"name": "旧友后卫亲卫1",
-						"level": 11,
-						"x": 43,
+						"x": 27,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "旧友后卫亲卫2",
-						"level": 11,
-						"x": 47,
-						"y": 29,
-						"asset_id": "unit_heavy_knight"
+						"is_boss": true,
+						"ai": "guard",
+						"guard_radius": 4
 					}
 				],
-				"deploymentLimit": 8
+				"deploymentLimit": 8,
+				"reinforcements": [],
+				"enemyHpPercent": 65
 			},
 			"regular": {
 				"playerUnits": [
@@ -3505,8 +3489,8 @@
 						"class": "swordsman",
 						"name": "主角",
 						"level": 10,
-						"x": 24,
-						"y": 48
+						"x": 12,
+						"y": 32
 					}
 				],
 				"enemyUnits": [
@@ -3516,7 +3500,8 @@
 						"level": 10,
 						"x": 10,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3524,7 +3509,8 @@
 						"level": 10,
 						"x": 13,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3532,7 +3518,8 @@
 						"level": 10,
 						"x": 18,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3540,7 +3527,8 @@
 						"level": 10,
 						"x": 21,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3548,7 +3536,8 @@
 						"level": 10,
 						"x": 28,
 						"y": 25,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3556,23 +3545,8 @@
 						"level": 10,
 						"x": 30,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "车队护卫亲卫7",
-						"level": 10,
-						"x": 37,
-						"y": 24,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "车队护卫亲卫8",
-						"level": 10,
-						"x": 40,
-						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3580,23 +3554,8 @@
 						"level": 10,
 						"x": 11,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐2",
-						"level": 10,
-						"x": 16,
-						"y": 32,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐3",
-						"level": 10,
-						"x": 19,
-						"y": 23,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3604,106 +3563,33 @@
 						"level": 10,
 						"x": 22,
 						"y": 27,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐5",
-						"level": 10,
-						"x": 27,
-						"y": 24,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐6",
-						"level": 10,
-						"x": 28,
-						"y": 32,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐7",
-						"level": 10,
-						"x": 30,
-						"y": 25,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐8",
-						"level": 10,
-						"x": 31,
-						"y": 32,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
 						"name": "黑漆甲突袭精锐9",
 						"level": 10,
-						"x": 35,
+						"x": 19,
 						"y": 23,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐10",
-						"level": 10,
-						"x": 36,
-						"y": 32,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐11",
-						"level": 10,
-						"x": 39,
-						"y": 23,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "黑漆甲突袭精锐12",
-						"level": 10,
-						"x": 42,
-						"y": 32,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "archer",
-						"name": "帝国暗哨1",
-						"level": 10,
-						"x": 15,
-						"y": 19,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
 						"name": "帝国旧友",
 						"level": 12,
-						"x": 45,
-						"y": 27,
-						"is_boss": true
-					},
-					{
-						"class": "knight",
-						"name": "旧友后卫亲卫1",
-						"level": 11,
-						"x": 43,
+						"x": 27,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "旧友后卫亲卫2",
-						"level": 11,
-						"x": 47,
-						"y": 29,
-						"asset_id": "unit_heavy_knight"
+						"is_boss": true,
+						"ai": "guard",
+						"guard_radius": 4
 					}
 				],
-				"deploymentLimit": 8
+				"deploymentLimit": 8,
+				"reinforcements": [],
+				"enemyHpPercent": 65
 			},
 			"hero": {
 				"playerUnits": [
@@ -3722,7 +3608,8 @@
 						"level": 10,
 						"x": 10,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3730,7 +3617,8 @@
 						"level": 10,
 						"x": 13,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3738,7 +3626,8 @@
 						"level": 10,
 						"x": 18,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3746,7 +3635,8 @@
 						"level": 10,
 						"x": 21,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3754,7 +3644,8 @@
 						"level": 10,
 						"x": 28,
 						"y": 25,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3762,7 +3653,8 @@
 						"level": 10,
 						"x": 30,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3770,7 +3662,8 @@
 						"level": 10,
 						"x": 37,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3778,7 +3671,8 @@
 						"level": 10,
 						"x": 40,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3786,7 +3680,8 @@
 						"level": 10,
 						"x": 11,
 						"y": 28,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3794,7 +3689,8 @@
 						"level": 10,
 						"x": 16,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3802,7 +3698,8 @@
 						"level": 10,
 						"x": 19,
 						"y": 23,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3810,7 +3707,8 @@
 						"level": 10,
 						"x": 22,
 						"y": 27,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3818,7 +3716,8 @@
 						"level": 10,
 						"x": 27,
 						"y": 24,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3826,7 +3725,8 @@
 						"level": 10,
 						"x": 28,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3834,7 +3734,9 @@
 						"level": 10,
 						"x": 30,
 						"y": 25,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -3842,7 +3744,9 @@
 						"level": 10,
 						"x": 31,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -3850,7 +3754,9 @@
 						"level": 10,
 						"x": 35,
 						"y": 23,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -3858,7 +3764,9 @@
 						"level": 10,
 						"x": 36,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -3866,7 +3774,8 @@
 						"level": 10,
 						"x": 39,
 						"y": 23,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3874,7 +3783,8 @@
 						"level": 10,
 						"x": 42,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "archer",
@@ -3882,7 +3792,8 @@
 						"level": 10,
 						"x": 15,
 						"y": 19,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "hold"
 					},
 					{
 						"class": "archer",
@@ -3890,7 +3801,8 @@
 						"level": 10,
 						"x": 29,
 						"y": 18,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "hold"
 					},
 					{
 						"class": "archer",
@@ -3898,7 +3810,8 @@
 						"level": 10,
 						"x": 43,
 						"y": 19,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "hold"
 					},
 					{
 						"class": "archer",
@@ -3906,7 +3819,8 @@
 						"level": 10,
 						"x": 48,
 						"y": 16,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "hold"
 					},
 					{
 						"class": "knight",
@@ -3914,7 +3828,9 @@
 						"level": 12,
 						"x": 45,
 						"y": 27,
-						"is_boss": true
+						"is_boss": true,
+						"ai": "guard",
+						"guard_radius": 4
 					},
 					{
 						"class": "knight",
@@ -3922,7 +3838,9 @@
 						"level": 11,
 						"x": 43,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "knight",
@@ -3930,7 +3848,9 @@
 						"level": 11,
 						"x": 47,
 						"y": 29,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "soldier",
@@ -3938,7 +3858,8 @@
 						"level": 10,
 						"x": 11,
 						"y": 27,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3946,7 +3867,8 @@
 						"level": 10,
 						"x": 19,
 						"y": 22,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -3954,7 +3876,8 @@
 						"level": 10,
 						"x": 28,
 						"y": 31,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					}
 				],
 				"deploymentLimit": 8
@@ -3976,7 +3899,8 @@
 						"level": 10,
 						"x": 10,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3984,7 +3908,8 @@
 						"level": 10,
 						"x": 13,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -3992,7 +3917,8 @@
 						"level": 10,
 						"x": 18,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -4000,7 +3926,8 @@
 						"level": 10,
 						"x": 21,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -4008,7 +3935,8 @@
 						"level": 10,
 						"x": 28,
 						"y": 25,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -4016,7 +3944,8 @@
 						"level": 10,
 						"x": 30,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -4024,7 +3953,8 @@
 						"level": 10,
 						"x": 37,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "knight",
@@ -4032,7 +3962,8 @@
 						"level": 10,
 						"x": 40,
 						"y": 28,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4040,7 +3971,8 @@
 						"level": 10,
 						"x": 11,
 						"y": 28,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4048,7 +3980,8 @@
 						"level": 10,
 						"x": 16,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4056,7 +3989,8 @@
 						"level": 10,
 						"x": 19,
 						"y": 23,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4064,7 +3998,8 @@
 						"level": 10,
 						"x": 22,
 						"y": 27,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4072,7 +4007,8 @@
 						"level": 10,
 						"x": 27,
 						"y": 24,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4080,7 +4016,8 @@
 						"level": 10,
 						"x": 28,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4088,7 +4025,9 @@
 						"level": 10,
 						"x": 30,
 						"y": 25,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -4096,7 +4035,9 @@
 						"level": 10,
 						"x": 31,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -4104,7 +4045,9 @@
 						"level": 10,
 						"x": 35,
 						"y": 23,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -4112,7 +4055,9 @@
 						"level": 10,
 						"x": 36,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -4120,7 +4065,8 @@
 						"level": 10,
 						"x": 39,
 						"y": 23,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4128,7 +4074,8 @@
 						"level": 10,
 						"x": 42,
 						"y": 32,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "archer",
@@ -4136,7 +4083,8 @@
 						"level": 10,
 						"x": 15,
 						"y": 19,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "hold"
 					},
 					{
 						"class": "archer",
@@ -4144,7 +4092,8 @@
 						"level": 10,
 						"x": 29,
 						"y": 18,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "hold"
 					},
 					{
 						"class": "archer",
@@ -4152,7 +4101,8 @@
 						"level": 10,
 						"x": 43,
 						"y": 19,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "hold"
 					},
 					{
 						"class": "archer",
@@ -4160,7 +4110,8 @@
 						"level": 10,
 						"x": 48,
 						"y": 16,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "hold"
 					},
 					{
 						"class": "knight",
@@ -4168,7 +4119,9 @@
 						"level": 12,
 						"x": 45,
 						"y": 27,
-						"is_boss": true
+						"is_boss": true,
+						"ai": "guard",
+						"guard_radius": 4
 					},
 					{
 						"class": "knight",
@@ -4176,7 +4129,9 @@
 						"level": 11,
 						"x": 43,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "knight",
@@ -4184,7 +4139,9 @@
 						"level": 11,
 						"x": 47,
 						"y": 29,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "soldier",
@@ -4192,7 +4149,8 @@
 						"level": 10,
 						"x": 11,
 						"y": 27,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4200,7 +4158,8 @@
 						"level": 10,
 						"x": 19,
 						"y": 22,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4208,7 +4167,8 @@
 						"level": 10,
 						"x": 28,
 						"y": 31,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4216,7 +4176,8 @@
 						"level": 10,
 						"x": 35,
 						"y": 22,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -4224,7 +4185,8 @@
 						"level": 10,
 						"x": 39,
 						"y": 22,
-						"asset_id": "unit_imperial_halberdier"
+						"asset_id": "unit_imperial_halberdier",
+						"ai": "hunt"
 					},
 					{
 						"class": "archer",
@@ -4232,7 +4194,8 @@
 						"level": 10,
 						"x": 29,
 						"y": 16,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "hold"
 					}
 				],
 				"deploymentLimit": 8

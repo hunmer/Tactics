@@ -4,6 +4,17 @@
 
 从根目录在 PowerShell 运行 `$env:CONTENT_REGISTRY="1"` 后执行 `node --test game-archive/test/content_interfaces.test.mjs`。登记由实际画布、地图与关卡关联生成，输出章名、幕数、地图与关卡 ID、下一章。空列表表示画布未绑定或未关联关卡。关联不代表已发布。[分支契约](branch_data_semantics.md)另查。
 
+## 双线验收
+
+主线画布共 21 个章回分组、18 场战斗。选截击时每条路线各有 14 场，放行时少一场。第六章与第七章共用要塞布局，攻守互换。两场决战各用一张 36×36 地图推进。旧发布包需要在工作台重新发布才能同步新增关卡。
+
+从仓库根目录运行以下命令，按指定种子数连续战斗并逐关核对存读档。确认输出末行的 `full` 和种子数一致。剧情选择和尾声另用 `story_flow_preview` 检查。
+
+```powershell
+& $env:GODOT --headless --path game --script res://tools/campaign_balance.gd -- 2 squire a
+& $env:GODOT --headless --path game --script res://tools/campaign_balance.gd -- 2 squire b
+```
+
 ## 设计保留项
 
 以下是[交付计划](release_checklist_2026-12-12.md)的叙事与战斗意图。胜败条件以实际关卡为准。

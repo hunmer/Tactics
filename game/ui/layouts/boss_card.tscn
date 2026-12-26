@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+bg_color = Color(0.115, 0.042, 0.066, 0.95)
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.6, 0.32, 1)
+shadow_color = Color(0.06, 0.02, 0.035, 0.65)
+shadow_size = 12
+
+[node name="BossCard" type="CanvasLayer"]
+layer = 104
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.21
+anchor_bottom = 0.21
+offset_left = -220.0
+offset_right = 220.0
+offset_top = -68.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame")
+
+[node name="Column" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.73, 0.46, 1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="Health" type="Label" parent="Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.72, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1

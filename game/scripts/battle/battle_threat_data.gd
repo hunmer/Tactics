@@ -16,7 +16,7 @@ static func unit_ranges(grid: GridSystem, unit: Dictionary, allow_move: bool = t
 	if not grid.in_bounds(pos.x, pos.y):
 		return result
 	var moves: Dictionary = {_key(pos): 0}
-	if allow_move:
+	if allow_move and unit.get("ai", "hunt") != "hold":
 		moves = grid.compute_move_range(pos.x, pos.y, unit[&"moveType"], int(unit[&"stats"][&"mov"]), unit[&"faction"])
 	result[&"moveRange"] = moves
 	var tiles: Dictionary = {}
@@ -30,6 +30,10 @@ static func unit_ranges(grid: GridSystem, unit: Dictionary, allow_move: bool = t
 	if WeaponData.remaining(unit) <= 0 or WeaponData.unit_weapon(unit)[&"type"] == &"staff":
 		result[&"supportTiles"] = tiles
 	else:
+		if unit.get("ai", "hunt") == "guard" and EnemyAI.dormant(unit, grid.units.values()):
+			for key in tiles.keys():
+				if GridSystem.distance(pos, _cell(key)) > int(unit.get("guard_radius", 5)):
+					tiles.erase(key)
 		result[&"attackTiles"] = tiles
 	return result
 
@@ -86,7 +90,6 @@ static func threats_to(grid: GridSystem, enemies: Array, player: Dictionary, tar
 		return result
 	var snapshot: GridSystem = _with_player_at(grid, player, target)
 	var defender: Dictionary = snapshot.units[player[&"id"]]
-	var tile: Dictionary = snapshot.tile_at(target.x, target.y)
 	for raw_enemy: Variant in enemies:
 		var enemy: Dictionary = raw_enemy
 		if enemy.is_empty() or bool(enemy.get(&"isDead", false)) or enemy.get(&"faction") == player.get(&"faction"):
@@ -111,7 +114,7 @@ static func threats_to(grid: GridSystem, enemies: Array, player: Dictionary, tar
 				continue
 			var attacker: Dictionary = enemy.duplicate()
 			attacker[&"position"] = stop
-			var prediction: Dictionary = CombatSystem.preview(attacker, defender, int(tile.get(&"avoid_bonus", 0)), int(tile.get(&"def_bonus", 0)))
+			var prediction: Dictionary = CombatSystem.preview_at(attacker, defender, snapshot)
 			var score: float = float(prediction[&"atkDmg"]) * float(prediction[&"atkHit"]) * (2.0 if bool(prediction[&"doubleAttack"]) else 1.0)
 			if score > best_score:
 				best_score = score

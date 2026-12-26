@@ -54,10 +54,17 @@ static func apply_chapter(chapter: Dictionary, preset_id: String, overrides: Dic
 		return
 	var rules := effective_rules(entry, overrides)
 	chapter["undo_limit"] = UNDO_LIMITS[int(rules["undo"])]
-	# 全员出征且永久阵亡时，剧情援军不能独自带回空名册。
-	if int(rules.permadeath) >= 2 and chapter.get("all_members_deployed", false):
+	if int(rules.permadeath) >= 2:
 		var defeat: Dictionary = chapter.get("defeat", {}).duplicate()
-		defeat["require_roster_survivor"] = true
+		if chapter.get("all_members_deployed", false):
+			defeat["require_roster_survivor"] = true
+		var critical := []
+		for unit: Dictionary in chapter.get("playerUnits", []):
+			if unit.get("name", "") in catalog().critical:
+				unit.critical = true
+				critical.append(unit.name)
+		if not critical.is_empty():
+			defeat["critical"] = critical
 		chapter["defeat"] = defeat
 	chapter["tactical_enemy_positioning"] = bool(entry["tactical"])
 	var level_delta: int = ENEMY_LEVEL[int(rules["enemyLevel"])]
@@ -68,6 +75,11 @@ static func apply_chapter(chapter: Dictionary, preset_id: String, overrides: Dic
 		wave["turn"] = maxi(1, int(wave["turn"]) - int(entry.get("reinforcement_advance", 0)))
 		for unit: Dictionary in wave.get("units", []):
 			_adjust_enemy(unit, level_delta, hp_percent)
+	# 条件增援沿用敌军成长和生命修正。触发时点由战场事件决定。
+	for event: Dictionary in chapter.get("battle_events", []):
+		if event.action.type == "reinforcement":
+			for unit: Dictionary in event.action.wave.units:
+				_adjust_enemy(unit, level_delta, hp_percent)
 	var turn_limit := int(entry.get("turn_limit", 0))
 	if turn_limit > 0:
 		var victory: Dictionary = chapter.get("victory", {&"type": &"rout"})

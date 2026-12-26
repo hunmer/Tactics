@@ -45,7 +45,7 @@ func setup(history, grid, turn, chapter: Dictionary, unit_sprites: Dictionary, r
 func ensure_baseline() -> void:
 	if _history == null:
 		return
-	_history.ensure_baseline(_turn.units, _drop_ctx.get(&"loot", []), _chapter.get("reinforcements", []), _turn.turn_number)
+	_history.ensure_baseline(_turn.units, _drop_ctx.get(&"loot", []), _chapter.get("reinforcements", []), _turn.turn_number, _chapter)
 	refresh_ui()
 
 
@@ -53,7 +53,7 @@ func ensure_baseline() -> void:
 func record(label: String) -> void:
 	if _history == null:
 		return
-	_history.record(label, _turn.units, _drop_ctx.get(&"loot", []), _chapter.get("reinforcements", []), _turn.turn_number)
+	_history.record(label, _turn.units, _drop_ctx.get(&"loot", []), _chapter.get("reinforcements", []), _turn.turn_number, _chapter)
 	refresh_ui()
 
 
@@ -114,6 +114,18 @@ func _apply_snapshot(snap: Dictionary) -> void:
 			_unit_sprites.erase(u[&"id"])
 	# 0.2) 恢复未刷的增援波次（spawn_due 整组替换消费，无共享引用，可整组回写）
 	_chapter["reinforcements"] = (snap.get(&"reinforcements", []) as Array).duplicate(true)
+	if _chapter.get("victory", {}).has("hold_turns"):
+		if snap.get("held_since") == null:
+			_chapter.victory.erase("held_since")
+		else:
+			_chapter.victory.held_since = snap.held_since
+	if _chapter.has("battle_events"):
+		_chapter["triggered_events"] = snap.triggered_events.duplicate()
+		for field in ["weather", "weather_level"]:
+			if snap.get(field) == null:
+				_chapter.erase(field)
+			else:
+				_chapter[field] = snap[field]
 	# 1) 单位数据就地回写（duplicate(true) 防 baseline 快照被后续修改污染）
 	for u in _turn.units:
 		var s: Dictionary = snap_units.get(u[&"id"], {}) as Dictionary

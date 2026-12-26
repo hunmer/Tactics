@@ -171,7 +171,7 @@ static func deployment_order(chapter: Dictionary, roster: Array) -> Array[int]:
 	for i in roster.size():
 		if order.size() >= int(chapter.get("deploymentLimit", roster.size())):
 			break
-		if i not in order:
+		if i not in order and roster[i].get("name", "") not in chapter.get("absent", []):
 			order.append(i)
 	return order
 
@@ -182,6 +182,9 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 		return selected
 	chapter = selected.chapter
 	var slots: Array = chapter.get("playerUnits", [])
+	for slot: Dictionary in slots:
+		if slot.get("name", "") in chapter.get("absent", []):
+			return {"ok": false, "error": "固定角色不能同时缺席：%s" % slot.name}
 	if slots.is_empty() and not chapter.has("deploymentLimit"):
 		return {"ok": false, "error": "战场没有玩家槽位"}
 	if roster.is_empty():
@@ -207,6 +210,8 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 	if anchors.is_empty():
 		anchors = [{"position": Vector2i(1, height >> 1)}]
 	var order := deployment_order(chapter, roster)
+	if order.is_empty():
+		return {"ok": false, "error": "没有可出战的队员"}
 	var blocked := occupied.duplicate() if preview or not plan.is_empty() else {}
 	for i in order.size():
 		var index := order[i]
@@ -310,6 +315,8 @@ static func _placement_options(chapter: Dictionary, roster: Array, deployed: Arr
 				area[cell] = true
 	var cells := {}
 	for member: Dictionary in roster:
+		if member.get("name", "") in chapter.get("absent", []):
+			continue
 		var allowed: Array[Vector2i] = []
 		for cell: Vector2i in area:
 			if not blocked.has(Buildings.cell_key(cell.x, cell.y)) and TerrainDataScript.cost(
@@ -445,6 +452,7 @@ static func _absorb_final(unit: Dictionary, final_unit: Dictionary) -> void:
 ## 满 HP/MP（容量=base+装备）、复活、清行动标记/增益/技能冷却。
 static func _normalize_hub_unit(unit: Dictionary) -> void:
 	unit.erase("supportGains")
+	unit.erase("supportRanks")
 	var stats: Dictionary = unit.get("stats", {})
 	unit["hp"] = EquipmentDataScript.capacity_hp(unit) if int(stats.get("hp", 0)) > 0 else int(unit.get("hp", 1))
 	unit["mp"] = EquipmentDataScript.capacity_mp(unit) if int(stats.get("mp", 0)) > 0 else int(unit.get("mp", 0))

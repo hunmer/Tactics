@@ -55,6 +55,10 @@ static func phase_label(phase: StringName) -> String:
 ## 胜利条件文案（与 battle_ui_hud._refresh_objective 同口径，不含虚构条件）。
 static func objective_text(victory: Dictionary, turn_number: int, defeat: Dictionary = {}) -> String:
 	var description := _objective_description(victory, turn_number)
+	if defeat.has("protect"):
+		description += " · 保护" + "、".join(defeat.protect)
+	if defeat.has("escape"):
+		description += " · 阻止" + CampaignAdapter.escape_text(defeat.escape)
 	var limit := int(defeat.get(&"turn_limit", victory.get(&"turn_limit", 0)))
 	return "%s · 第 %d 回合前完成" % [description, limit + 1] if limit > 0 else description
 
@@ -80,7 +84,7 @@ static func unit_hud_model(unit: Dictionary) -> Dictionary:
 	var portrait := portrait_for(unit, true)
 	return {
 		"id": String(unit.get(&"id", "")),
-		"name": String(unit.get(&"name", "")),
+		"name": String(unit.get(&"name", "")) + (" · 关键" if unit.get("critical", false) else ""),
 		"class_name": class_name_of(unit),
 		"level": int(unit.get(&"level", 1)),
 		"hp": int(unit.get(&"hp", 0)),
@@ -131,6 +135,11 @@ static func map_markers(chapter: Dictionary, player_turn := 0, difficulty := &"n
 	var markers := {"reinforcement_cells": [], "warning": ""}
 	if victory.get("type") == &"seize" and victory.get("cell") is Vector2i:
 		markers["objective_cell"] = victory.cell
+	if victory.get("type") == &"reach_zone":
+		markers["objective_zone"] = victory.zone
+	var escape: Dictionary = chapter.get("defeat", {}).get("escape", {})
+	if escape.has("zone"):
+		markers["escape_zone"] = escape.zone
 	if player_turn <= 0:
 		return markers
 	for wave: Dictionary in chapter.get("reinforcements", []):
@@ -410,7 +419,15 @@ static func forecast_combat(attacker: Dictionary, defender: Dictionary, prev: Di
 		"counter_ko": counter_ko,
 		"second_strike_landed": second_landed,
 	}
+	_position_bonuses(model, prev)
 	return model
+
+
+static func _position_bonuses(model: Dictionary, preview: Dictionary) -> void:
+	for side in ["attacker", "defender"]:
+		var detail := CombatSystem.Position.describe(preview.get("modifiers", {}).get(side, {}))
+		if not detail.is_empty():
+			model[side].position_bonus = detail
 
 
 ## 技能预测 → 预测条模型。skill_preview 必须是 SkillSystem.preview 的权威结果。
@@ -438,4 +455,5 @@ static func forecast_skill(caster: Dictionary, target: Dictionary, skill_id: Str
 		"kind": "skill",
 		"heal": is_heal,
 	}
+	_position_bonuses(model, skill_preview)
 	return model

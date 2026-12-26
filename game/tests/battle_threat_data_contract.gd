@@ -2,6 +2,8 @@
 extends SceneTree
 
 const Threat = preload("res://scripts/battle/battle_threat_data.gd")
+const Supports = preload("res://scripts/campaign/support_graph.gd")
+const Resolver = preload("res://scripts/battle/battle_action_resolver.gd")
 var _failures: int = 0
 
 
@@ -12,6 +14,7 @@ func _initialize() -> void:
 func _run() -> void:
 	_test_ranges()
 	_test_prediction()
+	_test_position_modifiers()
 	if _failures == 0:
 		print("[battle_threat_data] PASS")
 	quit(0 if _failures == 0 else 1)
@@ -85,6 +88,60 @@ func _test_prediction() -> void:
 	grid.place_unit(neutral, 0, 0)
 	var crit: Array = Threat.threats_to(grid, [neutral], player, Vector2i(2, 0))
 	_check(crit.size() == 1 and bool(crit[0].high_risk), "高必杀无克制也产生黄线")
+
+
+func _test_position_modifiers() -> void:
+	var layout := BattlefieldBlockLayout.create(4, 1)
+	BattlefieldBlockLayout.set_z(layout, Vector2i(1, 0), 3)
+	var grid := GridSystem.new(4, 1, [[&"plain", &"plain", &"plain", &"plain"]], layout)
+	var partner := _unit(&"mate", &"enemy", Vector2i.ZERO, &"ironSword", 1)
+	var unit := _unit(&"actor", &"enemy", Vector2i(1, 0), &"ironSword", 1)
+	var target := _unit(&"mark", &"player", Vector2i(2, 0), &"ironSword", 1)
+	unit.characterId = "lead"
+	partner.characterId = "ally"
+	unit.weapon.hit = 45
+	target.weapon.hit = 50
+	target.ai = "guard"
+	for u in [partner, unit, target]:
+		u.level = 1
+		u.exp = 0
+		u.name = u.id
+		grid.place_unit(u, u.position.x, 0)
+	var graph := {edges = [{source = "lead", target = "ally", scenes = [
+		{id = "a", support = {rank = "A"}}, {id = "c", support = {rank = "C"}}, {id = "b", support = {rank = "B"}},
+	]}]}
+	var base := CombatSystem.preview(unit, target, 0, 0)
+	var without_bonds := CombatSystem.preview_at(unit, target, grid)
+	_check(without_bonds.atkHit == base.atkHit + 20 and without_bonds.defHit == base.defHit - 10, "高差封顶两级并降低反击命中")
+	for rank in ["C", "B", "A"]:
+		Supports.apply_ranks(graph, {seen = ["c", rank.to_lower()]}, [partner, unit])
+		var bonus: int = {"C": 3, "B": 6, "A": 10}[rank]
+		var candidate := CombatSystem.preview_at(unit, target, grid)
+		_check(candidate.atkHit == base.atkHit + 20 + bonus and candidate.defHit == base.defHit - 10 - bonus,
+			"相邻搭档按已读最高等级增加命中和回避")
+		_check(partner.get("supportRanks", {}).get(unit.id) == rank, "羁绊双向生效")
+	partner.isDead = true
+	_check(CombatSystem.preview_at(unit, target, grid).atkHit == without_bonds.atkHit, "阵亡伙伴不提供羁绊加成")
+	partner.isDead = false
+	grid.place_unit(partner, 3, 0)
+	_check(CombatSystem.preview_at(unit, target, grid).atkHit == without_bonds.atkHit, "离开相邻格后取消羁绊加成")
+	grid.place_unit(partner, 0, 0)
+	var forecast := CombatSystem.preview_at(unit, target, grid)
+	var detail := CombatSystem.Position.describe(forecast.modifiers.attacker)
+	_check(detail.contains("高地") and detail.contains("羁绊 A"), "预测列明修正来源")
+	var threats := Threat.threats_to(grid, [unit], target, target.position)
+	_check(threats.size() == 1 and threats[0].preview.atkHit == forecast.atkHit, "危险范围与攻击预测同值")
+	# 选择只有计入最后 10 点羁绊才命中的随机数，走真实结算入口。
+	for i in range(1, 1001):
+		seed(i)
+		var roll := randf() * 100.0
+		if roll >= without_bonds.atkHit and roll < forecast.atkHit:
+			seed(i)
+			var actual := Resolver.resolve_attack(unit, target, grid)
+			_check(actual.combat.attackerHits, "实际出手使用预测显示的高地与羁绊命中率")
+			_check(target.get("alerted", false), "受袭触发警戒")
+			return
+	_check(false, "应存在跨越羁绊命中阈值的样本")
 
 
 func _unit(id: StringName, faction: StringName, position: Vector2i, weapon_id: StringName, mov: int) -> Dictionary:

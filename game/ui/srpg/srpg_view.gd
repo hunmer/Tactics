@@ -64,7 +64,9 @@ func _focus_if_visible(target: Control) -> void:
 
 
 func _first_focusable(node: Node) -> Control:
-	if node is Button and node.visible and not node.disabled:
+	if node is Control and not node.visible:
+		return null
+	if node is Button and node.focus_mode != Control.FOCUS_NONE and not node.disabled:
 		return node as Control
 	for child: Node in node.get_children():
 		var found := _first_focusable(child)

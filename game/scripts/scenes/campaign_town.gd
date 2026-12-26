@@ -199,7 +199,7 @@ func _ready() -> void:
 	var panel := preload("res://ui/layouts/town_hint.tscn").instantiate()
 	add_child(panel)
 	_hint = panel.get_node("Hint")
-	_update_hint()
+	Bindings.watch(_hint, _update_hint)
 	_setup_environment_controls()
 	_letterbox = preload("res://ui/layouts/town_letterbox.tscn").instantiate()
 	add_child(_letterbox)
@@ -371,13 +371,14 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or _talking or _staging or (input_blocked.is_valid() and input_blocked.call()):
 		_reset_pan()
 		return
-	if event is InputEventKey and event.pressed and not event.echo and not has_node("Wardrobe") \
-			and not event.is_command_or_control_pressed() and not event.alt_pressed:
-		if event.keycode == KEY_H or (_cinematic and event.keycode == KEY_ESCAPE):
+	if event is not InputEventMouseMotion:
+		get_node("/root/Settings").track_device(event)
+	if not has_node("Wardrobe"):
+		if Bindings.pressed(event, "cinematic") or (_cinematic and Bindings.pressed(event, "cancel")):
 			_set_cinematic(not _cinematic)
 			get_viewport().set_input_as_handled()
 			return
-		if _cinematic and event.keycode in [KEY_J, KEY_M, KEY_P]:
+		if _cinematic and not Bindings.first(event, ["journal", "town_menu", "outfit"]).is_empty():
 			_set_cinematic(false)
 	if event is InputEventGesture or (event is InputEventMouseButton and event.ctrl_pressed \
 			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]):
@@ -386,15 +387,16 @@ func _input(event: InputEvent) -> void:
 		if hovered == null or not is_ancestor_of(hovered):
 			_controls.handle_map_zoom(event, _follow_actor)
 		return
-	if event is InputEventKey and event.keycode in [KEY_V, KEY_Z, KEY_X, KEY_F, KEY_C, KEY_P, KEY_G] and event.pressed and not event.echo \
-			and not event.is_command_or_control_pressed() and not event.alt_pressed:
-		if event.keycode == KEY_G:
-			if event.shift_pressed or has_node("Wardrobe"):
+	var action := Bindings.first(event, ["projection", "rotate_left", "rotate_right", "party", "costume", "outfit", "mount"])
+	if not action.is_empty():
+		var shifted: bool = event is InputEventKey and event.shift_pressed
+		if action == "mount":
+			if shifted or has_node("Wardrobe"):
 				return
 			get_viewport().set_input_as_handled()
 			_toggle_town_mount()
-		elif event.keycode == KEY_P:
-			if event.shift_pressed:
+		elif action == "outfit":
+			if shifted:
 				return
 			get_viewport().set_input_as_handled()
 			cancel_route()
@@ -406,8 +408,8 @@ func _input(event: InputEvent) -> void:
 				dialog.open(_preview_members, hero.rosterId, hero.rosterId, _apply_preview)
 			else:
 				facility_requested.emit("wardrobe")
-		elif event.keycode == KEY_C:
-			if event.shift_pressed or event.meta_pressed or event.ctrl_pressed or not _can_toggle_outfit():
+		elif action == "costume":
+			if shifted or not _can_toggle_outfit():
 				return
 			get_viewport().set_input_as_handled()
 			if hero.has("rosterId") and not studio_preview:
@@ -421,26 +423,26 @@ func _input(event: InputEvent) -> void:
 						member.erase("outfitId")
 				actor.refresh_outfit()
 				_update_hint()
-		elif event.keycode == KEY_F:
+		elif action == "party":
 			_party_enabled = not _party_enabled and not party_roster.is_empty()
 			if not _party_enabled:
 				_trim_followers(0)
 			_update_hint()
 			get_viewport().set_input_as_handled()
-		elif event.keycode == KEY_V:
+		elif action == "projection":
 			# 漫步切换投影只换机位，保留当前跟随或手动平移的焦点。
 			var focus: Vector3 = board.camera.focus_position
 			_toggle_map_projection()
 			board.camera.focus_position = focus
 			_update_hint()
 		else:
-			_rotate_camera(-1 if event.keycode == KEY_Z else 1)
+			_rotate_camera(-1 if action == "rotate_left" else 1)
 			get_viewport().set_input_as_handled()
 		return
 	# 在 GUI 前截获，避免空格触发有焦点的快捷按钮，左键触发寻路。
-	if event is InputEventKey and event.keycode == KEY_SPACE:
-		_controls.space_pan_active = event.pressed
-		if not event.pressed:
+	if event.is_action("tactics_pan", true):
+		_controls.space_pan_active = event.is_action_pressed("tactics_pan", true, true)
+		if not _controls.space_pan_active:
 			_controls.panning = false
 	elif _controls.space_pan_active and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_controls.panning = event.pressed
@@ -456,13 +458,13 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _talking or _staging or (input_blocked.is_valid() and input_blocked.call()):
 		return
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ESCAPE:
-			get_tree().quit()
-		elif event.keycode in [KEY_E, KEY_ENTER]:
-			interact()
-		elif CURSOR_KEY_DIRECTIONS.has(event.keycode):
-			step(CURSOR_KEY_DIRECTIONS[event.keycode], event.shift_pressed)
+	var direction := Bindings.first(event, Bindings.DIRECTIONS.keys())
+	if Bindings.pressed(event, "cancel"):
+		get_tree().quit()
+	elif Bindings.pressed(event, "interact"):
+		interact()
+	elif not direction.is_empty():
+		step(Bindings.DIRECTIONS[direction], Input.is_action_pressed("tactics_speed"))
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		walk_to_screen(event.position)
 
@@ -531,7 +533,7 @@ func _toggle_town_mount() -> void:
 		return
 	var mount := Wardrobe.Riding.selected(hero)
 	if mount.is_empty() and _paused_mount.is_empty():
-		_hint.text += "  ·  请先按 P 选择坐骑"
+		_hint.text += "  ·  请先按 %s 选择坐骑" % Bindings.label("outfit")
 		return
 	# 仅切换当前漫步形象，保留队伍里装备的坐骑和自定义角色素材。
 	var member := hero.duplicate()
@@ -576,14 +578,19 @@ func _update_hint() -> void:
 			nearby = {"portal": portal, "label": portal.label}
 			if gap == 0:
 				break
-	var prompt := "点击居民或在身旁按 E 交谈" if nearby.is_empty() else "E  " + str(nearby.label)
+	var prompt := Bindings.label("interact") + "  " + ("靠近居民交谈" if nearby.is_empty() else str(nearby.label))
 	var view := "透视" if board.camera.map_perspective else "正交"
-	_hint.text = "  %s  ·  点击 / WASD 移动  ·  Shift 奔跑  ·  空格 + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放  ·  Esc %s  \n  %s    ·    Z/X 左右旋转  ·  V 切换视角（当前%s）  " % [chapter.name, "退出" if studio_preview else "菜单", prompt, view]
-	_hint.text += "  ·  P 换装与队列  ·  F 队伍跟随（%s）" % ("无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关"))
+	var movement := "左杆 / 十字键" if Bindings.using_pad else "点击 / " + "".join(["up", "left", "down", "right"].map(func(id): return Bindings.label(id)))
+	_hint.text = "  %s  ·  %s 移动  ·  %s 奔跑  ·  %s %s  ·  %s  \n  %s/%s 旋转  ·  %s 切换视角（当前%s）" % [
+		chapter.name, movement, Bindings.label("speed"), Bindings.label("cancel"), "退出" if studio_preview else "菜单",
+		prompt, Bindings.label("rotate_left"), Bindings.label("rotate_right"), Bindings.label("projection"), view]
+	if not Bindings.using_pad:
+		_hint.text += "  ·  %s + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放" % Bindings.label("pan")
+	_hint.text += "  ·  %s 换装与队列  ·  %s 队伍跟随（%s）" % [Bindings.label("outfit"), Bindings.label("party"), "无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关")]
 	if actor.is_riding() or not _paused_mount.is_empty():
-		_hint.text += "  ·  G " + ("下坐骑" if actor.is_riding() else "上坐骑")
+		_hint.text += "  ·  %s " % Bindings.label("mount") + ("下坐骑" if actor.is_riding() else "上坐骑")
 	if _can_toggle_outfit():
-		_hint.text += "  ·  C " + ("换回原皮" if hero.get("jobOutfit", false) else "换职业皮")
+		_hint.text += "  ·  %s " % Bindings.label("costume") + ("换回原皮" if hero.get("jobOutfit", false) else "换职业皮")
 
 
 func _wander(delta: float) -> void:
@@ -974,7 +981,7 @@ func _track_portrait(sprite: UnitSprite3D) -> void:
 
 
 func _start_step(direction: Vector2i, sprint := false) -> bool:
-	if _talking or _staging or moving or direction not in CURSOR_KEY_DIRECTIONS.values():
+	if _talking or _staging or moving or direction not in Bindings.DIRECTIONS.values():
 		return false
 	var target: Vector2i = hero.position + direction
 	var flying := actor.rides_wyvern()
@@ -1102,9 +1109,9 @@ func poll_movement(delta := 0.0) -> void:
 	_bubbles.tick(delta)
 	if _controls.space_pan_active:
 		return
-	for key in [KEY_W, KEY_S, KEY_A, KEY_D, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT]:
-		if Input.is_key_pressed(key):
-			step(CURSOR_KEY_DIRECTIONS[key], Input.is_key_pressed(KEY_SHIFT))
+	for id: String in Bindings.DIRECTIONS:
+		if Input.is_action_pressed("tactics_" + id):
+			step(Bindings.DIRECTIONS[id], Input.is_action_pressed("tactics_speed"))
 			return
 	if not moving and _route.size() >= 2:
 		if _start_step(_route[1] - hero.position):

@@ -1,8 +1,8 @@
 {
 	"id": "f71a26f9-56a5-4565-bf89-3c1c467dbb9b",
 	"name": "第二章 · 通商古道 · 中段隘口",
-	"revision": 5,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 6,
+	"updatedAt": "2026-12-26T03:19:44.702Z",
 	"document": {
 		"id": "ch02_trade_road_pass",
 		"name": "第二章 · 通商古道 · 中段隘口",
@@ -88,7 +88,8 @@
 				"level": 2,
 				"x": 11,
 				"y": 4,
-				"asset_id": "unit_crossbowman"
+				"asset_id": "unit_crossbowman",
+				"ai": "hold"
 			},
 			{
 				"class": "lancer",
@@ -104,7 +105,9 @@
 				"level": 2,
 				"x": 25,
 				"y": 6,
-				"asset_id": "unit_imperial_cavalry"
+				"asset_id": "unit_imperial_cavalry",
+				"ai": "guard",
+				"guard_radius": 2
 			}
 		],
 		"user_assets": {
@@ -1745,13 +1748,17 @@
 						"class": "lancer",
 						"name": "帝国追兵游骑",
 						"level": 3,
-						"asset_id": "unit_imperial_cavalry"
+						"asset_id": "unit_imperial_cavalry",
+						"ai": "guard",
+						"guard_radius": 3
 					},
 					{
 						"class": "archer",
 						"name": "帝国追兵弓手",
 						"level": 2,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "guard",
+						"guard_radius": 3
 					}
 				],
 				"positions": [

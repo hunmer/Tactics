@@ -1,8 +1,8 @@
 {
 	"id": "d4d35c80-4afa-4359-9e30-0d0f74e5cd88",
 	"name": "灰石关驿站",
-	"revision": 4,
-	"updatedAt": "2026-12-24T18:31:02.693Z",
+	"revision": 5,
+	"updatedAt": "2026-12-26T03:29:41.648Z",
 	"document": {
 		"id": "fr_greystone_pass_inn",
 		"name": "灰石关驿站",
@@ -1491,8 +1491,8 @@
 				"trigger": "manual",
 				"cast": {
 					"hero": "@leader",
-					"aunt": "npc_refugee#0",
-					"mother": "npc_refugee#1"
+					"aunt": "npc_refugee_aunt",
+					"mother": "npc_refugee"
 				},
 				"steps": [
 					{

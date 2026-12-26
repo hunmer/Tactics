@@ -61,7 +61,7 @@ func _run(scenario: Dictionary) -> Dictionary:
 	_chapter["pending_loot"] = []
 	_drop_ctx = { "rng": drop_rng, "loot": _chapter["pending_loot"], "rolled": {} }
 	# 2) 战场构建（与 battle.gd _ready 相同：GridSystem + place 全部单位）
-	_grid = GridSystem.new(int(_chapter["width"]), int(_chapter["height"]), _chapter["map"])
+	_grid = GridSystem.new(int(_chapter["width"]), int(_chapter["height"]), _chapter["map"], _chapter.get("block_layout", {}))
 	# 2b) 建筑占用（无 buildings 键的旧文档为空表，安全跳过）
 	_grid.apply_buildings(_chapter.get("buildings", []), _chapter.get("user_assets", {}))
 	for u in (_chapter["playerUnits"] as Array):
@@ -97,8 +97,7 @@ func _run(scenario: Dictionary) -> Dictionary:
 	# 6) 主循环（镜像 battle.gd/turn_director 的相位驱动）
 	_turn.condition_tick.connect(func(unit: Dictionary, _delta: int):
 		if unit.isDead:
-			_grid.remove_unit(unit)
-			_check_battle_end())
+			_grid.remove_unit(unit))
 	_turn.start_player_phase()
 	while true:
 		if _battle_over or _illegal != "":
@@ -112,6 +111,9 @@ func _run(scenario: Dictionary) -> Dictionary:
 			"phase": phase,
 			"turn": int(_turn.turn_number),
 		})
+		_check_battle_end()
+		if _battle_over:
+			break
 		if phase == &"player":
 			_run_phase(&"player", scenario["factions"][&"player"])
 		else:
@@ -123,6 +125,9 @@ func _run(scenario: Dictionary) -> Dictionary:
 					"turn": int(_turn.turn_number),
 					"unit": { "id": String(u[&"id"]), "pos": [int((u[&"position"] as Vector2i).x), int((u[&"position"] as Vector2i).y)] },
 				})
+			_check_battle_end()
+			if _battle_over:
+				break
 			_run_phase(&"enemy", scenario["factions"][&"enemy"])
 		if _battle_over or _illegal != "":
 			break
@@ -198,7 +203,7 @@ func _run_script_phase(faction: StringName, cfg: Dictionary) -> void:
 ## AI 阵营：逐个未行动单位 decide → 执行（镜像 turn_director 的驱动方式）。
 func _run_ai_phase(faction: StringName, cfg: Dictionary) -> void:
 	var foes := _alive_units(&"enemy" if faction == &"player" else &"player")
-	if foes.is_empty():
+	if foes.is_empty() and _turn.victory.get("type") != &"reach_zone":
 		# 镜像 _player_auto_act：无敌人可打 → 标记全员已行动
 		for u in _alive_units(faction):
 			u[&"hasMoved"] = true
@@ -209,7 +214,11 @@ func _run_ai_phase(faction: StringName, cfg: Dictionary) -> void:
 			return
 		if bool(u[&"hasActed"]) or bool(u[&"isDead"]):
 			continue
-		var decision: Dictionary
+		var decision := preload("res://scripts/systems/objective_ai.gd").decide(u, _grid, _chapter, _turn.turn_number, cfg.get("ai_pref", {}))
+		if not decision.is_empty():
+			_exec_ai_decision(faction, u, decision)
+			_after_step_checks()
+			continue
 		if faction == &"player":
 			# 玩家侧：ai_pref 直传（difficulty 键在内，由 PlayerAI 内部 normalize）
 			decision = PlayerAI.decide(u, _grid, foes, cfg.get("ai_pref", {}))
@@ -516,7 +525,6 @@ func _emit_deaths_and_exp(actor: Dictionary, outcome: Dictionary) -> void:
 				"gains": lv_info.get("gains", {}),
 				"source": &"resolver",
 			})
-	_check_battle_end()
 
 
 ## ---- 每步护栏与胜负 ----------------------------------------------------
@@ -525,6 +533,8 @@ func _emit_deaths_and_exp(actor: Dictionary, outcome: Dictionary) -> void:
 ## 一个单位终结构行动完成后的公共检查（步数推进 + 上限）。
 func _after_step_checks() -> void:
 	_steps += 1
+	if _illegal.is_empty():
+		_check_battle_end()
 
 
 ## 步数护栏：max_steps 超限 = 僵持保护（exit 3）；stop_after_steps = 短复现正常停（exit 0）。
@@ -540,14 +550,20 @@ func _steps_exceeded() -> bool:
 	return false
 
 
+func _fire_events() -> void:
+	for event: Dictionary in TurnManager.Objectives.fire_events(_chapter, _turn.units, _turn.turn_number, _turn.phase):
+		_emit({"type": &"battle_event", "id": event.id, "action": event.action.type,
+			"act": event.action.get("act", ""), "weather": event.action.get("weather", "")})
+
+
 func _check_battle_end(p_end_of_round: bool = false) -> void:
 	if _battle_over:
 		return
+	_fire_events()
 	var ctx := {}
 	if p_end_of_round:
 		ctx["end_of_round"] = true
 		ctx["turns_survived"] = int(_turn.turn_number)
-		ctx["seize_held"] = _seize_cell_held()
 	# 敌存活集合 = chapter.enemyUnits（含已刷入增援）+ 未到点波次（防提前判胜）
 	var enemies: Array = (_chapter["enemyUnits"] as Array).duplicate()
 	enemies.append_array(ReinforcementSpawner.pending_units(_chapter))
@@ -555,18 +571,6 @@ func _check_battle_end(p_end_of_round: bool = false) -> void:
 	if v == &"win" or v == &"lose":
 		_battle_over = true
 		_winner = &"player" if v == &"win" else &"enemy"
-
-
-## seize 条件：目标格当前是否有存活玩家单位。
-func _seize_cell_held() -> bool:
-	var v: Dictionary = _turn.victory
-	if String(v.get(&"type", &"rout")) != "seize":
-		return false
-	var cell: Vector2i = v.get(&"cell", Vector2i(-1, -1))
-	for u in _grid.units.values():
-		if u[&"faction"] == &"player" and not bool(u[&"isDead"]) and (u[&"position"] as Vector2i) == cell:
-			return true
-	return false
 
 
 func _all_acted(faction: StringName) -> bool:
@@ -601,6 +605,7 @@ func _build_result(scenario: Dictionary) -> Dictionary:
 			"winner": _winner,
 			"battle_over": _battle_over,
 			"stop_reason": stop_reason,
+			"defeat_reason": _turn.defeat_reason,
 			"turns": _turn.turn_number if _turn != null else 0,
 			"steps": _steps,
 		},

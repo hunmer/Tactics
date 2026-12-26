@@ -122,11 +122,9 @@ func _finish(skipped: bool) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_playing():
 		return
-	if event is InputEventKey:
-		var key := event as InputEventKey
-		if key.pressed and not key.echo and key.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE]:
-			get_viewport().set_input_as_handled()
-			skip()
+	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("tactics_pan"):
+		get_viewport().set_input_as_handled()
+		skip()
 	elif event is InputEventMouseButton:
 		var mouse := event as InputEventMouseButton
 		if mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT:

@@ -38,6 +38,8 @@ export interface UnitView {
   dialogueId?: string
   resistances?: Record<string, number>
   immunities?: string[]
+  ai?: "hunt" | "guard" | "hold" | "support"
+  guard_radius?: number
   isBoss: boolean
 }
 
@@ -79,7 +81,21 @@ export interface UnitSelection {
 }
 
 export interface VictoryView {
+  defeat?: {
+    protect?: string[]
+    turn_limit?: number
+    escape?: { zone: [number, number, number, number]; label?: string; units?: string[]; start_turn?: number; min_units?: number }
+  }
   type: string
+  fraction?: number
+  min_units?: number
+  hold_turns?: number
+  full_duration?: boolean
+  require_defeated?: string
+  or_defeat?: string
+  rout_fraction?: number
+  zone?: [number, number, number, number]
+  unit?: string
   label?: string
   turns?: number
   cell?: [number, number]

@@ -76,15 +76,17 @@ static func decide(unit: Dictionary, grid: GridSystem, enemies: Array, pref: Dic
 	# 枚举 (stop, target) 按 strategy 打分
 	var best: Dictionary = {} # { stop, target, score }
 	for stop in stops:
+		var attacker := unit.duplicate()
+		attacker.position = stop
 		for p in enemies:
 			if p[&"isDead"]:
 				continue
 			var dist := absi(stop.x - p[&"position"].x) + absi(stop.y - p[&"position"].y)
 			if dist < attack_range[0] or dist > attack_range[1]:
 				continue
-			var tile: Dictionary = grid.tile_at(p[&"position"].x, p[&"position"].y)
-			var prev := CombatSystem.preview(unit, p, tile.get(&"avoid_bonus", 0), tile.get(&"def_bonus", 0))
-			var score := _score_target(unit, p, prev, dist, strategy)
+			var prev := CombatSystem.preview_at(attacker, p, grid)
+			var score := _score_target(unit, p, prev, dist, strategy, prof)
+			score += AIDifficultyScoring.terrain_bonus(grid, stop, prof)
 			# 难度档：残血集火加分
 			score += AIDifficultyScoring.focus_bonus(p, prof)
 			# 优先目标绝对加权（novice 的 worst 档反转：推高「非优先」目标分使其被排除，
@@ -128,22 +130,23 @@ static func _find_alive(enemies: Array, id) -> Dictionary:
 
 ## 按 strategy 对单个 (stop, target, preview) 组合打分。
 ## unit 预留给未来扩展（如根据施法者属性调整），当前未使用故前缀下划线。
-static func _score_target(_unit: Dictionary, target: Dictionary, prev: Dictionary, dist: int, strategy: StringName) -> float:
+static func _score_target(_unit: Dictionary, target: Dictionary, prev: Dictionary, dist: int, strategy: StringName, prof: Dictionary) -> float:
 	var atk_dmg: int = prev[&"atkDmg"]
 	var def_dmg: int = prev[&"defDmg"]
 	var double_atk: bool = prev[&"doubleAttack"]
 	# EnemyAI 同款基础分
-	var base: float = float(atk_dmg * 2 + (atk_dmg if double_atk else 0))
+	var hit := AIDifficultyScoring.hit_factor(prev.atkHit, prof)
+	var base: float = float(atk_dmg * 2 + (atk_dmg if double_atk else 0)) * hit
 
 	match strategy:
 		STRATEGY_AGGRESSIVE:
 			# 能击杀的招式最优先；否则用基础分
 			if atk_dmg >= int(target[&"hp"]):
-				return base + 50000
+				return base + 50000 * hit
 			return base
 		STRATEGY_DEFENSIVE:
 			# 规避反击：反击伤害越低越好；不会被反击额外加权
-			var s: float = base - def_dmg * 3.0
+			var s: float = base - def_dmg * 3.0 * AIDifficultyScoring.hit_factor(prev.defHit, prof)
 			if def_dmg == 0:
 				s += 500
 			return s
@@ -155,7 +158,7 @@ static func _score_target(_unit: Dictionary, target: Dictionary, prev: Dictionar
 			var missing: int = int(target[&"stats"][&"hp"]) - int(target[&"hp"])
 			var s: float = base + float(missing) * 5.0
 			if atk_dmg >= int(target[&"hp"]):
-				s += 5000
+				s += 5000 * hit
 			return s
 		_:
 			return base

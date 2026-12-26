@@ -1,8 +1,8 @@
 {
 	"id": "9d7b6b27-d7ac-45e0-9fcf-f83e60ddd41e",
 	"name": "第九章 · 东南烬海 · 纯白祭坛遗址",
-	"revision": 7,
-	"updatedAt": "2026-12-26T02:41:01.374Z",
+	"revision": 8,
+	"updatedAt": "2026-12-26T03:05:43.415Z",
 	"document": {
 		"mapId": "8ccff09c-74b5-4c3a-b037-69320cfacbcb",
 		"name": "第九章 · 东南烬海 · 纯白祭坛遗址",
@@ -23,6 +23,12 @@
 		"weather": "snow",
 		"time_of_day": 12,
 		"hours_per_turn": 0,
+		"recruits": [
+			{
+				"name": "烬民狂战士",
+				"when": "first_clear"
+			}
+		],
 		"published": true,
 		"rewards": {
 			"first_clear": {

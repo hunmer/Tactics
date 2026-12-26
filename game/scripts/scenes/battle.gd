@@ -330,6 +330,7 @@ func _configure_scene_args() -> bool:
 		chapter["pending_loot"] = []
 	_drop_ctx = { "rng": drop_rng, "loot": chapter["pending_loot"], "rolled": {} }
 	_story_flow = BattleStoryFlowScript.new()
+	_story_flow.stage = self
 	_story_flow.name = "BattleStoryFlow"
 	add_child(_story_flow)
 	_story_flow.setup_captions(chapter, _campaign_token)
@@ -372,7 +373,7 @@ func _open_preview_town(target: Dictionary, arrival := Vector2i(-1, -1)) -> void
 ## 网格 + 单位 + 回合 + 回合编排器 + 战旗持久化 + 托管接管。
 func _configure_battle_grid() -> void:
 	# 死亡单位只在恢复局出现，跳过入格。
-	grid = GridSystem.new(chapter.width, chapter.height, chapter.map)
+	grid = GridSystem.new(chapter.width, chapter.height, chapter.map, chapter.get("block_layout", {}))
 
 	grid.apply_buildings(chapter.get("buildings", []), chapter.get("user_assets", {}))
 	for u in chapter.playerUnits + chapter.enemyUnits:
@@ -752,6 +753,7 @@ func _inject_turn_director_callables() -> void:
 	# 普攻统一在 ActionAnim 完成后再刷新死亡/经验；敌方与托管也走同一入口。
 	turn_director.on_resolve_combat_async = _resolve_combat_async
 	turn_director.on_check_battle_end = _check_battle_end
+	turn_director.on_battle_events = _fire_battle_events
 	# 完整回合结束（敌方相位末尾）走带 end_of_round 语境的判定：defend_turns/seize 生效点
 	turn_director.on_round_end_check = _check_battle_end.bind(true)
 	turn_director.on_clear_range_highlight = _clear_range_highlight
@@ -968,8 +970,30 @@ func _on_condition_tick(unit: Dictionary, delta: int) -> void:
 		_story_flow.queue_low(unit)
 	if unit.isDead:
 		_on_unit_death(unit)
-		if not _story_flow.has_retreats():
+		if not _story_flow.has_retreats() and not chapter.has("battle_events"):
 			_check_battle_end()
+
+
+func _fire_battle_events() -> void:
+	if _battle_ended or not chapter.has("battle_events"):
+		return
+	var events := TurnManager.Objectives.fire_events(chapter, turn.units, turn.turn_number, turn.phase)
+	for event: Dictionary in events:
+		match event.action.type:
+			"story":
+				await _story_flow.event_act(event.action.act)
+				if not is_inside_tree():
+					return
+			"weather":
+				_sync_event_weather()
+			"reinforcement":
+				_refresh_map_markers()
+
+
+func _sync_event_weather() -> void:
+	if not chapter.get("indoor", false):
+		renderer.atmosphere.set_weather(chapter.get("weather", "clear"),
+			chapter.get("weather_level", BattlefieldLoaderScript.CutsceneScript.DEFAULT_WEATHER_LEVEL))
 
 
 func _refresh_map_markers() -> void:
@@ -980,11 +1004,10 @@ func _refresh_map_markers() -> void:
 
 func _on_player_phase(turn_num: int) -> void:
 	_handoff.cancel()
+	await _fire_battle_events()
 	if _story_flow.has_retreats():
 		await _story_flow.play_retreats()
-		if not is_inside_tree() or _check_battle_end():
-			return
-	if _battle_ended:
+	if not is_inside_tree() or _check_battle_end():
 		return  # 战斗已分胜负，丢弃后续回合信号
 	# L1 埋点：回合切换（按 AGENTS.md 调试埋点强制原则）
 	print("[turn] === 玩家回合 #%d 开始 ===" % turn_num)
@@ -1019,11 +1042,10 @@ func _on_player_phase(turn_num: int) -> void:
 
 func _on_enemy_phase(turn_num: int) -> void:
 	_handoff.cancel()
+	await _fire_battle_events()
 	if _story_flow.has_retreats():
 		await _story_flow.play_retreats()
-		if not is_inside_tree() or _check_battle_end():
-			return
-	if _battle_ended:
+	if not is_inside_tree() or _check_battle_end():
 		return  # 战斗已分胜负，丢弃后续回合信号
 	# L1 埋点：回合切换
 	print("[turn] === 敌方回合 #%d 开始 ===" % turn_num)
@@ -1039,7 +1061,8 @@ func _on_enemy_phase(turn_num: int) -> void:
 
 	# 增援：敌方回合开始时刷入到点波次（先于 AI，使新单位本回合即可行动）
 	_spawn_due_reinforcements(turn_num)
-
+	if _check_battle_end():
+		return
 	turn_director.start_enemy_phase()
 
 
@@ -1183,7 +1206,7 @@ func _studio_frame_for(u: Dictionary) -> Dictionary:
 # 输入
 # ============================================================
 const BattleInput := preload("res://scripts/battle/battle_input.gd")
-const CURSOR_KEY_DIRECTIONS := BattleInput.CURSOR_KEY_DIRECTIONS
+const Bindings := preload("res://scripts/input_bindings.gd")
 var _controls := BattleInput.new(self)
 ## hover 路径重算节流：上次重算时间（毫秒），避免鼠标快速移动时高频跑 find_path + 重建箭头。
 var _last_path_update_msec := 0
@@ -1351,6 +1374,21 @@ func _sync_map_audio() -> void:
 func _engage_boss_music(actor: Dictionary, targets: Array) -> void:
 	if BattleMusic.engage(actor, targets):
 		_update_battle_music()
+		for enemy: Dictionary in [actor] + targets:
+			if enemy.faction == &"enemy" and enemy.get("is_boss", false):
+				var card := preload("res://ui/layouts/boss_card.tscn").instantiate()
+				card.get_node("%Name").text = enemy.name
+				card.get_node("%Title").text = "首领  ·  " + ProfessionData.profession_name(enemy.classId)
+				card.get_node("%Health").text = "HP  %d / %d" % [enemy.hp, EquipmentData.capacity_hp(enemy)]
+				add_child(card)
+				var panel := card.get_node("Panel")
+				var tween := card.create_tween()
+				tween.tween_property(panel, "modulate:a", 1.0, 0.12).from(0.0)
+				tween.tween_interval(0.8)
+				tween.tween_property(panel, "modulate:a", 0.0, 0.18)
+				await tween.finished
+				card.queue_free()
+				return
 
 
 func _update_battle_music(result: StringName = &"") -> void:
@@ -1806,6 +1844,8 @@ func _rewind_player_action(index: int) -> void:
 
 ## 快照回写后的状态机复位（battle_history_flow 回调）：回退后回到空闲态，玩家重新选择。
 func _reset_state_after_rewind() -> void:
+	if chapter.has("battle_events"):
+		_sync_event_weather()
 	_refresh_map_markers()
 	_update_battle_music()
 	if chapter.has("hours_per_turn"):
@@ -1861,7 +1901,6 @@ func _check_battle_end(p_end_of_round: bool = false) -> bool:
 		# 完整回合结束：defend_turns / seize 在此判定（rout 随时判定，兼容旧调用）
 		ctx["end_of_round"] = true
 		ctx["turns_survived"] = turn.turn_number
-		ctx["seize_held"] = _settlement.seize_cell_held()
 	var result := turn.check_victory(enemies, ctx)
 	_update_battle_music(result)
 	if result != &"win" and result != &"lose":
@@ -1869,6 +1908,7 @@ func _check_battle_end(p_end_of_round: bool = false) -> bool:
 	if result == &"win":
 		print("[battle] 胜利！回合数=%d 存活玩家=%d" % [turn.turn_number, _settlement.alive_count(&"player")])
 	else:
+		chapter["defeat_reason"] = turn.defeat_reason
 		print("[battle] 败北 回合数=%d 存活敌方=%d" % [turn.turn_number, _settlement.alive_count(&"enemy")])
 
 	# 置位结束标志，阻止 turn_director 继续推进回合；先演算，后退出。

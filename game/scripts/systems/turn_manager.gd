@@ -21,6 +21,8 @@ var grid: GridSystem
 ##   {&"type": &"seize", &"cell": Vector2i(x, y)}      回合结束占领目标格=胜
 var victory: Dictionary = { &"type": &"rout" }
 var defeat: Dictionary = {}
+var defeat_reason := ""
+const Objectives = preload("res://scripts/systems/battle_objectives.gd")
 
 
 func _init(p_units: Array = [], p_grid: GridSystem = null) -> void:
@@ -44,6 +46,9 @@ func _start_phase(side: StringName) -> void:
 	for u in units:
 		if u.faction != phase or u.get("isDead", false):
 			continue
+		# 先统一记录已闯入的敌人，避免前一名守卫击倒入侵者后后一名守卫仍待命。
+		if u.get("ai") == "guard" and not EnemyAI.dormant(u, units):
+			EnemyAI.alert_guard(u)
 		u.hasMoved = false
 		u.hasActed = false
 		_tick_cooldowns(u)
@@ -85,8 +90,8 @@ func _force_strike(unit: Dictionary, kind: String) -> void:
 	if candidates.is_empty():
 		return
 	var target: Dictionary = candidates[0] if candidates.size() == 1 else candidates.pick_random()
-	var tile := grid.tile_at(target.position.x, target.position.y) if grid != null else {}
-	var preview := CombatSystem.preview(unit, target, tile.get("avoid_bonus", 0), tile.get("def_bonus", 0))
+	EnemyAI.alert_guard(target)
+	var preview := CombatSystem.preview_at(unit, target, grid)
 	var hit := randf() * 100.0 < int(preview.atkHit)
 	WeaponData.spend(unit)
 	forced_strike.emit(unit, target, kind, hit)
@@ -146,8 +151,10 @@ func all_enemy_acted() -> bool:
 ## p_ctx 可选注入（保持确定性、可单测，不引全局）：
 ##   "end_of_round": bool     是否在完整回合结束时调用（defend_turns/seize 仅在此判定）
 ##   "turns_survived": int    已完整度过的回合数（defend_turns 用；缺省用 turn_number）
-##   "seize_held": bool       目标格当前是否有存活玩家单位（seize 用）
 func check_victory(enemies: Array, p_ctx: Dictionary = {}) -> StringName:
+	defeat_reason = Objectives.special_loss(units, defeat)
+	if not defeat_reason.is_empty():
+		return &"lose"
 	var alive_players := false
 	for u in units:
 		if u[&"faction"] == &"player" and not u[&"isDead"]:
@@ -156,16 +163,34 @@ func check_victory(enemies: Array, p_ctx: Dictionary = {}) -> StringName:
 			alive_players = true
 			break
 	if not alive_players:
+		defeat_reason = "正式队员全部阵亡" if defeat.get("require_roster_survivor", false) else "我方全军阵亡"
 		return &"lose"
+	var vtype := String(victory.get(&"type", &"rout"))
+	var ready := not victory.has("require_defeated") or Objectives.defeated(enemies, victory.require_defeated)
+	if vtype == "reach_zone":
+		if victory.has("or_defeat") and Objectives.defeated(enemies, victory.or_defeat):
+			return &"win"
+		if ready and Objectives.zone_won(units, victory, p_ctx, turn_number):
+			return &"win"
+		if victory.has("unit") and not units.any(func(u): return u.faction == &"player" and not u.isDead and Objectives.matches(u, victory.unit)):
+			defeat_reason = "%s无法抵达目标区域" % victory.unit
+			return &"lose"
+		if not victory.has("or_defeat") and victory.has("min_units") and units.filter(
+				func(u): return u.faction == &"player" and not u.isDead).size() < victory.min_units:
+			defeat_reason = "可突围人数不足"
+			return &"lose"
+	if vtype == "boss_hp" and Objectives.boss_at_threshold(units, victory.fraction):
+		return &"win"
 	var alive_enemies := false
 	for e in enemies:
 		if not e[&"isDead"]:
 			alive_enemies = true
 			break
-	if not alive_enemies:
+	if not alive_enemies and vtype != "reach_zone" and not victory.get("full_duration", false):
 		return &"win"
-	var vtype := String(victory.get(&"type", &"rout"))
-	if vtype == "defeat_boss":
+	if vtype == "defeat_boss" and ready:
+		if victory.has("rout_fraction") and enemies.filter(func(e): return e.isDead).size() >= ceili(enemies.size() * victory.rout_fraction):
+			return &"win"
 		var boss_id := StringName(victory.get(&"boss_id", &""))
 		for enemy: Dictionary in enemies:
 			if boss_id != &"" and enemy.get(&"id", &"") == boss_id and enemy[&"isDead"]:
@@ -177,9 +202,11 @@ func check_victory(enemies: Array, p_ctx: Dictionary = {}) -> StringName:
 		if survived >= int(victory.get(&"turns", 1)):
 			return &"win"
 	elif vtype == "seize":
-		if bool(p_ctx.get("seize_held", false)):
-			return &"win"
+		for unit: Dictionary in units:
+			if unit.faction == &"player" and not unit.isDead and unit.get("position") == victory.cell:
+				return &"win"
 	var turn_limit := int(defeat.get(&"turn_limit", victory.get(&"turn_limit", 0)))
 	if turn_limit > 0 and int(p_ctx.get("turns_survived", turn_number)) >= turn_limit:
+		defeat_reason = "第 %d 轮结束时未达成目标" % turn_limit
 		return &"lose"
 	return &"" # null 语义

@@ -2,7 +2,7 @@
 
 地图剧场让场景地图上的角色**走位、面对面对话、镜头跟随**，取代单独弹出的 captions 对话框。一张地图可以挂多个剧场，数据写在地图文档顶层的 `cutscenes` 字段，在 game-archive 地图编辑器的「剧场」标签页编辑。台词可直接引用 `story/captions` 的幕，不必重写。
 
-当前范围：**场景地图（`mapType: "scene"`，即 `campaign_town`）**。战斗地图可以先写剧场，但还不能播放（见文末「后续」）。
+场景地图和战斗地图共用播放器。场景地图在漫步或章回流程中演出，战斗地图在战前、战中和战后的剧情钩子中演出。
 
 ## 数据格式
 
@@ -87,6 +87,12 @@
 | 序章 · 纯白祭坛（`1f6a0c52-…-a100`） | `ch00_prologue_ritual`、`ch00_prologue_fracture`、`ch00_prologue_parting` |
 | 第一章 · 边境望楼与西街口（`1f6a0c52-…-a101`） | `ch01_pre_battle` |
 
+## 战场演出
+
+工作台将战场剧场引用写入 `opening.battleActs`。战前有专用场景舞台时优先在该舞台播放，其余符合条件的幕交给战场。战斗端按章和幕匹配，带选项、缺少绑定或台词顺序不完整时沿用全屏对话。
+
+[战场宿主](../game/scripts/battle/battle_cutscene_host.gd)单独记录演员位置。移动只作用于精灵，靠近演员时优先寻找可达空格。缺席演员的动作跳过，台词照常显示。播放期间锁住战斗输入，跳过和正常结束都会恢复位置、朝向和镜头。用 `battle_story_stages` 核对主线剧场、回退、单位格位和战斗随机序列。
+
 ## 编辑与测试
 
 1. 在 game-archive 打开一张场景地图，切到「剧场」标签页，点「新建剧场」会生成一个模板：主角走到第一位居民身旁对话。
@@ -102,7 +108,7 @@
 godot --path game res://scenes/Battle.tscn -- --studio-map-preview=<地图快照.json> --cutscene=<剧场 id>
 ```
 
-快照即地图 `info.json` 的 `document` 合并 `blocks.json`。Demo 数据在灰石关驿站（`fr_greystone_pass_inn`）：`inn_council_rift`（on_enter，引用 ch02「兄弟决裂」幕）和 `refugee_aunt_plea`（manual，用 `#n` 区分两位难民）。
+快照即地图 `info.json` 的 `document` 合并 `blocks.json`。灰石关驿站（`fr_greystone_pass_inn`）的 `inn_council_rift` 进入时播放，引用 ch02「兄弟决裂」幕。手动剧场 `refugee_aunt_plea` 分别用 `npc_refugee_aunt` 和 `npc_refugee` 绑定两位难民。
 
 ### 已写剧场的地图（2026-12-24，未逐个实机试播）
 
@@ -136,7 +142,6 @@ godot --path game res://scenes/Battle.tscn -- --studio-map-preview=<地图快照
 
 ## 后续
 
-- **战斗地图 host**：在 `battle_story_flow` 的战前和战后钩子里接入，幕里有剧场就走播放器，没有就退回 captions 对话框。必须遵守纯表现约束：不调用 `grid.place_unit`，结束时 sprite 回到逻辑格位，不消耗战斗随机数。
 - 可视化的时间轴和走位编辑器，取代 JSON 文本框。
 - 更多 op：表情或动作切换、音效和 BGM、并行镜头轨、分支选项。
 - `manual` 剧场的游戏内触发，比如和某个 NPC 交谈、走进某片区域。

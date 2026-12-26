@@ -27,6 +27,7 @@ export class BattlefieldError extends Error {
 }
 
 export function hoursPerTurnError(value: unknown): string | null
+export function rosterChangesProblem(document: Record<string, unknown>, checkRoster?: boolean): { error: string; path: string } | null
 
 /** 战棋可用地形 id（11 种），与 `battlefield_loader.gd` 的 `TERRAINS` 同表。 */
 export const TERRAIN_IDS: ReadonlyArray<
@@ -238,6 +239,8 @@ export function setUnitMeta(
     level?: number
     characterId?: string
     isBoss?: boolean
+    ai?: "hunt" | "guard" | "hold" | "support"
+    guard_radius?: number
     /** 固定对话组 id（写入 `dialogue_id`）；`null` 删除回落自动匹配；省略不修改。 */
     dialogueId?: string | null
   },
@@ -261,10 +264,25 @@ export function setVictory(document: object, victory: {
 } | {
   type: "defend_turns"
   turns: number
+  full_duration?: boolean
 } | {
   type: "seize"
   cell: [number, number]
   label?: string
 } | {
+  type: "reach_zone"
+  zone: [number, number, number, number]
+  min_units?: number
+  hold_turns?: number
+  require_defeated?: string
+  or_defeat?: string
+  unit?: string
+  label?: string
+} | {
+  type: "boss_hp"
+  fraction: number
+} | {
   type: "defeat_boss"
+  require_defeated?: string
+  rout_fraction?: number
 } | null): object

@@ -1,0 +1,25 @@
+{
+	"id": "27213b88-6c6b-4700-bc67-d8279cc148b1",
+	"name": "第十一章 · 吞噬彼此的巨兽",
+	"revision": 1,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"name": "第十一章 · 吞噬彼此的巨兽",
+		"published": true,
+		"weather": "rain",
+		"time_of_day": 16,
+		"hours_per_turn": 0.25,
+		"rewards": {
+			"first_clear": {
+				"gold": 400,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 1
+					}
+				]
+			}
+		},
+		"mapId": "abbd7c02-90be-4b30-b8ed-b4f0fdc3cd69"
+	}
+}

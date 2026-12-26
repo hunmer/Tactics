@@ -5,19 +5,26 @@ import { Input } from "@/components/ui/input"
 import { sideLabel, unitLabel } from "./documentView"
 import type { VictoryPlan } from "./shared"
 import type { UnitView, VictoryView } from "./types"
+import { BossHpField, ZoneFields } from "./MissionFields"
+
+type Defeat = NonNullable<VictoryView["defeat"]>
 
 interface VictoryPanelProps {
   victory: VictoryView
   bosses: UnitView[]
   seizing: boolean
   onChange: (victory: VictoryPlan) => void
+  onDefeatChange: (defeat: Defeat) => void
   onToggleSeize: () => void
   onRequestSwitchFromBoss: () => void
   /** 嵌入对话框时置 true：去掉自带卡片外壳与标题（由 DialogHeader 承担）。 */
   embedded?: boolean
 }
 
-export function VictoryPanel({ victory, bosses, seizing, onChange, onToggleSeize, onRequestSwitchFromBoss, embedded = false }: VictoryPanelProps) {
+export function VictoryPanel({ victory, bosses, seizing, onChange, onDefeatChange, onToggleSeize, onRequestSwitchFromBoss, embedded = false }: VictoryPanelProps) {
+  const defeat = victory.defeat ?? {}
+  const escape = defeat.escape
+  const zonePlan = { type: "reach_zone" as const, zone: victory.zone ?? [0, 0, 0, 0], unit: victory.unit, label: victory.label }
   return (
     <section
       aria-labelledby={embedded ? undefined : "victory-heading"}
@@ -28,7 +35,7 @@ export function VictoryPanel({ victory, bosses, seizing, onChange, onToggleSeize
       {!victory.editable ? (
         <div className={embedded ? "grid gap-2 rounded-md border bg-accent/40 p-3" : "mt-3 grid gap-2 rounded-md border bg-accent/40 p-3"}>
           <p className="text-sm">
-            该地图使用 <span className="font-mono text-xs">defeat_boss</span>（击败首领）胜利，当前版本仅保留展示。
+            击败首领（defeat_boss）
           </p>
           <p className="text-xs text-muted-foreground">
             首领依赖（{bosses.length} 名敌方 is_boss 单位）：
@@ -43,6 +50,11 @@ export function VictoryPanel({ victory, bosses, seizing, onChange, onToggleSeize
                 </li>
               ))}
             </ul>
+          )}
+          {bosses.length === 1 && (
+            <Button type="button" variant="outline" size="sm" onClick={() => onChange({ type: "boss_hp", fraction: 0.5 })}>
+              改为首领半血败退
+            </Button>
           )}
           <Button type="button" variant="outline" size="sm" className="mt-1 w-fit" onClick={onRequestSwitchFromBoss}>
             切换为常规胜利条件…
@@ -79,6 +91,34 @@ export function VictoryPanel({ victory, bosses, seizing, onChange, onToggleSeize
                     aria-label="坚守回合数"
                   />
                 </label>
+              )}
+            </VictoryOption>
+            <VictoryOption
+              label="抵达区域（reach_zone）"
+              description="指定角色或任一我方单位行动后进入矩形区域即胜，包含边界。"
+              checked={victory.type === "reach_zone"}
+              onCheck={() => onChange({ type: "reach_zone", zone: [0, 0, 0, 0] })}
+            >
+              {victory.type === "reach_zone" && (
+                <div className="mt-2 grid gap-2 pl-6">
+                  <ZoneFields zone={zonePlan.zone} onChange={zone => onChange({ ...zonePlan, zone })} />
+                  <Input placeholder="区域名称" aria-label="区域名称" value={victory.label ?? ""}
+                    onChange={e => onChange({ ...zonePlan, label: e.target.value })} />
+                  <Input placeholder="指定角色，留空为任意我军" aria-label="指定抵达角色" value={victory.unit ?? ""}
+                    onChange={e => onChange({ ...zonePlan, unit: e.target.value || undefined })} />
+                </div>
+              )}
+            </VictoryOption>
+            <VictoryOption
+              label="击退首领（boss_hp）"
+              description="需要唯一敌方首领，生命值降至指定比例即胜。"
+              checked={victory.type === "boss_hp"}
+              onCheck={() => onChange({ type: "boss_hp", fraction: victory.fraction ?? 0.5 })}
+            >
+              {victory.type === "boss_hp" && (
+                <div className="mt-2 pl-6">
+                  <BossHpField fraction={victory.fraction ?? 0.5} onChange={fraction => onChange({ type: "boss_hp", fraction })} />
+                </div>
               )}
             </VictoryOption>
             <VictoryOption
@@ -126,7 +166,105 @@ export function VictoryPanel({ victory, bosses, seizing, onChange, onToggleSeize
           </div>
         </div>
       )}
+      {victory.type === "defend_turns" && (
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={Boolean(victory.full_duration)}
+            onChange={e => onChange({ type: "defend_turns", turns: victory.turns ?? 1, full_duration: e.target.checked })} />
+          全歼后仍需守满回合
+        </label>
+      )}
+      {victory.type === "defeat_boss" && (
+        <label className="flex items-center justify-between text-sm">
+          或歼敌比例（%）
+          <Input type="number" min={1} max={99} className="w-24" placeholder="不启用"
+            value={victory.rout_fraction ? Math.round(victory.rout_fraction * 100) : ""}
+            onChange={e => onChange({ type: "defeat_boss", rout_fraction: Number(e.target.value) / 100 || undefined })} />
+        </label>
+      )}
+      {victory.type === "reach_zone" && (
+        <>
+          {!victory.unit && <CountField label="同时抵达人数" value={victory.min_units}
+            onChange={min_units => onChange({ ...zonePlan, min_units })} />}
+          <CountField label="连续占领回合" value={victory.hold_turns} placeholder="即时"
+            onChange={hold_turns => onChange({ ...zonePlan, hold_turns })} />
+          <TargetField label="或击败指定敌军" value={victory.or_defeat}
+            onChange={or_defeat => onChange({ ...zonePlan, or_defeat })} />
+        </>
+      )}
+      {(victory.type === "reach_zone" || victory.type === "defeat_boss") && (
+        <TargetField label="必须击败的敌军" value={victory.require_defeated}
+          onChange={require_defeated => onChange(victory.type === "defeat_boss"
+            ? { type: "defeat_boss", require_defeated } : { ...zonePlan, require_defeated })} />
+      )}
+      <fieldset className="grid gap-2 rounded-md border p-3 text-sm">
+        <legend className="px-1 font-medium">附加失败条件</legend>
+        <NameList label="保护对象（任一阵亡即失败）" names={defeat.protect}
+          onChange={protect => onDefeatChange({ ...defeat, protect })} />
+        <label className="flex items-center justify-between">
+          回合上限
+          <Input type="number" min={1} placeholder="不限" className="w-24" value={defeat.turn_limit ?? ""}
+            onChange={e => onDefeatChange({ ...defeat, turn_limit: Number(e.target.value) || undefined })} />
+        </label>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={Boolean(escape)}
+            onChange={e => onDefeatChange({ ...defeat, escape: e.target.checked ? { zone: [0, 0, 0, 0] } : undefined })} />
+          敌军进入下列区域即失败
+        </label>
+        {escape && (
+          <>
+            <ZoneFields zone={escape.zone} onChange={zone => onDefeatChange({ ...defeat, escape: { ...escape, zone } })} />
+            <Input placeholder="区域名称" aria-label="敌方目标区域名称" value={escape.label ?? ""}
+              onChange={e => onDefeatChange({ ...defeat, escape: { ...escape, label: e.target.value } })} />
+            <NameList label="撤离车队（留空为任意敌军）" names={escape.units}
+              onChange={units => onDefeatChange({ ...defeat, escape: { ...escape, units, start_turn: units && escape.start_turn } })} />
+            <CountField label="同时闯入人数" value={escape.min_units}
+              onChange={min_units => onDefeatChange({ ...defeat, escape: { ...escape, min_units } })} />
+            {escape.units && (
+              <label className="flex items-center justify-between">
+                车队出发回合
+                <Input type="number" min={1} className="w-24" value={escape.start_turn ?? 1}
+                  onChange={e => onDefeatChange({ ...defeat, escape: { ...escape, start_turn: Number(e.target.value) || 1 } })} />
+              </label>
+            )}
+          </>
+        )}
+      </fieldset>
     </section>
+  )
+}
+
+function CountField({ label, value, onChange, placeholder = "1" }: {
+  label: string; value?: number; onChange: (next?: number) => void; placeholder?: string
+}) {
+  return (
+    <label className="flex items-center justify-between gap-2 text-sm">
+      {label}
+      <Input type="number" min={1} className="w-24" placeholder={placeholder} value={value ?? ""}
+        onChange={e => onChange(Number(e.target.value) || undefined)} />
+    </label>
+  )
+}
+
+function TargetField({ label, value, onChange }: { label: string; value?: string; onChange: (next?: string) => void }) {
+  return (
+    <label className="grid gap-1 text-sm">
+      {label}
+      <Input key={value} defaultValue={value} placeholder="输入唯一敌军名称，留空取消"
+        onBlur={e => { if (e.target.value.trim() !== (value ?? "")) onChange(e.target.value.trim() || undefined) }} />
+    </label>
+  )
+}
+
+function NameList({ label, names, onChange }: { label: string; names?: string[]; onChange: (next?: string[]) => void }) {
+  return (
+    <label className="grid gap-1">
+      {label}
+      <Input key={names?.join("、")} defaultValue={names?.join("、")} placeholder="多个名称用顿号分隔"
+        onBlur={e => {
+          const values = e.target.value.split(/[、,，]/).map(s => s.trim()).filter(Boolean)
+          if (values.join("、") !== (names ?? []).join("、")) onChange(values.length ? values : undefined)
+        }} />
+    </label>
   )
 }
 

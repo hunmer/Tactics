@@ -83,8 +83,12 @@
 	"ch06": {
 		"captions_file": "ch06_valley_fortress.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
-		"level_ids": [],
-		"battlefield_ids": [],
+		"level_ids": [
+			"5f79f885-c773-4c2e-a1eb-307ba39a32a0"
+		],
+		"battlefield_ids": [
+			"map_06_valley_fortress_assault"
+		],
 		"level_name_contains": [
 			"第六章"
 		],
@@ -144,8 +148,12 @@
 	"ch11": {
 		"captions_file": "ch11_cangji_rift.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
-		"level_ids": [],
-		"battlefield_ids": [],
+		"level_ids": [
+			"27213b88-6c6b-4700-bc67-d8279cc148b1"
+		],
+		"battlefield_ids": [
+			"map_11_cangji_rift"
+		],
 		"level_name_contains": [
 			"第十一章"
 		]
@@ -163,8 +171,12 @@
 	"ch12b": {
 		"captions_file": "ch12b_iron_hooves_east.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
-		"level_ids": [],
-		"battlefield_ids": [],
+		"level_ids": [
+			"8df232fa-0f76-4393-a259-f99f1503cee4"
+		],
+		"battlefield_ids": [
+			"map_12b_east_front_outpost"
+		],
 		"level_name_contains": [
 			"第十二章 B",
 			"第十二章B"
@@ -173,8 +185,12 @@
 	"ch13a": {
 		"captions_file": "ch13a_old_debts.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
-		"level_ids": [],
-		"battlefield_ids": [],
+		"level_ids": [
+			"e8234c13-9b90-4408-bae0-88f3d7d69fad"
+		],
+		"battlefield_ids": [
+			"map_13a_north_slope_pass"
+		],
 		"level_name_contains": [
 			"第十三章 A",
 			"第十三章A"
@@ -190,8 +206,12 @@
 	"ch13b": {
 		"captions_file": "ch13b_old_debts.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
-		"level_ids": [],
-		"battlefield_ids": [],
+		"level_ids": [
+			"c50eb821-6c94-40aa-96d4-725787d27662"
+		],
+		"battlefield_ids": [
+			"map_13b_outpost_valley"
+		],
 		"level_name_contains": [
 			"第十三章 B",
 			"第十三章B"
@@ -199,13 +219,20 @@
 		"required_scenes": [
 			"ch13b_mid_propaganda",
 			"ch13b_find_hero"
-		]
+		],
+		"trigger_overrides": {
+			"ch13b_find_hero": "turn_5_start"
+		}
 	},
 	"ch14a": {
 		"captions_file": "ch14a_sacred_grove_elegy.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
-		"level_ids": [],
-		"battlefield_ids": [],
+		"level_ids": [
+			"094ebb02-ff45-4198-8ca8-a8539e15b22c"
+		],
+		"battlefield_ids": [
+			"map_14a_sacred_grove"
+		],
 		"level_name_contains": [
 			"第十四章 A",
 			"第十四章A"
@@ -213,13 +240,20 @@
 		"required_scenes": [
 			"ch14a_mid_coercion",
 			"ch14a_mid_sacrifice"
-		]
+		],
+		"trigger_overrides": {
+			"ch14a_mid_sacrifice": "turn_10_start"
+		}
 	},
 	"ch14b": {
 		"captions_file": "ch14b_iron_bastion.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
-		"level_ids": [],
-		"battlefield_ids": [],
+		"level_ids": [
+			"00d59849-bfa6-4186-9d46-2fdf6c9dc57c"
+		],
+		"battlefield_ids": [
+			"map_14b_black_iron_bastion"
+		],
 		"level_name_contains": [
 			"第十四章 B",
 			"第十四章B"
@@ -231,15 +265,16 @@
 	"ch15a": {
 		"captions_file": "ch15a_white_embers.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
-		"level_ids": [],
-		"battlefield_ids": [],
+		"level_ids": [
+			"8f724555-8e0e-4dcf-b4ac-f097cb6da8d2"
+		],
+		"battlefield_ids": [
+			"map_15a_aelsa_cathedral"
+		],
 		"level_name_contains": [
 			"第十五章 A",
 			"第十五章A"
 		],
-		"trigger_overrides": {
-			"ch15a_mid_brother_duel": "turn_2_start"
-		},
 		"required_scenes": [
 			"ch15a_mid_brother_duel",
 			"ch15a_mid_hierarch"
@@ -248,8 +283,12 @@
 	"ch15b": {
 		"captions_file": "ch15b_iron_capital_ash.json",
 		"project_id": "2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a",
-		"level_ids": [],
-		"battlefield_ids": [],
+		"level_ids": [
+			"68a83153-fcf1-4cbf-ac57-a0af83944a99"
+		],
+		"battlefield_ids": [
+			"map_15b_ash_snow_road"
+		],
 		"level_name_contains": [
 			"第十五章 B",
 			"第十五章B"

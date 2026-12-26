@@ -54,6 +54,13 @@ func _expect(cond: bool, label: String) -> void:
 
 
 func _run() -> void:
+	var settings := root.get_node("Settings")
+	var previous_speed: int = settings.text_speed
+	var previous_auto: bool = settings.dialogue_auto
+	var had_settings := FileAccess.file_exists(settings.PATH)
+	var saved := FileAccess.get_file_as_bytes(settings.PATH) if had_settings else PackedByteArray()
+	settings.text_speed = 40
+	settings.dialogue_auto = false
 	_prepare_tmp()
 	_group_a_parse_real_ch01()
 	_group_b_scheduler()
@@ -71,7 +78,14 @@ func _run() -> void:
 	await _group_p_prologue()
 	await _group_t_tutorial()
 	_cleanup_tmp()
-	_cleanup_tmp()
+	settings.text_speed = previous_speed
+	settings.dialogue_auto = previous_auto
+	if had_settings:
+		var file := FileAccess.open(settings.PATH, FileAccess.WRITE)
+		file.store_buffer(saved)
+		file.close()
+	elif FileAccess.file_exists(settings.PATH):
+		DirAccess.remove_absolute(settings.PATH)
 	if _failures.is_empty():
 		print("STORY_CAPTIONS_CONTRACT_OK checks=%d" % _checks)
 		quit(0)
@@ -409,6 +423,8 @@ func _test_auto_advance() -> void:
 	view._advance.pressed.emit()
 	view._process(3.0)
 	_expect(overlay._index == 2 and view._choices.visible and not view.is_processing(), "自动模式允许手动翻页并等待选择")
+	_expect(root.get_node("Settings").dialogue_auto, "对话开关应同步系统偏好")
+	button.pressed.emit()
 	overlay.stop()
 
 

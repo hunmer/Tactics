@@ -166,11 +166,18 @@ static func _parse_scenes(raw: Variant, speakers: Dictionary) -> Dictionary:
 				if not option is Dictionary or str(option.get("id", "")).strip_edges().is_empty():
 					return {"ok": false, "error": "幕 %s 的 choices 缺少 id" % scene_id}
 				var next: Variant = option.get("next_scene")
-				choices.append({
+				var choice := {
 					"id": str(option["id"]).strip_edges(),
 					"label": str(option.get("label", option["id"])),
 					"next_scene": next if next is String else "",
-				})
+				}
+				var reply: Variant = option.get("reply_lines", option.get("response_lines"))
+				if reply != null:
+					var response := _parse_lines(reply, speakers, scene_id)
+					if not response.ok:
+						return response
+					choice.reply = response.lines
+				choices.append(choice)
 		if not choices.is_empty():
 			parsed_scene["choices"] = choices
 		scenes.append(parsed_scene)

@@ -51,6 +51,9 @@ test("舞台附在关卡之后，同图只打包一次，已发布的场景直�
   addStoryStages(root, "p", reused, scene, [{}])
   assert.equal(scene.length, 1)
   assert.equal(reused.stages.first.level, "camp")
+  const battle = { chapters }
+  addStoryStages(root, "p", battle, [{ mapId: MAP_B }], [{ cutscenes: [story("c", "second")] }])
+  assert.deepEqual(battle.battleActs, { [MAP_B]: ["second"] })
 })
 
 test("无效舞台只报告，不登记，也不影响没有开场的战役", (t) => {

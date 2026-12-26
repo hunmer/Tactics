@@ -4,7 +4,11 @@
 
 ## 当前实现
 
-[战斗演出](../game/scripts/battle/battle_story_flow.gd)记录选择 ID，标记已读并展开分支。[剧情记录](../game/scripts/story/story_progress.gd)按章去重。[战斗字幕](../game/tests/story_captions_contract.gd)覆盖跳过停在选择处，[画布预览](../game/tests/story_flow_preview_contract.gd)覆盖跨章路线。游戏端[字幕解析](../game/scripts/story/story_captions.gd)只提取选项 ID、标签和下一幕。
+[战斗演出](../game/scripts/battle/battle_story_flow.gd)记录选择 ID，标记已读并展开分支。[剧情记录](../game/scripts/story/story_progress.gd)按章去重。[战斗字幕](../game/tests/story_captions_contract.gd)覆盖跳过停在选择处和选项回应。
+
+- ch10 放行车队直接进入 ch11，截击则进入车队战。ch11 根据下一章套用本路线的战场目标。
+- [战役路线](../game/scripts/campaign/campaign_route.gd)按已保存的选择匹配 ch15a 的 `ending_id` 或 ch15b 的 `next_scene`。ch16 只播命中的一幕。决战结算后、选择前退出，读档先补本线选择。
+- [画布预览契约](../game/tests/story_flow_preview_contract.gd)从实际章回检查两线共七个选项。章节中的通用效果字符串仍需单独实现和验证。
 
 ## 待验收的运行时语义
 

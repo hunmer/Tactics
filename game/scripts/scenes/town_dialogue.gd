@@ -35,7 +35,8 @@ func _input(event: InputEvent) -> void:
 	if _history.visible:
 		super._input(event)
 		return
-	if event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E):
+	var shortcut: bool = event is InputEventKey and event.is_action_pressed("tactics_interact") and not event.is_action_pressed("ui_accept")
+	if event.is_action_pressed("ui_cancel") or shortcut:
 		get_viewport().set_input_as_handled()
 		if _reading and not event.is_action_pressed("ui_cancel"):
 			_request("dialogue.advance")

@@ -4,7 +4,7 @@ extends SrpgView
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 
-const CutscenePlayer := preload("res://scripts/story/cutscene_player.gd")
+var _text_speed := 40
 const HISTORY_AVATAR_SIZE := 72
 const PORTRAIT_FADE_OUT := 0.10
 const PORTRAIT_FADE_IN := 0.15
@@ -167,6 +167,11 @@ func _rebuild_portraits() -> void:
 
 
 func _rebuild() -> void:
+	if is_inside_tree():
+		var settings := get_node("/root/Settings")
+		_text_speed = settings.text_speed
+		_auto_enabled = settings.dialogue_auto
+		_auto_button.text = "自动·开" if _auto_enabled else "自动·关"
 	if _history.visible:
 		_close_history()
 	var battle_mode := bool(model.get("battle_mode", false))
@@ -198,7 +203,7 @@ func _rebuild() -> void:
 			"portrait": str(model.get("history_portrait", model.get(side + "_portrait", ""))),
 		})
 	_reveal_elapsed = 0.0
-	_typing = bool(model.get("typewriter", false)) and _text.text.length() > 1 and not model.has("visible_characters")
+	_typing = _text_speed > 0 and bool(model.get("typewriter", false)) and _text.text.length() > 1 and not model.has("visible_characters")
 	_text.visible_characters = 1 if _typing else int(model.get("visible_characters", -1))
 	_text_scroll.scroll_vertical = 0
 	set_hint(str(model.get("hint", "")))
@@ -295,7 +300,7 @@ func _process(delta: float) -> void:
 			_request("dialogue.advance")
 		return
 	_reveal_elapsed += delta
-	var count := 1 + floori(_reveal_elapsed * CutscenePlayer.REVEAL_CHARS_PER_SECOND)
+	var count := 1 + floori(_reveal_elapsed * _text_speed)
 	if count >= _text.text.length():
 		set_text_reveal(-1)
 	else:
@@ -325,6 +330,7 @@ func _sync_reveal_controls() -> void:
 
 func _toggle_auto() -> void:
 	_auto_enabled = not _auto_enabled
+	get_node("/root/Settings").set_dialogue_auto(_auto_enabled)
 	_auto_button.text = "自动·开" if _auto_enabled else "自动·关"
 	_reset_auto_delay()
 
@@ -343,7 +349,9 @@ func pause_advance() -> void:
 
 
 func focus_first() -> void:
-	if model.get("typewriter", false) and not _advance.disabled:
+	if _choices.visible:
+		_focus_if_visible.call_deferred(_first_focusable(_choices))
+	elif not _advance.disabled:
 		_focus_if_visible.call_deferred(_advance)
 	else:
 		super.focus_first()

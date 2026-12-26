@@ -1,17 +1,8 @@
 ## 战斗输入路由。处理 GUI 前后的事件优先级、快捷键、地图缩放与拖拽。
 extends RefCounted
 
-## 方向键与 WASD 共用移动方向，允许系统按键重复事件。
-const CURSOR_KEY_DIRECTIONS := {
-	KEY_UP: Vector2i.UP,
-	KEY_W: Vector2i.UP,
-	KEY_DOWN: Vector2i.DOWN,
-	KEY_S: Vector2i.DOWN,
-	KEY_LEFT: Vector2i.LEFT,
-	KEY_A: Vector2i.LEFT,
-	KEY_RIGHT: Vector2i.RIGHT,
-	KEY_D: Vector2i.RIGHT,
-}
+const Bindings := preload("res://scripts/input_bindings.gd")
+var _axes := {}
 
 var _key_handlers: Dictionary = {}
 var _battle: Node2D
@@ -34,11 +25,8 @@ func cancel_pan() -> void:
 
 
 func _is_presentation_skip_event(event: InputEvent) -> bool:
-	if event is InputEventKey:
-		var key := event as InputEventKey
-		return key.pressed and not key.echo and key.keycode in [
-			KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE
-		]
+	if event.is_action_pressed("ui_accept") or Bindings.pressed(event, "pan") or Bindings.pressed(event, "cancel"):
+		return true
 	if event is InputEventMouseButton:
 		var mouse := event as InputEventMouseButton
 		return mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT
@@ -47,33 +35,46 @@ func _is_presentation_skip_event(event: InputEvent) -> bool:
 
 ## GUI 分发前处理剧情、回溯、跳过演出和菜单快捷键。
 func handle_input(event: InputEvent) -> void:
+	if _battle.is_inside_tree() and event is not InputEventMouseMotion:
+		_battle.get_node("/root/Settings").track_device(event)
 	if _battle._story_flow != null and _battle._story_flow.dialogue_active():
 		return  # 让剧情视图收到点击，不走 ANIMATING 的跳过逻辑。
 	if _battle._rewind_preview.playing:
 		_battle.get_viewport().set_input_as_handled()
 		return
-	# B2 遭遇转场期间锁死平移、缩放与旋转。
+	if _ui != null and _ui.is_showing_objectives():
+		return
 	if _battle.mode == _battle.Mode.ANIMATING:
 		_consume_animation(event)
 		return
-	if event is InputEventKey:
-		var key := event as InputEventKey
-		var menu_open: bool = _battle.mode == _battle.Mode.MENU and _ui != null and not _ui.is_intel_modal_open()
-		if menu_open and key.pressed and key.keycode in [KEY_UP, KEY_DOWN, KEY_W, KEY_S, KEY_ENTER, KEY_KP_ENTER, KEY_J]:
-			var repeated_confirm: bool = key.echo and not CURSOR_KEY_DIRECTIONS.has(key.keycode)
-			if repeated_confirm or _ui.handle_action_menu_shortcut(key.keycode):
-				_battle.get_viewport().set_input_as_handled()
-				return
-		if key.is_action_pressed("ui_cancel") or key.is_action_pressed("menu_back"):
-			_battle._on_cancel()
+	if event is InputEventJoypadMotion:
+		# 摇杆推到底只触发一次，回中后才可再次转镜头或移动。
+		var direction := signi(roundi(event.axis_value))
+		var last: int = _axes.get(event.axis, 0)
+		_axes[event.axis] = direction
+		if direction == last:
 			_battle.get_viewport().set_input_as_handled()
 			return
-	if _ui != null and _ui.is_intel_modal_open():
-		return
-	if event is InputEventKey and event.keycode == KEY_SPACE and not event.echo:
-		space_pan_active = event.pressed
+	if Bindings.pressed(event, "cancel"):
+		_battle._on_cancel()
 		_battle.get_viewport().set_input_as_handled()
 		return
+	if _ui != null and _ui.is_intel_modal_open():
+		return
+	if _battle.mode == _battle.Mode.MENU and _ui != null and not _ui.is_picking_area():
+		var command := Bindings.first(event, Bindings.MENU.keys())
+		if (event.is_echo() and event.is_action("ui_accept")) or (not command.is_empty() and _ui.handle_action_menu_shortcut(Bindings.MENU[command])):
+			_battle.get_viewport().set_input_as_handled()
+			return
+	if event.is_action("tactics_pan", true) and not event.is_echo():
+		space_pan_active = event.is_action_pressed("tactics_pan", false, true)
+		_battle.get_viewport().set_input_as_handled()
+		return
+	if (event is InputEventJoypadMotion or event is InputEventJoypadButton) and _ui != null \
+			and (_battle.mode in [_battle.Mode.IDLE, _battle.Mode.UNIT_SELECTED] or _ui.is_picking_area()) \
+			and not _ui.has_open_menu():
+		if handle_key_input(event):
+			return
 	if event is InputEventGesture:
 		handle_map_zoom(event)
 
@@ -109,15 +110,11 @@ func handle_unhandled(event: InputEvent) -> void:
 	if _battle._story_flow != null and _battle._story_flow.dialogue_active():
 		_battle.get_viewport().set_input_as_handled()
 		return
-	if event is InputEventKey and event.keycode == KEY_V and (event.is_command_or_control_pressed() or event.alt_pressed):
-		return
-	if event is InputEventKey and event.keycode == KEY_B and event.get_modifiers_mask() != 0:
-		return
 	if _battle._studio_map_preview:
 		handle_studio_preview_input(event)
 		return
 	# 场景判定当前章节能否重看教学，成功开卡后才消费 F1。
-	if event is InputEventKey and event.keycode == KEY_F1 and event.pressed and not event.echo:
+	if Bindings.pressed(event, "tutorial"):
 		if _battle._startup.try_replay_tutorial():
 			_battle.get_viewport().set_input_as_handled()
 		return
@@ -128,12 +125,12 @@ func handle_unhandled(event: InputEvent) -> void:
 			_consume_animation(event)
 		return
 	if _ui != null and _ui.is_intel_modal_open():
-		if event is InputEventKey and event.keycode == KEY_I and event.pressed and not event.echo:
+		if Bindings.pressed(event, "intel"):
 			_battle._toggle_battle_panel()
 		_battle.get_viewport().set_input_as_handled()
 		return
-	if event is InputEventKey:
-		handle_key_input(event as InputEventKey)
+	if event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		handle_key_input(event)
 	elif event is InputEventMouseButton:
 		_handle_mouse_button_input(event as InputEventMouseButton)
 	elif event is InputEventMouseMotion:
@@ -178,41 +175,38 @@ func handle_studio_preview_input(event: InputEvent) -> void:
 				_battle.get_tree().quit()
 
 
-func handle_key_input(k: InputEventKey) -> void:
-	if not k.pressed or (k.echo and not CURSOR_KEY_DIRECTIONS.has(k.keycode)):
-		return
-	if not k.echo and _ui != null and _ui.handle_action_menu_shortcut(k.keycode):
+func handle_key_input(event: InputEvent) -> bool:
+	var route := key_route()
+	var id := Bindings.first(event, route.keys())
+	if id.is_empty():
+		return false
+	route[id].call()
+	if _battle.is_inside_tree():
 		_battle.get_viewport().set_input_as_handled()
-		return
-	var handler: Callable = key_route().get(k.keycode, Callable())
-	if handler.is_valid():
-		handler.call()
-		if k.keycode in [KEY_Q, KEY_E, KEY_Z, KEY_X]:
-			_battle.get_viewport().set_input_as_handled()
+	return true
 
 
 func key_route() -> Dictionary:
 	if _key_handlers.is_empty():
 		_key_handlers = {
-			KEY_ESCAPE: Callable(_battle, "_on_cancel"),
-			KEY_K: Callable(_battle, "_on_cancel"),
-			KEY_ENTER: Callable(_battle, "_on_confirm"),
-			KEY_Z: Callable(_battle, "_rotate_camera").bind(-1),
-			KEY_J: Callable(_battle, "_on_confirm"),
-			KEY_Q: Callable(_battle, "_cycle_movable_unit").bind(-1),
-			KEY_E: Callable(_battle, "_cycle_movable_unit").bind(1),
-			KEY_X: Callable(_battle, "_rotate_camera").bind(1),
-			KEY_V: Callable(_battle, "_toggle_map_projection"),
-			KEY_R: Callable(_battle, "_reset_camera_rotation"),
-			KEY_T: Callable(_battle, "_toggle_enemy_danger"),
-			KEY_G: Callable(_battle, "_toggle_all_enemy_danger"),
-			KEY_I: Callable(_battle, "_toggle_battle_panel"),
+			"cancel": Callable(_battle, "_on_cancel"),
+			"accept": Callable(_battle, "_on_confirm"),
+			"rotate_left": Callable(_battle, "_rotate_camera").bind(-1),
+			"rotate_right": Callable(_battle, "_rotate_camera").bind(1),
+			"previous": Callable(_battle, "_cycle_movable_unit").bind(-1),
+			"next": Callable(_battle, "_cycle_movable_unit").bind(1),
+			"projection": Callable(_battle, "_toggle_map_projection"),
+			"reset_camera": Callable(_battle, "_reset_camera_rotation"),
+			"danger": Callable(_battle, "_toggle_enemy_danger"),
+			"all_danger": Callable(_battle, "_toggle_all_enemy_danger"),
+			"intel": Callable(_battle, "_toggle_battle_panel"),
+			"end_turn": Callable(_battle, "_on_end_turn"),
 		}
 		if not _battle._building_pilot.is_empty():
-			_key_handlers[KEY_B] = _battle._toggle_building_pilot
-		for key: Key in CURSOR_KEY_DIRECTIONS:
-			var direction: Vector2i = CURSOR_KEY_DIRECTIONS[key]
-			_key_handlers[key] = Callable(_battle, "_move_cursor").bind(direction.x, direction.y)
+			_key_handlers["building"] = _battle._toggle_building_pilot
+		for id: String in Bindings.DIRECTIONS:
+			var direction: Vector2i = Bindings.DIRECTIONS[id]
+			_key_handlers[id] = Callable(_battle, "_move_cursor").bind(direction.x, direction.y)
 	return _key_handlers
 
 

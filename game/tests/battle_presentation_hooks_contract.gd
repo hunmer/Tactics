@@ -56,6 +56,47 @@ func _sample_b2_kick(battle: Node, sample: Dictionary, base_position: Vector3, b
 	sample["base_rotation"] = base_rotation
 
 
+func _exercise_battle_stage(battle: Node) -> void:
+	var flow: Node = battle._story_flow
+	var hero := _first_unit(battle, &"player")
+	var sprite: UnitSprite3D = battle._unit_sprites[hero.id]
+	var before := sprite.global_transform
+	var focus: Vector3 = battle.board.camera.focus_position
+	var occupants: Array = battle.grid.cell_to_unit.duplicate(true)
+	var origin: Vector2i = hero.position
+	var goal := origin
+	for offset: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		var cell := origin + offset
+		if battle.grid.can_stand(cell.x, cell.y) and battle.grid.unit_at(cell.x, cell.y).is_empty():
+			goal = cell
+			break
+	_expect(goal != origin, "演出测试需要一个空格")
+	var scene := {"id": "act", "lines": [{"speaker": "hero", "text": "出发。", "emotion": "neutral"}]}
+	flow._chapter_id = "contract"
+	flow._captions = {"scenes": [scene], "speakers": {"hero": {"name": "主角", "side": "left"}}}
+	battle.chapter.cutscenes = [{"captions": {"chapter": "contract", "scene": "act"},
+		"cast": {"hero": "@leader"}, "steps": [
+			{"op": "place", "actor": "hero", "to": goal},
+			{"op": "camera", "focus": "hero", "seconds": 0.0},
+			{"op": "say", "line": 0}]}]
+	var previous: int = battle.mode
+	seed(314159)
+	var expected := randi()
+	seed(314159)
+	flow._play_act(scene)
+	_expect(flow.dialogue_active() and not battle.battle_ui.visible, "演出锁定战斗输入并隐藏 HUD")
+	_expect(sprite.global_position != before.origin and hero.position == origin, "演出走位不改逻辑坐标")
+	flow._active_act.skip_requested.emit()
+	_expect(randi() == expected, "演出与跳过不消耗战斗随机流")
+	_expect(sprite.global_transform == before and hero.position == origin and occupants == battle.grid.cell_to_unit,
+		"跳过后还原棋子和占格")
+	_expect(battle.board.camera.focus_position == focus and battle.mode == previous and not flow.dialogue_active(),
+		"跳过后还原焦点和战斗模式")
+	flow._captions = {}
+	flow._chapter_id = ""
+	battle.chapter.erase("cutscenes")
+
+
 func _exercise_b2_camera_kick(battle: Node) -> void:
 	# BattleReady 后对峙必须已同时还原角度属性与实际变换。
 	var camera: Camera3D = battle.board.camera
@@ -74,7 +115,13 @@ func _exercise_b2_camera_kick(battle: Node) -> void:
 		if phase == &"strike":
 			_sample_b2_kick(battle, sample, base_position, base_rotation)
 	battle.action_anim.phase_started.connect(on_phase)
+	var cards := []
+	battle.child_entered_tree.connect(func(node):
+		if node.name == "BossCard":
+			cards.append(node.get_node("%Name").text))
 	await battle._resolve_combat(attacker, defender, Callable())
+	await battle._engage_boss_music(attacker, [defender])
+	_expect(cards == [defender.name], "首领名牌仅在首次接战展示")
 	_expect(root.get_node("Bgm").track_id == "bgm_battle_boss", "首领实际接战后切曲")
 	battle.action_anim.phase_started.disconnect(on_phase)
 	_expect(float(sample["offset"]) > 0.0001, "B2 ActionAnim strike 未产生 presentation_offset")
@@ -235,6 +282,7 @@ func _run() -> void:
 	await b2.battle_ready
 	_expect(root.get_node("Bgm").track_id == "bgm_battle_player_adv", "开场切换我方战斗曲")
 	_expect((b2.board.camera.presentation_offset as Vector3).is_zero_approx(), "连续战斗继承上一场相机附加位移")
+	_exercise_battle_stage(b2)
 	await _exercise_b2_camera_kick(b2)
 	await _exercise_visual_and_sound_hooks(b2)
 	await _exercise_result_skip(b2)

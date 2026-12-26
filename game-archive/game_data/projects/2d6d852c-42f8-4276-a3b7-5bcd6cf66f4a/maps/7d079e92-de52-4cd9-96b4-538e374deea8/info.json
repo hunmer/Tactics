@@ -1,20 +1,21 @@
 {
 	"id": "7d079e92-de52-4cd9-96b4-538e374deea8",
 	"name": "第十二章 A · 东境高地临时营寨",
-	"revision": 5,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 6,
+	"updatedAt": "2026-12-26T03:11:37.352Z",
 	"document": {
 		"id": "map_12a_east_highland_camp",
 		"name": "第十二章 A · 东境高地临时营寨",
 		"description": "56×56 高地阻击战：西端坡顶营寨、半毁木栅、曲折石阶与南北碎石坡组成四层迟滞阵地；圣裁军自东坡脚三路仰攻，第3/6/9回合自东缘增援。",
 		"hosting": false,
 		"victory": {
-			"type": "defeat_boss",
+			"type": "boss_hp",
 			"note": "击退年轻圣裁骑士所率先遣队；其HP降至五成触发败退演出",
 			"custom": {
 				"event": "ch12a_mid_assault",
 				"boss_hp_fraction": 0.5
-			}
+			},
+			"fraction": 0.5
 		},
 		"defeat": {
 			"type": "all_players_dead",
@@ -30,6 +31,19 @@
 					"y_min": 22,
 					"y_max": 40
 				}
+			},
+			"protect": [
+				"主角",
+				"精灵同伴"
+			],
+			"escape": {
+				"zone": [
+					0,
+					22,
+					8,
+					40
+				],
+				"label": "主帅营寨"
 			}
 		},
 		"buildings": [
@@ -183,7 +197,8 @@
 				"level": 12,
 				"x": 42,
 				"y": 24,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -191,7 +206,8 @@
 				"level": 12,
 				"x": 42,
 				"y": 27,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -199,7 +215,8 @@
 				"level": 12,
 				"x": 42,
 				"y": 30,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -207,7 +224,8 @@
 				"level": 12,
 				"x": 42,
 				"y": 33,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "hunt"
 			},
 			{
 				"class": "soldier",
@@ -215,7 +233,9 @@
 				"level": 12,
 				"x": 44,
 				"y": 24,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "soldier",
@@ -223,7 +243,9 @@
 				"level": 12,
 				"x": 44,
 				"y": 27,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "soldier",
@@ -231,7 +253,9 @@
 				"level": 12,
 				"x": 44,
 				"y": 30,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "soldier",
@@ -239,7 +263,9 @@
 				"level": 12,
 				"x": 44,
 				"y": 33,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "knight",
@@ -247,7 +273,9 @@
 				"level": 12,
 				"x": 44,
 				"y": 20,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "knight",
@@ -255,7 +283,9 @@
 				"level": 12,
 				"x": 46,
 				"y": 20,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "knight",
@@ -263,7 +293,9 @@
 				"level": 12,
 				"x": 48,
 				"y": 20,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "knight",
@@ -271,7 +303,9 @@
 				"level": 12,
 				"x": 44,
 				"y": 22,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "knight",
@@ -279,7 +313,9 @@
 				"level": 12,
 				"x": 46,
 				"y": 22,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "knight",
@@ -287,7 +323,9 @@
 				"level": 12,
 				"x": 48,
 				"y": 22,
-				"asset_id": "unit_heavy_knight"
+				"asset_id": "unit_heavy_knight",
+				"ai": "guard",
+				"guard_radius": 6
 			},
 			{
 				"class": "bishop",
@@ -295,7 +333,8 @@
 				"level": 12,
 				"x": 48,
 				"y": 26,
-				"asset_id": "unit_theocracy_cleric"
+				"asset_id": "unit_theocracy_cleric",
+				"ai": "support"
 			},
 			{
 				"class": "bishop",
@@ -303,7 +342,8 @@
 				"level": 12,
 				"x": 50,
 				"y": 26,
-				"asset_id": "unit_theocracy_cleric"
+				"asset_id": "unit_theocracy_cleric",
+				"ai": "support"
 			},
 			{
 				"class": "bishop",
@@ -311,7 +351,8 @@
 				"level": 12,
 				"x": 48,
 				"y": 30,
-				"asset_id": "unit_theocracy_cleric"
+				"asset_id": "unit_theocracy_cleric",
+				"ai": "support"
 			},
 			{
 				"class": "bishop",
@@ -319,7 +360,8 @@
 				"level": 12,
 				"x": 50,
 				"y": 30,
-				"asset_id": "unit_theocracy_cleric"
+				"asset_id": "unit_theocracy_cleric",
+				"ai": "support"
 			},
 			{
 				"class": "assassin",
@@ -327,7 +369,8 @@
 				"level": 12,
 				"x": 47,
 				"y": 14,
-				"asset_id": "unit_bandit_raider"
+				"asset_id": "unit_bandit_raider",
+				"ai": "hunt"
 			},
 			{
 				"class": "assassin",
@@ -335,7 +378,8 @@
 				"level": 12,
 				"x": 47,
 				"y": 43,
-				"asset_id": "unit_bandit_raider"
+				"asset_id": "unit_bandit_raider",
+				"ai": "hunt"
 			},
 			{
 				"class": "lancer",
@@ -343,7 +387,9 @@
 				"level": 14,
 				"x": 47,
 				"y": 27,
-				"is_boss": true
+				"is_boss": true,
+				"ai": "guard",
+				"guard_radius": 4
 			},
 			{
 				"class": "lancer",
@@ -351,7 +397,9 @@
 				"level": 13,
 				"x": 46,
 				"y": 27,
-				"asset_id": "unit_theocracy_lancer"
+				"asset_id": "unit_theocracy_lancer",
+				"ai": "guard",
+				"guard_radius": 5
 			},
 			{
 				"class": "lancer",
@@ -359,7 +407,9 @@
 				"level": 13,
 				"x": 47,
 				"y": 29,
-				"asset_id": "unit_theocracy_lancer"
+				"asset_id": "unit_theocracy_lancer",
+				"ai": "guard",
+				"guard_radius": 5
 			},
 			{
 				"class": "lancer",
@@ -367,7 +417,9 @@
 				"level": 13,
 				"x": 46,
 				"y": 29,
-				"asset_id": "unit_theocracy_lancer"
+				"asset_id": "unit_theocracy_lancer",
+				"ai": "guard",
+				"guard_radius": 5
 			}
 		],
 		"user_assets": {
@@ -2260,15 +2312,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "白金盾阵2",
-						"level": 12,
-						"x": 42,
-						"y": 27,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2276,23 +2321,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 30,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "白金盾阵4",
-						"level": 12,
-						"x": 42,
-						"y": 33,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "白金盾阵5",
-						"level": 12,
-						"x": 44,
-						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2300,15 +2330,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 27,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "白金盾阵7",
-						"level": 12,
-						"x": 44,
-						"y": 30,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -2316,7 +2340,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 33,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2324,31 +2350,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 20,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "圣裁重步兵2",
-						"level": 12,
-						"x": 46,
-						"y": 20,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "圣裁重步兵3",
-						"level": 12,
-						"x": 48,
-						"y": 20,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "圣裁重步兵4",
-						"level": 12,
-						"x": 44,
-						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2356,15 +2360,9 @@
 						"level": 12,
 						"x": 46,
 						"y": 22,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "圣裁重步兵6",
-						"level": 12,
-						"x": 48,
-						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "bishop",
@@ -2372,15 +2370,8 @@
 						"level": 12,
 						"x": 48,
 						"y": 26,
-						"asset_id": "unit_theocracy_cleric"
-					},
-					{
-						"class": "bishop",
-						"name": "圣光施法者2",
-						"level": 12,
-						"x": 50,
-						"y": 26,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "bishop",
@@ -2388,23 +2379,8 @@
 						"level": 12,
 						"x": 48,
 						"y": 30,
-						"asset_id": "unit_theocracy_cleric"
-					},
-					{
-						"class": "bishop",
-						"name": "圣光施法者4",
-						"level": 12,
-						"x": 50,
-						"y": 30,
-						"asset_id": "unit_theocracy_cleric"
-					},
-					{
-						"class": "assassin",
-						"name": "圣裁斥候北翼",
-						"level": 12,
-						"x": 47,
-						"y": 14,
-						"asset_id": "unit_bandit_raider"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "lancer",
@@ -2412,10 +2388,14 @@
 						"level": 14,
 						"x": 47,
 						"y": 27,
-						"is_boss": true
+						"is_boss": true,
+						"ai": "guard",
+						"guard_radius": 4
 					}
 				],
-				"deploymentLimit": 14
+				"deploymentLimit": 14,
+				"reinforcements": [],
+				"enemyHpPercent": 65
 			},
 			"regular": {
 				"playerUnits": [
@@ -2441,15 +2421,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "白金盾阵2",
-						"level": 12,
-						"x": 42,
-						"y": 27,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2457,23 +2430,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 30,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "白金盾阵4",
-						"level": 12,
-						"x": 42,
-						"y": 33,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "白金盾阵5",
-						"level": 12,
-						"x": 44,
-						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2481,15 +2439,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 27,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "soldier",
-						"name": "白金盾阵7",
-						"level": 12,
-						"x": 44,
-						"y": 30,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -2497,7 +2449,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 33,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2505,31 +2459,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 20,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "圣裁重步兵2",
-						"level": 12,
-						"x": 46,
-						"y": 20,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "圣裁重步兵3",
-						"level": 12,
-						"x": 48,
-						"y": 20,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "圣裁重步兵4",
-						"level": 12,
-						"x": 44,
-						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2537,15 +2469,9 @@
 						"level": 12,
 						"x": 46,
 						"y": 22,
-						"asset_id": "unit_heavy_knight"
-					},
-					{
-						"class": "knight",
-						"name": "圣裁重步兵6",
-						"level": 12,
-						"x": 48,
-						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "bishop",
@@ -2553,15 +2479,8 @@
 						"level": 12,
 						"x": 48,
 						"y": 26,
-						"asset_id": "unit_theocracy_cleric"
-					},
-					{
-						"class": "bishop",
-						"name": "圣光施法者2",
-						"level": 12,
-						"x": 50,
-						"y": 26,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "bishop",
@@ -2569,31 +2488,8 @@
 						"level": 12,
 						"x": 48,
 						"y": 30,
-						"asset_id": "unit_theocracy_cleric"
-					},
-					{
-						"class": "bishop",
-						"name": "圣光施法者4",
-						"level": 12,
-						"x": 50,
-						"y": 30,
-						"asset_id": "unit_theocracy_cleric"
-					},
-					{
-						"class": "assassin",
-						"name": "圣裁斥候北翼",
-						"level": 12,
-						"x": 47,
-						"y": 14,
-						"asset_id": "unit_bandit_raider"
-					},
-					{
-						"class": "assassin",
-						"name": "圣裁斥候南翼",
-						"level": 12,
-						"x": 47,
-						"y": 43,
-						"asset_id": "unit_bandit_raider"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "lancer",
@@ -2601,18 +2497,14 @@
 						"level": 14,
 						"x": 47,
 						"y": 27,
-						"is_boss": true
-					},
-					{
-						"class": "lancer",
-						"name": "银枪亲卫1",
-						"level": 13,
-						"x": 46,
-						"y": 27,
-						"asset_id": "unit_theocracy_lancer"
+						"is_boss": true,
+						"ai": "guard",
+						"guard_radius": 4
 					}
 				],
-				"deploymentLimit": 14
+				"deploymentLimit": 14,
+				"reinforcements": [],
+				"enemyHpPercent": 80
 			},
 			"hero": {
 				"playerUnits": [
@@ -2638,7 +2530,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2646,7 +2539,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 27,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2654,7 +2548,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 30,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2662,7 +2557,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 33,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2670,7 +2566,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -2678,7 +2576,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 27,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -2686,7 +2586,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 30,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -2694,7 +2596,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 33,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2702,7 +2606,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 20,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2710,7 +2616,9 @@
 						"level": 12,
 						"x": 46,
 						"y": 20,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2718,7 +2626,9 @@
 						"level": 12,
 						"x": 48,
 						"y": 20,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2726,7 +2636,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2734,7 +2646,9 @@
 						"level": 12,
 						"x": 46,
 						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2742,7 +2656,9 @@
 						"level": 12,
 						"x": 48,
 						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "bishop",
@@ -2750,7 +2666,8 @@
 						"level": 12,
 						"x": 48,
 						"y": 26,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "bishop",
@@ -2758,7 +2675,8 @@
 						"level": 12,
 						"x": 50,
 						"y": 26,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "bishop",
@@ -2766,7 +2684,8 @@
 						"level": 12,
 						"x": 48,
 						"y": 30,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "bishop",
@@ -2774,7 +2693,8 @@
 						"level": 12,
 						"x": 50,
 						"y": 30,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "assassin",
@@ -2782,7 +2702,8 @@
 						"level": 12,
 						"x": 47,
 						"y": 14,
-						"asset_id": "unit_bandit_raider"
+						"asset_id": "unit_bandit_raider",
+						"ai": "hunt"
 					},
 					{
 						"class": "assassin",
@@ -2790,7 +2711,8 @@
 						"level": 12,
 						"x": 47,
 						"y": 43,
-						"asset_id": "unit_bandit_raider"
+						"asset_id": "unit_bandit_raider",
+						"ai": "hunt"
 					},
 					{
 						"class": "lancer",
@@ -2798,7 +2720,9 @@
 						"level": 14,
 						"x": 47,
 						"y": 27,
-						"is_boss": true
+						"is_boss": true,
+						"ai": "guard",
+						"guard_radius": 4
 					},
 					{
 						"class": "lancer",
@@ -2806,7 +2730,9 @@
 						"level": 13,
 						"x": 46,
 						"y": 27,
-						"asset_id": "unit_theocracy_lancer"
+						"asset_id": "unit_theocracy_lancer",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "lancer",
@@ -2814,7 +2740,9 @@
 						"level": 13,
 						"x": 47,
 						"y": 29,
-						"asset_id": "unit_theocracy_lancer"
+						"asset_id": "unit_theocracy_lancer",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "lancer",
@@ -2822,7 +2750,9 @@
 						"level": 13,
 						"x": 46,
 						"y": 29,
-						"asset_id": "unit_theocracy_lancer"
+						"asset_id": "unit_theocracy_lancer",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "soldier",
@@ -2830,7 +2760,9 @@
 						"level": 12,
 						"x": 42,
 						"y": 23,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -2838,7 +2770,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 26,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					}
 				],
 				"deploymentLimit": 14
@@ -2867,7 +2801,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2875,7 +2810,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 27,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2883,7 +2819,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 30,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2891,7 +2828,8 @@
 						"level": 12,
 						"x": 42,
 						"y": 33,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "hunt"
 					},
 					{
 						"class": "soldier",
@@ -2899,7 +2837,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 24,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -2907,7 +2847,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 27,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -2915,7 +2857,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 30,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -2923,7 +2867,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 33,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2931,7 +2877,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 20,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2939,7 +2887,9 @@
 						"level": 12,
 						"x": 46,
 						"y": 20,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2947,7 +2897,9 @@
 						"level": 12,
 						"x": 48,
 						"y": 20,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2955,7 +2907,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2963,7 +2917,9 @@
 						"level": 12,
 						"x": 46,
 						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -2971,7 +2927,9 @@
 						"level": 12,
 						"x": 48,
 						"y": 22,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "bishop",
@@ -2979,7 +2937,8 @@
 						"level": 12,
 						"x": 48,
 						"y": 26,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "bishop",
@@ -2987,7 +2946,8 @@
 						"level": 12,
 						"x": 50,
 						"y": 26,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "bishop",
@@ -2995,7 +2955,8 @@
 						"level": 12,
 						"x": 48,
 						"y": 30,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "bishop",
@@ -3003,7 +2964,8 @@
 						"level": 12,
 						"x": 50,
 						"y": 30,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					},
 					{
 						"class": "assassin",
@@ -3011,7 +2973,8 @@
 						"level": 12,
 						"x": 47,
 						"y": 14,
-						"asset_id": "unit_bandit_raider"
+						"asset_id": "unit_bandit_raider",
+						"ai": "hunt"
 					},
 					{
 						"class": "assassin",
@@ -3019,7 +2982,8 @@
 						"level": 12,
 						"x": 47,
 						"y": 43,
-						"asset_id": "unit_bandit_raider"
+						"asset_id": "unit_bandit_raider",
+						"ai": "hunt"
 					},
 					{
 						"class": "lancer",
@@ -3027,7 +2991,9 @@
 						"level": 14,
 						"x": 47,
 						"y": 27,
-						"is_boss": true
+						"is_boss": true,
+						"ai": "guard",
+						"guard_radius": 4
 					},
 					{
 						"class": "lancer",
@@ -3035,7 +3001,9 @@
 						"level": 13,
 						"x": 46,
 						"y": 27,
-						"asset_id": "unit_theocracy_lancer"
+						"asset_id": "unit_theocracy_lancer",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "lancer",
@@ -3043,7 +3011,9 @@
 						"level": 13,
 						"x": 47,
 						"y": 29,
-						"asset_id": "unit_theocracy_lancer"
+						"asset_id": "unit_theocracy_lancer",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "lancer",
@@ -3051,7 +3021,9 @@
 						"level": 13,
 						"x": 46,
 						"y": 29,
-						"asset_id": "unit_theocracy_lancer"
+						"asset_id": "unit_theocracy_lancer",
+						"ai": "guard",
+						"guard_radius": 5
 					},
 					{
 						"class": "soldier",
@@ -3059,7 +3031,9 @@
 						"level": 12,
 						"x": 42,
 						"y": 23,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "soldier",
@@ -3067,7 +3041,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 26,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "knight",
@@ -3075,7 +3051,9 @@
 						"level": 12,
 						"x": 44,
 						"y": 21,
-						"asset_id": "unit_heavy_knight"
+						"asset_id": "unit_heavy_knight",
+						"ai": "guard",
+						"guard_radius": 6
 					},
 					{
 						"class": "bishop",
@@ -3083,7 +3061,8 @@
 						"level": 12,
 						"x": 50,
 						"y": 29,
-						"asset_id": "unit_theocracy_cleric"
+						"asset_id": "unit_theocracy_cleric",
+						"ai": "support"
 					}
 				],
 				"deploymentLimit": 14

@@ -19,6 +19,9 @@ const StoryBindingsScript = preload("res://scripts/story/story_bindings.gd")
 const StoryCaptionsLoaderScript = preload("res://scripts/story/story_captions_loader.gd")
 const StoryActSchedulerScript = preload("res://scripts/battle/story_act_scheduler.gd")
 const StoryCaptionsOverlayScript = preload("res://scripts/battle/story_captions_overlay.gd")
+const StageHost := preload("res://scripts/battle/battle_cutscene_host.gd")
+const StagePlayer := preload("res://scripts/story/cutscene_player.gd")
+var stage: Node2D
 
 ## captions 解析产物（空 = 未装配，各钩子零行为）。
 var _captions: Dictionary = {}
@@ -222,6 +225,10 @@ func turn_act(turn_num: int) -> void:
 	await _play_all(func() -> Dictionary: return _scheduler.act_for_boss_or_turn(turn_num))
 
 
+func event_act(act_id: String) -> void:
+	await _play_all(func() -> Dictionary: return _scheduler.scene_by_id(act_id))
+
+
 func boss_engage_act(attacker: Dictionary, defender: Dictionary) -> void:
 	if bool(attacker.get("is_boss", false)) or bool(defender.get("is_boss", false)):
 		# boss 接战无视回合门槛（turn -1）：接战本身即命中条件。
@@ -385,8 +392,18 @@ func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 	add_child(overlay)
 	var picked: Array = [""]
 	overlay.choice_selected.connect(func(choice_id: String) -> void: picked[0] = choice_id)
+	var performance := _performance(scene) if choices.is_empty() else {}
+	overlay.staged = not performance.is_empty()
 	overlay.play(_captions, scene, end_label)
-	await overlay.finished
+	if overlay.staged:
+		var player := StagePlayer.new()
+		add_child(player)
+		overlay.skip_requested.connect(player.skip)
+		await player.play(performance, StageHost.new(stage, overlay), _captions)
+		player.queue_free()
+		overlay.stop()
+	else:
+		await overlay.finished
 	_active_act = null
 	if not is_inside_tree():
 		return
@@ -400,5 +417,27 @@ func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 		session.mark_story_scene_seen(_chapter_id, scene_id)
 	for choice: Dictionary in choices:
 		if choice["id"] == picked[0]:
+			if choice.has("reply"):
+				await _play_act({"id": scene_id + "/" + str(choice.id), "title": scene.get("title", ""),
+					"lines": choice.reply}, end_label)
 			await _play_act(_scheduler.scene_by_id(choice["next_scene"]), end_label)
 			return
+
+
+## 旧剧场由手动触发。对白版本不匹配时保留整幕，避免漏句或越界。
+func _performance(scene: Dictionary) -> Dictionary:
+	if not is_instance_valid(stage):
+		return {}
+	for entry: Dictionary in stage.chapter.get("cutscenes", []):
+		var ref: Dictionary = entry.get("captions", {})
+		if ref.get("scene") != scene.id or ref.get("chapter") != _chapter_id:
+			continue
+		var lines: Array = []
+		for step: Dictionary in entry.steps:
+			if step.op == "say" and step.has("line"):
+				lines.append(step.line)
+		if lines == range(scene.lines.size()):
+			var performance := entry.duplicate()
+			performance.trigger = "story"
+			return performance
+	return {}

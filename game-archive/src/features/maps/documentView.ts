@@ -39,6 +39,8 @@ export function documentUnits(document: BattlefieldDocument): UnitView[] {
         dialogueId: typeof unit.dialogue_id === "string" ? unit.dialogue_id : undefined,
         resistances: unit.resistances as UnitView["resistances"],
         immunities: unit.immunities as UnitView["immunities"],
+        ai: unit.ai as UnitView["ai"],
+        guard_radius: unit.guard_radius as number | undefined,
         isBoss: unit.is_boss === true,
       })
     })
@@ -62,8 +64,9 @@ export function bossUnits(document: BattlefieldDocument): UnitView[] {
 
 export function victoryView(document: BattlefieldDocument): VictoryView {
   const raw = asRecord(document).victory
+  const defeat = asRecord(document).defeat as VictoryView["defeat"]
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
-    return { type: "rout", editable: true, hasRaw: false }
+    return { type: "rout", editable: true, hasRaw: false, defeat }
   }
   const record = raw as Record<string, unknown>
   const type = typeof record.type === "string" ? record.type : "rout"
@@ -78,7 +81,18 @@ export function victoryView(document: BattlefieldDocument): VictoryView {
     cell = [record.cell[0], record.cell[1]]
   }
   const label = typeof record.label === "string" ? record.label : undefined
-  return { type, turns, cell, label, editable: type !== "defeat_boss", hasRaw: true }
+  const fraction = typeof record.fraction === "number" ? record.fraction : undefined
+  const zone = Array.isArray(record.zone) && record.zone.length === 4 ? record.zone as VictoryView["zone"] : undefined
+  const unit = typeof record.unit === "string" ? record.unit : undefined
+  return {
+    type, turns, cell, label, fraction, zone, unit, defeat, editable: type !== "defeat_boss", hasRaw: true,
+    min_units: typeof record.min_units === "number" ? record.min_units : undefined,
+    hold_turns: typeof record.hold_turns === "number" ? record.hold_turns : undefined,
+    full_duration: record.full_duration === true,
+    require_defeated: typeof record.require_defeated === "string" ? record.require_defeated : undefined,
+    or_defeat: typeof record.or_defeat === "string" ? record.or_defeat : undefined,
+    rout_fraction: typeof record.rout_fraction === "number" ? record.rout_fraction : undefined,
+  }
 }
 
 export function documentShape(document: BattlefieldDocument): GridShape {

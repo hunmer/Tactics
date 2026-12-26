@@ -59,7 +59,10 @@ func _init(payload: Dictionary) -> void:
 			error = "流程连线指向不存在的节点。"
 			return
 		(edges[value["from"]] as Array).append(value)
-	_build_routes(ordered, edges)
+	if flow.get("choose_ending", false):
+		starts = ordered
+	else:
+		_build_routes(ordered, edges)
 
 
 func _build_routes(ordered: Array[String], edges: Dictionary) -> void:

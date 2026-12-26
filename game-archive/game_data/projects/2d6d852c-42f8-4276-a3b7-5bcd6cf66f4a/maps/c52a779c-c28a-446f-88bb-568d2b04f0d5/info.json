@@ -1,8 +1,8 @@
 {
 	"id": "c52a779c-c28a-446f-88bb-568d2b04f0d5",
 	"name": "第一章 · 银泪河东渡口",
-	"revision": 9,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 10,
+	"updatedAt": "2026-12-26T03:19:44.696Z",
 	"document": {
 		"id": "ch01_silver_tear_ford",
 		"name": "第一章 · 银泪河东渡口",
@@ -82,7 +82,9 @@
 				"level": 3,
 				"x": 3,
 				"y": 5,
-				"is_boss": true
+				"is_boss": true,
+				"ai": "guard",
+				"guard_radius": 2
 			},
 			{
 				"class": "knight",
@@ -106,7 +108,8 @@
 				"level": 1,
 				"x": 2,
 				"y": 6,
-				"asset_id": "unit_crossbowman"
+				"asset_id": "unit_crossbowman",
+				"ai": "hold"
 			}
 		],
 		"user_assets": {
@@ -1592,13 +1595,17 @@
 						"class": "lancer",
 						"name": "帝国增援游骑",
 						"level": 2,
-						"asset_id": "unit_imperial_cavalry"
+						"asset_id": "unit_imperial_cavalry",
+						"ai": "guard",
+						"guard_radius": 3
 					},
 					{
 						"class": "archer",
 						"name": "帝国增援弓手",
 						"level": 1,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_crossbowman",
+						"ai": "guard",
+						"guard_radius": 3
 					}
 				],
 				"positions": [
@@ -1619,13 +1626,17 @@
 						"class": "knight",
 						"name": "帝国精锐重骑",
 						"level": 2,
-						"asset_id": "unit_imperial_cavalry"
+						"asset_id": "unit_imperial_cavalry",
+						"ai": "guard",
+						"guard_radius": 3
 					},
 					{
 						"class": "swordsman",
 						"name": "帝国先锋剑士",
 						"level": 2,
-						"asset_id": "unit_imperial_soldier"
+						"asset_id": "unit_imperial_soldier",
+						"ai": "guard",
+						"guard_radius": 3
 					}
 				],
 				"positions": [

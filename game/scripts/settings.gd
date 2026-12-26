@@ -9,6 +9,13 @@ extends Node
 
 signal tile_edge_blend_changed(enabled: bool)
 signal battle_shake_flash_changed(enabled: bool)
+signal controls_changed
+
+const Bindings := preload("res://scripts/input_bindings.gd")
+const TEXT_SPEEDS := [20, 40, 80, 0]
+var text_speed := 40
+var dialogue_auto := false
+var key_bindings := {}
 
 const PATH := "user://settings.cfg"
 const PREVIEW_PATH := "user://studio_preview_window.cfg"
@@ -56,6 +63,7 @@ var _volumes := {}
 
 func _ready() -> void:
 	_load()
+	Bindings.install(key_bindings)
 	for key: String in VOLUME_BUSES:
 		_apply_volume(key)
 	if CmdArgs.has_flag("studio-map-preview") or CmdArgs.has_flag("story-flow-preview"):
@@ -115,10 +123,67 @@ func _load() -> void:
 	skip_enemy_anim = skip_raw if typeof(skip_raw) == TYPE_BOOL else false
 	var shake_flash: Variant = cfg.get_value(SECTION_BATTLE, KEY_BATTLE_SHAKE_FLASH, true)
 	battle_shake_flash = shake_flash if shake_flash is bool else true
+	var speed: Variant = cfg.get_value("dialogue", "text_speed", 40)
+	text_speed = speed if speed is int and speed in TEXT_SPEEDS else 40
+	var autoplay: Variant = cfg.get_value("dialogue", "auto", false)
+	dialogue_auto = autoplay if autoplay is bool else false
+	key_bindings.clear()
+	if cfg.has_section("controls"):
+		var keys := {}
+		for id: String in cfg.get_section_keys("controls"):
+			var code: Variant = cfg.get_value("controls", id)
+			if Bindings.ACTIONS.has(id) and code is int:
+				keys[id] = code
+		# 一次校验整张表，允许通过临时按键交换两个快捷键。
+		if keys.keys().all(func(id): return Bindings.conflict(id, keys[id], keys).is_empty()):
+			key_bindings = keys
+
+
+func _input(event: InputEvent) -> void:
+	track_device(event)
+
+
+func track_device(event: InputEvent) -> void:
+	var pad := event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5)
+	if not pad and not (event is InputEventKey or event is InputEventMouseButton):
+		return
+	if pad != Bindings.using_pad:
+		Bindings.using_pad = pad
+		controls_changed.emit()
+
+
+func rebind(id: String, code: int) -> String:
+	var error := Bindings.conflict(id, code, key_bindings)
+	if not error.is_empty():
+		return error
+	if code == Bindings.ACTIONS[id][1]:
+		key_bindings.erase(id)
+	else:
+		key_bindings[id] = code
+	Bindings.install(key_bindings)
+	controls_changed.emit()
+	save()
+	return ""
+
+
+func set_text_speed(value: int) -> void:
+	if value in TEXT_SPEEDS and value != text_speed:
+		text_speed = value
+		save()
+
+
+func set_dialogue_auto(value: bool) -> void:
+	if value != dialogue_auto:
+		dialogue_auto = value
+		save()
 
 
 func save() -> void:
 	var cfg := ConfigFile.new()
+	cfg.set_value("dialogue", "text_speed", text_speed)
+	cfg.set_value("dialogue", "auto", dialogue_auto)
+	for id: String in key_bindings:
+		cfg.set_value("controls", id, key_bindings[id])
 	cfg.set_value(SECTION_BATTLE, KEY_ENEMY_AI_DIFFICULTY, enemy_ai_difficulty)
 	cfg.set_value(SECTION_BATTLE, KEY_HOST_AI_DIFFICULTY, host_ai_difficulty)
 	cfg.set_value(SECTION_BATTLE, KEY_IMMERSIVE_PRESENTATION, battle_immersive_presentation)
@@ -242,6 +307,11 @@ func _apply_display() -> void:
 
 
 func reset_defaults() -> void:
+	text_speed = 40
+	dialogue_auto = false
+	key_bindings.clear()
+	Bindings.install(key_bindings)
+	controls_changed.emit()
 	enemy_ai_difficulty = "normal"
 	host_ai_difficulty = "normal"
 	battle_immersive_presentation = true

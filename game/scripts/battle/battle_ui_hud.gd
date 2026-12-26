@@ -32,6 +32,7 @@ const Tokens = preload("res://ui/theme/component_theme.gd")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const IntelScene = preload("res://ui/layouts/battle_intel.tscn")
 const SidebarScene = preload("res://ui/layouts/battle_sidebar.tscn")
+const Bindings := preload("res://scripts/input_bindings.gd")
 
 var _force_bars: Dictionary = {}
 var _force_counters: Dictionary = {}
@@ -116,6 +117,11 @@ func build(end_turn_cb: Callable, toggle_hosting_cb: Callable, open_pref_cb: Cal
 				button.pressed.connect(show_intel_page.bind(button.get_index()))
 		_forecast_summary = sidebar.get_node("%BattleIntelForecast")
 	_ui.add_child(sidebar)
+	var shortcut: Label = sidebar.get_node("%ControlsHint")
+	Bindings.watch(shortcut, func():
+		shortcut.text = "%s/%s 旋转 · %s 复位 · %s 视角 · %s 返回 · %s 情报" % [
+			Bindings.label("rotate_left"), Bindings.label("rotate_right"), Bindings.label("reset_camera"),
+			Bindings.label("projection"), Bindings.label("cancel"), Bindings.label("intel")])
 	phase_label = sidebar.get_node("%BattleHudPhase")
 	_objective_label = sidebar.get_node("%BattleHudObjective")
 	_add_turn_status_rows(phase_label.get_parent())

@@ -17,6 +17,8 @@ var columns: int = 8
 var rows: int = 7
 var cells: Array = []
 var objective_cell := NO_CELL
+var objective_zone: Array = []
+var escape_zone: Array = []
 var reinforcement_cells: Array = []
 
 
@@ -73,6 +75,8 @@ func set_model(value: Dictionary) -> void:
 	rows = maxi(1, int(value.get("rows", 7)))
 	cells = value.get("cells", [])
 	objective_cell = value.get("objective_cell", NO_CELL)
+	objective_zone = value.get("objective_zone", [])
+	escape_zone = value.get("escape_zone", [])
 	reinforcement_cells = value.get("reinforcement_cells", [])
 	queue_redraw()
 
@@ -152,9 +156,21 @@ func _draw() -> void:
 			draw_circle(center, minf(cell_size.x, cell_size.y) * 0.28, dot_color)
 			if bool(cell.get("selected", false)):
 				draw_arc(center, minf(cell_size.x, cell_size.y) * 0.40, 0.0, TAU, 20, UIThemeScript.SRPG_BONE, 1.5, true)
+	_draw_zone(objective_zone, cell_size, UIThemeScript.SRPG_DARK_GOLD.lightened(0.3))
+	_draw_zone(escape_zone, cell_size, UIThemeScript.SRPG_BLOOD_RED.lightened(0.25))
 	for cell: Vector2i in reinforcement_cells:
 		_draw_marker(cell, cell_size, true)
 	if objective_cell != NO_CELL:
 		_draw_marker(objective_cell, cell_size, false)
 	if _preview_cell != NO_CELL:
 		draw_rect(Rect2(Vector2(_preview_cell) * cell_size, cell_size), UIThemeScript.SRPG_BONE, false, 1.5)
+
+
+func _draw_zone(zone: Array, cell_size: Vector2, color: Color) -> void:
+	if zone.size() != 4:
+		return
+	var origin := Vector2(zone[0], zone[1])
+	var extent := Vector2(zone[2] + 1, zone[3] + 1) - origin
+	var rect := Rect2(origin * cell_size, extent * cell_size)
+	draw_rect(rect, Color(color, 0.18))
+	draw_rect(rect, color, false, 1.5)

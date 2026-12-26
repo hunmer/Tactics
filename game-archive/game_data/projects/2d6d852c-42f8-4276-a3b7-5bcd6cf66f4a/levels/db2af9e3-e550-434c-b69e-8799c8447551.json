@@ -1,8 +1,8 @@
 {
 	"id": "db2af9e3-e550-434c-b69e-8799c8447551",
 	"name": "第七章 · 碎月河谷要塞 · 雨晨守城",
-	"revision": 3,
-	"updatedAt": "2026-12-26T02:41:01.374Z",
+	"revision": 4,
+	"updatedAt": "2026-12-26T03:26:00.784Z",
 	"document": {
 		"mapId": "5ad94a76-61e7-4c52-a746-179801d9f07c",
 		"name": "第七章 · 碎月河谷要塞 · 雨晨守城",
@@ -10,6 +10,12 @@
 		"time_of_day": 6,
 		"hours_per_turn": 0,
 		"published": true,
+		"recruits": [
+			{
+				"name": "黑市窃贼",
+				"when": "before_battle"
+			}
+		],
 		"rewards": {
 			"first_clear": {
 				"gold": 320,

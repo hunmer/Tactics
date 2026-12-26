@@ -1,8 +1,8 @@
 {
 	"id": "729d1627-0413-442b-99b7-f960416be557",
 	"name": "第四章 · 东境密林 · 精灵奴隶营",
-	"revision": 6,
-	"updatedAt": "2026-12-26T02:41:01.374Z",
+	"revision": 8,
+	"updatedAt": "2026-12-26T03:19:44.689Z",
 	"document": {
 		"id": "ch04_elf_slave_camp",
 		"name": "第四章 · 东境密林 · 精灵奴隶营",
@@ -278,7 +278,8 @@
 				"x": 33,
 				"y": 40,
 				"is_boss": true,
-				"asset_id": "unit_theocracy_cleric"
+				"asset_id": "unit_theocracy_cleric",
+				"ai": "hold"
 			},
 			{
 				"class": "priest",
@@ -286,7 +287,8 @@
 				"level": 4,
 				"x": 25,
 				"y": 32,
-				"asset_id": "unit_theocracy_cleric"
+				"asset_id": "unit_theocracy_cleric",
+				"ai": "support"
 			},
 			{
 				"class": "lancer",
@@ -294,7 +296,9 @@
 				"level": 4,
 				"x": 40,
 				"y": 58,
-				"asset_id": "unit_theocracy_lancer"
+				"asset_id": "unit_theocracy_lancer",
+				"ai": "guard",
+				"guard_radius": 2
 			},
 			{
 				"class": "lancer",
@@ -302,7 +306,9 @@
 				"level": 4,
 				"x": 44,
 				"y": 58,
-				"asset_id": "unit_theocracy_lancer"
+				"asset_id": "unit_theocracy_lancer",
+				"ai": "guard",
+				"guard_radius": 2
 			}
 		],
 		"user_assets": {
@@ -2157,6 +2163,11 @@
 				"class": "pegasusKnight",
 				"name": "天马斥候",
 				"level": 4
+			},
+			{
+				"name": "精灵同伴",
+				"class": "mage",
+				"level": 5
 			}
 		],
 		"deploymentLimit": 7,

@@ -1,16 +1,30 @@
 @tool
 extends SrpgButton
 
+const Bindings := preload("res://scripts/input_bindings.gd")
+const PAD_SHORTCUTS := {
+	"A": "accept", "B": "cancel", "X": "all_danger", "D": "danger", "I": "danger",
+	"L": "danger", "H": "danger", "P": "previous", "U": "previous", "R": "previous",
+	"C": "next", "S": "next",
+}
+
 @export var hotkey := "A":
 	set(value):
 		hotkey = value.to_upper()
 		if is_node_ready():
-			$Keycap/Key.text = hotkey
+			_refresh_keycap()
+
+
+func _refresh_keycap() -> void:
+	$Keycap/Key.text = Bindings.label(PAD_SHORTCUTS[hotkey]) if Bindings.using_pad and PAD_SHORTCUTS.has(hotkey) else hotkey
 
 
 func _ready() -> void:
 	super._ready()
-	$Keycap/Key.text = hotkey
+	if not Engine.is_editor_hint():
+		Bindings.watch(self, _refresh_keycap)
+	else:
+		_refresh_keycap()
 	# 为键帽留出空间，按钮原生文字仍可随模型变化。
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		var style := get_theme_stylebox(state).duplicate() as StyleBox
@@ -26,7 +40,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not event.pressed or event.echo or event.get_modifiers_mask() != 0 or event.keycode != OS.find_keycode_from_string(hotkey):
 			return
 	elif event is InputEventJoypadButton:
-		if not event.pressed or event.button_index != JOY_BUTTON_X or hotkey != "X":
+		if not PAD_SHORTCUTS.has(hotkey) or not Bindings.pressed(event, PAD_SHORTCUTS[hotkey]):
 			return
 	else:
 		return

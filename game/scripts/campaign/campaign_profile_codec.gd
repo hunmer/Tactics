@@ -13,6 +13,7 @@ extends RefCounted
 
 const VERSION := 1
 const Sidequests := preload("res://scripts/campaign/town_sidequests.gd")
+const Recruitment := preload("res://scripts/campaign/campaign_recruitment.gd")
 
 const BattleSaveCodecScript := preload("res://scripts/core/battle_save_codec.gd")
 const ItemDataScript := preload("res://scripts/core/items.gd")
@@ -60,6 +61,8 @@ static func capture(state: Dictionary) -> Dictionary:
 		return {"ok": false, "newer": false, "error": "支援记录非法"}
 	if not Sidequests.valid(state.get("sidequests", {})):
 		return {"ok": false, "error": "支线记录非法"}
+	if not Recruitment.valid(state.get("recruitment", {}), state.get("legacy_recruit_levels", [])):
+		return {"ok": false, "error": "入队记录非法"}
 	var purchases: Dictionary = _normalize_purchases(state.get("shop_purchases", null))
 	if not purchases.get("ok", false):
 		return {"ok": false, "error": "限购记录校验失败：%s" % str(purchases.error)}
@@ -87,7 +90,8 @@ static func capture(state: Dictionary) -> Dictionary:
 		"inventory": state.inventory.duplicate(true),
 		"completed_levels": state.completed_levels.duplicate(true),
 		"story_cursor": state.get("story_cursor", {}).duplicate(),
-		"pending_healer_index": state.get("pending_healer_index", -1),
+		"recruitment": state.get("recruitment", {}).duplicate(true),
+		"legacy_recruit_levels": state.get("legacy_recruit_levels", []).duplicate(),
 		"sidequests": state.get("sidequests", {}).duplicate(true),
 		"supports": state.get("supports", {}).duplicate(true),
 		"tracked_quest": Sidequests.tracked_id(state),
@@ -154,6 +158,12 @@ static func restore(record: Variant) -> Dictionary:
 		var id_str := str(level_id).strip_edges()
 		if id_str != "" and not completed_out.has(id_str):
 			completed_out.append(id_str)
+	var recruitment: Variant = data.get("recruitment", {})
+	var legacy: Variant = data.get("legacy_recruit_levels", [] if data.has("recruitment") else completed_out.duplicate())
+	if not Recruitment.valid(recruitment, legacy):
+		return {"ok": false, "newer": false, "error": "入队记录非法"}
+	if not data.has("recruitment") and pending_healer >= 0:
+		Recruitment.migrate(recruitment, pending_healer)
 	var templates: Variant = data.get("carry_templates", [])
 	if templates is not Array:
 		return {"ok": false, "newer": false, "error": "carry_templates 不是数组"}
@@ -188,7 +198,8 @@ static func restore(record: Variant) -> Dictionary:
 			"inventory": inventory,
 			"completed_levels": completed_out,
 			"story_cursor": cursor.duplicate(),
-			"pending_healer_index": pending_healer,
+			"recruitment": recruitment,
+			"legacy_recruit_levels": legacy,
 			"sidequests": data.get("sidequests", {}).duplicate(true),
 			"supports": data.get("supports", {}).duplicate(true),
 			"tracked_quest": Sidequests.tracked_id(data),

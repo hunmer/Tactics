@@ -1,8 +1,8 @@
 ## battle_ai_difficulty_contract.gd — AI 三档难度契约（profile / 决策差异 / 注入链路 / 确定性）
 ##
 ## 验证面：
-##   1) AIDifficulty 元数据（validate/normalize/OPTIONS/normal 历史参数）
-##   2) normal 档与历史行为逐值等价（缺省参 == 显式 normal == PlayerAI auto 透传）
+##   1) AIDifficulty 元数据与难度权重
+##   2) normal 档默认与托管一致，验证分工、移动施法、命中率和自身地形
 ##   3) 集火残血：hard 选残血目标，normal 选高伤目标，novice 选最差
 ##   4) 追击：normal 朝最近敌移动，novice 原地待命
 ##   5) 击杀意识：normal/hard 收割可杀目标，novice 选最差
@@ -39,6 +39,9 @@ func _run() -> void:
 	_test_area_shapes()
 	_test_profile_metadata()
 	_test_normal_equivalence()
+	_test_roles()
+	_test_mobile_skills()
+	_test_objective_target()
 	_test_focus_wounded()
 	_test_pursue()
 	_test_kill_preference()
@@ -189,10 +192,11 @@ func _test_profile_metadata() -> void:
 	_expect(int(n[&"kill_bonus"]) == 5000 and int(n[&"skill_kill_bonus"]) == 4000
 		and int(n[&"item_kill_bonus"]) == 3000 and float(n[&"counter_weight"]) == 1.0
 		and float(n[&"focus_wounded"]) == 0.0 and n[&"selection"] == &"best"
-		and bool(n[&"pursue"]) == true, "normal 档参数=历史公式值")
+		and n.pursue and n.mobile_skills and n.hit_weight > 0 and n.terrain_weight > 0, "normal 追击、移动施法与地形命中权重")
 	var nov: Dictionary = AIDifficulty.profile(&"novice")
 	_expect(int(nov[&"kill_bonus"]) == 0 and float(nov[&"counter_weight"]) == 0.0
-		and nov[&"selection"] == &"worst" and bool(nov[&"pursue"]) == false,
+		and nov[&"selection"] == &"worst" and not nov.pursue and not nov.mobile_skills
+		and nov.hit_weight == 0 and nov.terrain_weight == 0,
 		"novice 档：无击杀意识/无视反击/选最差/不追击")
 	var hard: Dictionary = AIDifficulty.profile(&"hard")
 	_expect(float(hard[&"focus_wounded"]) == 3.0 and int(hard[&"kill_bonus"]) == 12000, "hard 集火与击杀权重")
@@ -217,7 +221,7 @@ func _test_profile_metadata() -> void:
 
 
 # ============================================================
-# 组 2：normal 档与历史行为等价
+# 组 2：缺省参、normal 与我方托管
 # ============================================================
 
 func _test_normal_equivalence() -> void:
@@ -238,6 +242,88 @@ func _test_normal_equivalence() -> void:
 
 	# normal 行为锚定：选高伤目标 mage_t（base 45-20 > 0-1）
 	_expect(_target_id(d_default) == &"u_p_mage", "normal 选高伤目标（mage）")
+
+
+func _test_roles() -> void:
+	var guard := _mk_unit(&"guard", &"enemy", 0, 0, _wpn("sword", 5, 75, 0), {mov = 3}, 30, [1, 1])
+	var hero := _mk_unit(&"hero", &"player", 4, 0, _wpn("sword", 4, 75, 0), {}, 30, [1, 1])
+	var grid := _mk_grid([guard, hero])
+	guard.ai = "guard"
+	guard.guard_radius = 2
+	_expect(EnemyAI.decide(guard, grid, [hero]).moveTarget == null and not guard.has("alerted"), "警戒半径外不行动")
+	grid.place_unit(hero, 2, 0)
+	_expect(EnemyAI.decide(guard, grid, [hero]).attackTarget == hero and guard.get("alerted", false), "进入半径激活守军")
+	grid.place_unit(hero, 4, 0)
+	_expect(EnemyAI.decide(guard, grid, [hero]).attackTarget == hero, "离开半径后仍追击")
+	guard.ai = "hold"
+	_expect(EnemyAI.decide(guard, grid, [hero]).moveTarget == null, "驻守不追击")
+	grid.place_unit(hero, 1, 0)
+	var hold := EnemyAI.decide(guard, grid, [hero])
+	_expect(hold.moveTarget == guard.position and hold.attackTarget == hero, "驻守只原地出手")
+	guard.ai = "hunt"
+	grid.tile_at(1, 1).def_bonus = 5
+	_expect(EnemyAI.decide(guard, grid, [hero]).moveTarget == Vector2i(1, 1), "优先选择有防御加成的落脚格")
+	var prev := {atkDmg = 10, doubleAttack = false, atkHit = 40, defDmg = 0}
+	_expect(is_equal_approx(AIDifficultyScoring.attack_score(prev, hero, AIDifficulty.profile(&"normal")), 8.0), "正常按命中率折算预期伤害")
+	_expect(is_equal_approx(AIDifficultyScoring.attack_score(prev, hero, AIDifficulty.profile(&"novice")), 20.0), "简易不按命中率折算")
+	var loader := preload("res://scripts/core/battlefield_loader.gd")
+	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/battlefields/building_demo.json"))
+	raw.enemyUnits[0].ai = "guard"
+	raw.enemyUnits[0].guard_radius = 3
+	var loaded := loader.load_battlefield_inline(raw)
+	_expect(loaded.ok and loaded.chapter.enemyUnits[0].get("guard_radius") == 3, "读取战场分工")
+	raw.enemyUnits[0].ai = "hold"
+	_expect(not loader.load_battlefield_inline(raw).ok, "非警戒单位不得指定半径")
+
+
+func _test_objective_target() -> void:
+	var objective := preload("res://scripts/systems/objective_ai.gd")
+	var unit := _priority_host()
+	unit.items = []
+	unit.skills = [&"fireball"]
+	var target := _mk_unit(&"required", &"enemy", 4, 2, _wpn("sword", 4, 80, 0), {}, 30, [1, 1])
+	var decoy := _mk_unit(&"other", &"enemy", 2, 1, _wpn("sword", 4, 80, 0), {}, 1, [1, 1])
+	var grid := _mk_grid([unit, target, decoy], 9)
+	var chapter := {enemyUnits = [target, decoy], victory = {type = &"reach_zone", zone = [5, 2, 6, 3], require_defeated = "required"}}
+	_expect(objective.decide(unit, grid, chapter).attackTarget == target, "托管优先击退可达的阻路守将")
+	_expect(objective.decide(unit, grid, chapter, 1, {priorityTargetId = decoy.id}).is_empty(), "显式托管目标仍由玩家偏好处理")
+	var convoy := {enemyUnits = [decoy, target], victory = {type = &"rout"},
+		defeat = {escape = {units = ["other", "required"], zone = [7, 1, 8, 4], start_turn = 3}}}
+	_expect(objective.decide(unit, grid, convoy, 3).is_empty(), "远离出口的撤离者不打乱常规战术")
+	target.stats.mov = 2
+	_expect(objective.decide(unit, grid, convoy, 1).is_empty(), "车队尚未准备撤离时按常规战术清路")
+	_expect(objective.decide(unit, grid, convoy, 2).attackTarget == target, "提前一轮拦截最靠近出口的车队")
+	_expect(objective.decide(unit, grid, convoy, 3, {priorityTargetId = decoy.id}).is_empty(), "拦截不覆盖手动指定目标")
+	_expect(objective.decide(target, grid, convoy, 1).moveTarget == target.position, "车队未出发时不追击")
+	_expect(objective.decide(target, grid, convoy, 3).moveTarget.x > target.position.x, "车队出发后推进到出口")
+	grid.place_unit(target, 8, 2)
+	_expect(objective.decide(unit, grid, chapter).attackTarget == decoy, "尚够不到守将时先对付沿途的敌人")
+	unit.weapon.type = &"staff"
+	_expect(objective.decide(unit, grid, chapter).is_empty(), "治疗杖保留原支援行动")
+	unit.weapon.type = &"anima"
+	grid.remove_unit(target)
+	_expect(objective.decide(unit, grid, chapter).moveTarget == Vector2i(3, 2), "击退指定敌人后改向目标区推进")
+
+
+func _test_mobile_skills() -> void:
+	var host := _priority_host()
+	host.items = []
+	host.skills = [&"fireball"]
+	var enemy := _mk_unit(&"victim", &"enemy", 6, 2, _wpn("lance", 3, 80, 0), {}, 1, [1, 1])
+	var grid := _mk_grid([host, enemy], 7)
+	for difficulty in [&"normal", &"hard"]:
+		var decision := EnemyAI.decide(host, grid, [enemy], difficulty)
+		_expect(decision.moveTarget == Vector2i(3, 2) and decision.action.get("skillId") == &"fireball"
+			and decision.attackTarget == enemy and host.position == Vector2i(2, 2), "移动后施法不预先改动单位")
+	_expect(EnemyAI.decide(host, grid, [enemy], &"novice").moveTarget == null, "简易保持原地施法")
+	grid.place_unit(enemy, 2, 1)
+	var ally := _mk_unit(&"ally", &"player", 3, 2, _wpn("sword", 2, 80, 0), {}, 10, [1, 1])
+	grid.place_unit(ally, 3, 2)
+	host.skills = [&"heal", &"fireball"]
+	_expect(EnemyAI.decide(host, grid, [enemy]).attackTarget == enemy, "追击优先击杀")
+	host.ai = "support"
+	var aid := EnemyAI.decide(host, grid, [enemy])
+	_expect(aid.action.get("skillId") == &"heal" and aid.attackTarget == ally, "支援优先治疗伤员")
 
 
 # ============================================================

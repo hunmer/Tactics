@@ -1,8 +1,8 @@
 {
 	"id": "57c5b657-72a1-4508-b9ab-a8260d5459e1",
 	"name": "第五章 · 东境 · 风蚀荒谷",
-	"revision": 10,
-	"updatedAt": "2026-12-26T02:41:01.374Z",
+	"revision": 12,
+	"updatedAt": "2026-12-26T03:19:44.685Z",
 	"document": {
 		"id": "ch05_wind_eroded_valley",
 		"name": "第五章 · 东境 · 风蚀荒谷",
@@ -137,7 +137,8 @@
 				"level": 7,
 				"x": 8,
 				"y": 28,
-				"is_boss": true
+				"is_boss": true,
+				"ai": "hold"
 			},
 			{
 				"class": "recruitKnight",
@@ -152,7 +153,8 @@
 				"name": "年轻圣裁骑士",
 				"level": 7,
 				"x": 45,
-				"y": 20
+				"y": 20,
+				"ai": "hold"
 			},
 			{
 				"class": "lancer",
@@ -160,7 +162,9 @@
 				"level": 5,
 				"x": 42,
 				"y": 22,
-				"asset_id": "unit_theocracy_lancer"
+				"asset_id": "unit_theocracy_lancer",
+				"ai": "guard",
+				"guard_radius": 2
 			}
 		],
 		"user_assets": {
@@ -1818,7 +1822,7 @@
 				"level": 5
 			},
 			{
-				"class": "archer",
+				"class": "mage",
 				"name": "精灵同伴",
 				"level": 5
 			}

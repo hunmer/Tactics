@@ -154,9 +154,89 @@ func _run() -> void:
 	else:
 		_check(false, "create invalid video for negative case")
 	await _check_stage()
+	await _check_campaign_routes()
 	if _fails == 0:
 		print("STORY_FLOW_PREVIEW_CONTRACT_OK")
 	quit(0 if _fails == 0 else 1)
+
+
+func _check_campaign_routes() -> void:
+	var paths := preload("res://scripts/studio/archive_paths.gd")
+	var routes := preload("res://scripts/campaign/campaign_route.gd")
+	var folder := paths.data_root().path_join("projects").path_join(paths.BUILTIN_PROJECT_ID)
+	var board: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("story.json"))).document
+	var groups := {}
+	var battles := {}
+	for group: Dictionary in board.flows:
+		groups[group.id] = group
+		for node: Dictionary in group.nodes:
+			if node.kind == "map":
+				battles[node.refId] = true
+	var chapters := []
+	var options := {}
+	for file in DirAccess.get_files_at(folder.path_join("story/captions")):
+		if not file.ends_with(".json"):
+			continue
+		var chapter: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("story/captions").path_join(file)))
+		chapters.append(chapter)
+		var parsed := StoryCaptions.parse_document(chapter)
+		_check(parsed.ok, "内置字幕与分支回复可解析 " + file)
+		for scene: Dictionary in chapter.scenes:
+			if scene.has("choices"):
+				options[chapter.chapter_id] = scene.choices
+	for chapter_id: String in ["ch15a", "ch15b"]:
+		var cursor := {"flow": chapter_id, "stage": "after"}
+		var pending := routes.pending_finale(cursor, chapters, func(_key): return [])
+		_check(pending.scenes[0].choices.size() == (3 if chapter_id == "ch15a" else 4),
+			"在结算时退出，读档还原对应路线的终局抉择")
+		if chapter_id == "ch15a":
+			_check(pending.scenes[0].choices[0].reply.size() == 2, "中断时保留选项答复")
+		for choice: Dictionary in options[chapter_id]:
+			_check(routes.pending_finale(cursor, chapters, func(_key): return [choice.id]).is_empty(), "已选结局不再询问")
+			var finale := routes.epilogue(groups.ch16, chapters, func(key): return [choice.id] if key == chapter_id else [])
+			var target: String = choice.get("ending_id", choice.get("next_scene"))
+			var preview := Data.new({"flow": finale, "chapters": chapters})
+			_check(preview.starts == [target] and preview.next_for(target).is_empty() and preview.dialogue(target).ok,
+				"终战抉择仅播所选尾声 " + choice.id)
+	var legacy := routes.epilogue(groups.ch16, chapters, func(_key): return [])
+	_check(Data.new({"flow": legacy, "chapters": chapters}).starts.size() == 4,
+		"缺少终局标记的旧档显式选一次结局")
+	var staged: Player = Preview.instantiate()
+	staged.embedded = true
+	root.add_child(staged)
+	var battlefield: String = groups.ch04.nodes.back().refId
+	var marked := []
+	staged.scene_finished.connect(func(_chapter, scene): marked.append(scene))
+	staged.start_preview({"flow": groups.ch04, "battle_maps": battles, "chapters": chapters,
+		"battleActs": {battlefield: ["ch04_pre_blood_altar"]}})
+	await process_frame
+	await process_frame
+	_check(staged.state == "finished" and staged.destination_map == battlefield and marked.is_empty(),
+		"战场演出移交前不标记已读")
+	staged.free()
+	for branch: String in ["ch10_branch_allow", "ch10_branch_intercept", "ch11_branch_route_a_clash", "ch11_branch_route_b_clash"]:
+		var key := branch.left(4)
+		var run: Player = Preview.instantiate()
+		run.embedded = true
+		root.add_child(run)
+		run.start_preview({"flow": groups[key], "nextFlows": board.flows, "battle_maps": battles, "chapters": chapters})
+		var view: Node = run._dialogue.get_child(0)
+		for i in 6:
+			view.emit_action("dialogue.advance", {})
+		view.emit_action("dialogue.choice", {"choice_id": branch})
+		await process_frame
+		await process_frame
+		_check(run.current_step == branch, "选项跳转 " + branch)
+		run._dialogue.get_child(0).emit_action("dialogue.skip", {})
+		await process_frame
+		await process_frame
+		if branch.ends_with("_allow"):
+			_check(run.current_group == "ch11" and run.current_step == "ch11_pre_battle", "放行车队免战")
+		else:
+			_check(run.current_group == key and run.state == "finished" and battles.has(run.destination_map), "战前交接 " + branch)
+			if key == "ch11":
+				_check(run.next_group == ("ch12a" if branch.contains("route_a") else "ch12b"), "保留出口 " + branch)
+		run.free()
 
 
 ## 绑定了地图剧场的幕在舞台上演出，对话框全程留在底部。地图坏掉时退回全屏对话。

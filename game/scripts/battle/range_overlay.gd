@@ -310,15 +310,34 @@ func show_map_markers(markers: Dictionary) -> void:
 	_free_tile_layer(_map_markers)
 	if markers.has("objective_cell"):
 		_add_map_marker(markers.objective_cell, false)
+	if markers.has("objective_zone"):
+		_add_zone(markers.objective_zone, false)
+	if markers.has("escape_zone"):
+		_add_zone(markers.escape_zone, true)
 	for cell: Vector2i in markers.reinforcement_cells:
 		_add_map_marker(cell, true)
 
 
-func _add_map_marker(cell: Vector2i, warning: bool) -> void:
+## 只沿四边创建格标记。每段边线跟随所在格的地形高度。
+func _add_zone(zone: Array, hostile: bool) -> void:
+	var edges := {}
+	for x in range(zone[0], zone[2] + 1):
+		edges.get_or_add(Vector2i(x, zone[1]), []).append(0)
+		edges.get_or_add(Vector2i(x, zone[3]), []).append(2)
+	for y in range(zone[1], zone[3] + 1):
+		edges.get_or_add(Vector2i(zone[2], y), []).append(1)
+		edges.get_or_add(Vector2i(zone[0], y), []).append(3)
+	for cell: Vector2i in edges:
+		_add_map_marker(cell, false, edges[cell], hostile)
+
+
+func _add_map_marker(cell: Vector2i, warning: bool, edges: Array = [], hostile := false) -> void:
 	if not _has_visible_cell(cell.x, cell.y):
 		return
 	var marker := _MapMark.new()
 	marker.warning = warning
+	marker.edges = edges
+	marker.hostile = hostile
 	marker.set_meta("cell", cell)
 	marker.corners = _cell_corners(cell.x, cell.y)
 	marker.z_index = 7
@@ -642,11 +661,22 @@ class _OutlineDraw:
 class _MapMark:
 	extends Node2D
 	var warning := false
+	var hostile := false
+	var edges: Array = []
 	var corners := PackedVector2Array()
 
 	func _draw() -> void:
 		var points := corners.duplicate()
 		var color := UITheme.SRPG_DARK_GOLD.lightened(0.3)
+		if not edges.is_empty():
+			if hostile:
+				color = UITheme.SRPG_BLOOD_RED.lightened(0.25)
+			for edge: int in edges:
+				var start := corners[edge]
+				var end := corners[(edge + 1) % 4]
+				draw_line(start, end, UITheme.SRPG_DEEP_INK, 5.0, true)
+				draw_line(start, end, color, 2.5, true)
+			return
 		if warning:
 			var center := (corners[0] + corners[2]) * 0.5
 			points = PackedVector2Array([center + Vector2(0, -10), center + Vector2(10, 8), center + Vector2(-10, 8)])

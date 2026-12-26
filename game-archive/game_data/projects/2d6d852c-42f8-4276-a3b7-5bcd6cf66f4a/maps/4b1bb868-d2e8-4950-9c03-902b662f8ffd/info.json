@@ -1,0 +1,870 @@
+{
+	"id": "4b1bb868-d2e8-4950-9c03-902b662f8ffd",
+	"name": "第十二章 B · 铁蹄东向",
+	"revision": 1,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"id": "map_12b_east_front_outpost",
+		"name": "第十二章 B · 铁蹄东向",
+		"description": "守住主帐前的营门。两翼栅栏之间可截击铁骑，坚持十四回合或歼灭先遣队。",
+		"hosting": false,
+		"victory": {
+			"type": "defend_turns",
+			"turns": 14
+		},
+		"defeat": {
+			"type": "all_players_dead",
+			"protect": [
+				"主角"
+			],
+			"escape": {
+				"zone": [
+					12,
+					20,
+					16,
+					21
+				],
+				"label": "东线主帐"
+			}
+		},
+		"buildings": [
+			{
+				"instance_id": "ch12b_0",
+				"asset_id": "ch12a_command_tent",
+				"x": 12,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_1",
+				"asset_id": "ch12a_medic_tent",
+				"x": 4,
+				"y": 20,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_2",
+				"asset_id": "ch12a_medic_tent",
+				"x": 20,
+				"y": 20,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_3",
+				"asset_id": "ch12a_watchtower",
+				"x": 6,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_4",
+				"asset_id": "ch12a_watchtower",
+				"x": 19,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_5",
+				"asset_id": "ch12a_palisade_segment",
+				"x": 3,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_6",
+				"asset_id": "ch12a_palisade_segment",
+				"x": 9,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_7",
+				"asset_id": "ch12a_palisade_segment",
+				"x": 16,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_8",
+				"asset_id": "ch12a_palisade_segment",
+				"x": 22,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_9",
+				"asset_id": "ch12a_wooden_barricade",
+				"x": 12,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch12b_10",
+				"asset_id": "ch12a_wooden_barricade",
+				"x": 15,
+				"y": 12,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 12,
+				"x": 14,
+				"y": 18
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "lancer",
+				"name": "帝国骑枪兵1",
+				"level": 10,
+				"ai": "hunt",
+				"x": 8,
+				"y": 8
+			},
+			{
+				"class": "lancer",
+				"name": "帝国骑枪兵2",
+				"level": 10,
+				"ai": "hunt",
+				"x": 18,
+				"y": 8
+			},
+			{
+				"class": "lancer",
+				"name": "帝国骑枪兵3",
+				"level": 10,
+				"ai": "hunt",
+				"x": 13,
+				"y": 10
+			},
+			{
+				"class": "lancer",
+				"name": "帝国骑枪兵4",
+				"level": 10,
+				"ai": "hunt",
+				"x": 15,
+				"y": 10
+			},
+			{
+				"class": "archer",
+				"name": "疾行弓骑1",
+				"level": 10,
+				"ai": "hunt",
+				"x": 6,
+				"y": 6
+			},
+			{
+				"class": "archer",
+				"name": "疾行弓骑2",
+				"level": 10,
+				"ai": "hunt",
+				"x": 21,
+				"y": 6
+			},
+			{
+				"class": "knight",
+				"name": "重铠先锋1",
+				"level": 10,
+				"ai": "hunt",
+				"x": 12,
+				"y": 5
+			},
+			{
+				"class": "knight",
+				"name": "重铠先锋2",
+				"level": 10,
+				"ai": "hunt",
+				"x": 16,
+				"y": 5
+			},
+			{
+				"class": "priest",
+				"name": "战地军医",
+				"level": 10,
+				"ai": "support",
+				"x": 14,
+				"y": 4
+			}
+		],
+		"user_assets": {
+			"ch12a_command_tent": {
+				"id": "ch12a_command_tent",
+				"name": "坡顶主帅帆布营帐",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch12a_command_tent_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 303322,
+				"sha256": "e34b999d1acca7e15c4f57b5c5c174a576a49372c9cd0533b9fcfc2ae8a9ae61",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"tent",
+					"command"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 6
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6895
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"source_file": "content/buildings/ch12a_command_tent/sheet.webp"
+			},
+			"ch12a_medic_tent": {
+				"id": "ch12a_medic_tent",
+				"name": "坡顶伤兵帆布帐",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch12a_medic_tent_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 255732,
+				"sha256": "62269bf9865145d727a6c9a59558f2fd8450f54bc386efc0ba6129d4f318961f",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"tent",
+					"medic"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6895
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				},
+				"source_file": "content/buildings/ch12a_medic_tent/sheet.webp"
+			},
+			"ch12a_watchtower": {
+				"id": "ch12a_watchtower",
+				"name": "高地木石望楼",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch12a_watchtower_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 368724,
+				"sha256": "bda6ee75b58f78a7e4363a8163809f5f7caa149cffb3b3520d15d9d64cd53bd0",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"watchtower"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 3
+					},
+					"ground_width_px": 213.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8223
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				},
+				"source_file": "content/buildings/ch12a_watchtower/sheet.webp"
+			},
+			"ch12a_palisade_segment": {
+				"id": "ch12a_palisade_segment",
+				"name": "完整尖木栅防线段",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch12a_palisade_segment_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 374080,
+				"sha256": "baa743a8dcd63677dae02bf4c1d57d253476227215a6769c11536d023775e829",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"palisade",
+					"fortification"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 1
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7012
+					},
+					"pivot_space": "frame",
+					"scale": 0.9
+				},
+				"source_file": "content/buildings/ch12a_palisade_segment/sheet.webp"
+			},
+			"ch12a_wooden_barricade": {
+				"id": "ch12a_wooden_barricade",
+				"name": "交叉拒马临时工事",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch12a_wooden_barricade_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 312008,
+				"sha256": "19198449f6ca69bb093f576d06d0be6c4b2014448aec29f863348b35ae871aed",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"barricade",
+					"fortification"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1
+					},
+					"ground_width_px": 342.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7598
+					},
+					"pivot_space": "frame",
+					"scale": 0.75
+				},
+				"source_file": "content/buildings/ch12a_wooden_barricade/sheet.webp"
+			},
+			"ch12a_dark_slate_cliff": {
+				"id": "ch12a_dark_slate_cliff",
+				"name": "南北粗粒深板岩峭壁",
+				"kind": "terrain",
+				"image": "tiles/ch12a_dark_slate_cliff.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4134,
+				"sha256": "78e7714eafdf0b6dc8d5bc7675641fe33e150bbb8f596fd65d779835561f8c0a",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"mountain",
+					"cliff"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch12a_dark_slate_cliff.webp"
+			},
+			"ch12a_gravel_slope": {
+				"id": "ch12a_gravel_slope",
+				"name": "两翼冷灰碎石缓坡",
+				"kind": "terrain",
+				"image": "tiles/ch12a_gravel_slope.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6330,
+				"sha256": "f98146108cb7f5a674ca314529e90a20afd2393e255009569ab5496a6aeabd1d",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"rocky",
+					"slope"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch12a_gravel_slope.webp"
+			},
+			"ch03_gravel_road": {
+				"id": "ch03_gravel_road",
+				"name": "碎砾村道",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch03/ch03_gravel_road.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 7940,
+				"sha256": "145e6583dfe5f33a3f272b0027f3d1dc88e54628706e7e976cc850c486d9d1e2",
+				"saved": true,
+				"tags": [
+					"road"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch03_gravel_road.webp"
+			},
+			"ch12a_camp_ash_crust": {
+				"id": "ch12a_camp_ash_crust",
+				"name": "营寨灰绿板结台地",
+				"kind": "terrain",
+				"image": "tiles/ch12a_camp_ash_crust.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4634,
+				"sha256": "b9bb3c3df00e17fa27564a3f163c15a2ecab7494ccc0fdd3f76e384267fc81ed",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"camp",
+					"plain"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch12a_camp_ash_crust.webp"
+			},
+			"ch12a_scorched_highland_grass": {
+				"id": "ch12a_scorched_highland_grass",
+				"name": "阴昼焦草高地",
+				"kind": "terrain",
+				"image": "tiles/ch12a_scorched_highland_grass.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4762,
+				"sha256": "e328ce6396e8e4b1f41a405e7855934e769d1007a8e17e276c5ae835d778d34a",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"grass",
+					"highland"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch12a_scorched_highland_grass.webp"
+			},
+			"ch03_pine_needles": {
+				"id": "ch03_pine_needles",
+				"name": "橙褐松针地",
+				"kind": "terrain",
+				"image": "res://assets/tiles/ch03/ch03_pine_needles.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 8328,
+				"sha256": "501f4395fa278dc6c7299a1f84626ac12fcabced71d43e500e6498ed67baf5df",
+				"saved": true,
+				"tags": [
+					"forest"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch03_pine_needles.webp"
+			},
+			"ch12a_camp_cobble": {
+				"id": "ch12a_camp_cobble",
+				"name": "营寨旧圆石铺地",
+				"kind": "terrain",
+				"image": "tiles/ch12a_camp_cobble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4300,
+				"sha256": "6b7153e0666811a3cd985e8826b81c69f0358e37baee66241b816845a6fe7dac",
+				"saved": true,
+				"tags": [
+					"ch12a",
+					"camp",
+					"cobble"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch12a_camp_cobble.webp"
+			}
+		},
+		"reinforcements": [
+			{
+				"units": [
+					{
+						"class": "lancer",
+						"name": "西路铁骑1",
+						"level": 10,
+						"ai": "hunt"
+					},
+					{
+						"class": "lancer",
+						"name": "西路铁骑2",
+						"level": 10,
+						"ai": "hunt"
+					}
+				],
+				"positions": [
+					{
+						"x": 2,
+						"y": 10
+					},
+					{
+						"x": 3,
+						"y": 10
+					}
+				],
+				"turn": 4
+			},
+			{
+				"units": [
+					{
+						"class": "knight",
+						"name": "东路重骑1",
+						"level": 10,
+						"ai": "hunt"
+					},
+					{
+						"class": "knight",
+						"name": "东路重骑2",
+						"level": 10,
+						"ai": "hunt"
+					}
+				],
+				"positions": [
+					{
+						"x": 23,
+						"y": 8
+					},
+					{
+						"x": 24,
+						"y": 8
+					}
+				],
+				"turn": 8
+			}
+		],
+		"initialRoster": [
+			{
+				"class": "swordsman",
+				"name": "主角挚友",
+				"level": 12
+			},
+			{
+				"class": "knight",
+				"name": "骑士团副官",
+				"level": 13
+			},
+			{
+				"class": "knight",
+				"name": "老将盾卫",
+				"level": 13
+			},
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 12
+			},
+			{
+				"class": "pegasusKnight",
+				"name": "天马斥候",
+				"level": 12
+			},
+			{
+				"class": "mage",
+				"name": "精灵同伴",
+				"level": 12
+			},
+			{
+				"class": "priest",
+				"name": "随军司祭",
+				"level": 12
+			},
+			{
+				"class": "assassin",
+				"name": "黑市窃贼",
+				"level": 12
+			},
+			{
+				"class": "berserker",
+				"name": "烬民狂战士",
+				"level": 13
+			}
+		],
+		"deploymentLimit": 9,
+		"battle_events": [
+			{
+				"id": "brother",
+				"trigger": {
+					"type": "turn",
+					"turn": 3
+				},
+				"action": {
+					"type": "story",
+					"act": "ch12b_mid_brother"
+				}
+			},
+			{
+				"id": "sunrise",
+				"trigger": {
+					"type": "turn",
+					"turn": 5
+				},
+				"action": {
+					"type": "weather",
+					"weather": "clear"
+				}
+			}
+		],
+		"difficultyUnits": {
+			"squire": {
+				"playerUnits": [
+					{
+						"class": "swordsman",
+						"name": "主角",
+						"level": 12,
+						"x": 14,
+						"y": 18
+					}
+				],
+				"enemyUnits": [
+					{
+						"class": "lancer",
+						"name": "帝国骑枪兵1",
+						"level": 10,
+						"ai": "hunt",
+						"x": 8,
+						"y": 8
+					},
+					{
+						"class": "lancer",
+						"name": "帝国骑枪兵2",
+						"level": 10,
+						"ai": "hunt",
+						"x": 18,
+						"y": 8
+					},
+					{
+						"class": "lancer",
+						"name": "帝国骑枪兵3",
+						"level": 10,
+						"ai": "hunt",
+						"x": 13,
+						"y": 10
+					},
+					{
+						"class": "lancer",
+						"name": "帝国骑枪兵4",
+						"level": 10,
+						"ai": "hunt",
+						"x": 15,
+						"y": 10
+					},
+					{
+						"class": "archer",
+						"name": "疾行弓骑1",
+						"level": 10,
+						"ai": "hunt",
+						"x": 6,
+						"y": 6
+					},
+					{
+						"class": "archer",
+						"name": "疾行弓骑2",
+						"level": 10,
+						"ai": "hunt",
+						"x": 21,
+						"y": 6
+					},
+					{
+						"class": "knight",
+						"name": "重铠先锋1",
+						"level": 10,
+						"ai": "hunt",
+						"x": 12,
+						"y": 5
+					},
+					{
+						"class": "knight",
+						"name": "重铠先锋2",
+						"level": 10,
+						"ai": "hunt",
+						"x": 16,
+						"y": 5
+					},
+					{
+						"class": "priest",
+						"name": "战地军医",
+						"level": 10,
+						"ai": "support",
+						"x": 14,
+						"y": 4
+					}
+				],
+				"deploymentLimit": 9,
+				"enemyHpPercent": 85
+			},
+			"regular": {
+				"playerUnits": [
+					{
+						"class": "swordsman",
+						"name": "主角",
+						"level": 12,
+						"x": 14,
+						"y": 18
+					}
+				],
+				"enemyUnits": [
+					{
+						"class": "lancer",
+						"name": "帝国骑枪兵1",
+						"level": 10,
+						"ai": "guard",
+						"x": 8,
+						"y": 8,
+						"guard_radius": 2
+					},
+					{
+						"class": "lancer",
+						"name": "帝国骑枪兵2",
+						"level": 10,
+						"ai": "guard",
+						"x": 18,
+						"y": 8,
+						"guard_radius": 2
+					},
+					{
+						"class": "lancer",
+						"name": "帝国骑枪兵3",
+						"level": 10,
+						"ai": "hunt",
+						"x": 13,
+						"y": 10
+					},
+					{
+						"class": "lancer",
+						"name": "帝国骑枪兵4",
+						"level": 10,
+						"ai": "hunt",
+						"x": 15,
+						"y": 10
+					},
+					{
+						"class": "archer",
+						"name": "疾行弓骑1",
+						"level": 10,
+						"ai": "hold",
+						"x": 6,
+						"y": 6
+					},
+					{
+						"class": "archer",
+						"name": "疾行弓骑2",
+						"level": 10,
+						"ai": "hold",
+						"x": 21,
+						"y": 6
+					},
+					{
+						"class": "knight",
+						"name": "重铠先锋1",
+						"level": 10,
+						"ai": "hunt",
+						"x": 12,
+						"y": 5
+					},
+					{
+						"class": "knight",
+						"name": "重铠先锋2",
+						"level": 10,
+						"ai": "hunt",
+						"x": 16,
+						"y": 5
+					}
+				],
+				"deploymentLimit": 9,
+				"enemyHpPercent": 85
+			}
+		}
+	}
+}

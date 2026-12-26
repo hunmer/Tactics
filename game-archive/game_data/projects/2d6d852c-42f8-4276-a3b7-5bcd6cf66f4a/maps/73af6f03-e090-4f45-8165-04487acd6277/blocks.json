@@ -1,0 +1,4462 @@
+{
+	"legend": {
+		".": "plain",
+		"p": "plain",
+		"f": "forest",
+		"m": "mountain",
+		"w": "water",
+		"~": "water",
+		"F": "fort",
+		"v": "village",
+		"#": "wall",
+		"s": "sand",
+		"S": "snow",
+		"g": "grass",
+		"r": "rocky"
+	},
+	"rows": [
+		"mmmmmmrrmmmmmmmmmmmmmmmmmmmm",
+		"mmmmrrrrrmmmmmmmmmmrrrrrmmmm",
+		"mmrrrrrrrrrrrrrrrrrrrrrrrrmm",
+		"mmrg.g..g.g..ffg..g.gfff.rmm",
+		"mrr.g.g..gfffffffffg.g..grmm",
+		"mrr..g.gfffffffffffff.g..rrm",
+		"mrrg.pgfffffffgfffffffpg.rrm",
+		"mrr.p.fffffgggggggfffpf.grrm",
+		"mrrg.ffffgggggpgggggffff.rrm",
+		"mrr.gfffgggpppppppgggfffgrrm",
+		"mrr.ffffggpppppppppggffffrrm",
+		"mrrgfffggpppppppppppggfffrrm",
+		"mrr.fffggpppFppFFpppggfffrrm",
+		"mrrgfffggpppFFFFFpppggfffrrm",
+		"mmrfffggpppFFFFFFFpppggfffrm",
+		"mmr.fffggpppFFFFFpppggfffrmm",
+		"mmrgfffggpppFFFFFpppggfffrmm",
+		"mmr.fffggpppppFpppppggfffrmm",
+		"mmrgffffggpppppppppggffffrmm",
+		"mmr.gfffgggpppppppgggfffgrmm",
+		"mrr..ffffgggggpgggggffff.rmm",
+		"mrrgp.fffffgggggggfffpfg.rrm",
+		"mrr.gp.fffffffgfffffffp.grrm",
+		"mrrg.g..fffffffffffff..g.rrm",
+		"mrr.g.g..gfffffffffg.g..grrm",
+		"mrrrrrrrmrrrrrfrrrrrrrrrrrrm",
+		"mrrrrrmmmmmrrrrrrmmmmmmmmmrm",
+		"mmrrmmmmmmmmmmmmmmmmmmmmmmmm"
+	],
+	"block_layout": {
+		"version": 1,
+		"default_z": 0,
+		"cells": [
+			{
+				"x": 0,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 3,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 4,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 5,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 6,
+				"y": 0,
+				"z": 1
+			},
+			{
+				"x": 7,
+				"y": 0,
+				"z": 1
+			},
+			{
+				"x": 8,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 9,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 10,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 11,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 19,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 20,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 21,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 22,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 23,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 24,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 25,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 26,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 0,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 3,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 4,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 5,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 6,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 7,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 8,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 9,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 10,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 11,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 19,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 20,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 21,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 22,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 23,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 24,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 25,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 26,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 3,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 4,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 5,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 6,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 7,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 8,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 9,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 13,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 17,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 19,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 20,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 21,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 22,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 23,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 24,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 3,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 3,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 4,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 4,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 4,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 5,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 5,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 5,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 5,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 6,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 6,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 6,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 6,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 6,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 6,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 7,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 7,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 7,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 7,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 7,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 7,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 8,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 8,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 8,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 8,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 8,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 8,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 8,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 9,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 13,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 17,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 9,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 9,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 10,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 13,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 17,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 10,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 10,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 11,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 9,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 13,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 17,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 19,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 11,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 11,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 9,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 19,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 12,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 12,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 13,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 9,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 13,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 13,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 13,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 13,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 13,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 19,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 13,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 13,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 14,
+				"z": 1
+			},
+			{
+				"x": 8,
+				"y": 14,
+				"z": 1
+			},
+			{
+				"x": 9,
+				"y": 14,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 14,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 14,
+				"z": 1
+			},
+			{
+				"x": 19,
+				"y": 14,
+				"z": 1
+			},
+			{
+				"x": 20,
+				"y": 14,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 14,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 14,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 15,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 15,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 15,
+				"z": 1
+			},
+			{
+				"x": 9,
+				"y": 15,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 15,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 15,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 15,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 15,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 15,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 15,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 15,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 15,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 15,
+				"z": 1
+			},
+			{
+				"x": 19,
+				"y": 15,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 15,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 15,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 15,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 16,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 16,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 16,
+				"z": 1
+			},
+			{
+				"x": 9,
+				"y": 16,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 16,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 16,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 16,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 16,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 16,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 16,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 16,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 16,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 16,
+				"z": 1
+			},
+			{
+				"x": 19,
+				"y": 16,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 16,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 16,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 16,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 17,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 17,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 9,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 13,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 17,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 17,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 19,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 17,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 17,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 17,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 18,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 18,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 13,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 17,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 18,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 18,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 18,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 19,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 19,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 19,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 19,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 19,
+				"z": 1
+			},
+			{
+				"x": 13,
+				"y": 19,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 19,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 19,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 19,
+				"z": 1
+			},
+			{
+				"x": 17,
+				"y": 19,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 19,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 19,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 19,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 20,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 20,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 20,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 20,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 20,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 20,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 20,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 21,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 21,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 21,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 21,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 21,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 21,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 22,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 22,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 22,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 22,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 22,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 22,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 23,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 23,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 23,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 23,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 23,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 23,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 24,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 24,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 24,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 24,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 24,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 24,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 25,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 3,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 4,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 5,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 6,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 7,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 8,
+				"y": 25,
+				"z": 2
+			},
+			{
+				"x": 9,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 10,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 13,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 17,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 18,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 19,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 20,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 21,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 22,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 23,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 24,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 25,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 26,
+				"y": 25,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 25,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 2,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 3,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 4,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 5,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 6,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 7,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 8,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 9,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 10,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 11,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 12,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 13,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 17,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 19,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 20,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 21,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 22,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 23,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 24,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 25,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 26,
+				"y": 26,
+				"z": 1
+			},
+			{
+				"x": 27,
+				"y": 26,
+				"z": 2
+			},
+			{
+				"x": 0,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 1,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 2,
+				"y": 27,
+				"z": 1
+			},
+			{
+				"x": 3,
+				"y": 27,
+				"z": 1
+			},
+			{
+				"x": 4,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 5,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 6,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 7,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 8,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 9,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 10,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 11,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 19,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 20,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 21,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 22,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 23,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 24,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 25,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 26,
+				"y": 27,
+				"z": 2
+			},
+			{
+				"x": 27,
+				"y": 27,
+				"z": 2
+			}
+		]
+	},
+	"tile_overrides": {
+		"0,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"3,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"4,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"5,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"6,0": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"7,0": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"8,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"9,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"10,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"11,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"12,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"13,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"14,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"15,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"16,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"17,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"18,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"19,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"20,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"21,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"22,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"23,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"24,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"25,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"26,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,0": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"3,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"4,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"5,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"6,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"7,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"8,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"9,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"10,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"11,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"12,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"13,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"14,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"15,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"16,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"17,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"18,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"19,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"20,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"21,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"22,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"23,1": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"24,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"25,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"26,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,1": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,2": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,2": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"4,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"5,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"6,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"7,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"8,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"9,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"10,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"11,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"12,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"13,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"14,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"15,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"16,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"17,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"18,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"19,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"20,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"21,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"22,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"23,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"24,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"25,2": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,2": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,2": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,3": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,3": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,3": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,3": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"4,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"5,3": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"6,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"7,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"8,3": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"10,3": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"11,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"12,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"13,3": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"14,3": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"15,3": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"16,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"17,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"18,3": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"19,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"20,3": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,3": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"22,3": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,3": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,3": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"25,3": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,3": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,3": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,4": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,4": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,4": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,4": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,4": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"5,4": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"6,4": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"7,4": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"8,4": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"9,4": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"10,4": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"11,4": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"12,4": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"13,4": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"14,4": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"15,4": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"16,4": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"17,4": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"18,4": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"19,4": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"20,4": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"21,4": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"22,4": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"23,4": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"24,4": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"25,4": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,4": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,4": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,5": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,5": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,5": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,5": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,5": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"5,5": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"6,5": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"7,5": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"8,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"9,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"10,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"11,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"12,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"13,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"14,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"15,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"16,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"17,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"18,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"19,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"20,5": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"21,5": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"22,5": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"23,5": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"24,5": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"25,5": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,5": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,5": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,6": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,6": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,6": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,6": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"4,6": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"5,6": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"6,6": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"7,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"9,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"10,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"11,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"12,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"13,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"14,6": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"15,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"16,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"17,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"18,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"19,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"20,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"21,6": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"22,6": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"23,6": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"24,6": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"25,6": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,6": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,6": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,7": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,7": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,7": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,7": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,7": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"5,7": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"6,7": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,7": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,7": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"9,7": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"10,7": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"11,7": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"12,7": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"13,7": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"14,7": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"15,7": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"16,7": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"17,7": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"18,7": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"19,7": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"20,7": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"21,7": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"22,7": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,7": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"24,7": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"25,7": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,7": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,7": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,8": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,8": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,8": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"4,8": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"5,8": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,8": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,8": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,8": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"9,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"10,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"11,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"12,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"13,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"14,8": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"15,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"16,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"17,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"18,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"19,8": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"20,8": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"21,8": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"22,8": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,8": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,8": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"25,8": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,8": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,8": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,9": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,9": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,9": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,9": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,9": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"5,9": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,9": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,9": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,9": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,9": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"10,9": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"11,9": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,9": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"13,9": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"14,9": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"15,9": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"16,9": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"17,9": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,9": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"19,9": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"20,9": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,9": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"22,9": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,9": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,9": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"25,9": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,9": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,9": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,10": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,10": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,10": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,10": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,10": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"5,10": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,10": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,10": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,10": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,10": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"10,10": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"11,10": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,10": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"13,10": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"14,10": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"15,10": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"16,10": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"17,10": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,10": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"19,10": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"20,10": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,10": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"22,10": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,10": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,10": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"25,10": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,10": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,10": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,11": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,11": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,11": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,11": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"4,11": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"5,11": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,11": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,11": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"8,11": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"10,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"11,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"13,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"14,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"15,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"16,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"17,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"19,11": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"20,11": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,11": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"22,11": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,11": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,11": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"25,11": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,11": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,11": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,12": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,12": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,12": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,12": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,12": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"5,12": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,12": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,12": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"8,12": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,12": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"10,12": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"11,12": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,12": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"13,12": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"14,12": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"15,12": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"16,12": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"17,12": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,12": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"19,12": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"20,12": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,12": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"22,12": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,12": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,12": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"25,12": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,12": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,12": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,13": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,13": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,13": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,13": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"4,13": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"5,13": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,13": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,13": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"8,13": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,13": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"10,13": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"11,13": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,13": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"13,13": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"14,13": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"15,13": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"16,13": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"17,13": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,13": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"19,13": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"20,13": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,13": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"22,13": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,13": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,13": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"25,13": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,13": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,13": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,14": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,14": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,14": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,14": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"4,14": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"5,14": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,14": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"7,14": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"8,14": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"9,14": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"10,14": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"11,14": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"12,14": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"13,14": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"14,14": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"15,14": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"16,14": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"17,14": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"18,14": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"19,14": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"20,14": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"21,14": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"22,14": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"23,14": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,14": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"25,14": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"26,14": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,14": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,15": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,15": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,15": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,15": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,15": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"5,15": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,15": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,15": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"8,15": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,15": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"10,15": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"11,15": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,15": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"13,15": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"14,15": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"15,15": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"16,15": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"17,15": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,15": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"19,15": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"20,15": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,15": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"22,15": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,15": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,15": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"25,15": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,15": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,15": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,16": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,16": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,16": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,16": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"4,16": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"5,16": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,16": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,16": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"8,16": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,16": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"10,16": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"11,16": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,16": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"13,16": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"14,16": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"15,16": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"16,16": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"17,16": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,16": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"19,16": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"20,16": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,16": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"22,16": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,16": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,16": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"25,16": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,16": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,16": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,17": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,17": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,17": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,17": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,17": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"5,17": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,17": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,17": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"8,17": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"10,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"11,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"13,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"14,17": {
+			"asset_id": "ch09_white_altar_stone"
+		},
+		"15,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"16,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"17,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"19,17": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"20,17": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,17": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"22,17": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,17": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,17": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"25,17": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,17": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,17": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,18": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,18": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,18": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,18": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"4,18": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"5,18": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,18": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,18": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,18": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,18": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"10,18": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"11,18": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,18": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"13,18": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"14,18": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"15,18": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"16,18": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"17,18": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,18": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"19,18": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"20,18": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,18": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"22,18": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,18": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,18": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"25,18": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,18": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,18": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,19": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,19": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,19": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,19": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,19": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"5,19": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,19": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,19": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,19": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"9,19": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"10,19": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"11,19": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"12,19": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"13,19": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"14,19": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"15,19": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"16,19": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"17,19": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"18,19": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"19,19": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"20,19": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"21,19": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"22,19": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,19": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,19": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"25,19": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,19": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,19": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,20": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,20": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,20": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,20": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,20": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"5,20": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"6,20": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,20": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,20": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"9,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"10,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"11,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"12,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"13,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"14,20": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"15,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"16,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"17,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"18,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"19,20": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"20,20": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"21,20": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"22,20": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,20": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"24,20": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"25,20": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,20": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,20": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,21": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,21": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,21": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,21": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"4,21": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"5,21": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"6,21": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"7,21": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,21": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"9,21": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"10,21": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"11,21": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"12,21": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"13,21": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"14,21": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"15,21": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"16,21": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"17,21": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"18,21": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"19,21": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"20,21": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"21,21": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"22,21": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"23,21": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"24,21": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"25,21": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,21": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,21": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,22": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,22": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,22": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,22": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,22": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"5,22": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"6,22": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"7,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"8,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"9,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"10,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"11,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"12,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"13,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"14,22": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"15,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"16,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"17,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"18,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"19,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"20,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"21,22": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"22,22": {
+			"asset_id": "ch04_cobble_path"
+		},
+		"23,22": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"24,22": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"25,22": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,22": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,22": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,23": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,23": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,23": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,23": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"4,23": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"5,23": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"6,23": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"7,23": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"8,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"9,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"10,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"11,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"12,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"13,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"14,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"15,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"16,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"17,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"18,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"19,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"20,23": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"21,23": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"22,23": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"23,23": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"24,23": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"25,23": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,23": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,23": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,24": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,24": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,24": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,24": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"4,24": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"5,24": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"6,24": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"7,24": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"8,24": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"9,24": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"10,24": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"11,24": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"12,24": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"13,24": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"14,24": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"15,24": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"16,24": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"17,24": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"18,24": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"19,24": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"20,24": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"21,24": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"22,24": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"23,24": {
+			"asset_id": "ch03_sparse_grass"
+		},
+		"24,24": {
+			"asset_id": "ch03_grass_soil"
+		},
+		"25,24": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,24": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,24": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,25": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"4,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"5,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"6,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"7,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"8,25": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"9,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"10,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"11,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"12,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"13,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"14,25": {
+			"asset_id": "ch04_moss_grass"
+		},
+		"15,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"16,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"17,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"18,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"19,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"20,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"21,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"22,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"23,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"24,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"25,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"26,25": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,25": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"2,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"4,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"5,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"6,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"7,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"8,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"9,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"10,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"11,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"12,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"13,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"14,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"15,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"16,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"17,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"18,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"19,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"20,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"21,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"22,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"23,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"24,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"25,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"26,26": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"27,26": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"0,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"1,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"2,27": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"3,27": {
+			"asset_id": "ch03_rocky_slope"
+		},
+		"4,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"5,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"6,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"7,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"8,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"9,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"10,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"11,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"12,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"13,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"14,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"15,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"16,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"17,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"18,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"19,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"20,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"21,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"22,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"23,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"24,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"25,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"26,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		},
+		"27,27": {
+			"asset_id": "ch04_dark_crack_rock"
+		}
+	}
+}

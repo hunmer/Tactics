@@ -1,0 +1,25 @@
+{
+	"id": "8f724555-8e0e-4dcf-b4ac-f097cb6da8d2",
+	"name": "第十五章 A · 白色余烬",
+	"revision": 1,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"name": "第十五章 A · 白色余烬",
+		"published": true,
+		"weather": "fog",
+		"time_of_day": 5,
+		"hours_per_turn": 0.25,
+		"rewards": {
+			"first_clear": {
+				"gold": 480,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 2
+					}
+				]
+			}
+		},
+		"mapId": "b3866f44-51d2-4906-ada8-4ccc1b2bd0e7"
+	}
+}

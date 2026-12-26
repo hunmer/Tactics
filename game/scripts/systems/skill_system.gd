@@ -96,7 +96,7 @@ static func area_contains(skill: Dictionary, origin: Vector2i, center: Vector2i,
 
 
 ## 施法射程约束中心格，覆盖半径从中心格计算。保留空中心供光标预览。
-static func area_options(caster: Dictionary, skill_id: StringName, grid: GridSystem) -> Dictionary:
+static func area_options(caster: Dictionary, skill_id: StringName, grid: GridSystem, candidates: Array = []) -> Dictionary:
 	var skill := SkillData.get_skill(skill_id)
 	var radius := int(skill.get(&"areaRadius", 0))
 	if radius <= 0 or grid == null:
@@ -110,14 +110,14 @@ static func area_options(caster: Dictionary, skill_id: StringName, grid: GridSys
 			var center := Vector2i(x, y)
 			var distance := GridSystem.distance(origin, center)
 			if distance >= int(reach[0]) and distance <= limit:
-				options[center] = targets_for(caster, skill_id, grid, center)
+				options[center] = targets_for(caster, skill_id, grid, center, candidates)
 	return options
 
 
 ## 列出技能的合法目标（按 targetType + range + 阵营过滤）。
 ## grid 可为 null（self/无目标场景），需要距离判断时必须传。
 ## heal 类型额外剔除满血单位（含 self：自己满血则无合法目标）。
-static func targets_for(caster: Dictionary, skill_id: StringName, grid: GridSystem, center := Vector2i(-1, -1)) -> Array:
+static func targets_for(caster: Dictionary, skill_id: StringName, grid: GridSystem, center := Vector2i(-1, -1), candidates: Array = []) -> Array:
 	var sk: Dictionary = SkillData.get_skill(skill_id)
 	if sk.is_empty():
 		return []
@@ -139,16 +139,17 @@ static func targets_for(caster: Dictionary, skill_id: StringName, grid: GridSyst
 			return []
 	var caster_faction: StringName = caster[&"faction"]
 	var out: Array = []
-	for other in grid.units.values():
+	for other in grid.units.values() if candidates.is_empty() else candidates:
 		if other.get(&"isDead", false):
 			continue
 		if is_heal and not needs_healing(other):
 			continue
+		var pos: Vector2i = cp if other.id == caster.id else other.position
 		if center != Vector2i(-1, -1):
-			if not area_contains(sk, cp, center, other.position):
+			if not area_contains(sk, cp, center, pos):
 				continue
 		else:
-			var dist := GridSystem.distance(cp, other.position)
+			var dist := GridSystem.distance(cp, pos)
 			if dist < int(r[0]) or dist > int(r[1]):
 				continue
 		var same_side: bool = other.faction == caster_faction
@@ -180,7 +181,10 @@ static func preview(caster: Dictionary, target: Dictionary, skill_id: StringName
 	var res: Dictionary = { id = skill_id, name = sk[&"name"], type = sk[&"type"] }
 	match sk[&"type"]:
 		&"damage", &"aoe":
-			res[&"hit"] = _skill_hit(caster, target, sk)
+			var mods := CombatSystem.Position.between(grid, caster, target)
+			if not mods.is_empty():
+				res.modifiers = mods
+			res[&"hit"] = _skill_hit(caster, target, sk, grid)
 			res[&"hp_delta"] = -_skill_damage(caster, target, sk)
 			res[&"desc"] = "伤害 ~%d" % int(res[&"hp_delta"] * -1)
 			var resistance := _resistance(target, sk)
@@ -231,10 +235,8 @@ static func execute(caster: Dictionary, targets: Array, skill_id: StringName, gr
 	caster[&"skillCooldowns"] = cd
 
 	match sk[&"type"]:
-		&"damage":
-			_apply_damage_to_targets(caster, targets, sk, result)
-		&"aoe":
-			_apply_damage_to_targets(caster, targets, sk, result)
+		&"damage", &"aoe":
+			_apply_damage_to_targets(caster, targets, sk, result, grid)
 		&"heal":
 			for t in targets:
 				var max_hp: int = EquipmentData.capacity_hp(t)
@@ -393,11 +395,12 @@ static func _skill_damage(caster: Dictionary, target: Dictionary, sk: Dictionary
 	return floori(damage * (100 - _resistance(target, sk)) / 100.0)
 
 
-static func _skill_hit(caster: Dictionary, target: Dictionary, sk: Dictionary) -> int:
+static func _skill_hit(caster: Dictionary, target: Dictionary, sk: Dictionary, grid: GridSystem = null) -> int:
 	var base: int = int(sk.get(&"hitBonus", 100))
 	var skl: int = effective_stat(caster, &"skl")
 	var avoid: int = effective_stat(target, &"spd") + int(floorf(effective_stat(target, &"luk") / 2.0))
-	return clampi(base + skl - avoid + WeaponData.rank_for(caster) * 3, 5, 100)
+	var mods := CombatSystem.Position.between(grid, caster, target)
+	return clampi(base + skl - avoid + WeaponData.rank_for(caster) * 3 + int(mods.get("atk_hit", 0)), 5, 100)
 
 
 static func _heal_bonus(caster: Dictionary) -> int:
@@ -410,11 +413,11 @@ static func _is_magic_element(el: StringName) -> bool:
 
 
 ## 对 targets 逐个做命中判定 + 伤害落地。
-static func _apply_damage_to_targets(caster: Dictionary, targets: Array, sk: Dictionary, result: Dictionary) -> void:
+static func _apply_damage_to_targets(caster: Dictionary, targets: Array, sk: Dictionary, result: Dictionary, grid: GridSystem) -> void:
 	for t in targets:
 		if t.get(&"isDead", false):
 			continue
-		var hit_roll: int = _skill_hit(caster, t, sk)
+		var hit_roll: int = _skill_hit(caster, t, sk, grid)
 		if randf() * 100.0 < hit_roll:
 			var dmg: int = _skill_damage(caster, t, sk)
 			var before: int = int(t[&"hp"])

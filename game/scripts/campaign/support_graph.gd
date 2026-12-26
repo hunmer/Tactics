@@ -58,6 +58,32 @@ static func key(a: String, b: String) -> String:
 	return a + ":" + b if a < b else b + ":" + a
 
 
+## 只带入已看完对话的最高等级，以本场单位 ID 双向索引，不写入营地名册。
+static func apply_ranks(graph: Dictionary, progress: Dictionary, units: Array) -> void:
+	var aliases := {}
+	for node: Dictionary in graph.get("nodes", []):
+		aliases[node.get("battleName", node.name)] = node.id
+	var deployed := {}
+	for unit: Dictionary in units:
+		unit.erase("supportRanks")
+		var role := _role(unit)
+		deployed[aliases.get(role, role)] = unit
+	var seen: Array = progress.get("seen", [])
+	for edge: Dictionary in graph.get("edges", []):
+		if not deployed.has(edge.source) or not deployed.has(edge.target):
+			continue
+		var a: Dictionary = deployed[edge.source]
+		var b: Dictionary = deployed[edge.target]
+		var best := ""
+		for scene: Dictionary in edge.scenes:
+			var rank: String = scene.support.rank
+			if scene.id in seen and rank in ["C", "B", "A"] and (best.is_empty() or rank < best):
+				best = rank
+		if not best.is_empty():
+			a.get_or_add("supportRanks", {})[b.id] = best
+			b.get_or_add("supportRanks", {})[a.id] = best
+
+
 static func settle(graph: Dictionary, progress: Dictionary, units: Array) -> Dictionary:
 	var updated := progress.duplicate(true)
 	var names := {}

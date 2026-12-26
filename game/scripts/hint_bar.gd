@@ -15,6 +15,8 @@
 
 extends PanelContainer
 
+const Bindings := preload("res://scripts/input_bindings.gd")
+
 const TEXT_SECONDARY := Color(0.56, 0.68, 0.71)
 const ACCENT := Color(0.40, 0.86, 0.76)
 const KEY_COLOR := Color(1.0, 0.78, 0.34)
@@ -44,6 +46,12 @@ func set_title(text_value: String) -> void:
 
 
 ## 追加一条「键帽 + 动作说明」（Keycap/Key/Action 节点名为契约测试依赖，勿改名）
+func add_action_hint(action: String, caption: String) -> void:
+	add_hint(Bindings.label(action), caption)
+	var label: Label = _flow.get_child(-1).get_node("Keycap/Key")
+	Bindings.watch(label, func(): label.text = Bindings.label(action))
+
+
 func add_hint(key_text: String, action_text: String) -> void:
 	var group := HBoxContainer.new()
 	group.name = "Hint%d" % _flow.get_child_count()

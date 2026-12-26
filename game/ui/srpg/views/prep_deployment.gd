@@ -18,6 +18,7 @@ var options: Dictionary
 var units := {}
 var markers: Array[Control] = []
 var selected := NONE
+var gamepad_cursor := NONE
 var cells := {}
 
 
@@ -62,10 +63,27 @@ func setup(preview: Dictionary, members: Array) -> void:
 		queue_free()
 	)
 	column.get_node("Cancel").grab_focus()
+	var hint := column.get_node("Hint") as Label
+	var original := hint.text
+	var bindings := preload("res://scripts/input_bindings.gd")
+	bindings.watch(hint, func():
+		hint.text = "LB / RB 切换部署位置，X 选择或换位。\n十字键选择队员，A 确认，B 返回。" if bindings.using_pad else original)
 	_refresh()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton and event.pressed and not cells.is_empty():
+		if event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+			var positions := cells.keys()
+			var step := -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
+			gamepad_cursor = positions[wrapi(positions.find(gamepad_cursor) + step, 0, positions.size())]
+			board.camera.focus_position = IsoProjection.grid_to_world(gamepad_cursor, terrain.unit_level(gamepad_cursor.x, gamepad_cursor.y))
+			get_viewport().set_input_as_handled()
+			return
+		if event.button_index == JOY_BUTTON_X and gamepad_cursor != NONE:
+			_select_cell(gamepad_cursor)
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu_back"):
 		get_viewport().set_input_as_handled()
 		queue_free()
@@ -106,9 +124,13 @@ func _draw_tiles() -> void:
 		tiles.draw_colored_polygon(poly, Color(color, 0.46))
 		poly.append(poly[0])
 		tiles.draw_polyline(poly, color, 2.0, true)
+		if cell == gamepad_cursor:
+			tiles.draw_polyline(poly, Color.WHITE, 4.0, true)
 
 
 func _map_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		gamepad_cursor = NONE
 	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
 		board.pan(event.relative.x, event.relative.y, event.position - event.relative)
 	if event is InputEventMouseButton and event.pressed:
@@ -173,22 +195,33 @@ func _refresh() -> void:
 		column.get_node("Selected").text = "位置 (%d, %d) · %s" % [selected.x, selected.y,
 			units[plan[target].id].name if target >= 0 else "空位"]
 	var roster := column.get_node("Scroll/Roster")
+	var focused := get_viewport().gui_get_focus_owner()
+	var return_focus := focused != null and roster.is_ancestor_of(focused)
 	for child in roster.get_children():
 		roster.remove_child(child)
 		child.queue_free()
 	for id: String in units:
+		if units[id].get("absent", false):
+			continue
 		var source := plan.find_custom(func(row): return row.id == id)
 		var action := "替补" if source < 0 else ("必出" if source < options.required else "出征")
 		var enabled := _can_place(id, source, target)
 		if enabled:
 			action = "替换" if source < 0 else ("换位" if target >= 0 else "移动")
-		var button := Ui.button("%s    %s" % [units[id].name, action])
+		var title := str(units[id].name) + (" · 关键" if units[id].get("critical", false) else "")
+		var button := Ui.button("%s    %s" % [title, action])
 		if selected == NONE and source >= 0:
 			button.pressed.connect(_select_cell.bind(plan[source].position))
 		else:
 			button.disabled = not enabled
 			button.pressed.connect(_place.bind(id, source, target))
 		roster.add_child(button)
+	if return_focus:
+		for button: Button in roster.get_children():
+			if not button.disabled:
+				button.grab_focus()
+				return
+		column.get_node("Confirm").grab_focus()
 
 
 func _place(id: String, source: int, target: int) -> void:

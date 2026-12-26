@@ -1306,6 +1306,7 @@ function MapWorkspaceInner({ project, initialMapId, onExit, onExitTo, registerEx
           bosses={bosses}
           seizing={seizePicking}
           onChange={(next) => applyEdit("更新胜利条件", (doc) => setVictory(doc, next))}
+          onDefeatChange={(defeat) => applyEdit("更新失败条件", (doc) => ({ ...doc, defeat }))}
           onToggleSeize={() => setSeizePicking((value) => !value)}
           onRequestSwitchFromBoss={requestSwitchFromBoss}
           onClose={() => setShowVictory(false)}

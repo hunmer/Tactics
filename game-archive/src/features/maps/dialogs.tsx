@@ -777,6 +777,7 @@ export function VictoryDialog({
 	bosses,
 	seizing,
 	onChange,
+	onDefeatChange,
 	onToggleSeize,
 	onRequestSwitchFromBoss,
 	onClose,
@@ -785,6 +786,7 @@ export function VictoryDialog({
 	bosses: UnitView[]
 	seizing: boolean
 	onChange: (next: VictoryPlan) => void
+	onDefeatChange: (next: NonNullable<VictoryView["defeat"]>) => void
 	onToggleSeize: () => void
 	onRequestSwitchFromBoss: () => void
 	onClose: () => void
@@ -800,7 +802,7 @@ export function VictoryDialog({
 		>
 			<DialogContent
 				showCloseButton
-				className="sm:max-w-lg"
+				className="max-h-[85vh] overflow-y-auto sm:max-w-lg"
 				onCloseAutoFocus={returnFocus(opener)}
 				onInteractOutside={(event) => {
 					if (seizing) event.preventDefault()
@@ -811,11 +813,11 @@ export function VictoryDialog({
 				}}
 			>
 				<DialogHeader>
-					<DialogTitle>胜利条件</DialogTitle>
+					<DialogTitle>胜负条件</DialogTitle>
 					<DialogDescription>
 						{victory?.editable === false
-							? "该地图使用首领存活胜利，当前版本仅保留展示。"
-							: "设置玩家达成何种条件即胜利。"}
+							? "该地图以击败首领为目标。"
+							: "先判定保护对象和敌方撤离，再判定我方胜利。"}
 					</DialogDescription>
 				</DialogHeader>
 				{victory ? (
@@ -825,6 +827,7 @@ export function VictoryDialog({
 						bosses={bosses}
 						seizing={seizing}
 						onChange={onChange}
+						onDefeatChange={onDefeatChange}
 						onToggleSeize={onToggleSeize}
 						onRequestSwitchFromBoss={onRequestSwitchFromBoss}
 					/>

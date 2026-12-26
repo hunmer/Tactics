@@ -234,6 +234,8 @@ func _test_roundtrip() -> void:
 	writer.call("set_volume", "music_volume", 37)
 	writer.call("set_volume", "effects_volume", 0)
 	writer.call("set_volume", "system_volume", 100)
+	_expect(writer.rebind("accept", KEY_U).is_empty(), "改键成功")
+	_expect(not writer.rebind("down", KEY_U).is_empty(), "不能抢占其他动作的快捷键")
 	writer.call("save")
 	var cfg := ConfigFile.new()
 	_expect(cfg.load(SETTINGS_PATH) == OK, "save 生成可解析 settings.cfg")
@@ -249,6 +251,7 @@ func _test_roundtrip() -> void:
 	loader.call("_load")
 	_expect(loader.get("enemy_ai_difficulty") == "hard", "往返敌方难度 hard")
 	_expect(loader.get("host_ai_difficulty") == "novice", "往返托管难度 novice")
+	_expect(loader.key_bindings == {"accept": KEY_U}, "重新加载保留键位，冲突改键不落盘")
 	_expect(loader.get("battle_immersive_presentation") == false, "往返沉浸演出 false")
 	_expect(loader.get("battle_anim_speed") == 4, "新实例往返倍速 4")
 	_expect(loader.get("skip_enemy_anim") == true, "新实例往返跳过敌方演出 true")
@@ -427,6 +430,10 @@ func _test_adapter_and_settings_view() -> void:
 		shake_next.pressed.emit()
 		await process_frame
 	(view.find_child("SettingsTab_general", true, false) as Button).pressed.emit()
+	(view.find_child("Setting_text_speed_next", true, false) as Button).pressed.emit()
+	await process_frame
+	(view.find_child("Setting_dialogue_auto_next", true, false) as Button).pressed.emit()
+	await process_frame
 	var blend_next := view.find_child("Setting_tile_edge_blend_next", true, false) as Button
 	_expect(blend_next != null and settings.tile_edge_blend, "通用页方块融边默认开启")
 	if blend_next != null:
@@ -434,6 +441,9 @@ func _test_adapter_and_settings_view() -> void:
 		await process_frame
 	var reread := _new_settings()
 	reread.call("_load")
+	_expect(reread.text_speed == 80 and reread.dialogue_auto, "文字速度和自动播放跨启动保留")
+	_expect(not adapter.call("apply_setting", settings, "text_speed", 13).ok and settings.text_speed == 80,
+		"不接受未声明的打字速度")
 	_expect(not settings.tile_edge_blend and not reread.tile_edge_blend, "切换方块融边后新实例读回一致")
 	_expect(not settings.battle_shake_flash and not reread.battle_shake_flash, "游戏页关闭命中震动与闪光后新实例读回一致")
 	_expect(reread.get("battle_anim_speed") == 1 and reread.get("skip_enemy_anim") == true,

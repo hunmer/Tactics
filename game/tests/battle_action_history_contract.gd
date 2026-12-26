@@ -54,6 +54,9 @@ func _run_b2() -> void:
 	var chapter := {
 		"id": &"history_contract", "name": "记录契约", "width": 6, "height": 3,
 		"time_of_day": 23, "hours_per_turn": 0.5,
+		"weather": "snow", "weather_level": 2,
+		"battle_events": [{"id": "rain", "trigger": {"type": "turn", "turn": 2},
+			"action": {"type": "weather", "weather": "rain"}}],
 		"map": rows, "playerUnits": [p1, p2], "enemyUnits": [enemy],
 		"victory": { &"type": &"seize", &"cell": Vector2i(2, 1), &"label": "桥头" },
 		"reinforcements": [{ &"turn": 2, &"units": [rein] }],
@@ -99,6 +102,7 @@ func _run_b2() -> void:
 	battle._finish_player_action(p1, "等待 剑士甲")
 	battle.turn.restore_state(&"player", 2)
 	battle._on_player_phase(2)
+	_expect(chapter.weather == "rain" and chapter.triggered_events == ["rain"], "T2 变天事件落地")
 	battle._clear_range_highlight()
 	battle.range_overlay.clear_danger_tiles()
 	var hud: Dictionary = battle._build_hud_model()
@@ -143,6 +147,8 @@ func _run_b2() -> void:
 		"回退后 grid 占位未恢复")
 	_expect(battle._action_history.labels().is_empty(), "跨回合回退后历史应截断")
 	_expect(is_equal_approx(battle._lighting_progress * 24, 23.0), "跨回合回退后光照立即还原")
+	_expect(chapter.weather == "snow" and chapter.weather_level == 2 and chapter.triggered_events.is_empty(),
+		"跨回合回退一并恢复事件记录、天气和强度")
 
 	# ---- 7) 记录 Tab UI：有条目时生成按钮，条数一致 ----
 	battle._finish_player_action(p1, "攻击 强盗")
@@ -155,6 +161,7 @@ func _run_b2() -> void:
 
 	battle.turn_director.enemy_difficulty = &"hard"
 	battle._apply_resume_state({"phase": &"player", "turn_number": 2})
+	_expect(chapter.weather == "rain" and chapter.triggered_events == ["rain"], "回退后再到 T2 重新触发事件")
 	hud = battle._build_hud_model()
 	_expect(battle.range_overlay._map_markers.size() == 1 and hud.minimap.reinforcement_cells.is_empty()
 		and "第 2 轮" in hud.minimap.warning, "困难读档后只预告增援轮数，不泄露位置")

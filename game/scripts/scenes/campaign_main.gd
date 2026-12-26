@@ -11,9 +11,13 @@
 ## 战斗屏不在本场景：由 BattleUI 挂 SrpgBattleHud。
 extends Control
 
+const Bindings := preload("res://scripts/input_bindings.gd")
+
 signal battle_requested(level_id: String)
 
 const CampaignProject := preload("res://scripts/campaign/campaign_project.gd")
+const CampaignRoute := preload("res://scripts/campaign/campaign_route.gd")
+const StoryOverlay := preload("res://scripts/battle/story_captions_overlay.gd")
 const SaveSelectScript = preload("res://scripts/scenes/campaign_save_select.gd")
 const HubScript = preload("res://scripts/scenes/campaign_hub.gd")
 const LevelsScript = preload("res://scripts/scenes/campaign_levels.gd")
@@ -314,7 +318,7 @@ func _town_menu() -> void:
 	for entry: Dictionary in session().scene_maps():
 		if entry.source != _town.chapter.get("scene_source", ""):
 			actions.append({"text": entry.name, "id": "scene:" + str(entry.id)})
-	var menu := open_modal(_town.chapter.name, "靠近居民或设施按 E 互动，也可点击居民走近交谈。前往指挥大帐或营门可选择战场。", actions)
+	var menu := open_modal(_town.chapter.name, "靠近居民或设施按 %s 互动，也可点击居民走近交谈。前往指挥大帐或营门可选择战场。" % Bindings.label("interact"), actions)
 	menu.connect("chosen", func(choice: String) -> void:
 		match choice:
 			"exit": go_levels()
@@ -996,6 +1000,31 @@ func _play_story(sess: Node, opening: Dictionary, new_branch := false) -> Dictio
 	return result
 
 
+func _resume_final_choice(sess: Node, opening: Dictionary, captions: Dictionary) -> void:
+	_playing_opening = true
+	_screens.hide()
+	captions.backgrounds = opening.get("backgrounds", {})
+	var scene: Dictionary = captions.scenes[0]
+	var pending := StoryOverlay.new()
+	add_child(pending)
+	var reply := {}
+	pending.choice_selected.connect(func(id: String):
+		sess.record_story_choice(captions.chapter_id, id)
+		sess.mark_story_scene_seen(captions.chapter_id, scene.id)
+		for choice: Dictionary in scene.choices:
+			if choice.id == id and choice.has("reply"):
+				reply.merge({"id": scene.id + "/" + id, "title": scene.title, "lines": choice.reply}))
+	pending.play(captions, scene)
+	await pending.finished
+	if not reply.is_empty():
+		var response := StoryOverlay.new()
+		add_child(response)
+		response.play(captions, reply)
+		await response.finished
+	_screens.show()
+	_playing_opening = false
+
+
 func _enter_adventure(sess: Node, opening: Dictionary, notice := "", created := false) -> void:
 	var position := CampaignFormatScript.call_raw_dict(sess, "story_position")
 	if not position.is_empty():
@@ -1014,6 +1043,15 @@ func _enter_adventure(sess: Node, opening: Dictionary, notice := "", created := 
 				var route := CampaignConfig.story_route()
 				opening.nextFlows = route.groups.values()
 				opening.flow = route.groups[position.flow]
+				if route.groups.has("ch16"):
+					var chapters: Array = opening.get("chapters", [])
+					var pending := CampaignRoute.pending_finale(position, chapters, sess.story_choices)
+					if not pending.is_empty():
+						await _resume_final_choice(sess, opening, pending)
+					var finale := CampaignRoute.epilogue(route.groups.ch16, chapters, sess.story_choices)
+					opening.nextFlows = opening.nextFlows.map(func(group): return finale if group.id == "ch16" else group)
+					if position.flow == "ch16":
+						opening.flow = finale
 				opening.resume_step = position.get("step", "")
 				opening.resume_next = position.get("next", "")
 				if position.stage == "after":
@@ -1521,15 +1559,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return  # 弹层自行处理输入。
 	if _town != null and _town.visible and _town.is_staging():
 		return  # 剧场播放器自行处理推进 / Esc 跳过，其余按键演出期间无效。
-	if _town != null and _town.visible and event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode in [KEY_E, KEY_ENTER]:
+	if _town != null and _town.visible:
+		var direction := Bindings.first(event, Bindings.DIRECTIONS.keys())
+		if Bindings.pressed(event, "interact"):
 			_town.interact()
-		elif event.keycode == KEY_J and not event.is_command_or_control_pressed() and not event.alt_pressed:
+		elif Bindings.pressed(event, "journal"):
 			_use_facility("journal")
-		elif event.keycode in [KEY_ESCAPE, KEY_M]:
+		elif Bindings.pressed(event, "cancel") or Bindings.pressed(event, "town_menu"):
 			_town_menu()
-		elif _town.CURSOR_KEY_DIRECTIONS.has(event.keycode):
-			_town.step(_town.CURSOR_KEY_DIRECTIONS[event.keycode], event.shift_pressed)
+		elif not direction.is_empty():
+			_town.step(Bindings.DIRECTIONS[direction], Input.is_action_pressed("tactics_speed"))
 		else:
 			return
 		get_viewport().set_input_as_handled()

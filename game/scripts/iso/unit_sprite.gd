@@ -416,10 +416,14 @@ func _build_visual() -> void:
 	_hp_bar.no_depth_test = true
 	_hp_bar.render_priority = 2
 	add_child(_hp_bar)
-	if unit.get(&"reinforcement", false):
+	if unit.get("critical", false) or unit.get(&"reinforcement", false):
 		var mark := Sprite3D.new()
-		mark.name = "ReinforcementMark"
-		mark.texture = preload("res://assets/markers/reinforcement.svg")
+		if unit.get("critical", false):
+			mark.name = "CriticalMark"
+			mark.texture = preload("res://addons/at-icons/control/shield.svg")
+		else:
+			mark.name = "ReinforcementMark"
+			mark.texture = preload("res://assets/markers/reinforcement.svg")
 		_configure_billboard(mark)
 		mark.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 		mark.no_depth_test = true

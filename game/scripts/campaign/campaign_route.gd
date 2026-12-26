@@ -90,6 +90,57 @@ static func target(route: Dictionary, cursor: Dictionary) -> String:
 	return options.values()[0] if options.size() == 1 else ""
 
 
+## 胜利收据先于战后抉择落盘。结算时退出后，读档仍须先完成本路线的抉择。
+static func pending_finale(position: Dictionary, chapters: Array, choices: Callable) -> Dictionary:
+	if position.get("stage") != "after" or position.get("flow") not in ["ch15a", "ch15b"]:
+		return {}
+	for chapter: Dictionary in chapters:
+		if chapter.chapter_id != position.flow:
+			continue
+		var selected: Array = choices.call(chapter.chapter_id)
+		for scene: Dictionary in chapter.scenes:
+			if scene.trigger != "post_battle" or scene.get("choices", []).is_empty():
+				continue
+			if scene.choices.any(func(option): return option.id in selected):
+				return {}
+			var parsed := StoryCaptions.parse_document(chapter.merged({"scenes": [scene]}, true))
+			return parsed.get("captions", {})
+	return {}
+
+
+## 结局选项既有 ending_id，也有直接指向尾声的 next_scene。仅在进入尾声时
+## 收窄播放图，工作台的预览和其他玩家的路线仍保留全量节点。
+static func epilogue(group: Dictionary, chapters: Array, choices: Callable) -> Dictionary:
+	if group.get("id") != "ch16":
+		return group
+	var targets := {}
+	for node: Dictionary in group.nodes:
+		if node.kind == "scene":
+			targets[node.refId] = node
+	var endings := {}
+	for chapter: Dictionary in chapters:
+		for scene: Dictionary in chapter.scenes:
+			for option: Dictionary in scene.get("choices", []):
+				var target: String = option.get("ending_id", option.get("next_scene", ""))
+				if not targets.has(target):
+					continue
+				endings[target] = true
+				if option.id in choices.call(chapter.chapter_id):
+					return group.merged({"nodes": [targets[target]], "edges": []}, true)
+	if endings.is_empty():
+		return group
+	# 旧档未记下最终选项时，提供一次显式选择，不能串播互斥结局。
+	return group.merged({"nodes": targets.values(), "edges": [], "choose_ending": true}, true)
+
+
+static func apply_objectives(chapter: Dictionary, cursor: Dictionary) -> void:
+	var key: String = cursor.get("next", "")
+	var rules: Dictionary = chapter.get("route_objectives", {}).get(key, {})
+	if not rules.is_empty():
+		chapter.victory = rules.victory.duplicate(true)
+		chapter.defeat = rules.defeat.duplicate(true)
+
+
 ## 没有剧情位置的旧档仅沿可确认的已通关路线接续。岔路不明确时重新显示选择。
 static func recover(route: Dictionary, completed: Array, seen: Array, last: String) -> Dictionary:
 	var cursor := {"flow": route.start, "stage": "play"}

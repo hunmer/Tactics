@@ -25,10 +25,13 @@ export interface SideForm {
 }
 
 export interface VictoryForm {
-  type: "rout" | "seize" | "defend_turns"
+  type: "rout" | "seize" | "defend_turns" | "defeat_boss" | "reach_zone" | "boss_hp"
   cell: { x: number; y: number }
   label: string
-  seizeExtras?: Record<string, unknown>
+  extras?: Record<string, unknown>
+  zone: [number, number, number, number]
+  unit: string
+  fraction: number
   turns: number
 }
 
@@ -63,7 +66,7 @@ export interface LevelForm {
   sides: { playerUnits: SideForm; enemyUnits: SideForm }
   victoryMode: "inherit" | "override"
   victory: VictoryForm
-  json: { defeat: string; reinforcements: string; dialogues: string; unlock: string }
+  json: { defeat: string; reinforcements: string; battle_events: string; dialogues: string; unlock: string; recruits: string; departures: string; absent: string }
   rewards: { first_clear: RewardBranchForm; repeat: RewardBranchForm }
   /** 内置演出背景 ID；空串 = 不配置（默认舞台花海）。 */
   backdrop: string

@@ -21,6 +21,8 @@ export interface UnitMetaInput {
   resistances?: UnitView["resistances"]
   immunities?: UnitView["immunities"]
   isBoss?: boolean
+  ai?: UnitView["ai"]
+  guard_radius?: number
   /** 固定对话组 id（写入 dialogue_id）；null 删除回落自动匹配；省略不修改。 */
   dialogueId?: string | null
 }
@@ -244,6 +246,28 @@ function UnitMetaEditor({
           </select>
         </label>
       </div>
+      {unit.side === "enemyUnits" && <div className="flex gap-2">
+        <label className="grid flex-1 gap-1">
+          <span className="text-muted-foreground">敌军行动</span>
+          <select className="h-8 rounded-md border bg-background px-2" value={unit.ai ?? "hunt"}
+            onChange={event => onEdit({ ai: event.target.value as UnitView["ai"] })}>
+            <option value="hunt">主动追击</option>
+            <option value="guard">警戒，受袭或敌人接近后追击</option>
+            <option value="hold">原地驻守</option>
+            <option value="support">优先治疗与强化</option>
+          </select>
+        </label>
+        {unit.ai === "guard" && <label className="grid gap-1">
+          <span className="text-muted-foreground">警戒格数</span>
+          <input type="number" min={1} className="h-8 w-16 rounded-md border bg-background px-1.5"
+            key={unit.guard_radius ?? 5} defaultValue={unit.guard_radius ?? 5}
+            onBlur={event => {
+              const value = event.target.valueAsNumber
+              if (Number.isSafeInteger(value) && value >= 1) onEdit({ guard_radius: value })
+              else event.target.value = String(unit.guard_radius ?? 5)
+            }} />
+        </label>}
+      </div>}
       <div className="flex items-center justify-between gap-2">
         {unit.side === "enemyUnits" && <label className="flex items-center gap-1.5 text-xs">
           <input

@@ -31,6 +31,7 @@ const Roster := preload("res://scripts/campaign/campaign_roster.gd")
 const StoreScript := preload("res://scripts/campaign/campaign_profile_store.gd")
 const BattleSaveCodecScript := preload("res://scripts/core/battle_save_codec.gd")
 const Settlement := preload("res://scripts/campaign/campaign_settlement.gd")
+const Recruitment := preload("res://scripts/campaign/campaign_recruitment.gd")
 const Shop := preload("res://scripts/campaign/campaign_trade.gd")
 const CampaignDifficultyScript := preload("res://scripts/campaign/campaign_difficulty.gd")
 const AIDifficultyScript := preload("res://scripts/systems/ai_difficulty.gd")
@@ -376,6 +377,12 @@ func load_profile(profile_id: String) -> Dictionary:
 	var loaded := Profiles.load_profile(_ensure_store(), profile_id)
 	if not loaded.ok:
 		return loaded
+	if loaded.attempt.is_empty() and not loaded.state.get("legacy_recruit_levels", []).is_empty():
+		var migration := Recruitment.prepare(loaded.state, "", {})
+		if migration.has("error"):
+			return {"ok": false, "error": migration.error}
+		if migration.has("staged"):
+			loaded.state = migration.staged
 	_activate_profile(loaded.state, loaded.attempt)
 	var route := CampaignConfigScript.story_route()
 	if not route.is_empty() and _state.story_cursor.is_empty():
@@ -641,12 +648,17 @@ func prepare_battle(level_id: String, plan: Array = []) -> Dictionary:
 	var probe: Dictionary = CampaignConfigScript.load_level_source(str(level.source))
 	if not probe.get("ok", false):
 		return {"ok": false, "error": "战场装载失败：%s" % str(probe.error)}
+	var recruitment_error := _complete_recruitment(level_id, probe.chapter)
+	if not recruitment_error.is_empty():
+		return {"ok": false, "error": recruitment_error}
 	var snapshot := Profiles.battle_snapshot(_state)
 	var deployment: Dictionary = Roster.deploy(probe.chapter, _state.roster, _state.inventory, _state.carry_templates, str(_state.get("difficulty_preset", "")), plan)
 	if not deployment.get("ok", false):
 		_state["inventory"] = snapshot.inventory
 		return {"ok": false, "error": "队伍部署失败：%s" % str(deployment.error)}
+	Route.apply_objectives(deployment.chapter, position)
 	CampaignDifficultyScript.apply_chapter(deployment.chapter, str(_state.get("difficulty_preset", "")), _state.get("difficulty_overrides", {}))
+	Supports.apply_ranks(Supports.read(_project.installed), _state.get("supports", {}), deployment.chapter.playerUnits)
 	var token := Profiles.new_token()
 	var previous_opened := str(_state.get("last_opened_level", ""))
 	_state["last_opened_level"] = str(level.id)
@@ -776,7 +788,7 @@ func settle_battle(token: String, result: Variant, chapter: Dictionary = {}) -> 
 	var level_name := str(level.get("name", level_id))
 	if result_str == "win":
 		return _settle_win(token, level_id, level_name, chapter)
-	return _settle_restore(token, result_str, level_id, level_name)
+	return _settle_restore(token, result_str, level_id, level_name, chapter.get("defeat_reason", ""))
 
 
 # ============================================================
@@ -809,10 +821,21 @@ func _difficulty_rewards(level_id: String, first_clear: bool) -> Dictionary:
 	return Settlement.difficulty_rewards(_state, level_id, first_clear)
 
 
-## 只兑现本档首胜时明确留下的资格，旧档或阵亡角色不会凭通关记录被重新添加。
+## 整备与直接出征共用同一套入队逻辑，未解锁章节不可提前领取。
 func complete_pending_recruit(level_id: String) -> String:
-	var settlement := Settlement.new(_state, _attempt, _project.installed)
-	var recruit := settlement.prepare_pending_recruit(level_id)
+	if _state.is_empty() or not _attempt.is_empty():
+		return ""
+	var level := CampaignConfigScript.get_level(level_id)
+	if level.is_empty() or not _level_unlocked(level, _state.completed_levels):
+		return "关卡未解锁"
+	var loaded := CampaignConfigScript.load_level_source(level.source)
+	if not loaded.ok:
+		return loaded.error
+	return _complete_recruitment(level_id, loaded.chapter)
+
+
+func _complete_recruitment(level_id: String, chapter: Dictionary) -> String:
+	var recruit := Recruitment.prepare(_state, level_id, chapter)
 	if not recruit.has("staged"):
 		return recruit.get("error", "")
 	var staged: Dictionary = recruit.staged
@@ -825,7 +848,7 @@ func complete_pending_recruit(level_id: String) -> String:
 	return ""
 
 
-func _settle_restore(token: String, result_str: String, level_id: String, level_name: String) -> Dictionary:
+func _settle_restore(token: String, result_str: String, level_id: String, level_name: String, defeat_reason: String) -> Dictionary:
 	var snapshot: Dictionary = _attempt.snapshot
 	_state["gold"] = int(snapshot.gold)
 	_state["roster"] = snapshot.roster
@@ -836,6 +859,7 @@ func _settle_restore(token: String, result_str: String, level_id: String, level_
 		"ok": true,
 		"error": "",
 		"result": result_str,
+		"defeat_reason": defeat_reason,
 		"level_id": level_id,
 		"level_name": level_name,
 		"restored": true,

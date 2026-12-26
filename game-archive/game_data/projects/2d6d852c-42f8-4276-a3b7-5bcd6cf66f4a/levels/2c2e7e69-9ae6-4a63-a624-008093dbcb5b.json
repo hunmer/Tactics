@@ -1,13 +1,19 @@
 {
 	"id": "2c2e7e69-9ae6-4a63-a624-008093dbcb5b",
 	"name": "未命名关卡",
-	"revision": 2,
-	"updatedAt": "2026-12-26T02:41:01.374Z",
+	"revision": 3,
+	"updatedAt": "2026-12-26T03:05:43.415Z",
 	"document": {
 		"mapId": "729d1627-0413-442b-99b7-f960416be557",
 		"weather": "clear",
 		"time_of_day": 23,
 		"hours_per_turn": 0,
+		"recruits": [
+			{
+				"name": "精灵同伴",
+				"when": "first_clear"
+			}
+		],
 		"published": true,
 		"rewards": {
 			"first_clear": {

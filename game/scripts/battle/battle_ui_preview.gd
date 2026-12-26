@@ -56,6 +56,7 @@ func show_combat(attacker: Dictionary, defender: Dictionary, prev: Dictionary) -
 			_line(slot, "含追击可击倒目标", Palette.ACCENT)
 	if can_counter and int(prev.defDmg) >= int(attacker.hp):
 		_line(slot, "⚠ 反击命中可能使攻方倒下", Palette.ERROR)
+	_position_bonuses(slot, prev)
 
 func show_skill(caster: Dictionary, target: Dictionary, skill_id: StringName) -> void:
 	var skill: Dictionary = SkillData.get_skill(skill_id)
@@ -71,6 +72,13 @@ func show_skill(caster: Dictionary, target: Dictionary, skill_id: StringName) ->
 		_line(slot, String(preview[&"desc"]))
 	if preview.has(&"hit"):
 		_line(slot, "命中 %d%%" % int(preview[&"hit"]))
+	_position_bonuses(slot, preview)
+
+func _position_bonuses(slot: Container, preview: Dictionary) -> void:
+	for side in ["attacker", "defender"]:
+		var detail := CombatSystem.Position.describe(preview.get("modifiers", {}).get(side, {}))
+		if not detail.is_empty():
+			_line(slot, ("攻方 · " if side == "attacker" else "守方 · ") + detail, Palette.ACCENT)
 
 func _shell(title: String, node_name: String, icon: Texture2D = null) -> Container:
 	_ui.close_preview()

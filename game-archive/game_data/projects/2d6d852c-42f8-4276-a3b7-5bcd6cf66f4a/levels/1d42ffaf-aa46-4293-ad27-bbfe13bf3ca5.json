@@ -1,14 +1,24 @@
 {
 	"id": "1d42ffaf-aa46-4293-ad27-bbfe13bf3ca5",
 	"name": "第二章 · 溃兵与商道",
-	"revision": 4,
-	"updatedAt": "2026-12-26T02:41:01.374Z",
+	"revision": 5,
+	"updatedAt": "2026-12-26T03:05:43.415Z",
 	"document": {
 		"mapId": "f71a26f9-56a5-4565-bf89-3c1c467dbb9b",
 		"name": "第二章 · 溃兵与商道",
 		"weather": "clear",
 		"time_of_day": 16,
 		"hours_per_turn": 0.25,
+		"recruits": [
+			{
+				"name": "佣兵弓手",
+				"when": "before_battle"
+			},
+			{
+				"name": "老将盾卫",
+				"when": "first_clear"
+			}
+		],
 		"published": true,
 		"rewards": {
 			"first_clear": {

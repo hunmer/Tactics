@@ -1,0 +1,25 @@
+{
+	"id": "c50eb821-6c94-40aa-96d4-725787d27662",
+	"name": "第十三章 B · 二十年前的旧账",
+	"revision": 1,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"name": "第十三章 B · 二十年前的旧账",
+		"published": true,
+		"weather": "rain",
+		"time_of_day": 15,
+		"hours_per_turn": 0.25,
+		"rewards": {
+			"first_clear": {
+				"gold": 440,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 2
+					}
+				]
+			}
+		},
+		"mapId": "be394082-74b9-4f15-b915-86b4b6a7cabe"
+	}
+}

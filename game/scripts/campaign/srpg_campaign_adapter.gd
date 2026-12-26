@@ -55,6 +55,8 @@ const SETTINGS_KEYS := {
 	"host_ai_difficulty": {"label": "托管 AI 难度", "kind": "option", "tab": "game", "description": "设置自动战斗时玩家队伍的 AI 难度。"},
 	"fullscreen": {"label": "显示模式", "kind": "bool", "tab": "general", "description": "在窗口与全屏模式之间切换。"},
 	"tile_edge_blend": {"label": "方块融边", "kind": "bool", "tab": "general", "description": "让同高度的相邻地块自然过渡，保留高差和水岸轮廓。"},
+	"text_speed": {"label": "对话文字速度", "kind": "option", "tab": "general", "description": "调整剧情对话和地图气泡中每秒显示的字数。"},
+	"dialogue_auto": {"label": "自动播放对话", "kind": "bool", "tab": "general", "description": "显示全文后自动推进。需要选择时会等待操作。"},
 }
 
 
@@ -230,7 +232,15 @@ static func _chapter_model(level: Dictionary, position_index: int, profile: Dict
 	var chapter: Dictionary = formation.get("chapter", formation)
 	var roster: Array = profile.get("roster", [])
 	var order := Roster.deployment_order(chapter, roster)
+	# 预览需要考虑从名册补位的角色，不能给档案里的单位加临时标记。
+	if not order.is_empty():
+		var formation_units := []
+		for slot in order.size():
+			var index: int = order[slot]
+			formation_units.append((roster[index] if index >= 0 else chapter.playerUnits[slot]).duplicate())
+		chapter.playerUnits = formation_units
 	chapter["all_members_deployed"] = not roster.is_empty() and order.size() - order.count(-1) == roster.size()
+	preload("res://scripts/campaign/campaign_route.gd").apply_objectives(chapter, profile.get("story_cursor", {}))
 	CampaignDifficultyScript.apply_chapter(chapter, str(profile.get("difficulty_preset", "")), profile.get("difficulty_overrides", {}))
 	var victory: Dictionary = chapter.get("victory", {})
 	var completed := bool(level.get("completed", false))
@@ -269,6 +279,8 @@ static func _chapter_model(level: Dictionary, position_index: int, profile: Dict
 		"player_count": order.size() if not order.is_empty() else player_units.size(),
 		"deployment_limit": int(chapter.get("deploymentLimit", order.size())),
 		"deployment_order": order,
+		"critical": chapter.get("defeat", {}).get("critical", []),
+		"absent": chapter.get("absent", []),
 		"enemy_levels": _level_range(enemy_units),
 		"has_reinforcements": not (chapter.get("reinforcements", []) as Array).is_empty() if chapter.get("reinforcements", []) is Array else false,
 		"hosting": bool(chapter.get("hosting", false)),
@@ -319,9 +331,21 @@ static func victory_text(victory: Variant) -> String:
 	if victory is not Dictionary or (victory as Dictionary).is_empty():
 		return "歼灭全部敌军"
 	var v: Dictionary = victory
+	var prerequisite := "击败%s并" % v.require_defeated if v.has("require_defeated") else ""
 	match String(v.get("type", "rout")):
+		"reach_zone":
+			var zone: Array = v.zone
+			var dest := str(v.get("label", "(%d, %d)–(%d, %d)" % zone))
+			var who := "%d名我军" % v.min_units if v.has("min_units") else str(v.get("unit", "我方任一单位"))
+			var goal := "%s抵达%s" % [who, dest]
+			if v.has("hold_turns"):
+				goal = "守住%s%d回合" % [dest, v.hold_turns]
+			return prerequisite + goal + ("或击败%s" % v.or_defeat if v.has("or_defeat") else "")
+		"boss_hp":
+			return "击退%s（生命 ≤ %d%%）" % [v.get("boss_name", "首领"), roundi(v.fraction * 100.0)]
 		"defeat_boss":
-			return "击败首领「%s」" % String(v["boss_name"]) if v.has("boss_name") else "击败敌方首领"
+			var target := "击败首领「%s」" % String(v["boss_name"]) if v.has("boss_name") else "击败敌方首领"
+			return prerequisite + target + ("或歼敌%d%%" % roundi(v.rout_fraction * 100) if v.has("rout_fraction") else "")
 		"defend_turns":
 			return "坚守 %d 回合" % CampaignFormatScript.as_int(v.get("turns", 0), 0)
 		"seize":
@@ -336,9 +360,25 @@ static func victory_text(victory: Variant) -> String:
 			return "歼灭全部敌军"
 
 
+static func escape_text(escape: Dictionary) -> String:
+	var subject := "车队" if escape.has("units") else "敌军"
+	if escape.has("min_units"):
+		subject = "%d名敌军" % escape.min_units
+	var timing := "（第%d轮出发）" % escape.start_turn if escape.has("start_turn") else ""
+	return "%s抵达%s%s" % [subject, escape.get("label", "撤离区"), timing]
+
+
 static func defeat_text(victory: Dictionary, defeat: Dictionary = {}) -> String:
 	var deadline := int(defeat.get(&"turn_limit", victory.get(&"turn_limit", 0)))
 	var loss := "正式队员全部阵亡（援军不计）" if defeat.get("require_roster_survivor", false) else "我方全军阵亡"
+	var protected: Array = defeat.get("critical", []).duplicate()
+	for member in defeat.get("protect", []):
+		if member not in protected:
+			protected.append(member)
+	if not protected.is_empty():
+		loss = "、".join(protected) + ("中任一人阵亡" if protected.size() > 1 else "阵亡")
+	if defeat.has("escape"):
+		loss += "或" + escape_text(defeat.escape)
 	return loss + "或第 %d 回合结束时仍未达成目标" % deadline if deadline > 0 else loss
 
 
@@ -441,11 +481,14 @@ static func prep_model(session: Node, chapter_id: String, selected_unit_id := ""
 	var profile: Dictionary = CampaignFormatScript.call_raw_dict(session, "get_profile")
 	var chapter := chapter_model(session, chapter_id)
 	var roster: Variant = profile.get("roster", [])
+	var permanent := CampaignDifficultyScript.permanent_losses(str(profile.get("difficulty_preset", "")), profile.get("difficulty_overrides", {}))
 	var units: Array = []
 	if roster is Array:
 		for raw: Variant in roster:
 			if raw is Dictionary:
 				var model := _unit_model(raw, int(profile.get("gold", 0)))
+				model["critical"] = permanent and raw.get("name", "") in CampaignDifficultyScript.catalog().critical
+				model["absent"] = raw.get("name", "") in chapter.get("absent", [])
 				if chapter.has("deployment_order"):
 					model["deployed"] = units.size() in chapter.deployment_order
 				units.append(model)
@@ -959,8 +1002,14 @@ static func results_model(session: Node) -> Dictionary:
 	match outcome:
 		"win":
 			summary = "胜利：首通奖励已入账。" if bool(receipt.get("first_clear", false)) else "胜利：重复通关奖励已入账。"
+			for recruit: Dictionary in receipt.get("recruits", []):
+				summary += "  %s加入队伍。" % recruit.name
+			for departing: String in receipt.get("departures", []):
+				summary += "  %s已离队。" % departing
 		"lose":
 			summary = "战败：已恢复到出征前状态（金币、花名册、背包、进度）。"
+			if not str(receipt.get("defeat_reason", "")).is_empty():
+				summary = "%s，战败。已恢复到出征前状态。" % receipt.defeat_reason
 		"abandon":
 			summary = "已撤离：已恢复到出征前状态，本次出征不计入进度。"
 		_:
@@ -1061,6 +1110,8 @@ static func _settings_get(settings: Node, key: String) -> Variant:
 
 
 static func _settings_fallback(key: String) -> Variant:
+	if key == "text_speed":
+		return 40
 	if key == "battle_shake_flash":
 		return true
 	var kind := String(SETTINGS_KEYS[key].get("kind", ""))
@@ -1072,6 +1123,9 @@ static func _settings_fallback(key: String) -> Variant:
 
 
 static func _option_choices(key: String) -> Array:
+	if key == "text_speed":
+		return [{"id": 20, "label": "慢 · 20 字"}, {"id": 40, "label": "中 · 40 字"},
+			{"id": 80, "label": "快 · 80 字"}, {"id": 0, "label": "立即显示"}]
 	if key == "battle_anim_speed":
 		return [
 			{"id": 1, "label": "1×"},
@@ -1097,12 +1151,19 @@ static func apply_setting(settings: Node, key: String, value: Variant) -> Dictio
 			if value is not bool:
 				return {"ok": false, "error": "设置项需要开关值。"}
 		"option":
-			if key == "battle_anim_speed":
+			if key == "text_speed":
+				if value is not int or value not in [20, 40, 80, 0]:
+					return {"ok": false, "error": "无效的文字速度。"}
+			elif key == "battle_anim_speed":
 				if typeof(value) != TYPE_INT or int(value) not in [1, 2, 4]:
 					return {"ok": false, "error": "演出速度只支持 1×、2×、4×。"}
 			elif not AIDifficultyScript.validate(value):
 				return {"ok": false, "error": "未知 AI 难度。"}
 	match key:
+		"text_speed":
+			settings.call("set_text_speed", value)
+		"dialogue_auto":
+			settings.call("set_dialogue_auto", value)
 		"fullscreen":
 			settings.call("set_fullscreen", value)
 		"tile_edge_blend":

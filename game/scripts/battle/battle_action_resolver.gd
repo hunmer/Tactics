@@ -67,9 +67,11 @@ static func resolve_attack(
 	# 受击者 —— 背击判定只看防守方朝向，本次背击不被消除；转身后防守方反击
 	# 恒打攻击者正面（dot>0），视觉与结算一致。
 	FacingRules.face_toward(attacker, defender.position)
+	EnemyAI.alert_guard(defender)
 	var def_tile: Dictionary = grid.tile_at(defender.position.x, defender.position.y)
 	var result: Dictionary = CombatSystem.execute(
-		attacker, defender, int(def_tile.avoid_bonus), int(def_tile.def_bonus)
+		attacker, defender, int(def_tile.avoid_bonus), int(def_tile.def_bonus),
+		CombatSystem.Position.between(grid, attacker, defender)
 	)
 	var deaths: Array = []
 	if bool(result.defenderDied):
@@ -130,6 +132,9 @@ static func resolve_skill(
 	# 出手转身（同 resolve_attack：面向首个目标，只转施放者）。
 	FacingRules.face_toward(caster, targets[0][&"position"])
 	var result: Dictionary = SkillSystem.execute(caster, targets, skill_id, grid)
+	for target: Dictionary in targets:
+		if target.faction != caster.faction:
+			EnemyAI.alert_guard(target)
 	var deaths: Array = []
 	for h in result[&"hits"]:
 		if bool(h.get(&"died", false)):
@@ -191,6 +196,9 @@ static func resolve_item(
 	# 出手转身（同 resolve_attack：面向首个目标，只转使用者）。
 	FacingRules.face_toward(user, targets[0][&"position"])
 	var result: Dictionary = ItemSystem.execute(user, targets, item_entry)
+	for target: Dictionary in targets:
+		if target.faction != user.faction:
+			EnemyAI.alert_guard(target)
 	var deaths: Array = []
 	for h in result.get(&"hp_deltas", []):
 		if bool(h.get(&"died", false)):

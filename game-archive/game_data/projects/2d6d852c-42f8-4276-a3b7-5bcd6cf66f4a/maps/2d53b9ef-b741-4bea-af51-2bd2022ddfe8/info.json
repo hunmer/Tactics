@@ -1,0 +1,2616 @@
+{
+	"id": "2d53b9ef-b741-4bea-af51-2bd2022ddfe8",
+	"name": "第六章 · 河谷要塞与第一片拼图",
+	"revision": 1,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"id": "map_06_valley_fortress_assault",
+		"name": "第六章 · 河谷要塞与第一片拼图",
+		"description": "拂晓合围前，由西侧缺口或冲车道攻入内堡。击败守在长匣前的黑市寡头。",
+		"hosting": false,
+		"victory": {
+			"type": "defeat_boss"
+		},
+		"defeat": {
+			"type": "all_players_dead",
+			"protect": [
+				"主角"
+			],
+			"turn_limit": 22
+		},
+		"buildings": [
+			{
+				"instance_id": "ch07_inner_keep",
+				"asset_id": "ch07_inner_keep_hall",
+				"x": 2,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_vault",
+				"asset_id": "ch07_gabled_infirmary",
+				"x": 7,
+				"y": 2,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_armory",
+				"asset_id": "ch07_gabled_infirmary",
+				"x": 13,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_bell_tower",
+				"asset_id": "ch07_bell_tower_ruin",
+				"x": 19,
+				"y": 16,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_west_corner_tower",
+				"asset_id": "ch07_watch_bastion",
+				"x": 1,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_inner_west_bastion",
+				"asset_id": "ch07_watch_bastion",
+				"x": 7,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_inner_east_bastion",
+				"asset_id": "ch07_watch_bastion",
+				"x": 15,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_east_corner_tower",
+				"asset_id": "ch07_watch_bastion",
+				"x": 18,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_001",
+				"asset_id": "ch07_wall_segment",
+				"x": 2,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_002",
+				"asset_id": "ch07_wall_segment",
+				"x": 3,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_004",
+				"asset_id": "ch07_wall_segment",
+				"x": 6,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_005",
+				"asset_id": "ch07_wall_segment",
+				"x": 8,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_006",
+				"asset_id": "ch07_wall_segment",
+				"x": 9,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_007",
+				"asset_id": "ch07_wall_segment",
+				"x": 13,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_008",
+				"asset_id": "ch07_wall_segment",
+				"x": 14,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_009",
+				"asset_id": "ch07_wall_segment",
+				"x": 16,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_010",
+				"asset_id": "ch07_wall_segment",
+				"x": 17,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_012",
+				"asset_id": "ch07_watch_bastion",
+				"x": 18,
+				"y": 14,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_013",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 4,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_014",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 5,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_015",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 6,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_016",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 7,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_017",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 8,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_018",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 9,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_019",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 10,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_020",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 11,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_021",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 12,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_022",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 13,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_023",
+				"asset_id": "ch07_wall_segment",
+				"x": 9,
+				"y": 15,
+				"rotation": 1
+			},
+			{
+				"instance_id": "ch07_w_024",
+				"asset_id": "ch07_wall_segment",
+				"x": 9,
+				"y": 16,
+				"rotation": 1
+			},
+			{
+				"instance_id": "ch07_w_025",
+				"asset_id": "ch07_watch_bastion",
+				"x": 9,
+				"y": 17,
+				"rotation": 1
+			},
+			{
+				"instance_id": "ch07_w_026",
+				"asset_id": "ch07_wall_segment",
+				"x": 10,
+				"y": 17,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_028",
+				"asset_id": "ch07_wall_segment",
+				"x": 12,
+				"y": 17,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_029",
+				"asset_id": "ch07_watch_bastion",
+				"x": 13,
+				"y": 17,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_030",
+				"asset_id": "ch07_wall_segment",
+				"x": 13,
+				"y": 15,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_031",
+				"asset_id": "ch07_wall_segment",
+				"x": 13,
+				"y": 16,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_outer_west_bastion",
+				"asset_id": "ch07_watch_bastion",
+				"x": 2,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_033",
+				"asset_id": "ch07_wall_segment",
+				"x": 3,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_034",
+				"asset_id": "ch07_wall_segment",
+				"x": 4,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_035",
+				"asset_id": "ch07_wall_segment",
+				"x": 5,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_036",
+				"asset_id": "ch07_wall_segment",
+				"x": 6,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_037",
+				"asset_id": "ch07_wall_segment",
+				"x": 7,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_038",
+				"asset_id": "ch07_wall_segment",
+				"x": 8,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_040",
+				"asset_id": "ch07_wall_segment",
+				"x": 11,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_041",
+				"asset_id": "ch07_wall_segment",
+				"x": 12,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_042",
+				"asset_id": "ch07_wall_segment",
+				"x": 13,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_043",
+				"asset_id": "ch07_wall_segment",
+				"x": 14,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_044",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_045",
+				"asset_id": "ch07_wall_segment",
+				"x": 19,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_046",
+				"asset_id": "ch07_wall_segment",
+				"x": 20,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_047",
+				"asset_id": "ch07_wall_segment",
+				"x": 21,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_049",
+				"asset_id": "ch07_watch_bastion",
+				"x": 22,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch07_w_050",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 11,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_051",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 12,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_052",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 13,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_053",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 14,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_054",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 15,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_055",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 16,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_056",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 17,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_057",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 18,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_058",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 19,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_059",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 20,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_060",
+				"asset_id": "ch07_watch_bastion",
+				"x": 22,
+				"y": 10,
+				"rotation": 3
+			},
+			{
+				"instance_id": "ch07_w_061",
+				"asset_id": "ch07_wall_segment",
+				"x": 19,
+				"y": 10,
+				"rotation": 2
+			},
+			{
+				"instance_id": "ch07_w_062",
+				"asset_id": "ch07_wall_segment",
+				"x": 20,
+				"y": 10,
+				"rotation": 2
+			},
+			{
+				"instance_id": "ch07_w_063",
+				"asset_id": "ch07_wall_segment",
+				"x": 21,
+				"y": 10,
+				"rotation": 2
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 6,
+				"x": 11,
+				"y": 24
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "assassin",
+				"name": "黑市寡头",
+				"level": 7,
+				"ai": "hold",
+				"x": 9,
+				"y": 5,
+				"is_boss": true
+			},
+			{
+				"class": "knight",
+				"name": "私兵头目1",
+				"level": 4,
+				"ai": "guard",
+				"x": 7,
+				"y": 8
+			},
+			{
+				"class": "knight",
+				"name": "私兵头目2",
+				"level": 4,
+				"ai": "guard",
+				"x": 12,
+				"y": 8
+			},
+			{
+				"class": "archer",
+				"name": "垛口狙手1",
+				"level": 4,
+				"ai": "hold",
+				"x": 6,
+				"y": 13
+			},
+			{
+				"class": "archer",
+				"name": "垛口狙手2",
+				"level": 4,
+				"ai": "hold",
+				"x": 14,
+				"y": 13
+			},
+			{
+				"class": "soldier",
+				"name": "走私打手1",
+				"level": 4,
+				"ai": "hunt",
+				"x": 8,
+				"y": 19
+			},
+			{
+				"class": "soldier",
+				"name": "走私打手2",
+				"level": 4,
+				"ai": "hunt",
+				"x": 13,
+				"y": 19
+			},
+			{
+				"class": "soldier",
+				"name": "走私打手3",
+				"level": 4,
+				"ai": "hunt",
+				"x": 17,
+				"y": 18
+			},
+			{
+				"class": "lancer",
+				"name": "铁库卫兵1",
+				"level": 4,
+				"ai": "guard",
+				"x": 4,
+				"y": 12
+			},
+			{
+				"class": "lancer",
+				"name": "铁库卫兵2",
+				"level": 4,
+				"ai": "guard",
+				"x": 11,
+				"y": 12
+			},
+			{
+				"class": "priest",
+				"name": "黑市药师",
+				"level": 4,
+				"ai": "support",
+				"x": 10,
+				"y": 6
+			}
+		],
+		"user_assets": {
+			"ch07_inner_keep_hall": {
+				"id": "ch07_inner_keep_hall",
+				"name": "雨晨内堡石木大厅",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_inner_keep_hall_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 694000,
+				"sha256": "54697eb51628083c006c9647ed1951f641b6f2b6910d1229a5b5624d56f1deb6",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"keep",
+					"hall"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 5,
+						"h": 5
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6992
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"source_file": "content/buildings/ch07_inner_keep_hall/sheet.webp"
+			},
+			"ch07_gabled_infirmary": {
+				"id": "ch07_gabled_infirmary",
+				"name": "内堡伤兵站与军械石屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_gabled_infirmary_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 656414,
+				"sha256": "85e474272b14c17c546d1d87a006a37060bcc9f784c299edd40a5e2357bc6d59",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"infirmary",
+					"armory"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 3
+					},
+					"ground_width_px": 409.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7227
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"source_file": "content/buildings/ch07_gabled_infirmary/sheet.webp"
+			},
+			"ch07_inner_gatehouse_open": {
+				"id": "ch07_inner_gatehouse_open",
+				"name": "敞升内闸双塔门楼",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_inner_gatehouse_open_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 593876,
+				"sha256": "d31fdfaca460eb91a7a5a429d347b100b8a2b77a24a08f923a9c9d10d0dcc2d9",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"gatehouse",
+					"open"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2
+					},
+					"ground_width_px": 402.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7266
+					},
+					"pivot_space": "frame",
+					"scale": 0.96,
+					"interior": {
+						"enabled": true,
+						"rows": [
+							"#D#",
+							"#D#"
+						],
+						"reveal_zoom": 3.9,
+						"hide_zoom": 3.8
+					}
+				},
+				"source_file": "content/buildings/ch07_inner_gatehouse_open/sheet.webp"
+			},
+			"ch07_bell_tower_ruin": {
+				"id": "ch07_bell_tower_ruin",
+				"name": "坍塌警钟塔废墟",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_bell_tower_ruin_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 516448,
+				"sha256": "64adc15398c2e18a1350e75d035204b97d1414ea3be663f2500bb0fbd8bcb09e",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"tower",
+					"ruin"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7344
+					},
+					"pivot_space": "frame",
+					"scale": 0.95
+				},
+				"source_file": "content/buildings/ch07_bell_tower_ruin/sheet.webp"
+			},
+			"ch07_gate_breach": {
+				"id": "ch07_gate_breach",
+				"name": "外门破损缺口与木梁沙袋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_gate_breach_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 497328,
+				"sha256": "bce6c485654eb7c9c7592212ea951bbd4be078c13d7597e8f16610ab4268eb30",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"breach",
+					"barricade"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 3,
+						"h": 2
+					},
+					"ground_width_px": 427,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7441
+					},
+					"pivot_space": "frame",
+					"scale": 1,
+					"interior": {
+						"enabled": true,
+						"rows": [
+							"DDD",
+							"DDD"
+						],
+						"reveal_zoom": 3.9,
+						"hide_zoom": 3.8
+					}
+				},
+				"source_file": "content/buildings/ch07_gate_breach/sheet.webp"
+			},
+			"ch07_battering_ram_wreck": {
+				"id": "ch07_battering_ram_wreck",
+				"name": "倾覆燃烧包铁冲车",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_battering_ram_wreck_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 520350,
+				"sha256": "404bc29de246644291fcd662a343ef98bd1b22c31240d6ec782f7ec2731c25eb",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"ram",
+					"wreck"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1
+					},
+					"ground_width_px": 454.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6934
+					},
+					"pivot_space": "frame",
+					"scale": 0.8
+				},
+				"source_file": "content/buildings/ch07_battering_ram_wreck/sheet.webp"
+			},
+			"ch07_watch_bastion": {
+				"id": "ch07_watch_bastion",
+				"name": "方形城垛箭塔哨台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_watch_bastion_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 513372,
+				"sha256": "5ddf932916e4dc6177dab804a24220eb71f6347fd43f9054993f94fcace9b567",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"bastion",
+					"tower"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 240,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.84
+					},
+					"pivot_space": "frame",
+					"scale": 1.18
+				},
+				"source_file": "content/buildings/ch06_watch_bastion/sheet.webp"
+			},
+			"ch07_wall_segment": {
+				"id": "ch07_wall_segment",
+				"name": "无缝灰石城垛直墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_wall_segment_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 4756,
+				"sha256": "f51be6356b7dcab914fb9a7d8a5c80fe9599b439b30a53e7d9c803f374b7b592",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"wall",
+					"modular"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 448,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.75
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"source_file": "content/buildings/ch06_wall_segment/sheet.webp"
+			},
+			"ch07_wall_postern": {
+				"id": "ch07_wall_postern",
+				"name": "无缝灰石拱门城墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_wall_postern_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 4998,
+				"sha256": "0c8603bfb9576969e26fd64e227aa7524b91bd2f29feaa7c622b8fe6b8e0f358",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"wall",
+					"gate",
+					"modular"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 448,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.75
+					},
+					"pivot_space": "frame",
+					"scale": 1,
+					"interior": {
+						"enabled": true,
+						"rows": [
+							"D"
+						],
+						"reveal_zoom": 3.9,
+						"hide_zoom": 3.8
+					}
+				},
+				"source_file": "content/buildings/ch06_wall_postern/sheet.webp"
+			},
+			"ch07_west_breach": {
+				"id": "ch07_west_breach",
+				"name": "西墙小型缺口与沙袋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_west_breach_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 497328,
+				"sha256": "bce6c485654eb7c9c7592212ea951bbd4be078c13d7597e8f16610ab4268eb30",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"breach",
+					"barricade"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 260,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7441
+					},
+					"pivot_space": "frame",
+					"scale": 0.62,
+					"interior": {
+						"enabled": true,
+						"rows": [
+							"D"
+						],
+						"reveal_zoom": 3.9,
+						"hide_zoom": 3.8
+					}
+				},
+				"source_file": "content/buildings/ch07_west_breach/sheet.webp"
+			},
+			"ch07_plaza_stone": {
+				"id": "ch07_plaza_stone",
+				"name": "要塞广场灰白砖板",
+				"kind": "terrain",
+				"image": "tiles/ch07_plaza_stone.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6718,
+				"sha256": "2e4e66adbb548f78b8a4354b22bf602f44b74f7f88a92552370924f40b582cb8",
+				"saved": true,
+				"tags": [
+					"stone",
+					"plaza"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_plaza_stone.webp"
+			},
+			"ch07_inner_slab": {
+				"id": "ch07_inner_slab",
+				"name": "内堡深蓝灰石板",
+				"kind": "terrain",
+				"image": "tiles/ch07_inner_slab.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4348,
+				"sha256": "d4701857ecf5e82c101565edcc958918968a0894da5265428304743589cef23a",
+				"saved": true,
+				"tags": [
+					"stone",
+					"inner"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_inner_slab.webp"
+			},
+			"ch07_battlement_fort": {
+				"id": "ch07_battlement_fort",
+				"name": "城垛防御砖台",
+				"kind": "terrain",
+				"image": "tiles/ch07_battlement_fort.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4890,
+				"sha256": "899a53ea6669d14b928ae4d89939e6e66cd052ced66c352b5eee6b3b2da791ec",
+				"saved": true,
+				"tags": [
+					"fort",
+					"stone"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_battlement_fort.webp"
+			},
+			"ch07_dark_slate_cliff": {
+				"id": "ch07_dark_slate_cliff",
+				"name": "北岸粗粒深板岩",
+				"kind": "terrain",
+				"image": "tiles/ch07_dark_slate_cliff.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4322,
+				"sha256": "6152ccee8047273910be6b1dd82149a6c8fc73b7dc8b7811257f330f3676b080",
+				"saved": true,
+				"tags": [
+					"mountain",
+					"cliff"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_dark_slate_cliff.webp"
+			},
+			"ch07_gravel_slope": {
+				"id": "ch07_gravel_slope",
+				"name": "灰岩碎石坡地",
+				"kind": "terrain",
+				"image": "tiles/ch07_gravel_slope.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6878,
+				"sha256": "45c2f2f5dcc8111aa3345a69d2de186bcc5be3d866d9fc6e74bfca68ecaf9700",
+				"saved": true,
+				"tags": [
+					"rocky",
+					"slope"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_gravel_slope.webp"
+			},
+			"ch07_mud_slope": {
+				"id": "ch07_mud_slope",
+				"name": "前场砾石泥土坡",
+				"kind": "terrain",
+				"image": "tiles/ch07_mud_slope.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 7920,
+				"sha256": "43cda6cb2e907bd667a028c9dc42aa4a28eac30e6abf8a8d7a2792279af2cc99",
+				"saved": true,
+				"tags": [
+					"dirt",
+					"mud"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_mud_slope.webp"
+			},
+			"ch07_pier_stone": {
+				"id": "ch07_pier_stone",
+				"name": "走私码头条石板",
+				"kind": "terrain",
+				"image": "tiles/ch07_pier_stone.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6770,
+				"sha256": "ff0a9cc07b6777932e0e010f4833b09a58f7246683db3a045d1686d11cf20bd1",
+				"saved": true,
+				"tags": [
+					"stone",
+					"dock"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_pier_stone.webp"
+			},
+			"ch07_moon_river": {
+				"id": "ch07_moon_river",
+				"name": "碎月深青河水",
+				"kind": "terrain",
+				"image": "tiles/ch07_moon_river.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6608,
+				"sha256": "0f1d31ea8ca5131bc7a9d036b8543916a9f4a8874fa40d308d7d38da5edc4bf5",
+				"saved": true,
+				"tags": [
+					"water",
+					"river"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_moon_river.webp"
+			},
+			"unit_crossbowman": {
+				"id": "unit_crossbowman",
+				"name": "弓弩手",
+				"kind": "character",
+				"tags": [
+					"战斗单位",
+					"小兵"
+				],
+				"image": "unit_crossbowman_frames64_384x832.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"run": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10.0
+						},
+						"attack": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 9
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"run_down": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10.0
+						},
+						"run_left": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10.0
+						},
+						"run_up": {
+							"frames": [
+								54,
+								55,
+								56,
+								57,
+								58,
+								59
+							],
+							"fps": 10.0
+						},
+						"walk_down": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_left": {
+							"frames": [
+								66,
+								67,
+								68,
+								69,
+								70,
+								71
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_up": {
+							"frames": [
+								72,
+								73,
+								74,
+								75,
+								76,
+								77
+							],
+							"fps": 7.142857142857143
+						},
+						"idle_down": {
+							"frames": [
+								78,
+								79,
+								80,
+								81,
+								82,
+								83
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_left": {
+							"frames": [
+								84,
+								85,
+								86,
+								87,
+								88,
+								89
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_up": {
+							"frames": [
+								90,
+								91,
+								92,
+								93,
+								94,
+								95
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_se": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_ne": {
+							"frames": [
+								96,
+								97,
+								98,
+								99,
+								100,
+								101
+							],
+							"fps": 4.545454545454546
+						},
+						"walk_se": {
+							"frames": [
+								102,
+								103,
+								104,
+								105,
+								106,
+								107,
+								108,
+								109
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_ne": {
+							"frames": [
+								110,
+								111,
+								112,
+								113,
+								114,
+								115,
+								116,
+								117
+							],
+							"fps": 7.142857142857143
+						},
+						"run_se": {
+							"frames": [
+								118,
+								119,
+								120,
+								121,
+								122,
+								123,
+								124,
+								125
+							],
+							"fps": 10.0
+						},
+						"run_ne": {
+							"frames": [
+								126,
+								127,
+								128,
+								129,
+								130,
+								131,
+								132,
+								133
+							],
+							"fps": 10.0
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "64fc71769101eba697a07cc1e1ae42b760c8e0702324f32025c756b89d8a6d12",
+				"bytes": 147286,
+				"width": 384,
+				"height": 1472,
+				"profile": {
+					"avatar": {
+						"sha256": "08316e0967c475443daa400ed7bcad3efe1a5d408075985de43f94aaaf5c9000",
+						"bytes": 856,
+						"width": 128,
+						"height": 128,
+						"source_file": "content/characters/unit_crossbowman/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				},
+				"source_file": "content/characters/unit_crossbowman/sheet.webp"
+			},
+			"unit_imperial_halberdier": {
+				"id": "unit_imperial_halberdier",
+				"name": "帝国重戟兵",
+				"kind": "character",
+				"tags": [
+					"战斗单位",
+					"小兵"
+				],
+				"image": "unit_imperial_halberdier_frames64_384x832.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"run": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10.0
+						},
+						"attack": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 9
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"run_down": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10.0
+						},
+						"run_left": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10.0
+						},
+						"run_up": {
+							"frames": [
+								54,
+								55,
+								56,
+								57,
+								58,
+								59
+							],
+							"fps": 10.0
+						},
+						"walk_down": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_left": {
+							"frames": [
+								66,
+								67,
+								68,
+								69,
+								70,
+								71
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_up": {
+							"frames": [
+								72,
+								73,
+								74,
+								75,
+								76,
+								77
+							],
+							"fps": 7.142857142857143
+						},
+						"idle_down": {
+							"frames": [
+								78,
+								79,
+								80,
+								81,
+								82,
+								83
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_left": {
+							"frames": [
+								84,
+								85,
+								86,
+								87,
+								88,
+								89
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_up": {
+							"frames": [
+								90,
+								91,
+								92,
+								93,
+								94,
+								95
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_se": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_ne": {
+							"frames": [
+								96,
+								97,
+								98,
+								99,
+								100,
+								101
+							],
+							"fps": 4.545454545454546
+						},
+						"walk_se": {
+							"frames": [
+								102,
+								103,
+								104,
+								105,
+								106,
+								107,
+								108,
+								109
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_ne": {
+							"frames": [
+								110,
+								111,
+								112,
+								113,
+								114,
+								115,
+								116,
+								117
+							],
+							"fps": 7.142857142857143
+						},
+						"run_se": {
+							"frames": [
+								118,
+								119,
+								120,
+								121,
+								122,
+								123,
+								124,
+								125
+							],
+							"fps": 10.0
+						},
+						"run_ne": {
+							"frames": [
+								126,
+								127,
+								128,
+								129,
+								130,
+								131,
+								132,
+								133
+							],
+							"fps": 10.0
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "301955cec8bb9f4780121464dbb827098ec4cc26a428055db8f61c4d6c5446e4",
+				"bytes": 142708,
+				"width": 384,
+				"height": 1472,
+				"profile": {
+					"avatar": {
+						"sha256": "331f6b088433a047842375426f4133978f7f719b40fa5bfba70569b4af7c6da3",
+						"bytes": 780,
+						"width": 128,
+						"height": 128,
+						"source_file": "content/characters/unit_imperial_halberdier/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				},
+				"source_file": "content/characters/unit_imperial_halberdier/sheet.webp"
+			},
+			"unit_imperial_soldier": {
+				"id": "unit_imperial_soldier",
+				"name": "帝国步兵",
+				"kind": "character",
+				"tags": [
+					"战斗单位",
+					"小兵"
+				],
+				"image": "unit_imperial_soldier_frames64_384x832.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"run": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10.0
+						},
+						"attack": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 9
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"run_down": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10.0
+						},
+						"run_left": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10.0
+						},
+						"run_up": {
+							"frames": [
+								54,
+								55,
+								56,
+								57,
+								58,
+								59
+							],
+							"fps": 10.0
+						},
+						"walk_down": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_left": {
+							"frames": [
+								66,
+								67,
+								68,
+								69,
+								70,
+								71
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_up": {
+							"frames": [
+								72,
+								73,
+								74,
+								75,
+								76,
+								77
+							],
+							"fps": 7.142857142857143
+						},
+						"idle_down": {
+							"frames": [
+								78,
+								79,
+								80,
+								81,
+								82,
+								83
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_left": {
+							"frames": [
+								84,
+								85,
+								86,
+								87,
+								88,
+								89
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_up": {
+							"frames": [
+								90,
+								91,
+								92,
+								93,
+								94,
+								95
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_se": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_ne": {
+							"frames": [
+								96,
+								97,
+								98,
+								99,
+								100,
+								101
+							],
+							"fps": 4.545454545454546
+						},
+						"walk_se": {
+							"frames": [
+								102,
+								103,
+								104,
+								105,
+								106,
+								107,
+								108,
+								109
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_ne": {
+							"frames": [
+								110,
+								111,
+								112,
+								113,
+								114,
+								115,
+								116,
+								117
+							],
+							"fps": 7.142857142857143
+						},
+						"run_se": {
+							"frames": [
+								118,
+								119,
+								120,
+								121,
+								122,
+								123,
+								124,
+								125
+							],
+							"fps": 10.0
+						},
+						"run_ne": {
+							"frames": [
+								126,
+								127,
+								128,
+								129,
+								130,
+								131,
+								132,
+								133
+							],
+							"fps": 10.0
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "fed39fdcddde09e30d458acca7bc894caf576aa6c9bb42aab51e93ce621c454e",
+				"bytes": 153788,
+				"width": 384,
+				"height": 1472,
+				"profile": {
+					"avatar": {
+						"sha256": "8a3c1c0772308bb5a0b5e6ca87a45427afa1727f3cde772b3ce39bd51d416d5c",
+						"bytes": 880,
+						"width": 128,
+						"height": 128,
+						"source_file": "content/characters/unit_imperial_soldier/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				},
+				"source_file": "content/characters/unit_imperial_soldier/sheet.webp"
+			},
+			"unit_heavy_knight": {
+				"id": "unit_heavy_knight",
+				"name": "重甲卫兵",
+				"kind": "character",
+				"tags": [
+					"战斗单位",
+					"小兵"
+				],
+				"image": "unit_heavy_knight_frames64_384x832.png",
+				"animation": {
+					"frame_width": 64,
+					"frame_height": 64,
+					"actions": {
+						"idle": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"run": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10.0
+						},
+						"attack": {
+							"frames": [
+								6,
+								7,
+								8,
+								9,
+								10,
+								11
+							],
+							"fps": 9
+						},
+						"hurt": {
+							"frames": [
+								0
+							]
+						},
+						"downed": {
+							"frames": [
+								24
+							]
+						},
+						"run_down": {
+							"frames": [
+								42,
+								43,
+								44,
+								45,
+								46,
+								47
+							],
+							"fps": 10.0
+						},
+						"run_left": {
+							"frames": [
+								48,
+								49,
+								50,
+								51,
+								52,
+								53
+							],
+							"fps": 10.0
+						},
+						"run_up": {
+							"frames": [
+								54,
+								55,
+								56,
+								57,
+								58,
+								59
+							],
+							"fps": 10.0
+						},
+						"walk_down": {
+							"frames": [
+								60,
+								61,
+								62,
+								63,
+								64,
+								65
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_left": {
+							"frames": [
+								66,
+								67,
+								68,
+								69,
+								70,
+								71
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_up": {
+							"frames": [
+								72,
+								73,
+								74,
+								75,
+								76,
+								77
+							],
+							"fps": 7.142857142857143
+						},
+						"idle_down": {
+							"frames": [
+								78,
+								79,
+								80,
+								81,
+								82,
+								83
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_left": {
+							"frames": [
+								84,
+								85,
+								86,
+								87,
+								88,
+								89
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_up": {
+							"frames": [
+								90,
+								91,
+								92,
+								93,
+								94,
+								95
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_se": {
+							"frames": [
+								30,
+								31,
+								32,
+								33,
+								34,
+								35
+							],
+							"fps": 4.545454545454546
+						},
+						"idle_ne": {
+							"frames": [
+								96,
+								97,
+								98,
+								99,
+								100,
+								101
+							],
+							"fps": 4.545454545454546
+						},
+						"walk_se": {
+							"frames": [
+								102,
+								103,
+								104,
+								105,
+								106,
+								107,
+								108,
+								109
+							],
+							"fps": 7.142857142857143
+						},
+						"walk_ne": {
+							"frames": [
+								110,
+								111,
+								112,
+								113,
+								114,
+								115,
+								116,
+								117
+							],
+							"fps": 7.142857142857143
+						},
+						"run_se": {
+							"frames": [
+								118,
+								119,
+								120,
+								121,
+								122,
+								123,
+								124,
+								125
+							],
+							"fps": 10.0
+						},
+						"run_ne": {
+							"frames": [
+								126,
+								127,
+								128,
+								129,
+								130,
+								131,
+								132,
+								133
+							],
+							"fps": 10.0
+						}
+					}
+				},
+				"render": {
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"sha256": "cb905eb15233faafe892ccf0d861eee0cc107bae94c1263782f3efa19781bd17",
+				"bytes": 149396,
+				"width": 384,
+				"height": 1472,
+				"profile": {
+					"avatar": {
+						"sha256": "3ff9a71fba85c6b34caff423141b993a19e8bef27acb27350818cf3da27b9fd1",
+						"bytes": 912,
+						"width": 128,
+						"height": 128,
+						"source_file": "content/characters/unit_heavy_knight/avatar.webp"
+					},
+					"voices": {
+						"attack": {
+							"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+							"bytes": 7422,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/attack.ogg"
+						},
+						"hurt": {
+							"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+							"bytes": 9507,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/hurt.ogg"
+						},
+						"death": {
+							"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+							"bytes": 11809,
+							"mime": "audio/ogg",
+							"source_file": "content/audio/voice/unit_male/death.ogg"
+						}
+					}
+				},
+				"source_file": "content/characters/unit_heavy_knight/sheet.webp"
+			}
+		},
+		"reinforcements": [
+			{
+				"units": [
+					{
+						"class": "assassin",
+						"name": "东岸刺客1",
+						"level": 4,
+						"ai": "hunt"
+					},
+					{
+						"class": "assassin",
+						"name": "东岸刺客2",
+						"level": 4,
+						"ai": "hunt"
+					}
+				],
+				"positions": [
+					{
+						"x": 20,
+						"y": 18
+					},
+					{
+						"x": 20,
+						"y": 19
+					}
+				],
+				"turn": 4
+			}
+		],
+		"initialRoster": [
+			{
+				"class": "swordsman",
+				"name": "主角挚友",
+				"level": 6
+			},
+			{
+				"class": "knight",
+				"name": "骑士团副官",
+				"level": 7
+			},
+			{
+				"class": "knight",
+				"name": "老将盾卫",
+				"level": 7
+			},
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 6
+			},
+			{
+				"class": "pegasusKnight",
+				"name": "天马斥候",
+				"level": 6
+			},
+			{
+				"class": "mage",
+				"name": "精灵同伴",
+				"level": 6
+			},
+			{
+				"class": "priest",
+				"name": "随军司祭",
+				"level": 6
+			},
+			{
+				"class": "assassin",
+				"name": "黑市窃贼",
+				"level": 6
+			}
+		],
+		"deploymentLimit": 8,
+		"battle_events": [
+			{
+				"id": "thief",
+				"trigger": {
+					"type": "turn",
+					"turn": 2
+				},
+				"action": {
+					"type": "story",
+					"act": "ch06_mid_thief_defects"
+				}
+			},
+			{
+				"id": "vault",
+				"trigger": {
+					"type": "enter_zone",
+					"zone": [
+						6,
+						2,
+						16,
+						10
+					]
+				},
+				"action": {
+					"type": "story",
+					"act": "ch06_mid_vault_breach"
+				}
+			},
+			{
+				"id": "daybreak",
+				"trigger": {
+					"type": "turn",
+					"turn": 12
+				},
+				"action": {
+					"type": "weather",
+					"weather": "clear"
+				}
+			}
+		],
+		"difficultyUnits": {
+			"squire": {
+				"playerUnits": [
+					{
+						"class": "swordsman",
+						"name": "主角",
+						"level": 6,
+						"x": 11,
+						"y": 24
+					}
+				],
+				"enemyUnits": [
+					{
+						"class": "assassin",
+						"name": "黑市寡头",
+						"level": 7,
+						"ai": "hold",
+						"x": 9,
+						"y": 5,
+						"is_boss": true
+					},
+					{
+						"class": "knight",
+						"name": "私兵头目1",
+						"level": 4,
+						"ai": "guard",
+						"x": 7,
+						"y": 8
+					},
+					{
+						"class": "knight",
+						"name": "私兵头目2",
+						"level": 4,
+						"ai": "guard",
+						"x": 12,
+						"y": 8
+					},
+					{
+						"class": "archer",
+						"name": "垛口狙手1",
+						"level": 4,
+						"ai": "hold",
+						"x": 6,
+						"y": 13
+					},
+					{
+						"class": "archer",
+						"name": "垛口狙手2",
+						"level": 4,
+						"ai": "hold",
+						"x": 14,
+						"y": 13
+					},
+					{
+						"class": "soldier",
+						"name": "走私打手1",
+						"level": 4,
+						"ai": "hunt",
+						"x": 8,
+						"y": 19
+					},
+					{
+						"class": "soldier",
+						"name": "走私打手2",
+						"level": 4,
+						"ai": "hunt",
+						"x": 13,
+						"y": 19
+					},
+					{
+						"class": "soldier",
+						"name": "走私打手3",
+						"level": 4,
+						"ai": "hunt",
+						"x": 17,
+						"y": 18
+					},
+					{
+						"class": "lancer",
+						"name": "铁库卫兵1",
+						"level": 4,
+						"ai": "guard",
+						"x": 4,
+						"y": 12
+					},
+					{
+						"class": "lancer",
+						"name": "铁库卫兵2",
+						"level": 4,
+						"ai": "guard",
+						"x": 11,
+						"y": 12
+					},
+					{
+						"class": "priest",
+						"name": "黑市药师",
+						"level": 4,
+						"ai": "support",
+						"x": 10,
+						"y": 6
+					}
+				],
+				"deploymentLimit": 8,
+				"enemyHpPercent": 85
+			},
+			"regular": {
+				"playerUnits": [
+					{
+						"class": "swordsman",
+						"name": "主角",
+						"level": 6,
+						"x": 11,
+						"y": 24
+					}
+				],
+				"enemyUnits": [
+					{
+						"class": "assassin",
+						"name": "黑市寡头",
+						"level": 7,
+						"ai": "hold",
+						"x": 9,
+						"y": 5,
+						"is_boss": true
+					},
+					{
+						"class": "knight",
+						"name": "私兵头目1",
+						"level": 4,
+						"ai": "guard",
+						"x": 7,
+						"y": 8,
+						"guard_radius": 1
+					},
+					{
+						"class": "knight",
+						"name": "私兵头目2",
+						"level": 4,
+						"ai": "guard",
+						"x": 12,
+						"y": 8,
+						"guard_radius": 1
+					},
+					{
+						"class": "archer",
+						"name": "垛口狙手1",
+						"level": 4,
+						"ai": "hold",
+						"x": 6,
+						"y": 13
+					},
+					{
+						"class": "archer",
+						"name": "垛口狙手2",
+						"level": 4,
+						"ai": "hold",
+						"x": 14,
+						"y": 13
+					},
+					{
+						"class": "soldier",
+						"name": "走私打手1",
+						"level": 4,
+						"ai": "hunt",
+						"x": 8,
+						"y": 19
+					},
+					{
+						"class": "soldier",
+						"name": "走私打手2",
+						"level": 4,
+						"ai": "hunt",
+						"x": 13,
+						"y": 19
+					},
+					{
+						"class": "soldier",
+						"name": "走私打手3",
+						"level": 4,
+						"ai": "guard",
+						"x": 17,
+						"y": 18,
+						"guard_radius": 2
+					},
+					{
+						"class": "lancer",
+						"name": "铁库卫兵1",
+						"level": 4,
+						"ai": "guard",
+						"x": 4,
+						"y": 12,
+						"guard_radius": 1
+					},
+					{
+						"class": "lancer",
+						"name": "铁库卫兵2",
+						"level": 4,
+						"ai": "guard",
+						"x": 11,
+						"y": 12,
+						"guard_radius": 1
+					},
+					{
+						"class": "priest",
+						"name": "黑市药师",
+						"level": 4,
+						"ai": "support",
+						"x": 10,
+						"y": 6
+					}
+				],
+				"deploymentLimit": 8,
+				"enemyHpPercent": 85
+			}
+		}
+	}
+}

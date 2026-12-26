@@ -81,6 +81,27 @@ async function downloadZip(base, projectId, version) {
   return unzipSync(Buffer.from(await response.arrayBuffer()))
 }
 
+test("指定撤离角色、车队和事件写入发布战场，错误区域不能保存", async (t) => {
+  const studio = await startStudio()
+  t.after(() => studio.cleanup())
+  const projectId = await createProject(studio.base)
+  const map = await createMap(studio.base, projectId, rowsDocument)
+  const rules = {
+    victory: { type: "reach_zone", zone: [0, 2, 1, 2], unit: "罗兰" },
+    defeat: { protect: ["罗兰"], escape: { units: ["血斧"], zone: [0, 0, 0, 1], start_turn: 3 } },
+    battle_events: [{ id: "rain", trigger: { type: "turn", turn: 2 }, action: { type: "weather", weather: "rain" } }],
+  }
+  const bad = await createLevel(studio.base, projectId, { mapId: map.id, victory: { ...rules.victory, zone: [0, 2, 1, 3] } })
+  assert.equal(bad.response.status, 400)
+  const good = await createLevel(studio.base, projectId, { mapId: map.id, ...rules })
+  assert.equal(good.response.status, 201)
+  const published = await publishCampaign(studio.base, projectId, [good.body.id])
+  assert.equal(published.response.status, 201)
+  const blob = published.body.manifest.files.find(f => f.path === "campaign/levels/1.json")
+  const level = await (await fetch(studio.base + "/api/v1/blobs/" + blob.sha256)).json()
+  for (const key of Object.keys(rules)) assert.deepEqual(level[key], rules[key])
+})
+
 test("关卡 CRUD：创建引用存活地图、列表、读取、乐观锁与未知键拒绝", async (t) => {
   const studio = await startStudio()
   t.after(() => studio.cleanup())
@@ -222,6 +243,21 @@ test("关卡演出背景仅接受本项目的场景 ID", async (t) => {
     `/api/v1/projects/${projectId}/levels/${legacy.body.id}`,
   )
   assert.equal((await legacyRead.json()).document.backdrop, undefined)
+})
+
+test("关卡入队校验时机、名册并保留首胜来源", async (t) => {
+  const studio = await startStudio()
+  t.after(() => studio.cleanup())
+  const projectId = await createProject(studio.base)
+  const map = await createMap(studio.base, projectId, rowsDocument)
+  const rule = { name: "司祭", when: "first_clear", source_level: "next" }
+  const saved = await createLevel(studio.base, projectId, { mapId: map.id, recruits: [rule], absent: ["甲"], departures: ["乙"] })
+  assert.equal(saved.response.status, 201)
+  assert.deepEqual(saved.body.document.recruits, [rule])
+  for (const recruits of [[{ ...rule, when: "before_battle" }], [{ name: "甲", when: "first_clear" }]]) {
+    const bad = await createLevel(studio.base, projectId, { mapId: map.id, recruits })
+    assert.equal(bad.response.status, 400)
+  }
 })
 
 test("关卡环境覆盖校验 BGM、天气和时间的值域", async (t) => {

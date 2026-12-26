@@ -1,0 +1,28 @@
+{
+	"id": "094ebb02-ff45-4198-8ca8-a8539e15b22c",
+	"name": "第十四章 A · 圣林挽歌",
+	"revision": 1,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"name": "第十四章 A · 圣林挽歌",
+		"published": true,
+		"weather": "fog",
+		"time_of_day": 18,
+		"hours_per_turn": 0.25,
+		"rewards": {
+			"first_clear": {
+				"gold": 460,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 2
+					}
+				]
+			}
+		},
+		"departures": [
+			"精灵同伴"
+		],
+		"mapId": "73af6f03-e090-4f45-8165-04487acd6277"
+	}
+}

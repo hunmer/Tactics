@@ -91,8 +91,8 @@ func _check_council(town: Node) -> void:
 
 
 func _check_refugees(town: Node) -> void:
-	var aunt: Dictionary = _unit(town, "npc_refugee", 0)
-	var mother: Dictionary = _unit(town, "npc_refugee", 1)
+	var aunt: Dictionary = _unit(town, "npc_refugee_aunt")
+	var mother: Dictionary = _unit(town, "npc_refugee")
 	var done := [false]
 	town.cutscene_finished.connect(func(_id: String) -> void: done[0] = true, CONNECT_ONE_SHOT)
 	town.play_cutscene("refugee_aunt_plea")
@@ -109,7 +109,7 @@ func _check_refugees(town: Node) -> void:
 		await process_frame
 	_check(done[0], "Esc 跳过后剧场结束（预览不退出）")
 	_check(GridSystem.distance(town.hero.position, aunt.position) == 1, "跳过后队长仍落到大娘身旁")
-	_check(GridSystem.distance(mother.position, aunt.position) == 1, "#1 引用第二位难民并走到大娘身旁")
+	_check(GridSystem.distance(mother.position, aunt.position) == 1, "抱孩子的妇人走到大娘身旁")
 	_check(town.is_inside_tree(), "Esc 由剧场消费，不触发预览退出")
 
 

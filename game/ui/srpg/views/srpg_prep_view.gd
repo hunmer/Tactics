@@ -157,6 +157,9 @@ func _rebuild_roster() -> void:
 		button.name = "PrepUnit_%s" % unit_id
 		button.custom_minimum_size.y = 58
 		button.tooltip_text = str(unit.get("name", unit_id))
+		var critical: bool = unit.get("critical", false) and unit.get("deployed", false)
+		if critical:
+			button.tooltip_text += " · 阵亡即战败"
 		button.pressed.connect(_select_unit.bind(unit_id))
 		_roster.add_child(button)
 		var row := Ui.hbox(8)
@@ -181,7 +184,8 @@ func _rebuild_roster() -> void:
 		labels.alignment = BoxContainer.ALIGNMENT_CENTER
 		labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(labels)
-		var unit_name := Ui.label(str(unit.get("name", "未命名")),
+		var tag := " · 缺席" if unit.get("absent", false) else (" · 关键" if critical else "")
+		var unit_name := Ui.label(str(unit.get("name", "未命名")) + tag,
 			ComponentThemeScript.SRPG_GOLD if selected else ComponentThemeScript.SRPG_TEXT)
 		unit_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		labels.add_child(unit_name)

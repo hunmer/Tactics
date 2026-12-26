@@ -1,0 +1,28 @@
+{
+	"id": "68a83153-fcf1-4cbf-ac57-a0af83944a99",
+	"name": "第十五章 B · 铁都灰雪",
+	"revision": 1,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"name": "第十五章 B · 铁都灰雪",
+		"published": true,
+		"weather": "snow",
+		"time_of_day": 22,
+		"hours_per_turn": 0,
+		"rewards": {
+			"first_clear": {
+				"gold": 480,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 2
+					}
+				]
+			}
+		},
+		"departures": [
+			"精灵同伴"
+		],
+		"mapId": "c974ce57-9fcc-4796-bec8-4c4855641ea5"
+	}
+}

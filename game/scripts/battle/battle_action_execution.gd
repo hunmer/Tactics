@@ -22,7 +22,9 @@ func _begin(actor: Dictionary, targets: Array) -> bool:
 		actor.hasActed = true
 		return false
 	_battle.mode = _battle.Mode.ANIMATING
-	_battle._engage_boss_music(actor, targets)
+	await _battle._engage_boss_music(actor, targets)
+	if not _active():
+		return false
 	await _battle._story_flow.play_duels(actor, targets)
 	return _active()
 
@@ -50,6 +52,8 @@ func attack(attacker: Dictionary, defender: Dictionary) -> void:
 	if not _active():
 		return
 	await _battle._story_flow.play_retreats()
+	if _active():
+		await _battle._fire_battle_events()
 	if _active():
 		await _battle._story_flow.boss_engage_act(attacker, defender)
 
@@ -100,6 +104,9 @@ func _finish_effect(item_user: Dictionary = {}, outcome: Dictionary = {}, option
 		if not _active():
 			return
 	_battle.mode = _battle.Mode.IDLE
+	await _battle._fire_battle_events()
+	if not _active():
+		return
 	await _battle._story_flow.boss_state_act()
 	if _active():
 		_battle._check_battle_end()
@@ -162,6 +169,9 @@ func wait_unit(unit: Dictionary) -> void:
 ## label：行动记录文案（battle_ui 传入；空则记「行动 · 单位名」）。
 func finish_player_action(u: Dictionary, label: String = "") -> void:
 	_battle._handoff.cancel()
+	await _battle._fire_battle_events()
+	if not _active():
+		return
 	if label.is_empty():
 		label = "行动 · " + String(u.get(&"name", u.id))
 	_battle._record_player_action(label)

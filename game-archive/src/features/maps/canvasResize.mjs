@@ -220,6 +220,31 @@ export function resizeCanvas(document, plan, options = {}) {
 		shifted.block_layout = { ...layout, cells: shiftBlockCells(layout.cells, dx, dy) }
 	}
 	const victory = shifted.victory
+	const moveZone = (rule, path) => {
+		const [l, t, r, b] = rule.zone
+		if (l + dx < 0 || t + dy < 0 || r + dx >= width || b + dy >= height)
+			throw new BattlefieldError("请先移动或删除裁剪区域内的任务目标", path)
+		return { ...rule, zone: [l + dx, t + dy, r + dx, b + dy] }
+	}
+	if (victory?.type === "reach_zone") shifted.victory = moveZone(victory, "victory.zone")
+	if (document.defeat?.escape) {
+		shifted.defeat = { ...document.defeat, escape: moveZone(document.defeat.escape, "defeat.escape.zone") }
+	}
+	if (Array.isArray(document.battle_events)) {
+		shifted.battle_events = document.battle_events.map((event, i) => {
+			const next = { ...event }
+			if (event.trigger.type === "enter_zone")
+				next.trigger = moveZone(event.trigger, `battle_events[${i}].trigger.zone`)
+			if (event.action.type === "reinforcement") {
+				const { wave } = event.action
+				const positions = shiftPointList(wave.positions, dx, dy)
+				if (positions.length !== wave.positions.length || positions.some(({ x, y }) => x >= width || y >= height))
+					throw new BattlefieldError("请先移动或删除裁剪区域内的增援", `battle_events[${i}].action.wave.positions`)
+				next.action = { ...event.action, wave: { ...wave, positions } }
+			}
+			return next
+		})
+	}
 	if (isLayoutObject(victory) && victory.type === "seize" && Array.isArray(victory.cell)
 		&& Number.isInteger(victory.cell[0]) && Number.isInteger(victory.cell[1])) {
 		shifted.victory = { ...victory, cell: [victory.cell[0] + dx, victory.cell[1] + dy] }

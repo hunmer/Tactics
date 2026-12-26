@@ -356,6 +356,21 @@ func _test_campaign_to_battle(session: Node) -> void:
 		var expected := FreeCharacterSheet.front_idle_frames(StringName(units[0].get("character_id", "")))
 		_expect(deploy_sprite != null and deploy_sprite.sprite_frames == expected and deploy_sprite.is_playing()
 			and expected.get_animation_loop(&"idle"), "编队地图保留正面待机动画")
+		var pad := InputEventJoypadButton.new()
+		for code in [JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_X]:
+			pad.button_index = code
+			pad.pressed = true
+			root.push_input(pad, true)
+			pad.pressed = false
+			root.push_input(pad, true)
+		_expect(deployment_map.gamepad_cursor in deployment_map.cells and deployment_map.selected == deployment_map.gamepad_cursor,
+			"手柄切换部署格并完成选择")
+		pad.button_index = JOY_BUTTON_X
+		pad.pressed = true
+		root.push_input(pad, true)
+		pad.pressed = false
+		root.push_input(pad, true)
+		_expect(deployment_map.selected == Vector2i(-1, -1), "手柄再次确认取消选格")
 		await process_frame
 		var battle_zoom: float = IsoBoard.ZOOM_LEVELS[IsoBoard.DEFAULT_ZOOM_INDEX]
 		var battle_height := FreeCharacterSheet.FRAME_HEIGHT * FreeCharacterSheet.pixel_size() * IsoProjection.TILE_PIXELS * battle_zoom
@@ -935,11 +950,24 @@ func _test_settings(campaign: Control) -> void:
 	(view.find_child("Setting_fullscreen_next", true, false) as Button).pressed.emit()
 	await process_frame
 	_expect(bool(_settings.get("fullscreen")) != was_fullscreen, "通用页签应切换显示模式")
+	(view.find_child("SettingsTab_controls", true, false) as Button).pressed.emit()
+	var binding := view.find_child("Binding_accept", true, false) as Button
+	binding.pressed.emit()
+	var input := InputEventKey.new()
+	input.pressed = true
+	input.keycode = KEY_W
+	root.push_input(input, true)
+	_expect("冲突" in view._description.text and binding.text == "J", "确认键与上移冲突时保留旧键并提示")
+	input.keycode = KEY_U
+	root.push_input(input, true)
+	_expect(binding.text == "U" and input.is_action_pressed("ui_accept") and cfg.load(SETTINGS_CFG) == OK
+		and cfg.get_value("controls", "accept") == KEY_U, "成功改键同步 UI 与配置")
 	(view.find_child("ResetSettingsButton", true, false) as Button).pressed.emit()
 	_expect(is_equal_approx(view.modulate.a, 1.0), "同页刷新不能重新淡入 ResetSettingsButton")
 	await process_frame
 	_expect(_settings.get_volume("music_volume") == 100 and _settings.battle_immersive_presentation and not _settings.fullscreen,
 		"恢复默认应覆盖全部设置页签")
+	_expect(not input.is_action_pressed("ui_accept") and _settings.key_bindings.is_empty(), "恢复默认按键")
 	var cancel := InputEventAction.new()
 	cancel.action = "ui_cancel"
 	cancel.pressed = true

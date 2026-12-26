@@ -97,6 +97,7 @@ func _run() -> void:
 	_test_prototype_difficulty_rules()
 	_test_first_two_chapters_recruit()
 	_test_deferred_chapter_recruit()
+	_test_campaign_companions()
 	_test_recruit_identity_gated()
 	_test_builtin_retired()
 	_cleanup_root()
@@ -343,6 +344,90 @@ func _test_deferred_chapter_recruit() -> void:
 	_expect(session.load_profile(pid).ok and session.complete_pending_recruit(CH02_ID).is_empty()
 		and session.get_profile().roster.size() == 6, "重新读档不重复入队")
 	session.leave_studio_campaign()
+	CampaignFixture.setup()
+
+
+func _test_campaign_companions() -> void:
+	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FIXTURE_PATH))
+	var second := BattlefieldLoaderScript.load_battlefield(doc.levels[1].source)
+	second.chapter.deploymentLimit = 8
+	second.chapter.recruits = [
+		{name = "佣兵弓手", when = "before_battle"},
+		{name = "老将盾卫", when = "first_clear"},
+	]
+	var config := CampaignConfigScript.set_context(doc, "companions", {source_loader = func(path):
+		return second if path == doc.levels[1].source else BattlefieldLoaderScript.load_battlefield(path)})
+	var session := _begin("companions")
+	_expect(config.ok and session.create_profile("困难同伴", "veteran").ok, "创建困难队伍")
+	var pid: String = session.get_profile().id
+	_expect(not session.complete_pending_recruit(CH02_ID).is_empty(), "不得提前领取下一章角色")
+	var first := session.prepare_battle(CH01_ID)
+	_expect(first.ok and session.settle_battle(first.token, &"win", first.chapter).ok, "第一章胜利")
+	var legacy: Dictionary = CodecScript.capture(session._state).record
+	legacy.erase("recruitment")
+	legacy.erase("legacy_recruit_levels")
+	legacy.roster.pop_back()
+	legacy.carry_templates.pop_back()
+	legacy.completed_levels.append(CH02_ID)
+	var old := CodecScript.restore(legacy)
+	var recruitment := preload("res://scripts/campaign/campaign_recruitment.gd")
+	var existing: Dictionary = old.state.duplicate(true)
+	existing.legacy_recruit_levels = []
+	var companion: Dictionary = existing.roster[0]
+	var prior := recruitment.prepare(existing, CH02_ID, {"recruits": [{name = companion.name, when = "before_battle"}]})
+	_expect(prior.has("staged") and prior.staged.roster == existing.roster
+		and not prior.staged.recruitment[companion.name].has("pending"), "已入队同名角色登记资格且不重复领取")
+	var migrated := recruitment.prepare(old.state, "", {})
+	_expect(migrated.has("staged") and migrated.staged.roster.size() == 7
+		and not migrated.staged.roster.any(func(u): return u.name == "随军司祭")
+		and recruitment.prepare(migrated.staged, "", {}).is_empty(), "旧档补发两位同伴且不复活司祭")
+	legacy.pending_healer_index = 5
+	old = CodecScript.restore(legacy)
+	migrated = recruitment.prepare(old.state, CH02_ID, second.chapter)
+	_expect(migrated.staged.roster.size() == 8 and migrated.staged.roster.back().id == &"r_5",
+		"旧档未兑现的司祭资格保留原序号")
+	_expect(session.complete_pending_recruit(CH02_ID).is_empty()
+		and session.complete_pending_recruit(CH02_ID).is_empty()
+		and session.get_profile().roster.size() == 7, "战前角色只发一次")
+	var battle := session.prepare_battle(CH02_ID)
+	var archer: Dictionary = battle.chapter.playerUnits.back()
+	_expect(archer.name == "佣兵弓手" and archer.critical and "佣兵弓手" in battle.chapter.defeat.critical,
+		"战前佣兵弓手部署并列为关键角色")
+	var turn := TurnScript.new(battle.chapter.playerUnits + battle.chapter.enemyUnits)
+	archer.isDead = true
+	archer.hp = 0
+	_expect(turn.check_victory([]) == &"lose" and turn.defeat_reason == "佣兵弓手阵亡", "关键阵亡优先于歼敌胜利")
+	battle.chapter.defeat_reason = turn.defeat_reason
+	turn.free()
+	var loss := session.settle_battle(battle.token, &"lose", battle.chapter)
+	_expect(loss.ok and loss.defeat_reason == "佣兵弓手阵亡" and session.load_profile(pid).ok
+		and session.get_profile().roster.size() == 7 and not session.get_profile().roster.back().isDead,
+		"关键阵亡回到战前且保留已入队同伴")
+	battle = session.prepare_battle(CH02_ID)
+	battle.chapter.playerUnits.back().level += 2
+	var won := session.settle_battle(battle.token, &"win", battle.chapter)
+	_expect(won.ok and won.recruits.size() == 1 and won.recruits[0].name == "老将盾卫"
+		and session.load_profile(pid).ok and session.get_profile().roster.size() == 8
+		and session.get_profile().roster[6].level == 4, "连胜两章保留弓手成长与首胜盾卫")
+	battle = session.prepare_battle(CH02_ID)
+	var guard: Dictionary = battle.chapter.playerUnits.back()
+	guard.isDead = true
+	guard.hp = 0
+	turn = TurnScript.new(battle.chapter.playerUnits + battle.chapter.enemyUnits)
+	_expect(guard.name == "老将盾卫" and turn.check_victory(battle.chapter.enemyUnits) == &"",
+		"盾卫阵亡仍可战斗")
+	turn.free()
+	won = session.settle_battle(battle.token, &"win", battle.chapter)
+	_expect(won.ok and won.recruits.is_empty() and session.load_profile(pid).ok
+		and session.complete_pending_recruit(CH02_ID).is_empty() and session.get_profile().roster.size() == 7
+		and not session.get_profile().roster.any(func(u): return u.name == "老将盾卫"),
+		"盾卫永久离队且重复过关不会复活")
+	second.chapter.absent = ["主角"]
+	second.chapter.playerUnits = []
+	battle = session.prepare_battle(CH02_ID)
+	_expect(battle.ok and "主角" not in battle.chapter.defeat.critical
+		and not battle.chapter.playerUnits.any(func(u): return u.name == "主角"), "剧情缺席者不上场也不计战败")
+	session.settle_battle(battle.token, &"abandon")
 	CampaignFixture.setup()
 
 

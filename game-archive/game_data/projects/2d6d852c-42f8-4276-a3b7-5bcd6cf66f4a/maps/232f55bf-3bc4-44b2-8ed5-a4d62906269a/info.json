@@ -1,0 +1,1107 @@
+{
+	"id": "232f55bf-3bc4-44b2-8ed5-a4d62906269a",
+	"name": "第十四章 B · 黑铁壁垒",
+	"revision": 2,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"id": "map_14b_black_iron_bastion",
+		"name": "第十四章 B · 黑铁壁垒",
+		"description": "由西侧断垣或中央闸道突破两道城墙。击倒要塞守将后，在北门城头站稳两轮。",
+		"hosting": false,
+		"victory": {
+			"type": "reach_zone",
+			"zone": [
+				10,
+				3,
+				17,
+				6
+			],
+			"label": "北门城头",
+			"require_defeated": "要塞守将",
+			"hold_turns": 2
+		},
+		"defeat": {
+			"type": "all_players_dead",
+			"protect": [
+				"主角"
+			]
+		},
+		"buildings": [
+			{
+				"instance_id": "ch14b_0",
+				"asset_id": "ch07_wall_segment",
+				"x": 2,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_1",
+				"asset_id": "ch07_wall_segment",
+				"x": 3,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_2",
+				"asset_id": "ch07_wall_segment",
+				"x": 4,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_3",
+				"asset_id": "ch07_wall_segment",
+				"x": 5,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_4",
+				"asset_id": "ch07_wall_segment",
+				"x": 6,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_5",
+				"asset_id": "ch07_wall_segment",
+				"x": 7,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_6",
+				"asset_id": "ch07_wall_segment",
+				"x": 8,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_7",
+				"asset_id": "ch07_wall_segment",
+				"x": 9,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_8",
+				"asset_id": "ch07_wall_segment",
+				"x": 10,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_9",
+				"asset_id": "ch07_watch_bastion",
+				"x": 11,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_10",
+				"asset_id": "ch07_watch_bastion",
+				"x": 16,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_11",
+				"asset_id": "ch07_wall_segment",
+				"x": 17,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_12",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_13",
+				"asset_id": "ch07_wall_segment",
+				"x": 19,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_14",
+				"asset_id": "ch07_wall_segment",
+				"x": 20,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_15",
+				"asset_id": "ch07_wall_segment",
+				"x": 23,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_16",
+				"asset_id": "ch07_wall_segment",
+				"x": 24,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_17",
+				"asset_id": "ch07_wall_segment",
+				"x": 25,
+				"y": 9,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_18",
+				"asset_id": "ch07_wall_segment",
+				"x": 2,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_19",
+				"asset_id": "ch07_wall_segment",
+				"x": 3,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_20",
+				"asset_id": "ch07_wall_segment",
+				"x": 4,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_21",
+				"asset_id": "ch07_wall_segment",
+				"x": 7,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_22",
+				"asset_id": "ch07_wall_segment",
+				"x": 8,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_23",
+				"asset_id": "ch07_wall_segment",
+				"x": 9,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_24",
+				"asset_id": "ch07_wall_segment",
+				"x": 10,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_25",
+				"asset_id": "ch07_watch_bastion",
+				"x": 11,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_26",
+				"asset_id": "ch07_watch_bastion",
+				"x": 16,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_27",
+				"asset_id": "ch07_wall_segment",
+				"x": 17,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_28",
+				"asset_id": "ch07_wall_segment",
+				"x": 18,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_29",
+				"asset_id": "ch07_wall_segment",
+				"x": 19,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_30",
+				"asset_id": "ch07_wall_segment",
+				"x": 20,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_31",
+				"asset_id": "ch07_wall_segment",
+				"x": 21,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_32",
+				"asset_id": "ch07_wall_segment",
+				"x": 22,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_33",
+				"asset_id": "ch07_wall_segment",
+				"x": 23,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_34",
+				"asset_id": "ch07_wall_segment",
+				"x": 24,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_35",
+				"asset_id": "ch07_wall_segment",
+				"x": 25,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_36",
+				"asset_id": "ch07_gabled_infirmary",
+				"x": 4,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_37",
+				"asset_id": "ch07_gabled_infirmary",
+				"x": 20,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_38",
+				"asset_id": "ch07_battering_ram_wreck",
+				"x": 8,
+				"y": 21,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_39",
+				"asset_id": "ch07_bell_tower_ruin",
+				"x": 3,
+				"y": 12,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch14b_40",
+				"asset_id": "ch07_bell_tower_ruin",
+				"x": 22,
+				"y": 15,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 14,
+				"x": 13,
+				"y": 24
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "knight",
+				"name": "要塞守将",
+				"level": 15,
+				"ai": "hold",
+				"x": 14,
+				"y": 5,
+				"is_boss": true
+			},
+			{
+				"class": "lancer",
+				"name": "城门卫士1",
+				"level": 12,
+				"ai": "guard",
+				"x": 13,
+				"y": 10
+			},
+			{
+				"class": "lancer",
+				"name": "城门卫士2",
+				"level": 12,
+				"ai": "guard",
+				"x": 15,
+				"y": 10
+			},
+			{
+				"class": "lancer",
+				"name": "城门卫士3",
+				"level": 12,
+				"ai": "guard",
+				"x": 20,
+				"y": 8
+			},
+			{
+				"class": "soldier",
+				"name": "外城巡兵1",
+				"level": 12,
+				"ai": "hunt",
+				"x": 6,
+				"y": 17
+			},
+			{
+				"class": "soldier",
+				"name": "外城巡兵2",
+				"level": 12,
+				"ai": "hunt",
+				"x": 14,
+				"y": 19
+			},
+			{
+				"class": "soldier",
+				"name": "外城巡兵3",
+				"level": 12,
+				"ai": "hunt",
+				"x": 18,
+				"y": 19
+			},
+			{
+				"class": "archer",
+				"name": "城楼弩手1",
+				"level": 12,
+				"ai": "hold",
+				"x": 10,
+				"y": 17
+			},
+			{
+				"class": "archer",
+				"name": "城楼弩手2",
+				"level": 12,
+				"ai": "hold",
+				"x": 17,
+				"y": 17
+			},
+			{
+				"class": "archer",
+				"name": "城楼弩手3",
+				"level": 12,
+				"ai": "hold",
+				"x": 11,
+				"y": 7
+			},
+			{
+				"class": "archer",
+				"name": "城楼弩手4",
+				"level": 12,
+				"ai": "hold",
+				"x": 17,
+				"y": 7
+			},
+			{
+				"class": "priest",
+				"name": "随军医官",
+				"level": 12,
+				"ai": "support",
+				"x": 12,
+				"y": 5
+			}
+		],
+		"user_assets": {
+			"ch07_wall_segment": {
+				"id": "ch07_wall_segment",
+				"name": "无缝灰石城垛直墙",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_wall_segment_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 4756,
+				"sha256": "f51be6356b7dcab914fb9a7d8a5c80fe9599b439b30a53e7d9c803f374b7b592",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"wall",
+					"modular"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 448,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.75
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"source_file": "content/buildings/ch06_wall_segment/sheet.webp"
+			},
+			"ch07_watch_bastion": {
+				"id": "ch07_watch_bastion",
+				"name": "方形城垛箭塔哨台",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_watch_bastion_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 513372,
+				"sha256": "5ddf932916e4dc6177dab804a24220eb71f6347fd43f9054993f94fcace9b567",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"bastion",
+					"tower"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 240,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.84
+					},
+					"pivot_space": "frame",
+					"scale": 1.18
+				},
+				"source_file": "content/buildings/ch06_watch_bastion/sheet.webp"
+			},
+			"ch07_gabled_infirmary": {
+				"id": "ch07_gabled_infirmary",
+				"name": "内堡伤兵站与军械石屋",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_gabled_infirmary_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 656414,
+				"sha256": "85e474272b14c17c546d1d87a006a37060bcc9f784c299edd40a5e2357bc6d59",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"infirmary",
+					"armory"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 3
+					},
+					"ground_width_px": 409.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7227
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"source_file": "content/buildings/ch07_gabled_infirmary/sheet.webp"
+			},
+			"ch07_battering_ram_wreck": {
+				"id": "ch07_battering_ram_wreck",
+				"name": "倾覆燃烧包铁冲车",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_battering_ram_wreck_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 520350,
+				"sha256": "404bc29de246644291fcd662a343ef98bd1b22c31240d6ec782f7ec2731c25eb",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"ram",
+					"wreck"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 1
+					},
+					"ground_width_px": 454.5,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.6934
+					},
+					"pivot_space": "frame",
+					"scale": 0.8
+				},
+				"source_file": "content/buildings/ch07_battering_ram_wreck/sheet.webp"
+			},
+			"ch07_bell_tower_ruin": {
+				"id": "ch07_bell_tower_ruin",
+				"name": "坍塌警钟塔废墟",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch07_bell_tower_ruin_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 516448,
+				"sha256": "64adc15398c2e18a1350e75d035204b97d1414ea3be663f2500bb0fbd8bcb09e",
+				"saved": true,
+				"tags": [
+					"ch07",
+					"tower",
+					"ruin"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2
+					},
+					"ground_width_px": 460,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7344
+					},
+					"pivot_space": "frame",
+					"scale": 0.95
+				},
+				"source_file": "content/buildings/ch07_bell_tower_ruin/sheet.webp"
+			},
+			"ch07_dark_slate_cliff": {
+				"id": "ch07_dark_slate_cliff",
+				"name": "北岸粗粒深板岩",
+				"kind": "terrain",
+				"image": "tiles/ch07_dark_slate_cliff.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4322,
+				"sha256": "6152ccee8047273910be6b1dd82149a6c8fc73b7dc8b7811257f330f3676b080",
+				"saved": true,
+				"tags": [
+					"mountain",
+					"cliff"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_dark_slate_cliff.webp"
+			},
+			"ch07_gravel_slope": {
+				"id": "ch07_gravel_slope",
+				"name": "灰岩碎石坡地",
+				"kind": "terrain",
+				"image": "tiles/ch07_gravel_slope.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6878,
+				"sha256": "45c2f2f5dcc8111aa3345a69d2de186bcc5be3d866d9fc6e74bfca68ecaf9700",
+				"saved": true,
+				"tags": [
+					"rocky",
+					"slope"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_gravel_slope.webp"
+			},
+			"ch07_inner_slab": {
+				"id": "ch07_inner_slab",
+				"name": "内堡深蓝灰石板",
+				"kind": "terrain",
+				"image": "tiles/ch07_inner_slab.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4348,
+				"sha256": "d4701857ecf5e82c101565edcc958918968a0894da5265428304743589cef23a",
+				"saved": true,
+				"tags": [
+					"stone",
+					"inner"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_inner_slab.webp"
+			},
+			"ch07_battlement_fort": {
+				"id": "ch07_battlement_fort",
+				"name": "城垛防御砖台",
+				"kind": "terrain",
+				"image": "tiles/ch07_battlement_fort.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4890,
+				"sha256": "899a53ea6669d14b928ae4d89939e6e66cd052ced66c352b5eee6b3b2da791ec",
+				"saved": true,
+				"tags": [
+					"fort",
+					"stone"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_battlement_fort.webp"
+			},
+			"ch07_plaza_stone": {
+				"id": "ch07_plaza_stone",
+				"name": "要塞广场灰白砖板",
+				"kind": "terrain",
+				"image": "tiles/ch07_plaza_stone.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 6718,
+				"sha256": "2e4e66adbb548f78b8a4354b22bf602f44b74f7f88a92552370924f40b582cb8",
+				"saved": true,
+				"tags": [
+					"stone",
+					"plaza"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch07_plaza_stone.webp"
+			}
+		},
+		"reinforcements": [
+			{
+				"units": [
+					{
+						"class": "soldier",
+						"name": "守备军1",
+						"level": 12,
+						"ai": "hunt"
+					},
+					{
+						"class": "soldier",
+						"name": "守备军2",
+						"level": 12,
+						"ai": "hunt"
+					}
+				],
+				"positions": [
+					{
+						"x": 22,
+						"y": 11
+					},
+					{
+						"x": 23,
+						"y": 11
+					}
+				],
+				"turn": 4
+			}
+		],
+		"initialRoster": [
+			{
+				"class": "swordsman",
+				"name": "主角挚友",
+				"level": 14
+			},
+			{
+				"class": "knight",
+				"name": "骑士团副官",
+				"level": 15
+			},
+			{
+				"class": "knight",
+				"name": "老将盾卫",
+				"level": 15
+			},
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 14
+			},
+			{
+				"class": "pegasusKnight",
+				"name": "天马斥候",
+				"level": 14
+			},
+			{
+				"class": "mage",
+				"name": "精灵同伴",
+				"level": 14
+			},
+			{
+				"class": "priest",
+				"name": "随军司祭",
+				"level": 14
+			},
+			{
+				"class": "assassin",
+				"name": "黑市窃贼",
+				"level": 14
+			},
+			{
+				"class": "berserker",
+				"name": "烬民狂战士",
+				"level": 15
+			}
+		],
+		"deploymentLimit": 9,
+		"battle_events": [
+			{
+				"id": "breach",
+				"trigger": {
+					"type": "turn",
+					"turn": 2
+				},
+				"action": {
+					"type": "story",
+					"act": "ch14b_mid_breach"
+				}
+			},
+			{
+				"id": "gate",
+				"trigger": {
+					"type": "enter_zone",
+					"zone": [
+						3,
+						8,
+						24,
+						13
+					]
+				},
+				"action": {
+					"type": "story",
+					"act": "ch14b_mid_gate"
+				}
+			},
+			{
+				"id": "drawbridge",
+				"trigger": {
+					"type": "enter_zone",
+					"zone": [
+						11,
+						2,
+						17,
+						8
+					]
+				},
+				"action": {
+					"type": "weather",
+					"weather": "fog"
+				}
+			}
+		],
+		"difficultyUnits": {
+			"squire": {
+				"playerUnits": [
+					{
+						"class": "swordsman",
+						"name": "主角",
+						"level": 14,
+						"x": 13,
+						"y": 24
+					}
+				],
+				"enemyUnits": [
+					{
+						"class": "knight",
+						"name": "要塞守将",
+						"level": 15,
+						"ai": "hold",
+						"x": 14,
+						"y": 5,
+						"is_boss": true
+					},
+					{
+						"class": "lancer",
+						"name": "城门卫士1",
+						"level": 12,
+						"ai": "guard",
+						"x": 13,
+						"y": 10
+					},
+					{
+						"class": "lancer",
+						"name": "城门卫士2",
+						"level": 12,
+						"ai": "guard",
+						"x": 15,
+						"y": 10
+					},
+					{
+						"class": "lancer",
+						"name": "城门卫士3",
+						"level": 12,
+						"ai": "guard",
+						"x": 20,
+						"y": 8
+					},
+					{
+						"class": "soldier",
+						"name": "外城巡兵1",
+						"level": 12,
+						"ai": "hunt",
+						"x": 6,
+						"y": 17
+					},
+					{
+						"class": "soldier",
+						"name": "外城巡兵2",
+						"level": 12,
+						"ai": "hunt",
+						"x": 14,
+						"y": 19
+					},
+					{
+						"class": "soldier",
+						"name": "外城巡兵3",
+						"level": 12,
+						"ai": "hunt",
+						"x": 18,
+						"y": 19
+					},
+					{
+						"class": "archer",
+						"name": "城楼弩手1",
+						"level": 12,
+						"ai": "hold",
+						"x": 10,
+						"y": 17
+					},
+					{
+						"class": "archer",
+						"name": "城楼弩手2",
+						"level": 12,
+						"ai": "hold",
+						"x": 17,
+						"y": 17
+					},
+					{
+						"class": "archer",
+						"name": "城楼弩手3",
+						"level": 12,
+						"ai": "hold",
+						"x": 11,
+						"y": 7
+					},
+					{
+						"class": "archer",
+						"name": "城楼弩手4",
+						"level": 12,
+						"ai": "hold",
+						"x": 17,
+						"y": 7
+					}
+				],
+				"deploymentLimit": 9,
+				"enemyHpPercent": 85
+			},
+			"regular": {
+				"playerUnits": [
+					{
+						"class": "swordsman",
+						"name": "主角",
+						"level": 14,
+						"x": 13,
+						"y": 24
+					}
+				],
+				"enemyUnits": [
+					{
+						"class": "knight",
+						"name": "要塞守将",
+						"level": 15,
+						"ai": "hold",
+						"x": 14,
+						"y": 5,
+						"is_boss": true
+					},
+					{
+						"class": "lancer",
+						"name": "城门卫士1",
+						"level": 12,
+						"ai": "hold",
+						"x": 13,
+						"y": 10
+					},
+					{
+						"class": "lancer",
+						"name": "城门卫士2",
+						"level": 12,
+						"ai": "hold",
+						"x": 15,
+						"y": 10
+					},
+					{
+						"class": "lancer",
+						"name": "城门卫士3",
+						"level": 12,
+						"ai": "hold",
+						"x": 20,
+						"y": 8
+					},
+					{
+						"class": "soldier",
+						"name": "外城巡兵1",
+						"level": 12,
+						"ai": "guard",
+						"x": 6,
+						"y": 17,
+						"guard_radius": 3
+					},
+					{
+						"class": "soldier",
+						"name": "外城巡兵2",
+						"level": 12,
+						"ai": "hunt",
+						"x": 14,
+						"y": 19
+					},
+					{
+						"class": "soldier",
+						"name": "外城巡兵3",
+						"level": 12,
+						"ai": "guard",
+						"x": 18,
+						"y": 19,
+						"guard_radius": 3
+					},
+					{
+						"class": "archer",
+						"name": "城楼弩手1",
+						"level": 12,
+						"ai": "hold",
+						"x": 10,
+						"y": 17
+					},
+					{
+						"class": "archer",
+						"name": "城楼弩手2",
+						"level": 12,
+						"ai": "hold",
+						"x": 17,
+						"y": 17
+					},
+					{
+						"class": "archer",
+						"name": "城楼弩手3",
+						"level": 12,
+						"ai": "hold",
+						"x": 11,
+						"y": 7
+					},
+					{
+						"class": "archer",
+						"name": "城楼弩手4",
+						"level": 12,
+						"ai": "hold",
+						"x": 17,
+						"y": 7
+					}
+				],
+				"deploymentLimit": 9,
+				"enemyHpPercent": 80,
+				"reinforcements": [
+					{
+						"units": [
+							{
+								"class": "soldier",
+								"name": "守备军1",
+								"level": 12,
+								"ai": "hunt"
+							},
+							{
+								"class": "soldier",
+								"name": "守备军2",
+								"level": 12,
+								"ai": "hunt"
+							}
+						],
+						"positions": [
+							{
+								"x": 22,
+								"y": 11
+							},
+							{
+								"x": 23,
+								"y": 11
+							}
+						],
+						"turn": 8
+					}
+				]
+			}
+		}
+	}
+}

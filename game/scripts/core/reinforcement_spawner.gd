@@ -63,6 +63,12 @@ static func spawn_due(chapter: Dictionary, grid: GridSystem, turn: TurnManager, 
 ## dead 标志恒为 false（尚未入场），与 check_victory 只读 isDead 兼容。
 static func pending_units(chapter: Dictionary) -> Array:
 	var out: Array = []
+	# 指定回合的援军必定会进入排程。条件事件未必触发，不能阻塞歼灭结算。
+	for event: Dictionary in chapter.get("battle_events", []):
+		if event.trigger.type != "turn" or event.id in chapter.get("triggered_events", []):
+			continue
+		if event.action.type == "reinforcement" and float(event.action.wave.get("chance", 1.0)) > 0.0:
+			out.append_array(event.action.wave.units)
 	for w in (chapter.get("reinforcements", []) as Array):
 		if float(w.get(&"chance", 1.0)) <= 0.0:
 			continue

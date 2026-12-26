@@ -31,6 +31,20 @@ import {
 //   * 对任意 JSON 输入安全处理（只抛 BattlefieldError，绝不抛原生 TypeError）。
 
 // 旧 server_data 草稿已退役。建筑图复用 Godot 夹具，其余三种格式用独立的小图。
+test("区域目标保留占领时长与敌将限制，切换类型清除不适用的规则", () => {
+  const map = readFixture("arena_1v1")
+  map.enemyUnits[0].name = "守将"
+  const zone = { type: "reach_zone", zone: [1, 1, 2, 2], hold_turns: 2, require_defeated: "守将" }
+  const gate = setVictory(map, zone)
+  const moved = setVictory(gate, { type: "reach_zone", zone: [0, 0, 1, 1] })
+  assert.deepEqual(moved.victory, { ...zone, zone: [0, 0, 1, 1] })
+  assert.deepEqual(setVictory(gate, { type: "rout" }).victory, { type: "rout" })
+  assert.throws(() => setVictory(map, { ...zone, hold_turns: 0 }), BattlefieldError)
+  assert.throws(() => setVictory(map, { ...zone, or_defeat: "不存在" }), BattlefieldError)
+  assert.throws(() => inspectBattlefield({ ...map, route_objectives: { east: { victory: { ...zone, min_units: -2 } } } }), BattlefieldError)
+  assert.throws(() => inspectBattlefield({ ...map, defeat: { escape: { zone: zone.zone, min_units: 0 } } }), BattlefieldError)
+})
+
 function readFixture(name) {
   if (name === "building_demo") return JSON.parse(readFileSync(join(GAME_ROOT, "tests/fixtures/battlefields/building_demo.json"), "utf8"))
   const units = { playerUnits: [{ class: "swordsman", x: 0, y: 1 }], enemyUnits: [{ class: "archer", x: 3, y: 2 }] }
@@ -51,6 +65,36 @@ function readFixture(name) {
 function isPlainObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value)
 }
+
+test("任务目标和一次性事件共享地图边界、首领与名单规则", () => {
+  const base = readFixture("river_crossing")
+  base.victory.note = "保留说明"
+  const target = { type: "reach_zone", zone: [0, 0, 2, 1], unit: "灰母", label: "祭坛" }
+  const escort = setVictory(base, target)
+  assert.deepEqual(escort.victory, { ...target, note: base.victory.note })
+  const boss = setVictory(escort, { type: "boss_hp", fraction: 0.5 })
+  assert.deepEqual(boss.victory, { type: "boss_hp", fraction: 0.5, note: base.victory.note })
+  const defeat = { protect: ["灰母"], escape: { units: ["车队"], zone: [0, 0, 0, 1], start_turn: 2 } }
+  const battle_events = [
+    { id: "rain", trigger: { type: "turn", turn: 1 }, action: { type: "weather", weather: "rain" } },
+    { id: "truth", trigger: { type: "enter_zone", zone: target.zone }, action: { type: "story", act: "mid" } },
+    { id: "aid", trigger: { type: "boss_hp", fraction: 0.7 }, action: { type: "reinforcement",
+      wave: { units: [{ class: "archer" }], positions: [{ x: 1, y: 0 }] } } },
+    { id: "clear", trigger: { type: "unit_dead", unit: "车队" }, action: { type: "weather", weather: "clear" } },
+  ]
+  const doc = { ...boss, defeat, battle_events }
+  inspectBattlefield(doc)
+  assert.equal(applyMapType({ ...doc }, { mapType: "scene" }).battle_events, undefined)
+  for (const [override, path] of [
+    [{ victory: { ...target, zone: [2, 0, 0, 1] } }, "victory.zone"],
+    [{ victory: { type: "boss_hp", fraction: 1 } }, "victory.fraction"],
+    [{ defeat: { protect: [" "] } }, "defeat.protect"],
+    [{ defeat: { escape: { ...defeat.escape, start_turn: -1 } } }, "defeat.escape.start_turn"],
+    [{ defeat: { escape: { zone: [0, 0, 25, 1] } } }, "defeat.escape.zone"],
+    [{ battle_events: [...battle_events, battle_events[0]] }, "battle_events[4].id"],
+    [{ battle_events: [{ ...battle_events[0], action: { type: "other" } }] }, "battle_events[0].action"],
+  ]) assertBattlefieldError(() => inspectBattlefield({ ...doc, ...override }), path)
+})
 
 function deepFreeze(value) {
   if (Array.isArray(value)) value.forEach(deepFreeze)
@@ -811,6 +855,24 @@ test("removeUnit：按下标删除并保持其余条目顺序；范围与形状�
   // deepFreeze 输入安全
   const frozen = deepFreeze(JSON.parse(JSON.stringify(placed)))
   assert.doesNotThrow(() => removeUnit(frozen, "playerUnits", 0))
+})
+
+test("敌军分工支持警戒半径并在切换时清理，增援与开场共用校验", () => {
+  const arena = readFixture("arena_1v1")
+  const guard = setUnitMeta(arena, "enemyUnits", 0, { ai: "guard", guard_radius: 3 })
+  assert.equal(guard.enemyUnits[0].guard_radius, 3)
+  assert.doesNotThrow(() => inspectBattlefield(guard))
+  for (const ai of ["support", "hold", "hunt"]) {
+    const changed = setUnitMeta(guard, "enemyUnits", 0, { ai })
+    assert.equal(changed.enemyUnits[0].ai, ai)
+    assert.ok(!("guard_radius" in changed.enemyUnits[0]))
+    assert.doesNotThrow(() => inspectBattlefield(changed))
+  }
+  assertBattlefieldError(() => setUnitMeta(guard, "enemyUnits", 0, { guard_radius: 0 }), "enemyUnits[0].guard_radius", "正整数")
+  assertBattlefieldError(() => setUnitMeta(arena, "playerUnits", 0, { ai: "hold" }), "playerUnits[0].ai", "敌军")
+  const ambush = readFixture("ambush_reinforce")
+  ambush.reinforcements[0].units[0].ai = "invalid"
+  assertBattlefieldError(() => inspectBattlefield(ambush), "reinforcements[0].units[0].ai", "敌军")
 })
 
 test("setUnitMeta：字段级合并（name 去空白 / level 夹取 / is_boss 开关 / characterId）；等值返回原引用", () => {

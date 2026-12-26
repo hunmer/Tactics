@@ -60,6 +60,34 @@ godot --headless --path game --script res://tools/battle_cli.gd -- --scenario-js
 
 单位 ID 规则与 `BattlefieldLoader` 一致：玩家方 `u_p_0..`、敌方 `u_e_0..`（按数组下标）；`inline` 战场走同一套校验管线（地形注册、行宽、职业存在、站位合法、不重叠）。
 
+### 任务与事件
+
+在工作台的胜负条件面板设置保护名单、目标与失守区域。关卡的高级规则可覆盖整组 `defeat` 或 `battle_events`。内联战场也使用这些字段。区域按左、上、右、下填写，包含边界。角色可填名字、角色 ID 或战斗单位 ID。
+
+```json
+{
+  "victory": { "type": "reach_zone", "zone": [3, 2, 5, 4], "unit": "灰母", "label": "祭坛" },
+  "defeat": {
+    "protect": ["灰母"], "turn_limit": 15,
+    "escape": { "zone": [0, 0, 1, 4], "units": ["车队"], "start_turn": 7, "label": "山口" }
+  },
+  "battle_events": [
+    { "id": "rain", "trigger": { "type": "turn", "turn": 2 }, "action": { "type": "weather", "weather": "rain" } },
+    { "id": "truth", "trigger": { "type": "enter_zone", "zone": [3, 2, 5, 4] }, "action": { "type": "story", "act": "ch09_mid_truth" } },
+    { "id": "aid", "trigger": { "type": "boss_hp", "fraction": 0.5 }, "action": { "type": "reinforcement", "wave": { "units": [{ "class": "archer" }], "positions": [{ "x": 5, "y": 3 }] } } },
+    { "id": "clear", "trigger": { "type": "unit_dead", "unit": "车队" }, "action": { "type": "weather", "weather": "clear" } }
+  ]
+}
+```
+
+- `reach_zone` 在行动后或阶段开始时检查落点，省略 `unit` 时任一我方单位均可达成。指定角色阵亡或未出战会失败。保护对象与困难模式关键角色阵亡、敌军抵达失守区域优先于胜利。回合上限在最后一轮结束时结算。
+- `escape.units` 内的敌军从 `start_turn` 开始主动撤离，默认首轮出发。省略名单时所有敌军沿用原有战术，任何敌军进入该区域均判负。
+- `reach_zone` 和 `escape` 用 `min_units` 指定同时在区内的人数。`hold_turns` 要求连续守到指定轮末，离开区域导致人数不足时重新计数。`or_defeat` 指定另一条击杀胜利路径。
+- `require_defeated` 指定进区或击破首领前需打倒的敌人。`defeat_boss` 也可按 `rout_fraction` 达到歼敌比例获胜。防守战启用 `full_duration` 后，提前全灭敌军仍要守满回合。
+- `route_objectives` 按剧情出口覆盖本场胜负条件。第十一章的 B 线取 `ch12b` 条目，A 线沿用地图默认值。
+- `{"type":"boss_hp","fraction":0.5}` 可作胜利条件或事件触发条件。要求唯一敌方首领，剩余生命不超过最大值的一半时达成。比例大于 0 且小于 1。
+- 事件按数组顺序触发，编号唯一。存档保留已触发编号，悔棋还原天气和待刷增援。剧情引用本章幕编号，无头战报用 `battle_event` 记录动作。事件援军在下一个敌方阶段开始时入场，指定回合的援军会阻止提前歼灭判胜。
+
 ### 脚本（script 阵营）
 
 按**轮次相位**逐条出队，一条 = 一个单位的复合行动（`move` + 至多一个终结构动作）：
@@ -94,7 +122,7 @@ godot --headless --path game --script res://tools/battle_cli.gd -- --scenario-js
 
 ##### 连续通关
 
-从仓库根目录运行。默认每档 10 个新档，可在局数后指定 squire、regular 或 veteran。
+从仓库根目录运行。默认每档 10 个新档，可在局数后指定 squire、regular 或 veteran。默认跑前五章。难度后追加 `a` 或 `b` 会走[完整主线](chapter_registry.md#双线验收)，选择截击车队并核对尾声进度。
 
 ```powershell
 godot --headless --path game --script res://tools/campaign_balance.gd -- 20
@@ -105,11 +133,11 @@ godot --headless --path game --script res://tools/campaign_balance.gd -- 20
 Remove-Item Env:BALANCE_FIRST_SEED
 ```
 
-脚本按第一至第五章串联工作台地图和已发布关卡的奖励，跳过剧情分支和支线。每个种子独立建档，固定正常 AI 托管，不悔棋、不刷关、不重试。用已有金币先维修武器，再按携带模板补生命药和魔力药。每次胜利按冒险流程结算并重新读档，核对金币、库存、名册、等级、经验和阵亡去留。困难第二至五章各有两名临时援军，不入队。开启永久阵亡且全员出征时，正式队员全灭即失败。
+脚本串联工作台地图和已发布关卡的奖励。每个种子独立建档，固定正常 AI 托管，不悔棋、不刷关、不重试。用已有金币先维修武器，再按携带模板补生命药和魔力药。每次胜利按冒险流程结算并重新读档，核对金币、库存、名册、等级、经验和阵亡去留。开启永久阵亡时，已出战的关键角色倒下即判负。全员出征时，正式队员全灭也会失败。
 
-每条 `RUN` 输出一个档案的逐章 JSON。spent 为整备总支出，repairs 为其中的维修费，dead 含援军，lost 只计正式队员永久损失。clears 汇总每章累计通过数，分母始终是新建档案数。战败停止该档，超限退出码为 3，结算或继承异常为 1，配置错误为 2。正常结束返回 0，通关率需单独比较。
+每条 `RUN` 输出一个档案的逐章 JSON。spent 为整备总支出，repairs 为其中的维修费，dead 含援军，lost 计入永久损失与剧情离队，defeat_reason 记录战败原因。clears 汇总每章累计通过数，分母始终是新建档案数。战败停止该档，超限退出码为 3，结算或继承异常为 1，配置错误为 2。正常结束返回 0，通关率需单独比较。
 
-种子 1–20、201–220、501–520，每档 60 个新档，共 873 场战斗，超限 0。后两列取通关档均值，不计临时援军。结果只反映上述托管和整备策略。
+以下是加入新同伴和关键角色规则之前的历史数据。种子 1–20、201–220、501–520，每档 60 个新档，共 873 场战斗，超限 0。后两列取通关档均值，不计临时援军。
 
 | 难度 | 一 | 二 | 三 | 四 | 五 | 通关率 | 整备支出 | 结局正式队员 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -121,7 +149,7 @@ Remove-Item Env:BALANCE_FIRST_SEED
 
 ##### 单章独立测试
 
-从仓库根目录运行。默认读取工作台前五章已保存的地图，也可指定地图文档 ID 或使用固定测试地图。
+从仓库根目录运行。默认读取工作台全部 18 张主线地图，也可指定地图文档 ID 或使用固定测试地图。
 
 ```powershell
 godot --headless --path game --script res://tools/difficulty_balance.gd -- 20

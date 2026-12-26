@@ -41,6 +41,14 @@ export function addStoryStages(mapsRoot, projectId, opening, entries, documents)
   const failures = []
   if (!opening) return failures
   const stages = {}
+  // 保留战场与章节的对应关系。按需下载时，播放战前对白不需要先打开整张战场。
+  const battleActs = {}
+  entries.forEach(({ mapId, mapType }, index) => {
+    if (!mapId || mapType === "scene") return
+    const refs = (documents[index]?.cutscenes ?? []).map(item => item.captions?.scene).filter(Boolean)
+    if (refs.length) battleActs[mapId] = refs
+  })
+  if (Object.keys(battleActs).length) opening.battleActs = battleActs
   const levels = new Map(entries.filter((entry) => entry.mapType === "scene").map((entry) => [entry.mapId, entry]))
   for (const [scene, { mapId, cutscene, envelope }] of findStoryStages(mapsRoot, projectId, opening.chapters)) {
     if (!levels.has(mapId)) {

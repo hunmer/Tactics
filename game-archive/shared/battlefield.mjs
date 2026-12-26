@@ -131,9 +131,14 @@ export function isStandableTerrain(terrainId) {
 }
 
 const SIDES = ["playerUnits", "enemyUnits", "npcUnits"]
-const VICTORY_TYPES = "rout/defend_turns/seize/defeat_boss"
+const VICTORY_TYPES = "rout/defend_turns/seize/defeat_boss/reach_zone/boss_hp"
 // victory 的已知（可编辑）字段；其余字段视为未知，setVictory 原样保留。
-const VICTORY_KNOWN_FIELDS = new Set(["type", "turns", "cell", "label"])
+const GOAL_OPTIONS = {
+  reach_zone: ["require_defeated", "or_defeat", "min_units", "hold_turns"],
+  defeat_boss: ["require_defeated", "rout_fraction"],
+  defend_turns: ["full_duration"],
+}
+const VICTORY_KNOWN_FIELDS = new Set(["type", "turns", "cell", "label", "zone", "unit", "fraction", ...Object.values(GOAL_OPTIONS).flat()])
 const GLYPH_FALLBACK = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
 /** 返回建筑实例按比例取整后的未旋转占地。 */
@@ -158,10 +163,11 @@ export function applyMapType(compiled, level) {
   if (Array.isArray(compiled.playerUnits)) compiled.playerUnits = compiled.playerUnits.slice(0, 1)
   // 旧营地把居民放在敌方列表。编译场景时只保留中立角色。
   if (compiled.npcUnits === undefined) {
-    compiled.npcUnits = (compiled.enemyUnits ?? []).map(({ is_boss, drop_table, ...npc }) => npc)
+    compiled.npcUnits = (compiled.enemyUnits ?? []).map(({ is_boss, drop_table, ai, guard_radius, ...npc }) => npc)
   }
   compiled.enemyUnits = []
   delete compiled.reinforcements
+  delete compiled.battle_events
   delete compiled.victory
   delete compiled.defeat
   return compiled
@@ -194,6 +200,7 @@ export function inspectBattlefield(document, { allowEmptySides = false } = {}) {
       try {
         const army = parseUnits(group, terrain, { strict: !allowEmptySides, hasReserves })
         if (document.victory !== undefined) validateVictoryValue(document.victory, terrain, army)
+        inspectBattleEvents(document.battle_events, terrain, army)
       } catch (error) {
         if (error instanceof BattlefieldError) error.path = path + error.path
         throw error
@@ -204,7 +211,18 @@ export function inspectBattlefield(document, { allowEmptySides = false } = {}) {
     if (!isPlainObject(document.victory)) throw fail("\"victory\" 必须是对象", "victory")
     validateVictoryValue(document.victory, terrain, units)
   }
-  inspectDefeat(document)
+  inspectDefeat(document, terrain)
+  if (document.route_objectives !== undefined) {
+    if (!isPlainObject(document.route_objectives)) throw fail("路线目标必须按后续章节编号配置", "route_objectives")
+    for (const [id, rules] of Object.entries(document.route_objectives)) {
+      if (!id.trim() || !isPlainObject(rules) || !isPlainObject(rules.victory)) {
+        throw fail("路线目标缺少章节或胜利条件", "route_objectives")
+      }
+      validateVictoryValue(rules.victory, terrain, units)
+      inspectDefeat(rules, terrain)
+    }
+  }
+  inspectBattleEvents(document.battle_events, terrain, units)
   const { warnings, terrainReadOnly } = inspectPreserved(document)
   if (document.indoor !== undefined && typeof document.indoor !== "boolean") throw fail("室内标记必须为布尔值", "indoor")
   // 场景出入口（见 portal.mjs）：与 Godot scene_portals.gd 同一契约，Web 端严格。
@@ -701,6 +719,11 @@ export function setUnitMeta(document, side, index, meta = {}) {
     throw fail(`"${side}" 第 ${index + 1} 项必须是对象`, `${side}[${index}]`)
   }
   const { resistances = target.resistances, immunities = target.immunities } = meta
+  const ai = meta.ai === undefined ? target.ai : meta.ai
+  const guard_radius = meta.guard_radius === undefined
+    ? (ai === "guard" ? target.guard_radius : undefined)
+    : meta.guard_radius
+  validateRole({ ai, guard_radius }, side, `${side}[${index}]`)
   validateDefenses({ resistances, immunities }, `${side}[${index}]`)
   let name = target.name
   if (meta.name !== undefined) {
@@ -748,12 +771,16 @@ export function setUnitMeta(document, side, index, meta = {}) {
     level === target.level &&
     characterId === target.characterId &&
     isBoss === (target.is_boss === true) &&
+    ai === target.ai && guard_radius === target.guard_radius &&
     resistances === target.resistances && immunities === target.immunities &&
     dialogueId === target.dialogue_id
   ) {
     return document
   }
   const next = { ...target }
+  if (ai !== undefined) next.ai = ai
+  if (guard_radius !== undefined) next.guard_radius = guard_radius
+  else delete next.guard_radius
   if (resistances && Object.keys(resistances).length) next.resistances = { ...resistances }
   else delete next.resistances
   if (immunities?.length) next.immunities = [...immunities]
@@ -773,7 +800,8 @@ export function setUnitMeta(document, side, index, meta = {}) {
  * 设置/清除胜利条件（字段级合并，不整对象替换）：
  *   { type: "rout" } | { type: "defend_turns", turns } |
  *   { type: "seize", cell: [x, y], label? } | { type: "defeat_boss" } | null（删除整个条件）
- * 仅更新已知字段（type/turns/cell/label）并按新类型移除不再适用的已知字段；
+ *   { type: "reach_zone", zone, unit?, label? } | { type: "boss_hp", fraction }
+ * 仅更新已知字段并按新类型移除不再适用的已知字段；
  * 原 victory 的未知字段（如自定义备注）原样保留、值共享引用，输入里的
  * 未知字段不写入（编辑面只认已知字段）。与现有值等价（键序无关）时返回原引用。
  */
@@ -1037,6 +1065,7 @@ function parseUnits(document, terrain, { strict = true, hasReserves = false } = 
       }
       result.occupied.set(key, { side, index: i })
       validateDefenses(entry, `${side}[${i}]`)
+      validateRole(entry, side, `${side}[${i}]`)
       if (entry.is_boss !== undefined && (side !== "enemyUnits" || typeof entry.is_boss !== "boolean")) {
         throw fail("is_boss 仅支持敌方单位的布尔值", `${side}[${i}].is_boss`)
       }
@@ -1062,6 +1091,23 @@ function validateVictoryValue(victory, terrain, units) {
   if (typeof type !== "string") {
     throw fail("\"type\" 必须是字符串", "victory.type")
   }
+  for (const key of Object.values(GOAL_OPTIONS).flat()) {
+    const value = victory[key]
+    if (value === undefined) continue
+    if (!Object.hasOwn(GOAL_OPTIONS, type) || !GOAL_OPTIONS[type].includes(key)) {
+      throw fail("当前胜利条件不适用此附加目标", "victory." + key)
+    }
+    if (["require_defeated", "or_defeat"].includes(key) &&
+        (!nonEmptyString(value) || units.enemyUnits.filter(unit => unit.entry.name === value).length !== 1)) {
+      throw fail("击败目标必须指向唯一的初始敌军", "victory." + key)
+    }
+    if (["min_units", "hold_turns"].includes(key) &&
+        (!isJsonInt(value) || value < 1 || (key === "min_units" && victory.unit !== undefined))) {
+      throw fail("区域人数或持续回合无效", "victory." + key)
+    }
+    if (key === "rout_fraction") validateFraction(value, "victory.rout_fraction")
+    if (key === "full_duration" && typeof value !== "boolean") throw fail("完整坚守须为布尔值", "victory.full_duration")
+  }
   if (type === "rout") return
   if (type === "defend_turns") {
     if (!isJsonInt(victory.turns) || victory.turns < 1) {
@@ -1082,22 +1128,37 @@ function validateVictoryValue(victory, terrain, units) {
     }
     return
   }
-  if (type === "defeat_boss") {
+  if (type === "reach_zone") {
+    validateZone(victory, terrain, "victory")
+    return
+  }
+  if (type === "defeat_boss" || type === "boss_hp") {
+    if (type === "boss_hp") validateFraction(victory.fraction, "victory.fraction")
     const bosses = units.enemyUnits.filter((unit) => unit.isBoss).length
     if (bosses !== 1) {
-      throw fail(`victory.defeat_boss 需要初始敌军中恰好一名 is_boss 单位（当前 ${bosses} 名）`, "victory")
+      throw fail(`victory.${type} 需要初始敌军中恰好一名 is_boss 单位（当前 ${bosses} 名）`, "victory")
     }
     return
   }
   throw fail(`未知 victory 类型 ${quoted(type)}（可用: ${VICTORY_TYPES}）`, "victory.type")
 }
 
-// 字段级合并：已知字段（type/turns/cell/label）按新值写入、不再适用的按类型移除；
+// 字段级合并：已知字段按新值写入、不再适用的按类型移除；
 // 原 victory 的未知字段原样保留（值共享引用，不深拷贝）；输入的未知字段不写入。
 function mergeVictory(current, victory) {
   const type = victory.type === undefined ? "rout" : victory.type
   const merged = { type }
+  for (const key of GOAL_OPTIONS[type] ?? []) {
+    const value = Object.hasOwn(victory, key) ? victory[key] : (current?.type === type ? current[key] : undefined)
+    if (value !== undefined && !(key === "min_units" && victory.unit)) merged[key] = value
+  }
   if (type === "defend_turns") merged.turns = victory.turns
+  if (type === "boss_hp") merged.fraction = victory.fraction
+  if (type === "reach_zone") {
+    merged.zone = [...victory.zone]
+    if (victory.unit) merged.unit = victory.unit
+    if (victory.label?.trim()) merged.label = victory.label
+  }
   if (type === "seize") {
     merged.cell = [victory.cell[0], victory.cell[1]]
     // 只重选坐标时保留名称；显式传入空字符串可恢复坐标显示。
@@ -1124,8 +1185,31 @@ function deepEqual(a, b) {
   return true
 }
 
-// defeat 字段的轻校验（P1 不编辑 defeat，原样保留）。
-function inspectDefeat(document) {
+function validReference(value) {
+  return typeof value === "string" && value.trim().length > 0
+}
+
+function validateZone(rule, terrain, path) {
+  const z = rule?.zone
+  if (!Array.isArray(z) || z.length !== 4 || !z.every(isJsonInt) || z[0] < 0 || z[1] < 0 ||
+      z[0] > z[2] || z[1] > z[3] || z[2] >= terrain.width || z[3] >= terrain.height) {
+    throw fail("区域应为地图内的 [左, 上, 右, 下]，包含边界", path + ".zone")
+  }
+  if (rule.label !== undefined && typeof rule.label !== "string") throw fail("区域名必须是字符串", path + ".label")
+  if (rule.unit !== undefined && !validReference(rule.unit)) throw fail("角色名不能为空", path + ".unit")
+}
+
+function validateFraction(value, path) {
+  if (!Number.isFinite(value) || value <= 0 || value >= 1) throw fail("首领血量比例须大于 0 且小于 1", path)
+}
+
+function validateNames(names, path) {
+  if (names !== undefined && (!Array.isArray(names) || !names.length || !names.every(validReference))) {
+    throw fail("角色名单需包含至少一个非空角色名", path)
+  }
+}
+
+function inspectDefeat(document, terrain) {
   const defeat = document.defeat
   if (defeat === undefined) return
   if (!isPlainObject(defeat)) throw fail("\"defeat\" 必须是对象", "defeat")
@@ -1137,11 +1221,70 @@ function inspectDefeat(document) {
   if (defeat.turn_limit !== undefined && (!isJsonInt(defeat.turn_limit) || defeat.turn_limit < 1)) {
     throw fail("defeat 的 \"turn_limit\" 必须是 ≥1 的整数", "defeat.turn_limit")
   }
+  validateNames(defeat.protect, "defeat.protect")
+  if (defeat.escape !== undefined) {
+    validateZone(defeat.escape, terrain, "defeat.escape")
+    validateNames(defeat.escape.units, "defeat.escape.units")
+    const count = defeat.escape.min_units
+    if (count !== undefined && (!isJsonInt(count) || count < 1)) throw fail("失守人数必须是正整数", "defeat.escape.min_units")
+    const start = defeat.escape.start_turn
+    if (start !== undefined && (!defeat.escape.units || !isJsonInt(start) || start < 1)) {
+      throw fail("车队出发需要指定敌军和正整数回合", "defeat.escape.start_turn")
+    }
+  }
+}
+
+function inspectBattleEvents(events, terrain, units) {
+  if (events === undefined) return
+  if (!Array.isArray(events)) throw fail("战场事件必须是数组", "battle_events")
+  const ids = new Set()
+  for (const [index, event] of events.entries()) {
+    const path = `battle_events[${index}]`
+    if (!validReference(event?.id) || ids.has(event.id)) throw fail("事件编号不能为空或重复", path + ".id")
+    ids.add(event.id)
+    const { trigger, action } = event
+    switch (trigger?.type) {
+      case "turn":
+        if (!isJsonInt(trigger.turn) || trigger.turn < 1) throw fail("回合数应为正整数", path + ".trigger.turn")
+        break
+      case "enter_zone":
+        validateZone(trigger, terrain, path + ".trigger")
+        break
+      case "unit_dead":
+        if (!validReference(trigger.unit)) throw fail("阵亡触发需要角色名", path + ".trigger.unit")
+        break
+      case "boss_hp":
+        validateFraction(trigger.fraction, path + ".trigger.fraction")
+        if (units.enemyUnits.filter(unit => unit.isBoss).length !== 1) throw fail("需要唯一敌方首领", path + ".trigger")
+        break
+      default: throw fail("未知战场事件触发条件", path + ".trigger")
+    }
+    switch (action?.type) {
+      case "story":
+        if (!validReference(action.act)) throw fail("需要剧情幕编号", path + ".action.act")
+        break
+      case "weather":
+        if (!CUTSCENE_WEATHERS.includes(action.weather)) throw fail("无效的天气", path + ".action.weather")
+        break
+      case "reinforcement": {
+        const { units: army, positions, chance = 1 } = action.wave ?? {}
+        if (!Array.isArray(army) || !army.length || !army.every(isPlainObject) ||
+            !Array.isArray(positions) || positions.length !== army.length || !positions.every(isPlainObject) ||
+            !Number.isFinite(chance) || chance < 0 || chance > 1) throw fail("增援需要等长的单位、坐标与有效概率", path + ".action.wave")
+        const enemyUnits = army.map((unit, i) => ({ ...unit, x: positions[i].x, y: positions[i].y }))
+        parseUnits({ enemyUnits }, terrain, { strict: false })
+        break
+      }
+      default: throw fail("未知战场事件动作", path + ".action")
+    }
+  }
 }
 
 // 原样保留字段的轻校验：类型与 loader 同口径，深校验交给 Godot 加载器。
 // 返回 { warnings, terrainReadOnly }。
 function inspectPreserved(document) {
+  const rosterError = rosterChangesProblem(document, true)
+  if (rosterError) throw fail(rosterError.error, rosterError.path)
   const warnings = []
   const terrainReadOnly = requireBlockLayout(document)
   // 地图剧场（纯表现数据，见 cutscene.mjs）：与 Godot cutscene_script.gd 同一契约，Web 端严格。
@@ -1183,6 +1326,11 @@ function inspectPreserved(document) {
       throw fail("\"reinforcements\" 必须是数组", "reinforcements")
     }
     if (document.reinforcements.length > 0) {
+      document.reinforcements.forEach((wave, i) => {
+        if (Array.isArray(wave?.units)) wave.units.forEach((entry, j) => {
+          if (isPlainObject(entry)) validateRole(entry, "enemyUnits", `reinforcements[${i}].units[${j}]`)
+        })
+      })
       warnings.push("reinforcements 原样保留：波次、落点与单位的完整校验由 Godot 加载器执行")
     }
   }
@@ -1217,6 +1365,35 @@ function inspectPreserved(document) {
   if (clockError) throw fail(clockError, "hours_per_turn")
 
   return { warnings, terrainReadOnly }
+}
+
+// 关卡字段可单独校验，合成地图后再查候补名册。
+export function rosterChangesProblem(document, checkRoster = false) {
+  for (const key of ["recruits", "departures", "absent"]) {
+    const entries = document[key]
+    if (entries === undefined) continue
+    if (!Array.isArray(entries)) return { error: key + " 必须是数组。", path: key }
+    const names = new Set()
+    for (const [index, entry] of entries.entries()) {
+      const path = `${key}[${index}]`
+      const rule = key === "recruits"
+      const name = rule ? entry?.name : entry
+      if (!nonEmptyString(name) || names.has(name)) return { error: "角色名不能为空或重复。", path }
+      names.add(name)
+      if (!rule) continue
+      if (!["before_battle", "first_clear"].includes(entry.when)) {
+        return { error: "入队时机仅支持 before_battle 或 first_clear。", path: path + ".when" }
+      }
+      if (entry.source_level !== undefined) {
+        if (entry.when !== "first_clear" || !nonEmptyString(entry.source_level)) {
+          return { error: "仅首胜入队可指定来源关卡。", path: path + ".source_level" }
+        }
+      } else if (checkRoster && (!Array.isArray(document.initialRoster) || !document.initialRoster.some(unit => unit?.name === name))) {
+        return { error: "候补名册缺少 " + name, path: path + ".name" }
+      }
+    }
+  }
+  return null
 }
 
 export function hoursPerTurnError(value) {
@@ -1271,6 +1448,15 @@ export function glyphForTerrain(document, terrain, terrainId) {
     }
   }
   throw fail("图例无可用字形（默认与自定义字形已用尽备选字符）", "legend")
+}
+
+function validateRole({ ai, guard_radius }, side, path) {
+  if (ai !== undefined && (side !== "enemyUnits" || !["hunt", "hold", "guard", "support"].includes(ai))) {
+    throw fail("ai 仅支持敌军追击、驻守、警戒或支援", path + ".ai")
+  }
+  if (guard_radius !== undefined && (ai !== "guard" || !isJsonInt(guard_radius) || guard_radius < 1)) {
+    throw fail("guard_radius 仅支持警戒单位的正整数", path + ".guard_radius")
+  }
 }
 
 function validateDefenses({ resistances, immunities }, path) {

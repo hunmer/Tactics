@@ -1,8 +1,8 @@
 {
 	"id": "206f0f10-98e8-48dd-abdf-ebf6a63e54b4",
 	"name": "第三章 · 东境 · 松风村",
-	"revision": 5,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 6,
+	"updatedAt": "2026-12-26T03:19:44.679Z",
 	"document": {
 		"id": "ch03_pine_wind_village",
 		"name": "第三章 · 东境 · 松风村",
@@ -123,7 +123,8 @@
 				"level": 5,
 				"x": 25,
 				"y": 2,
-				"is_boss": true
+				"is_boss": true,
+				"ai": "hold"
 			},
 			{
 				"class": "lancer",
@@ -131,7 +132,9 @@
 				"level": 4,
 				"x": 19,
 				"y": 6,
-				"asset_id": "unit_theocracy_lancer"
+				"asset_id": "unit_theocracy_lancer",
+				"ai": "guard",
+				"guard_radius": 2
 			},
 			{
 				"class": "lancer",
@@ -139,7 +142,9 @@
 				"level": 3,
 				"x": 17,
 				"y": 8,
-				"asset_id": "unit_theocracy_lancer"
+				"asset_id": "unit_theocracy_lancer",
+				"ai": "guard",
+				"guard_radius": 2
 			}
 		],
 		"user_assets": {

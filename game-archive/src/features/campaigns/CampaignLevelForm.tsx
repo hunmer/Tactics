@@ -20,6 +20,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import type { LevelForm, MapSummary, SideForm, UnitEntryForm } from "./api"
 import type { Profession } from "../maps/professions"
+import { BossHpField, ZoneFields } from "../maps/MissionFields"
 import { DialogueEditor, type PortraitAsset } from "./DialogueEditor"
 import { AssetPickerDialog } from "../assets/AssetPickerDialog"
 import { StageBackdropPreview } from "../assets/StageBackdropPreview"
@@ -40,6 +41,9 @@ const VICTORY_TYPES = [
   { value: "rout", label: "歼灭（击败全部敌人）" },
   { value: "seize", label: "占领（单位抵达目标格）" },
   { value: "defend_turns", label: "坚守（撑过 N 回合）" },
+  { value: "reach_zone", label: "抵达区域（护送或撤离）" },
+  { value: "defeat_boss", label: "击败首领" },
+  { value: "boss_hp", label: "击退首领（血量比例）" },
 ] as const
 
 // Radix Select 不允许空字符串选项值：「未选择」语义用占位哨兵值表示。
@@ -174,7 +178,11 @@ export function CampaignLevelForm(props: {
     dialogue: sectionError(props.errorPath, props.errorMessage, "level.dialogues"),
     advanced:
       sectionError(props.errorPath, props.errorMessage, "level.defeat") ??
+      sectionError(props.errorPath, props.errorMessage, "level.battle_events") ??
       sectionError(props.errorPath, props.errorMessage, "level.reinforcements") ??
+      sectionError(props.errorPath, props.errorMessage, "level.recruits") ??
+      sectionError(props.errorPath, props.errorMessage, "level.departures") ??
+      sectionError(props.errorPath, props.errorMessage, "level.absent") ??
       sectionError(props.errorPath, props.errorMessage, "level.unlock"),
     rewards: sectionError(props.errorPath, props.errorMessage, "level.rewards"),
   }
@@ -516,6 +524,24 @@ export function CampaignLevelForm(props: {
                     />
                   </span>
                 )}
+                {form.victory.type === "reach_zone" && (
+                  <div className="grid gap-2">
+                    <ZoneFields zone={form.victory.zone} onChange={zone =>
+                      onPatch(current => ({ ...current, victory: { ...current.victory, zone } }))} />
+                    <Input placeholder="区域名称" aria-label="区域名称" value={form.victory.label} onChange={event => {
+                      const label = event.target.value
+                      onPatch(current => ({ ...current, victory: { ...current.victory, label } }))
+                    }} />
+                    <Input placeholder="指定角色，留空为任意我军" aria-label="指定抵达角色" value={form.victory.unit} onChange={event => {
+                      const unit = event.target.value
+                      onPatch(current => ({ ...current, victory: { ...current.victory, unit } }))
+                    }} />
+                  </div>
+                )}
+                {form.victory.type === "boss_hp" && (
+                  <BossHpField fraction={form.victory.fraction} onChange={fraction =>
+                    onPatch(current => ({ ...current, victory: { ...current.victory, fraction } }))} />
+                )}
                 {form.victory.type === "defend_turns" && (
                   <span className="flex items-center gap-2 text-sm">
                     坚守回合
@@ -557,16 +583,20 @@ export function CampaignLevelForm(props: {
 
         <TabsContent value="advanced">
           <Section
-            title="失败 / 增援 / 解锁"
+            title="失败 / 增援 / 战场事件 / 解锁 / 同伴"
             hint="留空表示沿用地图；填写时必须是 JSON（对象或数组），保存前会用共享战场规则做整体校验。"
             error={tabErrors.advanced}
           >
             <div className="grid gap-4 lg:grid-cols-2">
               {(
                 [
-                  { key: "defeat", label: "失败条件（对象）", placeholder: '{ "turns": 12 }' },
+                  { key: "defeat", label: "失败条件（对象）", placeholder: '{"protect":["灰母"],"turn_limit":15,"escape":{"zone":[0,0,1,5],"units":["车队"]}}' },
                   { key: "reinforcements", label: "增援波次（数组）", placeholder: "[{ ... }]" },
+                  { key: "battle_events", label: "战场事件（回合、进区、首领血量或阵亡触发）", placeholder: '[{"id":"rain","trigger":{"type":"turn","turn":3},"action":{"type":"weather","weather":"rain"}}]' },
                   { key: "unlock", label: "解锁（数组）", placeholder: '["stage-3"]' },
+                  { key: "recruits", label: "候补入队（战前 before_battle，首胜 first_clear）", placeholder: '[{"name":"佣兵弓手","when":"before_battle"}]' },
+                  { key: "absent", label: "本关缺席（角色名）", placeholder: '["主角"]' },
+                  { key: "departures", label: "首胜后离队（角色名）", placeholder: '["精灵同伴"]' },
                 ] as const
               ).map((field) => (
                 <div key={field.key} className="grid gap-2">

@@ -119,12 +119,19 @@ func _test_state_roundtrip(chapter: Dictionary) -> void:
 	p0["hasMoved"] = true
 	p0["skillCooldowns"] = {&"skill_fire": 2}
 	e1["isDead"] = true
+	e0.ai = "guard"
+	e0.guard_radius = 3
+	e0.alerted = true
+	p0.supportRanks = {"partner": "B"}
 	e0["buffs"] = [{"stat": &"def", "value": 2, "turns": 1, "label": "护体"}]
 	var items: Array = p0.get("items", [])
 	if not items.is_empty():
 		items[0]["uses"] = int(items[0]["uses"]) - 1
 	# 死亡单位与活人不许重叠（校验应只对活人算重叠）
 	var state := _sample_state()
+	ch["battle_events"] = [{"id": "rain", "trigger": {"type": "turn", "turn": 1},
+		"action": {"type": "weather", "weather": "rain"}}]
+	TurnManager.Objectives.fire_events(ch, ch.playerUnits + ch.enemyUnits, 3, &"player")
 	var cap: Dictionary = Codec.capture("bf:res/x", "battlefield", SRC, chapter, ch, state, "")
 	_expect(bool(cap.get("ok", false)), "进度 capture 失败: %s" % String(cap.get("error", "")))
 	if not bool(cap.get("ok", false)):
@@ -134,6 +141,11 @@ func _test_state_roundtrip(chapter: Dictionary) -> void:
 	if not bool(rr.get("ok", false)):
 		return
 	var r_p0: Dictionary = (rr["chapter"]["playerUnits"] as Array)[0]
+	var r_e0: Dictionary = rr.chapter.enemyUnits[0]
+	_expect(r_e0.get("ai") == "guard" and r_e0.get("guard_radius") == 3 and r_e0.get("alerted", false), "警戒角色、半径和已惊动状态随续战恢复")
+	_expect(r_p0.get("supportRanks", {}).get("partner") == "B", "战斗羁绊等级随续战恢复")
+	_expect(rr.chapter.get("weather") == "rain" and rr.chapter.get("triggered_events") == ["rain"]
+		and TurnManager.Objectives.fire_events(rr.chapter, [], 3, &"player").is_empty(), "读档保留天气，已触发事件不重复")
 	_expect(int(r_p0["hp"]) == int(p0["hp"]), "hp 进度往返不一致")
 	_expect(bool(r_p0["hasActed"]) == true, "hasActed 往返不一致")
 	var cd: Dictionary = r_p0.get("skillCooldowns", {})

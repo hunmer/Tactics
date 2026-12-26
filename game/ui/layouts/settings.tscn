@@ -196,6 +196,17 @@ text = "◇  通用"
 script = ExtResource("8_hbjj8")
 skin = &"SrpgTab"
 
+[node name="SettingsTab_controls" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(176, 46)
+layout_mode = 2
+theme_type_variation = &"SrpgTab"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ag43n")
+text = "◇  操作"
+script = ExtResource("8_hbjj8")
+skin = &"SrpgTab"
+
 [node name="SettingsBoard" type="Control" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3

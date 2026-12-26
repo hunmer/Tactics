@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto"
 import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import express from "express"
-import { applyMapType, BattlefieldError, hoursPerTurnError, inspectBattlefield } from "../shared/battlefield.mjs"
+import { applyMapType, BattlefieldError, hoursPerTurnError, inspectBattlefield, rosterChangesProblem } from "../shared/battlefield.mjs"
 import { CUTSCENE_WEATHERS, weatherLevelError } from "../shared/cutscene.mjs"
 import { validateDialogue } from "../shared/dialogue.mjs"
 import { readLibrary } from "./assets.mjs"
@@ -36,7 +36,7 @@ const PROJECT_NOT_FOUND = "找不到游戏档案。"
 const LEVEL_NOT_FOUND = "找不到关卡。"
 const MAP_NOT_FOUND = "关卡引用的地图草稿不存在。"
 
-const KNOWN_LEVEL_KEYS = ["mapId", "mapRevision", "name", "published", "testMap", "mapType", "isDefault", "units", "victory", "defeat", "reinforcements", "dialogues", "unlock", "rewards", "backdrop", "bgm", "weather", "weather_level", "time_of_day", "hours_per_turn"]
+const KNOWN_LEVEL_KEYS = ["mapId", "mapRevision", "name", "published", "testMap", "mapType", "isDefault", "units", "victory", "defeat", "reinforcements", "battle_events", "dialogues", "unlock", "rewards", "backdrop", "bgm", "weather", "weather_level", "time_of_day", "hours_per_turn", "recruits", "departures", "absent"]
 const KNOWN_UNITS_KEYS = ["playerUnits", "enemyUnits"]
 const KNOWN_REWARD_BRANCH_KEYS = ["first_clear", "repeat"]
 const KNOWN_REWARD_ENTRY_KEYS = ["gold", "items", "loot_table", "loot_rolls"]
@@ -157,6 +157,8 @@ export function validateLevelDocument(document, hasStage = () => false) {
   }
   const dialogueIssue = validateDialogue(document.dialogues, "level.dialogues")
   if (dialogueIssue) return dialogueIssue
+  const rosterError = rosterChangesProblem(document)
+  if (rosterError) return { error: rosterError.error, path: "level." + rosterError.path }
   if (document.backdrop !== undefined && !hasStage(document.backdrop)) return { error: "场景不存在，请重新选择。", path: "level.backdrop" }
   if (document.bgm !== undefined && (typeof document.bgm !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(document.bgm))) {
     return { error: "BGM 必须是音轨 ID（字母、数字、下划线或短横线）。", path: "level.bgm" }
@@ -171,7 +173,7 @@ export function validateLevelDocument(document, hasStage = () => false) {
   }
   const clockError = hoursPerTurnError(document.hours_per_turn)
   if (clockError) return { error: clockError, path: "level.hours_per_turn" }
-  for (const key of ["reinforcements", "unlock"]) {
+  for (const key of ["reinforcements", "battle_events", "unlock"]) {
     if (document[key] !== undefined && !Array.isArray(document[key])) {
       return { error: `${key} 必须是数组。`, path: `level.${key}` }
     }
@@ -274,7 +276,7 @@ export function compileLevel(mapDocument, levelDocument) {
     }
   }
   if (levelDocument.weather !== undefined) delete compiled.weather_level
-  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day", "hours_per_turn"]) {
+  for (const key of ["victory", "defeat", "reinforcements", "battle_events", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day", "hours_per_turn", "recruits", "departures", "absent"]) {
     if (levelDocument[key] !== undefined) compiled[key] = levelDocument[key]
   }
   return applyMapType(compiled, levelDocument)

@@ -1,0 +1,25 @@
+{
+	"id": "00d59849-bfa6-4186-9d46-2fdf6c9dc57c",
+	"name": "第十四章 B · 黑铁壁垒",
+	"revision": 1,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"name": "第十四章 B · 黑铁壁垒",
+		"published": true,
+		"weather": "rain",
+		"time_of_day": 20,
+		"hours_per_turn": 0.25,
+		"rewards": {
+			"first_clear": {
+				"gold": 460,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 2
+					}
+				]
+			}
+		},
+		"mapId": "232f55bf-3bc4-44b2-8ed5-a4d62906269a"
+	}
+}

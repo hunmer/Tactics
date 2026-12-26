@@ -1,0 +1,943 @@
+{
+	"id": "b3866f44-51d2-4906-ada8-4ccc1b2bd0e7",
+	"name": "第十五章 A · 白色余烬",
+	"revision": 2,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"id": "map_15a_aelsa_cathedral",
+		"name": "第十五章 A · 白色余烬",
+		"description": "从外城圣火坛突进大殿。击破长阶上的主角兄长，迎战神权国圣座。",
+		"hosting": false,
+		"victory": {
+			"type": "defeat_boss",
+			"require_defeated": "主角兄长"
+		},
+		"defeat": {
+			"type": "all_players_dead",
+			"protect": [
+				"主角"
+			]
+		},
+		"buildings": [
+			{
+				"instance_id": "ch15a_0",
+				"asset_id": "ch09_altar_arch_ruin",
+				"x": 6,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_1",
+				"asset_id": "ch09_altar_arch_ruin",
+				"x": 6,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_2",
+				"asset_id": "ch09_standing_pillar",
+				"x": 7,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_3",
+				"asset_id": "ch09_standing_pillar",
+				"x": 7,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_4",
+				"asset_id": "ch09_standing_pillar",
+				"x": 7,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_5",
+				"asset_id": "ch09_standing_pillar",
+				"x": 7,
+				"y": 26,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_6",
+				"asset_id": "ch09_standing_pillar",
+				"x": 7,
+				"y": 30,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_7",
+				"asset_id": "ch04_cold_brazier",
+				"x": 8,
+				"y": 23,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_8",
+				"asset_id": "ch09_altar_arch_ruin",
+				"x": 26,
+				"y": 7,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_9",
+				"asset_id": "ch09_altar_arch_ruin",
+				"x": 26,
+				"y": 18,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_10",
+				"asset_id": "ch09_standing_pillar",
+				"x": 27,
+				"y": 4,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_11",
+				"asset_id": "ch09_standing_pillar",
+				"x": 27,
+				"y": 11,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_12",
+				"asset_id": "ch09_standing_pillar",
+				"x": 27,
+				"y": 22,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_13",
+				"asset_id": "ch09_standing_pillar",
+				"x": 27,
+				"y": 26,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_14",
+				"asset_id": "ch09_standing_pillar",
+				"x": 27,
+				"y": 30,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_15",
+				"asset_id": "ch04_cold_brazier",
+				"x": 28,
+				"y": 23,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_16",
+				"asset_id": "ch09_altar_stele",
+				"x": 17,
+				"y": 3,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_17",
+				"asset_id": "ch04_cold_brazier",
+				"x": 13,
+				"y": 27,
+				"rotation": 0
+			},
+			{
+				"instance_id": "ch15a_18",
+				"asset_id": "ch04_cold_brazier",
+				"x": 21,
+				"y": 27,
+				"rotation": 0
+			}
+		],
+		"playerUnits": [
+			{
+				"class": "swordsman",
+				"name": "主角",
+				"level": 15,
+				"x": 17,
+				"y": 32
+			}
+		],
+		"enemyUnits": [
+			{
+				"class": "lancer",
+				"name": "圣火坛卫士1",
+				"level": 13,
+				"ai": "hunt",
+				"x": 12,
+				"y": 24
+			},
+			{
+				"class": "lancer",
+				"name": "圣火坛卫士2",
+				"level": 13,
+				"ai": "hunt",
+				"x": 18,
+				"y": 26
+			},
+			{
+				"class": "lancer",
+				"name": "圣火坛卫士3",
+				"level": 13,
+				"ai": "hunt",
+				"x": 23,
+				"y": 24
+			},
+			{
+				"class": "archer",
+				"name": "外城狙手1",
+				"level": 13,
+				"ai": "guard",
+				"x": 12,
+				"y": 22
+			},
+			{
+				"class": "archer",
+				"name": "外城狙手2",
+				"level": 13,
+				"ai": "guard",
+				"x": 23,
+				"y": 22
+			},
+			{
+				"class": "knight",
+				"name": "主角兄长",
+				"level": 13,
+				"ai": "hold",
+				"x": 17,
+				"y": 15
+			},
+			{
+				"class": "soldier",
+				"name": "圣门亲卫1",
+				"level": 13,
+				"ai": "guard",
+				"x": 15,
+				"y": 16
+			},
+			{
+				"class": "soldier",
+				"name": "圣门亲卫2",
+				"level": 13,
+				"ai": "guard",
+				"x": 20,
+				"y": 16
+			},
+			{
+				"class": "bishop",
+				"name": "大殿主教1",
+				"level": 13,
+				"ai": "guard",
+				"x": 14,
+				"y": 9
+			},
+			{
+				"class": "bishop",
+				"name": "大殿主教2",
+				"level": 13,
+				"ai": "guard",
+				"x": 22,
+				"y": 9
+			},
+			{
+				"class": "priest",
+				"name": "颂祷者",
+				"level": 13,
+				"ai": "support",
+				"x": 17,
+				"y": 7
+			},
+			{
+				"class": "bishop",
+				"name": "神权国圣座",
+				"level": 16,
+				"ai": "hold",
+				"x": 18,
+				"y": 5,
+				"is_boss": true
+			}
+		],
+		"user_assets": {
+			"ch09_altar_arch_ruin": {
+				"id": "ch09_altar_arch_ruin",
+				"name": "祭坛主单拱残门",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch09_altar_arch_ruin_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 492590,
+				"sha256": "2ea2151605521322764d882cb4ed8010895cb7cf25a1a8ecc1b981f6998d5173",
+				"saved": true,
+				"tags": [
+					"ch09",
+					"altar",
+					"arch"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 4,
+						"h": 3
+					},
+					"ground_width_px": 387,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.752
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"source_file": "content/buildings/ch09_altar_arch_ruin/library_sheet.webp"
+			},
+			"ch09_standing_pillar": {
+				"id": "ch09_standing_pillar",
+				"name": "北缘石林灰白石柱",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch09_standing_pillar_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 203778,
+				"sha256": "5ffc2b44087570a788d2a7e6b0fdb69337897be6fd9f625de5a859ae68f5ac57",
+				"saved": true,
+				"tags": [
+					"ch09",
+					"pillar",
+					"wall"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 168,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.8379
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"source_file": "content/buildings/ch09_standing_pillar/sheet.webp"
+			},
+			"ch04_cold_brazier": {
+				"id": "ch04_cold_brazier",
+				"name": "惨白冷火石砌篝火盆",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch04_cold_brazier_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 385386,
+				"sha256": "ed217e2023a5ceba3ba8839bae8ab6f4f64363f2a462f7d26cf6b454481a5e83",
+				"saved": true,
+				"tags": [
+					"ch04",
+					"prop",
+					"brazier"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2
+					},
+					"ground_width_px": 382.8,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7344
+					},
+					"pivot_space": "frame",
+					"scale": 0.85
+				},
+				"source_file": "content/buildings/ch04_cold_brazier/sheet.webp"
+			},
+			"ch09_altar_stele": {
+				"id": "ch09_altar_stele",
+				"name": "阵亡者铭文石碑与阵眼",
+				"kind": "building",
+				"image": "buildings/sheets_2048x512/ch09_altar_stele_sheet.png",
+				"width": 2048,
+				"height": 512,
+				"bytes": 385884,
+				"sha256": "1b3ded370ce43eae36885b7a544a703f39aa1020a5aa65c0d4b292ae63bda385",
+				"saved": true,
+				"tags": [
+					"ch09",
+					"altar",
+					"stele"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"direction_mode": "four_directions",
+					"footprint": {
+						"w": 2,
+						"h": 2
+					},
+					"ground_width_px": 381.2,
+					"pivot": {
+						"x": 0.5,
+						"y": 0.7363
+					},
+					"pivot_space": "frame",
+					"scale": 1
+				},
+				"source_file": "content/buildings/ch09_altar_stele/sheet.webp"
+			},
+			"ch09_dark_slate_cliff": {
+				"id": "ch09_dark_slate_cliff",
+				"name": "烬海粗粒深板岩断崖",
+				"kind": "terrain",
+				"image": "tiles/ch09_dark_slate_cliff.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4134,
+				"sha256": "78e7714eafdf0b6dc8d5bc7675641fe33e150bbb8f596fd65d779835561f8c0a",
+				"saved": true,
+				"tags": [
+					"mountain",
+					"cliff"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch09_dark_slate_cliff.webp"
+			},
+			"ch09_petrified_rubble": {
+				"id": "ch09_petrified_rubble",
+				"name": "灰岩石化碎石坡",
+				"kind": "terrain",
+				"image": "tiles/ch09_petrified_rubble.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4442,
+				"sha256": "de226a0e2312dddec56e0193b635674126786cb248b73fa857a7e29cfcec1228",
+				"saved": true,
+				"tags": [
+					"rocky",
+					"rubble"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch09_petrified_rubble.webp"
+			},
+			"ch09_ash_crust": {
+				"id": "ch09_ash_crust",
+				"name": "烬海板结灰石壳",
+				"kind": "terrain",
+				"image": "tiles/ch09_ash_crust.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4634,
+				"sha256": "b9bb3c3df00e17fa27564a3f163c15a2ecab7494ccc0fdd3f76e384267fc81ed",
+				"saved": true,
+				"tags": [
+					"ash",
+					"plain"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch09_ash_crust.webp"
+			},
+			"ch09_white_altar_stone": {
+				"id": "ch09_white_altar_stone",
+				"name": "纯白祭坛灰岩砖",
+				"kind": "terrain",
+				"image": "tiles/ch09_white_altar_stone.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 2346,
+				"sha256": "b7218e5635ee4078d079cd8f65302835e700cfb0a8d8b55debaf8b125e4309b8",
+				"saved": true,
+				"tags": [
+					"altar",
+					"fort"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch09_white_altar_stone.webp"
+			},
+			"ch09_altar_stair": {
+				"id": "ch09_altar_stair",
+				"name": "祭坛三面石阶砖",
+				"kind": "terrain",
+				"image": "tiles/ch09_altar_stair.png",
+				"width": 128,
+				"height": 128,
+				"bytes": 4350,
+				"sha256": "356183272dd72dd3d00e587147b7b2e89d05c05d416a525077995629afb282d7",
+				"saved": true,
+				"tags": [
+					"altar",
+					"stairs"
+				],
+				"render": {
+					"mode": "full",
+					"crop": null,
+					"footprint": {
+						"w": 1,
+						"h": 1
+					},
+					"ground_width_px": 0,
+					"pivot": {
+						"x": 0.5,
+						"y": 1
+					},
+					"scale": 1
+				},
+				"source_file": "terrain/ch09_altar_stair.webp"
+			}
+		},
+		"reinforcements": [
+			{
+				"units": [
+					{
+						"class": "soldier",
+						"name": "圣火援军1",
+						"level": 13,
+						"ai": "hunt"
+					},
+					{
+						"class": "soldier",
+						"name": "圣火援军2",
+						"level": 13,
+						"ai": "hunt"
+					}
+				],
+				"positions": [
+					{
+						"x": 5,
+						"y": 22
+					},
+					{
+						"x": 30,
+						"y": 22
+					}
+				],
+				"turn": 4
+			}
+		],
+		"initialRoster": [
+			{
+				"class": "swordsman",
+				"name": "主角挚友",
+				"level": 15
+			},
+			{
+				"class": "knight",
+				"name": "骑士团副官",
+				"level": 16
+			},
+			{
+				"class": "knight",
+				"name": "老将盾卫",
+				"level": 16
+			},
+			{
+				"class": "archer",
+				"name": "佣兵弓手",
+				"level": 15
+			},
+			{
+				"class": "pegasusKnight",
+				"name": "天马斥候",
+				"level": 15
+			},
+			{
+				"class": "priest",
+				"name": "随军司祭",
+				"level": 15
+			},
+			{
+				"class": "assassin",
+				"name": "黑市窃贼",
+				"level": 15
+			},
+			{
+				"class": "berserker",
+				"name": "烬民狂战士",
+				"level": 16
+			}
+		],
+		"deploymentLimit": 9,
+		"battle_events": [
+			{
+				"id": "steps",
+				"trigger": {
+					"type": "enter_zone",
+					"zone": [
+						11,
+						13,
+						24,
+						20
+					]
+				},
+				"action": {
+					"type": "story",
+					"act": "ch15a_mid_brother_duel"
+				}
+			},
+			{
+				"id": "sanctum",
+				"trigger": {
+					"type": "unit_dead",
+					"unit": "主角兄长"
+				},
+				"action": {
+					"type": "weather",
+					"weather": "clear"
+				}
+			},
+			{
+				"id": "hierarch",
+				"trigger": {
+					"type": "enter_zone",
+					"zone": [
+						9,
+						2,
+						26,
+						11
+					]
+				},
+				"action": {
+					"type": "story",
+					"act": "ch15a_mid_hierarch"
+				}
+			},
+			{
+				"id": "choir",
+				"trigger": {
+					"type": "enter_zone",
+					"zone": [
+						10,
+						3,
+						25,
+						12
+					]
+				},
+				"action": {
+					"type": "reinforcement",
+					"wave": {
+						"units": [
+							{
+								"class": "lancer",
+								"name": "殿前圣骑士1",
+								"level": 13,
+								"ai": "hunt"
+							},
+							{
+								"class": "lancer",
+								"name": "殿前圣骑士2",
+								"level": 13,
+								"ai": "hunt"
+							}
+						],
+						"positions": [
+							{
+								"x": 11,
+								"y": 8
+							},
+							{
+								"x": 25,
+								"y": 8
+							}
+						]
+					}
+				}
+			}
+		],
+		"difficultyUnits": {
+			"squire": {
+				"playerUnits": [
+					{
+						"class": "swordsman",
+						"name": "主角",
+						"level": 15,
+						"x": 17,
+						"y": 32
+					}
+				],
+				"enemyUnits": [
+					{
+						"class": "lancer",
+						"name": "圣火坛卫士1",
+						"level": 13,
+						"ai": "hunt",
+						"x": 12,
+						"y": 24
+					},
+					{
+						"class": "lancer",
+						"name": "圣火坛卫士2",
+						"level": 13,
+						"ai": "hunt",
+						"x": 18,
+						"y": 26
+					},
+					{
+						"class": "lancer",
+						"name": "圣火坛卫士3",
+						"level": 13,
+						"ai": "hunt",
+						"x": 23,
+						"y": 24
+					},
+					{
+						"class": "archer",
+						"name": "外城狙手1",
+						"level": 13,
+						"ai": "guard",
+						"x": 12,
+						"y": 22
+					},
+					{
+						"class": "archer",
+						"name": "外城狙手2",
+						"level": 13,
+						"ai": "guard",
+						"x": 23,
+						"y": 22
+					},
+					{
+						"class": "knight",
+						"name": "主角兄长",
+						"level": 13,
+						"ai": "hold",
+						"x": 17,
+						"y": 15
+					},
+					{
+						"class": "soldier",
+						"name": "圣门亲卫1",
+						"level": 13,
+						"ai": "guard",
+						"x": 15,
+						"y": 16
+					},
+					{
+						"class": "soldier",
+						"name": "圣门亲卫2",
+						"level": 13,
+						"ai": "guard",
+						"x": 20,
+						"y": 16
+					},
+					{
+						"class": "bishop",
+						"name": "大殿主教1",
+						"level": 13,
+						"ai": "guard",
+						"x": 14,
+						"y": 9
+					},
+					{
+						"class": "bishop",
+						"name": "神权国圣座",
+						"level": 16,
+						"ai": "hold",
+						"x": 18,
+						"y": 5,
+						"is_boss": true
+					}
+				],
+				"deploymentLimit": 9,
+				"enemyHpPercent": 70
+			},
+			"regular": {
+				"playerUnits": [
+					{
+						"class": "swordsman",
+						"name": "主角",
+						"level": 15,
+						"x": 17,
+						"y": 32
+					}
+				],
+				"enemyUnits": [
+					{
+						"class": "lancer",
+						"name": "圣火坛卫士1",
+						"level": 13,
+						"ai": "hunt",
+						"x": 12,
+						"y": 24
+					},
+					{
+						"class": "lancer",
+						"name": "圣火坛卫士2",
+						"level": 13,
+						"ai": "hunt",
+						"x": 18,
+						"y": 26
+					},
+					{
+						"class": "lancer",
+						"name": "圣火坛卫士3",
+						"level": 13,
+						"ai": "guard",
+						"x": 23,
+						"y": 24,
+						"guard_radius": 2
+					},
+					{
+						"class": "archer",
+						"name": "外城狙手1",
+						"level": 13,
+						"ai": "guard",
+						"x": 12,
+						"y": 22,
+						"guard_radius": 1
+					},
+					{
+						"class": "archer",
+						"name": "外城狙手2",
+						"level": 13,
+						"ai": "guard",
+						"x": 23,
+						"y": 22,
+						"guard_radius": 1
+					},
+					{
+						"class": "knight",
+						"name": "主角兄长",
+						"level": 13,
+						"ai": "guard",
+						"x": 17,
+						"y": 15,
+						"guard_radius": 5
+					},
+					{
+						"class": "soldier",
+						"name": "圣门亲卫1",
+						"level": 13,
+						"ai": "hold",
+						"x": 15,
+						"y": 16
+					},
+					{
+						"class": "soldier",
+						"name": "圣门亲卫2",
+						"level": 13,
+						"ai": "hold",
+						"x": 20,
+						"y": 16
+					},
+					{
+						"class": "bishop",
+						"name": "大殿主教1",
+						"level": 13,
+						"ai": "hold",
+						"x": 14,
+						"y": 9
+					},
+					{
+						"class": "bishop",
+						"name": "大殿主教2",
+						"level": 13,
+						"ai": "hold",
+						"x": 22,
+						"y": 9
+					},
+					{
+						"class": "bishop",
+						"name": "神权国圣座",
+						"level": 16,
+						"ai": "guard",
+						"x": 18,
+						"y": 5,
+						"is_boss": true,
+						"guard_radius": 6
+					}
+				],
+				"deploymentLimit": 9,
+				"enemyHpPercent": 80,
+				"reinforcements": [
+					{
+						"units": [
+							{
+								"class": "soldier",
+								"name": "圣火援军1",
+								"level": 13,
+								"ai": "hunt"
+							},
+							{
+								"class": "soldier",
+								"name": "圣火援军2",
+								"level": 13,
+								"ai": "hunt"
+							}
+						],
+						"positions": [
+							{
+								"x": 5,
+								"y": 22
+							},
+							{
+								"x": 30,
+								"y": 22
+							}
+						],
+						"turn": 8
+					}
+				]
+			}
+		}
+	}
+}

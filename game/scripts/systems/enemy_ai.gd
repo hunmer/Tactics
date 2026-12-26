@@ -16,8 +16,7 @@
 ## 无技能/物品可用时 action.type="normal"，attackTarget 即旧字段。
 ##
 ## 难度：decide 第 4 参 difficulty（缺省 normal）。评分公式按 AIDifficulty.profile
-## 参数化：normal 与历史行为逐值等价；novice 无击杀意识/无视反击/选最差候选/不追击；
-## hard 击杀与反击权重更高并集火残血。
+## 正常及以上评估地形、命中率和移动施法，困难再考虑集火与夹击。
 
 class_name EnemyAI
 extends RefCounted
@@ -30,6 +29,21 @@ const STATUS_VALUE_PER_TURN := 3.0
 const STATUS_CONTROL_WEIGHT := 10.0
 
 
+static func alert_guard(unit: Dictionary) -> void:
+	if unit.get("ai", "hunt") == "guard":
+		unit.alerted = true
+
+
+static func dormant(unit: Dictionary, opponents: Array) -> bool:
+	if unit.get("ai", "hunt") != "guard" or unit.get("alerted", false):
+		return false
+	for opponent in opponents:
+		if not opponent.get("isDead", false) and opponent.faction != unit.faction \
+				and GridSystem.distance(unit.position, opponent.position) <= int(unit.get("guard_radius", 5)):
+			return false
+	return true
+
+
 ## AI 决策。players = 要攻击的目标列表（敌方阵营）。difficulty = 难度档名。
 ## limit_targets = 优先目标集（空 = 不限定）。非空时技能/物品等从 grid 重取目标的
 ## 候选必须命中优先目标：单体攻击候选只打优先目标；AOE 候选需覆盖至少一个优先目标
@@ -39,13 +53,16 @@ static func decide(
 	difficulty: StringName = AIDifficulty.DEFAULT,
 	limit_targets: Array = [], tactical_positioning := false
 ) -> Dictionary:
-	if players.is_empty():
+	if players.is_empty() or dormant(enemy, players):
 		return { &"moveTarget": null, &"attackTarget": {}, &"action": { &"type": &"normal" } }
 
+	alert_guard(enemy)
 	var prof: Dictionary = AIDifficulty.profile(difficulty)
+	tactical_positioning = tactical_positioning or AIDifficulty.normalize(difficulty) == AIDifficulty.HARD
 	var ep: Vector2i = enemy[&"position"]
-	var res: Dictionary = grid.compute_attack_range(ep.x, ep.y, enemy)
-	var move_range: Dictionary = res[&"moveRange"]
+	var hold: bool = enemy.get("ai", "hunt") == "hold"
+	var staff: bool = prof.mobile_skills and WeaponData.unit_weapon(enemy).type == &"staff"
+	var move_range := grid.compute_move_range(ep.x, ep.y, enemy.moveType, 0 if hold else int(enemy.stats.mov), enemy.faction)
 
 	# 收集可停留格子
 	var stops: Array = []
@@ -62,30 +79,33 @@ static func decide(
 	var allies := grid.units.values() if tactical_positioning else []
 
 	# 候选 1：普攻（每个 stop × 每个敌方单位）
-	for stop in stops:
+	var can_attack := not staff and WeaponData.remaining(enemy) > 0
+	for stop in stops if can_attack else []:
 		var attacker := enemy
-		if tactical_positioning and stop != ep:
+		if stop != ep:
 			attacker = enemy.duplicate()
 			attacker[&"position"] = stop
 		for p in players:
 			if p.get(&"isDead", false):
 				continue
 			var dist := absi(stop.x - p[&"position"].x) + absi(stop.y - p[&"position"].y)
-			if WeaponData.remaining(enemy) <= 0 or dist < attack_range[0] or dist > attack_range[1]:
+			if dist < attack_range[0] or dist > attack_range[1]:
 				continue
-			var tile: Dictionary = grid.tile_at(p[&"position"].x, p[&"position"].y)
-			var prev := CombatSystem.preview(attacker, p, tile.get(&"avoid_bonus", 0), tile.get(&"def_bonus", 0), allies)
+			var prev := CombatSystem.preview_at(attacker, p, grid, allies)
 			var score: float = AIDifficultyScoring.attack_score(prev, p, prof)
+			score += AIDifficultyScoring.terrain_bonus(grid, stop, prof)
 			if tactical_positioning:
 				score += _positioning_bonus(prev)
 			_try_best(best, stop, score, { &"type": &"normal", &"targets": [p] }, prof)
 
-	# 候选 2：技能（需要 enemy 站在 stop 上能用——简单起见假设移动不影响技能射程判断，
-	# 这里以 enemy 当前位置评估技能目标，移动只用来靠近）。
-	_evaluate_skill_candidates(enemy, grid, players, best, ep, prof, limit_targets)
+	# 候选 2：技能。支援单位优先选有实际收益的治疗与强化。
+	var support := {}
+	_evaluate_skill_candidates(enemy, grid, stops if prof.mobile_skills else [ep], best, support, prof, limit_targets)
 	# 候选 3：物品
 	_evaluate_item_candidates(enemy, grid, players, best, ep, prof, limit_targets)
 
+	if not support.is_empty():
+		best = support
 	if not best.is_empty():
 		var act: Dictionary = best[&"action"]
 		var first_target: Dictionary = {}
@@ -93,15 +113,26 @@ static func decide(
 		if not tgts.is_empty():
 			first_target = tgts[0]
 		return {
-			&"moveTarget": _pick_move_toward(enemy, move_range, best[&"stop"], ep),
+			&"moveTarget": best[&"stop"],
 			&"attackTarget": first_target,
 			&"action": act,
 		}
 
 	# 无任何行动候选 → 按移动消耗追向可达攻击格（novice 档原地待命）
-	if not AIDifficultyScoring.should_pursue(prof):
+	if hold or not AIDifficultyScoring.should_pursue(prof):
 		return { &"moveTarget": null, &"attackTarget": {}, &"action": { &"type": &"normal" } }
-	var closest := grid.pursuit_stop(enemy, players, attack_range)
+	var pursuit := players
+	if enemy.get("ai") == "support" or staff:
+		# 够不到敌人时支援者留在后方，需要时赶往伤员身边。
+		pursuit = []
+		for sk in SkillData.usable_skills(enemy):
+			if sk.type == &"heal" and sk.targetType == &"ally":
+				attack_range = sk.range
+				for ally in grid.units.values():
+					if ally.faction == enemy.faction and ally.id != enemy.id and not ally.isDead and SkillSystem.needs_healing(ally):
+						pursuit.append(ally)
+				break
+	var closest := grid.pursuit_stop(enemy, pursuit, attack_range)
 	return {
 		&"moveTarget": closest,
 		&"attackTarget": {},
@@ -113,41 +144,74 @@ static func decide(
 # 候选评估
 # ============================================================
 
-## 枚举该单位可用技能，评估每个 (skill, targets) 组合的分数。
 static func _positioning_bonus(preview: Dictionary) -> float:
 	var pincer: Dictionary = preview.get(&"pincer", {})
 	return (4.0 if bool(preview.get(&"atkBackstab", false)) else 0.0) + float(pincer.get(&"damage", 0))
 
 
 static func _evaluate_skill_candidates(
-	caster: Dictionary, grid: GridSystem, _enemies: Array,
-	best: Dictionary, caster_pos: Vector2i, prof: Dictionary,
+	caster: Dictionary, grid: GridSystem, stops: Array,
+	best: Dictionary, support: Dictionary, prof: Dictionary,
 	limit_targets: Array = []
 ) -> void:
 	for sk in SkillData.usable_skills(caster):
-		var sid: StringName = sk[&"id"]
+		var sid: StringName = sk.id
 		if not SkillSystem.can_use(caster, sid):
 			continue
-		# 群体技能一次只能选择一个中心，按实际覆盖目标评分。
-		if sk.get(&"areaRadius", 0) > 0:
-			var options := SkillSystem.area_options(caster, sid, grid)
-			for center in options:
-				var covered := _filter_by_limit(options[center], String(sk.targetType), limit_targets)
-				if not covered.is_empty():
-					_try_best(best, caster_pos, _score_skill(caster, sk, covered, prof, grid), {
-						&"type": &"skill", &"skillId": sid, &"targets": covered, &"area_center": center,
-					}, prof)
+		var friendly: bool = sk.targetType in [&"ally", &"aoe_ally"]
+		var prefer: bool = caster.get("ai", "hunt") == "support" and sk.type in [&"heal", &"buff"]
+		var choices := support if prefer else best
+		if sk.targetType == &"self":
+			var targets := SkillSystem.targets_for(caster, sid, grid)
+			if not targets.is_empty():
+				_score_cast(choices, caster, grid, sk, targets, prof, prefer)
 			continue
-		# 技能目标用施法者当前位置评估（移动决策单独做）
-		var targets: Array = SkillSystem.targets_for(caster, sid, grid)
-		targets = _filter_by_limit(targets, String(sk.get(&"targetType", &"")), limit_targets)
-		# 单体技能逐个目标独立评分，只提交选中的那一个目标；
-		# 不能把整组 targets 一起提交（那会让单体技能变成命中所有人）。
-		for t in targets:
-			# 技能的 moveTarget = 当前位置（不移动，原地施法）；后续 _pick_move_toward 会处理
-			_try_best(best, caster_pos, _score_skill(caster, sk, [t], prof, grid), {
-				&"type": &"skill", &"skillId": sid, &"targets": [t],
-			}, prof)
+		# 锥形最远可达中心外 2 × 半径。先按移动力筛掉整轮碰不到的目标，再筛施法格。
+		var reach := int(sk.range[1]) + 2 * int(sk.get("areaRadius", 0))
+		var movement := int(caster.stats.mov) if stops.size() > 1 else 0
+		var candidates := []
+		for other in grid.units.values():
+			if other.get("isDead", false) or (other.faction == caster.faction) != friendly:
+				continue
+			if sk.type == &"heal" and not SkillSystem.needs_healing(other):
+				continue
+			if GridSystem.distance(caster.position, other.position) <= movement + reach:
+				candidates.append(other)
+		if candidates.is_empty():
+			continue
+		for stop: Vector2i in stops:
+			var nearby := []
+			for other in candidates:
+				if other.id == caster.id or GridSystem.distance(stop, other.position) <= reach:
+					nearby.append(other)
+			if nearby.is_empty():
+				continue
+			var projected := caster.duplicate()
+			projected.position = stop
+			if sk.get("areaRadius", 0) > 0:
+				var options := SkillSystem.area_options(projected, sid, grid, nearby)
+				for center in options:
+					var targets := _filter_by_limit(options[center], String(sk.targetType), limit_targets)
+					if not targets.is_empty():
+						_score_cast(choices, projected, grid, sk, targets, prof, prefer, center)
+			else:
+				var targets := SkillSystem.targets_for(projected, sid, grid, Vector2i(-1, -1), nearby)
+				for target in _filter_by_limit(targets, String(sk.targetType), limit_targets):
+					_score_cast(choices, projected, grid, sk, [target], prof, prefer)
+
+
+static func _score_cast(
+	choices: Dictionary, caster: Dictionary, grid: GridSystem, sk: Dictionary, targets: Array,
+	prof: Dictionary, prefer: bool, center := Vector2i(-1, -1)
+) -> void:
+	var score := _score_skill(caster, sk, targets, prof, grid)
+	if prefer and score <= 0.0:
+		return
+	var action := {type = &"skill", skillId = sk.id, targets = targets}
+	if center != Vector2i(-1, -1):
+		action.area_center = center
+	score += AIDifficultyScoring.terrain_bonus(grid, caster.position, prof)
+	_try_best(choices, caster.position, score, action, prof)
 
 
 ## 枚举背包可用物品，评估每个 (item, targets) 组合的分数。
@@ -205,30 +269,20 @@ static func _score_skill(caster: Dictionary, sk: Dictionary, targets: Array, pro
 	var score: float = 0.0
 	var condition: Dictionary = sk.get("condition", {})
 	match sk[&"type"]:
-		&"damage":
+		&"damage", &"aoe":
+			var weight := 2.5 if sk.type == &"aoe" else 2.0
 			for t in targets:
 				var preview_dmg := SkillSystem._skill_damage(caster, t, sk)
-				score += preview_dmg * 2.0
-				if preview_dmg >= int(t[&"hp"]):
-					score += skill_kill   # 能击杀
-				# 伤害技能与普攻同款残血集火（hard）
+				var value := preview_dmg * weight + (skill_kill if preview_dmg >= int(t.hp) else 0)
+				var chance := SkillSystem._skill_hit(caster, t, sk, grid)
+				score += value * AIDifficultyScoring.hit_factor(chance, prof)
 				score += AIDifficultyScoring.focus_bonus(t, prof)
-				# 已击杀的目标不再挂状态；存活时按命中率加权条件状态的实际收益。
-				if preview_dmg < int(t[&"hp"]) and not condition.is_empty():
-					score += _condition_score(caster, t, sk, condition)
-		&"aoe":
-			for t in targets:
-				var preview_dmg := SkillSystem._skill_damage(caster, t, sk)
-				score += preview_dmg * 2.5   # AOE 多目标加权
-				if preview_dmg >= int(t[&"hp"]):
-					score += skill_kill
-				score += AIDifficultyScoring.focus_bonus(t, prof)
-				if preview_dmg < int(t[&"hp"]) and not condition.is_empty():
-					score += _condition_score(caster, t, sk, condition)
+				if preview_dmg < int(t.hp) and not condition.is_empty():
+					score += _condition_score(caster, t, sk, condition, grid)
 		&"heal":
 			for t in targets:
-				var missing: int = int(t[&"stats"][&"hp"]) - int(t[&"hp"])
-				if missing > 5:   # 只在有明显伤口时奶
+				var missing: int = EquipmentData.capacity_hp(t) - int(t[&"hp"])
+				if missing > 5 or caster.get("ai") == "support":
 					score += mini(missing, int(sk[&"power"])) * 1.5
 				if not condition.is_empty():
 					score += _condition_score(caster, t, sk, condition)
@@ -256,7 +310,7 @@ static func _score_skill(caster: Dictionary, sk: Dictionary, targets: Array, pro
 				hit_status[&"label"] = String(sk[&"name"])
 				hit_status[&"stacks"] = 1
 				bonus += _status_gain(caster, target, hit_status)
-			score += bonus * SkillSystem._skill_hit(caster, target, sk) / 100.0
+			score += bonus * SkillSystem._skill_hit(caster, target, sk, grid) / 100.0
 	# 技能有 MP 成本，轻微惩罚（避免无脑用技能不用普攻）
 	score -= int(sk[&"mpCost"]) * 0.5
 	return score
@@ -264,7 +318,7 @@ static func _score_skill(caster: Dictionary, sk: Dictionary, targets: Array, pro
 
 ## 条件（condition）命中后的期望状态收益；免疫/已击杀/死亡目标为 0。
 ## 伤害类按命中率加权；buff/debuff/heal 类无命中判定，直接生效。
-static func _condition_score(caster: Dictionary, target: Dictionary, sk: Dictionary, condition: Dictionary) -> float:
+static func _condition_score(caster: Dictionary, target: Dictionary, sk: Dictionary, condition: Dictionary, grid: GridSystem = null) -> float:
 	if int(target.get(&"hp", 0)) <= 0 or bool(target.get(&"isDead", false)):
 		return 0.0
 	var outcome: Dictionary = SkillSystem._condition_result(target, condition)
@@ -273,7 +327,7 @@ static func _condition_score(caster: Dictionary, target: Dictionary, sk: Diction
 		return 0.0
 	var gain := _status_gain(caster, target, status)
 	if sk[&"type"] in [&"damage", &"aoe"]:
-		gain *= SkillSystem._skill_hit(caster, target, sk) / 100.0
+		gain *= SkillSystem._skill_hit(caster, target, sk, grid) / 100.0
 	return gain
 
 
@@ -356,10 +410,3 @@ static func _try_best(best: Dictionary, stop: Vector2i, score: float, action: Di
 		best[&"stop"] = stop
 		best[&"score"] = score
 		best[&"action"] = action
-
-
-## 决定最终 moveTarget：若 best.stop == 当前位置则不动；否则取 best.stop。
-static func _pick_move_toward(_unit: Dictionary, _move_range: Dictionary, best_stop: Vector2i, cur_pos: Vector2i) -> Vector2i:
-	if best_stop == cur_pos:
-		return cur_pos
-	return best_stop

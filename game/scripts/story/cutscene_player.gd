@@ -25,8 +25,7 @@ signal advanced
 signal _settled
 
 const CutsceneScript := preload("res://scripts/story/cutscene_script.gd")
-## 打字机速度（字/秒）。
-const REVEAL_CHARS_PER_SECOND := 40.0
+const Bindings := preload("res://scripts/input_bindings.gd")
 ## 说话人不在画面内时，镜头先移过去的时长。
 const SPEAKER_FOCUS_SECONDS := 0.4
 
@@ -48,6 +47,8 @@ var _bubble_open := false
 var _bubble_length := 0
 var _reveal := 0.0
 var _hold := 0.0
+var _text_speed := 40
+var _auto_delay := -1.0
 var _box_open := false
 
 
@@ -102,13 +103,11 @@ func advance() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not playing:
 		return
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ESCAPE:
-			skip()
-		elif event.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_E]:
-			advance()
-		else:
-			return
+	if Bindings.pressed(event, "cancel"):
+		skip()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_accept") or Bindings.pressed(event, "interact"):
+		advance()
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		advance()
@@ -119,12 +118,12 @@ func _process(delta: float) -> void:
 	if not _bubble_open:
 		return
 	if _reveal < 1.0:
-		_reveal = minf(1.0, _reveal + delta * REVEAL_CHARS_PER_SECOND / maxf(1.0, _bubble_length))
+		_reveal = minf(1.0, _reveal + delta * _text_speed / maxf(1.0, _bubble_length))
 		_host.reveal_bubble(_reveal)
 		return
-	if auto_advance_seconds >= 0.0:
+	if _auto_delay >= 0.0:
 		_hold += delta
-		if _hold >= auto_advance_seconds:
+		if _hold >= _auto_delay:
 			advanced.emit()
 
 
@@ -224,10 +223,13 @@ func _say(step: Dictionary) -> void:
 	if not _host.on_screen(handle):
 		await _host.focus_camera(_host.actor_world(handle), SPEAKER_FOCUS_SECONDS)
 	_bubble_length = String(said.text).length()
-	_reveal = 0.0
+	var settings := get_node("/root/Settings")
+	_text_speed = settings.text_speed
+	_auto_delay = 2.0 if settings.dialogue_auto and auto_advance_seconds < 0.0 else auto_advance_seconds
+	_reveal = 1.0 if _text_speed == 0 else 0.0
 	_hold = 0.0
 	_host.show_bubble(handle, String(said.text))
-	_host.reveal_bubble(0.0)
+	_host.reveal_bubble(_reveal)
 	_bubble_open = true
 	await advanced
 	_close_bubble()

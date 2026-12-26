@@ -1,13 +1,19 @@
 {
 	"id": "eeda0b3c-2c52-4a88-a4f8-563e7417ef1e",
 	"name": "未命名关卡",
-	"revision": 3,
-	"updatedAt": "2026-12-26T02:41:01.374Z",
+	"revision": 4,
+	"updatedAt": "2026-12-26T03:05:43.415Z",
 	"document": {
 		"mapId": "206f0f10-98e8-48dd-abdf-ebf6a63e54b4",
 		"weather": "clear",
 		"time_of_day": 7,
 		"hours_per_turn": 0,
+		"recruits": [
+			{
+				"name": "天马斥候",
+				"when": "before_battle"
+			}
+		],
 		"published": true,
 		"rewards": {
 			"first_clear": {

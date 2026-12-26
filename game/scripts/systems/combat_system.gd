@@ -20,6 +20,13 @@ extends RefCounted
 const AttackEventBuilder = preload("res://scripts/systems/attack_event.gd")
 const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 const PincerRules = preload("res://scripts/systems/pincer_rules.gd")
+const Position = preload("res://scripts/systems/position_modifiers.gd")
+
+
+static func preview_at(attacker: Dictionary, defender: Dictionary, grid: GridSystem, allies: Array = []) -> Dictionary:
+	var tile := grid.tile_at(defender.position.x, defender.position.y) if grid != null else {}
+	return preview(attacker, defender, tile.get("avoid_bonus", 0), tile.get("def_bonus", 0),
+		allies, Position.between(grid, attacker, defender))
 
 ## 预览：不造成伤害，返回 { atkHit,defHit,atkDmg,defDmg,doubleAttack,defenderDouble,atkCrit,atkBackstab,pincer }
 ## allies（可选）= 攻击方阵营候选单位池（grid.units.values()）时，pincer 字段给出
@@ -29,16 +36,16 @@ const PincerRules = preload("res://scripts/systems/pincer_rules.gd")
 static func preview(
 	attacker: Dictionary, defender: Dictionary,
 	defender_tile_avoid: int, defender_tile_def: int,
-	allies: Array = []
+	allies: Array = [], modifiers: Dictionary = {}
 ) -> Dictionary:
 	var tri := _triangle_modifier(attacker, defender)
 	var tri_hit: int = tri[&"hit"]
 	var tri_dmg: int = tri[&"damage"]
-	var atk_hit: int = _hit_chance(attacker, defender, defender_tile_avoid) + tri_hit
+	var atk_hit: int = _hit_chance(attacker, defender, defender_tile_avoid) + tri_hit + int(modifiers.get("atk_hit", 0))
 	var def_hit := 0
 	var def_dmg := 0
 	if can_counter(attacker, defender):
-		def_hit = _hit_chance(defender, attacker, 0) - tri_hit
+		def_hit = _hit_chance(defender, attacker, 0) - tri_hit + int(modifiers.get("def_hit", 0))
 		# 背击增幅在三角修正合并并钳制后统一施加于「本次总伤害」：
 		# (base + tri) × 1.25，攻击与反击同口径；execute 直接消费本结果，天然一致。
 		# 反击背击口径与 resolver 出手转身一致：攻击者出手时已面向防守方，防守方反击
@@ -48,10 +55,10 @@ static func preview(
 		FacingRules.face_toward(attacker_turned, defender[&"position"])
 		def_dmg = FacingRules.apply_backstab(
 			defender[&"position"], attacker_turned,
-			maxi(0, _damage(defender, attacker, 0) - tri_dmg))
+			maxi(0, _damage(defender, attacker, 0) - tri_dmg + int(modifiers.get("def_damage", 0))))
 	var atk_dmg: int = FacingRules.apply_backstab(
 		attacker[&"position"], defender,
-		maxi(0, _damage(attacker, defender, defender_tile_def) + tri_dmg))
+		maxi(0, _damage(attacker, defender, defender_tile_def) + tri_dmg + int(modifiers.get("atk_damage", 0))))
 	# 强制暴击直接计入预测伤害，首击、双击和反击共用预测值。
 	if attacker.get(&"_test_crit", false):
 		atk_dmg *= 3
@@ -60,7 +67,7 @@ static func preview(
 	var double_attack := WeaponData.remaining(attacker) >= 2 and _attack_speed(attacker) - _attack_speed(defender) >= 4
 	var defender_double := _attack_speed(defender) - _attack_speed(attacker) >= 4
 	var atk_backstab := FacingRules.is_backstab(attacker[&"position"], defender)
-	return {
+	var result := {
 		&"atkHit": clampi(atk_hit, 0, 100),
 		&"defHit": clampi(def_hit, 0, 100),
 		&"atkDmg": atk_dmg,
@@ -71,6 +78,9 @@ static func preview(
 		&"atkBackstab": atk_backstab,
 		&"pincer": _pincer_preview_info(attacker, defender, defender_tile_def, allies),
 	}
+	if not modifiers.is_empty():
+		result.modifiers = modifiers
+	return result
 
 
 ## 夹击追击伤害唯一公式（预览/结算/无头 runner 共用）：
@@ -110,11 +120,11 @@ static func _pincer_preview_info(
 ## 会直接 mutate 双方 hp；attack_event 是结算完成后的只读演出快照。
 static func execute(
 	attacker: Dictionary, defender: Dictionary,
-	defender_tile_avoid: int, defender_tile_def: int
+	defender_tile_avoid: int, defender_tile_def: int, modifiers: Dictionary = {}
 ) -> Dictionary:
 	# 睡眠在受击后解除，本次交锋仍按出手前的反击资格结算。
 	var blocked := BuffSystem.blocks_reaction(defender)
-	var p := preview(attacker, defender, defender_tile_avoid, defender_tile_def)
+	var p := preview(attacker, defender, defender_tile_avoid, defender_tile_def, [], modifiers)
 	var result := {
 		&"attackerHits": false, &"defenderHits": false,
 		&"attackerDamage": 0, &"defenderDamage": 0,

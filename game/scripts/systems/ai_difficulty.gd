@@ -1,6 +1,6 @@
 ## systems/ai_difficulty.gd — AI 难度档位：名称常量、校验与评分 profile 参数
 ##
-## 三档：novice（简易）/ normal（正常，与历史行为逐值等价）/ hard（困难）。
+## 三档：novice（简易）/ normal（正常）/ hard（困难）。
 ## 本文件只负责「档位元数据 + profile 参数」；评分公式在 ai_difficulty_scoring.gd，
 ## 决策器（EnemyAI/PlayerAI）消费两者。拆分目的：难度配置与评分逻辑职责分离。
 
@@ -51,7 +51,8 @@ static func normalize(name) -> StringName:
 ##   focus_wounded     残血集火权重（× 目标已损血量；0=不集火）
 ##   selection         候选选择策略：best（最高分）/ worst（最低分，简易呆滞）
 ##   pursue            无行动候选时是否朝最近敌人移动（novice=原地待命）
-## normal 档参数与 EnemyAI 历史公式逐值相等（kill 5000/4000/3000、反击 ×1.0）。
+##   hit_weight / terrain_weight   预期命中率及自身防御地形的权重
+##   mobile_skills    是否检查移动后可施放的技能
 static func profile(name) -> Dictionary:
 	match normalize(name):
 		NOVICE:
@@ -59,16 +60,19 @@ static func profile(name) -> Dictionary:
 				&"kill_bonus": 0, &"skill_kill_bonus": 0, &"item_kill_bonus": 0,
 				&"counter_weight": 0.0, &"focus_wounded": 0.0,
 				&"selection": &"worst", &"pursue": false,
+				&"hit_weight": 0.0, &"terrain_weight": 0.0, &"mobile_skills": false,
 			}
 		HARD:
 			return {
 				&"kill_bonus": 12000, &"skill_kill_bonus": 10000, &"item_kill_bonus": 8000,
 				&"counter_weight": 2.0, &"focus_wounded": 3.0,
+				&"hit_weight": 1.0, &"terrain_weight": 1.0, &"mobile_skills": true,
 				&"selection": &"best", &"pursue": true,
 			}
 		_:
 			return {
 				&"kill_bonus": 5000, &"skill_kill_bonus": 4000, &"item_kill_bonus": 3000,
 				&"counter_weight": 1.0, &"focus_wounded": 0.0,
+				&"hit_weight": 1.0, &"terrain_weight": 1.0, &"mobile_skills": true,
 				&"selection": &"best", &"pursue": true,
 			}

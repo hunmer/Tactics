@@ -1,0 +1,25 @@
+{
+	"id": "8df232fa-0f76-4393-a259-f99f1503cee4",
+	"name": "第十二章 B · 铁蹄东向",
+	"revision": 1,
+	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"document": {
+		"name": "第十二章 B · 铁蹄东向",
+		"published": true,
+		"weather": "fog",
+		"time_of_day": 5,
+		"hours_per_turn": 0.25,
+		"rewards": {
+			"first_clear": {
+				"gold": 420,
+				"items": [
+					{
+						"id": "hpPotion",
+						"count": 1
+					}
+				]
+			}
+		},
+		"mapId": "4b1bb868-d2e8-4950-9c03-902b662f8ffd"
+	}
+}

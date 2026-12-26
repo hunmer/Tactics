@@ -7,7 +7,11 @@ const Difficulty := preload("res://scripts/campaign/campaign_difficulty.gd")
 const Runner := preload("res://scripts/battle/automation/battle_runner.gd")
 const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const CHAPTERS := ["ch01_silver_tear_ford", "ch02_trade_road_pass", "ch03_pine_wind_village",
-	"ch04_elf_slave_camp", "ch05_wind_eroded_valley"]
+	"ch04_elf_slave_camp", "ch05_wind_eroded_valley", "map_06_valley_fortress_assault",
+	"map_07_valley_fortress_defense", "map_09_ash_sea_altar_ruins", "map_10_black_pine_gorge",
+	"map_11_cangji_rift", "map_12a_east_highland_camp", "map_12b_east_front_outpost",
+	"map_13a_north_slope_pass", "map_13b_outpost_valley", "map_14a_sacred_grove",
+	"map_14b_black_iron_bastion", "map_15a_aelsa_cathedral", "map_15b_ash_snow_road"]
 const FIXTURES := ["contract_ch01_silver_tear", "contract_ch02_trade_road", "building_demo", "lumina_glade"]
 
 

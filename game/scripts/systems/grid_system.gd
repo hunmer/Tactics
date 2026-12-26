@@ -13,6 +13,7 @@ extends RefCounted
 # 显式 preload（class_name 全局注册在编辑器缓存未刷新时可能 unknown identifier）
 const BuildingLayoutScript = preload("res://scripts/core/building_layout.gd")
 const FacingRules = preload("res://scripts/systems/facing_rules.gd")
+const BlockLayout = preload("res://scripts/core/block_layout.gd")
 
 var width: int
 var height: int
@@ -28,14 +29,17 @@ var building_cells: Dictionary = {}
 var bridge_cells: Dictionary = {}
 
 
-func _init(w: int, h: int, terrain: Array) -> void:
+func _init(w: int, h: int, terrain: Array, layout: Dictionary = {}) -> void:
 	width = w
 	height = h
 	tiles = []
 	for y in range(h):
 		var row: Array = []
 		for x in range(w):
-			row.append(TerrainData.get_tile(terrain[y][x]))
+			var tile := TerrainData.get_tile(terrain[y][x])
+			if not layout.is_empty():
+				tile.z = BlockLayout.z_at(layout, Vector2i(x, y), width)
+			row.append(tile)
 		tiles.append(row)
 	cell_to_unit = []
 	for y in range(h):
@@ -61,6 +65,7 @@ func apply_buildings(buildings: Array, assets: Dictionary) -> void:
 		for cell: Vector2i in BuildingLayoutScript.occupied_cells(entry, assets):
 			if in_bounds(cell.x, cell.y) and not is_building_cell(cell.x, cell.y):
 				bridge_cells[cell] = TerrainData.get_tile(&"plain")
+				bridge_cells[cell].z = tiles[cell.y][cell.x].get("z", 0)
 
 
 ## 该格是否被建筑占用（阻挡站立/移动/寻路；不支持登楼）。
@@ -171,8 +176,6 @@ func compute_move_range(
 ## 多目标 Dijkstra。追到可出手的格子，允许绕路时暂时远离目标。
 ## 按累计移动消耗分桶，每格同时记录本回合能走到的最远路径前缀。
 func pursuit_stop(unit: Dictionary, targets: Array, reach: Array) -> Vector2i:
-	var start: Vector2i = unit.position
-	var budget: int = unit.stats.mov
 	var goals := {}
 	var radius := maxi(1, reach[1])
 	var minimum := maxi(1, reach[0])
@@ -184,6 +187,13 @@ func pursuit_stop(unit: Dictionary, targets: Array, reach: Array) -> Vector2i:
 			for dy in range(-span, span + 1):
 				if absi(dx) + absi(dy) >= minimum:
 					goals[target.position + Vector2i(dx, dy)] = true
+	return move_toward_cells(unit, goals)
+
+
+## 敌我双方的进攻与抵达目标共用最短路径和移动预算。
+func move_toward_cells(unit: Dictionary, goals: Dictionary) -> Vector2i:
+	var start: Vector2i = unit.position
+	var budget: int = unit.stats.mov
 	if goals.is_empty() or goals.has(start):
 		return start
 	var buckets := [[start]]

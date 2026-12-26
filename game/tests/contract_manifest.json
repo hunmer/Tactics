@@ -22,11 +22,11 @@
  },
  "groups": {
   "battle-anim": 3,
-  "battle-logic": 28,
+  "battle-logic": 29,
   "presentation": 2,
   "battle-3d-editor": 10,
   "battle-automation": 2,
-  "battle-presentation": 18,
+  "battle-presentation": 19,
   "battle-persistence": 3,
   "campaign": 16,
   "config": 2,
@@ -575,6 +575,16 @@
    "evidence": "tests/battle_cli_contract.gd L52 user://"
   },
   {
+   "name": "gamepad_chapter",
+   "path": "tests/gamepad_chapter_contract.gd",
+   "group": "battle-logic",
+   "tags": ["scene", "ui"],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "主线第一章手柄按钮输入驱动实战，覆盖选人、移动、行动菜单和胜负。"
+  },
+  {
    "name": "battle_key_input",
    "path": "tests/battle_key_input_contract.gd",
    "group": "battle-logic",
@@ -621,6 +631,18 @@
    "parallel_safe": true,
    "fast_flag_safe": false,
    "evidence": "固定战场的击打镜头、音效和结算表现"
+  },
+  {
+   "name": "battle_story_stages",
+   "path": "tests/battle_story_stages_contract.gd",
+   "group": "battle-presentation",
+   "tags": [
+    "scene",
+    "render"
+   ],
+   "parallel_safe": true,
+   "fast_flag_safe": false,
+   "evidence": "内置九张主线战场的二十一幕，逐幕检查对白、走位、选项回退和还原"
   },
   {
    "name": "pincer_marks",

@@ -152,6 +152,11 @@ func _play(id: String) -> void:
 	# 序章没有战场，按原连线播完。战斗章节只播战前幕，其余交给战斗事件。
 	if embedded and _payload.get("battle_maps", {}).has(destination_map):
 		var trigger := str(_flow.scene_info(ref_id).get("trigger", ""))
+		# 放行支线播完后沿章节出口前进。读档从这一步继续时也不会误入截击战。
+		if trigger == "choice_allow_convoy" and current_group == "ch10":
+			destination_map = ""
+			for edge: Dictionary in _payload.flow.get("transitions", []):
+				_group_options.append({"id": edge.to, "label": edge.get("label", edge.to)})
 		if not trigger.is_empty() and trigger not in StoryActScheduler.PRE_TRIGGERS and not trigger.begins_with("choice_"):
 			state = "transition"
 			_finish_group.call_deferred()
@@ -161,6 +166,12 @@ func _play(id: String) -> void:
 		_fail(str(result.get("error")))
 		return
 	var stage: Variant = _payload.get("stages", {}).get(ref_id)
+	if embedded and stage == null and ref_id in _payload.get("battleActs", {}).get(destination_map, []) \
+			and _flow.next_for(id).size() <= 1 and result.captions.scenes[0].get("choices", []).is_empty():
+		# 留给战斗的战前调度器。专用剧情舞台和选项仍由这里播放。
+		state = "transition"
+		_finish_group.call_deferred()
+		return
 	if stage is Dictionary:
 		state = "loading"
 		var ready: bool = await _open_stage(stage)

@@ -48,6 +48,7 @@ var on_resolve_skill: Callable
 var on_resolve_item: Callable
 var on_resolve_combat_async: Callable
 var on_check_battle_end: Callable
+var on_battle_events: Callable
 ## 完整回合结束（敌方相位末尾）时的胜负判定（battle.gd 绑定 end_of_round=true）：
 ## defend_turns/seize 条件的生效点；为空时退回 on_check_battle_end。
 var on_round_end_check: Callable
@@ -159,7 +160,7 @@ func get_action_anim_options(unit_id: StringName) -> Dictionary:
 		speed = clampf(float(pref[&"anim_speed"]), 0.1, 8.0)
 	if bool(pref.get(&"skip_anim", false)):
 		skipped = true
-	if Input.is_key_pressed(KEY_SHIFT):
+	if Input.is_action_pressed("tactics_speed"):
 		speed = clampf(speed * 2.0, 0.1, 8.0)
 	return { &"anim_speed": speed, &"skip": skipped }
 
@@ -210,6 +211,8 @@ func start_player_auto_phase() -> void:
 		if u.isDead or u.hasActed:
 			continue
 		await _player_auto_act(u)
+		if on_battle_events.is_valid():
+			await on_battle_events.call()
 		# 每次行动后查胜负，若已分胜负则停止托管循环
 		if bool(on_check_battle_end.call()):
 			_hosting_running = false
@@ -227,6 +230,12 @@ func start_player_auto_phase() -> void:
 
 ## 托管单位使用玩家 AI 提供目标和行动。
 func _player_auto_act(u: Dictionary) -> void:
+	var pref: Dictionary = _auto_prefs.get(u.id, PlayerAI.default_pref()).duplicate()
+	pref[&"difficulty"] = host_difficulty
+	var objective := preload("res://scripts/systems/objective_ai.gd").decide(u, grid, step_map, turn.turn_number, pref)
+	if not objective.is_empty():
+		await _execute_decision(u, objective, true)
+		return
 	var enemies: Array = []
 	for e in grid.units.values():
 		if e.faction != &"player" and not e.isDead:
@@ -236,9 +245,6 @@ func _player_auto_act(u: Dictionary) -> void:
 		u.hasMoved = true
 		u.hasActed = true
 		return
-	var pref: Dictionary = _auto_prefs.get(u.id, PlayerAI.default_pref()).duplicate()
-	# 场级托管难度覆盖单位 pref 的 difficulty（未单独配置时无该键 → 用场级档）
-	pref[&"difficulty"] = host_difficulty
 	var decision := PlayerAI.decide(u, grid, enemies, pref)
 	await _execute_decision(u, decision, true)
 
@@ -257,6 +263,8 @@ func start_enemy_phase() -> void:
 		if enemy.hasActed:
 			continue  # 恢复进度：只推进本回合未行动的敌方单位
 		await _enemy_act(enemy)
+		if on_battle_events.is_valid():
+			await on_battle_events.call()
 		# 没有可攻击目标也算完成行动；同步立绘与顶部状态，不能留到下一轮误显示。
 		if not enemy.isDead:
 			enemy.hasActed = true
@@ -279,6 +287,10 @@ func start_enemy_phase() -> void:
 
 
 func _enemy_act(enemy: Dictionary) -> void:
+	var objective := preload("res://scripts/systems/objective_ai.gd").decide(enemy, grid, step_map, turn.turn_number)
+	if not objective.is_empty():
+		await _execute_decision(enemy, objective, false)
+		return
 	var players: Array = []
 	for u in grid.units.values():
 		if u.faction == &"player" and not u.isDead:

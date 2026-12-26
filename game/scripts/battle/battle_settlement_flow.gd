@@ -54,18 +54,6 @@ func has_receipt() -> bool:
 	return not _campaign_receipt.is_empty()
 
 
-## seize 条件：目标格当前是否有存活玩家单位（回合结束时由 battle.gd 查询）。
-func seize_cell_held() -> bool:
-	var v: Dictionary = _turn.victory
-	if String(v.get(&"type", &"rout")) != "seize":
-		return false
-	var cell: Vector2i = v.get(&"cell", Vector2i(-1, -1))
-	for u in _grid.units.values():
-		if u.faction == &"player" and not u.isDead and u.position == cell:
-			return true
-	return false
-
-
 ## 统计存活单位数（按 faction）。L1 埋点辅助用。
 func alive_count(faction: StringName) -> int:
 	var n := 0
@@ -128,6 +116,8 @@ func present_result(result: StringName) -> void:
 		# 演出层按空省略成长分节，不虚构成长。
 		"level_ups": _campaign_receipt.get("level_ups", []),
 	}
+	if result == &"lose" and not str(_chapter.get("defeat_reason", "")).is_empty():
+		data.return_hint = "%s · %s" % [_chapter.defeat_reason, data.return_hint]
 	var survivors: Array = units_by_life(
 		&"player" if result == &"win" else &"enemy", true
 	)

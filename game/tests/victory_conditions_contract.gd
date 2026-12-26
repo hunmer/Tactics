@@ -21,6 +21,9 @@ func _run() -> void:
 	_test_rout_default()
 	_test_defend_turns_logic()
 	_test_seize_logic()
+	_test_mission_rules()
+	_test_combined_goals()
+	_test_battle_events()
 	_test_loader_parse()
 	_test_boss_and_defeat()
 	_test_loader_compat()
@@ -67,6 +70,9 @@ func _test_rout_default() -> void:
 	_expect(tm2.check_victory([_u(&"enemy")]) == &"lose", "我方全灭 = lose")
 	var tm3 := _mk_tm([_u(&"player")], [_u(&"enemy")])
 	_expect(tm3.check_victory([_u(&"enemy")]) == &"", "双方存活 = 未分胜负")
+	tm.free()
+	tm2.free()
+	tm3.free()
 
 
 ## ---- turn_manager：defend_turns --------------------------------------------
@@ -87,6 +93,7 @@ func _test_defend_turns_logic() -> void:
 		"回合中（非 end_of_round）不判 defend_turns")
 	# 歼灭兜底仍然生效
 	_expect(tm.check_victory([_u(&"enemy", true)], {}) == &"win", "敌全灭兜底 = win")
+	tm.free()
 
 
 ## ---- turn_manager：seize ---------------------------------------------------
@@ -96,13 +103,149 @@ func _test_seize_logic() -> void:
 	print("[seize logic]")
 	var tm := _mk_tm([_u(&"player")], [_u(&"enemy")])
 	tm.victory = { &"type": &"seize", &"cell": Vector2i(4, 2) }
-	_expect(tm.check_victory([_u(&"enemy")], { "end_of_round": true, "seize_held": true }) == &"win",
+	tm.units[0].position = Vector2i(4, 2)
+	_expect(tm.check_victory([_u(&"enemy")], { "end_of_round": true }) == &"win",
 		"回合结束占领目标格 = win")
-	_expect(tm.check_victory([_u(&"enemy")], { "end_of_round": true, "seize_held": false }) == &"",
-		"回合结束未占领 = 未胜")
-	_expect(tm.check_victory([_u(&"enemy")], { "seize_held": true }) == &"",
+	_expect(tm.check_victory([_u(&"enemy")]) == &"",
 		"回合中（非 end_of_round）不判 seize")
+	tm.units[0].position = Vector2i(3, 2)
+	_expect(tm.check_victory([_u(&"enemy")], { "end_of_round": true }) == &"",
+		"回合结束未占领 = 未胜")
 	_expect(tm.check_victory([_u(&"enemy", true)], {}) == &"win", "敌全灭兜底 = win")
+	tm.free()
+
+
+func _mission() -> Dictionary:
+	return {
+		"rows": [".......", ".......", "......."],
+		"playerUnits": [{"class": "swordsman", "x": 0, "y": 0, "name": "护卫"},
+			{"class": "archer", "x": 1, "y": 1, "name": "灰母"}],
+		"enemyUnits": [{"class": "berserker", "x": 6, "y": 2, "name": "车队", "is_boss": true}],
+		"victory": {"type": "reach_zone", "unit": "灰母", "zone": [2, 0, 3, 1], "label": "出口"},
+		"defeat": {"protect": ["灰母"], "escape": {"zone": [4, 1, 4, 2], "units": ["车队"], "label": "山口"}},
+	}
+
+
+func _test_combined_goals() -> void:
+	var ally := _u(&"player")
+	ally.position = Vector2i(2, 2)
+	var leader := _u(&"enemy")
+	leader.name = "守将"
+	leader.position = Vector2i(4, 2)
+	var tm := _mk_tm([ally], [leader])
+	tm.victory = {type = &"reach_zone", zone = [1, 1, 3, 3], require_defeated = "守将", hold_turns = 2}
+	var end := {end_of_round = true}
+	_expect(tm.check_victory([leader], end) == &"" and not tm.victory.has("held_since"), "守将在场不开始占领")
+	leader.isDead = true
+	_expect(tm.check_victory([leader], end) == &"" and tm.check_victory([leader], end) == &"", "重复检查不会多算一轮")
+	tm.turn_number = 2
+	ally.position = Vector2i.ZERO
+	_expect(tm.check_victory([leader]) == &"" and not tm.victory.has("held_since"), "离开控制区重置占领")
+	ally.position = Vector2i(2, 2)
+	_expect(tm.check_victory([leader], end) == &"", "重新占领第一轮")
+	tm.turn_number = 3
+	_expect(tm.check_victory([leader], end) == &"win", "连续守住城头两轮")
+	tm.victory = {type = &"reach_zone", zone = [1, 1, 3, 3], min_units = 5, or_defeat = "守将"}
+	_expect(tm.check_victory([leader]) == &"win", "突围人数不足仍可击破守军")
+	tm.victory = {type = &"defend_turns", turns = 10, full_duration = true}
+	_expect(tm.check_victory([leader], end) == &"", "圣林全歼后仍须守到献祭")
+	leader.isDead = false
+	tm.victory = {type = &"defeat_boss", rout_fraction = 0.7}
+	_expect(tm.check_victory([leader, _u(&"enemy", true), _u(&"enemy", true)]) == &"", "歼敌比例向上取整")
+	_expect(tm.check_victory([leader, _u(&"enemy", true), _u(&"enemy", true), _u(&"enemy", true)]) == &"win", "歼敌比例达标提前获胜")
+	tm.free()
+
+
+func _test_mission_rules() -> void:
+	var config := _mission()
+	var loaded := Loader.load_battlefield_inline(config)
+	_expect(loaded.ok, "保护、抵达与撤离区域可同时配置")
+	if not loaded.ok:
+		return
+	var chapter: Dictionary = loaded.chapter
+	var markers := preload("res://scripts/battle/srpg_battle_adapter.gd").map_markers(chapter)
+	_expect(markers.objective_zone == [2, 0, 3, 1] and markers.escape_zone == [4, 1, 4, 2], "目标区域与撤离区同步小地图")
+	var tm := _mk_tm(chapter.playerUnits, chapter.enemyUnits)
+	tm.victory = chapter.victory
+	tm.defeat = chapter.defeat
+	var boss: Dictionary = chapter.enemyUnits[0]
+	var guard: Dictionary = chapter.playerUnits[0]
+	var guest: Dictionary = chapter.playerUnits[1]
+	guard.position = Vector2i(2, 0)
+	_expect(tm.check_victory([boss]) == &"", "其他人进入不算护送成功")
+	guest.position = Vector2i(3, 1)
+	_expect(tm.check_victory([boss]) == &"win", "指定单位到达右下边界立即获胜")
+	boss.position = Vector2i(4, 2)
+	_expect(tm.check_victory([boss]) == &"lose" and "山口" in tm.defeat_reason, "车队逃脱优先于抵达")
+	boss.position = Vector2i(5, 2)
+	guest.isDead = true
+	_expect(tm.check_victory([boss]) == &"lose" and "灰母" in tm.defeat_reason, "保护对象阵亡立即判负")
+	tm.defeat = {}
+	_expect(tm.check_victory([]) == &"lose", "指定抵达者阵亡，歼敌也不能无期限等待")
+	guest.isDead = false
+	guard.critical = true
+	guard.isDead = true
+	_expect(tm.check_victory([boss]) == &"lose" and "护卫" in tm.defeat_reason, "关键角色阵亡优先于胜利")
+	guard.isDead = false
+	config.victory = {"type": "boss_hp", "fraction": 0.5}
+	tm.victory = Loader.load_battlefield_inline(config).chapter.victory
+	boss.stats.hp = 40
+	boss.hp = 21
+	_expect(tm.check_victory([boss]) == &"", "首领高于阈值继续")
+	boss.hp = 20
+	_expect(tm.check_victory([boss]) == &"win" and not boss.isDead, "首领恰好半血即败退，不伪造击杀")
+	tm.free()
+	for invalid in [{"type": "boss_hp", "fraction": 1.2}, {"type": "reach_zone", "zone": [2, 1, 0, 1]},
+			{"type": "reach_zone", "zone": [0, 1, 7, 2]}]:
+		_expect(not Loader.load_battlefield_inline(_bf(config, invalid)).ok, "拒绝无效任务 " + str(invalid))
+
+
+func _test_battle_events() -> void:
+	var config := _mission()
+	config.battle_events = [
+		{"id": "cloud", "trigger": {"type": "turn", "turn": 1}, "action": {"type": "weather", "weather": "rain"}},
+		{"id": "reach", "trigger": {"type": "enter_zone", "zone": [2, 1, 3, 1]}, "action": {"type": "story", "act": "truth"}},
+		{"id": "support", "trigger": {"type": "boss_hp", "fraction": 0.5}, "action": {"type": "reinforcement",
+			"wave": {"units": [{"class": "archer"}], "positions": [{"x": 6, "y": 1}]}}},
+		{"id": "death", "trigger": {"type": "unit_dead", "unit": "车队"}, "action": {"type": "weather", "weather": "clear"}},
+	]
+	var parsed := Loader.load_battlefield_inline(config)
+	_expect(parsed.ok, "事件支持回合、进入、首领血量和死亡")
+	if not parsed.ok:
+		return
+	var ch: Dictionary = parsed.chapter
+	var units: Array = ch.playerUnits + ch.enemyUnits
+	var rules := TurnManager.Objectives
+	_expect(rules.fire_events(ch, units, 1, &"player").size() == 1 and ch.weather == "rain", "开场下雨")
+	units[1].position = Vector2i(2, 1)
+	units[2].hp = 1
+	var fired: Array = rules.fire_events(ch, units, 1, &"player")
+	_expect(fired.size() == 2 and fired[0].action.act == "truth" and ch.reinforcements[0].turn == 1,
+		"同一行动触发剧情和增援")
+	_expect(rules.fire_events(ch, units, 1, &"enemy").is_empty() and ch.reinforcements.size() == 1, "事件只触发一次")
+	units[2].isDead = true
+	_expect(rules.fire_events(ch, units, 1, &"enemy").size() == 1 and ch.weather == "clear", "阵亡后转晴")
+	var scenario := {"version": 1, "id": "escort", "inline": config, "seed": 2, "limits": {"max_turns": 3, "max_steps": 20},
+		"factions": {"player": {"mode": "ai"}, "enemy": {"mode": "ai"}}}
+	var result := ScenarioLoader.load_from_dict(scenario, "escort")
+	_expect(result.ok, "护送模拟可加载")
+	if result.ok:
+		var run := Runner.run(result.scenario)
+		_expect(run.result.outcome.winner == &"player" and run.result.outcome.turns == 1
+			and run.events.filter(func(e): return e.type == &"battle_event").size() == 2, "我方托管护送，抵达时触发剧情")
+		scenario.factions.player = {"mode": "script", "script": []}
+		scenario.inline.defeat.escape.start_turn = 2
+		var escape := ScenarioLoader.load_from_dict(scenario, "escape")
+		var lost := Runner.run(escape.scenario)
+		_expect(lost.result.outcome.winner == &"enemy" and lost.result.outcome.turns == 2
+			and "山口" in lost.result.outcome.defeat_reason, "车队 AI 等到指定回合撤离，触发失败")
+	config.battle_events[2].trigger = {"type": "turn", "turn": 3}
+	var scheduled: Dictionary = Loader.load_battlefield_inline(config).chapter
+	_expect(ReinforcementSpawner.pending_units(scheduled).size() == 1, "回合触发的增援阻止提前歼灭胜利")
+	rules.fire_events(scheduled, scheduled.playerUnits + scheduled.enemyUnits, 3, &"player")
+	_expect(ReinforcementSpawner.pending_units(scheduled).size() == 1, "触发后仅保留一份待刷增援")
+	config.battle_events.append(config.battle_events[0])
+	_expect(not Loader.load_battlefield_inline(config).ok, "拒绝重复事件编号")
 
 
 ## ---- battlefield_loader：victory 解析与校验 ---------------------------------
@@ -191,6 +334,7 @@ func _test_boss_and_defeat() -> void:
 	config["enemyUnits"][1]["is_boss"] = false
 	config["defeat"]["type"] = "unknown"
 	_expect(not bool(Loader.load_battlefield_inline(config)["ok"]), "拒绝未知的失败条件")
+	tm.free()
 
 
 func _bf(base: Dictionary, victory) -> Dictionary:

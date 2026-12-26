@@ -10,7 +10,7 @@
 // 是关卡元数据，不进合成战场文档。
 // 本文件纯逻辑 + fetch 注入（Node 测试直接覆盖，不依赖浏览器）。
 
-import { applyMapType, hoursPerTurnError, inspectBattlefield } from "../../../shared/battlefield.mjs"
+import { applyMapType, hoursPerTurnError, inspectBattlefield, rosterChangesProblem } from "../../../shared/battlefield.mjs"
 import { CUTSCENE_WEATHERS, weatherLevelError } from "../../../shared/cutscene.mjs"
 import { validateDialogue } from "../../../shared/dialogue.mjs"
 
@@ -19,8 +19,12 @@ const SIDES = ["playerUnits", "enemyUnits"]
 const JSON_FIELDS = [
   { key: "defeat", kind: "object", label: "失败条件" },
   { key: "reinforcements", kind: "array", label: "增援" },
+  { key: "battle_events", kind: "array", label: "战场事件" },
   { key: "dialogues", kind: "array", label: "对话" },
   { key: "unlock", kind: "array", label: "解锁" },
+  { key: "recruits", kind: "array", label: "入队" },
+  { key: "departures", kind: "array", label: "离队" },
+  { key: "absent", kind: "array", label: "缺席" },
 ]
 
 export class CampaignApiError extends Error {
@@ -110,8 +114,8 @@ export function emptyLevelForm(mapId) {
       enemyUnits: { mode: "inherit", units: [] },
     },
     victoryMode: "inherit",
-    victory: { type: "rout", cell: { x: 0, y: 0 }, label: "", turns: 5 },
-    json: { defeat: "", reinforcements: "", dialogues: "", unlock: "" },
+    victory: { type: "rout", cell: { x: 0, y: 0 }, label: "", turns: 5, zone: [0, 0, 0, 0], unit: "", fraction: 0.5 },
+    json: { defeat: "", reinforcements: "", battle_events: "", dialogues: "", unlock: "", recruits: "", departures: "", absent: "" },
     rewards: {
       first_clear: emptyRewardBranch(),
       repeat: emptyRewardBranch(),
@@ -160,14 +164,19 @@ export function levelDocumentToForm(document) {
   }
   if (isPlainObject(document.victory)) {
     form.victoryMode = "override"
-    const type = document.victory.type
+    const { type, cell, label, turns, zone, unit, fraction, ...extras } = document.victory
+    form.victory.extras = extras
+    form.victory.label = typeof label === "string" ? label : ""
     if (type === "seize" && Array.isArray(document.victory.cell)) {
       form.victory.type = "seize"
       form.victory.cell = { x: Number(document.victory.cell[0]) || 0, y: Number(document.victory.cell[1]) || 0 }
-      form.victory.label = typeof document.victory.label === "string" ? document.victory.label : ""
-      // 第九章的祭坛还带有剧情备注与事件，编辑目标格时保留。
-      const { type: _type, cell: _cell, label: _label, turns: _turns, ...extras } = document.victory
-      form.victory.seizeExtras = extras
+    } else if (type === "reach_zone" && Array.isArray(zone) && zone.length === 4) {
+      form.victory.type = type
+      form.victory.zone = [...zone]
+      form.victory.unit = typeof unit === "string" ? unit : ""
+    } else if (type === "boss_hp" || type === "defeat_boss") {
+      form.victory.type = type
+      if (typeof fraction === "number") form.victory.fraction = fraction
     } else if (type === "defend_turns") {
       form.victory.type = "defend_turns"
       form.victory.turns = Number.isInteger(document.victory.turns) ? document.victory.turns : 5
@@ -336,9 +345,26 @@ function toDocumentInternal(form) {
       if (!Number.isInteger(x) || !Number.isInteger(y)) {
         return { error: "目标格坐标必须是整数。", path: "level.victory.cell" }
       }
-      document.victory = { ...form.victory.seizeExtras, type: "seize", cell: [x, y] }
+      document.victory = { type: "seize", cell: [x, y] }
       const label = form.victory.label?.trim()
       if (label) document.victory.label = label
+    } else if (form.victory.type === "reach_zone") {
+      const { zone, unit, label } = form.victory
+      if (!Array.isArray(zone) || zone.length !== 4 || !zone.every(Number.isInteger) ||
+          zone[0] < 0 || zone[1] < 0 || zone[2] < zone[0] || zone[3] < zone[1]) {
+        return { error: "区域应为 [左, 上, 右, 下]。", path: "level.victory.zone" }
+      }
+      document.victory = { type: "reach_zone", zone: [...zone] }
+      if (unit?.trim()) document.victory.unit = unit.trim()
+      if (label?.trim()) document.victory.label = label.trim()
+    } else if (form.victory.type === "boss_hp") {
+      const { fraction } = form.victory
+      if (!Number.isFinite(fraction) || fraction <= 0 || fraction >= 1) {
+        return { error: "首领血量比例须大于 0 且小于 1。", path: "level.victory.fraction" }
+      }
+      document.victory = { type: "boss_hp", fraction }
+    } else if (form.victory.type === "defeat_boss") {
+      document.victory = { type: "defeat_boss" }
     } else if (form.victory.type === "defend_turns") {
       if (!Number.isInteger(form.victory.turns) || form.victory.turns < 1) {
         return { error: "坚守回合数必须是不小于 1 的整数。", path: "level.victory.turns" }
@@ -347,6 +373,7 @@ function toDocumentInternal(form) {
     } else {
       document.victory = { type: "rout" }
     }
+    document.victory = { ...form.victory.extras, ...document.victory }
   }
 
   for (const field of JSON_FIELDS) {
@@ -358,6 +385,8 @@ function toDocumentInternal(form) {
     }
     if (parsed.value !== undefined) document[field.key] = parsed.value
   }
+  const rosterError = rosterChangesProblem(document)
+  if (rosterError) return { error: rosterError.error, path: "level." + rosterError.path }
 
   const rewards = {}
   for (const branch of ["first_clear", "repeat"]) {
@@ -443,7 +472,7 @@ export function compileLevelPreview(mapDocument, levelDocument) {
     }
   }
   if (levelDocument.weather !== undefined) delete compiled.weather_level
-  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day", "hours_per_turn"]) {
+  for (const key of ["victory", "defeat", "reinforcements", "battle_events", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day", "hours_per_turn", "recruits", "departures", "absent"]) {
     if (levelDocument[key] !== undefined) compiled[key] = levelDocument[key]
   }
   return applyMapType(compiled, levelDocument)
