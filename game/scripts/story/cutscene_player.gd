@@ -12,7 +12,7 @@
 ##   set_cinematic(on: bool) / follow(handle 或 null)
 ##   focus_camera(world: Vector3, seconds: float)            （可 await）
 ##   move_actor(handle, to: Vector2i 或 handle, run, instant)  （可 await）
-##   place_actor(handle, to: Vector2i 或 null) / set_weather(mode: String)
+##   place_actor(handle, to: Vector2i 或 null) / set_weather(mode: String, level: int)
 ##   face(handle, world: Vector3)
 ##   show_bubble(handle, text) / reveal_bubble(progress) / hide_bubble()
 ##   say_box(said: Dictionary)（可 await）/ cancel_box()
@@ -167,7 +167,7 @@ func _run(step: Dictionary) -> void:
 			await _idle(String(step.actor))
 			_host.place_actor(handle, step.to)
 		"weather":
-			_host.set_weather(String(step.mode))
+			_host.set_weather(String(step.mode), step.get("level", CutsceneScript.DEFAULT_WEATHER_LEVEL))
 
 
 func _move(step: Dictionary) -> void:

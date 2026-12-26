@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { studioFetch } from "../../studioFetch.mjs"
+import { supportsWeatherLevel } from "../../../shared/cutscene.mjs"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -59,6 +60,7 @@ export function MapLevelDialog(props: {
   const [bgmNames, setBgmNames] = useState(new Map<string, string>())
   const mapBgm = mapEnvelope?.document.bgm
   const currentBgm = form?.bgm || (typeof mapBgm === "string" ? mapBgm : "")
+  const showWeatherLevel = supportsWeatherLevel(form?.weather)
 
   const [saving, setSaving] = useState(false)
   const [savedAt, setSavedAt] = useState<string | null>(null)
@@ -322,7 +324,7 @@ export function MapLevelDialog(props: {
                   地图草稿暂不可用（{mapError}），保存时的深校验将由服务端完成。
                 </p>
               )}
-              <section className="grid gap-3 rounded-md border p-4 md:grid-cols-3" aria-label="战场环境设置">
+              <section className={`grid gap-3 rounded-md border p-4 ${showWeatherLevel ? "md:grid-cols-4" : "md:grid-cols-3"}`} aria-label="战场环境设置">
                 <div className="grid min-w-0 gap-1">
                   <Label htmlFor="map-level-bgm">背景音乐（BGM）</Label>
                   <div className="flex min-w-0 items-center gap-1">
@@ -348,7 +350,9 @@ export function MapLevelDialog(props: {
                 <div className="grid content-start gap-1">
                   <Label htmlFor="map-level-weather">天气</Label>
                   <Select value={form.weather || INHERIT_ENVIRONMENT} disabled={saving}
-                    onValueChange={(value) => setForm((current) => current && ({ ...current, weather: value === INHERIT_ENVIRONMENT ? "" : value as LevelForm["weather"] }))}>
+                    onValueChange={(value) => setForm((current) => current && ({
+                      ...current, weather: value === INHERIT_ENVIRONMENT ? "" : value as LevelForm["weather"], weatherLevel: undefined,
+                    }))}>
                     <SelectTrigger id="map-level-weather"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value={INHERIT_ENVIRONMENT}>继承地图配置</SelectItem>
@@ -360,6 +364,20 @@ export function MapLevelDialog(props: {
                     </SelectContent>
                   </Select>
                 </div>
+                {showWeatherLevel && (
+                  <div className="grid content-start gap-1">
+                    <Label htmlFor="map-level-weather-level">天气等级</Label>
+                    <Select value={String(form.weatherLevel ?? 3)} disabled={saving}
+                      onValueChange={(value) => setForm((current) => current && ({ ...current, weatherLevel: Number(value) as LevelForm["weatherLevel"] }))}>
+                      <SelectTrigger id="map-level-weather-level"><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {[1, 2, 3, 4, 5].map((level) => (
+                          <SelectItem key={level} value={String(level)}>{level} 级{level === 3 && "（默认）"}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
                 <div className="grid content-start gap-1">
                   <Label htmlFor="map-level-time">时间</Label>
                   <Select value={form.timeOfDay || INHERIT_ENVIRONMENT} disabled={saving}

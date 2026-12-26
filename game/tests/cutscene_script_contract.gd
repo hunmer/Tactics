@@ -116,12 +116,14 @@ func _check_story_stage() -> void:
 	var parsed := Cutscene.parse([{"id": "a", "trigger": "story", "captions": {"chapter": "ch", "scene": "s"}, "steps": [
 		{"op": "place", "actor": "a", "to": [2, 3]}, {"op": "place", "actor": "a", "to": null},
 		{"op": "weather", "mode": "snow"}, {"op": "weather", "mode": "fog"},
-		{"op": "weather", "mode": "sandstorm"},
+		{"op": "weather", "mode": "sandstorm", "level": 5.0},
+		{"op": "weather", "mode": "snow", "level": 2}, {"op": "weather", "mode": "fog", "level": 1.5},
 		{"op": "place", "actor": "a", "to": "b"}, {"op": "weather", "mode": "storm"}]}])
-	_check(parsed.ok and parsed.cutscenes[0].trigger == "story" and parsed.warnings.size() == 2, "章回触发合法，坏的落位和天气各警告一次")
+	_check(parsed.ok and parsed.cutscenes[0].trigger == "story" and parsed.warnings.size() == 4, "章回触发合法，错误的落位、天气及等级逐条警告")
 	var steps: Array = parsed.cutscenes[0].steps
 	_check(steps.size() == 5 and steps[0].to == Vector2i(2, 3) and steps[1].to == null
-		and steps[2].mode == "snow" and steps[3].mode == "fog" and steps[4].mode == "sandstorm", "出场、退场和天气")
+		and steps[2].mode == "snow" and steps[3].mode == "fog" and not steps[3].has("level")
+		and steps[4].mode == "sandstorm" and steps[4].get("level") is int and steps[4].level == 5, "出场、退场及可选天气等级")
 	var said := Cutscene.expand_say(parsed.cutscenes[0], {"text": "你好", "actor": "a", "style": ""}, {})
 	_check(said.style == "box" and said.line == -1, "章回剧场的台词默认走底部对话框")
 

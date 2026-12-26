@@ -71,6 +71,28 @@ test("环境设置往返并在关卡预览中覆盖地图配置", () => {
   assert.equal(levelFormToDocument({ ...form, timeOfDay: "24" }).path, "level.time_of_day")
 })
 
+test("天气等级随关卡天气整体覆盖，旧关卡保留省略等级的写法", () => {
+  const map = { ...mapDocument, weather: "fog", weather_level: 5 }
+  const base = { mapId: "map-1" }
+  assert.deepEqual(compileLevelPreview(map, base), map)
+  for (const weather of ["fog", "sandstorm", "clear"]) {
+    const legacy = { ...base, weather }
+    assert.deepEqual(levelFormToDocument(levelDocumentToForm(legacy)).document, legacy)
+    assert.equal("weather_level" in compileLevelPreview(map, legacy), false)
+  }
+  for (const weather of ["fog", "sandstorm"]) {
+    const form = { ...emptyLevelForm(base.mapId), weather, weatherLevel: 2 }
+    const saved = levelFormToDocument(form).document
+    assert.deepEqual(saved, { ...base, weather, weather_level: 2 })
+    assert.equal(levelDocumentToForm(saved).weatherLevel, 2)
+    assert.equal(compileLevelPreview(map, saved).weather_level, 2)
+  }
+  for (const [weather, weatherLevel] of [["", 3], ["rain", 1], ["fog", 6], ["sandstorm", 1.5]]) {
+    assert.equal(levelFormToDocument({ ...emptyLevelForm(base.mapId), weather, weatherLevel }).path, "level.weather_level")
+  }
+  assert.equal(map.weather_level, 5)
+})
+
 test("mapId 缺失报错并定位 path", () => {
   const result = levelFormToDocument(emptyLevelForm("  "))
   assert.equal(result.error, "请选择关卡使用的地图。")

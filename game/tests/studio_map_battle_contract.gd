@@ -17,6 +17,14 @@ func _click_weather(button: Button) -> void:
 	root.push_input(click, true)
 
 
+func _shows_level(town: Node, expected: int) -> bool:
+	var level := town.get_node("EnvironmentControls/Rows/Lantern/WeatherLevel") as HBoxContainer
+	var atmosphere: Node3D = town.renderer.atmosphere
+	var button := town.get_node("EnvironmentControls/Rows/Row/" + atmosphere.weather) as Button
+	return level.visible and atmosphere.weather_level == expected and level.get_node("Slider").value == expected \
+		and level.get_node("Caption").text == "%s %d 级" % [button.text, expected]
+
+
 func _run() -> void:
 	if not _check_preview_window():
 		push_error("测试窗口尺寸未恢复或未适配小屏幕")
@@ -27,9 +35,9 @@ func _run() -> void:
 	var file := FileAccess.open(SNAPSHOT, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
 		"name": "场景测试", "mapType": "scene", "rows": ["....", "....", "...."],
-		"weather": "rain", "time_of_day": 10,
+		"weather": "fog", "weather_level": 2, "time_of_day": 10,
 		"cutscenes": [
-			{"id": "sandstorm", "steps": [{"op": "weather", "mode": "sandstorm"}]},
+			{"id": "sandstorm", "steps": [{"op": "weather", "mode": "sandstorm", "level": 4}]},
 			{"id": "fog", "steps": [{"op": "weather", "mode": "fog"}]},
 		],
 		"playerUnits": [{"classId": "swordsman", "x": 0, "y": 1}],
@@ -46,10 +54,17 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	var controls = town.get_node("EnvironmentControls/Rows/Row")
-	var environment_ok: bool = controls.get_node("rain").button_pressed and controls.get_node("Clock").text.ends_with("10:00")
-	environment_ok = environment_ok and root.get_visible_rect().encloses(controls.get_global_rect())
+	var lights := town.get_node("EnvironmentControls/Rows/Lantern") as HBoxContainer
+	var level := lights.get_node("WeatherLevel") as HBoxContainer
+	var fog_rect: Rect2 = controls.get_node("fog").get_global_rect()
+	var environment_ok: bool = controls.get_node("fog").button_pressed and _shows_level(town, 2)
+	environment_ok = environment_ok and controls.get_node("Clock").text.ends_with("10:00") and root.get_visible_rect().encloses(controls.get_global_rect())
+	_click_weather(controls.get_node("rain"))
+	await process_frame
+	environment_ok = environment_ok and controls.get_node("rain").button_pressed and not level.visible \
+		and controls.get_node("fog").get_global_rect() == fog_rect
 	_click_weather(controls.get_node("snow"))
-	environment_ok = environment_ok and town._route.is_empty() and controls.get_node("snow").button_pressed
+	environment_ok = environment_ok and town._route.is_empty() and controls.get_node("snow").button_pressed and not level.visible
 	controls.get_node("Time").value = 1320
 	if not environment_ok or town.renderer.atmosphere.weather != "snow" or town.renderer.atmosphere.night < 0.99 or not controls.get_node("Clock").text.ends_with("22:00"):
 		push_error("漫步控件初始状态=%s 区域=%s 视口=%s 天气=%s 夜色=%s 时间=%s" % [
@@ -60,17 +75,24 @@ func _run() -> void:
 	for mode in ["sandstorm", "fog"]:
 		var previous: String = town.renderer.atmosphere.weather
 		if not await town.play_cutscene(mode) or town.renderer.atmosphere.weather != mode \
-				or not controls.get_node(mode).button_pressed or controls.get_node(previous).button_pressed:
+				or not controls.get_node(mode).button_pressed or controls.get_node(previous).button_pressed \
+				or not _shows_level(town, 4 if mode == "sandstorm" else 3):
 			push_error("剧场切换天气后应同步漫步面板 " + mode)
+			quit(1)
+			return
+		var target_level := 5 if mode == "sandstorm" else 1
+		level.get_node("Slider").value = target_level
+		if not _shows_level(town, target_level):
+			push_error("滑条未同步天气等级 " + mode)
 			quit(1)
 			return
 	for mode in ["sandstorm", "clear", "fog"]:
 		_click_weather(controls.get_node(mode))
-		if town.renderer.atmosphere.weather != mode or not controls.get_node(mode).button_pressed or not town._route.is_empty():
-			push_error("天气按钮应切换效果且不触发寻路 " + mode)
+		var level_ok := not level.visible if mode == "clear" else _shows_level(town, 5 if mode == "sandstorm" else 1)
+		if not level_ok or town.renderer.atmosphere.weather != mode or not controls.get_node(mode).button_pressed or not town._route.is_empty():
+			push_error("天气按钮应分别记住等级且不触发寻路 " + mode)
 			quit(1)
 			return
-	var lights := town.get_node("EnvironmentControls/Rows/Lantern") as HBoxContainer
 	var lamp: OmniLight3D = town._lantern
 	var fade := controls.get_node("BuildingFade") as CheckButton
 	var defaults := Vector2(lamp.light_energy, lamp.omni_range)
@@ -129,7 +151,7 @@ func _run() -> void:
 
 	file = FileAccess.open(SNAPSHOT, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
-		"name": "地图测试", "rows": ["....", "....", "...."], "weather": "fog",
+		"name": "地图测试", "rows": ["....", "....", "...."], "weather": "fog", "weather_level": 5,
 		"playerUnits": [], "initialRoster": [{"classId": "swordsman", "name": "队长"}],
 		"deploymentLimit": 1, "enemyUnits": [{"classId": "berserker", "x": 3, "y": 1}],
 		"victory": {"type": "defend_turns", "turns": 3},
@@ -144,7 +166,8 @@ func _run() -> void:
 		return
 	await battle.battle_ready
 	var ok: bool = battle.grid.units.size() == 2 and battle.chapter.playerUnits[0].name == "队长" \
-		and battle.renderer.atmosphere.weather == "fog" and not battle.renderer.atmosphere.layers.has("Weather") \
+		and battle.renderer.atmosphere.weather == "fog" and battle.renderer.atmosphere.weather_level == 5 \
+		and not battle.renderer.atmosphere.layers.has("Weather") \
 		and battle.turn.victory.type == &"defend_turns" and battle.turn.victory.turns == 3 \
 		and battle.is_processing_unhandled_input() and battle._save_identity.is_empty()
 	if not ok:

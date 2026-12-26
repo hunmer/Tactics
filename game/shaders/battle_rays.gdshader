@@ -3,6 +3,7 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
 #include "battle_sky.gdshaderinc"
 uniform vec2 wind;
 uniform float night;
+uniform float clear_amount = 1.0;
 varying vec2 aperture;
 varying flat vec3 radiance;
 varying flat vec2 drift;
@@ -47,5 +48,5 @@ void fragment() {
 		bands *= mix(0.30, 1.0, opening);
 	}
 	ALBEDO = radiance;
-	ALPHA = bands;
+	ALPHA = bands * clear_amount;
 }

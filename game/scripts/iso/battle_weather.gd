@@ -3,14 +3,26 @@ extends RefCounted
 
 const PuddleMap := preload("res://scripts/iso/battle_steps.gd").PuddleMap
 const WeatherAudio = preload("res://scripts/iso/battle_weather_audio.gd")
-const WIND_STRENGTH := {"clear": 1.0, "rain": 1.7, "snow": 1.2, "fog": 1.0, "sandstorm": 2.8}
+const Modes := preload("res://scripts/story/cutscene_script.gd")
+const DEFAULT_LEVEL := Modes.DEFAULT_WEATHER_LEVEL
+const FADE_SECONDS := 2.0
+# 三级沿用原来的雾量、沙量。高等级缩小增幅，保留焦点附近的对比度。
+const LEVEL_AMOUNTS := [0.35, 0.65, 1.0, 1.2, 1.4]
 var weather_audio: WeatherAudio
 var flash := Vector2.ZERO
 var weather := "clear"
+var weather_level := DEFAULT_LEVEL
+# x 为迷雾、y 为沙尘。目标天气立即生效，画面从当前混合值过渡。
+var haze := Vector2.ZERO
+var _haze_start := Vector2.ZERO
+var _haze_target := Vector2.ZERO
+var _fade_time := FADE_SECONDS
 var precipitating: bool:
 	get: return weather == "rain" or weather == "snow"
-var particle_layer: String:
-	get: return "Weather" if precipitating else ("Sandstorm" if weather == "sandstorm" else "")
+var has_sand: bool:
+	get: return weather == "sandstorm" or haze.y > 0.0
+var clear_amount: float:
+	get: return maxf(0.0, 1.0 - (haze.x + haze.y))
 var wetness := 0.0
 var intensity := 0.0
 var snow_cover := 0.0
@@ -51,6 +63,12 @@ func remove_ground(cell: Vector2i) -> void:
 
 
 func advance(delta: float) -> void:
+	if _fade_time < FADE_SECONDS:
+		_fade_time = minf(_fade_time + delta, FADE_SECONDS)
+		if _fade_time == FADE_SECONDS:
+			haze = _haze_target
+		else:
+			haze = _haze_start.lerp(_haze_target, smoothstep(0.0, FADE_SECONDS, _fade_time))
 	if precipitating or snow_cover > 0.0:
 		_advance_weather(delta)
 	if weather_audio != null and (precipitating or weather_audio.active):
@@ -69,8 +87,19 @@ func advance(delta: float) -> void:
 						region.layers.Puddles.visible = wetness > 0.0
 
 
-func set_mode(mode: String) -> void:
-	var next := mode if WIND_STRENGTH.has(mode) else "clear"
+func set_mode(mode: String, level: int) -> void:
+	var next := mode if mode in Modes.WEATHERS else "clear"
+	weather_level = clampi(level, 1, LEVEL_AMOUNTS.size()) if next in Modes.LEVELED_WEATHERS else DEFAULT_LEVEL
+	var target := Vector2.ZERO
+	if next == "fog":
+		target.x = LEVEL_AMOUNTS[weather_level - 1]
+	elif next == "sandstorm":
+		target.y = LEVEL_AMOUNTS[weather_level - 1]
+	# 调级或中途改天气时从当下浓度接续。重建地形和重复设置不重启过渡。
+	if target != _haze_target:
+		_haze_start = haze
+		_haze_target = target
+		_fade_time = 0.0 if haze != target else FADE_SECONDS
 	if next != weather:
 		if flash.y > 0.0:
 			set_flash(Vector2.ZERO)
@@ -78,6 +107,11 @@ func set_mode(mode: String) -> void:
 		_weather_age = 0.0
 		fall_time = 0.0
 		intensity = 0.32 if precipitating else 0.0
+
+
+func wind_strength() -> float:
+	var base := 1.7 if weather == "rain" else (1.2 if weather == "snow" else 1.0)
+	return lerpf(1.0, base, clear_amount) - 0.35 * haze.x + 1.8 * haze.y
 
 
 func sync_materials() -> void:
@@ -192,11 +226,8 @@ func _sync_snow() -> void:
 
 
 func overcast() -> float:
-	if weather == "sandstorm":
-		return 0.9
-	if weather == "fog":
-		return 0.82
-	return 0.0 if weather == "clear" else 0.58 + intensity * 0.42
+	var clouds := 0.58 + intensity * 0.42 if precipitating else 0.0
+	return maxf(clouds, minf(1.0, 0.82 * haze.x + 0.9 * haze.y))
 
 
 func _sync_storm(update_sky := true) -> void:
@@ -216,14 +247,8 @@ func sync_sky() -> void:
 	_field.valley.set_shader_parameter("overcast", overcast())
 	_field.weather_material.set_shader_parameter("rain_amount", intensity if weather == "rain" else 0.0)
 	_field.weather_material.set_shader_parameter("snow_amount", intensity if weather == "snow" else 0.0)
-	_field.weather_material.set_shader_parameter("fog_enabled", weather == "fog")
-	_field.weather_material.set_shader_parameter("sandstorm", weather == "sandstorm")
-	if precipitating:
-		_field.sky.fog_density = 0.33 + intensity * 0.22
-	elif weather == "sandstorm":
-		_field.sky.fog_density = 0.72
-	else:
-		_field.sky.fog_density = 0.64 if weather == "fog" else 0.22
+	var base := 0.33 + intensity * 0.22 if precipitating else 0.22
+	_field.sky.fog_density = maxf(base, 0.22 + 0.42 * haze.x + 0.50 * haze.y)
 
 
 func _advance_weather(delta: float) -> void:

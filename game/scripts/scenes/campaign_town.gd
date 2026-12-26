@@ -68,6 +68,7 @@ var hero: Dictionary
 var actor: UnitSprite3D
 var _lantern: OmniLight3D
 var _lantern_energy := Torch.DEFAULT_LIGHT_ENERGY
+var _weather_levels := {}
 var moving := false
 var _route: Array = []
 var _paused_mount := ""
@@ -286,8 +287,10 @@ func _setup_environment_controls() -> void:
 	for mode in CutsceneScript.WEATHERS:
 		var button := row.get_node(mode) as Button
 		button.visible = not indoor
-		button.button_pressed = renderer.atmosphere.weather == mode
-		button.pressed.connect(set_weather.bind(mode))
+		button.pressed.connect(func(): set_weather(mode, _weather_levels.get(mode, CutsceneScript.DEFAULT_WEATHER_LEVEL)))
+	var level := panel.get_node("Rows/Lantern/WeatherLevel/Slider") as HSlider
+	level.value_changed.connect(func(value: float): set_weather(renderer.atmosphere.weather, int(value)))
+	_sync_weather_controls()
 	var clock := row.get_node("Clock") as Label
 	var slider := row.get_node("Time") as HSlider
 	slider.value = roundi(_lighting_progress * 1440.0)
@@ -309,10 +312,22 @@ func _setup_environment_controls() -> void:
 	layout.call()
 
 
-func set_weather(mode: String) -> void:
-	renderer.atmosphere.set_weather(mode)
-	# 剧场也能改变天气，返回漫步时选中项应与地图一致。
-	$EnvironmentControls/Rows/Row.get_node(renderer.atmosphere.weather).button_pressed = true
+func set_weather(mode: String, level: int = CutsceneScript.DEFAULT_WEATHER_LEVEL) -> void:
+	renderer.atmosphere.set_weather(mode, level)
+	_sync_weather_controls()
+
+
+## 地图和剧场指定的等级也会成为本场景下次手动切换时的默认值。
+func _sync_weather_controls() -> void:
+	var atmosphere: Node3D = renderer.atmosphere
+	var button := $EnvironmentControls/Rows/Row.get_node(atmosphere.weather) as Button
+	button.button_pressed = true
+	var controls := $EnvironmentControls/Rows/Lantern/WeatherLevel as HBoxContainer
+	controls.visible = not chapter.get("indoor", false) and atmosphere.weather in CutsceneScript.LEVELED_WEATHERS
+	if controls.visible:
+		_weather_levels[atmosphere.weather] = atmosphere.weather_level
+		controls.get_node("Slider").set_value_no_signal(atmosphere.weather_level)
+		controls.get_node("Caption").text = "%s %d 级" % [button.text, atmosphere.weather_level]
 
 
 func _bind_lantern_controls(row: HBoxContainer) -> void:

@@ -1,5 +1,5 @@
 // levelLogic.d.mts — levelLogic.mjs 的类型门面（deno check / tsc 消费）。
-import type { WeatherMode } from "../../../shared/cutscene.mjs"
+import type { WeatherLevel, WeatherMode } from "../../../shared/cutscene.mjs"
 
 export interface CampaignApiErrorShape {
   status: number
@@ -69,6 +69,8 @@ export interface LevelForm {
   bgm: string
   /** 空串 = 继承地图配置。 */
   weather: "" | WeatherMode
+  /** 迷雾、沙尘暴默认 3 级。 */
+  weatherLevel?: WeatherLevel
   /** 0..23 小时；空串 = 继承地图配置。 */
   timeOfDay: string
 }

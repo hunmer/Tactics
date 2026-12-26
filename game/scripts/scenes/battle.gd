@@ -661,7 +661,8 @@ func _setup_b2_render() -> void:
 		board.camera.environment = ambient
 		renderer.atmosphere.set_indoors(true)
 	else:
-		renderer.atmosphere.set_weather(chapter.get("weather", "clear"))
+		renderer.atmosphere.set_weather(chapter.get("weather", "clear"),
+			chapter.get("weather_level", BattlefieldLoaderScript.CutsceneScript.DEFAULT_WEATHER_LEVEL))
 	renderer.set_torch_blocks(chapter.get("torches", []))
 	var animal_cells := {}
 	for entry: Dictionary in chapter.get("animals", []):

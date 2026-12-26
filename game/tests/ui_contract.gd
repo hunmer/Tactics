@@ -73,6 +73,9 @@ func _check_layouts() -> void:
 			_expect(layout.has_node("%SkillPortrait"), "出招卡应预置发动者头像")
 		if key == "town_environment":
 			_expect(layout.has_node("Rows/Row/sandstorm"), "漫步面板应预置沙尘暴按钮")
+			var level := layout.get_node_or_null("Rows/Lantern/WeatherLevel/Slider") as HSlider
+			_expect(level != null and level.min_value == 1 and level.max_value == 5 and level.step == 1
+				and level.value == 3 and level.tick_count == 5, "天气强度应有五档，默认三级")
 		if required.has(key):
 			_expect(layout.has_node(required[key]), file + " 缺少固定控件 " + required[key])
 			required.erase(key)

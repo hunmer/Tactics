@@ -153,8 +153,8 @@ func place_actor(sprite: UnitSprite3D, to: Variant) -> void:
 	sprite.update_state()
 
 
-func set_weather(mode: String) -> void:
-	town.set_weather(mode)
+func set_weather(mode: String, level: int = CutsceneScript.DEFAULT_WEATHER_LEVEL) -> void:
+	town.set_weather(mode, level)
 
 
 ## 跳过：进行中的走位与镜头补间直接快进到终点（回调照常触发）。

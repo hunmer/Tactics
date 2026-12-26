@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 
 import { dirname, join } from "node:path"
 import express from "express"
 import { applyMapType, BattlefieldError, inspectBattlefield } from "../shared/battlefield.mjs"
-import { CUTSCENE_WEATHERS } from "../shared/cutscene.mjs"
+import { CUTSCENE_WEATHERS, weatherLevelError } from "../shared/cutscene.mjs"
 import { validateDialogue } from "../shared/dialogue.mjs"
 import { readLibrary } from "./assets.mjs"
 import { mapPath, readMapEnvelope } from "./map-storage.mjs"
@@ -36,7 +36,7 @@ const PROJECT_NOT_FOUND = "找不到游戏档案。"
 const LEVEL_NOT_FOUND = "找不到关卡。"
 const MAP_NOT_FOUND = "关卡引用的地图草稿不存在。"
 
-const KNOWN_LEVEL_KEYS = ["mapId", "mapRevision", "name", "published", "testMap", "mapType", "isDefault", "units", "victory", "defeat", "reinforcements", "dialogues", "unlock", "rewards", "backdrop", "bgm", "weather", "time_of_day"]
+const KNOWN_LEVEL_KEYS = ["mapId", "mapRevision", "name", "published", "testMap", "mapType", "isDefault", "units", "victory", "defeat", "reinforcements", "dialogues", "unlock", "rewards", "backdrop", "bgm", "weather", "weather_level", "time_of_day"]
 const KNOWN_UNITS_KEYS = ["playerUnits", "enemyUnits"]
 const KNOWN_REWARD_BRANCH_KEYS = ["first_clear", "repeat"]
 const KNOWN_REWARD_ENTRY_KEYS = ["gold", "items", "loot_table", "loot_rolls"]
@@ -164,6 +164,8 @@ export function validateLevelDocument(document, hasStage = () => false) {
   if (document.weather !== undefined && !CUTSCENE_WEATHERS.includes(document.weather)) {
     return { error: `天气必须是 ${CUTSCENE_WEATHERS.join("/")}。`, path: "level.weather" }
   }
+  const levelError = weatherLevelError(document.weather, document.weather_level)
+  if (levelError) return { error: levelError, path: "level.weather_level" }
   if (document.time_of_day !== undefined && (!Number.isInteger(document.time_of_day) || document.time_of_day < 0 || document.time_of_day > 23)) {
     return { error: "时间必须是 0 到 23 的整数小时。", path: "level.time_of_day" }
   }
@@ -259,7 +261,7 @@ export function validateRewardsStructure(rewards, where) {
 
 // 合成战场文档：地图提供地形 / 布局 / 静态摆放，关卡覆盖战斗侧内容。
 // 覆盖语义：units 的 side、victory、defeat、reinforcements「出现即整体替换」；
-// dialogues / unlock 声明式保留；环境字段（bgm / weather / time_of_day）覆盖地图配置；
+// dialogues / unlock 声明式保留；覆盖天气时一并覆盖等级，省略等级即恢复默认。
 // 关卡元数据（mapId / mapRevision / rewards）不进战场文档。
 export function compileLevel(mapDocument, levelDocument) {
   const compiled = { ...stripRetiredMapMetadata(mapDocument) }
@@ -269,7 +271,8 @@ export function compileLevel(mapDocument, levelDocument) {
       if (levelDocument.units[side] !== undefined) compiled[side] = levelDocument.units[side]
     }
   }
-  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "time_of_day"]) {
+  if (levelDocument.weather !== undefined) delete compiled.weather_level
+  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day"]) {
     if (levelDocument[key] !== undefined) compiled[key] = levelDocument[key]
   }
   return applyMapType(compiled, levelDocument)

@@ -11,7 +11,7 @@
 // 本文件纯逻辑 + fetch 注入（Node 测试直接覆盖，不依赖浏览器）。
 
 import { applyMapType, inspectBattlefield } from "../../../shared/battlefield.mjs"
-import { CUTSCENE_WEATHERS } from "../../../shared/cutscene.mjs"
+import { CUTSCENE_WEATHERS, weatherLevelError } from "../../../shared/cutscene.mjs"
 import { validateDialogue } from "../../../shared/dialogue.mjs"
 
 const LEVEL_NAME_MAX = 80
@@ -185,6 +185,7 @@ export function levelDocumentToForm(document) {
   }
   if (typeof document.bgm === "string") form.bgm = document.bgm
   if (typeof document.weather === "string") form.weather = document.weather
+  if (Number.isInteger(document.weather_level)) form.weatherLevel = document.weather_level
   if (Number.isInteger(document.time_of_day)) form.timeOfDay = String(document.time_of_day)
   return form
 }
@@ -382,6 +383,9 @@ function toDocumentInternal(form) {
     }
     document.weather = weather
   }
+  const levelError = weatherLevelError(weather, form.weatherLevel)
+  if (levelError) return { error: levelError, path: "level.weather_level" }
+  if (form.weatherLevel !== undefined) document.weather_level = form.weatherLevel
   const timeText = typeof form.timeOfDay === "string" ? form.timeOfDay.trim() : ""
   if (timeText) {
     const hour = Number(timeText)
@@ -423,7 +427,8 @@ export function compileLevelPreview(mapDocument, levelDocument) {
       if (levelDocument.units[side] !== undefined) compiled[side] = levelDocument.units[side]
     }
   }
-  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "time_of_day"]) {
+  if (levelDocument.weather !== undefined) delete compiled.weather_level
+  for (const key of ["victory", "defeat", "reinforcements", "dialogues", "unlock", "backdrop", "bgm", "weather", "weather_level", "time_of_day"]) {
     if (levelDocument[key] !== undefined) compiled[key] = levelDocument[key]
   }
   return applyMapType(compiled, levelDocument)

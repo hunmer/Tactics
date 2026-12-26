@@ -247,13 +247,14 @@ func _check_fog(renderer: Node, camera: Camera3D) -> void:
 	field.advance(4.5)
 	var rain_material: ShaderMaterial = field.layers.Weather.material_override
 	field.set_weather("fog")
+	check(not field.layers.has("Weather") and field._drop_indices.is_empty() and not field.materials.has(rain_material)
+		and field.climate.flash == Vector2.ZERO, "转雾立即撤销闪电和降水批次")
+	field.advance(Field.Weather.FADE_SECONDS)
 	field.update_haze(camera)
 	check(field.weather == "fog" and sky.fog_density > clear_density
 		and sky.fog_depth_begin > camera.presentation_distance and sky.fog_depth_end < clear_end, "迷雾加深远景，保留焦点")
-	check(field._view._weather_overlay.visible and overlay.get_shader_parameter("fog_enabled") and overlay.get_shader_parameter("rain_amount") == 0.0
+	check(field._view._weather_overlay.visible and overlay.get_shader_parameter("fog_amount") == 1.0 and overlay.get_shader_parameter("rain_amount") == 0.0
 		and overlay.get_shader_parameter("cloud_map") == field.valley.get_shader_parameter("cloud_map"), "迷雾复用云图并清除雨幕")
-	check(not field.layers.has("Weather") and field._drop_indices.is_empty() and not field.materials.has(rain_material)
-		and field.climate.flash == Vector2.ZERO, "转雾立即撤销闪电和降水批次")
 	var day_color: Color = overlay.get_shader_parameter("fog_color")
 	var view: Vector4 = overlay.get_shader_parameter("fog_view")
 	field.set_night(1.0)
@@ -266,16 +267,17 @@ func _check_fog(renderer: Node, camera: Camera3D) -> void:
 	field.set_weather("snow")
 	field.advance(2.0)
 	var cover := field.snow_cover
-	check(not overlay.get_shader_parameter("fog_enabled") and field.layers.has("Weather"), "雾转雪恢复降水")
+	check(overlay.get_shader_parameter("fog_amount") == 0.0 and field.layers.has("Weather"), "雾转雪恢复降水")
 	field.set_weather("fog")
 	renderer.rebuild_all()
-	field.advance(1.0)
+	field.advance(Field.Weather.FADE_SECONDS)
 	check(field.snow_cover < cover and overlay.get_shader_parameter("snow_amount") == 0.0
 		and not field.layers.has("Weather") and not field.layers.Dust.visible, "重建后保持雾天，残雪继续消融")
 	field.set_weather("clear")
 	field.set_night(0.0)
+	field.advance(Field.Weather.FADE_SECONDS)
 	field.update_haze(camera)
-	check(not field._view._weather_overlay.visible and not overlay.get_shader_parameter("fog_enabled") and sky.fog_density == clear_density
+	check(not field._view._weather_overlay.visible and overlay.get_shader_parameter("fog_amount") == 0.0 and sky.fog_density == clear_density
 		and sky.fog_depth_end == clear_end and field.layers.Dust.visible, "放晴恢复原雾距和微尘")
 
 
@@ -297,33 +299,88 @@ func _check_sandstorm(renderer: Node, camera: Camera3D) -> void:
 	var material := sand.material_override as ShaderMaterial
 	check(sand.visible and sand.multimesh.instance_count == field.drops.size()
 		and material.shader.get_shader_uniform_list().any(func(u): return u.name == "wind"), "普通地形也有随风飞沙")
-	check(overlay.shader.get_shader_uniform_list().any(func(u): return u.name == "sandstorm")
-		and overlay.get_shader_parameter("sandstorm") and not overlay.get_shader_parameter("fog_enabled")
+	check(overlay.shader.get_shader_uniform_list().any(func(u): return u.name == "sand_amount")
+		and overlay.get_shader_parameter("sand_amount") == 1.0 and overlay.get_shader_parameter("fog_amount") == 0.0
 		and field.sky.fog_density > clear_density and field.sky.fog_light_color.r > field.sky.fog_light_color.b
 		and field.sky.fog_depth_begin > camera.presentation_distance, "暖色沙墙在焦点后方加深")
-	var view: Vector4 = overlay.get_shader_parameter("fog_view")
+	var view: Vector2 = overlay.get_shader_parameter("sand_origin")
 	field.set_weather("sandstorm")
 	field.set_night(1.0)
 	field.advance(0.5)
 	field.update_haze(camera)
 	check(field.layers.Sandstorm == sand and material.get_shader_parameter("night") == 1.0
-		and overlay.get_shader_parameter("fog_color") == field.sky.fog_light_color, "重复切换复用批次，夜间沙尘同步变暗")
+		and overlay.get_shader_parameter("sand_color").is_equal_approx(field.sky.fog_light_color), "重复切换复用批次，夜间沙尘同步变暗")
 	check(field.strength > 1.7 and material.get_shader_parameter("wind") == field.wind
-		and overlay.get_shader_parameter("sand_wind") == field.wind and overlay.get_shader_parameter("fog_view") != view,
+		and overlay.get_shader_parameter("sand_wind") == field.wind and overlay.get_shader_parameter("sand_origin") != view,
 		"沙墙与飞沙共用阵风，入夜后继续移动")
 	field.set_reduced_effects(true)
 	check(not sand.visible and field._view._weather_overlay.visible, "低画质保留沙墙，隐藏细沙")
 	field.set_reduced_effects(false)
 	field.set_night(0.0)
 	field.set_weather("fog")
-	check(not is_instance_valid(sand) and not field.materials.has(material) and not overlay.get_shader_parameter("sandstorm")
-		and overlay.get_shader_parameter("fog_enabled") and field.sky.fog_light_color == clear_color, "转雾回收飞沙并恢复冷色")
+	field.advance(1.0)
+	check(overlay.get_shader_parameter("fog_amount") == 0.5 and overlay.get_shader_parameter("sand_amount") == 0.5
+		and material.get_shader_parameter("sand_amount") == 0.5 and field.layers.Sandstorm == sand, "沙墙与飞沙同步淡出，同时起雾")
+	field.advance(1.0)
+	check(not is_instance_valid(sand) and not field.materials.has(material) and overlay.get_shader_parameter("sand_amount") == 0.0
+		and overlay.get_shader_parameter("fog_amount") == 1.0 and field.sky.fog_light_color == clear_color, "转雾回收飞沙并恢复冷色")
 	field.set_weather("sandstorm")
 	renderer.rebuild_all()
 	check(field.layers.has("Sandstorm") and not field.layers.Dust.visible, "重建地形保留飞沙")
+	field.advance(Field.Weather.FADE_SECONDS)
 	field.set_weather("clear")
+	field.advance(Field.Weather.FADE_SECONDS)
 	check(not field.layers.has("Sandstorm") and field.strength == 1.0 and field.sky.fog_density == clear_density
 		and field.sky.fog_light_color == clear_color and not field._view._weather_overlay.visible, "放晴恢复风力与远景")
+
+
+func _check_weather_levels(renderer: Node, camera: Camera3D) -> void:
+	var field: Field = renderer.atmosphere
+	var overlay := field.weather_material
+	for mode in ["fog", "sandstorm"]:
+		var param := "fog_amount" if mode == "fog" else "sand_amount"
+		field.set_weather(mode)
+		check(field.weather_level == 3 and overlay.get_shader_parameter(param) == 0.0, mode + " 默认三级，从晴天开始")
+		field.advance(1.0)
+		check(field.layers.Dust.visible and field.layers.Dust.material_override.get_shader_parameter("clear_amount") == 0.5,
+			mode + " 起雾、扬沙时微尘逐渐淡出")
+		field.set_weather("clear")
+		check(overlay.get_shader_parameter(param) == 0.5 and field._view._weather_overlay.visible, mode + " 中途放晴不跳变")
+		field.advance(1.0)
+		check(overlay.get_shader_parameter(param) == 0.25, mode + " 从当前浓度消散")
+		field.set_weather(mode, 5)
+		field.advance(0.5)
+		var partial: float = overlay.get_shader_parameter(param)
+		renderer.rebuild_all()
+		field.set_weather(mode, 5)
+		check(field.weather_level == 5 and partial > 0.25 and overlay.get_shader_parameter(param) == partial, mode + " 重建与重复设置保留进度")
+		field.advance(1.5)
+		var peak: float = overlay.get_shader_parameter(param)
+		check(is_equal_approx(peak, 1.4), mode + " 反向切换仍在两秒内完成")
+		var previous := 0.0
+		var density := 0.0
+		var strength := 1.0
+		for level in range(1, 6):
+			field.set_weather(mode, level)
+			field.advance(1.0)
+			var middle: float = overlay.get_shader_parameter(param)
+			field.advance(1.0)
+			field.update_haze(camera)
+			var amount: float = overlay.get_shader_parameter(param)
+			check(field.weather_level == level and amount > previous and field.sky.fog_density > density
+				and field.sky.fog_depth_begin > camera.presentation_distance
+				and is_equal_approx(middle, (amount + (peak if level == 1 else previous)) * 0.5), "%s %d 级浓度与雾距" % [mode, level])
+			if mode == "sandstorm":
+				check(field.strength > strength and field.layers.Sandstorm.material_override.get_shader_parameter(param) == amount, "飞沙随等级增多，风力增强")
+			else:
+				check(field.strength < strength, "随雾量增加风速下降")
+			previous = amount
+			density = field.sky.fog_density
+			strength = field.strength
+		field.set_weather("clear")
+		field.advance(2.0)
+		check(field.climate.haze == Vector2.ZERO and not field._view._weather_overlay.visible
+			and not field.layers.has("Sandstorm"), mode + " 消散结束无残留")
 
 
 func _check_river_course() -> void:
@@ -803,6 +860,7 @@ func _check_streaming(camera: Camera3D) -> void:
 		"远离后回收水面、降水、积雪和格索引")
 	check(field._regions.size() == stream._loaded.size(), "环境区块跟随地形回收")
 	field.set_weather("sandstorm")
+	field.advance(1.0)
 	var far_region: Field.Region = field._regions[Vector2i(25, 25)]
 	var sand: MultiMeshInstance3D = far_region.layers.Sandstorm
 	var sand_material := sand.material_override
@@ -811,6 +869,8 @@ func _check_streaming(camera: Camera3D) -> void:
 	check(field._regions[center].layers.Sandstorm.material_override == sand_material
 		and field._drop_indices.is_empty(), "沙尘暴下新加载区块复用飞沙材质，不创建降水索引")
 	field.set_weather("snow")
+	check(field._regions[center].layers.has("Sandstorm") and field._regions[center].layers.has("Weather"), "雪花出现时保留消散中的飞沙")
+	field.advance(2.0)
 	check(not is_instance_valid(sand) and not field._regions[center].layers.has("Sandstorm")
 		and field._regions[center].layers.has("Weather"), "切回降雪回收所有区块的飞沙")
 	renderer.free()
@@ -1056,6 +1116,7 @@ func _run() -> void:
 	_check_weather_audio(renderer)
 	_check_fog(renderer, camera)
 	_check_sandstorm(renderer, camera)
+	_check_weather_levels(renderer, camera)
 	_check_edge_blend(renderer)
 	_check_river_course()
 	_check_water_tiles(renderer)

@@ -3,6 +3,7 @@ render_mode cull_disabled, unshaded, depth_draw_never;
 
 uniform vec2 wind;
 uniform float night;
+uniform float sand_amount = 0.0;
 varying flat vec4 grain;
 
 void vertex() {
@@ -34,5 +35,5 @@ void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float fade = max(0.0, 1.0 - dot(p, p));
 	ALBEDO = grain.rgb;
-	ALPHA = grain.a * (UV2.x < 0.25 ? fade * fade : smoothstep(0.0, 0.66, fade));
+	ALPHA = min(1.0, sand_amount * grain.a * (UV2.x < 0.25 ? fade * fade : smoothstep(0.0, 0.66, fade)));
 }

@@ -12,7 +12,7 @@ var focus_material := ShaderMaterial.new()
 var _backdrop: CanvasLayer
 var _focus: CanvasLayer
 var _weather_overlay: ColorRect
-var _weather := "clear"
+var _haze := Vector2.ZERO
 
 
 func _layer(host: Node, label: String, order: int) -> CanvasLayer:
@@ -56,10 +56,12 @@ func _size_backdrop(output: TextureRect, buffer: SubViewport) -> void:
 		buffer.size = Vector2i(maxi(2, roundi(320.0 * output.size.aspect())), 320)
 
 
-func set_weather(mode: String, night: float) -> void:
-	_weather = mode
+func set_weather(haze: Vector2, precipitating: bool, night: float) -> void:
+	_haze = haze
 	if _weather_overlay != null:
-		_weather_overlay.visible = mode != "clear"
+		_weather_overlay.visible = precipitating or haze != Vector2.ZERO
+		weather_material.set_shader_parameter("fog_amount", haze.x)
+		weather_material.set_shader_parameter("sand_amount", haze.y)
 		set_night(night)
 
 
@@ -88,11 +90,11 @@ func use_sky(host: Node, environment: Environment, air: BattleSky) -> void:
 func set_night(night: float) -> void:
 	if sky != null:
 		valley.set_shader_parameter("night", night)
-		if _weather == "sandstorm":
-			sky.fog_light_color = Color("e6aa60").lerp(Color("664739"), night)
-		else:
-			sky.fog_light_color = Color("c3d5df").lerp(Color("253452"), night)
-		weather_material.set_shader_parameter("fog_color", sky.fog_light_color)
+		var cool := Color("c3d5df").lerp(Color("253452"), night)
+		var warm := Color("e6aa60").lerp(Color("664739"), night)
+		sky.fog_light_color = cool.lerp(warm, minf(_haze.y, 1.0))
+		weather_material.set_shader_parameter("fog_color", cool)
+		weather_material.set_shader_parameter("sand_color", warm)
 
 
 ## CanvasLayer 独立于 3D 父节点，进入室内时同步隐藏。
@@ -119,13 +121,14 @@ func update_haze(camera: Camera3D, units: Dictionary, travel: Vector2, wind: Vec
 		focus_material.set_shader_parameter("focus_half_height", lerpf(0.33, 0.22, closeup))
 		_update_foreground(camera, closeup, units)
 	# 雾和沙尘都从焦点后方开始加深，近处随镜头与风场移动。
-	var foggy := _weather == "fog" or _weather == "sandstorm"
-	sky.fog_depth_begin = focus + (0.5 if foggy else 1.5)
-	sky.fog_depth_end = focus + (10.0 if foggy else 15.0)
-	if foggy:
-		var origin := Vector2(target.x, target.z) * 0.022 - travel * 0.04
-		if _weather == "sandstorm":
-			origin = Vector2(target.x, target.z) * 0.045 - travel * 0.19
+	var amount := _haze.x + _haze.y
+	sky.fog_depth_begin = focus + 1.5 - amount
+	sky.fog_depth_end = focus + 15.0 - 5.0 * amount
+	if amount > 0.0:
+		var center := Vector2(target.x, target.z)
+		var origin := center * 0.022 - travel * 0.04
+		if _haze.y > 0.0:
+			weather_material.set_shader_parameter("sand_origin", center * 0.045 - travel * 0.19)
 			weather_material.set_shader_parameter("sand_wind", wind)
 		weather_material.set_shader_parameter("fog_view", Vector4(origin.x, origin.y, axis.x, axis.z))
 

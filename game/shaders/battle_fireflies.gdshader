@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, unshaded, blend_add, depth_draw_never;
 uniform float night;
+uniform float clear_amount = 1.0;
 uniform vec2 wind;
 varying float glow;
 
@@ -15,5 +16,5 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = vec3(0.86,1.,0.31);
-	ALPHA = glow * (1.0 - smoothstep(0.1,0.5,length(UV-0.5)));
+	ALPHA = glow * clear_amount * (1.0 - smoothstep(0.1,0.5,length(UV-0.5)));
 }

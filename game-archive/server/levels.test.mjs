@@ -234,6 +234,11 @@ test("关卡环境覆盖校验 BGM、天气和时间的值域", async (t) => {
     assert.equal(rejected.response.status, 400)
     assert.equal(rejected.body.path, `level.${field}`)
   }
+  for (const [weather, weather_level] of [[undefined, 3], ["snow", 3], ["fog", "2"], ["sandstorm", 6]]) {
+    const rejected = await createLevel(studio.base, projectId, { mapId: map.id, weather, weather_level })
+    assert.equal(rejected.response.status, 400)
+    assert.equal(rejected.body.path, "level.weather_level")
+  }
 })
 
 test("关卡发布标记 published：布尔校验、列表返回与保存透传", async (t) => {
@@ -288,7 +293,7 @@ test("两关同图不同目标：战役发布合成声明式产物，固定修�
   const studio = await startStudio()
   t.after(() => studio.cleanup())
   const projectId = await createProject(studio.base)
-  const map = await createMap(studio.base, projectId, rowsDocument)
+  const map = await createMap(studio.base, projectId, { ...rowsDocument, weather: "sandstorm", weather_level: 5 })
 
   await putAsset(studio.base, projectId, { id: "ancient_grove", name: "古林", kind: "stage", stage: stageFromPreset(findStageBackdrop("ancient_grove")) })
   const levelA = await createLevel(studio.base, projectId, {
@@ -307,6 +312,7 @@ test("两关同图不同目标：战役发布合成声明式产物，固定修�
     mapId: map.id,
     name: "坚守战",
     weather: "fog",
+    weather_level: 2,
     victory: { type: "defend_turns", turns: 3 },
     units: { enemyUnits: [{ class: "berserker", name: "血斧卫", level: 4, x: 2, y: 1 }] },
   })
@@ -356,9 +362,11 @@ test("两关同图不同目标：战役发布合成声明式产物，固定修�
   assert.equal(level1Blob.backdrop, "ancient_grove")
   assert.equal(level1Blob.bgm, "bgm_battle_boss")
   assert.equal(level1Blob.weather, "rain")
+  assert.equal("weather_level" in level1Blob, false)
   assert.equal(level1Blob.time_of_day, 21)
   assert.equal(level2Blob.backdrop, undefined)
   assert.equal(level2Blob.weather, "fog")
+  assert.equal(level2Blob.weather_level, 2)
 
   // 幂等：同 levelsKey 同依赖重发 → 200 同版本，不落新文件。
   const again = await publishCampaign(studio.base, projectId, [levelA.body.id, levelB.body.id])

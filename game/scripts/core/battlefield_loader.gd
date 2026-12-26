@@ -11,7 +11,8 @@
 ##     "description": "……",                # 可选，UI 列表里展示
 ##     "hosting": false,                   # 可选，true=进战斗后玩家方托管自动打
 ##     "bgm": "bgm_battle_boss",           # 可选，音轨 ID；缺省继承游戏默认音乐
-##     "weather": "rain",                  # 可选：clear/rain/snow/fog/sandstorm
+##     "weather": "fog",                   # 可选：clear/rain/snow/fog/sandstorm
+##     "weather_level": 3,                 # 可选，仅迷雾和沙尘暴，整数 1..5，默认 3
 ##     "time_of_day": 21,                   # 可选，开场小时 0..23；之后继续昼夜循环
 ##     "legend": { "f": "forest" },        # 可选，单字符 → 地形名，覆盖默认表
 ##     "rows": [                           # 写法一：字符画（每行等长，缺省图例见 DEFAULT_LEGEND）
@@ -291,6 +292,10 @@ static func _build_chapter(d: Dictionary, file_id: String, allow_empty_sides := 
 		if typeof(d["weather"]) != TYPE_STRING or d["weather"] not in CutsceneScript.WEATHERS:
 			return { "ok": false, "error": "weather 只支持 %s" % "/".join(CutsceneScript.WEATHERS) }
 		chapter["weather"] = d.weather
+	if d.has("weather_level"):
+		if not CutsceneScript.valid_weather_level(d.get("weather", ""), d.weather_level):
+			return { "ok": false, "error": "weather_level 仅用于 fog/sandstorm，必须是 1..5 的整数" }
+		chapter["weather_level"] = int(d.weather_level)
 	if d.has("time_of_day"):
 		if not _is_json_int(d["time_of_day"]) or d["time_of_day"] < 0 or d["time_of_day"] > 23:
 			return { "ok": false, "error": "time_of_day 必须是 0..23 的整数小时" }

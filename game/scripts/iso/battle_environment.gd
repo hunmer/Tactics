@@ -35,6 +35,8 @@ const WEATHER_SHADERS := {
 var climate := Weather.new(self, _shared)
 var weather: String:
 	get: return climate.weather
+var weather_level: int:
+	get: return climate.weather_level
 var wetness: float:
 	get: return climate.wetness
 var intensity: float:
@@ -106,7 +108,16 @@ func set_indoors(indoor: bool) -> void:
 
 func advance(delta: float) -> void:
 	elapsed += delta
+	var previous_haze := climate.haze
+	var was_clear := climate.clear_amount > 0.0
 	climate.advance(delta)
+	if previous_haze != climate.haze:
+		_sync_haze()
+		if sky != null:
+			climate.sync_sky()
+		if was_clear != (climate.clear_amount > 0.0):
+			for region: Region in _regions.values():
+				_set_visibility(region)
 	if steps.track_movement(delta, units, elapsed, wetness, snow_cover):
 		_view.focus_dirty = true
 	if pulse.z > 0.0:
@@ -115,8 +126,9 @@ func advance(delta: float) -> void:
 			_shared.Grass.set_shader_parameter("pulse", pulse)
 	var gust := 0.85 + 0.28 * sin(elapsed * 0.79) + 0.12 * sin(elapsed * 1.93)
 	var gale := 1.0
-	if climate.precipitating or weather == "fog":
+	if climate.precipitating:
 		gale = 0.65 + intensity * (1.15 if weather == "snow" else 0.7)
+		gale = lerpf(1.0, gale, climate.clear_amount)
 	wind = direction.normalized() * maxf(strength, 0.0) * (gust * gale + pulse.z * 0.65)
 	if sky != null or not grounds.is_empty() or not vegetation.canopies.is_empty() or not roofs.is_empty():
 		_advance_sky(delta)
@@ -159,6 +171,7 @@ func _process(delta: float) -> void:
 
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 const SKY_LAYERS := ["Grass", "Glints", "Falls", "Rays", "Dust"]
+const CLEAR_LAYERS := ["Fireflies", "Rays", "Dust"]
 const NIGHT_LAYERS := ["Weather", "Sandstorm", "Puddles", "Cliffs", "Fireflies", "Rays", "Dust", "Glints", "Falls", "Leaves", "MapleLeaves"]
 const LANDSCAPES := ["forest", "desert", "alpine", "town"]
 var landscape_override := ""
@@ -214,7 +227,7 @@ func populate(renderer: Node) -> void:
 	valley.set_shader_parameter("landscape", LANDSCAPES.find(landscape))
 	if _shared.has("Cliffs"):
 		_shared.Cliffs.set_shader_parameter("landscape", LANDSCAPES.find(landscape))
-	set_weather(weather)
+	set_weather(weather, weather_level)
 	_advance_sky(0.0)
 
 
@@ -390,6 +403,8 @@ func batch(region: Region, label: String, points: Array[Vector3], size: Vector2,
 			_bind_corners(material)
 		if label in NIGHT_LAYERS:
 			material.set_shader_parameter("night", night)
+		if label in CLEAR_LAYERS:
+			material.set_shader_parameter("clear_amount", climate.clear_amount)
 		if label != "Glints":
 			_shared[label] = material
 		if label in SKY_LAYERS:
@@ -467,7 +482,7 @@ var focus_cursor: Node2D:
 func use_sky(environment: Environment) -> void:
 	_view.use_sky(self, environment, air)
 	climate.sync_sky()
-	_view.set_weather(weather, night)
+	_view.set_weather(climate.haze, climate.precipitating, night)
 
 
 func update_haze(camera: Camera3D) -> void:
@@ -507,13 +522,14 @@ func set_reduced_effects(enabled: bool) -> void:
 
 
 func _set_visibility(region: Region) -> void:
+	var clear := not _reduced_effects and not climate.precipitating and climate.clear_amount > 0.0
 	if region.layers.has("Sandstorm"):
 		region.layers.Sandstorm.visible = not _reduced_effects
 	if region.layers.has("Fireflies"):
-		region.layers.Fireflies.visible = not _reduced_effects and night > 0.05 and weather == "clear"
+		region.layers.Fireflies.visible = clear and night > 0.05
 	for label in ["Rays", "Dust"]:
 		if region.layers.has(label):
-			region.layers[label].visible = not _reduced_effects and night < 0.999 and weather == "clear"
+			region.layers[label].visible = clear and night < 0.999
 
 
 var _grid_size := Vector2i.ZERO
@@ -559,20 +575,39 @@ static func _layered_quads(layers_uv: Array[float]) -> ArrayMesh:
 	return mesh
 
 
-func set_weather(mode: String) -> void:
-	climate.set_mode(mode)
-	_view.set_weather(weather, night)
-	strength = Weather.WIND_STRENGTH[weather]
+func set_weather(mode: String, level: int = Weather.DEFAULT_LEVEL) -> void:
+	climate.set_mode(mode, level)
+	_sync_haze()
 	if not climate.precipitating:
 		_drop_indices.clear()
-	for label in WEATHER_SHADERS:
-		if label != climate.particle_layer and _shared.has(label):
-			materials.erase(_shared[label])
-			_shared.erase(label)
+		_release_weather_layer("Weather")
 	for region: Region in _regions.values():
 		_set_region_weather(region)
 		_set_visibility(region)
 	climate.sync_materials()
+
+
+func _sync_haze() -> void:
+	strength = climate.wind_strength()
+	_view.set_weather(climate.haze, climate.precipitating, night)
+	for label in CLEAR_LAYERS:
+		if _shared.has(label):
+			_shared[label].set_shader_parameter("clear_amount", climate.clear_amount)
+	if not climate.has_sand:
+		_release_weather_layer("Sandstorm")
+	elif _shared.has("Sandstorm"):
+		_shared.Sandstorm.set_shader_parameter("sand_amount", climate.haze.y)
+
+
+func _release_weather_layer(label: String) -> void:
+	if not _shared.has(label):
+		return
+	materials.erase(_shared[label])
+	_shared.erase(label)
+	for region: Region in _regions.values():
+		if region.layers.has(label):
+			region.layers[label].free()
+			region.layers.erase(label)
 
 
 func _set_region_weather(region: Region) -> void:
@@ -584,16 +619,14 @@ func _set_region_weather(region: Region) -> void:
 			_shared.Puddles.set_shader_parameter("basins", PuddleMap.texture())
 		_shared.Puddles.set_shader_parameter("raining", weather == "rain")
 		_shared.Puddles.set_shader_parameter("intensity", intensity)
-	var active := climate.particle_layer
-	for label in WEATHER_SHADERS:
-		if label != active and region.layers.has(label):
-			region.layers[label].free()
-			region.layers.erase(label)
-	if active.is_empty() or region.drops.is_empty():
+	if region.drops.is_empty():
 		return
-	if not region.layers.has(active):
-		batch(region, active, region.drops, Vector2.ONE, WEATHER_SHADERS[active])
+	if climate.has_sand and not region.layers.has("Sandstorm"):
+		batch(region, "Sandstorm", region.drops, Vector2.ONE, WEATHER_SHADERS.Sandstorm)
+		_shared.Sandstorm.set_shader_parameter("sand_amount", climate.haze.y)
 	if climate.precipitating:
+		if not region.layers.has("Weather"):
+			batch(region, "Weather", region.drops, Vector2.ONE, WEATHER_SHADERS.Weather)
 		_shared.Weather.set_shader_parameter("snow", weather == "snow")
 		_shared.Weather.set_shader_parameter("intensity", intensity)
 		_shared.Weather.set_shader_parameter("fall_time", climate.fall_time)

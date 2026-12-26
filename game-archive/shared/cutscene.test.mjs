@@ -66,6 +66,9 @@ test("步骤错误带精确路径", () => {
     [{ op: "place", actor: "a" }, "to"],
     [{ op: "place", actor: "a", to: "b" }, "to"],
     [{ op: "weather", mode: "storm" }, "mode"],
+    [{ op: "weather", mode: "fog", level: 0 }, "level"],
+    [{ op: "weather", mode: "sandstorm", level: 6 }, "level"],
+    [{ op: "weather", mode: "rain", level: 3 }, "level"],
   ]
   for (const [step, path] of cases) {
     const found = stepProblem(step)
@@ -83,6 +86,7 @@ test("章回剧场要求绑定幕，出退场和天气步骤合法", () => {
     { op: "place", actor: "a", to: null }, { op: "place", actor: "a", to: [2, 3] },
     { op: "weather", mode: "snow" }, { op: "weather", mode: "fog" },
     { op: "weather", mode: "sandstorm" },
+    { op: "weather", mode: "fog", level: 1 }, { op: "weather", mode: "sandstorm", level: 5 },
   ]
   assert.equal(cutscenesProblem([{ id: "a", trigger: "story", captions: { chapter: "ch", scene: "s" }, steps }]), null)
   assert.equal(cutsceneProblem({ id: "a", trigger: "story", steps }).path, "captions")

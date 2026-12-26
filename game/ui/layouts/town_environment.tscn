@@ -146,6 +146,31 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 10
 
+[node name="WeatherLevel" type="HBoxContainer" parent="Rows/Lantern"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Rows/Lantern/WeatherLevel"]
+layout_mode = 2
+custom_minimum_size = Vector2(88, 0)
+theme_override_colors/font_color = Color(1, 0.89, 0.627, 1)
+text = "迷雾 3 级"
+
+[node name="Slider" type="HSlider" parent="Rows/Lantern/WeatherLevel"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(112, 0)
+tooltip_text = "调整当前天气强度，1 级最弱，5 级最强。"
+min_value = 1.0
+max_value = 5.0
+step = 1.0
+value = 3.0
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Separator" type="VSeparator" parent="Rows/Lantern/WeatherLevel"]
+layout_mode = 2
+
 [node name="Caption" type="Label" parent="Rows/Lantern"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.89, 0.627, 1)

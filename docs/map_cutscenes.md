@@ -51,7 +51,9 @@
 | `wait` | `seconds` | 停顿 |
 | `join` | — | 等待所有 async 走位结束 |
 | `place` | `actor`，`to`（`[x, y]` 或 `null`） | 直接落位，用于出场和开幕站位。`null` 退场并让出格子，之后可再次出场 |
-| `weather` | `mode`（`clear`/`rain`/`snow`/`fog`/`sandstorm`） | 切换天气，`fog` 起雾，`sandstorm` 刮沙尘暴，`clear` 放晴 |
+| `weather` | `mode`（`clear`/`rain`/`snow`/`fog`/`sandstorm`），`level?` | 仅 `fog` 和 `sandstorm` 支持整数 1–5 级，默认 3 级。`clear` 让雾或沙尘逐渐消散 |
+
+例如 `{ "op": "weather", "mode": "fog", "level": 4 }` 会在 2 秒内过渡到四级迷雾。切换天气不阻塞后续动作。若要等雾完全升起再说话，在台词前插入 `{ "op": "wait", "seconds": 2 }`。
 
 同一演员的动作串行执行：上一个 async 走位没走完时，对该演员的 `face`/`say`/`move` 会等它走完。
 

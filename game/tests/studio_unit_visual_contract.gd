@@ -183,9 +183,26 @@ func _group_a_environment_config() -> void:
 		_expect(chapter.get("bgm") == "bgm_battle_boss", "A6 BGM 配置透传")
 		_expect(chapter.get("weather") == "rain", "A6 天气配置透传")
 		_expect(chapter.get("time_of_day") is int and chapter.time_of_day == 21, "A6 JSON 小时还原为整数")
+	for mode in ["fog", "sandstorm"]:
+		var weather_doc := _battlefield_doc()
+		weather_doc.weather = mode
+		var legacy := BattlefieldLoader.load_battlefield_inline(weather_doc)
+		_expect(legacy.ok and not legacy.chapter.has("weather_level"), "旧地图可省略天气等级 " + mode)
+		for level in [1, 5]:
+			weather_doc.weather_level = level
+			var result := BattlefieldLoader.load_battlefield_inline(JSON.parse_string(JSON.stringify(weather_doc)))
+			_expect(result.ok and result.chapter.get("weather_level") is int and result.chapter.weather_level == level,
+				"JSON 天气等级还原为整数 " + mode)
 	for invalid in [
 		{"bgm": "../escape"},
 		{"weather": "storm"},
+		{"weather_level": 3},
+		{"weather": "rain", "weather_level": 2},
+		{"weather": "fog", "weather_level": 0},
+		{"weather": "sandstorm", "weather_level": 6},
+		{"weather": "fog", "weather_level": 1.5},
+		{"weather": "sandstorm", "weather_level": "3"},
+		{"weather": "fog", "weather_level": null},
 		{"time_of_day": 24},
 		{"time_of_day": 12.5},
 		{"time_of_day": "12"},

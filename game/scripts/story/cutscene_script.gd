@@ -17,6 +17,8 @@ extends RefCounted
 const OPS: Array[String] = ["cinematic", "camera", "follow", "move", "face", "say", "wait", "join", "place", "weather"]
 const TRIGGERS: Array[String] = ["manual", "on_enter", "story"]
 const WEATHERS: Array[String] = ["clear", "rain", "snow", "fog", "sandstorm"]
+const LEVELED_WEATHERS: Array[String] = ["fog", "sandstorm"]
+const DEFAULT_WEATHER_LEVEL := 3
 const STYLES: Array[String] = ["bubble", "box"]
 const LEADER_REF := "@leader"
 const NARRATOR := "narrator"
@@ -188,7 +190,15 @@ static func parse_step(raw: Variant, has_captions := false) -> Dictionary:
 			if not WEATHERS.has(mode):
 				return {"error": "weather.mode 只支持 %s" % "/".join(WEATHERS)}
 			step.mode = mode
+			if source.has("level"):
+				if not valid_weather_level(mode, source.level):
+					return {"error": "weather.level 仅用于 fog/sandstorm，必须是 1..5 的整数"}
+				step.level = int(source.level)
 	return step
+
+
+static func valid_weather_level(mode: String, level: Variant) -> bool:
+	return mode in LEVELED_WEATHERS and _is_int(level) and level >= 1 and level <= 5
 
 
 ## 按 id 查剧场；找不到返回 {}。

@@ -18,7 +18,7 @@
 //   wait      { seconds }
 //   join      {}                                  等待所有 async 走位结束
 //   place     { actor, to: [x,y]|null }           直接落位（出场）；null 退场
-//   weather   { mode: "clear"|"rain"|"snow"|"fog"|"sandstorm" } 切换天气
+//   weather   { mode, level? }                    切换天气，迷雾和沙尘暴可设 1..5 级（默认 3）
 // 纯表现数据：不参与任何确定性哈希与随机种子。
 
 export const CUTSCENE_OPS = Object.freeze(["cinematic", "camera", "follow", "move", "face", "say", "wait", "join", "place", "weather"])
@@ -44,7 +44,7 @@ const STEP_KEYS = Object.freeze({
   wait: ["seconds"],
   join: [],
   place: ["actor", "to"],
-  weather: ["mode"],
+  weather: ["mode", "level"],
 })
 const CUTSCENE_KEYS = Object.freeze(["id", "title", "trigger", "captions", "cast", "steps"])
 
@@ -55,6 +55,17 @@ const isCell = (value) => Array.isArray(value) && value.length === 2 &&
 const isTarget = (value) => isRef(value) || isCell(value)
 const isSeconds = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= MAX_SECONDS
 const problem = (message, path) => ({ message, path })
+
+export function supportsWeatherLevel(mode) {
+  return mode === "fog" || mode === "sandstorm"
+}
+
+/** 地图、关卡和剧场共用等级规则。省略时由游戏应用默认值。 */
+export function weatherLevelError(mode, level) {
+  if (level === undefined) return null
+  if (!supportsWeatherLevel(mode)) return "只有迷雾和沙尘暴可以设置天气等级"
+  return Number.isInteger(level) && level >= 1 && level <= 5 ? null : "天气等级必须是 1 到 5 的整数"
+}
 
 /** cutscenes 整体校验：合法返回 null，否则 { message, path }（path 相对文档根）。 */
 export function cutscenesProblem(value) {
@@ -154,8 +165,11 @@ export function stepProblem(step, hasCaptions = false) {
     case "place":
       if (!isRef(step.actor)) return problem("place.actor 必须是演员引用", "actor")
       return step.to === null || isCell(step.to) ? null : problem("place.to 必须是 [x, y] 或 null（退场）", "to")
-    case "weather":
-      return CUTSCENE_WEATHERS.includes(step.mode) ? null : problem(`weather.mode 只支持 ${CUTSCENE_WEATHERS.join("/")}`, "mode")
+    case "weather": {
+      if (!CUTSCENE_WEATHERS.includes(step.mode)) return problem(`weather.mode 只支持 ${CUTSCENE_WEATHERS.join("/")}`, "mode")
+      const error = weatherLevelError(step.mode, step.level)
+      return error ? problem(error, "level") : null
+    }
     default:
       return null
   }

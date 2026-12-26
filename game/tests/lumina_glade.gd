@@ -2,6 +2,7 @@ extends Node
 ## 在编辑器中运行此场景。使用 Battle 的预览分支，不创建战旗记录，不推进回合。
 const Loader = preload("res://scripts/core/battlefield_loader.gd")
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
+const Weather = preload("res://scripts/iso/battle_weather.gd")
 var ready_for_capture := false
 var battle: Node
 var output := ProjectSettings.globalize_path("res://").path_join("../docs/lumina").simplify_path()
@@ -53,7 +54,8 @@ func _ready() -> void:
 	await get_tree().create_timer(0.72).timeout
 	for mode in ["fog", "sandstorm", "rain", "snow"]:
 		field.set_weather(mode)
-		await capture(mode)
+		# 前三张需等起雾、雾转沙和飞沙消散完成。
+		await capture(mode, Weather.FADE_SECONDS + 0.1 if mode != "snow" else 0.72)
 	field.set_weather("clear")
 	battle.set_lighting_cycle_progress(0.0)
 	await capture("night")

@@ -1,6 +1,6 @@
 import { conditionLabels, elementLabels } from "./battle_skill.mjs"
 import { scaledCells } from "./footprint.mjs"
-import { CUTSCENE_WEATHERS, cutscenesProblem } from "./cutscene.mjs"
+import { CUTSCENE_WEATHERS, cutscenesProblem, weatherLevelError } from "./cutscene.mjs"
 import { portalsProblem } from "./portal.mjs"
 // battlefield.mjs — 战场 JSON 的共享纯函数（Node 与浏览器同构）。
 // 契约对齐 scripts/core/battlefield_loader.gd（Godot 端加载器）：Web 侧只判定
@@ -1200,6 +1200,8 @@ function inspectPreserved(document) {
   if (document.weather !== undefined && !CUTSCENE_WEATHERS.includes(document.weather)) {
     throw fail(`天气必须是 ${CUTSCENE_WEATHERS.join("/")}`, "weather")
   }
+  const levelError = weatherLevelError(document.weather, document.weather_level)
+  if (levelError) throw fail(levelError, "weather_level")
   if (document.time_of_day !== undefined && (!isJsonInt(document.time_of_day) || document.time_of_day < 0 || document.time_of_day > 23)) {
     throw fail("time_of_day 必须是 0..23 的整数小时", "time_of_day")
   }

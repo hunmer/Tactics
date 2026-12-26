@@ -5,10 +5,12 @@ render_mode unshaded, blend_premul_alpha;
 uniform float rain_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float snow_amount : hint_range(0.0, 1.0) = 0.0;
 uniform vec2 lightning; // 落雷横坐标、闪光强度
-uniform bool fog_enabled = false;
-uniform bool sandstorm = false;
+uniform float fog_amount = 0.0;
+uniform float sand_amount = 0.0;
+uniform vec2 sand_origin;
 uniform vec2 sand_wind;
 uniform vec4 fog_color : source_color;
+uniform vec4 sand_color : source_color;
 uniform vec4 fog_view = vec4(0.0, 0.0, 0.707107, -0.707107); // 风场与镜头的相对位移、镜头右向 XZ
 uniform sampler2D cloud_map : filter_linear_mipmap, repeat_enable;
 
@@ -25,7 +27,7 @@ vec4 blowing_sand(vec2 uv, vec2 p, float vignette) {
 	vec2 along = speed > 0.001 ? sand_wind / speed : vec2(1.0, 0.0);
 	vec2 across = vec2(-along.y, along.x);
 	vec2 local = vec2(dot(p, along), dot(p, across));
-	vec2 flow = vec2(dot(fog_view.xy, along), dot(fog_view.xy, across));
+	vec2 flow = vec2(dot(sand_origin, along), dot(sand_origin, across));
 	vec2 bank_uv = (local + flow) * vec2(0.68, 1.25);
 	float bank = textureLod(cloud_map, bank_uv, 2.8).r;
 	vec2 trail_uv = (local + flow * 1.7) * vec2(0.83, 3.9) + vec2(0.32, bank * 0.13);
@@ -36,7 +38,7 @@ vec4 blowing_sand(vec2 uv, vec2 p, float vignette) {
 	float distance_fade = 1.0 - smoothstep(0.03, 0.50, uv.y);
 	float alpha = 0.105 + 0.24 * distance_fade + 0.14 * vignette + 0.05 * gust
 		+ dust * (0.4 + 0.45 * vignette + 0.28 * distance_fade);
-	vec3 tint = fog_color.rgb * mix(vec3(0.76, 0.58, 0.42), vec3(1.14, 1.14, 1.18), 0.50 + trail * 0.5 - bank * 0.35);
+	vec3 tint = sand_color.rgb * mix(vec3(0.76, 0.58, 0.42), vec3(1.14, 1.14, 1.18), 0.50 + trail * 0.5 - bank * 0.35);
 	return vec4(tint, 1.0) * min(alpha, 0.76);
 }
 
@@ -80,11 +82,20 @@ vec4 storm_tint(vec2 uv, float vignette) {
 
 void fragment() {
 	float vignette = smoothstep(0.24, 0.82, length(UV - vec2(0.5)));
-	if (sandstorm) {
-		COLOR = blowing_sand(UV, haze_plane(UV, SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x), vignette);
-	} else if (fog_enabled) {
-		COLOR = drifting_fog(UV, haze_plane(UV, SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x), vignette);
-	} else {
-		COLOR = storm_tint(UV, vignette);
+	vec4 haze = vec4(0.0);
+	if (fog_amount > 0.0 || sand_amount > 0.0) {
+		vec2 p = haze_plane(UV, SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x);
+		if (fog_amount > 0.0) {
+			haze += drifting_fog(UV, p, vignette) * fog_amount;
+		}
+		if (sand_amount > 0.0) {
+			haze += blowing_sand(UV, p, vignette) * sand_amount;
+		}
+		// 预乘透明度和颜色一起限制，最浓时仍保留地图轮廓。
+		haze *= min(1.0, 0.86 / max(haze.a, 0.001));
 	}
+	if (rain_amount > 0.0 || snow_amount > 0.0) {
+		haze += storm_tint(UV, vignette) * (1.0 - haze.a);
+	}
+	COLOR = haze;
 }

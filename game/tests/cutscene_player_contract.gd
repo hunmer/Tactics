@@ -47,7 +47,7 @@ class FakeHost:
 	func place_actor(handle: String, to: Variant) -> void:
 		log.append("place:%s>%s" % [handle, to])
 		visible[handle] = to != null
-	func set_weather(mode: String) -> void: log.append("weather:" + mode)
+	func set_weather(mode: String, level: int) -> void: log.append("weather:%s:%d" % [mode, level])
 	func show_bubble(handle: String, text: String) -> void:
 		bubble = text
 		log.append("bubble:%s:%s" % [handle, text])
@@ -110,9 +110,13 @@ func _check_stage_ops() -> void:
 		{"op": "place", "actor": "keeper", "to": [1, 2]},
 		{"op": "move", "actor": "hero", "to": [3, 3], "async": true},
 		{"op": "weather", "mode": "snow"},
+		{"op": "weather", "mode": "fog"},
+		{"op": "weather", "mode": "fog", "level": 1},
+		{"op": "weather", "mode": "sandstorm", "level": 4},
 		{"op": "place", "actor": "hero", "to": null},
 	]), host, _captions())
-	var expected: Array[String] = ["begin:demo", "place:keeper>(1, 2)", "move:hero>3,3", "weather:snow", "arrive:hero", "place:hero><null>", "finish"]
+	var expected: Array[String] = ["begin:demo", "place:keeper>(1, 2)", "move:hero>3,3",
+		"weather:snow:3", "weather:fog:3", "weather:fog:1", "weather:sandstorm:4", "arrive:hero", "place:hero><null>", "finish"]
 	_check(host.log == expected, "落位与天气顺序：%s" % str(host.log))
 	player.queue_free()
 
