@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/srpg/responsive_actions.gd" id="actions_layout"]
 [ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Texture2D" path="res://assets/ui/backgrounds/kraft_paper.png" id="paper"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/portraits/liya_bust.png" id="preview"]
@@ -232,7 +233,10 @@ text_overrun_behavior = 3
 vertical_alignment = 1
 text = "剧情"
 
-[node name="DialogueControls" type="HBoxContainer" parent="MarginContainer/DialoguePanel" groups=["action_footer"]]
+[node name="DialogueControls" type="BoxContainer" parent="MarginContainer/DialoguePanel" groups=["action_footer"]]
+script = ExtResource("actions_layout")
+phone_height = 48
+stack_in_portrait = false
 layout_mode = 1
 anchor_left = 0.18
 anchor_top = 1.0

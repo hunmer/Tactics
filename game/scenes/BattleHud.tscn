@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/srpg/responsive_actions.gd" id="actions_layout"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_battle_hud.gd" id="hud"]
 [ext_resource type="Shader" path="res://ui/srpg/srpg_portrait.gdshader" id="portrait"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
@@ -199,10 +200,14 @@ layout_mode = 2
 theme_type_variation = &"SrpgGold"
 horizontal_alignment = 1
 
-[node name="BattleTurnButtons" type="VBoxContainer" parent="BattleTurnControls/Body"]
+[node name="BattleTurnButtons" type="BoxContainer" parent="BattleTurnControls/Body"]
 layout_mode = 2
-script = ExtResource("v_box")
-gap = 4
+vertical = true
+theme_override_constants/separation = 4
+script = ExtResource("actions_layout")
+phone_width = 200
+phone_height = 80
+stack_in_portrait = false
 custom_minimum_size = Vector2(200, 0)
 
 [node name="EndTurnButton" type="Button" parent="BattleTurnControls/Body/BattleTurnButtons"]

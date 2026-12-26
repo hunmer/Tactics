@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/srpg/responsive_actions.gd" id="actions_layout"]
 [ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_0i6tb"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_05.png" id="2_2iuy3"]
@@ -613,7 +614,8 @@ horizontal_alignment = 2
 unique_name_in_owner = true
 wait_time = 1.8
 one_shot = true
-[node name="ShopCommands" type="HBoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
+[node name="ShopCommands" type="BoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
+script = ExtResource("actions_layout")
 layout_mode = 2
 theme_override_constants/separation = 12
 

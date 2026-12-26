@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/srpg/responsive_actions.gd" id="actions_layout"]
 [ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_nsb3m"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_prwg8"]
@@ -174,7 +175,8 @@ theme_override_constants/separation = 8
 script = ExtResource("4_032vq")
 gap = 8
 
-[node name="ResultsControls" type="HBoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer" groups=["action_footer"]]
+[node name="ResultsControls" type="BoxContainer" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer" groups=["action_footer"]]
+script = ExtResource("actions_layout")
 layout_mode = 2
 theme_override_constants/separation = 12
 

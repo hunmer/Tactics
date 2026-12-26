@@ -79,6 +79,7 @@ func _run() -> void:
 		_stop_audio(screen)
 		screen.queue_free()
 		await process_frame
+	await _assert_phone_actions()
 	_actions.clear()
 	var routing_screen := Screen.new()
 	root.add_child(routing_screen)
@@ -121,7 +122,7 @@ func _assert_paper(panel: Control, label: String) -> void:
 
 
 func _assert_footer(view: Control, id: String, bounds: Rect2) -> void:
-	var row: HBoxContainer
+	var row: BoxContainer
 	for candidate in get_nodes_in_group("action_footer"):
 		if view.is_ancestor_of(candidate):
 			row = candidate
@@ -739,3 +740,48 @@ func _assert_scroll_direction(node: Node, id: String) -> void:
 			_check(node.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "Horizontal scroll in %s" % id)
 	for child: Node in node.get_children():
 		_assert_scroll_direction(child, id)
+
+
+func _assert_phone_actions() -> void:
+	var screen := Screen.new()
+	root.add_child(screen)
+	screen.transition_enabled = false
+	for pixels: Vector2i in [Vector2i(844, 390), Vector2i(1688, 780), Vector2i(390, 844), Vector2i(1024, 640), Vector2i(1920, 1080)]:
+		root.size = pixels
+		var phone := pixels.x < 1024
+		for id: String in Screen.SCREEN_IDS:
+			if id == "new_adventure":
+				continue
+			screen.show_screen(id, _model(id))
+			var view := screen.get_view(id)
+			_silence_buttons(view)
+			await process_frame
+			await process_frame
+			await process_frame
+			var row := view.find_child("BattleTurnButtons", true, false) as BoxContainer
+			for candidate in get_nodes_in_group("action_footer"):
+				if view.is_ancestor_of(candidate):
+					row = candidate
+			var label := "%s @ %s" % [id, pixels]
+			_check(row != null, "缺少操作栏 " + label)
+			if row == null:
+				continue
+			var stack := pixels.y > pixels.x and id not in ["battle", "dialogue"]
+			_check(row.vertical == (stack if phone else id == "battle"), "操作方向 " + label)
+			var previous := Rect2()
+			for button in row.get_children():
+				if not button is Button or not button.visible:
+					continue
+				var rect: Rect2 = button.get_global_rect()
+				_check(screen.get_global_rect().grow(1).encloses(rect) and not previous.intersects(rect), "按钮越界或重叠 %s %s %s" % [label, rect, screen.size])
+				previous = rect
+				if id != "battle":
+					_check(button.get_node("Keycap").visible != phone, "键帽 " + label)
+				if phone:
+					_check(rect.size.y >= (48 if id == "dialogue" else 80), "触控高度 " + label)
+				if not button.disabled:
+					button.grab_focus()
+					_check(button.has_focus(), "焦点 " + label)
+	_stop_audio(screen)
+	screen.queue_free()
+	await process_frame

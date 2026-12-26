@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/srpg/responsive_actions.gd" id="actions_layout"]
 [ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_thquv"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_b5j6v"]
@@ -309,7 +310,8 @@ theme_type_variation = &"SrpgText"
 text = "选择技能查看说明"
 horizontal_alignment = 1
 autowrap_mode = 3
-[node name="ActionFooter" type="HBoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
+[node name="ActionFooter" type="BoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
+script = ExtResource("actions_layout")
 layout_mode = 2
 theme_override_constants/separation = 12
 

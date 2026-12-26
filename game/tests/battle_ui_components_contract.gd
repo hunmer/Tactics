@@ -423,7 +423,7 @@ func _expect_hud_corners(ui: Node, viewport: Vector2i, hovered_name: String) -> 
 	_expect(is_equal_approx(order.get_rect().get_center().y, turn_bar.size.y * 0.5)
 		and order.position.y >= 20 and order.size.y >= 88,
 		"行动列表垂直居中并为金边和选中头像留足空间 %s" % viewport)
-	var buttons := hud.find_child("BattleTurnButtons", true, false) as VBoxContainer
+	var buttons := hud.find_child("BattleTurnButtons", true, false) as BoxContainer
 	var card := hud.get_node("BattleHoverUnit") as Control
 	var name_label := card.find_child("HoverUnitName", true, false) as Label
 	var viewport_rect := Rect2(Vector2.ZERO, Vector2(viewport))
@@ -434,12 +434,12 @@ func _expect_hud_corners(ui: Node, viewport: Vector2i, hovered_name: String) -> 
 		and absf(turn_bar.get_global_rect().end.y - map.get_global_rect().end.y) <= 1.0
 		and turn_bar.get_global_rect().end.x <= map.get_global_rect().position.x,
 		"行动序条应在底部与小地图同一行且不压小地图 %s" % viewport)
-	_expect(buttons != null and buttons.get_child_count() == 3 and viewport_rect.encloses(buttons.get_global_rect())
-		and buttons.get_global_rect().get_center().x > viewport.x / 2.0, "三个回合按钮应在右上角竖排 %s" % viewport)
+	_expect(buttons != null and buttons.vertical == (viewport.y > 540) and buttons.get_child_count() == 3 and viewport_rect.encloses(buttons.get_global_rect())
+		and buttons.get_global_rect().get_center().x > viewport.x / 2.0, "右上角三个回合按钮应在小窗横排、桌面竖排 %s" % viewport)
 	if buttons != null:
 		_expect(not buttons.get_global_rect().intersects(map.get_global_rect()), "回合按钮不能遮挡小地图")
 		for button: Button in buttons.get_children():
-			_expect(button.icon != null and button.size.x == buttons.size.x
+			_expect(button.icon != null and button.size.x == buttons.get_child(0).size.x
 				and button.size.x >= button.get_minimum_size().x + 2 * ComponentThemeScript.SPACE_MD,
 				"%s 应与其他按钮等宽并为图标和文字留出边距 %s" % [button.text, viewport])
 	var commands := hud.get_node("BattleCommands") as Control

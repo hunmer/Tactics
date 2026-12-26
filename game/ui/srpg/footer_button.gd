@@ -25,10 +25,15 @@ func _ready() -> void:
 		Bindings.watch(self, _refresh_keycap)
 	else:
 		_refresh_keycap()
+	set_phone_layout(false)
+
+
+func set_phone_layout(phone: bool) -> void:
+	$Keycap.visible = not phone
 	# 为键帽留出空间，按钮原生文字仍可随模型变化。
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		var style := get_theme_stylebox(state).duplicate() as StyleBox
-		style.content_margin_left = 41
+		style.content_margin_left = 12 if phone else 41
 		style.content_margin_right = 12
 		add_theme_stylebox_override(state, style)
 
