@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowRight,
+  BugPlay,
   Castle,
   ChevronLeft,
   ChevronRight,
@@ -801,6 +802,7 @@ const WORKSPACES: Array<{
   { key: "balance", label: "数值表", icon: Table2, description: "职业成长、等级与经验", iconClass: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300", },
   { key: "supports", label: "关系图谱", icon: Network, description: "角色分组、亲密度与支援会话", iconClass: "bg-rose-50 text-rose-500" },
   { key: "story", label: "故事分支", description: "章节幕次与分支连线", icon: GitBranch, iconClass: "bg-violet-50 text-violet-500 dark:bg-violet-500/15 dark:text-violet-300" },
+  { key: "debug", label: "调试总台", description: "分组试玩地图、剧情与战斗演出", icon: BugPlay, iconClass: "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300" },
   { key: "assets", label: "素材", description: "本地内置媒体只读浏览", icon: Layers3, iconClass: "bg-amber-50 text-amber-500 dark:bg-amber-500/15 dark:text-amber-300" },
   { key: "asset-editor", label: "素材编辑", description: "素材建档、生成与描述符编辑", icon: Paintbrush, iconClass: "bg-orange-50 text-orange-500 dark:bg-orange-500/15 dark:text-orange-300" },
   { key: "settings", label: "设置", description: "协作者、账号与版本历史", icon: Settings, iconClass: "bg-teal-50 text-teal-600 dark:bg-teal-500/15 dark:text-teal-300" },

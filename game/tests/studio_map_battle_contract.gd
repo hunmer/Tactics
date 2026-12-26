@@ -130,7 +130,13 @@ func _run() -> void:
 		key.keycode = KEY_D if sprint else KEY_A
 		key.shift_pressed = sprint
 		key.pressed = true
+		# push_input 只分发事件，不会更新 Input 的持续按键状态。
+		var hold_speed: bool = sprint and InputMap.has_action("tactics_speed")
+		if hold_speed:
+			Input.action_press("tactics_speed")
 		root.push_input(key, true)
+		if hold_speed:
+			Input.action_release("tactics_speed")
 		key.pressed = false
 		root.push_input(key, true)
 		var target := Vector2i(1, 1) if sprint else Vector2i(0, 1)

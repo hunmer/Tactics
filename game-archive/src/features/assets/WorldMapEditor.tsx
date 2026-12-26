@@ -1,13 +1,11 @@
-import { validWorldPoints, type WorldPoint, type Position } from "../../../shared/worldMap.mjs"
+import type { WorldPoint, Position } from "../../../shared/worldMap.mjs"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { getStory, type StoryFlow } from "../story/api"
-import { requestJson } from "./api"
-import { fetchResourceDirListing, resourceFileUrl, saveTextResource, uploadResourceFile } from "./resourceApi.mjs"
+import { resourceFileUrl, saveTextResource, uploadResourceFile } from "./resourceApi.mjs"
+import { getWorldMap, imagePath, pointsPath, previewWorldMapInGodot } from "./worldMapApi"
 
-const imagePath = "world_map/map.png"
-const pointsPath = "world_map/points.json"
 type Point = WorldPoint & { key: string }
 
 export function WorldMapEditor({ projectId }: { projectId: string }) {
@@ -29,14 +27,11 @@ export function WorldMapEditor({ projectId }: { projectId: string }) {
   useEffect(() => {
     let active = true
     async function load() {
-      const [dir, story] = await Promise.all([fetchResourceDirListing(projectId, "world_map"), getStory(projectId)])
-      const file = dir?.files.find(f => f.path === pointsPath)
-      const data = file ? await requestJson<WorldPoint[]>(resourceFileUrl(projectId, pointsPath, file.sha256)) : []
-      if (!validWorldPoints(data)) throw new Error("地图标注或路线格式错误")
+      const [world, story] = await Promise.all([getWorldMap(projectId), getStory(projectId)])
       if (!active) return
-      setPoints(data.map(p => ({ ...p, key: p.key ?? crypto.randomUUID() })))
+      setPoints(world.points.map(p => ({ ...p, key: p.key ?? crypto.randomUUID() })))
       setFlows(story.document.flows)
-      setImage(dir?.files.find(f => f.path === imagePath)?.sha256 ?? "")
+      setImage(world.image)
       setBusy(false)
       notify("")
     }
@@ -75,11 +70,7 @@ export function WorldMapEditor({ projectId }: { projectId: string }) {
     setBusy(true)
     notify("正在启动 Godot…")
     try {
-      await requestJson(`/api/v1/projects/${encodeURIComponent(projectId)}/world-map/godot-preview`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ points, startKey: end ? point.key : undefined }),
-      })
+      await previewWorldMapInGodot(projectId, points, end ? point.key : undefined)
       notify("已启动 Godot，预览不会保存修改")
     } catch (e) { notify(String(e)) }
     finally { setBusy(false) }

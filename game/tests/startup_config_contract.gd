@@ -28,6 +28,22 @@ func _run() -> void:
 	var loaded := StartupConfigScript.new(TEST_PATH)
 	_check(loaded.launch_scene() == recent_scene, "最近场景应跨实例恢复")
 	var before: String = FileAccess.get_file_as_string(TEST_PATH)
+	var args := root.get_node("SceneArgs")
+	var original_config = args.startup_config
+	args.startup_config = config
+	var preview := Node.new()
+	preview.scene_file_path = "res://scenes/test/ImmersiveStagePreview.tscn"
+	root.add_child(preview)
+	current_scene = preview
+	CmdArgs._parse_once()
+	for flag in ["studio-stage-preview", "studio-effect-preview"]:
+		CmdArgs._args[flag] = {"value": "snapshot.json", "explicit": true}
+		args._record_current_scene()
+		_check(FileAccess.get_file_as_string(TEST_PATH) == before, flag + " 不得覆盖最近场景")
+		CmdArgs._args.erase(flag)
+	current_scene = null
+	preview.free()
+	args.startup_config = original_config
 	config.record_scene("res://scenes/test/SkillTest.tscn")
 	_check(FileAccess.get_file_as_string(TEST_PATH) == before, "默认过滤场景不得写入配置")
 	_check(config.last_scene == recent_scene, "过滤场景应保留最近入口")

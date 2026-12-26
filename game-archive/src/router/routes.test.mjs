@@ -230,8 +230,15 @@ test("switchesWorkspace：视图或档案变化才需守卫；仅地图/素材/�
 })
 
 test("ROUTE_VIEWS 与 DEFAULT_VIEW 契约", () => {
-  assert.deepEqual(ROUTE_VIEWS, ["overview", "maps", "assets", "story", "supports", "balance", "asset-editor", "plugin"])
+  assert.deepEqual(ROUTE_VIEWS, ["overview", "maps", "assets", "story", "supports", "balance", "debug", "asset-editor", "plugin"])
   assert.equal(DEFAULT_VIEW, "overview")
+})
+
+test("调试总台保留档案，清理编辑器参数，切换档案时重载工作区", () => {
+  const route = parseRoute("?project=p1&view=debug&map=m1&asset=a1&path=dir&plugin=x1")
+  assert.equal(serializeRoute(route), "?project=p1&view=debug")
+  assert.ok(switchesWorkspace({ view: "maps", projectId: "p1" }, route))
+  assert.ok(switchesWorkspace(route, { ...route, projectId: "p2" }))
 })
 
 test("story 视图：无深链参数，切换视图/档案需过守卫", () => {

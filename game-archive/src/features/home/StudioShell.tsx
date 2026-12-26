@@ -2,6 +2,7 @@
 // 布局与视觉对齐 M-Play 仪表盘模板：渐变画布上的白色圆角外壳（左导航 / 主栏 / 右侧栏）。
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import {
+  BugPlay,
   Check,
   ChevronDown,
   ChevronRight,
@@ -41,7 +42,7 @@ import { PluginManagerDialog } from "@/plugins/PluginManagerDialog"
 import { usePluginRegistry } from "@/plugins/registry"
 import type { PluginNavItem } from "@/plugins/types"
 
-export type NavKey = "home" | "maps" | "assets" | "asset-editor" | "story" | "supports" | "balance" | "settings"
+export type NavKey = "home" | "maps" | "assets" | "asset-editor" | "story" | "supports" | "balance" | "debug" | "settings"
 
 /** 导航激活键：NavKey + 插件视图。插件项的激活态走注册表 activePluginId（openPlugin 通道），
  * 不经 onSelect，所以 onSelect 仍只收 NavKey。 */
@@ -177,6 +178,7 @@ const PRIMARY_NAV: NavItem[] = [
   { key: "balance", label: "数值表", icon: Table2 },
   { key: "supports", label: "关系图谱", icon: Network },
   { key: "story", label: "故事分支", icon: GitBranch },
+  { key: "debug", label: "调试总台", icon: BugPlay },
 ]
 
 const SECONDARY_NAV: NavItem[] = [
@@ -200,22 +202,24 @@ export function StudioNav({ active, onSelect }: StudioNavProps) {
   const [indicator, setIndicator] = useState<{ x: number; y: number } | null>(lastIndicatorPos)
 
   // 量取激活按钮在列表容器内的偏移（容器即 offsetParent，横向滚动的坐标系下同样成立）。
-  const measure = useCallback(() => {
+  const measure = useCallback((reveal = false) => {
     const el = listRef.current?.querySelector<HTMLElement>("[data-nav-active='true']")
-    if (el) setIndicator({ x: el.offsetLeft, y: el.offsetTop })
+    if (!el) return
+    setIndicator({ x: el.offsetLeft, y: el.offsetTop })
+    if (reveal) el.scrollIntoView({ block: "nearest", inline: "nearest" })
   }, [])
 
   // 挂载与激活项变化后重测：挂载首帧先停在接力位置，绘制后再滑动；
   // 同实例切换在下一帧重测滑动，两条路径的动画一致。
   useEffect(() => {
-    measure()
-  }, [active, activePluginId, measure])
+    measure(true)
+  }, [active, activePluginId, navPlugins.length, measure])
 
   // 布局翻转（移动端横排 ↔ 桌面竖排断点）时重测，避免滑块停留在旧布局坐标。
   useEffect(() => {
     const list = listRef.current
     if (!list || typeof ResizeObserver === "undefined") return
-    const observer = new ResizeObserver(() => measure())
+    const observer = new ResizeObserver(() => measure(true))
     observer.observe(list)
     return () => observer.disconnect()
   }, [measure])
@@ -258,7 +262,7 @@ export function StudioNav({ active, onSelect }: StudioNavProps) {
       <span
         aria-hidden
         className={cn(
-          "mt-1.5 hidden size-1.5 rounded-full bg-primary transition-[transform,opacity] duration-200 lg:block",
+          "mt-1.5 hidden size-1.5 rounded-full bg-primary transition-[transform,opacity] duration-200 lg:[@media(min-height:920px)]:block",
           current ? "scale-100 opacity-100" : "scale-0 opacity-0",
         )}
       />
@@ -281,7 +285,7 @@ export function StudioNav({ active, onSelect }: StudioNavProps) {
   return (
     <nav
       aria-label="游戏档案管理导航"
-      className="flex w-full shrink-0 items-center justify-between gap-2 border-b border-slate-100/90 px-3 py-3 lg:w-[88px] lg:flex-col lg:border-r lg:border-b-0 lg:py-8 dark:border-white/[0.07]"
+      className="flex w-full shrink-0 items-center justify-between gap-2 border-b border-slate-100/90 px-3 py-3 lg:w-[88px] lg:flex-col lg:border-r lg:border-b-0 lg:[@media(min-height:920px)]:py-8 dark:border-white/[0.07]"
     >
       <button
         type="button"
@@ -294,7 +298,7 @@ export function StudioNav({ active, onSelect }: StudioNavProps) {
       </button>
       <div
         ref={listRef}
-        className="no-scrollbar relative flex min-w-0 flex-1 items-center justify-center gap-1 overflow-x-auto lg:flex-none lg:flex-col lg:gap-6 lg:overflow-visible"
+        className="no-scrollbar relative flex min-h-0 min-w-0 flex-1 items-center justify-center-safe gap-1 overflow-x-auto lg:w-full lg:flex-col lg:[@media(min-height:800px)]:gap-3 lg:overflow-x-hidden lg:overflow-y-auto"
       >
         {/* 激活滑块：从上一个激活项滑动到当前激活项（跨分支卸载重挂载时接力）。 */}
         {indicator ? (

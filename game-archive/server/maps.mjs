@@ -48,7 +48,7 @@ function mapDirectory(mapsRoot, projectId) {
   return join(mapsRoot, projectId, "maps")
 }
 
-function readEnvelopes(mapsRoot, projectId) {
+export function listMapEnvelopes(mapsRoot, projectId) {
   let names
   try {
     names = readdirSync(mapDirectory(mapsRoot, projectId))
@@ -152,7 +152,7 @@ export function registerMapRoutes(app, { mapsRoot, assetsRoot, launchMapPreview,
     if (!requireProject(request, response)) return
     if (!authorize.preview(request, response, request.params.projectId)) return
     const projectId = request.params.projectId
-    const maps = readEnvelopes(mapsRoot, projectId)
+    const maps = listMapEnvelopes(mapsRoot, projectId)
       .map((envelope) => ({
         id: envelope.id,
         name: envelope.name,
@@ -352,6 +352,11 @@ export function cutsceneCaptions(cutscenes, captionsRoot) {
 }
 
 
+export function hasBattleSides(document) {
+  const hasPlayers = document.playerUnits?.length || (document.deploymentLimit && document.initialRoster?.length)
+  return Boolean(hasPlayers && document.enemyUnits?.length)
+}
+
 export function prepareMapPreview(draft, level, mapType, assetsRoot, projectId) {
   const previewLevel = level?.document ?? { mapType: draft.mapType }
   const { difficultyUnits, ...document } = compileLevel(draft,
@@ -360,8 +365,7 @@ export function prepareMapPreview(draft, level, mapType, assetsRoot, projectId) 
   if (document.mapType === "scene" && !document.playerUnits?.length) {
     return { error: "场景测试需要在地图上放置一个我方角色作为出生点。", path: "playerUnits" }
   }
-  const hasPlayers = document.playerUnits?.length || (document.deploymentLimit && document.initialRoster?.length)
-  if (!hasPlayers || !document.enemyUnits?.length) {
+  if (!hasBattleSides(document)) {
     for (const key of ["victory", "defeat", "reinforcements", "dialogues"]) delete document[key]
   }
   const references = collectReferencedAssetIds(document)

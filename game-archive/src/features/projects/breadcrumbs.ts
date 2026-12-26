@@ -46,6 +46,8 @@ export function buildWorkspaceBreadcrumbs(
       return [home, { label: "关系图谱" }]
     case "story":
       return [home, { label: "故事分支" }]
+    case "debug":
+      return [home, { label: "调试总台" }]
     default:
       return [home]
   }

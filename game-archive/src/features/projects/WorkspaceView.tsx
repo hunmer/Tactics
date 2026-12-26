@@ -8,6 +8,7 @@ import type { ReactNode } from "react"
 import { AssetEditorWorkspace } from "@/features/assets/AssetEditorWorkspace"
 import { AssetWorkspace } from "@/features/assets/AssetWorkspace"
 import { BalanceWorkspace } from "@/features/balance/BalanceWorkspace"
+import { DebugWorkspace } from "@/features/debug/DebugWorkspace"
 import { SupportWorkspace } from "@/features/story/SupportWorkspace"
 import { StoryWorkspace } from "@/features/story/StoryWorkspace"
 import { StudioNav, StudioShell, type NavKey, type StudioBreadcrumb } from "@/features/home/StudioShell"
@@ -76,6 +77,8 @@ export function WorkspaceView({ selected, view, mapId, pluginId, assetId, assetP
           registerExitGuard={registerExitGuard}
           onMapTitle={onMapTitle}
         />
+      ) : view === "debug" ? (
+        <DebugWorkspace key={selected.id} projectId={selected.id} />
       ) : view === "balance" ? (
         <BalanceWorkspace key={selected.id} projectId={selected.id} registerExitGuard={registerExitGuard} onExitTo={onExitTo} />
       ) : view === "supports" ? (

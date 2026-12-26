@@ -22,6 +22,8 @@ import { createLiveSync } from "./live-sync.mjs"
 import { createProjectChanges } from "./project-changes.mjs"
 import { createStateStore, createUser, findUserById } from "./state.mjs"
 import { createAccessGuard } from "./access.mjs"
+import { createGodotCheck } from "./godot-check.mjs"
+import { debugCatalog } from "./debug-catalog.mjs"
 import { movePathsToTrash } from "./trash.mjs"
 import { createGodotStagePreview, createGodotEffectPreview, createGodotPreview, createGodotStoryPreview, createGodotWorldMapPreview, resolveGodotProject } from "./godot-preview.mjs"
 
@@ -58,6 +60,7 @@ export function createApp({
 	launchWorldMapPreview,
 	launchEffectPreview,
 	launchStagePreview,
+	checkGodotLive,
 	seedContentRoot,
 	seedTerrainRoot = BUILTIN_TERRAIN_ROOT,
 	access,
@@ -218,6 +221,26 @@ export function createApp({
   })
 
   app.use("/api/v1", express.json({ limit: "16kb" }))
+
+  const checkLive = checkGodotLive ?? createGodotCheck({ gameRoot, godotBin, database, releasesRoot: releaseDirectory })
+  app.use("/api/v1/projects/:id/debug", (request, response, next) => {
+    const { id } = request.params
+    if (!isUUID(id) || !projectExists(id)) return response.status(404).json({ error: "找不到游戏档案。" })
+    if (authorize.preview(request, response, id)) next()
+  })
+  app.get("/api/v1/projects/:id/debug/catalog", (request, response) => {
+    response.set("Cache-Control", "no-store").json(debugCatalog(request.params.id, {
+      mapsRoot: mapsDirectory, assetsRoot: assetsDirectory, releasesRoot: releaseDirectory,
+    }))
+  })
+  app.post("/api/v1/projects/:id/debug/check", async (request, response) => {
+    if (!request.is("application/json")) return response.status(415).json({ error: "校验需要 JSON 请求。" })
+    try {
+      response.json(await checkLive(request.params.id))
+    } catch (error) {
+      response.status(503).json({ error: error.message })
+    }
+  })
 
   // 发布路由复用草稿存储读取信封；请求体只有 mapId 与 revision，16KB 上限足够。
   // 发布同时从项目素材库固化依赖快照，因此需要 assetsRoot。

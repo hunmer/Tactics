@@ -41,6 +41,21 @@ npm run dev
 - `STUDIO_RELEASES_ROOT` 留空时，发布快照和实时预览保存在本机 `~/.tactics/studio/releases/`。同一台电脑上的工作室与 Godot 读取相同目录。更换电脑可继续编辑草稿，需要历史版本时另行复制快照。
 - `.env`、缩略图、波形缓存和快照不随 Git 同步。
 
+## 调试总台
+
+选中档案后从总览或左侧导航进入「调试总台」，也可打开 `?project=<档案 ID>&view=debug`。搜索功能名或目标名，选择目标后点「启动」。其他页面保存内容后点「刷新」。本页保留最近 4 次运行记录，刷新目标后重跑使用新的列表。
+
+| 分组 | 可运行的测试 |
+| --- | --- |
+| 战场与探索 | 战场试玩（按已保存的难度阵容）、场景漫步、世界地图与指定起点 |
+| 战斗演出 | 技能特效自动开战、沉浸舞台站位与镜头 |
+| 剧情与镜头 | 指定地图剧场、整段流程、单幕对话、过场视频 |
+| 内容与同步 | 校验本机 live 战役快照，返回清单中的关卡数 |
+
+在 Studio 服务所在电脑配置 `GODOT_BIN` 和 `STUDIO_GAME_ROOT`（参见 [.env.example](.env.example)）。演示沿用各编辑器的临时快照和预览权限。「已启动」只确认进程创建，画面需在独立 Godot 窗口查看。战役校验通过 [Godot 内容 SDK](../game/scripts/studio/studio_local_sync.gd) 无窗口读取当前档案的 live 清单并检查文件，不回退到发布版。首次使用需先发布战役。live 重建失败时保留上次成功的快照，草稿数量可能与快照不同。
+
+[调试 SDK](src/features/debug/godotSdk.ts) 提供 `createGodotDebugSdk(projectId)`。用 `await sdk.list()` 取得 `targets` 和 `issues`，再将选中的目标传给 `await sdk.run(target)`。仅 `live` 返回校验报告，启动或校验失败会抛出错误。
+
 ## 接入外部编辑器
 
 1. 将独立网页编辑器构建为静态网页。使用 Vite 时可设置 `base: "./"`，使脚本、样式及图片的路径相对于插件入口。
