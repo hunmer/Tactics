@@ -1,5 +1,6 @@
 import { validWorldPoints, type WorldPoint } from "../../../shared/worldMap.mjs"
 import { requestJson } from "./api"
+import { previewHeaders } from "../../studioFetch.mjs"
 import { fetchResourceDirListing, resourceFileUrl } from "./resourceApi.mjs"
 
 export const imagePath = "world_map/map.png"
@@ -17,10 +18,10 @@ export async function getWorldMap(projectId: string) {
   }
 }
 
-export function previewWorldMapInGodot(projectId: string, points: WorldPoint[], startKey?: string) {
+export function previewWorldMapInGodot(projectId: string, points: WorldPoint[], startKey?: string, captureId?: string) {
   return requestJson<void>(`/api/v1/projects/${encodeURIComponent(projectId)}/world-map/godot-preview`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: previewHeaders(captureId),
     body: JSON.stringify({ points, startKey }),
   })
 }

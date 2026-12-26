@@ -280,7 +280,7 @@ func _configure_scene_args() -> bool:
 		if not loaded.get("ok", false):
 			var message := "地图预览加载失败：%s" % loaded.get("error", "未知错误")
 			push_error(message)
-			if DisplayServer.get_name() != "headless":
+			if not SceneArgs.preview_failed("地图预览加载失败，请检查地图和出场阵容。") and DisplayServer.get_name() != "headless":
 				OS.alert(message, "Godot 地图预览")
 			get_tree().quit(1)
 			return false
@@ -357,6 +357,7 @@ func _open_preview_town(target: Dictionary, arrival := Vector2i(-1, -1)) -> void
 		var loaded := WorkspaceScenes.load_scene(portal.map, maps_root)
 		if not loaded.ok:
 			push_error("场景切换失败：%s" % loaded.error)
+			SceneArgs.preview_failed("漫步预览失败，无法切换至出入口的目标地图。")
 			await _room_transition.reveal()
 			return
 		loaded.chapter["studio_asset_root"] = target.get("studio_asset_root", "")

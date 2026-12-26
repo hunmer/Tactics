@@ -26,8 +26,14 @@ func _initialize() -> void:
 		quit(1)
 		return
 	var outcome: Dictionary = run.result.outcome
+	var positions: Array = []
+	if str(outcome.stop_reason) in ["max_turns", "max_steps"]:
+		for unit: Dictionary in run.result.final_units:
+			if not unit.is_dead:
+				positions.append({"faction": unit.faction, "x": unit.x, "y": unit.y})
 	print("STUDIO_DEBUG_BATTLE " + JSON.stringify({
 		"seed": run.result.seed, "reason": outcome.stop_reason, "steps": outcome.steps,
+		"positions": positions,
 		"turns": mini(outcome.turns, run.result.limits.max_turns), "details": _trace(run),
 	}))
 	quit(0)

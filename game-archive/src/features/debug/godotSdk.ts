@@ -4,6 +4,7 @@ import { getMap, previewMapInGodot } from "../maps/api"
 import type { BattlefieldDocument } from "../maps/shared"
 import { difficulties, difficultyView, type Difficulty } from "../maps/unitDifficulty"
 import { getStory, playStoryFlow } from "../story/api"
+import { isDebugPngDataUrl } from "../../../shared/debugPng.mjs"
 
 type Step = { index: number; op: "camera" | "follow" | "say"; focus?: string; actor?: string; text?: string; line?: number }
 interface Catalog {
@@ -31,7 +32,8 @@ export type DebugTarget = { key: string; label: string } & (
 )
 export const outcomes = { critical: "暴击", block: "格挡", dodge: "闪避" }
 export type DebugOptions = { seed?: number; outcome?: keyof typeof outcomes; start?: number }
-export type DebugReport = { summary: string; issues: number; details: string[] }
+export type DebugReport = { summary: string; issues: number; details: string[]; battleMapImage?: string }
+export type PreviewState = { status: "running" | "closed" | "failed"; error?: string; dataUrl?: string; captureError?: string }
 export type DebugList = { targets: DebugTarget[]; issues: string[] }
 export type LiveReport = { version: "live"; levelCount: number }
 
@@ -118,7 +120,16 @@ export function createGodotDebugSdk(projectId: string) {
     return { targets, issues }
   }
 
-  async function run(target: DebugTarget, signal?: AbortSignal, options: DebugOptions = {}): Promise<void | LiveReport | DebugReport> {
+  async function capture(id: string, signal?: AbortSignal) {
+    const state = await requestJson<PreviewState>(`${path}/captures/${encodeURIComponent(id)}`, { signal, cache: "no-store" })
+    if (!["running", "closed", "failed"].includes(state?.status)) throw new Error("未收到有效的预览状态。")
+    if (state.dataUrl !== undefined && !isDebugPngDataUrl(state.dataUrl)) {
+      return { ...state, dataUrl: undefined, captureError: "预览截图格式无效。" }
+    }
+    return state
+  }
+
+  async function run(target: DebugTarget, signal?: AbortSignal, options: DebugOptions = {}, captureId?: string): Promise<void | LiveReport | DebugReport> {
     signal?.throwIfAborted()
     switch (target.kind) {
       case "autoBattle":
@@ -142,18 +153,18 @@ export function createGodotDebugSdk(projectId: string) {
       case "battle":
       case "walk":
       case "cutscene": {
-        if ("flowId" in target) return playStoryFlow(projectId, target.revision, target.flowId, target.nodeId, options.start ?? 0)
+        if ("flowId" in target) return playStoryFlow(projectId, target.revision, target.flowId, target.nodeId, options.start ?? 0, captureId)
         const map = await getMap(projectId, target.mapId, signal)
         signal?.throwIfAborted()
         if (map.revision !== target.revision) throw new Error("地图已更新，请刷新目标后重试。")
         const draft = difficultyView(map.document as BattlefieldDocument, target.kind === "battle" ? target.difficulty ?? "veteran" : "veteran")
         const step = target.kind === "replay" ? options.start ?? target.steps[0].index : undefined
-        return previewMapInGodot(projectId, map.id, draft, target.kind === "battle" ? undefined : "scene", target.cutscene, step)
+        return previewMapInGodot(projectId, map.id, draft, target.kind === "battle" ? undefined : "scene", target.cutscene, step, captureId)
       }
       case "flow":
       case "scene":
       case "video":
-        return playStoryFlow(projectId, target.revision, target.flowId, target.nodeId)
+        return playStoryFlow(projectId, target.revision, target.flowId, target.nodeId, undefined, captureId)
       case "world": {
         const world = await getWorldMap(projectId)
         signal?.throwIfAborted()
@@ -161,7 +172,7 @@ export function createGodotDebugSdk(projectId: string) {
           throw new Error("世界地图已更新，请刷新目标后重试。")
         }
         const points = world.points.map(p => ({ ...p, key: p.key ?? crypto.randomUUID() }))
-        return previewWorldMapInGodot(projectId, points, target.startIndex === undefined ? undefined : points[target.startIndex].key)
+        return previewWorldMapInGodot(projectId, points, target.startIndex === undefined ? undefined : points[target.startIndex].key, captureId)
       }
       case "effect":
       case "outcome":
@@ -170,9 +181,9 @@ export function createGodotDebugSdk(projectId: string) {
         const asset = await getAsset(projectId, target.assetId)
         signal?.throwIfAborted()
         if (asset.kind !== (target.kind === "stage" ? "stage" : "effect")) throw new Error("素材类型已变化，请刷新目标后重试。")
-        if (target.kind === "outcome") return previewAssetInGodot(projectId, target.assetId, asset, { debugOutcome: options.outcome ?? "critical" })
-        if (target.kind === "frameStep") return previewAssetInGodot(projectId, target.assetId, asset, { debugFrameStep: true })
-        return previewAssetInGodot(projectId, target.assetId, asset)
+        if (target.kind === "outcome") return previewAssetInGodot(projectId, target.assetId, asset, { debugOutcome: options.outcome ?? "critical" }, captureId)
+        if (target.kind === "frameStep") return previewAssetInGodot(projectId, target.assetId, asset, { debugFrameStep: true }, captureId)
+        return previewAssetInGodot(projectId, target.assetId, asset, undefined, captureId)
       }
       case "live": {
         const report = await requestJson<LiveReport>(`${path}/check`, {
@@ -185,5 +196,5 @@ export function createGodotDebugSdk(projectId: string) {
       }
     }
   }
-  return { list, run }
+  return { list, run, capture }
 }

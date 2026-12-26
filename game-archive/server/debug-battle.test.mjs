@@ -40,7 +40,8 @@ test("按地图修订、选定阵容和关卡配置生成临时快照，僵持�
     assert.deepEqual(map.enemyUnits, duel.difficultyUnits.regular.enemyUnits)
     assert.deepEqual(map.victory, victory)
     assert.ok(!map.difficultyUnits)
-    const report = { seed: 42, reason: "max_turns", turns: 50, steps: 100, details: ["开场"] }
+    const report = { seed: 42, reason: "max_turns", turns: 50, steps: 100, details: ["开场"],
+      positions: [{ faction: "player", x: 1, y: 0 }, { faction: "enemy", x: 3, y: 0 }] }
     return { stdout: "Godot\r\nSTUDIO_DEBUG_BATTLE " + JSON.stringify(report) + "\r\n" }
   })
   const first = run(projectId, input)
@@ -48,6 +49,7 @@ test("按地图修订、选定阵容和关卡配置生成临时快照，僵持�
   const report = await first
   assert.equal(report.issues, 1)
   assert.match(report.summary, /僵持.*50 回合.*种子 42/)
+  assert.match(report.battleMapImage, /^data:image\/svg\+xml;base64,/)
   assert.equal(existsSync(snapshot), false)
 })
 

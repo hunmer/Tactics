@@ -109,6 +109,7 @@ func _ready() -> void:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not data is Dictionary or not data.get("chapters") is Array or not data.get("points") is Array:
 		_hint("预览数据无效 · Esc 退出")
+		get_node("/root/SceneArgs").preview_failed("世界地图预览数据无效。")
 		return
 	start_preview(data)
 
@@ -124,6 +125,8 @@ func start_preview(data: Dictionary) -> void:
 		files[level.id] = level.path
 	set_model({"world_map": WorldData.resolve_points(data, levels), "chapters": levels, "start_key": data.get("startKey", "")})
 	_hint("世界地图 · %d 处标注 · %d 个可试玩关卡 · Esc 退出" % [data.points.size(), levels.size()])
+	if _texture == null:
+		get_node("/root/SceneArgs").preview_failed("世界地图预览失败，无法读取底图。")
 	chapter_entered.connect(func(id: String) -> void:
 		if not files.has(id):
 			return
@@ -132,6 +135,7 @@ func start_preview(data: Dictionary) -> void:
 		if get_tree().change_scene_to_file("res://scenes/Battle.tscn") != OK:
 			args.battle_args = {}
 			_hint("无法打开战斗场景")
+			args.preview_failed("世界地图预览失败，无法打开战斗场景。")
 	)
 
 

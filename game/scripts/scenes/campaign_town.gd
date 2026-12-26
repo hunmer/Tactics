@@ -1142,6 +1142,8 @@ func play_cutscene(id: String, start_step := 0) -> bool:
 	var cutscene := CutsceneScript.find(cutscenes(), id)
 	if cutscene.is_empty():
 		push_warning("[cutscene] 本图没有剧场 \"%s\"" % id)
+		if studio_preview:
+			get_node("/root/SceneArgs").preview_failed("地图剧场预览失败，未找到指定剧场。")
 		return false
 	_cutscene_player = CutscenePlayer.new()
 	_cutscene_player.name = "CutscenePlayer"

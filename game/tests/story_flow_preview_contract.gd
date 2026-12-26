@@ -161,9 +161,58 @@ func _run() -> void:
 		_check(false, "create invalid video for negative case")
 	await _check_stage()
 	await _check_campaign_routes()
+	await _check_failure_capture()
 	if _fails == 0:
 		print("STORY_FLOW_PREVIEW_CONTRACT_OK")
 	quit(0 if _fails == 0 else 1)
+
+
+func _check_failure_capture() -> void:
+	var capture_script = load("res://scripts/studio/preview_capture.gd")
+	_check(capture_script != null and capture_script.can_instantiate(), "可加载失败截图组件")
+	if capture_script == null or not capture_script.can_instantiate():
+		return
+	var folder := DirAccess.create_temp("studio-godot-preview-")
+	var other := DirAccess.create_temp("studio-godot-preview-")
+	var path := folder.get_current_dir()
+	var snapshot := path.path_join("story.json")
+	var file := FileAccess.open(snapshot, FileAccess.WRITE)
+	file.store_string("{}")
+	file.close()
+	var report := path.path_join("failure.json")
+	var png := path.path_join("failure.png")
+	var base := ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--quit-after", "5",
+		"res://scenes/StoryFlowPreview.tscn", "--", "--story-flow-preview=" + snapshot]
+	for directory in ["", other.get_current_dir(), path]:
+		var extra := [] if directory.is_empty() else ["--studio-debug-capture=" + directory]
+		var output := []
+		var status := OS.execute(OS.get_executable_path(), base + extra, output, true)
+		var logs := "\n".join(output)
+		_check(status == 0 and logs.contains("[story-flow-preview]") and not logs.contains("SCRIPT ERROR:"), "真实剧情预览进入错误面板")
+		_check(FileAccess.file_exists(report) == (directory == path), "仅为同一预览临时目录写入报告")
+		_check(not other.file_exists("failure.json"), "不写入其他预览目录")
+	if FileAccess.file_exists(report):
+		var result: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(report))
+		_check(result.error.contains("剧情") and result.captureError.contains("无窗口"), "无窗口报告明确说明没有画面")
+		_check(not FileAccess.file_exists(png), "无窗口不伪造截图")
+		DirAccess.remove_absolute(report)
+
+	# 直接给编码器输入测试帧，不从 headless 视口构造假截图。
+	var capture = capture_script.new(path, root)
+	var traces: Array[ScriptBacktrace] = []
+	capture._log_error("f", path.path_join("test.gd"), 12, snapshot, "", false, Logger.ERROR_TYPE_WARNING, traces)
+	capture._log_error("f", path.path_join("test.gd"), 34, snapshot, "", false, Logger.ERROR_TYPE_SCRIPT, traces)
+	capture.report("后续失败不覆盖首次故障")
+	var frame := Image.create(1600, 1200, false, Image.FORMAT_RGB8)
+	frame.fill(Color.RED)
+	capture.publish(frame, "")
+	await process_frame
+	var encoded := Image.load_from_file(png)
+	_check(encoded != null and encoded.get_size() == Vector2i(960, 720) and encoded.get_pixel(0, 0) == Color.RED, "PNG 等比缩放并保留画面")
+	var summary: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(report))
+	_check(summary.keys() == ["error"] and summary.error.contains("test.gd") and summary.error.contains("34") and not summary.error.contains(path),
+		"忽略非脚本警告，只发布首个脚本错误，不写完整路径")
+	_check(not FileAccess.file_exists(report + ".tmp"), "报告原子落盘")
 
 
 func _check_campaign_routes() -> void:

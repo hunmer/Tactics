@@ -7,7 +7,10 @@ import { Button } from "@/components/ui/button"
 import { SearchBox } from "@/features/home/StudioShell"
 import { cn } from "@/lib/utils"
 import { getStoryChapterSource } from "../story/api"
-import { DebugReportDialog, type Run } from "./DebugReportDialog"
+import { useFailurePanel } from "./FailurePanel"
+import { modes, RegressionPanel, type Batch } from "./RegressionPanel"
+import { executeTest, needsReview, previewResult, regressionPlan, runRegression, withEvidence, type RegressionMode, type TestCase } from "./regression"
+import { DebugReportDialog, ExportMenu, type Run } from "./DebugReportDialog"
 import { createGodotDebugSdk, outcomes, type DebugList, type DebugOptions, type DebugTarget } from "./godotSdk"
 
 type Kind = DebugTarget["kind"]
@@ -91,6 +94,10 @@ interface GroupsProps {
   projectId: string
   group?: string
   onReport: (item: Run) => void
+  aiKey?: string
+  chooseAi: (value: string) => void
+  seed: string
+  setSeed: (value: string) => void
   targets: DebugTarget[]
   query: string
   running: string | undefined
@@ -98,9 +105,8 @@ interface GroupsProps {
   onRun: (target: DebugTarget, options: DebugOptions) => void
 }
 
-export function DemoGroups({ targets, projectId, group, query, running, latest, onRun, onReport }: GroupsProps) {
+export function DemoGroups({ targets, projectId, group, query, running, latest, onRun, onReport, aiKey, chooseAi, seed, setSeed }: GroupsProps) {
   const [selected, select] = useState<Partial<Record<Kind, string>>>({})
-  const [seed, setSeed] = useState("42")
   const [outcome, setOutcome] = useState<keyof typeof outcomes>("critical")
   const [replay, setReplay] = useState<{ key: string; index: number }>()
   const keyword = query.trim().toLocaleLowerCase()
@@ -112,7 +118,7 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
       const showAll = matches(name) || matches(title) || matches(description)
       const choices = targets.filter(item => item.kind === kind && (showAll || matches(item.label)))
       if (!showAll && !choices.length) return null
-      const target = choices.find(item => item.key === selected[kind]) ?? choices[0]
+      const target = choices.find(item => item.key === (kind === "autoBattle" ? aiKey : selected[kind])) ?? choices[0]
       const active = target && running === target.key
       const check = checks.has(kind)
       const verb = kind === "live" ? "校验" : kind === "diff" ? "对比" : check ? "检查" : kind === "autoBattle" ? "运行" : "启动"
@@ -142,7 +148,7 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
                 title={target.label}
                 value={target.key}
                 disabled={!!active}
-                onChange={event => select({ ...selected, [kind]: event.target.value })}
+                onChange={event => kind === "autoBattle" ? chooseAi(event.target.value) : select({ ...selected, [kind]: event.target.value })}
                 className={control}
               >
                 {choices.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
@@ -181,7 +187,7 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
           {!running && latest && latest.key === target?.key && (
             <p className={cn("col-span-full text-xs", statusColor(latest))}>
               {latest.status} · {latest.detail}
-              {latest.report && <button type="button" className="ml-2 cursor-pointer underline underline-offset-4" onClick={() => onReport(latest)}>查看报告</button>}
+              {(latest.report || needsReview(latest)) && <button type="button" className="ml-2 cursor-pointer underline underline-offset-4" onClick={() => onReport(latest)}>查看报告</button>}
             </p>
           )}
         </div>
@@ -208,11 +214,26 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
   const [query, setQuery] = useState("")
   const [group, setGroup] = useState("")
   const [dialog, setDialog] = useState<{ item: Run; trigger: HTMLElement | null }>()
+  const [mode, setMode] = useState<RegressionMode>("quick")
+  const [aiKey, chooseAi] = useState<string>()
+  const [seed, setSeed] = useState("42")
+  const [batch, setBatch] = useState<Batch>()
+  const [stopping, setStopping] = useState(false)
+  const [capture, setCapture] = useState(true)
+  const failure = useFailurePanel()
+  const stop = useRef<AbortController | null>(null)
+  const monitors = useRef(new Set<AbortController>())
+  const validSeed = /^\d+$/.test(seed) && Number(seed) <= 2147483647
+  const plan = regressionPlan(data?.targets ?? [], mode, aiKey, validSeed ? Number(seed) : NaN)
   const [revision, refresh] = useState(0)
   const [loading, setLoading] = useState(true)
   const [running, setRunning] = useState<DebugTarget>()
   const [history, setHistory] = useState<Run[]>([])
   const active = useRef<AbortController | null>(null)
+  useEffect(() => () => {
+    for (const monitor of monitors.current) monitor.abort()
+    monitors.current.clear()
+  }, [sdk])
   useEffect(() => {
     let current = true
     setLoading(true)
@@ -237,36 +258,91 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
     setDialog({ item, trigger: trigger instanceof HTMLElement ? trigger : null })
   }
 
+  function watch(id: string, item: Run) {
+    const controller = new AbortController()
+    monitors.current.add(controller)
+    const signal = controller.signal
+    let attempts = 0
+    let timer: ReturnType<typeof setTimeout>
+    signal.addEventListener("abort", () => clearTimeout(timer), { once: true })
+    async function poll() {
+      if (signal.aborted) return
+      let update: Run
+      try {
+        const state = await sdk.capture(id, signal)
+        if (signal.aborted) return
+        attempts = 0
+        if (state.status === "running") {
+          timer = setTimeout(poll, 2000)
+          return
+        }
+        update = await withEvidence(previewResult(item, state), failure.snapshot)
+      } catch (error) {
+        if (signal.aborted) return
+        if (++attempts < 3) {
+          timer = setTimeout(poll, 2000)
+          return
+        }
+        update = { ...item, captureError: "无法继续监测预览。" + errorText(error) }
+      }
+      monitors.current.delete(controller)
+      if (signal.aborted) return
+      setHistory(prev => needsReview(update)
+        ? [update, ...prev.filter(run => run !== item)].slice(0, 4)
+        : prev.map(run => run === item ? update : run))
+      setDialog(prev => prev?.item === item ? { ...prev, item: update } : prev)
+    }
+    timer = setTimeout(poll, 1000)
+  }
+
+  function execution(controller: AbortController) {
+    return { sdk, signal: controller.signal, revision, label: runLabel, snapshot: capture ? failure.snapshot : undefined, watch }
+  }
+
   async function run(target: DebugTarget, options: DebugOptions) {
     if (loading || active.current) return
     const trigger = document.activeElement
     const controller = new AbortController()
     active.current = controller
     setRunning(target)
-    const entry = {
-      key: target.key, revision, label: runLabel(target, options), options,
-      battleMap: target.kind === "autoBattle" ? target.mapId : undefined,
-      time: new Date().toLocaleTimeString("zh-CN", { hour12: false }),
-    }
-    let result: Run
+    failure.clear()
     try {
-      const report = await sdk.run(target, controller.signal, options)
-      if (report && "summary" in report) {
-        result = { ...entry, status: report.issues ? "需核对" : "完成", detail: report.summary, report }
-      } else if (report) {
-        result = { ...entry, status: "校验通过", detail: `live 快照含 ${report.levelCount} 个关卡` }
-      } else {
-        result = { ...entry, status: "已启动", detail: "请在 Godot 窗口查看演示" }
-      }
+      const result = await executeTest({ target, options }, execution(controller))
+      if (controller.signal.aborted) return
+      setHistory(previous => [result, ...previous].slice(0, 4))
+      if (result.report || needsReview(result)) showReport(result, trigger)
     } catch (cause) {
-      result = { ...entry, status: "失败", detail: errorText(cause) }
+      if (!controller.signal.aborted) setError(errorText(cause))
     } finally {
       active.current = null
       setRunning(undefined)
     }
-    if (!controller.signal.aborted) {
-      setHistory(previous => [result, ...previous].slice(0, 4))
-      if (result.report) showReport(result, trigger)
+  }
+
+  async function batchRun(cases: TestCase[], title: string) {
+    if (!cases.length || loading || active.current) return
+    const controller = new AbortController()
+    active.current = controller
+    stop.current = new AbortController()
+    setStopping(false)
+    failure.clear()
+    const base = { projectId, title, createdAt: new Date().toISOString(), planned: cases.length }
+    try {
+      const result = await runRegression(cases, execution(controller), stop.current.signal, (runs, target) => {
+        if (controller.signal.aborted || !target) return
+        setRunning(target)
+        setBatch({ ...base, runs, current: actions[target.kind][0] + " · " + target.label, stopped: false })
+      })
+      if (!controller.signal.aborted) setBatch({ ...base, ...result })
+    } catch (cause) {
+      if (!controller.signal.aborted) {
+        setBatch(prev => prev && { ...prev, current: undefined, stopped: true })
+        setError(errorText(cause))
+      }
+    } finally {
+      stop.current = null
+      active.current = null
+      setRunning(undefined)
     }
   }
 
@@ -285,6 +361,13 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
             </Button>
           </div>
         </div>
+        {data && <RegressionPanel mode={mode} select={setMode} plan={plan} targets={data.targets}
+          batch={batch} busy={loading || !!running} capture={capture} toggle={setCapture}
+          start={() => batchRun(plan, modes[mode])} stop={() => { setStopping(true); stop.current?.abort() }} stopping={stopping}
+          rerun={targets => batch && batchRun(targets.map(target => ({
+            target, options: batch.runs.find(run => run.key === target.key)!.options,
+          })), "重跑问题项")} show={showReport} />}
+        {failure.view}
         <nav className="flex flex-wrap gap-2" aria-label="调试分组">
           {[{ name: "", kinds: groups.flatMap(section => section.kinds) }, ...groups].map(({ name, kinds }) => (
             <Button key={name} size="sm" variant={group === name ? "default" : "outline"} className="rounded-xl"
@@ -299,15 +382,20 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
             {error && <p role="alert" className="rounded-xl border bg-card p-4 text-sm text-destructive">{error} 请刷新重试。</p>}
             {data?.issues.map(issue => <p key={issue} role="alert" className="text-sm text-destructive">{issue}</p>)}
             {data && (
-              <fieldset disabled={loading} className="grid min-w-0 gap-4">
-                <DemoGroups projectId={projectId} group={group} onReport={showReport} targets={data.targets} query={query} running={running?.key}
+              <fieldset disabled={loading || !!batch?.current} className="grid min-w-0 gap-4">
+                <DemoGroups projectId={projectId} group={group} aiKey={aiKey} chooseAi={chooseAi} seed={seed} setSeed={setSeed} onReport={showReport} targets={data.targets} query={query} running={running?.key}
                   latest={history[0]?.revision === revision ? history[0] : undefined} onRun={run} />
               </fieldset>
             )}
           </div>
           <aside className="min-w-0 xl:sticky xl:top-4">
             <section className="rounded-2xl border bg-card p-5">
-              <h2 className="flex items-center gap-2 text-sm font-bold"><History className="size-4 text-navy" />运行记录</h2>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="flex items-center gap-2 text-sm font-bold"><History className="size-4 text-navy" />运行记录</h2>
+                {history.length > 0 && <ExportMenu source={{
+                  projectId, title: "最近运行记录", createdAt: history[0].startedAt, runs: history, planned: history.length, stopped: false,
+                }} />}
+              </div>
               {!history.length && <p className="mt-3 text-xs leading-5 text-muted-foreground">这里会保留本页最近 4 次结果，可一键重跑。</p>}
               <ol className="mt-2 divide-y">
                 {history.map((item, index) => {
@@ -325,7 +413,7 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
                       </div>
                       <p className="mt-1 line-clamp-2 leading-5 font-medium break-all" title={item.label}>{item.label}</p>
                       <p className="mt-1 leading-5 break-words text-muted-foreground">{item.detail}</p>
-                      {item.report && <button type="button" className="mt-2 cursor-pointer font-medium text-teal-accent underline underline-offset-4" onClick={() => showReport(item)}>查看报告</button>}
+                      <button type="button" className="mt-2 cursor-pointer font-medium text-teal-accent underline underline-offset-4" onClick={() => showReport(item)}>{item.screenshot ? "查看报告与截图" : "查看报告"}</button>
                     </li>
                   )
                 })}
@@ -334,7 +422,7 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
           </aside>
         </div>
       </div>
-      {dialog && <DebugReportDialog {...dialog} history={history} close={() => setDialog(undefined)} />}
+      {dialog && <DebugReportDialog {...dialog} projectId={projectId} history={history} close={() => setDialog(undefined)} />}
       <div role="status" className="sr-only">{running ? `正在执行 ${running.label}` : history[0] && `${history[0].label} ${history[0].status} ${history[0].detail}`}</div>
     </div>
   )

@@ -7,6 +7,7 @@ import { isUUID } from "./content_publish_core.mjs"
 import { resolveGodotBinary } from "./godot-preview.mjs"
 import { listLevelEnvelopes } from "./levels.mjs"
 import { mapPath, readMapEnvelope } from "./map-storage.mjs"
+import { renderMapThumbnail } from "./mapThumbnail.mjs"
 import { hasBattleSides, prepareMapPreview } from "./maps.mjs"
 
 const MARKER = "STUDIO_DEBUG_BATTLE "
@@ -29,7 +30,7 @@ function battlefield(mapsRoot, assetsRoot, projectId, { mapId, revision, difficu
   return document
 }
 
-function parseReport({ stdout, stderr }, seed) {
+function parseReport({ stdout, stderr }, seed, document) {
   const lines = stdout.split(/\r?\n/).filter(line => line.startsWith(MARKER))
   const report = lines.length === 1 && JSON.parse(lines[0].slice(MARKER.length))
   if (stderr?.includes("SCRIPT ERROR:") || report?.seed !== seed || !Object.hasOwn(outcomes, report.reason)
@@ -37,11 +38,21 @@ function parseReport({ stdout, stderr }, seed) {
     || !Array.isArray(report.details) || !report.details.length || !report.details.every(line => typeof line === "string")) {
     throw failure("未取得有效的 AI 对战报告。", 503)
   }
-  return {
+  const result = {
     summary: `${outcomes[report.reason]} · ${report.turns} 回合 · ${report.steps} 步 · 种子 ${seed}`,
     details: report.details,
     issues: report.reason.startsWith("max_") ? 1 : 0,
   }
+  // 托管进程没有视口。僵持时按最后一回合的存活单位生成工作台地图视图。
+  if (result.issues && Array.isArray(report.positions) && report.positions.length) {
+    const field = { ...document, playerUnits: [], enemyUnits: [] }
+    for (const unit of report.positions) {
+      if (unit.faction === "player") field.playerUnits.push(unit)
+      if (unit.faction === "enemy") field.enemyUnits.push(unit)
+    }
+    result.battleMapImage = renderMapThumbnail(field) ?? undefined
+  }
+  return result
 }
 
 export function createDebugBattle({ gameRoot, godotBin, mapsRoot, assetsRoot }, run = promisify(execFile)) {
@@ -65,7 +76,7 @@ export function createDebugBattle({ gameRoot, godotBin, mapsRoot, assetsRoot }, 
         "--headless", "--path", gameRoot, "--script", "res://tools/studio_debug_battle.gd", "--",
         path, String(seed), "--studio-balance=" + resolve(mapsRoot, projectId, "balance.json"),
       ], { windowsHide: true, timeout: 30_000, maxBuffer: 2 * 1024 * 1024 })
-      return parseReport(result, seed)
+      return parseReport(result, seed, document)
     } catch (error) {
       if (error.status) throw error
       if (error.killed) throw failure("AI 对战超时，请检查战场规模后重试。", 504)

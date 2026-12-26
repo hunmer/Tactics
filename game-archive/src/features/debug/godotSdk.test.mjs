@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { once } from "node:events"
+import { randomUUID } from "node:crypto"
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
@@ -9,6 +10,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { createServer } from "vite"
 import { createApp } from "../../../server/app.mjs"
+import { createDebugCaptures } from "../../../server/debug-capture.mjs"
 import { findStageBackdrop, stageFromPreset } from "../../../shared/stages.mjs"
 import { studioFetch, TOKEN_STORAGE_KEY } from "../../studioFetch.mjs"
 
@@ -96,10 +98,13 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
   const effects = t.mock.fn(doc => calls.push([doc.assets[1].effectId]))
   const maps = t.mock.fn((doc, id, options) => calls.push([id, doc.mapType ?? "battle", doc.enemyUnits[0]?.name, options.cutscene]))
   const stories = t.mock.fn((doc, id) => calls.push([id, doc.flow.id, doc.nodeId]))
+  const debugCaptures = createDebugCaptures()
+  const readCapture = t.mock.method(debugCaptures, "read")
+  const middleware = t.mock.method(debugCaptures, "middleware")
   const savedWindow = globalThis.window
   const server = createApp({
     database: join(dir, "projects.json"), access: "accounts", checkGodotLive: check,
-    runDebugBattle: ai, launchMapPreview: maps, launchStoryPreview: stories,
+    runDebugBattle: ai, debugCaptures, launchMapPreview: maps, launchStoryPreview: stories,
     launchWorldMapPreview: (doc, id) => calls.push([id, doc.points[0].text, doc.startKey]),
     launchStagePreview: stage,
     launchEffectPreview: effects,
@@ -193,6 +198,21 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     await assert.rejects(sdk.run(step, undefined, { start: 0 }), /镜头/)
     await assert.rejects(sdk.run(line, undefined, { start: 2 }))
   })
+  await t.test("仅指定的演示 POST 携带截图 ID，轮询结果校验 PNG", async () => {
+    const uid = randomUUID()
+    for (const kind of ["battle", "stage", "outcome", "replay", "scene", "world"]) {
+      const n = middleware.mock.callCount()
+      await sdk.run(targets.find(target => target.kind === kind), undefined, {}, uid)
+      const requests = middleware.mock.calls.slice(n).map(call => call.arguments[0])
+      assert.deepEqual(requests.filter(req => req.headers["x-studio-debug-capture"] === uid).map(req => req.method), ["POST"])
+    }
+    readCapture.mock.mockImplementationOnce(() => ({ status: "failed", error: "脚本出错", dataUrl: "file:///private" }))
+    const result = await sdk.capture(uid)
+    assert.deepEqual(readCapture.mock.calls.at(-1).arguments, [id, uid])
+    assert.equal(result.dataUrl, undefined)
+    assert.match(result.captureError, /格式无效/)
+    await assert.rejects(sdk.capture(randomUUID()), /过期/)
+  })
   await t.test("校验返回当前项目的关卡数，引擎失败向上传递", async () => {
     assert.deepEqual(await run("live"), { version: "live", levelCount: 2 })
     assert.deepEqual(check.mock.calls[0].arguments, [id])
@@ -227,6 +247,7 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     await assert.rejects(run("live"), /作者或协作者/)
     await assert.rejects(run("autoBattle"), /作者或协作者/)
     await assert.rejects(run("media"), /作者或协作者/)
+    await assert.rejects(sdk.capture(randomUUID()), /作者或协作者/)
     assert.equal(check.mock.callCount(), count)
   })
 })

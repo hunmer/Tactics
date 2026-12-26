@@ -1,4 +1,4 @@
-import { studioFetch } from "../../studioFetch.mjs"
+import { previewHeaders, studioFetch } from "../../studioFetch.mjs"
 import type { BattlefieldDocument } from "./shared"
 import { readMapResponse } from "./mapLoad"
 import type { MapMeta, MapRecord } from "./types"
@@ -133,10 +133,10 @@ export async function revealMap(projectId: string, mapId: string): Promise<void>
 }
 
 /** cutscene：剧场 id，场景测试载入后直接播放（仅场景地图）。 */
-export async function previewMapInGodot(projectId: string, mapId: string, document: BattlefieldDocument, mapType?: "scene", cutscene?: string, startStep?: number): Promise<void> {
+export async function previewMapInGodot(projectId: string, mapId: string, document: BattlefieldDocument, mapType?: "scene", cutscene?: string, startStep?: number, captureId?: string): Promise<void> {
   await requestJson<void>(`${mapsPath(projectId, mapId)}/godot-preview`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: previewHeaders(captureId),
     body: JSON.stringify({ document, mapType, cutscene, startStep }),
   })
 }

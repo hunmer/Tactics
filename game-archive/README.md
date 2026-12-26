@@ -57,9 +57,23 @@ npm run dev
 - 定点回放先复原之前的走位和布景。对白没有对应的舞台步骤时使用全屏对白。分支遍历静态检查入口、章节路线、选项、手绘连线和节点引用，不模拟战斗结果。
 - 关卡差异使用推荐战役的关卡和剧情舞台重新合成草稿，核对修订、地图绑定和发布正文。范围外草稿单独列出。缺失引用检查素材原件、角色档案槽位、舞台纹理、地图和关卡引用、对白背景和日语配音。
 
+### 批量回归与报告
+
+选好 AI 对战的地图、阵容和种子后，在总台顶部点「一键回归」。回归范围独立于下方的分组和搜索。项目逐项执行，遇到失败继续下一项。「停止回归」会等当前项结束，剩余项目记为未执行。
+
+| 范围 | 执行内容 |
+| --- | --- |
+| 快速回归 | 出入口、分支、缺失引用，加上可用的战役校验、关卡差异和一次所选 AI 对战 |
+| 全部阵容 | 相同检查，加上每张可用战场的每档阵容，各运行一次 |
+| 仅检查 | 只运行上述检查，跳过 AI 对战 |
+
+展开「逐项结果」可筛选问题、查看耗时与明细。「重跑问题项」用原参数重试仍可用的失败和需核对目标。总台保留最近一批及最近四次单项记录。新一批会替换上一批，离开页面会清除记录。需要留档时，从批次、单项报告或运行记录点「导出报告」，选择离线 HTML 或 JSON。报告包含完整明细、参数和已取得的截图，不受筛选影响。
+
+「失败自动截图」默认开启，随每次启动生效。保持总台打开，地图、世界地图、剧情、舞台、特效预览首次报告脚本异常或场景加载失败时，Godot 保存当前视口 PNG（最大 1280 × 720）。无窗口检查、启动失败和未能取得画面的异常会保存标注来源的总台问题面板。AI 僵持时面板包含末回合单位位置图。点击报告中的「下载截图」可单独保存 PNG。服务端最多暂存 12 条已结束或失败的预览记录，5 分钟后过期。
+
 在 Studio 服务所在电脑配置 `GODOT_BIN` 和 `STUDIO_GAME_ROOT`（参见 [.env.example](.env.example)）。演示沿用各编辑器的临时快照和预览权限。「已启动」只确认进程创建，画面需在独立 Godot 窗口查看。战役校验通过 [Godot 内容 SDK](../game/scripts/studio/studio_local_sync.gd) 无窗口读取当前档案的 live 清单并检查文件，不回退到发布版。首次使用需先发布战役。live 重建失败时保留上次成功的快照，草稿数量可能与快照不同。
 
-[调试 SDK](src/features/debug/godotSdk.ts) 提供 `createGodotDebugSdk(projectId)`。用 `await sdk.list()` 取得 `targets` 和 `issues`，再调用 `await sdk.run(target, signal?, options?)`。可选参数有 `seed`（0 到 2147483647 的整数）、`outcome`（`critical`、`block` 或 `dodge`）和 `start`（从 0 算的台词索引或剧场原始步骤索引）。`autoBattle`、`portals`、`branches`、`diff` 和 `media` 返回 `{ summary, issues, details }`。`live` 返回 `{ version, levelCount }`。启动或校验失败会抛出错误。
+[调试 SDK](src/features/debug/godotSdk.ts) 提供 `createGodotDebugSdk(projectId)`。用 `await sdk.list()` 取得 `targets` 和 `issues`，再调用 `await sdk.run(target, signal?, options?, captureId?)`。可选参数有 `seed`（0 到 2147483647 的整数）、`outcome`（`critical`、`block` 或 `dodge`）和 `start`（从 0 算的台词索引或剧场原始步骤索引）。`autoBattle`、`portals`、`branches`、`diff` 和 `media` 返回 `{ summary, issues, details }`。`live` 返回 `{ version, levelCount }`。启动或校验失败会抛出错误。为图形演示传入本次独立的 UUID 后可用 `sdk.capture(captureId, signal?)` 查询预览状态（`running`、`failed` 或 `closed`）及失败截图。
 
 ## 接入外部编辑器
 

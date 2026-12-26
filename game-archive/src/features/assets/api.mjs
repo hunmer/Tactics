@@ -1,4 +1,4 @@
-import { studioFetch } from "../../studioFetch.mjs"
+import { previewHeaders, studioFetch } from "../../studioFetch.mjs"
 // api.mjs — 素材档案 API 客户端纯逻辑（node --test 直接执行；tsc 走 api.d.mts 认类型，
 // features 内部经 api.ts 类型化门面消费，模式同 features/releases）。
 // 形状对齐 server/assets.mjs registerAssetRoutes：
@@ -112,10 +112,10 @@ export async function deleteAsset(projectId, assetId) {
 /** 在 Godot 中测试场景或特效（临时快照，不写入档案）：POST {document}。
  *  204 = 已启动（无响应体）；400/404/415/503 返回 {error}。 */
 export const previewEffectInGodot = previewAssetInGodot
-export async function previewAssetInGodot(projectId, assetId, document, options) {
+export async function previewAssetInGodot(projectId, assetId, document, options, captureId) {
   return requestJson(`${assetsPath(projectId, assetId)}/godot-preview`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: previewHeaders(captureId),
     body: JSON.stringify({ document, debugOutcome: options?.debugOutcome, debugFrameStep: options?.debugFrameStep }),
   })
 }

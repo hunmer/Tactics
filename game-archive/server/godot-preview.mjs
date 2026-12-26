@@ -1,5 +1,6 @@
 import { readLibrary } from "./assets.mjs"
 import { sourceEntries, sourcePath } from "./asset-files.mjs"
+import { beginDebugCapture } from "./debug-capture.mjs"
 import { spawn } from "node:child_process"
 import { once } from "node:events"
 import { existsSync } from "node:fs"
@@ -77,6 +78,7 @@ function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argume
     const directory = await mkdtemp(join(tmpdir(), "studio-godot-preview-"))
     const snapshot = join(directory, snapshotName)
     const cleanup = () => rm(directory, { recursive: true, force: true })
+    let capture
     try {
       const extraArgs = []
       if (typeof cutscene === "string" && cutscene) extraArgs.push("--cutscene=" + cutscene)
@@ -103,13 +105,19 @@ function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argume
         document = { ...document, chapters }
       }
       await writeFile(snapshot, JSON.stringify(document), { mode: 0o600 })
+      capture = beginDebugCapture(projectId, directory)
+      if (capture) extraArgs.push("--studio-debug-capture=" + directory)
       const child = spawn(godotBin || "godot", [
         "--path", gameRoot, scene, "--", `--${argument}=${snapshot}`, ...extraArgs,
       ], { cwd: gameRoot, detached: true, stdio: "ignore" })
-      child.once("exit", () => void cleanup().catch((error) => console.warn(error.message)))
+      child.once("exit", (code, signal) => {
+        capture?.finish(code, signal)
+        void cleanup().catch((error) => console.warn(error.message))
+      })
       await once(child, "spawn")
       child.unref()
     } catch (error) {
+      capture?.cancel()
       await cleanup()
       if (error.code === "ENOENT" || error.code === "EACCES") {
         throw new Error("无法启动 Godot，请检查 PATH 或在 .env 中设置 GODOT_BIN。", { cause: error })

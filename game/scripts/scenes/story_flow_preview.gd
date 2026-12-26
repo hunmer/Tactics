@@ -412,6 +412,11 @@ func _fail(message: String) -> void:
 	_close_stage()
 	printerr("[story-flow-preview] ", message)
 	_show_panel("开场播放失败" if embedded else "无法完成预览", message)
+	if not embedded:
+		var reason := message.get_slice("：", 0)
+		if reason.contains("/") or reason.contains("\\"):
+			reason = "无法播放当前步骤。"
+		get_node("/root/SceneArgs").preview_failed("剧情预览失败，" + reason.left(100))
 
 
 func _clear_video() -> void:

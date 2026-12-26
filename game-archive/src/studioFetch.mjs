@@ -1,6 +1,10 @@
 export const TOKEN_STORAGE_KEY = "game-archive.token"
 export const TOKEN_CHANGED_EVENT = "game-archive:token-changed"
 
+export function previewHeaders(captureId) {
+  return { "Content-Type": "application/json", ...(captureId && { "X-Studio-Debug-Capture": captureId }) }
+}
+
 /** 创作请求的访问凭据只用于当前服务的 API。 */
 export function studioFetch(path, init) {
   if (typeof window === "undefined") return fetch(path, init)

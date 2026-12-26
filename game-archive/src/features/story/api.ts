@@ -1,5 +1,5 @@
 // api.ts — 故事分支工作区 API 客户端：读取章节数据 + 保存连线文档（乐观锁 revision）。
-import { studioFetch } from "../../studioFetch.mjs"
+import { previewHeaders, studioFetch } from "../../studioFetch.mjs"
 
 const BASE = "/api/v1/projects"
 
@@ -202,10 +202,10 @@ export function saveStory(projectId: string, revision: number, document: StoryDo
 }
 
 /** 由本机服务启动 Godot，按已保存的版本试玩指定流程。 */
-export async function playStoryFlow(projectId: string, revision: number, flowId: string, nodeId?: string, startLine?: number): Promise<void> {
+export async function playStoryFlow(projectId: string, revision: number, flowId: string, nodeId?: string, startLine?: number, captureId?: string): Promise<void> {
   await requestJson<unknown>(`${BASE}/${projectId}/story/play`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: previewHeaders(captureId),
     body: JSON.stringify({ revision, flowId, nodeId, startLine }),
   })
 }

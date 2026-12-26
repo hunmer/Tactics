@@ -54,6 +54,8 @@ func _ready() -> void:
 			var path := arg.trim_prefix("--studio-stage-preview=")
 			if FileAccess.file_exists(path):
 				load_stage_snapshot(JSON.parse_string(FileAccess.get_file_as_string(path)))
+			else:
+				get_node("/root/SceneArgs").preview_failed("找不到战斗舞台预览文件。")
 	var start := Button.new()
 	start.name = "StartPreviewBattle"
 	start.text = "开始战斗"
@@ -85,6 +87,7 @@ func _ready() -> void:
 
 func load_stage_snapshot(asset: Variant) -> void:
 	if not asset is Dictionary or asset.get("kind") != "stage" or not asset.get("stage") is Dictionary:
+		get_node("/root/SceneArgs").preview_failed("战斗舞台预览数据无效。")
 		return
 	stage.weapon_chapter["studio_asset_root"] = preload("res://scripts/core/cmd_args.gd").get_string("studio-assets-root", "")
 	_preview_config = asset.stage
@@ -283,6 +286,7 @@ func _read_studio_effect_preview_arg() -> void:
 			return
 		if not FileAccess.file_exists(path):
 			push_warning("[StudioEffectPreview] 快照不存在：%s" % path)
+			get_node("/root/SceneArgs").preview_failed("找不到特效预览文件。")
 			return
 		effect_library_path = path
 		_studio_preview_requested = true
@@ -306,11 +310,13 @@ func _select_only_studio_skill() -> void:
 ## 失败 / 超时只放弃自动开战，手动「开始战斗」按钮不受影响。
 func _auto_start_studio_preview() -> void:
 	if _skill_fx.is_empty():
+		get_node("/root/SceneArgs").preview_failed("无法读取预览特效，请检查技能绑定、图集和音轨。")
 		return
 	var deadline := Time.get_ticks_msec() + STUDIO_AUTO_START_TIMEOUT_MSEC
 	while is_inside_tree() and stage.unit_anchor_screen(&"player_0").x < 0.0:
 		if Time.get_ticks_msec() >= deadline:
 			push_warning("[StudioEffectPreview] 视口未就绪，放弃自动开战。")
+			get_node("/root/SceneArgs").preview_failed("特效预览超时，舞台视口未就绪。")
 			return
 		await get_tree().process_frame
 	if not is_inside_tree() or _studio_auto_started or stage.is_presenting():

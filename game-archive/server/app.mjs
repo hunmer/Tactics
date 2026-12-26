@@ -25,6 +25,7 @@ import { createAccessGuard } from "./access.mjs"
 import { createGodotCheck } from "./godot-check.mjs"
 import { debugCatalog } from "./debug-catalog.mjs"
 import { createDebugBattle } from "./debug-battle.mjs"
+import { createDebugCaptures } from "./debug-capture.mjs"
 import { debugReports } from "./debug-reports.mjs"
 import { movePathsToTrash } from "./trash.mjs"
 import { createGodotStagePreview, createGodotEffectPreview, createGodotPreview, createGodotStoryPreview, createGodotWorldMapPreview, resolveGodotProject } from "./godot-preview.mjs"
@@ -63,6 +64,7 @@ export function createApp({
 	launchEffectPreview,
 	launchStagePreview,
 	runDebugBattle,
+	debugCaptures = createDebugCaptures(),
 	checkGodotLive,
 	seedContentRoot,
 	seedTerrainRoot = BUILTIN_TERRAIN_ROOT,
@@ -122,6 +124,7 @@ export function createApp({
     next()
   })
 
+  app.use("/api/v1/projects/:id", debugCaptures.middleware)
   registerEditorPluginRoutes(app, { pluginsRoot: pluginsDirectory, projectExists, authorize })
   registerCitySync(app, { pluginsRoot: pluginsDirectory, gameRoot, contentRoot: builtinContentRoot, projectExists, authorize })
 
@@ -235,6 +238,13 @@ export function createApp({
   })
   app.get("/api/v1/projects/:id/debug/catalog", (request, response) => {
     response.set("Cache-Control", "no-store").json(debugCatalog(request.params.id, debugRoots))
+  })
+  app.get("/api/v1/projects/:id/debug/captures/:captureId", (request, response) => {
+    const { id, captureId } = request.params
+    response.set("Cache-Control", "no-store")
+    const result = isUUID(captureId) && debugCaptures.read(id, captureId)
+    if (!result) return response.status(404).json({ error: "预览记录不存在或已过期。" })
+    response.json(result)
   })
   app.post("/api/v1/projects/:id/debug/report", (request, response, next) => {
     if (!request.is("application/json")) return response.status(415).json({ error: "检查需要 JSON 请求。" })

@@ -4,9 +4,31 @@
 extends Node
 
 const StartupConfigScript = preload("res://scripts/scenes/startup_config.gd")
+const PreviewCapture = preload("res://scripts/studio/preview_capture.gd")
+var _preview_capture: PreviewCapture
 var startup_config := StartupConfigScript.new()
 var startup_consumed: bool = false
 var pending_project_id := ""
+
+
+func _enter_tree() -> void:
+	var directory := PreviewCapture.requested_directory()
+	if not directory.is_empty():
+		_preview_capture = PreviewCapture.new(directory, get_viewport())
+		OS.add_logger(_preview_capture)
+
+
+func _exit_tree() -> void:
+	if _preview_capture != null:
+		OS.remove_logger(_preview_capture)
+		_preview_capture.close()
+
+
+func preview_failed(summary: String) -> bool:
+	if _preview_capture == null:
+		return false
+	_preview_capture.report(summary)
+	return true
 
 
 func enter_project(project_id: String) -> Error:
@@ -24,7 +46,7 @@ func _ready() -> void:
 
 
 func _record_current_scene() -> void:
-	for flag in ["studio-map-preview", "studio-world-map-preview", "studio-stage-preview", "studio-effect-preview"]:
+	for flag in PreviewCapture.FLAGS:
 		if not CmdArgs.get_string(flag, "").is_empty():
 			return
 	var scene: Node = get_tree().current_scene
