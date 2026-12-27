@@ -98,8 +98,8 @@ static func mastery(unit: Dictionary, kind: StringName = &"") -> int:
 	return int(unit.get("weaponMastery", {}).get(kind, 0))
 
 
-static func rank_for(unit: Dictionary) -> int:
-	return floori(float(mastery(unit)) / MASTERY_STEP)
+static func rank_for(unit: Dictionary, kind: StringName = &"") -> int:
+	return floori(float(mastery(unit, kind)) / MASTERY_STEP)
 
 
 static func mastery_text(unit: Dictionary) -> String:

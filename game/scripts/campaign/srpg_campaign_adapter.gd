@@ -15,6 +15,7 @@ class_name SrpgCampaignAdapter
 
 const CharacterNames := preload("res://scripts/story/character_names.gd")
 
+const Riding := preload("res://scripts/characters/riding_frames.gd")
 const Roster := preload("res://scripts/campaign/campaign_roster.gd")
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const CampaignFormatScript := preload("res://scripts/scenes/campaign_format.gd")
@@ -528,9 +529,8 @@ static func _prep_for_chapter(profile: Dictionary, chapter: Dictionary, selected
 		"selected_unit": selected,
 		"deployment_limit": chapter.get("deployment_limit", units.size()),
 		"deployed_count": chapter.get("player_count", units.size()),
-		"active_tab": active_tab if active_tab in ["inventory", "wardrobe"] else "units",
-		"tabs": ["units", "inventory", "wardrobe"],
-		"wardrobe_roster": roster if active_tab == "wardrobe" else [],
+		"active_tab": "inventory" if active_tab == "inventory" else "units",
+		"tabs": ["units", "inventory"],
 		"inventory": inventory,
 		"selected_entry_id": String(selected_entry.get("id", "")),
 		"selected_entry": selected_entry,
@@ -577,6 +577,23 @@ static func _selected_unit(units: Array, selected_unit_id: String) -> Dictionary
 
 
 ## 档内单位 → 整备屏单位模型（数值全部来自权威 API，不含原型示例值）。
+## 左列固定当前武器，右列取其余已训练类型中熟练度最高的一种。
+static func _weapon_ranks(unit: Dictionary, primary: StringName) -> Array[Dictionary]:
+	var secondary := &""
+	var best := 0
+	for kind in Enums.WEAPON_TYPES:
+		var points := WeaponDataScript.mastery(unit, kind)
+		if kind != primary and points > best:
+			secondary = kind
+			best = points
+	var ranks: Array[Dictionary] = []
+	for kind: StringName in [primary, secondary]:
+		if kind in WeaponDataScript.TYPE_NAMES:
+			ranks.append({"type": kind, "level": WeaponDataScript.rank_for(unit, kind),
+				"points": WeaponDataScript.mastery(unit, kind)})
+	return ranks
+
+
 static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 	var uid := String(unit.get("id", ""))
 	var class_id := StringName(String(unit.get("classId", "")))
@@ -647,6 +664,9 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 			"can_equip": emergency, "equipped": not stock.depleted, "reason": "请前往商店维修" if stock.depleted else "初始武器",
 		})
 	var weapon: Dictionary = WeaponDataScript.unit_weapon(unit)
+	var primary := StringName(weapon.get("type", ""))
+	if primary == &"" and ProfessionDataScript.has_profession(class_id):
+		primary = ProfessionDataScript.get_profession(class_id).weaponType
 	var skills: Array = []
 	for sk: Dictionary in SkillDataScript.owned_skills(unit):
 		var sid: StringName = sk.id
@@ -670,8 +690,9 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		"class_id": String(class_id),
 		"character_id": String(FreeCharacterSheet.character_for_unit(unit)),
 		"look": FreeCharacterSheet.look_for_unit(unit),
-		"mount_id": preload("res://scripts/characters/riding_frames.gd").selected(unit),
+		"mount_id": Riding.selected(unit),
 		"job_outfit": unit.get("jobOutfit", false),
+		"can_customize": not unit.get("isDead", false) and (FreeCharacterSheet.can_dress(unit) or Riding.supports(unit)),
 		"can_dress": FreeCharacterSheet.can_dress(unit) and FreeCharacterSheet.Outfits.JOBS.has(class_id),
 		"class_name": ProfessionDataScript.profession_name(class_id),
 		"level": level,
@@ -691,6 +712,7 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		"portrait": ProfessionVisualScript.unit_portrait_path(unit),
 		"equipment": equipment,
 		"catalog": catalog,
+		"weapon_ranks": _weapon_ranks(unit, primary),
 		"weapon": {
 			"id": String(weapon.get("id", "")),
 			"name": String(weapon.get("name", "")),

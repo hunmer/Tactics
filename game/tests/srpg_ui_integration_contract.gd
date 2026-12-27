@@ -453,30 +453,43 @@ func _test_campaign_to_battle(session: Node) -> void:
 		campaign.show_srpg("prep")
 		await process_frame
 		session.get("_state").roster[0].weaponMastery = {&"sword": 30, &"bow": 30}
-		prep_view._select_tab("wardrobe")
-		var dialog = prep_view.find_child("Wardrobe", true, false)
-		_expect(dialog != null and not dialog.visible and dialog.outfits.is_visible_in_tree(), "换装控件直接显示在页签中")
-		if dialog != null:
-			_expect(dialog.outfits.item_count == FreeCharacterSheet.Outfits.JOBS.size() + 1, "换装应列出原装和可用套装")
-			for i in dialog.outfits.item_count:
-				if dialog.outfits.get_item_metadata(i) == roster[0].classId:
-					dialog.outfits.item_selected.emit(i)
-			dialog._select_mount(dialog.mounts.item_count - 1)
-			if units.size() > 1:
-				prep_view._select_unit(units[1].id)
-				prep_view._select_unit(first_id)
-				dialog = prep_view.find_child("Wardrobe", true, false)
-				_expect(dialog.mounts.selected == dialog.mounts.item_count - 1, "切换名册保留未应用的坐骑")
-			prep_view.find_child("ApplyWardrobe", true, false).pressed.emit()
+		prep_view._select_tab("inventory")
+		var weapon_ranks := prep_view.find_child("PrepWeaponRanks", true, false)
+		_expect(weapon_ranks.get_node("Primary/Row/Level").text == "Lv.3"
+			and weapon_ranks.get_node("Secondary/Row/Icon").texture.resource_path.ends_with("/bow.svg"),
+			"整备页读取当前角色的剑和弓熟练度")
+		var switch := prep_view.find_child("SwitchOutfit", true, false) as Button
+		var preview := prep_view.find_child("OutfitPreview", true, false) as Control
+		_expect(preview.find_child("IdleSprite", true, false) != null and not switch.disabled, "装备上方展示可换装小人")
+		switch.pressed.emit()
+		var options := prep_view.find_child("Options", true, false) as VBoxContainer
+		_expect(options != null and options.get_child_count() == FreeCharacterSheet.Outfits.JOBS.size() + 1, "换装列出原装和可用套装")
+		if options != null:
+			for row: Button in options.get_children():
+				_expect(row.icon != null and not row.text.is_empty(), "换装菜单显示小人缩略图与名称")
+			options.get_node("PrepOutfit_" + str(roster[0].classId)).pressed.emit()
 			await process_frame
 			await process_frame
 			var changed: Dictionary = session.get_profile().roster[0]
-			_expect(changed.get("jobOutfit", false) and changed.classId == roster[0].classId, "职业皮不改变职业")
-			var updated = prep_view.find_child("Wardrobe", true, false)
-			_expect(changed.get("mountId") == "wyvern08" and updated.mounts.selected == updated.mounts.item_count - 1, "换装页应刷新坐骑")
+			_expect(changed.get("jobOutfit", false) and changed.classId == roster[0].classId, "点击服装立即保存且不改变职业")
+			_expect(not prep_view.blocks_footer_input(null) and preview.get_meta("look")[1] == FreeCharacterSheet.look_for_unit(changed),
+				"选中服装后收起菜单并刷新小人")
+			switch.pressed.emit()
+			prep_view.find_child("Mounts", true, false).pressed.emit()
+			var mount := prep_view.find_child("PrepMount_wyvern08", true, false) as Button
+			_expect(mount.icon != null and mount.text.contains("飞龙"), "坐骑显示缩略图与名称")
+			mount.pressed.emit()
+			await process_frame
+			await process_frame
+			if units.size() > 1:
+				prep_view._select_unit(units[1].id)
+				_expect(preview.get_meta("look")[0] == units[1].id, "切换队员同步小人")
+				prep_view._select_unit(first_id)
+			_expect(session.get_profile().roster[0].get("mountId") == "wyvern08" and preview.get_meta("look")[2] == "wyvern08", "坐骑切换后即时保存")
 			# 飞龙限制可用武器，后续铁剑装备和商店用例恢复步行。
-			updated._select_mount(0)
-			prep_view.find_child("ApplyWardrobe", true, false).pressed.emit()
+			switch.pressed.emit()
+			prep_view.find_child("Mounts", true, false).pressed.emit()
+			prep_view.find_child("PrepMount_default", true, false).pressed.emit()
 			await process_frame
 			await process_frame
 			campaign.show_srpg("evolution")
@@ -499,17 +512,19 @@ func _test_campaign_to_battle(session: Node) -> void:
 				changed = session.get_profile().roster[0]
 				_expect(changed.classId == target and changed.jobOutfit, "转职后职业皮应跟随新职业")
 			campaign.show_srpg("prep")
-			dialog = prep_view.find_child("Wardrobe", true, false)
-			dialog.outfits.item_selected.emit(0)
-			prep_view.find_child("ApplyWardrobe", true, false).pressed.emit()
+			prep_view._select_tab("inventory")
+			switch.pressed.emit()
+			prep_view.find_child("PrepOutfit_default", true, false).pressed.emit()
 			await process_frame
 			await process_frame
+			_expect(not session.get_profile().roster[0].jobOutfit, "换回原装")
+			prep_view._select_tab("units")
 	var tab_inventory: Button = _button_by_text(prep_view, "背包") if prep_view != null else null
 	_expect(tab_inventory != null, "整备应有「背包」页签")
 	if tab_inventory == null or units.is_empty():
 		return
 	tab_inventory.pressed.emit()
-	var tab_body: Control = prep_view.get("_tab_content")
+	var tab_body: Control = prep_view.find_child("PrepInventory", true, false)
 	_expect(prep_view.modulate.a == 1.0 and tab_body.modulate.a == 0.0,
 		"切换页签应只渐显中栏内容")
 	if units.size() > 1:
@@ -519,6 +534,9 @@ func _test_campaign_to_battle(session: Node) -> void:
 		if second_unit != null:
 			second_unit.click_sfx_enabled = false
 			second_unit.pressed.emit()
+			var other_ranks := prep_view.find_child("PrepWeaponRanks", true, false)
+			_expect(other_ranks.get_node("Secondary/Row/Level").text == "—"
+				and other_ranks.get_node("Secondary/Row/Icon").texture == null, "换人后清空未训练的第二种武器")
 			_expect(prep_view.find_child("PrepName", true, false).text == units[1].name
 				and prep_view.find_child("PrepHpBar", true, false).value == units[1].hp
 				and prep_view.find_child("PrepMpBar", true, false).value == units[1].mp

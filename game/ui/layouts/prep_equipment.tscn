@@ -77,6 +77,28 @@ theme_type_variation = &"SrpgCaption"
 text = "当前装备"
 autowrap_mode = 3
 
+[node name="OutfitTabs" type="HBoxContainer" parent="PrepEquipPickerPanel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Outfits" type="Button" parent="PrepEquipPickerPanel/Margin/Content/OutfitTabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+text = "服装"
+script = ExtResource("button")
+skin = &"SrpgTab"
+
+[node name="Mounts" type="Button" parent="PrepEquipPickerPanel/Margin/Content/OutfitTabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+text = "坐骑"
+script = ExtResource("button")
+skin = &"SrpgTab"
+
 [node name="Divider" type="TextureRect" parent="PrepEquipPickerPanel/Margin/Content"]
 unique_name_in_owner = true
 layout_mode = 2

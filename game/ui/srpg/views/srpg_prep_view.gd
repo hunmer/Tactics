@@ -5,6 +5,8 @@ const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const StatIcons := preload("res://ui/srpg/srpg_stat_icons.gd")
+const Wardrobe = preload("res://ui/srpg/wardrobe_dialog.gd")
+const Riding = preload("res://scripts/characters/riding_frames.gd")
 const STAT_LABELS := StatIcons.LABELS
 const GRADE_THRESHOLDS := {
 	"hp": [16, 22, 28, 36, 45],
@@ -24,6 +26,7 @@ const SKILL_TYPE_ICONS := {
 const INVENTORY_CELL_WIDTH := 168
 const INVENTORY_CELL_HEIGHT := 76
 const INVENTORY_MAX_COLUMNS := 6
+const ITEM_TYPES := {"": "全部物品", "consumable": "消耗品", "throwable": "投掷物", "buff": "增益品", "equip": "装备品"}
 
 var _chapter: Label
 var _deployment: Label
@@ -37,6 +40,10 @@ var _deploy: SrpgButton
 var _launch: SrpgButton
 var _item_detail: PanelContainer
 var _content_transition: Tween
+var _inventory: HBoxContainer
+var _inventory_filter: OptionButton
+var _inventory_search: LineEdit
+var _inventory_scroll: ScrollContainer
 var _inventory_grid: PixelGrid
 var _picker_layer: ColorRect
 var _picker_frame: Control
@@ -63,6 +70,19 @@ func _init(id := "prep") -> void:
 		button.pressed.connect(_select_tab.bind(str(button.name)))
 	_tab_content = layout.get_node("%TabContent")
 	_item_detail = layout.get_node("%ItemDetail")
+	_inventory = layout.get_node("%PrepInventory")
+	_inventory.get_node("%SwitchOutfit").pressed.connect(func(): emit_action("prep.open_wardrobe"))
+	_inventory_filter = _inventory.get_node("%InventoryFilter")
+	_inventory_search = _inventory.get_node("%InventorySearch")
+	_inventory_scroll = _inventory.get_node("%InventoryScroll")
+	_inventory_grid = _inventory.get_node("%PrepInventoryGrid")
+	for kind: String in ITEM_TYPES:
+		_inventory_filter.add_item(ITEM_TYPES[kind])
+		_inventory_filter.set_item_metadata(_inventory_filter.item_count - 1, kind)
+	_inventory_filter.item_selected.connect(_on_inventory_filter_changed.unbind(1))
+	_inventory_search.text_changed.connect(_on_inventory_filter_changed.unbind(1))
+	_inventory_scroll.resized.connect(_update_inventory_columns)
+	_inventory_scroll.get_v_scroll_bar().visibility_changed.connect(_update_inventory_columns)
 	var skilltree := layout.get_node("%SkillTreeButton") as Button
 	var shop := layout.get_node("%ShopButton") as Button
 	var roster_frame := layout.get_node("%PrepRoster") as Control
@@ -88,7 +108,6 @@ func _init(id := "prep") -> void:
 	_back.pressed.connect(func() -> void: emit_action("prep.back"))
 	skilltree.pressed.connect(func() -> void: emit_action("prep.skilltree", {"unit_id": str(model.get("selected_unit_id", ""))}))
 	shop.pressed.connect(func() -> void: emit_action("prep.shop", {"chapter_id": str(model.get("chapter", {}).get("id", ""))}))
-	_tab_content.resized.connect(_update_inventory_columns)
 
 
 func animate_in() -> void:
@@ -108,12 +127,9 @@ func refresh_content(value: Dictionary, reduced: bool) -> void:
 	var tab_changed := str(value.get("active_tab", "units")) != str(model.get("active_tab", "units"))
 	if tab_changed or unit_changed:
 		_tab_content.get_parent().scroll_vertical = 0
-	# 换装一次应用全队，切换名册时保留尚未提交的服装、坐骑和队列。
-	if unit_changed and not tab_changed and value.get("active_tab") == "wardrobe":
-		var wardrobe := _tab_content.get_node_or_null("Wardrobe")
-		if wardrobe != null:
-			value = value.duplicate()
-			value["wardrobe_roster"] = wardrobe.members
+		_inventory.get_node("%EquipmentScroll").scroll_vertical = 0
+	if tab_changed:
+		_inventory_scroll.scroll_vertical = 0
 	set_model(value)
 	reduce_motion = reduced
 	if reduce_motion or unit_changed or tab_changed:
@@ -122,14 +138,16 @@ func refresh_content(value: Dictionary, reduced: bool) -> void:
 	if reduce_motion or not (unit_changed or tab_changed):
 		return
 	_content_transition = create_tween().set_parallel()
-	_tab_content.modulate.a = 0.0
-	_content_transition.tween_property(_tab_content, "modulate:a", 1.0, ComponentThemeScript.SRPG_TRANSITION_SECONDS)
+	var body: Control = _inventory if _inventory.visible else _tab_content
+	body.modulate.a = 0.0
+	_content_transition.tween_property(body, "modulate:a", 1.0, ComponentThemeScript.SRPG_TRANSITION_SECONDS)
 
 
 func _finish_content_transition() -> void:
 	if _content_transition != null and _content_transition.is_valid():
 		_content_transition.kill()
 	_tab_content.modulate.a = 1.0
+	_inventory.modulate.a = 1.0
 
 
 func _rebuild() -> void:
@@ -164,6 +182,25 @@ func _refresh_inspector(unit: Dictionary) -> void:
 		var bar := _inspector.get_node(field + "Bar") as ProgressBar
 		bar.max_value = maxi(1, capacity)
 		bar.value = current
+	_refresh_weapon_ranks(unit.get("weapon_ranks", []))
+
+
+func _refresh_weapon_ranks(ranks: Array) -> void:
+	for cell: PanelContainer in _inspector.get_node("%PrepWeaponRanks").get_children():
+		var icon := cell.get_node("Row/Icon") as TextureRect
+		var level := cell.get_node("Row/Level") as Label
+		var index := cell.get_index()
+		icon.visible = index < ranks.size()
+		if not icon.visible:
+			icon.texture = null
+			level.text = "—"
+			cell.tooltip_text = "暂无其他武器熟练度" if index else "暂无武器"
+			continue
+		var rank: Dictionary = ranks[index]
+		icon.texture = Assets.ui_texture("res://assets/ui/weapon_types/%s.svg" % rank.type)
+		level.text = "Lv.%d" % rank.level
+		cell.tooltip_text = "%s · 武器等级 %d · 熟练度 %d/%d" % [
+			WeaponData.TYPE_NAMES[rank.type], rank.level, rank.points, WeaponData.MAX_MASTERY]
 
 
 func _selected_unit() -> Dictionary:
@@ -292,14 +329,16 @@ func _select_tab(tab_id: String) -> void:
 
 func _rebuild_tabs() -> void:
 	Ui.clear_children(_tab_content)
-	_inventory_grid = null
-	_item_detail.hide()
 	var active := str(model.get("active_tab", "units"))
+	var unit := _selected_unit()
+	var in_inventory := active == "inventory" and screen_id == "prep" and not unit.is_empty()
+	_inventory.visible = in_inventory
+	_item_detail.visible = in_inventory
+	_tab_content.get_parent().visible = not in_inventory
 	for button: SrpgButton in _tabs.get_children():
 		var selected := button.name == active
 		button.skin = ComponentThemeScript.SRPG_TAB_ACTIVE if selected else ComponentThemeScript.SRPG_TAB
 		button.get_node("Underline").visible = selected
-	var unit := _selected_unit()
 	if unit.is_empty():
 		_tab_content.add_child(Ui.placeholder("从名册选择单位"))
 		return
@@ -309,9 +348,8 @@ func _rebuild_tabs() -> void:
 	match active:
 		"inventory":
 			_rebuild_inventory(unit)
-			_add_equipment_section(unit)
-		"wardrobe":
-			_rebuild_wardrobe(unit)
+			_rebuild_outfit_preview(unit)
+			_rebuild_equipment(unit)
 		_:
 			_rebuild_stats(unit)
 			_add_skill_section(unit)
@@ -332,41 +370,53 @@ func _rebuild_stats(unit: Dictionary) -> void:
 
 
 ## 背包页签：条目按自适应网格平铺（1–6 列，列数随可用宽度重算）。
+func _on_inventory_filter_changed() -> void:
+	_inventory_scroll.scroll_vertical = 0
+	_rebuild_inventory(_selected_unit())
+
+
 func _rebuild_inventory(unit: Dictionary) -> void:
-	var items: Variant = model.get("inventory", [])
-	if not items is Array or items.is_empty():
-		_tab_content.add_child(Ui.placeholder("背包为空"))
-		return
-	_item_detail.show()
+	Ui.clear_children(_inventory_grid)
+	var items: Array = model.get("inventory", [])
+	var kind := str(_inventory_filter.get_item_metadata(_inventory_filter.selected))
+	var query := _inventory_search.text.strip_edges()
 	var heading := _item_detail.get_node("Body/Heading") as Label
 	var description := _item_detail.get_node("Body/Description") as Label
-	heading.text = "共享背包 · %d 种物品" % items.size()
-	heading.tooltip_text = ""
-	description.text = "选择物品查看效果"
-	description.tooltip_text = ""
-	_inventory_grid = Ui.grid(1)
-	_inventory_grid.name = "PrepInventoryGrid"
-	_inventory_grid.h_gap = ComponentThemeScript.SPACE_MD
-	_inventory_grid.v_gap = ComponentThemeScript.SPACE_MD
-	_tab_content.add_child(_inventory_grid)
+	var selected := false
 	for value: Variant in items:
-		if not value is Dictionary:
+		if not value is Dictionary or (not kind.is_empty() and value.get("type", "") != kind):
+			continue
+		var item_name := str(value.get("name", ""))
+		var effect := str(value.get("description", value.get("desc", "")))
+		if not query.is_empty() and item_name.findn(query) < 0 and effect.findn(query) < 0:
 			continue
 		var cell := _make_inventory_cell(value, unit)
 		_inventory_grid.add_child(cell)
 		if value.get("id") == model.get("selected_entry_id", ""):
+			selected = true
 			cell.skin = ComponentThemeScript.SRPG_ROSTER_SELECTED
-			heading.text = "%s · %s" % [value.get("name", ""), _inventory_caption(value)]
-			heading.tooltip_text = heading.text
-			description.text = str(value.get("description", value.get("desc", "")))
-			description.tooltip_text = description.text
+			heading.text = "%s · %s" % [item_name, _inventory_caption(value)]
+			description.text = effect
+	var count := _inventory_grid.get_child_count()
+	var empty := _inventory.get_node("%InventoryEmpty") as Label
+	empty.text = "背包为空" if items.is_empty() else "没有符合条件的物品"
+	empty.visible = count == 0
+	_inventory_scroll.visible = count > 0
+	if not selected:
+		heading.text = "共享背包 · %d 种物品" % count
+		description.text = "选择物品查看效果" if count else ("调整筛选或搜索条件" if not items.is_empty() else "暂无物品")
+	heading.tooltip_text = heading.text if selected else ""
+	description.tooltip_text = description.text if selected else ""
 	_update_inventory_columns()
 
 
 func _update_inventory_columns() -> void:
-	if not is_instance_valid(_inventory_grid) or not _inventory_grid.is_inside_tree():
+	if not _inventory_scroll.visible:
 		return
-	var width := _tab_content.size.x
+	var width := _inventory_scroll.size.x
+	var scrollbar := _inventory_scroll.get_v_scroll_bar()
+	if scrollbar.visible:
+		width -= scrollbar.get_combined_minimum_size().x
 	if width <= 0.0:
 		return
 	var step := INVENTORY_CELL_WIDTH + _inventory_grid.h_gap
@@ -380,27 +430,15 @@ func _make_inventory_cell(entry: Dictionary, unit: Dictionary) -> SrpgButton:
 	var entry_id := str(entry.get("id", ""))
 	var button := Ui.button("", "", ComponentThemeScript.SRPG_PICKER_ROW)
 	button.name = "SelectEntry_%s" % entry_id
-	button.custom_minimum_size = Vector2(INVENTORY_CELL_WIDTH, INVENTORY_CELL_HEIGHT)
+	# 列数由滚动区的可用宽度决定，旧列数不能在缩窗时撑开左栏。
+	button.custom_minimum_size.y = INVENTORY_CELL_HEIGHT
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.tooltip_text = str(entry.get("description", entry.get("desc", "")))
 	if button.tooltip_text.is_empty():
 		button.tooltip_text = str(entry.get("name", entry_id))
 	button.pressed.connect(func() -> void:
 		emit_action("prep.select_entry", {"unit_id": str(unit.get("id", "")), "entry_id": entry_id}))
-	var margin := PixelMargin.new()
-	margin.set_margin_all(8)
-	margin.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
-	button.add_child(Ui.full_rect(margin))
-	var line := Ui.hbox(8)
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_child(line)
-	var art := _entry_icon(entry, "icon_potion.png", 40)
-	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	line.add_child(art)
-	var captions := Ui.vbox(2)
-	captions.alignment = BoxContainer.ALIGNMENT_CENTER
-	captions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	line.add_child(captions)
+	var captions := _card_captions(button, _entry_icon(entry, "icon_potion.png", 40))
 	var name_label := Ui.label(str(entry.get("name", entry_id)))
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	captions.add_child(name_label)
@@ -416,6 +454,22 @@ func _make_inventory_cell(entry: Dictionary, unit: Dictionary) -> SrpgButton:
 		if remaining <= 0:
 			amount.theme_type_variation = ComponentThemeScript.SRPG_RED
 	return button
+
+
+func _card_captions(button: Button, art: TextureRect) -> PixelVBox:
+	var margin := PixelMargin.new()
+	margin.set_margin_all(8)
+	margin.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	button.add_child(Ui.full_rect(margin))
+	var line := Ui.hbox(8)
+	margin.add_child(line)
+	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(art)
+	var captions := Ui.vbox(2)
+	captions.alignment = BoxContainer.ALIGNMENT_CENTER
+	captions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(captions)
+	return captions
 
 
 func _inventory_caption(entry: Dictionary) -> String:
@@ -487,39 +541,108 @@ func _bonus_tooltip(key: String, equipment: Dictionary) -> String:
 	return "\n".join(lines)
 
 
-func _rebuild_wardrobe(unit: Dictionary) -> void:
-	var roster: Array = model.get("wardrobe_roster", [])
-	if roster.is_empty():
-		_tab_content.add_child(Ui.placeholder("暂无可换装角色"))
+func _rebuild_outfit_preview(unit: Dictionary) -> void:
+	var host := _inventory.get_node("%OutfitPreview") as Control
+	var look := [unit.get("id"), unit.get("look"), unit.get("mount_id")]
+	if host.get_meta("look", []) == look:
 		return
-	var wardrobe := preload("res://ui/srpg/wardrobe_dialog.gd").new()
-	wardrobe.require_flight = model.get("require_flight", false)
-	wardrobe.hidden_members = model.get("chapter", {}).get("reinforcement_ids", {})
-	wardrobe.member_selected.connect(_select_unit)
-	_tab_content.add_child(wardrobe)
-	wardrobe.open_inline(_tab_content, roster, unit.id, model.get("leader_id", ""), func(members: Array):
-		emit_action("prep.apply_wardrobe", {"members": members}))
+	host.set_meta("look", look)
+	Ui.clear_children(host)
+	host.add_child(Ui.full_rect(Ui.unit_preview(unit)))
+	_inventory.get_node("%SwitchOutfit").disabled = not unit.get("can_customize", true)
 
 
-func _add_equipment_section(unit: Dictionary) -> void:
-	var header := Ui.hbox(8)
-	_tab_content.add_child(header)
-	header.add_child(Ui.icon("icon_swords.png"))
-	var title := Ui.label("装备", ComponentThemeScript.SRPG_GOLD)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(title)
-	header.add_child(Ui.label("点击替换", ComponentThemeScript.SRPG_CAPTION))
+func show_outfit_picker(roster: Array, leader_id: String, require_flight: bool) -> void:
+	if not _inventory.is_visible_in_tree() or _picker_layer != null:
+		return
+	var party := Wardrobe.party_members(roster, leader_id)
+	var selected := str(_selected_unit().id)
+	var index := party.find_custom(func(u): return str(u.id) == selected)
+	if index < 0:
+		return
+	var member: Dictionary = party[index]
+	var opener := _inventory.get_node("%SwitchOutfit") as Button
+	var layer := _picker_panel(preload("res://ui/layouts/prep_equipment.tscn"), opener)
+	layer.get_node("%Heading").text = "%s · 切换外观" % member.name
+	layer.get_node("%Icon").texture = opener.icon
+	layer.get_node("%Current").hide()
+	var close := layer.get_node("%PrepPickerClose") as Button
+	close.tooltip_text = "关闭换装"
+	close.pressed.connect(_close_picker)
+	var tabs := layer.get_node("%OutfitTabs") as HBoxContainer
+	tabs.show()
+	var outfits := tabs.get_node("Outfits") as SrpgButton
+	var mounts := tabs.get_node("Mounts") as SrpgButton
+	outfits.disabled = not FreeCharacterSheet.can_dress(member)
+	mounts.disabled = not Riding.supports(member)
+	var locked: bool = require_flight and member.townLeader
+	outfits.pressed.connect(_list_looks.bind(party, member, false, locked))
+	mounts.pressed.connect(_list_looks.bind(party, member, true, locked))
+	_list_looks(party, member, outfits.disabled, locked)
+
+
+func _list_looks(party: Array, member: Dictionary, mounts: bool, locked: bool) -> void:
+	var tabs := _picker_layer.get_node("%OutfitTabs")
+	tabs.get_node("Outfits").skin = ComponentThemeScript.SRPG_TAB if mounts else ComponentThemeScript.SRPG_TAB_ACTIVE
+	tabs.get_node("Mounts").skin = ComponentThemeScript.SRPG_TAB_ACTIVE if mounts else ComponentThemeScript.SRPG_TAB
+	var list := _picker_layer.get_node("%Options") as VBoxContainer
+	Ui.clear_children(list)
+	_picker_layer.get_node("%PrepPickerScroll").scroll_vertical = 0
+	var ids := Riding.MOUNTS if mounts else [""] + FreeCharacterSheet.Outfits.JOBS.keys()
+	var current := String(member.get("outfitId", member.classId)) if member.get("jobOutfit", false) else ""
+	if mounts:
+		current = Riding.selected(member)
+	for id: String in ids:
+		var label: String = Riding.LABELS[id] if mounts else Wardrobe.outfit_name(id, member)
+		var thumbnail := _look_thumbnail(member, id, mounts)
+		var row := Ui.button(label + ("　· 当前" if current == id else ""), thumbnail, ComponentThemeScript.SRPG_PICKER_ROW)
+		row.name = ("PrepMount_" if mounts else "PrepOutfit_") + (id if not id.is_empty() else "default")
+		row.custom_minimum_size.y = 64
+		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		row.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		row.add_theme_constant_override("icon_max_width", 52)
+		row.disabled = mounts and locked and not Riding.is_flying_mount(id)
+		if row.disabled:
+			row.tooltip_text = "空中队长须骑飞龙或天马"
+		if current == id:
+			row.pressed.connect(_close_picker)
+			_focus_if_visible.call_deferred(row)
+		else:
+			row.pressed.connect(_apply_look.bind(party, member, id, mounts))
+		list.add_child(row)
+
+
+func _look_thumbnail(member: Dictionary, id: String, mounts: bool) -> Texture2D:
+	var preview := member.duplicate()
+	if not mounts:
+		Wardrobe.set_outfit(preview, id)
+	var look := FreeCharacterSheet.look_for_unit(preview)
+	if mounts and not id.is_empty():
+		return Riding.frame(look, 0 if Riding.is_horse(id) else 2, 1, 0, id)
+	return FreeCharacterSheet.atlas_cell(look, 10, 0)
+
+
+func _apply_look(party: Array, member: Dictionary, id: String, mounts: bool) -> void:
+	if mounts:
+		Wardrobe.set_mount(member, id)
+	else:
+		Wardrobe.set_outfit(member, id)
+	_close_picker()
+	emit_action("prep.apply_wardrobe", {"members": party})
+
+
+func _rebuild_equipment(unit: Dictionary) -> void:
+	var slots := _inventory.get_node("%EquipmentSlots") as VBoxContainer
+	Ui.clear_children(slots)
 	var equipment: Variant = unit.get("equipment", {})
 	if not equipment is Dictionary or equipment.is_empty():
-		_tab_content.add_child(Ui.placeholder("装备数据未接入"))
+		slots.add_child(Ui.placeholder("装备数据未接入"))
 		return
-	var row := Ui.grid(4)
-	_tab_content.add_child(row)
 	for slot: String in _equipment_slots(equipment):
 		var entry: Variant = equipment.get(slot, {})
 		if not entry is Dictionary:
 			entry = {}
-		row.add_child(_make_slot_stack(slot, entry, unit))
+		slots.add_child(_make_slot_row(slot, entry, unit))
 
 
 func _equipment_slots(equipment: Dictionary) -> Array[String]:
@@ -534,14 +657,11 @@ func _equipment_slots(equipment: Dictionary) -> Array[String]:
 	return slots
 
 
-func _make_slot_stack(slot: String, entry: Dictionary, unit: Dictionary) -> Control:
-	var stack := Ui.vbox(4)
-	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+func _make_slot_row(slot: String, entry: Dictionary, unit: Dictionary) -> SrpgButton:
 	var slot_label := str(entry.get("slot_label", slot))
-	var button := Ui.button("", "", ComponentThemeScript.SRPG_ICON_BUTTON)
+	var button := Ui.button("", "", ComponentThemeScript.SRPG_PICKER_ROW)
 	button.name = "PrepSlot_%s" % slot
-	button.custom_minimum_size = Vector2(52, 52)
-	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	button.custom_minimum_size.y = 64
 	var equipped_id := str(entry.get("id", ""))
 	var current_name := str(entry.get("name", ""))
 	if current_name.is_empty() or current_name == "（未装备）":
@@ -553,20 +673,14 @@ func _make_slot_stack(slot: String, entry: Dictionary, unit: Dictionary) -> Cont
 	art.name = "PrepSlotIcon_%s" % slot
 	if equipped_id.is_empty():
 		art.self_modulate = Color(UIThemeScript.SRPG_PARCHMENT, 0.45)
-	var margin := PixelMargin.new()
-	margin.set_margin_all(6)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(Ui.full_rect(margin))
-	margin.add_child(art)
-	stack.add_child(button)
+	var captions := _card_captions(button, art)
 	var caption := Ui.label(slot_label, ComponentThemeScript.SRPG_GOLD)
-	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stack.add_child(caption)
+	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	captions.add_child(caption)
 	var item := Ui.label(current_name, ComponentThemeScript.SRPG_MUTED if equipped_id.is_empty() else ComponentThemeScript.SRPG_TEXT)
-	item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	item.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	stack.add_child(item)
-	return stack
+	captions.add_child(item)
+	return button
 
 
 ## 单位页技能区：左图标右信息的只读列表。

@@ -683,9 +683,6 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 				String(_srpg_state.selected_unit_id), String(_srpg_state.active_tab),
 				String(_srpg_state.selected_entry_id)
 			)
-			if _town != null and prep.active_tab == "wardrobe":
-				prep["leader_id"] = _town.hero.get("rosterId", "")
-				prep["require_flight"] = _town.requires_flight()
 			if _town_prep:
 				prep["town"] = true
 				prep["chapter"] = {"name": _town.chapter.name}
@@ -776,7 +773,7 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			_refresh_srpg()
 		"prep.tab", "prep.select_tab":
 			var tab := String(payload.get("tab", payload.get("tab_id", "units")))
-			if tab == "wardrobe" and OS.has_feature("web_sample") and not await _prepare_wardrobe():
+			if tab not in ["units", "inventory"]:
 				return
 			_srpg_state.active_tab = tab
 			_refresh_srpg()
@@ -787,6 +784,12 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			_srpg_state.selected_entry_id = String(payload.get("entry_id", payload.get("item_id", "")))
 			_srpg_state.selected_unit_id = String(payload.get("unit_id", _srpg_state.selected_unit_id))
 			_refresh_srpg()
+		"prep.open_wardrobe":
+			if OS.has_feature("web_sample") and not await _prepare_wardrobe():
+				return
+			if _srpg_screen_id == "prep" and _srpg_state.active_tab == "inventory":
+				var head := String(_town.hero.get("rosterId", "")) if _town != null else ""
+				_srpg.get_view("prep").show_outfit_picker(sess.get_profile().roster, head, _town != null and _town.requires_flight())
 		"prep.apply_wardrobe":
 			_apply_wardrobe(payload.members)
 		"prep.appearance":

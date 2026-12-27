@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
+[ext_resource type="Script" path="res://ui/components/pixel_grid.gd" id="grid"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_swords.png" id="swords"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://assets/ui/switch_outfit.svg" id="switch"]
+
+[node name="PrepInventory" type="HBoxContainer"]
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Items" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/separation = 10
+
+[node name="Tools" type="HBoxContainer" parent="Items"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+theme_override_constants/separation = 8
+
+[node name="InventoryFilter" type="OptionButton" parent="Items/Tools"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(94, 0)
+theme_type_variation = &"PixelOptionButton"
+tooltip_text = "按物品类型筛选"
+
+[node name="InventorySearch" type="LineEdit" parent="Items/Tools"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PixelLineEdit"
+placeholder_text = "搜索物品"
+tooltip_text = "按名称或效果搜索"
+clear_button_enabled = true
+
+[node name="InventoryScroll" type="ScrollContainer" parent="Items"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+script = ExtResource("scroll")
+
+[node name="PrepInventoryGrid" type="GridContainer" parent="Items/InventoryScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("grid")
+h_gap = 10
+v_gap = 10
+
+[node name="InventoryEmpty" type="Label" parent="Items"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"SrpgMuted"
+text = "背包为空"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Divider" type="ColorRect" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(1, 0)
+mouse_filter = 2
+color = Color(1, 1, 1, 0.18)
+
+[node name="Equipment" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Heading" type="HBoxContainer" parent="Equipment"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Equipment/Heading"]
+layout_mode = 2
+custom_minimum_size = Vector2(20, 20)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("swords")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Equipment/Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SrpgGold"
+text = "装备"
+
+[node name="Hint" type="Label" parent="Equipment/Heading"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "点击替换"
+
+[node name="OutfitStage" type="ColorRect" parent="Equipment"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+custom_maximum_size = Vector2(-1, 128)
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.45
+color = Color(0.06, 0.06, 0.1, 0.48)
+mouse_filter = 2
+
+[node name="OutfitPreview" type="Control" parent="Equipment/OutfitStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+offset_bottom = -4.0
+mouse_filter = 2
+
+[node name="SwitchOutfit" type="Button" parent="Equipment/OutfitStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_type_variation = &"SrpgIconButton"
+theme_override_constants/icon_max_width = 20
+icon = ExtResource("switch")
+tooltip_text = "切换服装或坐骑"
+script = ExtResource("button")
+skin = &"SrpgIconButton"
+
+[node name="EquipmentScroll" type="ScrollContainer" parent="Equipment"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+script = ExtResource("scroll")
+
+[node name="EquipmentSlots" type="VBoxContainer" parent="Equipment/EquipmentScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10

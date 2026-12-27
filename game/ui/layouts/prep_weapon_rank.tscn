@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="cell"]
+bg_color = Color(0.08, 0.08, 0.11, 0.56)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+
+[node name="WeaponRank" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cell")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Row"]
+texture_filter = 4
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Level" type="Label" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SrpgText"
+text = "—"

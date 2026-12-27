@@ -375,6 +375,16 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_check(border.size.x == detail.get_node("%Tabs").size.x and border.get_node("Accent").texture.resource_path.ends_with("lattice_a2.png"), "整备页签下方通栏平铺 A2 花纹")
 			_check(inspector.get_node("%PrepHpBar").value == 13 and inspector.get_node("%PrepHpBar").max_value == 20
 				and inspector.get_node("%PrepMpBar").value == 0 and inspector.get_node("%PrepMpBar").max_value == 8, "右栏显示实际生命和已耗尽的法力")
+			var ranks := _assert_inside(inspector, "PrepWeaponRanks", inspector.get_global_rect(), label)
+			var main_rank := _assert_inside(ranks, "Primary", ranks.get_global_rect(), label)
+			var other_rank := _assert_inside(ranks, "Secondary", ranks.get_global_rect(), label)
+			_check(ranks.global_position.y >= inspector.get_node("%PrepMpBar").get_global_rect().end.y
+				and main_rank.position.y == other_rank.position.y and main_rank.get_rect().end.x <= other_rank.position.x
+				and absf(main_rank.size.x - other_rank.size.x) <= 1, "武器等级在法力条下一行两列")
+			_check(main_rank.get_node("Row/Icon").texture.resource_path.ends_with("/lance.svg")
+				and main_rank.get_node("Row/Level").text == "Lv.1"
+				and other_rank.get_node("Row/Icon").texture.resource_path.ends_with("/bow.svg")
+				and other_rank.get_node("Row/Level").text == "Lv.3", "武器等级优先主武器及熟练度最高的其他类型")
 			_check(view.find_child("PrepPartyMp", true, false) == null, "备战页不显示小队法力池")
 			var item_detail := _assert_inside(view, "ItemDetail", detail.get_global_rect(), label)
 			_check(item_detail.get_node("Body/Heading").text.contains("3/6 次"), "物品详情显示合计次数")
@@ -386,32 +396,71 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var job_icon := _assert_inside(roster, "PrepProfession_u0", unit_row.get_global_rect(), label) as TextureRect
 			_check(job_icon.texture == ProfessionVisual.profession_icon(&"knight")
 				and job_icon.position.x >= face.get_parent().get_child(1).get_rect().end.x, "职业图标在名册文字右侧")
-			_assert_inside(view, "wardrobe", detail.get_global_rect(), label)
+			_check(view.find_child("Tabs", true, false).get_child_count() == 2
+				and view.find_child("wardrobe", true, false) == null, "整备仅保留单位和背包")
 			_check(view.find_child("promotions", true, false) == null, "整备不再提供进化页签")
 			_check(view.find_child("DeployCheck_u0", true, false) == null, "Prep roster must not offer a per-unit deploy toggle (all-out sortie): " + label)
 			var grid := view.find_child("PrepInventoryGrid", true, false) as GridContainer
-			var detail_scroll := _first_scroll(detail)
+			var bag := _assert_inside(detail, "PrepInventory", detail.get_global_rect(), label)
+			var items_scroll := _assert_inside(bag, "InventoryScroll", bag.get_global_rect(), label) as ScrollContainer
+			var equipment_scroll := _assert_inside(bag, "EquipmentScroll", bag.get_global_rect(), label) as ScrollContainer
+			var stage := _assert_inside(bag, "OutfitStage", bag.get_global_rect(), label)
+			var switch := _assert_inside(stage, "SwitchOutfit", stage.get_global_rect(), label) as Button
+			_check(stage.get_global_rect().end.y <= equipment_scroll.global_position.y and switch.icon != null
+				and switch.position.x > stage.size.x / 2 and switch.position.y < 8, "装备上方小人右上角可切换外观 " + label)
+			var search := _assert_inside(bag, "InventorySearch", bag.get_global_rect(), label) as LineEdit
+			var category := _assert_inside(bag, "InventoryFilter", bag.get_global_rect(), label) as OptionButton
+			_check(items_scroll.get_global_rect().end.x < equipment_scroll.global_position.x
+				and absf(items_scroll.size.x - 2 * equipment_scroll.size.x) <= 12
+				and search.size.x >= 85 and search.get_global_rect().end.y <= items_scroll.global_position.y
+				and category.get_global_rect().end.x <= search.global_position.x, "背包左侧搜索与物品，右侧装备 " + label)
 			_check(grid != null, "Prep inventory must render a grid: " + label)
-			if grid != null and detail_scroll != null:
+			if grid != null and items_scroll != null:
 				_check(grid.get_child_count() == 10, "Inventory grid must hold 10 entries: " + label)
 				_check(grid.columns >= 1 and grid.columns <= 6, "Inventory columns out of range: %d (%s)" % [grid.columns, label])
-				_check(grid.get_global_rect().end.x <= detail_scroll.get_global_rect().end.x + 1.0,
+				_check(grid.get_global_rect().end.x <= items_scroll.get_global_rect().end.x + 1.0,
 					"Inventory grid must not overflow the detail scroll: " + label)
-				_assert_inside(view, "SelectEntry_item_0", _scroll_rect(detail), label)
+				_assert_inside(view, "SelectEntry_item_0", items_scroll.get_global_rect(), label)
 				var last_cell := grid.get_child(grid.get_child_count() - 1) as Control
 				if last_cell != null:
-					detail_scroll.ensure_control_visible(last_cell)
+					items_scroll.ensure_control_visible(last_cell)
 					await process_frame
 					await process_frame
-					_assert_inside(view, "SelectEntry_item_9", _scroll_rect(detail), label)
+					_assert_inside(view, "SelectEntry_item_9", items_scroll.get_global_rect(), label)
 			var slot := view.find_child("PrepSlot_weapon", true, false) as Button
-			if slot != null and detail_scroll != null:
-				detail_scroll.ensure_control_visible(slot)
-				await process_frame
-				await process_frame
-			_assert_inside(view, "PrepSlot_weapon", _scroll_rect(detail), label)
-			_assert_inside(view, "PrepSlotIcon_weapon", _scroll_rect(detail), label)
+			_assert_inside(view, "PrepSlot_weapon", equipment_scroll.get_global_rect(), label)
+			_assert_inside(view, "PrepSlotIcon_weapon", equipment_scroll.get_global_rect(), label)
+			_check(bag.get_node("%EquipmentSlots").get_child_count() == 4, "右栏显示四个装备槽")
+			equipment_scroll.ensure_control_visible(view.find_child("PrepSlot_relic", true, false))
+			await process_frame
+			await process_frame
+			_assert_inside(view, "PrepSlot_relic", equipment_scroll.get_global_rect(), label)
+			equipment_scroll.scroll_vertical = 0
 			if viewport == Vector2i(1024, 640):
+				category.select(2)
+				category.item_selected.emit(2)
+				_check(grid.get_child_count() == 5 and not item_detail.get_node("Body/Heading").text.contains("3/6"), "分类筛选后清除隐藏物品详情")
+				search.grab_focus()
+				search.text = " 03 "
+				search.text_changed.emit(search.text)
+				_check(grid.get_child_count() == 1 and grid.has_node("SelectEntry_item_3") and search.has_focus(), "搜索名称与分类同时生效且保留输入焦点")
+				search.text = "02"
+				search.text_changed.emit(search.text)
+				_check(grid.get_child_count() == 0 and bag.get_node("%InventoryEmpty").is_visible_in_tree()
+					and slot.is_visible_in_tree(), "无匹配物品时仍可换装")
+				category.select(0)
+				category.item_selected.emit(0)
+				_check(grid.has_node("SelectEntry_item_2"), "切换分类保留搜索")
+				search.text = "恢复生命"
+				search.text_changed.emit(search.text)
+				_check(grid.get_child_count() == 9 and not grid.has_node("SelectEntry_item_0"), "搜索物品效果")
+				search.clear()
+				search.text_changed.emit("")
+				search.release_focus()
+				await process_frame
+				await process_frame
+				_check(grid.get_child_count() == 10 and items_scroll.scroll_vertical == 0
+					and item_detail.get_node("Body/Heading").text.contains("3/6"), "清空搜索恢复列表与所选物品详情")
 				var first_cell := view.find_child("SelectEntry_item_0", true, false) as Control
 				if first_cell != null:
 					_actions.clear()
@@ -449,6 +498,8 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			view._select_tab("units")
 			await process_frame
 			await process_frame
+			var detail_scroll := _first_scroll(detail)
+			_check(not bag.visible and detail_scroll.is_visible_in_tree(), "切换单位页隐藏背包工具栏")
 			var grades := {"hp": "D", "mp": "D", "str": "A", "mag": "E", "skl": "D", "spd": "C", "luk": "B", "def": "A", "res": "S", "mov": "C"}
 			for key in grades:
 				var cell := view.find_child("PrepStat_" + key, true, false) as Control
@@ -755,7 +806,8 @@ func _model(id: String) -> Dictionary:
 			var catalog: Array = []
 			var inventory: Array = []
 			for index: int in range(10):
-				inventory.append({"id": "item_%d" % index, "name": "契约补给·%02d" % index, "description": _long("补给说明"),
+				inventory.append({"id": "item_%d" % index, "name": "契约补给·%02d" % index, "description": "恢复生命" if index else _long("补给说明"),
+					"type": "consumable" if index % 2 == 0 else "throwable",
 					"count": 2 if index % 2 == 0 else 1, "icon": Assets.ui_texture("icon_potion.png" if index % 3 == 0 else "icon_scroll.png")})
 			var skills: Array = [
 				{"id": "flame", "name": "烈焰斩", "type": "attack", "mp_cost": 3, "cooldown": 0, "range": [1, 2], "power": 8, "desc": _long("战技说明"), "icon": Assets.ui_texture("icon_flame.png")},
@@ -770,6 +822,8 @@ func _model(id: String) -> Dictionary:
 			var selected: Dictionary = units[0].duplicate(true)
 			selected.hp = 13
 			selected.mp = 0
+			selected.weapon_ranks = SrpgCampaignAdapter._weapon_ranks(
+				{"weaponMastery": {&"lance": 10, &"sword": 29, &"bow": 30}}, &"lance")
 			selected.stats = {"hp": 19, "mp": 8, "str": 11, "mag": 0, "skl": 3, "spd": 6, "luk": 9, "def": 12, "res": 16, "mov": 5}
 			selected.stat_bonuses = {"hp": 2, "str": 1, "def": 2}
 			selected["equipment"]["weapon"]["stats"] = {"def": 2}
