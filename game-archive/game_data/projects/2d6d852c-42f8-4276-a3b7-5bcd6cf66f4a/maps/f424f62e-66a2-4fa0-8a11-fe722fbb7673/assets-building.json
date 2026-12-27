@@ -1,0 +1,382 @@
+{
+	"user_assets": {
+		"in_crystal_array_array_crystal": {
+			"id": "in_crystal_array_array_crystal",
+			"name": "百晶定位阵石台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_crystal_array_array_crystal_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 885447,
+			"sha256": "80c8f76843dc30e59da3872ec14248044d622c3c754ff98e7a9804488ea29e1d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7344
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_crystal_array_crystal_pillar": {
+			"id": "in_crystal_array_crystal_pillar",
+			"name": "晶柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_crystal_array_crystal_pillar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 308988,
+			"sha256": "35247b14dc91db4c3bc74b4e689d2235d58403bda45af5f8b8e1175b4b88e9e3",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 142,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8555
+				},
+				"pivot_space": "frame",
+				"scale": 0.6633838383838384
+			}
+		},
+		"in_crystal_array_crystal_rack": {
+			"id": "in_crystal_array_crystal_rack",
+			"name": "水晶陈列架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_crystal_array_crystal_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 597012,
+			"sha256": "0a2c16d232951d758935d3e097110428a230e271b9bd1a7a92c602841abcedbe",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						]
+					]
+				},
+				"ground_width_px": 272,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7949
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_crystal_array_rune_console": {
+			"id": "in_crystal_array_rune_console",
+			"name": "符文控制台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_crystal_array_rune_console_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 599366,
+			"sha256": "16897ca4d754313187ea835387d10ad27847f943cd5b48dcad35524797476baa",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 445.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_crystal_array_restraint_table": {
+			"id": "in_crystal_array_restraint_table",
+			"name": "束缚石台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_crystal_array_restraint_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 757153,
+			"sha256": "ce5fc8b2cb05bd02bc40455f649c8c9a9cdeed67d59fa76f05993a5b7ac1e475",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						]
+					]
+				},
+				"ground_width_px": 442.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_crystal_array_crystal_crates": {
+			"id": "in_crystal_array_crystal_crates",
+			"name": "水晶木箱堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_crystal_array_crystal_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 705496,
+			"sha256": "98e09cb0981e77ede342f06142151c4b227abc1a6a22a19d0256ace0738a8a16",
+			"saved": true,
+			"tags": [
+				"interior",
+				"crates"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 422.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7344
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_crystal_array_holy_gate": {
+			"id": "in_crystal_array_holy_gate",
+			"name": "法阵大门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_crystal_array_holy_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 658611,
+			"sha256": "5472f9265034bdcd8ec6453a70a4900c5e74f5ae5a0451794e8cd7277e96950c",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 308,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7949
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		}
+	}
+}

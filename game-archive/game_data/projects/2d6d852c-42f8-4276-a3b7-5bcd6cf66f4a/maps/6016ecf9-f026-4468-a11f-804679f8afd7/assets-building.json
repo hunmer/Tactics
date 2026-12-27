@@ -1,0 +1,238 @@
+{
+	"user_assets": {
+		"in_throne_room_throne": {
+			"id": "in_throne_room_throne",
+			"name": "黑铁王座",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_throne_room_throne_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 447647,
+			"sha256": "ab516d26675591bb44844eb5fc0403b60b494a6328381a7517c9294302a18d9f",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 275,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7891
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_throne_room_banner": {
+			"id": "in_throne_room_banner",
+			"name": "深紫立旗",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_throne_room_banner_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 220181,
+			"sha256": "679aa36ba6a01f8def3c9a6266344e1075ce5cbb409ba6d5446dbbae622efa52",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 96.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8594
+				},
+				"pivot_space": "frame",
+				"scale": 0.4782776137242496
+			}
+		},
+		"in_throne_room_stone_pillar": {
+			"id": "in_throne_room_stone_pillar",
+			"name": "黑石方柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_throne_room_stone_pillar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 418175,
+			"sha256": "39dc817503a24c88e4bd71ed186e9a9c71a9f82a64775c2b8fbf059f9d5ead3c",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 197,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8281
+				},
+				"pivot_space": "frame",
+				"scale": 1.0944444444444446
+			}
+		},
+		"in_throne_room_armor_stand": {
+			"id": "in_throne_room_armor_stand",
+			"name": "空盔甲架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_throne_room_armor_stand_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 342372,
+			"sha256": "2128cf5b38802497be4e7bedea88627da5812dd9ab197804c6e5466789c2ef6d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 181,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8281
+				},
+				"pivot_space": "frame",
+				"scale": 0.5502106303307677
+			}
+		},
+		"in_throne_room_brazier": {
+			"id": "in_throne_room_brazier",
+			"name": "火盆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_throne_room_brazier_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 593763,
+			"sha256": "68839bd69a8e4e4caf5e2184fbc1751ca93cbae9a6098c6372ebad075fe04a38",
+			"saved": true,
+			"tags": [
+				"interior",
+				"fire"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 366,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.75
+				},
+				"pivot_space": "frame",
+				"scale": 0.80560168997669
+			}
+		},
+		"in_throne_room_arch": {
+			"id": "in_throne_room_arch",
+			"name": "王座厅拱门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_throne_room_arch_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 480135,
+			"sha256": "8da00ddd3cc22144fb869876a83b7054ea36269b2993a6b3167766cffc8f41f8",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 319,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.791
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		}
+	}
+}

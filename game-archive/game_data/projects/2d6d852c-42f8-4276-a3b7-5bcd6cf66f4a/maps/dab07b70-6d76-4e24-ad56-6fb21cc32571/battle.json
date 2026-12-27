@@ -1,0 +1,36 @@
+{
+	"victory": {
+		"type": "defend_turns",
+		"turns": 4
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 2,
+			"units": [
+				{
+					"class": "soldier",
+					"name": "马匪增援",
+					"level": 5
+				},
+				{
+					"class": "soldier",
+					"name": "马匪增援",
+					"level": 5
+				}
+			],
+			"positions": [
+				{
+					"x": 17,
+					"y": 8
+				},
+				{
+					"x": 17,
+					"y": 9
+				}
+			]
+		}
+	]
+}

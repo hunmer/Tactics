@@ -1029,6 +1029,15 @@ static func results_model(session: Node) -> Dictionary:
 	var outcome := String(receipt.get("result", ""))
 	var rewards: Array = []
 	if outcome == "win":
+		for recruit: Dictionary in receipt.get("recruits", []):
+			var unit := _unit_by_id(profile.get("roster", []), str(recruit.id))
+			if unit.is_empty():
+				unit = {"name": recruit.name, "classId": recruit.get("class", "")}
+			rewards.append({
+				"kind": "recruit", "id": str(recruit.id),
+				"name": CharacterNames.display(recruit.name),
+				"portrait": ProfessionVisualScript.unit_portrait_path(unit, true),
+			})
 		var gold_awarded := CampaignFormatScript.as_int(receipt.get("gold_awarded", receipt.get("gold", 0)), 0)
 		rewards.append({"kind": "gold", "label": "金币", "amount": gold_awarded})
 		for raw: Variant in receipt.get("items", []):
@@ -1060,11 +1069,8 @@ static func results_model(session: Node) -> Dictionary:
 	var summary := ""
 	match outcome:
 		"win":
-			summary = "胜利：首通奖励已入账。" if bool(receipt.get("first_clear", false)) else "胜利：重复通关奖励已入账。"
-			for recruit: Dictionary in receipt.get("recruits", []):
-				summary += "  %s加入队伍。" % CharacterNames.display(recruit.name)
 			for departing: String in receipt.get("departures", []):
-				summary += "  %s已离队。" % departing
+				summary += "%s已离队。" % CharacterNames.display(departing)
 		"lose":
 			summary = "战败：已恢复到出征前状态（金币、花名册、背包、进度）。"
 			if not str(receipt.get("defeat_reason", "")).is_empty():
@@ -1074,7 +1080,7 @@ static func results_model(session: Node) -> Dictionary:
 		_:
 			summary = "结算：%s" % (outcome if outcome != "" else "无记录")
 	if not bool(receipt.get("persisted", true)):
-		summary += "\n注意：%s" % String(receipt.get("persist_warning", "存档写入失败，下次保存将自动重试。"))
+		summary += ("\n" if not summary.is_empty() else "") + "注意：%s" % String(receipt.get("persist_warning", "存档写入失败，下次保存将自动重试。"))
 	return {
 		"outcome": outcome,
 		"title": String(receipt.get("level_name", "")),

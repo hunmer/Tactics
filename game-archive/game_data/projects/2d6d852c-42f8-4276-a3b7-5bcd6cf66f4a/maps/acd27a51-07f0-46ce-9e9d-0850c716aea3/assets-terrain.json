@@ -1,0 +1,200 @@
+{
+	"user_assets": {
+		"fr_pinewind_village_grass": {
+			"id": "fr_pinewind_village_grass",
+			"name": "青草地",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_dirt": {
+			"id": "fr_pinewind_village_dirt",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_dirt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_stream": {
+			"id": "fr_pinewind_village_stream",
+			"name": "溪水",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_stream.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_furrow": {
+			"id": "fr_pinewind_village_furrow",
+			"name": "新翻田垄",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_furrow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10953,
+			"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_rammed": {
+			"id": "fr_pinewind_village_rammed",
+			"name": "晒谷场",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_rammed.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7715,
+			"sha256": "4932923a073a6240fc8d4c34fc298b85beff65984b9b522a3372617cecfacbc5",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_plank": {
+			"id": "fr_pinewind_village_plank",
+			"name": "木栈板",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_scorch": {
+			"id": "fr_pinewind_village_scorch",
+			"name": "焦黑草皮",
+			"kind": "terrain",
+			"image": "tiles/fr_pinewind_village_scorch.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "17b8e25844f3eb3a2a7b8ddd330cfed878402548e4881fdc0c8861dc56b40c52",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

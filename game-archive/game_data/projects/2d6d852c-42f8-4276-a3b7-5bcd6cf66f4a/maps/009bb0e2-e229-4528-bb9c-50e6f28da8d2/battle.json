@@ -1,0 +1,64 @@
+{
+	"victory": {
+		"type": "seize",
+		"cell": [
+			13,
+			1
+		]
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"units": [
+				{
+					"class": "soldier",
+					"name": "悬赏追兵",
+					"level": 9
+				},
+				{
+					"class": "soldier",
+					"name": "悬赏追兵",
+					"level": 9
+				}
+			],
+			"positions": [
+				{
+					"x": 9,
+					"y": 15
+				},
+				{
+					"x": 10,
+					"y": 15
+				}
+			]
+		},
+		{
+			"turn": 5,
+			"units": [
+				{
+					"class": "lancer",
+					"name": "悬赏骑手",
+					"level": 10
+				},
+				{
+					"class": "lancer",
+					"name": "悬赏骑手",
+					"level": 10
+				}
+			],
+			"positions": [
+				{
+					"x": 19,
+					"y": 11
+				},
+				{
+					"x": 19,
+					"y": 12
+				}
+			]
+		}
+	]
+}

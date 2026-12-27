@@ -1,0 +1,238 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"x": 34,
+			"y": 34,
+			"level": 1
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_traveling_peddler",
+			"name": "背包行脚商贩",
+			"x": 26,
+			"y": 52
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_appraiser",
+			"name": "收购估价掌柜",
+			"x": 31,
+			"y": 49
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_merchant",
+			"name": "商会大商人",
+			"x": 22,
+			"y": 48
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_mystic_shopkeeper",
+			"name": "神秘商店店主",
+			"x": 32,
+			"y": 52
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_coachman",
+			"name": "商队马车夫",
+			"x": 46,
+			"y": 39
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_blacksmith",
+			"name": "锻造铁匠",
+			"x": 13,
+			"y": 38
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_fletcher",
+			"name": "制箭师",
+			"x": 18,
+			"y": 31
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_leatherworker",
+			"name": "制革护甲匠",
+			"x": 10,
+			"y": 35
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_quartermaster",
+			"name": "军需书记官",
+			"x": 15,
+			"y": 20
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_camp_cook",
+			"name": "兵营炊事长",
+			"x": 32,
+			"y": 24
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "中立国城卫兵",
+			"x": 6,
+			"y": 14
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_messenger",
+			"name": "前线信使",
+			"x": 21,
+			"y": 16
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_healer",
+			"name": "草药医师",
+			"x": 47,
+			"y": 31
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_alchemist",
+			"name": "药剂炼金师",
+			"x": 53,
+			"y": 27
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_herbalist",
+			"name": "随军采药人",
+			"x": 44,
+			"y": 28
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_nun",
+			"name": "修女",
+			"x": 50,
+			"y": 22
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_astromancer",
+			"name": "星盘导师",
+			"x": 39,
+			"y": 12
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_drill_instructor",
+			"name": "重甲格斗教官",
+			"x": 44,
+			"y": 13
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_scholar",
+			"name": "学院学者",
+			"x": 40,
+			"y": 8
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_innkeeper",
+			"name": "酒馆老板",
+			"x": 26,
+			"y": 32
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_elder",
+			"name": "老村长",
+			"x": 34,
+			"y": 31
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_noble",
+			"name": "商会贵族",
+			"x": 17,
+			"y": 11
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_villager",
+			"name": "村民",
+			"x": 24,
+			"y": 26
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee",
+			"name": "战乱难民",
+			"x": 37,
+			"y": 21
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_creditor",
+			"name": "跛脚债主",
+			"x": 20,
+			"y": 30
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_inn_hostess",
+			"name": "驿站老板娘",
+			"x": 27,
+			"y": 33
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_painter",
+			"name": "流动画师",
+			"x": 34,
+			"y": 28
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_aman",
+			"name": "阿满",
+			"x": 39,
+			"y": 30
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_lantern_elder",
+			"name": "河灯老人",
+			"x": 19,
+			"y": 39
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_orphan",
+			"name": "河谷孤儿",
+			"x": 36,
+			"y": 25
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_basket_weaver",
+			"name": "烬民编筐人",
+			"x": 37,
+			"y": 38
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_dike_keeper",
+			"name": "守堤老人",
+			"x": 15,
+			"y": 42
+		}
+	]
+}

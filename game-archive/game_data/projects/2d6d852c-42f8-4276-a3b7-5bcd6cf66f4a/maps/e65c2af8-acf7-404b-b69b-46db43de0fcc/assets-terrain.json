@@ -1,0 +1,217 @@
+{
+	"user_assets": {
+		"ch12a_dark_slate_cliff": {
+			"id": "ch12a_dark_slate_cliff",
+			"name": "南北粗粒深板岩峭壁",
+			"kind": "terrain",
+			"image": "tiles/ch12a_dark_slate_cliff.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4134,
+			"sha256": "78e7714eafdf0b6dc8d5bc7675641fe33e150bbb8f596fd65d779835561f8c0a",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"mountain",
+				"cliff"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_dark_slate_cliff.webp"
+		},
+		"ch12a_gravel_slope": {
+			"id": "ch12a_gravel_slope",
+			"name": "两翼冷灰碎石缓坡",
+			"kind": "terrain",
+			"image": "tiles/ch12a_gravel_slope.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6330,
+			"sha256": "f98146108cb7f5a674ca314529e90a20afd2393e255009569ab5496a6aeabd1d",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"rocky",
+				"slope"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_gravel_slope.webp"
+		},
+		"ch12a_camp_ash_crust": {
+			"id": "ch12a_camp_ash_crust",
+			"name": "营寨灰绿板结台地",
+			"kind": "terrain",
+			"image": "tiles/ch12a_camp_ash_crust.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4634,
+			"sha256": "b9bb3c3df00e17fa27564a3f163c15a2ecab7494ccc0fdd3f76e384267fc81ed",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"camp",
+				"plain"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_camp_ash_crust.webp"
+		},
+		"ch12a_scorched_highland_grass": {
+			"id": "ch12a_scorched_highland_grass",
+			"name": "阴昼焦草高地",
+			"kind": "terrain",
+			"image": "tiles/ch12a_scorched_highland_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4762,
+			"sha256": "e328ce6396e8e4b1f41a405e7855934e769d1007a8e17e276c5ae835d778d34a",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"grass",
+				"highland"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_scorched_highland_grass.webp"
+		},
+		"ch03_pine_needles": {
+			"id": "ch03_pine_needles",
+			"name": "橙褐松针地",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_pine_needles.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8328,
+			"sha256": "501f4395fa278dc6c7299a1f84626ac12fcabced71d43e500e6498ed67baf5df",
+			"saved": true,
+			"tags": [
+				"forest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_pine_needles.webp"
+		},
+		"ch03_gravel_road": {
+			"id": "ch03_gravel_road",
+			"name": "碎砾村道",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_gravel_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7940,
+			"sha256": "145e6583dfe5f33a3f272b0027f3d1dc88e54628706e7e976cc850c486d9d1e2",
+			"saved": true,
+			"tags": [
+				"road"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_gravel_road.webp"
+		},
+		"ch12a_camp_cobble": {
+			"id": "ch12a_camp_cobble",
+			"name": "营寨旧圆石铺地",
+			"kind": "terrain",
+			"image": "tiles/ch12a_camp_cobble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4300,
+			"sha256": "6b7153e0666811a3cd985e8826b81c69f0358e37baee66241b816845a6fe7dac",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"camp",
+				"cobble"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_camp_cobble.webp"
+		}
+	}
+}

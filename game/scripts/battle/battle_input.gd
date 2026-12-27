@@ -42,7 +42,7 @@ func handle_input(event: InputEvent) -> void:
 	if _battle._rewind_preview.playing:
 		_battle.get_viewport().set_input_as_handled()
 		return
-	if _ui != null and _ui.is_showing_objectives():
+	if _ui != null and _ui.is_waiting_for_confirmation():
 		return
 	if _battle.mode == _battle.Mode.ANIMATING:
 		_consume_animation(event)
@@ -119,7 +119,7 @@ func handle_unhandled(event: InputEvent) -> void:
 			_battle.get_viewport().set_input_as_handled()
 		return
 	if _battle.mode == _battle.Mode.ANIMATING:
-		if _ui != null and _ui.is_showing_objectives():
+		if _ui != null and _ui.is_waiting_for_confirmation():
 			_battle.get_viewport().set_input_as_handled()
 		else:
 			_consume_animation(event)

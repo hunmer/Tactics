@@ -1,0 +1,42 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 8,
+			"y": 9
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_innkeeper",
+			"name": "酒馆老板",
+			"x": 2,
+			"y": 3
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_coachman",
+			"name": "歇脚的车夫",
+			"x": 7,
+			"y": 8
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_traveling_peddler",
+			"name": "贩消息的行脚商",
+			"x": 11,
+			"y": 4
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee",
+			"name": "灰斗篷的生面孔",
+			"x": 12,
+			"y": 7
+		}
+	]
+}

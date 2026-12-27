@@ -1,0 +1,69 @@
+{
+	"cutscenes": [
+		{
+			"id": "sq26_little_rats",
+			"title": "河谷的小老鼠们",
+			"trigger": "manual",
+			"cast": {
+				"hero": "@leader",
+				"thief": "黑市窃贼",
+				"trafficker": "人贩头子"
+			},
+			"steps": [
+				{
+					"op": "cinematic",
+					"on": true
+				},
+				{
+					"op": "camera",
+					"focus": "trafficker",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"actor": "narrator",
+					"text": "河谷黑市散了。替寡头跑腿的孩子没了饭碗，人贩子正挨个收拢他们。"
+				},
+				{
+					"op": "say",
+					"actor": "trafficker",
+					"text": "铁笼、箱堆、小货仓——一个都别漏，天亮前装车。"
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 1
+				},
+				{
+					"op": "move",
+					"actor": "thief",
+					"to": "hero"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "thief"
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": "hero"
+				},
+				{
+					"op": "say",
+					"actor": "thief",
+					"text": "我就是从那堆孩子里爬出来的。这回我自己来。"
+				},
+				{
+					"op": "say",
+					"actor": "hero",
+					"text": "放倒人贩头子，孩子们一个也不许少！"
+				},
+				{
+					"op": "cinematic",
+					"on": false
+				}
+			]
+		}
+	]
+}

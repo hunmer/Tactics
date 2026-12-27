@@ -67,6 +67,9 @@ func _init(id := "prep") -> void:
 	var shop := layout.get_node("%ShopButton") as Button
 	var roster_frame := layout.get_node("%PrepRoster") as Control
 	_inspector = layout.get_node("%PrepInspector")
+	var profile := layout.get_node("%Profile") as VBoxContainer
+	var portrait_fit := profile.get_node("PortraitFit") as AspectRatioContainer
+	profile.resized.connect(func(): portrait_fit.custom_maximum_size.y = profile.size.x)
 	if screen_id == "evolution":
 		layout.get_node("%PrepTitle").text = "营地"
 		layout.get_node("%RosterTitle").text = "队伍名单"

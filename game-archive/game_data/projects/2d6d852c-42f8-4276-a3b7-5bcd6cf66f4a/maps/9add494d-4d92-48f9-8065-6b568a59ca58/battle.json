@@ -1,0 +1,39 @@
+{
+	"victory": {
+		"type": "seize",
+		"cell": [
+			3,
+			7
+		]
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"units": [
+				{
+					"class": "knight",
+					"name": "假石人",
+					"level": 4
+				},
+				{
+					"class": "soldier",
+					"name": "使者帮手",
+					"level": 4
+				}
+			],
+			"positions": [
+				{
+					"x": 6,
+					"y": 3
+				},
+				{
+					"x": 7,
+					"y": 3
+				}
+			]
+		}
+	]
+}

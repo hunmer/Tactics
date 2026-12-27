@@ -1,0 +1,1100 @@
+{
+	"user_assets": {
+		"unit_theocracy_lancer": {
+			"id": "unit_theocracy_lancer",
+			"name": "圣裁枪兵",
+			"kind": "character",
+			"tags": [
+				"战斗单位",
+				"高难度"
+			],
+			"image": "unit_theocracy_lancer_frames64_384x832.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"run": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"attack": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 9
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"run_down": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_left": {
+						"frames": [
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_up": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7.142857142857143
+					},
+					"idle_down": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_left": {
+						"frames": [
+							84,
+							85,
+							86,
+							87,
+							88,
+							89
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_up": {
+						"frames": [
+							90,
+							91,
+							92,
+							93,
+							94,
+							95
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_se": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_ne": {
+						"frames": [
+							96,
+							97,
+							98,
+							99,
+							100,
+							101
+						],
+						"fps": 4.545454545454546
+					},
+					"walk_se": {
+						"frames": [
+							102,
+							103,
+							104,
+							105,
+							106,
+							107,
+							108,
+							109
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_ne": {
+						"frames": [
+							110,
+							111,
+							112,
+							113,
+							114,
+							115,
+							116,
+							117
+						],
+						"fps": 7.142857142857143
+					},
+					"run_se": {
+						"frames": [
+							118,
+							119,
+							120,
+							121,
+							122,
+							123,
+							124,
+							125
+						],
+						"fps": 10
+					},
+					"run_ne": {
+						"frames": [
+							126,
+							127,
+							128,
+							129,
+							130,
+							131,
+							132,
+							133
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "6bb37ab8b1958470a3398e3b07825d4ddd86d7a654ae739d7085be85105cbb2a",
+			"bytes": 200938,
+			"width": 384,
+			"height": 1472,
+			"profile": {
+				"avatar": {
+					"sha256": "0561188b2bf3397186c800ab9f17a25c6555d46b88e9a886c132ecb6e6d05364",
+					"bytes": 846,
+					"width": 128,
+					"height": 128,
+					"source_file": "content/characters/unit_theocracy_lancer/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
+			},
+			"source_file": "content/characters/unit_theocracy_lancer/sheet.webp"
+		},
+		"unit_elf_archer": {
+			"id": "unit_elf_archer",
+			"name": "精灵弓手",
+			"kind": "character",
+			"tags": [
+				"战斗单位",
+				"高难度"
+			],
+			"image": "unit_elf_archer_frames64_384x832.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"run": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"attack": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 9
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"run_down": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_left": {
+						"frames": [
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_up": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7.142857142857143
+					},
+					"idle_down": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_left": {
+						"frames": [
+							84,
+							85,
+							86,
+							87,
+							88,
+							89
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_up": {
+						"frames": [
+							90,
+							91,
+							92,
+							93,
+							94,
+							95
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_se": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_ne": {
+						"frames": [
+							96,
+							97,
+							98,
+							99,
+							100,
+							101
+						],
+						"fps": 4.545454545454546
+					},
+					"walk_se": {
+						"frames": [
+							102,
+							103,
+							104,
+							105,
+							106,
+							107,
+							108,
+							109
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_ne": {
+						"frames": [
+							110,
+							111,
+							112,
+							113,
+							114,
+							115,
+							116,
+							117
+						],
+						"fps": 7.142857142857143
+					},
+					"run_se": {
+						"frames": [
+							118,
+							119,
+							120,
+							121,
+							122,
+							123,
+							124,
+							125
+						],
+						"fps": 10
+					},
+					"run_ne": {
+						"frames": [
+							126,
+							127,
+							128,
+							129,
+							130,
+							131,
+							132,
+							133
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "99dcdff2fbc4e8429e0b3f6d30db80af8626844ecc720f45e671a17da20645b6",
+			"bytes": 146882,
+			"width": 384,
+			"height": 1472,
+			"profile": {
+				"avatar": {
+					"sha256": "6d65fc5ea7695f0c14de120e471680587e061c0cdf9d068c891479759d1ce376",
+					"bytes": 884,
+					"width": 128,
+					"height": 128,
+					"source_file": "content/characters/unit_elf_archer/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "033fe1de06a8f606c62e981dd964f221c5e48f9043bc8b56524742b540a12e14",
+						"bytes": 7442,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/hurt.ogg"
+					},
+					"death": {
+						"sha256": "08c4e434e1238d54cf6e4800a294c0e44feda1bb7387fc052263fb1da7b9e32f",
+						"bytes": 15177,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_female/death.ogg"
+					}
+				}
+			},
+			"source_file": "content/characters/unit_elf_archer/sheet.webp"
+		},
+		"unit_theocracy_cleric": {
+			"id": "unit_theocracy_cleric",
+			"name": "圣裁司祭",
+			"kind": "character",
+			"tags": [
+				"战斗单位",
+				"小兵"
+			],
+			"image": "unit_theocracy_cleric_frames64_384x832.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"run": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"attack": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 9
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"run_down": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_left": {
+						"frames": [
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_up": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7.142857142857143
+					},
+					"idle_down": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_left": {
+						"frames": [
+							84,
+							85,
+							86,
+							87,
+							88,
+							89
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_up": {
+						"frames": [
+							90,
+							91,
+							92,
+							93,
+							94,
+							95
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_se": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_ne": {
+						"frames": [
+							96,
+							97,
+							98,
+							99,
+							100,
+							101
+						],
+						"fps": 4.545454545454546
+					},
+					"walk_se": {
+						"frames": [
+							102,
+							103,
+							104,
+							105,
+							106,
+							107,
+							108,
+							109
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_ne": {
+						"frames": [
+							110,
+							111,
+							112,
+							113,
+							114,
+							115,
+							116,
+							117
+						],
+						"fps": 7.142857142857143
+					},
+					"run_se": {
+						"frames": [
+							118,
+							119,
+							120,
+							121,
+							122,
+							123,
+							124,
+							125
+						],
+						"fps": 10
+					},
+					"run_ne": {
+						"frames": [
+							126,
+							127,
+							128,
+							129,
+							130,
+							131,
+							132,
+							133
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "2d9ffc8933b7bd66635f9ce1dcc68352c7e19f0c101482f4d62cddb987f6a4e9",
+			"bytes": 145362,
+			"width": 384,
+			"height": 1472,
+			"profile": {
+				"avatar": {
+					"sha256": "858a0bf3e3c588576b57ca0cf0fe392cfff9d94238b79d52cb82e3fb3c968bf9",
+					"bytes": 850,
+					"width": 128,
+					"height": 128,
+					"source_file": "content/characters/unit_theocracy_cleric/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
+			},
+			"source_file": "content/characters/unit_theocracy_cleric/sheet.webp"
+		},
+		"unit_crossbowman": {
+			"id": "unit_crossbowman",
+			"name": "弓弩手",
+			"kind": "character",
+			"tags": [
+				"战斗单位",
+				"小兵"
+			],
+			"image": "unit_crossbowman_frames64_384x832.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"run": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"attack": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 9
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"run_down": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_left": {
+						"frames": [
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_up": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7.142857142857143
+					},
+					"idle_down": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_left": {
+						"frames": [
+							84,
+							85,
+							86,
+							87,
+							88,
+							89
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_up": {
+						"frames": [
+							90,
+							91,
+							92,
+							93,
+							94,
+							95
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_se": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_ne": {
+						"frames": [
+							96,
+							97,
+							98,
+							99,
+							100,
+							101
+						],
+						"fps": 4.545454545454546
+					},
+					"walk_se": {
+						"frames": [
+							102,
+							103,
+							104,
+							105,
+							106,
+							107,
+							108,
+							109
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_ne": {
+						"frames": [
+							110,
+							111,
+							112,
+							113,
+							114,
+							115,
+							116,
+							117
+						],
+						"fps": 7.142857142857143
+					},
+					"run_se": {
+						"frames": [
+							118,
+							119,
+							120,
+							121,
+							122,
+							123,
+							124,
+							125
+						],
+						"fps": 10
+					},
+					"run_ne": {
+						"frames": [
+							126,
+							127,
+							128,
+							129,
+							130,
+							131,
+							132,
+							133
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "64fc71769101eba697a07cc1e1ae42b760c8e0702324f32025c756b89d8a6d12",
+			"bytes": 147286,
+			"width": 384,
+			"height": 1472,
+			"profile": {
+				"avatar": {
+					"sha256": "08316e0967c475443daa400ed7bcad3efe1a5d408075985de43f94aaaf5c9000",
+					"bytes": 856,
+					"width": 128,
+					"height": 128,
+					"source_file": "content/characters/unit_crossbowman/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
+			},
+			"source_file": "content/characters/unit_crossbowman/sheet.webp"
+		}
+	}
+}

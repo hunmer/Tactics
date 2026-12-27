@@ -1,0 +1,53 @@
+{
+	"buildings": [
+		{
+			"instance_id": "sq_belltower_bell_tower_1",
+			"asset_id": "sq_belltower_bell_tower",
+			"x": 2,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_belltower_dry_fountain_2",
+			"asset_id": "sq_belltower_dry_fountain",
+			"x": 9,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_belltower_burnt_ruin_a_3",
+			"asset_id": "sq_belltower_burnt_ruin_a",
+			"x": 8,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_belltower_burnt_ruin_a_4",
+			"asset_id": "sq_belltower_burnt_ruin_a",
+			"x": 1,
+			"y": 12,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_belltower_burnt_ruin_b_5",
+			"asset_id": "sq_belltower_burnt_ruin_b",
+			"x": 8,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_belltower_burnt_ruin_b_6",
+			"asset_id": "sq_belltower_burnt_ruin_b",
+			"x": 14,
+			"y": 3,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_belltower_lantern_wagon_7",
+			"asset_id": "sq_belltower_lantern_wagon",
+			"x": 15,
+			"y": 11,
+			"rotation": 0
+		}
+	]
+}

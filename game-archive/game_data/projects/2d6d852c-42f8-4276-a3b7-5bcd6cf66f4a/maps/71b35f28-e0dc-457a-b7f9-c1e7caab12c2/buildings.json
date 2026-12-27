@@ -1,0 +1,81 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_belltower_great_bell_1",
+			"asset_id": "in_belltower_great_bell",
+			"x": 5,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_gearworks_2",
+			"asset_id": "in_belltower_gearworks",
+			"x": 8,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_ladder_hatch_3",
+			"asset_id": "in_belltower_ladder_hatch",
+			"x": 1,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_lantern_table_4",
+			"asset_id": "in_belltower_lantern_table",
+			"x": 1,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_debris_beams_5",
+			"asset_id": "in_belltower_debris_beams",
+			"x": 8,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_wood_post_6",
+			"asset_id": "in_belltower_wood_post",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_wood_post_7",
+			"asset_id": "in_belltower_wood_post",
+			"x": 10,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_wood_post_8",
+			"asset_id": "in_belltower_wood_post",
+			"x": 1,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_wood_post_9",
+			"asset_id": "in_belltower_wood_post",
+			"x": 10,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_rubble_10",
+			"asset_id": "in_belltower_rubble",
+			"x": 4,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_rubble_11",
+			"asset_id": "in_belltower_rubble",
+			"x": 10,
+			"y": 6,
+			"rotation": 0
+		}
+	]
+}

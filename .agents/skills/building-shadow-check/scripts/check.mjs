@@ -5,6 +5,7 @@ import { tmpdir } from "node:os"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { parseArgs } from "node:util"
+import { readMapEnvelope } from "../../../../game-archive/server/map-storage.mjs"
 import { buildingOccupiedCells, scaledBuildingFootprint } from "../../../../game-archive/shared/battlefield.mjs"
 import { footprintError, scaledCells } from "../../../../game-archive/shared/footprint.mjs"
 
@@ -13,8 +14,7 @@ const {values:args} = parseArgs({ options:Object.fromEntries(
 if (!args.map || !args.asset || !args.out) throw Error("需要 --map 战场JSON --asset 建筑ID --out 输出目录，可选 --instance 实例ID --plan 方案JSON --sheet 图集")
 const read = path => JSON.parse(readFileSync(path,"utf8"))
 const root = fileURLToPath(new URL("../../../../game-archive/game_data/",import.meta.url))
-const raw = read(args.map), doc = raw.document ?? raw, id = args.asset
-if (!doc.rows) Object.assign(doc,read(join(dirname(args.map),"blocks.json")))
+const raw = readMapEnvelope(args.map), doc = raw.document ?? raw, id = args.asset
 const asset = doc.user_assets[id]
 if (asset?.kind !== "building") throw Error("地图快照中未找到该建筑")
 const instances = doc.buildings.filter(b=>b.asset_id===id)

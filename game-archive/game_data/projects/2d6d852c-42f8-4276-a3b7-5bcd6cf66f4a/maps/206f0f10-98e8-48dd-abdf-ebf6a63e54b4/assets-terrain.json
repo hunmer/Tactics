@@ -1,0 +1,357 @@
+{
+	"user_assets": {
+		"ch03_pine_needles": {
+			"id": "ch03_pine_needles",
+			"name": "橙褐松针地",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_pine_needles.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8328,
+			"sha256": "501f4395fa278dc6c7299a1f84626ac12fcabced71d43e500e6498ed67baf5df",
+			"saved": true,
+			"tags": [
+				"forest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_pine_needles.webp"
+		},
+		"ch03_grass_soil": {
+			"id": "ch03_grass_soil",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_grass_soil.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7980,
+			"sha256": "9e2759ef63915662b98a39af145485a3d30efa7f5dcdebb85337b093fdc13106",
+			"saved": true,
+			"tags": [
+				"grass"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_grass_soil.webp"
+		},
+		"ch03_sparse_grass": {
+			"id": "ch03_sparse_grass",
+			"name": "灰绿疏草",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_sparse_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7658,
+			"sha256": "7920629f228ab1c16b90900b6a51a0dbd8c3c6ede51e1b9bab9b8a5a00f5b908",
+			"saved": true,
+			"tags": [
+				"grass"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_sparse_grass.webp"
+		},
+		"ch03_rammed_earth": {
+			"id": "ch03_rammed_earth",
+			"name": "压光夯土广场",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_rammed_earth.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6278,
+			"sha256": "09e7a3a1c1eb3f55b0eb58caaeb4d992728ea091a82d95ef11140000987dc887",
+			"saved": true,
+			"tags": [
+				"plain",
+				"plaza"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_rammed_earth.webp"
+		},
+		"ch03_gravel_soil": {
+			"id": "ch03_gravel_soil",
+			"name": "碎石土壤",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_gravel_soil.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8376,
+			"sha256": "9f02ccd7fb54bb8ea783491243a3ed696e827b5e9daa0a59371250d609e7371a",
+			"saved": true,
+			"tags": [
+				"road",
+				"soil"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_gravel_soil.webp"
+		},
+		"ch03_dry_earth": {
+			"id": "ch03_dry_earth",
+			"name": "干燥裸土",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_dry_earth.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7944,
+			"sha256": "86a3ddfdcd65163cad3de0e5e9eb37a5de4f372948212ab7ccaba3d00bfaa281",
+			"saved": true,
+			"tags": [
+				"plain",
+				"dirt"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_dry_earth.webp"
+		},
+		"ch03_flagstone_road": {
+			"id": "ch03_flagstone_road",
+			"name": "砂基石板官道",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_flagstone_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7482,
+			"sha256": "c3047c53080a71ef0ddeee8d0136992160adc6fd4038d5c14b67eb932ac93472",
+			"saved": true,
+			"tags": [
+				"road",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_flagstone_road.webp"
+		},
+		"ch03_bridge_cobble": {
+			"id": "ch03_bridge_cobble",
+			"name": "鹅卵石桥面",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_bridge_cobble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7350,
+			"sha256": "f43dafb6980eb669e41c1681c1568e5e58260cce948455992ea466dac2f5a789",
+			"saved": true,
+			"tags": [
+				"stone",
+				"bridge"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_bridge_cobble.webp"
+		},
+		"ch03_gravel_road": {
+			"id": "ch03_gravel_road",
+			"name": "碎砾村道",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_gravel_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7940,
+			"sha256": "145e6583dfe5f33a3f272b0027f3d1dc88e54628706e7e976cc850c486d9d1e2",
+			"saved": true,
+			"tags": [
+				"road"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_gravel_road.webp"
+		},
+		"ch03_shallow_water": {
+			"id": "ch03_shallow_water",
+			"name": "浅滩卵石水",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_shallow_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8000,
+			"sha256": "0361fda0e9393131d70407ec471106a903517304b58e3d5f25bd62c6ef92f72d",
+			"saved": true,
+			"tags": [
+				"water"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_shallow_water.webp"
+		},
+		"ch03_deep_stream": {
+			"id": "ch03_deep_stream",
+			"name": "深潭碧水",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_deep_stream.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6174,
+			"sha256": "8daf15cf9b70c2458b8a1f66ac506fff58f824f7e3edd73ce55d9f8f040b0f4c",
+			"saved": true,
+			"tags": [
+				"water"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_deep_stream.webp"
+		},
+		"ch03_rocky_slope": {
+			"id": "ch03_rocky_slope",
+			"name": "砾草坡石",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch03/ch03_rocky_slope.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7234,
+			"sha256": "8d710a5496380fd6b08a11a66b8d24d51df15e5204237db6da477d33dbc08cc2",
+			"saved": true,
+			"tags": [
+				"rocky"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch03_rocky_slope.webp"
+		}
+	}
+}

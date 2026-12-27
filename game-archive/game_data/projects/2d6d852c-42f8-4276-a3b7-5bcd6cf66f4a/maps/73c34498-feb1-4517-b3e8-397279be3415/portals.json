@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "cathedral",
+			"label": "穿过门楼进入白色大殿",
+			"x": 14,
+			"y": 8,
+			"to": {
+				"map": "in_elsath_sanctum",
+				"x": 9,
+				"y": 13
+			}
+		}
+	]
+}

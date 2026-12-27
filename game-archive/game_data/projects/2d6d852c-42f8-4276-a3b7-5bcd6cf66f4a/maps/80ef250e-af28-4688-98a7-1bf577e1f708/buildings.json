@@ -1,0 +1,158 @@
+{
+	"buildings": [
+		{
+			"instance_id": "fr_ashfolk_camp_exit_1",
+			"asset_id": "fr_ashfolk_camp_exit",
+			"x": 14,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_campfire_2",
+			"asset_id": "fr_ashfolk_camp_campfire",
+			"x": 13,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_hide_tent_3",
+			"asset_id": "fr_ashfolk_camp_hide_tent",
+			"x": 9,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_hide_tent_4",
+			"asset_id": "fr_ashfolk_camp_hide_tent",
+			"x": 15,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_hide_tent_5",
+			"asset_id": "fr_ashfolk_camp_hide_tent",
+			"x": 9,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_hide_tent_6",
+			"asset_id": "fr_ashfolk_camp_hide_tent",
+			"x": 15,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_hut_7",
+			"asset_id": "fr_ashfolk_camp_hut",
+			"x": 12,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_barter_stall_8",
+			"asset_id": "fr_ashfolk_camp_barter_stall",
+			"x": 10,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_barter_stall_9",
+			"asset_id": "fr_ashfolk_camp_barter_stall",
+			"x": 15,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_crates_10",
+			"asset_id": "fr_ashfolk_camp_crates",
+			"x": 19,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_sluice_11",
+			"asset_id": "fr_ashfolk_camp_sluice",
+			"x": 5,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_dike_12",
+			"asset_id": "fr_ashfolk_camp_dike",
+			"x": 7,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_dike_13",
+			"asset_id": "fr_ashfolk_camp_dike",
+			"x": 7,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_dike_14",
+			"asset_id": "fr_ashfolk_camp_dike",
+			"x": 7,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_sand_pillar_15",
+			"asset_id": "fr_ashfolk_camp_sand_pillar",
+			"x": 2,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_sand_pillar_16",
+			"asset_id": "fr_ashfolk_camp_sand_pillar",
+			"x": 24,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_sand_pillar_17",
+			"asset_id": "fr_ashfolk_camp_sand_pillar",
+			"x": 25,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_petri_statue_18",
+			"asset_id": "fr_ashfolk_camp_petri_statue",
+			"x": 21,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_petri_statue_19",
+			"asset_id": "fr_ashfolk_camp_petri_statue",
+			"x": 24,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_petri_statue_20",
+			"asset_id": "fr_ashfolk_camp_petri_statue",
+			"x": 22,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_petri_statue_21",
+			"asset_id": "fr_ashfolk_camp_petri_statue",
+			"x": 25,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_petri_statue_22",
+			"asset_id": "fr_ashfolk_camp_petri_statue",
+			"x": 21,
+			"y": 18,
+			"rotation": 0
+		}
+	]
+}

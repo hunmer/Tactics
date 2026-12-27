@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
-[ext_resource type="Script" path="res://scripts/ui/menu_button.gd" id="skip"]
+[ext_resource type="Script" path="res://scripts/ui/menu_button.gd" id="button"]
 
 [ext_resource type="PackedScene" path="res://ui/layouts/result_banner.tscn" id="banner"]
 [ext_resource type="StyleBoxTexture" path="res://ui/theme/result_paper.tres" id="paper"]
@@ -241,6 +241,15 @@ text = "章节名称"
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[node name="VictoryConfirm" type="Button" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "确定"
+script = ExtResource("button")
+
 [node name="SkipButton" type="Button" parent="."]
 layout_mode = 1
 anchor_left = 1.0
@@ -252,8 +261,9 @@ offset_top = -58.0
 offset_right = -18.0
 offset_bottom = -18.0
 text = "跳过演出 (Space)"
-script = ExtResource("skip")
+script = ExtResource("button")
 
+[connection signal="pressed" from="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/VictoryConfirm" to="." method="_confirm_victory"]
 [connection signal="pressed" from="SkipButton" to="." method="skip"]
 [editable path="Result/Margin/Center/ResultPanel"]
 [editable path="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard"]

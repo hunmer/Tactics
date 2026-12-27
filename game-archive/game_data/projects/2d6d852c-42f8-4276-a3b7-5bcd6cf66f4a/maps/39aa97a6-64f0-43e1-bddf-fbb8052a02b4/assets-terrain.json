@@ -1,0 +1,60 @@
+{
+	"user_assets": {
+		"in_stag_inn_timberwall": {
+			"id": "in_stag_inn_timberwall",
+			"name": "木筋灰泥矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_stag_inn_timberwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9196,
+			"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_stag_inn_darkwood": {
+			"id": "in_stag_inn_darkwood",
+			"name": "旧木地板",
+			"kind": "terrain",
+			"image": "tiles/in_stag_inn_darkwood.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9911,
+			"sha256": "e4beb0aaf50a3a79f22d7eaf903b4b8efbde6688594def0f2a390de7851eb172",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

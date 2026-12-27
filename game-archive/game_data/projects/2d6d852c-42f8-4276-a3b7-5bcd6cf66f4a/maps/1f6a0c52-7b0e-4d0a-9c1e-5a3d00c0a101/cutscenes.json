@@ -1,0 +1,557 @@
+{
+	"cutscenes": [
+		{
+			"id": "dawn_beacon",
+			"title": "第一幕 · 黎明灰风",
+			"trigger": "story",
+			"captions": {
+				"chapter": "ch01",
+				"scene": "ch01_pre_battle"
+			},
+			"cast": {
+				"hero": "@leader",
+				"messenger": "边境传令兵",
+				"best_friend": "挚友",
+				"villager": "外庄领民",
+				"refugee": "逃难的领民",
+				"nun": "背着孩子的修女",
+				"guard": "封地守卫",
+				"rider1": "帝国重骑",
+				"rider2": "帝国重骑#1",
+				"rider3": "帝国重骑#2",
+				"soldier1": "帝国步兵",
+				"soldier2": "帝国步兵#1"
+			},
+			"steps": [
+				{
+					"op": "weather",
+					"mode": "clear"
+				},
+				{
+					"op": "place",
+					"actor": "hero",
+					"to": [
+						8,
+						11
+					]
+				},
+				{
+					"op": "place",
+					"actor": "guard",
+					"to": [
+						10,
+						12
+					]
+				},
+				{
+					"op": "place",
+					"actor": "messenger",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "best_friend",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "villager",
+					"to": [
+						20,
+						18
+					]
+				},
+				{
+					"op": "place",
+					"actor": "refugee",
+					"to": [
+						22,
+						19
+					]
+				},
+				{
+					"op": "place",
+					"actor": "nun",
+					"to": [
+						19,
+						19
+					]
+				},
+				{
+					"op": "place",
+					"actor": "rider1",
+					"to": [
+						31,
+						18
+					]
+				},
+				{
+					"op": "place",
+					"actor": "rider2",
+					"to": [
+						32,
+						19
+					]
+				},
+				{
+					"op": "place",
+					"actor": "rider3",
+					"to": [
+						31,
+						20
+					]
+				},
+				{
+					"op": "place",
+					"actor": "soldier1",
+					"to": [
+						33,
+						18
+					]
+				},
+				{
+					"op": "place",
+					"actor": "soldier2",
+					"to": [
+						33,
+						20
+					]
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": [
+						8,
+						4
+					]
+				},
+				{
+					"op": "face",
+					"actor": "guard",
+					"to": [
+						10,
+						4
+					]
+				},
+				{
+					"op": "camera",
+					"focus": [
+						8,
+						6
+					],
+					"seconds": 0
+				},
+				{
+					"op": "camera",
+					"focus": [
+						8,
+						11
+					],
+					"seconds": 2.6
+				},
+				{
+					"op": "say",
+					"line": 0
+				},
+				{
+					"op": "say",
+					"line": 1
+				},
+				{
+					"op": "camera",
+					"focus": [
+						9,
+						3
+					],
+					"seconds": 1.4
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "camera",
+					"focus": [
+						8,
+						12
+					],
+					"seconds": 1
+				},
+				{
+					"op": "place",
+					"actor": "messenger",
+					"to": [
+						7,
+						19
+					]
+				},
+				{
+					"op": "move",
+					"actor": "messenger",
+					"to": [
+						7,
+						13
+					],
+					"run": true
+				},
+				{
+					"op": "move",
+					"actor": "messenger",
+					"to": "hero",
+					"run": true
+				},
+				{
+					"op": "face",
+					"actor": "messenger",
+					"to": "hero"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "messenger"
+				},
+				{
+					"op": "say",
+					"line": 3
+				},
+				{
+					"op": "say",
+					"line": 4
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "move",
+					"actor": "hero",
+					"to": [
+						7,
+						13
+					]
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": [
+						14,
+						19
+					]
+				},
+				{
+					"op": "say",
+					"line": 6
+				},
+				{
+					"op": "move",
+					"actor": "messenger",
+					"to": [
+						7,
+						19
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "move",
+					"actor": "guard",
+					"to": [
+						8,
+						18
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "move",
+					"actor": "hero",
+					"to": [
+						7,
+						17
+					],
+					"run": true
+				},
+				{
+					"op": "join"
+				},
+				{
+					"op": "place",
+					"actor": "hero",
+					"to": [
+						16,
+						19
+					]
+				},
+				{
+					"op": "place",
+					"actor": "messenger",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "guard",
+					"to": null
+				},
+				{
+					"op": "camera",
+					"focus": [
+						20,
+						19
+					],
+					"seconds": 0
+				},
+				{
+					"op": "move",
+					"actor": "villager",
+					"to": [
+						4,
+						18
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "move",
+					"actor": "nun",
+					"to": [
+						3,
+						19
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "move",
+					"actor": "refugee",
+					"to": [
+						4,
+						20
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "move",
+					"actor": "hero",
+					"to": [
+						19,
+						18
+					],
+					"run": true
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": [
+						31,
+						19
+					]
+				},
+				{
+					"op": "move",
+					"actor": "rider1",
+					"to": [
+						25,
+						18
+					],
+					"async": true
+				},
+				{
+					"op": "move",
+					"actor": "rider2",
+					"to": [
+						26,
+						19
+					],
+					"async": true
+				},
+				{
+					"op": "move",
+					"actor": "rider3",
+					"to": [
+						25,
+						20
+					],
+					"async": true
+				},
+				{
+					"op": "move",
+					"actor": "soldier1",
+					"to": [
+						28,
+						18
+					],
+					"async": true
+				},
+				{
+					"op": "move",
+					"actor": "soldier2",
+					"to": [
+						28,
+						20
+					],
+					"async": true
+				},
+				{
+					"op": "camera",
+					"focus": [
+						24,
+						19
+					],
+					"seconds": 1.4
+				},
+				{
+					"op": "wait",
+					"seconds": 1
+				},
+				{
+					"op": "camera",
+					"focus": [
+						20,
+						19
+					],
+					"seconds": 0.8
+				},
+				{
+					"op": "place",
+					"actor": "best_friend",
+					"to": [
+						13,
+						20
+					]
+				},
+				{
+					"op": "move",
+					"actor": "best_friend",
+					"to": [
+						22,
+						19
+					],
+					"run": true
+				},
+				{
+					"op": "face",
+					"actor": "best_friend",
+					"to": [
+						31,
+						19
+					]
+				},
+				{
+					"op": "move",
+					"actor": "rider2",
+					"to": [
+						28,
+						19
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "say",
+					"line": 7
+				},
+				{
+					"op": "join"
+				},
+				{
+					"op": "place",
+					"actor": "villager",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "nun",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "refugee",
+					"to": null
+				},
+				{
+					"op": "face",
+					"actor": "best_friend",
+					"to": "hero"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "best_friend"
+				},
+				{
+					"op": "say",
+					"line": 8
+				},
+				{
+					"op": "say",
+					"line": 9
+				},
+				{
+					"op": "move",
+					"actor": "best_friend",
+					"to": [
+						20,
+						19
+					]
+				},
+				{
+					"op": "face",
+					"actor": "best_friend",
+					"to": "hero"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "best_friend"
+				},
+				{
+					"op": "say",
+					"line": 10
+				},
+				{
+					"op": "say",
+					"line": 11
+				},
+				{
+					"op": "face",
+					"actor": "best_friend",
+					"to": [
+						31,
+						19
+					]
+				},
+				{
+					"op": "say",
+					"line": 12
+				},
+				{
+					"op": "move",
+					"actor": "best_friend",
+					"to": [
+						14,
+						19
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "wait",
+					"seconds": 0.4
+				},
+				{
+					"op": "move",
+					"actor": "hero",
+					"to": [
+						15,
+						18
+					],
+					"run": true
+				},
+				{
+					"op": "join"
+				}
+			]
+		}
+	]
+}

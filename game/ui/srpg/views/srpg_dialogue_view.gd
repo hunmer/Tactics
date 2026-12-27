@@ -240,14 +240,7 @@ func _history_avatar(line: Dictionary) -> Texture2D:
 	# 本句没有传入贴图时，按立绘路径加载历史头像。
 	if line.avatar == null and not line.portrait.is_empty():
 		line.avatar = Assets.portrait(line.portrait)
-	var texture: Texture2D = line.avatar
-	if texture != null and texture.get_width() != texture.get_height():
-		# 竖版半身像取上方脸部，横图居中裁剪，避免压扁。
-		var size := mini(texture.get_width(), texture.get_height())
-		var head := AtlasTexture.new()
-		head.atlas = texture
-		head.region = Rect2((texture.get_width() - size) * 0.5, 0, size, size)
-		line.avatar = head
+	line.avatar = Assets.head_texture(line.avatar)
 	return line.avatar
 
 

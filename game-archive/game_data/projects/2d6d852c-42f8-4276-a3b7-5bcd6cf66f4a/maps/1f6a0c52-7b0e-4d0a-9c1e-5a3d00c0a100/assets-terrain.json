@@ -1,0 +1,240 @@
+{
+	"user_assets": {
+		"ch09_altar_stair": {
+			"id": "ch09_altar_stair",
+			"name": "祭坛三面石阶砖",
+			"kind": "terrain",
+			"image": "tiles/ch09_altar_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4350,
+			"sha256": "356183272dd72dd3d00e587147b7b2e89d05c05d416a525077995629afb282d7",
+			"saved": true,
+			"tags": [
+				"altar",
+				"stairs"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "浅灰色石阶砖方块，呈水平条层状错缝砌筑，色调偏冷灰。"
+		},
+		"ch09_ash_crust": {
+			"id": "ch09_ash_crust",
+			"name": "烬海板结灰石壳",
+			"kind": "terrain",
+			"image": "tiles/ch09_ash_crust.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4634,
+			"sha256": "b9bb3c3df00e17fa27564a3f163c15a2ecab7494ccc0fdd3f76e384267fc81ed",
+			"saved": true,
+			"tags": [
+				"ash",
+				"plain"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "浅灰色板结灰壳方块，顶面为灰白斑驳的结壳质感，侧面为浅灰。"
+		},
+		"ch09_dead_snow_dust": {
+			"id": "ch09_dead_snow_dust",
+			"name": "死雪石粉积洼",
+			"kind": "terrain",
+			"image": "tiles/ch09_dead_snow_dust.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 2646,
+			"sha256": "710614f3292aa47444159b6f909b3d54307648c7c135fbe223ee4934b33fd521",
+			"saved": true,
+			"tags": [
+				"ash",
+				"dust"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "近白浅灰的平整积尘方块，表面素净光滑，仅有极淡的灰斑。"
+		},
+		"ch09_petrified_rubble": {
+			"id": "ch09_petrified_rubble",
+			"name": "灰岩石化碎石坡",
+			"kind": "terrain",
+			"image": "tiles/ch09_petrified_rubble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4442,
+			"sha256": "de226a0e2312dddec56e0193b635674126786cb248b73fa857a7e29cfcec1228",
+			"saved": true,
+			"tags": [
+				"rocky",
+				"rubble"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "浅灰色石化碎砾坡方块，顶面粗糙密布细碎石粒，侧面为灰色碎屑层。"
+		},
+		"ch09_ruin_cobble": {
+			"id": "ch09_ruin_cobble",
+			"name": "石化废村碎砖",
+			"kind": "terrain",
+			"image": "tiles/ch09_ruin_cobble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4300,
+			"sha256": "6b7153e0666811a3cd985e8826b81c69f0358e37baee66241b816845a6fe7dac",
+			"saved": true,
+			"tags": [
+				"village",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "浅灰白色碎石砖地面块，深色砖缝勾出破碎砖块轮廓，风化残破。"
+		},
+		"ch09_white_altar_stone": {
+			"id": "ch09_white_altar_stone",
+			"name": "纯白祭坛灰岩砖",
+			"kind": "terrain",
+			"image": "tiles/ch09_white_altar_stone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 2346,
+			"sha256": "b7218e5635ee4078d079cd8f65302835e700cfb0a8d8b55debaf8b125e4309b8",
+			"saved": true,
+			"tags": [
+				"altar",
+				"fort"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "近乎纯白的平整石块立方体，表面光滑干净少纹理，色调冷白。"
+		},
+		"in_elsath_sanctum_goldcarpet": {
+			"id": "in_elsath_sanctum_goldcarpet",
+			"name": "淡金织毯",
+			"kind": "terrain",
+			"image": "tiles/in_elsath_sanctum_goldcarpet.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10636,
+			"sha256": "6fcf0a8b0194705de618dea0f3fdbded69cf5db3cd423310026643ede79062b9",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_elsath_sanctum_imarble": {
+			"id": "in_elsath_sanctum_imarble",
+			"name": "殿内白石",
+			"kind": "terrain",
+			"image": "tiles/in_elsath_sanctum_imarble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8964,
+			"sha256": "ccbd1ed21844ab904cb31168bfc30a0357b0ce4fd77bd82611266828c4185441",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

@@ -1,0 +1,268 @@
+{
+	"user_assets": {
+		"sq_ash_field_ashfolk_hut": {
+			"id": "sq_ash_field_ashfolk_hut",
+			"name": "烬民兽皮棚屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_ashfolk_hut_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 738020,
+			"sha256": "eed7487db4c9e4f92b11af012b8ff5fec6e1fa8e08f7a55fc8474f0e6210a329",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 448.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7461
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_ash_field_sluice_gate": {
+			"id": "sq_ash_field_sluice_gate",
+			"name": "石化水闸",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_sluice_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 619888,
+			"sha256": "c6183904bf9841ee3c14ab61b92e6b041724e422dbec9000b34928f89ba0f6e9",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 374,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_ash_field_stone_guard": {
+			"id": "sq_ash_field_stone_guard",
+			"name": "石化守军像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_stone_guard_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 457004,
+			"sha256": "831bd73ab31b724fe14df4a573f28d1b8ddd415b65573b5f96e35b6e9f550ace",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 240.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8066
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_ash_field_sentry_tower": {
+			"id": "sq_ash_field_sentry_tower",
+			"name": "旧防线哨塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_sentry_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 874036,
+			"sha256": "ea60834b62edb7adeca6fdb960b10e6bf83b4051b82d2468606da190c785c16b",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 338.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7598
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_ash_field_dike_wall": {
+			"id": "sq_ash_field_dike_wall",
+			"name": "残破石堤",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ash_field_dike_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 629251,
+			"sha256": "e4325d73778504f89fe9572aab47eb8dd7358c8f3ca0a6f2676d04f47f7ba26a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						]
+					]
+				},
+				"ground_width_px": 373.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		}
+	}
+}

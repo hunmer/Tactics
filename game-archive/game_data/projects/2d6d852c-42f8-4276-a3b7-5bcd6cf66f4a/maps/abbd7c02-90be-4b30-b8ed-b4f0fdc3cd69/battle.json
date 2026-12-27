@@ -1,0 +1,174 @@
+{
+	"victory": {
+		"type": "reach_zone",
+		"zone": [
+			3,
+			5,
+			5,
+			6
+		],
+		"label": "西岭旗台",
+		"require_defeated": "侧翼重骑1"
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角"
+		],
+		"escape": {
+			"zone": [
+				3,
+				19,
+				6,
+				20
+			],
+			"label": "西境难民营"
+		}
+	},
+	"reinforcements": [
+		{
+			"units": [
+				{
+					"class": "lancer",
+					"name": "北境铁骑1",
+					"level": 9,
+					"ai": "hunt"
+				},
+				{
+					"class": "lancer",
+					"name": "北境铁骑2",
+					"level": 9,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 12,
+					"y": 3
+				},
+				{
+					"x": 15,
+					"y": 3
+				}
+			],
+			"turn": 5
+		}
+	],
+	"battle_events": [
+		{
+			"id": "mist",
+			"trigger": {
+				"type": "turn",
+				"turn": 3
+			},
+			"action": {
+				"type": "weather",
+				"weather": "fog"
+			}
+		},
+		{
+			"id": "east_alarm",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					19,
+					7,
+					25,
+					15
+				]
+			},
+			"action": {
+				"type": "reinforcement",
+				"wave": {
+					"units": [
+						{
+							"class": "soldier",
+							"name": "押运援兵1",
+							"level": 9,
+							"ai": "hunt"
+						},
+						{
+							"class": "soldier",
+							"name": "押运援兵2",
+							"level": 9,
+							"ai": "hunt"
+						}
+					],
+					"positions": [
+						{
+							"x": 24,
+							"y": 10
+						},
+						{
+							"x": 25,
+							"y": 11
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "west_alarm",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					2,
+					7,
+					7,
+					15
+				]
+			},
+			"action": {
+				"type": "reinforcement",
+				"wave": {
+					"units": [
+						{
+							"class": "archer",
+							"name": "帝国援军1",
+							"level": 9,
+							"ai": "hunt"
+						},
+						{
+							"class": "archer",
+							"name": "帝国援军2",
+							"level": 9,
+							"ai": "hunt"
+						}
+					],
+					"positions": [
+						{
+							"x": 3,
+							"y": 11
+						},
+						{
+							"x": 5,
+							"y": 10
+						}
+					]
+				}
+			}
+		}
+	],
+	"route_objectives": {
+		"ch12b": {
+			"victory": {
+				"type": "reach_zone",
+				"zone": [
+					21,
+					5,
+					23,
+					6
+				],
+				"label": "东谷铁笼",
+				"require_defeated": "押运审判官"
+			},
+			"defeat": {
+				"type": "all_players_dead",
+				"protect": [
+					"主角"
+				],
+				"turn_limit": 16
+			}
+		}
+	}
+}

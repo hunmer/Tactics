@@ -1,0 +1,76 @@
+{
+	"playerUnits": [
+		{
+			"class": "archer",
+			"name": "精灵同伴",
+			"level": 10,
+			"x": 0,
+			"y": 8
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 10,
+			"x": 1,
+			"y": 8
+		},
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 10,
+			"x": 1,
+			"y": 9
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 10,
+			"x": 0,
+			"y": 9
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "knight",
+			"name": "悬赏队长",
+			"level": 10,
+			"x": 14,
+			"y": 6
+		},
+		{
+			"class": "soldier",
+			"name": "悬赏猎手",
+			"level": 9,
+			"x": 13,
+			"y": 11
+		},
+		{
+			"class": "soldier",
+			"name": "悬赏猎手",
+			"level": 9,
+			"x": 7,
+			"y": 10
+		},
+		{
+			"class": "archer",
+			"name": "悬赏弩手",
+			"level": 9,
+			"x": 1,
+			"y": 13
+		},
+		{
+			"class": "archer",
+			"name": "悬赏弩手",
+			"level": 9,
+			"x": 18,
+			"y": 13
+		},
+		{
+			"class": "assassin",
+			"name": "悬赏探子",
+			"level": 10,
+			"x": 14,
+			"y": 10
+		}
+	]
+}

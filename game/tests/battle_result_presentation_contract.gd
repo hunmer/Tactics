@@ -1,6 +1,6 @@
 ## tests/battle_result_presentation_contract.gd — 开战/胜负/章节末演出 UI 契约
 ## 运行：godot --headless --path . --script res://tests/battle_result_presentation_contract.gd
-## 覆盖：战前条件弹窗与确认、结算自然完成与立即跳过、奖励只读与最终值、失败褪色/倒地钩子、
+## 覆盖：战前条件弹窗与确认、胜利自然播完与跳过后等待确认、奖励只读与最终值、失败褪色/倒地钩子、
 ##       键盘跳过、BattleUI 公开包装、完成信号幂等。
 extends SceneTree
 
@@ -131,11 +131,15 @@ func _test_victory_natural(presentation: PresentationScript) -> void:
 	presentation.sound_requested.disconnect(record)
 	_expect(sounds == [&"victory", &"loot", &"loot"], "胜利和两件战利品各响一次，金币汇总不重复播放")
 	_expect(loot == ["铁剑", "回复药"], "自然结算按顺序展示全部战利品")
-	_expect(finished == [[&"win", false]], "胜利自然完成信号一次")
+	var confirm := presentation.get_node("%VictoryConfirm") as Button
+	_expect(finished.is_empty() and confirm.is_visible_in_tree() and confirm.has_focus(), "自然播完等待确定，不自动进入剧情")
 	_expect(_label(presentation, "ExpValue") != null and _label(presentation, "ExpValue").text == "90", "EXP 滚动结束落最终值")
 	_expect(_label(presentation, "GoldValue") != null and _label(presentation, "GoldValue").text == "30", "金币滚动结束落最终值")
 	_expect(not presentation.is_playing(), "胜利自然完成后无活动协程")
 	_expect(presentation._result_root.visible and presentation.mouse_filter == Control.MOUSE_FILTER_STOP, "结果保留并屏蔽棋盘点击")
+	confirm.pressed.emit()
+	confirm.pressed.emit()
+	_expect(finished == [[&"win", false]] and not presentation._result_root.visible, "确定关闭胜利面板并只完成一次")
 	for connection in presentation.loot_shown.get_connections():
 		presentation.loot_shown.disconnect(connection.callable)
 	for connection in presentation.cheer_requested.get_connections():
@@ -162,7 +166,7 @@ func _test_chapter_skip(presentation: PresentationScript) -> void:
 	presentation.skip()
 	_expect(data == before, "演出不修改调用方奖励数据")
 	_expect(loot_count[0] == 2, "章节跳过补齐逐条战利品事件")
-	_expect(finished == [[&"win", true]], "章节结果复用 win 且 skipped=true")
+	_expect(finished.is_empty() and presentation.is_confirming_victory(), "跳过章节演出仍等待确定")
 	_expect(_label(presentation, "ExpValue").text == "120" and _label(presentation, "GoldValue").text == "45", "跳过滚动直接落 EXP/金币最终值")
 	for row in presentation._loot_rows:
 		_expect(row.visible and is_equal_approx(row.modulate.a, 1.0), "跳过战利品落最终可见状态")
@@ -173,7 +177,9 @@ func _test_chapter_skip(presentation: PresentationScript) -> void:
 	_expect(not presentation.get_node("SkipButton").visible, "完成后隐藏跳过按钮")
 	presentation.skip()
 	await create_timer(0.90).timeout
-	_expect(finished.size() == 1 and loot_count[0] == 2, "章节旧协程不会二次完成或发奖事件")
+	_expect(finished.is_empty() and loot_count[0] == 2, "重复跳过或旧协程不会代替确认或重复发奖")
+	presentation.get_node("%VictoryConfirm").pressed.emit()
+	_expect(finished == [[&"win", true]], "章节确认保留 skipped=true")
 	for connection in presentation.loot_shown.get_connections():
 		presentation.loot_shown.disconnect(connection.callable)
 	for connection in presentation.result_finished.get_connections():
@@ -187,6 +193,7 @@ func _test_defeat_key_skip(presentation: PresentationScript) -> void:
 	presentation.collapse_requested.connect(func(unit: Dictionary): collapsed.append(String(unit.id)))
 	presentation.result_finished.connect(func(result: StringName, skipped: bool): finished.append([result, skipped]))
 	presentation.play_result(&"lose", {&"return_hint": "返回世界地图"}, [], [{&"id": &"p1"}, {&"id": &"p2"}])
+	_expect(not presentation.get_node("%VictoryConfirm").visible, "失败不显示胜利确定按钮")
 	var art := presentation.get_node("%ResultBanner/OutcomeArt") as TextureRect
 	_expect(art.is_visible_in_tree() and art.texture.resource_path.ends_with("/defeat.png")
 		and art.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "失败标题等比显示红色 Defeat")
@@ -218,6 +225,8 @@ func _test_battle_ui_wrapper() -> void:
 	ui.presentation_finished.connect(func(kind: StringName, skipped: bool): finished.append([kind, skipped]))
 	ui.play_chapter_result({&"chapter_title": "终章", &"exp": 7, &"gold": 3})
 	ui.skip_presentation()
+	_expect(finished.is_empty() and ui.is_waiting_for_confirmation(), "BattleUI 跳过后等待确定")
+	ui.result_presentation.get_node("%VictoryConfirm").pressed.emit()
 	_expect(finished == [[&"win", true]], "BattleUI 转发通用完成信号")
 	_expect(not ui.is_presentation_active(), "BattleUI 活动态查询与跳过一致")
 	_expect(ui.phase_label.text == "章节完成 · 结算", "BattleUI 章节末更新回合标题")

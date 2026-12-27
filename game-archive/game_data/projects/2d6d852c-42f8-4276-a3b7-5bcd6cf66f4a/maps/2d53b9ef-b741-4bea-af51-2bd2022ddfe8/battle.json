@@ -1,0 +1,70 @@
+{
+	"victory": {
+		"type": "defeat_boss"
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角"
+		],
+		"turn_limit": 22
+	},
+	"reinforcements": [
+		{
+			"units": [
+				{
+					"class": "assassin",
+					"name": "东岸刺客1",
+					"level": 4,
+					"ai": "hunt"
+				},
+				{
+					"class": "assassin",
+					"name": "东岸刺客2",
+					"level": 4,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 20,
+					"y": 18
+				},
+				{
+					"x": 20,
+					"y": 19
+				}
+			],
+			"turn": 4
+		}
+	],
+	"battle_events": [
+		{
+			"id": "vault",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					6,
+					2,
+					16,
+					10
+				]
+			},
+			"action": {
+				"type": "story",
+				"act": "ch06_mid_vault_breach"
+			}
+		},
+		{
+			"id": "daybreak",
+			"trigger": {
+				"type": "turn",
+				"turn": 12
+			},
+			"action": {
+				"type": "weather",
+				"weather": "clear"
+			}
+		}
+	]
+}

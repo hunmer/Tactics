@@ -1,0 +1,1382 @@
+{
+	"user_assets": {
+		"pine_command": {
+			"id": "pine_command",
+			"name": "指挥大帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_command_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 404882,
+			"sha256": "b61f4446c35b1219c0366924f080c614d97dd6b97eb7e2e1cad46007d79ac359",
+			"saved": true,
+			"tags": [
+				"pine",
+				"command"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 7,
+					"h": 6,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							5,
+							0
+						],
+						[
+							6,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							6,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							6,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						],
+						[
+							6,
+							3
+						],
+						[
+							7,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						],
+						[
+							6,
+							4
+						],
+						[
+							7,
+							4
+						],
+						[
+							0,
+							5
+						],
+						[
+							1,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							3,
+							5
+						],
+						[
+							4,
+							5
+						],
+						[
+							5,
+							5
+						],
+						[
+							6,
+							5
+						],
+						[
+							2,
+							6
+						],
+						[
+							3,
+							6
+						],
+						[
+							4,
+							6
+						]
+					]
+				},
+				"ground_width_px": 578.448,
+				"pivot": {
+					"x": 0.50390625,
+					"y": 0.708984375
+				},
+				"pivot_space": "frame",
+				"scale": 1.08
+			},
+			"normal_map": {
+				"sha256": "929efe2fd1031090cfcf62e05216cae83b1473bdae9af5fbdfa293c0767a6839",
+				"bytes": 427008,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-bHEOKOxHQp / OpenGL +Y",
+				"source_file": "content/buildings/pine_command/normal.webp"
+			},
+			"source_file": "content/buildings/pine_command/sheet.webp"
+		},
+		"pine_forge": {
+			"id": "pine_forge",
+			"name": "装备铺",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_forge_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 478422,
+			"sha256": "96abf2b9ecd7a5cedf86340277dbe4cd5d49603ab8c304f405720451dfdc9b3d",
+			"saved": true,
+			"tags": [
+				"pine",
+				"forge"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 6,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							5,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							6,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							6,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						],
+						[
+							0,
+							5
+						],
+						[
+							1,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							3,
+							5
+						],
+						[
+							4,
+							5
+						],
+						[
+							1,
+							6
+						],
+						[
+							2,
+							6
+						],
+						[
+							3,
+							6
+						],
+						[
+							4,
+							6
+						]
+					]
+				},
+				"ground_width_px": 576,
+				"pivot": {
+					"x": 0.50390625,
+					"y": 0.67578125
+				},
+				"pivot_space": "frame",
+				"scale": 1,
+				"shadow_mode": "alpha"
+			},
+			"normal_map": {
+				"sha256": "11edca1518daf08e663c6f69bc5bc152fae1e558e25d16956d456fe1821b158c",
+				"bytes": 547112,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-MKxc6udbAU / OpenGL +Y",
+				"source_file": "content/buildings/pine_forge/normal.webp"
+			},
+			"source_file": "content/buildings/pine_forge/sheet.webp"
+		},
+		"pine_shop": {
+			"id": "pine_shop",
+			"name": "旅行商店",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_shop_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 491020,
+			"sha256": "d18b8de8c03060712878cc9f2f8d6261fa28c1ecb4bbdf444088644a4fac1ad2",
+			"saved": true,
+			"tags": [
+				"pine",
+				"shop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							-1
+						],
+						[
+							2,
+							-1
+						],
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							1,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							3,
+							5
+						],
+						[
+							3,
+							6
+						]
+					]
+				},
+				"ground_width_px": 583,
+				"pivot": {
+					"x": 0.58203125,
+					"y": 0.765625
+				},
+				"pivot_space": "frame",
+				"scale": 1.1
+			},
+			"normal_map": {
+				"sha256": "8f420426b300f62ac4c312267d266f39261613bf3683a8b362f90cbd66d1fdb8",
+				"bytes": 560440,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-1br9ye6VpI / OpenGL +Y",
+				"source_file": "content/buildings/pine_shop/normal.webp"
+			},
+			"source_file": "content/buildings/pine_shop/sheet.webp"
+		},
+		"pine_tent": {
+			"id": "pine_tent",
+			"name": "行军帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_tent_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 294320,
+			"sha256": "a898c763ffba063a7f67b985003da4a6a16e68901a1e659d2e826fdc08186a75",
+			"saved": true,
+			"tags": [
+				"pine",
+				"tent"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 564.06,
+				"pivot": {
+					"x": 0.50390625,
+					"y": 0.69921875
+				},
+				"pivot_space": "frame",
+				"scale": 1.19
+			},
+			"normal_map": {
+				"sha256": "79aa3450f0b8de72d745b91b844faea8f434693d8d7495ca0b4f2a4bfcf1ed47",
+				"bytes": 321174,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-4zBuLFJjFr / OpenGL +Y",
+				"source_file": "content/buildings/pine_tent/normal.webp"
+			},
+			"source_file": "content/buildings/pine_tent/sheet.webp"
+		},
+		"pine_drill": {
+			"id": "pine_drill",
+			"name": "训练场",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_drill_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 274300,
+			"sha256": "6365a7c2bd4be0b14373e09fe0ca131d102e40c39824d766a11a112448b975be",
+			"saved": true,
+			"tags": [
+				"pine",
+				"drill"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 3,
+					"cells": [
+						[
+							1,
+							-2
+						],
+						[
+							2,
+							-2
+						],
+						[
+							3,
+							-2
+						],
+						[
+							1,
+							-1
+						],
+						[
+							2,
+							-1
+						],
+						[
+							3,
+							-1
+						],
+						[
+							1,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							5,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							4,
+							3
+						]
+					]
+				},
+				"ground_width_px": 552,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.623046875
+				},
+				"pivot_space": "frame",
+				"scale": 1,
+				"shadow_mode": "alpha"
+			},
+			"normal_map": {
+				"sha256": "7ee09950cacc8e1c4a8581bfd0f1c276fb53593390dc29925d7f3eca61ed1e79",
+				"bytes": 318856,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-otHywlevj7 / OpenGL +Y",
+				"source_file": "content/buildings/pine_drill/normal.webp"
+			},
+			"source_file": "content/buildings/pine_drill/sheet.webp"
+		},
+		"pine_medic": {
+			"id": "pine_medic",
+			"name": "医务帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_medic_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 387808,
+			"sha256": "c295f345a24e5935d205339bb0930b5dbee1371a9dfadb70ac1cd53d83fe1e28",
+			"saved": true,
+			"tags": [
+				"pine",
+				"medic"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							-1,
+							2
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							-1,
+							4
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							0,
+							5
+						],
+						[
+							1,
+							5
+						],
+						[
+							3,
+							5
+						]
+					]
+				},
+				"ground_width_px": 592.8,
+				"pivot": {
+					"x": 0.46484375,
+					"y": 0.6875
+				},
+				"pivot_space": "frame",
+				"scale": 1.14
+			},
+			"normal_map": {
+				"sha256": "227e742591b53b7cc190ab21e29c2a4de2a721b19b44d48f64a7f6fb088e0f47",
+				"bytes": 432908,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-ArtxMD5e4x / OpenGL +Y",
+				"source_file": "content/buildings/pine_medic/normal.webp"
+			},
+			"source_file": "content/buildings/pine_medic/sheet.webp"
+		},
+		"pine_fire": {
+			"id": "pine_fire",
+			"name": "营火",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_fire_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 409662,
+			"sha256": "170f4449500b0b7b2cc54c802fcbc1ce731b84772f42ad1b460e5d7078bb34bc",
+			"saved": true,
+			"tags": [
+				"pine",
+				"fire"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							1,
+							-1
+						],
+						[
+							2,
+							-1
+						],
+						[
+							3,
+							-1
+						],
+						[
+							-1,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							-1,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							-1,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							5,
+							3
+						],
+						[
+							1,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							3,
+							5
+						]
+					]
+				},
+				"ground_width_px": 500,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.69140625
+				},
+				"pivot_space": "frame",
+				"scale": 1,
+				"shadow_mode": "alpha"
+			},
+			"normal_map": {
+				"sha256": "a5d77020fe06d7e48dc9458680daa3712822411a8c6ff8fbf5e6eb873f2a05a6",
+				"bytes": 419700,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-rE5Q8ZViPk / OpenGL +Y",
+				"source_file": "content/buildings/pine_fire/normal.webp"
+			},
+			"source_file": "content/buildings/pine_fire/sheet.webp"
+		},
+		"pine_pine": {
+			"id": "pine_pine",
+			"name": "松树",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_pine_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 255416,
+			"sha256": "74cff58d98ff065f2a85371b6a8bb3a70b084cef03447a7c97c5d2ed01e21588",
+			"saved": true,
+			"tags": [
+				"pine",
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 252.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.88
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"normal_map": {
+				"sha256": "b1a77c2ed8eb83441bb14f4882bb71a3e4125149addfddf2330f184d2dedb4dd",
+				"bytes": 398858,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-58h8QthPlE / OpenGL +Y",
+				"source_file": "content/buildings/pine_pine/normal.webp"
+			},
+			"source_file": "content/buildings/pine_pine/sheet.webp"
+		},
+		"pine_tower": {
+			"id": "pine_tower",
+			"name": "瞭望塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 364270,
+			"sha256": "2f184a1538692de72d0d1204821548da82c6e4e53c361fdb65151530f1b58093",
+			"saved": true,
+			"tags": [
+				"pine",
+				"tower"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3
+				},
+				"ground_width_px": 223.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8203
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"normal_map": {
+				"sha256": "212fe52477f29956e4a2e0407b1e9cd3767ddb817aa0fa6a46287b5aabeb8795",
+				"bytes": 422372,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-RgCWIoUu02 / OpenGL +Y",
+				"source_file": "content/buildings/pine_tower/normal.webp"
+			},
+			"source_file": "content/buildings/pine_tower/sheet.webp"
+		},
+		"pine_palisade": {
+			"id": "pine_palisade",
+			"name": "尖桩栅墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_palisade_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 359976,
+			"sha256": "a9350e9cd668e0a25cd225a1642b828934f89b3e860e1760c4ea018246a8226d",
+			"saved": true,
+			"tags": [
+				"pine",
+				"palisade"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3
+				},
+				"ground_width_px": 592,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.693359375
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"normal_map": {
+				"sha256": "37585ad9f17f965f3ba2ea349d41274ddc92903fd04adb78670ffcb48b5390b1",
+				"bytes": 446134,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-HsuKjgZUDF / OpenGL +Y",
+				"source_file": "content/buildings/pine_palisade/normal.webp"
+			},
+			"source_file": "content/buildings/pine_palisade/sheet.webp"
+		},
+		"pine_handcart": {
+			"id": "pine_handcart",
+			"name": "敞篷木车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_handcart_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 305120,
+			"sha256": "0b67ab39016d14ba42ecd2a7fc7ad43a4ff6367c0eaf154f19e38c9f889b7c24",
+			"saved": true,
+			"tags": [
+				"pine",
+				"handcart"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						]
+					]
+				},
+				"ground_width_px": 412.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.76171875
+				},
+				"pivot_space": "frame",
+				"scale": 0.86
+			},
+			"normal_map": {
+				"sha256": "fc8ca84438c3bbc5de0edcceb7736271f7cfbbdfa7f113aefb2821e5e113aab0",
+				"bytes": 468410,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-nbbXdAaGWW / OpenGL +Y",
+				"source_file": "content/buildings/pine_handcart/normal.webp"
+			},
+			"source_file": "content/buildings/pine_handcart/sheet.webp"
+		},
+		"pine_crates": {
+			"id": "pine_crates",
+			"name": "木箱堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 376284,
+			"sha256": "06bf19945b88e9941b139b99cf68087b372eafb482581c28c8734fa07d391f9d",
+			"saved": true,
+			"tags": [
+				"pine",
+				"crates"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6777
+				},
+				"pivot_space": "frame",
+				"scale": 1.03
+			},
+			"normal_map": {
+				"sha256": "21d0bf441767a39c0e54d081b84b3c7779ba9e3fd523d04b03ba67fc9b343a7b",
+				"bytes": 626232,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-lQw1kwQJ7C / OpenGL +Y",
+				"source_file": "content/buildings/pine_crates/normal.webp"
+			},
+			"source_file": "content/buildings/pine_crates/sheet.webp"
+		},
+		"pine_stores": {
+			"id": "pine_stores",
+			"name": "营地补给",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/pine_stores_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 411648,
+			"sha256": "e86016c24cf56bdaab0f5f241cc7d92cf3fd6b8c71d5b24d7038e476beb90440",
+			"saved": true,
+			"tags": [
+				"pine",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 461.44,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.71484375
+				},
+				"pivot_space": "frame",
+				"scale": 1.03
+			},
+			"normal_map": {
+				"sha256": "67c83e13ed9971c33aec7c01493ddc40c0fd0f3babe9d6feef276261fbe8f63a",
+				"bytes": 576352,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "LibTV General Image 3 / g-ipRANp1DWB / i-CJjX1WeVoK / OpenGL +Y",
+				"source_file": "content/buildings/pine_stores/normal.webp"
+			},
+			"source_file": "content/buildings/pine_stores/sheet.webp"
+		}
+	}
+}

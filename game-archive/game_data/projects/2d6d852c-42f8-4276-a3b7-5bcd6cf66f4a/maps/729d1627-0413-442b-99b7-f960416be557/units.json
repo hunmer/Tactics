@@ -1,0 +1,439 @@
+{
+	"playerUnits": [
+		{
+			"class": "knight",
+			"name": "营地义军盾卫",
+			"level": 5,
+			"x": 40,
+			"y": 73
+		},
+		{
+			"class": "mage",
+			"name": "获救的精灵法师",
+			"level": 5,
+			"x": 39,
+			"y": 73
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "mage",
+			"name": "圣裁祭司",
+			"level": 6,
+			"x": 33,
+			"y": 40,
+			"is_boss": true,
+			"asset_id": "unit_theocracy_cleric",
+			"ai": "hold"
+		},
+		{
+			"class": "priest",
+			"name": "营地祭司甲",
+			"level": 4,
+			"x": 25,
+			"y": 32,
+			"asset_id": "unit_theocracy_cleric",
+			"ai": "support"
+		},
+		{
+			"class": "lancer",
+			"name": "营门圣裁枪兵甲",
+			"level": 4,
+			"x": 40,
+			"y": 58,
+			"asset_id": "unit_theocracy_lancer",
+			"ai": "guard",
+			"guard_radius": 2
+		},
+		{
+			"class": "lancer",
+			"name": "营门圣裁枪兵乙",
+			"level": 4,
+			"x": 44,
+			"y": 58,
+			"asset_id": "unit_theocracy_lancer",
+			"ai": "guard",
+			"guard_radius": 2
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 5,
+					"x": 40,
+					"y": 73
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "mage",
+					"name": "圣裁祭司",
+					"level": 6,
+					"x": 33,
+					"y": 40,
+					"is_boss": true,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "priest",
+					"name": "营地祭司甲",
+					"level": 4,
+					"x": 25,
+					"y": 32,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "mage",
+					"name": "营地光法",
+					"level": 4,
+					"x": 41,
+					"y": 32,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "lancer",
+					"name": "营门圣裁枪兵甲",
+					"level": 4,
+					"x": 40,
+					"y": 58,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "营门圣裁枪兵乙",
+					"level": 4,
+					"x": 44,
+					"y": 58,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "囚笼看守枪兵",
+					"level": 4,
+					"x": 26,
+					"y": 50,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "archer",
+					"name": "哨塔光箭手甲",
+					"level": 4,
+					"x": 52,
+					"y": 52,
+					"asset_id": "unit_crossbowman"
+				}
+			],
+			"deploymentLimit": 7
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 5,
+					"x": 40,
+					"y": 73
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "mage",
+					"name": "圣裁祭司",
+					"level": 6,
+					"x": 33,
+					"y": 40,
+					"is_boss": true,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "priest",
+					"name": "营地祭司甲",
+					"level": 4,
+					"x": 25,
+					"y": 32,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "mage",
+					"name": "营地光法",
+					"level": 4,
+					"x": 41,
+					"y": 32,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "lancer",
+					"name": "营门圣裁枪兵甲",
+					"level": 4,
+					"x": 40,
+					"y": 58,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "营门圣裁枪兵乙",
+					"level": 4,
+					"x": 44,
+					"y": 58,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "囚笼看守枪兵",
+					"level": 4,
+					"x": 26,
+					"y": 50,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "archer",
+					"name": "哨塔光箭手甲",
+					"level": 4,
+					"x": 52,
+					"y": 52,
+					"asset_id": "unit_crossbowman"
+				}
+			],
+			"deploymentLimit": 7
+		},
+		"hero": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 5,
+					"x": 40,
+					"y": 73
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "bishop",
+					"name": "圣裁祭司",
+					"level": 6,
+					"x": 33,
+					"y": 40,
+					"is_boss": true,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "priest",
+					"name": "营地祭司甲",
+					"level": 4,
+					"x": 25,
+					"y": 32,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "mage",
+					"name": "营地光法",
+					"level": 4,
+					"x": 41,
+					"y": 32,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "lancer",
+					"name": "营门圣裁枪兵甲",
+					"level": 4,
+					"x": 40,
+					"y": 58,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "营门圣裁枪兵乙",
+					"level": 4,
+					"x": 44,
+					"y": 58,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "囚笼看守枪兵",
+					"level": 4,
+					"x": 26,
+					"y": 50,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "archer",
+					"name": "哨塔光箭手甲",
+					"level": 4,
+					"x": 52,
+					"y": 52,
+					"asset_id": "unit_elf_archer"
+				},
+				{
+					"class": "archer",
+					"name": "哨塔光箭手乙",
+					"level": 4,
+					"x": 60,
+					"y": 40,
+					"asset_id": "unit_elf_archer"
+				},
+				{
+					"class": "soldier",
+					"name": "奴隶营巡逻兵",
+					"level": 4,
+					"x": 48,
+					"y": 40,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "priest",
+					"name": "营地祭司支援1",
+					"level": 4,
+					"x": 25,
+					"y": 31,
+					"asset_id": "unit_theocracy_cleric"
+				}
+			],
+			"deploymentLimit": 7
+		},
+		"legend": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 5,
+					"x": 40,
+					"y": 73
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "bishop",
+					"name": "圣裁祭司",
+					"level": 6,
+					"x": 33,
+					"y": 40,
+					"is_boss": true,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "priest",
+					"name": "营地祭司甲",
+					"level": 4,
+					"x": 25,
+					"y": 32,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "mage",
+					"name": "营地光法",
+					"level": 4,
+					"x": 41,
+					"y": 32,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "lancer",
+					"name": "营门圣裁枪兵甲",
+					"level": 4,
+					"x": 40,
+					"y": 58,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "营门圣裁枪兵乙",
+					"level": 4,
+					"x": 44,
+					"y": 58,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "囚笼看守枪兵",
+					"level": 4,
+					"x": 26,
+					"y": 50,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "archer",
+					"name": "哨塔光箭手甲",
+					"level": 4,
+					"x": 52,
+					"y": 52,
+					"asset_id": "unit_elf_archer"
+				},
+				{
+					"class": "archer",
+					"name": "哨塔光箭手乙",
+					"level": 4,
+					"x": 60,
+					"y": 40,
+					"asset_id": "unit_elf_archer"
+				},
+				{
+					"class": "soldier",
+					"name": "奴隶营巡逻兵",
+					"level": 4,
+					"x": 48,
+					"y": 40,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "priest",
+					"name": "营地祭司支援1",
+					"level": 4,
+					"x": 25,
+					"y": 31,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "lancer",
+					"name": "囚笼看守枪兵支援2",
+					"level": 4,
+					"x": 26,
+					"y": 49,
+					"asset_id": "unit_theocracy_lancer"
+				}
+			],
+			"deploymentLimit": 7
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 5
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 5
+		},
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 5
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 4
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 4
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 4
+		},
+		{
+			"name": "精灵同伴",
+			"class": "mage",
+			"level": 5
+		}
+	],
+	"deploymentLimit": 7
+}

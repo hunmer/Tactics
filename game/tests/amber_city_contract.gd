@@ -1,6 +1,7 @@
 extends SceneTree
 ## amber_city_contract.gd — 双钟河市：正交保留原画，透视换成参数化模型，流式进出区块不残留。
 
+const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const Loader = preload("res://scripts/core/battlefield_loader.gd")
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 const Models = preload("res://scripts/iso/building_models.gd")
@@ -57,8 +58,7 @@ func _run() -> void:
 	root.size = Vector2i(640, 400)
 	var base := ProjectSettings.globalize_path("res://")
 	var path := base.path_join(MAP).simplify_path()
-	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path.path_join("info.json"))).document
-	doc.merge(JSON.parse_string(FileAccess.get_file_as_string(path.path_join("blocks.json"))), true)
+	var doc := Workspace.read_document(path)
 	var loaded := Loader.load_battlefield_inline(doc)
 	check(loaded.ok, loaded.get("error", "双钟河市加载"))
 	if failures:

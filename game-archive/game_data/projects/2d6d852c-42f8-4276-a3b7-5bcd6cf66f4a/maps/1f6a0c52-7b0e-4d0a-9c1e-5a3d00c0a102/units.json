@@ -1,0 +1,56 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 1,
+			"x": 10,
+			"y": 13
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "char_knight_officer",
+			"name": "骑士团副官",
+			"x": 10,
+			"y": 11
+		},
+		{
+			"class": "soldier",
+			"asset_id": "char_mercenary",
+			"name": "佣兵弓手",
+			"x": 6,
+			"y": 10
+		},
+		{
+			"class": "soldier",
+			"asset_id": "char_priest",
+			"name": "灰袍老人",
+			"x": 12,
+			"y": 22
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "伤兵",
+			"x": 11,
+			"y": 22
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee",
+			"name": "难民",
+			"x": 14,
+			"y": 12
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_coachman",
+			"name": "车夫",
+			"x": 14,
+			"y": 10
+		}
+	]
+}

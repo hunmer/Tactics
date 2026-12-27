@@ -786,6 +786,11 @@ func is_showing_objectives() -> bool:
 	return is_instance_valid(result_presentation) and result_presentation.is_showing_objectives()
 
 
+func is_waiting_for_confirmation() -> bool:
+	return is_instance_valid(result_presentation) and (
+		result_presentation.is_showing_objectives() or result_presentation.is_confirming_victory())
+
+
 ## data 复用逻辑层现有结果：{ loot, exp, gold, chapter_end, chapter_title, title, return_hint }。
 ## survivors/defeated 仅用于发出视觉钩子，演出不改 UnitData 或 UnitSprite3D。
 func play_result(result: StringName, data: Dictionary = {}, survivors: Array = [], defeated: Array = []) -> void:

@@ -9,7 +9,7 @@ description: 為 Tactics 的 Godot 自由移動地圖製作、替換或接入可
 
 ## 1. 確定聲源
 
-先看 `game/scripts/audio/town_ambience.gd` 和 `game/scripts/scenes/campaign_town.gd`。核對實際地圖的 `maps/<UUID>/info.json` 中的 `document`、同目錄的 `blocks.json`，以及 `game/scripts/core/battlefield_loader.gd` 解析後的欄位。先找到聲源位置，再決定半徑與播放時段。
+先看 `game/scripts/audio/town_ambience.gd` 和 `game/scripts/scenes/campaign_town.gd`。核對用 `game-archive/server/map-storage.mjs` 的 `readMapEnvelope` 讀取 `maps/<UUID>/info.json` 後得到的完整 `document`，以及 `game/scripts/core/battlefield_loader.gd` 解析後的欄位。先找到聲源位置，再決定半徑與播放時段。
 
 | 現有音軌 | 位置與條件 | 半徑 |
 |---|---|---|

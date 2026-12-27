@@ -1,0 +1,103 @@
+{
+	"victory": {
+		"type": "defend_turns",
+		"turns": 7
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角"
+		],
+		"escape": {
+			"zone": [
+				9,
+				4,
+				9,
+				4
+			],
+			"units": [
+				"帝国旧友"
+			],
+			"label": "东岸桥头"
+		}
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"units": [
+				{
+					"class": "archer",
+					"name": "帝国增援弓手",
+					"level": 1,
+					"asset_id": "unit_crossbowman"
+				}
+			],
+			"positions": [
+				{
+					"x": 0,
+					"y": 3
+				}
+			]
+		},
+		{
+			"turn": 4,
+			"faction": "player",
+			"units": [
+				{
+					"class": "knight",
+					"name": "骑士团副官",
+					"level": 3
+				}
+			],
+			"positions": [
+				{
+					"x": 15,
+					"y": 4
+				}
+			]
+		},
+		{
+			"turn": 5,
+			"faction": "player",
+			"units": [
+				{
+					"class": "lancer",
+					"name": "守桥长枪兵",
+					"level": 1
+				},
+				{
+					"class": "archer",
+					"name": "渡口弓手",
+					"level": 1
+				}
+			],
+			"positions": [
+				{
+					"x": 15,
+					"y": 5
+				},
+				{
+					"x": 15,
+					"y": 3
+				}
+			]
+		},
+		{
+			"turn": 6,
+			"units": [
+				{
+					"class": "lancer",
+					"name": "帝国旧友",
+					"level": 3,
+					"is_boss": true
+				}
+			],
+			"positions": [
+				{
+					"x": 0,
+					"y": 6
+				}
+			]
+		}
+	]
+}

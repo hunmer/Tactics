@@ -1,0 +1,35 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 9,
+			"y": 13
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_quartermaster",
+			"name": "军械清点官",
+			"x": 3,
+			"y": 9
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "密室守卫",
+			"x": 9,
+			"y": 5
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_healer",
+			"name": "战地药师",
+			"x": 12,
+			"y": 13
+		}
+	]
+}

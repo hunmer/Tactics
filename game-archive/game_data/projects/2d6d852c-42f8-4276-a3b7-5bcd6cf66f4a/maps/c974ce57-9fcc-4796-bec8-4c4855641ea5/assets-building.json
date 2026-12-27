@@ -1,0 +1,169 @@
+{
+	"user_assets": {
+		"ch10_black_pine": {
+			"id": "ch10_black_pine",
+			"name": "深夜黑松",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch10_black_pine_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 273632,
+			"sha256": "e99588a8e30ed0a1aed75aa767c1a5fbf857ef6ceeac2ae2a13c68ae77977546",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"pine",
+				"forest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 262.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/ch10_black_pine/sheet.webp"
+		},
+		"ch07_watch_bastion": {
+			"id": "ch07_watch_bastion",
+			"name": "方形城垛箭塔哨台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch07_watch_bastion_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 513372,
+			"sha256": "5ddf932916e4dc6177dab804a24220eb71f6347fd43f9054993f94fcace9b567",
+			"saved": true,
+			"tags": [
+				"ch07",
+				"bastion",
+				"tower"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 240,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.84
+				},
+				"pivot_space": "frame",
+				"scale": 1.18
+			},
+			"source_file": "content/buildings/ch06_watch_bastion/sheet.webp"
+		},
+		"ch10_overturned_lead_wagon": {
+			"id": "ch10_overturned_lead_wagon",
+			"name": "侧翻堵路头车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch10_overturned_lead_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 472522,
+			"sha256": "10f26d8c6db1be92771aac4e9b3b70c4b727c9531fd17ce014240f62e2c2e120",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"wagon",
+				"barricade"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 436.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6895
+				},
+				"pivot_space": "frame",
+				"scale": 0.88
+			},
+			"source_file": "content/buildings/ch10_overturned_lead_wagon/sheet.webp"
+		},
+		"ch09_petrified_house_ruin": {
+			"id": "ch09_petrified_house_ruin",
+			"name": "石化废村断壁房屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_petrified_house_ruin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 476638,
+			"sha256": "57be86aaeb691570f1acd6e61ed5a89bb1240195b21cead1b71db87841b2a821",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"village",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4
+				},
+				"ground_width_px": 455.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_petrified_house_ruin/sheet.webp"
+		},
+		"ch09_altar_stele": {
+			"id": "ch09_altar_stele",
+			"name": "阵亡者铭文石碑与阵眼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_altar_stele_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385884,
+			"sha256": "1b3ded370ce43eae36885b7a544a703f39aa1020a5aa65c0d4b292ae63bda385",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"altar",
+				"stele"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 381.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7363
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_altar_stele/sheet.webp"
+		}
+	}
+}

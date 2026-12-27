@@ -1,0 +1,26 @@
+{
+	"portals": [
+		{
+			"id": "tavern",
+			"label": "进入老酒馆",
+			"x": 24,
+			"y": 8,
+			"to": {
+				"map": "in_moonbay_tavern",
+				"x": 8,
+				"y": 9
+			}
+		},
+		{
+			"id": "guild_hall",
+			"label": "进入宴会厅",
+			"x": 10,
+			"y": 3,
+			"to": {
+				"map": "in_council_banquet",
+				"x": 17,
+				"y": 7
+			}
+		}
+	]
+}

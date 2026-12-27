@@ -1,0 +1,1128 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 10,
+			"x": 12,
+			"y": 32
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "knight",
+			"name": "车队护卫亲卫1",
+			"level": 10,
+			"x": 10,
+			"y": 24,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "车队护卫亲卫2",
+			"level": 10,
+			"x": 13,
+			"y": 28,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "车队护卫亲卫3",
+			"level": 10,
+			"x": 18,
+			"y": 24,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "车队护卫亲卫4",
+			"level": 10,
+			"x": 21,
+			"y": 28,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "车队护卫亲卫5",
+			"level": 10,
+			"x": 28,
+			"y": 25,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "车队护卫亲卫6",
+			"level": 10,
+			"x": 30,
+			"y": 28,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "车队护卫亲卫7",
+			"level": 10,
+			"x": 37,
+			"y": 24,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "车队护卫亲卫8",
+			"level": 10,
+			"x": 40,
+			"y": 28,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐1",
+			"level": 10,
+			"x": 11,
+			"y": 28,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐2",
+			"level": 10,
+			"x": 16,
+			"y": 32,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐3",
+			"level": 10,
+			"x": 19,
+			"y": 23,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐4",
+			"level": 10,
+			"x": 22,
+			"y": 27,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐5",
+			"level": 10,
+			"x": 27,
+			"y": 24,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐6",
+			"level": 10,
+			"x": 28,
+			"y": 32,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐7",
+			"level": 10,
+			"x": 30,
+			"y": 25,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐8",
+			"level": 10,
+			"x": 31,
+			"y": 32,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐9",
+			"level": 10,
+			"x": 35,
+			"y": 23,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐10",
+			"level": 10,
+			"x": 36,
+			"y": 32,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐11",
+			"level": 10,
+			"x": 39,
+			"y": 23,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "黑漆甲突袭精锐12",
+			"level": 10,
+			"x": 42,
+			"y": 32,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		},
+		{
+			"class": "archer",
+			"name": "帝国暗哨1",
+			"level": 10,
+			"x": 15,
+			"y": 19,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "archer",
+			"name": "帝国暗哨2",
+			"level": 10,
+			"x": 29,
+			"y": 18,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "archer",
+			"name": "帝国暗哨3",
+			"level": 10,
+			"x": 43,
+			"y": 19,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "archer",
+			"name": "帝国暗哨4",
+			"level": 10,
+			"x": 48,
+			"y": 16,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "knight",
+			"name": "帝国旧友",
+			"level": 12,
+			"x": 45,
+			"y": 27,
+			"is_boss": true,
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "knight",
+			"name": "旧友后卫亲卫1",
+			"level": 11,
+			"x": 43,
+			"y": 24,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 5
+		},
+		{
+			"class": "knight",
+			"name": "旧友后卫亲卫2",
+			"level": 11,
+			"x": 47,
+			"y": 29,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 5
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 10,
+					"x": 12,
+					"y": 32
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫1",
+					"level": 10,
+					"x": 10,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫2",
+					"level": 10,
+					"x": 13,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫3",
+					"level": 10,
+					"x": 18,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫4",
+					"level": 10,
+					"x": 21,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫5",
+					"level": 10,
+					"x": 28,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫6",
+					"level": 10,
+					"x": 30,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐1",
+					"level": 10,
+					"x": 11,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐4",
+					"level": 10,
+					"x": 22,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐9",
+					"level": 10,
+					"x": 19,
+					"y": 23,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "knight",
+					"name": "帝国旧友",
+					"level": 12,
+					"x": 27,
+					"y": 24,
+					"is_boss": true,
+					"ai": "guard",
+					"guard_radius": 4
+				}
+			],
+			"deploymentLimit": 8,
+			"reinforcements": [],
+			"enemyHpPercent": 65
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 10,
+					"x": 12,
+					"y": 32
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫1",
+					"level": 10,
+					"x": 10,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫2",
+					"level": 10,
+					"x": 13,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫3",
+					"level": 10,
+					"x": 18,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫4",
+					"level": 10,
+					"x": 21,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫5",
+					"level": 10,
+					"x": 28,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫6",
+					"level": 10,
+					"x": 30,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐1",
+					"level": 10,
+					"x": 11,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐4",
+					"level": 10,
+					"x": 22,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐9",
+					"level": 10,
+					"x": 19,
+					"y": 23,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "knight",
+					"name": "帝国旧友",
+					"level": 12,
+					"x": 27,
+					"y": 24,
+					"is_boss": true,
+					"ai": "guard",
+					"guard_radius": 4
+				}
+			],
+			"deploymentLimit": 8,
+			"reinforcements": [],
+			"enemyHpPercent": 65
+		},
+		"hero": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 10,
+					"x": 24,
+					"y": 48
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫1",
+					"level": 10,
+					"x": 10,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫2",
+					"level": 10,
+					"x": 13,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫3",
+					"level": 10,
+					"x": 18,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫4",
+					"level": 10,
+					"x": 21,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫5",
+					"level": 10,
+					"x": 28,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫6",
+					"level": 10,
+					"x": 30,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫7",
+					"level": 10,
+					"x": 37,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫8",
+					"level": 10,
+					"x": 40,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐1",
+					"level": 10,
+					"x": 11,
+					"y": 28,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐2",
+					"level": 10,
+					"x": 16,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐3",
+					"level": 10,
+					"x": 19,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐4",
+					"level": 10,
+					"x": 22,
+					"y": 27,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐5",
+					"level": 10,
+					"x": 27,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐6",
+					"level": 10,
+					"x": 28,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐7",
+					"level": 10,
+					"x": 30,
+					"y": 25,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐8",
+					"level": 10,
+					"x": 31,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐9",
+					"level": 10,
+					"x": 35,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐10",
+					"level": 10,
+					"x": 36,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐11",
+					"level": 10,
+					"x": 39,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐12",
+					"level": 10,
+					"x": 42,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "archer",
+					"name": "帝国暗哨1",
+					"level": 10,
+					"x": 15,
+					"y": 19,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "帝国暗哨2",
+					"level": 10,
+					"x": 29,
+					"y": 18,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "帝国暗哨3",
+					"level": 10,
+					"x": 43,
+					"y": 19,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "帝国暗哨4",
+					"level": 10,
+					"x": 48,
+					"y": 16,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "knight",
+					"name": "帝国旧友",
+					"level": 12,
+					"x": 45,
+					"y": 27,
+					"is_boss": true,
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "knight",
+					"name": "旧友后卫亲卫1",
+					"level": 11,
+					"x": 43,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "knight",
+					"name": "旧友后卫亲卫2",
+					"level": 11,
+					"x": 47,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐支援1",
+					"level": 10,
+					"x": 11,
+					"y": 27,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐支援2",
+					"level": 10,
+					"x": 19,
+					"y": 22,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐支援3",
+					"level": 10,
+					"x": 28,
+					"y": 31,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				}
+			],
+			"deploymentLimit": 8
+		},
+		"legend": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 10,
+					"x": 24,
+					"y": 48
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫1",
+					"level": 10,
+					"x": 10,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫2",
+					"level": 10,
+					"x": 13,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫3",
+					"level": 10,
+					"x": 18,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫4",
+					"level": 10,
+					"x": 21,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫5",
+					"level": 10,
+					"x": 28,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫6",
+					"level": 10,
+					"x": 30,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫7",
+					"level": 10,
+					"x": 37,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "车队护卫亲卫8",
+					"level": 10,
+					"x": 40,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐1",
+					"level": 10,
+					"x": 11,
+					"y": 28,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐2",
+					"level": 10,
+					"x": 16,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐3",
+					"level": 10,
+					"x": 19,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐4",
+					"level": 10,
+					"x": 22,
+					"y": 27,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐5",
+					"level": 10,
+					"x": 27,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐6",
+					"level": 10,
+					"x": 28,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐7",
+					"level": 10,
+					"x": 30,
+					"y": 25,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐8",
+					"level": 10,
+					"x": 31,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐9",
+					"level": 10,
+					"x": 35,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐10",
+					"level": 10,
+					"x": 36,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐11",
+					"level": 10,
+					"x": 39,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐12",
+					"level": 10,
+					"x": 42,
+					"y": 32,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "archer",
+					"name": "帝国暗哨1",
+					"level": 10,
+					"x": 15,
+					"y": 19,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "帝国暗哨2",
+					"level": 10,
+					"x": 29,
+					"y": 18,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "帝国暗哨3",
+					"level": 10,
+					"x": 43,
+					"y": 19,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "帝国暗哨4",
+					"level": 10,
+					"x": 48,
+					"y": 16,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "knight",
+					"name": "帝国旧友",
+					"level": 12,
+					"x": 45,
+					"y": 27,
+					"is_boss": true,
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "knight",
+					"name": "旧友后卫亲卫1",
+					"level": 11,
+					"x": 43,
+					"y": 24,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "knight",
+					"name": "旧友后卫亲卫2",
+					"level": 11,
+					"x": 47,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐支援1",
+					"level": 10,
+					"x": 11,
+					"y": 27,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐支援2",
+					"level": 10,
+					"x": 19,
+					"y": 22,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐支援3",
+					"level": 10,
+					"x": 28,
+					"y": 31,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐支援4",
+					"level": 10,
+					"x": 35,
+					"y": 22,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "黑漆甲突袭精锐支援5",
+					"level": 10,
+					"x": 39,
+					"y": 22,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "hunt"
+				},
+				{
+					"class": "archer",
+					"name": "帝国暗哨支援6",
+					"level": 10,
+					"x": 29,
+					"y": 16,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 8
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 10
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 11
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 10
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 10
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 10
+		},
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 10
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 10
+		}
+	],
+	"deploymentLimit": 8
+}

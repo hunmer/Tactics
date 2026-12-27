@@ -1,0 +1,80 @@
+{
+	"victory": {
+		"type": "defeat_boss"
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角"
+		]
+	},
+	"reinforcements": [
+		{
+			"units": [
+				{
+					"class": "lancer",
+					"name": "黑铁追骑1",
+					"level": 13,
+					"ai": "hunt"
+				},
+				{
+					"class": "lancer",
+					"name": "黑铁追骑2",
+					"level": 13,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 9,
+					"y": 20
+				},
+				{
+					"x": 24,
+					"y": 20
+				}
+			],
+			"turn": 5
+		}
+	],
+	"battle_events": [
+		{
+			"id": "emperor",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					9,
+					3,
+					28,
+					11
+				]
+			},
+			"action": {
+				"type": "story",
+				"act": "ch15b_mid_emperor"
+			}
+		},
+		{
+			"id": "sacrifice",
+			"trigger": {
+				"type": "boss_hp",
+				"fraction": 0.5
+			},
+			"action": {
+				"type": "story",
+				"act": "ch15b_mid_elf_sacrifice"
+			}
+		},
+		{
+			"id": "dawn",
+			"trigger": {
+				"type": "boss_hp",
+				"fraction": 0.5
+			},
+			"action": {
+				"type": "weather",
+				"weather": "clear"
+			}
+		}
+	]
+}

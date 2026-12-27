@@ -1,0 +1,307 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 13,
+			"x": 13,
+			"y": 19
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "assassin",
+			"name": "帝国情报官",
+			"level": 14,
+			"ai": "hold",
+			"x": 13,
+			"y": 5,
+			"is_boss": true
+		},
+		{
+			"class": "soldier",
+			"name": "黑衣密探1",
+			"level": 11,
+			"ai": "hunt",
+			"x": 4,
+			"y": 12
+		},
+		{
+			"class": "soldier",
+			"name": "黑衣密探2",
+			"level": 11,
+			"ai": "hunt",
+			"x": 21,
+			"y": 13
+		},
+		{
+			"class": "soldier",
+			"name": "黑衣密探3",
+			"level": 11,
+			"ai": "hunt",
+			"x": 12,
+			"y": 12
+		},
+		{
+			"class": "soldier",
+			"name": "黑衣密探4",
+			"level": 11,
+			"ai": "hunt",
+			"x": 15,
+			"y": 12
+		},
+		{
+			"class": "archer",
+			"name": "伏哨1",
+			"level": 11,
+			"ai": "hold",
+			"x": 10,
+			"y": 8
+		},
+		{
+			"class": "archer",
+			"name": "伏哨2",
+			"level": 11,
+			"ai": "hold",
+			"x": 16,
+			"y": 8
+		},
+		{
+			"class": "lancer",
+			"name": "密令护卫1",
+			"level": 11,
+			"ai": "guard",
+			"x": 12,
+			"y": 7
+		},
+		{
+			"class": "lancer",
+			"name": "密令护卫2",
+			"level": 11,
+			"ai": "guard",
+			"x": 14,
+			"y": 7
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角挚友",
+					"level": 13,
+					"x": 13,
+					"y": 19
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "assassin",
+					"name": "帝国情报官",
+					"level": 14,
+					"ai": "hold",
+					"x": 13,
+					"y": 5,
+					"is_boss": true
+				},
+				{
+					"class": "soldier",
+					"name": "黑衣密探1",
+					"level": 11,
+					"ai": "hunt",
+					"x": 4,
+					"y": 12
+				},
+				{
+					"class": "soldier",
+					"name": "黑衣密探2",
+					"level": 11,
+					"ai": "hunt",
+					"x": 21,
+					"y": 13
+				},
+				{
+					"class": "soldier",
+					"name": "黑衣密探3",
+					"level": 11,
+					"ai": "hunt",
+					"x": 12,
+					"y": 12
+				},
+				{
+					"class": "soldier",
+					"name": "黑衣密探4",
+					"level": 11,
+					"ai": "hunt",
+					"x": 15,
+					"y": 12
+				},
+				{
+					"class": "archer",
+					"name": "伏哨1",
+					"level": 11,
+					"ai": "hold",
+					"x": 10,
+					"y": 8
+				},
+				{
+					"class": "archer",
+					"name": "伏哨2",
+					"level": 11,
+					"ai": "hold",
+					"x": 16,
+					"y": 8
+				},
+				{
+					"class": "lancer",
+					"name": "密令护卫1",
+					"level": 11,
+					"ai": "guard",
+					"x": 12,
+					"y": 7
+				},
+				{
+					"class": "lancer",
+					"name": "密令护卫2",
+					"level": 11,
+					"ai": "guard",
+					"x": 14,
+					"y": 7
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 85
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角挚友",
+					"level": 13,
+					"x": 13,
+					"y": 19
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "assassin",
+					"name": "帝国情报官",
+					"level": 14,
+					"ai": "hold",
+					"x": 13,
+					"y": 5,
+					"is_boss": true
+				},
+				{
+					"class": "soldier",
+					"name": "黑衣密探1",
+					"level": 11,
+					"ai": "hunt",
+					"x": 4,
+					"y": 12
+				},
+				{
+					"class": "soldier",
+					"name": "黑衣密探2",
+					"level": 11,
+					"ai": "hunt",
+					"x": 21,
+					"y": 13
+				},
+				{
+					"class": "soldier",
+					"name": "黑衣密探3",
+					"level": 11,
+					"ai": "hunt",
+					"x": 12,
+					"y": 12
+				},
+				{
+					"class": "soldier",
+					"name": "黑衣密探4",
+					"level": 11,
+					"ai": "hunt",
+					"x": 15,
+					"y": 12
+				},
+				{
+					"class": "archer",
+					"name": "伏哨1",
+					"level": 11,
+					"ai": "hold",
+					"x": 10,
+					"y": 8
+				},
+				{
+					"class": "archer",
+					"name": "伏哨2",
+					"level": 11,
+					"ai": "hold",
+					"x": 16,
+					"y": 8
+				},
+				{
+					"class": "lancer",
+					"name": "密令护卫1",
+					"level": 11,
+					"ai": "guard",
+					"x": 12,
+					"y": 7
+				},
+				{
+					"class": "lancer",
+					"name": "密令护卫2",
+					"level": 11,
+					"ai": "guard",
+					"x": 14,
+					"y": 7
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 90
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 14
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 14
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 13
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 13
+		},
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 13
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 13
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 13
+		},
+		{
+			"class": "berserker",
+			"name": "烬民狂战士",
+			"level": 14
+		}
+	],
+	"deploymentLimit": 9
+}

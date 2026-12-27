@@ -1,0 +1,144 @@
+{
+	"buildings": [
+		{
+			"instance_id": "fr_imperial_border_town_drill_1",
+			"asset_id": "fr_imperial_border_town_drill",
+			"x": 8,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_wall_2",
+			"asset_id": "fr_imperial_border_town_wall",
+			"x": 15,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_sign_3",
+			"asset_id": "fr_imperial_border_town_sign",
+			"x": 15,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_rack_4",
+			"asset_id": "fr_imperial_border_town_rack",
+			"x": 18,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_dark_house_5",
+			"asset_id": "fr_imperial_border_town_dark_house",
+			"x": 2,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_dark_house_6",
+			"asset_id": "fr_imperial_border_town_dark_house",
+			"x": 2,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_dark_house_7",
+			"asset_id": "fr_imperial_border_town_dark_house",
+			"x": 8,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_dark_house_8",
+			"asset_id": "fr_imperial_border_town_dark_house",
+			"x": 17,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_dark_house_9",
+			"asset_id": "fr_imperial_border_town_dark_house",
+			"x": 22,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_dark_house_10",
+			"asset_id": "fr_imperial_border_town_dark_house",
+			"x": 2,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_dark_house_11",
+			"asset_id": "fr_imperial_border_town_dark_house",
+			"x": 7,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_dark_house_12",
+			"asset_id": "fr_imperial_border_town_dark_house",
+			"x": 17,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_dark_house_13",
+			"asset_id": "fr_imperial_border_town_dark_house",
+			"x": 22,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_smithy_14",
+			"asset_id": "fr_imperial_border_town_smithy",
+			"x": 22,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_granary_15",
+			"asset_id": "fr_imperial_border_town_granary",
+			"x": 22,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_tavern_16",
+			"asset_id": "fr_imperial_border_town_tavern",
+			"x": 2,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_well_17",
+			"asset_id": "fr_imperial_border_town_well",
+			"x": 10,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_town_gate_18",
+			"asset_id": "fr_imperial_border_town_town_gate",
+			"x": 12,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_barricade_19",
+			"asset_id": "fr_imperial_border_town_barricade",
+			"x": 9,
+			"y": 25,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_imperial_border_town_barricade_20",
+			"asset_id": "fr_imperial_border_town_barricade",
+			"x": 16,
+			"y": 25,
+			"rotation": 0
+		}
+	]
+}

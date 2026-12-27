@@ -54,6 +54,10 @@ func _check_layouts() -> void:
 	var warning := battle_hud.get_node_or_null("%ReinforcementWarning") as Label
 	_expect(warning != null and not warning.visible, "战场应预置默认隐藏的增援警告")
 	battle_hud.free()
+	var result_page := preload("res://scenes/BattleResult.tscn").instantiate()
+	_expect(result_page.get_node("SkipButton") is PixelButtonScript, "跳过演出使用场景预置像素按钮")
+	_expect(result_page.get_node_or_null("%VictoryConfirm") is PixelButtonScript, "胜利结算预置确定按钮")
+	result_page.free()
 	var battle_settings := preload("res://scenes/BattleSettings.tscn").instantiate()
 	_expect(battle_settings.get_node_or_null("%BattleShakeFlashToggle") is CheckButton, "战场应预置画面震动与闪光开关")
 	battle_settings.free()
@@ -303,9 +307,6 @@ func _run() -> void:
 	_check_source("res://scripts/battle/battle_pref_panel.gd",
 		["UIFactoryScript.option_button(", "UIThemeScript.menu_panel_style("],
 		["func _make_panel_style("])
-	var result_page := preload("res://scenes/BattleResult.tscn").instantiate()
-	_expect(result_page.get_node("SkipButton") is PixelButtonScript, "跳过演出使用场景预置像素按钮")
-	result_page.free()
 	_check_source("res://scripts/scenes/game_entry.gd",
 		["UIFactoryScript.button("], [])
 	# 一方源码不再裸创建按钮：按钮族一律经 ui/components 组件 / UIFactory

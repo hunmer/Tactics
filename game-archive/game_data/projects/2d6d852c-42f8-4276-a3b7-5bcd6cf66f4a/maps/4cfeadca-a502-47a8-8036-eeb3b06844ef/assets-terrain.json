@@ -1,0 +1,144 @@
+{
+	"user_assets": {
+		"fr_imperial_border_town_rock": {
+			"id": "fr_imperial_border_town_rock",
+			"name": "灰岩",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_rock.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10241,
+			"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_dslab": {
+			"id": "fr_imperial_border_town_dslab",
+			"name": "军镇石板",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_dslab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8390,
+			"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_camp": {
+			"id": "fr_imperial_border_town_camp",
+			"name": "营地碎石",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_camp.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "380a7473a2c27cd7ca47dbaf3a074c8a5bb4d7a34691b510f6e521b1fc0f3953",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_stair": {
+			"id": "fr_imperial_border_town_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_dcob": {
+			"id": "fr_imperial_border_town_dcob",
+			"name": "深灰卵石",
+			"kind": "terrain",
+			"image": "tiles/fr_imperial_border_town_dcob.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10708,
+			"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

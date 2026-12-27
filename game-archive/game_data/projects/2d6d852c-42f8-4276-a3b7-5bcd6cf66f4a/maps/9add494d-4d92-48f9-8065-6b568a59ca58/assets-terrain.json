@@ -1,0 +1,172 @@
+{
+	"user_assets": {
+		"sq_toll_bridge_grass": {
+			"id": "sq_toll_bridge_grass",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_toll_bridge_gorge": {
+			"id": "sq_toll_bridge_gorge",
+			"name": "峡谷岩壁",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_gorge.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9293,
+			"sha256": "04496de5912f4b9ac886828fcef407f9bcd3b4a5d4121cb006a9ff226c5caedf",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_toll_bridge_water": {
+			"id": "sq_toll_bridge_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_toll_bridge_gravel": {
+			"id": "sq_toll_bridge_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_toll_bridge_slab": {
+			"id": "sq_toll_bridge_slab",
+			"name": "哨所石台",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_slab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_toll_bridge_stair": {
+			"id": "sq_toll_bridge_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_toll_bridge_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

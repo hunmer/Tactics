@@ -1,0 +1,144 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch01_burned_granary_ruin_1",
+			"asset_id": "ch01_burned_granary_ruin",
+			"x": 4,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch01_burned_granary_ruin_2",
+			"asset_id": "ch01_burned_granary_ruin",
+			"x": 13,
+			"y": 1,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch01_watchtower_ruin_3",
+			"asset_id": "ch01_watchtower_ruin",
+			"x": 4,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_slate_4",
+			"asset_id": "fr_pinewind_village_slate",
+			"x": 14,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_ruin_5",
+			"asset_id": "fr_pinewind_village_ruin",
+			"x": 20,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_ruin_6",
+			"asset_id": "fr_pinewind_village_ruin",
+			"x": 26,
+			"y": 13,
+			"rotation": 1
+		},
+		{
+			"instance_id": "fr_pinewind_village_grain_7",
+			"asset_id": "fr_pinewind_village_grain",
+			"x": 14,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_halfwall_8",
+			"asset_id": "fr_pinewind_village_halfwall",
+			"x": 21,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_halfwall_9",
+			"asset_id": "fr_pinewind_village_halfwall",
+			"x": 27,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch01_iron_crate_barricade_10",
+			"asset_id": "ch01_iron_crate_barricade",
+			"x": 21,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch01_bridgehead_palisade_11",
+			"asset_id": "ch01_bridgehead_palisade",
+			"x": 23,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_log_pile_12",
+			"asset_id": "fr_pinewind_village_log_pile",
+			"x": 1,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_haystack_13",
+			"asset_id": "fr_pinewind_village_haystack",
+			"x": 5,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_14",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 2,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_15",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 14,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_16",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 16,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_17",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 1,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_18",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 10,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_19",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 12,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_20",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 0,
+			"y": 24,
+			"rotation": 0
+		}
+	]
+}

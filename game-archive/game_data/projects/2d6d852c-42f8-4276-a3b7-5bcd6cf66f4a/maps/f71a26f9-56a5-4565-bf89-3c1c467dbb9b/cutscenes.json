@@ -1,0 +1,220 @@
+{
+	"cutscenes": [
+		{
+			"id": "ch02_hire_allies",
+			"title": "隘口前的雇佣",
+			"trigger": "manual",
+			"captions": {
+				"chapter": "ch02",
+				"scene": "ch02_pre_hire_allies"
+			},
+			"cast": {
+				"hero": "@leader",
+				"adjutant": "骑士团副官",
+				"merc_archer": "佣兵弓手",
+				"priest": "随军司祭",
+				"highland_archer": "帝国高地弓手甲"
+			},
+			"steps": [
+				{
+					"op": "cinematic",
+					"on": true
+				},
+				{
+					"op": "camera",
+					"focus": "highland_archer",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 0
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 0.8
+				},
+				{
+					"op": "say",
+					"line": 1
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "say",
+					"line": 3
+				},
+				{
+					"op": "say",
+					"line": 4
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "say",
+					"line": 6
+				},
+				{
+					"op": "say",
+					"line": 7
+				},
+				{
+					"op": "say",
+					"line": 8
+				},
+				{
+					"op": "say",
+					"line": 9
+				},
+				{
+					"op": "say",
+					"line": 10
+				},
+				{
+					"op": "say",
+					"line": 11
+				},
+				{
+					"op": "say",
+					"line": 12
+				},
+				{
+					"op": "say",
+					"line": 13
+				},
+				{
+					"op": "cinematic",
+					"on": false
+				}
+			]
+		},
+		{
+			"id": "ch02_shield_wall",
+			"title": "老将的盾墙",
+			"trigger": "manual",
+			"captions": {
+				"chapter": "ch02",
+				"scene": "ch02_mid_shield_veteran"
+			},
+			"cast": {
+				"hero": "@leader",
+				"shield_veteran": "老将盾卫",
+				"adjutant": "骑士团副官"
+			},
+			"steps": [
+				{
+					"op": "cinematic",
+					"on": true
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 0.8
+				},
+				{
+					"op": "say",
+					"line": 0
+				},
+				{
+					"op": "say",
+					"line": 1
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "say",
+					"line": 3
+				},
+				{
+					"op": "say",
+					"line": 4
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "say",
+					"line": 6
+				},
+				{
+					"op": "cinematic",
+					"on": false
+				}
+			]
+		},
+		{
+			"id": "ch02_out_of_pass",
+			"title": "冲出隘口",
+			"trigger": "manual",
+			"captions": {
+				"chapter": "ch02",
+				"scene": "ch02_post_battle"
+			},
+			"cast": {
+				"hero": "@leader",
+				"shield_veteran": "老将盾卫",
+				"priest": "随军司祭",
+				"merc_archer": "佣兵弓手",
+				"best_friend": "主角挚友"
+			},
+			"steps": [
+				{
+					"op": "cinematic",
+					"on": true
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 0.8
+				},
+				{
+					"op": "say",
+					"line": 0
+				},
+				{
+					"op": "say",
+					"line": 1
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "say",
+					"line": 3
+				},
+				{
+					"op": "say",
+					"line": 4
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "say",
+					"line": 6
+				},
+				{
+					"op": "say",
+					"line": 7
+				},
+				{
+					"op": "say",
+					"line": 8
+				},
+				{
+					"op": "cinematic",
+					"on": false
+				}
+			]
+		}
+	]
+}

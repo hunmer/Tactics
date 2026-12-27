@@ -1,0 +1,76 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 5,
+			"x": 9,
+			"y": 10
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 5,
+			"x": 7,
+			"y": 10
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 5,
+			"x": 9,
+			"y": 9
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 4,
+			"x": 6,
+			"y": 10
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "soldier",
+			"name": "跛脚村长",
+			"level": 4,
+			"x": 19,
+			"y": 9
+		},
+		{
+			"class": "berserker",
+			"name": "讨债打手",
+			"level": 5,
+			"x": 13,
+			"y": 10
+		},
+		{
+			"class": "soldier",
+			"name": "讨债打手",
+			"level": 4,
+			"x": 13,
+			"y": 9
+		},
+		{
+			"class": "soldier",
+			"name": "讨债打手",
+			"level": 4,
+			"x": 12,
+			"y": 11
+		},
+		{
+			"class": "archer",
+			"name": "讨债弓手",
+			"level": 4,
+			"x": 15,
+			"y": 8
+		},
+		{
+			"class": "assassin",
+			"name": "讨债探子",
+			"level": 5,
+			"x": 11,
+			"y": 14
+		}
+	]
+}

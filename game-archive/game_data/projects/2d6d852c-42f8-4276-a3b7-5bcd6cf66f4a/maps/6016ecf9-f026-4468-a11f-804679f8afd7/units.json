@@ -1,0 +1,28 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 9,
+			"y": 13
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "沉默的王座卫兵",
+			"x": 7,
+			"y": 6
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_messenger",
+			"name": "等候召见的信使",
+			"x": 12,
+			"y": 11
+		}
+	]
+}

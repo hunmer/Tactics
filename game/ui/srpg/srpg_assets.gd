@@ -63,6 +63,17 @@ static func portrait(value: String, bust: bool = false) -> Texture2D:
 	return cached if cached != null else SeedResolver.load_texture(path)
 
 
+## 竖版半身像取上方脸部，横图居中裁剪，避免压扁。
+static func head_texture(texture: Texture2D) -> Texture2D:
+	if texture == null or texture.get_width() == texture.get_height():
+		return texture
+	var size := mini(texture.get_width(), texture.get_height())
+	var head := AtlasTexture.new()
+	head.atlas = texture
+	head.region = Rect2((texture.get_width() - size) * 0.5, 0, size, size)
+	return head
+
+
 static func portrait_key(value: String) -> String:
 	return value.get_file().get_basename().trim_suffix("_head").trim_suffix("_bust")
 

@@ -1,0 +1,296 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 14,
+			"x": 14,
+			"y": 15
+		},
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 14,
+			"x": 13,
+			"y": 14
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "lancer",
+			"name": "猎巫骑士1",
+			"level": 12,
+			"ai": "hunt",
+			"x": 13,
+			"y": 4
+		},
+		{
+			"class": "lancer",
+			"name": "猎巫骑士2",
+			"level": 12,
+			"ai": "hunt",
+			"x": 16,
+			"y": 4
+		},
+		{
+			"class": "lancer",
+			"name": "猎巫骑士3",
+			"level": 12,
+			"ai": "hunt",
+			"x": 12,
+			"y": 24
+		},
+		{
+			"class": "lancer",
+			"name": "猎巫骑士4",
+			"level": 12,
+			"ai": "hunt",
+			"x": 15,
+			"y": 24
+		},
+		{
+			"class": "soldier",
+			"name": "白衣圣徒1",
+			"level": 12,
+			"ai": "hunt",
+			"x": 4,
+			"y": 14
+		},
+		{
+			"class": "soldier",
+			"name": "白衣圣徒2",
+			"level": 12,
+			"ai": "hunt",
+			"x": 23,
+			"y": 14
+		},
+		{
+			"class": "archer",
+			"name": "封林长弓兵1",
+			"level": 12,
+			"ai": "hunt",
+			"x": 5,
+			"y": 11
+		},
+		{
+			"class": "archer",
+			"name": "封林长弓兵2",
+			"level": 12,
+			"ai": "hunt",
+			"x": 22,
+			"y": 17
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 14,
+					"x": 14,
+					"y": 15
+				},
+				{
+					"class": "mage",
+					"name": "精灵同伴",
+					"level": 14,
+					"x": 13,
+					"y": 14
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "lancer",
+					"name": "猎巫骑士1",
+					"level": 12,
+					"ai": "hunt",
+					"x": 13,
+					"y": 4
+				},
+				{
+					"class": "lancer",
+					"name": "猎巫骑士2",
+					"level": 12,
+					"ai": "hunt",
+					"x": 16,
+					"y": 4
+				},
+				{
+					"class": "lancer",
+					"name": "猎巫骑士3",
+					"level": 12,
+					"ai": "hunt",
+					"x": 12,
+					"y": 24
+				},
+				{
+					"class": "lancer",
+					"name": "猎巫骑士4",
+					"level": 12,
+					"ai": "hunt",
+					"x": 15,
+					"y": 24
+				},
+				{
+					"class": "soldier",
+					"name": "白衣圣徒1",
+					"level": 12,
+					"ai": "hunt",
+					"x": 4,
+					"y": 14
+				},
+				{
+					"class": "archer",
+					"name": "封林长弓兵1",
+					"level": 12,
+					"ai": "hunt",
+					"x": 5,
+					"y": 11
+				},
+				{
+					"class": "archer",
+					"name": "封林长弓兵2",
+					"level": 12,
+					"ai": "hunt",
+					"x": 22,
+					"y": 17
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 70
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 14,
+					"x": 14,
+					"y": 15
+				},
+				{
+					"class": "mage",
+					"name": "精灵同伴",
+					"level": 14,
+					"x": 13,
+					"y": 14
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "lancer",
+					"name": "猎巫骑士1",
+					"level": 12,
+					"ai": "hunt",
+					"x": 13,
+					"y": 4
+				},
+				{
+					"class": "lancer",
+					"name": "猎巫骑士2",
+					"level": 12,
+					"ai": "hunt",
+					"x": 16,
+					"y": 4
+				},
+				{
+					"class": "lancer",
+					"name": "猎巫骑士3",
+					"level": 12,
+					"ai": "guard",
+					"x": 12,
+					"y": 24,
+					"guard_radius": 2
+				},
+				{
+					"class": "lancer",
+					"name": "猎巫骑士4",
+					"level": 12,
+					"ai": "guard",
+					"x": 15,
+					"y": 24,
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "白衣圣徒1",
+					"level": 12,
+					"ai": "hunt",
+					"x": 4,
+					"y": 14
+				},
+				{
+					"class": "soldier",
+					"name": "白衣圣徒2",
+					"level": 12,
+					"ai": "guard",
+					"x": 23,
+					"y": 14,
+					"guard_radius": 2
+				},
+				{
+					"class": "archer",
+					"name": "封林长弓兵1",
+					"level": 12,
+					"ai": "hold",
+					"x": 5,
+					"y": 11
+				},
+				{
+					"class": "archer",
+					"name": "封林长弓兵2",
+					"level": 12,
+					"ai": "hold",
+					"x": 22,
+					"y": 17
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 85
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 14
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 15
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 15
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 14
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 14
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 14
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 14
+		},
+		{
+			"class": "berserker",
+			"name": "烬民狂战士",
+			"level": 15
+		}
+	],
+	"deploymentLimit": 9
+}

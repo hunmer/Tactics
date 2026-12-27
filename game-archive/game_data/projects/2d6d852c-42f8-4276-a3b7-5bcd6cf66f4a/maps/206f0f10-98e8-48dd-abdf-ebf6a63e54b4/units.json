@@ -1,0 +1,340 @@
+{
+	"playerUnits": [
+		{
+			"class": "mage",
+			"name": "松风村术士",
+			"level": 4,
+			"x": 5,
+			"y": 15
+		},
+		{
+			"class": "archer",
+			"name": "村庄猎手",
+			"level": 4,
+			"x": 4,
+			"y": 15
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "knight",
+			"name": "年轻圣裁骑士",
+			"level": 5,
+			"x": 25,
+			"y": 2,
+			"is_boss": true,
+			"ai": "hold"
+		},
+		{
+			"class": "lancer",
+			"name": "圣裁小队长",
+			"level": 4,
+			"x": 19,
+			"y": 6,
+			"asset_id": "unit_theocracy_lancer",
+			"ai": "guard",
+			"guard_radius": 2
+		},
+		{
+			"class": "lancer",
+			"name": "圣裁枪兵甲",
+			"level": 3,
+			"x": 17,
+			"y": 8,
+			"asset_id": "unit_theocracy_lancer",
+			"ai": "guard",
+			"guard_radius": 2
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 4,
+					"x": 5,
+					"y": 15
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "年轻圣裁骑士",
+					"level": 5,
+					"x": 25,
+					"y": 2,
+					"is_boss": true
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁小队长",
+					"level": 4,
+					"x": 19,
+					"y": 6,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵甲",
+					"level": 3,
+					"x": 17,
+					"y": 8,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵乙",
+					"level": 3,
+					"x": 17,
+					"y": 10,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁轻骑",
+					"level": 3,
+					"x": 23,
+					"y": 3,
+					"asset_id": "unit_imperial_cavalry"
+				}
+			],
+			"deploymentLimit": 7
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 4,
+					"x": 5,
+					"y": 15
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "年轻圣裁骑士",
+					"level": 5,
+					"x": 25,
+					"y": 2,
+					"is_boss": true
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵甲",
+					"level": 3,
+					"x": 17,
+					"y": 8,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵乙",
+					"level": 3,
+					"x": 17,
+					"y": 10,
+					"asset_id": "unit_theocracy_lancer"
+				}
+			],
+			"deploymentLimit": 7
+		},
+		"hero": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 4,
+					"x": 5,
+					"y": 15
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "年轻圣裁骑士",
+					"level": 5,
+					"x": 25,
+					"y": 2,
+					"is_boss": true
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁小队长",
+					"level": 4,
+					"x": 19,
+					"y": 6,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵甲",
+					"level": 3,
+					"x": 17,
+					"y": 8,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵乙",
+					"level": 3,
+					"x": 17,
+					"y": 10,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁轻骑",
+					"level": 3,
+					"x": 23,
+					"y": 3,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "mage",
+					"name": "圣裁光法",
+					"level": 3,
+					"x": 21,
+					"y": 5,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁弓手",
+					"level": 3,
+					"x": 19,
+					"y": 10,
+					"asset_id": "unit_crossbowman"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵支援1",
+					"level": 3,
+					"x": 17,
+					"y": 7,
+					"asset_id": "unit_theocracy_lancer"
+				}
+			],
+			"deploymentLimit": 7
+		},
+		"legend": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 4,
+					"x": 5,
+					"y": 15
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "年轻圣裁骑士",
+					"level": 5,
+					"x": 25,
+					"y": 2,
+					"is_boss": true
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁小队长",
+					"level": 4,
+					"x": 19,
+					"y": 6,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵甲",
+					"level": 3,
+					"x": 17,
+					"y": 8,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵乙",
+					"level": 3,
+					"x": 17,
+					"y": 10,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁轻骑",
+					"level": 3,
+					"x": 23,
+					"y": 3,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "mage",
+					"name": "圣裁光法",
+					"level": 3,
+					"x": 21,
+					"y": 5,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁弓手",
+					"level": 3,
+					"x": 19,
+					"y": 10,
+					"asset_id": "unit_crossbowman"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵支援1",
+					"level": 3,
+					"x": 17,
+					"y": 7,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁轻骑支援2",
+					"level": 3,
+					"x": 23,
+					"y": 2,
+					"asset_id": "unit_imperial_cavalry"
+				}
+			],
+			"deploymentLimit": 7
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 4
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 4
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 5
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 3
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 3
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 3
+		}
+	],
+	"deploymentLimit": 7
+}

@@ -1,0 +1,396 @@
+{
+	"user_assets": {
+		"acp": {
+			"id": "acp",
+			"name": "暖灰石板",
+			"kind": "terrain",
+			"image": "tiles/acp.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9326,
+			"sha256": "b6ba7403f7cf1343d7a85df0fcf82765176b56222df28e829a8fa74f31d49b7c",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_sx": {
+			"id": "ac_sx",
+			"name": "东阶",
+			"kind": "terrain",
+			"image": "tiles/ac_sx.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 5489,
+			"sha256": "5f74a87ccd52a7696bbff5e206edc0b9c110f9e35ec14e0b4417c8d0b7d77b6f",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_sy": {
+			"id": "ac_sy",
+			"name": "西阶",
+			"kind": "terrain",
+			"image": "tiles/ac_sy.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 5368,
+			"sha256": "0bd25e97cd3e4f846a42b18f8e05d872dcc509f9ecb65d0249f2e1acf3393dac",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_g": {
+			"id": "ac_g",
+			"name": "砂砾",
+			"kind": "terrain",
+			"image": "tiles/ac_g.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9347,
+			"sha256": "0fa02e2c95684c1a078970c745c94d5e96152ab6ff35a0d507ec3d26ee495ae9",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_bridge": {
+			"id": "ac_bridge",
+			"name": "石桥",
+			"kind": "terrain",
+			"image": "tiles/ac_bridge.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 19144,
+			"sha256": "91a760807e89eed32cb87f2d0d77533f369837133cd56ff3809c07aee73631ce",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_water": {
+			"id": "ac_water",
+			"name": "河水",
+			"kind": "terrain",
+			"image": "tiles/ac_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9563,
+			"sha256": "0acd60fce35dcd7bb54e5cdead3abea829176bf515eb53377289a68db1838d82",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"acr": {
+			"id": "acr",
+			"name": "中轴街·青灰大砖",
+			"kind": "terrain",
+			"image": "tiles/acr.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9086,
+			"sha256": "bc411fd69cef4b58a24c4974bf2fed028dd1ee03a48db315f55829d7ce93d9c2",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"acc": {
+			"id": "acc",
+			"name": "石灰岩路缘",
+			"kind": "terrain",
+			"image": "tiles/acc.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4908,
+			"sha256": "4154ee59aed5bdc7cd1a17d87f17bf74764451685aa2795cd5fa0164d0fcccdd",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"acl": {
+			"id": "acl",
+			"name": "街巷·小方石",
+			"kind": "terrain",
+			"image": "tiles/acl.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10262,
+			"sha256": "7edc285387659b6fbe4e5ae6a0b0f43b18fcdc8e8d374118e066d814945ea442",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_d": {
+			"id": "ac_d",
+			"name": "玄武岩嵌线",
+			"kind": "terrain",
+			"image": "tiles/ac_d.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8507,
+			"sha256": "734f0ed70b4f567918092e633db35829cf87a9515ee06cb17ce9e1e2daa78695",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_o": {
+			"id": "ac_o",
+			"name": "琥珀石镶嵌",
+			"kind": "terrain",
+			"image": "tiles/ac_o.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10867,
+			"sha256": "4c6cc3747e6e5fd294435d855e1374d98abd653cdbcfa867fca2aa0b7c1d342f",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_a": {
+			"id": "ac_a",
+			"name": "广场·浅色石灰岩",
+			"kind": "terrain",
+			"image": "tiles/ac_a.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10412,
+			"sha256": "59d61c8425b2be3635158ec2c0a58d8ec038b721a72bd82da48727e042ab6cdf",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_t": {
+			"id": "ac_t",
+			"name": "陶红腰线",
+			"kind": "terrain",
+			"image": "tiles/ac_t.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9255,
+			"sha256": "712836314c549f39ae0d9234388c1003f557cbe9a00ee33c5c31f5f6ae0c60a2",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"ac_q": {
+			"id": "ac_q",
+			"name": "驳岸压顶石",
+			"kind": "terrain",
+			"image": "tiles/ac_q.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9059,
+			"sha256": "8d6085bc9af05ca89e70b6345280b2fe250d429e66a4146e1d36386c7cb22256",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

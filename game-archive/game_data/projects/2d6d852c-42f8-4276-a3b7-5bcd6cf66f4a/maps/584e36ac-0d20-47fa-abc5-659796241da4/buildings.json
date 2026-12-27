@@ -1,0 +1,116 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_grand_library_guild_door_1",
+			"asset_id": "in_grand_library_guild_door",
+			"x": 15,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_tall_shelf_2",
+			"asset_id": "in_grand_library_tall_shelf",
+			"x": 1,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_ladder_shelf_3",
+			"asset_id": "in_grand_library_ladder_shelf",
+			"x": 1,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_tall_shelf_4",
+			"asset_id": "in_grand_library_tall_shelf",
+			"x": 1,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_tall_shelf_5",
+			"asset_id": "in_grand_library_tall_shelf",
+			"x": 4,
+			"y": 1,
+			"rotation": 1
+		},
+		{
+			"instance_id": "in_grand_library_tall_shelf_6",
+			"asset_id": "in_grand_library_tall_shelf",
+			"x": 7,
+			"y": 1,
+			"rotation": 1
+		},
+		{
+			"instance_id": "in_grand_library_tall_shelf_7",
+			"asset_id": "in_grand_library_tall_shelf",
+			"x": 10,
+			"y": 1,
+			"rotation": 1
+		},
+		{
+			"instance_id": "in_grand_library_armillary_8",
+			"asset_id": "in_grand_library_armillary",
+			"x": 3,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_reading_table_9",
+			"asset_id": "in_grand_library_reading_table",
+			"x": 6,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_reading_table_10",
+			"asset_id": "in_grand_library_reading_table",
+			"x": 6,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_telescope_11",
+			"asset_id": "in_grand_library_telescope",
+			"x": 14,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_librarian_desk_12",
+			"asset_id": "in_grand_library_librarian_desk",
+			"x": 1,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_low_bookcase_13",
+			"asset_id": "in_grand_library_low_bookcase",
+			"x": 6,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_low_bookcase_14",
+			"asset_id": "in_grand_library_low_bookcase",
+			"x": 10,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_scroll_urn_15",
+			"asset_id": "in_grand_library_scroll_urn",
+			"x": 14,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_grand_library_lectern_16",
+			"asset_id": "in_grand_library_lectern",
+			"x": 13,
+			"y": 5,
+			"rotation": 0
+		}
+	]
+}

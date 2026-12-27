@@ -1,0 +1,154 @@
+{
+	"user_assets": {
+		"ch07_dark_slate_cliff": {
+			"id": "ch07_dark_slate_cliff",
+			"name": "北岸粗粒深板岩",
+			"kind": "terrain",
+			"image": "tiles/ch07_dark_slate_cliff.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4322,
+			"sha256": "6152ccee8047273910be6b1dd82149a6c8fc73b7dc8b7811257f330f3676b080",
+			"saved": true,
+			"tags": [
+				"mountain",
+				"cliff"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch07_dark_slate_cliff.webp"
+		},
+		"ch07_gravel_slope": {
+			"id": "ch07_gravel_slope",
+			"name": "灰岩碎石坡地",
+			"kind": "terrain",
+			"image": "tiles/ch07_gravel_slope.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6878,
+			"sha256": "45c2f2f5dcc8111aa3345a69d2de186bcc5be3d866d9fc6e74bfca68ecaf9700",
+			"saved": true,
+			"tags": [
+				"rocky",
+				"slope"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch07_gravel_slope.webp"
+		},
+		"ch07_inner_slab": {
+			"id": "ch07_inner_slab",
+			"name": "内堡深蓝灰石板",
+			"kind": "terrain",
+			"image": "tiles/ch07_inner_slab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4348,
+			"sha256": "d4701857ecf5e82c101565edcc958918968a0894da5265428304743589cef23a",
+			"saved": true,
+			"tags": [
+				"stone",
+				"inner"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch07_inner_slab.webp"
+		},
+		"ch07_battlement_fort": {
+			"id": "ch07_battlement_fort",
+			"name": "城垛防御砖台",
+			"kind": "terrain",
+			"image": "tiles/ch07_battlement_fort.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4890,
+			"sha256": "899a53ea6669d14b928ae4d89939e6e66cd052ced66c352b5eee6b3b2da791ec",
+			"saved": true,
+			"tags": [
+				"fort",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch07_battlement_fort.webp"
+		},
+		"ch07_plaza_stone": {
+			"id": "ch07_plaza_stone",
+			"name": "要塞广场灰白砖板",
+			"kind": "terrain",
+			"image": "tiles/ch07_plaza_stone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6718,
+			"sha256": "2e4e66adbb548f78b8a4354b22bf602f44b74f7f88a92552370924f40b582cb8",
+			"saved": true,
+			"tags": [
+				"stone",
+				"plaza"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch07_plaza_stone.webp"
+		}
+	}
+}

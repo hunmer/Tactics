@@ -456,6 +456,45 @@ test("负载独立上限：地图大于 16KB 可存，超地图上限被拒且�
   }
 })
 
+test("旧目录保存时按用途拆分，列表保留剧情和入口，完整读取不可漏掉素材", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "map-parts-"))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const dir = join(root, "map")
+  await mkdir(dir)
+  const path = join(dir, "info.json")
+  const { rows, ...document } = rowsDocument
+  Object.assign(document, {
+    npcUnits: [], buildings: [{ asset_id: "house" }], victory: { type: "all" },
+    cutscenes: [{ id: "intro" }], portals: [{ id: "gate" }], extension: { preserved: true },
+    user_assets: {
+      house: { kind: "building" }, guard: { kind: "character" },
+      road: { kind: "terrain" }, custom: { kind: "../../unknown" },
+    },
+  })
+  await writeFile(path, JSON.stringify({ id: "map", revision: 3, document }))
+  await writeFile(join(dir, "blocks.json"), JSON.stringify({ rows }))
+  await writeFile(join(dir, "thumbnail.svg"), "<svg/>")
+  const original = readMapEnvelope(path)
+  assert.deepEqual(original.document, { ...document, rows })
+  saveMapEnvelope(path, original)
+  const info = JSON.parse(await readFile(path, "utf8"))
+  assert.deepEqual(info.document, { id: document.id, name: document.name, extension: document.extension })
+  assert.deepEqual(info.parts.sort(), [
+    "assets-building.json", "assets-character.json", "assets-other.json", "assets-terrain.json",
+    "battle.json", "buildings.json", "cutscenes.json", "portals.json", "units.json",
+  ])
+  assert.deepEqual(readMapEnvelope(path), original)
+  const { user_assets, ...summary } = document
+  assert.deepEqual(readMapEnvelope(path, true).document, summary)
+  await rm(join(dir, "thumbnail.svg"))
+  assert.deepEqual(readMapEnvelope(path, true).document, original.document)
+  await rm(join(dir, "assets-character.json"))
+  assert.throws(() => readMapEnvelope(path), /assets-character\.json/)
+  saveMapEnvelope(path, { ...original, document: rowsDocument })
+  assert.deepEqual(readMapEnvelope(path).document, rowsDocument)
+  await assert.rejects(readFile(join(dir, "assets-building.json")), { code: "ENOENT" })
+})
+
 test("mapsRoot 默认落在 database 同级 projects，显式指定优先", async () => {
   const directory = await mkdtemp(join(tmpdir(), "game-archive-maps-"))
   try {
@@ -473,8 +512,10 @@ test("mapsRoot 默认落在 database 同级 projects，显式指定优先", asyn
     assert.equal(envelope.id, id)
     assert.equal(envelope.revision, 1)
     assert.equal(envelope.name, "字符画草稿")
-    const { rows, ...info } = rowsDocument
+    const { rows, playerUnits, enemyUnits, ...info } = rowsDocument
     assert.deepEqual(envelope.document, info)
+    assert.deepEqual(envelope.parts, ["units.json"])
+    assert.deepEqual(JSON.parse(await readFile(join(dir, "units.json"), "utf8")), { playerUnits, enemyUnits })
 
     const mapsRoot = join(directory, "custom-maps")
     const second = await startStudio({ directory, database, mapsRoot })

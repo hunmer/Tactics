@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "warehouse",
+			"label": "进入货仓",
+			"x": 7,
+			"y": 4,
+			"to": {
+				"map": "in_black_market_warehouse",
+				"x": 7,
+				"y": 13
+			}
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 1,
+			"x": 18,
+			"y": 20
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "char_pegasus",
+			"name": "天马骑士",
+			"x": 22,
+			"y": 21
+		}
+	]
+}

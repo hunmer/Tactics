@@ -1,0 +1,222 @@
+{
+	"user_assets": {
+		"ch10_gravel_road": {
+			"id": "ch10_gravel_road",
+			"name": "冷夜灰砾官道",
+			"kind": "terrain",
+			"image": "tiles/ch10_gravel_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6330,
+			"sha256": "f98146108cb7f5a674ca314529e90a20afd2393e255009569ab5496a6aeabd1d",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"road",
+				"gravel"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_gravel_road.webp"
+		},
+		"ch10_black_pine_floor": {
+			"id": "ch10_black_pine_floor",
+			"name": "露湿黑松针林地",
+			"kind": "terrain",
+			"image": "tiles/ch10_black_pine_floor.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6770,
+			"sha256": "6ae48d810520dd3312f61465fcd2ca4100472daae2fa0bb7386be77bcf7fa28d",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"forest",
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_black_pine_floor.webp"
+		},
+		"ch10_dark_slate_cliff": {
+			"id": "ch10_dark_slate_cliff",
+			"name": "苍脊深板岩崖坡",
+			"kind": "terrain",
+			"image": "tiles/ch10_dark_slate_cliff.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4134,
+			"sha256": "78e7714eafdf0b6dc8d5bc7675641fe33e150bbb8f596fd65d779835561f8c0a",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"mountain",
+				"cliff"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_dark_slate_cliff.webp"
+		},
+		"ch10_basalt_wall": {
+			"id": "ch10_basalt_wall",
+			"name": "黑玄武岩绝壁",
+			"kind": "terrain",
+			"image": "tiles/ch10_basalt_wall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4038,
+			"sha256": "6c053dae5cd8be7798246a166ee26152c5d8671c2ca34a4a0795388a9e01500c",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"wall",
+				"basalt"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_basalt_wall.webp"
+		},
+		"ch10_dark_stone_stair": {
+			"id": "ch10_dark_stone_stair",
+			"name": "峡谷暗色阶梯石",
+			"kind": "terrain",
+			"image": "tiles/ch10_dark_stone_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6388,
+			"sha256": "f4222d8fcd8b7d74d6c67a565647de5ea10b9b82effa0e1fd5f617136f474122",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"stairs",
+				"pass"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_dark_stone_stair.webp"
+		},
+		"ch10_dirt_detour": {
+			"id": "ch10_dirt_detour",
+			"name": "西南麓泥泞迂回道",
+			"kind": "terrain",
+			"image": "tiles/ch10_dirt_detour.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7124,
+			"sha256": "27abc5e6878d0e8ba08de85cdde4b485eaa016bdf3a2e31296881892a8e27f68",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"dirt",
+				"detour"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_dirt_detour.webp"
+		},
+		"ch10_ember_scorched_road": {
+			"id": "ch10_ember_scorched_road",
+			"name": "火油爆燃焦黑碎石",
+			"kind": "terrain",
+			"image": "tiles/ch10_ember_scorched_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4912,
+			"sha256": "8b2a6571d75c89f8f0504b512166be5966ecb9d2badb545ddb9cdb86863a2d8e",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"fire",
+				"ember",
+				"scorched"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_ember_scorched_road.webp"
+		}
+	}
+}

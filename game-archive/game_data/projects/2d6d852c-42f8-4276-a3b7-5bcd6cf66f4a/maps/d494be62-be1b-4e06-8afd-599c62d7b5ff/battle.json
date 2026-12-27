@@ -1,0 +1,165 @@
+{
+	"victory": {
+		"type": "rout",
+		"turns": 15,
+		"note": "截停并全歼车队主力，击败帝国旧友",
+		"custom": {
+			"event": "ch10_branch_intercept",
+			"protect_convoy_escape": true
+		}
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"note": "主角阵亡，或任一车队单位从西南口 x≤1 逃脱",
+		"custom": {
+			"escape_x": 1,
+			"turn_limit": 15
+		},
+		"protect": [
+			"主角"
+		],
+		"turn_limit": 15,
+		"escape": {
+			"zone": [
+				0,
+				0,
+				1,
+				55
+			],
+			"units": [
+				"车队护卫亲卫1",
+				"车队护卫亲卫2",
+				"车队护卫亲卫3",
+				"车队护卫亲卫4",
+				"车队护卫亲卫5",
+				"车队护卫亲卫6",
+				"车队护卫亲卫7",
+				"车队护卫亲卫8"
+			],
+			"start_turn": 7,
+			"label": "西南口"
+		}
+	},
+	"reinforcements": [
+		{
+			"turn": 4,
+			"condition": {
+				"flag": "flag_ch07_execute",
+				"equals": true
+			},
+			"warning": "东北口火把长龙与马蹄声",
+			"units": [
+				{
+					"class": "soldier",
+					"name": "处决线黑漆甲精锐1",
+					"level": 10,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "处决线黑漆甲精锐2",
+					"level": 10,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "处决线黑漆甲精锐3",
+					"level": 10,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "处决线黑漆甲精锐4",
+					"level": 10,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "处决线黑漆甲精锐5",
+					"level": 10,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "处决线黑漆甲精锐6",
+					"level": 10,
+					"asset_id": "unit_heavy_knight"
+				}
+			],
+			"positions": [
+				{
+					"x": 53,
+					"y": 22
+				},
+				{
+					"x": 54,
+					"y": 23
+				},
+				{
+					"x": 53,
+					"y": 24
+				},
+				{
+					"x": 55,
+					"y": 25
+				},
+				{
+					"x": 52,
+					"y": 26
+				},
+				{
+					"x": 54,
+					"y": 27
+				}
+			]
+		},
+		{
+			"turn": 6,
+			"warning": "烟尘自东北谷口灌入",
+			"units": [
+				{
+					"class": "knight",
+					"name": "帝国轻骑增援1",
+					"level": 10,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "帝国轻骑增援2",
+					"level": 10,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "帝国轻骑增援3",
+					"level": 10,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "帝国轻骑增援4",
+					"level": 10,
+					"asset_id": "unit_imperial_cavalry"
+				}
+			],
+			"positions": [
+				{
+					"x": 52,
+					"y": 30
+				},
+				{
+					"x": 54,
+					"y": 30
+				},
+				{
+					"x": 51,
+					"y": 31
+				},
+				{
+					"x": 53,
+					"y": 32
+				}
+			]
+		}
+	]
+}

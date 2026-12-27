@@ -1,0 +1,368 @@
+{
+	"buildings": [
+		{
+			"instance_id": "pine_command_13_13",
+			"asset_id": "pine_command",
+			"x": 13,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_forge_12_31",
+			"asset_id": "pine_forge",
+			"x": 12,
+			"y": 31,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_shop_26_47",
+			"asset_id": "pine_shop",
+			"x": 26,
+			"y": 47,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_medic_47_25",
+			"asset_id": "pine_medic",
+			"x": 47,
+			"y": 25,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_fire_28_28",
+			"asset_id": "pine_fire",
+			"x": 28,
+			"y": 28,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_tower_15_1",
+			"asset_id": "pine_tower",
+			"x": 15,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_drill_43_8",
+			"asset_id": "pine_drill",
+			"x": 43,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_tent_29_5",
+			"asset_id": "pine_tent",
+			"x": 29,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_tent_29_11",
+			"asset_id": "pine_tent",
+			"x": 29,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_tent_29_17",
+			"asset_id": "pine_tent",
+			"x": 29,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_tent_36_5",
+			"asset_id": "pine_tent",
+			"x": 36,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_tent_36_11",
+			"asset_id": "pine_tent",
+			"x": 36,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_tent_36_17",
+			"asset_id": "pine_tent",
+			"x": 36,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_handcart_45_36",
+			"asset_id": "pine_handcart",
+			"x": 45,
+			"y": 36,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_handcart_52_39",
+			"asset_id": "pine_handcart",
+			"x": 52,
+			"y": 39,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_stores_41_50",
+			"asset_id": "pine_stores",
+			"x": 41,
+			"y": 50,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_stores_48_41",
+			"asset_id": "pine_stores",
+			"x": 48,
+			"y": 41,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_stores_12_19",
+			"asset_id": "pine_stores",
+			"x": 12,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_crates_39_52",
+			"asset_id": "pine_crates",
+			"x": 39,
+			"y": 52,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_crates_50_40",
+			"asset_id": "pine_crates",
+			"x": 50,
+			"y": 40,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_crates_19_11",
+			"asset_id": "pine_crates",
+			"x": 19,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_palisade_5_8",
+			"asset_id": "pine_palisade",
+			"x": 5,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_palisade_5_11",
+			"asset_id": "pine_palisade",
+			"x": 5,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_palisade_5_17",
+			"asset_id": "pine_palisade",
+			"x": 5,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_palisade_5_20",
+			"asset_id": "pine_palisade",
+			"x": 5,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_palisade_18_3",
+			"asset_id": "pine_palisade",
+			"x": 18,
+			"y": 3,
+			"rotation": 1
+		},
+		{
+			"instance_id": "pine_palisade_21_3",
+			"asset_id": "pine_palisade",
+			"x": 21,
+			"y": 3,
+			"rotation": 1
+		},
+		{
+			"instance_id": "pine_palisade_28_3",
+			"asset_id": "pine_palisade",
+			"x": 28,
+			"y": 3,
+			"rotation": 1
+		},
+		{
+			"instance_id": "pine_palisade_31_3",
+			"asset_id": "pine_palisade",
+			"x": 31,
+			"y": 3,
+			"rotation": 1
+		},
+		{
+			"instance_id": "pine_palisade_44_47",
+			"asset_id": "pine_palisade",
+			"x": 44,
+			"y": 47,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_palisade_44_50",
+			"asset_id": "pine_palisade",
+			"x": 44,
+			"y": 50,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_palisade_47_43",
+			"asset_id": "pine_palisade",
+			"x": 47,
+			"y": 43,
+			"rotation": 1
+		},
+		{
+			"instance_id": "pine_palisade_50_43",
+			"asset_id": "pine_palisade",
+			"x": 50,
+			"y": 43,
+			"rotation": 1
+		},
+		{
+			"instance_id": "pine_pine_0_0",
+			"asset_id": "pine_pine",
+			"x": 0,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_1_4",
+			"asset_id": "pine_pine",
+			"x": 0,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_4_1",
+			"asset_id": "pine_pine",
+			"x": 4,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_1_9",
+			"asset_id": "pine_pine",
+			"x": 0,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_8_1",
+			"asset_id": "pine_pine",
+			"x": 8,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_0_21",
+			"asset_id": "pine_pine",
+			"x": 0,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_3_25",
+			"asset_id": "pine_pine",
+			"x": 3,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_0_26",
+			"asset_id": "pine_pine",
+			"x": 0,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_32_0",
+			"asset_id": "pine_pine",
+			"x": 32,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_39_1",
+			"asset_id": "pine_pine",
+			"x": 39,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_45_3",
+			"asset_id": "pine_pine",
+			"x": 45,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_48_1",
+			"asset_id": "pine_pine",
+			"x": 48,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_52_3",
+			"asset_id": "pine_pine",
+			"x": 52,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_53_7",
+			"asset_id": "pine_pine",
+			"x": 53,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_2_49",
+			"asset_id": "pine_pine",
+			"x": 2,
+			"y": 49,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_1_53",
+			"asset_id": "pine_pine",
+			"x": 1,
+			"y": 53,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_6_53",
+			"asset_id": "pine_pine",
+			"x": 6,
+			"y": 53,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_53_49",
+			"asset_id": "pine_pine",
+			"x": 53,
+			"y": 49,
+			"rotation": 0
+		},
+		{
+			"instance_id": "pine_pine_50_53",
+			"asset_id": "pine_pine",
+			"x": 50,
+			"y": 53,
+			"rotation": 0
+		}
+	]
+}

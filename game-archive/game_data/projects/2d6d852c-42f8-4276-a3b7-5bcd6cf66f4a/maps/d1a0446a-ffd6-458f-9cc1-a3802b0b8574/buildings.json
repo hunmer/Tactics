@@ -1,0 +1,109 @@
+{
+	"buildings": [
+		{
+			"instance_id": "sq_old_manor_mansion_1",
+			"asset_id": "sq_old_manor_mansion",
+			"x": 3,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_old_manor_gazebo_2",
+			"asset_id": "sq_old_manor_gazebo",
+			"x": 3,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_old_manor_account_house_3",
+			"asset_id": "sq_old_manor_account_house",
+			"x": 13,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_old_manor_stone_pool_4",
+			"asset_id": "sq_old_manor_stone_pool",
+			"x": 9,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_old_manor_iron_gate_5",
+			"asset_id": "sq_old_manor_iron_gate",
+			"x": 16,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_6",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_7",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 1,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_8",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 1,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_9",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 2,
+			"y": 13,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_10",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 6,
+			"y": 0,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_11",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 10,
+			"y": 0,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_12",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 2,
+			"y": 0,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_13",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 10,
+			"y": 13,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_14",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 16,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_old_manor_court_wall_15",
+			"asset_id": "sq_old_manor_court_wall",
+			"x": 16,
+			"y": 8,
+			"rotation": 0
+		}
+	]
+}

@@ -1,0 +1,179 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_elsath_sanctum_holy_gate_1",
+			"asset_id": "in_elsath_sanctum_holy_gate",
+			"x": 8,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_altar_2",
+			"asset_id": "in_elsath_sanctum_altar",
+			"x": 9,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_3",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 3,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_4",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 3,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_5",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 3,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_6",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 16,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_7",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 16,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_8",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 16,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_candelabrum_9",
+			"asset_id": "in_elsath_sanctum_candelabrum",
+			"x": 7,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_candelabrum_10",
+			"asset_id": "in_elsath_sanctum_candelabrum",
+			"x": 12,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_candelabrum_11",
+			"asset_id": "in_elsath_sanctum_candelabrum",
+			"x": 6,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_candelabrum_12",
+			"asset_id": "in_elsath_sanctum_candelabrum",
+			"x": 13,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_petrified_house_ruin_13",
+			"asset_id": "ch09_petrified_house_ruin",
+			"x": 15,
+			"y": 32,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_standing_pillar_14",
+			"asset_id": "ch09_standing_pillar",
+			"x": 4,
+			"y": 33,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_standing_pillar_15",
+			"asset_id": "ch09_standing_pillar",
+			"x": 21,
+			"y": 39,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_petrified_villager_16",
+			"asset_id": "ch09_petrified_villager",
+			"x": 7,
+			"y": 34,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_petrified_villager_17",
+			"asset_id": "ch09_petrified_villager",
+			"x": 9,
+			"y": 33,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch09_petrified_villager_18",
+			"asset_id": "ch09_petrified_villager",
+			"x": 11,
+			"y": 35,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_petrified_villager_19",
+			"asset_id": "ch09_petrified_villager",
+			"x": 13,
+			"y": 34,
+			"rotation": 2
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_petri_statue_20",
+			"asset_id": "fr_ashfolk_camp_petri_statue",
+			"x": 6,
+			"y": 37,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch09_petrified_villager_21",
+			"asset_id": "ch09_petrified_villager",
+			"x": 9,
+			"y": 37,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_petrified_villager_22",
+			"asset_id": "ch09_petrified_villager",
+			"x": 13,
+			"y": 38,
+			"rotation": 3
+		},
+		{
+			"instance_id": "fr_ashfolk_camp_petri_statue_23",
+			"asset_id": "fr_ashfolk_camp_petri_statue",
+			"x": 16,
+			"y": 38,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_petrified_villager_24",
+			"asset_id": "ch09_petrified_villager",
+			"x": 3,
+			"y": 36,
+			"rotation": 2
+		},
+		{
+			"instance_id": "ch09_petrified_villager_25",
+			"asset_id": "ch09_petrified_villager",
+			"x": 19,
+			"y": 39,
+			"rotation": 1
+		}
+	]
+}

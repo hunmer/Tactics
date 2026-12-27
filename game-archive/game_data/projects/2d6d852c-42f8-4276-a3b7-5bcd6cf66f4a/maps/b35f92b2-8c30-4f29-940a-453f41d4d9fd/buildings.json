@@ -1,0 +1,130 @@
+{
+	"buildings": [
+		{
+			"instance_id": "fr_stoneborn_deep_city_elder_hall_1",
+			"asset_id": "fr_stoneborn_deep_city_elder_hall",
+			"x": 3,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_mural_wall_2",
+			"asset_id": "fr_stoneborn_deep_city_mural_wall",
+			"x": 3,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_mural_wall_3",
+			"asset_id": "fr_stoneborn_deep_city_mural_wall",
+			"x": 3,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_mural_wall_4",
+			"asset_id": "fr_stoneborn_deep_city_mural_wall",
+			"x": 3,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_rock_house_5",
+			"asset_id": "fr_stoneborn_deep_city_rock_house",
+			"x": 19,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_rock_house_6",
+			"asset_id": "fr_stoneborn_deep_city_rock_house",
+			"x": 22,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_rock_house_7",
+			"asset_id": "fr_stoneborn_deep_city_rock_house",
+			"x": 22,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_great_forge_8",
+			"asset_id": "fr_stoneborn_deep_city_great_forge",
+			"x": 21,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_crates_9",
+			"asset_id": "fr_stoneborn_deep_city_crates",
+			"x": 18,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_statue_10",
+			"asset_id": "fr_stoneborn_deep_city_statue",
+			"x": 9,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_statue_11",
+			"asset_id": "fr_stoneborn_deep_city_statue",
+			"x": 9,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_stele_12",
+			"asset_id": "fr_stoneborn_deep_city_stele",
+			"x": 10,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_pillar_13",
+			"asset_id": "fr_stoneborn_deep_city_pillar",
+			"x": 8,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_pillar_14",
+			"asset_id": "fr_stoneborn_deep_city_pillar",
+			"x": 13,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_pillar_15",
+			"asset_id": "fr_stoneborn_deep_city_pillar",
+			"x": 8,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_pillar_16",
+			"asset_id": "fr_stoneborn_deep_city_pillar",
+			"x": 13,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_anvil_17",
+			"asset_id": "fr_stoneborn_deep_city_anvil",
+			"x": 4,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_stoneborn_deep_city_exit_18",
+			"asset_id": "fr_stoneborn_deep_city_exit",
+			"x": 3,
+			"y": 25,
+			"rotation": 0
+		}
+	]
+}

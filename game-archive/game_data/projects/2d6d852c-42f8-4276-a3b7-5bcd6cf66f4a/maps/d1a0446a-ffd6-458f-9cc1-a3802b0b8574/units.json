@@ -1,0 +1,69 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 12,
+			"x": 7,
+			"y": 15
+		},
+		{
+			"class": "lancer",
+			"name": "主角兄长",
+			"level": 12,
+			"x": 8,
+			"y": 15
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 11,
+			"x": 6,
+			"y": 15
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 11,
+			"x": 9,
+			"y": 15
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "knight",
+			"name": "帝国巡逻队长",
+			"level": 12,
+			"x": 14,
+			"y": 6
+		},
+		{
+			"class": "soldier",
+			"name": "帝国巡逻兵",
+			"level": 11,
+			"x": 12,
+			"y": 10
+		},
+		{
+			"class": "soldier",
+			"name": "帝国巡逻兵",
+			"level": 11,
+			"x": 8,
+			"y": 5
+		},
+		{
+			"class": "lancer",
+			"name": "帝国轻骑",
+			"level": 11,
+			"x": 18,
+			"y": 6
+		},
+		{
+			"class": "archer",
+			"name": "帝国弩手",
+			"level": 11,
+			"x": 8,
+			"y": 3
+		}
+	]
+}

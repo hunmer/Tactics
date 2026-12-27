@@ -1,0 +1,150 @@
+{
+	"user_assets": {
+		"ch02_greystone_gate_ruin": {
+			"id": "ch02_greystone_gate_ruin",
+			"name": "灰石关残破石墙墩",
+			"kind": "building",
+			"image": "res://assets/buildings/ch02_greystone_gate_ruin/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 403648,
+			"sha256": "cdff8be4bd138851abcf668543b2d0da59ffa074b6297dee3d11f433787094e0",
+			"saved": true,
+			"tags": [
+				"ch02",
+				"gate",
+				"ruin",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 4
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7305
+				},
+				"pivot_space": "frame",
+				"scale": 0.94
+			},
+			"source_file": "content/buildings/ch02_greystone_gate_ruin/sheet.webp"
+		},
+		"ch02_broken_caravan_cart": {
+			"id": "ch02_broken_caravan_cart",
+			"name": "破损商队木货车",
+			"kind": "building",
+			"image": "res://assets/buildings/ch02_broken_caravan_cart/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 361978,
+			"sha256": "7287cca427a5f8c6f899f1a8c1282ded238d92c8c17ec0cad4cb6e26c8c092dd",
+			"saved": true,
+			"tags": [
+				"ch02",
+				"cart",
+				"wood",
+				"caravan"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 2
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/ch02_broken_caravan_cart/sheet.webp"
+		},
+		"ch02_supply_crate_stack": {
+			"id": "ch02_supply_crate_stack",
+			"name": "商队散落补给木箱堆",
+			"kind": "building",
+			"image": "res://assets/buildings/ch02_supply_crate_stack/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 429546,
+			"sha256": "5a44dcd36b77b3c09204d3de71386d8cdcaed3eef4c00f67c8cd516e56b77794",
+			"saved": true,
+			"tags": [
+				"ch02",
+				"crates",
+				"wood",
+				"prop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 415,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7617
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/ch02_supply_crate_stack/sheet.webp"
+		},
+		"ch02_stone_arch_bridge": {
+			"id": "ch02_stone_arch_bridge",
+			"name": "中段灰石拱桥",
+			"kind": "building",
+			"image": "res://assets/buildings/ch02_stone_arch_bridge/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 220456,
+			"sha256": "38c710ece625fde908ab4de0b348a7eb72ed230de328f2a81ea492b9e55a100b",
+			"saved": true,
+			"tags": [
+				"ch02",
+				"bridge",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6953
+				},
+				"pivot_space": "frame",
+				"scale": 0.9,
+				"interior": {
+					"enabled": true,
+					"rows": [
+						"#####",
+						"D...D",
+						"D...D",
+						"#####"
+					],
+					"reveal_zoom": 3.9,
+					"hide_zoom": 3.8
+				}
+			},
+			"source_file": "content/buildings/ch02_stone_arch_bridge/sheet.webp"
+		}
+	}
+}

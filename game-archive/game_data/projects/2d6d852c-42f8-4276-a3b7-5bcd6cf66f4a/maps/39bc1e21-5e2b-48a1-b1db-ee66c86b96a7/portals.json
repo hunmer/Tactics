@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "command_tent",
+			"label": "进入主帐",
+			"x": 16,
+			"y": 20,
+			"to": {
+				"map": "in_command_tent",
+				"x": 6,
+				"y": 9
+			}
+		}
+	]
+}

@@ -1,0 +1,172 @@
+{
+	"buildings": [
+		{
+			"instance_id": "fr_moonbay_freeport_guild_hall_1",
+			"asset_id": "fr_moonbay_freeport_guild_hall",
+			"x": 6,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_town_house_2",
+			"asset_id": "fr_moonbay_freeport_town_house",
+			"x": 14,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_town_house_3",
+			"asset_id": "fr_moonbay_freeport_town_house",
+			"x": 19,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_tavern_4",
+			"asset_id": "fr_moonbay_freeport_tavern",
+			"x": 23,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_town_house_5",
+			"asset_id": "fr_moonbay_freeport_town_house",
+			"x": 0,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_warehouse_6",
+			"asset_id": "fr_moonbay_freeport_warehouse",
+			"x": 0,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_stage_7",
+			"asset_id": "fr_moonbay_freeport_stage",
+			"x": 6,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_fountain_8",
+			"asset_id": "fr_moonbay_freeport_fountain",
+			"x": 12,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_harbor_hall_9",
+			"asset_id": "fr_moonbay_freeport_harbor_hall",
+			"x": 18,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_town_house_10",
+			"asset_id": "fr_moonbay_freeport_town_house",
+			"x": 23,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_booth_11",
+			"asset_id": "fr_moonbay_freeport_booth",
+			"x": 10,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_booth_12",
+			"asset_id": "fr_moonbay_freeport_booth",
+			"x": 15,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_crates_13",
+			"asset_id": "fr_moonbay_freeport_crates",
+			"x": 8,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_crates_14",
+			"asset_id": "fr_moonbay_freeport_crates",
+			"x": 20,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_dock_crane_15",
+			"asset_id": "fr_moonbay_freeport_dock_crane",
+			"x": 2,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_sailing_ship_16",
+			"asset_id": "fr_moonbay_freeport_sailing_ship",
+			"x": 8,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_sailing_ship_17",
+			"asset_id": "fr_moonbay_freeport_sailing_ship",
+			"x": 17,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_gate_18",
+			"asset_id": "fr_moonbay_freeport_gate",
+			"x": 25,
+			"y": 9,
+			"rotation": 1
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_cage_19",
+			"asset_id": "fr_moonbay_freeport_cage",
+			"x": 2,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_lamp_20",
+			"asset_id": "fr_moonbay_freeport_lamp",
+			"x": 11,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_lamp_21",
+			"asset_id": "fr_moonbay_freeport_lamp",
+			"x": 17,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_lamp_22",
+			"asset_id": "fr_moonbay_freeport_lamp",
+			"x": 12,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_lamp_23",
+			"asset_id": "fr_moonbay_freeport_lamp",
+			"x": 21,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_moonbay_freeport_lamp_24",
+			"asset_id": "fr_moonbay_freeport_lamp",
+			"x": 5,
+			"y": 7,
+			"rotation": 0
+		}
+	]
+}

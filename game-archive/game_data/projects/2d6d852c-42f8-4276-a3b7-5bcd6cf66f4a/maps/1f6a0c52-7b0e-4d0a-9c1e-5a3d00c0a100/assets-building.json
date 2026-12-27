@@ -1,0 +1,289 @@
+{
+	"user_assets": {
+		"ch09_petrified_house_ruin": {
+			"id": "ch09_petrified_house_ruin",
+			"name": "石化废村断壁房屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_petrified_house_ruin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 476638,
+			"sha256": "57be86aaeb691570f1acd6e61ed5a89bb1240195b21cead1b71db87841b2a821",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"village",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4
+				},
+				"ground_width_px": 455.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"ch09_petrified_villager": {
+			"id": "ch09_petrified_villager",
+			"name": "灰白石化村民雕像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_petrified_villager_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 269270,
+			"sha256": "2a61d47ed0661f9985b01f34a4b9cf327f7497f50121a8b90133cfa7742b58cf",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"statue",
+				"villager"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 203,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8516
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"ch09_standing_pillar": {
+			"id": "ch09_standing_pillar",
+			"name": "北缘石林灰白石柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_standing_pillar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 203778,
+			"sha256": "5ffc2b44087570a788d2a7e6b0fdb69337897be6fd9f625de5a859ae68f5ac57",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"pillar",
+				"wall"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 168,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8379
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_petri_statue": {
+			"id": "fr_ashfolk_camp_petri_statue",
+			"name": "石化人像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_petri_statue_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 419205,
+			"sha256": "b5887df7086491fb5e948a621bd07decd5d0f02361a6fd5e339494429698bd84",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 203,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8516
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_elsath_sanctum_altar": {
+			"id": "in_elsath_sanctum_altar",
+			"name": "白石祭坛",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_elsath_sanctum_altar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 668768,
+			"sha256": "f954e8545dbf35544be731a1e1cf0be057939e4a6d0b9b016fa7d599fa5d5ecc",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6973
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_elsath_sanctum_candelabrum": {
+			"id": "in_elsath_sanctum_candelabrum",
+			"name": "金色烛台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_elsath_sanctum_candelabrum_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 234796,
+			"sha256": "6ae3990cd1a87fb2d9aa34be6b55dabba48b3cada687b35481e70ba2b7aa3f0b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 123,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8984
+				},
+				"pivot_space": "frame",
+				"scale": 0.4896440823327616
+			}
+		},
+		"in_elsath_sanctum_column": {
+			"id": "in_elsath_sanctum_column",
+			"name": "白石圆柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_elsath_sanctum_column_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 287154,
+			"sha256": "27e2f19876122400849b0696bf7d3ce21082784218ec361f765f1607c8d4db04",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 158.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8496
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_elsath_sanctum_holy_gate": {
+			"id": "in_elsath_sanctum_holy_gate",
+			"name": "圣门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_elsath_sanctum_holy_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 658611,
+			"sha256": "5472f9265034bdcd8ec6453a70a4900c5e74f5ae5a0451794e8cd7277e96950c",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 308,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7949
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		}
+	}
+}

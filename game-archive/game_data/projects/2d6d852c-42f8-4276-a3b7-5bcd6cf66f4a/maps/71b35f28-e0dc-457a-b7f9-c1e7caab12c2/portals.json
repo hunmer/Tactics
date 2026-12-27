@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "走下钟楼",
+			"x": 3,
+			"y": 8,
+			"to": {
+				"map": "sq_belltower",
+				"x": 2,
+				"y": 4
+			}
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+	"victory": {
+		"type": "seize",
+		"cell": [
+			4,
+			2
+		]
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	}
+}

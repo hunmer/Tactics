@@ -1,0 +1,94 @@
+{
+	"victory": {
+		"type": "reach_zone",
+		"zone": [
+			10,
+			3,
+			17,
+			6
+		],
+		"label": "北门城头",
+		"require_defeated": "要塞守将",
+		"hold_turns": 2
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角"
+		]
+	},
+	"reinforcements": [
+		{
+			"units": [
+				{
+					"class": "soldier",
+					"name": "守备军1",
+					"level": 12,
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "守备军2",
+					"level": 12,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 22,
+					"y": 11
+				},
+				{
+					"x": 23,
+					"y": 11
+				}
+			],
+			"turn": 4
+		}
+	],
+	"battle_events": [
+		{
+			"id": "breach",
+			"trigger": {
+				"type": "turn",
+				"turn": 2
+			},
+			"action": {
+				"type": "story",
+				"act": "ch14b_mid_breach"
+			}
+		},
+		{
+			"id": "gate",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					3,
+					8,
+					24,
+					13
+				]
+			},
+			"action": {
+				"type": "story",
+				"act": "ch14b_mid_gate"
+			}
+		},
+		{
+			"id": "drawbridge",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					11,
+					2,
+					17,
+					8
+				]
+			},
+			"action": {
+				"type": "weather",
+				"weather": "fog"
+			}
+		}
+	]
+}

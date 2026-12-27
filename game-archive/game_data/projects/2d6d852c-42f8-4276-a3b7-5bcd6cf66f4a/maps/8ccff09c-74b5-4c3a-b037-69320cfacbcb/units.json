@@ -1,0 +1,1316 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 9,
+			"x": 16,
+			"y": 38
+		},
+		{
+			"class": "priest",
+			"name": "灰母",
+			"level": 6,
+			"x": 24,
+			"y": 40,
+			"escort": true
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "knight",
+			"name": "圣裁骑兵1",
+			"level": 9,
+			"x": 44,
+			"y": 16,
+			"asset_id": "unit_imperial_cavalry",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "圣裁骑兵2",
+			"level": 9,
+			"x": 44,
+			"y": 20,
+			"asset_id": "unit_imperial_cavalry",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "圣裁骑兵3",
+			"level": 9,
+			"x": 44,
+			"y": 24,
+			"asset_id": "unit_imperial_cavalry",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "圣裁骑兵4",
+			"level": 9,
+			"x": 44,
+			"y": 32,
+			"asset_id": "unit_imperial_cavalry",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "圣裁骑兵5",
+			"level": 9,
+			"x": 44,
+			"y": 36,
+			"asset_id": "unit_imperial_cavalry",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "圣裁骑兵6",
+			"level": 9,
+			"x": 44,
+			"y": 40,
+			"asset_id": "unit_imperial_cavalry",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "圣裁盾阵1",
+			"level": 9,
+			"x": 40,
+			"y": 25,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "圣裁盾阵2",
+			"level": 9,
+			"x": 42,
+			"y": 25,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "圣裁盾阵3",
+			"level": 9,
+			"x": 38,
+			"y": 27,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "圣裁盾阵4",
+			"level": 9,
+			"x": 40,
+			"y": 27,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "圣裁盾阵5",
+			"level": 9,
+			"x": 42,
+			"y": 27,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "圣裁盾阵6",
+			"level": 9,
+			"x": 38,
+			"y": 29,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "圣裁盾阵7",
+			"level": 9,
+			"x": 40,
+			"y": 29,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "soldier",
+			"name": "圣裁盾阵8",
+			"level": 9,
+			"x": 42,
+			"y": 29,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 6
+		},
+		{
+			"class": "bishop",
+			"name": "圣裁光法1",
+			"level": 9,
+			"x": 43,
+			"y": 25,
+			"asset_id": "unit_theocracy_cleric",
+			"ai": "support"
+		},
+		{
+			"class": "bishop",
+			"name": "圣裁光法2",
+			"level": 9,
+			"x": 43,
+			"y": 27,
+			"asset_id": "unit_theocracy_cleric",
+			"ai": "support"
+		},
+		{
+			"class": "bishop",
+			"name": "圣裁光法3",
+			"level": 9,
+			"x": 43,
+			"y": 29,
+			"asset_id": "unit_theocracy_cleric",
+			"ai": "support"
+		},
+		{
+			"class": "bishop",
+			"name": "圣裁光法4",
+			"level": 9,
+			"x": 43,
+			"y": 31,
+			"asset_id": "unit_theocracy_cleric",
+			"ai": "support"
+		},
+		{
+			"class": "archer",
+			"name": "圣裁骑射1",
+			"level": 9,
+			"x": 47,
+			"y": 14,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "archer",
+			"name": "圣裁骑射2",
+			"level": 9,
+			"x": 49,
+			"y": 28,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "archer",
+			"name": "圣裁骑射3",
+			"level": 9,
+			"x": 47,
+			"y": 44,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "lancer",
+			"name": "年轻圣裁骑士",
+			"level": 11,
+			"x": 39,
+			"y": 21,
+			"is_boss": true,
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "lancer",
+			"name": "银枪亲卫1",
+			"level": 10,
+			"x": 37,
+			"y": 21,
+			"asset_id": "unit_theocracy_lancer",
+			"ai": "guard",
+			"guard_radius": 5
+		},
+		{
+			"class": "lancer",
+			"name": "银枪亲卫2",
+			"level": 10,
+			"x": 40,
+			"y": 22,
+			"asset_id": "unit_theocracy_lancer",
+			"ai": "guard",
+			"guard_radius": 5
+		},
+		{
+			"class": "berserker",
+			"name": "烬民狂战士",
+			"level": 10,
+			"x": 20,
+			"y": 37,
+			"ai": "hold"
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 9,
+					"x": 16,
+					"y": 38
+				},
+				{
+					"class": "priest",
+					"name": "灰母",
+					"level": 6,
+					"x": 24,
+					"y": 40,
+					"escort": true
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "圣裁骑兵1",
+					"level": 9,
+					"x": 44,
+					"y": 16,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵2",
+					"level": 9,
+					"x": 44,
+					"y": 20,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵3",
+					"level": 9,
+					"x": 44,
+					"y": 24,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵4",
+					"level": 9,
+					"x": 44,
+					"y": 32,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵5",
+					"level": 9,
+					"x": 44,
+					"y": 36,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵6",
+					"level": 9,
+					"x": 44,
+					"y": 40,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵1",
+					"level": 9,
+					"x": 40,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵2",
+					"level": 9,
+					"x": 42,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵3",
+					"level": 9,
+					"x": 38,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵4",
+					"level": 9,
+					"x": 40,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵5",
+					"level": 9,
+					"x": 42,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵6",
+					"level": 9,
+					"x": 38,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵7",
+					"level": 9,
+					"x": 40,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵8",
+					"level": 9,
+					"x": 42,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法1",
+					"level": 9,
+					"x": 43,
+					"y": 25,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法2",
+					"level": 9,
+					"x": 43,
+					"y": 27,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法3",
+					"level": 9,
+					"x": 43,
+					"y": 29,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法4",
+					"level": 9,
+					"x": 43,
+					"y": 31,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射1",
+					"level": 9,
+					"x": 47,
+					"y": 14,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "年轻圣裁骑士",
+					"level": 11,
+					"x": 39,
+					"y": 21,
+					"is_boss": true,
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "berserker",
+					"name": "烬民狂战士",
+					"level": 10,
+					"x": 20,
+					"y": 37,
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 9
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 9,
+					"x": 16,
+					"y": 38
+				},
+				{
+					"class": "priest",
+					"name": "灰母",
+					"level": 6,
+					"x": 24,
+					"y": 40,
+					"escort": true
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "圣裁骑兵1",
+					"level": 9,
+					"x": 44,
+					"y": 16,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵2",
+					"level": 9,
+					"x": 44,
+					"y": 20,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵3",
+					"level": 9,
+					"x": 44,
+					"y": 24,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵4",
+					"level": 9,
+					"x": 44,
+					"y": 32,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵5",
+					"level": 9,
+					"x": 44,
+					"y": 36,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵6",
+					"level": 9,
+					"x": 44,
+					"y": 40,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵1",
+					"level": 9,
+					"x": 40,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵2",
+					"level": 9,
+					"x": 42,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵3",
+					"level": 9,
+					"x": 38,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵4",
+					"level": 9,
+					"x": 40,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵5",
+					"level": 9,
+					"x": 42,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵6",
+					"level": 9,
+					"x": 38,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵7",
+					"level": 9,
+					"x": 40,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵8",
+					"level": 9,
+					"x": 42,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法1",
+					"level": 9,
+					"x": 43,
+					"y": 25,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法2",
+					"level": 9,
+					"x": 43,
+					"y": 27,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法3",
+					"level": 9,
+					"x": 43,
+					"y": 29,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法4",
+					"level": 9,
+					"x": 43,
+					"y": 31,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射1",
+					"level": 9,
+					"x": 47,
+					"y": 14,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射2",
+					"level": 9,
+					"x": 49,
+					"y": 28,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射3",
+					"level": 9,
+					"x": 47,
+					"y": 44,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "年轻圣裁骑士",
+					"level": 11,
+					"x": 39,
+					"y": 21,
+					"is_boss": true,
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "berserker",
+					"name": "烬民狂战士",
+					"level": 10,
+					"x": 20,
+					"y": 37,
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 9
+		},
+		"hero": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 9,
+					"x": 16,
+					"y": 38
+				},
+				{
+					"class": "priest",
+					"name": "灰母",
+					"level": 6,
+					"x": 24,
+					"y": 40,
+					"escort": true
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "圣裁骑兵1",
+					"level": 9,
+					"x": 44,
+					"y": 16,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵2",
+					"level": 9,
+					"x": 44,
+					"y": 20,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵3",
+					"level": 9,
+					"x": 44,
+					"y": 24,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵4",
+					"level": 9,
+					"x": 44,
+					"y": 32,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵5",
+					"level": 9,
+					"x": 44,
+					"y": 36,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵6",
+					"level": 9,
+					"x": 44,
+					"y": 40,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵1",
+					"level": 9,
+					"x": 40,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵2",
+					"level": 9,
+					"x": 42,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵3",
+					"level": 9,
+					"x": 38,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵4",
+					"level": 9,
+					"x": 40,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵5",
+					"level": 9,
+					"x": 42,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵6",
+					"level": 9,
+					"x": 38,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵7",
+					"level": 9,
+					"x": 40,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵8",
+					"level": 9,
+					"x": 42,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法1",
+					"level": 9,
+					"x": 43,
+					"y": 25,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法2",
+					"level": 9,
+					"x": 43,
+					"y": 27,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法3",
+					"level": 9,
+					"x": 43,
+					"y": 29,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法4",
+					"level": 9,
+					"x": 43,
+					"y": 31,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射1",
+					"level": 9,
+					"x": 47,
+					"y": 14,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射2",
+					"level": 9,
+					"x": 49,
+					"y": 28,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射3",
+					"level": 9,
+					"x": 47,
+					"y": 44,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "年轻圣裁骑士",
+					"level": 11,
+					"x": 39,
+					"y": 21,
+					"is_boss": true,
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "银枪亲卫1",
+					"level": 10,
+					"x": 37,
+					"y": 21,
+					"asset_id": "unit_theocracy_lancer",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "lancer",
+					"name": "银枪亲卫2",
+					"level": 10,
+					"x": 40,
+					"y": 22,
+					"asset_id": "unit_theocracy_lancer",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵支援1",
+					"level": 9,
+					"x": 43,
+					"y": 16,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵支援2",
+					"level": 9,
+					"x": 44,
+					"y": 39,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "berserker",
+					"name": "烬民狂战士",
+					"level": 10,
+					"x": 20,
+					"y": 37,
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 9
+		},
+		"legend": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 9,
+					"x": 16,
+					"y": 38
+				},
+				{
+					"class": "priest",
+					"name": "灰母",
+					"level": 6,
+					"x": 24,
+					"y": 40,
+					"escort": true
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "圣裁骑兵1",
+					"level": 9,
+					"x": 44,
+					"y": 16,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵2",
+					"level": 9,
+					"x": 44,
+					"y": 20,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵3",
+					"level": 9,
+					"x": 44,
+					"y": 24,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵4",
+					"level": 9,
+					"x": 44,
+					"y": 32,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵5",
+					"level": 9,
+					"x": 44,
+					"y": 36,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵6",
+					"level": 9,
+					"x": 44,
+					"y": 40,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵1",
+					"level": 9,
+					"x": 40,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵2",
+					"level": 9,
+					"x": 42,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵3",
+					"level": 9,
+					"x": 38,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵4",
+					"level": 9,
+					"x": 40,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵5",
+					"level": 9,
+					"x": 42,
+					"y": 27,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵6",
+					"level": 9,
+					"x": 38,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵7",
+					"level": 9,
+					"x": 40,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵8",
+					"level": 9,
+					"x": 42,
+					"y": 29,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法1",
+					"level": 9,
+					"x": 43,
+					"y": 25,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法2",
+					"level": 9,
+					"x": 43,
+					"y": 27,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法3",
+					"level": 9,
+					"x": 43,
+					"y": 29,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法4",
+					"level": 9,
+					"x": 43,
+					"y": 31,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射1",
+					"level": 9,
+					"x": 47,
+					"y": 14,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射2",
+					"level": 9,
+					"x": 49,
+					"y": 28,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "圣裁骑射3",
+					"level": 9,
+					"x": 47,
+					"y": 44,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "年轻圣裁骑士",
+					"level": 11,
+					"x": 39,
+					"y": 21,
+					"is_boss": true,
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "银枪亲卫1",
+					"level": 10,
+					"x": 37,
+					"y": 21,
+					"asset_id": "unit_theocracy_lancer",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "lancer",
+					"name": "银枪亲卫2",
+					"level": 10,
+					"x": 40,
+					"y": 22,
+					"asset_id": "unit_theocracy_lancer",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵支援1",
+					"level": 9,
+					"x": 43,
+					"y": 16,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "圣裁骑兵支援2",
+					"level": 9,
+					"x": 44,
+					"y": 39,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "圣裁盾阵支援3",
+					"level": 9,
+					"x": 38,
+					"y": 28,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 6
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁光法支援4",
+					"level": 9,
+					"x": 42,
+					"y": 31,
+					"asset_id": "unit_theocracy_cleric",
+					"ai": "support"
+				},
+				{
+					"class": "berserker",
+					"name": "烬民狂战士",
+					"level": 10,
+					"x": 20,
+					"y": 37,
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 9
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 9
+		},
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 9
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 9
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 9
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 10
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 9
+		}
+	],
+	"deploymentLimit": 9
+}

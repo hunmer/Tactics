@@ -1,0 +1,1996 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 7,
+			"x": 14,
+			"y": 19
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "archer",
+			"name": "河湾弩手",
+			"level": 7,
+			"x": 20,
+			"y": 22,
+			"asset_id": "unit_crossbowman",
+			"ai": "guard",
+			"guard_radius": 5
+		},
+		{
+			"class": "archer",
+			"name": "河湾弩手",
+			"level": 7,
+			"x": 21,
+			"y": 22,
+			"asset_id": "unit_crossbowman",
+			"ai": "guard",
+			"guard_radius": 5
+		},
+		{
+			"class": "archer",
+			"name": "河湾弩手",
+			"level": 7,
+			"x": 22,
+			"y": 22,
+			"asset_id": "unit_crossbowman",
+			"ai": "guard",
+			"guard_radius": 5
+		},
+		{
+			"class": "archer",
+			"name": "河湾弩手",
+			"level": 7,
+			"x": 20,
+			"y": 23,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "archer",
+			"name": "河湾弩手",
+			"level": 7,
+			"x": 21,
+			"y": 23,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "archer",
+			"name": "河湾弩手",
+			"level": 7,
+			"x": 22,
+			"y": 23,
+			"asset_id": "unit_crossbowman",
+			"ai": "hold"
+		},
+		{
+			"class": "lancer",
+			"name": "重枪手侧翼",
+			"level": 7,
+			"x": 4,
+			"y": 24,
+			"asset_id": "unit_imperial_halberdier",
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "lancer",
+			"name": "重枪手侧翼",
+			"level": 7,
+			"x": 5,
+			"y": 24,
+			"asset_id": "unit_imperial_halberdier",
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "lancer",
+			"name": "重枪手侧翼",
+			"level": 7,
+			"x": 6,
+			"y": 24,
+			"asset_id": "unit_imperial_halberdier",
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "lancer",
+			"name": "重枪手侧翼",
+			"level": 7,
+			"x": 7,
+			"y": 24,
+			"asset_id": "unit_imperial_halberdier",
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "lancer",
+			"name": "重枪手侧翼",
+			"level": 7,
+			"x": 8,
+			"y": 24,
+			"asset_id": "unit_imperial_halberdier",
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "lancer",
+			"name": "重枪手侧翼",
+			"level": 7,
+			"x": 9,
+			"y": 24,
+			"asset_id": "unit_imperial_halberdier",
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "lancer",
+			"name": "重枪手侧翼",
+			"level": 7,
+			"x": 4,
+			"y": 23,
+			"asset_id": "unit_imperial_halberdier",
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "lancer",
+			"name": "重枪手侧翼",
+			"level": 7,
+			"x": 5,
+			"y": 23,
+			"asset_id": "unit_imperial_halberdier",
+			"ai": "guard",
+			"guard_radius": 4
+		},
+		{
+			"class": "soldier",
+			"name": "冲车推进兵",
+			"level": 7,
+			"x": 14,
+			"y": 24,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "冲车推进兵",
+			"level": 7,
+			"x": 17,
+			"y": 24,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "hunt"
+		},
+		{
+			"class": "soldier",
+			"name": "冲车推进兵",
+			"level": 7,
+			"x": 16,
+			"y": 23,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "hunt"
+		},
+		{
+			"class": "knight",
+			"name": "降将亲卫",
+			"level": 8,
+			"x": 14,
+			"y": 25,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "knight",
+			"name": "降将亲卫",
+			"level": 8,
+			"x": 16,
+			"y": 25,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "knight",
+			"name": "降将亲卫",
+			"level": 8,
+			"x": 15,
+			"y": 25,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 2
+		},
+		{
+			"class": "knight",
+			"name": "降将亲卫",
+			"level": 8,
+			"x": 15,
+			"y": 23,
+			"asset_id": "unit_heavy_knight",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 10,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 11,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 12,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 13,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 14,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 15,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 16,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 17,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 18,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 19,
+			"y": 22,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 10,
+			"y": 23,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 11,
+			"y": 23,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 12,
+			"y": 23,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 13,
+			"y": 23,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 17,
+			"y": 23,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "soldier",
+			"name": "攻城步兵",
+			"level": 6,
+			"x": 18,
+			"y": 23,
+			"asset_id": "unit_imperial_soldier",
+			"ai": "guard",
+			"guard_radius": 1
+		},
+		{
+			"class": "knight",
+			"name": "帝国降将",
+			"level": 10,
+			"x": 14,
+			"y": 23,
+			"is_boss": true,
+			"asset_id": "unit_heavy_knight",
+			"ai": "hunt"
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 7,
+					"x": 14,
+					"y": 19
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 20,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 20,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 5,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 7,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 5,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 14,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 17,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 16,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 14,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 16,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 14,
+					"y": 23,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 15,
+					"y": 23,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 12,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 13,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 14,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 15,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 16,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 17,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "帝国降将",
+					"level": 10,
+					"x": 15,
+					"y": 25,
+					"is_boss": true,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 9,
+			"reinforcements": [
+				{
+					"turn": 8,
+					"units": [
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						}
+					],
+					"positions": [
+						{
+							"x": 4,
+							"y": 25
+						},
+						{
+							"x": 5,
+							"y": 25
+						},
+						{
+							"x": 6,
+							"y": 25
+						},
+						{
+							"x": 7,
+							"y": 25
+						},
+						{
+							"x": 8,
+							"y": 25
+						},
+						{
+							"x": 9,
+							"y": 25
+						}
+					]
+				}
+			],
+			"enemyHpPercent": 75
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 7,
+					"x": 14,
+					"y": 19
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 20,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 21,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 22,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 20,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 21,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 22,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 4,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 5,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 6,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 7,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 8,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 9,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 4,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 5,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 14,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 17,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 16,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 14,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 16,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 15,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 15,
+					"y": 23,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 10,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 11,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 12,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 13,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 14,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 15,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 16,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 17,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 18,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 19,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 10,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 11,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 1
+				},
+				{
+					"class": "knight",
+					"name": "帝国降将",
+					"level": 10,
+					"x": 14,
+					"y": 23,
+					"is_boss": true,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hunt"
+				}
+			],
+			"deploymentLimit": 9,
+			"reinforcements": [
+				{
+					"turn": 8,
+					"units": [
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						},
+						{
+							"class": "lancer",
+							"name": "重枪手增援",
+							"level": 8,
+							"asset_id": "unit_imperial_halberdier"
+						}
+					],
+					"positions": [
+						{
+							"x": 4,
+							"y": 25
+						},
+						{
+							"x": 5,
+							"y": 25
+						},
+						{
+							"x": 6,
+							"y": 25
+						},
+						{
+							"x": 7,
+							"y": 25
+						},
+						{
+							"x": 8,
+							"y": 25
+						},
+						{
+							"x": 9,
+							"y": 25
+						}
+					]
+				}
+			],
+			"enemyHpPercent": 80
+		},
+		"hero": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 7,
+					"x": 14,
+					"y": 19
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 20,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 21,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 22,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 20,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 21,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 22,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 4,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 5,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 6,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 7,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 8,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 9,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 4,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 5,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 14,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 17,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 16,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 14,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 16,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 14,
+					"y": 23,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 15,
+					"y": 23,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 10,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 11,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 12,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 13,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 14,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 15,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 16,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 17,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 18,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 19,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 10,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 11,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 12,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 13,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 17,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 18,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "帝国降将",
+					"level": 10,
+					"x": 15,
+					"y": 25,
+					"is_boss": true,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手支援1",
+					"level": 7,
+					"x": 20,
+					"y": 20,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手支援2",
+					"level": 7,
+					"x": 19,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼支援3",
+					"level": 7,
+					"x": 7,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼支援4",
+					"level": 7,
+					"x": 5,
+					"y": 22,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				}
+			],
+			"deploymentLimit": 9
+		},
+		"legend": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 7,
+					"x": 14,
+					"y": 19
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 20,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 21,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 22,
+					"y": 22,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 20,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 21,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手",
+					"level": 7,
+					"x": 22,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 4,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 5,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 6,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 7,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 8,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 9,
+					"y": 24,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 4,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼",
+					"level": 7,
+					"x": 5,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 14,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 17,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "冲车推进兵",
+					"level": 7,
+					"x": 16,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 14,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 16,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 14,
+					"y": 23,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫",
+					"level": 8,
+					"x": 15,
+					"y": 23,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 10,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 11,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 12,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 13,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 14,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 15,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 16,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 17,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 18,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 19,
+					"y": 22,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 10,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 11,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 12,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 13,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 17,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵",
+					"level": 6,
+					"x": 18,
+					"y": 23,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "knight",
+					"name": "帝国降将",
+					"level": 10,
+					"x": 15,
+					"y": 25,
+					"is_boss": true,
+					"asset_id": "unit_heavy_knight",
+					"ai": "hold"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手支援1",
+					"level": 7,
+					"x": 20,
+					"y": 20,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 5
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩手支援2",
+					"level": 7,
+					"x": 19,
+					"y": 23,
+					"asset_id": "unit_crossbowman",
+					"ai": "hold"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼支援3",
+					"level": 7,
+					"x": 7,
+					"y": 23,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手侧翼支援4",
+					"level": 7,
+					"x": 5,
+					"y": 22,
+					"asset_id": "unit_imperial_halberdier",
+					"ai": "guard",
+					"guard_radius": 4
+				},
+				{
+					"class": "knight",
+					"name": "降将亲卫支援5",
+					"level": 8,
+					"x": 17,
+					"y": 25,
+					"asset_id": "unit_heavy_knight",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵支援6",
+					"level": 6,
+					"x": 12,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵支援7",
+					"level": 6,
+					"x": 18,
+					"y": 20,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				},
+				{
+					"class": "soldier",
+					"name": "攻城步兵支援8",
+					"level": 6,
+					"x": 11,
+					"y": 24,
+					"asset_id": "unit_imperial_soldier",
+					"ai": "guard",
+					"guard_radius": 2
+				}
+			],
+			"deploymentLimit": 9
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 7
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 8
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 8
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 7
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 7
+		},
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 7
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 7
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 7
+		}
+	],
+	"deploymentLimit": 9
+}

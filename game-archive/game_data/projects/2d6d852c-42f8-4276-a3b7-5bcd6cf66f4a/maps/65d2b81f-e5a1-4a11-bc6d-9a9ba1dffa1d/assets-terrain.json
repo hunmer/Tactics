@@ -1,0 +1,88 @@
+{
+	"user_assets": {
+		"in_manor_countinghouse_timberwall": {
+			"id": "in_manor_countinghouse_timberwall",
+			"name": "木筋灰泥矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_manor_countinghouse_timberwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9196,
+			"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_manor_countinghouse_darkwood": {
+			"id": "in_manor_countinghouse_darkwood",
+			"name": "旧木地板",
+			"kind": "terrain",
+			"image": "tiles/in_manor_countinghouse_darkwood.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9911,
+			"sha256": "e4beb0aaf50a3a79f22d7eaf903b4b8efbde6688594def0f2a390de7851eb172",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_manor_countinghouse_woolrug": {
+			"id": "in_manor_countinghouse_woolrug",
+			"name": "砖红旧毯",
+			"kind": "terrain",
+			"image": "tiles/in_manor_countinghouse_woolrug.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9809,
+			"sha256": "90f8289aa7d7b3d2087cbd386c59edcdc3ac5e1581e142fc29918e25b0d9acb2",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

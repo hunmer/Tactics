@@ -1,0 +1,94 @@
+{
+	"victory": {
+		"type": "defeat_boss",
+		"rout_fraction": 0.7
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角挚友"
+		],
+		"escape": {
+			"zone": [
+				7,
+				24,
+				20,
+				26
+			],
+			"label": "难民营",
+			"min_units": 3
+		}
+	},
+	"reinforcements": [
+		{
+			"units": [
+				{
+					"class": "assassin",
+					"name": "谷口暗探1",
+					"level": 11,
+					"ai": "hunt"
+				},
+				{
+					"class": "assassin",
+					"name": "谷口暗探2",
+					"level": 11,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 3,
+					"y": 11
+				},
+				{
+					"x": 24,
+					"y": 11
+				}
+			],
+			"turn": 4
+		}
+	],
+	"battle_events": [
+		{
+			"id": "rumors",
+			"trigger": {
+				"type": "turn",
+				"turn": 2
+			},
+			"action": {
+				"type": "story",
+				"act": "ch13b_mid_propaganda"
+			}
+		},
+		{
+			"id": "reunion",
+			"trigger": {
+				"type": "turn",
+				"turn": 5
+			},
+			"action": {
+				"type": "story",
+				"act": "ch13b_find_hero"
+			}
+		},
+		{
+			"id": "retreat",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					10,
+					3,
+					17,
+					8
+				]
+			},
+			"action": {
+				"type": "weather",
+				"weather": "fog"
+			}
+		}
+	],
+	"absent": [
+		"主角"
+	]
+}

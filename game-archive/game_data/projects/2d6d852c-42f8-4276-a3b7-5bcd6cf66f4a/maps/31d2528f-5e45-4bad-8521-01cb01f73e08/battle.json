@@ -1,0 +1,61 @@
+{
+	"victory": {
+		"type": "defend_turns",
+		"turns": 5
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 2,
+			"units": [
+				{
+					"class": "soldier",
+					"name": "砸场打手",
+					"level": 8
+				},
+				{
+					"class": "soldier",
+					"name": "砸场打手",
+					"level": 8
+				}
+			],
+			"positions": [
+				{
+					"x": 0,
+					"y": 8
+				},
+				{
+					"x": 0,
+					"y": 9
+				}
+			]
+		},
+		{
+			"turn": 4,
+			"units": [
+				{
+					"class": "berserker",
+					"name": "砸场打手",
+					"level": 9
+				},
+				{
+					"class": "assassin",
+					"name": "圣裁军探子",
+					"level": 9
+				}
+			],
+			"positions": [
+				{
+					"x": 4,
+					"y": 15
+				},
+				{
+					"x": 5,
+					"y": 15
+				}
+			]
+		}
+	]
+}

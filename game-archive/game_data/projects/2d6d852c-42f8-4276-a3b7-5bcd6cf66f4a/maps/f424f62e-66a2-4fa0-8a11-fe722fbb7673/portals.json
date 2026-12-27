@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "回到白色大殿",
+			"x": 8,
+			"y": 15,
+			"to": {
+				"map": "in_elsath_sanctum",
+				"x": 17,
+				"y": 8
+			}
+		}
+	]
+}

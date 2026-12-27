@@ -142,6 +142,9 @@ func disintegrate(us: UnitSprite3D, atlas: Dictionary, speed: float) -> void:
 	# Sprite3D 的局部原点在左下，图集 pivot 从左上计量。
 	fx.offset = Vector2(-atlas.pivot.x, atlas.pivot.y - atlas.frame_height)
 	fx.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	# 脚点仍跟随死亡格，飘散粒子绘制在水面、波光和其他战场物体之上。
+	fx.no_depth_test = true
+	fx.render_priority = Material.RENDER_PRIORITY_MAX
 	fx.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	fx.pixel_size = CharacterSheet.pixel_size() * us.scale.y
 	fx.visible = false

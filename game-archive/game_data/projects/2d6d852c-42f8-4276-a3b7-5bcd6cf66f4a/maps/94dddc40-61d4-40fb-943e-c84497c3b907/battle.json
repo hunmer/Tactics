@@ -1,0 +1,36 @@
+{
+	"victory": {
+		"type": "defend_turns",
+		"turns": 5
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"units": [
+				{
+					"class": "lancer",
+					"name": "帝国捕马骑手",
+					"level": 10
+				},
+				{
+					"class": "soldier",
+					"name": "帝国套索兵",
+					"level": 9
+				}
+			],
+			"positions": [
+				{
+					"x": 0,
+					"y": 10
+				},
+				{
+					"x": 0,
+					"y": 11
+				}
+			]
+		}
+	]
+}

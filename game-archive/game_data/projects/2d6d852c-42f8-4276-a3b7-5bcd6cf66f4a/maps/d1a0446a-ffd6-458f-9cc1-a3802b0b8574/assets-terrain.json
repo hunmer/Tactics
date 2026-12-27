@@ -1,0 +1,200 @@
+{
+	"user_assets": {
+		"sq_old_manor_road": {
+			"id": "sq_old_manor_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_manor_wallstone": {
+			"id": "sq_old_manor_wallstone",
+			"name": "围墙石",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_wallstone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9467,
+			"sha256": "77554311e7b533e69e1580792ebd216bdad03a9eaef79485928bb55ae8ab8784",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_manor_slab": {
+			"id": "sq_old_manor_slab",
+			"name": "哨所石台",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_slab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_manor_olive": {
+			"id": "sq_old_manor_olive",
+			"name": "枯黄草地",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_olive.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9935,
+			"sha256": "284ce0b87108fb0a5a1002212a63c9bf96d254e6323e503fc5b71c91c51a96ef",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_manor_flag": {
+			"id": "sq_old_manor_flag",
+			"name": "广场石板",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_flag.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9467,
+			"sha256": "77554311e7b533e69e1580792ebd216bdad03a9eaef79485928bb55ae8ab8784",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_manor_stair": {
+			"id": "sq_old_manor_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_manor_rubble": {
+			"id": "sq_old_manor_rubble",
+			"name": "坍塌碎石",
+			"kind": "terrain",
+			"image": "tiles/sq_old_manor_rubble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9303,
+			"sha256": "4258118db0187038b858fb6c100c1419356adeb17620a8cb9253bc83eca7c183",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

@@ -1,0 +1,1100 @@
+{
+	"user_assets": {
+		"unit_crossbowman": {
+			"id": "unit_crossbowman",
+			"name": "弓弩手",
+			"kind": "character",
+			"tags": [
+				"战斗单位",
+				"小兵"
+			],
+			"image": "unit_crossbowman_frames64_384x832.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"run": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"attack": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 9
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"run_down": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_left": {
+						"frames": [
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_up": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7.142857142857143
+					},
+					"idle_down": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_left": {
+						"frames": [
+							84,
+							85,
+							86,
+							87,
+							88,
+							89
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_up": {
+						"frames": [
+							90,
+							91,
+							92,
+							93,
+							94,
+							95
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_se": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_ne": {
+						"frames": [
+							96,
+							97,
+							98,
+							99,
+							100,
+							101
+						],
+						"fps": 4.545454545454546
+					},
+					"walk_se": {
+						"frames": [
+							102,
+							103,
+							104,
+							105,
+							106,
+							107,
+							108,
+							109
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_ne": {
+						"frames": [
+							110,
+							111,
+							112,
+							113,
+							114,
+							115,
+							116,
+							117
+						],
+						"fps": 7.142857142857143
+					},
+					"run_se": {
+						"frames": [
+							118,
+							119,
+							120,
+							121,
+							122,
+							123,
+							124,
+							125
+						],
+						"fps": 10
+					},
+					"run_ne": {
+						"frames": [
+							126,
+							127,
+							128,
+							129,
+							130,
+							131,
+							132,
+							133
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "64fc71769101eba697a07cc1e1ae42b760c8e0702324f32025c756b89d8a6d12",
+			"bytes": 147286,
+			"width": 384,
+			"height": 1472,
+			"profile": {
+				"avatar": {
+					"sha256": "08316e0967c475443daa400ed7bcad3efe1a5d408075985de43f94aaaf5c9000",
+					"bytes": 856,
+					"width": 128,
+					"height": 128,
+					"source_file": "content/characters/unit_crossbowman/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
+			},
+			"source_file": "content/characters/unit_crossbowman/sheet.webp"
+		},
+		"unit_imperial_halberdier": {
+			"id": "unit_imperial_halberdier",
+			"name": "帝国重戟兵",
+			"kind": "character",
+			"tags": [
+				"战斗单位",
+				"小兵"
+			],
+			"image": "unit_imperial_halberdier_frames64_384x832.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"run": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"attack": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 9
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"run_down": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_left": {
+						"frames": [
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_up": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7.142857142857143
+					},
+					"idle_down": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_left": {
+						"frames": [
+							84,
+							85,
+							86,
+							87,
+							88,
+							89
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_up": {
+						"frames": [
+							90,
+							91,
+							92,
+							93,
+							94,
+							95
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_se": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_ne": {
+						"frames": [
+							96,
+							97,
+							98,
+							99,
+							100,
+							101
+						],
+						"fps": 4.545454545454546
+					},
+					"walk_se": {
+						"frames": [
+							102,
+							103,
+							104,
+							105,
+							106,
+							107,
+							108,
+							109
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_ne": {
+						"frames": [
+							110,
+							111,
+							112,
+							113,
+							114,
+							115,
+							116,
+							117
+						],
+						"fps": 7.142857142857143
+					},
+					"run_se": {
+						"frames": [
+							118,
+							119,
+							120,
+							121,
+							122,
+							123,
+							124,
+							125
+						],
+						"fps": 10
+					},
+					"run_ne": {
+						"frames": [
+							126,
+							127,
+							128,
+							129,
+							130,
+							131,
+							132,
+							133
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "301955cec8bb9f4780121464dbb827098ec4cc26a428055db8f61c4d6c5446e4",
+			"bytes": 142708,
+			"width": 384,
+			"height": 1472,
+			"profile": {
+				"avatar": {
+					"sha256": "331f6b088433a047842375426f4133978f7f719b40fa5bfba70569b4af7c6da3",
+					"bytes": 780,
+					"width": 128,
+					"height": 128,
+					"source_file": "content/characters/unit_imperial_halberdier/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
+			},
+			"source_file": "content/characters/unit_imperial_halberdier/sheet.webp"
+		},
+		"unit_imperial_soldier": {
+			"id": "unit_imperial_soldier",
+			"name": "帝国步兵",
+			"kind": "character",
+			"tags": [
+				"战斗单位",
+				"小兵"
+			],
+			"image": "unit_imperial_soldier_frames64_384x832.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"run": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"attack": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 9
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"run_down": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_left": {
+						"frames": [
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_up": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7.142857142857143
+					},
+					"idle_down": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_left": {
+						"frames": [
+							84,
+							85,
+							86,
+							87,
+							88,
+							89
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_up": {
+						"frames": [
+							90,
+							91,
+							92,
+							93,
+							94,
+							95
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_se": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_ne": {
+						"frames": [
+							96,
+							97,
+							98,
+							99,
+							100,
+							101
+						],
+						"fps": 4.545454545454546
+					},
+					"walk_se": {
+						"frames": [
+							102,
+							103,
+							104,
+							105,
+							106,
+							107,
+							108,
+							109
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_ne": {
+						"frames": [
+							110,
+							111,
+							112,
+							113,
+							114,
+							115,
+							116,
+							117
+						],
+						"fps": 7.142857142857143
+					},
+					"run_se": {
+						"frames": [
+							118,
+							119,
+							120,
+							121,
+							122,
+							123,
+							124,
+							125
+						],
+						"fps": 10
+					},
+					"run_ne": {
+						"frames": [
+							126,
+							127,
+							128,
+							129,
+							130,
+							131,
+							132,
+							133
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "fed39fdcddde09e30d458acca7bc894caf576aa6c9bb42aab51e93ce621c454e",
+			"bytes": 153788,
+			"width": 384,
+			"height": 1472,
+			"profile": {
+				"avatar": {
+					"sha256": "8a3c1c0772308bb5a0b5e6ca87a45427afa1727f3cde772b3ce39bd51d416d5c",
+					"bytes": 880,
+					"width": 128,
+					"height": 128,
+					"source_file": "content/characters/unit_imperial_soldier/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
+			},
+			"source_file": "content/characters/unit_imperial_soldier/sheet.webp"
+		},
+		"unit_heavy_knight": {
+			"id": "unit_heavy_knight",
+			"name": "重甲卫兵",
+			"kind": "character",
+			"tags": [
+				"战斗单位",
+				"小兵"
+			],
+			"image": "unit_heavy_knight_frames64_384x832.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"run": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"attack": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 9
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"run_down": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_left": {
+						"frames": [
+							66,
+							67,
+							68,
+							69,
+							70,
+							71
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_up": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7.142857142857143
+					},
+					"idle_down": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_left": {
+						"frames": [
+							84,
+							85,
+							86,
+							87,
+							88,
+							89
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_up": {
+						"frames": [
+							90,
+							91,
+							92,
+							93,
+							94,
+							95
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_se": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 4.545454545454546
+					},
+					"idle_ne": {
+						"frames": [
+							96,
+							97,
+							98,
+							99,
+							100,
+							101
+						],
+						"fps": 4.545454545454546
+					},
+					"walk_se": {
+						"frames": [
+							102,
+							103,
+							104,
+							105,
+							106,
+							107,
+							108,
+							109
+						],
+						"fps": 7.142857142857143
+					},
+					"walk_ne": {
+						"frames": [
+							110,
+							111,
+							112,
+							113,
+							114,
+							115,
+							116,
+							117
+						],
+						"fps": 7.142857142857143
+					},
+					"run_se": {
+						"frames": [
+							118,
+							119,
+							120,
+							121,
+							122,
+							123,
+							124,
+							125
+						],
+						"fps": 10
+					},
+					"run_ne": {
+						"frames": [
+							126,
+							127,
+							128,
+							129,
+							130,
+							131,
+							132,
+							133
+						],
+						"fps": 10
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "cb905eb15233faafe892ccf0d861eee0cc107bae94c1263782f3efa19781bd17",
+			"bytes": 149396,
+			"width": 384,
+			"height": 1472,
+			"profile": {
+				"avatar": {
+					"sha256": "3ff9a71fba85c6b34caff423141b993a19e8bef27acb27350818cf3da27b9fd1",
+					"bytes": 912,
+					"width": 128,
+					"height": 128,
+					"source_file": "content/characters/unit_heavy_knight/avatar.webp"
+				},
+				"voices": {
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				}
+			},
+			"source_file": "content/characters/unit_heavy_knight/sheet.webp"
+		}
+	}
+}

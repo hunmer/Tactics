@@ -1,0 +1,158 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_black_market_warehouse_goods_shelf_1",
+			"asset_id": "in_black_market_warehouse_goods_shelf",
+			"x": 1,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_goods_shelf_2",
+			"asset_id": "in_black_market_warehouse_goods_shelf",
+			"x": 1,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_goods_shelf_3",
+			"asset_id": "in_black_market_warehouse_goods_shelf",
+			"x": 1,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_oil_cabinet_4",
+			"asset_id": "in_black_market_warehouse_oil_cabinet",
+			"x": 11,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_cargo_pile_5",
+			"asset_id": "in_black_market_warehouse_cargo_pile",
+			"x": 5,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_crane_6",
+			"asset_id": "in_black_market_warehouse_crane",
+			"x": 9,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_scale_counter_7",
+			"asset_id": "in_black_market_warehouse_scale_counter",
+			"x": 12,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_iron_cage_8",
+			"asset_id": "in_black_market_warehouse_iron_cage",
+			"x": 3,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_crates_9",
+			"asset_id": "in_black_market_warehouse_crates",
+			"x": 6,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_crates_10",
+			"asset_id": "in_black_market_warehouse_crates",
+			"x": 13,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_arch_11",
+			"asset_id": "in_black_market_warehouse_arch",
+			"x": 6,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_blue_lantern_12",
+			"asset_id": "in_black_market_warehouse_blue_lantern",
+			"x": 3,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_blue_lantern_13",
+			"asset_id": "in_black_market_warehouse_blue_lantern",
+			"x": 9,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_blue_lantern_14",
+			"asset_id": "in_black_market_warehouse_blue_lantern",
+			"x": 14,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_blue_lantern_15",
+			"asset_id": "in_black_market_warehouse_blue_lantern",
+			"x": 11,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_blue_lantern_16",
+			"asset_id": "in_black_market_warehouse_blue_lantern",
+			"x": 5,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_sacks_17",
+			"asset_id": "in_black_market_warehouse_sacks",
+			"x": 14,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_sacks_18",
+			"asset_id": "in_black_market_warehouse_sacks",
+			"x": 14,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_barrel_19",
+			"asset_id": "in_black_market_warehouse_barrel",
+			"x": 4,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_barrel_20",
+			"asset_id": "in_black_market_warehouse_barrel",
+			"x": 5,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_barrel_21",
+			"asset_id": "in_black_market_warehouse_barrel",
+			"x": 14,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_black_market_warehouse_barrel_22",
+			"asset_id": "in_black_market_warehouse_barrel",
+			"x": 1,
+			"y": 14,
+			"rotation": 0
+		}
+	]
+}

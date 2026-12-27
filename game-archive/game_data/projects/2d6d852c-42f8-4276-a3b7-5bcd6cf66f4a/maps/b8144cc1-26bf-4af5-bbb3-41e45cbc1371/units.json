@@ -1,0 +1,76 @@
+{
+	"playerUnits": [
+		{
+			"class": "berserker",
+			"name": "烬民狂战士",
+			"level": 9,
+			"x": 7,
+			"y": 6
+		},
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 9,
+			"x": 8,
+			"y": 6
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 9,
+			"x": 11,
+			"y": 7
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 8,
+			"x": 2,
+			"y": 9
+		},
+		{
+			"class": "bishop",
+			"name": "灰母",
+			"level": 9,
+			"x": 1,
+			"y": 10
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "berserker",
+			"name": "灰潮石皮兽",
+			"level": 9,
+			"x": 15,
+			"y": 2
+		},
+		{
+			"class": "berserker",
+			"name": "灰潮石皮兽",
+			"level": 9,
+			"x": 16,
+			"y": 4
+		},
+		{
+			"class": "assassin",
+			"name": "灰潮掠食者",
+			"level": 8,
+			"x": 14,
+			"y": 5
+		},
+		{
+			"class": "assassin",
+			"name": "灰潮掠食者",
+			"level": 8,
+			"x": 17,
+			"y": 6
+		},
+		{
+			"class": "mage",
+			"name": "灰潮怨影",
+			"level": 9,
+			"x": 18,
+			"y": 3
+		}
+	]
+}

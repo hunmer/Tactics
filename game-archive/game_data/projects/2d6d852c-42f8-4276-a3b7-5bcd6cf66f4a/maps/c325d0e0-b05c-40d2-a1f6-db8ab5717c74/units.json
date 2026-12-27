@@ -1,0 +1,28 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 9,
+			"y": 13
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_nun",
+			"name": "留守修女",
+			"x": 7,
+			"y": 7
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_scholar",
+			"name": "抄经学者",
+			"x": 17,
+			"y": 4
+		}
+	]
+}

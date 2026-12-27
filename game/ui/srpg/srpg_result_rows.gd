@@ -6,6 +6,11 @@ const Tokens = preload("res://ui/theme/component_theme.gd")
 
 
 static func reward(entry: Dictionary) -> PanelContainer:
+	if entry.get("kind") == "recruit":
+		var portrait := SrpgUi.portrait(entry.portrait, false, "left", false, Vector2(48, 48))
+		portrait.name = "RecruitPortrait"
+		portrait.texture = SrpgAssets.head_texture(portrait.texture)
+		return _row(portrait, entry.name, "新入队", "")
 	var gold: bool = entry.get("kind", "") == "gold"
 	var item_id := StringName(str(entry.get("id", entry.get("item_id", ""))))
 	var title := str(entry.get("name", entry.get("item_name", "")))

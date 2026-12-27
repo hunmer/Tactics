@@ -1,0 +1,42 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 13,
+			"y": 11
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_innkeeper",
+			"name": "酒馆老板",
+			"x": 3,
+			"y": 4
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_inn_hostess",
+			"name": "端酒的女招待",
+			"x": 9,
+			"y": 4
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_villager",
+			"name": "听曲的镇民",
+			"x": 14,
+			"y": 6
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_coachman",
+			"name": "赶路的车夫",
+			"x": 4,
+			"y": 9
+		}
+	]
+}

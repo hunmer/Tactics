@@ -1,0 +1,268 @@
+{
+	"user_assets": {
+		"ch01_dirt_road": {
+			"id": "ch01_dirt_road",
+			"name": "草缘土路",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_dirt_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 13212,
+			"sha256": "97c500dfb0fc8a3b09f20283461f007364b73542bb41e5784e0521c451dc09e7",
+			"saved": true,
+			"tags": [
+				"road"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "中央橙褐色土路面块，四周镶一圈绿色草缘，侧面为棕色土层。"
+		},
+		"ch01_ember_sand": {
+			"id": "ch01_ember_sand",
+			"name": "余烬黑砂",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_ember_sand.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9360,
+			"sha256": "83f3fc4649e51d1bbfd24a053078c810beb87232491366c6918f0803cf06e6b5",
+			"saved": true,
+			"tags": [
+				"scorched",
+				"ember"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "纯黑余烬方块，顶面与侧面散布细小明亮的橙红火星点。"
+		},
+		"ch01_forest_grass": {
+			"id": "ch01_forest_grass",
+			"name": "森林草皮",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_forest_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12778,
+			"sha256": "4160a7ae30bd569a72f231cd39a2415a68a297e14edfde265db98c62d12ae044",
+			"saved": true,
+			"tags": [
+				"grass",
+				"forest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "鲜绿色茂密草皮方块，顶面绿斑浓密层次丰富，侧面为深棕色土层。"
+		},
+		"ch01_grass_slope": {
+			"id": "ch01_grass_slope",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_grass_slope.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12590,
+			"sha256": "06719a5d17befb9876b6492a37bdc724dcb870a75db9dec4e991c7a6f2cf1091",
+			"saved": true,
+			"tags": [
+				"grass"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "暗黄绿色草坡方块，顶面细密棋盘状绿斑，侧面为带竖向纹理的棕土。"
+		},
+		"ch01_mud_bank": {
+			"id": "ch01_mud_bank",
+			"name": "暗湿泥滩",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_mud_bank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9888,
+			"sha256": "f6302faa42d764d5f3e47843dbae100902e28398646f103d21aade48f51bc2da",
+			"saved": true,
+			"tags": [
+				"mud"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "灰褐色平坦泥滩方块，顶面哑光带少许深色湿斑，侧面为浅棕泥层。"
+		},
+		"ch01_rutted_ford_mud": {
+			"id": "ch01_rutted_ford_mud",
+			"name": "车辙泥泞渡口路",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_rutted_ford_mud.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12342,
+			"sha256": "f3802c4de5d483f3e007fbf0bb10ae4217654aa9fb23b335e7dcd4aaeae933fb",
+			"saved": true,
+			"tags": [
+				"road",
+				"mud"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "深红褐色泥地方块，顶面有两道深陷的平行车辙沟，边缘带霜白点。"
+		},
+		"ch01_scorched_grass": {
+			"id": "ch01_scorched_grass",
+			"name": "焦黑草皮",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_scorched_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10076,
+			"sha256": "2058acaf7a7b0a8fd1b98b18fd2f263df7ee083b24a8afb29c183bb49c96d71a",
+			"saved": true,
+			"tags": [
+				"scorched"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "焦黑褐色过火草地方块，顶面散布浅灰枯草碎斑，侧面为深棕色焦土。"
+		},
+		"ch01_silver_river": {
+			"id": "ch01_silver_river",
+			"name": "浑浊银灰深河水",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_silver_river.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 11676,
+			"sha256": "b860d64e98175bbaab80b23ca4dbf2df2fdd6a86ef322472274c483fe266c7c2",
+			"saved": true,
+			"tags": [
+				"water"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "钢蓝灰色河水面块，顶面有白色波纹细流纹理，侧面为深藏青水色。"
+		},
+		"ch01_watchtower_brick": {
+			"id": "ch01_watchtower_brick",
+			"name": "熏黑裂纹望楼石",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_watchtower_brick.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12406,
+			"sha256": "0efac899e96708cf9d7a0f4ea6558dc30ce1cc4a2717bf8124391625ca2d34ad",
+			"saved": true,
+			"tags": [
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "烟熏深灰石砖方块，砖层上有明显裂纹线条，色泽暗沉。"
+		}
+	}
+}

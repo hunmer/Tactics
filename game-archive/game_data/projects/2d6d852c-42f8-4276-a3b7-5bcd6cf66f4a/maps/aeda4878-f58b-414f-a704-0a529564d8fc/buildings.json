@@ -1,0 +1,74 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_command_tent_sand_table_1",
+			"asset_id": "in_command_tent_sand_table",
+			"x": 4,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_camp_bed_2",
+			"asset_id": "in_command_tent_camp_bed",
+			"x": 1,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_travel_chest_3",
+			"asset_id": "in_command_tent_travel_chest",
+			"x": 1,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_scroll_barrel_4",
+			"asset_id": "in_command_tent_scroll_barrel",
+			"x": 1,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_map_desk_5",
+			"asset_id": "in_command_tent_map_desk",
+			"x": 5,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_armor_rack_6",
+			"asset_id": "in_command_tent_armor_rack",
+			"x": 9,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_crates_7",
+			"asset_id": "in_command_tent_crates",
+			"x": 9,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_tent_door_8",
+			"asset_id": "in_command_tent_tent_door",
+			"x": 5,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_tent_post_9",
+			"asset_id": "in_command_tent_tent_post",
+			"x": 3,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_tent_post_10",
+			"asset_id": "in_command_tent_tent_post",
+			"x": 8,
+			"y": 4,
+			"rotation": 0
+		}
+	]
+}

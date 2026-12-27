@@ -1,0 +1,88 @@
+{
+	"user_assets": {
+		"in_throne_room_darkwall": {
+			"id": "in_throne_room_darkwall",
+			"name": "深灰石矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_throne_room_darkwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9353,
+			"sha256": "1efd0bc10ae972a108b7d4a16c8b67bf3fd0d83d5cb4b550155420bf80ec01dc",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_throne_room_blackstone": {
+			"id": "in_throne_room_blackstone",
+			"name": "黑石地面",
+			"kind": "terrain",
+			"image": "tiles/in_throne_room_blackstone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10020,
+			"sha256": "5e47fa2c401254bb03f4107e40de093faf112caab5e47527b7dabe65bc223cf9",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_throne_room_purplecarpet": {
+			"id": "in_throne_room_purplecarpet",
+			"name": "深紫长毯",
+			"kind": "terrain",
+			"image": "tiles/in_throne_room_purplecarpet.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9955,
+			"sha256": "b34e05cb72ad5b4e9614b349fc5b226e2354f1301ff107424a2a4eed45e25fab",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

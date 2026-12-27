@@ -1,0 +1,137 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_barracks_barracks_door_1",
+			"asset_id": "in_barracks_barracks_door",
+			"x": 15,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_bunk_bed_2",
+			"asset_id": "in_barracks_bunk_bed",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_footlocker_3",
+			"asset_id": "in_barracks_footlocker",
+			"x": 4,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_bunk_bed_4",
+			"asset_id": "in_barracks_bunk_bed",
+			"x": 1,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_footlocker_5",
+			"asset_id": "in_barracks_footlocker",
+			"x": 4,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_bunk_bed_6",
+			"asset_id": "in_barracks_bunk_bed",
+			"x": 1,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_footlocker_7",
+			"asset_id": "in_barracks_footlocker",
+			"x": 4,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_bunk_bed_8",
+			"asset_id": "in_barracks_bunk_bed",
+			"x": 1,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_footlocker_9",
+			"asset_id": "in_barracks_footlocker",
+			"x": 4,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_pole_rack_10",
+			"asset_id": "in_barracks_pole_rack",
+			"x": 7,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_kit_rack_11",
+			"asset_id": "in_barracks_kit_rack",
+			"x": 11,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_iron_stove_12",
+			"asset_id": "in_barracks_iron_stove",
+			"x": 14,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_mess_table_13",
+			"asset_id": "in_barracks_mess_table",
+			"x": 7,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_training_dummy_14",
+			"asset_id": "in_barracks_training_dummy",
+			"x": 12,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_training_dummy_15",
+			"asset_id": "in_barracks_training_dummy",
+			"x": 12,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_archery_target_16",
+			"asset_id": "in_barracks_archery_target",
+			"x": 14,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_wash_stand_17",
+			"asset_id": "in_barracks_wash_stand",
+			"x": 5,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_barrel_18",
+			"asset_id": "in_barracks_barrel",
+			"x": 7,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_barracks_war_banner_19",
+			"asset_id": "in_barracks_war_banner",
+			"x": 10,
+			"y": 12,
+			"rotation": 0
+		}
+	]
+}

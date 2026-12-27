@@ -1,0 +1,61 @@
+{
+	"victory": {
+		"type": "defend_turns",
+		"turns": 7
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"units": [
+				{
+					"class": "berserker",
+					"name": "灰潮石皮兽",
+					"level": 8
+				},
+				{
+					"class": "assassin",
+					"name": "灰潮掠食者",
+					"level": 8
+				}
+			],
+			"positions": [
+				{
+					"x": 19,
+					"y": 1
+				},
+				{
+					"x": 19,
+					"y": 4
+				}
+			]
+		},
+		{
+			"turn": 5,
+			"units": [
+				{
+					"class": "berserker",
+					"name": "灰潮石皮兽",
+					"level": 9
+				},
+				{
+					"class": "mage",
+					"name": "灰潮怨影",
+					"level": 8
+				}
+			],
+			"positions": [
+				{
+					"x": 19,
+					"y": 2
+				},
+				{
+					"x": 19,
+					"y": 5
+				}
+			]
+		}
+	]
+}

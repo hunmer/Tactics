@@ -1,0 +1,379 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 6,
+			"x": 11,
+			"y": 24
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "assassin",
+			"name": "黑市寡头",
+			"level": 7,
+			"ai": "hold",
+			"x": 9,
+			"y": 5,
+			"is_boss": true
+		},
+		{
+			"class": "knight",
+			"name": "私兵头目1",
+			"level": 4,
+			"ai": "guard",
+			"x": 7,
+			"y": 8
+		},
+		{
+			"class": "knight",
+			"name": "私兵头目2",
+			"level": 4,
+			"ai": "guard",
+			"x": 12,
+			"y": 8
+		},
+		{
+			"class": "archer",
+			"name": "垛口狙手1",
+			"level": 4,
+			"ai": "hold",
+			"x": 6,
+			"y": 13
+		},
+		{
+			"class": "archer",
+			"name": "垛口狙手2",
+			"level": 4,
+			"ai": "hold",
+			"x": 14,
+			"y": 13
+		},
+		{
+			"class": "soldier",
+			"name": "走私打手1",
+			"level": 4,
+			"ai": "hunt",
+			"x": 8,
+			"y": 19
+		},
+		{
+			"class": "soldier",
+			"name": "走私打手2",
+			"level": 4,
+			"ai": "hunt",
+			"x": 13,
+			"y": 19
+		},
+		{
+			"class": "soldier",
+			"name": "走私打手3",
+			"level": 4,
+			"ai": "hunt",
+			"x": 17,
+			"y": 18
+		},
+		{
+			"class": "lancer",
+			"name": "铁库卫兵1",
+			"level": 4,
+			"ai": "guard",
+			"x": 4,
+			"y": 12
+		},
+		{
+			"class": "lancer",
+			"name": "铁库卫兵2",
+			"level": 4,
+			"ai": "guard",
+			"x": 11,
+			"y": 12
+		},
+		{
+			"class": "priest",
+			"name": "黑市药师",
+			"level": 4,
+			"ai": "support",
+			"x": 10,
+			"y": 6
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 6,
+			"x": 10,
+			"y": 20,
+			"ai": "hold"
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 6,
+					"x": 11,
+					"y": 24
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "assassin",
+					"name": "黑市寡头",
+					"level": 7,
+					"ai": "hold",
+					"x": 9,
+					"y": 5,
+					"is_boss": true
+				},
+				{
+					"class": "knight",
+					"name": "私兵头目1",
+					"level": 4,
+					"ai": "guard",
+					"x": 7,
+					"y": 8
+				},
+				{
+					"class": "knight",
+					"name": "私兵头目2",
+					"level": 4,
+					"ai": "guard",
+					"x": 12,
+					"y": 8
+				},
+				{
+					"class": "archer",
+					"name": "垛口狙手1",
+					"level": 4,
+					"ai": "hold",
+					"x": 6,
+					"y": 13
+				},
+				{
+					"class": "archer",
+					"name": "垛口狙手2",
+					"level": 4,
+					"ai": "hold",
+					"x": 14,
+					"y": 13
+				},
+				{
+					"class": "soldier",
+					"name": "走私打手1",
+					"level": 4,
+					"ai": "hunt",
+					"x": 8,
+					"y": 19
+				},
+				{
+					"class": "soldier",
+					"name": "走私打手2",
+					"level": 4,
+					"ai": "hunt",
+					"x": 13,
+					"y": 19
+				},
+				{
+					"class": "soldier",
+					"name": "走私打手3",
+					"level": 4,
+					"ai": "hunt",
+					"x": 17,
+					"y": 18
+				},
+				{
+					"class": "lancer",
+					"name": "铁库卫兵1",
+					"level": 4,
+					"ai": "guard",
+					"x": 4,
+					"y": 12
+				},
+				{
+					"class": "lancer",
+					"name": "铁库卫兵2",
+					"level": 4,
+					"ai": "guard",
+					"x": 11,
+					"y": 12
+				},
+				{
+					"class": "priest",
+					"name": "黑市药师",
+					"level": 4,
+					"ai": "support",
+					"x": 10,
+					"y": 6
+				},
+				{
+					"class": "assassin",
+					"name": "黑市窃贼",
+					"level": 6,
+					"x": 10,
+					"y": 20,
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 8,
+			"enemyHpPercent": 85
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 6,
+					"x": 11,
+					"y": 24
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "assassin",
+					"name": "黑市寡头",
+					"level": 7,
+					"ai": "hold",
+					"x": 9,
+					"y": 5,
+					"is_boss": true
+				},
+				{
+					"class": "knight",
+					"name": "私兵头目1",
+					"level": 4,
+					"ai": "guard",
+					"x": 7,
+					"y": 8,
+					"guard_radius": 1
+				},
+				{
+					"class": "knight",
+					"name": "私兵头目2",
+					"level": 4,
+					"ai": "guard",
+					"x": 12,
+					"y": 8,
+					"guard_radius": 1
+				},
+				{
+					"class": "archer",
+					"name": "垛口狙手1",
+					"level": 4,
+					"ai": "hold",
+					"x": 6,
+					"y": 13
+				},
+				{
+					"class": "archer",
+					"name": "垛口狙手2",
+					"level": 4,
+					"ai": "hold",
+					"x": 14,
+					"y": 13
+				},
+				{
+					"class": "soldier",
+					"name": "走私打手1",
+					"level": 4,
+					"ai": "hunt",
+					"x": 8,
+					"y": 19
+				},
+				{
+					"class": "soldier",
+					"name": "走私打手2",
+					"level": 4,
+					"ai": "hunt",
+					"x": 13,
+					"y": 19
+				},
+				{
+					"class": "soldier",
+					"name": "走私打手3",
+					"level": 4,
+					"ai": "guard",
+					"x": 17,
+					"y": 18,
+					"guard_radius": 2
+				},
+				{
+					"class": "lancer",
+					"name": "铁库卫兵1",
+					"level": 4,
+					"ai": "guard",
+					"x": 4,
+					"y": 12,
+					"guard_radius": 1
+				},
+				{
+					"class": "lancer",
+					"name": "铁库卫兵2",
+					"level": 4,
+					"ai": "guard",
+					"x": 11,
+					"y": 12,
+					"guard_radius": 1
+				},
+				{
+					"class": "priest",
+					"name": "黑市药师",
+					"level": 4,
+					"ai": "support",
+					"x": 10,
+					"y": 6
+				},
+				{
+					"class": "assassin",
+					"name": "黑市窃贼",
+					"level": 6,
+					"x": 10,
+					"y": 20,
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 8,
+			"enemyHpPercent": 85
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 6
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 7
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 7
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 6
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 6
+		},
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 6
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 6
+		}
+	],
+	"deploymentLimit": 8
+}

@@ -1,0 +1,116 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch02_refugee_long_stable_1",
+			"asset_id": "ch02_refugee_long_stable",
+			"x": 2,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch02_refugee_long_stable_2",
+			"asset_id": "ch02_refugee_long_stable",
+			"x": 2,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch02_canvas_wagon_3",
+			"asset_id": "ch02_canvas_wagon",
+			"x": 12,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_gatehouse_4",
+			"asset_id": "fr_greystone_pass_inn_gatehouse",
+			"x": 17,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_crates_5",
+			"asset_id": "fr_greystone_pass_inn_crates",
+			"x": 5,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_haystack_6",
+			"asset_id": "fr_greystone_pass_inn_haystack",
+			"x": 2,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_haystack_7",
+			"asset_id": "fr_greystone_pass_inn_haystack",
+			"x": 5,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_sign_8",
+			"asset_id": "fr_greystone_pass_inn_sign",
+			"x": 15,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_crates_9",
+			"asset_id": "fr_greystone_pass_inn_crates",
+			"x": 19,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_camp_bed_10",
+			"asset_id": "in_command_tent_camp_bed",
+			"x": 9,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_camp_bed_11",
+			"asset_id": "in_command_tent_camp_bed",
+			"x": 11,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_camp_bed_12",
+			"asset_id": "in_command_tent_camp_bed",
+			"x": 13,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_camp_bed_13",
+			"asset_id": "in_command_tent_camp_bed",
+			"x": 15,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_map_desk_14",
+			"asset_id": "in_command_tent_map_desk",
+			"x": 17,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_bandage_basket_15",
+			"asset_id": "in_infirmary_bandage_basket",
+			"x": 8,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_barrel_16",
+			"asset_id": "in_infirmary_barrel",
+			"x": 18,
+			"y": 22,
+			"rotation": 0
+		}
+	]
+}

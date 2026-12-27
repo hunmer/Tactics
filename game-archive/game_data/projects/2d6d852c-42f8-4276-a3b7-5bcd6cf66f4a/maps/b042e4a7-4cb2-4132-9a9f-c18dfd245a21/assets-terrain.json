@@ -1,0 +1,88 @@
+{
+	"user_assets": {
+		"in_adventurers_guild_timberwall": {
+			"id": "in_adventurers_guild_timberwall",
+			"name": "木筋灰泥矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_adventurers_guild_timberwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9196,
+			"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_adventurers_guild_oak": {
+			"id": "in_adventurers_guild_oak",
+			"name": "橡木地板",
+			"kind": "terrain",
+			"image": "tiles/in_adventurers_guild_oak.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10182,
+			"sha256": "8efce500218b745407a909f7e4ca2ab0de1c07c302c282006047f70c87c22d43",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_adventurers_guild_bluecarpet": {
+			"id": "in_adventurers_guild_bluecarpet",
+			"name": "深蓝厚毯",
+			"kind": "terrain",
+			"image": "tiles/in_adventurers_guild_bluecarpet.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9644,
+			"sha256": "32de5bbb4089c8e9c7624cb846cdf396bdba31442f9707c995e7be14e76ac94d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

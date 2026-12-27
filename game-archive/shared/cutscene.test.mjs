@@ -14,12 +14,12 @@ import {
   stepProblem,
 } from "./cutscene.mjs"
 import { inspectBattlefield } from "./battlefield.mjs"
+import { readMapEnvelope } from "../server/map-storage.mjs"
 
 const GREYSTONE = new URL(
   "../game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/maps/d4d35c80-4afa-4359-9e30-0d0f74e5cd88/",
   import.meta.url,
 )
-const readJson = (name) => JSON.parse(readFileSync(fileURLToPath(new URL(name, GREYSTONE)), "utf8"))
 
 test("指令和天气白名单与 Godot cutscene_script.gd 对齐", () => {
   const godot = readFileSync(fileURLToPath(new URL("../../game/scripts/story/cutscene_script.gd", import.meta.url)), "utf8")
@@ -127,7 +127,7 @@ test("模板合法且引用首位居民", () => {
 })
 
 test("战场校验拒绝坏剧场，真实灰石关驿站地图通过", () => {
-  const document = { ...readJson("info.json").document, ...readJson("blocks.json") }
+  const { document } = readMapEnvelope(fileURLToPath(new URL("info.json", GREYSTONE)))
   assert.equal(document.cutscenes.length, 2)
   inspectBattlefield(document, { allowEmptySides: true })
   for (const cutscene of document.cutscenes) {

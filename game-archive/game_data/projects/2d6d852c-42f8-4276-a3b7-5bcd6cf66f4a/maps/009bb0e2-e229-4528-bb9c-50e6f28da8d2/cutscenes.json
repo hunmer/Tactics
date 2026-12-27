@@ -1,0 +1,75 @@
+{
+	"cutscenes": [
+		{
+			"id": "sq28_inn_informant",
+			"title": "驿站里的告发",
+			"trigger": "manual",
+			"cast": {
+				"hero": "@leader",
+				"elf": "精灵同伴",
+				"pegasus": "天马斥候",
+				"bounty_captain": "悬赏队长"
+			},
+			"steps": [
+				{
+					"op": "cinematic",
+					"on": true
+				},
+				{
+					"op": "camera",
+					"focus": "bounty_captain",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"actor": "narrator",
+					"text": "驿站老板娘认出了额带下的水晶，转身就去找了悬赏队。"
+				},
+				{
+					"op": "say",
+					"actor": "bounty_captain",
+					"text": "银发、额带、跟着一队义勇军——没错，就是她。"
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 1
+				},
+				{
+					"op": "move",
+					"actor": "elf",
+					"to": "hero"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "elf"
+				},
+				{
+					"op": "face",
+					"actor": "elf",
+					"to": "hero"
+				},
+				{
+					"op": "say",
+					"actor": "elf",
+					"text": "……她儿子在神权国当兵。她只是想换他回家。"
+				},
+				{
+					"op": "say",
+					"actor": "hero",
+					"text": "我明白。但今天谁也不能把你带走。护送她去渡口！"
+				},
+				{
+					"op": "say",
+					"actor": "pegasus",
+					"text": "渡口那边交给我，天上看得清楚！"
+				},
+				{
+					"op": "cinematic",
+					"on": false
+				}
+			]
+		}
+	]
+}

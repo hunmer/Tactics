@@ -1,0 +1,137 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_fortress_dungeon_cell_bars_1",
+			"asset_id": "in_fortress_dungeon_cell_bars",
+			"x": 4,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_plank_bed_2",
+			"asset_id": "in_fortress_dungeon_plank_bed",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_cell_bars_3",
+			"asset_id": "in_fortress_dungeon_cell_bars",
+			"x": 4,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_plank_bed_4",
+			"asset_id": "in_fortress_dungeon_plank_bed",
+			"x": 1,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_cell_bars_5",
+			"asset_id": "in_fortress_dungeon_cell_bars",
+			"x": 4,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_plank_bed_6",
+			"asset_id": "in_fortress_dungeon_plank_bed",
+			"x": 1,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_guard_table_7",
+			"asset_id": "in_fortress_dungeon_guard_table",
+			"x": 9,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_stocks_8",
+			"asset_id": "in_fortress_dungeon_stocks",
+			"x": 8,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_iron_cage_9",
+			"asset_id": "in_fortress_dungeon_iron_cage",
+			"x": 12,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_iron_door_10",
+			"asset_id": "in_fortress_dungeon_iron_door",
+			"x": 15,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_brazier_11",
+			"asset_id": "in_fortress_dungeon_brazier",
+			"x": 14,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_brazier_12",
+			"asset_id": "in_fortress_dungeon_brazier",
+			"x": 14,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_brazier_13",
+			"asset_id": "in_fortress_dungeon_brazier",
+			"x": 6,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_straw_pile_14",
+			"asset_id": "in_fortress_dungeon_straw_pile",
+			"x": 6,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_straw_pile_15",
+			"asset_id": "in_fortress_dungeon_straw_pile",
+			"x": 11,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_straw_pile_16",
+			"asset_id": "in_fortress_dungeon_straw_pile",
+			"x": 1,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_barrel_17",
+			"asset_id": "in_fortress_dungeon_barrel",
+			"x": 1,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_barrel_18",
+			"asset_id": "in_fortress_dungeon_barrel",
+			"x": 1,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_barrel_19",
+			"asset_id": "in_fortress_dungeon_barrel",
+			"x": 7,
+			"y": 11,
+			"rotation": 0
+		}
+	]
+}

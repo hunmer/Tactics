@@ -1,0 +1,60 @@
+{
+	"user_assets": {
+		"in_belltower_brickwall": {
+			"id": "in_belltower_brickwall",
+			"name": "灰石矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_belltower_brickwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10373,
+			"sha256": "2c214ba66bef248ac3b6579fc3f80a9caf2e018f30d835d97ee19c0b5118388b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_belltower_greyplank": {
+			"id": "in_belltower_greyplank",
+			"name": "风化旧木板",
+			"kind": "terrain",
+			"image": "tiles/in_belltower_greyplank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10932,
+			"sha256": "2cf4d12df35a7510402a982af512971c33e8a2d3d334b8ed748560a724fc5694",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

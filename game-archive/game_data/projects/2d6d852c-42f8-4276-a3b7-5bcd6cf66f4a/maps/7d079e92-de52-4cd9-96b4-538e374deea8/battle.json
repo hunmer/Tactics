@@ -1,0 +1,166 @@
+{
+	"victory": {
+		"type": "boss_hp",
+		"note": "击退年轻圣裁骑士所率先遣队；其HP降至五成触发败退演出",
+		"custom": {
+			"event": "ch12a_mid_assault",
+			"boss_hp_fraction": 0.5
+		},
+		"fraction": 0.5
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"turn_limit": 16,
+		"note": "主角或精灵同伴阵亡/被擒，或x≤8、y22–40的主帅营寨区域失守",
+		"custom": {
+			"protect_units": [
+				"主角",
+				"精灵同伴"
+			],
+			"camp_region": {
+				"x_max": 8,
+				"y_min": 22,
+				"y_max": 40
+			}
+		},
+		"protect": [
+			"主角",
+			"精灵同伴"
+		],
+		"escape": {
+			"zone": [
+				0,
+				22,
+				8,
+				40
+			],
+			"label": "主帅营寨"
+		}
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"warning": "北缘圣光烟尘：圣裁重步兵即将进入",
+			"units": [
+				{
+					"class": "knight",
+					"name": "北缘圣裁重步兵增援1",
+					"level": 12,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "knight",
+					"name": "北缘圣裁重步兵增援2",
+					"level": 12,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "knight",
+					"name": "北缘圣裁重步兵增援3",
+					"level": 12,
+					"asset_id": "unit_heavy_knight"
+				}
+			],
+			"positions": [
+				{
+					"x": 54,
+					"y": 12
+				},
+				{
+					"x": 55,
+					"y": 14
+				},
+				{
+					"x": 53,
+					"y": 16
+				}
+			]
+		},
+		{
+			"turn": 6,
+			"warning": "南缘光柱微闪：光法与盾兵即将进入",
+			"units": [
+				{
+					"class": "bishop",
+					"name": "南缘圣光施法者增援1",
+					"level": 12,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "bishop",
+					"name": "南缘圣光施法者增援2",
+					"level": 12,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "soldier",
+					"name": "南缘白金盾阵增援",
+					"level": 12,
+					"asset_id": "unit_heavy_knight"
+				}
+			],
+			"positions": [
+				{
+					"x": 54,
+					"y": 42
+				},
+				{
+					"x": 55,
+					"y": 44
+				},
+				{
+					"x": 53,
+					"y": 46
+				}
+			]
+		},
+		{
+			"turn": 9,
+			"warning": "东缘尘幕推进：白金盾阵增援即将进入",
+			"units": [
+				{
+					"class": "soldier",
+					"name": "东缘白金盾阵增援1",
+					"level": 12,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "东缘白金盾阵增援2",
+					"level": 12,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "东缘白金盾阵增援3",
+					"level": 12,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "东缘白金盾阵增援4",
+					"level": 12,
+					"asset_id": "unit_heavy_knight"
+				}
+			],
+			"positions": [
+				{
+					"x": 53,
+					"y": 26
+				},
+				{
+					"x": 55,
+					"y": 26
+				},
+				{
+					"x": 54,
+					"y": 28
+				},
+				{
+					"x": 55,
+					"y": 30
+				}
+			]
+		}
+	]
+}

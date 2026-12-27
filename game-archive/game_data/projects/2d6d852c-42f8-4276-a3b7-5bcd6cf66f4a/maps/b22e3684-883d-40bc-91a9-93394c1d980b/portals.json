@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "回到驿站院子",
+			"x": 14,
+			"y": 5,
+			"to": {
+				"map": "fr_greystone_pass_inn",
+				"x": 8,
+				"y": 7
+			}
+		}
+	]
+}

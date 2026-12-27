@@ -1,0 +1,116 @@
+{
+	"user_assets": {
+		"sq_horse_ranch_olive": {
+			"id": "sq_horse_ranch_olive",
+			"name": "枯黄草地",
+			"kind": "terrain",
+			"image": "tiles/sq_horse_ranch_olive.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9935,
+			"sha256": "284ce0b87108fb0a5a1002212a63c9bf96d254e6323e503fc5b71c91c51a96ef",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_horse_ranch_burnt": {
+			"id": "sq_horse_ranch_burnt",
+			"name": "焦黑草皮",
+			"kind": "terrain",
+			"image": "tiles/sq_horse_ranch_burnt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "17b8e25844f3eb3a2a7b8ddd330cfed878402548e4881fdc0c8861dc56b40c52",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_horse_ranch_road": {
+			"id": "sq_horse_ranch_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_horse_ranch_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_horse_ranch_penfloor": {
+			"id": "sq_horse_ranch_penfloor",
+			"name": "驯马沙地",
+			"kind": "terrain",
+			"image": "tiles/sq_horse_ranch_penfloor.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

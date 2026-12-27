@@ -15,7 +15,7 @@ description: 为 Tactics 普通 NPC 制作或更新战斗资产。适用于 Midj
 
 要求入库时按实际消费路径核对。档案项目的 content/<key> 对应游戏 res://assets/<key>。保留已有资源 ID，新文件按 resources.index.json 的 nextId 分配。核对来源、最终字节数、SHA-256、图像尺寸或音频格式。
 
-仅同步引用该角色的素材库 profile 和地图 info.json 中 document.user_assets 的同一槽，保留其余字段。用 [validateProfile](../../../game-archive/server/assets.mjs) 核对。相关契约按需选择：
+仅同步引用该角色的素材库 profile 和地图 assets-character.json 中 user_assets（旧地图为 info.json 中的 document.user_assets） 的同一槽，保留其余字段。用 [validateProfile](../../../game-archive/server/assets.mjs) 核对。相关契约按需选择：
 
 ```powershell
 python3 tools/run_contracts.py --test battle_voice wyvern_portrait studio_dialogue_portrait

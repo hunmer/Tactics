@@ -1,0 +1,35 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 11,
+			"y": 7
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_merchant",
+			"name": "杂货店老板",
+			"x": 8,
+			"y": 2
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_villager",
+			"name": "买菜的镇民",
+			"x": 3,
+			"y": 8
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_alchemist",
+			"name": "挑药水的炼金师",
+			"x": 10,
+			"y": 5
+		}
+	]
+}

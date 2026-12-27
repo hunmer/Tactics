@@ -1,0 +1,28 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 13,
+			"y": 7
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "地牢看守",
+			"x": 11,
+			"y": 5
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee",
+			"name": "关错的难民",
+			"x": 2,
+			"y": 6
+		}
+	]
+}

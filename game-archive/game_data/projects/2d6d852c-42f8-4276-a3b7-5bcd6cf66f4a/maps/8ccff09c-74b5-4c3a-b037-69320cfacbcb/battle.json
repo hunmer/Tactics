@@ -1,0 +1,149 @@
+{
+	"victory": {
+		"type": "seize",
+		"label": "纯白祭坛",
+		"cell": [
+			24,
+			25
+		],
+		"note": "抵达祭坛阵眼并劈碎岩壳，触发真相演出",
+		"custom": {
+			"event": "ch09_mid_truth",
+			"turn_limit": 15,
+			"protect": "灰母"
+		}
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"note": "主角或灰母阵亡时失败",
+		"protect": [
+			"主角",
+			"灰母"
+		],
+		"turn_limit": 15
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"units": [
+				{
+					"class": "knight",
+					"name": "东北雾口圣裁骑兵1",
+					"level": 9,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "东北雾口圣裁骑兵2",
+					"level": 9,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "东北雾口圣裁骑兵3",
+					"level": 9,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "东北雾口圣裁骑兵4",
+					"level": 9,
+					"asset_id": "unit_imperial_cavalry"
+				}
+			],
+			"positions": [
+				{
+					"x": 51,
+					"y": 10
+				},
+				{
+					"x": 52,
+					"y": 10
+				},
+				{
+					"x": 50,
+					"y": 11
+				},
+				{
+					"x": 52,
+					"y": 11
+				}
+			]
+		},
+		{
+			"turn": 6,
+			"units": [
+				{
+					"class": "soldier",
+					"name": "东南雾口圣裁盾阵1",
+					"level": 9,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "东南雾口圣裁盾阵2",
+					"level": 9,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "东南雾口圣裁盾阵3",
+					"level": 9,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "bishop",
+					"name": "东南雾口圣裁光法1",
+					"level": 9,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "bishop",
+					"name": "东南雾口圣裁光法2",
+					"level": 9,
+					"asset_id": "unit_theocracy_cleric"
+				}
+			],
+			"positions": [
+				{
+					"x": 48,
+					"y": 45
+				},
+				{
+					"x": 50,
+					"y": 45
+				},
+				{
+					"x": 52,
+					"y": 45
+				},
+				{
+					"x": 48,
+					"y": 47
+				},
+				{
+					"x": 50,
+					"y": 47
+				}
+			]
+		}
+	],
+	"battle_events": [
+		{
+			"id": "altar_truth",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					24,
+					25,
+					24,
+					25
+				]
+			},
+			"action": {
+				"type": "story",
+				"act": "ch09_mid_truth"
+			}
+		}
+	]
+}

@@ -1,0 +1,2820 @@
+{
+	"buildings": [
+		{
+			"instance_id": "city_000",
+			"asset_id": "ac_wine",
+			"x": 3,
+			"y": 17,
+			"rotation": 2,
+			"scale": 1.06
+		},
+		{
+			"instance_id": "city_001",
+			"asset_id": "ac_twins",
+			"x": 12,
+			"y": 6,
+			"rotation": 0,
+			"scale": 1.175
+		},
+		{
+			"instance_id": "city_002",
+			"asset_id": "ac_chapel",
+			"x": 13,
+			"y": 43,
+			"rotation": 0,
+			"scale": 1.235
+		},
+		{
+			"instance_id": "city_003",
+			"asset_id": "ac_chapel",
+			"x": 43,
+			"y": 8,
+			"rotation": 0,
+			"scale": 1.05
+		},
+		{
+			"instance_id": "city_004",
+			"asset_id": "ac_clay",
+			"x": 2,
+			"y": 66,
+			"rotation": 0,
+			"scale": 1.125
+		},
+		{
+			"instance_id": "city_005",
+			"asset_id": "ac_lamp",
+			"x": 12,
+			"y": 77,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_006",
+			"asset_id": "ac_lamp",
+			"x": 32,
+			"y": 77,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_007",
+			"asset_id": "ac_inn",
+			"x": 6,
+			"y": 98,
+			"rotation": 0,
+			"scale": 1.25
+		},
+		{
+			"instance_id": "city_008",
+			"asset_id": "ac_bakery",
+			"x": 5,
+			"y": 131,
+			"rotation": 0,
+			"scale": 1.25
+		},
+		{
+			"instance_id": "city_009",
+			"asset_id": "ac_stall",
+			"x": 29,
+			"y": 115,
+			"rotation": 1
+		},
+		{
+			"instance_id": "city_010",
+			"asset_id": "ac_booth",
+			"x": 54,
+			"y": 136,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_011",
+			"asset_id": "ac_shop",
+			"x": 84,
+			"y": 32,
+			"rotation": 0,
+			"scale": 1.285
+		},
+		{
+			"instance_id": "city_012",
+			"asset_id": "ac_stall",
+			"x": 62,
+			"y": 40,
+			"rotation": 0,
+			"scale": 1.2
+		},
+		{
+			"instance_id": "city_013",
+			"asset_id": "ac_trough",
+			"x": 70,
+			"y": 52,
+			"rotation": 0,
+			"scale": 1.18
+		},
+		{
+			"instance_id": "city_014",
+			"asset_id": "ac_trough",
+			"x": 50,
+			"y": 96,
+			"rotation": 3,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_015",
+			"asset_id": "ac_clay",
+			"x": 72,
+			"y": 3,
+			"rotation": 3,
+			"scale": 0.965
+		},
+		{
+			"instance_id": "city_016",
+			"asset_id": "ac_wine",
+			"x": 82,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_017",
+			"asset_id": "ac_slate",
+			"x": 93,
+			"y": 4,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_018",
+			"asset_id": "ac_twins",
+			"x": 106,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_019",
+			"asset_id": "ac_clay",
+			"x": 116,
+			"y": 2,
+			"rotation": 0,
+			"scale": 1.03
+		},
+		{
+			"instance_id": "city_020",
+			"asset_id": "ac_clay",
+			"x": 2,
+			"y": 207,
+			"rotation": 0,
+			"scale": 1.14
+		},
+		{
+			"instance_id": "city_021",
+			"asset_id": "ac_booth",
+			"x": 2,
+			"y": 195,
+			"rotation": 0,
+			"scale": 1.2
+		},
+		{
+			"instance_id": "city_022",
+			"asset_id": "ac_wine",
+			"x": 2,
+			"y": 177,
+			"rotation": 2,
+			"scale": 1.125
+		},
+		{
+			"instance_id": "city_023",
+			"asset_id": "ac_slate",
+			"x": 6,
+			"y": 164,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_024",
+			"asset_id": "ac_clay",
+			"x": 19,
+			"y": 165,
+			"rotation": 3
+		},
+		{
+			"instance_id": "city_025",
+			"asset_id": "ac_clay",
+			"x": 23,
+			"y": 189,
+			"rotation": 0,
+			"scale": 1.125
+		},
+		{
+			"instance_id": "city_026",
+			"asset_id": "ac_slate",
+			"x": 42,
+			"y": 189,
+			"rotation": 1,
+			"scale": 1.025
+		},
+		{
+			"instance_id": "city_027",
+			"asset_id": "ac_slate",
+			"x": 45,
+			"y": 200,
+			"rotation": 1,
+			"scale": 0.88
+		},
+		{
+			"instance_id": "city_028",
+			"asset_id": "ac_slate",
+			"x": 25,
+			"y": 208,
+			"rotation": 2
+		},
+		{
+			"instance_id": "city_029",
+			"asset_id": "ac_twins",
+			"x": 42,
+			"y": 209,
+			"rotation": 0,
+			"scale": 1.095
+		},
+		{
+			"instance_id": "city_030",
+			"asset_id": "ac_lamp",
+			"x": 24,
+			"y": 219,
+			"rotation": 2
+		},
+		{
+			"instance_id": "city_031",
+			"asset_id": "ac_lamp",
+			"x": 57,
+			"y": 191,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_032",
+			"asset_id": "ac_trough",
+			"x": 67,
+			"y": 213,
+			"rotation": 3,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_033",
+			"asset_id": "ac_wine",
+			"x": 75,
+			"y": 207,
+			"rotation": 2,
+			"scale": 1.09
+		},
+		{
+			"instance_id": "city_034",
+			"asset_id": "ac_wine",
+			"x": 76,
+			"y": 193,
+			"rotation": 3,
+			"scale": 1.115
+		},
+		{
+			"instance_id": "city_035",
+			"asset_id": "ac_wine",
+			"x": 37,
+			"y": 166,
+			"rotation": 0,
+			"scale": 1.06
+		},
+		{
+			"instance_id": "city_036",
+			"asset_id": "ac_twins",
+			"x": 51,
+			"y": 167,
+			"rotation": 0,
+			"scale": 1.11
+		},
+		{
+			"instance_id": "city_037",
+			"asset_id": "ac_wine",
+			"x": 68,
+			"y": 164,
+			"rotation": 2,
+			"scale": 1.145
+		},
+		{
+			"instance_id": "city_038",
+			"asset_id": "ac_twins",
+			"x": 82,
+			"y": 165,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_039",
+			"asset_id": "ac_twins",
+			"x": 95,
+			"y": 165,
+			"rotation": 0,
+			"scale": 1.015
+		},
+		{
+			"instance_id": "city_040",
+			"asset_id": "ac_slate",
+			"x": 69,
+			"y": 149,
+			"rotation": 1,
+			"scale": 0.9
+		},
+		{
+			"instance_id": "city_041",
+			"asset_id": "ac_clay",
+			"x": 70,
+			"y": 137,
+			"rotation": 0,
+			"scale": 1.115
+		},
+		{
+			"instance_id": "city_042",
+			"asset_id": "ac_depot",
+			"x": 82,
+			"y": 133,
+			"rotation": 3,
+			"scale": 0.955
+		},
+		{
+			"instance_id": "city_043",
+			"asset_id": "ac_wine",
+			"x": 100,
+			"y": 147,
+			"rotation": 2,
+			"scale": 0.98
+		},
+		{
+			"instance_id": "city_044",
+			"asset_id": "ac_wine",
+			"x": 99,
+			"y": 135,
+			"rotation": 3,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_045",
+			"asset_id": "ac_clay",
+			"x": 98,
+			"y": 122,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_046",
+			"asset_id": "ac_clay",
+			"x": 83,
+			"y": 101,
+			"rotation": 0,
+			"scale": 1.14
+		},
+		{
+			"instance_id": "city_047",
+			"asset_id": "ac_wine",
+			"x": 80,
+			"y": 86,
+			"rotation": 3,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_048",
+			"asset_id": "ac_depot",
+			"x": 89,
+			"y": 83,
+			"rotation": 3,
+			"scale": 0.88
+		},
+		{
+			"instance_id": "city_049",
+			"asset_id": "ac_well",
+			"x": 108,
+			"y": 107,
+			"rotation": 0,
+			"scale": 0.84
+		},
+		{
+			"instance_id": "city_050",
+			"asset_id": "ac_wine",
+			"x": 115,
+			"y": 78,
+			"rotation": 2,
+			"scale": 1.135
+		},
+		{
+			"instance_id": "city_051",
+			"asset_id": "ac_clay",
+			"x": 114,
+			"y": 64,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_052",
+			"asset_id": "ac_clay",
+			"x": 139,
+			"y": 90,
+			"rotation": 0,
+			"scale": 1.115
+		},
+		{
+			"instance_id": "city_053",
+			"asset_id": "ac_slate",
+			"x": 124,
+			"y": 33,
+			"rotation": 1
+		},
+		{
+			"instance_id": "city_054",
+			"asset_id": "ac_slate",
+			"x": 123,
+			"y": 41,
+			"rotation": 2,
+			"scale": 0.875
+		},
+		{
+			"instance_id": "city_055",
+			"asset_id": "ac_wine",
+			"x": 123,
+			"y": 48,
+			"rotation": 2,
+			"scale": 1.105
+		},
+		{
+			"instance_id": "city_056",
+			"asset_id": "ac_clay",
+			"x": 149,
+			"y": 38,
+			"rotation": 3,
+			"scale": 1.02
+		},
+		{
+			"instance_id": "city_057",
+			"asset_id": "ac_clay",
+			"x": 152,
+			"y": 25,
+			"rotation": 2
+		},
+		{
+			"instance_id": "city_058",
+			"asset_id": "ac_shop",
+			"x": 169,
+			"y": 25,
+			"rotation": 2,
+			"scale": 1.165
+		},
+		{
+			"instance_id": "city_059",
+			"asset_id": "ac_slate",
+			"x": 170,
+			"y": 47,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_060",
+			"asset_id": "ac_wine",
+			"x": 154,
+			"y": 63,
+			"rotation": 1,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_061",
+			"asset_id": "ac_twins",
+			"x": 168,
+			"y": 64,
+			"rotation": 0,
+			"scale": 1.11
+		},
+		{
+			"instance_id": "city_062",
+			"asset_id": "ac_wine",
+			"x": 159,
+			"y": 86,
+			"rotation": 2,
+			"scale": 1.05
+		},
+		{
+			"instance_id": "city_063",
+			"asset_id": "ac_clay",
+			"x": 171,
+			"y": 89,
+			"rotation": 3
+		},
+		{
+			"instance_id": "city_064",
+			"asset_id": "ac_wine",
+			"x": 183,
+			"y": 88,
+			"rotation": 1,
+			"scale": 0.98
+		},
+		{
+			"instance_id": "city_065",
+			"asset_id": "ac_wine",
+			"x": 138,
+			"y": 4,
+			"rotation": 2,
+			"scale": 1.105
+		},
+		{
+			"instance_id": "city_066",
+			"asset_id": "ac_clay",
+			"x": 151,
+			"y": 3,
+			"rotation": 3,
+			"scale": 1.125
+		},
+		{
+			"instance_id": "city_067",
+			"asset_id": "ac_slate",
+			"x": 170,
+			"y": 2,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_068",
+			"asset_id": "ac_twins",
+			"x": 185,
+			"y": 2,
+			"rotation": 0,
+			"scale": 1.125
+		},
+		{
+			"instance_id": "city_069",
+			"asset_id": "ac_clay",
+			"x": 198,
+			"y": 2,
+			"rotation": 3
+		},
+		{
+			"instance_id": "city_070",
+			"asset_id": "ac_wine",
+			"x": 210,
+			"y": 2,
+			"rotation": 0,
+			"scale": 1.115
+		},
+		{
+			"instance_id": "city_071",
+			"asset_id": "ac_slate",
+			"x": 208,
+			"y": 24,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_072",
+			"asset_id": "ac_depot",
+			"x": 193,
+			"y": 22,
+			"rotation": 3,
+			"scale": 0.895
+		},
+		{
+			"instance_id": "city_073",
+			"asset_id": "ac_wine",
+			"x": 211,
+			"y": 34,
+			"rotation": 2,
+			"scale": 1.05
+		},
+		{
+			"instance_id": "city_074",
+			"asset_id": "ac_shop",
+			"x": 205,
+			"y": 50,
+			"rotation": 0,
+			"scale": 1.285
+		},
+		{
+			"instance_id": "city_075",
+			"asset_id": "ac_lamp",
+			"x": 201,
+			"y": 71,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_076",
+			"asset_id": "ac_depot",
+			"x": 213,
+			"y": 85,
+			"rotation": 1
+		},
+		{
+			"instance_id": "city_077",
+			"asset_id": "ac_slate",
+			"x": 128,
+			"y": 175,
+			"rotation": 1,
+			"scale": 1.065
+		},
+		{
+			"instance_id": "city_078",
+			"asset_id": "ac_wine",
+			"x": 128,
+			"y": 160,
+			"rotation": 3,
+			"scale": 1.03
+		},
+		{
+			"instance_id": "city_079",
+			"asset_id": "ac_slate",
+			"x": 129,
+			"y": 148,
+			"rotation": 1,
+			"scale": 0.97
+		},
+		{
+			"instance_id": "city_080",
+			"asset_id": "ac_lamp",
+			"x": 141,
+			"y": 147,
+			"rotation": 1
+		},
+		{
+			"instance_id": "city_081",
+			"asset_id": "ac_booth",
+			"x": 94,
+			"y": 214,
+			"rotation": 0,
+			"scale": 1.25
+		},
+		{
+			"instance_id": "city_082",
+			"asset_id": "ac_twins",
+			"x": 98,
+			"y": 198,
+			"rotation": 0,
+			"scale": 1.045
+		},
+		{
+			"instance_id": "city_083",
+			"asset_id": "ac_clay",
+			"x": 121,
+			"y": 200,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_084",
+			"asset_id": "ac_clay",
+			"x": 123,
+			"y": 211,
+			"rotation": 0,
+			"scale": 1.075
+		},
+		{
+			"instance_id": "city_085",
+			"asset_id": "ac_trough",
+			"x": 115,
+			"y": 219,
+			"rotation": 3
+		},
+		{
+			"instance_id": "city_086",
+			"asset_id": "ac_lamp",
+			"x": 133,
+			"y": 202,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_087",
+			"asset_id": "ac_lamp",
+			"x": 148,
+			"y": 142,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_088",
+			"asset_id": "ac_slate",
+			"x": 149,
+			"y": 131,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_089",
+			"asset_id": "ac_clay",
+			"x": 163,
+			"y": 131,
+			"rotation": 3,
+			"scale": 1.125
+		},
+		{
+			"instance_id": "city_090",
+			"asset_id": "ac_slate",
+			"x": 179,
+			"y": 130,
+			"rotation": 1,
+			"scale": 1.075
+		},
+		{
+			"instance_id": "city_091",
+			"asset_id": "ac_lamp",
+			"x": 204,
+			"y": 140,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_092",
+			"asset_id": "ac_depot",
+			"x": 212,
+			"y": 131,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_093",
+			"asset_id": "ac_lamp",
+			"x": 221,
+			"y": 121,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_094",
+			"asset_id": "ac_fountain",
+			"x": 167,
+			"y": 167,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_095",
+			"asset_id": "ac_booth",
+			"x": 152,
+			"y": 181,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_096",
+			"asset_id": "ac_booth",
+			"x": 152,
+			"y": 172,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_097",
+			"asset_id": "ac_booth",
+			"x": 152,
+			"y": 163,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_098",
+			"asset_id": "ac_stall",
+			"x": 163,
+			"y": 153,
+			"rotation": 0,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_099",
+			"asset_id": "ac_booth",
+			"x": 172,
+			"y": 152,
+			"rotation": 3,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_100",
+			"asset_id": "ac_booth",
+			"x": 182,
+			"y": 152,
+			"rotation": 3,
+			"scale": 1.025
+		},
+		{
+			"instance_id": "city_101",
+			"asset_id": "ac_booth",
+			"x": 185,
+			"y": 165,
+			"rotation": 1,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_102",
+			"asset_id": "ac_booth",
+			"x": 185,
+			"y": 174,
+			"rotation": 1,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_103",
+			"asset_id": "ac_booth",
+			"x": 175,
+			"y": 185,
+			"rotation": 2,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_104",
+			"asset_id": "ac_stall",
+			"x": 166,
+			"y": 185,
+			"rotation": 2,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_105",
+			"asset_id": "ac_wine",
+			"x": 214,
+			"y": 157,
+			"rotation": 2,
+			"scale": 1.14
+		},
+		{
+			"instance_id": "city_106",
+			"asset_id": "ac_stall",
+			"x": 203,
+			"y": 163,
+			"rotation": 1,
+			"scale": 1.145
+		},
+		{
+			"instance_id": "city_107",
+			"asset_id": "ac_booth",
+			"x": 203,
+			"y": 181,
+			"rotation": 1,
+			"scale": 1.165
+		},
+		{
+			"instance_id": "city_108",
+			"asset_id": "ac_depot",
+			"x": 212,
+			"y": 182,
+			"rotation": 0
+		},
+		{
+			"instance_id": "city_109",
+			"asset_id": "ac_lamp",
+			"x": 206,
+			"y": 196,
+			"rotation": 1
+		},
+		{
+			"instance_id": "city_110",
+			"asset_id": "ac_stall",
+			"x": 214,
+			"y": 205,
+			"rotation": 0,
+			"scale": 1.085
+		},
+		{
+			"instance_id": "city_111",
+			"asset_id": "ac_slate",
+			"x": 152,
+			"y": 213,
+			"rotation": 0,
+			"scale": 1.125
+		},
+		{
+			"instance_id": "city_112",
+			"asset_id": "ac_booth",
+			"x": 152,
+			"y": 203,
+			"rotation": 3,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_113",
+			"asset_id": "ac_twins",
+			"x": 177,
+			"y": 211,
+			"rotation": 0,
+			"scale": 1.195
+		},
+		{
+			"instance_id": "city_114",
+			"asset_id": "ac_booth",
+			"x": 183,
+			"y": 201,
+			"rotation": 3,
+			"scale": 1.005
+		},
+		{
+			"instance_id": "city_115",
+			"asset_id": "ac_twins",
+			"x": 196,
+			"y": 213,
+			"rotation": 0,
+			"scale": 1.07
+		},
+		{
+			"instance_id": "street_116",
+			"asset_id": "ac_guide",
+			"x": 162,
+			"y": 215,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_117",
+			"asset_id": "ac_guide",
+			"x": 175,
+			"y": 209,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_118",
+			"asset_id": "ac_guide",
+			"x": 136,
+			"y": 190,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_119",
+			"asset_id": "ac_guide",
+			"x": 137,
+			"y": 156,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_120",
+			"asset_id": "ac_guide",
+			"x": 189,
+			"y": 137,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_121",
+			"asset_id": "ac_guide",
+			"x": 202,
+			"y": 153,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_122",
+			"asset_id": "ac_guide",
+			"x": 181,
+			"y": 86,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_123",
+			"asset_id": "ac_guide",
+			"x": 157,
+			"y": 95,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_124",
+			"asset_id": "ac_guide",
+			"x": 93,
+			"y": 72,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_125",
+			"asset_id": "ac_guide",
+			"x": 71,
+			"y": 59,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_126",
+			"asset_id": "ac_guide",
+			"x": 50,
+			"y": 56,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_127",
+			"asset_id": "ac_guide",
+			"x": 29,
+			"y": 71,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_128",
+			"asset_id": "ac_guide",
+			"x": 30,
+			"y": 93,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_129",
+			"asset_id": "ac_guide",
+			"x": 71,
+			"y": 176,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_130",
+			"asset_id": "ac_guide",
+			"x": 54,
+			"y": 159,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_131",
+			"asset_id": "ac_bench",
+			"x": 57,
+			"y": 27,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_132",
+			"asset_id": "ac_bench",
+			"x": 12,
+			"y": 57,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_133",
+			"asset_id": "ac_bench",
+			"x": 48,
+			"y": 61,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_134",
+			"asset_id": "ac_bench",
+			"x": 26,
+			"y": 122,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_135",
+			"asset_id": "ac_bench",
+			"x": 56,
+			"y": 129,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_136",
+			"asset_id": "ac_bench",
+			"x": 91,
+			"y": 99,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_137",
+			"asset_id": "ac_bench",
+			"x": 120,
+			"y": 107,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_138",
+			"asset_id": "ac_bench",
+			"x": 130,
+			"y": 157,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_139",
+			"asset_id": "ac_bench",
+			"x": 205,
+			"y": 151,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_140",
+			"asset_id": "ac_bench",
+			"x": 202,
+			"y": 188,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_141",
+			"asset_id": "ac_bench",
+			"x": 166,
+			"y": 24,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_142",
+			"asset_id": "ac_bench",
+			"x": 49,
+			"y": 85,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_143",
+			"asset_id": "ac_wagon",
+			"x": 202,
+			"y": 88,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_144",
+			"asset_id": "ac_wagon",
+			"x": 202,
+			"y": 130,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_145",
+			"asset_id": "ac_wagon",
+			"x": 108,
+			"y": 209,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_146",
+			"asset_id": "ac_wagon",
+			"x": 75,
+			"y": 120,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_147",
+			"asset_id": "ac_wagon",
+			"x": 47,
+			"y": 144,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_148",
+			"asset_id": "ac_wagon",
+			"x": 113,
+			"y": 34,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_149",
+			"asset_id": "ac_wagon",
+			"x": 10,
+			"y": 114,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_150",
+			"asset_id": "ac_wagon",
+			"x": 210,
+			"y": 63,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_151",
+			"asset_id": "ac_wagon",
+			"x": 131,
+			"y": 204,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_152",
+			"asset_id": "ac_cargo",
+			"x": 209,
+			"y": 92,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_153",
+			"asset_id": "ac_cargo",
+			"x": 202,
+			"y": 93,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_154",
+			"asset_id": "ac_cargo",
+			"x": 215,
+			"y": 67,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_155",
+			"asset_id": "ac_cargo",
+			"x": 132,
+			"y": 91,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_156",
+			"asset_id": "ac_cargo",
+			"x": 132,
+			"y": 86,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_157",
+			"asset_id": "ac_cargo",
+			"x": 207,
+			"y": 130,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_158",
+			"asset_id": "ac_cargo",
+			"x": 207,
+			"y": 136,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_159",
+			"asset_id": "ac_cargo",
+			"x": 174,
+			"y": 130,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_160",
+			"asset_id": "ac_cargo",
+			"x": 116,
+			"y": 206,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_161",
+			"asset_id": "ac_cargo",
+			"x": 102,
+			"y": 209,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_162",
+			"asset_id": "ac_cargo",
+			"x": 216,
+			"y": 192,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_163",
+			"asset_id": "ac_cargo",
+			"x": 112,
+			"y": 148,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_164",
+			"asset_id": "ac_cargo",
+			"x": 87,
+			"y": 142,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_165",
+			"asset_id": "ac_cargo",
+			"x": 43,
+			"y": 110,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_166",
+			"asset_id": "ac_cargo",
+			"x": 15,
+			"y": 127,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_167",
+			"asset_id": "ac_cargo",
+			"x": 54,
+			"y": 142,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_168",
+			"asset_id": "ac_cargo",
+			"x": 75,
+			"y": 94,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_169",
+			"asset_id": "ac_cargo",
+			"x": 96,
+			"y": 41,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_170",
+			"asset_id": "ac_cargo",
+			"x": 73,
+			"y": 35,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_171",
+			"asset_id": "ac_cargo",
+			"x": 204,
+			"y": 37,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_172",
+			"asset_id": "ac_cargo",
+			"x": 129,
+			"y": 62,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_173",
+			"asset_id": "ac_lamp",
+			"x": 138,
+			"y": 150,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_174",
+			"asset_id": "ac_lamp",
+			"x": 137,
+			"y": 174,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_175",
+			"asset_id": "ac_lamp",
+			"x": 134,
+			"y": 190,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_176",
+			"asset_id": "ac_lamp",
+			"x": 202,
+			"y": 150,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_177",
+			"asset_id": "ac_lamp",
+			"x": 202,
+			"y": 176,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_178",
+			"asset_id": "ac_lamp",
+			"x": 202,
+			"y": 191,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_179",
+			"asset_id": "ac_lamp",
+			"x": 158,
+			"y": 140,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_180",
+			"asset_id": "ac_lamp",
+			"x": 178,
+			"y": 139,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_181",
+			"asset_id": "ac_lamp",
+			"x": 190,
+			"y": 140,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_182",
+			"asset_id": "ac_lamp",
+			"x": 151,
+			"y": 202,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_183",
+			"asset_id": "ac_lamp",
+			"x": 178,
+			"y": 202,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_184",
+			"asset_id": "ac_lamp",
+			"x": 192,
+			"y": 202,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_185",
+			"asset_id": "ac_lamp",
+			"x": 147,
+			"y": 89,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_186",
+			"asset_id": "ac_lamp",
+			"x": 157,
+			"y": 93,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_187",
+			"asset_id": "ac_lamp",
+			"x": 188,
+			"y": 96,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_188",
+			"asset_id": "ac_lamp",
+			"x": 207,
+			"y": 95,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_189",
+			"asset_id": "ac_lamp",
+			"x": 16,
+			"y": 178,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_190",
+			"asset_id": "ac_lamp",
+			"x": 48,
+			"y": 178,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_191",
+			"asset_id": "ac_lamp",
+			"x": 78,
+			"y": 178,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_192",
+			"asset_id": "ac_lamp",
+			"x": 103,
+			"y": 178,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_193",
+			"asset_id": "ac_lamp",
+			"x": 115,
+			"y": 178,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_194",
+			"asset_id": "ac_lamp",
+			"x": 56,
+			"y": 109,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_195",
+			"asset_id": "ac_lamp",
+			"x": 56,
+			"y": 147,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_196",
+			"asset_id": "ac_lamp",
+			"x": 56,
+			"y": 177,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_197",
+			"asset_id": "ac_lamp",
+			"x": 95,
+			"y": 79,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_198",
+			"asset_id": "ac_lamp",
+			"x": 95,
+			"y": 96,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_199",
+			"asset_id": "ac_lamp",
+			"x": 90,
+			"y": 123,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_200",
+			"asset_id": "ac_lamp",
+			"x": 53,
+			"y": 43,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_201",
+			"asset_id": "ac_lamp",
+			"x": 76,
+			"y": 43,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_202",
+			"asset_id": "ac_lamp",
+			"x": 131,
+			"y": 73,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_203",
+			"asset_id": "ac_lamp",
+			"x": 147,
+			"y": 73,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_204",
+			"asset_id": "ac_lamp",
+			"x": 162,
+			"y": 73,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_205",
+			"asset_id": "ac_lamp",
+			"x": 181,
+			"y": 73,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_206",
+			"asset_id": "ac_lamp",
+			"x": 136,
+			"y": 26,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_207",
+			"asset_id": "ac_lamp",
+			"x": 164,
+			"y": 25,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_208",
+			"asset_id": "ac_lamp",
+			"x": 182,
+			"y": 25,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_209",
+			"asset_id": "ac_lamp",
+			"x": 204,
+			"y": 25,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_210",
+			"asset_id": "ac_lamp",
+			"x": 29,
+			"y": 27,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_211",
+			"asset_id": "ac_lamp",
+			"x": 43,
+			"y": 27,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_212",
+			"asset_id": "ac_lamp",
+			"x": 24,
+			"y": 58,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_213",
+			"asset_id": "ac_lamp",
+			"x": 45,
+			"y": 62,
+			"rotation": 0
+		},
+		{
+			"instance_id": "street_214",
+			"asset_id": "ac_lamp",
+			"x": 37,
+			"y": 115,
+			"rotation": 1
+		},
+		{
+			"instance_id": "street_215",
+			"asset_id": "ac_lamp",
+			"x": 48,
+			"y": 115,
+			"rotation": 2
+		},
+		{
+			"instance_id": "street_216",
+			"asset_id": "ac_lamp",
+			"x": 37,
+			"y": 144,
+			"rotation": 3
+		},
+		{
+			"instance_id": "street_217",
+			"asset_id": "ac_lamp",
+			"x": 46,
+			"y": 143,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h218",
+			"asset_id": "ac_arch",
+			"x": 148,
+			"y": 106,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h219",
+			"asset_id": "ac_arch",
+			"x": 191,
+			"y": 106,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h220",
+			"asset_id": "ac_gate",
+			"x": 166,
+			"y": 219,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h221",
+			"asset_id": "ac_rail",
+			"x": 130,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h222",
+			"asset_id": "ac_rail",
+			"x": 138,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h223",
+			"asset_id": "ac_rail",
+			"x": 158,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h224",
+			"asset_id": "ac_rail",
+			"x": 166,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h225",
+			"asset_id": "ac_rail",
+			"x": 174,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h226",
+			"asset_id": "ac_rail",
+			"x": 182,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h227",
+			"asset_id": "ac_rail",
+			"x": 200,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h228",
+			"asset_id": "ac_rail",
+			"x": 128,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h229",
+			"asset_id": "ac_rail",
+			"x": 138,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h230",
+			"asset_id": "ac_rail",
+			"x": 157,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h231",
+			"asset_id": "ac_rail",
+			"x": 171,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h232",
+			"asset_id": "ac_rail",
+			"x": 179,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h233",
+			"asset_id": "ac_rail",
+			"x": 200,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h234",
+			"asset_id": "ac_rail",
+			"x": 214,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h235",
+			"asset_id": "ac_rail",
+			"x": 127,
+			"y": 102,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h236",
+			"asset_id": "ac_rail",
+			"x": 127,
+			"y": 110,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h237",
+			"asset_id": "ac_pier",
+			"x": 165,
+			"y": 112,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h238",
+			"asset_id": "ac_pier",
+			"x": 207,
+			"y": 112,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h239",
+			"asset_id": "ac_pier",
+			"x": 132,
+			"y": 100,
+			"rotation": 2
+		},
+		{
+			"instance_id": "h240",
+			"asset_id": "ac_pier",
+			"x": 214,
+			"y": 100,
+			"rotation": 2
+		},
+		{
+			"instance_id": "h241",
+			"asset_id": "ac_boat",
+			"x": 135,
+			"y": 108,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h242",
+			"asset_id": "ac_boat",
+			"x": 168,
+			"y": 109,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h243",
+			"asset_id": "ac_boat",
+			"x": 213,
+			"y": 109,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h244",
+			"asset_id": "ac_boat",
+			"x": 178,
+			"y": 103,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h245",
+			"asset_id": "ac_crane",
+			"x": 165,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h246",
+			"asset_id": "ac_crane",
+			"x": 213,
+			"y": 95,
+			"rotation": 2
+		},
+		{
+			"instance_id": "h247",
+			"asset_id": "ac_fish",
+			"x": 214,
+			"y": 121,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h248",
+			"asset_id": "ac_fish",
+			"x": 179,
+			"y": 121,
+			"rotation": 2
+		},
+		{
+			"instance_id": "h249",
+			"asset_id": "ac_tower",
+			"x": 127,
+			"y": 94,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h250",
+			"asset_id": "ac_tower",
+			"x": 219,
+			"y": 95,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h251",
+			"asset_id": "ac_rail",
+			"x": 54,
+			"y": 28,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h252",
+			"asset_id": "ac_rail",
+			"x": 54,
+			"y": 36,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h253",
+			"asset_id": "ac_rail",
+			"x": 54,
+			"y": 58,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h254",
+			"asset_id": "ac_rail",
+			"x": 54,
+			"y": 66,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h255",
+			"asset_id": "ac_rail",
+			"x": 32,
+			"y": 83,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h256",
+			"asset_id": "ac_rail",
+			"x": 40,
+			"y": 83,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h257",
+			"asset_id": "ac_rail",
+			"x": 95,
+			"y": 44,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h258",
+			"asset_id": "ac_rail",
+			"x": 95,
+			"y": 52,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h259",
+			"asset_id": "ac_rail",
+			"x": 109,
+			"y": 143,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h260",
+			"asset_id": "ac_rail",
+			"x": 109,
+			"y": 151,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h261",
+			"asset_id": "ac_rail",
+			"x": 109,
+			"y": 159,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h262",
+			"asset_id": "ac_rail",
+			"x": 109,
+			"y": 167,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h263",
+			"asset_id": "ac_rail",
+			"x": 111,
+			"y": 131,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h264",
+			"asset_id": "ac_rail",
+			"x": 119,
+			"y": 131,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w265",
+			"asset_id": "ac_bastion",
+			"x": 0,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w266",
+			"asset_id": "ac_bastion",
+			"x": 220,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w267",
+			"asset_id": "ac_bastion",
+			"x": 0,
+			"y": 220,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w268",
+			"asset_id": "ac_bastion",
+			"x": 220,
+			"y": 220,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w269",
+			"asset_id": "ac_bastion",
+			"x": 51,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w270",
+			"asset_id": "ac_bastion",
+			"x": 92,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w271",
+			"asset_id": "ac_bastion",
+			"x": 126,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w272",
+			"asset_id": "ac_bastion",
+			"x": 165,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w273",
+			"asset_id": "ac_bastion",
+			"x": 0,
+			"y": 40,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w274",
+			"asset_id": "ac_bastion",
+			"x": 0,
+			"y": 80,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w275",
+			"asset_id": "ac_bastion",
+			"x": 0,
+			"y": 110,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w276",
+			"asset_id": "ac_bastion",
+			"x": 0,
+			"y": 150,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w277",
+			"asset_id": "ac_bastion",
+			"x": 0,
+			"y": 202,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w278",
+			"asset_id": "ac_bastion",
+			"x": 40,
+			"y": 220,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w279",
+			"asset_id": "ac_bastion",
+			"x": 87,
+			"y": 220,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w280",
+			"asset_id": "ac_bastion",
+			"x": 135,
+			"y": 220,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w281",
+			"asset_id": "ac_bastion",
+			"x": 220,
+			"y": 48,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w282",
+			"asset_id": "ac_bastion",
+			"x": 220,
+			"y": 80,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w283",
+			"asset_id": "ac_bastion",
+			"x": 220,
+			"y": 145,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w284",
+			"asset_id": "ac_bastion",
+			"x": 220,
+			"y": 197,
+			"rotation": 0
+		},
+		{
+			"instance_id": "w285",
+			"asset_id": "ac_wall",
+			"x": 4,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w286",
+			"asset_id": "ac_flagwall",
+			"x": 16,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w287",
+			"asset_id": "ac_wallshort",
+			"x": 28,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w288",
+			"asset_id": "ac_wall",
+			"x": 39,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w289",
+			"asset_id": "ac_wall",
+			"x": 55,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w290",
+			"asset_id": "ac_flagwall",
+			"x": 67,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.52
+		},
+		{
+			"instance_id": "w291",
+			"asset_id": "ac_wall",
+			"x": 80,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w292",
+			"asset_id": "ac_walllong",
+			"x": 96,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.77
+		},
+		{
+			"instance_id": "w293",
+			"asset_id": "ac_flagwalllong",
+			"x": 111,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.77
+		},
+		{
+			"instance_id": "w294",
+			"asset_id": "ac_wall",
+			"x": 130,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w295",
+			"asset_id": "ac_flagwallshort",
+			"x": 142,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w296",
+			"asset_id": "ac_wall",
+			"x": 153,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w297",
+			"asset_id": "ac_wall",
+			"x": 169,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.52
+		},
+		{
+			"instance_id": "w298",
+			"asset_id": "ac_flagwall",
+			"x": 182,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.52
+		},
+		{
+			"instance_id": "w299",
+			"asset_id": "ac_wall",
+			"x": 195,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w300",
+			"asset_id": "ac_wall",
+			"x": 207,
+			"y": 0,
+			"rotation": 0,
+			"scale": 1.52
+		},
+		{
+			"instance_id": "w301",
+			"asset_id": "ac_wallshort",
+			"x": 222,
+			"y": 4,
+			"rotation": 1,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w302",
+			"asset_id": "ac_flagwallshort",
+			"x": 222,
+			"y": 15,
+			"rotation": 1,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w303",
+			"asset_id": "ac_wallshort",
+			"x": 222,
+			"y": 26,
+			"rotation": 1,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w304",
+			"asset_id": "ac_wallshort",
+			"x": 222,
+			"y": 37,
+			"rotation": 1,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w305",
+			"asset_id": "ac_walllong",
+			"x": 222,
+			"y": 52,
+			"rotation": 1,
+			"scale": 1.645
+		},
+		{
+			"instance_id": "w306",
+			"asset_id": "ac_flagwalllong",
+			"x": 222,
+			"y": 66,
+			"rotation": 1,
+			"scale": 1.645
+		},
+		{
+			"instance_id": "w307",
+			"asset_id": "ac_wallshort",
+			"x": 222,
+			"y": 84,
+			"rotation": 1,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w308",
+			"asset_id": "ac_wall",
+			"x": 222,
+			"y": 120,
+			"rotation": 1,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w309",
+			"asset_id": "ac_flagwall",
+			"x": 222,
+			"y": 132,
+			"rotation": 1,
+			"scale": 1.52
+		},
+		{
+			"instance_id": "w310",
+			"asset_id": "ac_wall",
+			"x": 222,
+			"y": 149,
+			"rotation": 1,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w311",
+			"asset_id": "ac_flagwall",
+			"x": 222,
+			"y": 161,
+			"rotation": 1,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w312",
+			"asset_id": "ac_wall",
+			"x": 222,
+			"y": 173,
+			"rotation": 1,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w313",
+			"asset_id": "ac_wall",
+			"x": 222,
+			"y": 185,
+			"rotation": 1,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w314",
+			"asset_id": "ac_wallshort",
+			"x": 222,
+			"y": 201,
+			"rotation": 1,
+			"scale": 1.25
+		},
+		{
+			"instance_id": "w315",
+			"asset_id": "ac_flagwallshort",
+			"x": 222,
+			"y": 211,
+			"rotation": 1,
+			"scale": 1.125
+		},
+		{
+			"instance_id": "w316",
+			"asset_id": "ac_wall",
+			"x": 4,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w317",
+			"asset_id": "ac_flagwall",
+			"x": 16,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w318",
+			"asset_id": "ac_wall",
+			"x": 28,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w319",
+			"asset_id": "ac_wallshort",
+			"x": 44,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w320",
+			"asset_id": "ac_flagwallshort",
+			"x": 55,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w321",
+			"asset_id": "ac_wallshort",
+			"x": 66,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.25
+		},
+		{
+			"instance_id": "w322",
+			"asset_id": "ac_wallshort",
+			"x": 76,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w323",
+			"asset_id": "ac_wallshort",
+			"x": 91,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w324",
+			"asset_id": "ac_flagwallshort",
+			"x": 102,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w325",
+			"asset_id": "ac_wallshort",
+			"x": 113,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w326",
+			"asset_id": "ac_wallshort",
+			"x": 124,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w327",
+			"asset_id": "ac_walllong",
+			"x": 139,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.645
+		},
+		{
+			"instance_id": "w328",
+			"asset_id": "ac_flagwall",
+			"x": 153,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.52
+		},
+		{
+			"instance_id": "w329",
+			"asset_id": "ac_wall",
+			"x": 174,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w330",
+			"asset_id": "ac_flagwallshort",
+			"x": 186,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w331",
+			"asset_id": "ac_wallshort",
+			"x": 197,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.375
+		},
+		{
+			"instance_id": "w332",
+			"asset_id": "ac_wall",
+			"x": 208,
+			"y": 222,
+			"rotation": 2,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w333",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 4,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w334",
+			"asset_id": "ac_flagwall",
+			"x": 0,
+			"y": 16,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w335",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 28,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w336",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 44,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w337",
+			"asset_id": "ac_flagwall",
+			"x": 0,
+			"y": 56,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w338",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 68,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w339",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 84,
+			"rotation": 3,
+			"scale": 1.52
+		},
+		{
+			"instance_id": "w340",
+			"asset_id": "ac_flagwall",
+			"x": 0,
+			"y": 97,
+			"rotation": 3,
+			"scale": 1.52
+		},
+		{
+			"instance_id": "w341",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 114,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w342",
+			"asset_id": "ac_flagwall",
+			"x": 0,
+			"y": 126,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w343",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 138,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w344",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 154,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w345",
+			"asset_id": "ac_flagwall",
+			"x": 0,
+			"y": 166,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w346",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 178,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w347",
+			"asset_id": "ac_wall",
+			"x": 0,
+			"y": 190,
+			"rotation": 3,
+			"scale": 1.5
+		},
+		{
+			"instance_id": "w348",
+			"asset_id": "ac_walllong",
+			"x": 0,
+			"y": 206,
+			"rotation": 3,
+			"scale": 1.645
+		},
+		{
+			"instance_id": "w349",
+			"asset_id": "ac_sluice",
+			"x": 221,
+			"y": 100,
+			"rotation": 1,
+			"scale": 2.5
+		},
+		{
+			"instance_id": "h221_b",
+			"asset_id": "ac_rail",
+			"x": 134,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h222_b",
+			"asset_id": "ac_rail",
+			"x": 142,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h223_b",
+			"asset_id": "ac_rail",
+			"x": 162,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h224_b",
+			"asset_id": "ac_rail",
+			"x": 170,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h225_b",
+			"asset_id": "ac_rail",
+			"x": 178,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h226_b",
+			"asset_id": "ac_rail",
+			"x": 186,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h227_b",
+			"asset_id": "ac_rail",
+			"x": 204,
+			"y": 99,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h228_b",
+			"asset_id": "ac_rail",
+			"x": 132,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h229_b",
+			"asset_id": "ac_rail",
+			"x": 142,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h230_b",
+			"asset_id": "ac_rail",
+			"x": 161,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h231_b",
+			"asset_id": "ac_rail",
+			"x": 175,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h232_b",
+			"asset_id": "ac_rail",
+			"x": 183,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h233_b",
+			"asset_id": "ac_rail",
+			"x": 204,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h234_b",
+			"asset_id": "ac_rail",
+			"x": 218,
+			"y": 120,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h235_b",
+			"asset_id": "ac_rail",
+			"x": 127,
+			"y": 106,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h236_b",
+			"asset_id": "ac_rail",
+			"x": 127,
+			"y": 114,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h251_b",
+			"asset_id": "ac_rail",
+			"x": 54,
+			"y": 32,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h252_b",
+			"asset_id": "ac_rail",
+			"x": 54,
+			"y": 40,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h253_b",
+			"asset_id": "ac_rail",
+			"x": 54,
+			"y": 62,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h254_b",
+			"asset_id": "ac_rail",
+			"x": 54,
+			"y": 70,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h255_b",
+			"asset_id": "ac_rail",
+			"x": 36,
+			"y": 83,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h256_b",
+			"asset_id": "ac_rail",
+			"x": 44,
+			"y": 83,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h257_b",
+			"asset_id": "ac_rail",
+			"x": 95,
+			"y": 48,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h258_b",
+			"asset_id": "ac_rail",
+			"x": 95,
+			"y": 56,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h259_b",
+			"asset_id": "ac_rail",
+			"x": 109,
+			"y": 147,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h260_b",
+			"asset_id": "ac_rail",
+			"x": 109,
+			"y": 155,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h261_b",
+			"asset_id": "ac_rail",
+			"x": 109,
+			"y": 163,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h262_b",
+			"asset_id": "ac_rail",
+			"x": 109,
+			"y": 171,
+			"rotation": 1
+		},
+		{
+			"instance_id": "h263_b",
+			"asset_id": "ac_rail",
+			"x": 115,
+			"y": 131,
+			"rotation": 0
+		},
+		{
+			"instance_id": "h264_b",
+			"asset_id": "ac_rail",
+			"x": 123,
+			"y": 131,
+			"rotation": 0
+		}
+	]
+}

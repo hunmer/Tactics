@@ -1,0 +1,207 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_fortress_dungeon_cell_bars_1",
+			"asset_id": "in_fortress_dungeon_cell_bars",
+			"x": 5,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_plank_bed_2",
+			"asset_id": "in_fortress_dungeon_plank_bed",
+			"x": 1,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_straw_pile_3",
+			"asset_id": "in_fortress_dungeon_straw_pile",
+			"x": 3,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_cell_bars_4",
+			"asset_id": "in_fortress_dungeon_cell_bars",
+			"x": 5,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_plank_bed_5",
+			"asset_id": "in_fortress_dungeon_plank_bed",
+			"x": 1,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_straw_pile_6",
+			"asset_id": "in_fortress_dungeon_straw_pile",
+			"x": 3,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_cell_bars_7",
+			"asset_id": "in_fortress_dungeon_cell_bars",
+			"x": 5,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_plank_bed_8",
+			"asset_id": "in_fortress_dungeon_plank_bed",
+			"x": 1,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_straw_pile_9",
+			"asset_id": "in_fortress_dungeon_straw_pile",
+			"x": 3,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_iron_door_10",
+			"asset_id": "in_fortress_dungeon_iron_door",
+			"x": 11,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_relic_dais_11",
+			"asset_id": "in_valley_keep_relic_dais",
+			"x": 20,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_gold_chest_12",
+			"asset_id": "in_valley_keep_gold_chest",
+			"x": 21,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_gold_chest_13",
+			"asset_id": "in_valley_keep_gold_chest",
+			"x": 23,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_command_tent_scroll_barrel_14",
+			"asset_id": "in_command_tent_scroll_barrel",
+			"x": 22,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_spear_rack_15",
+			"asset_id": "in_valley_keep_spear_rack",
+			"x": 15,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_shield_rack_16",
+			"asset_id": "in_valley_keep_shield_rack",
+			"x": 17,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_crates_17",
+			"asset_id": "in_valley_keep_crates",
+			"x": 24,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_crates_18",
+			"asset_id": "in_valley_keep_crates",
+			"x": 22,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_guard_table_19",
+			"asset_id": "in_fortress_dungeon_guard_table",
+			"x": 2,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_barrel_20",
+			"asset_id": "in_fortress_dungeon_barrel",
+			"x": 2,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_barrel_21",
+			"asset_id": "in_fortress_dungeon_barrel",
+			"x": 3,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_brazier_22",
+			"asset_id": "in_valley_keep_brazier",
+			"x": 16,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_brazier_23",
+			"asset_id": "in_valley_keep_brazier",
+			"x": 21,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_brazier_24",
+			"asset_id": "in_valley_keep_brazier",
+			"x": 14,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_brazier_25",
+			"asset_id": "in_valley_keep_brazier",
+			"x": 24,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_brazier_26",
+			"asset_id": "in_fortress_dungeon_brazier",
+			"x": 10,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_brazier_27",
+			"asset_id": "in_fortress_dungeon_brazier",
+			"x": 6,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_brazier_28",
+			"asset_id": "in_fortress_dungeon_brazier",
+			"x": 6,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_fortress_dungeon_brazier_29",
+			"asset_id": "in_fortress_dungeon_brazier",
+			"x": 12,
+			"y": 18,
+			"rotation": 0
+		}
+	]
+}

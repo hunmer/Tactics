@@ -1,0 +1,200 @@
+{
+	"user_assets": {
+		"sq_ash_field_cracked": {
+			"id": "sq_ash_field_cracked",
+			"name": "龟裂灰土",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_cracked.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 11489,
+			"sha256": "c5855c5e6dc2618a4327029ae35f84660265d77a354abaf27afde1f37f53474a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_ash_field_canal": {
+			"id": "sq_ash_field_canal",
+			"name": "旧渠石底",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_canal.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_ash_field_ash": {
+			"id": "sq_ash_field_ash",
+			"name": "灰潮硬壳",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_ash.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8680,
+			"sha256": "1ca9233a2a1440b5316d7f7a460f250c4c8cf567421608919565a88ef6c85c7d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_ash_field_dust": {
+			"id": "sq_ash_field_dust",
+			"name": "灰潮浮尘",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_dust.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 5807,
+			"sha256": "d63db13243bf90d7d85eea8ab17c337cb3790ae7ce2abb0650569cfff2396985",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_ash_field_furrow": {
+			"id": "sq_ash_field_furrow",
+			"name": "新翻田垄",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_furrow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10953,
+			"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_ash_field_gravel": {
+			"id": "sq_ash_field_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_ash_field_dstone": {
+			"id": "sq_ash_field_dstone",
+			"name": "石化碎堤",
+			"kind": "terrain",
+			"image": "tiles/sq_ash_field_dstone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9303,
+			"sha256": "4258118db0187038b858fb6c100c1419356adeb17620a8cb9253bc83eca7c183",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

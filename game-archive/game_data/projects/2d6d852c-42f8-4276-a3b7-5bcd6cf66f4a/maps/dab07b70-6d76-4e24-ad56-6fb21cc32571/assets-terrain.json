@@ -1,0 +1,172 @@
+{
+	"user_assets": {
+		"sq_old_post_slab": {
+			"id": "sq_old_post_slab",
+			"name": "哨所石台",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_slab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_post_grass": {
+			"id": "sq_old_post_grass",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_post_cliff": {
+			"id": "sq_old_post_cliff",
+			"name": "灰岩崖壁",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_cliff.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10241,
+			"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_post_stair": {
+			"id": "sq_old_post_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_post_road": {
+			"id": "sq_old_post_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_old_post_gravel": {
+			"id": "sq_old_post_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_old_post_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

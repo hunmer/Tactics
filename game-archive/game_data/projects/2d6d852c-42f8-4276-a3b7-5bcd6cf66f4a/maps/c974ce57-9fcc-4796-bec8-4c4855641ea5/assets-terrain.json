@@ -1,0 +1,157 @@
+{
+	"user_assets": {
+		"ch10_basalt_wall": {
+			"id": "ch10_basalt_wall",
+			"name": "黑玄武岩绝壁",
+			"kind": "terrain",
+			"image": "tiles/ch10_basalt_wall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4038,
+			"sha256": "6c053dae5cd8be7798246a166ee26152c5d8671c2ca34a4a0795388a9e01500c",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"wall",
+				"basalt"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_basalt_wall.webp"
+		},
+		"ch10_dark_slate_cliff": {
+			"id": "ch10_dark_slate_cliff",
+			"name": "苍脊深板岩崖坡",
+			"kind": "terrain",
+			"image": "tiles/ch10_dark_slate_cliff.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4134,
+			"sha256": "78e7714eafdf0b6dc8d5bc7675641fe33e150bbb8f596fd65d779835561f8c0a",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"mountain",
+				"cliff"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_dark_slate_cliff.webp"
+		},
+		"ch10_gravel_road": {
+			"id": "ch10_gravel_road",
+			"name": "冷夜灰砾官道",
+			"kind": "terrain",
+			"image": "tiles/ch10_gravel_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6330,
+			"sha256": "f98146108cb7f5a674ca314529e90a20afd2393e255009569ab5496a6aeabd1d",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"road",
+				"gravel"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch10_gravel_road.webp"
+		},
+		"ch09_dead_snow_dust": {
+			"id": "ch09_dead_snow_dust",
+			"name": "死雪石粉积洼",
+			"kind": "terrain",
+			"image": "tiles/ch09_dead_snow_dust.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 2646,
+			"sha256": "710614f3292aa47444159b6f909b3d54307648c7c135fbe223ee4934b33fd521",
+			"saved": true,
+			"tags": [
+				"ash",
+				"dust"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch09_dead_snow_dust.webp"
+		},
+		"ch07_battlement_fort": {
+			"id": "ch07_battlement_fort",
+			"name": "城垛防御砖台",
+			"kind": "terrain",
+			"image": "tiles/ch07_battlement_fort.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4890,
+			"sha256": "899a53ea6669d14b928ae4d89939e6e66cd052ced66c352b5eee6b3b2da791ec",
+			"saved": true,
+			"tags": [
+				"fort",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch07_battlement_fort.webp"
+		}
+	}
+}

@@ -1,0 +1,102 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch05_beacon_n",
+			"asset_id": "ch05_beacon_tower",
+			"x": 16,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch05_beacon_w",
+			"asset_id": "ch05_beacon_tower",
+			"x": 16,
+			"y": 33,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch05_beacon_e",
+			"asset_id": "ch05_beacon_tower",
+			"x": 33,
+			"y": 16,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch05_beacon_s",
+			"asset_id": "ch05_beacon_tower",
+			"x": 33,
+			"y": 33,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch05_wall_nw_1",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 16,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch05_wall_nw_2",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 16,
+			"y": 28,
+			"rotation": 2
+		},
+		{
+			"instance_id": "ch05_wall_ne_1",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 20,
+			"y": 16,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch05_wall_ne_2",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 28,
+			"y": 16,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch05_wall_sw_1",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 20,
+			"y": 34,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch05_wall_sw_2",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 28,
+			"y": 34,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch05_wall_se_1",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 34,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch05_wall_se_2",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 34,
+			"y": 28,
+			"rotation": 2
+		},
+		{
+			"instance_id": "ch05_post_station",
+			"asset_id": "ch05_post_station_ruin",
+			"x": 42,
+			"y": 36,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch05_wagon",
+			"asset_id": "ch05_broken_wagon",
+			"x": 44,
+			"y": 46,
+			"rotation": 0
+		}
+	]
+}

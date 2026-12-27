@@ -169,7 +169,7 @@ func face(sprite: UnitSprite3D, world: Vector3) -> void:
 
 
 func show_bubble(sprite: UnitSprite3D, text: String) -> void:
-	_bubble.show_cutscene_text(text, sprite, town.board.camera)
+	_bubble.show_text(text, sprite, town.board.camera)
 	_bubble.displayed = true
 
 

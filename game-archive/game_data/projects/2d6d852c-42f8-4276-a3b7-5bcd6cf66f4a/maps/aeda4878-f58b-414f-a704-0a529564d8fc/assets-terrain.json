@@ -1,0 +1,88 @@
+{
+	"user_assets": {
+		"in_command_tent_tentwall": {
+			"id": "in_command_tent_tentwall",
+			"name": "帆布矮帐壁",
+			"kind": "terrain",
+			"image": "tiles/in_command_tent_tentwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10851,
+			"sha256": "369b21fdbe9bad890ac688e1b96562be007abd25e1d4b1727ce754f0ce6331b7",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_command_tent_dirt": {
+			"id": "in_command_tent_dirt",
+			"name": "夯土地面",
+			"kind": "terrain",
+			"image": "tiles/in_command_tent_dirt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10067,
+			"sha256": "f49b5aa37dc34ca99e334839d1f8711b2dc0575538d4fec0db5a5fb9d4803386",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_command_tent_woolrug": {
+			"id": "in_command_tent_woolrug",
+			"name": "砖红旧毯",
+			"kind": "terrain",
+			"image": "tiles/in_command_tent_woolrug.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9809,
+			"sha256": "90f8289aa7d7b3d2087cbd386c59edcdc3ac5e1581e142fc29918e25b0d9acb2",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

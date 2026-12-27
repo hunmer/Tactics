@@ -1,0 +1,640 @@
+{
+	"cutscenes": [
+		{
+			"id": "prison_lockpick",
+			"title": "弃子的反水",
+			"trigger": "story",
+			"captions": {
+				"chapter": "ch06",
+				"scene": "ch06_mid_thief_defects"
+			},
+			"cast": {
+				"hero": "@leader",
+				"oligarch": "黑市寡头",
+				"thief": "窃贼",
+				"best_friend": "挚友",
+				"mercenary": "佣兵",
+				"elf": "精灵",
+				"a": "搬运工甲",
+				"b": "搬运工乙",
+				"d": "搬运工丙"
+			},
+			"steps": [
+				{
+					"op": "place",
+					"actor": "hero",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "oligarch",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "thief",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "best_friend",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "mercenary",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "elf",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "a",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "b",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "d",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "hero",
+					"to": [
+						9,
+						19
+					]
+				},
+				{
+					"op": "place",
+					"actor": "best_friend",
+					"to": [
+						10,
+						20
+					]
+				},
+				{
+					"op": "place",
+					"actor": "mercenary",
+					"to": [
+						7,
+						19
+					]
+				},
+				{
+					"op": "place",
+					"actor": "oligarch",
+					"to": [
+						12,
+						16
+					]
+				},
+				{
+					"op": "place",
+					"actor": "thief",
+					"to": [
+						9,
+						16
+					]
+				},
+				{
+					"op": "place",
+					"actor": "a",
+					"to": [
+						7,
+						14
+					]
+				},
+				{
+					"op": "place",
+					"actor": "b",
+					"to": [
+						7,
+						15
+					]
+				},
+				{
+					"op": "place",
+					"actor": "d",
+					"to": [
+						7,
+						16
+					]
+				},
+				{
+					"op": "camera",
+					"focus": [
+						10,
+						16
+					],
+					"seconds": 0
+				},
+				{
+					"op": "face",
+					"actor": "oligarch",
+					"to": "thief"
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": "oligarch"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "thief"
+				},
+				{
+					"op": "face",
+					"actor": "best_friend",
+					"to": "thief"
+				},
+				{
+					"op": "face",
+					"actor": "mercenary",
+					"to": "thief"
+				},
+				{
+					"op": "say",
+					"line": 0,
+					"emote": "alert"
+				},
+				{
+					"op": "say",
+					"line": 1,
+					"emote": "anger"
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": "hero"
+				},
+				{
+					"op": "say",
+					"line": 3
+				},
+				{
+					"op": "move",
+					"actor": "best_friend",
+					"to": [
+						10,
+						18
+					]
+				},
+				{
+					"op": "face",
+					"actor": "best_friend",
+					"to": "thief"
+				},
+				{
+					"op": "say",
+					"line": 4
+				},
+				{
+					"op": "camera",
+					"focus": [
+						8,
+						16
+					],
+					"seconds": 0.5
+				},
+				{
+					"op": "move",
+					"actor": "thief",
+					"to": [
+						8,
+						14
+					]
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": "a"
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "say",
+					"line": 6,
+					"emote": "question"
+				},
+				{
+					"op": "move",
+					"actor": "thief",
+					"to": [
+						8,
+						15
+					]
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": "b"
+				},
+				{
+					"op": "say",
+					"line": 7
+				},
+				{
+					"op": "move",
+					"actor": "thief",
+					"to": [
+						8,
+						16
+					]
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": "d"
+				},
+				{
+					"op": "say",
+					"line": 8
+				},
+				{
+					"op": "face",
+					"actor": "mercenary",
+					"to": "d"
+				},
+				{
+					"op": "say",
+					"line": 9
+				},
+				{
+					"op": "say",
+					"line": 10,
+					"emote": "alert"
+				},
+				{
+					"op": "move",
+					"actor": "d",
+					"to": [
+						6,
+						25
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "move",
+					"actor": "b",
+					"to": [
+						7,
+						24
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "move",
+					"actor": "a",
+					"to": [
+						8,
+						23
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": "hero"
+				},
+				{
+					"op": "say",
+					"line": 11
+				},
+				{
+					"op": "join"
+				},
+				{
+					"op": "place",
+					"actor": "a",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "b",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "d",
+					"to": null
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": [
+						9,
+						10
+					]
+				},
+				{
+					"op": "say",
+					"line": 12
+				},
+				{
+					"op": "move",
+					"actor": "thief",
+					"to": [
+						9,
+						10
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "camera",
+					"focus": [
+						10,
+						12
+					],
+					"seconds": 0.9
+				},
+				{
+					"op": "join"
+				}
+			]
+		},
+		{
+			"id": "vault_ledger",
+			"title": "密室夺卷",
+			"trigger": "story",
+			"captions": {
+				"chapter": "ch06",
+				"scene": "ch06_mid_vault_breach"
+			},
+			"cast": {
+				"hero": "@leader",
+				"oligarch": "黑市寡头",
+				"thief": "窃贼",
+				"best_friend": "挚友",
+				"mercenary": "佣兵",
+				"elf": "精灵",
+				"a": "搬运工甲",
+				"b": "搬运工乙",
+				"d": "搬运工丙"
+			},
+			"steps": [
+				{
+					"op": "place",
+					"actor": "hero",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "oligarch",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "thief",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "best_friend",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "mercenary",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "elf",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "a",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "b",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "d",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "hero",
+					"to": [
+						18,
+						10
+					]
+				},
+				{
+					"op": "place",
+					"actor": "best_friend",
+					"to": [
+						17,
+						9
+					]
+				},
+				{
+					"op": "place",
+					"actor": "elf",
+					"to": [
+						18,
+						12
+					]
+				},
+				{
+					"op": "place",
+					"actor": "oligarch",
+					"to": [
+						21,
+						6
+					]
+				},
+				{
+					"op": "place",
+					"actor": "thief",
+					"to": [
+						19,
+						11
+					]
+				},
+				{
+					"op": "place",
+					"actor": "mercenary",
+					"to": [
+						16,
+						10
+					]
+				},
+				{
+					"op": "camera",
+					"focus": [
+						20,
+						9
+					],
+					"seconds": 0
+				},
+				{
+					"op": "face",
+					"actor": "oligarch",
+					"to": "thief"
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": "oligarch"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "oligarch"
+				},
+				{
+					"op": "face",
+					"actor": "best_friend",
+					"to": "oligarch"
+				},
+				{
+					"op": "face",
+					"actor": "elf",
+					"to": "oligarch"
+				},
+				{
+					"op": "say",
+					"line": 0,
+					"emote": "anger"
+				},
+				{
+					"op": "say",
+					"line": 1
+				},
+				{
+					"op": "move",
+					"actor": "thief",
+					"to": [
+						21,
+						10
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "join"
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": [
+						21,
+						9
+					]
+				},
+				{
+					"op": "wait",
+					"seconds": 0.3
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": [
+						21,
+						11
+					]
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "face",
+					"actor": "thief",
+					"to": "oligarch"
+				},
+				{
+					"op": "say",
+					"line": 3
+				},
+				{
+					"op": "face",
+					"actor": "oligarch",
+					"to": [
+						21,
+						5
+					]
+				},
+				{
+					"op": "say",
+					"line": 4,
+					"emote": "alert"
+				},
+				{
+					"op": "move",
+					"actor": "elf",
+					"to": [
+						18,
+						9
+					]
+				},
+				{
+					"op": "face",
+					"actor": "elf",
+					"to": "oligarch"
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "move",
+					"actor": "best_friend",
+					"to": [
+						20,
+						6
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "camera",
+					"focus": [
+						20,
+						6
+					],
+					"seconds": 0.65
+				},
+				{
+					"op": "join"
+				},
+				{
+					"op": "face",
+					"actor": "best_friend",
+					"to": "oligarch"
+				},
+				{
+					"op": "say",
+					"line": 6,
+					"emote": "anger"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,60 @@
+{
+	"user_assets": {
+		"in_infirmary_timberwall": {
+			"id": "in_infirmary_timberwall",
+			"name": "木筋灰泥矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_infirmary_timberwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9196,
+			"sha256": "095ddebe8b8194867ed6fc8c6a00c9f1699065875a6c4951369a3899853220bd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_infirmary_oak": {
+			"id": "in_infirmary_oak",
+			"name": "橡木地板",
+			"kind": "terrain",
+			"image": "tiles/in_infirmary_oak.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10182,
+			"sha256": "8efce500218b745407a909f7e4ca2ab0de1c07c302c282006047f70c87c22d43",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

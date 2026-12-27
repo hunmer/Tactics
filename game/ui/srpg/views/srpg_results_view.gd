@@ -32,13 +32,13 @@ func _rebuild() -> void:
 	title.text = str(model.get("title", ""))
 	title.visible = not title.text.is_empty() and title.text not in ["胜利", "失败", "战斗结束"]
 	title.tooltip_text = title.text
-	_layout.get_node("%Summary").text = str(model.get("summary", model.get("placeholder_notice", "等待战斗结算结果")))
+	var summary := _layout.get_node("%Summary") as Label
+	summary.text = str(model.get("summary", model.get("placeholder_notice", "等待战斗结算结果")))
+	summary.visible = not summary.text.is_empty()
 	var saved := _layout.get_node("%Persistence") as Label
-	saved.visible = model.has("persisted")
+	saved.visible = model.has("persisted") and outcome not in ["win", "victory"]
 	saved.text = "进度已保存" if model.get("persisted", false) else "进度尚未保存"
 	saved.theme_type_variation = ComponentThemeScript.SRPG_CAPTION if model.get("persisted", false) else ComponentThemeScript.SRPG_RED
-	if outcome in ["win", "victory"] and model.has("gold_before") and model.has("gold_after"):
-		saved.text = "资金  %d G → %d G    ·    %s" % [model.gold_before, model.gold_after, saved.text]
 	_layout.get_node("%RetryButton").disabled = not bool(model.get("can_retry", false))
 	_layout.get_node("%ContinueButton").disabled = not bool(model.get("can_continue", false))
 	for entry in model.get("rewards", []):

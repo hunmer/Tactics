@@ -1,0 +1,76 @@
+{
+	"playerUnits": [
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 10,
+			"x": 10,
+			"y": 8
+		},
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 10,
+			"x": 12,
+			"y": 10
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 10,
+			"x": 11,
+			"y": 11
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 10,
+			"x": 14,
+			"y": 10
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "lancer",
+			"name": "帝国捕马队长",
+			"level": 11,
+			"x": 18,
+			"y": 13
+		},
+		{
+			"class": "lancer",
+			"name": "帝国捕马骑手",
+			"level": 10,
+			"x": 17,
+			"y": 14
+		},
+		{
+			"class": "soldier",
+			"name": "帝国套索兵",
+			"level": 9,
+			"x": 18,
+			"y": 11
+		},
+		{
+			"class": "soldier",
+			"name": "帝国套索兵",
+			"level": 9,
+			"x": 17,
+			"y": 12
+		},
+		{
+			"class": "archer",
+			"name": "帝国弩手",
+			"level": 9,
+			"x": 6,
+			"y": 8
+		},
+		{
+			"class": "soldier",
+			"name": "帝国套索兵",
+			"level": 9,
+			"x": 5,
+			"y": 11
+		}
+	]
+}

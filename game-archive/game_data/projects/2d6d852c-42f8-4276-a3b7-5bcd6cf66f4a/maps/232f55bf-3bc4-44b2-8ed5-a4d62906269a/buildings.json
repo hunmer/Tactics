@@ -1,0 +1,291 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch14b_0",
+			"asset_id": "ch07_wall_segment",
+			"x": 2,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_1",
+			"asset_id": "ch07_wall_segment",
+			"x": 3,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_2",
+			"asset_id": "ch07_wall_segment",
+			"x": 4,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_3",
+			"asset_id": "ch07_wall_segment",
+			"x": 5,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_4",
+			"asset_id": "ch07_wall_segment",
+			"x": 6,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_5",
+			"asset_id": "ch07_wall_segment",
+			"x": 7,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_6",
+			"asset_id": "ch07_wall_segment",
+			"x": 8,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_7",
+			"asset_id": "ch07_wall_segment",
+			"x": 9,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_8",
+			"asset_id": "ch07_wall_segment",
+			"x": 10,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_9",
+			"asset_id": "ch07_watch_bastion",
+			"x": 11,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_10",
+			"asset_id": "ch07_watch_bastion",
+			"x": 16,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_11",
+			"asset_id": "ch07_wall_segment",
+			"x": 17,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_12",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_13",
+			"asset_id": "ch07_wall_segment",
+			"x": 19,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_14",
+			"asset_id": "ch07_wall_segment",
+			"x": 20,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_15",
+			"asset_id": "ch07_wall_segment",
+			"x": 23,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_16",
+			"asset_id": "ch07_wall_segment",
+			"x": 24,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_17",
+			"asset_id": "ch07_wall_segment",
+			"x": 25,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_18",
+			"asset_id": "ch07_wall_segment",
+			"x": 2,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_19",
+			"asset_id": "ch07_wall_segment",
+			"x": 3,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_20",
+			"asset_id": "ch07_wall_segment",
+			"x": 4,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_21",
+			"asset_id": "ch07_wall_segment",
+			"x": 7,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_22",
+			"asset_id": "ch07_wall_segment",
+			"x": 8,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_23",
+			"asset_id": "ch07_wall_segment",
+			"x": 9,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_24",
+			"asset_id": "ch07_wall_segment",
+			"x": 10,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_25",
+			"asset_id": "ch07_watch_bastion",
+			"x": 11,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_26",
+			"asset_id": "ch07_watch_bastion",
+			"x": 16,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_27",
+			"asset_id": "ch07_wall_segment",
+			"x": 17,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_28",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_29",
+			"asset_id": "ch07_wall_segment",
+			"x": 19,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_30",
+			"asset_id": "ch07_wall_segment",
+			"x": 20,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_31",
+			"asset_id": "ch07_wall_segment",
+			"x": 21,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_32",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_33",
+			"asset_id": "ch07_wall_segment",
+			"x": 23,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_34",
+			"asset_id": "ch07_wall_segment",
+			"x": 24,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_35",
+			"asset_id": "ch07_wall_segment",
+			"x": 25,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_36",
+			"asset_id": "ch07_gabled_infirmary",
+			"x": 4,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_37",
+			"asset_id": "ch07_gabled_infirmary",
+			"x": 20,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_38",
+			"asset_id": "ch07_battering_ram_wreck",
+			"x": 8,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_39",
+			"asset_id": "ch07_bell_tower_ruin",
+			"x": 3,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14b_40",
+			"asset_id": "ch07_bell_tower_ruin",
+			"x": 22,
+			"y": 15,
+			"rotation": 0
+		}
+	]
+}

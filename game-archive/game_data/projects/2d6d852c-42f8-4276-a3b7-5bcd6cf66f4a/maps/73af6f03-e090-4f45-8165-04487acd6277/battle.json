@@ -1,0 +1,141 @@
+{
+	"victory": {
+		"type": "defend_turns",
+		"turns": 10,
+		"full_duration": true
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角",
+			"精灵同伴"
+		],
+		"escape": {
+			"zone": [
+				14,
+				14,
+				14,
+				14
+			],
+			"label": "古碑核心"
+		}
+	},
+	"reinforcements": [
+		{
+			"units": [
+				{
+					"class": "soldier",
+					"name": "南麓净化队1",
+					"level": 12,
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "南麓净化队2",
+					"level": 12,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 11,
+					"y": 25
+				},
+				{
+					"x": 15,
+					"y": 25
+				}
+			],
+			"turn": 3
+		},
+		{
+			"units": [
+				{
+					"class": "lancer",
+					"name": "北麓净化队1",
+					"level": 12,
+					"ai": "hunt"
+				},
+				{
+					"class": "lancer",
+					"name": "北麓净化队2",
+					"level": 12,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 11,
+					"y": 2
+				},
+				{
+					"x": 16,
+					"y": 2
+				}
+			],
+			"turn": 6
+		},
+		{
+			"units": [
+				{
+					"class": "bishop",
+					"name": "圣裁主教1",
+					"level": 12,
+					"ai": "hunt"
+				},
+				{
+					"class": "bishop",
+					"name": "圣裁主教2",
+					"level": 12,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 3,
+					"y": 14
+				},
+				{
+					"x": 24,
+					"y": 14
+				}
+			],
+			"turn": 8
+		}
+	],
+	"battle_events": [
+		{
+			"id": "coercion",
+			"trigger": {
+				"type": "turn",
+				"turn": 4
+			},
+			"action": {
+				"type": "story",
+				"act": "ch14a_mid_coercion"
+			}
+		},
+		{
+			"id": "silver",
+			"trigger": {
+				"type": "turn",
+				"turn": 8
+			},
+			"action": {
+				"type": "weather",
+				"weather": "snow"
+			}
+		},
+		{
+			"id": "sacrifice",
+			"trigger": {
+				"type": "turn",
+				"turn": 10
+			},
+			"action": {
+				"type": "story",
+				"act": "ch14a_mid_sacrifice"
+			}
+		}
+	]
+}

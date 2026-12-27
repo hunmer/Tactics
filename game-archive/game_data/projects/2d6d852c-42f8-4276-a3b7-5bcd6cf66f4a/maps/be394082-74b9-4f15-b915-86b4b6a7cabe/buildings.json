@@ -1,0 +1,67 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch13b_0",
+			"asset_id": "ch12a_medic_tent",
+			"x": 6,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13b_1",
+			"asset_id": "ch12a_medic_tent",
+			"x": 19,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13b_2",
+			"asset_id": "ch12a_medic_tent",
+			"x": 11,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13b_3",
+			"asset_id": "ch12a_medic_tent",
+			"x": 15,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13b_4",
+			"asset_id": "ch12a_broken_palisade",
+			"x": 9,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13b_5",
+			"asset_id": "ch12a_broken_palisade",
+			"x": 15,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13b_6",
+			"asset_id": "ch10_covered_convoy_wagon",
+			"x": 9,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13b_7",
+			"asset_id": "ch10_covered_convoy_wagon",
+			"x": 16,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13b_8",
+			"asset_id": "ch12a_outpost_hut",
+			"x": 12,
+			"y": 2,
+			"rotation": 0
+		}
+	]
+}

@@ -1,0 +1,92 @@
+{
+	"victory": {
+		"type": "reach_zone",
+		"zone": [
+			24,
+			11,
+			26,
+			16
+		],
+		"label": "东侧隘口",
+		"min_units": 5,
+		"or_defeat": "前哨指挥官"
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角挚友"
+		]
+	},
+	"reinforcements": [
+		{
+			"units": [
+				{
+					"class": "soldier",
+					"name": "截击步兵1",
+					"level": 11,
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "截击步兵2",
+					"level": 11,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 8,
+					"y": 6
+				},
+				{
+					"x": 8,
+					"y": 7
+				}
+			],
+			"turn": 3
+		}
+	],
+	"battle_events": [
+		{
+			"id": "trial",
+			"trigger": {
+				"type": "turn",
+				"turn": 3
+			},
+			"action": {
+				"type": "story",
+				"act": "ch13a_mid_trial"
+			}
+		},
+		{
+			"id": "reunion",
+			"trigger": {
+				"type": "turn",
+				"turn": 5
+			},
+			"action": {
+				"type": "story",
+				"act": "ch13a_find_hero"
+			}
+		},
+		{
+			"id": "thaw",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					18,
+					9,
+					25,
+					17
+				]
+			},
+			"action": {
+				"type": "weather",
+				"weather": "clear"
+			}
+		}
+	],
+	"absent": [
+		"主角"
+	]
+}

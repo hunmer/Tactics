@@ -1,0 +1,69 @@
+{
+	"playerUnits": [
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 6,
+			"x": 7,
+			"y": 5
+		},
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 5,
+			"x": 13,
+			"y": 16
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 5,
+			"x": 14,
+			"y": 17
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 5,
+			"x": 13,
+			"y": 17
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "berserker",
+			"name": "马匪头目",
+			"level": 6,
+			"x": 11,
+			"y": 6
+		},
+		{
+			"class": "soldier",
+			"name": "马匪甲",
+			"level": 5,
+			"x": 10,
+			"y": 5
+		},
+		{
+			"class": "soldier",
+			"name": "马匪乙",
+			"level": 5,
+			"x": 10,
+			"y": 6
+		},
+		{
+			"class": "archer",
+			"name": "马匪弓手",
+			"level": 5,
+			"x": 12,
+			"y": 7
+		},
+		{
+			"class": "lancer",
+			"name": "马匪骑手",
+			"level": 5,
+			"x": 13,
+			"y": 9
+		}
+	]
+}

@@ -1,0 +1,343 @@
+{
+	"cutscenes": [
+		{
+			"id": "stable_roll_call",
+			"title": "钱袋与旧羊皮",
+			"trigger": "story",
+			"captions": {
+				"chapter": "ch02",
+				"scene": "ch02_pre_hire_allies"
+			},
+			"cast": {
+				"hero": "@leader",
+				"adjutant": "骑士团副官",
+				"merc_archer": "佣兵弓手",
+				"priest": "灰袍老人",
+				"wounded": "伤兵",
+				"refugee": "难民",
+				"driver": "车夫"
+			},
+			"steps": [
+				{
+					"op": "place",
+					"actor": "hero",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "adjutant",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "merc_archer",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "priest",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "wounded",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "refugee",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "driver",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "hero",
+					"to": [
+						10,
+						13
+					]
+				},
+				{
+					"op": "place",
+					"actor": "adjutant",
+					"to": [
+						10,
+						11
+					]
+				},
+				{
+					"op": "place",
+					"actor": "merc_archer",
+					"to": [
+						6,
+						10
+					]
+				},
+				{
+					"op": "place",
+					"actor": "priest",
+					"to": [
+						12,
+						22
+					]
+				},
+				{
+					"op": "place",
+					"actor": "wounded",
+					"to": [
+						11,
+						22
+					]
+				},
+				{
+					"op": "place",
+					"actor": "refugee",
+					"to": [
+						14,
+						12
+					]
+				},
+				{
+					"op": "place",
+					"actor": "driver",
+					"to": [
+						14,
+						10
+					]
+				},
+				{
+					"op": "camera",
+					"focus": [
+						10,
+						11
+					],
+					"seconds": 0
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "adjutant"
+				},
+				{
+					"op": "face",
+					"actor": "adjutant",
+					"to": "hero"
+				},
+				{
+					"op": "face",
+					"actor": "driver",
+					"to": "adjutant"
+				},
+				{
+					"op": "face",
+					"actor": "merc_archer",
+					"to": "adjutant"
+				},
+				{
+					"op": "say",
+					"line": 0
+				},
+				{
+					"op": "face",
+					"actor": "adjutant",
+					"to": "merc_archer"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "merc_archer"
+				},
+				{
+					"op": "say",
+					"line": 1
+				},
+				{
+					"op": "move",
+					"actor": "merc_archer",
+					"to": [
+						8,
+						11
+					]
+				},
+				{
+					"op": "say",
+					"line": 2,
+					"emote": "alert"
+				},
+				{
+					"op": "say",
+					"line": 3,
+					"emote": "question"
+				},
+				{
+					"op": "say",
+					"line": 4
+				},
+				{
+					"op": "move",
+					"actor": "hero",
+					"to": [
+						9,
+						12
+					]
+				},
+				{
+					"op": "face",
+					"actor": "merc_archer",
+					"to": "hero"
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "say",
+					"line": 6,
+					"emote": "question"
+				},
+				{
+					"op": "camera",
+					"focus": [
+						12,
+						22
+					],
+					"seconds": 1.1
+				},
+				{
+					"op": "face",
+					"actor": "priest",
+					"to": "wounded"
+				},
+				{
+					"op": "face",
+					"actor": "wounded",
+					"to": "priest"
+				},
+				{
+					"op": "say",
+					"line": 7
+				},
+				{
+					"op": "say",
+					"line": 8
+				},
+				{
+					"op": "move",
+					"actor": "hero",
+					"to": [
+						12,
+						21
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "move",
+					"actor": "adjutant",
+					"to": [
+						10,
+						20
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "join"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "priest"
+				},
+				{
+					"op": "face",
+					"actor": "priest",
+					"to": "hero"
+				},
+				{
+					"op": "say",
+					"line": 9
+				},
+				{
+					"op": "say",
+					"line": 10
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "wounded"
+				},
+				{
+					"op": "move",
+					"actor": "priest",
+					"to": [
+						13,
+						22
+					]
+				},
+				{
+					"op": "face",
+					"actor": "priest",
+					"to": [
+						13,
+						23
+					]
+				},
+				{
+					"op": "wait",
+					"seconds": 0.25
+				},
+				{
+					"op": "move",
+					"actor": "priest",
+					"to": [
+						15,
+						22
+					]
+				},
+				{
+					"op": "face",
+					"actor": "priest",
+					"to": [
+						15,
+						23
+					]
+				},
+				{
+					"op": "say",
+					"line": 11
+				},
+				{
+					"op": "move",
+					"actor": "priest",
+					"to": [
+						13,
+						21
+					]
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "priest"
+				},
+				{
+					"op": "face",
+					"actor": "priest",
+					"to": "hero"
+				},
+				{
+					"op": "say",
+					"line": 12
+				},
+				{
+					"op": "say",
+					"line": 13
+				}
+			]
+		}
+	]
+}

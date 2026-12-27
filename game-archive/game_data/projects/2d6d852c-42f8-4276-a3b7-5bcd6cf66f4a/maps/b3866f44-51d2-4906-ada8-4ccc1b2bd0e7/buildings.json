@@ -1,0 +1,137 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch15a_0",
+			"asset_id": "ch09_altar_arch_ruin",
+			"x": 6,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_1",
+			"asset_id": "ch09_altar_arch_ruin",
+			"x": 6,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_2",
+			"asset_id": "ch09_standing_pillar",
+			"x": 7,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_3",
+			"asset_id": "ch09_standing_pillar",
+			"x": 7,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_4",
+			"asset_id": "ch09_standing_pillar",
+			"x": 7,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_5",
+			"asset_id": "ch09_standing_pillar",
+			"x": 7,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_6",
+			"asset_id": "ch09_standing_pillar",
+			"x": 7,
+			"y": 30,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_7",
+			"asset_id": "ch04_cold_brazier",
+			"x": 8,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_8",
+			"asset_id": "ch09_altar_arch_ruin",
+			"x": 26,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_9",
+			"asset_id": "ch09_altar_arch_ruin",
+			"x": 26,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_10",
+			"asset_id": "ch09_standing_pillar",
+			"x": 27,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_11",
+			"asset_id": "ch09_standing_pillar",
+			"x": 27,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_12",
+			"asset_id": "ch09_standing_pillar",
+			"x": 27,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_13",
+			"asset_id": "ch09_standing_pillar",
+			"x": 27,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_14",
+			"asset_id": "ch09_standing_pillar",
+			"x": 27,
+			"y": 30,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_15",
+			"asset_id": "ch04_cold_brazier",
+			"x": 28,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_16",
+			"asset_id": "ch09_altar_stele",
+			"x": 17,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_17",
+			"asset_id": "ch04_cold_brazier",
+			"x": 13,
+			"y": 27,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15a_18",
+			"asset_id": "ch04_cold_brazier",
+			"x": 21,
+			"y": 27,
+			"rotation": 0
+		}
+	]
+}

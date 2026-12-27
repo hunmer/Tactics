@@ -1,0 +1,144 @@
+{
+	"user_assets": {
+		"fr_shattered_moon_camp_rock": {
+			"id": "fr_shattered_moon_camp_rock",
+			"name": "灰岩",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_rock.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10241,
+			"sha256": "339d3b904395ba68c484abcb3778940ee18db3c10dcc73373abc29e5e1383892",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_shattered_moon_camp_camp": {
+			"id": "fr_shattered_moon_camp_camp",
+			"name": "营地碎石",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_camp.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "380a7473a2c27cd7ca47dbaf3a074c8a5bb4d7a34691b510f6e521b1fc0f3953",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_shattered_moon_camp_stair": {
+			"id": "fr_shattered_moon_camp_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_shattered_moon_camp_dirt": {
+			"id": "fr_shattered_moon_camp_dirt",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_dirt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_shattered_moon_camp_gravel": {
+			"id": "fr_shattered_moon_camp_gravel",
+			"name": "碎石路",
+			"kind": "terrain",
+			"image": "tiles/fr_shattered_moon_camp_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

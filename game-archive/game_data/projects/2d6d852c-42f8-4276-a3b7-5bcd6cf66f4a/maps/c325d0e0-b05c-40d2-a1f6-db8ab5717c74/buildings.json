@@ -1,0 +1,179 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_elsath_sanctum_crypt_stair_1",
+			"asset_id": "in_elsath_sanctum_crypt_stair",
+			"x": 17,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_broken_statue_2",
+			"asset_id": "in_elsath_sanctum_broken_statue",
+			"x": 9,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_altar_3",
+			"asset_id": "in_elsath_sanctum_altar",
+			"x": 9,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_fallen_statue_4",
+			"asset_id": "in_elsath_sanctum_fallen_statue",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_holy_gate_5",
+			"asset_id": "in_elsath_sanctum_holy_gate",
+			"x": 8,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_6",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 3,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_7",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 3,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_8",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 3,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_9",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 16,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_column_10",
+			"asset_id": "in_elsath_sanctum_column",
+			"x": 16,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_broken_column_11",
+			"asset_id": "in_elsath_sanctum_broken_column",
+			"x": 15,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_pew_12",
+			"asset_id": "in_elsath_sanctum_pew",
+			"x": 5,
+			"y": 8,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_elsath_sanctum_pew_13",
+			"asset_id": "in_elsath_sanctum_pew",
+			"x": 12,
+			"y": 8,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_elsath_sanctum_pew_14",
+			"asset_id": "in_elsath_sanctum_pew",
+			"x": 5,
+			"y": 10,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_elsath_sanctum_pew_15",
+			"asset_id": "in_elsath_sanctum_pew",
+			"x": 12,
+			"y": 10,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_elsath_sanctum_pew_16",
+			"asset_id": "in_elsath_sanctum_pew",
+			"x": 5,
+			"y": 12,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_elsath_sanctum_pew_17",
+			"asset_id": "in_elsath_sanctum_pew",
+			"x": 12,
+			"y": 12,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_elsath_sanctum_candelabrum_18",
+			"asset_id": "in_elsath_sanctum_candelabrum",
+			"x": 3,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_candelabrum_19",
+			"asset_id": "in_elsath_sanctum_candelabrum",
+			"x": 16,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_candelabrum_20",
+			"asset_id": "in_elsath_sanctum_candelabrum",
+			"x": 3,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_candelabrum_21",
+			"asset_id": "in_elsath_sanctum_candelabrum",
+			"x": 18,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_rubble_22",
+			"asset_id": "in_elsath_sanctum_rubble",
+			"x": 1,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_rubble_23",
+			"asset_id": "in_elsath_sanctum_rubble",
+			"x": 17,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_rubble_24",
+			"asset_id": "in_elsath_sanctum_rubble",
+			"x": 6,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_elsath_sanctum_rubble_25",
+			"asset_id": "in_elsath_sanctum_rubble",
+			"x": 18,
+			"y": 8,
+			"rotation": 0
+		}
+	]
+}

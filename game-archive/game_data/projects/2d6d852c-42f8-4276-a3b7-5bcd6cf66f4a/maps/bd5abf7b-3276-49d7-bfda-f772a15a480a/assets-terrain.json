@@ -1,0 +1,144 @@
+{
+	"user_assets": {
+		"sq_millbrook_grass": {
+			"id": "sq_millbrook_grass",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9373,
+			"sha256": "8a403ee45a78646a788c3747c185bbfb1ea9ccc1318e1e30ca7f71cab68458eb",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_millbrook_water": {
+			"id": "sq_millbrook_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_millbrook_road": {
+			"id": "sq_millbrook_road",
+			"name": "夯土路",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6075,
+			"sha256": "c76c4922eedec9c20c7ca80700fad0c93614f806e7e44dedf9e2a15a5e3f9651",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_millbrook_rut": {
+			"id": "sq_millbrook_rut",
+			"name": "车辙泥路",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_rut.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7188,
+			"sha256": "90dead7eb2df8e378cdc4b845db922a675ab4acd2ad0fe2d342e8b72460d4554",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_millbrook_furrow": {
+			"id": "sq_millbrook_furrow",
+			"name": "新翻田垄",
+			"kind": "terrain",
+			"image": "tiles/sq_millbrook_furrow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10953,
+			"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

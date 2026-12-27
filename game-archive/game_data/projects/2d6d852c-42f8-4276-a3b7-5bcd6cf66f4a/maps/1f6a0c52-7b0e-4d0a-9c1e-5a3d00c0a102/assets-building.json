@@ -1,0 +1,422 @@
+{
+	"user_assets": {
+		"ch02_canvas_wagon": {
+			"id": "ch02_canvas_wagon",
+			"name": "灰石关·布篷车",
+			"kind": "building",
+			"image": "res://assets/buildings/ch02_canvas_wagon/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 805018,
+			"sha256": "49508fbf00d7ed70cb326f011fd17263b5e4e88af6778186d0d31b2a5d199de4",
+			"saved": true,
+			"tags": [
+				"ch02",
+				"story"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 4
+				},
+				"ground_width_px": 432,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 0.92
+			}
+		},
+		"ch02_refugee_long_stable": {
+			"id": "ch02_refugee_long_stable",
+			"name": "灰石关·红瓦长厩",
+			"kind": "building",
+			"image": "res://assets/buildings/ch02_refugee_long_stable/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 941850,
+			"sha256": "2982fbf7079db60d799b84270b64f3f1612b0ee2c8b2b038ac088902c5c90031",
+			"saved": true,
+			"tags": [
+				"ch02",
+				"story"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 8
+				},
+				"ground_width_px": 441.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6836
+				},
+				"pivot_space": "frame",
+				"scale": 1.04
+			}
+		},
+		"fr_greystone_pass_inn_crates": {
+			"id": "fr_greystone_pass_inn_crates",
+			"name": "驿站货堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 588988,
+			"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 461.44,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.71484375
+				},
+				"pivot_space": "frame",
+				"scale": 0.8
+			}
+		},
+		"fr_greystone_pass_inn_gatehouse": {
+			"id": "fr_greystone_pass_inn_gatehouse",
+			"name": "灰石关门楼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_gatehouse_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1090000,
+			"sha256": "66bc2e9d67e57c2d56b3d0039727c838be0bf1cf8be9162ed4f5d4d76f41492e",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 423.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_greystone_pass_inn_haystack": {
+			"id": "fr_greystone_pass_inn_haystack",
+			"name": "干草垛",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_haystack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 669088,
+			"sha256": "6754d334642d44de78fefe1628e5ab881e195a74e71038ae3cd4bedbccaf88ac",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 432,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7559
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_greystone_pass_inn_sign": {
+			"id": "fr_greystone_pass_inn_sign",
+			"name": "路牌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_greystone_pass_inn_sign_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 121345,
+			"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 53,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8945
+				},
+				"pivot_space": "frame",
+				"scale": 0.21
+			}
+		},
+		"in_command_tent_camp_bed": {
+			"id": "in_command_tent_camp_bed",
+			"name": "行军床",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_command_tent_camp_bed_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 412463,
+			"sha256": "80712ea5bd590736aa5fe86c7e4a8e6950d9fdf742828fc131013139ec61e265",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						]
+					]
+				},
+				"ground_width_px": 458.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_command_tent_map_desk": {
+			"id": "in_command_tent_map_desk",
+			"name": "军帐书案",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_command_tent_map_desk_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 763749,
+			"sha256": "c6050c038dfcf3cc4df9284b939a4a2e6ef72ea3bdb837cfe2074016b8a38e36",
+			"saved": true,
+			"tags": [
+				"interior",
+				"tent"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 427.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7207
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_infirmary_bandage_basket": {
+			"id": "in_infirmary_bandage_basket",
+			"name": "绷带篮",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_bandage_basket_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 703826,
+			"sha256": "a312be7dd571a89299001ab1a6923d469831fee15e4d6d505ef2c79620c1f3d1",
+			"saved": true,
+			"tags": [
+				"interior",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 382,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7031
+				},
+				"pivot_space": "frame",
+				"scale": 0.6363829471182413
+			}
+		},
+		"in_infirmary_barrel": {
+			"id": "in_infirmary_barrel",
+			"name": "清水桶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_infirmary_barrel_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 587801,
+			"sha256": "f0db99faa897a44bab3eec55e1c8a9a804ba3f59d7a8e96c87303301ec6995f8",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 330,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7324
+				},
+				"pivot_space": "frame",
+				"scale": 0.5625
+			}
+		}
+	}
+}

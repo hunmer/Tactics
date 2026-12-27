@@ -1,0 +1,252 @@
+{
+	"user_assets": {
+		"char_pegasus": {
+			"id": "char_pegasus",
+			"kind": "character",
+			"name": "pegasus",
+			"image": "res://assets/characters/story_cast/pegasus.png",
+			"sha256": "fc3e0031e850fe250615f81ab6bbcafb8a44c2cf9fa6325fff1a301fb094d1db",
+			"bytes": 226820,
+			"width": 384,
+			"height": 1600,
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 8
+					},
+					"run": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"attack": {
+						"frames": [
+							132,
+							133,
+							134,
+							135,
+							136,
+							137,
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145,
+							146,
+							147
+						],
+						"fps": 24
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"tags": [
+				"story_cast"
+			],
+			"profile": {
+				"avatar": {
+					"sha256": "2621dc3abfe803ce9b9624340f086f8b15d711e12c9f7e8be8aff3d2a34698e1",
+					"bytes": 1055114,
+					"width": 1086,
+					"height": 1341,
+					"source_file": "content/characters/busts/pegasus.webp"
+				},
+				"turnaround": {
+					"sha256": "6d3f21ea8c62c731a7916968c4e994fab9b20e00190610e06119152e6b83b9d6",
+					"bytes": 652924,
+					"width": 3136,
+					"height": 1344,
+					"source_file": "content/characters/turnarounds/pegasus.webp"
+				},
+				"expressions": {
+					"sheet": {
+						"sha256": "b996f1d9b4d900a9207cbf257cdcc89d3815cce32011f901e431fab244cb2b7d",
+						"bytes": 739980,
+						"width": 2048,
+						"height": 1536,
+						"source_file": "content/characters/expressions/pegasus.webp"
+					}
+				},
+				"voices": {
+					"sample": {
+						"sha256": "a1648a21fa1c00d63d5c7ed920124cec57ac4875dd619364d64c59e35a482804",
+						"bytes": 41595,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/voice_pegasus_sample_ja.ogg"
+					},
+					"sample_2": {
+						"sha256": "7c92e696387cb3239693ab80840502e217dc5a2329dd0edcf0cb501eddc68eec",
+						"bytes": 48393,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/sample.ogg"
+					},
+					"attack": {
+						"sha256": "ae63171314fce5a418932c2e84f1a5c429150bd85573294878c5c45a1b3aae45",
+						"bytes": 12860,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "d748b3a975674dc14541a194f0a4d41250be393f8424ea9704a037abb134506c",
+						"bytes": 12230,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/hurt.ogg"
+					},
+					"death": {
+						"sha256": "16daa3c0375f4ab41475657318f900949c843f4bf424b1b5b739410431834f33",
+						"bytes": 22457,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/death.ogg"
+					},
+					"victory": {
+						"sha256": "ac859cae536724e6e28621ae79ae8480fdf0d1719edfa13c9b78aaea64d40f2c",
+						"bytes": 25991,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/victory.ogg"
+					},
+					"confused": {
+						"sha256": "6c7e344f250b153158970e005621d957362b16011ea8bf3c1fc78bdf56dce8d6",
+						"bytes": 17074,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/confused.ogg"
+					},
+					"laugh": {
+						"sha256": "50b33708b4abb7e39303ec043b5217c3328652dd56611b04166c7c42da561800",
+						"bytes": 14385,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/laugh.ogg"
+					},
+					"shy": {
+						"sha256": "1fd8be6183e4c82e7f3da39d294e82a5f037f7a4de87970d35636d6702452b07",
+						"bytes": 26596,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/shy.ogg"
+					},
+					"cry": {
+						"sha256": "9c702293636dba55ccd73aabcd44ba06b81dae802f77e2928bb5a568d04b1f1b",
+						"bytes": 30944,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/cry.ogg"
+					},
+					"panic": {
+						"sha256": "848b7c19c0a1e49097b9aa2e8acae1cc3dcefa8e76929e0b1cd956ff884d6952",
+						"bytes": 16891,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/panic.ogg"
+					},
+					"critical": {
+						"sha256": "43a7272f38081d3903e4005b9a13418d52c24ea7cc124068c930e0ac8ac7dbe1",
+						"bytes": 10871,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/critical.ogg"
+					},
+					"dodge": {
+						"sha256": "a2f5ef3300c0ee227c54a9ae4a5aca009d98bf194a2a998db6e7aa82af63dd3c",
+						"bytes": 9958,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/dodge.ogg"
+					},
+					"question": {
+						"sha256": "9d6df45644917b8288ab6f22624b02890edc15b28b15f494690cef63c607b5c7",
+						"bytes": 10050,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/question.ogg"
+					},
+					"surprise": {
+						"sha256": "29101f15ca4410a6f60f80894124a61faa804dfda769328d7edfc410467c886b",
+						"bytes": 8501,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/surprise.ogg"
+					},
+					"sorry": {
+						"sha256": "12c00a55c38673cac818e498d1d67aacda28c5631cb6476f2963f57cb369cac4",
+						"bytes": 9271,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/sorry.ogg"
+					},
+					"thinking": {
+						"sha256": "5ebb15e6d5632209da5dc1c1817f32f7619fc65cbf20c42fbe4b2498e8a93a2a",
+						"bytes": 9869,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/thinking.ogg"
+					},
+					"understand": {
+						"sha256": "d731e25ced17e831513304652943ffe0bbf3301eac8b0a0dc5802b22034699dd",
+						"bytes": 9838,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/understand.ogg"
+					},
+					"select": {
+						"sha256": "236c15cb345dc6d3f204d8b97c681f86b10eac3079f788f78a5768c7c6d2bbac",
+						"bytes": 11259,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/select.ogg"
+					},
+					"select_2": {
+						"sha256": "19515d1bdb6f9d3a986f51978453e7d0608952672988005b6f72023ca656363c",
+						"bytes": 14700,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/select_2.ogg"
+					},
+					"level_up": {
+						"sha256": "7c22bd9aaf9ad863e7cc4d64ee815471c3f80adf9d607bb521ec6be4673f7478",
+						"bytes": 17833,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/level_up.ogg"
+					},
+					"level_up_2": {
+						"sha256": "b0a0387f5ca5c58fa4c7eedd579cd36e4b1b883f77012d624e78bd1596cda3ad",
+						"bytes": 14404,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_pegasus/level_up_2.ogg"
+					}
+				}
+			},
+			"normal_map": {
+				"sha256": "ee77f74c3649cc97c7495b5fb26f1943a2db388f5a6739486c9dd989363e12f5",
+				"bytes": 67172,
+				"width": 384,
+				"height": 1600,
+				"mime": "image/webp",
+				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
+				"source_file": "content/characters/char_pegasus/normal.webp"
+			}
+		}
+	}
+}

@@ -1,0 +1,137 @@
+{
+	"user_assets": {
+		"ch05_beacon_tower": {
+			"id": "ch05_beacon_tower",
+			"name": "古边防石砌烽燧",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch05_beacon_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 424556,
+			"sha256": "907921572e978a5d667788625fb7bd3f92071526932ca5d91021d4cc0543f1d4",
+			"saved": true,
+			"tags": [
+				"ch05",
+				"fort",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3
+				},
+				"ground_width_px": 280,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.791
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/ch05_beacon_tower/sheet.webp"
+		},
+		"ch05_ruined_stone_wall": {
+			"id": "ch05_ruined_stone_wall",
+			"name": "断续旧边防石墙段",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch05_ruined_stone_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 286002,
+			"sha256": "42c2d4fc492690420f5d3ecd3797e40fe4d0c5adc197a72b3c9e991e70796a48",
+			"saved": true,
+			"tags": [
+				"ch05",
+				"wall",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 2
+				},
+				"ground_width_px": 325.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7617
+				},
+				"pivot_space": "frame",
+				"scale": 0.88
+			},
+			"source_file": "content/buildings/ch05_ruined_stone_wall/sheet.webp"
+		},
+		"ch05_post_station_ruin": {
+			"id": "ch05_post_station_ruin",
+			"name": "残破古驿站与淡蓝提灯",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch05_post_station_ruin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 622400,
+			"sha256": "2d7da4113697f1b9bbc610c34922ce1496421a1859f270317f6e4491b73e7d54",
+			"saved": true,
+			"tags": [
+				"ch05",
+				"village",
+				"shop",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 7
+				},
+				"ground_width_px": 456.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7246
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch05_post_station_ruin/sheet.webp"
+		},
+		"ch05_broken_wagon": {
+			"id": "ch05_broken_wagon",
+			"name": "驿站破损木马车残骸",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch05_broken_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 437934,
+			"sha256": "58e24b250011a72183b06ab443373167fd2691706a2e2bec89e94ac9a1f7b288",
+			"saved": true,
+			"tags": [
+				"ch05",
+				"prop",
+				"wood"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 3
+				},
+				"ground_width_px": 411.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/ch05_broken_wagon/sheet.webp"
+		}
+	}
+}

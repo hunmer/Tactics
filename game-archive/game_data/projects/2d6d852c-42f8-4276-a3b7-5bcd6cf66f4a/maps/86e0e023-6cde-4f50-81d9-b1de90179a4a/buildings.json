@@ -1,0 +1,53 @@
+{
+	"buildings": [
+		{
+			"instance_id": "steps_inn",
+			"asset_id": "amber_inn",
+			"x": 0,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "steps_chapel",
+			"asset_id": "amber_chapel",
+			"x": 5,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "steps_bakery",
+			"asset_id": "amber_bakery",
+			"x": 1,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "steps_shop",
+			"asset_id": "amber_shop",
+			"x": 11,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "steps_depot",
+			"asset_id": "amber_depot",
+			"x": 12,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "steps_stall",
+			"asset_id": "amber_stall",
+			"x": 8,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "steps_trough",
+			"asset_id": "amber_trough",
+			"x": 9,
+			"y": 7,
+			"rotation": 0
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "回到后街",
+			"x": 7,
+			"y": 15,
+			"to": {
+				"map": "sq_black_market",
+				"x": 8,
+				"y": 5
+			}
+		}
+	]
+}

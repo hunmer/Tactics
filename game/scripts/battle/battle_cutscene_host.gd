@@ -11,6 +11,8 @@ var _dialogue: Dialogue
 var _camera: Camera3D
 var _focus: Vector3
 var _following: UnitSprite3D
+var _auto_follow := true
+var _moving: Array[UnitSprite3D] = []
 var _actors := {}
 var _occupied := {}
 var _before := {}
@@ -81,15 +83,19 @@ func set_cinematic(_on: bool) -> void:
 
 
 func follow(sprite: Variant) -> void:
+	_auto_follow = false
 	_following = sprite
 	if sprite != null:
 		_camera.focus_position = actor_world(sprite)
 
 
 func focus_camera(world: Vector3, seconds: float) -> void:
+	# 机位或发言人接管镜头后，仍在异步移动的演员不能再拉回镜头。
+	_following = null
+	_moving.clear()
+	_auto_follow = true
 	if _camera.focus_position.is_equal_approx(world):
 		return
-	follow(null)
 	if seconds <= 0.0:
 		_camera.focus_position = world
 		return
@@ -163,10 +169,27 @@ func move_actor(sprite: UnitSprite3D, to: Variant, run: bool, instant: bool) -> 
 		sprite.global_position = cell_world(path.back())
 	else:
 		var tween := sprite.create_tween()
+		if _auto_follow:
+			_moving.append(sprite)
+			_following = sprite
+			var start_focus: Vector3 = _camera.focus_position
+			if not start_focus.is_equal_approx(sprite.global_position):
+				tween.tween_method(func(t: float):
+					if _following == sprite:
+						_camera.focus_position = start_focus.lerp(sprite.global_position, t)
+				, 0.0, 1.0, 0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		sprite.append_path(tween, path.slice(1), Callable(), false,
-			_camera if sprite == _following else null, minf(0.14 if run else 0.24, 2.8 / path.size()))
+			null, minf(0.14 if run else 0.24, 2.8 / path.size()), _track_actor.bind(sprite))
 		await _play(tween)
+		_moving.erase(sprite)
+		if _auto_follow and _following == sprite:
+			_following = null if _moving.is_empty() else _moving.back()
 	return true
+
+
+func _track_actor(_progress: float, sprite: UnitSprite3D) -> void:
+	if _following == sprite:
+		_camera.focus_position = sprite.camera_follow_position()
 
 
 func place_actor(sprite: UnitSprite3D, to: Variant) -> void:
@@ -202,7 +225,7 @@ func show_bubble(sprite: UnitSprite3D, text: String) -> void:
 		_bubble = Bubble.new()
 		_bubble.town = _battle
 		_battle.add_child(_bubble)
-	_bubble.show_cutscene_text(text, sprite, _camera)
+	_bubble.show_text(text, sprite, _camera)
 	_bubble.displayed = true
 
 

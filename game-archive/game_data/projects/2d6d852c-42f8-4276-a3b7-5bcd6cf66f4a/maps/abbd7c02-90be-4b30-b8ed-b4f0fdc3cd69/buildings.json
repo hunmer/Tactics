@@ -1,0 +1,60 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch11_0",
+			"asset_id": "ch07_watch_bastion",
+			"x": 3,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch11_1",
+			"asset_id": "ch07_watch_bastion",
+			"x": 5,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch11_2",
+			"asset_id": "ch03_iron_cage_wagon",
+			"x": 21,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch11_3",
+			"asset_id": "ch04_cold_brazier",
+			"x": 24,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch11_4",
+			"asset_id": "ch12a_medic_tent",
+			"x": 3,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch11_5",
+			"asset_id": "ch12a_medic_tent",
+			"x": 18,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch11_6",
+			"asset_id": "ch12a_wooden_barricade",
+			"x": 12,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch11_7",
+			"asset_id": "ch12a_wooden_barricade",
+			"x": 15,
+			"y": 12,
+			"rotation": 0
+		}
+	]
+}

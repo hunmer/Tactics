@@ -1,0 +1,53 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch01_watchtower",
+			"asset_id": "ch01_watchtower_ruin",
+			"x": 0,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch01_granary",
+			"asset_id": "ch01_burned_granary_ruin",
+			"x": 0,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch01_palisade_north",
+			"asset_id": "ch01_bridgehead_palisade",
+			"x": 9,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch01_palisade_south",
+			"asset_id": "ch01_bridgehead_palisade",
+			"x": 9,
+			"y": 5,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch01_crates_south",
+			"asset_id": "ch01_iron_crate_barricade",
+			"x": 12,
+			"y": 6,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch01_stone_bridge",
+			"asset_id": "ch01_stone_arch_bridge",
+			"x": 6,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch01_wood_bridge",
+			"asset_id": "ch01_rope_wooden_causeway",
+			"x": 9,
+			"y": 8,
+			"rotation": 0
+		}
+	]
+}

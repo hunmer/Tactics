@@ -1,0 +1,62 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 14,
+			"y": 18
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_healer",
+			"name": "伤兵营军医",
+			"x": 15,
+			"y": 15,
+			"dialogue_id": "fr_shattered_moon_camp.medic"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_camp_cook",
+			"name": "汤锅旁的伙夫",
+			"x": 12,
+			"y": 12,
+			"dialogue_id": "fr_shattered_moon_camp.cook"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_quartermaster",
+			"name": "补给官",
+			"x": 4,
+			"y": 16,
+			"dialogue_id": "fr_shattered_moon_camp.supply"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "夜哨",
+			"x": 13,
+			"y": 25,
+			"dialogue_id": "fr_shattered_moon_camp.watch"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_messenger",
+			"name": "前线传令兵",
+			"x": 22,
+			"y": 18,
+			"dialogue_id": "fr_shattered_moon_camp.runner"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee",
+			"name": "伤兵",
+			"x": 10,
+			"y": 13,
+			"dialogue_id": "fr_shattered_moon_camp.wounded"
+		}
+	]
+}

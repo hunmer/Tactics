@@ -1,0 +1,89 @@
+{
+	"victory": {
+		"type": "seize",
+		"cell": [
+			2,
+			3
+		]
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"units": [
+				{
+					"class": "soldier",
+					"name": "流匪增援",
+					"level": 6
+				},
+				{
+					"class": "archer",
+					"name": "流匪增援弓手",
+					"level": 6
+				}
+			],
+			"positions": [
+				{
+					"x": 0,
+					"y": 8
+				},
+				{
+					"x": 0,
+					"y": 9
+				}
+			]
+		},
+		{
+			"turn": 6,
+			"units": [
+				{
+					"class": "soldier",
+					"name": "流匪增援",
+					"level": 6
+				},
+				{
+					"class": "assassin",
+					"name": "流匪增援探子",
+					"level": 6
+				}
+			],
+			"positions": [
+				{
+					"x": 6,
+					"y": 15
+				},
+				{
+					"x": 7,
+					"y": 15
+				}
+			]
+		},
+		{
+			"turn": 9,
+			"units": [
+				{
+					"class": "berserker",
+					"name": "流匪增援悍匪",
+					"level": 7
+				},
+				{
+					"class": "mage",
+					"name": "废村怨影",
+					"level": 7
+				}
+			],
+			"positions": [
+				{
+					"x": 1,
+					"y": 8
+				},
+				{
+					"x": 1,
+					"y": 9
+				}
+			]
+		}
+	]
+}

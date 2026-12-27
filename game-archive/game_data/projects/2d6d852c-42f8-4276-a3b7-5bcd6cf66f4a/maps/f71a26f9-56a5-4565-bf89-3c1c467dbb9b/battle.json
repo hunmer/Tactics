@@ -1,0 +1,41 @@
+{
+	"victory": {
+		"type": "rout"
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 2,
+			"units": [
+				{
+					"class": "lancer",
+					"name": "帝国追兵游骑",
+					"level": 3,
+					"asset_id": "unit_imperial_cavalry",
+					"ai": "guard",
+					"guard_radius": 3
+				},
+				{
+					"class": "archer",
+					"name": "帝国追兵弓手",
+					"level": 2,
+					"asset_id": "unit_crossbowman",
+					"ai": "guard",
+					"guard_radius": 3
+				}
+			],
+			"positions": [
+				{
+					"x": 27,
+					"y": 2
+				},
+				{
+					"x": 19,
+					"y": 17
+				}
+			]
+		}
+	]
+}

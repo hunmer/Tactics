@@ -1,0 +1,70 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 1,
+			"x": 9,
+			"y": 19
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_noble",
+			"name": "黑市寡头",
+			"x": 12,
+			"y": 16
+		},
+		{
+			"class": "soldier",
+			"asset_id": "char_thief",
+			"name": "窃贼",
+			"x": 9,
+			"y": 16
+		},
+		{
+			"class": "soldier",
+			"asset_id": "char_best_friend",
+			"name": "挚友",
+			"x": 10,
+			"y": 20
+		},
+		{
+			"class": "soldier",
+			"asset_id": "char_mercenary",
+			"name": "佣兵",
+			"x": 7,
+			"y": 19
+		},
+		{
+			"class": "soldier",
+			"asset_id": "char_elf_companion",
+			"name": "精灵",
+			"x": 18,
+			"y": 12
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_villager",
+			"name": "搬运工甲",
+			"x": 7,
+			"y": 14
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_coachman",
+			"name": "搬运工乙",
+			"x": 7,
+			"y": 15
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee",
+			"name": "搬运工丙",
+			"x": 7,
+			"y": 16
+		}
+	]
+}

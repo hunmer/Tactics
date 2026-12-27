@@ -1,0 +1,214 @@
+{
+	"buildings": [
+		{
+			"instance_id": "fr_shattered_moon_camp_campfire_1",
+			"asset_id": "fr_shattered_moon_camp_campfire",
+			"x": 13,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_tent_2",
+			"asset_id": "fr_shattered_moon_camp_tent",
+			"x": 9,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_tent_3",
+			"asset_id": "fr_shattered_moon_camp_tent",
+			"x": 16,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_tent_4",
+			"asset_id": "fr_shattered_moon_camp_tent",
+			"x": 9,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_medic_5",
+			"asset_id": "fr_shattered_moon_camp_medic",
+			"x": 16,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_tent_6",
+			"asset_id": "fr_shattered_moon_camp_tent",
+			"x": 20,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_lone_boulder_7",
+			"asset_id": "fr_shattered_moon_camp_lone_boulder",
+			"x": 3,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_covered_wagon_8",
+			"asset_id": "fr_shattered_moon_camp_covered_wagon",
+			"x": 2,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_stores_9",
+			"asset_id": "fr_shattered_moon_camp_stores",
+			"x": 5,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_crates_10",
+			"asset_id": "fr_shattered_moon_camp_crates",
+			"x": 2,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_ruined_wall_11",
+			"asset_id": "fr_shattered_moon_camp_ruined_wall",
+			"x": 24,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_ruined_wall_12",
+			"asset_id": "fr_shattered_moon_camp_ruined_wall",
+			"x": 21,
+			"y": 21,
+			"rotation": 1
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_13",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 10,
+			"y": 0,
+			"rotation": 1
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_14",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 13,
+			"y": 0,
+			"rotation": 1
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_15",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 16,
+			"y": 0,
+			"rotation": 1
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_16",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 19,
+			"y": 0,
+			"rotation": 1
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_17",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 22,
+			"y": 0,
+			"rotation": 1
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_18",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 25,
+			"y": 0,
+			"rotation": 1
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_19",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 0,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_20",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 0,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_21",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 0,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_22",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 0,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_23",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 0,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_palisade_24",
+			"asset_id": "fr_shattered_moon_camp_palisade",
+			"x": 0,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_gate_25",
+			"asset_id": "fr_shattered_moon_camp_gate",
+			"x": 12,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_tent_26",
+			"asset_id": "fr_shattered_moon_camp_tent",
+			"x": 20,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_tent_27",
+			"asset_id": "fr_shattered_moon_camp_tent",
+			"x": 5,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_crates_28",
+			"asset_id": "fr_shattered_moon_camp_crates",
+			"x": 17,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_stores_29",
+			"asset_id": "fr_shattered_moon_camp_stores",
+			"x": 11,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_shattered_moon_camp_crates_30",
+			"asset_id": "fr_shattered_moon_camp_crates",
+			"x": 22,
+			"y": 8,
+			"rotation": 0
+		}
+	]
+}

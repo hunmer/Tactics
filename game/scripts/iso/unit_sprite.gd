@@ -935,7 +935,7 @@ func move_along_path(path: Array, on_done: Callable, on_step := Callable(),
 
 ## 只编排移动表现。战斗在落位后刷新状态，避免按旧逻辑坐标回跳。
 func append_path(tween: Tween, path: Array, on_step: Callable, continuous := false,
-		camera: Camera3D = null, step_seconds := STEP_SECONDS) -> void:
+		camera: Camera3D = null, step_seconds := STEP_SECONDS, on_motion := Callable()) -> void:
 	_stair_camera_offset_y = 0.0
 	# 移动时按屏幕朝向播放循环，结束切回站姿。
 	# 自定义 studio 帧同样进入（有 actions 声明时 run 轮播，否则静态）。
@@ -957,6 +957,8 @@ func append_path(tween: Tween, path: Array, on_step: Callable, continuous := fal
 			tween.tween_property(self, "global_position", target, duration)
 		if camera != null:
 			tween.parallel().tween_property(camera, "focus_position", target, duration)
+		if on_motion.is_valid():
+			tween.parallel().tween_method(on_motion, 0.0, 1.0, duration)
 		previous = cell
 		if on_step.is_valid():
 			tween.tween_callback(on_step.bind(cell))

@@ -1,5 +1,6 @@
 extends SceneTree
 
+const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const ArchivePaths := preload("res://scripts/studio/archive_paths.gd")
 const Talk := preload("res://scripts/battle/battle_talk.gd")
 const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
@@ -207,8 +208,7 @@ func _campaign_targets() -> void:
 		var group: Dictionary = board.flows.filter(func(f): return f.id == code).front()
 		var map_id: String = group.nodes.filter(func(n): return n.kind == "map").front().refId
 		var path := folder.path_join("maps").path_join(map_id)
-		var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path.path_join("info.json"))).document
-		doc.merge(JSON.parse_string(FileAccess.get_file_as_string(path.path_join("blocks.json"))), true)
+		var doc := Workspace.read_document(path)
 		var loaded := Loader.load_battlefield_inline(doc)
 		_check(loaded.ok, code + str(loaded.get("error", "")))
 		if not loaded.ok:

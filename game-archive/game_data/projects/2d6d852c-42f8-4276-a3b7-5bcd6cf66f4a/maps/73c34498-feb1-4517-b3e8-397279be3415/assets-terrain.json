@@ -1,0 +1,116 @@
+{
+	"user_assets": {
+		"fr_elsath_lower_city_marble": {
+			"id": "fr_elsath_lower_city_marble",
+			"name": "白石",
+			"kind": "terrain",
+			"image": "tiles/fr_elsath_lower_city_marble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4833,
+			"sha256": "32ffe1d41f8b963f8526093a257fc4bcf4a3a3e398b0f6f0a81db176937398fb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_elsath_lower_city_stair": {
+			"id": "fr_elsath_lower_city_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_elsath_lower_city_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_elsath_lower_city_wslab": {
+			"id": "fr_elsath_lower_city_wslab",
+			"name": "白灰石板",
+			"kind": "terrain",
+			"image": "tiles/fr_elsath_lower_city_wslab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8390,
+			"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_elsath_lower_city_road": {
+			"id": "fr_elsath_lower_city_road",
+			"name": "石板路",
+			"kind": "terrain",
+			"image": "tiles/fr_elsath_lower_city_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10378,
+			"sha256": "40a5133340a667f1a3601ed75ffa23f3c9de2302f01b89e4a52e4f598c210807",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

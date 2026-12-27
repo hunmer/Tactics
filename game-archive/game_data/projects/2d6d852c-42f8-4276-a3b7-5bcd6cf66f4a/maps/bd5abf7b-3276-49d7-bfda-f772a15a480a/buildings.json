@@ -1,0 +1,67 @@
+{
+	"buildings": [
+		{
+			"instance_id": "sq_millbrook_watermill_1",
+			"asset_id": "sq_millbrook_watermill",
+			"x": 1,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_millbrook_stone_bridge_2",
+			"asset_id": "sq_millbrook_stone_bridge",
+			"x": 3,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_millbrook_roofed_well_3",
+			"asset_id": "sq_millbrook_roofed_well",
+			"x": 10,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_millbrook_half_wall_4",
+			"asset_id": "sq_millbrook_half_wall",
+			"x": 10,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_millbrook_half_wall_5",
+			"asset_id": "sq_millbrook_half_wall",
+			"x": 13,
+			"y": 6,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_millbrook_red_barn_6",
+			"asset_id": "sq_millbrook_red_barn",
+			"x": 14,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_millbrook_cedar_cottage_7",
+			"asset_id": "sq_millbrook_cedar_cottage",
+			"x": 9,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_millbrook_slate_cottage_8",
+			"asset_id": "sq_millbrook_slate_cottage",
+			"x": 16,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_millbrook_hen_house_9",
+			"asset_id": "sq_millbrook_hen_house",
+			"x": 13,
+			"y": 14,
+			"rotation": 0
+		}
+	]
+}

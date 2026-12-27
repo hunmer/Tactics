@@ -1,0 +1,83 @@
+{
+	"playerUnits": [
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 9,
+			"x": 18,
+			"y": 14
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 9,
+			"x": 18,
+			"y": 15
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 9,
+			"x": 17,
+			"y": 14
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 9,
+			"x": 19,
+			"y": 14
+		},
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 9,
+			"x": 17,
+			"y": 15
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "archer",
+			"name": "水晶猎人",
+			"level": 9,
+			"x": 4,
+			"y": 4
+		},
+		{
+			"class": "archer",
+			"name": "水晶猎人",
+			"level": 9,
+			"x": 16,
+			"y": 4
+		},
+		{
+			"class": "assassin",
+			"name": "水晶猎人",
+			"level": 9,
+			"x": 7,
+			"y": 9
+		},
+		{
+			"class": "knight",
+			"name": "神权国猎队长",
+			"level": 10,
+			"x": 9,
+			"y": 8
+		},
+		{
+			"class": "soldier",
+			"name": "神权国猎兵",
+			"level": 8,
+			"x": 14,
+			"y": 8
+		},
+		{
+			"class": "soldier",
+			"name": "神权国猎兵",
+			"level": 8,
+			"x": 8,
+			"y": 12
+		}
+	]
+}

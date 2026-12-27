@@ -1,0 +1,424 @@
+{
+	"user_assets": {
+		"sq_ferry_inn_post_inn": {
+			"id": "sq_ferry_inn_post_inn",
+			"name": "官道驿站",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_post_inn_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 925880,
+			"sha256": "e13b3cefdded0ab176ff977169235fbfb7e3d5fcdc2a810504df8b690e2b3f00",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"ground_width_px": 422.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7168
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_ferry_inn_troupe_wagon": {
+			"id": "sq_ferry_inn_troupe_wagon",
+			"name": "戏班道具车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_troupe_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 730730,
+			"sha256": "453a2cae503fa2fad7d33de9494af2f0b88262b7a0af21f2d27f7b4e402943a9",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 433.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.709
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_ferry_inn_boat": {
+			"id": "sq_ferry_inn_boat",
+			"name": "平底渡船",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_boat_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 168612,
+			"sha256": "73e9976a68ffbe209a69cf9f70ba4f2014a69f94cac16240aebd2458274b1143",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 182.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8359
+				},
+				"pivot_space": "frame",
+				"scale": 1.06
+			}
+		},
+		"sq_ferry_inn_signpost": {
+			"id": "sq_ferry_inn_signpost",
+			"name": "路口木牌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_signpost_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 121345,
+			"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 53,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8945
+				},
+				"pivot_space": "frame",
+				"scale": 0.21
+			}
+		},
+		"sq_ferry_inn_cart": {
+			"id": "sq_ferry_inn_cart",
+			"name": "难民板车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_cart_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 681650,
+			"sha256": "56ce74cd6ae92f894e90f205e035f96f1f3796e758172254385a0540e09246f5",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 411.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			}
+		},
+		"sq_ferry_inn_crates": {
+			"id": "sq_ferry_inn_crates",
+			"name": "酒桶货堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 588988,
+			"sha256": "3d273cd6c05be58dfcae3373835666c41caab41492c9d6f2e9ef48a132d4274d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 461.44,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.71484375
+				},
+				"pivot_space": "frame",
+				"scale": 0.8
+			}
+		},
+		"sq_ferry_inn_boulder_pile": {
+			"id": "sq_ferry_inn_boulder_pile",
+			"name": "岩堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_ferry_inn_boulder_pile_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 477907,
+			"sha256": "636d998f5e961bab6b8b537c59aa2b362ae7075fe71b9986e109790cf1c074b0",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 389.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			}
+		}
+	}
+}

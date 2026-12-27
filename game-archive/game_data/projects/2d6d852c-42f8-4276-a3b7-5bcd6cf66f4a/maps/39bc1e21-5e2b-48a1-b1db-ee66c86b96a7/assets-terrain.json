@@ -1,0 +1,236 @@
+{
+	"user_assets": {
+		"pine_grass": {
+			"id": "pine_grass",
+			"name": "草甸",
+			"kind": "terrain",
+			"image": "tiles/pine_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7888,
+			"sha256": "071640a9fd7a18a7b86f734be806d3c80f544b01eeacafa54e7ade24992022ed",
+			"saved": true,
+			"tags": [
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/pine_grass.webp"
+		},
+		"pine_dirt": {
+			"id": "pine_dirt",
+			"name": "营地夯土",
+			"kind": "terrain",
+			"image": "tiles/pine_dirt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 2928,
+			"sha256": "7a7beaa779fc33acb414992056f2044ff91a0e50a416b2f5b991470c70c3660c",
+			"saved": true,
+			"tags": [
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/pine_dirt.webp"
+		},
+		"pine_rock": {
+			"id": "pine_rock",
+			"name": "溪石",
+			"kind": "terrain",
+			"image": "tiles/pine_rock.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 2722,
+			"sha256": "ff2c88941a592443b7c0dc1bbf1f3cbadd8bfa3dbc0fa4bfa7a795ab3d578236",
+			"saved": true,
+			"tags": [
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/pine_rock.webp"
+		},
+		"pine_water": {
+			"id": "pine_water",
+			"name": "山溪",
+			"kind": "terrain",
+			"image": "tiles/pine_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6074,
+			"sha256": "21bdab23ad9c5e22d8d265c594491d15a38da97193d25c8429a42b91c0efee02",
+			"saved": true,
+			"tags": [
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/pine_water.webp"
+		},
+		"pine_planks": {
+			"id": "pine_planks",
+			"name": "木桥",
+			"kind": "terrain",
+			"image": "tiles/pine_planks.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 5746,
+			"sha256": "8b850a1bd913c1924119c5362a57869b5db80e8efd389fdabfed7411af35da58",
+			"saved": true,
+			"tags": [
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/pine_planks.webp"
+		},
+		"pine_forest": {
+			"id": "pine_forest",
+			"name": "林地",
+			"kind": "terrain",
+			"image": "tiles/pine_forest.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 5504,
+			"sha256": "1b6aa8aecfffb9f8f15354cffe066593697117ee6b00d41f281d29a91ba0f8cd",
+			"saved": true,
+			"tags": [
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/pine_forest.webp"
+		},
+		"pine_steps": {
+			"id": "pine_steps",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/pine_steps.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 3568,
+			"sha256": "2e7c69f2fecb528a2de61676c9156eb4e96ec05d2464181c0e2ed8f2500b5f00",
+			"saved": true,
+			"tags": [
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/pine_steps.webp"
+		},
+		"pine_mud": {
+			"id": "pine_mud",
+			"name": "车道",
+			"kind": "terrain",
+			"image": "tiles/pine_mud.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 3538,
+			"sha256": "ecfe00c8325a006dc576748160c1ed50caafdfff9ecff7afe9b42b912da9b60e",
+			"saved": true,
+			"tags": [
+				"pine"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/pine_mud.webp"
+		}
+	}
+}

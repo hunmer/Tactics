@@ -1,0 +1,236 @@
+{
+	"user_assets": {
+		"ch09_altar_arch_ruin": {
+			"id": "ch09_altar_arch_ruin",
+			"name": "祭坛主单拱残门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_altar_arch_ruin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 492590,
+			"sha256": "2ea2151605521322764d882cb4ed8010895cb7cf25a1a8ecc1b981f6998d5173",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"altar",
+				"arch"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 3
+				},
+				"ground_width_px": 387,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.752
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_altar_arch_ruin/library_sheet.webp"
+		},
+		"ch09_altar_arch_side": {
+			"id": "ch09_altar_arch_side",
+			"name": "祭坛右侧小型单拱残门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_altar_arch_side_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 334588,
+			"sha256": "477d8728e31945172856a6c453fb0fe0626929b16d7cee5100b03e647be50914",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"altar",
+				"arch",
+				"side"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3
+				},
+				"ground_width_px": 345,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7559
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_altar_arch_side/sheet.webp"
+		},
+		"ch09_altar_stele": {
+			"id": "ch09_altar_stele",
+			"name": "阵亡者铭文石碑与阵眼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_altar_stele_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385884,
+			"sha256": "1b3ded370ce43eae36885b7a544a703f39aa1020a5aa65c0d4b292ae63bda385",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"altar",
+				"stele"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 381.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7363
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_altar_stele/sheet.webp"
+		},
+		"ch09_petrified_house_ruin": {
+			"id": "ch09_petrified_house_ruin",
+			"name": "石化废村断壁房屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_petrified_house_ruin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 476638,
+			"sha256": "57be86aaeb691570f1acd6e61ed5a89bb1240195b21cead1b71db87841b2a821",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"village",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4
+				},
+				"ground_width_px": 455.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_petrified_house_ruin/sheet.webp"
+		},
+		"ch09_stone_corridor": {
+			"id": "ch09_stone_corridor",
+			"name": "灰母避险残破石廊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_stone_corridor_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 469908,
+			"sha256": "9ad50a5037d1c4f12e213c1b88bdc372d9030ce9b4479c874be229c0c823547b",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"corridor",
+				"cover"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4
+				},
+				"ground_width_px": 421,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_stone_corridor/sheet.webp"
+		},
+		"ch09_standing_pillar": {
+			"id": "ch09_standing_pillar",
+			"name": "北缘石林灰白石柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_standing_pillar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 203778,
+			"sha256": "5ffc2b44087570a788d2a7e6b0fdb69337897be6fd9f625de5a859ae68f5ac57",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"pillar",
+				"wall"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 168,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8379
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_standing_pillar/sheet.webp"
+		},
+		"ch09_petrified_villager": {
+			"id": "ch09_petrified_villager",
+			"name": "灰白石化村民雕像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_petrified_villager_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 269270,
+			"sha256": "2a61d47ed0661f9985b01f34a4b9cf327f7497f50121a8b90133cfa7742b58cf",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"statue",
+				"villager"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 203,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8516
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_petrified_villager/sheet.webp"
+		}
+	}
+}

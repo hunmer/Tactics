@@ -1,0 +1,327 @@
+{
+	"user_assets": {
+		"ch01_grass_slope": {
+			"id": "ch01_grass_slope",
+			"name": "青草坡土",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_grass_slope.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12590,
+			"sha256": "06719a5d17befb9876b6492a37bdc724dcb870a75db9dec4e991c7a6f2cf1091",
+			"saved": true,
+			"tags": [
+				"grass"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_grass_slope.webp"
+		},
+		"ch01_dark_pine_floor": {
+			"id": "ch01_dark_pine_floor",
+			"name": "深绿松林林地",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_dark_pine_floor.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12300,
+			"sha256": "3dbdd8fe5dc65da44d9b72277594f1f0bb7b237223f22e34f9d9c252b77069d4",
+			"saved": true,
+			"tags": [
+				"forest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_dark_pine_floor.webp"
+		},
+		"ch01_dirt_road": {
+			"id": "ch01_dirt_road",
+			"name": "草缘土路",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_dirt_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 13212,
+			"sha256": "97c500dfb0fc8a3b09f20283461f007364b73542bb41e5784e0521c451dc09e7",
+			"saved": true,
+			"tags": [
+				"road"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_dirt_road.webp"
+		},
+		"ch01_rutted_ford_mud": {
+			"id": "ch01_rutted_ford_mud",
+			"name": "车辙泥泞渡口路",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_rutted_ford_mud.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12342,
+			"sha256": "f3802c4de5d483f3e007fbf0bb10ae4217654aa9fb23b335e7dcd4aaeae933fb",
+			"saved": true,
+			"tags": [
+				"road",
+				"mud"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_rutted_ford_mud.webp"
+		},
+		"ch01_rocky_slope": {
+			"id": "ch01_rocky_slope",
+			"name": "砾草坡石",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_rocky_slope.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12380,
+			"sha256": "e92e75bfbe28cd8421729627f3d063a69afef470dea76460b96bad3cddf438b2",
+			"saved": true,
+			"tags": [
+				"rocky"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_rocky_slope.webp"
+		},
+		"ch01_silver_river": {
+			"id": "ch01_silver_river",
+			"name": "浑浊银灰深河水",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_silver_river.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 11676,
+			"sha256": "b860d64e98175bbaab80b23ca4dbf2df2fdd6a86ef322472274c483fe266c7c2",
+			"saved": true,
+			"tags": [
+				"water"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_silver_river.webp"
+		},
+		"ch01_bridge_stone": {
+			"id": "ch01_bridge_stone",
+			"name": "沾灰石桥拱砖",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_bridge_stone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12666,
+			"sha256": "0e2656e11831683cb870d4088b2fc446a9806bc6d86b0fcccba2531930247b16",
+			"saved": true,
+			"tags": [
+				"stone",
+				"bridge"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_bridge_stone.webp"
+		},
+		"ch01_rope_causeway": {
+			"id": "ch01_rope_causeway",
+			"name": "麻绳木栈道板",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_rope_causeway.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 13344,
+			"sha256": "9ae26924166c78b027e61d069dd5b5b6b6128be62dd0a8c007d1dda34e3dc851",
+			"saved": true,
+			"tags": [
+				"wood",
+				"bridge"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_rope_causeway.webp"
+		},
+		"ch01_scorched_grass": {
+			"id": "ch01_scorched_grass",
+			"name": "焦黑草皮",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_scorched_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10076,
+			"sha256": "2058acaf7a7b0a8fd1b98b18fd2f263df7ee083b24a8afb29c183bb49c96d71a",
+			"saved": true,
+			"tags": [
+				"scorched"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_scorched_grass.webp"
+		},
+		"ch01_ember_sand": {
+			"id": "ch01_ember_sand",
+			"name": "余烬黑砂",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_ember_sand.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9360,
+			"sha256": "83f3fc4649e51d1bbfd24a053078c810beb87232491366c6918f0803cf06e6b5",
+			"saved": true,
+			"tags": [
+				"scorched",
+				"ember"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_ember_sand.webp"
+		},
+		"ch01_palisade_dirt": {
+			"id": "ch01_palisade_dirt",
+			"name": "桥头木栅铁箍工事",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_palisade_dirt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 13164,
+			"sha256": "0a50f83a2c514b3882c701f9d2c80cab548143e072ccc7a1c0b4c7d65fdba05d",
+			"saved": true,
+			"tags": [
+				"fort"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch01_palisade_dirt.webp"
+		}
+	}
+}

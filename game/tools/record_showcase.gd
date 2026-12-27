@@ -93,8 +93,7 @@ func _fail(message: String) -> void:
 
 func _chapter(id: String, with_story := false) -> Dictionary:
 	var folder := ArchivePaths.data_root().path_join("projects/%s/maps/%s" % [ArchivePaths.BUILTIN_PROJECT_ID, id])
-	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("info.json"))).document
-	doc.merge(JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("blocks.json"))), true)
+	var doc := Workspace.read_document(folder)
 	if id == AMBER:
 		# 仅在实录副本中让街卫和同伴作为漫步居民参加原地图剧情。
 		doc.mapType = "scene"

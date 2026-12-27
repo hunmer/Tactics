@@ -1,0 +1,387 @@
+{
+	"playerUnits": [
+		{
+			"class": "knight",
+			"name": "荒谷先遣骑士",
+			"level": 6,
+			"x": 26,
+			"y": 26
+		},
+		{
+			"class": "mage",
+			"name": "烽燧法师",
+			"level": 6,
+			"x": 25,
+			"y": 26
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "knight",
+			"name": "帝国旧友",
+			"level": 7,
+			"x": 8,
+			"y": 28,
+			"is_boss": true,
+			"ai": "hold"
+		},
+		{
+			"class": "recruitKnight",
+			"name": "帝国先锋轻骑",
+			"level": 5,
+			"x": 12,
+			"y": 28,
+			"asset_id": "unit_imperial_cavalry"
+		},
+		{
+			"class": "knight",
+			"name": "年轻圣裁骑士",
+			"level": 7,
+			"x": 45,
+			"y": 20,
+			"ai": "hold"
+		},
+		{
+			"class": "lancer",
+			"name": "圣裁枪兵甲",
+			"level": 5,
+			"x": 42,
+			"y": 22,
+			"asset_id": "unit_theocracy_lancer",
+			"ai": "guard",
+			"guard_radius": 2
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 6,
+					"x": 26,
+					"y": 26
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "帝国旧友",
+					"level": 7,
+					"x": 8,
+					"y": 28,
+					"is_boss": true
+				},
+				{
+					"class": "knight",
+					"name": "帝国重装骑兵甲",
+					"level": 5,
+					"x": 10,
+					"y": 26,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "帝国重装骑兵乙",
+					"level": 5,
+					"x": 10,
+					"y": 30,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "recruitKnight",
+					"name": "帝国先锋轻骑",
+					"level": 5,
+					"x": 12,
+					"y": 28,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "年轻圣裁骑士",
+					"level": 7,
+					"x": 45,
+					"y": 20
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵甲",
+					"level": 5,
+					"x": 42,
+					"y": 22,
+					"asset_id": "unit_theocracy_lancer"
+				}
+			],
+			"deploymentLimit": 8
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 6,
+					"x": 26,
+					"y": 26
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "帝国旧友",
+					"level": 7,
+					"x": 8,
+					"y": 28,
+					"is_boss": true
+				},
+				{
+					"class": "recruitKnight",
+					"name": "帝国先锋轻骑",
+					"level": 5,
+					"x": 12,
+					"y": 28,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "年轻圣裁骑士",
+					"level": 7,
+					"x": 45,
+					"y": 20
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵甲",
+					"level": 5,
+					"x": 42,
+					"y": 22,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "knight",
+					"name": "帝国重装骑兵甲",
+					"level": 5,
+					"x": 10,
+					"y": 26,
+					"asset_id": "unit_imperial_cavalry"
+				}
+			],
+			"deploymentLimit": 8
+		},
+		"hero": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 6,
+					"x": 26,
+					"y": 26
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "帝国旧友",
+					"level": 7,
+					"x": 8,
+					"y": 28,
+					"is_boss": true
+				},
+				{
+					"class": "knight",
+					"name": "帝国重装骑兵甲",
+					"level": 5,
+					"x": 10,
+					"y": 26,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "帝国重装骑兵乙",
+					"level": 5,
+					"x": 10,
+					"y": 30,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "recruitKnight",
+					"name": "帝国先锋轻骑",
+					"level": 5,
+					"x": 12,
+					"y": 28,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "年轻圣裁骑士",
+					"level": 7,
+					"x": 45,
+					"y": 20
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵甲",
+					"level": 5,
+					"x": 42,
+					"y": 22,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵乙",
+					"level": 5,
+					"x": 44,
+					"y": 24,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "mage",
+					"name": "圣裁光法",
+					"level": 5,
+					"x": 46,
+					"y": 22,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "knight",
+					"name": "帝国重装骑兵支援1",
+					"level": 5,
+					"x": 10,
+					"y": 25,
+					"asset_id": "unit_imperial_cavalry"
+				}
+			],
+			"deploymentLimit": 8
+		},
+		"legend": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 6,
+					"x": 26,
+					"y": 26
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "帝国旧友",
+					"level": 7,
+					"x": 8,
+					"y": 28,
+					"is_boss": true
+				},
+				{
+					"class": "knight",
+					"name": "帝国重装骑兵甲",
+					"level": 5,
+					"x": 10,
+					"y": 26,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "帝国重装骑兵乙",
+					"level": 5,
+					"x": 10,
+					"y": 30,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "recruitKnight",
+					"name": "帝国先锋轻骑",
+					"level": 5,
+					"x": 12,
+					"y": 28,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "年轻圣裁骑士",
+					"level": 7,
+					"x": 45,
+					"y": 20
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵甲",
+					"level": 5,
+					"x": 42,
+					"y": 22,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "lancer",
+					"name": "圣裁枪兵乙",
+					"level": 5,
+					"x": 44,
+					"y": 24,
+					"asset_id": "unit_theocracy_lancer"
+				},
+				{
+					"class": "mage",
+					"name": "圣裁光法",
+					"level": 5,
+					"x": 46,
+					"y": 22,
+					"asset_id": "unit_theocracy_cleric"
+				},
+				{
+					"class": "knight",
+					"name": "帝国重装骑兵支援1",
+					"level": 5,
+					"x": 10,
+					"y": 25,
+					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "knight",
+					"name": "年轻圣裁骑士支援2",
+					"level": 7,
+					"x": 45,
+					"y": 19,
+					"asset_id": "unit_heavy_knight"
+				}
+			],
+			"deploymentLimit": 8
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 6
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 6
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 6
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 5
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 5
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 5
+		},
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 5
+		}
+	],
+	"deploymentLimit": 8
+}

@@ -1,0 +1,109 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_greystone_council_fireplace_1",
+			"asset_id": "in_greystone_council_fireplace",
+			"x": 1,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_bookshelf_2",
+			"asset_id": "in_greystone_council_bookshelf",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_council_table_3",
+			"asset_id": "in_greystone_council_council_table",
+			"x": 5,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_supplies_4",
+			"asset_id": "in_greystone_council_supplies",
+			"x": 1,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_door_5",
+			"asset_id": "in_greystone_council_door",
+			"x": 15,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_chair_6",
+			"asset_id": "in_greystone_council_chair",
+			"x": 5,
+			"y": 4,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_greystone_council_chair_7",
+			"asset_id": "in_greystone_council_chair",
+			"x": 5,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_chair_8",
+			"asset_id": "in_greystone_council_chair",
+			"x": 6,
+			"y": 4,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_greystone_council_chair_9",
+			"asset_id": "in_greystone_council_chair",
+			"x": 6,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_chair_10",
+			"asset_id": "in_greystone_council_chair",
+			"x": 8,
+			"y": 4,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_greystone_council_chair_11",
+			"asset_id": "in_greystone_council_chair",
+			"x": 8,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_chair_12",
+			"asset_id": "in_greystone_council_chair",
+			"x": 9,
+			"y": 4,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_greystone_council_chair_13",
+			"asset_id": "in_greystone_council_chair",
+			"x": 9,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_candelabra_14",
+			"asset_id": "in_greystone_council_candelabra",
+			"x": 14,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_greystone_council_candelabra_15",
+			"asset_id": "in_greystone_council_candelabra",
+			"x": 14,
+			"y": 10,
+			"rotation": 0
+		}
+	]
+}

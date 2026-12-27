@@ -1,0 +1,91 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 2,
+			"x": 8,
+			"y": 11
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_messenger",
+			"name": "边境传令兵",
+			"x": 12,
+			"y": 19
+		},
+		{
+			"class": "swordsman",
+			"asset_id": "char_best_friend",
+			"name": "挚友",
+			"x": 12,
+			"y": 20
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_villager",
+			"name": "外庄领民",
+			"x": 15,
+			"y": 18
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee",
+			"name": "逃难的领民",
+			"x": 17,
+			"y": 20
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_nun",
+			"name": "背着孩子的修女",
+			"x": 16,
+			"y": 19
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "封地守卫",
+			"x": 10,
+			"y": 13
+		},
+		{
+			"class": "soldier",
+			"asset_id": "unit_imperial_cavalry",
+			"name": "帝国重骑",
+			"x": 31,
+			"y": 18
+		},
+		{
+			"class": "soldier",
+			"asset_id": "unit_imperial_cavalry",
+			"name": "帝国重骑",
+			"x": 32,
+			"y": 19
+		},
+		{
+			"class": "soldier",
+			"asset_id": "unit_imperial_cavalry",
+			"name": "帝国重骑",
+			"x": 31,
+			"y": 20
+		},
+		{
+			"class": "soldier",
+			"asset_id": "unit_imperial_soldier",
+			"name": "帝国步兵",
+			"x": 33,
+			"y": 18
+		},
+		{
+			"class": "soldier",
+			"asset_id": "unit_imperial_soldier",
+			"name": "帝国步兵",
+			"x": 33,
+			"y": 20
+		}
+	]
+}

@@ -2,6 +2,7 @@
 ## 以及真实数据回归（灰石关驿站地图的两个剧场 + ch02 captions 行引用）。纯逻辑，无场景。
 extends SceneTree
 
+const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const Cutscene := preload("res://scripts/story/cutscene_script.gd")
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const Bindings := preload("res://scripts/story/story_bindings.gd")
@@ -144,8 +145,7 @@ func _check_story_maps() -> void:
 	for suffix in ["00", "01", "02", "03", "06"]:
 		var id := "1f6a0c52-7b0e-4d0a-9c1e-5a3d00c0a1" + str(suffix)
 		var folder := root.path_join("maps").path_join(id)
-		var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("info.json"))).document
-		document.merge(JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("blocks.json"))), true)
+		var document := Workspace.read_document(folder)
 		var parsed := Cutscene.parse(document.cutscenes)
 		_check(parsed.ok and parsed.warnings.is_empty(), "舞台剧场无 warning（%s）" % str(parsed.warnings))
 		var loaded := Loader.load_battlefield_inline(document)
@@ -192,8 +192,7 @@ func _check_real_data() -> void:
 	if not FileAccess.file_exists(info_path):
 		_check(false, "找不到灰石关驿站地图：%s" % info_path)
 		return
-	var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(info_path)).document
-	document.merge(JSON.parse_string(FileAccess.get_file_as_string(root.path_join(GREYSTONE).path_join("blocks.json"))), true)
+	var document := Workspace.read_document(info_path.get_base_dir())
 	var raw := Cutscene.parse(document.get("cutscenes"))
 	_check(raw.ok and raw.warnings.is_empty() and raw.cutscenes.size() == 2, "真实剧场无 warning（%s）" % str(raw.warnings))
 	var loaded := Loader.load_battlefield_inline(document)

@@ -1,0 +1,277 @@
+{
+	"buildings": [
+		{
+			"instance_id": "fr_greystone_pass_inn_pass_inn_1",
+			"asset_id": "fr_greystone_pass_inn_pass_inn",
+			"x": 3,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_stable_2",
+			"asset_id": "fr_greystone_pass_inn_stable",
+			"x": 16,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_crates_3",
+			"asset_id": "fr_greystone_pass_inn_crates",
+			"x": 11,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_crates_4",
+			"asset_id": "fr_greystone_pass_inn_crates",
+			"x": 22,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_gatehouse_5",
+			"asset_id": "fr_greystone_pass_inn_gatehouse",
+			"x": 12,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_6",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 0,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_7",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 1,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_8",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 2,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_9",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 3,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_10",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 4,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_11",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 6,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_12",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 7,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_13",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 8,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_14",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 9,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_15",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 10,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_16",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 11,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_17",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 15,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_18",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 16,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_19",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 17,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_20",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 18,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_21",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 19,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_22",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 20,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_23",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 21,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_24",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 24,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_25",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 25,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_26",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 26,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wall_27",
+			"asset_id": "fr_greystone_pass_inn_wall",
+			"x": 27,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_watch_tower_28",
+			"asset_id": "fr_greystone_pass_inn_watch_tower",
+			"x": 22,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_refugee_stable_29",
+			"asset_id": "fr_greystone_pass_inn_refugee_stable",
+			"x": 1,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_booth_30",
+			"asset_id": "fr_greystone_pass_inn_booth",
+			"x": 8,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_booth_31",
+			"asset_id": "fr_greystone_pass_inn_booth",
+			"x": 18,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_booth_32",
+			"asset_id": "fr_greystone_pass_inn_booth",
+			"x": 8,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_cart_33",
+			"asset_id": "fr_greystone_pass_inn_cart",
+			"x": 17,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_wagon_34",
+			"asset_id": "fr_greystone_pass_inn_wagon",
+			"x": 3,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_sign_35",
+			"asset_id": "fr_greystone_pass_inn_sign",
+			"x": 15,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_campfire_36",
+			"asset_id": "fr_greystone_pass_inn_campfire",
+			"x": 9,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_campfire_37",
+			"asset_id": "fr_greystone_pass_inn_campfire",
+			"x": 21,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_haystack_38",
+			"asset_id": "fr_greystone_pass_inn_haystack",
+			"x": 1,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_greystone_pass_inn_haystack_39",
+			"asset_id": "fr_greystone_pass_inn_haystack",
+			"x": 24,
+			"y": 24,
+			"rotation": 0
+		}
+	]
+}

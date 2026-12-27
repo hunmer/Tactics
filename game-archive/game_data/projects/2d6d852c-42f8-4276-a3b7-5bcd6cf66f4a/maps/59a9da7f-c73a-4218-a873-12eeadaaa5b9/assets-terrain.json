@@ -1,0 +1,60 @@
+{
+	"user_assets": {
+		"in_fortress_dungeon_darkwall": {
+			"id": "in_fortress_dungeon_darkwall",
+			"name": "深灰石矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_fortress_dungeon_darkwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9353,
+			"sha256": "1efd0bc10ae972a108b7d4a16c8b67bf3fd0d83d5cb4b550155420bf80ec01dc",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_fortress_dungeon_islab": {
+			"id": "in_fortress_dungeon_islab",
+			"name": "堡内石板",
+			"kind": "terrain",
+			"image": "tiles/in_fortress_dungeon_islab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10338,
+			"sha256": "1de2cedf6c136ff42f40d6c4220a776be1ecf7b66dda96811c54393c13e07351",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

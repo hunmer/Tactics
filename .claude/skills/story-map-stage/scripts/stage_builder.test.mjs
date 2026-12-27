@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { readMapEnvelope } from "../../../../game-archive/server/map-storage.mjs"
 import { join } from "node:path"
 import test from "node:test"
 import { BUILTIN_PROJECT_ROOT } from "../../../../game-archive/game-paths.mjs"
@@ -13,7 +13,7 @@ function fixture() {
 
 test("已发布的序章和第一章可从每一幕独立开始", () => {
   for (const id of ["1f6a0c52-7b0e-4d0a-9c1e-5a3d00c0a100", "1f6a0c52-7b0e-4d0a-9c1e-5a3d00c0a101"]) {
-    const { document } = JSON.parse(readFileSync(join(BUILTIN_PROJECT_ROOT, "maps", id, "info.json"), "utf8"))
+    const { document } = readMapEnvelope(join(BUILTIN_PROJECT_ROOT, "maps", id, "info.json"))
     validateStages(document)
   }
   validateStages(fixture())

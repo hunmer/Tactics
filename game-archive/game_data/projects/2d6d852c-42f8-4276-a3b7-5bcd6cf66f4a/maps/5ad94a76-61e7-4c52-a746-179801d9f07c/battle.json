@@ -1,0 +1,212 @@
+{
+	"victory": {
+		"type": "defeat_boss",
+		"turns": 20
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 4,
+			"units": [
+				{
+					"class": "archer",
+					"name": "河湾弩车队",
+					"level": 7,
+					"asset_id": "unit_crossbowman"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩车队",
+					"level": 7,
+					"asset_id": "unit_crossbowman"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩车队",
+					"level": 7,
+					"asset_id": "unit_crossbowman"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩车队",
+					"level": 7,
+					"asset_id": "unit_crossbowman"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩车队",
+					"level": 7,
+					"asset_id": "unit_crossbowman"
+				},
+				{
+					"class": "archer",
+					"name": "河湾弩车队",
+					"level": 7,
+					"asset_id": "unit_crossbowman"
+				}
+			],
+			"positions": [
+				{
+					"x": 20,
+					"y": 24
+				},
+				{
+					"x": 21,
+					"y": 24
+				},
+				{
+					"x": 22,
+					"y": 24
+				},
+				{
+					"x": 20,
+					"y": 25
+				},
+				{
+					"x": 19,
+					"y": 24
+				},
+				{
+					"x": 18,
+					"y": 24
+				}
+			]
+		},
+		{
+			"turn": 8,
+			"units": [
+				{
+					"class": "lancer",
+					"name": "重枪手增援",
+					"level": 8,
+					"asset_id": "unit_imperial_halberdier"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手增援",
+					"level": 8,
+					"asset_id": "unit_imperial_halberdier"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手增援",
+					"level": 8,
+					"asset_id": "unit_imperial_halberdier"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手增援",
+					"level": 8,
+					"asset_id": "unit_imperial_halberdier"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手增援",
+					"level": 8,
+					"asset_id": "unit_imperial_halberdier"
+				},
+				{
+					"class": "lancer",
+					"name": "重枪手增援",
+					"level": 8,
+					"asset_id": "unit_imperial_halberdier"
+				}
+			],
+			"positions": [
+				{
+					"x": 4,
+					"y": 25
+				},
+				{
+					"x": 5,
+					"y": 25
+				},
+				{
+					"x": 6,
+					"y": 25
+				},
+				{
+					"x": 7,
+					"y": 25
+				},
+				{
+					"x": 8,
+					"y": 25
+				},
+				{
+					"x": 9,
+					"y": 25
+				}
+			]
+		},
+		{
+			"turn": 12,
+			"units": [
+				{
+					"class": "knight",
+					"name": "降将大旗亲卫",
+					"level": 8,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "knight",
+					"name": "降将大旗亲卫",
+					"level": 8,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "knight",
+					"name": "降将大旗亲卫",
+					"level": 8,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "knight",
+					"name": "降将大旗亲卫",
+					"level": 8,
+					"asset_id": "unit_heavy_knight"
+				},
+				{
+					"class": "soldier",
+					"name": "备用撞木组",
+					"level": 7,
+					"asset_id": "unit_imperial_soldier"
+				},
+				{
+					"class": "soldier",
+					"name": "备用撞木组",
+					"level": 7,
+					"asset_id": "unit_imperial_soldier"
+				}
+			],
+			"positions": [
+				{
+					"x": 14,
+					"y": 26
+				},
+				{
+					"x": 15,
+					"y": 26
+				},
+				{
+					"x": 17,
+					"y": 26
+				},
+				{
+					"x": 18,
+					"y": 26
+				},
+				{
+					"x": 18,
+					"y": 25
+				},
+				{
+					"x": 19,
+					"y": 25
+				}
+			]
+		}
+	]
+}

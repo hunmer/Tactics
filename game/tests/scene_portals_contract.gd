@@ -59,7 +59,8 @@ func _check_parse() -> void:
 func _check_workspace() -> void:
 	var linked := 0
 	for map_id: String in Workspace._maps(""):
-		var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Workspace._maps("")[map_id].path_join("info.json"))).document
+		var info := Workspace.read_document(Workspace.map_directory(map_id))
+		_check(not info.is_empty(), "%s 工作区文档完整" % map_id)
 		if not info.has("portals"):
 			continue
 		var loaded := Workspace.load_scene(map_id)

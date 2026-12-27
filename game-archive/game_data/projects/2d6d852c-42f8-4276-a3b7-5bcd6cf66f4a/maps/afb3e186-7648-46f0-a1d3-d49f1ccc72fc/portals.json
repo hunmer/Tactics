@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "dungeon",
+			"label": "走下地牢石阶",
+			"x": 11,
+			"y": 11,
+			"to": {
+				"map": "in_fortress_dungeon",
+				"x": 13,
+				"y": 6
+			}
+		}
+	]
+}

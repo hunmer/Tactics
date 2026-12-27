@@ -1,0 +1,26 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "回到下城区",
+			"x": 9,
+			"y": 15,
+			"to": {
+				"map": "fr_elsath_lower_city",
+				"x": 14,
+				"y": 9
+			}
+		},
+		{
+			"id": "crypt",
+			"label": "走下地下石阶",
+			"x": 17,
+			"y": 7,
+			"to": {
+				"map": "in_crystal_array",
+				"x": 8,
+				"y": 13
+			}
+		}
+	]
+}

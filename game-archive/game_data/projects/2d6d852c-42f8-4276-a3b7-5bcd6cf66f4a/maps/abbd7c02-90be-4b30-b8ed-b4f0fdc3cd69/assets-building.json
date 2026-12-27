@@ -1,0 +1,169 @@
+{
+	"user_assets": {
+		"ch07_watch_bastion": {
+			"id": "ch07_watch_bastion",
+			"name": "方形城垛箭塔哨台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch07_watch_bastion_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 513372,
+			"sha256": "5ddf932916e4dc6177dab804a24220eb71f6347fd43f9054993f94fcace9b567",
+			"saved": true,
+			"tags": [
+				"ch07",
+				"bastion",
+				"tower"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 240,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.84
+				},
+				"pivot_space": "frame",
+				"scale": 1.18
+			},
+			"source_file": "content/buildings/ch06_watch_bastion/sheet.webp"
+		},
+		"ch03_iron_cage_wagon": {
+			"id": "ch03_iron_cage_wagon",
+			"name": "黑布铁笼囚车",
+			"kind": "building",
+			"image": "res://assets/buildings/ch03_iron_cage_wagon/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 397522,
+			"sha256": "7a791a6ab75900f77e87e2d8deb7439cab18ac0ad991c28c7495cae0f7010ef6",
+			"saved": true,
+			"tags": [
+				"ch03",
+				"wagon",
+				"cage"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2
+				},
+				"ground_width_px": 432.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 0.88
+			},
+			"source_file": "content/buildings/ch03_iron_cage_wagon/sheet.webp"
+		},
+		"ch04_cold_brazier": {
+			"id": "ch04_cold_brazier",
+			"name": "惨白冷火石砌篝火盆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_cold_brazier_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385386,
+			"sha256": "ed217e2023a5ceba3ba8839bae8ab6f4f64363f2a462f7d26cf6b454481a5e83",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"prop",
+				"brazier"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 382.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7344
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/ch04_cold_brazier/sheet.webp"
+		},
+		"ch12a_medic_tent": {
+			"id": "ch12a_medic_tent",
+			"name": "坡顶伤兵帆布帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch12a_medic_tent_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 255732,
+			"sha256": "62269bf9865145d727a6c9a59558f2fd8450f54bc386efc0ba6129d4f318961f",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"tent",
+				"medic"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6895
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/ch12a_medic_tent/sheet.webp"
+		},
+		"ch12a_wooden_barricade": {
+			"id": "ch12a_wooden_barricade",
+			"name": "交叉拒马临时工事",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch12a_wooden_barricade_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 312008,
+			"sha256": "19198449f6ca69bb093f576d06d0be6c4b2014448aec29f863348b35ae871aed",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"barricade",
+				"fortification"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1
+				},
+				"ground_width_px": 342.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7598
+				},
+				"pivot_space": "frame",
+				"scale": 0.75
+			},
+			"source_file": "content/buildings/ch12a_wooden_barricade/sheet.webp"
+		}
+	}
+}

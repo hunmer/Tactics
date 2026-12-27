@@ -1,0 +1,81 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch12b_0",
+			"asset_id": "ch12a_command_tent",
+			"x": 12,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_1",
+			"asset_id": "ch12a_medic_tent",
+			"x": 4,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_2",
+			"asset_id": "ch12a_medic_tent",
+			"x": 20,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_3",
+			"asset_id": "ch12a_watchtower",
+			"x": 6,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_4",
+			"asset_id": "ch12a_watchtower",
+			"x": 19,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_5",
+			"asset_id": "ch12a_palisade_segment",
+			"x": 3,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_6",
+			"asset_id": "ch12a_palisade_segment",
+			"x": 9,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_7",
+			"asset_id": "ch12a_palisade_segment",
+			"x": 16,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_8",
+			"asset_id": "ch12a_palisade_segment",
+			"x": 22,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_9",
+			"asset_id": "ch12a_wooden_barricade",
+			"x": 12,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch12b_10",
+			"asset_id": "ch12a_wooden_barricade",
+			"x": 15,
+			"y": 12,
+			"rotation": 0
+		}
+	]
+}

@@ -1,0 +1,35 @@
+{
+	"victory": {
+		"type": "defeat_boss"
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"units": [
+				{
+					"class": "soldier",
+					"name": "人贩打手",
+					"level": 8
+				},
+				{
+					"class": "archer",
+					"name": "人贩弩手",
+					"level": 8
+				}
+			],
+			"positions": [
+				{
+					"x": 8,
+					"y": 15
+				},
+				{
+					"x": 9,
+					"y": 15
+				}
+			]
+		}
+	]
+}

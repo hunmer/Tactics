@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "bell_tower",
+			"label": "登上钟楼",
+			"x": 2,
+			"y": 3,
+			"to": {
+				"map": "in_belltower",
+				"x": 4,
+				"y": 8
+			}
+		}
+	]
+}

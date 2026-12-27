@@ -1,0 +1,95 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch14a_0",
+			"asset_id": "ch10_black_pine",
+			"x": 4,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_1",
+			"asset_id": "ch10_black_pine",
+			"x": 5,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_2",
+			"asset_id": "ch10_black_pine",
+			"x": 4,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_3",
+			"asset_id": "ch10_black_pine",
+			"x": 5,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_4",
+			"asset_id": "ch10_black_pine",
+			"x": 21,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_5",
+			"asset_id": "ch10_black_pine",
+			"x": 22,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_6",
+			"asset_id": "ch10_black_pine",
+			"x": 21,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_7",
+			"asset_id": "ch10_black_pine",
+			"x": 22,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_8",
+			"asset_id": "ch09_altar_stele",
+			"x": 13,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_9",
+			"asset_id": "ch09_standing_pillar",
+			"x": 10,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_10",
+			"asset_id": "ch09_standing_pillar",
+			"x": 17,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_11",
+			"asset_id": "ch09_standing_pillar",
+			"x": 11,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch14a_12",
+			"asset_id": "ch09_standing_pillar",
+			"x": 16,
+			"y": 17,
+			"rotation": 0
+		}
+	]
+}

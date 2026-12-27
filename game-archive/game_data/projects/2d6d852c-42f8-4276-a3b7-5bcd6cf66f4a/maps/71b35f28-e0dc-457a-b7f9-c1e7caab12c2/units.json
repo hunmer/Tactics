@@ -1,0 +1,21 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 4,
+			"y": 8
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_lantern_elder",
+			"name": "守钟的老人",
+			"x": 6,
+			"y": 8
+		}
+	]
+}

@@ -1,0 +1,88 @@
+{
+	"user_assets": {
+		"in_greystone_council_brickwall": {
+			"id": "in_greystone_council_brickwall",
+			"name": "灰石矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_greystone_council_brickwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10373,
+			"sha256": "2c214ba66bef248ac3b6579fc3f80a9caf2e018f30d835d97ee19c0b5118388b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_greystone_council_oak": {
+			"id": "in_greystone_council_oak",
+			"name": "橡木地板",
+			"kind": "terrain",
+			"image": "tiles/in_greystone_council_oak.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10182,
+			"sha256": "8efce500218b745407a909f7e4ca2ab0de1c07c302c282006047f70c87c22d43",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_greystone_council_redcarpet": {
+			"id": "in_greystone_council_redcarpet",
+			"name": "暗红地毯",
+			"kind": "terrain",
+			"image": "tiles/in_greystone_council_redcarpet.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9907,
+			"sha256": "27a78727590d5571c0e09766010776989b2ee4e20270e92c7d23529bd917b6be",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

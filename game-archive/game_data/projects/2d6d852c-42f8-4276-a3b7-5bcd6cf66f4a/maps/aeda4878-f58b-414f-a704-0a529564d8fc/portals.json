@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "走出主帐",
+			"x": 6,
+			"y": 10,
+			"to": {
+				"map": "pinebrook_camp_56",
+				"x": 16,
+				"y": 21
+			}
+		}
+	]
+}

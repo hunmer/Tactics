@@ -1,0 +1,509 @@
+{
+	"user_assets": {
+		"fr_ashfolk_camp_hide_tent": {
+			"id": "fr_ashfolk_camp_hide_tent",
+			"name": "烬民皮帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_hide_tent_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 528147,
+			"sha256": "76074ebe8b092242837aef68f9dccba66cf77246ffef57266903571e58d32beb",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"tent"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6699
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_barter_stall": {
+			"id": "fr_ashfolk_camp_barter_stall",
+			"name": "以物易物棚",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_barter_stall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 647250,
+			"sha256": "27644be4f177f9a04f2fb4a08e39897f04700e6bece88a0f618b26625c11b8c6",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"shop"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						]
+					]
+				},
+				"ground_width_px": 326,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.793
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_sand_pillar": {
+			"id": "fr_ashfolk_camp_sand_pillar",
+			"name": "风蚀砂岩柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_sand_pillar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 681132,
+			"sha256": "33d6eb62a45852d8467c93fc23b07fd15fdf85e674d15c8b1fdbd0804958c6f4",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 395,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.75
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_campfire": {
+			"id": "fr_ashfolk_camp_campfire",
+			"name": "火塘",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_campfire_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 516486,
+			"sha256": "5f4722350e4426369d881343273b8788384b25ce185178cef5e3b2ee9857c326",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"fire"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 341.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_hut": {
+			"id": "fr_ashfolk_camp_hut",
+			"name": "兽皮棚屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_hut_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 738020,
+			"sha256": "eed7487db4c9e4f92b11af012b8ff5fec6e1fa8e08f7a55fc8474f0e6210a329",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"ground_width_px": 448.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7461
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_sluice": {
+			"id": "fr_ashfolk_camp_sluice",
+			"name": "旧木水闸",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_sluice_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 619888,
+			"sha256": "c6183904bf9841ee3c14ab61b92e6b041724e422dbec9000b34928f89ba0f6e9",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						]
+					]
+				},
+				"ground_width_px": 374,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_dike": {
+			"id": "fr_ashfolk_camp_dike",
+			"name": "旧土堤",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_dike_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 629251,
+			"sha256": "e4325d73778504f89fe9572aab47eb8dd7358c8f3ca0a6f2676d04f47f7ba26a",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						]
+					]
+				},
+				"ground_width_px": 373.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7383
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_petri_statue": {
+			"id": "fr_ashfolk_camp_petri_statue",
+			"name": "石化人像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_petri_statue_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 419205,
+			"sha256": "b5887df7086491fb5e948a621bd07decd5d0f02361a6fd5e339494429698bd84",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 203,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8516
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_crates": {
+			"id": "fr_ashfolk_camp_crates",
+			"name": "交换货堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_crates_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 637611,
+			"sha256": "93134a99146a63d7637a095d4f332e266f927a378c27663ae2aab818f1835162",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 415,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7617
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			}
+		},
+		"fr_ashfolk_camp_exit": {
+			"id": "fr_ashfolk_camp_exit",
+			"name": "南出口路标",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_ashfolk_camp_exit_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 121345,
+			"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 53,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8945
+				},
+				"pivot_space": "frame",
+				"scale": 0.21
+			}
+		}
+	}
+}

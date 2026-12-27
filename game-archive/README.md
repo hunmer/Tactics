@@ -36,7 +36,9 @@ npm run dev
 
 档案按 UUID 隔离。默认数据库为 `game_data/projects.json`。复制 `.env.example` 为本机 `.env` 后，可通过 `STUDIO_DATABASE` 覆盖路径，相对路径从 `game-archive/` 解析。
 
-- Git 同步 `game_data` 内的档案、地图、关卡、资源和素材索引。每张地图使用独立目录，保留 `info.json`、`blocks.json` 和缩略图。
+- Git 同步 `game_data` 内的档案、地图、关卡、资源和素材索引。复制或提交地图时请保留整个地图目录。
+- `info.json` 保存地图基本信息和 `parts` 清单，格网仍在 `blocks.json`。按需生成 `buildings.json`（建筑摆放）、`units.json`（阵容与居民）、`battle.json`（战斗规则）、`cutscenes.json`（剧场）、`portals.json`（出入口）。`assets-*.json` 按建筑、角色、地形和其他类型保存素材快照。
+- 内置地图均已拆分。脚本用 [readMapEnvelope](server/map-storage.mjs) 读取完整草稿，工作台导出仍得到单个完整地图 JSON。
 - 在 `game_data/projects/<档案 ID>/content/` 和 `terrain/` 内直接编辑同名同格式原件。索引 `assets/<档案 ID>/library.json` 的 `source_file` 相对档案目录解析。新增素材通过工作室登记，移动文件时同步更新索引。
 - `STUDIO_RELEASES_ROOT` 留空时，发布快照和实时预览保存在本机 `~/.tactics/studio/releases/`。同一台电脑上的工作室与 Godot 读取相同目录。更换电脑可继续编辑草稿，需要历史版本时另行复制快照。
 - `.env`、缩略图、波形缓存和快照不随 Git 同步。

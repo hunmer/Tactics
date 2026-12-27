@@ -1,0 +1,334 @@
+{
+	"user_assets": {
+		"in_greystone_council_fireplace": {
+			"id": "in_greystone_council_fireplace",
+			"name": "灰石大壁炉",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_greystone_council_fireplace_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 693519,
+			"sha256": "0a6ef9130c9addd36389d7c3228b21b9ea8cd2fb42b119a0ce8465520a16a876",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						]
+					]
+				},
+				"ground_width_px": 308.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_greystone_council_bookshelf": {
+			"id": "in_greystone_council_bookshelf",
+			"name": "卷宗书柜",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_greystone_council_bookshelf_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 691751,
+			"sha256": "1f59081ab63b94ac7b0622b0f9b2e777f97ba232b9fbed74976c6ba8adf24a17",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						]
+					]
+				},
+				"ground_width_px": 272,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7891
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_greystone_council_council_table": {
+			"id": "in_greystone_council_council_table",
+			"name": "长议事桌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_greystone_council_council_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 545841,
+			"sha256": "fdc82abd30954f39a5263ecd73295f5ab857f4f2e1c4c5a8f939e0329fa97636",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						]
+					]
+				},
+				"ground_width_px": 458.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_greystone_council_chair": {
+			"id": "in_greystone_council_chair",
+			"name": "高背木椅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_greystone_council_chair_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 415863,
+			"sha256": "2cddcd20fc8f7167bdf3d9f360120de46bd3d7b34bb0bd5bab66d2825162fd75",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 265.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7871
+				},
+				"pivot_space": "frame",
+				"scale": 0.8027108774310266
+			}
+		},
+		"in_greystone_council_supplies": {
+			"id": "in_greystone_council_supplies",
+			"name": "角落物资堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_greystone_council_supplies_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 889606,
+			"sha256": "2eb2a743e9c058ce8f44a89e2839c8f2423777921109ea011fb39d697d91f439",
+			"saved": true,
+			"tags": [
+				"interior",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 429.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_greystone_council_candelabra": {
+			"id": "in_greystone_council_candelabra",
+			"name": "铁制落地烛台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_greystone_council_candelabra_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 222085,
+			"sha256": "4b2065fe6ed05e3d749b2496a4f8187608a90f9c4710fe63a504c6038eebfb5e",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 128.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8809
+				},
+				"pivot_space": "frame",
+				"scale": 0.5033486466495619
+			}
+		},
+		"in_greystone_council_door": {
+			"id": "in_greystone_council_door",
+			"name": "橡木门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_greystone_council_door_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 492164,
+			"sha256": "691f1a1c1b508220deae115780e0384e9d891b714cd9a42d280f4fb22e157681",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						]
+					]
+				},
+				"ground_width_px": 275,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.791
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		}
+	}
+}

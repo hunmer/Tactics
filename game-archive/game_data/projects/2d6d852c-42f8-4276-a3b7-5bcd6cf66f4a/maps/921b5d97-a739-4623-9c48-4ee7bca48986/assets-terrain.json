@@ -1,0 +1,144 @@
+{
+	"user_assets": {
+		"sq_black_market_wetcobble": {
+			"id": "sq_black_market_wetcobble",
+			"name": "湿润石路",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_wetcobble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10016,
+			"sha256": "0a5acca07315f0d89c0ed0accaab5f85b95b2a015b3a45a93d96e921319c043d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_black_market_wetmud": {
+			"id": "sq_black_market_wetmud",
+			"name": "后街泥地",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_wetmud.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8346,
+			"sha256": "380a7473a2c27cd7ca47dbaf3a074c8a5bb4d7a34691b510f6e521b1fc0f3953",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_black_market_store": {
+			"id": "sq_black_market_store",
+			"name": "货仓石板",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_store.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8390,
+			"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_black_market_quay": {
+			"id": "sq_black_market_quay",
+			"name": "码头石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_quay.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_black_market_water": {
+			"id": "sq_black_market_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_black_market_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

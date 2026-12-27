@@ -1,0 +1,70 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 13,
+			"y": 7
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_innkeeper",
+			"name": "驿站长",
+			"x": 9,
+			"y": 7,
+			"dialogue_id": "fr_greystone_pass_inn.stationmaster"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "守关小队长",
+			"x": 13,
+			"y": 8,
+			"dialogue_id": "fr_greystone_pass_inn.captain"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_stable_groom",
+			"name": "马夫老汉",
+			"x": 18,
+			"y": 7,
+			"dialogue_id": "fr_greystone_pass_inn.groom"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee_aunt",
+			"name": "难民大娘",
+			"x": 6,
+			"y": 16,
+			"dialogue_id": "fr_greystone_pass_inn.aunt"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee",
+			"name": "抱孩子的妇人",
+			"x": 11,
+			"y": 17,
+			"dialogue_id": "fr_greystone_pass_inn.mother"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_noble",
+			"name": "主和派议员",
+			"x": 7,
+			"y": 8,
+			"dialogue_id": "fr_greystone_pass_inn.councilor"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_traveling_peddler",
+			"name": "关外行脚商",
+			"x": 16,
+			"y": 17,
+			"dialogue_id": "fr_greystone_pass_inn.peddler"
+		}
+	]
+}

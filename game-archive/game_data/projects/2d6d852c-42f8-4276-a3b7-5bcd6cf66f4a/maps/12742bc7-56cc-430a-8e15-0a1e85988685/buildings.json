@@ -1,0 +1,102 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_infirmary_door_1",
+			"asset_id": "in_infirmary_door",
+			"x": 13,
+			"y": 6,
+			"rotation": 1
+		},
+		{
+			"instance_id": "in_infirmary_sickbed_2",
+			"asset_id": "in_infirmary_sickbed",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_sickbed_3",
+			"asset_id": "in_infirmary_sickbed",
+			"x": 1,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_sickbed_4",
+			"asset_id": "in_infirmary_sickbed",
+			"x": 1,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_folding_screen_5",
+			"asset_id": "in_infirmary_folding_screen",
+			"x": 2,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_medicine_cabinet_6",
+			"asset_id": "in_infirmary_medicine_cabinet",
+			"x": 6,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_medicine_cabinet_7",
+			"asset_id": "in_infirmary_medicine_cabinet",
+			"x": 8,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_dispensary_8",
+			"asset_id": "in_infirmary_dispensary",
+			"x": 6,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_brew_stove_9",
+			"asset_id": "in_infirmary_brew_stove",
+			"x": 11,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_herb_rack_10",
+			"asset_id": "in_infirmary_herb_rack",
+			"x": 6,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_wash_table_11",
+			"asset_id": "in_infirmary_wash_table",
+			"x": 1,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_bandage_basket_12",
+			"asset_id": "in_infirmary_bandage_basket",
+			"x": 3,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_waiting_bench_13",
+			"asset_id": "in_infirmary_waiting_bench",
+			"x": 6,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_infirmary_barrel_14",
+			"asset_id": "in_infirmary_barrel",
+			"x": 12,
+			"y": 10,
+			"rotation": 0
+		}
+	]
+}

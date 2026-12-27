@@ -1,0 +1,242 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch04_blood_altar_main",
+			"asset_id": "ch04_blood_altar",
+			"x": 29,
+			"y": 28,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_brazier_plaza_nw",
+			"asset_id": "ch04_cold_brazier",
+			"x": 19,
+			"y": 27,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_brazier_plaza_w",
+			"asset_id": "ch04_cold_brazier",
+			"x": 20,
+			"y": 36,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_brazier_plaza_ne",
+			"asset_id": "ch04_cold_brazier",
+			"x": 37,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_brazier_plaza_e",
+			"asset_id": "ch04_cold_brazier",
+			"x": 42,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_brazier_plaza_s",
+			"asset_id": "ch04_cold_brazier",
+			"x": 38,
+			"y": 37,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_double_cage_elf",
+			"asset_id": "ch04_double_lock_cage",
+			"x": 18,
+			"y": 46,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_cage_row_nw",
+			"asset_id": "ch04_prison_cage",
+			"x": 10,
+			"y": 30,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch04_cage_row_w",
+			"asset_id": "ch04_prison_cage",
+			"x": 10,
+			"y": 43,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch04_cage_row_sw",
+			"asset_id": "ch04_prison_cage",
+			"x": 10,
+			"y": 56,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch04_cage_row_s",
+			"asset_id": "ch04_prison_cage",
+			"x": 16,
+			"y": 60,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_guard_house",
+			"asset_id": "ch04_guard_stonehouse",
+			"x": 31,
+			"y": 49,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_main_gate",
+			"asset_id": "ch04_camp_main_gate",
+			"x": 38,
+			"y": 62,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_brazier_gate_w",
+			"asset_id": "ch04_cold_brazier",
+			"x": 36,
+			"y": 67,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_brazier_gate_e",
+			"asset_id": "ch04_cold_brazier",
+			"x": 44,
+			"y": 67,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_palisade_sw1",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 31,
+			"y": 63,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_palisade_sw2",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 24,
+			"y": 64,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_palisade_sw3",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 17,
+			"y": 65,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_palisade_sw4",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 10,
+			"y": 66,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_palisade_se1",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 47,
+			"y": 62,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_palisade_se2",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 54,
+			"y": 62,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_palisade_se3",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 61,
+			"y": 62,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_palisade_se4",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 68,
+			"y": 62,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_palisade_cage_e1",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 26,
+			"y": 38,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch04_palisade_cage_e2",
+			"asset_id": "ch04_wooden_palisade",
+			"x": 26,
+			"y": 31,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch04_tower_w",
+			"asset_id": "ch04_guard_watchtower",
+			"x": 52,
+			"y": 48,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_tower_sw",
+			"asset_id": "ch04_guard_watchtower",
+			"x": 64,
+			"y": 44,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_tower_ne",
+			"asset_id": "ch04_guard_watchtower",
+			"x": 52,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_tower_se",
+			"asset_id": "ch04_guard_watchtower",
+			"x": 66,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_tent_1",
+			"asset_id": "ch04_guard_tent",
+			"x": 55,
+			"y": 43,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_tent_2",
+			"asset_id": "ch04_guard_tent",
+			"x": 56,
+			"y": 34,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_tent_3",
+			"asset_id": "ch04_guard_tent",
+			"x": 64,
+			"y": 34,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_tent_4",
+			"asset_id": "ch04_guard_tent",
+			"x": 64,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch04_tent_5",
+			"asset_id": "ch04_guard_tent",
+			"x": 70,
+			"y": 34,
+			"rotation": 0
+		}
+	]
+}

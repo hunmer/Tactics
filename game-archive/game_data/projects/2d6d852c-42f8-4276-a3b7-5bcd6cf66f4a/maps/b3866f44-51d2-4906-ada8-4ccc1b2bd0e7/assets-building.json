@@ -1,0 +1,136 @@
+{
+	"user_assets": {
+		"ch09_altar_arch_ruin": {
+			"id": "ch09_altar_arch_ruin",
+			"name": "祭坛主单拱残门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_altar_arch_ruin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 492590,
+			"sha256": "2ea2151605521322764d882cb4ed8010895cb7cf25a1a8ecc1b981f6998d5173",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"altar",
+				"arch"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 3
+				},
+				"ground_width_px": 387,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.752
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_altar_arch_ruin/library_sheet.webp"
+		},
+		"ch09_standing_pillar": {
+			"id": "ch09_standing_pillar",
+			"name": "北缘石林灰白石柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_standing_pillar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 203778,
+			"sha256": "5ffc2b44087570a788d2a7e6b0fdb69337897be6fd9f625de5a859ae68f5ac57",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"pillar",
+				"wall"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 168,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8379
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_standing_pillar/sheet.webp"
+		},
+		"ch04_cold_brazier": {
+			"id": "ch04_cold_brazier",
+			"name": "惨白冷火石砌篝火盆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_cold_brazier_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385386,
+			"sha256": "ed217e2023a5ceba3ba8839bae8ab6f4f64363f2a462f7d26cf6b454481a5e83",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"prop",
+				"brazier"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 382.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7344
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/ch04_cold_brazier/sheet.webp"
+		},
+		"ch09_altar_stele": {
+			"id": "ch09_altar_stele",
+			"name": "阵亡者铭文石碑与阵眼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_altar_stele_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385884,
+			"sha256": "1b3ded370ce43eae36885b7a544a703f39aa1020a5aa65c0d4b292ae63bda385",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"altar",
+				"stele"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 381.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7363
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_altar_stele/sheet.webp"
+		}
+	}
+}

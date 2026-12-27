@@ -1,0 +1,46 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch13a_0",
+			"asset_id": "ch05_beacon_tower",
+			"x": 18,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13a_1",
+			"asset_id": "ch05_beacon_tower",
+			"x": 18,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13a_2",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 16,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13a_3",
+			"asset_id": "ch05_ruined_stone_wall",
+			"x": 16,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13a_4",
+			"asset_id": "ch12a_wooden_barricade",
+			"x": 18,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch13a_5",
+			"asset_id": "ch12a_wooden_barricade",
+			"x": 18,
+			"y": 15,
+			"rotation": 0
+		}
+	]
+}

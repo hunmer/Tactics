@@ -1,0 +1,130 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_throne_room_throne_1",
+			"asset_id": "in_throne_room_throne",
+			"x": 9,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_banner_2",
+			"asset_id": "in_throne_room_banner",
+			"x": 7,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_banner_3",
+			"asset_id": "in_throne_room_banner",
+			"x": 12,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_arch_4",
+			"asset_id": "in_throne_room_arch",
+			"x": 8,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_stone_pillar_5",
+			"asset_id": "in_throne_room_stone_pillar",
+			"x": 5,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_stone_pillar_6",
+			"asset_id": "in_throne_room_stone_pillar",
+			"x": 14,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_stone_pillar_7",
+			"asset_id": "in_throne_room_stone_pillar",
+			"x": 5,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_stone_pillar_8",
+			"asset_id": "in_throne_room_stone_pillar",
+			"x": 14,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_stone_pillar_9",
+			"asset_id": "in_throne_room_stone_pillar",
+			"x": 5,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_stone_pillar_10",
+			"asset_id": "in_throne_room_stone_pillar",
+			"x": 14,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_brazier_11",
+			"asset_id": "in_throne_room_brazier",
+			"x": 5,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_brazier_12",
+			"asset_id": "in_throne_room_brazier",
+			"x": 14,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_brazier_13",
+			"asset_id": "in_throne_room_brazier",
+			"x": 5,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_brazier_14",
+			"asset_id": "in_throne_room_brazier",
+			"x": 14,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_armor_stand_15",
+			"asset_id": "in_throne_room_armor_stand",
+			"x": 1,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_armor_stand_16",
+			"asset_id": "in_throne_room_armor_stand",
+			"x": 1,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_armor_stand_17",
+			"asset_id": "in_throne_room_armor_stand",
+			"x": 18,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_throne_room_armor_stand_18",
+			"asset_id": "in_throne_room_armor_stand",
+			"x": 18,
+			"y": 10,
+			"rotation": 0
+		}
+	]
+}

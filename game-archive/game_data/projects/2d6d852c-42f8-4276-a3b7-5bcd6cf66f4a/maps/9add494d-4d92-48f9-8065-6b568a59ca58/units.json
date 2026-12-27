@@ -1,0 +1,83 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 5,
+			"x": 18,
+			"y": 7
+		},
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 5,
+			"x": 18,
+			"y": 8
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 5,
+			"x": 17,
+			"y": 7
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 5,
+			"x": 19,
+			"y": 8
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 5,
+			"x": 19,
+			"y": 7
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "mage",
+			"name": "桥神使者",
+			"level": 6,
+			"x": 3,
+			"y": 8
+		},
+		{
+			"class": "knight",
+			"name": "假石人",
+			"level": 4,
+			"x": 8,
+			"y": 7
+		},
+		{
+			"class": "knight",
+			"name": "假石人",
+			"level": 4,
+			"x": 8,
+			"y": 8
+		},
+		{
+			"class": "knight",
+			"name": "假石人",
+			"level": 4,
+			"x": 5,
+			"y": 7
+		},
+		{
+			"class": "archer",
+			"name": "使者帮手",
+			"level": 4,
+			"x": 7,
+			"y": 5
+		},
+		{
+			"class": "soldier",
+			"name": "使者帮手",
+			"level": 4,
+			"x": 15,
+			"y": 8
+		}
+	]
+}

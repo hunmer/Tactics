@@ -1,0 +1,62 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 13,
+			"y": 13
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_villager",
+			"name": "村长寡妇",
+			"x": 15,
+			"y": 12,
+			"dialogue_id": "fr_pinewind_village.headwoman"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_miller",
+			"name": "磨坊主",
+			"x": 22,
+			"y": 5,
+			"dialogue_id": "fr_pinewind_village.miller"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_leatherworker",
+			"name": "木匠学徒",
+			"x": 10,
+			"y": 20,
+			"dialogue_id": "fr_pinewind_village.apprentice"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_elder",
+			"name": "放河灯的老人",
+			"x": 22,
+			"y": 14,
+			"dialogue_id": "fr_pinewind_village.elder"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_camp_cook",
+			"name": "养鸡大婶",
+			"x": 6,
+			"y": 9,
+			"dialogue_id": "fr_pinewind_village.henwife"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_traveling_peddler",
+			"name": "村口货郎",
+			"x": 14,
+			"y": 24,
+			"dialogue_id": "fr_pinewind_village.peddler"
+		}
+	]
+}

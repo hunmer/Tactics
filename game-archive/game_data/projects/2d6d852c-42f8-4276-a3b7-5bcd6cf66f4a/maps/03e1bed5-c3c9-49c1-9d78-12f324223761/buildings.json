@@ -1,0 +1,137 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_council_banquet_banquet_table_1",
+			"asset_id": "in_council_banquet_banquet_table",
+			"x": 9,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_buffet_2",
+			"asset_id": "in_council_banquet_buffet",
+			"x": 1,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_harp_3",
+			"asset_id": "in_council_banquet_harp",
+			"x": 2,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_marble_bust_4",
+			"asset_id": "in_council_banquet_marble_bust",
+			"x": 18,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_door_5",
+			"asset_id": "in_council_banquet_door",
+			"x": 19,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_blue_chair_6",
+			"asset_id": "in_council_banquet_blue_chair",
+			"x": 8,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_blue_chair_7",
+			"asset_id": "in_council_banquet_blue_chair",
+			"x": 11,
+			"y": 5,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_council_banquet_blue_chair_8",
+			"asset_id": "in_council_banquet_blue_chair",
+			"x": 8,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_blue_chair_9",
+			"asset_id": "in_council_banquet_blue_chair",
+			"x": 11,
+			"y": 7,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_council_banquet_blue_chair_10",
+			"asset_id": "in_council_banquet_blue_chair",
+			"x": 8,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_blue_chair_11",
+			"asset_id": "in_council_banquet_blue_chair",
+			"x": 11,
+			"y": 9,
+			"rotation": 2
+		},
+		{
+			"instance_id": "in_council_banquet_flower_vase_12",
+			"asset_id": "in_council_banquet_flower_vase",
+			"x": 6,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_flower_vase_13",
+			"asset_id": "in_council_banquet_flower_vase",
+			"x": 18,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_flower_vase_14",
+			"asset_id": "in_council_banquet_flower_vase",
+			"x": 1,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_flower_vase_15",
+			"asset_id": "in_council_banquet_flower_vase",
+			"x": 18,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_candelabrum_16",
+			"asset_id": "in_council_banquet_candelabrum",
+			"x": 10,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_candelabrum_17",
+			"asset_id": "in_council_banquet_candelabrum",
+			"x": 14,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_candelabrum_18",
+			"asset_id": "in_council_banquet_candelabrum",
+			"x": 5,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_council_banquet_candelabrum_19",
+			"asset_id": "in_council_banquet_candelabrum",
+			"x": 14,
+			"y": 14,
+			"rotation": 0
+		}
+	]
+}

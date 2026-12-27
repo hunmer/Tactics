@@ -1,0 +1,69 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 9,
+			"x": 9,
+			"y": 5
+		},
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 9,
+			"x": 11,
+			"y": 5
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 9,
+			"x": 10,
+			"y": 6
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 8,
+			"x": 10,
+			"y": 7
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "assassin",
+			"name": "圣裁军探子",
+			"level": 9,
+			"x": 4,
+			"y": 8
+		},
+		{
+			"class": "berserker",
+			"name": "砸场打手",
+			"level": 8,
+			"x": 5,
+			"y": 9
+		},
+		{
+			"class": "berserker",
+			"name": "砸场打手",
+			"level": 8,
+			"x": 5,
+			"y": 11
+		},
+		{
+			"class": "soldier",
+			"name": "砸场打手",
+			"level": 8,
+			"x": 15,
+			"y": 13
+		},
+		{
+			"class": "soldier",
+			"name": "砸场打手",
+			"level": 8,
+			"x": 15,
+			"y": 14
+		}
+	]
+}

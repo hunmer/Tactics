@@ -1,0 +1,42 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 13,
+			"y": 10
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_drill_instructor",
+			"name": "兵营教官",
+			"x": 11,
+			"y": 6
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "换岗的士兵",
+			"x": 5,
+			"y": 3
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_quartermaster",
+			"name": "军需官",
+			"x": 12,
+			"y": 2
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_camp_cook",
+			"name": "伙夫",
+			"x": 10,
+			"y": 9
+		}
+	]
+}

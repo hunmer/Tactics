@@ -1,0 +1,81 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_stag_inn_liquor_cabinet_1",
+			"asset_id": "in_stag_inn_liquor_cabinet",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_corner_bar_2",
+			"asset_id": "in_stag_inn_corner_bar",
+			"x": 2,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_hearth_3",
+			"asset_id": "in_stag_inn_hearth",
+			"x": 7,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_roast_spit_4",
+			"asset_id": "in_stag_inn_roast_spit",
+			"x": 6,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_stage_5",
+			"asset_id": "in_stag_inn_stage",
+			"x": 11,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_barrel_stack_6",
+			"asset_id": "in_stag_inn_barrel_stack",
+			"x": 1,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_long_table_7",
+			"asset_id": "in_stag_inn_long_table",
+			"x": 6,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_long_table_8",
+			"asset_id": "in_stag_inn_long_table",
+			"x": 10,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_square_table_9",
+			"asset_id": "in_stag_inn_square_table",
+			"x": 5,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_square_table_10",
+			"asset_id": "in_stag_inn_square_table",
+			"x": 9,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_stag_inn_door_11",
+			"asset_id": "in_stag_inn_door",
+			"x": 15,
+			"y": 10,
+			"rotation": 1
+		}
+	]
+}

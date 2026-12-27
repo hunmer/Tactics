@@ -5,6 +5,7 @@
 ## 第二个剧场用 #n 引用同素材居民并 Esc 跳过到终态。
 extends SceneTree
 
+const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const ArchivePaths := preload("res://scripts/studio/archive_paths.gd")
 const CaptionsOverlay := preload("res://scripts/battle/story_captions_overlay.gd")
@@ -20,8 +21,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var root_dir := ArchivePaths.data_root().path_join(GREYSTONE)
-	var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(root_dir.path_join("info.json"))).document
-	document.merge(JSON.parse_string(FileAccess.get_file_as_string(root_dir.path_join("blocks.json"))), true)
+	var document := Workspace.read_document(root_dir)
 	var loaded := Loader.load_battlefield_inline(document)
 	if not loaded.ok:
 		push_error("地图加载失败：%s" % loaded.error)
@@ -130,7 +130,8 @@ func _check_council(town: Node) -> void:
 			box._view.emit_action("dialogue.advance", {})
 		var bubble: Node = town.get_node_or_null("CutsceneBubble")
 		if bubble != null and bubble.displayed and bubble.speaker == town._unit_sprites[envoy.id]:
-			saw_bubble = bubble.get_node_or_null("Speaking") != null
+			saw_bubble = bubble.is_visible_in_tree() and not bubble.bubble_text().is_empty()
+			_check(not bubble.has_node("Speaking"), "头顶已有台词时不叠加三点动画")
 			var hero_sprite: UnitSprite3D = town.actor
 			var envoy_sprite: UnitSprite3D = town._unit_sprites[envoy.id]
 			bubble_faced = GridSystem.distance(hero.position, envoy.position) == 1 \

@@ -1,0 +1,389 @@
+{
+	"buildings": [
+		{
+			"instance_id": "fr_elsath_lower_city_cathedral_1",
+			"asset_id": "fr_elsath_lower_city_cathedral",
+			"x": 11,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_bell_2",
+			"asset_id": "fr_elsath_lower_city_bell",
+			"x": 5,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_bell_3",
+			"asset_id": "fr_elsath_lower_city_bell",
+			"x": 20,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_4",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 1,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_5",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 8,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_6",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 17,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_7",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 24,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_8",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 0,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_9",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 1,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_10",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 2,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_11",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 3,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_12",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 4,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_13",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 5,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_14",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 6,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_15",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 7,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_16",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 8,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_17",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 9,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_18",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 10,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_19",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 11,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_20",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 12,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_21",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 16,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_22",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 17,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_23",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 18,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_24",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 19,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_25",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 20,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_26",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 21,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_27",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 22,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_28",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 23,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_29",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 24,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_30",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 25,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_31",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 26,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_wall_32",
+			"asset_id": "fr_elsath_lower_city_wall",
+			"x": 27,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_gatehouse_33",
+			"asset_id": "fr_elsath_lower_city_gatehouse",
+			"x": 13,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_purge_dais_34",
+			"asset_id": "fr_elsath_lower_city_purge_dais",
+			"x": 11,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_chapel_35",
+			"asset_id": "fr_elsath_lower_city_chapel",
+			"x": 1,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_bell_36",
+			"asset_id": "fr_elsath_lower_city_bell",
+			"x": 1,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_37",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 5,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_38",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 19,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_39",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 23,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_40",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 1,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_41",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 5,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_42",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 17,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_43",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 21,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_44",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 24,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_45",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 5,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_white_house_46",
+			"asset_id": "fr_elsath_lower_city_white_house",
+			"x": 8,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_soup_shed_47",
+			"asset_id": "fr_elsath_lower_city_soup_shed",
+			"x": 21,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_rail_48",
+			"asset_id": "fr_elsath_lower_city_rail",
+			"x": 20,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_rail_49",
+			"asset_id": "fr_elsath_lower_city_rail",
+			"x": 22,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_well_50",
+			"asset_id": "fr_elsath_lower_city_well",
+			"x": 9,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_gate_51",
+			"asset_id": "fr_elsath_lower_city_gate",
+			"x": 11,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_lamp_52",
+			"asset_id": "fr_elsath_lower_city_lamp",
+			"x": 10,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_lamp_53",
+			"asset_id": "fr_elsath_lower_city_lamp",
+			"x": 17,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_lamp_54",
+			"asset_id": "fr_elsath_lower_city_lamp",
+			"x": 10,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elsath_lower_city_lamp_55",
+			"asset_id": "fr_elsath_lower_city_lamp",
+			"x": 17,
+			"y": 21,
+			"rotation": 0
+		}
+	]
+}

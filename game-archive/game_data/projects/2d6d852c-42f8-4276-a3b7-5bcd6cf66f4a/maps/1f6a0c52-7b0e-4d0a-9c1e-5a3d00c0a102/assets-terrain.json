@@ -1,0 +1,231 @@
+{
+	"user_assets": {
+		"ch01_watchtower_brick": {
+			"id": "ch01_watchtower_brick",
+			"name": "熏黑裂纹望楼石",
+			"kind": "terrain",
+			"image": "res://assets/tiles/ch01/ch01_watchtower_brick.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 12406,
+			"sha256": "0efac899e96708cf9d7a0f4ea6558dc30ce1cc4a2717bf8124391625ca2d34ad",
+			"saved": true,
+			"tags": [
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "烟熏深灰石砖方块，砖层上有明显裂纹线条，色泽暗沉。"
+		},
+		"ch05_stone_brick_stairs": {
+			"id": "ch05_stone_brick_stairs",
+			"name": "东山道灰石砖阶",
+			"kind": "terrain",
+			"image": "tiles/ch05_stone_brick_stairs.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4674,
+			"sha256": "5b2131afc2f81db2bd3b307fae96ed557b3bcc51a1d29849cb261592a8f70fb7",
+			"saved": true,
+			"tags": [
+				"road",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"description": "冷灰色石砖方块，长方形砖块整齐错缝砌筑，色泽均匀偏青灰。"
+		},
+		"fr_greystone_pass_inn_dcob": {
+			"id": "fr_greystone_pass_inn_dcob",
+			"name": "深灰卵石",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_dcob.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10708,
+			"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_greystone_pass_inn_dry": {
+			"id": "fr_greystone_pass_inn_dry",
+			"name": "干土",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_dry.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9789,
+			"sha256": "f2fe5eb5a2c27d2326951afaac1364eeaf420ae6858e1a7d6bff1cb8d24e30d6",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_greystone_pass_inn_gravel": {
+			"id": "fr_greystone_pass_inn_gravel",
+			"name": "碎石路",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_greystone_pass_inn_mud": {
+			"id": "fr_greystone_pass_inn_mud",
+			"name": "泥泞商道",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_mud.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7188,
+			"sha256": "90dead7eb2df8e378cdc4b845db922a675ab4acd2ad0fe2d342e8b72460d4554",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_greystone_pass_inn_plank": {
+			"id": "fr_greystone_pass_inn_plank",
+			"name": "木栈板",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_greystone_pass_inn_rut": {
+			"id": "fr_greystone_pass_inn_rut",
+			"name": "车辙泥地",
+			"kind": "terrain",
+			"image": "tiles/fr_greystone_pass_inn_rut.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10141,
+			"sha256": "102509aca5316c301c3d4faafc4e0115245246467979fb9c05338653c7ab5b2e",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

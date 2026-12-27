@@ -1,0 +1,95 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_adventurers_guild_guild_door_1",
+			"asset_id": "in_adventurers_guild_guild_door",
+			"x": 15,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_quest_board_2",
+			"asset_id": "in_adventurers_guild_quest_board",
+			"x": 1,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_file_cabinet_3",
+			"asset_id": "in_adventurers_guild_file_cabinet",
+			"x": 7,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_reception_4",
+			"asset_id": "in_adventurers_guild_reception",
+			"x": 5,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_trophy_case_5",
+			"asset_id": "in_adventurers_guild_trophy_case",
+			"x": 13,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_map_table_6",
+			"asset_id": "in_adventurers_guild_map_table",
+			"x": 7,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_scroll_barrel_7",
+			"asset_id": "in_adventurers_guild_scroll_barrel",
+			"x": 11,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_guild_table_8",
+			"asset_id": "in_adventurers_guild_guild_table",
+			"x": 2,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_guild_table_9",
+			"asset_id": "in_adventurers_guild_guild_table",
+			"x": 4,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_gear_rack_10",
+			"asset_id": "in_adventurers_guild_gear_rack",
+			"x": 9,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_guild_banner_11",
+			"asset_id": "in_adventurers_guild_guild_banner",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_guild_banner_12",
+			"asset_id": "in_adventurers_guild_guild_banner",
+			"x": 14,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_adventurers_guild_guild_banner_13",
+			"asset_id": "in_adventurers_guild_guild_banner",
+			"x": 14,
+			"y": 12,
+			"rotation": 0
+		}
+	]
+}

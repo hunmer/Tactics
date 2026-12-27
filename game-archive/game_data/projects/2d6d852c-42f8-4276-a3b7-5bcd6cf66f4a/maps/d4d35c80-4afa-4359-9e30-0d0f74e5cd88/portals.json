@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "council",
+			"label": "进入驿站议事厅",
+			"x": 8,
+			"y": 6,
+			"to": {
+				"map": "in_greystone_council",
+				"x": 13,
+				"y": 5
+			}
+		}
+	]
+}

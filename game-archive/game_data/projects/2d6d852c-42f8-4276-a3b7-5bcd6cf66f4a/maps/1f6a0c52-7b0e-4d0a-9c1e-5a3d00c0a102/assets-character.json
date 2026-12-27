@@ -1,0 +1,2187 @@
+{
+	"user_assets": {
+		"char_knight_officer": {
+			"id": "char_knight_officer",
+			"kind": "character",
+			"name": "knight_officer",
+			"image": "res://assets/characters/story_cast/knight_officer.png",
+			"sha256": "dfd33015a10e340c05661a7901e098cfd3f455ed749c4fcfadd205665ddf7ad5",
+			"bytes": 176148,
+			"width": 384,
+			"height": 1600,
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 8
+					},
+					"run": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"attack": {
+						"frames": [
+							132,
+							133,
+							134,
+							135,
+							136,
+							137,
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145,
+							146,
+							147
+						],
+						"fps": 24
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"tags": [
+				"story_cast"
+			],
+			"profile": {
+				"avatar": {
+					"sha256": "04e5a4f56a2a35b23f023e30a8835886b9864f0d2d50d3884027e848d8473eb1",
+					"bytes": 1063380,
+					"width": 1069,
+					"height": 1344,
+					"source_file": "content/characters/busts/knight_officer.webp"
+				},
+				"turnaround": {
+					"sha256": "eab90d8405fb32d1a879918ca38c637568041e9a7fcd64aceaab36b2cacd5ccb",
+					"bytes": 682348,
+					"width": 3136,
+					"height": 1344,
+					"source_file": "content/characters/turnarounds/knight_officer.webp"
+				},
+				"expressions": {
+					"sheet": {
+						"sha256": "73cb6fe6f26c3efa8d3c600154ba00f0654c8e19525cde9a501612a007f6b318",
+						"bytes": 640324,
+						"width": 2048,
+						"height": 1536,
+						"source_file": "content/characters/expressions/knight_officer.webp"
+					}
+				},
+				"voices": {
+					"sample": {
+						"sha256": "6d16c96bd4f68cabc93cd243815e1da435bf7dc5524abb6ccbf98ef601e1ceff",
+						"bytes": 51076,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/sample.ogg"
+					},
+					"attack": {
+						"sha256": "e3edb25c20a7000be6434d148c4af6c3ec30b08b706f25bf2b7579585826e223",
+						"bytes": 8575,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "99f67d3f330c9506afd7110ffaaebbaa73721eb82f204eb5691e0b3173ed359d",
+						"bytes": 6708,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/hurt.ogg"
+					},
+					"death": {
+						"sha256": "ce6c8b929caccc85bd6d078829cab399b6ac00ac34025036ce67d1a839622e18",
+						"bytes": 16744,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/death.ogg"
+					},
+					"victory": {
+						"sha256": "c95022c6f25a8437e26979069c3bd278668dfddd36b9a4233801acdfc7b062bf",
+						"bytes": 16434,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/victory.ogg"
+					},
+					"confused": {
+						"sha256": "93d6db1bba3a5caa2c506cbcf1b003ab8909aa65ac43ab3bb32a86f530493a35",
+						"bytes": 10549,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/confused.ogg"
+					},
+					"laugh": {
+						"sha256": "13a7633ff18e219a3c6faa18304605c13a06e2e1589fd42be17e16bd4341d1e9",
+						"bytes": 14434,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/laugh.ogg"
+					},
+					"shy": {
+						"sha256": "b82052a110b2b6a4c426e48f3d4cfe5a1a24bf57193a6b4c00fb9d0f25f1dcf2",
+						"bytes": 10507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/shy.ogg"
+					},
+					"cry": {
+						"sha256": "9f4c299f177d4a2c561b231fa85246f7e701fb6e8289f10a1520f39d4d163885",
+						"bytes": 19279,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/cry.ogg"
+					},
+					"panic": {
+						"sha256": "1529dda6099ca75998cbc153de26e7b156195bdade594f2e712e52585eb0ed8d",
+						"bytes": 10562,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/panic.ogg"
+					},
+					"critical": {
+						"sha256": "c1f158144fe2bd6846450660bbc63b3ea781858ec635ff931c1afd84ca4283d4",
+						"bytes": 9449,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/critical.ogg"
+					},
+					"dodge": {
+						"sha256": "0285a7239f2f652b9166d15812428d9dfd305ca7ea3351c110fc0c3faaef4661",
+						"bytes": 7918,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/dodge.ogg"
+					},
+					"question": {
+						"sha256": "0167420ac85e4aeaeacc6bce0c597b9261dd91d8a8119bf1100b44577e371f9b",
+						"bytes": 9681,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/question.ogg"
+					},
+					"surprise": {
+						"sha256": "ce48450737cf0fe3f7d1bd6fbfbfb3bffcde1f48b19f86297f661bd68686ce6d",
+						"bytes": 9840,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/surprise.ogg"
+					},
+					"sorry": {
+						"sha256": "b5f2597c5400fbcbe2c0e5e2d02de89414cfd1889c1482fa27083c43792dad15",
+						"bytes": 9519,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/sorry.ogg"
+					},
+					"thinking": {
+						"sha256": "6553b2c7e7782c7e5ace97bacb7f44f93937630a856291e981a87eb6e6d2c2fa",
+						"bytes": 9458,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/thinking.ogg"
+					},
+					"understand": {
+						"sha256": "36c3081d96c9737374640de9a6024c190ab501640e4da9175931a1b5282dea4a",
+						"bytes": 10083,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/understand.ogg"
+					},
+					"select": {
+						"sha256": "cb599064128533cf5e80ac462a34959da0ea16845e851cc8f2d009ee18c50072",
+						"bytes": 9116,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/select.ogg"
+					},
+					"select_2": {
+						"sha256": "3c98f3d3f32b2082e9d5af71524d3de196701eeb322b67cbe9e09fcc994b0b60",
+						"bytes": 9329,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/select_2.ogg"
+					},
+					"level_up": {
+						"sha256": "ea6245554fe21a97f6579ac8a61f091435cb306d5cde10af6aba979fe4a4f841",
+						"bytes": 17596,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/level_up.ogg"
+					},
+					"level_up_2": {
+						"sha256": "a21e4d984b119e05c8c7f88e2d27b911de6aec69aebeb8ed4bc25107f4814e14",
+						"bytes": 17469,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_knight_officer/level_up_2.ogg"
+					}
+				}
+			},
+			"normal_map": {
+				"sha256": "c55c056a42fdad4c1d0b1056cdf09db8a7c543383add551a16c982131e777444",
+				"bytes": 54936,
+				"width": 384,
+				"height": 1600,
+				"mime": "image/webp",
+				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
+				"source_file": "content/characters/char_knight_officer/normal.webp"
+			}
+		},
+		"char_mercenary": {
+			"id": "char_mercenary",
+			"kind": "character",
+			"name": "mercenary",
+			"image": "res://assets/characters/story_cast/mercenary.png",
+			"sha256": "0c1116c932f55599d691366d84c00cb54ee27aa59c4988d5d5ef597143286895",
+			"bytes": 164994,
+			"width": 384,
+			"height": 1600,
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 8
+					},
+					"run": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"attack": {
+						"frames": [
+							132,
+							133,
+							134,
+							135,
+							136,
+							137,
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145,
+							146,
+							147
+						],
+						"fps": 24
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"tags": [
+				"story_cast"
+			],
+			"profile": {
+				"avatar": {
+					"sha256": "b6677176c10faf0a86e2254a72dc27b7ecbd564b6f57001b8000fcbdf39f9dac",
+					"bytes": 1027384,
+					"width": 1085,
+					"height": 1334,
+					"source_file": "content/characters/busts/mercenary.webp"
+				},
+				"turnaround": {
+					"sha256": "2bd5ee3130c4932e402fd3d9cb41f2b0e5748239fa4cb826d585806260cc3dca",
+					"bytes": 643558,
+					"width": 3136,
+					"height": 1344,
+					"source_file": "content/characters/turnarounds/mercenary.webp"
+				},
+				"expressions": {
+					"sheet": {
+						"sha256": "52ee605a4ca709649cd531b126520aed7b9f7ec195cfc9db005b6b62f8fdd37d",
+						"bytes": 606728,
+						"width": 2048,
+						"height": 1536,
+						"source_file": "content/characters/expressions/mercenary.webp"
+					}
+				},
+				"voices": {
+					"sample": {
+						"sha256": "6803d845259426cf1f0fb0863773066307490e785646039fd33aca6c13a7e9bd",
+						"bytes": 35953,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/voice_mercenary_sample_ja.ogg"
+					},
+					"sample_2": {
+						"sha256": "d4c27a0ae312bfdaf8dfb8e37ccbde6179992cbccde4d1c051cf0f94e08929a1",
+						"bytes": 60089,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/sample.ogg"
+					},
+					"attack": {
+						"sha256": "980f103932688fc9aa86cc22360bfa32da0050a27178cd3f132e0a58d3f6d510",
+						"bytes": 14874,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "d1383b2d6b52c199e6b252bf4aadf00f42c09f3e2894d9581f79a3b9cc55408b",
+						"bytes": 10993,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/hurt.ogg"
+					},
+					"death": {
+						"sha256": "6f7d57a04b1a51d12f31bf432ec5718bffedd6dd81b28cb1fe6667ffe116c915",
+						"bytes": 23403,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/death.ogg"
+					},
+					"victory": {
+						"sha256": "7826a7cb91450255ecb1fbcf8c17c5ec849308d1313cb771dbd43c27f46bf135",
+						"bytes": 19265,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/victory.ogg"
+					},
+					"confused": {
+						"sha256": "e589c6a921b17978988a9333af1251e846a0e533ec3c52891fba2a86d20f20b0",
+						"bytes": 19282,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/confused.ogg"
+					},
+					"laugh": {
+						"sha256": "9c2522e88cf5841785df9aa296dd9c3c7608f5f508cb7b183d7ece2d494d9dcc",
+						"bytes": 16389,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/laugh.ogg"
+					},
+					"shy": {
+						"sha256": "e9287642ffe285fd992362f84e087ea34875516cb433759224a1ba6522c97581",
+						"bytes": 23150,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/shy.ogg"
+					},
+					"cry": {
+						"sha256": "959a1480e5e4ffe1f153b14cea91c33cfce2cea826819ab485fa9c8128cc3472",
+						"bytes": 32814,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/cry.ogg"
+					},
+					"panic": {
+						"sha256": "bba6a7b20d1fa943f3d0fddf4c212ff08f73612d0053e24dfb7b0891032320d7",
+						"bytes": 19171,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/panic.ogg"
+					},
+					"critical": {
+						"sha256": "ca8b81b59ad0860a9a410193a4db71698b027b0f2c8474da0212550fe418fbd8",
+						"bytes": 12286,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/critical.ogg"
+					},
+					"dodge": {
+						"sha256": "dd5cb2ebcf77e5421852cbc5cb7325be4f20707fd4c8c2f054f13efa5d6644f7",
+						"bytes": 9627,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/dodge.ogg"
+					},
+					"question": {
+						"sha256": "8a2cbc60eae1d59ee3aeef5a5a3df37eaa23fa497e278917a8aff0cc1cfa2d7c",
+						"bytes": 10909,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/question.ogg"
+					},
+					"surprise": {
+						"sha256": "6fd0e00a6e0022c5e466cf243906a7a09c4eb1d7693dd7118d95b9e0f64331e9",
+						"bytes": 15863,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/surprise.ogg"
+					},
+					"sorry": {
+						"sha256": "2041e687354b25791caba8745b0288ef9b7a8e7a1572a42579129654ac471312",
+						"bytes": 11509,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/sorry.ogg"
+					},
+					"thinking": {
+						"sha256": "5f090ccfa3759755b6d31822b9cd347e52ee7ee95a4302e58c7262e851fa36ad",
+						"bytes": 14470,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/thinking.ogg"
+					},
+					"understand": {
+						"sha256": "ceb763838449f565f4aa215fa0d6660b7081fb1ffed8dd09f71f976ca5178ae7",
+						"bytes": 12081,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/understand.ogg"
+					},
+					"select": {
+						"sha256": "23de77ee725f5c77945c49958c63e1de016bcd5a286098662421e917ce2efa77",
+						"bytes": 13010,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/select.ogg"
+					},
+					"select_2": {
+						"sha256": "64aba9b83ce22a86589d396e4d04b2667b6e529df71d7aa718ef957152e58389",
+						"bytes": 14274,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/select_2.ogg"
+					},
+					"level_up": {
+						"sha256": "08f7c27bd5f325a200b71ae4b25028b1a3c193bf954e90514ad2b61219c62ba5",
+						"bytes": 20881,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/level_up.ogg"
+					},
+					"level_up_2": {
+						"sha256": "4b42edda26c1355417872a547c3253ea0d2a9c430807d30f6492a811cb640980",
+						"bytes": 19467,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_mercenary/level_up_2.ogg"
+					}
+				}
+			},
+			"normal_map": {
+				"sha256": "1bb7d33a8446cbf5ec4443db0204a922ed942b9e40880231b7e21a54db2ba2cc",
+				"bytes": 53722,
+				"width": 384,
+				"height": 1600,
+				"mime": "image/webp",
+				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
+				"source_file": "content/characters/char_mercenary/normal.webp"
+			}
+		},
+		"char_priest": {
+			"id": "char_priest",
+			"kind": "character",
+			"name": "priest",
+			"image": "res://assets/characters/story_cast/priest.png",
+			"sha256": "974be60465dcfaded84fc3596bb80fee3c740a9aa307c565ba70422ab8489c78",
+			"bytes": 206474,
+			"width": 384,
+			"height": 1600,
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							60,
+							61,
+							62,
+							63,
+							64,
+							65
+						],
+						"fps": 8
+					},
+					"run": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 10
+					},
+					"hurt": {
+						"frames": [
+							0
+						]
+					},
+					"downed": {
+						"frames": [
+							24
+						]
+					},
+					"attack": {
+						"frames": [
+							132,
+							133,
+							134,
+							135,
+							136,
+							137,
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145,
+							146,
+							147
+						],
+						"fps": 24
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"tags": [
+				"story_cast"
+			],
+			"profile": {
+				"avatar": {
+					"sha256": "1ff44883924a4fef02a5cb51c00766cf546b3ad7cb46f61937f6e9854ed7fab2",
+					"bytes": 863446,
+					"width": 1033,
+					"height": 1326,
+					"source_file": "content/characters/busts/priest.webp"
+				},
+				"turnaround": {
+					"sha256": "342f1738f4376dac2c9a5fe621db5be176d98fe9e7b8569d671b9ee5c0065eb4",
+					"bytes": 508894,
+					"width": 3136,
+					"height": 1344,
+					"source_file": "content/characters/turnarounds/priest.webp"
+				},
+				"expressions": {
+					"sheet": {
+						"sha256": "2aa062c109ce0106f6198383ddb53188d4b81fd44f938864f2248da58d8ad1e6",
+						"bytes": 598300,
+						"width": 2048,
+						"height": 1536,
+						"source_file": "content/characters/expressions/priest.webp"
+					}
+				},
+				"voices": {
+					"sample": {
+						"sha256": "762a03f8290fba1263607a86ae0b74d9b130c1bf35fc4f14f943f460f7a72e5a",
+						"bytes": 51387,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/voice_priest_sample_ja.ogg"
+					},
+					"sample_2": {
+						"sha256": "8acedf5dab29d6a00eba29a5ed2539e938a06072d2fe98c249c5f2f99afd25d0",
+						"bytes": 48763,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/sample.ogg"
+					},
+					"attack": {
+						"sha256": "e57cedb0caff9be13be8c09434f04ef5ef97a3813cb34cc50251cefad85bcffa",
+						"bytes": 13659,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "bc0027ddc4ead880deeec70424b3c56c53b1bbfa8910a97b0c0bcfde97c482a6",
+						"bytes": 6927,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/hurt.ogg"
+					},
+					"death": {
+						"sha256": "03b44679c3c564cd5e90ee7cbaa517dffc3d85c20d783cdb216952811d588d2f",
+						"bytes": 15768,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/death.ogg"
+					},
+					"victory": {
+						"sha256": "260d4d43772bd31e25cd9a6a007643c1ec82bf277398c730af4284a6fc3643b4",
+						"bytes": 17748,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/victory.ogg"
+					},
+					"confused": {
+						"sha256": "203576ce7fca6074647a87888ccbe0a107339048303982dcb80fe607894e92cb",
+						"bytes": 15641,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/confused.ogg"
+					},
+					"laugh": {
+						"sha256": "debede188094dbdb83f86cc748eaf2efba59e798120dcfe860f05f6eb4150b9c",
+						"bytes": 14142,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/laugh.ogg"
+					},
+					"shy": {
+						"sha256": "771eedc8d7370fa09b28627e9dd970539772e0740dc8d61a7853621c0825bdf7",
+						"bytes": 12632,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/shy.ogg"
+					},
+					"cry": {
+						"sha256": "b6526002c43ee14d131122f9e2b1385d896a0c4e3daa961b094c3cc9e32106b9",
+						"bytes": 16875,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/cry.ogg"
+					},
+					"panic": {
+						"sha256": "acd7b6f37a38c1326aa1a8ebe54c600d1cc5e3666db578f59add2e678ac2162e",
+						"bytes": 11446,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/panic.ogg"
+					},
+					"critical": {
+						"sha256": "dc42ba2fc67ee52db158cb56d0118eef4c207b8b3cbd1a63b93302ce1f0bb52d",
+						"bytes": 14545,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/critical.ogg"
+					},
+					"dodge": {
+						"sha256": "65415243f0d7b11421f3f51af736cb64db816ca9fe263ff80e6dc8bf3e3cc29a",
+						"bytes": 10915,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/dodge.ogg"
+					},
+					"question": {
+						"sha256": "95b7e45968bd0f5f58befe7a7edbcefae9873c07c499f2bbdec9a8452f59d2c1",
+						"bytes": 9996,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/question.ogg"
+					},
+					"surprise": {
+						"sha256": "74520099cdfc86d1d640fd59b26013ba7a7c51a19a08082aa9925ebf04093e2b",
+						"bytes": 12953,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/surprise.ogg"
+					},
+					"sorry": {
+						"sha256": "0120a2174e9ca720436e43b6d8c92e3900fc4106d9ca83ce63e028d1d05a1457",
+						"bytes": 10308,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/sorry.ogg"
+					},
+					"thinking": {
+						"sha256": "2cac3084c80743fcc04988a9319b76fd73727edaa5beb3197d36363195535ab3",
+						"bytes": 9775,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/thinking.ogg"
+					},
+					"understand": {
+						"sha256": "538b792803fddb2a4cdf4ef806a7be7ae3f968235a429e2748c3c849f6b78228",
+						"bytes": 9575,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/understand.ogg"
+					},
+					"select": {
+						"sha256": "15fa22f047b368d7c32adf888f6410273ff160de6e9c0cc2f172d4a990d5ceab",
+						"bytes": 12542,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/select.ogg"
+					},
+					"select_2": {
+						"sha256": "69dfe42d86a89d99fa568b86f31e6e9da8958c049327037ba8f8094f2766176b",
+						"bytes": 13782,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/select_2.ogg"
+					},
+					"level_up": {
+						"sha256": "a318c2f21c959d24fe607203958d6463fd2f2111e736f86d127c503498bd739a",
+						"bytes": 19576,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/level_up.ogg"
+					},
+					"level_up_2": {
+						"sha256": "5999e9bdf2ed96e52a7e4ff21bdf77110de1bc368cdebe28db450bc50e46a9ba",
+						"bytes": 15844,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/char_priest/level_up_2.ogg"
+					}
+				}
+			},
+			"normal_map": {
+				"sha256": "5e9661e69ed1f3a2ebe10a907c44d3a7723160db2bf2daabe763d37063b4049a",
+				"bytes": 59640,
+				"width": 384,
+				"height": 1600,
+				"mime": "image/webp",
+				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
+				"source_file": "content/characters/char_priest/normal.webp"
+			}
+		},
+		"npc_coachman": {
+			"id": "npc_coachman",
+			"name": "商队马车夫",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_coachman_384x1024.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							36,
+							37,
+							38,
+							39,
+							40,
+							41
+						],
+						"fps": 2.8
+					},
+					"run_down": {
+						"frames": [
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 7
+					},
+					"walk_left": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 7
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 7
+					},
+					"run": {
+						"frames": [
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
+						],
+						"fps": 10
+					},
+					"walk": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 7
+					},
+					"idle_down": {
+						"frames": [
+							36,
+							37,
+							38,
+							39,
+							40,
+							41
+						],
+						"fps": 2.8
+					},
+					"idle_left": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 2.8
+					},
+					"idle_up": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							84,
+							85,
+							86,
+							87
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							88,
+							89,
+							90,
+							91
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "8c8cf9eec49e54d998a9831c3869cb515c0cdab9efae57b2be049911de9023ec",
+			"bytes": 76896,
+			"width": 384,
+			"height": 1024,
+			"profile": {
+				"voices": {
+					"sample": {
+						"sha256": "19bff0e1c67c45959e39fdcd0122f2c0fb484ea25fcb093f45b74c72212206a9",
+						"bytes": 63874,
+						"mime": "audio/ogg",
+						"source_file": "content/characters/npc_coachman/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				},
+				"dialogues": [
+					{
+						"id": "pinebrook_daily",
+						"name": "营中日常",
+						"conditions": [],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "慢点儿，老伙计，燕麦还没拌好。"
+							}
+						]
+					},
+					{
+						"id": "pinebrook_chat",
+						"name": "随口闲谈",
+						"conditions": [],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "这一路颠的，连我帽子都晕车了。"
+							}
+						]
+					},
+					{
+						"id": "pinebrook_exchange",
+						"name": "老马",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "pinebrook_camp_56"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "大夫，那匹老马还认得您呢。"
+							},
+							{
+								"senderId": "npc_healer",
+								"text": "它认得的是我兜里那半个苹果！"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.groom",
+						"name": "马夫老汉·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "吁——别抢，一匹一把草。"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.groom.talk",
+						"name": "马夫老汉·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "驿站的马还剩六匹，两匹瘸了，我舍不得杀。"
+							},
+							{
+								"senderId": "",
+								"text": "你们要是有坐骑，交给我喂。草料不多，但马比人好伺候。"
+							},
+							{
+								"senderId": "",
+								"text": "当年我赶车走银泪渡口，一天能跑三个来回。现在听说那边连桥都烧了。"
+							}
+						]
+					}
+				]
+			},
+			"description": "深棕色宽檐帽的马车夫，棕褐外套配深色长裤马靴。"
+		},
+		"npc_guard": {
+			"id": "npc_guard",
+			"name": "中立国城卫兵",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_guard_384x1024.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							36,
+							37,
+							38,
+							39,
+							40,
+							41
+						],
+						"fps": 2.8
+					},
+					"run_down": {
+						"frames": [
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 7
+					},
+					"walk_left": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 7
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 7
+					},
+					"run": {
+						"frames": [
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
+						],
+						"fps": 10
+					},
+					"walk": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 7
+					},
+					"idle_down": {
+						"frames": [
+							36,
+							37,
+							38,
+							39,
+							40,
+							41
+						],
+						"fps": 2.8
+					},
+					"idle_left": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 2.8
+					},
+					"idle_up": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							84,
+							85,
+							86,
+							87
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							88,
+							89,
+							90,
+							91
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "dcf58158a2eccb972abce0505d98e91a52afd2e6b84bfb232bafb592f50201b3",
+			"bytes": 77800,
+			"width": 384,
+			"height": 1024,
+			"profile": {
+				"voices": {
+					"sample": {
+						"sha256": "096140774b6fb207deb7fb78f7381595a89f2044b1e88664d037657d04d40dff",
+						"bytes": 60373,
+						"mime": "audio/ogg",
+						"source_file": "content/characters/npc_guard/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				},
+				"dialogues": [
+					{
+						"id": "pinebrook_daily",
+						"name": "营中日常",
+						"conditions": [],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "过桥靠右走，给车马留条道。"
+							}
+						]
+					},
+					{
+						"id": "pinebrook_chat",
+						"name": "随口闲谈",
+						"conditions": [],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "换岗的脚步声，我隔两条街都认得。"
+							}
+						]
+					},
+					{
+						"id": "pinebrook_exchange",
+						"name": "白靴子",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "pinebrook_camp_56"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "大人，前头有个泥坑。"
+							},
+							{
+								"senderId": "npc_noble",
+								"text": "……多谢。另一只脚我会留神的。"
+							}
+						]
+					},
+					{
+						"id": "fr_moonbay_freeport.gate",
+						"name": "城门卫兵·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_moonbay_freeport"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "下一个，把手摊开。"
+							}
+						]
+					},
+					{
+						"id": "fr_moonbay_freeport.gate.talk",
+						"name": "城门卫兵·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_moonbay_freeport"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "东门天黑就落闩。商会的命令，不是我的。"
+							},
+							{
+								"senderId": "",
+								"text": "上礼拜有一车「香料」，掀开全是帝国制式的弩。我扣下了，第二天我们队长就被调走了。"
+							},
+							{
+								"senderId": "",
+								"text": "出城走东门。路上碰见白袍子的巡逻队，别跟他们抢道。"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.captain",
+						"name": "守关小队长·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "没有通行令，谁也不准过。"
+							},
+							{
+								"senderId": "npc_noble",
+								"text": "很好，就这么守着。"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.captain.talk",
+						"name": "守关小队长·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "上头的命令：吊桥不放。我守的是门，不是门外那些人……我知道这话有多难听。"
+							},
+							{
+								"senderId": "",
+								"text": "西墙有道便门，我当没看见。夜里走，别带火。"
+							},
+							{
+								"senderId": "",
+								"text": "我队里有三个人，家就在关外。他们每天站岗，看着自己的村子冒烟。"
+							}
+						]
+					},
+					{
+						"id": "fr_stoneborn_deep_city.gatekeeper",
+						"name": "岩族守门人·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_stoneborn_deep_city"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "门洞矮，进出都低头。"
+							}
+						]
+					},
+					{
+						"id": "fr_stoneborn_deep_city.gatekeeper.talk",
+						"name": "岩族守门人·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_stoneborn_deep_city"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "通往地表的石门，一百年只开过三次。这一次是为了你们。"
+							},
+							{
+								"senderId": "",
+								"text": "地上的人一走，门就关上。别怪我们，岩族活得久，记仇也久。"
+							},
+							{
+								"senderId": "",
+								"text": "出去的时候低头。门洞矮，是给岩族修的。"
+							}
+						]
+					},
+					{
+						"id": "fr_elsath_lower_city.sentinel",
+						"name": "上城哨兵·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_elsath_lower_city"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "上城今日不开放。"
+							},
+							{
+								"senderId": "npc_nun",
+								"text": "他们只是想看一眼大教堂……"
+							}
+						]
+					},
+					{
+						"id": "fr_elsath_lower_city.sentinel.talk",
+						"name": "上城哨兵·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_elsath_lower_city"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "没有教廷的符牌，不许踏进上城一步。"
+							},
+							{
+								"senderId": "",
+								"text": "退后。这扇门后面的东西，不是给下城人看的。"
+							},
+							{
+								"senderId": "",
+								"text": "……你的口音不像本地人。哪个教区的？算了，走吧，别在门口逗留。"
+							}
+						]
+					},
+					{
+						"id": "fr_imperial_border_town.sentry",
+						"name": "镇门哨兵·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_imperial_border_town"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "通行令。下一个。"
+							}
+						]
+					},
+					{
+						"id": "fr_imperial_border_town.sentry.talk",
+						"name": "镇门哨兵·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_imperial_border_town"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "出入都要验通行令。……你们这张，章倒是真的。"
+							},
+							{
+								"senderId": "",
+								"text": "拒马后面那片地，以前是麦田。现在只长拒马。"
+							},
+							{
+								"senderId": "",
+								"text": "我站了三年岗，看着一队队人出去，回来的总少一半。"
+							}
+						]
+					},
+					{
+						"id": "fr_shattered_moon_camp.watch",
+						"name": "夜哨·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_shattered_moon_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "东南那边的雾……又动了。"
+							}
+						]
+					},
+					{
+						"id": "fr_shattered_moon_camp.watch.talk",
+						"name": "夜哨·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_shattered_moon_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "东南边那层雾，夜里看得更清楚。灰色的，一动一动，像在呼吸。"
+							},
+							{
+								"senderId": "",
+								"text": "我值完这班就换人。你要是睡不着，北坡那块大石头上看月亮最好。"
+							},
+							{
+								"senderId": "",
+								"text": "嘘……营地都睡了。有事明天再说。"
+							}
+						]
+					}
+				]
+			},
+			"description": "银灰尖顶盔的城卫兵，灰甲外披蓝色披风。"
+		},
+		"npc_refugee": {
+			"id": "npc_refugee",
+			"name": "战乱难民",
+			"kind": "character",
+			"tags": [
+				"NPC",
+				"非战斗"
+			],
+			"image": "npc_refugee_384x1024.png",
+			"animation": {
+				"frame_width": 64,
+				"frame_height": 64,
+				"actions": {
+					"idle": {
+						"frames": [
+							36,
+							37,
+							38,
+							39,
+							40,
+							41
+						],
+						"fps": 2.8
+					},
+					"run_down": {
+						"frames": [
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
+						],
+						"fps": 10
+					},
+					"run_left": {
+						"frames": [
+							6,
+							7,
+							8,
+							9,
+							10,
+							11
+						],
+						"fps": 10
+					},
+					"run_up": {
+						"frames": [
+							12,
+							13,
+							14,
+							15,
+							16,
+							17
+						],
+						"fps": 10
+					},
+					"walk_down": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 7
+					},
+					"walk_left": {
+						"frames": [
+							24,
+							25,
+							26,
+							27,
+							28,
+							29
+						],
+						"fps": 7
+					},
+					"walk_up": {
+						"frames": [
+							30,
+							31,
+							32,
+							33,
+							34,
+							35
+						],
+						"fps": 7
+					},
+					"run": {
+						"frames": [
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
+						],
+						"fps": 10
+					},
+					"walk": {
+						"frames": [
+							18,
+							19,
+							20,
+							21,
+							22,
+							23
+						],
+						"fps": 7
+					},
+					"idle_down": {
+						"frames": [
+							36,
+							37,
+							38,
+							39,
+							40,
+							41
+						],
+						"fps": 2.8
+					},
+					"idle_left": {
+						"frames": [
+							42,
+							43,
+							44,
+							45,
+							46,
+							47
+						],
+						"fps": 2.8
+					},
+					"idle_up": {
+						"frames": [
+							48,
+							49,
+							50,
+							51,
+							52,
+							53
+						],
+						"fps": 2.8
+					},
+					"walk_se": {
+						"frames": [
+							72,
+							73,
+							74,
+							75,
+							76,
+							77
+						],
+						"fps": 7
+					},
+					"idle_se": {
+						"frames": [
+							84,
+							85,
+							86,
+							87
+						],
+						"fps": 2.8
+					},
+					"run_se": {
+						"frames": [
+							54,
+							55,
+							56,
+							57,
+							58,
+							59,
+							60,
+							61
+						],
+						"fps": 13
+					},
+					"walk_ne": {
+						"frames": [
+							78,
+							79,
+							80,
+							81,
+							82,
+							83
+						],
+						"fps": 7
+					},
+					"idle_ne": {
+						"frames": [
+							88,
+							89,
+							90,
+							91
+						],
+						"fps": 2.8
+					},
+					"run_ne": {
+						"frames": [
+							62,
+							63,
+							64,
+							65,
+							66,
+							67,
+							68,
+							69
+						],
+						"fps": 13
+					}
+				}
+			},
+			"render": {
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"sha256": "d44296201042ddfa24e513b89e6191a84fc4732a76b1f459ad906f283e49b31f",
+			"bytes": 72150,
+			"width": 384,
+			"height": 1024,
+			"profile": {
+				"voices": {
+					"sample": {
+						"sha256": "280f474ff788c78da1204a97dd43c8266df1ea86882f27953818c57dfe0af2f7",
+						"bytes": 62184,
+						"mime": "audio/ogg",
+						"source_file": "content/characters/npc_refugee/voices/sample.ogg"
+					},
+					"attack": {
+						"sha256": "9fd198051706e1b7ea840b7223e48074e9e06b7eb935861a2cd34d0874116d64",
+						"bytes": 7422,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/attack.ogg"
+					},
+					"hurt": {
+						"sha256": "e386b65a34545628038aa08727d3b3c5167fbcd56cf700bbb45832c9a82d0cb6",
+						"bytes": 9507,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/hurt.ogg"
+					},
+					"death": {
+						"sha256": "1f3651cb7181841c3e7655c38a86daa3161648f100f572208aea2078839f9fd0",
+						"bytes": 11809,
+						"mime": "audio/ogg",
+						"source_file": "content/audio/voice/unit_male/death.ogg"
+					}
+				},
+				"dialogues": [
+					{
+						"id": "pinebrook_daily",
+						"name": "营中日常",
+						"conditions": [],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "这几天总算能睡个整觉了。"
+							}
+						]
+					},
+					{
+						"id": "pinebrook_chat",
+						"name": "随口闲谈",
+						"conditions": [],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "包袱里还剩一把菜籽，开春就能种。"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.aunt",
+						"name": "难民大娘·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "今晚还是睡马厩……"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.aunt.talk",
+						"name": "难民大娘·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "我们从河东过来，村子烧了。门不开，就在门外等，等到开为止。"
+							},
+							{
+								"senderId": "",
+								"text": "孩子他爹说先去探路，三天没回来。你们路上要是见到一个瘸腿的男人，就说家里人都在。"
+							},
+							{
+								"senderId": "",
+								"text": "谢谢你们的面饼。我留半块，等他回来。"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.mother",
+						"name": "抱孩子的妇人·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "嘘……别哭，别哭。"
+							}
+						]
+					},
+					{
+						"id": "fr_greystone_pass_inn.mother.talk",
+						"name": "抱孩子的妇人·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_greystone_pass_inn"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "嘘……他刚睡着。哭了一夜，嗓子都哑了。"
+							},
+							{
+								"senderId": "",
+								"text": "听说碎月湾那边收人做工。只要能进城，什么活我都干。"
+							},
+							{
+								"senderId": "",
+								"text": "墙里面的人，也会怕吗？我总觉得他们比我们还怕。"
+							}
+						]
+					},
+					{
+						"id": "fr_ashfolk_camp.farmchild",
+						"name": "种田的孩子·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_ashfolk_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "走开！这一垄不准啄！"
+							}
+						]
+					},
+					{
+						"id": "fr_ashfolk_camp.farmchild.talk",
+						"name": "种田的孩子·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_ashfolk_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "看！这一垄冒芽了！灰母说，这是烬海二十年来第一棵麦子。"
+							},
+							{
+								"senderId": "",
+								"text": "我每天浇三次水。水闸是哥哥们修的，我负责不让鸟吃。"
+							},
+							{
+								"senderId": "",
+								"text": "等收了麦子，第一碗饭给你们。说好了！"
+							}
+						]
+					},
+					{
+						"id": "fr_ashfolk_camp.fireboy",
+						"name": "守火塘的少年·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_ashfolk_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "火不能灭。灭了，夜里会冻死人。"
+							}
+						]
+					},
+					{
+						"id": "fr_ashfolk_camp.fireboy.talk",
+						"name": "守火塘的少年·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_ashfolk_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "火塘是全营的命。我守了三年夜，一次都没让它灭过。"
+							},
+							{
+								"senderId": "",
+								"text": "外面的人说我们是石头人。你摸摸我的手，还是热的。"
+							},
+							{
+								"senderId": "",
+								"text": "你们路过别的游群，就告诉他们，这里有火，也有田。"
+							}
+						]
+					},
+					{
+						"id": "fr_elf_hidden_village.scarred",
+						"name": "失去额晶的精灵·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_elf_hidden_village"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "今夜的月亮……很亮。"
+							}
+						]
+					},
+					{
+						"id": "fr_elf_hidden_village.scarred.talk",
+						"name": "失去额晶的精灵·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_elf_hidden_village"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "我的额头？……他们在净世祭上取走了它。我还活着，只是比别人活得短一点。"
+							},
+							{
+								"senderId": "",
+								"text": "我不恨所有人类。我只是记得，那天台下有很多人在欢呼。"
+							},
+							{
+								"senderId": "",
+								"text": "月见花一年只开一夜。今年那一夜，我想看完。"
+							}
+						]
+					},
+					{
+						"id": "fr_elsath_lower_city.pilgrims",
+						"name": "朝圣者老夫妇·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_elsath_lower_city"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "再近一点……再离高台近一点。"
+							}
+						]
+					},
+					{
+						"id": "fr_elsath_lower_city.pilgrims.talk",
+						"name": "朝圣者老夫妇·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_elsath_lower_city"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "我们从灰潮边上走来，走了四十天，就为了在净世祭上离圣座近一点。"
+							},
+							{
+								"senderId": "",
+								"text": "老头子的腿已经开始发白了。神父说，只要信得够诚，灰潮就碰不到我们。"
+							},
+							{
+								"senderId": "",
+								"text": "你们也是来朝圣的吗？那就一起祈祷吧。多一个人，神就多听见一点。"
+							}
+						]
+					},
+					{
+						"id": "fr_shattered_moon_camp.wounded",
+						"name": "伤兵·漫步",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_shattered_moon_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "……火真暖和。"
+							}
+						]
+					},
+					{
+						"id": "fr_shattered_moon_camp.wounded.talk",
+						"name": "伤兵·交谈",
+						"conditions": [
+							{
+								"type": "map",
+								"value": "fr_shattered_moon_camp"
+							}
+						],
+						"messages": [
+							{
+								"senderId": "",
+								"text": "腿还在，就是不听使唤。军医说，过几天就能站起来。"
+							},
+							{
+								"senderId": "",
+								"text": "我老家在银泪河边。打完仗，我想回去打鱼。你说，还来得及吗？"
+							},
+							{
+								"senderId": "",
+								"text": "队长，谢谢你把我背回来。"
+							}
+						]
+					}
+				]
+			},
+			"description": "棕发少年难民，灰褐粗布旧衣颈系灰巾。"
+		}
+	}
+}

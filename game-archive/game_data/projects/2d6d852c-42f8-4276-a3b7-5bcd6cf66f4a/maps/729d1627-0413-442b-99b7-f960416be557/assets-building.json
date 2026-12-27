@@ -1,0 +1,300 @@
+{
+	"user_assets": {
+		"ch04_blood_altar": {
+			"id": "ch04_blood_altar",
+			"name": "净世血台石祭坛",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_blood_altar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 462452,
+			"sha256": "70b0f5cb191cb8658d6de47edbaaa7db0a266710e2f78b42cb8319f6e3ba1773",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"altar",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 8
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6914
+				},
+				"pivot_space": "frame",
+				"scale": 1.28
+			},
+			"source_file": "content/buildings/ch04_blood_altar/sheet.webp"
+		},
+		"ch04_double_lock_cage": {
+			"id": "ch04_double_lock_cage",
+			"name": "双层铁锁大铁笼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_double_lock_cage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 893072,
+			"sha256": "9dda5287759b94ba6a9f330a29b41c4d320b33817c759ce67f58f39168138918",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"cage",
+				"quest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 6
+				},
+				"ground_width_px": 453.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 0.94
+			},
+			"source_file": "content/buildings/ch04_double_lock_cage/sheet.webp"
+		},
+		"ch04_prison_cage": {
+			"id": "ch04_prison_cage",
+			"name": "生锈暗铁三连囚笼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_prison_cage_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 602390,
+			"sha256": "bb80cbf21f2bbb1f6b8d4b1af2bbdb998333d702d8f8b8197c38a5dbff17955b",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"cage"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 3
+				},
+				"ground_width_px": 412.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 1.15
+			},
+			"source_file": "content/buildings/ch04_prison_cage/sheet.webp"
+		},
+		"ch04_guard_stonehouse": {
+			"id": "ch04_guard_stonehouse",
+			"name": "囚笼区看守石屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_guard_stonehouse_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 594106,
+			"sha256": "6b5e211f2574aae833a38a170feaae6a5f42ebbb3a89a42e4e0e5f021c5a8613",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"house",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 5
+				},
+				"ground_width_px": 438,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 0.95
+			},
+			"source_file": "content/buildings/ch04_guard_stonehouse/sheet.webp"
+		},
+		"ch04_camp_main_gate": {
+			"id": "ch04_camp_main_gate",
+			"name": "双塔木栅主营门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_camp_main_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 562180,
+			"sha256": "0b0aca5d11f5bd3f2907edd35e2791d5eac4348dc468149776222208c0fb6d7a",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"gate",
+				"wood"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 4
+				},
+				"ground_width_px": 438,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 0.95
+			},
+			"source_file": "content/buildings/ch04_camp_main_gate/sheet.webp"
+		},
+		"ch04_wooden_palisade": {
+			"id": "ch04_wooden_palisade",
+			"name": "尖头原木栅栏段",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_wooden_palisade_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 366664,
+			"sha256": "1440fdc163702fe2240a1eb6e999cc432729bd72df505927f4549ccfab33a2db",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"wall",
+				"wood"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 2
+				},
+				"ground_width_px": 388,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7227
+				},
+				"pivot_space": "frame",
+				"scale": 0.92
+			},
+			"source_file": "content/buildings/ch04_wooden_palisade/sheet.webp"
+		},
+		"ch04_guard_watchtower": {
+			"id": "ch04_guard_watchtower",
+			"name": "木石方形瞭望哨塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_guard_watchtower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 449858,
+			"sha256": "d16620f7142e4ca711923453b85f912970282132391af0fd9641e449df7dcd05",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"tower",
+				"wood"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4
+				},
+				"ground_width_px": 241.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8027
+				},
+				"pivot_space": "frame",
+				"scale": 0.94
+			},
+			"source_file": "content/buildings/ch04_guard_watchtower/sheet.webp"
+		},
+		"ch04_guard_tent": {
+			"id": "ch04_guard_tent",
+			"name": "暗色军用帆布营帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_guard_tent_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 334028,
+			"sha256": "d6a0ace03f78e3616b4282dce5e08ee49b5054503d5052d59bda66cfc0025f37",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"tent",
+				"camp"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6953
+				},
+				"pivot_space": "frame",
+				"scale": 0.92
+			},
+			"source_file": "content/buildings/ch04_guard_tent/sheet.webp"
+		},
+		"ch04_cold_brazier": {
+			"id": "ch04_cold_brazier",
+			"name": "惨白冷火石砌篝火盆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch04_cold_brazier_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385386,
+			"sha256": "ed217e2023a5ceba3ba8839bae8ab6f4f64363f2a462f7d26cf6b454481a5e83",
+			"saved": true,
+			"tags": [
+				"ch04",
+				"prop",
+				"brazier"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 382.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7344
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/ch04_cold_brazier/sheet.webp"
+		}
+	}
+}

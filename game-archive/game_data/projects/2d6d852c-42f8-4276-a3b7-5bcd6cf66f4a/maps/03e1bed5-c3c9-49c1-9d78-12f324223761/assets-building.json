@@ -1,0 +1,370 @@
+{
+	"user_assets": {
+		"in_council_banquet_banquet_table": {
+			"id": "in_council_banquet_banquet_table",
+			"name": "长宴会桌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_council_banquet_banquet_table_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 591224,
+			"sha256": "18c2ead08d071f5f4984cac3055ddea50597147632c643c0d4d7b43269ce64da",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 6,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							0,
+							5
+						],
+						[
+							1,
+							5
+						]
+					]
+				},
+				"ground_width_px": 458.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6934
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_council_banquet_blue_chair": {
+			"id": "in_council_banquet_blue_chair",
+			"name": "蓝绒高背椅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_council_banquet_blue_chair_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 347315,
+			"sha256": "1ca557e6c19fbfc9bc77b562dd7421788d73e06d5c721b976d62748a632570f0",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 264,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 0.8037037037037038
+			}
+		},
+		"in_council_banquet_buffet": {
+			"id": "in_council_banquet_buffet",
+			"name": "自助餐台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_council_banquet_buffet_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 621191,
+			"sha256": "0c618c4d65299e9d5c1b06d85686d04196d6f75b4e777c72fc27bae0ef6fa31d",
+			"saved": true,
+			"tags": [
+				"interior",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							0,
+							4
+						]
+					]
+				},
+				"ground_width_px": 453,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"in_council_banquet_harp": {
+			"id": "in_council_banquet_harp",
+			"name": "竖琴与谱架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_council_banquet_harp_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 570471,
+			"sha256": "badacd3399916eca54bb0296fcbce2812d66dc962cdc86da4d7b30fab87d45f6",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 262.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8438
+				},
+				"pivot_space": "frame",
+				"scale": 0.75
+			}
+		},
+		"in_council_banquet_flower_vase": {
+			"id": "in_council_banquet_flower_vase",
+			"name": "插花大花瓶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_council_banquet_flower_vase_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 599533,
+			"sha256": "dc3efea8770627dafc5f0b614db4ba23eb1f43a1833c97bd19f9e6c31ef6ffa6",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 189.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8086
+				},
+				"pivot_space": "frame",
+				"scale": 0.5987687236833024
+			}
+		},
+		"in_council_banquet_marble_bust": {
+			"id": "in_council_banquet_marble_bust",
+			"name": "白石胸像",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_council_banquet_marble_bust_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 393266,
+			"sha256": "cfbd7cca9fa0a90d4ff4f3a3a8f0c7c637b50ca1d4d4e7abb0084b91fced1dbd",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 163,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8418
+				},
+				"pivot_space": "frame",
+				"scale": 0.5968434343434345
+			}
+		},
+		"in_council_banquet_candelabrum": {
+			"id": "in_council_banquet_candelabrum",
+			"name": "金色烛台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_council_banquet_candelabrum_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 234796,
+			"sha256": "6ae3990cd1a87fb2d9aa34be6b55dabba48b3cada687b35481e70ba2b7aa3f0b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 123,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8984
+				},
+				"pivot_space": "frame",
+				"scale": 0.4896440823327616
+			}
+		},
+		"in_council_banquet_door": {
+			"id": "in_council_banquet_door",
+			"name": "宴会厅门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/in_council_banquet_door_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 492164,
+			"sha256": "691f1a1c1b508220deae115780e0384e9d891b714cd9a42d280f4fb22e157681",
+			"saved": true,
+			"tags": [
+				"interior",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							0,
+							1
+						]
+					]
+				},
+				"ground_width_px": 275,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.791
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		}
+	}
+}

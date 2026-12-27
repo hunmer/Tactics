@@ -1,0 +1,313 @@
+{
+	"user_assets": {
+		"ch12a_scorched_highland_grass": {
+			"id": "ch12a_scorched_highland_grass",
+			"name": "阴昼焦草高地",
+			"kind": "terrain",
+			"image": "tiles/ch12a_scorched_highland_grass.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4762,
+			"sha256": "e328ce6396e8e4b1f41a405e7855934e769d1007a8e17e276c5ae835d778d34a",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"grass",
+				"highland"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_scorched_highland_grass.webp"
+		},
+		"ch12a_camp_ash_crust": {
+			"id": "ch12a_camp_ash_crust",
+			"name": "营寨灰绿板结台地",
+			"kind": "terrain",
+			"image": "tiles/ch12a_camp_ash_crust.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4634,
+			"sha256": "b9bb3c3df00e17fa27564a3f163c15a2ecab7494ccc0fdd3f76e384267fc81ed",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"camp",
+				"plain"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_camp_ash_crust.webp"
+		},
+		"ch12a_camp_cobble": {
+			"id": "ch12a_camp_cobble",
+			"name": "营寨旧圆石铺地",
+			"kind": "terrain",
+			"image": "tiles/ch12a_camp_cobble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4300,
+			"sha256": "6b7153e0666811a3cd985e8826b81c69f0358e37baee66241b816845a6fe7dac",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"camp",
+				"cobble"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_camp_cobble.webp"
+		},
+		"ch12a_fort_stone": {
+			"id": "ch12a_fort_stone",
+			"name": "木栅防线垒石工事",
+			"kind": "terrain",
+			"image": "tiles/ch12a_fort_stone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4514,
+			"sha256": "8996f4bdf154adf1f6a9fbb6898ab780dc3e030b9267541832b6acba119f36f4",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"fort"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_fort_stone.webp"
+		},
+		"ch12a_dark_slate_cliff": {
+			"id": "ch12a_dark_slate_cliff",
+			"name": "南北粗粒深板岩峭壁",
+			"kind": "terrain",
+			"image": "tiles/ch12a_dark_slate_cliff.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4134,
+			"sha256": "78e7714eafdf0b6dc8d5bc7675641fe33e150bbb8f596fd65d779835561f8c0a",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"mountain",
+				"cliff"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_dark_slate_cliff.webp"
+		},
+		"ch12a_gravel_slope": {
+			"id": "ch12a_gravel_slope",
+			"name": "两翼冷灰碎石缓坡",
+			"kind": "terrain",
+			"image": "tiles/ch12a_gravel_slope.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6330,
+			"sha256": "f98146108cb7f5a674ca314529e90a20afd2393e255009569ab5496a6aeabd1d",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"rocky",
+				"slope"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_gravel_slope.webp"
+		},
+		"ch12a_rubble_wall": {
+			"id": "ch12a_rubble_wall",
+			"name": "塌方乱石死角",
+			"kind": "terrain",
+			"image": "tiles/ch12a_rubble_wall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4442,
+			"sha256": "de226a0e2312dddec56e0193b635674126786cb248b73fa857a7e29cfcec1228",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"wall",
+				"rubble"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_rubble_wall.webp"
+		},
+		"ch12a_stone_stair": {
+			"id": "ch12a_stone_stair",
+			"name": "高地曲折灰石阶",
+			"kind": "terrain",
+			"image": "tiles/ch12a_stone_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4350,
+			"sha256": "356183272dd72dd3d00e587147b7b2e89d05c05d416a525077995629afb282d7",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"road",
+				"stairs"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_stone_stair.webp"
+		},
+		"ch12a_mud_slope": {
+			"id": "ch12a_mud_slope",
+			"name": "东坡脚灰褐冲击原",
+			"kind": "terrain",
+			"image": "tiles/ch12a_mud_slope.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7124,
+			"sha256": "27abc5e6878d0e8ba08de85cdde4b485eaa016bdf3a2e31296881892a8e27f68",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"mud",
+				"plain"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_mud_slope.webp"
+		},
+		"ch12a_ember_scorched": {
+			"id": "ch12a_ember_scorched",
+			"name": "圣光弹坑焦黑碎石",
+			"kind": "terrain",
+			"image": "tiles/ch12a_ember_scorched.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4912,
+			"sha256": "8b2a6571d75c89f8f0504b512166be5966ecb9d2badb545ddb9cdb86863a2d8e",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"scorched",
+				"crater"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch12a_ember_scorched.webp"
+		}
+	}
+}

@@ -1,0 +1,243 @@
+{
+	"user_assets": {
+		"ch05_valley_sand": {
+			"id": "ch05_valley_sand",
+			"name": "荒谷暖黄沙地",
+			"kind": "terrain",
+			"image": "tiles/ch05_valley_sand.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6626,
+			"sha256": "aad9790691c9d9362c286fd70874b414c5bafef9bda53a73c89c792519a0131e",
+			"saved": true,
+			"tags": [
+				"plain",
+				"sand"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch05_valley_sand.webp"
+		},
+		"ch05_gravel_road": {
+			"id": "ch05_gravel_road",
+			"name": "风蚀碎砾古道",
+			"kind": "terrain",
+			"image": "tiles/ch05_gravel_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7646,
+			"sha256": "4b26ac475011194187f98ff502f282d9fd367b4f619204fe233bfc7a4a275b8f",
+			"saved": true,
+			"tags": [
+				"plain",
+				"road"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch05_gravel_road.webp"
+		},
+		"ch05_sand_dune": {
+			"id": "ch05_sand_dune",
+			"name": "波纹风沙坡",
+			"kind": "terrain",
+			"image": "tiles/ch05_sand_dune.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7328,
+			"sha256": "3cbc52009e534020378bacb5063797d933061999cb69fa894f45eafac50b96db",
+			"saved": true,
+			"tags": [
+				"sand",
+				"plain"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch05_sand_dune.webp"
+		},
+		"ch05_orange_badlands": {
+			"id": "ch05_orange_badlands",
+			"name": "橙红层状风蚀砂岩",
+			"kind": "terrain",
+			"image": "tiles/ch05_orange_badlands.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7014,
+			"sha256": "23cf94b617ae07b621d443d83553ba42567b0ac10c406faf6c8b02b6792aa5e7",
+			"saved": true,
+			"tags": [
+				"rocky",
+				"mountain"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch05_orange_badlands.webp"
+		},
+		"ch05_red_sandstone": {
+			"id": "ch05_red_sandstone",
+			"name": "风蚀红砂岩崖",
+			"kind": "terrain",
+			"image": "tiles/ch05_red_sandstone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 6962,
+			"sha256": "0ad8194305fffe78b7f575c6f465e575deb0ba28a5ebf66ebf946a274dee2848",
+			"saved": true,
+			"tags": [
+				"rocky",
+				"mountain"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch05_red_sandstone.webp"
+		},
+		"ch05_basalt_pillar": {
+			"id": "ch05_basalt_pillar",
+			"name": "柱状玄武岩基",
+			"kind": "terrain",
+			"image": "tiles/ch05_basalt_pillar.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4352,
+			"sha256": "99d11f7f7c6727d5209968f1c8b8d0690674c8b99595afd04744db8e76e7fd4d",
+			"saved": true,
+			"tags": [
+				"rocky",
+				"mountain"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch05_basalt_pillar.webp"
+		},
+		"ch05_dark_crack_rock": {
+			"id": "ch05_dark_crack_rock",
+			"name": "深灰裂岩坡",
+			"kind": "terrain",
+			"image": "tiles/ch05_dark_crack_rock.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4866,
+			"sha256": "c356d72cf6eaefb04efe53d732f280aecbdcec6eafeac2b298cd5812bc946713",
+			"saved": true,
+			"tags": [
+				"rocky"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch05_dark_crack_rock.webp"
+		},
+		"ch05_stone_brick_stairs": {
+			"id": "ch05_stone_brick_stairs",
+			"name": "东山道灰石砖阶",
+			"kind": "terrain",
+			"image": "tiles/ch05_stone_brick_stairs.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4674,
+			"sha256": "5b2131afc2f81db2bd3b307fae96ed557b3bcc51a1d29849cb261592a8f70fb7",
+			"saved": true,
+			"tags": [
+				"road",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			},
+			"source_file": "terrain/ch05_stone_brick_stairs.webp"
+		}
+	}
+}

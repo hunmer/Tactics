@@ -500,6 +500,7 @@ func _check_stage_death(battle, caster: Dictionary, target: Dictionary) -> void:
 			node.frame_changed.connect(func():
 				if node.frame > 12:
 					observed.played = node.visible and node.global_position.is_equal_approx(sprite.global_position)
+					observed.on_top = node.no_depth_test and node.render_priority == Material.RENDER_PRIORITY_MAX
 			)
 	)
 	await battle._resolve_skill(caster, [target], &"fireball")
@@ -507,6 +508,7 @@ func _check_stage_death(battle, caster: Dictionary, target: Dictionary) -> void:
 	_check(observed.get("down", false), "沉浸致死返回地图后先倒地")
 	_check(observed.get("anchored", false), "消散图集脚点距画布底部 14 像素")
 	_check(observed.get("played", false), "消散图集在死亡格推进")
+	_check(observed.get("on_top", false), "阵亡粒子以战场最高优先级绘制，不被水面遮挡")
 	_check(root.get_node("Sfx")._last_play_at.has(&"death_scatter"), "飘散时播放退场音效")
 	_check(not sprite.visible and not sprite.hold_death_visual and not battle.grid.units.has(target.id)
 		and battle._result_stage.death_effects.is_empty(), "消散结束后释放占位和特效")

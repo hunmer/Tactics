@@ -1,11 +1,12 @@
 extends SceneTree
 
+const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const Paths = preload("res://scripts/studio/archive_paths.gd")
 const Overlay = preload("res://scripts/battle/studio_dialogue_overlay.gd")
 const Adapter = preload("res://scripts/battle/srpg_battle_adapter.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const ID := "unit_wyvern_rider"
-const MAP := "maps/667a819f-57b7-4bac-a51d-3727217a8597/info.json"
+const MAP := "maps/667a819f-57b7-4bac-a51d-3727217a8597"
 
 
 func _initialize() -> void:
@@ -15,7 +16,7 @@ func _initialize() -> void:
 func _run() -> void:
 	quit(1)
 	var project := Paths.data_root().path_join("projects/" + Paths.BUILTIN_PROJECT_ID)
-	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(project.path_join(MAP))).document
+	var doc := Workspace.read_document(project.path_join(MAP))
 	var rider: Dictionary = doc.enemyUnits.filter(func(u): return u.get("asset_id") == ID).front()
 	var unit := {"assetId": StringName(rider.asset_id), "classId": StringName(rider["class"]), "name": rider.name}
 	var model := Adapter.unit_hud_model(unit)

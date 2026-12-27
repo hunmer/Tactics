@@ -1,0 +1,127 @@
+{
+	"victory": {
+		"type": "defeat_boss",
+		"require_defeated": "主角兄长"
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角"
+		]
+	},
+	"reinforcements": [
+		{
+			"units": [
+				{
+					"class": "soldier",
+					"name": "圣火援军1",
+					"level": 13,
+					"ai": "hunt"
+				},
+				{
+					"class": "soldier",
+					"name": "圣火援军2",
+					"level": 13,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 5,
+					"y": 22
+				},
+				{
+					"x": 30,
+					"y": 22
+				}
+			],
+			"turn": 4
+		}
+	],
+	"battle_events": [
+		{
+			"id": "steps",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					11,
+					13,
+					24,
+					20
+				]
+			},
+			"action": {
+				"type": "story",
+				"act": "ch15a_mid_brother_duel"
+			}
+		},
+		{
+			"id": "sanctum",
+			"trigger": {
+				"type": "unit_dead",
+				"unit": "主角兄长"
+			},
+			"action": {
+				"type": "weather",
+				"weather": "clear"
+			}
+		},
+		{
+			"id": "hierarch",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					9,
+					2,
+					26,
+					11
+				]
+			},
+			"action": {
+				"type": "story",
+				"act": "ch15a_mid_hierarch"
+			}
+		},
+		{
+			"id": "choir",
+			"trigger": {
+				"type": "enter_zone",
+				"zone": [
+					10,
+					3,
+					25,
+					12
+				]
+			},
+			"action": {
+				"type": "reinforcement",
+				"wave": {
+					"units": [
+						{
+							"class": "lancer",
+							"name": "殿前圣骑士1",
+							"level": 13,
+							"ai": "hunt"
+						},
+						{
+							"class": "lancer",
+							"name": "殿前圣骑士2",
+							"level": 13,
+							"ai": "hunt"
+						}
+					],
+					"positions": [
+						{
+							"x": 11,
+							"y": 8
+						},
+						{
+							"x": 25,
+							"y": 8
+						}
+					]
+				}
+			}
+		}
+	]
+}

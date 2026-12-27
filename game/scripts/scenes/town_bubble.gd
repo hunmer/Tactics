@@ -33,7 +33,6 @@ var camera: Camera3D
 var speaker: UnitSprite3D
 var _label: Label
 var _tail: Polygon2D
-var _speaking: Sprite2D
 
 
 func _init() -> void:
@@ -92,15 +91,6 @@ func show_text(text: String, p_speaker: UnitSprite3D, p_camera: Camera3D) -> voi
 	size = get_combined_minimum_size()
 
 
-## 剧场专用气泡，正文上移，给头顶的三点动画留位。
-func show_cutscene_text(text: String, p_speaker: UnitSprite3D, p_camera: Camera3D) -> void:
-	show_text(text, p_speaker, p_camera)
-	if _speaking == null:
-		_speaking = preload("res://scripts/story/speaking.gd").new()
-		add_child(_speaking)
-	_speaking.position = Vector2(size.x * 0.5 + 20, size.y + TAIL_HEIGHT + 22)
-
-
 func reveal_text(progress: float) -> void:
 	var count := _label.text.length()
 	_label.visible_characters = mini(count, 1 + floori(count * progress))
@@ -148,5 +138,3 @@ func _follow() -> void:
 	var anchor: Vector2 = camera.unproject_position(
 		speaker.global_position + Vector3.UP * speaker.get_head_y())
 	position = Vector2(anchor.x - size.x * 0.5, anchor.y - size.y - TAIL_HEIGHT)
-	if _speaking != null:
-		position.y -= 50

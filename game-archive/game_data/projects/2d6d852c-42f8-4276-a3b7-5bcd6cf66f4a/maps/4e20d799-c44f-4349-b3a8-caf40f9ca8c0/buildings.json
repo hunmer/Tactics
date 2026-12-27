@@ -1,0 +1,95 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_weapon_shop_iron_door_1",
+			"asset_id": "in_weapon_shop_iron_door",
+			"x": 13,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_furnace_2",
+			"asset_id": "in_weapon_shop_furnace",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_anvil_3",
+			"asset_id": "in_weapon_shop_anvil",
+			"x": 3,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_quench_trough_4",
+			"asset_id": "in_weapon_shop_quench_trough",
+			"x": 5,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_weapon_wall_5",
+			"asset_id": "in_weapon_shop_weapon_wall",
+			"x": 1,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_shield_wall_6",
+			"asset_id": "in_weapon_shop_shield_wall",
+			"x": 7,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_glass_counter_7",
+			"asset_id": "in_weapon_shop_glass_counter",
+			"x": 8,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_armor_stand_8",
+			"asset_id": "in_weapon_shop_armor_stand",
+			"x": 5,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_armor_stand_9",
+			"asset_id": "in_weapon_shop_armor_stand",
+			"x": 11,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_grindstone_10",
+			"asset_id": "in_weapon_shop_grindstone",
+			"x": 1,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_weapon_barrel_11",
+			"asset_id": "in_weapon_shop_weapon_barrel",
+			"x": 4,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_ingot_pile_12",
+			"asset_id": "in_weapon_shop_ingot_pile",
+			"x": 6,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_weapon_shop_coal_crates_13",
+			"asset_id": "in_weapon_shop_coal_crates",
+			"x": 9,
+			"y": 9,
+			"rotation": 0
+		}
+	]
+}

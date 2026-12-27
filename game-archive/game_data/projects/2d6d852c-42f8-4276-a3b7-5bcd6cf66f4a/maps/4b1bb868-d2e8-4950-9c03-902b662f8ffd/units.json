@@ -1,0 +1,327 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 12,
+			"x": 14,
+			"y": 18
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "lancer",
+			"name": "帝国骑枪兵1",
+			"level": 10,
+			"ai": "hunt",
+			"x": 8,
+			"y": 8
+		},
+		{
+			"class": "lancer",
+			"name": "帝国骑枪兵2",
+			"level": 10,
+			"ai": "hunt",
+			"x": 18,
+			"y": 8
+		},
+		{
+			"class": "lancer",
+			"name": "帝国骑枪兵3",
+			"level": 10,
+			"ai": "hunt",
+			"x": 13,
+			"y": 10
+		},
+		{
+			"class": "lancer",
+			"name": "帝国骑枪兵4",
+			"level": 10,
+			"ai": "hunt",
+			"x": 15,
+			"y": 10
+		},
+		{
+			"class": "archer",
+			"name": "疾行弓骑1",
+			"level": 10,
+			"ai": "hunt",
+			"x": 6,
+			"y": 6
+		},
+		{
+			"class": "archer",
+			"name": "疾行弓骑2",
+			"level": 10,
+			"ai": "hunt",
+			"x": 21,
+			"y": 6
+		},
+		{
+			"class": "knight",
+			"name": "重铠先锋1",
+			"level": 10,
+			"ai": "hunt",
+			"x": 12,
+			"y": 5
+		},
+		{
+			"class": "knight",
+			"name": "重铠先锋2",
+			"level": 10,
+			"ai": "hunt",
+			"x": 16,
+			"y": 5
+		},
+		{
+			"class": "priest",
+			"name": "战地军医",
+			"level": 10,
+			"ai": "support",
+			"x": 14,
+			"y": 4
+		},
+		{
+			"class": "lancer",
+			"name": "年轻圣裁骑士",
+			"level": 13,
+			"x": 13,
+			"y": 15,
+			"ai": "hold"
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 12,
+					"x": 14,
+					"y": 18
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "lancer",
+					"name": "帝国骑枪兵1",
+					"level": 10,
+					"ai": "hunt",
+					"x": 8,
+					"y": 8
+				},
+				{
+					"class": "lancer",
+					"name": "帝国骑枪兵2",
+					"level": 10,
+					"ai": "hunt",
+					"x": 18,
+					"y": 8
+				},
+				{
+					"class": "lancer",
+					"name": "帝国骑枪兵3",
+					"level": 10,
+					"ai": "hunt",
+					"x": 13,
+					"y": 10
+				},
+				{
+					"class": "lancer",
+					"name": "帝国骑枪兵4",
+					"level": 10,
+					"ai": "hunt",
+					"x": 15,
+					"y": 10
+				},
+				{
+					"class": "archer",
+					"name": "疾行弓骑1",
+					"level": 10,
+					"ai": "hunt",
+					"x": 6,
+					"y": 6
+				},
+				{
+					"class": "archer",
+					"name": "疾行弓骑2",
+					"level": 10,
+					"ai": "hunt",
+					"x": 21,
+					"y": 6
+				},
+				{
+					"class": "knight",
+					"name": "重铠先锋1",
+					"level": 10,
+					"ai": "hunt",
+					"x": 12,
+					"y": 5
+				},
+				{
+					"class": "knight",
+					"name": "重铠先锋2",
+					"level": 10,
+					"ai": "hunt",
+					"x": 16,
+					"y": 5
+				},
+				{
+					"class": "priest",
+					"name": "战地军医",
+					"level": 10,
+					"ai": "support",
+					"x": 14,
+					"y": 4
+				},
+				{
+					"class": "lancer",
+					"name": "年轻圣裁骑士",
+					"level": 13,
+					"x": 13,
+					"y": 15,
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 85
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 12,
+					"x": 14,
+					"y": 18
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "lancer",
+					"name": "帝国骑枪兵1",
+					"level": 10,
+					"ai": "guard",
+					"x": 8,
+					"y": 8,
+					"guard_radius": 2
+				},
+				{
+					"class": "lancer",
+					"name": "帝国骑枪兵2",
+					"level": 10,
+					"ai": "guard",
+					"x": 18,
+					"y": 8,
+					"guard_radius": 2
+				},
+				{
+					"class": "lancer",
+					"name": "帝国骑枪兵3",
+					"level": 10,
+					"ai": "hunt",
+					"x": 13,
+					"y": 10
+				},
+				{
+					"class": "lancer",
+					"name": "帝国骑枪兵4",
+					"level": 10,
+					"ai": "hunt",
+					"x": 15,
+					"y": 10
+				},
+				{
+					"class": "archer",
+					"name": "疾行弓骑1",
+					"level": 10,
+					"ai": "hold",
+					"x": 6,
+					"y": 6
+				},
+				{
+					"class": "archer",
+					"name": "疾行弓骑2",
+					"level": 10,
+					"ai": "hold",
+					"x": 21,
+					"y": 6
+				},
+				{
+					"class": "knight",
+					"name": "重铠先锋1",
+					"level": 10,
+					"ai": "hunt",
+					"x": 12,
+					"y": 5
+				},
+				{
+					"class": "knight",
+					"name": "重铠先锋2",
+					"level": 10,
+					"ai": "hunt",
+					"x": 16,
+					"y": 5
+				},
+				{
+					"class": "lancer",
+					"name": "年轻圣裁骑士",
+					"level": 13,
+					"x": 13,
+					"y": 15,
+					"ai": "hold"
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 85
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 12
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 13
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 13
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 12
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 12
+		},
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 12
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 12
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 12
+		},
+		{
+			"class": "berserker",
+			"name": "烬民狂战士",
+			"level": 13
+		}
+	],
+	"deploymentLimit": 9
+}

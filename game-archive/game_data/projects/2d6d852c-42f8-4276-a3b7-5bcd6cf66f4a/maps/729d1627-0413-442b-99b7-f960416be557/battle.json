@@ -1,0 +1,8 @@
+{
+	"victory": {
+		"type": "defeat_boss"
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	}
+}

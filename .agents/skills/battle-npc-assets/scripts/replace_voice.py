@@ -56,10 +56,10 @@ def main():
     save(registry, reg, 2)
     seen = set()
     snapshots = 0
-    for path in [library, *sorted(pack.glob("maps/*/info.json"))]:
+    for path in [library, *sorted(pack.glob("maps/*/info.json")), *sorted(pack.glob("maps/*/assets-character.json"))]:
         doc = read(path)
         assets = (doc["assets"] if path == library else
-                  doc.get("document", {}).get("user_assets", {}).values())
+                  doc.get("document", doc).get("user_assets", {}).values())
         touched = False
         for asset in assets:
             uid = asset["id"]

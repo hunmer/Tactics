@@ -1,0 +1,136 @@
+{
+	"user_assets": {
+		"ch12a_medic_tent": {
+			"id": "ch12a_medic_tent",
+			"name": "坡顶伤兵帆布帐",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch12a_medic_tent_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 255732,
+			"sha256": "62269bf9865145d727a6c9a59558f2fd8450f54bc386efc0ba6129d4f318961f",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"tent",
+				"medic"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6895
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/ch12a_medic_tent/sheet.webp"
+		},
+		"ch12a_broken_palisade": {
+			"id": "ch12a_broken_palisade",
+			"name": "圣光轰碎的半毁木栅段",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch12a_broken_palisade_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 381274,
+			"sha256": "987c0f611b6c459d380368ef4b3901abd888c501b938126db72e7877e3045718",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"palisade",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1
+				},
+				"ground_width_px": 422,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 0.9
+			},
+			"source_file": "content/buildings/ch12a_broken_palisade/sheet.webp"
+		},
+		"ch10_covered_convoy_wagon": {
+			"id": "ch10_covered_convoy_wagon",
+			"name": "蒙黑布重型突袭马车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch10_covered_convoy_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 391630,
+			"sha256": "85893fc7679f0dc98d3dd00f75b0eceaca652725ab929fa8f0d259c35446fd00",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"wagon",
+				"convoy"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1
+				},
+				"ground_width_px": 411.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7324
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/ch10_covered_convoy_wagon/sheet.webp"
+		},
+		"ch12a_outpost_hut": {
+			"id": "ch12a_outpost_hut",
+			"name": "石阶下段界哨木屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch12a_outpost_hut_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 328764,
+			"sha256": "6559a6cff1b8bb5ac24c85cce0f0a75e322ecfc91e884cb00da1214cf58773e3",
+			"saved": true,
+			"tags": [
+				"ch12a",
+				"outpost",
+				"hut"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 287.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7793
+				},
+				"pivot_space": "frame",
+				"scale": 0.85
+			},
+			"source_file": "content/buildings/ch12a_outpost_hut/sheet.webp"
+		}
+	}
+}

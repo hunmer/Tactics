@@ -175,9 +175,7 @@ func _check_ui_roundtrip() -> void:
 		battle.get("grid").remove_unit(enemy)
 	battle.call("_check_battle_end")
 	_check(bool(battle.get("_battle_ended")), "roundtrip 真实胜负判定进入终局")
-	# 结算演出按公开跳过接口驱动（与 Space/点击跳过同源，battle.gd 输入处理同样
-	# 调 battle_ui.skip_presentation）：立即落到演出终态并发出 result_finished，
-	# 由真实回调 _on_result_finished 切回营地场景，不伪造回营。
+	# 跳过只快进奖励。经视口点击，确保战场的 ANIMATING 输入不会吞掉确认。
 	var battle_ui: Node = battle.get("battle_ui")
 	for frame in range(120):
 		if not is_instance_valid(battle) or battle_ui == null or bool(battle_ui.call("is_presentation_active")):
@@ -185,10 +183,24 @@ func _check_ui_roundtrip() -> void:
 		await get_tree().process_frame
 	if is_instance_valid(battle) and battle_ui != null:
 		battle_ui.call("skip_presentation")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var confirm := battle_ui.find_child("VictoryConfirm", true, false) as Button
+		_check(confirm != null and confirm.is_visible_in_tree() and not confirm.disabled, "胜利停留在结算页等待确定")
+		if confirm == null:
+			return
+		for position in [Vector2(4, 4), confirm.get_global_rect().get_center()]:
+			_check(get_tree().current_scene == battle and confirm.is_visible_in_tree(), "点击确定前保持结算界面")
+			for down in [true, false]:
+				var click := InputEventMouseButton.new()
+				click.button_index = MOUSE_BUTTON_LEFT
+				click.position = position
+				click.pressed = down
+				get_viewport().push_input(click, true)
 	campaign = await _await_scene("res://scenes/Campaign.tscn")
 	if campaign == null:
 		return
-	_check((campaign.find_child("Hub", true, false) as Control).visible, "真实结算自动返回营地")
+	_check((campaign.find_child("Hub", true, false) as Control).visible, "确认结算后返回营地")
 	_check(int((_session.get_profile() as Dictionary)["gold"]) == 250, "真实重复挑战仅奖励50金币")
 	_check((campaign.find_child("GoldValue", true, false) as Label).text.contains("250"), "营地显示最新金币")
 	var modal: Node = campaign.find_child("CampaignModal", true, false)

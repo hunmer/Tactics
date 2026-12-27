@@ -1,0 +1,228 @@
+{
+	"user_assets": {
+		"fr_ashfolk_camp_dune": {
+			"id": "fr_ashfolk_camp_dune",
+			"name": "沙丘",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_dune.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9260,
+			"sha256": "4a94e93bf4bf76b166fa8ef8f3d4c582073790b849bc70de43341425e9efaae9",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_sand": {
+			"id": "fr_ashfolk_camp_sand",
+			"name": "细沙",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_sand.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8130,
+			"sha256": "cd54ee3c5f26016fb02d61efbd6ffc12412e6405deac99851f0f5979f6bd1256",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_ash": {
+			"id": "fr_ashfolk_camp_ash",
+			"name": "灰潮硬壳",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_ash.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8680,
+			"sha256": "1ca9233a2a1440b5316d7f7a460f250c4c8cf567421608919565a88ef6c85c7d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_petri": {
+			"id": "fr_ashfolk_camp_petri",
+			"name": "石化碎石",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_petri.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9303,
+			"sha256": "4258118db0187038b858fb6c100c1419356adeb17620a8cb9253bc83eca7c183",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_shallow": {
+			"id": "fr_ashfolk_camp_shallow",
+			"name": "浅溪",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_shallow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 11213,
+			"sha256": "4161fed09d58dd4635d4ae474fd68d0f88226c55d850f699eefb172cca8b5973",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_furrow": {
+			"id": "fr_ashfolk_camp_furrow",
+			"name": "新翻田垄",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_furrow.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10953,
+			"sha256": "6820f698a1865127099f504fb8d59f72d968bd34134a41337d01ca6e6bfd1123",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_dry": {
+			"id": "fr_ashfolk_camp_dry",
+			"name": "干土",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_dry.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9789,
+			"sha256": "f2fe5eb5a2c27d2326951afaac1364eeaf420ae6858e1a7d6bff1cb8d24e30d6",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_ashfolk_camp_plank": {
+			"id": "fr_ashfolk_camp_plank",
+			"name": "木栈板",
+			"kind": "terrain",
+			"image": "tiles/fr_ashfolk_camp_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

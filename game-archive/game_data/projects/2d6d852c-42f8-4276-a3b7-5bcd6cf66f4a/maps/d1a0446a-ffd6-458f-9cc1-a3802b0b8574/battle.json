@@ -1,0 +1,64 @@
+{
+	"victory": {
+		"type": "seize",
+		"cell": [
+			14,
+			4
+		]
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 2,
+			"units": [
+				{
+					"class": "soldier",
+					"name": "帝国巡逻增援",
+					"level": 11
+				},
+				{
+					"class": "soldier",
+					"name": "帝国巡逻增援",
+					"level": 11
+				}
+			],
+			"positions": [
+				{
+					"x": 19,
+					"y": 6
+				},
+				{
+					"x": 19,
+					"y": 7
+				}
+			]
+		},
+		{
+			"turn": 4,
+			"units": [
+				{
+					"class": "lancer",
+					"name": "帝国巡逻增援",
+					"level": 11
+				},
+				{
+					"class": "archer",
+					"name": "帝国巡逻增援",
+					"level": 11
+				}
+			],
+			"positions": [
+				{
+					"x": 18,
+					"y": 5
+				},
+				{
+					"x": 19,
+					"y": 5
+				}
+			]
+		}
+	]
+}

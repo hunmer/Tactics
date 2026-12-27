@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "回到自由港",
+			"x": 8,
+			"y": 10,
+			"to": {
+				"map": "fr_moonbay_freeport",
+				"x": 23,
+				"y": 8
+			}
+		}
+	]
+}

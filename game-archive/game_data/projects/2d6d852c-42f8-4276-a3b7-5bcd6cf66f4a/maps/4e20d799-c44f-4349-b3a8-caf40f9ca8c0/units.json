@@ -1,0 +1,35 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 11,
+			"y": 7
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_blacksmith",
+			"name": "武器铺铁匠",
+			"x": 4,
+			"y": 4
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_fletcher",
+			"name": "修弓的制箭师",
+			"x": 3,
+			"y": 7
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_leatherworker",
+			"name": "验皮甲的皮匠",
+			"x": 11,
+			"y": 2
+		}
+	]
+}

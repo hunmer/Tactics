@@ -1,0 +1,60 @@
+{
+	"user_assets": {
+		"in_crystal_array_whitewall": {
+			"id": "in_crystal_array_whitewall",
+			"name": "白石矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_crystal_array_whitewall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10235,
+			"sha256": "6dce1ad529a04c7d7cee1e9ad42a8818782dc3e4724d99ffa2e90571e7db1635",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_crystal_array_imarble": {
+			"id": "in_crystal_array_imarble",
+			"name": "殿内白石",
+			"kind": "terrain",
+			"image": "tiles/in_crystal_array_imarble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8964,
+			"sha256": "ccbd1ed21844ab904cb31168bfc30a0357b0ce4fd77bd82611266828c4185441",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

@@ -12,6 +12,7 @@
 ## ⑥设置：设置页写入真实 Settings，支持恢复默认。
 extends SceneTree
 
+const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const CharacterNames := preload("res://scripts/story/character_names.gd")
 
 const CampaignScene = preload("res://scenes/Campaign.tscn")
@@ -1193,10 +1194,10 @@ func _check_troop_portraits(panel: SrpgCombatForecast, attacker: Dictionary, tar
 
 func _check_cavalry_forecast(panel: SrpgCombatForecast, attacker: Dictionary) -> void:
 	const Paths := preload("res://scripts/studio/archive_paths.gd")
-	const MAP := "maps/c52a779c-c28a-446f-88bb-568d2b04f0d5/info.json"
+	const MAP := "maps/c52a779c-c28a-446f-88bb-568d2b04f0d5"
 	const BUST := "res://assets/characters/busts/unit_imperial_cavalry.webp"
 	var project := Paths.data_root().path_join("projects/" + Paths.BUILTIN_PROJECT_ID)
-	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(project.path_join(MAP))).document
+	var doc := Workspace.read_document(project.path_join(MAP))
 	var rect := panel.find_child("ForecastPortraitRight", true, false) as TextureRect
 	for difficulty in ["squire", "regular"]:
 		var raw: Dictionary = doc.difficultyUnits[difficulty].enemyUnits.front()

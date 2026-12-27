@@ -1,0 +1,67 @@
+{
+	"buildings": [
+		{
+			"instance_id": "sq_ferry_inn_boulder_pile_1",
+			"asset_id": "sq_ferry_inn_boulder_pile",
+			"x": 0,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_ferry_inn_boulder_pile_2",
+			"asset_id": "sq_ferry_inn_boulder_pile",
+			"x": 2,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_ferry_inn_boulder_pile_3",
+			"asset_id": "sq_ferry_inn_boulder_pile",
+			"x": 15,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_ferry_inn_post_inn_4",
+			"asset_id": "sq_ferry_inn_post_inn",
+			"x": 8,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_ferry_inn_troupe_wagon_5",
+			"asset_id": "sq_ferry_inn_troupe_wagon",
+			"x": 6,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_ferry_inn_boat_6",
+			"asset_id": "sq_ferry_inn_boat",
+			"x": 15,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_ferry_inn_signpost_7",
+			"asset_id": "sq_ferry_inn_signpost",
+			"x": 5,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_ferry_inn_cart_8",
+			"asset_id": "sq_ferry_inn_cart",
+			"x": 12,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_ferry_inn_crates_9",
+			"asset_id": "sq_ferry_inn_crates",
+			"x": 16,
+			"y": 6,
+			"rotation": 0
+		}
+	]
+}

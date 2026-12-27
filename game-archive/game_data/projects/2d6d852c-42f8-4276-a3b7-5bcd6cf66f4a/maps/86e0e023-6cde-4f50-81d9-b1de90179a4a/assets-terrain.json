@@ -1,0 +1,116 @@
+{
+	"user_assets": {
+		"amber_cobble_paving": {
+			"id": "amber_cobble_paving",
+			"name": "暖灰石路",
+			"kind": "terrain",
+			"image": "tiles/amber_cobble_paving.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9326,
+			"sha256": "b6ba7403f7cf1343d7a85df0fcf82765176b56222df28e829a8fa74f31d49b7c",
+			"saved": true,
+			"tags": [
+				"amber"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"amber_stone_stair_x": {
+			"id": "amber_stone_stair_x",
+			"name": "石阶 · 东向",
+			"kind": "terrain",
+			"image": "tiles/amber_stone_stair_x.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 5489,
+			"sha256": "5f74a87ccd52a7696bbff5e206edc0b9c110f9e35ec14e0b4417c8d0b7d77b6f",
+			"saved": true,
+			"tags": [
+				"amber"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"amber_stone_stair_y": {
+			"id": "amber_stone_stair_y",
+			"name": "石阶 · 南向",
+			"kind": "terrain",
+			"image": "tiles/amber_stone_stair_y.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 5368,
+			"sha256": "0bd25e97cd3e4f846a42b18f8e05d872dcc509f9ecb65d0249f2e1acf3393dac",
+			"saved": true,
+			"tags": [
+				"amber"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"amber_gravel": {
+			"id": "amber_gravel",
+			"name": "碎石路肩",
+			"kind": "terrain",
+			"image": "tiles/amber_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9347,
+			"sha256": "0fa02e2c95684c1a078970c745c94d5e96152ab6ff35a0d507ec3d26ee495ae9",
+			"saved": true,
+			"tags": [
+				"amber"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

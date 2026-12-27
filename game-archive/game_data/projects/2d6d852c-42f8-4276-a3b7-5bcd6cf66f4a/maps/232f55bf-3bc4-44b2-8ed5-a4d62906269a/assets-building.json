@@ -1,0 +1,169 @@
+{
+	"user_assets": {
+		"ch07_wall_segment": {
+			"id": "ch07_wall_segment",
+			"name": "无缝灰石城垛直墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch07_wall_segment_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 4756,
+			"sha256": "f51be6356b7dcab914fb9a7d8a5c80fe9599b439b30a53e7d9c803f374b7b592",
+			"saved": true,
+			"tags": [
+				"ch07",
+				"wall",
+				"modular"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 448,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.75
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch06_wall_segment/sheet.webp"
+		},
+		"ch07_watch_bastion": {
+			"id": "ch07_watch_bastion",
+			"name": "方形城垛箭塔哨台",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch07_watch_bastion_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 513372,
+			"sha256": "5ddf932916e4dc6177dab804a24220eb71f6347fd43f9054993f94fcace9b567",
+			"saved": true,
+			"tags": [
+				"ch07",
+				"bastion",
+				"tower"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 240,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.84
+				},
+				"pivot_space": "frame",
+				"scale": 1.18
+			},
+			"source_file": "content/buildings/ch06_watch_bastion/sheet.webp"
+		},
+		"ch07_gabled_infirmary": {
+			"id": "ch07_gabled_infirmary",
+			"name": "内堡伤兵站与军械石屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch07_gabled_infirmary_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 656414,
+			"sha256": "85e474272b14c17c546d1d87a006a37060bcc9f784c299edd40a5e2357bc6d59",
+			"saved": true,
+			"tags": [
+				"ch07",
+				"infirmary",
+				"armory"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 3
+				},
+				"ground_width_px": 409.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7227
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch07_gabled_infirmary/sheet.webp"
+		},
+		"ch07_battering_ram_wreck": {
+			"id": "ch07_battering_ram_wreck",
+			"name": "倾覆燃烧包铁冲车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch07_battering_ram_wreck_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 520350,
+			"sha256": "404bc29de246644291fcd662a343ef98bd1b22c31240d6ec782f7ec2731c25eb",
+			"saved": true,
+			"tags": [
+				"ch07",
+				"ram",
+				"wreck"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1
+				},
+				"ground_width_px": 454.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6934
+				},
+				"pivot_space": "frame",
+				"scale": 0.8
+			},
+			"source_file": "content/buildings/ch07_battering_ram_wreck/sheet.webp"
+		},
+		"ch07_bell_tower_ruin": {
+			"id": "ch07_bell_tower_ruin",
+			"name": "坍塌警钟塔废墟",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch07_bell_tower_ruin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 516448,
+			"sha256": "64adc15398c2e18a1350e75d035204b97d1414ea3be663f2500bb0fbd8bcb09e",
+			"saved": true,
+			"tags": [
+				"ch07",
+				"tower",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7344
+				},
+				"pivot_space": "frame",
+				"scale": 0.95
+			},
+			"source_file": "content/buildings/ch07_bell_tower_ruin/sheet.webp"
+		}
+	}
+}

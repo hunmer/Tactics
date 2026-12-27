@@ -1,0 +1,172 @@
+{
+	"buildings": [
+		{
+			"instance_id": "fr_elf_hidden_village_tree_house_1",
+			"asset_id": "fr_elf_hidden_village_tree_house",
+			"x": 2,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_elder_tree_2",
+			"asset_id": "fr_elf_hidden_village_elder_tree",
+			"x": 11,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_tree_house_3",
+			"asset_id": "fr_elf_hidden_village_tree_house",
+			"x": 21,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_star_platform_4",
+			"asset_id": "fr_elf_hidden_village_star_platform",
+			"x": 11,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_herb_rack_5",
+			"asset_id": "fr_elf_hidden_village_herb_rack",
+			"x": 0,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_herb_rack_6",
+			"asset_id": "fr_elf_hidden_village_herb_rack",
+			"x": 0,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_moonbed_7",
+			"asset_id": "fr_elf_hidden_village_moonbed",
+			"x": 21,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_moonbed_8",
+			"asset_id": "fr_elf_hidden_village_moonbed",
+			"x": 24,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_9",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 0,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_10",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 1,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_11",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 6,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_12",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 19,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_13",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 26,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_14",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 27,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_15",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 25,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_16",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 17,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_17",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 9,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_18",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 0,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_19",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 2,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_20",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 21,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_pine_21",
+			"asset_id": "fr_elf_hidden_village_pine",
+			"x": 7,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_arch_22",
+			"asset_id": "fr_elf_hidden_village_arch",
+			"x": 14,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_stone_23",
+			"asset_id": "fr_elf_hidden_village_stone",
+			"x": 7,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_elf_hidden_village_stone_24",
+			"asset_id": "fr_elf_hidden_village_stone",
+			"x": 19,
+			"y": 19,
+			"rotation": 0
+		}
+	]
+}

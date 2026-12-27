@@ -1,0 +1,101 @@
+{
+	"victory": {
+		"type": "defend_turns",
+		"turns": 14
+	},
+	"defeat": {
+		"type": "all_players_dead",
+		"protect": [
+			"主角"
+		],
+		"escape": {
+			"zone": [
+				12,
+				20,
+				16,
+				21
+			],
+			"label": "东线主帐"
+		}
+	},
+	"reinforcements": [
+		{
+			"units": [
+				{
+					"class": "lancer",
+					"name": "西路铁骑1",
+					"level": 10,
+					"ai": "hunt"
+				},
+				{
+					"class": "lancer",
+					"name": "西路铁骑2",
+					"level": 10,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 2,
+					"y": 10
+				},
+				{
+					"x": 3,
+					"y": 10
+				}
+			],
+			"turn": 4
+		},
+		{
+			"units": [
+				{
+					"class": "knight",
+					"name": "东路重骑1",
+					"level": 10,
+					"ai": "hunt"
+				},
+				{
+					"class": "knight",
+					"name": "东路重骑2",
+					"level": 10,
+					"ai": "hunt"
+				}
+			],
+			"positions": [
+				{
+					"x": 23,
+					"y": 8
+				},
+				{
+					"x": 24,
+					"y": 8
+				}
+			],
+			"turn": 8
+		}
+	],
+	"battle_events": [
+		{
+			"id": "brother",
+			"trigger": {
+				"type": "turn",
+				"turn": 3
+			},
+			"action": {
+				"type": "story",
+				"act": "ch12b_mid_brother"
+			}
+		},
+		{
+			"id": "sunrise",
+			"trigger": {
+				"type": "turn",
+				"turn": 5
+			},
+			"action": {
+				"type": "weather",
+				"weather": "clear"
+			}
+		}
+	]
+}

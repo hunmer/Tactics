@@ -1,6 +1,7 @@
 ## 内置战场逐幕接入正式剧情调度和剧场播放器。只加速镜头和对白，不跳过走位指令。
 extends SceneTree
 
+const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const Player := preload("res://scripts/story/cutscene_player.gd")
 const Bindings := preload("res://scripts/story/story_bindings.gd")
@@ -11,6 +12,7 @@ var failures := 0
 var staged := 0
 var choices := 0
 var walked: Array[String] = []
+var tracked: Array[String] = []
 
 
 ## 隔离战役存档。提供工作台原始章回，由 BattleStoryFlow 按正式路径解析。
@@ -39,9 +41,12 @@ func _check(ok: bool, msg: String) -> void:
 		push_error(msg)
 
 
+func _project_path(path: String) -> String:
+	return ProjectSettings.globalize_path("res://").path_join(PROJECT).path_join(path).simplify_path()
+
+
 func _read(path: String) -> Dictionary:
-	var base := ProjectSettings.globalize_path("res://").path_join(PROJECT).simplify_path()
-	return JSON.parse_string(FileAccess.get_file_as_string(base.path_join(path)))
+	return JSON.parse_string(FileAccess.get_file_as_string(_project_path(path)))
 
 
 func _run() -> void:
@@ -57,6 +62,7 @@ func _run() -> void:
 	# 其余三幕有可达路线，必须观察到棋子实际位移。第九章的目标四邻已满，需走到外圈。
 	for id in ["ch01_mid_old_friend", "ch03_mid_young_paladin", "ch09_pre_battle"]:
 		_check(id in walked, id + " 应有演员完成走位")
+		_check(id in tracked, id + " 应在走位途中跟拍演员")
 	print("战场演出 %d，选项对话 %d，发生位移 %s" % [staged, choices, walked])
 	if not failures:
 		print("BATTLE_STORY_STAGES_CONTRACT_OK")
@@ -65,8 +71,7 @@ func _run() -> void:
 
 func _map(id: String, map_id: String) -> void:
 	var path := "maps/" + map_id + "/"
-	var doc: Dictionary = _read(path + "info.json").document
-	doc.merge(_read(path + "blocks.json"), true)
+	var doc := Workspace.read_document(_project_path(path))
 	var loaded := Loader.load_battlefield_inline(doc)
 	if loaded.ok:
 		var chapter: Dictionary = loaded.chapter
@@ -85,8 +90,7 @@ func _map(id: String, map_id: String) -> void:
 	source.document = _read("story/captions/" + Bindings.load_bindings().bindings[id].captions_file)
 	if id == "ch06":
 		var folder := "maps/1f6a0c52-7b0e-4d0a-9c1e-5a3d00c0a106/"
-		source.level = _read(folder + "info.json").document
-		source.level.merge(_read(folder + "blocks.json"), true)
+		source.level = Workspace.read_document(_project_path(folder))
 	flow._session_override = source
 	flow.setup_captions(battle.chapter, "contract")
 	_check(flow.chapter_code() == id, id + " 章回绑定")
@@ -209,7 +213,17 @@ func _play(battle: Node, scene: Dictionary) -> void:
 				if player._bubble_open:
 					player.advance()
 			elif not player._host._tweens.is_empty():
-				player._host.hurry()
+				var index := player.steps_done
+				if id not in tracked and index < scene.steps.size() and scene.steps[index].op == "move":
+					var actor := player._handles[scene.steps[index].actor] as UnitSprite3D
+					var start := actor.global_position
+					player._host._tweens.front().custom_step(0.04)
+					if player.steps_done == index and not start.is_equal_approx(actor.global_position):
+						_check(battle.board.camera.focus_position.is_equal_approx(actor.camera_follow_position()),
+							id + " 移动中镜头应跟随 " + scene.steps[index].actor)
+						tracked.append(id)
+				else:
+					player._host.hurry()
 			else:
 				await process_frame
 		_check(not player.playing and player.steps_done == scene.steps.size(), id + " 演出步骤不完整")

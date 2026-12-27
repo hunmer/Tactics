@@ -1,0 +1,130 @@
+{
+	"buildings": [
+		{
+			"instance_id": "sq_horse_ranch_burnt_stable_1",
+			"asset_id": "sq_horse_ranch_burnt_stable",
+			"x": 2,
+			"y": 5,
+			"rotation": 3
+		},
+		{
+			"instance_id": "sq_horse_ranch_burnt_stable_2",
+			"asset_id": "sq_horse_ranch_burnt_stable",
+			"x": 2,
+			"y": 13,
+			"rotation": 3
+		},
+		{
+			"instance_id": "in_belltower_debris_beams_3",
+			"asset_id": "in_belltower_debris_beams",
+			"x": 5,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_debris_beams_4",
+			"asset_id": "in_belltower_debris_beams",
+			"x": 16,
+			"y": 25,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_debris_beams_5",
+			"asset_id": "in_belltower_debris_beams",
+			"x": 25,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_debris_beams_6",
+			"asset_id": "in_belltower_debris_beams",
+			"x": 24,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_debris_beams_7",
+			"asset_id": "in_belltower_debris_beams",
+			"x": 2,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_belltower_debris_beams_8",
+			"asset_id": "in_belltower_debris_beams",
+			"x": 16,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_horse_ranch_ranch_fence_9",
+			"asset_id": "sq_horse_ranch_ranch_fence",
+			"x": 6,
+			"y": 9,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_horse_ranch_ranch_fence_10",
+			"asset_id": "sq_horse_ranch_ranch_fence",
+			"x": 6,
+			"y": 17,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_horse_ranch_ranch_fence_11",
+			"asset_id": "sq_horse_ranch_ranch_fence",
+			"x": 10,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_horse_ranch_ranch_fence_12",
+			"asset_id": "sq_horse_ranch_ranch_fence",
+			"x": 17,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_horse_ranch_ranch_fence_13",
+			"asset_id": "sq_horse_ranch_ranch_fence",
+			"x": 22,
+			"y": 10,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_horse_ranch_ranch_fence_14",
+			"asset_id": "sq_horse_ranch_ranch_fence",
+			"x": 22,
+			"y": 15,
+			"rotation": 1
+		},
+		{
+			"instance_id": "sq_horse_ranch_ranch_fence_15",
+			"asset_id": "sq_horse_ranch_ranch_fence",
+			"x": 9,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "sq_horse_ranch_ranch_fence_16",
+			"asset_id": "sq_horse_ranch_ranch_fence",
+			"x": 14,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_ashwing_gate_17",
+			"asset_id": "ch03_ashwing_gate",
+			"x": 21,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "amber_trough_18",
+			"asset_id": "amber_trough",
+			"x": 23,
+			"y": 19,
+			"rotation": 0
+		}
+	]
+}

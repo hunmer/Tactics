@@ -1,0 +1,197 @@
+{
+	"cutscenes": [
+		{
+			"id": "ch05_two_wolves",
+			"title": "双狼环伺",
+			"trigger": "manual",
+			"captions": {
+				"chapter": "ch05",
+				"scene": "ch05_pre_battle"
+			},
+			"cast": {
+				"hero": "@leader",
+				"pegasus": "天马斥候",
+				"mercenary": "佣兵弓手",
+				"adjutant": "骑士团副官",
+				"veteran_shield": "老将盾卫",
+				"elf": "精灵同伴",
+				"imperial_friend": "帝国旧友",
+				"young_inquisitor": "年轻圣裁骑士"
+			},
+			"steps": [
+				{
+					"op": "cinematic",
+					"on": true
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 0.8
+				},
+				{
+					"op": "say",
+					"line": 0
+				},
+				{
+					"op": "camera",
+					"focus": "imperial_friend",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 1
+				},
+				{
+					"op": "camera",
+					"focus": "young_inquisitor",
+					"seconds": 1.2
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 3
+				},
+				{
+					"op": "say",
+					"line": 4
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "camera",
+					"focus": "young_inquisitor",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 6
+				},
+				{
+					"op": "camera",
+					"focus": "imperial_friend",
+					"seconds": 1.2
+				},
+				{
+					"op": "say",
+					"line": 7
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 8
+				},
+				{
+					"op": "say",
+					"line": 9
+				},
+				{
+					"op": "cinematic",
+					"on": false
+				}
+			]
+		},
+		{
+			"id": "ch05_wolves_clash",
+			"title": "北隘口的对骂",
+			"trigger": "manual",
+			"captions": {
+				"chapter": "ch05",
+				"scene": "ch05_mid_wolves_clash"
+			},
+			"cast": {
+				"hero": "@leader",
+				"mercenary": "佣兵弓手",
+				"priest": "随军司祭",
+				"imperial_friend": "帝国旧友",
+				"young_inquisitor": "年轻圣裁骑士",
+				"imperial_vanguard": "帝国先锋轻骑"
+			},
+			"steps": [
+				{
+					"op": "cinematic",
+					"on": true
+				},
+				{
+					"op": "camera",
+					"focus": "imperial_vanguard",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 0
+				},
+				{
+					"op": "camera",
+					"focus": "young_inquisitor",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 1
+				},
+				{
+					"op": "camera",
+					"focus": "imperial_friend",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "camera",
+					"focus": "young_inquisitor",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 3
+				},
+				{
+					"op": "camera",
+					"focus": "imperial_friend",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 4
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 1
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "say",
+					"line": 6
+				},
+				{
+					"op": "say",
+					"line": 7
+				},
+				{
+					"op": "cinematic",
+					"on": false
+				}
+			]
+		}
+	]
+}

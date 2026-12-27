@@ -1,0 +1,103 @@
+{
+	"user_assets": {
+		"ch10_black_pine": {
+			"id": "ch10_black_pine",
+			"name": "深夜黑松",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch10_black_pine_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 273632,
+			"sha256": "e99588a8e30ed0a1aed75aa767c1a5fbf857ef6ceeac2ae2a13c68ae77977546",
+			"saved": true,
+			"tags": [
+				"ch10",
+				"pine",
+				"forest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 262.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7695
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			},
+			"source_file": "content/buildings/ch10_black_pine/sheet.webp"
+		},
+		"ch09_altar_stele": {
+			"id": "ch09_altar_stele",
+			"name": "阵亡者铭文石碑与阵眼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_altar_stele_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385884,
+			"sha256": "1b3ded370ce43eae36885b7a544a703f39aa1020a5aa65c0d4b292ae63bda385",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"altar",
+				"stele"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 381.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7363
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_altar_stele/sheet.webp"
+		},
+		"ch09_standing_pillar": {
+			"id": "ch09_standing_pillar",
+			"name": "北缘石林灰白石柱",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ch09_standing_pillar_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 203778,
+			"sha256": "5ffc2b44087570a788d2a7e6b0fdb69337897be6fd9f625de5a859ae68f5ac57",
+			"saved": true,
+			"tags": [
+				"ch09",
+				"pillar",
+				"wall"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 168,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8379
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch09_standing_pillar/sheet.webp"
+		}
+	}
+}

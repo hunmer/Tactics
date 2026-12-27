@@ -1,0 +1,348 @@
+{
+	"user_assets": {
+		"sq_belltower_bell_tower": {
+			"id": "sq_belltower_bell_tower",
+			"name": "铜钟石塔",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_bell_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 569571,
+			"sha256": "807ff161e83e3f46c587e7e7fdd7a0bfff3be9da58e4c8132a891325a54902cd",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 215,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8203
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_belltower_burnt_ruin_a": {
+			"id": "sq_belltower_burnt_ruin_a",
+			"name": "焚毁民房甲",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_burnt_ruin_a_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 879609,
+			"sha256": "525952a32053ad2170828b20ce9e3fb8a155528395aaa8a215a94d6d02c483df",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 450.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_belltower_burnt_ruin_b": {
+			"id": "sq_belltower_burnt_ruin_b",
+			"name": "焚毁民房乙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_burnt_ruin_b_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 934639,
+			"sha256": "f1b3e17c45613d4fa8e8236cffe1f5512bb0bf9f13145b2e383bab4bc150293a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 459.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_belltower_lantern_wagon": {
+			"id": "sq_belltower_lantern_wagon",
+			"name": "蓝灯行商篷车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_lantern_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 794044,
+			"sha256": "a04d7becaea0425b4af6e5baebf21bfcbfae40af8dd0a5aa7744dfa58aa6a9d5",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						]
+					]
+				},
+				"ground_width_px": 459.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7012
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"sq_belltower_dry_fountain": {
+			"id": "sq_belltower_dry_fountain",
+			"name": "干涸石池",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/sq_belltower_dry_fountain_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 759189,
+			"sha256": "f17736381d8d88cde54f18114a1feb803b59fbc629769229b98a8cf508ca755f",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 460,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7324
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		}
+	}
+}

@@ -1,0 +1,207 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch09_altar_arch_main",
+			"asset_id": "ch09_altar_arch_ruin",
+			"x": 14,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_altar_arch_side",
+			"asset_id": "ch09_altar_arch_side",
+			"x": 19,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_altar_stele",
+			"asset_id": "ch09_altar_stele",
+			"x": 23,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_gray_mother_corridor",
+			"asset_id": "ch09_stone_corridor",
+			"x": 18,
+			"y": 38,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_village_house_1",
+			"asset_id": "ch09_petrified_house_ruin",
+			"x": 14,
+			"y": 50,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_village_house_2",
+			"asset_id": "ch09_petrified_house_ruin",
+			"x": 30,
+			"y": 38,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch09_village_house_3",
+			"asset_id": "ch09_petrified_house_ruin",
+			"x": 30,
+			"y": 50,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_village_house_4",
+			"asset_id": "ch09_petrified_house_ruin",
+			"x": 38,
+			"y": 50,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch09_pillar_01",
+			"asset_id": "ch09_standing_pillar",
+			"x": 8,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_02",
+			"asset_id": "ch09_standing_pillar",
+			"x": 12,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_03",
+			"asset_id": "ch09_standing_pillar",
+			"x": 16,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_04",
+			"asset_id": "ch09_standing_pillar",
+			"x": 4,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_05",
+			"asset_id": "ch09_standing_pillar",
+			"x": 8,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_06",
+			"asset_id": "ch09_standing_pillar",
+			"x": 12,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_07",
+			"asset_id": "ch09_standing_pillar",
+			"x": 8,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_08",
+			"asset_id": "ch09_standing_pillar",
+			"x": 12,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_09",
+			"asset_id": "ch09_standing_pillar",
+			"x": 16,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_10",
+			"asset_id": "ch09_standing_pillar",
+			"x": 16,
+			"y": 24,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_11",
+			"asset_id": "ch09_standing_pillar",
+			"x": 24,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_12",
+			"asset_id": "ch09_standing_pillar",
+			"x": 28,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_13",
+			"asset_id": "ch09_standing_pillar",
+			"x": 36,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_pillar_14",
+			"asset_id": "ch09_standing_pillar",
+			"x": 40,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_statue_01",
+			"asset_id": "ch09_petrified_villager",
+			"x": 12,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch09_statue_02",
+			"asset_id": "ch09_petrified_villager",
+			"x": 16,
+			"y": 8,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch09_statue_03",
+			"asset_id": "ch09_petrified_villager",
+			"x": 20,
+			"y": 8,
+			"rotation": 2
+		},
+		{
+			"instance_id": "ch09_statue_06",
+			"asset_id": "ch09_petrified_villager",
+			"x": 24,
+			"y": 44,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch09_statue_07",
+			"asset_id": "ch09_petrified_villager",
+			"x": 38,
+			"y": 48,
+			"rotation": 2
+		},
+		{
+			"instance_id": "ch09_statue_08",
+			"asset_id": "ch09_petrified_villager",
+			"x": 40,
+			"y": 48,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch09_statue_village_west",
+			"asset_id": "ch09_petrified_villager",
+			"x": 14,
+			"y": 48,
+			"rotation": 0
+		}
+	]
+}

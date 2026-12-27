@@ -1,0 +1,522 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch07_inner_keep",
+			"asset_id": "ch07_inner_keep_hall",
+			"x": 2,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_vault",
+			"asset_id": "ch07_gabled_infirmary",
+			"x": 7,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_armory",
+			"asset_id": "ch07_gabled_infirmary",
+			"x": 13,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_inner_gate",
+			"asset_id": "ch07_inner_gatehouse_open",
+			"x": 10,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_outer_gate",
+			"asset_id": "ch07_gate_breach",
+			"x": 15,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_bell_tower",
+			"asset_id": "ch07_bell_tower_ruin",
+			"x": 19,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_west_corner_tower",
+			"asset_id": "ch07_watch_bastion",
+			"x": 1,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_inner_west_bastion",
+			"asset_id": "ch07_watch_bastion",
+			"x": 7,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_inner_east_bastion",
+			"asset_id": "ch07_watch_bastion",
+			"x": 15,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_east_corner_tower",
+			"asset_id": "ch07_watch_bastion",
+			"x": 18,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_001",
+			"asset_id": "ch07_wall_segment",
+			"x": 2,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_002",
+			"asset_id": "ch07_wall_segment",
+			"x": 3,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_003",
+			"asset_id": "ch07_wall_segment",
+			"x": 5,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_004",
+			"asset_id": "ch07_wall_segment",
+			"x": 6,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_005",
+			"asset_id": "ch07_wall_segment",
+			"x": 8,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_006",
+			"asset_id": "ch07_wall_segment",
+			"x": 9,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_007",
+			"asset_id": "ch07_wall_segment",
+			"x": 13,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_008",
+			"asset_id": "ch07_wall_segment",
+			"x": 14,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_009",
+			"asset_id": "ch07_wall_segment",
+			"x": 16,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_010",
+			"asset_id": "ch07_wall_segment",
+			"x": 17,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_011",
+			"asset_id": "ch07_wall_postern",
+			"x": 4,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_012",
+			"asset_id": "ch07_watch_bastion",
+			"x": 18,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_013",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 4,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_014",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 5,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_015",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 6,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_016",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 7,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_017",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 8,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_018",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 9,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_019",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 10,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_020",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 11,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_021",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 12,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_022",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 13,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_023",
+			"asset_id": "ch07_wall_segment",
+			"x": 9,
+			"y": 15,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch07_w_024",
+			"asset_id": "ch07_wall_segment",
+			"x": 9,
+			"y": 16,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch07_w_025",
+			"asset_id": "ch07_watch_bastion",
+			"x": 9,
+			"y": 17,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch07_w_026",
+			"asset_id": "ch07_wall_segment",
+			"x": 10,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_027",
+			"asset_id": "ch07_wall_postern",
+			"x": 11,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_028",
+			"asset_id": "ch07_wall_segment",
+			"x": 12,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_029",
+			"asset_id": "ch07_watch_bastion",
+			"x": 13,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_030",
+			"asset_id": "ch07_wall_segment",
+			"x": 13,
+			"y": 15,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_031",
+			"asset_id": "ch07_wall_segment",
+			"x": 13,
+			"y": 16,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_outer_west_bastion",
+			"asset_id": "ch07_watch_bastion",
+			"x": 2,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_033",
+			"asset_id": "ch07_wall_segment",
+			"x": 3,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_034",
+			"asset_id": "ch07_wall_segment",
+			"x": 4,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_035",
+			"asset_id": "ch07_wall_segment",
+			"x": 5,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_036",
+			"asset_id": "ch07_wall_segment",
+			"x": 6,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_037",
+			"asset_id": "ch07_wall_segment",
+			"x": 7,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_038",
+			"asset_id": "ch07_wall_segment",
+			"x": 8,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_039",
+			"asset_id": "ch07_wall_segment",
+			"x": 10,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_040",
+			"asset_id": "ch07_wall_segment",
+			"x": 11,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_041",
+			"asset_id": "ch07_wall_segment",
+			"x": 12,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_042",
+			"asset_id": "ch07_wall_segment",
+			"x": 13,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_043",
+			"asset_id": "ch07_wall_segment",
+			"x": 14,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_044",
+			"asset_id": "ch07_wall_segment",
+			"x": 18,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_045",
+			"asset_id": "ch07_wall_segment",
+			"x": 19,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_046",
+			"asset_id": "ch07_wall_segment",
+			"x": 20,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_047",
+			"asset_id": "ch07_wall_segment",
+			"x": 21,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_048",
+			"asset_id": "ch07_west_breach",
+			"x": 9,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_049",
+			"asset_id": "ch07_watch_bastion",
+			"x": 22,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch07_w_050",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 11,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_051",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 12,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_052",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 13,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_053",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 14,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_054",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 15,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_055",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 16,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_056",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 17,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_057",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 18,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_058",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 19,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_059",
+			"asset_id": "ch07_wall_segment",
+			"x": 22,
+			"y": 20,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_060",
+			"asset_id": "ch07_watch_bastion",
+			"x": 22,
+			"y": 10,
+			"rotation": 3
+		},
+		{
+			"instance_id": "ch07_w_061",
+			"asset_id": "ch07_wall_segment",
+			"x": 19,
+			"y": 10,
+			"rotation": 2
+		},
+		{
+			"instance_id": "ch07_w_062",
+			"asset_id": "ch07_wall_segment",
+			"x": 20,
+			"y": 10,
+			"rotation": 2
+		},
+		{
+			"instance_id": "ch07_w_063",
+			"asset_id": "ch07_wall_segment",
+			"x": 21,
+			"y": 10,
+			"rotation": 2
+		},
+		{
+			"instance_id": "ch07_battering_ram",
+			"asset_id": "ch07_battering_ram_wreck",
+			"x": 15,
+			"y": 24,
+			"rotation": 0
+		}
+	]
+}

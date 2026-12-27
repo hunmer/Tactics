@@ -1,0 +1,68 @@
+{
+	"cutscenes": [
+		{
+			"id": "amber_city_bells",
+			"title": "双钟河市的钟声",
+			"trigger": "manual",
+			"cast": {
+				"hero": "@leader",
+				"archer": "弓手",
+				"watch_captain": "巡卫长"
+			},
+			"steps": [
+				{
+					"op": "cinematic",
+					"on": true
+				},
+				{
+					"op": "camera",
+					"focus": "hero",
+					"seconds": 0.8
+				},
+				{
+					"op": "say",
+					"actor": "narrator",
+					"text": "双钟同时敲响。河市的街卫开始封锁桥头。"
+				},
+				{
+					"op": "move",
+					"actor": "archer",
+					"to": "hero"
+				},
+				{
+					"op": "face",
+					"actor": "hero",
+					"to": "archer"
+				},
+				{
+					"op": "face",
+					"actor": "archer",
+					"to": "hero"
+				},
+				{
+					"op": "say",
+					"actor": "archer",
+					"text": "钟堂在西北，巡卫长就在那边。"
+				},
+				{
+					"op": "say",
+					"actor": "hero",
+					"text": "穿过河市，去钟堂。"
+				},
+				{
+					"op": "camera",
+					"focus": "watch_captain",
+					"seconds": 1.5
+				},
+				{
+					"op": "wait",
+					"seconds": 0.5
+				},
+				{
+					"op": "cinematic",
+					"on": false
+				}
+			]
+		}
+	]
+}

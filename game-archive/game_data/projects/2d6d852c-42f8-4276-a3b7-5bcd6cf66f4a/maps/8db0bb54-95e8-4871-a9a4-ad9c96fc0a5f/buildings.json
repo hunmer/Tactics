@@ -1,0 +1,158 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_royal_palace_golden_throne_1",
+			"asset_id": "in_royal_palace_golden_throne",
+			"x": 1,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_royal_banner_2",
+			"asset_id": "in_royal_palace_royal_banner",
+			"x": 1,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_royal_banner_3",
+			"asset_id": "in_royal_palace_royal_banner",
+			"x": 1,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_holy_gate_4",
+			"asset_id": "in_royal_palace_holy_gate",
+			"x": 19,
+			"y": 6,
+			"rotation": 1
+		},
+		{
+			"instance_id": "in_royal_palace_gold_column_5",
+			"asset_id": "in_royal_palace_gold_column",
+			"x": 8,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_gold_column_6",
+			"asset_id": "in_royal_palace_gold_column",
+			"x": 8,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_gold_column_7",
+			"asset_id": "in_royal_palace_gold_column",
+			"x": 12,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_gold_column_8",
+			"asset_id": "in_royal_palace_gold_column",
+			"x": 12,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_gold_column_9",
+			"asset_id": "in_royal_palace_gold_column",
+			"x": 16,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_gold_column_10",
+			"asset_id": "in_royal_palace_gold_column",
+			"x": 16,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_gold_candelabra_11",
+			"asset_id": "in_royal_palace_gold_candelabra",
+			"x": 10,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_gold_candelabra_12",
+			"asset_id": "in_royal_palace_gold_candelabra",
+			"x": 10,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_gold_candelabra_13",
+			"asset_id": "in_royal_palace_gold_candelabra",
+			"x": 14,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_gold_candelabra_14",
+			"asset_id": "in_royal_palace_gold_candelabra",
+			"x": 14,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_knight_statue_15",
+			"asset_id": "in_royal_palace_knight_statue",
+			"x": 1,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_knight_statue_16",
+			"asset_id": "in_royal_palace_knight_statue",
+			"x": 1,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_knight_statue_17",
+			"asset_id": "in_royal_palace_knight_statue",
+			"x": 18,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_knight_statue_18",
+			"asset_id": "in_royal_palace_knight_statue",
+			"x": 18,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_chaise_19",
+			"asset_id": "in_royal_palace_chaise",
+			"x": 8,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_chaise_20",
+			"asset_id": "in_royal_palace_chaise",
+			"x": 8,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_marble_table_21",
+			"asset_id": "in_royal_palace_marble_table",
+			"x": 13,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_royal_palace_marble_table_22",
+			"asset_id": "in_royal_palace_marble_table",
+			"x": 13,
+			"y": 13,
+			"rotation": 0
+		}
+	]
+}

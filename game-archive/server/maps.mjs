@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto"
 import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs"
-import { deleteMapEnvelope, mapPath, readMapEnvelope, saveMapEnvelope } from "./map-storage.mjs"
+import { MAP_FILES, deleteMapEnvelope, mapPath, readMapEnvelope, saveMapEnvelope } from "./map-storage.mjs"
 import { dirname, join, resolve } from "node:path"
 import express from "express"
 import { BattlefieldError, inspectBattlefield } from "../shared/battlefield.mjs"
@@ -365,7 +365,7 @@ export function recordingSnapshot({ mapsRoot, assetsRoot, projectId }, load, map
     for (const id of ids) {
       const dir = check(join(maps, id))
       check(dir + ".json")
-      for (const file of ["info.json", "blocks.json", "thumbnail.svg"]) check(join(dir, file))
+      for (const file of MAP_FILES) check(join(dir, file))
       // findStoryStages 使用的 mapPath 会在缺目录时恢复备份，录制不触发该写操作。
       if (!mapId && !existsSync(dir) && existsSync(dir + ".bak")) throw new Error("地图待恢复。")
     }

@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "account_house",
+			"label": "进入账房",
+			"x": 14,
+			"y": 4,
+			"to": {
+				"map": "in_manor_countinghouse",
+				"x": 7,
+				"y": 9
+			}
+		}
+	]
+}

@@ -1,0 +1,42 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 17,
+			"y": 8
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_noble",
+			"name": "设宴的议员",
+			"x": 9,
+			"y": 3
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_merchant",
+			"name": "谈军粮的商人",
+			"x": 14,
+			"y": 6
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_inn_hostess",
+			"name": "斟酒的侍者",
+			"x": 3,
+			"y": 9
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_quartermaster",
+			"name": "管账的书记",
+			"x": 15,
+			"y": 11
+		}
+	]
+}

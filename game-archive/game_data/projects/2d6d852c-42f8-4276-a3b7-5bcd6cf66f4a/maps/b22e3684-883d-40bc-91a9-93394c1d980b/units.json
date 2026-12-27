@@ -1,0 +1,42 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 13,
+			"y": 6
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_noble",
+			"name": "城邦议员",
+			"x": 4,
+			"y": 5
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_merchant",
+			"name": "碎月湾商会代表",
+			"x": 7,
+			"y": 3
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_scholar",
+			"name": "议会书记",
+			"x": 3,
+			"y": 2
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "厅门卫兵",
+			"x": 13,
+			"y": 4
+		}
+	]
+}

@@ -1,0 +1,144 @@
+{
+	"user_assets": {
+		"sq_moon_grove_bluestone": {
+			"id": "sq_moon_grove_bluestone",
+			"name": "观星石台",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_bluestone.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8390,
+			"sha256": "5c9502d59edd08acd2d06c262780c2471772177ff7459548b23c22b13106eb99",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moon_grove_night": {
+			"id": "sq_moon_grove_night",
+			"name": "月夜林地",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_night.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8249,
+			"sha256": "b789e2df6ec77443a6ebbc8ff5f6ec27fb72c792ef693ba1270b1f558bd06011",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moon_grove_stair": {
+			"id": "sq_moon_grove_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moon_grove_gravel": {
+			"id": "sq_moon_grove_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moon_grove_nightsoil": {
+			"id": "sq_moon_grove_nightsoil",
+			"name": "深色林土",
+			"kind": "terrain",
+			"image": "tiles/sq_moon_grove_nightsoil.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9021,
+			"sha256": "84f256d56eb31b9b0095434869dfc5e3d1feeecf3718c2ac9df639e5b9cab24a",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

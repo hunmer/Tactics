@@ -1,0 +1,53 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch02_gate_north",
+			"asset_id": "ch02_greystone_gate_ruin",
+			"x": 1,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch02_gate_south",
+			"asset_id": "ch02_greystone_gate_ruin",
+			"x": 1,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch02_cart_north",
+			"asset_id": "ch02_broken_caravan_cart",
+			"x": 8,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch02_crates_north",
+			"asset_id": "ch02_supply_crate_stack",
+			"x": 6,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch02_cart_south",
+			"asset_id": "ch02_broken_caravan_cart",
+			"x": 9,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch02_crates_south",
+			"asset_id": "ch02_supply_crate_stack",
+			"x": 12,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch02_bridge_mid",
+			"asset_id": "ch02_stone_arch_bridge",
+			"x": 18,
+			"y": 8,
+			"rotation": 0
+		}
+	]
+}

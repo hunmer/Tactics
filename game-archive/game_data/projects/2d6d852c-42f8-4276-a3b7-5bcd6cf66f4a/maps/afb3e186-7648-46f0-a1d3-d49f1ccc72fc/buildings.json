@@ -1,0 +1,109 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_valley_keep_crypt_stair_1",
+			"asset_id": "in_valley_keep_crypt_stair",
+			"x": 12,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_arch_2",
+			"asset_id": "in_valley_keep_arch",
+			"x": 6,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_exit_arch_3",
+			"asset_id": "in_valley_keep_exit_arch",
+			"x": 8,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_relic_dais_4",
+			"asset_id": "in_valley_keep_relic_dais",
+			"x": 10,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_gold_chest_5",
+			"asset_id": "in_valley_keep_gold_chest",
+			"x": 1,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_gold_chest_6",
+			"asset_id": "in_valley_keep_gold_chest",
+			"x": 1,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_crates_7",
+			"asset_id": "in_valley_keep_crates",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_crates_8",
+			"asset_id": "in_valley_keep_crates",
+			"x": 5,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_spear_rack_9",
+			"asset_id": "in_valley_keep_spear_rack",
+			"x": 1,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_shield_rack_10",
+			"asset_id": "in_valley_keep_shield_rack",
+			"x": 3,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_shield_rack_11",
+			"asset_id": "in_valley_keep_shield_rack",
+			"x": 11,
+			"y": 8,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_stone_table_12",
+			"asset_id": "in_valley_keep_stone_table",
+			"x": 5,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_brazier_13",
+			"asset_id": "in_valley_keep_brazier",
+			"x": 1,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_brazier_14",
+			"asset_id": "in_valley_keep_brazier",
+			"x": 14,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_valley_keep_brazier_15",
+			"asset_id": "in_valley_keep_brazier",
+			"x": 14,
+			"y": 8,
+			"rotation": 0
+		}
+	]
+}

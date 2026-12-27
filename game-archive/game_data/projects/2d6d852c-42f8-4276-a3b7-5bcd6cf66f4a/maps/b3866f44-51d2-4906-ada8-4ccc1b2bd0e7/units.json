@@ -1,0 +1,389 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 15,
+			"x": 17,
+			"y": 32
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "lancer",
+			"name": "圣火坛卫士1",
+			"level": 13,
+			"ai": "hunt",
+			"x": 12,
+			"y": 24
+		},
+		{
+			"class": "lancer",
+			"name": "圣火坛卫士2",
+			"level": 13,
+			"ai": "hunt",
+			"x": 18,
+			"y": 26
+		},
+		{
+			"class": "lancer",
+			"name": "圣火坛卫士3",
+			"level": 13,
+			"ai": "hunt",
+			"x": 23,
+			"y": 24
+		},
+		{
+			"class": "archer",
+			"name": "外城狙手1",
+			"level": 13,
+			"ai": "guard",
+			"x": 12,
+			"y": 22
+		},
+		{
+			"class": "archer",
+			"name": "外城狙手2",
+			"level": 13,
+			"ai": "guard",
+			"x": 23,
+			"y": 22
+		},
+		{
+			"class": "knight",
+			"name": "主角兄长",
+			"level": 13,
+			"ai": "hold",
+			"x": 17,
+			"y": 15
+		},
+		{
+			"class": "soldier",
+			"name": "圣门亲卫1",
+			"level": 13,
+			"ai": "guard",
+			"x": 15,
+			"y": 16
+		},
+		{
+			"class": "soldier",
+			"name": "圣门亲卫2",
+			"level": 13,
+			"ai": "guard",
+			"x": 20,
+			"y": 16
+		},
+		{
+			"class": "bishop",
+			"name": "大殿主教1",
+			"level": 13,
+			"ai": "guard",
+			"x": 14,
+			"y": 9
+		},
+		{
+			"class": "bishop",
+			"name": "大殿主教2",
+			"level": 13,
+			"ai": "guard",
+			"x": 22,
+			"y": 9
+		},
+		{
+			"class": "priest",
+			"name": "颂祷者",
+			"level": 13,
+			"ai": "support",
+			"x": 17,
+			"y": 7
+		},
+		{
+			"class": "bishop",
+			"name": "神权国圣座",
+			"level": 16,
+			"ai": "hold",
+			"x": 18,
+			"y": 5,
+			"is_boss": true
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 15,
+					"x": 17,
+					"y": 32
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "lancer",
+					"name": "圣火坛卫士1",
+					"level": 13,
+					"ai": "hunt",
+					"x": 12,
+					"y": 24
+				},
+				{
+					"class": "lancer",
+					"name": "圣火坛卫士2",
+					"level": 13,
+					"ai": "hunt",
+					"x": 18,
+					"y": 26
+				},
+				{
+					"class": "lancer",
+					"name": "圣火坛卫士3",
+					"level": 13,
+					"ai": "hunt",
+					"x": 23,
+					"y": 24
+				},
+				{
+					"class": "archer",
+					"name": "外城狙手1",
+					"level": 13,
+					"ai": "guard",
+					"x": 12,
+					"y": 22
+				},
+				{
+					"class": "archer",
+					"name": "外城狙手2",
+					"level": 13,
+					"ai": "guard",
+					"x": 23,
+					"y": 22
+				},
+				{
+					"class": "knight",
+					"name": "主角兄长",
+					"level": 13,
+					"ai": "hold",
+					"x": 17,
+					"y": 15
+				},
+				{
+					"class": "soldier",
+					"name": "圣门亲卫1",
+					"level": 13,
+					"ai": "guard",
+					"x": 15,
+					"y": 16
+				},
+				{
+					"class": "soldier",
+					"name": "圣门亲卫2",
+					"level": 13,
+					"ai": "guard",
+					"x": 20,
+					"y": 16
+				},
+				{
+					"class": "bishop",
+					"name": "大殿主教1",
+					"level": 13,
+					"ai": "guard",
+					"x": 14,
+					"y": 9
+				},
+				{
+					"class": "bishop",
+					"name": "神权国圣座",
+					"level": 16,
+					"ai": "hold",
+					"x": 18,
+					"y": 5,
+					"is_boss": true
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 70
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 15,
+					"x": 17,
+					"y": 32
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "lancer",
+					"name": "圣火坛卫士1",
+					"level": 13,
+					"ai": "hunt",
+					"x": 12,
+					"y": 24
+				},
+				{
+					"class": "lancer",
+					"name": "圣火坛卫士2",
+					"level": 13,
+					"ai": "hunt",
+					"x": 18,
+					"y": 26
+				},
+				{
+					"class": "lancer",
+					"name": "圣火坛卫士3",
+					"level": 13,
+					"ai": "guard",
+					"x": 23,
+					"y": 24,
+					"guard_radius": 2
+				},
+				{
+					"class": "archer",
+					"name": "外城狙手1",
+					"level": 13,
+					"ai": "guard",
+					"x": 12,
+					"y": 22,
+					"guard_radius": 1
+				},
+				{
+					"class": "archer",
+					"name": "外城狙手2",
+					"level": 13,
+					"ai": "guard",
+					"x": 23,
+					"y": 22,
+					"guard_radius": 1
+				},
+				{
+					"class": "knight",
+					"name": "主角兄长",
+					"level": 13,
+					"ai": "guard",
+					"x": 17,
+					"y": 15,
+					"guard_radius": 5
+				},
+				{
+					"class": "soldier",
+					"name": "圣门亲卫1",
+					"level": 13,
+					"ai": "hold",
+					"x": 15,
+					"y": 16
+				},
+				{
+					"class": "soldier",
+					"name": "圣门亲卫2",
+					"level": 13,
+					"ai": "hold",
+					"x": 20,
+					"y": 16
+				},
+				{
+					"class": "bishop",
+					"name": "大殿主教1",
+					"level": 13,
+					"ai": "hold",
+					"x": 14,
+					"y": 9
+				},
+				{
+					"class": "bishop",
+					"name": "大殿主教2",
+					"level": 13,
+					"ai": "hold",
+					"x": 22,
+					"y": 9
+				},
+				{
+					"class": "bishop",
+					"name": "神权国圣座",
+					"level": 16,
+					"ai": "guard",
+					"x": 18,
+					"y": 5,
+					"is_boss": true,
+					"guard_radius": 6
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 80,
+			"reinforcements": [
+				{
+					"units": [
+						{
+							"class": "soldier",
+							"name": "圣火援军1",
+							"level": 13,
+							"ai": "hunt"
+						},
+						{
+							"class": "soldier",
+							"name": "圣火援军2",
+							"level": 13,
+							"ai": "hunt"
+						}
+					],
+					"positions": [
+						{
+							"x": 5,
+							"y": 22
+						},
+						{
+							"x": 30,
+							"y": 22
+						}
+					],
+					"turn": 8
+				}
+			]
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 15
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 16
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 16
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 15
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 15
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 15
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 15
+		},
+		{
+			"class": "berserker",
+			"name": "烬民狂战士",
+			"level": 16
+		}
+	],
+	"deploymentLimit": 9
+}

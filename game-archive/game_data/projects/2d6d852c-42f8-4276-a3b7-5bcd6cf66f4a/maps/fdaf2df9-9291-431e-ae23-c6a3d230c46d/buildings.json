@@ -1,0 +1,81 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_general_store_door_1",
+			"asset_id": "in_general_store_door",
+			"x": 13,
+			"y": 6,
+			"rotation": 1
+		},
+		{
+			"instance_id": "in_general_store_sundry_shelf_2",
+			"asset_id": "in_general_store_sundry_shelf",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_general_store_jar_shelf_3",
+			"asset_id": "in_general_store_jar_shelf",
+			"x": 1,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_general_store_shop_counter_4",
+			"asset_id": "in_general_store_shop_counter",
+			"x": 5,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_general_store_cloth_rack_5",
+			"asset_id": "in_general_store_cloth_rack",
+			"x": 10,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_general_store_produce_stand_6",
+			"asset_id": "in_general_store_produce_stand",
+			"x": 4,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_general_store_potion_table_7",
+			"asset_id": "in_general_store_potion_table",
+			"x": 8,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_general_store_grain_sacks_8",
+			"asset_id": "in_general_store_grain_sacks",
+			"x": 1,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_general_store_tool_rack_9",
+			"asset_id": "in_general_store_tool_rack",
+			"x": 5,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_general_store_crates_10",
+			"asset_id": "in_general_store_crates",
+			"x": 5,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_general_store_barrel_11",
+			"asset_id": "in_general_store_barrel",
+			"x": 12,
+			"y": 10,
+			"rotation": 0
+		}
+	]
+}

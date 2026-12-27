@@ -1,7 +1,7 @@
 ## battle/result_presentation.gd — 战前胜负条件与胜负/章节末结算演出
 ##
 ## 纯表现层：只展示调用方传入的单位、loot/exp/gold，不生成或发放奖励。
-## 结算时间轴可通过 Space/Enter/Escape/点击或 skip() 跳过；每次播放只发一次完成信号。
+## 跳过只快进时间轴，胜利需确认后才发出完成信号。
 class_name BattleResultPresentation
 extends Control
 
@@ -30,6 +30,8 @@ var _generation := 0
 var _active_kind: StringName = &""
 @onready var _stage: Control = $Stage
 @onready var _skip_button: Button = $SkipButton
+@onready var _victory_confirm: Button = %VictoryConfirm
+var _victory_skipped := false
 var _tweens: Array[Tween] = []
 
 var _opening_modal: CampaignModal
@@ -126,7 +128,7 @@ func play_chapter_result(data: Dictionary = {}, survivors: Array = []) -> void:
 	await play_result(RESULT_WIN, chapter_data, survivors)
 
 
-## 立即落到当前演出的最终状态并发出唯一完成信号；重复调用安全。
+## 立即落到当前演出的最终状态，保留胜利确认。
 func skip() -> void:
 	if not is_playing():
 		return
@@ -175,9 +177,25 @@ func _finish(run_id: int, skipped: bool) -> void:
 		opening_finished.emit(skipped)
 	else:
 		_finalize_result(finished_kind)
-		# 结果面板保留到场景退出；屏蔽棋盘点击，但不再响应跳过键。
 		mouse_filter = Control.MOUSE_FILTER_STOP
-		result_finished.emit(finished_kind, skipped)
+		if finished_kind == RESULT_WIN:
+			_victory_skipped = skipped
+			_victory_confirm.disabled = false
+			_victory_confirm.grab_focus()
+		else:
+			result_finished.emit(finished_kind, skipped)
+
+
+func is_confirming_victory() -> bool:
+	return _victory_confirm.is_visible_in_tree() and not _victory_confirm.disabled
+
+
+func _confirm_victory() -> void:
+	if not is_confirming_victory():
+		return
+	_result_root.hide()
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	result_finished.emit(RESULT_WIN, _victory_skipped)
 
 
 func _clear_stage() -> void:
@@ -223,6 +241,8 @@ func _build_result(kind: StringName) -> void:
 	_set_defeat_fade(0.0)
 	%ResultBanner.show_outcome(String(kind), str(_result_data.get(&"title", "")))
 	%Stats.visible = won
+	_victory_confirm.visible = won
+	_victory_confirm.disabled = true
 	%ReturnHint.visible = not won
 	%ResultScroll.visible = won
 	_chapter_card.hide()
@@ -243,7 +263,7 @@ func _fit_result_layout() -> void:
 	var space := ComponentThemeScript.SPACE_LG
 	var width := clampf(size.x - space * 4.0, 0.0, space * 24.0)
 	%ResultPanel.custom_minimum_size.x = width
-	var available := maxf(space * 3.0, size.y - space * 10.0)
+	var available := maxf(space * 3.0, size.y - space * 10.0 - _victory_confirm.get_combined_minimum_size().y)
 	%ResultScroll.custom_minimum_size = Vector2(
 		maxf(width - 44.0, 0.0),
 		clampf(%ResultRewards.get_combined_minimum_size().y, space * 3.0, available))

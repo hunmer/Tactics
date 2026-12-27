@@ -1,0 +1,36 @@
+{
+	"victory": {
+		"type": "defend_turns",
+		"turns": 5
+	},
+	"defeat": {
+		"type": "all_players_dead"
+	},
+	"reinforcements": [
+		{
+			"turn": 3,
+			"units": [
+				{
+					"class": "soldier",
+					"name": "讨债打手",
+					"level": 4
+				},
+				{
+					"class": "soldier",
+					"name": "讨债打手",
+					"level": 4
+				}
+			],
+			"positions": [
+				{
+					"x": 10,
+					"y": 15
+				},
+				{
+					"x": 11,
+					"y": 15
+				}
+			]
+		}
+	]
+}

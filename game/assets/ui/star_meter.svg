@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="220" height="22" viewBox="0 0 220 22">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fefeff"/>
+      <stop offset=".26" stop-color="#aaa5ab"/>
+      <stop offset=".48" stop-color="#fffef9"/>
+      <stop offset=".73" stop-color="#757582"/>
+      <stop offset="1" stop-color="#f5f1ec"/>
+    </linearGradient>
+    <g id="finial">
+      <path d="M11 11 17 3 30 3 25 6H18V16H25L30 19H17Z" fill="#45404b"/>
+      <path d="M11 11 17 2 23 2 17 5 16 11 17 17 23 20H17Z" fill="url(#silver)"/>
+      <path d="M14 8Q19 0 28 1L23 3Q18 3 14 8M14 14Q19 22 28 21L23 19Q18 19 14 14" fill="#e9e5df"/>
+      <path d="M0 11 7 8 10 1 13 8 17 11 13 14 10 21 7 14Z" fill="#393644" stroke="#1b1922" stroke-width=".8"/>
+      <path d="M0 11 7 9 10 1 13 9 18 11 13 13 10 21 7 13Z" fill="url(#silver)"/>
+      <path d="M0 11H10L7 9ZM10 1V11L13 9ZM10 11 13 13 18 11ZM10 11 7 13 10 21Z" fill="#797683"/>
+      <path d="M10 7 13 11 10 15 7 11Z" fill="#292437" stroke="#fbf8f4" stroke-width=".7"/>
+      <path d="M10 8.7 11.7 11 10 13.3 8.3 11Z" fill="#d0e0ff"/>
+      <path d="M10 9V11L8.5 11Z" fill="white"/>
+    </g>
+  </defs>
+  <path d="M16 3H204V19H16ZM18 6V16H202V6Z" fill="#25222f" fill-rule="evenodd"/>
+  <path d="M16 4H204V18H16ZM18 5V17H202V5Z" fill="url(#silver)" fill-rule="evenodd"/>
+  <path d="M21 3H199V4H21ZM21 18H199V19H21Z" fill="#8d8890"/>
+  <use xlink:href="#finial"/>
+  <use xlink:href="#finial" transform="translate(220 0) scale(-1 1)"/>
+</svg>

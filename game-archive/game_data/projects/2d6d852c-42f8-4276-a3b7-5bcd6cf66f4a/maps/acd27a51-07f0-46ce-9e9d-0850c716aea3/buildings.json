@@ -1,0 +1,165 @@
+{
+	"buildings": [
+		{
+			"instance_id": "fr_pinewind_village_cedar_1",
+			"asset_id": "fr_pinewind_village_cedar",
+			"x": 7,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_slate_2",
+			"asset_id": "fr_pinewind_village_slate",
+			"x": 17,
+			"y": 6,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_scaffold_house_3",
+			"asset_id": "fr_pinewind_village_scaffold_house",
+			"x": 16,
+			"y": 17,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_scaffold_house_4",
+			"asset_id": "fr_pinewind_village_scaffold_house",
+			"x": 6,
+			"y": 16,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_cedar_5",
+			"asset_id": "fr_pinewind_village_cedar",
+			"x": 17,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_mill_6",
+			"asset_id": "fr_pinewind_village_mill",
+			"x": 24,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_well_7",
+			"asset_id": "fr_pinewind_village_well",
+			"x": 12,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_hen_8",
+			"asset_id": "fr_pinewind_village_hen",
+			"x": 4,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_ruin_9",
+			"asset_id": "fr_pinewind_village_ruin",
+			"x": 1,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_halfwall_10",
+			"asset_id": "fr_pinewind_village_halfwall",
+			"x": 1,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_grain_11",
+			"asset_id": "fr_pinewind_village_grain",
+			"x": 15,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_village_gate_12",
+			"asset_id": "fr_pinewind_village_village_gate",
+			"x": 12,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_log_pile_13",
+			"asset_id": "fr_pinewind_village_log_pile",
+			"x": 9,
+			"y": 21,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_log_pile_14",
+			"asset_id": "fr_pinewind_village_log_pile",
+			"x": 9,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_haystack_15",
+			"asset_id": "fr_pinewind_village_haystack",
+			"x": 21,
+			"y": 25,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_haystack_16",
+			"asset_id": "fr_pinewind_village_haystack",
+			"x": 3,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_17",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 0,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_18",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 2,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_19",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 19,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_20",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 26,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_21",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 26,
+			"y": 18,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_22",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 0,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "fr_pinewind_village_pine_23",
+			"asset_id": "fr_pinewind_village_pine",
+			"x": 21,
+			"y": 1,
+			"rotation": 0
+		}
+	]
+}

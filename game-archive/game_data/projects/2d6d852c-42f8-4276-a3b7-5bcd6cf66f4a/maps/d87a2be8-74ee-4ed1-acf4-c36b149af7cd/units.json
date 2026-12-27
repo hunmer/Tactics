@@ -1,0 +1,83 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 7,
+			"x": 17,
+			"y": 9
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 7,
+			"x": 16,
+			"y": 9
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 7,
+			"x": 17,
+			"y": 8
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 6,
+			"x": 18,
+			"y": 9
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 7,
+			"x": 18,
+			"y": 8
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "mage",
+			"name": "废村怨影",
+			"level": 7,
+			"x": 3,
+			"y": 3
+		},
+		{
+			"class": "soldier",
+			"name": "拾荒流匪",
+			"level": 6,
+			"x": 2,
+			"y": 7
+		},
+		{
+			"class": "soldier",
+			"name": "拾荒流匪",
+			"level": 6,
+			"x": 8,
+			"y": 9
+		},
+		{
+			"class": "archer",
+			"name": "流匪弓手",
+			"level": 6,
+			"x": 4,
+			"y": 3
+		},
+		{
+			"class": "assassin",
+			"name": "流匪探子",
+			"level": 7,
+			"x": 7,
+			"y": 11
+		},
+		{
+			"class": "berserker",
+			"name": "流匪头目",
+			"level": 8,
+			"x": 3,
+			"y": 8
+		}
+	]
+}

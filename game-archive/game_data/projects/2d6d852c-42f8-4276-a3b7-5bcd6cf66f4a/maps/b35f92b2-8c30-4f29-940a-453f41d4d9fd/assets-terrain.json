@@ -1,0 +1,172 @@
+{
+	"user_assets": {
+		"fr_stoneborn_deep_city_slate": {
+			"id": "fr_stoneborn_deep_city_slate",
+			"name": "洞壁岩",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_slate.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 7750,
+			"sha256": "8993209661e9584635051707e91e40ccb95a4e78346fccb4633f987fc746bc7c",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_stoneborn_deep_city_cave": {
+			"id": "fr_stoneborn_deep_city_cave",
+			"name": "岩城石板",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_cave.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8799,
+			"sha256": "4a402cf8fd82c6c5cef6e92789438d7df890b3610195af7f81a85e1556610562",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_stoneborn_deep_city_lava": {
+			"id": "fr_stoneborn_deep_city_lava",
+			"name": "熔岩",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_lava.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 21136,
+			"sha256": "986cad4e9fa75113f2dc0ce4be05a51cfe33d2b91f5448441a3ca341ea7fc384",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_stoneborn_deep_city_basalt": {
+			"id": "fr_stoneborn_deep_city_basalt",
+			"name": "玄武岩",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_basalt.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8204,
+			"sha256": "b8a716086537d08e1ba1a755b7864f5780eba2a77eb171ffb0e61995f3eef15e",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_stoneborn_deep_city_stair": {
+			"id": "fr_stoneborn_deep_city_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_stoneborn_deep_city_marble": {
+			"id": "fr_stoneborn_deep_city_marble",
+			"name": "白石",
+			"kind": "terrain",
+			"image": "tiles/fr_stoneborn_deep_city_marble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 4833,
+			"sha256": "32ffe1d41f8b963f8526093a257fc4bcf4a3a3e398b0f6f0a81db176937398fb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

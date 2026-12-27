@@ -1,0 +1,200 @@
+{
+	"user_assets": {
+		"sq_moonbay_market_gravel": {
+			"id": "sq_moonbay_market_gravel",
+			"name": "碎石小路",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_gravel.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10447,
+			"sha256": "c89c82cbb3d5645ae4f112a04cf1199568f952ee4115aacbfc9c964131586415",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moonbay_market_cobble": {
+			"id": "sq_moonbay_market_cobble",
+			"name": "卵石桥头",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_cobble.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10708,
+			"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moonbay_market_quay": {
+			"id": "sq_moonbay_market_quay",
+			"name": "码头石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_quay.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moonbay_market_water": {
+			"id": "sq_moonbay_market_water",
+			"name": "深溪水",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_water.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8209,
+			"sha256": "eaf58f669daad64d6ad2c2cee55e37aaa0d2a2528697d0b337d9124893554aec",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moonbay_market_flag": {
+			"id": "sq_moonbay_market_flag",
+			"name": "广场石板",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_flag.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9467,
+			"sha256": "77554311e7b533e69e1580792ebd216bdad03a9eaef79485928bb55ae8ab8784",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moonbay_market_stair": {
+			"id": "sq_moonbay_market_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"sq_moonbay_market_plank": {
+			"id": "sq_moonbay_market_plank",
+			"name": "码头木板",
+			"kind": "terrain",
+			"image": "tiles/sq_moonbay_market_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"sidequest"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

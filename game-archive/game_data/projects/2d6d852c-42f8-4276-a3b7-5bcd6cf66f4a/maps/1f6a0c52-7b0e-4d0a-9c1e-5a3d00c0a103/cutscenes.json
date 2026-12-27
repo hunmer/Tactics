@@ -1,0 +1,241 @@
+{
+	"cutscenes": [
+		{
+			"id": "ranch_long_whistle",
+			"title": "没有回声的长哨",
+			"trigger": "story",
+			"captions": {
+				"chapter": "ch03",
+				"scene": "ch03_ranch_whistle"
+			},
+			"cast": {
+				"hero": "@leader",
+				"pegasus": "天马骑士"
+			},
+			"steps": [
+				{
+					"op": "place",
+					"actor": "hero",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "pegasus",
+					"to": null
+				},
+				{
+					"op": "place",
+					"actor": "pegasus",
+					"to": [
+						22,
+						21
+					]
+				},
+				{
+					"op": "camera",
+					"focus": [
+						21,
+						20
+					],
+					"seconds": 0
+				},
+				{
+					"op": "face",
+					"actor": "pegasus",
+					"to": [
+						14,
+						14
+					]
+				},
+				{
+					"op": "say",
+					"line": 0
+				},
+				{
+					"op": "move",
+					"actor": "pegasus",
+					"to": [
+						19,
+						21
+					]
+				},
+				{
+					"op": "say",
+					"line": 1
+				},
+				{
+					"op": "face",
+					"actor": "pegasus",
+					"to": [
+						23,
+						20
+					]
+				},
+				{
+					"op": "wait",
+					"seconds": 0.35
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "follow",
+					"actor": "pegasus"
+				},
+				{
+					"op": "move",
+					"actor": "pegasus",
+					"to": [
+						5,
+						16
+					],
+					"run": true
+				},
+				{
+					"op": "face",
+					"actor": "pegasus",
+					"to": [
+						4,
+						16
+					]
+				},
+				{
+					"op": "wait",
+					"seconds": 0.2
+				},
+				{
+					"op": "move",
+					"actor": "pegasus",
+					"to": [
+						5,
+						13
+					],
+					"run": true
+				},
+				{
+					"op": "face",
+					"actor": "pegasus",
+					"to": [
+						4,
+						13
+					]
+				},
+				{
+					"op": "say",
+					"line": 3
+				},
+				{
+					"op": "move",
+					"actor": "pegasus",
+					"to": [
+						5,
+						10
+					],
+					"run": true
+				},
+				{
+					"op": "face",
+					"actor": "pegasus",
+					"to": [
+						4,
+						10
+					]
+				},
+				{
+					"op": "camera",
+					"focus": [
+						6,
+						10
+					],
+					"seconds": 0.55
+				},
+				{
+					"op": "say",
+					"line": 4,
+					"emote": "silence"
+				},
+				{
+					"op": "face",
+					"actor": "pegasus",
+					"to": [
+						6,
+						17
+					]
+				},
+				{
+					"op": "wait",
+					"seconds": 0.55
+				},
+				{
+					"op": "say",
+					"line": 5
+				},
+				{
+					"op": "wait",
+					"seconds": 0.65
+				},
+				{
+					"op": "follow",
+					"actor": "pegasus"
+				},
+				{
+					"op": "move",
+					"actor": "pegasus",
+					"to": [
+						15,
+						3
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "say",
+					"line": 6
+				},
+				{
+					"op": "join"
+				},
+				{
+					"op": "face",
+					"actor": "pegasus",
+					"to": [
+						15,
+						0
+					]
+				},
+				{
+					"op": "camera",
+					"focus": [
+						15,
+						4
+					],
+					"seconds": 0.3
+				},
+				{
+					"op": "say",
+					"line": 7,
+					"emote": "alert"
+				},
+				{
+					"op": "move",
+					"actor": "pegasus",
+					"to": [
+						15,
+						1
+					],
+					"async": true,
+					"run": true
+				},
+				{
+					"op": "join"
+				},
+				{
+					"op": "place",
+					"actor": "pegasus",
+					"to": null
+				}
+			]
+		}
+	]
+}

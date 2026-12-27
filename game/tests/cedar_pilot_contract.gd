@@ -1,5 +1,6 @@
 extends SceneTree
 
+const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const Loader = preload("res://scripts/core/battlefield_loader.gd")
 const Iso = preload("res://scripts/iso/iso_projection_3d.gd")
 const MAP := "../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/maps/206f0f10-98e8-48dd-abdf-ebf6a63e54b4/"
@@ -31,8 +32,7 @@ func _run() -> void:
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	root.size = Vector2i(640, 512)
 	var path := ProjectSettings.globalize_path("res://").path_join(MAP).simplify_path()
-	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path.path_join("info.json"))).document
-	doc.merge(JSON.parse_string(FileAccess.get_file_as_string(path.path_join("blocks.json"))), true)
+	var doc := Workspace.read_document(path)
 	var loaded := Loader.load_battlefield_inline(doc)
 	check(loaded.ok, loaded.get("error", "松风村加载"))
 	if failures:

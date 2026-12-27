@@ -1,0 +1,88 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch03_cedar_north",
+			"asset_id": "ch03_cedar_cottage",
+			"x": 6,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_slate_north",
+			"asset_id": "ch03_slate_cottage",
+			"x": 12,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_cedar_south",
+			"asset_id": "ch03_cedar_cottage",
+			"x": 15,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_slate_south",
+			"asset_id": "ch03_slate_cottage",
+			"x": 20,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_bridge_west",
+			"asset_id": "ch03_village_stone_bridge",
+			"x": 7,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_cage_north",
+			"asset_id": "ch03_iron_cage_wagon",
+			"x": 18,
+			"y": 0,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_cage_south",
+			"asset_id": "ch03_iron_cage_wagon",
+			"x": 23,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_crates_north",
+			"asset_id": "ch03_plaza_grain_crates",
+			"x": 8,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_crates_south",
+			"asset_id": "ch03_plaza_grain_crates",
+			"x": 12,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_wall_nw",
+			"asset_id": "ch03_low_fieldstone_wall",
+			"x": 8,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch03_wall_ne",
+			"asset_id": "ch03_low_fieldstone_wall",
+			"x": 16,
+			"y": 2,
+			"rotation": 1
+		},
+		{
+			"instance_id": "ch03_wall_se",
+			"asset_id": "ch03_low_fieldstone_wall",
+			"x": 21,
+			"y": 9,
+			"rotation": 0
+		}
+	]
+}

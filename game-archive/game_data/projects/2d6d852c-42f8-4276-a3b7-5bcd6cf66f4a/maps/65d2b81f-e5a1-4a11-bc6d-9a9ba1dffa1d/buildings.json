@@ -1,0 +1,60 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_manor_countinghouse_ledger_cabinet_1",
+			"asset_id": "in_manor_countinghouse_ledger_cabinet",
+			"x": 1,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_manor_countinghouse_cold_fireplace_2",
+			"asset_id": "in_manor_countinghouse_cold_fireplace",
+			"x": 7,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_manor_countinghouse_iron_safe_3",
+			"asset_id": "in_manor_countinghouse_iron_safe",
+			"x": 10,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_manor_countinghouse_writing_desk_4",
+			"asset_id": "in_manor_countinghouse_writing_desk",
+			"x": 5,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_manor_countinghouse_armchair_5",
+			"asset_id": "in_manor_countinghouse_armchair",
+			"x": 6,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_manor_countinghouse_floor_cache_6",
+			"asset_id": "in_manor_countinghouse_floor_cache",
+			"x": 10,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_manor_countinghouse_covered_furniture_7",
+			"asset_id": "in_manor_countinghouse_covered_furniture",
+			"x": 1,
+			"y": 9,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_manor_countinghouse_door_8",
+			"asset_id": "in_manor_countinghouse_door",
+			"x": 6,
+			"y": 11,
+			"rotation": 0
+		}
+	]
+}

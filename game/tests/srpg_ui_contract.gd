@@ -11,6 +11,15 @@ var _characters: Array[String] = ["elwin", "kyle", "liya", "hilde", "seran", "mo
 var _actions: Array[Dictionary] = []
 
 
+class ResultSession extends Node:
+	func get_profile() -> Dictionary:
+		return {"roster": [{"id": "r_5", "characterId": "priest"}, {"id": "r_6", "characterId": "pegasus"}]}
+
+	func get_last_result() -> Dictionary:
+		return {"result": "win", "gold": 350, "first_clear": true, "persisted": true,
+			"recruits": [{"id": "r_5", "name": "随军司祭"}, {"id": "r_6", "name": "天马斥候"}]}
+
+
 func _initialize() -> void:
 	call_deferred("_run")
 
@@ -350,6 +359,15 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var frame := inspector.get_node("%PrepPortrait") as TextureRect
 			_check(frame.size.x > 0 and frame.size.x == frame.size.y and frame.texture.resource_path.ends_with("star_moon_c1.png"), "右栏等比展示 C1 圆框")
 			_check(frame.get_node("Portrait").texture == Assets.portrait("elwin"), "右栏角色头像")
+			var profile := inspector.get_node("%Profile") as VBoxContainer
+			var divider := profile.get_node("PortraitDivider") as TextureRect
+			_check(is_equal_approx(frame.global_position.y, profile.global_position.y)
+				and divider.global_position.y - frame.get_global_rect().end.y <= 9, "头像靠顶，分隔线紧跟圆框")
+			for bar_name in ["%PrepHpBar", "%PrepMpBar"]:
+				var meter := inspector.get_node(bar_name) as ProgressBar
+				var rim := meter.get_parent() as NinePatchRect
+				_check(not rim.draw_center and meter.get_theme_stylebox("background") is StyleBoxEmpty
+					and meter.get_rect() == Rect2(18, 6, rim.size.x - 36, 10), "红蓝条位于镂空框内 " + bar_name)
 			var border := _assert_inside(detail, "PrepTabBorder", detail.get_global_rect(), label)
 			_check(border.size.x == detail.get_node("%Tabs").size.x and border.get_node("Accent").texture.resource_path.ends_with("lattice_a2.png"), "整备页签下方通栏平铺 A2 花纹")
 			_check(inspector.get_node("%PrepHpBar").value == 13 and inspector.get_node("%PrepHpBar").max_value == 20
@@ -511,11 +529,21 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var panel := _assert_inside(view, "ResultsPanel", bounds, label)
 			var scroll := _assert_inside(view, "ResultsScroll", panel.get_global_rect() if panel != null else bounds, label)
 			var controls := _assert_inside(view, "ResultsControls", panel.get_global_rect(), label)
+			_check(not view.find_child("Summary", true, false).visible and not view.find_child("Persistence", true, false).visible,
+				"胜利隐藏奖励摘要、资金变化和已保存提示")
+			var rows := view.find_child("Rewards", true, false)
+			for i in 2:
+				var row := rows.get_child(i)
+				var portrait := row.find_child("RecruitPortrait", true, false) as TextureRect
+				_check(portrait != null and portrait.texture != null and portrait.texture.get_width() == portrait.texture.get_height()
+					and row.find_child("EntryName", true, false).text == ["西蒙", "莉洁"][i]
+					and row.find_child("EntryValue", true, false).text == "新入队", "新增队员逐人展示头像、姓名和入队标记")
+			_check(rows.get_child(2).find_child("EntryValue", true, false).text == "+350 G", "入队后保留金币奖励")
 			var position := controls.global_position
 			await _scroll_to_end(scroll)
 			_check(scroll.scroll_vertical > 0 and controls.global_position == position
 				and controls.global_position.y >= scroll.get_global_rect().end.y, "长结算滚动时底部操作保持可见")
-			_check(view.find_child("EntryName", true, false).text == "权威奖励·00", "奖励显示实际名称")
+			_check(rows.get_child(3).find_child("EntryName", true, false).text == "权威奖励·00", "奖励显示实际名称")
 			_check(view.find_child("StatChanges", true, false) != null, "显示角色成长明细")
 		"battle":
 			var commands := _assert_inside(view, "BattleCommands", bounds, label)
@@ -749,12 +777,13 @@ func _model(id: String) -> Dictionary:
 		"dialogue":
 			return {"chapter_title": "契约对话", "speaker": "[精灵族长]", "speaker_title": "精灵族末代族长", "text": (_long("长篇对话") + "\n").repeat(3), "left_portrait": "kyle", "right_portrait": "liya", "can_advance": true, "can_skip": true}
 		"results":
-			var rewards: Array = []
-			var gains: Array = []
+			var session := ResultSession.new()
+			var results := SrpgCampaignAdapter.results_model(session)
+			session.free()
 			for index: int in range(18):
-				rewards.append({"name": "权威奖励·%02d" % index, "label": "道具", "amount": index + 1})
-				gains.append({"name": "单位成长·%02d" % index, "level_before": 1, "level_after": 2, "level_up": true, "stat_deltas_text": _long("属性差分")})
-			return {"outcome": "victory", "title": "胜利", "summary": _long("结算摘要"), "rewards": rewards, "unit_gains": gains, "persisted": true, "can_continue": true, "can_retry": true}
+				results.rewards.append({"name": "权威奖励·%02d" % index, "label": "道具", "amount": index + 1})
+				results.unit_gains.append({"name": "单位成长·%02d" % index, "level_before": 1, "level_after": 2, "level_up": true, "stat_deltas_text": _long("属性差分")})
+			return results
 		"uikit":
 			return {"can_change": true, "settings": [{"id": "reduce_motion", "label": "减少动态", "kind": "bool", "value": false}, {"id": "difficulty", "label": "难度", "kind": "option", "options": ["normal", "hard"], "value": "normal"}, {"id": "volume", "label": "音量", "kind": "slider", "value": 0.8}], "assets": Assets.list_ui_assets(), "portraits": _characters}
 	return {}

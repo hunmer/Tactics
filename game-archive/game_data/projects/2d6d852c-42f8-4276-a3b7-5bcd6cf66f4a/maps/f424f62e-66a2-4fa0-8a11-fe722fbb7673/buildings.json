@@ -1,0 +1,116 @@
+{
+	"buildings": [
+		{
+			"instance_id": "in_crystal_array_array_crystal_1",
+			"asset_id": "in_crystal_array_array_crystal",
+			"x": 5,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_rune_console_2",
+			"asset_id": "in_crystal_array_rune_console",
+			"x": 10,
+			"y": 1,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_restraint_table_3",
+			"asset_id": "in_crystal_array_restraint_table",
+			"x": 14,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_crates_4",
+			"asset_id": "in_crystal_array_crystal_crates",
+			"x": 1,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_holy_gate_5",
+			"asset_id": "in_crystal_array_holy_gate",
+			"x": 6,
+			"y": 15,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_pillar_6",
+			"asset_id": "in_crystal_array_crystal_pillar",
+			"x": 4,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_pillar_7",
+			"asset_id": "in_crystal_array_crystal_pillar",
+			"x": 10,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_pillar_8",
+			"asset_id": "in_crystal_array_crystal_pillar",
+			"x": 4,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_pillar_9",
+			"asset_id": "in_crystal_array_crystal_pillar",
+			"x": 10,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_pillar_10",
+			"asset_id": "in_crystal_array_crystal_pillar",
+			"x": 7,
+			"y": 3,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_pillar_11",
+			"asset_id": "in_crystal_array_crystal_pillar",
+			"x": 3,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_pillar_12",
+			"asset_id": "in_crystal_array_crystal_pillar",
+			"x": 11,
+			"y": 7,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_pillar_13",
+			"asset_id": "in_crystal_array_crystal_pillar",
+			"x": 7,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_rack_14",
+			"asset_id": "in_crystal_array_crystal_rack",
+			"x": 1,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_rack_15",
+			"asset_id": "in_crystal_array_crystal_rack",
+			"x": 1,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "in_crystal_array_crystal_rack_16",
+			"asset_id": "in_crystal_array_crystal_rack",
+			"x": 1,
+			"y": 8,
+			"rotation": 0
+		}
+	]
+}

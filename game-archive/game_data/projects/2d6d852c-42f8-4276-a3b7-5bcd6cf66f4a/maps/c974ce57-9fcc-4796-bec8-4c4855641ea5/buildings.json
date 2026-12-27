@@ -1,0 +1,270 @@
+{
+	"buildings": [
+		{
+			"instance_id": "ch15b_0",
+			"asset_id": "ch10_black_pine",
+			"x": 7,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_1",
+			"asset_id": "ch10_black_pine",
+			"x": 28,
+			"y": 2,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_2",
+			"asset_id": "ch10_black_pine",
+			"x": 5,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_3",
+			"asset_id": "ch10_black_pine",
+			"x": 26,
+			"y": 10,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_4",
+			"asset_id": "ch10_black_pine",
+			"x": 6,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_5",
+			"asset_id": "ch10_black_pine",
+			"x": 27,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_6",
+			"asset_id": "ch10_black_pine",
+			"x": 8,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_7",
+			"asset_id": "ch10_black_pine",
+			"x": 29,
+			"y": 13,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_8",
+			"asset_id": "ch10_black_pine",
+			"x": 8,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_9",
+			"asset_id": "ch10_black_pine",
+			"x": 29,
+			"y": 14,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_10",
+			"asset_id": "ch10_black_pine",
+			"x": 5,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_11",
+			"asset_id": "ch10_black_pine",
+			"x": 26,
+			"y": 19,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_12",
+			"asset_id": "ch10_black_pine",
+			"x": 5,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_13",
+			"asset_id": "ch10_black_pine",
+			"x": 26,
+			"y": 20,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_14",
+			"asset_id": "ch10_black_pine",
+			"x": 4,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_15",
+			"asset_id": "ch10_black_pine",
+			"x": 25,
+			"y": 22,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_16",
+			"asset_id": "ch10_black_pine",
+			"x": 4,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_17",
+			"asset_id": "ch10_black_pine",
+			"x": 25,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_18",
+			"asset_id": "ch10_black_pine",
+			"x": 6,
+			"y": 25,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_19",
+			"asset_id": "ch10_black_pine",
+			"x": 27,
+			"y": 25,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_20",
+			"asset_id": "ch10_black_pine",
+			"x": 6,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_21",
+			"asset_id": "ch10_black_pine",
+			"x": 27,
+			"y": 26,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_22",
+			"asset_id": "ch10_black_pine",
+			"x": 8,
+			"y": 28,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_23",
+			"asset_id": "ch10_black_pine",
+			"x": 29,
+			"y": 28,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_24",
+			"asset_id": "ch10_black_pine",
+			"x": 8,
+			"y": 29,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_25",
+			"asset_id": "ch10_black_pine",
+			"x": 29,
+			"y": 29,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_26",
+			"asset_id": "ch10_black_pine",
+			"x": 7,
+			"y": 31,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_27",
+			"asset_id": "ch10_black_pine",
+			"x": 28,
+			"y": 31,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_28",
+			"asset_id": "ch10_black_pine",
+			"x": 7,
+			"y": 32,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_29",
+			"asset_id": "ch10_black_pine",
+			"x": 28,
+			"y": 32,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_30",
+			"asset_id": "ch07_watch_bastion",
+			"x": 10,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_31",
+			"asset_id": "ch07_watch_bastion",
+			"x": 18,
+			"y": 12,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_32",
+			"asset_id": "ch07_watch_bastion",
+			"x": 23,
+			"y": 11,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_33",
+			"asset_id": "ch10_overturned_lead_wagon",
+			"x": 12,
+			"y": 23,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_34",
+			"asset_id": "ch10_overturned_lead_wagon",
+			"x": 22,
+			"y": 27,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_35",
+			"asset_id": "ch09_petrified_house_ruin",
+			"x": 8,
+			"y": 5,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_36",
+			"asset_id": "ch09_petrified_house_ruin",
+			"x": 24,
+			"y": 4,
+			"rotation": 0
+		},
+		{
+			"instance_id": "ch15b_37",
+			"asset_id": "ch09_altar_stele",
+			"x": 18,
+			"y": 2,
+			"rotation": 0
+		}
+	]
+}

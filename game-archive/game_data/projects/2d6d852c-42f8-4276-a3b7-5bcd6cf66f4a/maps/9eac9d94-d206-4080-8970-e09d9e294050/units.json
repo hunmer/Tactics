@@ -1,0 +1,35 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 7,
+			"y": 13
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_appraiser",
+			"name": "销赃掌柜",
+			"x": 13,
+			"y": 9
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_mystic_shopkeeper",
+			"name": "提蓝灯的行商",
+			"x": 10,
+			"y": 3
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_orphan",
+			"name": "躲在货堆后的孩子",
+			"x": 4,
+			"y": 7
+		}
+	]
+}

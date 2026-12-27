@@ -1,0 +1,593 @@
+{
+	"user_assets": {
+		"ch01_bridgehead_palisade": {
+			"id": "ch01_bridgehead_palisade",
+			"name": "桥头木栅防御工事",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_bridgehead_palisade/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 343986,
+			"sha256": "62cf3f0d6ed1d79aa13eee9d2ce88b64e7b9b1667abd5eb3501f9e032c0bea5b",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"fortification",
+				"palisade"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2
+				},
+				"ground_width_px": 540,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.623046875
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"normal_map": {
+				"sha256": "e95c237b2cead31dd11fd9f0d338a30a24017d583fbfa9c52bbf22458d80b6c6",
+				"bytes": 337798,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_bridgehead_palisade/normal.webp"
+			}
+		},
+		"ch01_burned_granary_ruin": {
+			"id": "ch01_burned_granary_ruin",
+			"name": "焚毁坍塌谷仓废墟",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_burned_granary_ruin/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 393444,
+			"sha256": "ea5c9afd4f2d78bd05176a26cccb31ea33f9f3752905f21e92e2ee483f00fd7c",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"granary",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 422,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.671875
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"normal_map": {
+				"sha256": "34f9e838925ee8b73930d7d0579e0d5f639fbf00d51fa7cd4b57e8a245691621",
+				"bytes": 373938,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_burned_granary_ruin/normal.webp"
+			}
+		},
+		"ch01_iron_crate_barricade": {
+			"id": "ch01_iron_crate_barricade",
+			"name": "铁箍木箱防御路障",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_iron_crate_barricade/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 277568,
+			"sha256": "ec7fcc5989ef6893399930826203f7da048abe8e295f2f00b2a18dfd58f8f253",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"fortification",
+				"barricade"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2
+				},
+				"ground_width_px": 510,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.736328125
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"normal_map": {
+				"sha256": "a0d67b5f10e1f2263db4ac42a90cb898aacb05ac3f568e7d5618ce80b08848de",
+				"bytes": 249616,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_iron_crate_barricade/normal.webp"
+			}
+		},
+		"ch01_watchtower_ruin": {
+			"id": "ch01_watchtower_ruin",
+			"name": "熏黑残破灰石望楼",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_watchtower_ruin/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 473422,
+			"sha256": "a2ffc58f4981d0bcdc451a2d0726352ec90ca9306124cee0c66d2ac5eed2b070",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"watchtower",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 324,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.73046875
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"normal_map": {
+				"sha256": "ca806a87721e6ffa771053c8a48892d7f76d10ff74bde08081f7a50f766d7d5e",
+				"bytes": 516780,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_watchtower_ruin/normal.webp"
+			}
+		},
+		"fr_pinewind_village_grain": {
+			"id": "fr_pinewind_village_grain",
+			"name": "粮堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_grain_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 581959,
+			"sha256": "305f17bc90d6626b2a4ae6c39c3b6f72d1f3cec43f9e7cb542d5dd78c9630899",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 437,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			}
+		},
+		"fr_pinewind_village_halfwall": {
+			"id": "fr_pinewind_village_halfwall",
+			"name": "焦土残墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_halfwall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 357932,
+			"sha256": "417e96344d6904ce18bfec1cbb84399b5f94a7da04277626f4c9a99b451449de",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						]
+					]
+				},
+				"ground_width_px": 348.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7773
+				},
+				"pivot_space": "frame",
+				"scale": 0.92
+			}
+		},
+		"fr_pinewind_village_haystack": {
+			"id": "fr_pinewind_village_haystack",
+			"name": "干草垛",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_haystack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 669088,
+			"sha256": "6754d334642d44de78fefe1628e5ab881e195a74e71038ae3cd4bedbccaf88ac",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 432,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7559
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_log_pile": {
+			"id": "fr_pinewind_village_log_pile",
+			"name": "新砍原木堆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_log_pile_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 532726,
+			"sha256": "31f8d3a69bf673f01b26fdcb17b0adc7873fd6ec29f6006128b3a8743e4b14f7",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 441.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6992
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_pine": {
+			"id": "fr_pinewind_village_pine",
+			"name": "松树",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_pine_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 368582,
+			"sha256": "4fa2e5095a21e92355064415883464568aad4ba1a388fa0b36cf590f85a78787",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 252.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.88
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_ruin": {
+			"id": "fr_pinewind_village_ruin",
+			"name": "焚毁民房",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_ruin_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 879609,
+			"sha256": "525952a32053ad2170828b20ce9e3fb8a155528395aaa8a215a94d6d02c483df",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 450.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_pinewind_village_slate": {
+			"id": "fr_pinewind_village_slate",
+			"name": "青石瓦民宅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_pinewind_village_slate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 807361,
+			"sha256": "39253f8ef434a5d12ebae3a48c6974bbf033b5438a70cb4d34aeba1fa98982bb",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 420.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7148
+				},
+				"pivot_space": "frame",
+				"scale": 0.96
+			}
+		}
+	}
+}

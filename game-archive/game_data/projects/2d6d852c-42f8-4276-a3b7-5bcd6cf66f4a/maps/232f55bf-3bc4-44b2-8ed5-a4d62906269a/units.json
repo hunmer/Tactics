@@ -1,0 +1,399 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 14,
+			"x": 13,
+			"y": 24
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "knight",
+			"name": "要塞守将",
+			"level": 15,
+			"ai": "hold",
+			"x": 14,
+			"y": 5,
+			"is_boss": true
+		},
+		{
+			"class": "lancer",
+			"name": "城门卫士1",
+			"level": 12,
+			"ai": "guard",
+			"x": 13,
+			"y": 10
+		},
+		{
+			"class": "lancer",
+			"name": "城门卫士2",
+			"level": 12,
+			"ai": "guard",
+			"x": 15,
+			"y": 10
+		},
+		{
+			"class": "lancer",
+			"name": "城门卫士3",
+			"level": 12,
+			"ai": "guard",
+			"x": 20,
+			"y": 8
+		},
+		{
+			"class": "soldier",
+			"name": "外城巡兵1",
+			"level": 12,
+			"ai": "hunt",
+			"x": 6,
+			"y": 17
+		},
+		{
+			"class": "soldier",
+			"name": "外城巡兵2",
+			"level": 12,
+			"ai": "hunt",
+			"x": 14,
+			"y": 19
+		},
+		{
+			"class": "soldier",
+			"name": "外城巡兵3",
+			"level": 12,
+			"ai": "hunt",
+			"x": 18,
+			"y": 19
+		},
+		{
+			"class": "archer",
+			"name": "城楼弩手1",
+			"level": 12,
+			"ai": "hold",
+			"x": 10,
+			"y": 17
+		},
+		{
+			"class": "archer",
+			"name": "城楼弩手2",
+			"level": 12,
+			"ai": "hold",
+			"x": 17,
+			"y": 17
+		},
+		{
+			"class": "archer",
+			"name": "城楼弩手3",
+			"level": 12,
+			"ai": "hold",
+			"x": 11,
+			"y": 7
+		},
+		{
+			"class": "archer",
+			"name": "城楼弩手4",
+			"level": 12,
+			"ai": "hold",
+			"x": 17,
+			"y": 7
+		},
+		{
+			"class": "priest",
+			"name": "随军医官",
+			"level": 12,
+			"ai": "support",
+			"x": 12,
+			"y": 5
+		}
+	],
+	"difficultyUnits": {
+		"squire": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 14,
+					"x": 13,
+					"y": 24
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "要塞守将",
+					"level": 15,
+					"ai": "hold",
+					"x": 14,
+					"y": 5,
+					"is_boss": true
+				},
+				{
+					"class": "lancer",
+					"name": "城门卫士1",
+					"level": 12,
+					"ai": "guard",
+					"x": 13,
+					"y": 10
+				},
+				{
+					"class": "lancer",
+					"name": "城门卫士2",
+					"level": 12,
+					"ai": "guard",
+					"x": 15,
+					"y": 10
+				},
+				{
+					"class": "lancer",
+					"name": "城门卫士3",
+					"level": 12,
+					"ai": "guard",
+					"x": 20,
+					"y": 8
+				},
+				{
+					"class": "soldier",
+					"name": "外城巡兵1",
+					"level": 12,
+					"ai": "hunt",
+					"x": 6,
+					"y": 17
+				},
+				{
+					"class": "soldier",
+					"name": "外城巡兵2",
+					"level": 12,
+					"ai": "hunt",
+					"x": 14,
+					"y": 19
+				},
+				{
+					"class": "soldier",
+					"name": "外城巡兵3",
+					"level": 12,
+					"ai": "hunt",
+					"x": 18,
+					"y": 19
+				},
+				{
+					"class": "archer",
+					"name": "城楼弩手1",
+					"level": 12,
+					"ai": "hold",
+					"x": 10,
+					"y": 17
+				},
+				{
+					"class": "archer",
+					"name": "城楼弩手2",
+					"level": 12,
+					"ai": "hold",
+					"x": 17,
+					"y": 17
+				},
+				{
+					"class": "archer",
+					"name": "城楼弩手3",
+					"level": 12,
+					"ai": "hold",
+					"x": 11,
+					"y": 7
+				},
+				{
+					"class": "archer",
+					"name": "城楼弩手4",
+					"level": 12,
+					"ai": "hold",
+					"x": 17,
+					"y": 7
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 85
+		},
+		"regular": {
+			"playerUnits": [
+				{
+					"class": "swordsman",
+					"name": "主角",
+					"level": 14,
+					"x": 13,
+					"y": 24
+				}
+			],
+			"enemyUnits": [
+				{
+					"class": "knight",
+					"name": "要塞守将",
+					"level": 15,
+					"ai": "hold",
+					"x": 14,
+					"y": 5,
+					"is_boss": true
+				},
+				{
+					"class": "lancer",
+					"name": "城门卫士1",
+					"level": 12,
+					"ai": "hold",
+					"x": 13,
+					"y": 10
+				},
+				{
+					"class": "lancer",
+					"name": "城门卫士2",
+					"level": 12,
+					"ai": "hold",
+					"x": 15,
+					"y": 10
+				},
+				{
+					"class": "lancer",
+					"name": "城门卫士3",
+					"level": 12,
+					"ai": "hold",
+					"x": 20,
+					"y": 8
+				},
+				{
+					"class": "soldier",
+					"name": "外城巡兵1",
+					"level": 12,
+					"ai": "guard",
+					"x": 6,
+					"y": 17,
+					"guard_radius": 3
+				},
+				{
+					"class": "soldier",
+					"name": "外城巡兵2",
+					"level": 12,
+					"ai": "hunt",
+					"x": 14,
+					"y": 19
+				},
+				{
+					"class": "soldier",
+					"name": "外城巡兵3",
+					"level": 12,
+					"ai": "guard",
+					"x": 18,
+					"y": 19,
+					"guard_radius": 3
+				},
+				{
+					"class": "archer",
+					"name": "城楼弩手1",
+					"level": 12,
+					"ai": "hold",
+					"x": 10,
+					"y": 17
+				},
+				{
+					"class": "archer",
+					"name": "城楼弩手2",
+					"level": 12,
+					"ai": "hold",
+					"x": 17,
+					"y": 17
+				},
+				{
+					"class": "archer",
+					"name": "城楼弩手3",
+					"level": 12,
+					"ai": "hold",
+					"x": 11,
+					"y": 7
+				},
+				{
+					"class": "archer",
+					"name": "城楼弩手4",
+					"level": 12,
+					"ai": "hold",
+					"x": 17,
+					"y": 7
+				}
+			],
+			"deploymentLimit": 9,
+			"enemyHpPercent": 80,
+			"reinforcements": [
+				{
+					"units": [
+						{
+							"class": "soldier",
+							"name": "守备军1",
+							"level": 12,
+							"ai": "hunt"
+						},
+						{
+							"class": "soldier",
+							"name": "守备军2",
+							"level": 12,
+							"ai": "hunt"
+						}
+					],
+					"positions": [
+						{
+							"x": 22,
+							"y": 11
+						},
+						{
+							"x": 23,
+							"y": 11
+						}
+					],
+					"turn": 8
+				}
+			]
+		}
+	},
+	"initialRoster": [
+		{
+			"class": "swordsman",
+			"name": "主角挚友",
+			"level": 14
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 15
+		},
+		{
+			"class": "knight",
+			"name": "老将盾卫",
+			"level": 15
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 14
+		},
+		{
+			"class": "pegasusKnight",
+			"name": "天马斥候",
+			"level": 14
+		},
+		{
+			"class": "mage",
+			"name": "精灵同伴",
+			"level": 14
+		},
+		{
+			"class": "priest",
+			"name": "随军司祭",
+			"level": 14
+		},
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 14
+		},
+		{
+			"class": "berserker",
+			"name": "烬民狂战士",
+			"level": 15
+		}
+	],
+	"deploymentLimit": 9
+}

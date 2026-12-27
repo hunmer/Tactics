@@ -1,0 +1,200 @@
+{
+	"user_assets": {
+		"fr_moonbay_freeport_flag": {
+			"id": "fr_moonbay_freeport_flag",
+			"name": "暖灰石板",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_flag.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_moonbay_freeport_dcob": {
+			"id": "fr_moonbay_freeport_dcob",
+			"name": "深灰卵石",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_dcob.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10708,
+			"sha256": "c8cf0f6cd868a72c68b067f2bfb8f8f7a151788afc585051cd05ee4b9be873c3",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_moonbay_freeport_road": {
+			"id": "fr_moonbay_freeport_road",
+			"name": "石板路",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_road.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10378,
+			"sha256": "40a5133340a667f1a3601ed75ffa23f3c9de2302f01b89e4a52e4f598c210807",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_moonbay_freeport_stair": {
+			"id": "fr_moonbay_freeport_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_moonbay_freeport_quay": {
+			"id": "fr_moonbay_freeport_quay",
+			"name": "码头石岸",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_quay.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10124,
+			"sha256": "2fd2cbc1326ba4119c4ebad35896a82b418ec544ae93524fbba6c47eda35a6c0",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_moonbay_freeport_sea": {
+			"id": "fr_moonbay_freeport_sea",
+			"name": "海湾",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_sea.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9897,
+			"sha256": "f7dad008cac1dedaf7e085153e53b2ff3d827f91f36180961bd3ef554e0f277e",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"fr_moonbay_freeport_plank": {
+			"id": "fr_moonbay_freeport_plank",
+			"name": "木栈板",
+			"kind": "terrain",
+			"image": "tiles/fr_moonbay_freeport_plank.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 9682,
+			"sha256": "f4e6ecb7b1ef7dcbbb04a3d5c94caf3693410e1ec700469f8e7c9da6343318e2",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

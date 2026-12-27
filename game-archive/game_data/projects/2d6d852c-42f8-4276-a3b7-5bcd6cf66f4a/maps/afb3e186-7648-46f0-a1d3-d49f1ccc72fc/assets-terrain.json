@@ -1,0 +1,116 @@
+{
+	"user_assets": {
+		"in_valley_keep_brickwall": {
+			"id": "in_valley_keep_brickwall",
+			"name": "灰石矮墙",
+			"kind": "terrain",
+			"image": "tiles/in_valley_keep_brickwall.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10373,
+			"sha256": "2c214ba66bef248ac3b6579fc3f80a9caf2e018f30d835d97ee19c0b5118388b",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_valley_keep_flag": {
+			"id": "in_valley_keep_flag",
+			"name": "暖灰石板",
+			"kind": "terrain",
+			"image": "tiles/in_valley_keep_flag.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10239,
+			"sha256": "9037fa70b967634c3e2a0147a17025e41797306992cc40532089692a340ba77d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_valley_keep_stair": {
+			"id": "in_valley_keep_stair",
+			"name": "石阶",
+			"kind": "terrain",
+			"image": "tiles/in_valley_keep_stair.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 8806,
+			"sha256": "64f2878be71933dd60896525534e711cfe5592a4c9aafca4a9560514652e395d",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		},
+		"in_valley_keep_islab": {
+			"id": "in_valley_keep_islab",
+			"name": "堡内石板",
+			"kind": "terrain",
+			"image": "tiles/in_valley_keep_islab.png",
+			"width": 128,
+			"height": 128,
+			"bytes": 10338,
+			"sha256": "1de2cedf6c136ff42f40d6c4220a776be1ecf7b66dda96811c54393c13e07351",
+			"saved": true,
+			"tags": [
+				"interior"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"ground_width_px": 0,
+				"pivot": {
+					"x": 0.5,
+					"y": 1
+				},
+				"scale": 1
+			}
+		}
+	}
+}

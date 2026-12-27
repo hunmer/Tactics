@@ -1,0 +1,112 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 1,
+			"x": 22,
+			"y": 48
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_elder",
+			"name": "前代圣座",
+			"x": 9,
+			"y": 6
+		},
+		{
+			"class": "soldier",
+			"asset_id": "char_hierarch",
+			"name": "年轻圣座",
+			"x": 8,
+			"y": 8
+		},
+		{
+			"class": "soldier",
+			"asset_id": "char_priest",
+			"name": "年轻祭司",
+			"x": 11,
+			"y": 8
+		},
+		{
+			"class": "soldier",
+			"asset_id": "char_elf_companion",
+			"name": "精灵族长",
+			"x": 9,
+			"y": 17
+		},
+		{
+			"class": "soldier",
+			"asset_id": "unit_theocracy_lancer",
+			"name": "圣裁守卫",
+			"x": 8,
+			"y": 12
+		},
+		{
+			"class": "soldier",
+			"asset_id": "unit_theocracy_lancer",
+			"name": "圣裁守卫",
+			"x": 11,
+			"y": 12
+		},
+		{
+			"class": "soldier",
+			"asset_id": "unit_theocracy_cleric",
+			"name": "圣裁司祭",
+			"x": 6,
+			"y": 10
+		},
+		{
+			"class": "soldier",
+			"asset_id": "unit_theocracy_cleric",
+			"name": "圣裁司祭",
+			"x": 13,
+			"y": 10
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_nun",
+			"name": "祈祷的修女",
+			"x": 6,
+			"y": 13
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_villager",
+			"name": "信徒",
+			"x": 7,
+			"y": 14
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_nun",
+			"name": "祈祷的修女",
+			"x": 12,
+			"y": 14
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_villager",
+			"name": "信徒",
+			"x": 13,
+			"y": 13
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_refugee",
+			"name": "被俘的异端",
+			"x": 5,
+			"y": 14
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_scholar",
+			"name": "抄卷学者",
+			"x": 14,
+			"y": 14
+		}
+	]
+}

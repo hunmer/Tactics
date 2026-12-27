@@ -1,0 +1,274 @@
+{
+	"user_assets": {
+		"ch01_watchtower_ruin": {
+			"id": "ch01_watchtower_ruin",
+			"name": "熏黑残破灰石望楼",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_watchtower_ruin/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 473422,
+			"sha256": "a2ffc58f4981d0bcdc451a2d0726352ec90ca9306124cee0c66d2ac5eed2b070",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"watchtower",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 324,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.73046875
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch01_watchtower_ruin/sheet.webp",
+			"normal_map": {
+				"sha256": "ca806a87721e6ffa771053c8a48892d7f76d10ff74bde08081f7a50f766d7d5e",
+				"bytes": 516780,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_watchtower_ruin/normal.webp"
+			}
+		},
+		"ch01_burned_granary_ruin": {
+			"id": "ch01_burned_granary_ruin",
+			"name": "焚毁坍塌谷仓废墟",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_burned_granary_ruin/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 393444,
+			"sha256": "ea5c9afd4f2d78bd05176a26cccb31ea33f9f3752905f21e92e2ee483f00fd7c",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"granary",
+				"ruin"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"ground_width_px": 422,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.671875
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch01_burned_granary_ruin/sheet.webp",
+			"normal_map": {
+				"sha256": "34f9e838925ee8b73930d7d0579e0d5f639fbf00d51fa7cd4b57e8a245691621",
+				"bytes": 373938,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_burned_granary_ruin/normal.webp"
+			}
+		},
+		"ch01_stone_arch_bridge": {
+			"id": "ch01_stone_arch_bridge",
+			"name": "沾灰石砌拱桥",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_stone_arch_bridge/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 347988,
+			"sha256": "a9f16eef18515631f3314c9f98bc62647da1fa5e71f3cbc6518bf59ed4614290",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"bridge",
+				"stone"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 1
+				},
+				"ground_width_px": 424,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6484375
+				},
+				"pivot_space": "frame",
+				"scale": 1,
+				"interior": {
+					"enabled": true,
+					"rows": [
+						"DDD"
+					],
+					"reveal_zoom": 4,
+					"hide_zoom": 3.9,
+					"bridge_deck": true
+				}
+			},
+			"source_file": "content/buildings/ch01_stone_arch_bridge/sheet.webp",
+			"normal_map": {
+				"sha256": "71decaf304d8f469529efdbb6aa7d2f2d07e1999634f5d35dd54f2fc26496a46",
+				"bytes": 358492,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_stone_arch_bridge/normal.webp"
+			}
+		},
+		"ch01_rope_wooden_causeway": {
+			"id": "ch01_rope_wooden_causeway",
+			"name": "麻绳窄木栈道",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_rope_wooden_causeway/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 285732,
+			"sha256": "dc84ffc5aee67829e200b41cdab744ecc08533e75dc21feced65943593b8d397",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"bridge",
+				"wood"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1
+				},
+				"ground_width_px": 448,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.71484375
+				},
+				"pivot_space": "frame",
+				"scale": 1,
+				"interior": {
+					"enabled": true,
+					"rows": [
+						"DDDD"
+					],
+					"reveal_zoom": 4,
+					"hide_zoom": 3.9,
+					"bridge_deck": true
+				}
+			},
+			"source_file": "content/buildings/ch01_rope_wooden_causeway/sheet.webp",
+			"normal_map": {
+				"sha256": "dfa0a952406917e3921d6d618cbb4f25cf67c1405b9ad781d5e3a93e50ba939a",
+				"bytes": 282440,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_rope_wooden_causeway/normal.webp"
+			}
+		},
+		"ch01_bridgehead_palisade": {
+			"id": "ch01_bridgehead_palisade",
+			"name": "桥头木栅防御工事",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_bridgehead_palisade/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 343986,
+			"sha256": "62cf3f0d6ed1d79aa13eee9d2ce88b64e7b9b1667abd5eb3501f9e032c0bea5b",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"fortification",
+				"palisade"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2
+				},
+				"ground_width_px": 540,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.623046875
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch01_bridgehead_palisade/sheet.webp",
+			"normal_map": {
+				"sha256": "e95c237b2cead31dd11fd9f0d338a30a24017d583fbfa9c52bbf22458d80b6c6",
+				"bytes": 337798,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_bridgehead_palisade/normal.webp"
+			}
+		},
+		"ch01_iron_crate_barricade": {
+			"id": "ch01_iron_crate_barricade",
+			"name": "铁箍木箱防御路障",
+			"kind": "building",
+			"image": "res://assets/buildings/ch01_iron_crate_barricade/sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 277568,
+			"sha256": "ec7fcc5989ef6893399930826203f7da048abe8e295f2f00b2a18dfd58f8f253",
+			"saved": true,
+			"tags": [
+				"ch01",
+				"fortification",
+				"barricade"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 2
+				},
+				"ground_width_px": 510,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.736328125
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			},
+			"source_file": "content/buildings/ch01_iron_crate_barricade/sheet.webp",
+			"normal_map": {
+				"sha256": "a0d67b5f10e1f2263db4ac42a90cb898aacb05ac3f568e7d5618ce80b08848de",
+				"bytes": 249616,
+				"width": 2048,
+				"height": 512,
+				"mime": "image/webp",
+				"source": "Multiscale luminance and alpha gradients / OpenGL +Y",
+				"source_file": "content/buildings/ch01_iron_crate_barricade/normal.webp"
+			}
+		}
+	}
+}

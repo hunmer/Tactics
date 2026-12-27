@@ -1,0 +1,77 @@
+{
+	"playerUnits": [
+		{
+			"class": "assassin",
+			"name": "黑市窃贼",
+			"level": 8,
+			"x": 18,
+			"y": 10
+		},
+		{
+			"class": "swordsman",
+			"name": "主角",
+			"level": 8,
+			"x": 17,
+			"y": 9
+		},
+		{
+			"class": "archer",
+			"name": "佣兵弓手",
+			"level": 8,
+			"x": 18,
+			"y": 9
+		},
+		{
+			"class": "knight",
+			"name": "骑士团副官",
+			"level": 8,
+			"x": 17,
+			"y": 10
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "berserker",
+			"name": "人贩头子",
+			"level": 10,
+			"x": 8,
+			"y": 4,
+			"is_boss": true
+		},
+		{
+			"class": "soldier",
+			"name": "人贩打手",
+			"level": 8,
+			"x": 9,
+			"y": 7
+		},
+		{
+			"class": "soldier",
+			"name": "人贩打手",
+			"level": 8,
+			"x": 10,
+			"y": 9
+		},
+		{
+			"class": "assassin",
+			"name": "人贩探子",
+			"level": 8,
+			"x": 13,
+			"y": 10
+		},
+		{
+			"class": "archer",
+			"name": "人贩弩手",
+			"level": 8,
+			"x": 10,
+			"y": 2
+		},
+		{
+			"class": "berserker",
+			"name": "人贩打手",
+			"level": 8,
+			"x": 5,
+			"y": 8
+		}
+	]
+}

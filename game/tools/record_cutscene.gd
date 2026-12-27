@@ -3,6 +3,7 @@ extends "res://tools/record_game.gd"
 
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const ArchivePaths := preload("res://scripts/studio/archive_paths.gd")
+const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const Overlay := preload("res://scripts/battle/story_captions_overlay.gd")
 
 
@@ -12,14 +13,11 @@ func _record(args: PackedStringArray) -> void:
 		return
 	var close_up := args[2] == "close"
 	var folder := ArchivePaths.data_root().path_join("projects/%s/maps/%s" % [ArchivePaths.BUILTIN_PROJECT_ID, args[0]])
-	var info: Variant = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("info.json")))
-	var blocks: Variant = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("blocks.json")))
-	if not info is Dictionary or not info.get("document") is Dictionary or not blocks is Dictionary:
+	var document := Workspace.read_document(folder)
+	if document.is_empty():
 		push_error("地图读取失败 " + folder)
 		quit(1)
 		return
-	var document: Dictionary = info.document
-	document.merge(blocks, true)
 	if close_up:
 		for scene in document.get("cutscenes", []):
 			if scene.id == args[1]:

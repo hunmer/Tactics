@@ -1,0 +1,28 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 7,
+			"y": 9
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_elder",
+			"name": "守宅的老仆",
+			"x": 3,
+			"y": 3
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_creditor",
+			"name": "翻账本的债主",
+			"x": 9,
+			"y": 4
+		}
+	]
+}

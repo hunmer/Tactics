@@ -1,0 +1,28 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 6,
+			"y": 9
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_drill_instructor",
+			"name": "值帐的教官",
+			"x": 8,
+			"y": 6
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_messenger",
+			"name": "候命的信使",
+			"x": 3,
+			"y": 9
+		}
+	]
+}

@@ -43,8 +43,7 @@ func _read(path: String) -> Dictionary:
 
 
 func _map_doc(id: String) -> Dictionary:
-	var doc: Dictionary = _read("maps/" + id + "/info.json").document
-	doc.merge(_read("maps/" + id + "/blocks.json"), true)
+	var doc := Workspace.read_document(folder.path_join("maps").path_join(id))
 	for key in doc.get("user_assets", {}):
 		if characters.has(key):
 			doc.user_assets[key] = characters[key]

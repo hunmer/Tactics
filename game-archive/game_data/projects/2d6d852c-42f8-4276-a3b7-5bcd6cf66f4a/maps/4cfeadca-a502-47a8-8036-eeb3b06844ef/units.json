@@ -1,0 +1,70 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 13,
+			"y": 18
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_villager",
+			"name": "等丈夫的妻子",
+			"x": 6,
+			"y": 15,
+			"dialogue_id": "fr_imperial_border_town.wife"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_drill_instructor",
+			"name": "征兵官",
+			"x": 14,
+			"y": 8,
+			"dialogue_id": "fr_imperial_border_town.recruiter"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_blacksmith",
+			"name": "退伍独臂铁匠",
+			"x": 21,
+			"y": 15,
+			"dialogue_id": "fr_imperial_border_town.smith"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_elder",
+			"name": "旧友的母亲",
+			"x": 11,
+			"y": 18,
+			"dialogue_id": "fr_imperial_border_town.mother"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_innkeeper",
+			"name": "酒馆老板娘",
+			"x": 7,
+			"y": 24,
+			"dialogue_id": "fr_imperial_border_town.hostess"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_guard",
+			"name": "镇门哨兵",
+			"x": 15,
+			"y": 24,
+			"dialogue_id": "fr_imperial_border_town.sentry"
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_quartermaster",
+			"name": "军需官",
+			"x": 21,
+			"y": 22,
+			"dialogue_id": "fr_imperial_border_town.quartermaster"
+		}
+	]
+}

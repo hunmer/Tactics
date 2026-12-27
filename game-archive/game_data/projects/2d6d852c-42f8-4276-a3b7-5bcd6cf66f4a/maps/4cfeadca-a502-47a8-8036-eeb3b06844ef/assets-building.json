@@ -1,0 +1,836 @@
+{
+	"user_assets": {
+		"fr_imperial_border_town_dark_house": {
+			"id": "fr_imperial_border_town_dark_house",
+			"name": "黑瓦石屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_dark_house_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 993435,
+			"sha256": "6a3e4f3f1084dedcae44faec74c2b39c181fbe87a74bca7bc550504f560b6367",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 441,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.709
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_smithy": {
+			"id": "fr_imperial_border_town_smithy",
+			"name": "帝国铁匠铺",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_smithy_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 801825,
+			"sha256": "186f5149bce829a296f808c2b673cfe7502bf7b7f04718c2bce0d775cdb476fe",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"forge"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						]
+					]
+				},
+				"ground_width_px": 436,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6895
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_town_gate": {
+			"id": "fr_imperial_border_town_town_gate",
+			"name": "镇门与拒马",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_town_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 800587,
+			"sha256": "550e5ce4b5fb41747e4ee5fb112f12ff045d7b3b5e630c3d2c4d1d47db89b18f",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"gate"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						]
+					]
+				},
+				"ground_width_px": 377.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_drill": {
+			"id": "fr_imperial_border_town_drill",
+			"name": "校场靶场",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_drill_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 385424,
+			"sha256": "1ea1dba8cfe7e412da8379cf26153db6984a4a9a53a13954cf139598d17c8a53",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"drill"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 3,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						]
+					]
+				},
+				"ground_width_px": 552,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.623046875
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_wall": {
+			"id": "fr_imperial_border_town_wall",
+			"name": "征兵告示墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 438528,
+			"sha256": "2ef7380eb5abef8d7ff04f5b0180379816073e44b8224608ab36fc60056ca7a7",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						]
+					]
+				},
+				"ground_width_px": 325.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7617
+				},
+				"pivot_space": "frame",
+				"scale": 0.88
+			}
+		},
+		"fr_imperial_border_town_granary": {
+			"id": "fr_imperial_border_town_granary",
+			"name": "军需粮仓",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_granary_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 869932,
+			"sha256": "db6846d6500f37aa19e39a3b8cead465186edefcac7fb6018073f9ae8fb7f85c",
+			"saved": true,
+			"tags": [
+				"free_roam",
+				"stores"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						]
+					]
+				},
+				"ground_width_px": 434,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_tavern": {
+			"id": "fr_imperial_border_town_tavern",
+			"name": "边镇小酒馆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_tavern_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 925880,
+			"sha256": "e13b3cefdded0ab176ff977169235fbfb7e3d5fcdc2a810504df8b690e2b3f00",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							2,
+							0
+						],
+						[
+							3,
+							0
+						],
+						[
+							4,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							0,
+							4
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"ground_width_px": 422.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7168
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_well": {
+			"id": "fr_imperial_border_town_well",
+			"name": "水井",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_well_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 611592,
+			"sha256": "70f38ddb29d7697f5b6ff7517c018e5415ca61e955125525be76c5b34463a568",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						],
+						[
+							0,
+							1
+						],
+						[
+							1,
+							1
+						]
+					]
+				},
+				"ground_width_px": 257,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8047
+				},
+				"pivot_space": "frame",
+				"scale": 0.62
+			}
+		},
+		"fr_imperial_border_town_rack": {
+			"id": "fr_imperial_border_town_rack",
+			"name": "兵器晾架",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_rack_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 429940,
+			"sha256": "a1eb2771724b7667783c0ebdf63c09fad5df2e6c964da036548102b91d0284c1",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 391,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7676
+				},
+				"pivot_space": "frame",
+				"scale": 1
+			}
+		},
+		"fr_imperial_border_town_barricade": {
+			"id": "fr_imperial_border_town_barricade",
+			"name": "拒马",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_barricade_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 424472,
+			"sha256": "5eba9f712efe6c18759036626f5afa1d9a1f56733b3b5551bb589bfcd0948dc7",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							0
+						]
+					]
+				},
+				"ground_width_px": 342.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7598
+				},
+				"pivot_space": "frame",
+				"scale": 0.75
+			}
+		},
+		"fr_imperial_border_town_sign": {
+			"id": "fr_imperial_border_town_sign",
+			"name": "告示木牌",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/fr_imperial_border_town_sign_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 121345,
+			"sha256": "712a35cf7a6f0e2727c4e9b60ea77f8880856b0e0d6f80e889baf32ff94a1515",
+			"saved": true,
+			"tags": [
+				"free_roam"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1,
+					"cells": [
+						[
+							0,
+							0
+						]
+					]
+				},
+				"ground_width_px": 53,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8945
+				},
+				"pivot_space": "frame",
+				"scale": 0.21
+			}
+		}
+	}
+}

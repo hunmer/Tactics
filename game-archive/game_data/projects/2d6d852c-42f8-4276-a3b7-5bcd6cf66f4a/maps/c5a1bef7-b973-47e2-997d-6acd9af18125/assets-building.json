@@ -1,0 +1,1799 @@
+{
+	"user_assets": {
+		"ac_inn": {
+			"id": "ac_inn",
+			"name": "石阶旅店",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_inn_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1091078,
+			"sha256": "e68712b070ace09b1906b7ed9e7fe131c12cdc5624734c7160afefea1114050e",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 8,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							6,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							6,
+							2
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						],
+						[
+							6,
+							3
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						],
+						[
+							6,
+							4
+						],
+						[
+							1,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							3,
+							5
+						],
+						[
+							4,
+							5
+						],
+						[
+							5,
+							5
+						],
+						[
+							6,
+							5
+						],
+						[
+							1,
+							6
+						],
+						[
+							2,
+							6
+						],
+						[
+							3,
+							6
+						],
+						[
+							4,
+							6
+						],
+						[
+							5,
+							6
+						],
+						[
+							6,
+							6
+						]
+					]
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 406.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.707
+				},
+				"pivot_space": "frame",
+				"scale": 0.77
+			}
+		},
+		"ac_chapel": {
+			"id": "ac_chapel",
+			"name": "铜绿钟堂",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_chapel_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 693528,
+			"sha256": "90a25c741dbc3f3a855da7109b4824ee5413b2c87ec8e502e35d8cb8b82afa86",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 8
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 297,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.793
+				},
+				"pivot_space": "frame",
+				"scale": 1.04
+			}
+		},
+		"ac_bakery": {
+			"id": "ac_bakery",
+			"name": "炉火面包房",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_bakery_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 1058420,
+			"sha256": "d3548b0535242c3df432b03ac2aa4c309e98485cf32af8e67c0eb9405e589c65",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 7,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							6,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							6,
+							2
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						],
+						[
+							6,
+							3
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						],
+						[
+							6,
+							4
+						],
+						[
+							1,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							3,
+							5
+						],
+						[
+							4,
+							5
+						],
+						[
+							5,
+							5
+						],
+						[
+							6,
+							5
+						]
+					]
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 454.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7188
+				},
+				"pivot_space": "frame",
+				"scale": 0.68
+			}
+		},
+		"ac_shop": {
+			"id": "ac_shop",
+			"name": "山墙商店",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_shop_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 964121,
+			"sha256": "51874c72a86b6911e7e3525ffd764681494c7ebbd7658b27476b83af0ba8c582",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 7,
+					"h": 7,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						],
+						[
+							1,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							3,
+							5
+						],
+						[
+							4,
+							5
+						],
+						[
+							5,
+							5
+						]
+					]
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 350.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7754
+				},
+				"pivot_space": "frame",
+				"scale": 0.72
+			}
+		},
+		"ac_depot": {
+			"id": "ac_depot",
+			"name": "河港仓库",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_depot_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 865510,
+			"sha256": "5ff4ce0545e26868ce57a18089e9d0ea0ee288701f1abb5bcc3cc54909ec7d60",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 7
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 436.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7109
+				},
+				"pivot_space": "frame",
+				"scale": 1.05
+			}
+		},
+		"ac_stall": {
+			"id": "ac_stall",
+			"name": "蓝篷摊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_stall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 660753,
+			"sha256": "8f3253d6cdd159abdf940eb2dce94065b83b3a979542b7f34fa7e6e48b1093fe",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						]
+					]
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 429.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7129
+				},
+				"pivot_space": "frame",
+				"scale": 0.46
+			}
+		},
+		"ac_trough": {
+			"id": "ac_trough",
+			"name": "饮水槽",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_trough_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 493992,
+			"sha256": "e93bbac4e74981f922cdf4e7ff27d60d65127262e03dcefa201a08678df6f4fa",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 5,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							1,
+							3
+						]
+					]
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 441,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.6719
+				},
+				"pivot_space": "frame",
+				"scale": 0.4
+			}
+		},
+		"ac_clay": {
+			"id": "ac_clay",
+			"name": "陶瓦街屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_clay_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 284504,
+			"sha256": "b9664355b315a8cab49bb69dc53b548211dba46f6d6a68f702022213f81a285c",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 7,
+					"h": 8
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 164.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8398
+				},
+				"pivot_space": "frame",
+				"scale": 0.81
+			}
+		},
+		"ac_slate": {
+			"id": "ac_slate",
+			"name": "蓝瓦街屋",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_slate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 330172,
+			"sha256": "96df796ff88429635823688652547987b64aa5a3f6e9ad50f04abdfd345e8f28",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 8
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 186.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8281
+				},
+				"pivot_space": "frame",
+				"scale": 0.86
+			}
+		},
+		"ac_wine": {
+			"id": "ac_wine",
+			"name": "酒红商宅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_wine_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 302564,
+			"sha256": "6a7aedfff6d5c9458dcf9ed7b78d63ab1d4c7a6b65b666ebd1131f4c19d5dc13",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 7,
+					"h": 8
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 179,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8145
+				},
+				"pivot_space": "frame",
+				"scale": 0.87
+			}
+		},
+		"ac_twins": {
+			"id": "ac_twins",
+			"name": "双门联排",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_twins_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 345739,
+			"sha256": "75f9fa3c77c0238631c5d61150be0a8a9d1333bd7d69356fd8897d5ff021c8a5",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 8
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 199.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8223
+				},
+				"pivot_space": "frame",
+				"scale": 0.91
+			}
+		},
+		"ac_fountain": {
+			"id": "ac_fountain",
+			"name": "喷泉",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_fountain_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 575655,
+			"sha256": "8f197202d867fdb933823d0c7cfaa34409120fa60b4a279c6b50b8a0618b2d70",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 6,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						]
+					]
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 356,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8047
+				},
+				"pivot_space": "frame",
+				"scale": 0.72
+			}
+		},
+		"ac_well": {
+			"id": "ac_well",
+			"name": "绞盘井",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_well_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 623426,
+			"sha256": "b7b6078ab4836501daff437e5805ce3c753446e54c729e2b63b520c6df5ceae9",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 3,
+					"h": 3
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 230,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8086
+				},
+				"pivot_space": "frame",
+				"scale": 0.47
+			}
+		},
+		"ac_lamp": {
+			"id": "ac_lamp",
+			"name": "铸铁路灯",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_lamp_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 155292,
+			"sha256": "0914ad56d95901fe9ee8e207bda12c736a39966dcd8c774df5f2a1da3d6df7dd",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 1,
+					"h": 1
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 56.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8984
+				},
+				"pivot_space": "frame",
+				"scale": 0.235
+			}
+		},
+		"ac_booth": {
+			"id": "ac_booth",
+			"name": "条纹摊",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_booth_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 662307,
+			"sha256": "edaecc65d67d614aa62569904ae68d3fc2212c854821c471b4cdff46c11cf604",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						]
+					]
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 328,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7969
+				},
+				"pivot_space": "frame",
+				"scale": 0.43
+			}
+		},
+		"ac_wagon": {
+			"id": "ac_wagon",
+			"name": "商队货车",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_wagon_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 189617,
+			"sha256": "9b63e0910b461105009644a5fce4033a3a5ff4c81e6169456e68e1cb00bc1fc8",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 6,
+					"h": 4,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						]
+					]
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 166.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8457
+				},
+				"pivot_space": "frame",
+				"scale": 0.485
+			}
+		},
+		"ac_cargo": {
+			"id": "ac_cargo",
+			"name": "码头箱桶",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_cargo_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 224295,
+			"sha256": "363911fadb60647d4ea137cd192591bec2b75d9d1aa026f00aa6bcfe76f77254",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						]
+					]
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 179.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8379
+				},
+				"pivot_space": "frame",
+				"scale": 0.405
+			}
+		},
+		"ac_guide": {
+			"id": "ac_guide",
+			"name": "挂灯路标",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_guide_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 120572,
+			"sha256": "a48afc047d4a68ceb3b38230970c2e05f264683c5af3228f34136455ad462b17",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 2
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 53,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8945
+				},
+				"pivot_space": "frame",
+				"scale": 0.21
+			}
+		},
+		"ac_bench": {
+			"id": "ac_bench",
+			"name": "石脚长椅",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_bench_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 164501,
+			"sha256": "65acd5b46953e3c1a23b22cfbe127d4321bdc432d21920d5d5e94dff56a55b26",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 2,
+					"h": 6,
+					"cells": [
+						[
+							0,
+							2
+						],
+						[
+							1,
+							2
+						],
+						[
+							0,
+							3
+						],
+						[
+							1,
+							3
+						]
+					]
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 173.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8164
+				},
+				"pivot_space": "frame",
+				"scale": 0.335
+			}
+		},
+		"ac_arch": {
+			"id": "ac_arch",
+			"name": "双河石拱桥",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_arch_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 610190,
+			"sha256": "3833d00c84f0a85ee8f02ebf3995a3cd6bffbd80ab6752069578bd8efeb9034d",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 8
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 433.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.586
+				},
+				"pivot_space": "frame",
+				"scale": 1.69,
+				"interior": {
+					"enabled": true,
+					"rows": [
+						"#DDDDDD#",
+						"#......#",
+						"#......#",
+						"#......#",
+						"#......#",
+						"#......#",
+						"#......#",
+						"#DDDDDD#"
+					],
+					"reveal_zoom": 3.9,
+					"hide_zoom": 3.8,
+					"bridge_deck": true
+				}
+			}
+		},
+		"ac_gate": {
+			"id": "ac_gate",
+			"name": "南街双塔城门",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_gate_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 854924,
+			"sha256": "f0a4469b48ca1b6264ce279134eee493dd6c9b50363101a5228d524d416d4667",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 5
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 345,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7539
+				},
+				"pivot_space": "frame",
+				"scale": 1.7,
+				"interior": {
+					"enabled": true,
+					"rows": [
+						"##DDDD##",
+						"##....##",
+						"##....##",
+						"##....##",
+						"##DDDD##"
+					],
+					"reveal_zoom": 3.9,
+					"hide_zoom": 3.8,
+					"bridge_deck": false
+				}
+			}
+		},
+		"ac_rail": {
+			"id": "ac_rail",
+			"name": "石砌望柱栏杆",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_rail_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 368742,
+			"sha256": "28e00f4e088b2c1f24bd6032bd603e37b8a43734367020590a4568a3a189d13b",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 1
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 390,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.726
+				},
+				"pivot_space": "frame",
+				"scale": 0.91
+			}
+		},
+		"ac_pier": {
+			"id": "ac_pier",
+			"name": "木栈码头",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_pier_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 503401,
+			"sha256": "57c20f38dc11d7e6f6992bbbb93bd46bc622ab34245f220eca7ab1a84c832a8a",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 8
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 396.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.65
+				},
+				"pivot_space": "frame",
+				"scale": 1.09
+			}
+		},
+		"ac_crane": {
+			"id": "ac_crane",
+			"name": "木轮吊机",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_crane_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 210288,
+			"sha256": "df2c804565f824f51fe29bfae9cba8f129aa842592368ccee235e16626c51ed5",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 4,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						]
+					]
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 187.2,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8262
+				},
+				"pivot_space": "frame",
+				"scale": 0.91
+			}
+		},
+		"ac_boat": {
+			"id": "ac_boat",
+			"name": "河运货舟",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_boat_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 164736,
+			"sha256": "6be17e7bd99affc9866da41247fc0efa72ceaf1e43204a399cea617e464933cc",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 3
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 182.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8359
+				},
+				"pivot_space": "frame",
+				"scale": 1.06,
+				"water_surface": true
+			}
+		},
+		"ac_fish": {
+			"id": "ac_fish",
+			"name": "河畔鱼铺",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_fish_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 269522,
+			"sha256": "627707ae35c27b110110f3ed50b0569a9e4a9581f36cd6999c20b6cfcb13088c",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 7,
+					"h": 6,
+					"cells": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							2
+						],
+						[
+							4,
+							2
+						],
+						[
+							5,
+							2
+						],
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						],
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						]
+					]
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 202.5,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8359
+				},
+				"pivot_space": "frame",
+				"scale": 0.8
+			}
+		},
+		"ac_tower": {
+			"id": "ac_tower",
+			"name": "水关岗楼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_tower_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 220167,
+			"sha256": "0301c86a0652fe6125c5fb4e39918799f91e65aca440d0acc0d03deaedc82b93",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 5,
+					"h": 5
+				},
+				"shadow_mode": "alpha",
+				"ground_width_px": 116.8,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.8477
+				},
+				"pivot_space": "frame",
+				"scale": 1.08
+			}
+		},
+		"ac_wall": {
+			"id": "ac_wall",
+			"name": "灰岩垛墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_wall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 756943,
+			"sha256": "4045c60315cd77739b94c2773ec2e721d1fa86324f57a7fa24f33ea8fd28db4d",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 1
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 412,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.724609375
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			}
+		},
+		"ac_wallshort": {
+			"id": "ac_wallshort",
+			"name": "灰岩垛墙·短",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_wallshort_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 756943,
+			"sha256": "4045c60315cd77739b94c2773ec2e721d1fa86324f57a7fa24f33ea8fd28db4d",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 1
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 412,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.724609375
+				},
+				"pivot_space": "frame",
+				"scale": 0.995
+			}
+		},
+		"ac_walllong": {
+			"id": "ac_walllong",
+			"name": "灰岩垛墙·长",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_walllong_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 756943,
+			"sha256": "4045c60315cd77739b94c2773ec2e721d1fa86324f57a7fa24f33ea8fd28db4d",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 1
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 412,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.724609375
+				},
+				"pivot_space": "frame",
+				"scale": 0.726
+			}
+		},
+		"ac_flagwall": {
+			"id": "ac_flagwall",
+			"name": "蓝旗垛墙",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_flagwall_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 764102,
+			"sha256": "8f3228adf6b62d29baa5d897f0193d93a61d55d12d7d4d7c95e72cf59099f573",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 1
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 412,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.724609375
+				},
+				"pivot_space": "frame",
+				"scale": 0.82
+			}
+		},
+		"ac_flagwallshort": {
+			"id": "ac_flagwallshort",
+			"name": "蓝旗垛墙·短",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_flagwallshort_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 764102,
+			"sha256": "8f3228adf6b62d29baa5d897f0193d93a61d55d12d7d4d7c95e72cf59099f573",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 1
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 412,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.724609375
+				},
+				"pivot_space": "frame",
+				"scale": 0.995
+			}
+		},
+		"ac_flagwalllong": {
+			"id": "ac_flagwalllong",
+			"name": "蓝旗垛墙·长",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_flagwalllong_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 764102,
+			"sha256": "8f3228adf6b62d29baa5d897f0193d93a61d55d12d7d4d7c95e72cf59099f573",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 1
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 412,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.724609375
+				},
+				"pivot_space": "frame",
+				"scale": 0.726
+			}
+		},
+		"ac_bastion": {
+			"id": "ac_bastion",
+			"name": "城墙角楼",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_bastion_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 781195,
+			"sha256": "aab3459cd1fee97bd6b86b63a0beeea11b817b5abbbc95d98db9b881c2925c60",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 4,
+					"h": 4
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 290,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.7841796875
+				},
+				"pivot_space": "frame",
+				"scale": 2.24
+			}
+		},
+		"ac_sluice": {
+			"id": "ac_sluice",
+			"name": "运河水关",
+			"kind": "building",
+			"image": "buildings/sheets_2048x512/ac_sluice_sheet.png",
+			"width": 2048,
+			"height": 512,
+			"bytes": 720219,
+			"sha256": "f4895ccd9102277fc9f750b1ebf04d13aa1973da75747d0f1b2ccc6c5b346d93",
+			"saved": true,
+			"tags": [
+				"ac"
+			],
+			"render": {
+				"mode": "full",
+				"crop": null,
+				"direction_mode": "four_directions",
+				"footprint": {
+					"w": 8,
+					"h": 1
+				},
+				"shadow_mode": "footprint",
+				"ground_width_px": 412,
+				"pivot": {
+					"x": 0.5,
+					"y": 0.724609375
+				},
+				"pivot_space": "frame",
+				"scale": 0.447
+			}
+		}
+	}
+}

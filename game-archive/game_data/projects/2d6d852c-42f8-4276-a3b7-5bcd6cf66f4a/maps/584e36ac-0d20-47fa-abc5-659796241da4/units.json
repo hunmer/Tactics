@@ -1,0 +1,35 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "队长",
+			"level": 1,
+			"x": 13,
+			"y": 8
+		}
+	],
+	"enemyUnits": [],
+	"npcUnits": [
+		{
+			"class": "soldier",
+			"asset_id": "npc_scholar",
+			"name": "图书馆馆长",
+			"x": 4,
+			"y": 11
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_astromancer",
+			"name": "观星的占星师",
+			"x": 13,
+			"y": 2
+		},
+		{
+			"class": "soldier",
+			"asset_id": "npc_nun",
+			"name": "抄经的修女",
+			"x": 13,
+			"y": 6
+		}
+	]
+}

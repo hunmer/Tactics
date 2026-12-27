@@ -1,0 +1,55 @@
+{
+	"playerUnits": [
+		{
+			"class": "swordsman",
+			"name": "旅人",
+			"level": 3,
+			"x": 189,
+			"y": 201
+		},
+		{
+			"class": "archer",
+			"name": "弓手",
+			"level": 3,
+			"x": 188,
+			"y": 202
+		},
+		{
+			"class": "priest",
+			"name": "医师",
+			"level": 3,
+			"x": 190,
+			"y": 202
+		}
+	],
+	"enemyUnits": [
+		{
+			"class": "soldier",
+			"name": "街卫",
+			"level": 3,
+			"x": 165,
+			"y": 187
+		},
+		{
+			"class": "lancer",
+			"name": "市集守卫",
+			"level": 3,
+			"x": 152,
+			"y": 100
+		},
+		{
+			"class": "archer",
+			"name": "钟堂弓手",
+			"level": 3,
+			"x": 45,
+			"y": 48
+		},
+		{
+			"class": "knight",
+			"name": "巡卫长",
+			"level": 3,
+			"x": 46,
+			"y": 45
+		}
+	]
+}
