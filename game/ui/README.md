@@ -15,6 +15,9 @@
 | 指令牌 | 战棋画廊 → 指令牌 | [CommandTag](layouts/command_tag.tscn) · [分层素材](../assets/ui/command_tags/) |
 | 道具底板 | 战棋画廊 → 纸张装饰 → A2 / B3，可切换标准、加宽、加高 | [ItemPanel](layouts/item_panel.tscn) · [九宫格主题](theme/item_panels.tres) |
 | 花纹线 | 战棋画廊 → 纸张装饰 → 花纹线 A2 / B2 / C2 | [PaperBorder](layouts/paper_border.tscn) · [平铺单元](../assets/ui/paper_borders/) |
+| 镂空状态条 | 战棋画廊 → 资源与状态 → 星月、月桂、霜翼、铁壁、蔷薇 | [OrnamentMeter](layouts/ornament_meter.tscn) 高 22，宽度可变。根节点的 `texture` 和 `self_modulate` 控制边框，`Bar` 单独设置数值与填充色。 |
+| B2 百合卷草状态条 | 战前整备 → 角色资料 · 战棋画廊 → 资源与状态 | [LilyMeter](layouts/lily_meter.tscn) 使用原生 `ProgressBar` 的 `value` 和 `max_value`。填充高 16，左右各留 28，上下各留 6。根节点 `self_modulate` 控制填充色，`Accent.self_modulate` 控制框色。 |
+| 装饰文字框 | 战棋画廊 → 分隔与装饰 → B2 百合卷草、C1 紫晶鸦翼 | [OrnamentTitle](layouts/ornament_title.tscn) 用 `preset` 切换款式，`text` 填写标题，`Accent.self_modulate` 调整框色。着色器去黑底，加宽时仅延展中间横线。 |
 | C1 星月绳结头像框 | 战棋画廊 → 星盘与法阵 | [StarMoonPortrait](layouts/star_moon_portrait.tscn) 继承光环头像。设置 `Portrait.texture` 更换头像，根节点 `self_modulate` 单独调整[边框](../assets/ui/portrait_frames/star_moon_c1.png)颜色。 |
 
 ### 花纹线

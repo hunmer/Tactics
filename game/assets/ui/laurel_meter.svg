@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="220" height="22" viewBox="0 0 220 22">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fff7ca"/><stop offset=".45" stop-color="#e7bc73"/><stop offset="1" stop-color="#8d5c35"/>
+    </linearGradient>
+    <g id="sprig">
+      <path d="M1 11Q8 16 18 16L29 17L17 18Q6 17 1 11" fill="#ddaa59"/>
+      <path d="M10 15C7 11 8 7 11 4Q14 10 10 15M14 16Q12 10 17 7Q18 12 14 16M7 13Q2 12 1 6Q7 7 7 13M13 17Q6 21 3 16Q7 14 13 17M23 18Q17 24 11 20Q16 17 23 18" fill="url(#gold)"/>
+      <path d="M2 7 7 13 4 11M11 5 10 15 9 10M17 8 14 16 14 12M4 16 12 17 8 18M12 20 21 18 16 21" fill="#ffeab0"/>
+      <path d="M17 16V6L21 2H29L25 5H18V16Z" fill="url(#gold)"/>
+      <path d="M14 6Q15 0 24 0L19 2Z" fill="#f3d289"/>
+      <circle cx="5" cy="4" r="1.4" fill="#fff2ba"/>
+      <circle cx="26" cy="19.7" r="1.1" fill="#e5bc77"/>
+    </g>
+  </defs>
+  <path d="M17 4H203V18H17ZM18 6V16H202V6Z" fill="#553526" fill-rule="evenodd"/>
+  <path d="M18 4H202V5H18ZM18 17H202V18H18Z" fill="#f9da94"/>
+  <use xlink:href="#sprig"/><use xlink:href="#sprig" transform="translate(220 0) scale(-1 1)"/>
+</svg>

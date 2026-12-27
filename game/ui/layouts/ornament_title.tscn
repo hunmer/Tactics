@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/ornament_title.gd" id="title"]
+[ext_resource type="Shader" path="res://ui/srpg/text_frame.gdshader" id="key"]
+[ext_resource type="Texture2D" path="res://assets/ui/text_frames/lily_b2.webp" id="lily"]
+
+[sub_resource type="ShaderMaterial" id="mask"]
+shader = ExtResource("key")
+
+[sub_resource type="StyleBoxEmpty" id="inset"]
+content_margin_left = 148.0
+content_margin_right = 148.0
+
+[sub_resource type="SystemFont" id="caption"]
+font_names = PackedStringArray("Songti SC", "Noto Serif CJK SC", "SimSun", "serif")
+font_weight = 600
+
+[node name="OrnamentTitle" type="Label"]
+custom_minimum_size = Vector2(544, 112)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("caption")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("inset")
+text = "战前整备"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+max_lines_visible = 1
+script = ExtResource("title")
+
+[node name="Accent" type="NinePatchRect" parent="."]
+show_behind_parent = true
+material = SubResource("mask")
+texture_filter = 4
+layout_mode = 0
+offset_right = 2176.0
+offset_bottom = 448.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 2
+texture = ExtResource("lily")
+patch_margin_left = 584
+patch_margin_right = 584

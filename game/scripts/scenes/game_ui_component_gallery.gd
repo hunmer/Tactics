@@ -7,11 +7,21 @@ const Palette := preload("res://scripts/ui/ui_theme.gd")
 const Sample := preload("res://ui/layouts/game_ui_sample.tscn")
 const Heading := preload("res://ui/layouts/gradient_heading.tscn")
 const HintRibbon := preload("res://ui/layouts/hint_ribbon.tscn")
+const OrnamentTitle := preload("res://ui/layouts/ornament_title.tscn")
 const LevelUpBadge := preload("res://ui/layouts/level_up_badge.tscn")
 const KeyPrompt := preload("res://ui/layouts/key_prompt.tscn")
 const CommandTag := preload("res://ui/layouts/command_tag.tscn")
 const ItemPanel := preload("res://ui/layouts/item_panel.tscn")
 const StarMoonPortrait := preload("res://ui/layouts/star_moon_portrait.tscn")
+const MeterSample := preload("res://ui/layouts/ornament_meter_sample.tscn")
+const LilyMeterSample := preload("res://ui/layouts/lily_meter_sample.tscn")
+const METER_FRAMES := {
+	"A · 星月": preload("res://assets/ui/star_meter.svg"),
+	"B · 月桂": preload("res://assets/ui/laurel_meter.svg"),
+	"C · 霜翼": preload("res://assets/ui/wing_meter.svg"),
+	"D · 铁壁": preload("res://assets/ui/bastion_meter.svg"),
+	"E · 蔷薇": preload("res://assets/ui/rose_meter.svg"),
+}
 const PaperBorder := preload("res://ui/layouts/paper_border.tscn")
 const BORDER_NAMES := ["花纹线 A2 · 银灰花格", "花纹线 B2 · 铃花藤蔓", "花纹线 C2 · 白银绳结"]
 const PANEL_SKINS := {&"SilverleafPanel": "A2 · 银叶藏书纸", &"LaurelPanel": "B3 · 月桂窗棂"}
@@ -138,6 +148,12 @@ func _ready() -> void:
 		var title_art := Ui.artwork(file, Vector2(480, 120), Color.WHITE)
 		title_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		_sample("分隔与装饰", result[0], file, title_art, 496, 136)
+	for index in 2:
+		var caption := OrnamentTitle.instantiate()
+		caption.preset = index
+		caption.text = ["战前整备", "敌军阶段"][index]
+		var title: String = ["文字框 B2 · 百合卷草", "文字框 C1 · 紫晶鸦翼"][index]
+		_sample("分隔与装饰", title, caption.FRAMES[index].resource_path, caption, 560, 120)
 	for id in ["01", "02", "03", "04", "05", "07", "08"]:
 		var file := "divider_%s.png" % id
 		var divider := Ui.divider(file, Palette.SRPG_DARK_GOLD, Vector2(288, 32))
@@ -289,6 +305,24 @@ func _build_battle_samples() -> void:
 		var row := Ui.objective(spec[0], spec[1], spec[2])
 		_battle_presets.append(func(i: int): row.set_objective(spec[0], [spec[1], 0, spec[2]][i], spec[2]))
 		_sample("资源与状态", "任务目标", "icon_flags.png", row, 296, 92)
+	var lilies := LilyMeterSample.instantiate()
+	var lily_frame := lilies.get_node("HP/Bar/Accent") as NinePatchRect
+	_sample("资源与状态", "状态条 B2 · 百合卷草", lily_frame.texture.resource_path, lilies, 296, 92)
+	_set_meter_sample(0, lilies)
+	_battle_presets.append(_set_meter_sample.bind(lilies))
+	for title: String in METER_FRAMES:
+		var pair := MeterSample.instantiate()
+		var frame: Texture2D = METER_FRAMES[title]
+		for rim: NinePatchRect in pair.get_children():
+			rim.texture = frame
+		_sample("资源与状态", "状态条 " + title, frame.resource_path, pair, 296, 92)
+		_set_meter_sample(0, pair)
+		_battle_presets.append(_set_meter_sample.bind(pair))
+
+
+func _set_meter_sample(index: int, pair: Control) -> void:
+	pair.get_node("HP/Bar").value = [72, 100, 12][index]
+	pair.get_node("MP/Bar").value = [40, 100, 0][index]
 
 
 func _apply_battle_preset(index: int) -> void:
@@ -321,8 +355,14 @@ func _apply_variants(_index: int = 0) -> void:
 				preview.set_motion(absf(period), period >= 0, period == 0)
 			elif preview.scene_file_path == StarMoonPortrait.resource_path:
 				_apply_portrait_variants(preview)
+		elif preview.scene_file_path == OrnamentTitle.resource_path:
+			preview.custom_minimum_size.y = 112
 		elif preview.scene_file_path == ItemPanel.resource_path:
 			preview.custom_minimum_size = (PANEL_SHAPES[%PanelShape.selected] * SCALES[%ScaleChoice.selected]).round()
+		elif preview.scene_file_path in [MeterSample.resource_path, LilyMeterSample.resource_path]:
+			for row in preview.get_children():
+				var rim := row.get_node("Bar/Accent") if preview.scene_file_path == LilyMeterSample.resource_path else row
+				rim.self_modulate = Color.WHITE if %TintChoice.selected == 0 else TINTS[%TintChoice.selected]
 		elif preview.scene_file_path == PaperBorder.resource_path:
 			preview.custom_minimum_size.x = roundf(PANEL_SHAPES[%PanelShape.selected].x * SCALES[%ScaleChoice.selected])
 			preview.color.a = 0.0 if BACKGROUNDS[%BackgroundChoice.selected] == Tokens.SRPG_CLEAR_BG else 1.0
@@ -423,7 +463,7 @@ func _on_tab_changed(index: int) -> void:
 	elif index == 6:
 		%Status.text = "点击技能进入冷却，点击物品消耗一次。切换战斗预设或重置可恢复。"
 	elif index == 7:
-		%Status.text = "切换战斗预设，对比资源余量、状态回合和任务进度。"
+		%Status.text = "切换战斗预设查看余量。状态条上红下蓝，尺寸调整宽度，色调只改变边框。"
 	elif index == 8:
 		%Status.text = "双栏卡片 · 左侧固定资料，右侧切换技能、装备和背包。布局文件 unit_detail.tscn"
 	elif index == 9:

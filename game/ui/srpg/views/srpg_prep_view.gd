@@ -325,7 +325,7 @@ func _rebuild_stats(unit: Dictionary) -> void:
 	if not stats is Dictionary or stats.is_empty():
 		_tab_content.add_child(Ui.placeholder("属性数据未接入"))
 		return
-	_add_stat_grid(_tab_content, stats, unit.get("stat_bonuses", {}))
+	_add_stat_grid(_tab_content, stats, unit.get("stat_bonuses", {}), unit.get("equipment", {}))
 	var description := str(unit.get("description", ""))
 	if not description.is_empty():
 		_tab_content.add_child(Ui.label(description, ComponentThemeScript.SRPG_TEXT, true))
@@ -437,7 +437,7 @@ func _entry_icon(entry: Dictionary, fallback_file: String, extent: int) -> Textu
 	return art
 
 
-func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary) -> void:
+func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary, equipment: Dictionary) -> void:
 	var grid := Ui.grid(2)
 	grid.h_gap = 8
 	grid.v_gap = 5
@@ -466,11 +466,25 @@ func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary) -
 		values.add_child(caption)
 		values.add_child(Ui.label(str(base)))
 		if bonus:
-			values.add_child(Ui.label("%+d" % bonus, ComponentThemeScript.SRPG_GREEN if bonus > 0 else ComponentThemeScript.SRPG_RED))
+			var amount := Ui.label("%+d" % bonus, ComponentThemeScript.SRPG_GREEN if bonus > 0 else ComponentThemeScript.SRPG_RED)
+			amount.name = "Bonus"
+			amount.tooltip_text = _bonus_tooltip(key, equipment)
+			amount.mouse_filter = Control.MOUSE_FILTER_PASS
+			values.add_child(amount)
 		var badge := StatIcons.icon(keys.size() + grade)
 		badge.name = "Grade"
 		badge.tooltip_text = "%s %d · %s 级" % [label, total, StatIcons.GRADES[grade]]
 		values.add_child(badge)
+
+
+func _bonus_tooltip(key: String, equipment: Dictionary) -> String:
+	var lines := PackedStringArray()
+	for slot in _equipment_slots(equipment):
+		var entry: Dictionary = equipment[slot]
+		var stats: Dictionary = entry.get("stats", {})
+		if int(stats.get(key, 0)) != 0:
+			lines.append("%s　%s" % [entry.name, _equipment_changes({}, stats)])
+	return "\n".join(lines)
 
 
 func _rebuild_wardrobe(unit: Dictionary) -> void:

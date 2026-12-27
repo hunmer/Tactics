@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="220" height="22" viewBox="0 0 220 22">
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#e8faff"/><stop offset="1" stop-color="#80a4cf"/>
+    </linearGradient>
+    <g id="wing">
+      <path d="M17 14C16 4 8 6 0 0Q3 9 14 11Q7 10 2 7Q5 14 14 14L5 13Q9 19 16 17L10 18Q15 23 24 17L18 16Z" fill="url(#ice)"/>
+      <path d="M2 2Q12 7 15 10L9 8ZM5 10 13 13 9 13ZM9 15 15 16 12 17Z" fill="#fff"/>
+      <path d="M12 13 18 3 28 2 23 5 18 6 17 16 26 17 21 20 16 19Z" fill="#5374a4"/>
+      <path d="M12 13 18 3 29 1 24 4 18 5ZM16 19 27 17 20 21Z" fill="url(#ice)"/>
+      <path d="M10 14 15 8 18 14 15 20Z" fill="#eafbff"/>
+      <path d="M11.5 14 15 10 17 14 15 18Z" fill="#285089"/>
+      <path d="M11.5 14 15 10V14L15 18Z" fill="#57d7ff"/>
+    </g>
+  </defs>
+  <path d="M17 4H203V18H17ZM18 6V16H202V6Z" fill="#4a6990" fill-rule="evenodd"/>
+  <path d="M18 4H202V5H18ZM18 17H202V18H18Z" fill="#d6f5ff"/>
+  <use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(220 0) scale(-1 1)"/>
+</svg>

@@ -365,9 +365,12 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				and divider.global_position.y - frame.get_global_rect().end.y <= 9, "头像靠顶，分隔线紧跟圆框")
 			for bar_name in ["%PrepHpBar", "%PrepMpBar"]:
 				var meter := inspector.get_node(bar_name) as ProgressBar
-				var rim := meter.get_parent() as NinePatchRect
-				_check(not rim.draw_center and meter.get_theme_stylebox("background") is StyleBoxEmpty
-					and meter.get_rect() == Rect2(18, 6, rim.size.x - 36, 10), "红蓝条位于镂空框内 " + bar_name)
+				var rim := meter.get_node("Accent") as NinePatchRect
+				var slot := meter.get_parent() as MarginContainer
+				_check(rim.texture.resource_path.ends_with("lily_b2.webp") and not rim.draw_center
+					and meter.get_theme_stylebox("background") is StyleBoxEmpty
+					and rim.get_global_rect() == slot.get_global_rect()
+					and meter.get_rect() == Rect2(28, 6, slot.size.x - 56, 16), "红蓝条位于 B2 镂空框内 " + bar_name)
 			var border := _assert_inside(detail, "PrepTabBorder", detail.get_global_rect(), label)
 			_check(border.size.x == detail.get_node("%Tabs").size.x and border.get_node("Accent").texture.resource_path.ends_with("lattice_a2.png"), "整备页签下方通栏平铺 A2 花纹")
 			_check(inspector.get_node("%PrepHpBar").value == 13 and inspector.get_node("%PrepHpBar").max_value == 20
@@ -453,6 +456,17 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				_check(badge.tooltip_text.ends_with(grades[key] + " 级"), "按装备后总值评级 " + key)
 				_check(cell.get_global_rect().encloses(badge.get_global_rect()) and
 					cell.get_global_rect().end.x <= detail_scroll.get_global_rect().end.x + 1, "属性评级未被裁切 " + label + key)
+			var hp_bonus := view.find_child("PrepStat_hp", true, false).find_child("Bonus", true, false) as Label
+			_check(hp_bonus.text == "+2" and hp_bonus.get_tooltip() == "契约盾　生命 +1  力量 +1\n契约遗物　生命 +1",
+				"生命加成只列出影响生命的装备及各自全部属性")
+			if viewport == Vector2i(1024, 640):
+				var motion := InputEventMouseMotion.new()
+				motion.position = hp_bonus.get_global_rect().get_center()
+				root.push_input(motion, true)
+				_check(root.gui_get_hovered_control() == hp_bonus, "鼠标可悬停在绿色装备加成上")
+				motion.position = Vector2.ZERO
+				root.push_input(motion, true)
+				_check(root.gui_get_hovered_control() != hp_bonus, "移开鼠标后结束加成悬停")
 			var guard_row := view.find_child("PrepSkillRow_guard", true, false) as Control
 			if guard_row != null and detail_scroll != null:
 				detail_scroll.ensure_control_visible(guard_row)
@@ -756,9 +770,11 @@ func _model(id: String) -> Dictionary:
 			var selected: Dictionary = units[0].duplicate(true)
 			selected.hp = 13
 			selected.mp = 0
-			selected.stats = {"hp": 20, "mp": 8, "str": 11, "mag": 0, "skl": 3, "spd": 6, "luk": 9, "def": 12, "res": 16, "mov": 5}
-			selected.stat_bonuses = {"str": 1}
+			selected.stats = {"hp": 19, "mp": 8, "str": 11, "mag": 0, "skl": 3, "spd": 6, "luk": 9, "def": 12, "res": 16, "mov": 5}
+			selected.stat_bonuses = {"hp": 2, "str": 1, "def": 2}
 			selected["equipment"]["weapon"]["stats"] = {"def": 2}
+			selected["equipment"]["shield"]["stats"] = {"hp": 1, "str": 1}
+			selected["equipment"]["relic"]["stats"] = {"hp": 1}
 			selected["catalog"] = catalog
 			return {"chapter": {"id": "b1", "name": "契约关"}, "units": units, "selected_unit_id": "u0", "selected_unit": selected, "active_tab": "inventory", "selected_entry_id": "item_0", "can_launch": true, "deployment_limit": 4, "inventory": inventory}
 		"skilltree":

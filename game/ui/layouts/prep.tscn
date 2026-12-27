@@ -14,26 +14,11 @@
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="12_65k46"]
 [ext_resource type="PackedScene" path="res://ui/layouts/paper_border.tscn" id="paper_border"]
 [ext_resource type="PackedScene" path="res://ui/layouts/star_moon_portrait.tscn" id="portrait_frame"]
-[ext_resource type="Texture2D" path="res://assets/ui/star_meter.svg" id="meter_frame"]
+[ext_resource type="PackedScene" path="res://ui/layouts/lily_meter.tscn" id="meter"]
 
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="flags"]
 
-
-[sub_resource type="StyleBoxEmpty" id="empty_track"]
-
-[sub_resource type="Gradient" id="meter_gloss"]
-offsets = PackedFloat32Array(0, 0.15, 0.45, 0.55, 1)
-colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1, 0.94, 0.94, 0.94, 1, 0.8, 0.8, 0.8, 1, 0.58, 0.58, 0.58, 1)
-
-[sub_resource type="GradientTexture2D" id="meter_texture"]
-gradient = SubResource("meter_gloss")
-width = 2
-height = 10
-fill_to = Vector2(0, 1)
-
-[sub_resource type="StyleBoxTexture" id="meter_fill"]
-texture = SubResource("meter_texture")
 
 [sub_resource type="StyleBoxFlat" id="item_detail"]
 content_margin_left = 14.0
@@ -491,32 +476,17 @@ theme_type_variation = &"SrpgText"
 text = "HP  — / —"
 horizontal_alignment = 1
 
-[node name="HpFrame" type="NinePatchRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
-custom_minimum_size = Vector2(0, 22)
+[node name="HpFrame" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("meter_frame")
-draw_center = false
-patch_margin_left = 30
-patch_margin_top = 6
-patch_margin_right = 30
-patch_margin_bottom = 6
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 6
 
-[node name="PrepHpBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/HpFrame"]
+[node name="PrepHpBar" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/HpFrame" instance=ExtResource("meter")]
 unique_name_in_owner = true
-self_modulate = Color(0.94, 0.23, 0.26, 1)
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = 6.0
-offset_right = -18.0
-offset_bottom = -6.0
-mouse_filter = 2
-theme_type_variation = &"SrpgHpBar"
-theme_override_styles/background = SubResource("empty_track")
-theme_override_styles/fill = SubResource("meter_fill")
-show_percentage = false
+layout_mode = 2
 
 [node name="PrepMp" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
 unique_name_in_owner = true
@@ -525,32 +495,19 @@ theme_type_variation = &"SrpgText"
 text = "MP  — / —"
 horizontal_alignment = 1
 
-[node name="MpFrame" type="NinePatchRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
-custom_minimum_size = Vector2(0, 22)
+[node name="MpFrame" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("meter_frame")
-draw_center = false
-patch_margin_left = 30
-patch_margin_top = 6
-patch_margin_right = 30
-patch_margin_bottom = 6
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 6
 
-[node name="PrepMpBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/MpFrame"]
+[node name="PrepMpBar" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/MpFrame" instance=ExtResource("meter")]
 unique_name_in_owner = true
+layout_mode = 2
 self_modulate = Color(0.28, 0.64, 1, 1)
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = 6.0
-offset_right = -18.0
-offset_bottom = -6.0
-mouse_filter = 2
 theme_type_variation = &"SrpgMpBar"
-theme_override_styles/background = SubResource("empty_track")
-theme_override_styles/fill = SubResource("meter_fill")
-show_percentage = false
 
 [node name="ActionFooter" type="BoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
 script = ExtResource("actions_layout")

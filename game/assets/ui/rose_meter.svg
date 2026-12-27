@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="220" height="22" viewBox="0 0 220 22">
+  <defs>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffb8bb"/><stop offset=".44" stop-color="#d54c70"/><stop offset="1" stop-color="#73133e"/>
+    </linearGradient>
+    <g id="rose">
+      <path d="M1 1Q11 2 12 10Q12 2 21 0L14 10 21 22Q12 20 12 14Q7 21 0 20L6 11Z" fill="#97728a"/>
+      <path d="M1 1 10 9 4 6ZM21 0 12 9 15 3ZM1 20 9 13 5 18ZM21 22 13 13 16 20Z" fill="#fadbd3"/>
+      <path d="M14 7Q24 -2 29 2L23 3 25 5 18 5 17 16 25 17 23 19 29 20Q22 23 14 15Z" fill="#da9aa3"/>
+      <path d="M3 10Q2 5 7 6Q10 1 14 6Q19 6 17 12Q17 16 13 16Q9 21 6 16Q1 15 3 10Z" fill="#661534" stroke="#f6b7b2" stroke-width=".8"/>
+      <path d="M4 11Q1 5 8 7L11 10Q6 8 4 11M7 6Q11 1 15 8Q11 7 11 10ZM16 7Q19 14 12 14Q15 12 12 9ZM15 15Q9 21 7 13Q9 16 15 15M6 15Q1 14 5 10Q10 8 11 12Q6 9 6 15" fill="url(#petal)"/>
+      <path d="M8 11Q13 9 12 12Q10 15 8 11" fill="#ffcea9"/>
+    </g>
+  </defs>
+  <path d="M17 4H203V18H17ZM18 6V16H202V6Z" fill="#642e47" fill-rule="evenodd"/>
+  <path d="M18 4H202V5H18ZM18 17H202V18H18Z" fill="#efb5b2"/>
+  <use xlink:href="#rose"/><use xlink:href="#rose" transform="translate(220 0) scale(-1 1)"/>
+</svg>

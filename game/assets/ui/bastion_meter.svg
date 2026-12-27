@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="220" height="22" viewBox="0 0 220 22">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f3ebd8"/><stop offset=".18" stop-color="#9297a0"/><stop offset=".5" stop-color="#464d5b"/><stop offset=".55" stop-color="#313745"/><stop offset="1" stop-color="#8b95a6"/>
+    </linearGradient>
+    <g id="armour">
+      <path d="M0 11 6 3H16L18 6V16L16 19H6Z" fill="url(#steel)"/>
+      <path d="M1 11 7 4H15L11 7H7ZM1 11 7 18H15L11 15H7Z" fill="#242932"/>
+      <path d="M14 0 25 0 29 4H18L16 8V14L18 18H29L25 22H14L10 15V7Z" fill="url(#steel)"/>
+      <path d="M11 7 14 1H25L27 3H16L13 8V14L16 19H26L25 20H14L11 15Z" fill="#262932"/>
+      <path d="M4 11 8 6H10L7 11 10 16H8ZM11 11 14 7V15Z" fill="#ffbd60"/>
+      <path d="M18 1H22L24 3H20ZM18 21H22L24 19H20Z" fill="#e09647"/>
+      <circle cx="16" cy="4" r="1" fill="#fff1da"/><circle cx="16" cy="18" r="1" fill="#fff1da"/>
+    </g>
+  </defs>
+  <path d="M17 2H203V20H17ZM18 6V16H202V6Z" fill="#222531" fill-rule="evenodd"/>
+  <path d="M17 3H203V5H17ZM17 17H203V19H17Z" fill="#78808c"/>
+  <path d="M17 3H203V4H17ZM17 18H203V19H17Z" fill="#d4d0c8"/>
+  <use xlink:href="#armour"/><use xlink:href="#armour" transform="translate(220 0) scale(-1 1)"/>
+</svg>

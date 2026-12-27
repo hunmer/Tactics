@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/lily_meter.tscn" id="meter"]
+
+[node name="LilyMeterSample" type="VBoxContainer"]
+custom_minimum_size = Vector2(220, 0)
+theme_override_constants/separation = 8
+
+[node name="HP" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 6
+
+[node name="Bar" parent="HP" instance=ExtResource("meter")]
+layout_mode = 2
+
+[node name="MP" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 6
+
+[node name="Bar" parent="MP" instance=ExtResource("meter")]
+layout_mode = 2
+self_modulate = Color(0.28, 0.64, 1, 1)
+theme_type_variation = &"SrpgMpBar"

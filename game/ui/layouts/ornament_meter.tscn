@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/star_meter.svg" id="frame"]
+
+[sub_resource type="StyleBoxEmpty" id="empty_track"]
+
+[sub_resource type="Gradient" id="meter_gloss"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.55, 1)
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1, 0.94, 0.94, 0.94, 1, 0.8, 0.8, 0.8, 1, 0.58, 0.58, 0.58, 1)
+
+[sub_resource type="GradientTexture2D" id="meter_texture"]
+gradient = SubResource("meter_gloss")
+width = 2
+height = 10
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxTexture" id="meter_fill"]
+texture = SubResource("meter_texture")
+
+[node name="OrnamentMeter" type="NinePatchRect"]
+custom_minimum_size = Vector2(0, 22)
+mouse_filter = 2
+texture = ExtResource("frame")
+draw_center = false
+patch_margin_left = 30
+patch_margin_top = 6
+patch_margin_right = 30
+patch_margin_bottom = 6
+
+[node name="Bar" type="ProgressBar" parent="."]
+self_modulate = Color(0.94, 0.23, 0.26, 1)
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("empty_track")
+theme_override_styles/fill = SubResource("meter_fill")
+show_percentage = false

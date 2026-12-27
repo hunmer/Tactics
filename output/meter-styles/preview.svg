@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1376" height="918" viewBox="0 0 688 459"><defs><g id="style0">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fefeff"/>
+      <stop offset=".26" stop-color="#aaa5ab"/>
+      <stop offset=".48" stop-color="#fffef9"/>
+      <stop offset=".73" stop-color="#757582"/>
+      <stop offset="1" stop-color="#f5f1ec"/>
+    </linearGradient>
+    <g id="finial">
+      <path d="M11 11 17 3 30 3 25 6H18V16H25L30 19H17Z" fill="#45404b"/>
+      <path d="M11 11 17 2 23 2 17 5 16 11 17 17 23 20H17Z" fill="url(#silver)"/>
+      <path d="M14 8Q19 0 28 1L23 3Q18 3 14 8M14 14Q19 22 28 21L23 19Q18 19 14 14" fill="#e9e5df"/>
+      <path d="M0 11 7 8 10 1 13 8 17 11 13 14 10 21 7 14Z" fill="#393644" stroke="#1b1922" stroke-width=".8"/>
+      <path d="M0 11 7 9 10 1 13 9 18 11 13 13 10 21 7 13Z" fill="url(#silver)"/>
+      <path d="M0 11H10L7 9ZM10 1V11L13 9ZM10 11 13 13 18 11ZM10 11 7 13 10 21Z" fill="#797683"/>
+      <path d="M10 7 13 11 10 15 7 11Z" fill="#292437" stroke="#fbf8f4" stroke-width=".7"/>
+      <path d="M10 8.7 11.7 11 10 13.3 8.3 11Z" fill="#d0e0ff"/>
+      <path d="M10 9V11L8.5 11Z" fill="white"/>
+    </g>
+  </defs>
+  <path d="M16 3H204V19H16ZM18 6V16H202V6Z" fill="#25222f" fill-rule="evenodd"/>
+  <path d="M16 4H204V18H16ZM18 5V17H202V5Z" fill="url(#silver)" fill-rule="evenodd"/>
+  <path d="M21 3H199V4H21ZM21 18H199V19H21Z" fill="#8d8890"/>
+  <use xlink:href="#finial"/>
+  <use xlink:href="#finial" transform="translate(220 0) scale(-1 1)"/>
+
+</g><g id="style1">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fff7ca"/><stop offset=".45" stop-color="#e7bc73"/><stop offset="1" stop-color="#8d5c35"/>
+    </linearGradient>
+    <g id="sprig">
+      <path d="M1 11Q8 16 18 16L29 17L17 18Q6 17 1 11" fill="#ddaa59"/>
+      <path d="M10 15C7 11 8 7 11 4Q14 10 10 15M14 16Q12 10 17 7Q18 12 14 16M7 13Q2 12 1 6Q7 7 7 13M13 17Q6 21 3 16Q7 14 13 17M23 18Q17 24 11 20Q16 17 23 18" fill="url(#gold)"/>
+      <path d="M2 7 7 13 4 11M11 5 10 15 9 10M17 8 14 16 14 12M4 16 12 17 8 18M12 20 21 18 16 21" fill="#ffeab0"/>
+      <path d="M17 16V6L21 2H29L25 5H18V16Z" fill="url(#gold)"/>
+      <path d="M14 6Q15 0 24 0L19 2Z" fill="#f3d289"/>
+      <circle cx="5" cy="4" r="1.4" fill="#fff2ba"/>
+      <circle cx="26" cy="19.7" r="1.1" fill="#e5bc77"/>
+    </g>
+  </defs>
+  <path d="M17 4H203V18H17ZM18 6V16H202V6Z" fill="#553526" fill-rule="evenodd"/>
+  <path d="M18 4H202V5H18ZM18 17H202V18H18Z" fill="#f9da94"/>
+  <use xlink:href="#sprig"/><use xlink:href="#sprig" transform="translate(220 0) scale(-1 1)"/>
+
+</g><g id="style2">
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#e8faff"/><stop offset="1" stop-color="#80a4cf"/>
+    </linearGradient>
+    <g id="wing">
+      <path d="M17 14C16 4 8 6 0 0Q3 9 14 11Q7 10 2 7Q5 14 14 14L5 13Q9 19 16 17L10 18Q15 23 24 17L18 16Z" fill="url(#ice)"/>
+      <path d="M2 2Q12 7 15 10L9 8ZM5 10 13 13 9 13ZM9 15 15 16 12 17Z" fill="#fff"/>
+      <path d="M12 13 18 3 28 2 23 5 18 6 17 16 26 17 21 20 16 19Z" fill="#5374a4"/>
+      <path d="M12 13 18 3 29 1 24 4 18 5ZM16 19 27 17 20 21Z" fill="url(#ice)"/>
+      <path d="M10 14 15 8 18 14 15 20Z" fill="#eafbff"/>
+      <path d="M11.5 14 15 10 17 14 15 18Z" fill="#285089"/>
+      <path d="M11.5 14 15 10V14L15 18Z" fill="#57d7ff"/>
+    </g>
+  </defs>
+  <path d="M17 4H203V18H17ZM18 6V16H202V6Z" fill="#4a6990" fill-rule="evenodd"/>
+  <path d="M18 4H202V5H18ZM18 17H202V18H18Z" fill="#d6f5ff"/>
+  <use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(220 0) scale(-1 1)"/>
+
+</g><g id="style3">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f3ebd8"/><stop offset=".18" stop-color="#9297a0"/><stop offset=".5" stop-color="#464d5b"/><stop offset=".55" stop-color="#313745"/><stop offset="1" stop-color="#8b95a6"/>
+    </linearGradient>
+    <g id="armour">
+      <path d="M0 11 6 3H16L18 6V16L16 19H6Z" fill="url(#steel)"/>
+      <path d="M1 11 7 4H15L11 7H7ZM1 11 7 18H15L11 15H7Z" fill="#242932"/>
+      <path d="M14 0 25 0 29 4H18L16 8V14L18 18H29L25 22H14L10 15V7Z" fill="url(#steel)"/>
+      <path d="M11 7 14 1H25L27 3H16L13 8V14L16 19H26L25 20H14L11 15Z" fill="#262932"/>
+      <path d="M4 11 8 6H10L7 11 10 16H8ZM11 11 14 7V15Z" fill="#ffbd60"/>
+      <path d="M18 1H22L24 3H20ZM18 21H22L24 19H20Z" fill="#e09647"/>
+      <circle cx="16" cy="4" r="1" fill="#fff1da"/><circle cx="16" cy="18" r="1" fill="#fff1da"/>
+    </g>
+  </defs>
+  <path d="M17 2H203V20H17ZM18 6V16H202V6Z" fill="#222531" fill-rule="evenodd"/>
+  <path d="M17 3H203V5H17ZM17 17H203V19H17Z" fill="#78808c"/>
+  <path d="M17 3H203V4H17ZM17 18H203V19H17Z" fill="#d4d0c8"/>
+  <use xlink:href="#armour"/><use xlink:href="#armour" transform="translate(220 0) scale(-1 1)"/>
+
+</g><g id="style4">
+  <defs>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffb8bb"/><stop offset=".44" stop-color="#d54c70"/><stop offset="1" stop-color="#73133e"/>
+    </linearGradient>
+    <g id="rose">
+      <path d="M1 1Q11 2 12 10Q12 2 21 0L14 10 21 22Q12 20 12 14Q7 21 0 20L6 11Z" fill="#97728a"/>
+      <path d="M1 1 10 9 4 6ZM21 0 12 9 15 3ZM1 20 9 13 5 18ZM21 22 13 13 16 20Z" fill="#fadbd3"/>
+      <path d="M14 7Q24 -2 29 2L23 3 25 5 18 5 17 16 25 17 23 19 29 20Q22 23 14 15Z" fill="#da9aa3"/>
+      <path d="M3 10Q2 5 7 6Q10 1 14 6Q19 6 17 12Q17 16 13 16Q9 21 6 16Q1 15 3 10Z" fill="#661534" stroke="#f6b7b2" stroke-width=".8"/>
+      <path d="M4 11Q1 5 8 7L11 10Q6 8 4 11M7 6Q11 1 15 8Q11 7 11 10ZM16 7Q19 14 12 14Q15 12 12 9ZM15 15Q9 21 7 13Q9 16 15 15M6 15Q1 14 5 10Q10 8 11 12Q6 9 6 15" fill="url(#petal)"/>
+      <path d="M8 11Q13 9 12 12Q10 15 8 11" fill="#ffcea9"/>
+    </g>
+  </defs>
+  <path d="M17 4H203V18H17ZM18 6V16H202V6Z" fill="#642e47" fill-rule="evenodd"/>
+  <path d="M18 4H202V5H18ZM18 17H202V18H18Z" fill="#efb5b2"/>
+  <use xlink:href="#rose"/><use xlink:href="#rose" transform="translate(220 0) scale(-1 1)"/>
+
+</g><linearGradient id="hp" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c02f36"/><stop offset=".15" stop-color="#f03b42"/><stop offset=".55" stop-color="#c02f36"/><stop offset="1" stop-color="#8b2226"/></linearGradient><linearGradient id="mp" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#3982cc"/><stop offset=".15" stop-color="#47a3ff"/><stop offset=".55" stop-color="#3982cc"/><stop offset="1" stop-color="#295f94"/></linearGradient></defs><rect width="688" height="459" rx="10" fill="#191a22"/><g font-family="PingFang SC, sans-serif" fill="#f1f1f4"><text x="168" y="30" font-size="14">HP  ·  72%</text><text x="429" y="30" font-size="14">MP  ·  40%</text><g transform="translate(0 47)"><rect x="14" width="660" height="73" rx="5" fill="#25252d"/><text x="34" y="42" font-size="20" font-family="Georgia" fill="#bbb9ca">A</text><text x="67" y="42" font-size="17">星月</text><g transform="translate(149 25)"><use xlink:href="#style0"/><rect x="18" y="6" width="132" height="10" fill="url(#hp)"/></g><g transform="translate(410 25)"><use xlink:href="#style0"/><rect x="18" y="6" width="74" height="10" fill="url(#mp)"/></g></g><g transform="translate(0 128)"><rect x="14" width="660" height="73" rx="5" fill="#25252d"/><text x="34" y="42" font-size="20" font-family="Georgia" fill="#bbb9ca">B</text><text x="67" y="42" font-size="17">月桂</text><g transform="translate(149 25)"><use xlink:href="#style1"/><rect x="18" y="6" width="132" height="10" fill="url(#hp)"/></g><g transform="translate(410 25)"><use xlink:href="#style1"/><rect x="18" y="6" width="74" height="10" fill="url(#mp)"/></g></g><g transform="translate(0 209)"><rect x="14" width="660" height="73" rx="5" fill="#25252d"/><text x="34" y="42" font-size="20" font-family="Georgia" fill="#bbb9ca">C</text><text x="67" y="42" font-size="17">霜翼</text><g transform="translate(149 25)"><use xlink:href="#style2"/><rect x="18" y="6" width="132" height="10" fill="url(#hp)"/></g><g transform="translate(410 25)"><use xlink:href="#style2"/><rect x="18" y="6" width="74" height="10" fill="url(#mp)"/></g></g><g transform="translate(0 290)"><rect x="14" width="660" height="73" rx="5" fill="#25252d"/><text x="34" y="42" font-size="20" font-family="Georgia" fill="#bbb9ca">D</text><text x="67" y="42" font-size="17">铁壁</text><g transform="translate(149 25)"><use xlink:href="#style3"/><rect x="18" y="6" width="132" height="10" fill="url(#hp)"/></g><g transform="translate(410 25)"><use xlink:href="#style3"/><rect x="18" y="6" width="74" height="10" fill="url(#mp)"/></g></g><g transform="translate(0 371)"><rect x="14" width="660" height="73" rx="5" fill="#25252d"/><text x="34" y="42" font-size="20" font-family="Georgia" fill="#bbb9ca">E</text><text x="67" y="42" font-size="17">蔷薇</text><g transform="translate(149 25)"><use xlink:href="#style4"/><rect x="18" y="6" width="132" height="10" fill="url(#hp)"/></g><g transform="translate(410 25)"><use xlink:href="#style4"/><rect x="18" y="6" width="74" height="10" fill="url(#mp)"/></g></g></g></svg>

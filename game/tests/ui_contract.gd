@@ -69,7 +69,9 @@ func _check_layouts() -> void:
 		"unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel", "tutorial_tip": "%TipText",
 		"town_environment": "Rows/Row/fog", "hint_ribbon": "Face", "key_prompt": "%Key", "command_tag": "Art/Plate",
 		"item_panel": "Accent", "paper_border": "Accent",
-		"star_moon_portrait": "Portrait",
+		"star_moon_portrait": "Portrait", "ornament_meter": "Bar", "ornament_meter_sample": "MP/Bar",
+		"ornament_title": "Accent",
+		"lily_meter": "Accent", "lily_meter_sample": "MP/Bar",
 		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
 	}
 	var directory := "res://ui/layouts/"
@@ -558,6 +560,19 @@ func _check_game_ui_gallery() -> void:
 			and result.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and result.self_modulate == Color.WHITE,
 			"胜负标题原色等比显示 " + file)
 	var face := ribbon.get_node("Face") as NinePatchRect
+	var framed_titles: Array[Label] = []
+	for card in tabs.get_node("分隔与装饰/Samples").get_children():
+		if card.preview.scene_file_path == gallery.OrnamentTitle.resource_path:
+			framed_titles.append(card.preview)
+	_expect(framed_titles.size() == 2, "B2 与 C1 作为文字框展示")
+	for i in framed_titles.size():
+		var label := framed_titles[i]
+		var art := label.get_node("Accent") as NinePatchRect
+		_expect(label.text == ["战前整备", "敌军阶段"][i] and label.get_theme_font("font") is SystemFont
+			and label.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER and label.vertical_alignment == VERTICAL_ALIGNMENT_CENTER,
+			"文字框用居中系统文字")
+		_expect(art.texture.resource_path.get_file() == ["lily_b2.webp", "raven_c1.webp"][i]
+			and art.material is ShaderMaterial and art.show_behind_parent, "文字框对应原图与去底材质")
 	var original_tint := folds.self_modulate
 	var surface := face.texture.get_image()
 	_expect(surface.get_pixel(160, 28).a == 1 and surface.get_pixel(56, 28).a > 0.9 and surface.get_pixel(80, 28).a < 0.8, "白色中段、星饰和透明渐变")
@@ -685,11 +700,44 @@ func _check_game_ui_gallery() -> void:
 	var rows := tabs.get_node("资源与状态/Samples")
 	var meter: SrpgResourceMeter = rows.get_child(0).preview
 	var objective: SrpgInfoRow = rows.get_child(5).preview
+	var pairs: Array[Control] = []
+	var frames := {}
+	for card in rows.get_children():
+		if card.preview.scene_file_path == gallery.LilyMeterSample.resource_path:
+			pairs.append(card.preview)
+			var health := card.preview.get_node("HP/Bar") as ProgressBar
+			var mana := card.preview.get_node("MP/Bar") as ProgressBar
+			_expect(health.value == 72 and mana.value == 40 and health.self_modulate != mana.self_modulate,
+				"B2 生命法力示例独立填充")
+			for bar in [health, mana]:
+				var rim := bar.get_node("Accent") as NinePatchRect
+				_expect(not rim.draw_center and rim.texture.resource_path.ends_with("lily_b2.webp")
+					and rim.material is ShaderMaterial and bar.get_theme_stylebox("background") is StyleBoxEmpty,
+					"B2 百合卷草保留镂空内槽")
+			continue
+		if card.preview.scene_file_path != gallery.MeterSample.resource_path:
+			continue
+		var pair: Control = card.preview
+		pairs.append(pair)
+		var hp := pair.get_node("HP") as NinePatchRect
+		var mp := pair.get_node("MP") as NinePatchRect
+		frames[hp.texture] = true
+		var art := hp.texture.get_image()
+		_expect(hp.texture == mp.texture and not hp.draw_center and not mp.draw_center
+			and art.get_region(Rect2i(18, 6, 184, 10)).get_used_rect().has_area() == false,
+			"状态条中间透明 " + hp.texture.resource_path)
+		_expect(hp.get_node("Bar").value == 72 and mp.get_node("Bar").value == 40
+			and hp.get_node("Bar").self_modulate != mp.get_node("Bar").self_modulate, "状态条红蓝示例")
+	_expect(frames.size() == 5 and pairs.size() == 6, "五款矢量边框与 B2 百合卷草状态条")
 	preset.select(1)
 	preset.item_selected.emit(1)
+	for pair in pairs:
+		_expect(pair.get_node("HP/Bar").value == 100 and pair.get_node("MP/Bar").value == 100, "开局满槽")
 	_expect(not skill.disabled and not item.disabled and meter.get_node("Body/Bar").ratio == 1.0, "开局恢复资源")
 	preset.select(2)
 	preset.item_selected.emit(2)
+	for pair in pairs:
+		_expect(pair.get_node("HP/Bar").value == 12 and pair.get_node("MP/Bar").value == 0, "后期低血量、空法力槽")
 	_expect(skill.disabled and item.disabled and objective.get_node("Detail").text == "已完成", "后期预设完成目标")
 	var paper_cards := tabs.get_node("纸张装饰/Samples")
 	_expect(paper_cards.get_child_count() == 11, "三种组合、三种单层纸面、两款底板与三款花纹线")
@@ -743,6 +791,11 @@ func _check_game_ui_gallery() -> void:
 	await process_frame
 	await process_frame
 	_expect(folds.self_modulate == UIThemeScript.SRPG_LEY_BLUE and face.self_modulate == Color.WHITE, "折带换色保留白色底面")
+	for label in framed_titles:
+		var art := label.get_node("Accent") as NinePatchRect
+		_expect(art.self_modulate == UIThemeScript.SRPG_LEY_BLUE and label.self_modulate == Color.WHITE, "文字框独立换色")
+		_expect(art.scale == Vector2(0.25, 0.25) and art.size * art.scale == Vector2(816, 112)
+			and art.patch_margin_left == art.patch_margin_right and art.patch_margin_left >= 560, "加宽文字框保留端饰比例")
 	_expect(wings.self_modulate == UIThemeScript.SRPG_LEY_BLUE and digits.self_modulate == Color.WHITE, "翼饰换色独立于等级")
 	_expect(wings.scale.is_equal_approx(Vector2.ONE * 0.375) and digits.get_rect().get_center() == Vector2(859, 402), "B1 放大保持原比例，数字居中")
 	for layer: NinePatchRect in [folds, face]:
