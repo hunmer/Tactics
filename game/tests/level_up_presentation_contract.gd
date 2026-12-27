@@ -148,6 +148,12 @@ func _test_natural(presentation: PresentationScript) -> void:
 	await _flush_frames()
 	var panel := presentation.find_child("LevelUpPanel", true, false) as Control
 	var rect := panel.get_global_rect()
+	var badge := presentation.find_child("LevelUpBadge", true, false) as Control
+	var art := badge.get_node("Accent") as TextureRect
+	_expect(art.is_visible_in_tree() and art.texture.resource_path.ends_with("/level_up_b1.png")
+		and art.get_node("Level").text == "2", "升级显示 B1 和新等级")
+	_expect(art.get_global_rect().end.y <= rect.position.y - 32 and art.scale.x == art.scale.y,
+		"升级徽章等比显示且避开姓名牌")
 	_expect(rect.position.y > presentation.size.y * 0.5 and rect.end.y >= presentation.size.y - 28
 		and rect.size.x >= presentation.size.x * 0.85, "升级对话横框应贴近底部，留出战场中央")
 	var portrait := presentation.find_child("LevelPortrait", true, false) as TextureRect
@@ -246,6 +252,8 @@ func _test_multi_level(presentation: PresentationScript) -> void:
 		{&"level": 2, &"gains": {&"hp": {&"from": 18, &"to": 19}, &"str": {&"from": 4, &"to": 5}}},
 		{&"level": 3, &"gains": {&"spd": {&"from": 5, &"to": 6}}},])
 	_expect(_label(presentation, "LevelRange").text == "Lv.1 → Lv.3", "两级连升跨度 Lv.1 → Lv.3")
+	_expect(presentation.find_child("LevelUpBadge", true, false).get_node("Accent/Level").text == "3",
+		"连升使用最后一次等级，覆盖上次徽章数字")
 	_expect(_label(presentation, "GainsText").text == "Lv.2　HP 18 → 19　　力 4 → 5\nLv.3　速 5 → 6",
 		"多级成长按段头分组（实际 %s）" % _label(presentation, "GainsText").text)
 	presentation.skip()

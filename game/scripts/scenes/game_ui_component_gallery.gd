@@ -6,6 +6,7 @@ const Palette := preload("res://scripts/ui/ui_theme.gd")
 const Sample := preload("res://ui/layouts/game_ui_sample.tscn")
 const Heading := preload("res://ui/layouts/gradient_heading.tscn")
 const HintRibbon := preload("res://ui/layouts/hint_ribbon.tscn")
+const LevelUpBadge := preload("res://ui/layouts/level_up_badge.tscn")
 const KeyPrompt := preload("res://ui/layouts/key_prompt.tscn")
 const CommandTag := preload("res://ui/layouts/command_tag.tscn")
 const ItemPanel := preload("res://ui/layouts/item_panel.tscn")
@@ -118,6 +119,12 @@ func _ready() -> void:
 	var ribbon := HintRibbon.instantiate() as Label
 	ribbon.custom_minimum_size.x = 608
 	_sample("分隔与装饰", "折带提示栏", HintRibbon.resource_path, ribbon, 640, 80)
+	_sample("分隔与装饰", "B1 · 银纹白翼升级", LevelUpBadge.resource_path, LevelUpBadge.instantiate(), 448, 224)
+	for result in [["战斗胜利 · B1", "victory_b1"], ["战斗失败 · 绯红", "defeat"]]:
+		var file := "res://assets/ui/battle_results/%s.png" % result[1]
+		var title_art := Ui.artwork(file, Vector2(480, 120), Color.WHITE)
+		title_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		_sample("分隔与装饰", result[0], file, title_art, 496, 136)
 	for id in ["01", "02", "03", "04", "05", "07", "08"]:
 		var file := "divider_%s.png" % id
 		var divider := Ui.divider(file, Palette.SRPG_DARK_GOLD, Vector2(288, 32))
@@ -128,10 +135,6 @@ func _ready() -> void:
 		_sample("分隔与装饰", "装饰", file, art, 320, 80)
 	var star_moon := StarMoonPortrait.instantiate() as SrpgArtwork
 	_sample("星盘与法阵", "C1 · 星月绳结", star_moon.texture.resource_path, star_moon, 240, 192)
-	for id in ["01", "03", "04"]:
-		var file := "ring_%s.png" % id
-		var tint := Palette.SRPG_LEY_BLUE if id == "01" else Palette.SRPG_DARK_GOLD
-		_sample("星盘与法阵", "节点光环", file, Ui.icon(file, tint, 96), 240, 192)
 	for id in ["01", "02", "04", "05"]:
 		var file := "magic_circle_%s.png" % id
 		_sample("星盘与法阵", "旋转法阵", file, Ui.magic_circle(file, Palette.SRPG_DARK_GOLD, 152), 240, 192)

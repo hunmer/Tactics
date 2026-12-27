@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/level_up_badge.gd" id="badge"]
+[ext_resource type="Texture2D" path="res://assets/ui/level_up_b1.png" id="wings"]
+
+[sub_resource type="SystemFont" id="title"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Noto Serif CJK SC", "serif")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="digits"]
+font_names = PackedStringArray("Times New Roman", "Liberation Serif", "serif")
+
+[node name="LevelUpBadge" type="Control"]
+custom_minimum_size = Vector2(432, 216)
+mouse_filter = 2
+script = ExtResource("badge")
+
+[node name="Accent" type="TextureRect" parent="."]
+texture_filter = 4
+layout_mode = 0
+offset_right = 1728.0
+offset_bottom = 688.0
+mouse_filter = 2
+texture = ExtResource("wings")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Accent"]
+layout_mode = 0
+offset_top = -176.0
+offset_right = 1718.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.32, 0.18, 0.08, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.05, 0.15, 0.85)
+theme_override_constants/outline_size = 13
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = SubResource("title")
+theme_override_font_sizes/font_size = 168
+text = "LEVEL UP!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="Accent"]
+layout_mode = 0
+offset_left = 674.0
+offset_top = 222.0
+offset_right = 1044.0
+offset_bottom = 582.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.21, 0.14, 0.26, 1)
+theme_override_fonts/font = SubResource("digits")
+theme_override_font_sizes/font_size = 244
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1

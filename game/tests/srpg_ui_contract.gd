@@ -68,7 +68,7 @@ func _run() -> void:
 				continue
 			var bounds := Rect2(Vector2.ZERO, Vector2(viewport))
 			_check(bounds.grow(1.0).encloses(view.get_global_rect()), "Root view out of bounds: %s @ %s (%s)" % [id, viewport, view.get_global_rect()])
-			if id not in ["battle", "new_adventure"]:
+			if id not in ["battle", "new_adventure", "title"]:
 				_assert_footer(view, id, bounds)
 			if id != "battle" and viewport.x == 1024:
 				for control in view.find_children("*", "Control", true, false):
@@ -254,9 +254,22 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					var center := circle.get_global_transform() * circle.pivot_offset
 					_check(center.distance_to(crest.get_global_rect().get_center()) < 2, "星盘与徽记同心 " + label)
 			_assert_inside(view, "TitleMenu", bounds, label)
-			_assert_inside(view, "StartButton", bounds, label)
-			_assert_inside(view, "ContinueButton", bounds, label)
-			_assert_inside(view, "TitleSettingsButton", bounds, label)
+			var status := _assert_inside(view, "Status", bounds, label)
+			if menu and status:
+				var panel := menu.get_global_rect()
+				var bottom := panel.end.y
+				var keys := []
+				for button_name in ["StartButton", "ContinueButton", "TitleSavesButton", "TitleStudioProjectsButton", "TitleSettingsButton"]:
+					var button := _assert_inside(view, button_name, bounds, label)
+					if button == null:
+						continue
+					var rect := button.get_global_rect()
+					_check(rect.position.x >= panel.position.x and rect.end.x <= panel.end.x and rect.position.y >= bottom, "菜单应在标题下方依次排列 " + label)
+					bottom = rect.end.y
+					keys.append(button.get_node("Keycap/Key").text)
+				_check(keys == ["A", "X", "L", "P", "S"], "标题快捷键 " + label)
+				_check(absf((panel.position.y + bottom) * 0.5 - bounds.get_center().y) <= 1.0, "标题和菜单整体垂直居中 " + label)
+				_check(bottom <= status.global_position.y and not status.text.is_empty(), "菜单不遮挡底部提示 " + label)
 		"new_adventure":
 			var cards := _assert_inside(view, "AdventureDifficultyCards", bounds, label)
 			var detail := _assert_inside(view, "DifficultyDetails", bounds, label)
@@ -802,7 +815,7 @@ func _assert_phone_actions() -> void:
 				if phone and pixels.x > pixels.y:
 					await _assert_regions(view, id, Vector2i(screen.size), screen.get_global_rect())
 				continue
-			var row := view.find_child("BattleTurnButtons", true, false) as BoxContainer
+			var row := view.find_child("TitleActions" if id == "title" else "BattleTurnButtons", true, false) as BoxContainer
 			for candidate in get_nodes_in_group("action_footer"):
 				if view.is_ancestor_of(candidate):
 					row = candidate
@@ -820,7 +833,9 @@ func _assert_phone_actions() -> void:
 				var region := "PrepDetail" if id == "prep" else "ShopCatalog"
 				_first_scroll(view.find_child(region, true, false)).scroll_vertical = 0
 			var stack := pixels.y > pixels.x and id not in ["battle", "dialogue"]
-			_check(row.vertical == (stack if phone else id == "battle"), "操作方向 " + label)
+			_check(row.vertical == (id == "title" or (stack if phone else id == "battle")), "操作方向 " + label)
+			if id == "title":
+				_assert_inside(view, "Status", screen.get_global_rect(), label)
 			var previous := Rect2()
 			for button in row.get_children():
 				if not button is Button or not button.visible:

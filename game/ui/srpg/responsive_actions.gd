@@ -6,6 +6,7 @@ const ThemeTokens := preload("res://ui/theme/component_theme.gd")
 @export var phone_width := 0
 @export var phone_height := 84
 @export var stack_in_portrait := true
+@export var stack_in_landscape := false
 
 enum Layout { DESKTOP, ROW, STACK }
 
@@ -32,7 +33,7 @@ func _ready() -> void:
 func _adapt() -> void:
 	var pixels := get_window().size
 	var phone := preload("res://scripts/ui/mobile_layout.gd").is_phone(pixels)
-	var stack := phone and stack_in_portrait and pixels.y > pixels.x
+	var stack := phone and (stack_in_portrait if pixels.y > pixels.x else stack_in_landscape)
 	var mode := Layout.DESKTOP
 	if phone:
 		mode = Layout.STACK if stack else Layout.ROW

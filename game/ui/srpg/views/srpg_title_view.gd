@@ -1,4 +1,4 @@
-## srpg_title_view.gd — 标题屏：标题、双层旋转星盘与底栏菜单
+## srpg_title_view.gd — 标题屏：左侧菜单与双层旋转星盘
 extends SrpgView
 
 
@@ -18,6 +18,17 @@ func _init() -> void:
 	_layout.get_node("%TitleStudioProjectsButton").pressed.connect(func() -> void: emit_action("studio.projects"))
 	_layout.get_node("%TitleStudioProjectsButton").visible = not OS.has_feature("web_sample")
 	_layout.get_node("%TitleSettingsButton").pressed.connect(func() -> void: emit_action("title.settings"))
+
+
+func _layout_body() -> void:
+	# 手机横屏为五行触控按钮留出高度。
+	var margin := _layout.get_node("MarginContainer") as PixelMargin
+	margin.margin_top_v = 8 if _phone else 24
+	margin.margin_bottom_v = 8 if _phone else 24
+	_layout.get_node("%StatusBalance").visible = not _phone
+	_layout.get_node("%Eyebrow").visible = not _phone
+	_layout.get_node("%TitleMenu/Divider01").visible = not _phone
+	_layout.get_node("%TitleActions").add_theme_constant_override("separation", 4 if _phone else 14)
 
 
 func _rebuild() -> void:

@@ -366,6 +366,7 @@ func _check_circle_centers(samples: Node) -> void:
 		_expect(actual.is_equal_approx(expected), "%s 旋转后中心应为 %s，实际 %s" % [circle.texture.resource_path.get_file(), expected, actual])
 	_expect(portraits == 1 and has_star_moon, "画廊头像只保留 C1 星月绳结")
 	_expect(count == 4, "检查四个旋转法阵")
+	_expect(samples.get_child_count() == 5, "星盘与法阵仅展示 C1 和四个旋转法阵")
 
 
 func _check_command_tags(gallery: Control, samples: Control) -> void:
@@ -511,6 +512,19 @@ func _check_game_ui_gallery() -> void:
 	var ribbon := tabs.get_node("分隔与装饰/Samples").get_child(1).preview as Label
 	_expect(ribbon.scene_file_path == "res://ui/layouts/hint_ribbon.tscn" and ribbon.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER, "画廊展示居中折带提示栏")
 	var folds := ribbon.get_node("Accent") as NinePatchRect
+	var badge = tabs.get_node("分隔与装饰/Samples").get_child(2).preview
+	var wings := badge.get_node("Accent") as TextureRect
+	var digits := wings.get_node("Level") as Label
+	_expect(wings.texture.get_size() == Vector2(1728, 688) and digits.text == "3", "B1 原始翼饰和独立等级")
+	badge.level = 88
+	_expect(digits.text == "88" and digits.get_theme_font_size("font_size") < 244, "两位等级缩小字号")
+	badge.level = 3
+	for index in 2:
+		var result := tabs.get_node("分隔与装饰/Samples").get_child(3 + index).preview as TextureRect
+		var file: String = ["victory_b1.png", "defeat.png"][index]
+		_expect(result.texture.resource_path.get_file() == file and result.texture.get_size() == Vector2(2176, 544)
+			and result.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and result.self_modulate == Color.WHITE,
+			"胜负标题原色等比显示 " + file)
 	var face := ribbon.get_node("Face") as NinePatchRect
 	var original_tint := folds.self_modulate
 	var surface := face.texture.get_image()
@@ -692,6 +706,8 @@ func _check_game_ui_gallery() -> void:
 	await process_frame
 	await process_frame
 	_expect(folds.self_modulate == UIThemeScript.SRPG_LEY_BLUE and face.self_modulate == Color.WHITE, "折带换色保留白色底面")
+	_expect(wings.self_modulate == UIThemeScript.SRPG_LEY_BLUE and digits.self_modulate == Color.WHITE, "翼饰换色独立于等级")
+	_expect(wings.scale.is_equal_approx(Vector2.ONE * 0.375) and digits.get_rect().get_center() == Vector2(859, 402), "B1 放大保持原比例，数字居中")
 	for layer: NinePatchRect in [folds, face]:
 		_expect(layer.size == Vector2(912, 52) and layer.patch_margin_left == layer.patch_margin_right and layer.patch_margin_left >= 68, "加宽折带时保留两端比例 " + str(layer.size))
 	# 隐藏页的容器延迟排版，显示法阵页后再验证旋转中心。

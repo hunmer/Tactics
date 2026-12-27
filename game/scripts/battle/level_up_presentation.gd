@@ -166,6 +166,7 @@ func _show(unit: Dictionary, levels: Array) -> void:
 	var display_name := CharacterNames.display(String(unit.get(&"name", unit.get(&"id", "未知单位"))))
 	_title_label.text = "%s 升级！" % display_name
 	_level_label.text = level_range_text(levels)
+	_dialogue.get_node("%LevelUpBadge").level = int(levels.back().level)
 	var portrait := BattleAdapter.portrait_for(unit, true)
 	_dialogue.get_node("%LevelPortrait").texture = Assets.portrait(portrait.portrait, true)
 	var rows: Array[String] = []

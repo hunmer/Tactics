@@ -73,12 +73,22 @@ theme_override_constants/separation = 24
 script = ExtResource("6_xf7dv")
 gap = 24
 
-[node name="MenuPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="LeftColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="StatusBalance" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn"]
+layout_mode = 2
 theme_override_styles/panel = SubResource("menu")
 
-[node name="TitleMenu" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel"]
+[node name="TitleMenu" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/MenuPanel"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(352, 0)
 layout_mode = 2
@@ -87,13 +97,13 @@ theme_override_constants/separation = 8
 script = ExtResource("7_mb6e3")
 gap = 8
 
-[node name="Eyebrow" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel/TitleMenu"]
+[node name="Eyebrow" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/MenuPanel/TitleMenu"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
 text = "A GOTHIC TACTICAL RPG"
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel/TitleMenu"]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/MenuPanel/TitleMenu"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgDisplay"
@@ -103,14 +113,14 @@ theme_override_font_sizes/font_size = 42
 text = "SRPG"
 autowrap_mode = 3
 
-[node name="Subtitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel/TitleMenu"]
+[node name="Subtitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/MenuPanel/TitleMenu"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgMuted"
 text = "等待战役数据接入"
 autowrap_mode = 3
 
-[node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel/TitleMenu"]
+[node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/MenuPanel/TitleMenu"]
 self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
@@ -119,6 +129,57 @@ mouse_filter = 2
 texture = ExtResource("8_0cun6")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="TitleActions" type="BoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+vertical = true
+script = ExtResource("actions_layout")
+phone_height = 80
+stack_in_landscape = true
+
+[node name="StartButton" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/TitleActions" instance=ExtResource("footer")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "开始征程"
+hotkey = "A"
+
+[node name="ContinueButton" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/TitleActions" instance=ExtResource("footer")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "继续征程"
+hotkey = "X"
+
+[node name="TitleSavesButton" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/TitleActions" instance=ExtResource("footer")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "读取存档"
+hotkey = "L"
+
+[node name="TitleStudioProjectsButton" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/TitleActions" instance=ExtResource("footer")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "工作室项目"
+hotkey = "P"
+
+[node name="TitleSettingsButton" parent="MarginContainer/VBoxContainer/HBoxContainer/LeftColumn/TitleActions" instance=ExtResource("footer")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(136, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "设置"
+hotkey = "S"
 
 [node name="Astrolabe" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
@@ -166,46 +227,12 @@ mouse_filter = 2
 texture = ExtResource("crest")
 expand_mode = 1
 stretch_mode = 5
-[node name="ActionFooter" type="BoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
-script = ExtResource("actions_layout")
-layout_mode = 2
-theme_override_constants/separation = 12
 
-[node name="Status" type="Label" parent="MarginContainer/VBoxContainer/ActionFooter"]
+[node name="Status" type="Label" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 36)
 theme_type_variation = &"SrpgCaption"
 text = "选择征程或管理存档"
 vertical_alignment = 1
 autowrap_mode = 3
-
-[node name="StartButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "开始征程"
-hotkey = "A"
-
-[node name="ContinueButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "继续征程"
-hotkey = "X"
-
-[node name="TitleSavesButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "读取存档"
-hotkey = "L"
-
-[node name="TitleStudioProjectsButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "工作室项目"
-hotkey = "P"
-
-[node name="TitleSettingsButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "设置"
-hotkey = "S"

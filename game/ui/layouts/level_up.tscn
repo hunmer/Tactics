@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_5sxb6"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="5_lygbu"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="6_8fje5"]
+[ext_resource type="PackedScene" path="res://ui/layouts/level_up_badge.tscn" id="badge"]
 
 [sub_resource type="Gradient" id="wash"]
 offsets = PackedFloat32Array(0, 0.25, 0.72, 1)
@@ -24,6 +25,19 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_7j1g8")
+
+[node name="LevelUpBadge" parent="." instance=ExtResource("badge")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -216.0
+offset_top = 16.0
+offset_right = 216.0
+offset_bottom = -264.0
+grow_horizontal = 2
 
 [node name="LevelUpPanel" type="Control" parent="."]
 layout_mode = 1

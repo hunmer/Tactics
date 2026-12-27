@@ -53,6 +53,17 @@ func _run() -> void:
 	await _test_defeat_key_skip(presentation)
 	presentation.play_result(&"win")
 	presentation.skip()
+	var banner := presentation.get_node("%ResultBanner")
+	var art := banner.get_node("OutcomeArt") as TextureRect
+	_expect(art.is_visible_in_tree() and art.texture.resource_path.ends_with("/victory_b1.png")
+		and not banner.get_node("ResultTitle").visible, "失败后再次胜利切回金色标题")
+	banner.show_outcome("abandon")
+	_expect(not art.visible and banner.get_node("ResultTitle").is_visible_in_tree()
+		and banner.get_node("ResultTitle").text == "已撤离", "撤离恢复文字横幅")
+	banner.show_outcome("victory", "守住要塞")
+	_expect(not art.visible and banner.get_node("ResultTitle").text == "守住要塞", "保留自定义标题")
+	banner.show_outcome("victory")
+	_expect(art.visible and banner.modulate == Color.WHITE, "切回艺术字时清除标题染色")
 	_expect(not presentation.get_node("%LootTitle").visible and presentation.get_node("%LootList").get_child_count() == 0,
 		"再次结算不残留上一场掉落")
 	_expect(not presentation._chapter_card.visible and not presentation.get_node("%ReturnHint").visible,
@@ -176,6 +187,9 @@ func _test_defeat_key_skip(presentation: PresentationScript) -> void:
 	presentation.collapse_requested.connect(func(unit: Dictionary): collapsed.append(String(unit.id)))
 	presentation.result_finished.connect(func(result: StringName, skipped: bool): finished.append([result, skipped]))
 	presentation.play_result(&"lose", {&"return_hint": "返回世界地图"}, [], [{&"id": &"p1"}, {&"id": &"p2"}])
+	var art := presentation.get_node("%ResultBanner/OutcomeArt") as TextureRect
+	_expect(art.is_visible_in_tree() and art.texture.resource_path.ends_with("/defeat.png")
+		and art.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "失败标题等比显示红色 Defeat")
 	var event := InputEventKey.new()
 	event.keycode = KEY_SPACE
 	event.pressed = true
