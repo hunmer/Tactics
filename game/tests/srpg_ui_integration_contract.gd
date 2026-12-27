@@ -431,7 +431,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 			var art := cell.find_children("*", "TextureRect", true, false)
 			_expect(art.size() == 2 and art[0].texture is AtlasTexture and art[1].texture is AtlasTexture
 				and art[1].tooltip_text.ends_with("级"), "属性图标与评级 " + str(cell.name))
-		_expect(prep_view.find_child("PrepPortrait", true, false).texture == prep_view.find_child("PrepRosterPreview_" + first_id, true, false).texture, "右栏与名册使用相同角色")
+		_expect(prep_view.find_child("PrepPortrait", true, false).get_node("Portrait").texture == prep_view.find_child("PrepRosterPreview_" + first_id, true, false).texture, "右栏与名册使用相同角色")
 		campaign.show_srpg("evolution")
 		var evolution: Control = campaign._srpg.get_view("evolution")
 		await process_frame
@@ -521,7 +521,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 			_expect(prep_view.find_child("PrepName", true, false).text == units[1].name
 				and prep_view.find_child("PrepHpBar", true, false).value == units[1].hp
 				and prep_view.find_child("PrepMpBar", true, false).value == units[1].mp
-				and prep_view.find_child("PrepPortrait", true, false).texture == prep_view.find_child("PrepRosterPreview_" + second_id, true, false).texture,
+				and prep_view.find_child("PrepPortrait", true, false).get_node("Portrait").texture == prep_view.find_child("PrepRosterPreview_" + second_id, true, false).texture,
 				"背包页切换队员同步更新右侧头像、生命和法力")
 			_expect(String(_srpg_state(campaign).get("selected_unit_id", "")) == second_id, "点击名册后应切换角色")
 			_expect(prep_view.modulate.a == 1.0 and tab_body.modulate.a == 0.0,

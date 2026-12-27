@@ -12,7 +12,8 @@
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_helmet.png" id="10_hdrk5"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="11_h1mvd"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="12_65k46"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_02.png" id="13_20awi"]
+[ext_resource type="PackedScene" path="res://ui/layouts/paper_border.tscn" id="paper_border"]
+[ext_resource type="PackedScene" path="res://ui/layouts/star_moon_portrait.tscn" id="portrait_frame"]
 
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="flags"]
@@ -99,8 +100,9 @@ gap = 12
 
 [node name="Banner04" type="TextureRect" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
 self_modulate = Color(0.84, 0.84, 0.84, 1)
-custom_minimum_size = Vector2(34, 34)
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("5_xxudf")
 expand_mode = 1
@@ -352,15 +354,13 @@ offset_bottom = -3.0
 mouse_filter = 2
 color = Color(0.84, 0.84, 0.84, 1)
 
-[node name="Divider02" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5"]
-self_modulate = Color(0.84, 0.84, 0.84, 1)
-custom_minimum_size = Vector2(12, 12)
+[node name="PrepTabBorder" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5" instance=ExtResource("paper_border")]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
-texture = ExtResource("13_20awi")
-expand_mode = 1
-stretch_mode = 5
+color = Color(0, 0, 0, 0)
+preset = 0
+ink_color = Color(1, 1, 1, 0.9)
 
 [node name="ScrollContainer2" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5"]
 layout_mode = 2
@@ -432,13 +432,17 @@ offset_bottom = -24.0
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="PrepPortrait" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
-unique_name_in_owner = true
+[node name="PortraitFit" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
 layout_mode = 2
 size_flags_vertical = 3
-expand_mode = 1
-stretch_mode = 5
-texture_filter = 2
+mouse_filter = 2
+ratio = 1.0
+stretch_mode = 2
+
+[node name="PrepPortrait" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/PortraitFit" instance=ExtResource("portrait_frame")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
 
 [node name="PortraitDivider" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
 layout_mode = 2

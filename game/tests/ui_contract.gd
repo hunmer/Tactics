@@ -88,7 +88,8 @@ func _check_layouts() -> void:
 			_expect(layout is Control, file + " 根节点为 Control")
 		var key := file.get_basename()
 		if key == "prep":
-			_expect(layout.get_node_or_null("%PrepPortrait") is TextureRect
+			_expect(layout.get_node_or_null("%PrepPortrait/Portrait") is TextureRect
+				and layout.find_child("PrepTabBorder", true, false) is ColorRect
 				and layout.get_node_or_null("%PrepHpBar") is ProgressBar
 				and layout.get_node_or_null("%PrepMpBar") is ProgressBar, "整备预置角色头像与个人生命法力条")
 		if key == "town_shortcuts":
@@ -491,6 +492,36 @@ func _check_paper_borders(gallery: Control, samples: Control) -> void:
 	_expect(first.color == Color.WHITE and first.get_node("Accent").self_modulate == first.ink_color, "花纹线重置底色和墨色")
 
 
+func _check_stat_icons(samples: Node, tint: Color, extent: int) -> void:
+	var labels := ["生命", "法力", "力量", "魔力", "技巧", "速度", "幸运", "防御", "抗性", "移动", "E", "D", "C", "B", "A", "S"]
+	for index in labels.size():
+		var card := samples.get_child(index)
+		var art := card.preview as TextureRect
+		var tile := art.texture as AtlasTexture
+		var title := ("属性 · " if index < 10 else "评级 · ") + str(labels[index])
+		_expect(card.get_node("Body/Title").text == title and tile != null
+			and tile.atlas == preload("res://assets/ui/prep_stats.png")
+			and tile.region == Rect2(index % 4 * 256, index / 4 * 256, 256, 256), "整备图集位置 " + title)
+		_expect(art.custom_minimum_size == Vector2.ONE * extent and art.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED,
+			"整备图标等比缩放 " + title)
+		_expect(art.self_modulate == (tint if index < 10 else Color.WHITE), "属性换色不影响评级 " + title)
+		if index >= 10:
+			_expect(not art.flip_h and not art.flip_v, "评级保持正向 " + title)
+
+
+func _check_weapon_icons(samples: Node, tint: Color, extent: int, flipped: bool) -> void:
+	for index in Enums.WEAPON_TYPES.size():
+		var kind := Enums.WEAPON_TYPES[index]
+		var card := samples.get_child(16 + index)
+		var art := card.preview as SrpgArtwork
+		_expect(card.get_node("Body/Title").text == "武器 · " + WeaponData.TYPE_NAMES[kind]
+			and art != null and art.texture != null
+			and art.texture.resource_path == "res://assets/ui/weapon_types/%s.svg" % kind, "武器类型与图标对应 " + kind)
+		if art != null:
+			_expect(art.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and art.custom_minimum_size == Vector2.ONE * extent
+				and art.self_modulate == tint and art.flip_h == flipped and art.flip_v == flipped, "武器图标样式 " + kind)
+
+
 func _check_game_ui_gallery() -> void:
 	var gallery := preload("res://scenes/test/gameuicomponentgallery.tscn").instantiate()
 	var tabs := gallery.get_node("%Tabs") as TabContainer
@@ -629,7 +660,10 @@ func _check_game_ui_gallery() -> void:
 	tabs.current_tab = tabs.get_node("纸张装饰").get_index()
 	var button: SrpgButton = tabs.get_node("按钮/Samples").get_child(0).preview
 	var frame: SrpgFrame = tabs.get_node("面板/Samples").get_child(0).preview
-	var icon: SrpgArtwork = tabs.get_node("图标/Samples").get_child(0).preview
+	var icon_samples := tabs.get_node("图标/Samples")
+	_check_stat_icons(icon_samples, Color.WHITE, 48)
+	_check_weapon_icons(icon_samples, Color.WHITE, 48, false)
+	var icon: SrpgArtwork = icon_samples.get_child(16 + Enums.WEAPON_TYPES.size()).preview
 	var prompt: HBoxContainer = tabs.get_node("图标/Samples").get_child(-1).preview
 	var cap := prompt.get_node("Accent") as TextureRect
 	var caption := prompt.get_node("%Caption") as Label
@@ -687,6 +721,8 @@ func _check_game_ui_gallery() -> void:
 	tabs.current_tab = tabs.get_node("图标").get_index()
 	await process_frame
 	await process_frame
+	_check_stat_icons(icon_samples, UIThemeScript.SRPG_LEY_BLUE, 72)
+	_check_weapon_icons(icon_samples, UIThemeScript.SRPG_LEY_BLUE, 72, true)
 	_expect(cap.self_modulate == UIThemeScript.SRPG_LEY_BLUE and caption.self_modulate == Color.WHITE, "按键提示只给键帽换色")
 	_expect(cap.size == Vector2(90, 63) and caption.position.x == cap.size.x and caption.size.y == cap.size.y, "放大按键提示时尖头等比且标签对齐 " + str(cap.size))
 	_expect(button.alignment == HORIZONTAL_ALIGNMENT_RIGHT, "按钮文字对齐")
@@ -722,6 +758,8 @@ func _check_game_ui_gallery() -> void:
 	_expect(gallery.get_node("%Reset").pressed.is_connected(gallery._reset_variants), "重置接线")
 	gallery._reset_variants()
 	_expect(folds.self_modulate == original_tint and ribbon.custom_minimum_size.x == 608, "重置折带颜色和宽度")
+	_check_stat_icons(icon_samples, Color.WHITE, 48)
+	_check_weapon_icons(icon_samples, Color.WHITE, 48, false)
 	_expect(not skill.disabled and not item.disabled and meter.get_node("Body/Bar").value == 72
 		and objective.get_node("Detail").text == "1 / 3", "恢复战斗数据")
 	_expect(not status.selected and status.hp_ratio < 0 and status.faction_color == Color.WHITE, "重置 C1 头像状态")

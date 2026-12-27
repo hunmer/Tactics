@@ -2,6 +2,7 @@
 extends "res://ui/srpg/screen_layout.gd"
 
 const Ui := preload("res://ui/srpg/srpg_ui.gd")
+const StatIcons := preload("res://ui/srpg/srpg_stat_icons.gd")
 const Palette := preload("res://scripts/ui/ui_theme.gd")
 const Sample := preload("res://ui/layouts/game_ui_sample.tscn")
 const Heading := preload("res://ui/layouts/gradient_heading.tscn")
@@ -109,6 +110,18 @@ func _ready() -> void:
 		frame.get_content_slot().add_child(label)
 		_sample("面板", spec[0], "frame_" + spec[1] + ".png", frame, 304, 160)
 
+	var stat_names := StatIcons.LABELS.values()
+	for index in stat_names.size():
+		var stat := StatIcons.icon(index, 48)
+		_sample("图标", "属性 · " + stat_names[index], StatIcons.SHEET.resource_path, stat, 192, 72)
+	for index in StatIcons.GRADES.size():
+		var grade := StatIcons.icon(stat_names.size() + index, 48)
+		_sample("图标", "评级 · " + StatIcons.GRADES[index], StatIcons.SHEET.resource_path, grade, 192, 72)
+	for kind in Enums.WEAPON_TYPES:
+		var file := "res://assets/ui/weapon_types/%s.svg" % kind
+		var weapon_icon := Ui.icon(file, Color.WHITE, 48)
+		weapon_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		_sample("图标", "武器 · " + WeaponData.TYPE_NAMES[kind], file, weapon_icon, 192, 72)
 	for key: String in ICONS:
 		var file := "icon_%s.png" % key
 		_sample("图标", ICONS[key], file, Ui.icon(file, Palette.SRPG_DARK_GOLD, 48), 192, 72)
@@ -401,6 +414,8 @@ func _on_tab_changed(index: int) -> void:
 	%BattleStateChoice.visible = index in [6, 7]
 	if index == 0:
 		%Status.text = "示例按钮已禁用" if %DisableSamples.button_pressed else "悬停或按下按钮查看状态"
+	elif index == 2:
+		%Status.text = "属性和武器图标可换色、翻转，评级印章保留原色和方向。"
 	elif index == 4:
 		%Status.text = "金色外圈表示选中，内圈显示剩余生命。自选色调只改变光环，血环保留阵营色。"
 	elif index == 5:

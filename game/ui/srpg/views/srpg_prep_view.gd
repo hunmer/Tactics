@@ -4,13 +4,8 @@ extends SrpgView
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
-const STAT_LABELS := {
-	"hp": "生命", "mp": "法力", "str": "力量", "mag": "魔力", "skl": "技巧",
-	"spd": "速度", "luk": "幸运", "def": "防御", "res": "抗性", "mov": "移动",
-}
-# 图集按 STAT_LABELS 顺序排列，后六格依次为 E、D、C、B、A、S。
-const STAT_SHEET := preload("res://assets/ui/prep_stats.png")
-const GRADES := ["E", "D", "C", "B", "A", "S"]
+const StatIcons := preload("res://ui/srpg/srpg_stat_icons.gd")
+const STAT_LABELS := StatIcons.LABELS
 const GRADE_THRESHOLDS := {
 	"hp": [16, 22, 28, 36, 45],
 	"mp": [6, 10, 15, 21, 28],
@@ -155,7 +150,7 @@ func _refresh_inspector(unit: Dictionary) -> void:
 	_inspector.get_node("%Profile").visible = not unit.is_empty()
 	if unit.is_empty():
 		return
-	_inspector.get_node("%PrepPortrait").texture = _roster_face(unit)
+	_inspector.get_node("%PrepPortrait/Portrait").texture = _roster_face(unit)
 	_inspector.get_node("%PrepName").text = unit.get("name", "")
 	_inspector.get_node("%PrepClass").text = "Lv.%s · %s" % [unit.get("level", "—"), unit.get("class_name", "—")]
 	for key in ["hp", "mp"]:
@@ -210,21 +205,13 @@ func _rebuild_roster() -> void:
 			button.tooltip_text += " · 阵亡即战败"
 		button.pressed.connect(_select_unit.bind(unit_id))
 		_roster.add_child(button)
-		var row := Ui.hbox(8)
+		var row := Ui.hbox(6)
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(row)
 		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		row.offset_left = 14
+		row.offset_left = 12
 		row.offset_right = -12
-		var head := TextureRect.new()
-		head.name = "PrepRosterPreview_%s" % unit_id
-		head.texture = _roster_face(unit)
-		head.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		head.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		head.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		head.custom_minimum_size = Vector2(50, 50)
-		head.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var head := _roster_icon("PrepRosterPreview_" + unit_id, _roster_face(unit), 50)
 		if not unit.get("deployed", false):
 			head.self_modulate = Color(1, 1, 1, 0.55)
 		row.add_child(head)
@@ -243,6 +230,22 @@ func _rebuild_roster() -> void:
 		profession.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		labels.add_child(profession)
 		_touch_size(profession, 0, 0, ComponentThemeScript.FONT_DIALOGUE)
+		var class_id := StringName(unit.get("class_id", ""))
+		if class_id != &"":
+			row.add_child(_roster_icon("PrepProfession_" + unit_id, ProfessionVisual.profession_icon(class_id), 24))
+
+
+func _roster_icon(node_name: String, texture: Texture2D, side: int) -> TextureRect:
+	var icon := TextureRect.new()
+	icon.name = node_name
+	icon.texture = texture
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2.ONE * side
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return icon
 
 
 func _roster_face(unit: Dictionary) -> Texture2D:
@@ -431,21 +434,6 @@ func _entry_icon(entry: Dictionary, fallback_file: String, extent: int) -> Textu
 	return art
 
 
-func _stat_art(index: int) -> TextureRect:
-	var tile := AtlasTexture.new()
-	tile.atlas = STAT_SHEET
-	tile.region = Rect2(index % 4 * 256, index / 4 * 256, 256, 256)
-	tile.filter_clip = true
-	var art := TextureRect.new()
-	art.texture = tile
-	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	art.custom_minimum_size = Vector2(26, 26)
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return art
-
-
 func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary) -> void:
 	var grid := Ui.grid(2)
 	grid.h_gap = 8
@@ -469,16 +457,16 @@ func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary) -
 		grid.add_child(cell)
 		var values := Ui.hbox(6)
 		cell.add_child(values)
-		values.add_child(_stat_art(index))
+		values.add_child(StatIcons.icon(index))
 		var caption := Ui.label(label)
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		values.add_child(caption)
 		values.add_child(Ui.label(str(base)))
 		if bonus:
 			values.add_child(Ui.label("%+d" % bonus, ComponentThemeScript.SRPG_GREEN if bonus > 0 else ComponentThemeScript.SRPG_RED))
-		var badge := _stat_art(keys.size() + grade)
+		var badge := StatIcons.icon(keys.size() + grade)
 		badge.name = "Grade"
-		badge.tooltip_text = "%s %d · %s 级" % [label, total, GRADES[grade]]
+		badge.tooltip_text = "%s %d · %s 级" % [label, total, StatIcons.GRADES[grade]]
 		values.add_child(badge)
 
 

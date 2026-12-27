@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128" fill="#fff">
+<g transform="rotate(45 64 64)">
+<path fill-rule="evenodd" d="M64 -12 L77 10 L76 64 L80 72 L72 80 L64 74 L56 80 L48 72 L52 64 L51 10 Z
+M64 4 L60 16 L64 67 L68 16 Z
+M29 66 Q40 78 53 83 L64 78 L75 83 Q88 78 99 66 L96 85 Q80 86 74 93 L64 101 L54 93 Q48 86 32 85 Z
+M64 83 L58 89 L64 95 L70 89 Z
+M57 101 L64 106 L71 101 L69 125 L64 130 L59 125 Z"/>
+<path fill-rule="evenodd" d="M64 123 Q66 129 74 132 L64 142 L54 132 Q62 129 64 123Z"/>
+</g>
+</svg>

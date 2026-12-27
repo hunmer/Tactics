@@ -10,6 +10,8 @@
 | B1 银纹白翼升级 | [场内升级](layouts/level_up.tscn) · 战棋画廊 → 分隔与装饰 | [LevelUpBadge](layouts/level_up_badge.tscn) 的 `level` 使用最后一次升级的等级（1–999），`Accent/Title.text` 更换标题，`Accent.self_modulate` 单独调整翼饰色调。 |
 | 战斗胜利 B1 和战斗失败 | [结算横幅](layouts/result_banner.tscn) · 战棋画廊 → 分隔与装饰 | [金色 Victory! 和红色 Defeat!](../assets/ui/battle_results/) 为 2176 × 544 的透明艺术字，等比居中显示。撤离与自定义标题保留文字。 |
 | 按键提示 | 战棋画廊 → 图标 | [KeyPrompt](layouts/key_prompt.tscn) 的 `%Key` 和 `%Caption` 设置按键与说明，`Accent.self_modulate` 设置键帽颜色 |
+| 属性图标与评级印章 | 战前整备 → 单位 · 战棋画廊 → 图标 | [StatIcons](srpg/srpg_stat_icons.gd) 从[共用图集](../assets/ui/prep_stats.png)取图。前 10 格为可换色的白色属性图标，后 6 格为保留原色和方向的 E 至 S 级印章。 |
+| 武器类型 | 战棋画廊 → 图标 → 武器 | [白色透明 SVG](../assets/ui/weapon_types/) 按 `Enums.WEAPON_TYPES` 命名，包含剑、枪、斧、弓、魔法、暗魔法和杖。用 `self_modulate` 换色。 |
 | 指令牌 | 战棋画廊 → 指令牌 | [CommandTag](layouts/command_tag.tscn) · [分层素材](../assets/ui/command_tags/) |
 | 道具底板 | 战棋画廊 → 纸张装饰 → A2 / B3，可切换标准、加宽、加高 | [ItemPanel](layouts/item_panel.tscn) · [九宫格主题](theme/item_panels.tres) |
 | 花纹线 | 战棋画廊 → 纸张装饰 → 花纹线 A2 / B2 / C2 | [PaperBorder](layouts/paper_border.tscn) · [平铺单元](../assets/ui/paper_borders/) |

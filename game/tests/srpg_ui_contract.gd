@@ -335,6 +335,8 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 		"prep":
 			var header := view.find_child("Frame", true, false) as Control
 			var inner := header.get_global_rect().grow(-12)
+			var banner := _assert_inside(view, "Banner04", inner, label) as TextureRect
+			_check(banner.size.x == banner.size.y and banner.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "整备徽记正方形等比居中")
 			_assert_inside(view, "Chapter", inner, label)
 			var footer := _assert_inside(view, "ActionFooter", bounds, label)
 			for button_name in ["Back", "SkillTreeButton", "ShopButton", "PrepLaunchButton"]:
@@ -345,7 +347,11 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_check(detail.get_global_rect().end.x <= inspector.global_position.x, "整备中栏与右栏不重叠")
 			for field in ["PrepPortrait", "PrepName", "PrepClass", "PrepHp", "PrepHpBar", "PrepMp", "PrepMpBar"]:
 				_assert_inside(inspector, field, inspector.get_global_rect(), label)
-			_check(inspector.get_node("%PrepPortrait").texture == Assets.portrait("elwin"), "右栏角色头像")
+			var frame := inspector.get_node("%PrepPortrait") as TextureRect
+			_check(frame.size.x > 0 and frame.size.x == frame.size.y and frame.texture.resource_path.ends_with("star_moon_c1.png"), "右栏等比展示 C1 圆框")
+			_check(frame.get_node("Portrait").texture == Assets.portrait("elwin"), "右栏角色头像")
+			var border := _assert_inside(detail, "PrepTabBorder", detail.get_global_rect(), label)
+			_check(border.size.x == detail.get_node("%Tabs").size.x and border.get_node("Accent").texture.resource_path.ends_with("lattice_a2.png"), "整备页签下方通栏平铺 A2 花纹")
 			_check(inspector.get_node("%PrepHpBar").value == 13 and inspector.get_node("%PrepHpBar").max_value == 20
 				and inspector.get_node("%PrepMpBar").value == 0 and inspector.get_node("%PrepMpBar").max_value == 8, "右栏显示实际生命和已耗尽的法力")
 			_check(view.find_child("PrepPartyMp", true, false) == null, "备战页不显示小队法力池")
@@ -355,6 +361,10 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_check(uses != null and uses.value == 3 and uses.max_value == 6, "背包剩余次数进度条")
 			var face := _assert_inside(view, "PrepRosterPreview_u0", _scroll_rect(roster), label) as TextureRect
 			_check(face != null and face.texture == Assets.portrait("elwin"), "无表情表时回退到角色头像")
+			var unit_row := roster.find_child("PrepUnit_u0", true, false) as Button
+			var job_icon := _assert_inside(roster, "PrepProfession_u0", unit_row.get_global_rect(), label) as TextureRect
+			_check(job_icon.texture == ProfessionVisual.profession_icon(&"knight")
+				and job_icon.position.x >= face.get_parent().get_child(1).get_rect().end.x, "职业图标在名册文字右侧")
 			_assert_inside(view, "wardrobe", detail.get_global_rect(), label)
 			_check(view.find_child("promotions", true, false) == null, "整备不再提供进化页签")
 			_check(view.find_child("DeployCheck_u0", true, false) == null, "Prep roster must not offer a per-unit deploy toggle (all-out sortie): " + label)
@@ -711,6 +721,7 @@ func _model(id: String) -> Dictionary:
 			]
 			for index: int in range(12):
 				units.append({"id": "u%d" % index, "name": "契约兵%02d" % index, "class_name": "重装近卫", "level": 8, "hp": 20, "max_hp": 20, "mp": 8, "max_mp": 8, "deployed": index < 4, "portrait": _characters[index % _characters.size()], "description": _long("角色描述"), "stats": {"力量": 12, "防御": 11, "速度": 8, "魔力": 6}, "equipment": _equipment(), "catalog": catalog, "skills": skills if index == 0 else []})
+				units[index]["class_id"] = "knight"
 				catalog.append({"id": "eq_long" if index == 0 else "eq_%d" % index, "name": "契约装备·%02d" % index, "description": _long("装备说明"), "can_equip": index == 0})
 			inventory[0].merge({"max_uses": 3, "total_uses": 3})
 			catalog[0]["stats"] = {"str": 3}
