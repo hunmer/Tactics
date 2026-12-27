@@ -21,6 +21,7 @@ func _init() -> void:
 	var back := _layout.get_node("%BackButton") as Button
 	back.pressed.connect(func() -> void: emit_action("skilltree.back", {"unit_id": str(model.get("unit_id", ""))}))
 	_graph.node_selected.connect(_on_node_selected)
+	_graph.unlock_finished.connect(func(): get_node("/root/Sfx").play(&"ui_star_unlock"))
 	_layout.get_node("%UnlockButton").pressed.connect(func():
 		emit_action("skilltree.unlock", {node_id=_graph.selected_node_id}))
 	_layout.get_node("%ResetButton").pressed.connect(func():
@@ -135,16 +136,15 @@ func _rebuild_details() -> void:
 	_details.get_node("Description").text = "此处仅展示分支位置，暂不支持学习技能。" if slot else str(node.get("description", "选择节点查看说明"))
 
 
-## 灰色提示优化方向，实际变化时用彩色箭头显示相对基础技能的增减。
+## 无加成时提示优化方向，有变化时按实际增减显示。
 func _show_attribute(row: HBoxContainer, title: String, text: String, current: int, base: int, higher_better := false) -> void:
 	row.get_node("Type").text = title
 	row.get_node("Value").text = text
 	var arrow := row.get_node("Direction") as TextureRect
 	var increased := current > base if current != base else higher_better
 	arrow.flip_v = not increased
+	arrow.self_modulate = UITheme.SRPG_EMERALD if increased else UITheme.ERROR
 	if current == base:
-		arrow.self_modulate = Color(1, 1, 1, 0.48)
 		row.tooltip_text = "射程越远越好" if higher_better else title + "越低越好"
 	else:
-		arrow.self_modulate = UITheme.SRPG_EMERALD if increased == higher_better else Color("f27b75")
 		row.tooltip_text = "%s · 基础 %d → 当前 %d" % ["最远射程" if higher_better else title, base, current]

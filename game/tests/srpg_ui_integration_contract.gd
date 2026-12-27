@@ -697,20 +697,44 @@ func _test_campaign_to_battle(session: Node) -> void:
 					_expect(selected.get_theme_stylebox(state).border_width_left == 0, "可激活节点无额外描边 " + state)
 				var cost := stars.find_child("Cost", true, false)
 				_expect(cost.get_node("Type").text == "消耗" and cost.get_node("Value").text == "%d MP" % node.mp_cost
-					and cost.get_node("Direction").flip_v, "星盘消耗显示类型、数值与下降图标")
+					and cost.get_node("Direction").flip_v and cost.get_node("Direction").self_modulate == UITheme.ERROR,
+					"星盘消耗显示类型、数值与红色下降图标")
+				var reach := stars.find_child("Range", true, false)
+				_expect(not reach.get_node("Direction").flip_v and reach.get_node("Direction").self_modulate == UITheme.SRPG_EMERALD,
+					"射程显示绿色上升图标")
+				graph._pulse.custom_step(0.42)
+				_expect(selected.get_node("Ornament").scale.x > 1.0 and selected.get_node("Ornament").modulate.a < 1.0, "选中节点呼吸")
+
 				break
 		var unlock := stars.find_child("UnlockButton", true, false) as Button
 		_expect(unlock.visible and not unlock.disabled, "第一层可点亮")
+		var sfx := root.get_node("Sfx")
+		sfx._last_play_at.erase(&"ui_star_unlock")
+		var completed := []
+		graph.unlock_finished.connect(func(): completed.append(true))
 		unlock.pressed.emit()
 		await process_frame
 		var learned: Dictionary = campaign.call("_build_srpg_model", "skilltree")
 		_expect(learned.points == st.points - 1 and learned.nodes[0].state == "unlocked", "点亮扣除一星点")
+		var effect: Dictionary = graph._activations.get(learned.nodes[0].id, {})
+		_expect(not effect.is_empty(), "点亮成功后才开始连线")
+		if not effect.is_empty():
+			var animation: Tween = effect.tween
+			animation.pause()
+			animation.custom_step(0.12)
+			_expect(effect.line > 0 and effect.line < 1 and effect.material.get_shader_parameter("progress") == 0.0, "连线时尚未填充")
+			animation.custom_step(0.52)
+			var fill: float = effect.material.get_shader_parameter("progress")
+			_expect(effect.line == 1.0 and fill > 0 and fill < 1 and not sfx._last_play_at.has(&"ui_star_unlock"), "连线后开始填充，尚未播放音效")
+			animation.custom_step(1.0)
+			_expect(graph._activations.is_empty() and completed.size() == 1 and sfx._last_play_at.has(&"ui_star_unlock"), "填满后播放一次点亮音效")
 		var reset := stars.find_child("ResetButton", true, false) as Button
 		_expect(reset.visible and not reset.disabled, "已点亮后可重置")
 		reset.pressed.emit()
 		await process_frame
 		var cleared: Dictionary = campaign.call("_build_srpg_model", "skilltree")
 		_expect(cleared.points == st.points and not cleared.can_reset, "重置返还星点")
+		_expect(completed.size() == 1 and graph._activations.is_empty(), "重置不重播点亮效果")
 		_expect(int(session.get_profile().get("gold", 0)) == gold_before, "星盘不消费金币")
 		campaign.call("_on_srpg_action", "skilltree.back", {"screen_id": "skilltree", "unit_id": unit_id})
 		await process_frame

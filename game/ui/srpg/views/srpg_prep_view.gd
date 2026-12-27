@@ -27,7 +27,7 @@ const INVENTORY_CELL_WIDTH := 168
 const INVENTORY_CELL_HEIGHT := 76
 const INVENTORY_MAX_COLUMNS := 6
 const PROFESSION_SIZE := 52
-const PROFESSION_OVERHANG := 5
+const PROFESSION_CROP := 19
 const ITEM_TYPES := {"": "全部物品", "consumable": "消耗品", "throwable": "投掷物", "buff": "增益品", "equip": "装备品"}
 
 var _chapter: Label
@@ -273,16 +273,24 @@ func _rebuild_roster() -> void:
 		var class_id := StringName(unit.get("class_id", ""))
 		if class_id != &"":
 			var texture := ProfessionVisual.profession_icon(class_id)
+			var height := minf(PROFESSION_SIZE, PROFESSION_SIZE / texture.get_size().aspect())
+			var crop := minf(PROFESSION_CROP, height * 0.4)
+			var clip := Control.new()
+			clip.name = "ProfessionClip"
+			clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			clip.clip_contents = true
+			button.add_child(clip)
+			clip.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+			clip.offset_right = -5
+			clip.offset_left = clip.offset_right - PROFESSION_SIZE
+			clip.offset_bottom = -7 # 在卡片内框处截断徽记。
+			clip.offset_top = clip.offset_bottom - (height - crop)
+			row.offset_right = clip.offset_left - 3
 			var badge := _roster_icon("PrepProfession_" + unit_id, texture, 0)
-			button.add_child(badge)
+			clip.add_child(badge)
 			badge.self_modulate.a = 0.42
-			badge.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-			badge.offset_right = -5
-			badge.offset_left = badge.offset_right - PROFESSION_SIZE
-			badge.offset_bottom = PROFESSION_OVERHANG
-			# 宽形徽记也按实际图案的底边对齐。
-			badge.offset_top = badge.offset_bottom - minf(PROFESSION_SIZE, PROFESSION_SIZE / texture.get_size().aspect())
-			row.offset_right = badge.offset_left - 3
+			badge.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			badge.offset_bottom = crop
 
 
 func _roster_icon(node_name: String, texture: Texture2D, side: int) -> TextureRect:

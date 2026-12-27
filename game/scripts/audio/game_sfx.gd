@@ -33,6 +33,7 @@ const CUES := {
 	&"ui_forge": ["tactics/sfx_forge.wav", -6.0, 0.35],
 	&"ui_bond": ["tactics/sfx_bond.wav", -11.0, 0.0],
 	&"ui_join": ["tactics/sfx_join.wav", -10.0, 0.0],
+	&"ui_star_unlock": ["ui/sfx_ui_star_unlock.wav", -2.0, 0.0],
 	&"ui_confirm": ["ui/sfx_ui_confirm.mp3", -8.0, 0.4],
 	&"ui_hover": ["ui/sfx_ui_cursor.mp3", -17.0, 0.3],
 	# 跳过光标素材约 0.18 秒的前导静音，低音表示按下。

@@ -339,6 +339,8 @@ visible = false
 layout_mode = 2
 text = "点亮"
 hotkey = "A"
+click_sfx_enabled = false
+metadata/_sfx_ui_attached = true
 
 [node name="BackButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
 unique_name_in_owner = true

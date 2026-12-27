@@ -413,14 +413,18 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_check(face != null and face.texture == Assets.portrait("elwin"), "无表情表时回退到角色头像")
 			var unit_row := roster.find_child("PrepUnit_u0", true, false) as Button
 			var job_icon := _assert_inside(roster, "PrepProfession_u0", _scroll_rect(roster), label) as TextureRect
-			var next_row := roster.find_child("PrepUnit_u1", true, false) as Button
+			var clip := _assert_inside(unit_row, "ProfessionClip", unit_row.get_global_rect(), label)
 			_check(job_icon.texture == ProfessionVisual.profession_icon(&"knight")
 				and job_icon.size.x >= 48 and job_icon.self_modulate.a < 0.6
 				and job_icon.global_position.x >= face.get_parent().get_global_rect().end.x
-				and job_icon.get_global_rect().end.y > unit_row.get_global_rect().end.y
-				and job_icon.get_global_rect().end.y < next_row.global_position.y, "职业徽记靠右淡化，下沿略超出名册卡片")
+				and job_icon.get_parent() == clip and clip.clip_contents
+				and clip.get_global_rect().end.y <= unit_row.get_global_rect().end.y - 6
+				and clip.get_global_rect().intersection(job_icon.get_global_rect()).size.y >= 30
+				and job_icon.get_global_rect().end.y > unit_row.get_global_rect().end.y + 5,
+				"职业徽记靠右淡化并下移，底部裁切在名册卡片内框")
 			await _scroll_to_end(roster)
-			_assert_inside(roster, "PrepProfession_u11", _scroll_rect(roster), label)
+			var last_row := _assert_inside(roster, "PrepUnit_u11", _scroll_rect(roster), label)
+			_assert_inside(last_row, "ProfessionClip", last_row.get_global_rect(), label)
 			_first_scroll(roster).scroll_vertical = 0
 			_check(view.find_child("Tabs", true, false).get_child_count() == 2
 				and view.find_child("wardrobe", true, false) == null, "整备仅保留单位和背包")
