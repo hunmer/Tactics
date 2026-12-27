@@ -115,15 +115,36 @@ func _rebuild_details() -> void:
 	position.text = "%s分支 · 第 %d 层" % [branch, node.get("tier", 1)]
 	if model.has("title") and not root:
 		position.text = "%s · %s" % [branch, ["", "主动技能", "被动天赋", "终极天赋"][node.tier]]
-	var cost := _details.get_node("Cost") as Label
+	var cost := _details.get_node("Cost") as HBoxContainer
 	cost.visible = node.has("mp_cost") or (node.get("cost", 0) > 0 and not model.get("placeholder", false))
-	cost.text = "消耗  %d MP" % node.mp_cost if node.has("mp_cost") else "学习消耗  %d 星点" % node.get("cost", 0)
-	var cooldown := _details.get_node("Cooldown") as Label
+	if node.has("mp_cost"):
+		_show_attribute(cost, "消耗", "%d MP" % node.mp_cost, node.mp_cost, node.get("base_mp_cost", node.mp_cost))
+	elif cost.visible:
+		_show_attribute(cost, "学习消耗", "%d 星点" % node.cost, node.cost, node.cost)
+	var cooldown := _details.get_node("Cooldown") as HBoxContainer
 	cooldown.visible = node.has("cooldown")
-	cooldown.text = "冷却  %d 回合" % node.cooldown if node.get("cooldown", 0) > 0 else "无冷却"
+	if cooldown.visible:
+		var duration := "%d 回合" % node.cooldown if node.cooldown > 0 else "无"
+		_show_attribute(cooldown, "冷却", duration, node.cooldown, node.get("base_cooldown", node.cooldown))
 	var reach: Array = node.get("range", [])
-	var distance := _details.get_node("Range") as Label
+	var distance := _details.get_node("Range") as HBoxContainer
 	distance.visible = reach.size() == 2
 	if distance.visible:
-		distance.text = "射程  %d–%d 格" % reach if reach[0] != reach[1] else "射程  %d 格" % reach[0]
+		var tiles := "%d–%d 格" % reach if reach[0] != reach[1] else "%d 格" % reach[0]
+		_show_attribute(distance, "射程", tiles, reach[1], node.get("base_range", reach)[1], true)
 	_details.get_node("Description").text = "此处仅展示分支位置，暂不支持学习技能。" if slot else str(node.get("description", "选择节点查看说明"))
+
+
+## 灰色提示优化方向，实际变化时用彩色箭头显示相对基础技能的增减。
+func _show_attribute(row: HBoxContainer, title: String, text: String, current: int, base: int, higher_better := false) -> void:
+	row.get_node("Type").text = title
+	row.get_node("Value").text = text
+	var arrow := row.get_node("Direction") as TextureRect
+	var increased := current > base if current != base else higher_better
+	arrow.flip_v = not increased
+	if current == base:
+		arrow.self_modulate = Color(1, 1, 1, 0.48)
+		row.tooltip_text = "射程越远越好" if higher_better else title + "越低越好"
+	else:
+		arrow.self_modulate = UITheme.SRPG_EMERALD if increased == higher_better else Color("f27b75")
+		row.tooltip_text = "%s · 基础 %d → 当前 %d" % ["最远射程" if higher_better else title, base, current]

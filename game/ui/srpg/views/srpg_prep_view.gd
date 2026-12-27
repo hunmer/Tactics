@@ -26,6 +26,8 @@ const SKILL_TYPE_ICONS := {
 const INVENTORY_CELL_WIDTH := 168
 const INVENTORY_CELL_HEIGHT := 76
 const INVENTORY_MAX_COLUMNS := 6
+const PROFESSION_SIZE := 52
+const PROFESSION_OVERHANG := 5
 const ITEM_TYPES := {"": "全部物品", "consumable": "消耗品", "throwable": "投掷物", "buff": "增益品", "equip": "装备品"}
 
 var _chapter: Label
@@ -119,7 +121,7 @@ func _layout_body() -> void:
 	var frame := _roster.get_node("%PrepRoster") as Control
 	var body := frame.get_parent() as HBoxContainer
 	_inspector.custom_minimum_size.x = clampf(body.size.x * 0.20, 168.0, 280.0)
-	frame.custom_minimum_size.x = 360.0 if _phone else clampf(body.size.x * 0.214, 208.0, 265.0)
+	frame.custom_minimum_size.x = 360.0 if _phone else clampf(body.size.x * 0.214, 238.0, 265.0)
 
 
 func refresh_content(value: Dictionary, reduced: bool) -> void:
@@ -187,18 +189,16 @@ func _refresh_inspector(unit: Dictionary) -> void:
 
 func _refresh_weapon_ranks(ranks: Array) -> void:
 	for cell: PanelContainer in _inspector.get_node("%PrepWeaponRanks").get_children():
-		var icon := cell.get_node("Row/Icon") as TextureRect
-		var level := cell.get_node("Row/Level") as Label
 		var index := cell.get_index()
-		icon.visible = index < ranks.size()
-		if not icon.visible:
-			icon.texture = null
-			level.text = "—"
-			cell.tooltip_text = "暂无其他武器熟练度" if index else "暂无武器"
+		cell.visible = index < ranks.size()
+		if not cell.visible:
 			continue
 		var rank: Dictionary = ranks[index]
-		icon.texture = Assets.ui_texture("res://assets/ui/weapon_types/%s.svg" % rank.type)
-		level.text = "Lv.%d" % rank.level
+		cell.get_node("Row/Icon").texture = Assets.ui_texture("res://assets/ui/weapon_types/%s.svg" % rank.type)
+		cell.get_node("Row/Values/Level").text = "Lv.%d" % rank.level
+		var mastery := cell.get_node("Row/Values/Mastery") as ProgressBar
+		mastery.max_value = WeaponData.MAX_MASTERY
+		mastery.value = rank.points
 		cell.tooltip_text = "%s · 武器等级 %d · 熟练度 %d/%d" % [
 			WeaponData.TYPE_NAMES[rank.type], rank.level, rank.points, WeaponData.MAX_MASTERY]
 
@@ -272,7 +272,17 @@ func _rebuild_roster() -> void:
 		_touch_size(profession, 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 		var class_id := StringName(unit.get("class_id", ""))
 		if class_id != &"":
-			row.add_child(_roster_icon("PrepProfession_" + unit_id, ProfessionVisual.profession_icon(class_id), 24))
+			var texture := ProfessionVisual.profession_icon(class_id)
+			var badge := _roster_icon("PrepProfession_" + unit_id, texture, 0)
+			button.add_child(badge)
+			badge.self_modulate.a = 0.42
+			badge.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+			badge.offset_right = -5
+			badge.offset_left = badge.offset_right - PROFESSION_SIZE
+			badge.offset_bottom = PROFESSION_OVERHANG
+			# 宽形徽记也按实际图案的底边对齐。
+			badge.offset_top = badge.offset_bottom - minf(PROFESSION_SIZE, PROFESSION_SIZE / texture.get_size().aspect())
+			row.offset_right = badge.offset_left - 3
 
 
 func _roster_icon(node_name: String, texture: Texture2D, side: int) -> TextureRect:
@@ -597,10 +607,11 @@ func _list_looks(party: Array, member: Dictionary, mounts: bool, locked: bool) -
 		var thumbnail := _look_thumbnail(member, id, mounts)
 		var row := Ui.button(label + ("　· 当前" if current == id else ""), thumbnail, ComponentThemeScript.SRPG_PICKER_ROW)
 		row.name = ("PrepMount_" if mounts else "PrepOutfit_") + (id if not id.is_empty() else "default")
-		row.custom_minimum_size.y = 64
+		row.custom_minimum_size.y = 120
 		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		row.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		row.add_theme_constant_override("icon_max_width", 52)
+		row.expand_icon = true
+		row.icon_size = 104
 		row.disabled = mounts and locked and not Riding.is_flying_mount(id)
 		if row.disabled:
 			row.tooltip_text = "空中队长须骑飞龙或天马"
@@ -697,34 +708,37 @@ func _add_skill_section(unit: Dictionary) -> void:
 		_tab_content.add_child(Ui.placeholder("技能数据未接入"))
 		return
 	header.add_child(Ui.label("%d 项" % skills.size(), ComponentThemeScript.SRPG_CAPTION))
+	var grid := Ui.grid(2)
+	_tab_content.add_child(grid)
 	for value: Variant in skills:
-		if value is Dictionary:
-			_tab_content.add_child(_make_skill_row(value))
-		else:
-			_tab_content.add_child(Ui.label(str(value), ComponentThemeScript.SRPG_TEXT))
+		var card := _make_skill_row(value) if value is Dictionary else Ui.label(str(value), ComponentThemeScript.SRPG_TEXT, true)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(card)
+	if skills.size() == 1:
+		grid.add_child(Ui.spacer(false))
 
 
 func _make_skill_row(skill: Dictionary) -> Control:
 	var card := Ui.info_card(Color(UIThemeScript.SRPG_PARCHMENT, 0.12), 1, 8)
 	card.name = "PrepSkillRow_%s" % str(skill.get("id", ""))
-	var body := Ui.hbox(8)
+	var body := Ui.vbox(5)
 	card.add_child(body)
-	body.add_child(_entry_icon(skill, str(SKILL_TYPE_ICONS.get(str(skill.get("type", "")), "icon_scroll.png")), 32))
+	var header := Ui.hbox(8)
+	body.add_child(header)
+	var icon := _entry_icon(skill, str(SKILL_TYPE_ICONS.get(str(skill.get("type", "")), "icon_scroll.png")), 32)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(icon)
 	var info := Ui.vbox(2)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_child(info)
-	var title_row := Ui.hbox()
-	info.add_child(title_row)
-	var name_label := Ui.label(str(skill.get("name", "")))
-	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_row.add_child(name_label)
-	title_row.add_child(Ui.label(_skill_caption(skill), ComponentThemeScript.SRPG_GOLD))
+	header.add_child(info)
+	info.add_child(Ui.label(str(skill.get("name", "")), ComponentThemeScript.SRPG_TEXT, true))
+	info.add_child(Ui.label(_skill_caption(skill), ComponentThemeScript.SRPG_CAPTION, true))
 	var desc := Ui.label(str(skill.get("desc", "")), ComponentThemeScript.SRPG_CAPTION, true)
 	desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	desc.max_lines_visible = 2
+	desc.mouse_filter = Control.MOUSE_FILTER_PASS
 	desc.tooltip_text = desc.text
-	info.add_child(desc)
+	body.add_child(desc)
 	return card
 
 

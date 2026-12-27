@@ -10,6 +10,7 @@ import { studioFetch } from "../../studioFetch.mjs"
 
 type Step = { index: number; op: "camera" | "follow" | "say"; focus?: string; actor?: string; text?: string; line?: number }
 interface Catalog {
+  godotScenes: string[]
   maps: {
     id: string
     name: string
@@ -22,7 +23,8 @@ interface Catalog {
   live: boolean
 }
 
-export type DebugTarget = { key: string; label: string } & (
+export type DebugTarget = { key: string; label: string; description?: string } & (
+  | { kind: "godotScene"; scene: string }
   | { kind: "autoBattle"; mapId: string; revision: number; difficulty: Difficulty }
   | { kind: "battle" | "walk" | "cutscene"; mapId: string; revision: number; difficulty?: Difficulty; cutscene?: string }
   | { kind: "replay"; mapId: string; revision: number; cutscene: string; steps: Step[] }
@@ -34,7 +36,7 @@ export type DebugTarget = { key: string; label: string } & (
   | { kind: "live" | "portals" | "branches" | "diff" | "media" }
 )
 export const outcomes = { critical: "暴击", block: "格挡", dodge: "闪避" }
-export type DebugOptions = { seed?: number; outcome?: keyof typeof outcomes; start?: number }
+export type DebugOptions = { seed?: number; outcome?: keyof typeof outcomes; start?: number; editor?: boolean }
 export type DebugReport = { summary: string; issues: number; details: string[]; battleMapImage?: string }
 export type PreviewState = { status: "running" | "closed" | "failed"; error?: string; dataUrl?: string; captureError?: string }
 export type DebugList = { targets: DebugTarget[]; issues: string[] }
@@ -54,12 +56,39 @@ export type DebugMovie = {
 }
 export type MovieOptions = Pick<DebugOptions, "start"> & Partial<Pick<DebugMovie, "resolution" | "audio" | "route">>
 
+const sceneDescriptions: Record<string, string> = {
+  "Battle.tscn": "进入战棋战场，检查部署、移动和回合战斗。",
+  "BattleHud.tscn": "查看战场上的单位信息和行动菜单。",
+  "BattleResult.tscn": "查看胜负条件、战斗结算和奖励演出。",
+  "BattleSettings.tscn": "调整战场显示和镜头偏好。",
+  "BattleStage.tscn": "查看战斗舞台的背景、光影和环境特效。",
+  "Campaign.tscn": "从冒险存档进入基地、商店和关卡选择。",
+  "Game.tscn": "恢复所选工作室项目，进入游戏主菜单。",
+  "ImmersiveStage.tscn": "查看沉浸式交锋中的站位、连击和反击演出。",
+  "LoadingScreen.tscn": "查看场景切换时的加载界面和动画。",
+  "StoryFlowPreview.tscn": "播放工作台传入的剧情流程，检查对话和转场。",
+  "StudioProjects.tscn": "下载或同步工作室项目，查看本地安装记录。",
+  "WorldMap.tscn": "浏览世界地图，从地点标注进入剧情。",
+  "test/BuildingSample.tscn": "在独立的室外样板中查看建筑模型。",
+  "test/ImmersiveStagePreview.tscn": "预览舞台背景、参战角色和技能特效。",
+  "test/PrepPreview.tscn": "预览战前整备，切换队员、调整装备和编队，不写入玩家存档。",
+  "test/SkillTest.tscn": "自动检查技能、物品、魔力消耗和冷却规则。",
+  "test/UIComponentGallery.tscn": "体验按钮、卡片、输入框等基础组件的交互。",
+  "test/gameuicomponentgallery.tscn": "查看战棋游戏界面的标题、提示条和属性图标。",
+}
+
 function catalogTargets(catalog: Catalog) {
   const targets: DebugTarget[] = [
     { kind: "portals", key: "portals", label: "全部地图" },
     { kind: "branches", key: "branches", label: "全部章节与流程" },
     { kind: "media", key: "media", label: "地图、关卡、剧情与素材库" },
   ]
+  for (const scene of catalog.godotScenes ?? []) {
+    targets.push({
+      kind: "godotScene", key: "godot:" + scene, label: scene, scene,
+      description: sceneDescriptions[scene] ?? "暂无场景描述",
+    })
+  }
   for (const { id: mapId, revision, name, formations, walk, cutscenes } of catalog.maps) {
     for (const difficulty of formations) {
       const label = formations.length === 1 && difficulty === "veteran" ? name : `${name} · ${difficulties[difficulty]}阵容`
@@ -180,6 +209,12 @@ export function createGodotDebugSdk(projectId: string) {
   async function run(target: DebugTarget, signal?: AbortSignal, options: DebugOptions = {}, captureId?: string): Promise<void | LiveReport | DebugReport> {
     signal?.throwIfAborted()
     switch (target.kind) {
+      case "godotScene":
+        await requestJson(`${path}/scene`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal,
+          body: JSON.stringify({ scene: target.scene, editor: options.editor ?? false }),
+        })
+        return
       case "autoBattle":
       case "portals":
       case "branches":

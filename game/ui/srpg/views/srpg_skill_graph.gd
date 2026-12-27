@@ -71,19 +71,20 @@ func set_model(value: Dictionary) -> void:
 		var tint := UIThemeScript.SRPG_LEY_BLUE if state == "available" else UIThemeScript.SRPG_DARK_GOLD
 		if state == "locked":
 			tint = Color(UIThemeScript.SRPG_PARCHMENT, 0.35)
-		if value.has("tint"):
-			if state == "available":
-				tint = Color("ffda73")
-			elif state == "unlocked":
-				tint = _accent
-		var halo := Ui.icon("ring_03.png" if node.get("kind") == "ultimate" else "ring_01.png", tint, 0)
+		elif state == "unlocked" and value.has("tint"):
+			tint = _accent
+		var selected_available := state == "available" and node_id == selected_node_id
+		var halo := Ui.icon("ring_03.png" if selected_available or node.get("kind") == "ultimate" else "ring_01.png", tint, 0)
+		halo.name = "Ornament"
 		button.add_child(Ui.full_rect(halo))
-		if state == "available" and value.has("tint"):
+		if selected_available:
+			halo.set_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, -3)
+		elif state == "available" and value.has("tint"):
 			if not _pulse:
 				_pulse = create_tween().set_loops().set_parallel()
-			_pulse.tween_property(halo, "modulate:a", 0.45, 0.85)
+			_pulse.tween_property(halo, "modulate:a", 0.7, 0.85)
 			_pulse.tween_property(halo, "modulate:a", 1.0, 0.85).set_delay(0.85)
-		if node_id == selected_node_id:
+		if node_id == selected_node_id and not selected_available:
 			var selected_ring := Ui.icon("ring_03.png", Color("ffda73"), 0)
 			selected_ring.name = "Selection"
 			button.add_child(Ui.full_rect(selected_ring))

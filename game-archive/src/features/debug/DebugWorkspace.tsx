@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import {
-  CircleAlert, CircleCheck, Clapperboard, Database, ExternalLink, Film, History,
+  Boxes, CircleAlert, CircleCheck, Clapperboard, Database, ExternalLink, Film, History,
   LoaderCircle, Map as MapIcon, Play, RefreshCw, RotateCcw, ShieldCheck, Swords, type LucideIcon,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -16,6 +16,7 @@ import { createGodotDebugSdk, outcomes, type DebugList, type DebugOptions, type 
 
 type Kind = DebugTarget["kind"]
 const actions: Record<Kind, [title: string, description: string, empty: string]> = {
+  godotScene: ["快捷打开场景", "在编辑器中打开，或直接运行原场景，不载入档案草稿", "未找到场景，请检查 STUDIO_GAME_ROOT 和 scenes 目录"],
   battle: ["战场试玩", "检查部署、回合与胜负条件", "请先配置双方阵容"],
   autoBattle: ["AI 对战", "固定种子，自动对比同地图上次走位", "请先配置双方阵容"],
   portals: ["出入口检查", "批量检查落点、阻挡与返回路线", "暂无地图"],
@@ -37,6 +38,10 @@ const actions: Record<Kind, [title: string, description: string, empty: string]>
 }
 
 const groups: { name: string; icon: LucideIcon; color: string; kinds: Kind[] }[] = [
+  {
+    name: "Godot 工程", icon: Boxes, color: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    kinds: ["godotScene"],
+  },
   {
     name: "战场与探索", icon: MapIcon, color: "bg-teal-500/10 text-teal-700 dark:text-teal-300",
     kinds: ["battle", "autoBattle", "walk", "world", "portals"],
@@ -81,6 +86,7 @@ function ReplayOptions({ projectId, target }: { projectId: string; target: Extra
 }
 
 function runLabel(target: DebugTarget, options: DebugOptions) {
+  if (target.kind === "godotScene") return `${options.editor ? "编辑器打开" : "运行场景"} · ${target.label}`
   const label = `${actions[target.kind][0]} · ${target.label}`
   if (options.outcome) return label + " · " + outcomes[options.outcome]
   if (options.start !== undefined) return label + ` · 第 ${options.start + 1} ${"steps" in target ? "步" : "句"}`
@@ -107,6 +113,47 @@ interface GroupsProps {
   onRun: (target: DebugTarget, options: DebugOptions) => void
 }
 
+function SceneGrid({ targets, running, onRun, latest, onReport }: Pick<GroupsProps, "targets" | "running" | "onRun" | "latest" | "onReport">) {
+  const [title, description, empty] = actions.godotScene
+  return (
+    <div className="py-3">
+      <h3 className="text-sm font-semibold">{title}
+        <span className="ml-2 text-xs font-normal text-muted-foreground tabular-nums">{targets.length}</span>
+      </h3>
+      <p className="mt-1 text-xs leading-5 text-muted-foreground">{targets.length ? description : empty}</p>
+      {targets.length > 0 && (
+        <ul className="mt-3 grid grid-cols-1 gap-3 @min-[480px]:grid-cols-2 @min-[730px]:grid-cols-3 @min-[980px]:grid-cols-4">
+          {targets.map(target => (
+            <li key={target.key} className="@container flex min-w-0 flex-col gap-3 rounded-xl border bg-background/60 p-3">
+              <div className="grow">
+                <p className="break-all text-[13px] font-semibold">{target.label}</p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">{target.description}</p>
+              </div>
+              <div className="grid grid-cols-[3fr_2fr] gap-2">
+                <Button size="sm" variant="outline" className="gap-1 px-1 text-xs has-[>svg]:px-1" disabled={!!running}
+                  aria-label={`在 Godot 编辑器中打开 ${target.label}`} onClick={() => onRun(target, { editor: true })}>
+                  <ExternalLink aria-hidden className="hidden size-3.5 @min-[196px]:block" />在编辑器中打开
+                </Button>
+                <Button size="sm" className="gap-1 px-1 text-xs has-[>svg]:px-1" disabled={!!running}
+                  aria-label={`运行场景 ${target.label}`} onClick={() => onRun(target, {})}>
+                  <Play aria-hidden className="hidden size-3.5 @min-[196px]:block" />运行
+                </Button>
+              </div>
+              {running === target.key && <p role="status" className="text-xs text-muted-foreground">正在打开…</p>}
+              {!running && latest?.key === target.key && (
+                <p className={cn("text-xs", statusColor(latest))}>
+                  {latest.status} · {latest.detail}
+                  {needsReview(latest) && <button type="button" className="ml-2 cursor-pointer underline" onClick={() => onReport(latest)}>查看报告</button>}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 export function DemoGroups({ targets, projectId, group, query, running, latest, onRun, onReport, aiKey, chooseAi, seed, setSeed }: GroupsProps) {
   const movie = useMovieExport(projectId, !!running)
   const [selected, select] = useState<Partial<Record<Kind, string>>>({})
@@ -122,8 +169,11 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
       const showAll = matches(name) || matches(title) || matches(description)
         || (movieKinds.has(kind) && matches("导出 MP4 1080p 分辨率 游戏原声 静音"))
         || (kind === "flow" && matches("录制路线 自订分支 起点"))
-      const choices = targets.filter(item => item.kind === kind && (showAll || matches(item.label)))
+      const choices = targets.filter(item => item.kind === kind && (showAll || matches(item.label) || matches(item.description ?? "")))
       if (!showAll && !choices.length) return null
+      if (kind === "godotScene") {
+        return <SceneGrid key={kind} targets={choices} running={running} onRun={onRun} latest={latest} onReport={onReport} />
+      }
       const target = choices.find(item => item.key === (kind === "autoBattle" ? aiKey : selected[kind])) ?? choices[0]
       if (target && movieKinds.has(kind)) showMovieSettings = true
       const route = target?.kind === "flow" && target.graph ? movie.routeFor(target.graph) : undefined
@@ -374,7 +424,7 @@ export function DebugWorkspace({ projectId }: { projectId: string }) {
             <p className="mt-1.5 text-[13px] text-muted-foreground">使用当前档案已保存的内容。演示在本机 Godot 窗口打开，检查报告在这里查看。</p>
           </div>
           <div className="flex w-full items-center gap-2 sm:w-auto">
-            <SearchBox value={query} onChange={setQuery} placeholder="搜索功能或演示目标" />
+            <SearchBox value={query} onChange={setQuery} placeholder="搜索功能、场景或演示目标" />
             <Button variant="outline" className="h-11 rounded-xl" disabled={loading || !!running} onClick={() => refresh(revision + 1)}>
               <RefreshCw aria-hidden className={loading ? "animate-spin" : ""} />刷新
             </Button>

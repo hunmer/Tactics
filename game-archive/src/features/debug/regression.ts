@@ -60,7 +60,7 @@ export async function executeTest({ target, options }: TestCase, context: Execut
   let id: string | undefined
   const timeout = AbortSignal.timeout(45000)
   try {
-    if (!isCheck && snapshot && watch) id = crypto.randomUUID()
+    if (!isCheck && target.kind !== "godotScene" && snapshot && watch) id = crypto.randomUUID()
     const report = await sdk.run(target, AbortSignal.any([signal, timeout]), options, id)
     if (report && "summary" in report) {
       result = { ...entry, status: report.issues ? "需核对" : "完成", detail: report.summary, report }
@@ -69,7 +69,8 @@ export async function executeTest({ target, options }: TestCase, context: Execut
     } else if (isCheck) {
       throw new Error("检查没有返回报告。")
     } else {
-      result = { ...entry, status: "已启动", detail: "请在 Godot 窗口查看演示" }
+      const detail = options.editor ? "请在 Godot 编辑器中查看场景" : "请在 Godot 窗口查看演示"
+      result = { ...entry, status: "已启动", detail }
     }
   } catch (error) {
     result = { ...entry, status: "失败", detail: timeout.aborted ? "检查超时，请重试。" : errorText(error) }

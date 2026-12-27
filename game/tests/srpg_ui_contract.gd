@@ -346,9 +346,15 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var inner := header.get_global_rect().grow(-12)
 			var banner := _assert_inside(view, "Banner04", inner, label) as TextureRect
 			_check(banner.size.x == banner.size.y and banner.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "整备徽记正方形等比居中")
-			_assert_inside(view, "Chapter", inner, label)
+			var chapter := _assert_inside(view, "Chapter", inner, label)
+			var stars := _assert_inside(view, "SkillTreeButton", inner, label)
+			var shop := _assert_inside(view, "ShopButton", inner, label)
+			_check(chapter.get_global_rect().end.x < stars.global_position.x
+				and stars.get_global_rect().end.x < shop.global_position.x
+				and absf(shop.get_global_rect().end.x - inner.end.x) <= 1
+				and stars.get("hotkey") == "X" and shop.get("hotkey") == "S", "整备右上角依次显示星盘和商店 " + label)
 			var footer := _assert_inside(view, "ActionFooter", bounds, label)
-			for button_name in ["Back", "SkillTreeButton", "ShopButton", "PrepLaunchButton"]:
+			for button_name in ["Back", "PrepDeployButton", "PrepLaunchButton"]:
 				_assert_inside(view, button_name, footer.get_global_rect(), label)
 			var roster := _assert_inside(view, "PrepRoster", bounds, label)
 			var detail := _assert_inside(view, "PrepDetail", bounds, label)
@@ -357,7 +363,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			for field in ["PrepPortrait", "PrepName", "PrepClass", "PrepHp", "PrepHpBar", "PrepMp", "PrepMpBar"]:
 				_assert_inside(inspector, field, inspector.get_global_rect(), label)
 			var frame := inspector.get_node("%PrepPortrait") as TextureRect
-			_check(frame.size.x > 0 and frame.size.x == frame.size.y and frame.texture.resource_path.ends_with("star_moon_c1.png"), "右栏等比展示 C1 圆框")
+			_check(frame.size.x >= 76 and frame.size.x == frame.size.y and frame.texture.resource_path.ends_with("star_moon_c1.png"), "右栏等比展示 C1 圆框")
 			_check(frame.get_node("Portrait").texture == Assets.portrait("elwin"), "右栏角色头像")
 			var profile := inspector.get_node("%Profile") as VBoxContainer
 			var divider := profile.get_node("PortraitDivider") as TextureRect
@@ -380,11 +386,24 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var other_rank := _assert_inside(ranks, "Secondary", ranks.get_global_rect(), label)
 			_check(ranks.global_position.y >= inspector.get_node("%PrepMpBar").get_global_rect().end.y
 				and main_rank.position.y == other_rank.position.y and main_rank.get_rect().end.x <= other_rank.position.x
-				and absf(main_rank.size.x - other_rank.size.x) <= 1, "武器等级在法力条下一行两列")
+				and absf(main_rank.size.x - other_rank.size.x) <= 1, "武器等级在法力条下分两列")
 			_check(main_rank.get_node("Row/Icon").texture.resource_path.ends_with("/lance.svg")
-				and main_rank.get_node("Row/Level").text == "Lv.1"
+				and main_rank.get_node("Row/Values/Level").text == "Lv.1"
 				and other_rank.get_node("Row/Icon").texture.resource_path.ends_with("/bow.svg")
-				and other_rank.get_node("Row/Level").text == "Lv.3", "武器等级优先主武器及熟练度最高的其他类型")
+				and other_rank.get_node("Row/Values/Level").text == "Lv.3", "武器等级优先主武器及熟练度最高的其他类型")
+			var seen := {}
+			for cell in ranks.get_children():
+				var icon := cell.get_node("Row/Icon") as TextureRect
+				var kind := StringName(icon.texture.resource_path.get_file().get_basename())
+				var bar := cell.get_node("Row/Values/Mastery") as ProgressBar
+				seen[kind] = true
+				var expected := int({&"lance": 10, &"sword": 29, &"bow": 30}.get(kind, 0))
+				_check(cell.is_visible_in_tree() and ranks.get_global_rect().encloses(cell.get_global_rect())
+					and icon.position.x == 0 and icon.get_global_rect().end.x < bar.global_position.x
+					and bar.size.x >= 24 and cell.get_global_rect().encloses(bar.get_global_rect())
+					and not bar.show_percentage and bar.value == expected and bar.max_value == WeaponData.MAX_MASTERY,
+					"武器图标靠左，等级下方显示熟练度条 " + kind)
+			_check(Enums.WEAPON_TYPES.all(func(kind): return seen.has(kind)), "整备显示全部武器类型")
 			_check(view.find_child("PrepPartyMp", true, false) == null, "备战页不显示小队法力池")
 			var item_detail := _assert_inside(view, "ItemDetail", detail.get_global_rect(), label)
 			_check(item_detail.get_node("Body/Heading").text.contains("3/6 次"), "物品详情显示合计次数")
@@ -393,9 +412,16 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var face := _assert_inside(view, "PrepRosterPreview_u0", _scroll_rect(roster), label) as TextureRect
 			_check(face != null and face.texture == Assets.portrait("elwin"), "无表情表时回退到角色头像")
 			var unit_row := roster.find_child("PrepUnit_u0", true, false) as Button
-			var job_icon := _assert_inside(roster, "PrepProfession_u0", unit_row.get_global_rect(), label) as TextureRect
+			var job_icon := _assert_inside(roster, "PrepProfession_u0", _scroll_rect(roster), label) as TextureRect
+			var next_row := roster.find_child("PrepUnit_u1", true, false) as Button
 			_check(job_icon.texture == ProfessionVisual.profession_icon(&"knight")
-				and job_icon.position.x >= face.get_parent().get_child(1).get_rect().end.x, "职业图标在名册文字右侧")
+				and job_icon.size.x >= 48 and job_icon.self_modulate.a < 0.6
+				and job_icon.global_position.x >= face.get_parent().get_global_rect().end.x
+				and job_icon.get_global_rect().end.y > unit_row.get_global_rect().end.y
+				and job_icon.get_global_rect().end.y < next_row.global_position.y, "职业徽记靠右淡化，下沿略超出名册卡片")
+			await _scroll_to_end(roster)
+			_assert_inside(roster, "PrepProfession_u11", _scroll_rect(roster), label)
+			_first_scroll(roster).scroll_vertical = 0
 			_check(view.find_child("Tabs", true, false).get_child_count() == 2
 				and view.find_child("wardrobe", true, false) == null, "整备仅保留单位和背包")
 			_check(view.find_child("promotions", true, false) == null, "整备不再提供进化页签")
@@ -523,8 +549,13 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				detail_scroll.ensure_control_visible(guard_row)
 				await process_frame
 				await process_frame
-			_assert_inside(view, "PrepSkillRow_flame", _scroll_rect(detail), label)
+			var flame_row := _assert_inside(view, "PrepSkillRow_flame", _scroll_rect(detail), label)
 			_assert_inside(view, "PrepSkillRow_guard", _scroll_rect(detail), label)
+			_check(flame_row.global_position.y == guard_row.global_position.y
+				and flame_row.get_global_rect().end.x < guard_row.global_position.x
+				and absf(flame_row.size.x - guard_row.size.x) <= 1, "技能卡每行两列等宽 " + label)
+			for skill_label: Label in guard_row.find_children("*", "Label", true, false):
+				_check(guard_row.get_global_rect().encloses(skill_label.get_global_rect()), "技能文字未溢出 " + label)
 		"skilltree":
 			var graph := _assert_inside(view, "SkillGraph", bounds, label) as SrpgSkillGraph
 			if graph != null:

@@ -16,7 +16,7 @@ const CLASS_ICONS := {
 	&"priest": "icon_heart.png",
 	&"recruitKnight": "icon_shield.png",
 	&"soldier": "icon_mail.png",
-	&"pegasusKnight": "gen/levelup_wing_badge.png",
+	&"pegasusKnight": "res://assets/ui/pegasus_knight.svg",
 	&"bishop": "icon_scroll.png",
 	&"swordmaster": "icon_trophy.png",
 	&"paladin": "icon_crown.png",
@@ -32,7 +32,7 @@ static var _icons: Dictionary = {}
 static func profession_icon(class_id: StringName) -> Texture2D:
 	var file: String = CLASS_ICONS.get(class_id, "icon_flags.png")
 	if not _icons.has(file):
-		_icons[file] = Assets.ui_texture(Assets.UI_DIR + file)
+		_icons[file] = Assets.ui_texture(file)
 	return _icons[file]
 
 

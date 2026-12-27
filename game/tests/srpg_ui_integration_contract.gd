@@ -455,7 +455,8 @@ func _test_campaign_to_battle(session: Node) -> void:
 		session.get("_state").roster[0].weaponMastery = {&"sword": 30, &"bow": 30}
 		prep_view._select_tab("inventory")
 		var weapon_ranks := prep_view.find_child("PrepWeaponRanks", true, false)
-		_expect(weapon_ranks.get_node("Primary/Row/Level").text == "Lv.3"
+		_expect(weapon_ranks.get_node("Primary/Row/Values/Level").text == "Lv.3"
+			and weapon_ranks.get_node("Secondary/Row/Values/Mastery").ratio == 1.0
 			and weapon_ranks.get_node("Secondary/Row/Icon").texture.resource_path.ends_with("/bow.svg"),
 			"整备页读取当前角色的剑和弓熟练度")
 		var switch := prep_view.find_child("SwitchOutfit", true, false) as Button
@@ -466,7 +467,9 @@ func _test_campaign_to_battle(session: Node) -> void:
 		_expect(options != null and options.get_child_count() == FreeCharacterSheet.Outfits.JOBS.size() + 1, "换装列出原装和可用套装")
 		if options != null:
 			for row: Button in options.get_children():
-				_expect(row.icon != null and not row.text.is_empty(), "换装菜单显示小人缩略图与名称")
+				_expect(row.icon != null and not row.text.is_empty() and row.expand_icon
+					and row.get_theme_constant("icon_max_width") >= 100 and row.custom_minimum_size.y >= 116,
+					"换装菜单显示放大的小人缩略图与名称")
 			options.get_node("PrepOutfit_" + str(roster[0].classId)).pressed.emit()
 			await process_frame
 			await process_frame
@@ -535,8 +538,9 @@ func _test_campaign_to_battle(session: Node) -> void:
 			second_unit.click_sfx_enabled = false
 			second_unit.pressed.emit()
 			var other_ranks := prep_view.find_child("PrepWeaponRanks", true, false)
-			_expect(other_ranks.get_node("Secondary/Row/Level").text == "—"
-				and other_ranks.get_node("Secondary/Row/Icon").texture == null, "换人后清空未训练的第二种武器")
+			_expect(other_ranks.get_node("Secondary/Row/Values/Level").text == "Lv.0"
+				and other_ranks.get_node("Secondary/Row/Values/Mastery").value == 0
+				and other_ranks.get_node("Secondary/Row/Icon").texture != null, "换人后未训练的武器显示零熟练度")
 			_expect(prep_view.find_child("PrepName", true, false).text == units[1].name
 				and prep_view.find_child("PrepHpBar", true, false).value == units[1].hp
 				and prep_view.find_child("PrepMpBar", true, false).value == units[1].mp
@@ -686,7 +690,14 @@ func _test_campaign_to_battle(session: Node) -> void:
 				button.click_sfx_enabled = false
 				button.pressed.emit()
 				_expect(stars.modulate.a == 1.0 and graph.selected_node_id == node.id, "选择星盘节点不重复淡入")
-				_expect(stars.find_child("Cost", true, false).text.contains(str(node.mp_cost)), "星盘详情显示法力消耗")
+				var selected := graph.get_node("SkillNode_" + node.id) as Button
+				_expect(selected.get_node("Ornament").self_modulate == UITheme.SRPG_LEY_BLUE
+					and not selected.has_node("Selection"), "可激活节点只显示蓝色花纹框")
+				for state in ["normal", "pressed", "hover", "focus"]:
+					_expect(selected.get_theme_stylebox(state).border_width_left == 0, "可激活节点无额外描边 " + state)
+				var cost := stars.find_child("Cost", true, false)
+				_expect(cost.get_node("Type").text == "消耗" and cost.get_node("Value").text == "%d MP" % node.mp_cost
+					and cost.get_node("Direction").flip_v, "星盘消耗显示类型、数值与下降图标")
 				break
 		var unlock := stars.find_child("UnlockButton", true, false) as Button
 		_expect(unlock.visible and not unlock.disabled, "第一层可点亮")

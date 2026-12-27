@@ -366,7 +366,7 @@ func _process(_delta: float) -> void:
 		_town.poll_movement(_delta)
 
 
-func _ready() -> void:
+func _setup_screens() -> void:
 	add_child(_portal_transition)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_screens = Control.new()
@@ -408,6 +408,9 @@ func _ready() -> void:
 	_modal_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_modal_layer)
 
+
+func _ready() -> void:
+	_setup_screens()
 	var sess := session()
 	var web := get_node_or_null("/root/WebCampaign")
 	if web != null and not sess.is_studio_campaign():

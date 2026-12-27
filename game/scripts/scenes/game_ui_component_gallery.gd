@@ -135,6 +135,9 @@ func _ready() -> void:
 	for key: String in ICONS:
 		var file := "icon_%s.png" % key
 		_sample("图标", ICONS[key], file, Ui.icon(file, Palette.SRPG_DARK_GOLD, 48), 192, 72)
+	for entry in [["星盘 · 星点", "star_point"], ["职业 · 天马骑士", "pegasus_knight"]]:
+		var file := "res://assets/ui/%s.svg" % entry[1]
+		_sample("图标", entry[0], file, Ui.icon(file, Color.WHITE, 48), 192, 72)
 	_sample("图标", "按键提示", KeyPrompt.resource_path, KeyPrompt.instantiate(), 192, 72)
 	var heading := Heading.instantiate() as Label
 	heading.custom_minimum_size.x = 288

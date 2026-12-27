@@ -14,6 +14,9 @@
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_04.png" id="dial"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_paper_decor.gd" id="trim"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/star_point.svg" id="star"]
+[ext_resource type="PackedScene" path="res://ui/layouts/skilltree_attribute.tscn" id="attribute"]
+
 [node name="SkilltreeLayout" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -68,6 +71,15 @@ text = "单位 · 未选择"
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
+
+[node name="StarPointIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(25, 25)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Points" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -285,26 +297,14 @@ expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
-[node name="Cost" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+[node name="Cost" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details" instance=ExtResource("attribute")]
 layout_mode = 2
-theme_type_variation = &"SrpgBlue"
-text = "法力消耗  —"
-horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="Cooldown" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+[node name="Cooldown" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details" instance=ExtResource("attribute")]
 layout_mode = 2
-theme_type_variation = &"SrpgText"
-text = "冷却  —"
-horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="Range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
+[node name="Range" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details" instance=ExtResource("attribute")]
 layout_mode = 2
-theme_type_variation = &"SrpgText"
-text = "射程  —"
-horizontal_alignment = 1
-autowrap_mode = 3
 
 [node name="Description" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
 layout_mode = 2

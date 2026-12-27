@@ -1,5 +1,7 @@
 import assert from "node:assert/strict"
-import { once } from "node:events"
+import childProcess from "node:child_process"
+import { EventEmitter, once } from "node:events"
+import { syncBuiltinESMExports } from "node:module"
 import { randomUUID } from "node:crypto"
 import { writeFileSync } from "node:fs"
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
@@ -28,15 +30,31 @@ const [{ createGodotDebugSdk }, { DebugWorkspace, DemoGroups }, { MovieRouteCont
   vite.ssrLoadModule("/src/features/debug/MovieExport.tsx"),
 ]).finally(() => vite.close())
 
-test("调试总台按组展示 18 项操作，空目标不可执行，搜索可匹配演示名称", () => {
+test("调试总台按组展示 19 项操作，空目标不可执行，搜索可匹配演示名称和场景路径", () => {
   const render = props => renderToStaticMarkup(createElement(DemoGroups, { targets: [], query: "", ...props }))
   const empty = render({})
   const initial = renderToStaticMarkup(createElement(DebugWorkspace, { projectId: "draft" }))
-  for (const name of ["战场与探索", "战斗演出", "剧情与镜头", "内容与同步"]) {
+  for (const name of ["Godot 工程", "战场与探索", "战斗演出", "剧情与镜头", "内容与同步"]) {
     assert.ok(empty.includes(name) && initial.includes(name))
   }
   assert.doesNotMatch(initial, /建议新增/)
   assert.equal((empty.match(/<button[^>]+disabled/g) ?? []).length, 18)
+  assert.match(empty, /未找到场景/)
+  const scenes = ["Battle.tscn", "test/SkillTest.tscn"].map(scene => ({ kind: "godotScene", label: scene, key: scene, scene }))
+  const grid = render({ group: "Godot 工程", targets: scenes })
+  assert.doesNotMatch(grid, /<select/)
+  assert.match(grid, /<ul class="[^"]*grid/)
+  assert.equal((grid.match(/<li /g) ?? []).length, 2)
+  for (const { label } of scenes) {
+    assert.ok(grid.includes(`在 Godot 编辑器中打开 ${label}`))
+    assert.ok(grid.includes(`运行场景 ${label}`))
+  }
+  const busy = render({ group: "Godot 工程", targets: scenes, running: scenes[0].key })
+  assert.equal((busy.match(/<button[^>]+disabled/g) ?? []).length, 4)
+  const match = render({ targets: scenes, query: "skilltest" })
+  assert.match(match, /在 Godot 编辑器中打开 test\/SkillTest.tscn/)
+  assert.match(match, /运行场景 test\/SkillTest.tscn/)
+  assert.doesNotMatch(match, /Battle.tscn|disabled=""/)
   for (const [group, names] of [
     ["战场与探索", ["AI 对战", "出入口检查"]], ["战斗演出", ["指定交锋结果", "逐帧检查"]],
     ["剧情与镜头", ["分支遍历", "定点回放"]], ["内容与同步", ["关卡差异", "缺失引用"]],
@@ -162,6 +180,10 @@ async function seed(dir, id, request) {
 
 test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t => {
   const dir = await mkdtemp(join(tmpdir(), "studio-sdk-"))
+  const gameRoot = join(dir, "game")
+  await save(join(gameRoot, "project.godot"), {})
+  await save(join(gameRoot, "scenes/test/SkillTest.tscn"), {})
+  await save(join(gameRoot, "scenes/test/SkillTest.gd"), {})
   const calls = []
   const check = t.mock.fn(async () => ({ version: "live", levelCount: 2 }))
   const stage = t.mock.fn((doc, id) => calls.push([id, doc.stage.preset]))
@@ -181,6 +203,7 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     return { frames: 45, fps: 30 }
   })
   const server = createApp({
+    gameRoot, godotBin: "mock-godot",
     database: join(dir, "projects.json"), access: "accounts", checkGodotLive: check,
     runDebugBattle: ai, debugCaptures, renderDebugMovie: render, launchMapPreview: maps, launchStoryPreview: stories,
     launchWorldMapPreview: (doc, id) => calls.push([id, doc.points[0].text, doc.startKey]),
@@ -215,12 +238,40 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
   const sdk = createGodotDebugSdk(id)
   const { targets, issues } = await sdk.list()
   assert.deepEqual(issues, [])
-  assert.deepEqual((await createGodotDebugSdk(other).list()).targets.map(t => t.kind), ["portals", "branches", "media"])
+  assert.deepEqual((await createGodotDebugSdk(other).list()).targets.map(t => t.kind), ["portals", "branches", "media", "godotScene"])
   assert.deepEqual(targets.map(item => item.kind).sort(),
-    ["battle", "battle", "cutscene", "effect", "flow", "live", "scene", "stage", "video", "walk", "world", "world",
+    ["godotScene", "battle", "battle", "cutscene", "effect", "flow", "live", "scene", "stage", "video", "walk", "world", "world",
       "autoBattle", "autoBattle", "portals", "branches", "outcome", "frameStep", "replay", "replay", "diff", "media"].sort())
   assert.equal(new Set(targets.map(item => item.key)).size, targets.length)
   const run = (kind, options) => sdk.run(targets.find(item => item.kind === kind), undefined, options)
+
+  await t.test("工程场景按路径打开或运行，拒绝越界和已经删除的场景", async t => {
+    const scene = targets.find(item => item.kind === "godotScene")
+    assert.match(scene.description, /冷却规则/)
+    const card = renderToStaticMarkup(createElement(DemoGroups, { targets, query: "冷却规则" }))
+    assert.ok(card.includes(scene.description))
+    assert.match(card, /grid-cols-\[3fr_2fr\][^>]*><button[^>]*在 Godot 编辑器中打开[^]*?<\/button><button[^>]*运行场景/)
+    const spawn = t.mock.method(childProcess, "spawn", () => {
+      const child = Object.assign(new EventEmitter(), { unref() {} })
+      queueMicrotask(() => child.emit("spawn"))
+      return child
+    })
+    syncBuiltinESMExports()
+    t.after(() => { spawn.mock.restore(); syncBuiltinESMExports() })
+    await run("godotScene", { editor: true })
+    await run("godotScene")
+    const path = "res://scenes/test/SkillTest.tscn"
+    assert.deepEqual(spawn.mock.calls.map(call => call.arguments.slice(0, 2)), [
+      ["mock-godot", ["--path", gameRoot, "--editor", path]],
+      ["mock-godot", ["--path", gameRoot, path]],
+    ])
+    await assert.rejects(sdk.run({ kind: "godotScene", scene: "../outside.tscn" }), /找不到 Godot 场景/)
+    const file = join(gameRoot, "scenes/test/SkillTest.tscn")
+    await rm(file)
+    await assert.rejects(run("godotScene"), /找不到 Godot 场景/)
+    assert.equal(spawn.mock.callCount(), 2)
+    await save(file, {})
+  })
 
   await t.test("两档阵容、漫步、指定剧场、整段流程、单节点和素材快照均正确分发", async () => {
     for (const target of targets.filter(item => item.kind === "battle")) await sdk.run(target)
@@ -403,6 +454,7 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     const count = check.mock.callCount()
     token = (await request("users", { name: "旁观者" })).token
     await assert.rejects(sdk.list(), /作者或协作者/)
+    await assert.rejects(run("godotScene"), /作者或协作者/)
     await assert.rejects(run("live"), /作者或协作者/)
     await assert.rejects(run("autoBattle"), /作者或协作者/)
     await assert.rejects(run("media"), /作者或协作者/)

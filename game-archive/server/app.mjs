@@ -29,7 +29,7 @@ import { createDebugCaptures } from "./debug-capture.mjs"
 import { registerDebugMovies } from "./debug-movies.mjs"
 import { debugReports } from "./debug-reports.mjs"
 import { movePathsToTrash } from "./trash.mjs"
-import { createGodotStagePreview, createGodotEffectPreview, createGodotPreview, createGodotStoryPreview, createGodotWorldMapPreview, resolveGodotProject } from "./godot-preview.mjs"
+import { createGodotStagePreview, createGodotEffectPreview, createGodotPreview, createGodotStoryPreview, createGodotWorldMapPreview, listGodotScenes, openGodotScene, resolveGodotProject } from "./godot-preview.mjs"
 
 function isPlainObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -242,7 +242,22 @@ export function createApp({
   })
   registerDebugMovies(app, { ...debugRoots, gameRoot, godotBin, render: renderDebugMovie })
   app.get("/api/v1/projects/:id/debug/catalog", (request, response) => {
-    response.set("Cache-Control", "no-store").json(debugCatalog(request.params.id, debugRoots))
+    response.set("Cache-Control", "no-store").json({
+      ...debugCatalog(request.params.id, debugRoots), godotScenes: listGodotScenes(gameRoot),
+    })
+  })
+  app.post("/api/v1/projects/:id/debug/scene", async (request, response) => {
+    if (!request.is("application/json")) return response.status(415).json({ error: "打开场景需要 JSON 请求。" })
+    const { scene, editor } = request.body ?? {}
+    if (typeof scene !== "string" || typeof editor !== "boolean") return response.status(400).json({ error: "场景参数无效。" })
+    try {
+      if (!await openGodotScene(gameRoot, godotBin, scene, editor)) {
+        return response.status(404).json({ error: "找不到 Godot 场景，请刷新后重试。" })
+      }
+      response.status(204).end()
+    } catch {
+      response.status(503).json({ error: "无法启动 Godot，请检查 GODOT_BIN 和 STUDIO_GAME_ROOT。" })
+    }
   })
   app.get("/api/v1/projects/:id/debug/captures/:captureId", (request, response) => {
     const { id, captureId } = request.params

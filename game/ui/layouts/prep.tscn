@@ -132,6 +132,26 @@ theme_type_variation = &"SrpgTitle"
 autowrap_mode = 3
 text = "章节名称"
 
+[node name="HeaderActions" type="BoxContainer" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+script = ExtResource("actions_layout")
+phone_height = 52
+stack_in_portrait = false
+
+[node name="SkillTreeButton" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer/HeaderActions" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "星盘"
+hotkey = "X"
+
+[node name="ShopButton" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer/HeaderActions" instance=ExtResource("footer")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "商店"
+hotkey = "S"
+
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -230,7 +250,12 @@ follow_focus = true
 horizontal_scroll_mode = 0
 script = ExtResource("12_65k46")
 
-[node name="Roster" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/ScrollContainer"]
+[node name="RosterMargin" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_bottom = 5
+
+[node name="Roster" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/ScrollContainer/RosterMargin"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -410,10 +435,10 @@ layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 18.0
-offset_top = 18.0
+offset_top = 14.0
 offset_right = -18.0
-offset_bottom = -18.0
-theme_override_constants/separation = 8
+offset_bottom = -14.0
+theme_override_constants/separation = 4
 
 [node name="PortraitFit" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
 custom_maximum_size = Vector2(-1, 196)
@@ -492,15 +517,35 @@ layout_mode = 2
 self_modulate = Color(0.28, 0.64, 1, 1)
 theme_type_variation = &"SrpgMpBar"
 
-[node name="PrepWeaponRanks" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
+[node name="PrepWeaponRanks" type="GridContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 8
+custom_maximum_size = Vector2(-1, 156)
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.85
+columns = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
 
 [node name="Primary" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/PrepWeaponRanks" instance=ExtResource("weapon_rank")]
 layout_mode = 2
 
 [node name="Secondary" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/PrepWeaponRanks" instance=ExtResource("weapon_rank")]
+layout_mode = 2
+
+[node name="Rank3" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/PrepWeaponRanks" instance=ExtResource("weapon_rank")]
+layout_mode = 2
+
+[node name="Rank4" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/PrepWeaponRanks" instance=ExtResource("weapon_rank")]
+layout_mode = 2
+
+[node name="Rank5" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/PrepWeaponRanks" instance=ExtResource("weapon_rank")]
+layout_mode = 2
+
+[node name="Rank6" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/PrepWeaponRanks" instance=ExtResource("weapon_rank")]
+layout_mode = 2
+
+[node name="Rank7" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/PrepWeaponRanks" instance=ExtResource("weapon_rank")]
 layout_mode = 2
 
 [node name="ActionFooter" type="BoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
@@ -528,18 +573,6 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "开始出征"
 hotkey = "A"
-
-[node name="SkillTreeButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "星盘"
-hotkey = "X"
-
-[node name="ShopButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "商店"
-hotkey = "S"
 
 [node name="Back" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
 unique_name_in_owner = true

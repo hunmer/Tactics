@@ -72,7 +72,8 @@ func _check_layouts() -> void:
 		"star_moon_portrait": "Portrait", "ornament_meter": "Bar", "ornament_meter_sample": "MP/Bar",
 		"ornament_title": "Accent",
 		"lily_meter": "Accent", "lily_meter_sample": "MP/Bar",
-		"prep_weapon_rank": "Row/Level",
+		"skilltree_attribute": "Direction",
+		"prep_weapon_rank": "Row/Values/Level",
 		"prep_inventory": "%InventorySearch",
 		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
 	}
@@ -103,7 +104,8 @@ func _check_layouts() -> void:
 				and inventory.get_node("%SwitchOutfit") is Button
 				and inventory.get_node("%EquipmentSlots") is VBoxContainer, "整备预置物品筛选、搜索、换装和装备栏")
 			_expect(layout.get_node_or_null("%PrepPortrait/Portrait") is TextureRect
-				and layout.get_node("%PrepWeaponRanks").get_child_count() == 2
+				and layout.get_node("%PrepWeaponRanks").columns == 2
+				and layout.get_node("%PrepWeaponRanks").get_child_count() == Enums.WEAPON_TYPES.size()
 				and layout.find_child("PrepTabBorder", true, false) is ColorRect
 				and layout.get_node_or_null("%PrepHpBar") is ProgressBar
 				and layout.get_node_or_null("%PrepMpBar") is ProgressBar, "整备预置角色头像与个人生命法力条")

@@ -577,20 +577,15 @@ static func _selected_unit(units: Array, selected_unit_id: String) -> Dictionary
 
 
 ## 档内单位 → 整备屏单位模型（数值全部来自权威 API，不含原型示例值）。
-## 左列固定当前武器，右列取其余已训练类型中熟练度最高的一种。
+## 主武器排首位，其余类型按熟练度降序，同分沿用武器表顺序。
 static func _weapon_ranks(unit: Dictionary, primary: StringName) -> Array[Dictionary]:
-	var secondary := &""
-	var best := 0
+	var ranks: Array[Dictionary] = []
 	for kind in Enums.WEAPON_TYPES:
 		var points := WeaponDataScript.mastery(unit, kind)
-		if kind != primary and points > best:
-			secondary = kind
-			best = points
-	var ranks: Array[Dictionary] = []
-	for kind: StringName in [primary, secondary]:
-		if kind in WeaponDataScript.TYPE_NAMES:
-			ranks.append({"type": kind, "level": WeaponDataScript.rank_for(unit, kind),
-				"points": WeaponDataScript.mastery(unit, kind)})
+		var index := ranks.size()
+		while index > 0 and ranks[index - 1].type != primary and (kind == primary or ranks[index - 1].points < points):
+			index -= 1
+		ranks.insert(index, {"type": kind, "level": WeaponDataScript.rank_for(unit, kind), "points": points})
 	return ranks
 
 
@@ -1000,8 +995,10 @@ static func _star_model(unit: Dictionary, unit_name: String, job: String, select
 				branch=label, tier=tier, kind=["", "skill", "passive", "ultimate"][tier], cost=1,
 				icon_texture=Stars.icon(b, index), position=skilltree_node_position(SKILLTREE_TIERS[tier-1], angle)}
 			if tier == 1:
+				var base := SkillDataScript.get_skill(b.active[i])
 				var skill := SkillDataScript.for_unit(unit, b.active[i])
-				node.merge({mp_cost=skill.mpCost, range=skill.range, cooldown=skill.cooldown})
+				node.merge({mp_cost=skill.mpCost, range=skill.range, cooldown=skill.cooldown,
+					base_mp_cost=base.mpCost, base_range=base.range, base_cooldown=base.cooldown})
 			elif tier > d[i]+1:
 				node.requires = b.nodes[index-1][0]
 			nodes.append(node)

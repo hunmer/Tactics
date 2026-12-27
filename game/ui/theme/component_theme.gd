@@ -841,13 +841,18 @@ static func _define_srpg_node(
 	theme: Theme, variation: StringName, bg: Color, border: Color, font_color: Color
 ) -> void:
 	theme.set_type_variation(variation, &"Button")
+	# 可学习节点只用图案描边，悬停及键盘焦点改为提亮底色。
+	var available := variation == SRPG_NODE_AVAILABLE
 	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-		var style := UIThemeScript.flat_style(bg, border, 2, SRPG_NODE_SIZE, 0.0)
+		var style := UIThemeScript.flat_style(bg, border, 0 if available else 2, SRPG_NODE_SIZE, 0.0)
 		if state in ["hover", "pressed", "hover_pressed"]:
-			style.border_color = UIThemeScript.SRPG_BONE
+			if available:
+				style.bg_color = bg.lerp(border, 0.22)
+			else:
+				style.border_color = UIThemeScript.SRPG_BONE
 		theme.set_stylebox(state, variation, style)
 	theme.set_stylebox("focus", variation, UIThemeScript.flat_style(
-		Color(0, 0, 0, 0), UIThemeScript.SRPG_DARK_GOLD, 2, SRPG_NODE_SIZE, -1.0
+		Color(border, 0.20) if available else Color.TRANSPARENT, UIThemeScript.SRPG_DARK_GOLD, 0 if available else 2, SRPG_NODE_SIZE, -1.0
 	))
 	for color_key: String in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color", "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color", "icon_focus_color"]:
 		theme.set_color(color_key, variation, font_color)

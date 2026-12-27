@@ -3,7 +3,7 @@ import { sourceEntries, sourcePath } from "./asset-files.mjs"
 import { beginDebugCapture } from "./debug-capture.mjs"
 import { spawn } from "node:child_process"
 import { once } from "node:events"
-import { existsSync } from "node:fs"
+import { existsSync, lstatSync, readdirSync } from "node:fs"
 import { mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
@@ -19,6 +19,37 @@ export function resolveGodotProject(directory = "..") {
   const root = resolve(ARCHIVE_ROOT, directory || "..")
   const nested = join(root, "game")
   return !existsSync(join(root, "project.godot")) && existsSync(join(nested, "project.godot")) ? nested : root
+}
+
+export function listGodotScenes(gameRoot) {
+  const root = join(gameRoot, "scenes")
+  const scenes = []
+  function visit(prefix) {
+    for (const entry of readdirSync(join(root, prefix), { withFileTypes: true })) {
+      if (entry.name.startsWith(".") || entry.name.includes("\\")) continue
+      const path = prefix + entry.name
+      if (entry.isDirectory()) visit(path + "/")
+      else if (entry.isFile() && /\.t?scn$/i.test(path)) scenes.push(path)
+    }
+  }
+  try {
+    if (existsSync(join(gameRoot, "project.godot")) && lstatSync(root, { throwIfNoEntry: false })?.isDirectory()) visit("")
+  } catch {
+    // 工程不可读时，仍允许使用档案检查。
+    return []
+  }
+  return scenes.sort()
+}
+
+export async function openGodotScene(gameRoot, godotBin, scene, editor) {
+  if (!listGodotScenes(gameRoot).includes(scene)) return false
+  const args = ["--path", gameRoot]
+  if (editor) args.push("--editor")
+  args.push("res://scenes/" + scene)
+  const child = spawn(resolveGodotBinary(godotBin), args, { cwd: gameRoot, detached: true, stdio: "ignore" })
+  await once(child, "spawn")
+  child.unref()
+  return true
 }
 
 export function createGodotPreview({ gameRoot, godotBin, assetsRoot, mapsRoot }) {
